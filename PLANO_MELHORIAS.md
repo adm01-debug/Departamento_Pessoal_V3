@@ -1,5 +1,7 @@
 # 🎯 PLANO MESTRE DE MELHORIAS — Departamento Pessoal v2
 
+> **DOCUMENTO HISTÓRICO — STATUS SUPERADO.** As marcações de “implementado”, “100% completo” e “all done” abaixo registram existência de artefatos/commits, não comprovação ponta a ponta. A auditoria direta de 10/09/2026 encontrou controles físicos e funcionalidades ainda parciais ou ausentes. A fonte atual de execução é [`docs/auditoria/REVISAO_IMPLEMENTACAO_PLANO_50_2026-09-10.md`](docs/auditoria/REVISAO_IMPLEMENTACAO_PLANO_50_2026-09-10.md), em conjunto com o plano executivo de 50 etapas. Não use este arquivo para autorizar go-live.
+
 **Data:** 2026-07-25 (atualizado 2026-08-27)
 **Escopo:** `adm01-debug/departamento-pessoal-v2` (React 19 + TS 6.0.3 + Vite 8 + Supabase self-hosted)
 **Autor:** Análise Sênior — PhD em Supabase / Segurança / Arquitetura
