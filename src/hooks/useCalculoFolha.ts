@@ -39,6 +39,7 @@ export function useCalculoFolha() {
           .select('id')
           .eq('empresa_id', empresaId)
           .eq('competencia', competencia)
+          .eq('tipo', 'mensal')
           .maybeSingle();
 
         if (headerError) throw headerError;
@@ -52,7 +53,7 @@ export function useCalculoFolha() {
               empresa_id: empresaId,
               competencia,
               status: 'aberta',
-              tipo: 'Mensal'
+              tipo: 'mensal'
             })
             .select('id')
             .single();
@@ -75,7 +76,7 @@ export function useCalculoFolha() {
             irrf_mes: res.irrf,
             fgts_mes: res.fgts,
             detalhes: res as any
-          })
+          }, { onConflict: 'folha_id,colaborador_id' })
           .select()
           .single();
 
