@@ -75,6 +75,7 @@ export const calculoLoteService = {
         .select('id, status')
         .eq('empresa_id', empresaId)
         .eq('competencia', competencia)
+        .eq('tipo', 'mensal')
         .maybeSingle();
 
       if (headerError) throw headerError;
@@ -91,7 +92,7 @@ export const calculoLoteService = {
             empresa_id: empresaId,
             competencia,
             status: 'aberta',
-            tipo: 'Mensal'
+            tipo: 'mensal'
           })
           .select('id')
           .single();
@@ -239,9 +240,10 @@ export const calculoLoteService = {
             detalhes: res as unknown as Json
           };
 
-          await supabase
+          const { error: itemUpsertError } = await supabase
             .from('folha_itens')
             .upsert(itemData, { onConflict: 'folha_id,colaborador_id' });
+          if (itemUpsertError) throw itemUpsertError;
 
           // Auditoria analítica
           await supabase.from('folha_auditoria').insert({
