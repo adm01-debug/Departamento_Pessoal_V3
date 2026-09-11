@@ -159,6 +159,23 @@ describe('useAuth', () => {
     ).rejects.toThrow('Conta bloqueada por 15 minutos.');
   });
 
+  it('signIn exibe mensagem estruturada da proteção de login, sem mascará-la como credencial inválida', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: false,
+      status: 503,
+      json: async () => ({
+        error: {
+          code: 'LOGIN_PROTECTION_UNAVAILABLE',
+          message: 'Proteção de login temporariamente indisponível. Tente novamente.',
+        },
+      }),
+    }));
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    await expect(
+      act(async () => { await result.current.signIn('user@test.com', 'pass123'); })
+    ).rejects.toThrow('Proteção de login temporariamente indisponível. Tente novamente.');
+  });
+
   it('signIn exige MFA quando o nextLevel é aal2', async () => {
     mockGetAAL.mockResolvedValue({ data: { currentLevel: 'aal1', nextLevel: 'aal2' }, error: null });
     mockListFactors.mockResolvedValue({ data: { totp: [{ id: 'factor-1' }] }, error: null });
