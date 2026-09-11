@@ -23,7 +23,10 @@ export default defineConfig({
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 2 : 0,
-  workers: process.env.CI ? 2 : undefined,
+  // Vite transforma módulos na primeira carga. Limitar a concorrência local
+  // evita timeout por contenção de CPU e mantém a mesma ordem de grandeza da
+  // execução de CI, sem esconder falhas por retries.
+  workers: process.env.CI ? 2 : 4,
   timeout: 45_000,
   expect: { timeout: 8_000 },
   reporter: process.env.CI ? [['html', { open: 'never' }], ['github'], ['list']] : [['html'], ['list']],
