@@ -156,10 +156,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signIn = useCallback(async (email: string, password: string) => {
     try {
-      // H20: Route all logins through the auth-login edge function so that
-      // IP-level + per-email rate limits and account lockout are enforced
-      // server-side — unreachable by attackers calling the Supabase Auth REST
-      // API directly (which would bypass the React UI checks entirely).
+      // H20: o cliente do produto usa a Edge para aplicar rate-limit e lockout
+      // próprios. Isso NÃO bloqueia chamadas diretas ao endpoint de senha do
+      // Supabase Auth; CAPTCHA/rate limits do Auth hospedado continuam sendo
+      // controles obrigatórios de produção e são verificados no gate externo.
       const SUPABASE_URL = (supabase as unknown as { supabaseUrl?: string }).supabaseUrl
         ?? import.meta.env.VITE_SUPABASE_URL;
       // Chave pública canônica: VITE_SUPABASE_PUBLISHABLE_KEY (única suportada).
@@ -340,4 +340,3 @@ export function useAuth() {
   if (!context) throw new Error('useAuth must be used within AuthProvider');
   return context;
 }
-
