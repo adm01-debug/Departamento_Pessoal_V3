@@ -21,6 +21,7 @@ import {
   failIdempotency,
 } from '../_shared/idempotency.ts';
 import { integrityHash } from '../_shared/integrityHash.ts';
+import { transmissionHttpStatus } from './transmissionStatus.ts';
 
 const BodySchema = z.object({
   empresaId: z.string().uuid(),
@@ -100,18 +101,6 @@ serve(async (req: Request): Promise<Response> => {
       const authz = await requireRh(supabase, userId, empresaId);
       if (authz.denied) return authz.denied;
     }
-    // Idempotência transacional (Idempotency-Key header ou body)
-    const idemKey = extractIdempotencyKey(req, raw);
-    const idem = await beginIdempotency(supabase, {
-      endpoint: 'enviar-esocial',
-      key: idemKey,
-      requestBody: { empresaId, eventoId },
-      empresaId,
-      userId,
-    });
-    if (idem.replay) return idem.replay;
-    if (idem.conflict) return idem.conflict;
-
     const startTime = Date.now();
 
 
@@ -131,6 +120,20 @@ serve(async (req: Request): Promise<Response> => {
         alreadySent: true, tentativas: evento.tentativas_envio ?? 0,
       }), { headers: { ...corsHeaders, ...NO_STORE, 'Content-Type': 'application/json' } });
     }
+
+    // Só reserva a chave depois de validar que há trabalho transmissível. Antes
+    // disso, um evento inexistente ou já enviado deixava uma chave presa em
+    // estado IN_PROGRESS sem resposta reutilizável.
+    const idemKey = extractIdempotencyKey(req, raw);
+    const idem = await beginIdempotency(supabase, {
+      endpoint: 'enviar-esocial',
+      key: idemKey,
+      requestBody: { empresaId, eventoId },
+      empresaId,
+      userId,
+    });
+    if (idem.replay) return idem.replay;
+    if (idem.conflict) return idem.conflict;
 
     // 2. Config
     const { data: config } = await supabase
@@ -238,8 +241,10 @@ serve(async (req: Request): Promise<Response> => {
       tentativas,
       integrity_hash: auditHash,
     };
-    await completeIdempotency(supabase, idem.id, 200, responseBody);
+    const responseStatus = transmissionHttpStatus(success);
+    await completeIdempotency(supabase, idem.id, responseStatus, responseBody);
     return new Response(JSON.stringify(responseBody), {
+      status: responseStatus,
       headers: { ...corsHeaders, ...NO_STORE, 'Content-Type': 'application/json' },
     });
   } catch (error) {
