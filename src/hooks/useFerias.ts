@@ -98,6 +98,7 @@ export function useFerias(params?: { page?: number; limit?: number; search?: str
     ferias: query.data?.data || [],
     totalCount: query.data?.count || 0,
     isLoading: query.isLoading,
+    isFetching: query.isFetching,
     error: query.error,
     refetch: query.refetch,
     create: createMutation.mutateAsync,
@@ -110,4 +111,3 @@ export function useFerias(params?: { page?: number; limit?: number; search?: str
     isDeleting: deleteMutation.isPending,
   };
 }
-
