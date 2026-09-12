@@ -14,6 +14,7 @@
 | `EXTERNAL_DB_KEY` | env do external-db-bridge | bridge | Trimestral |
 | `WEBHOOK_SECRET` | env da edge `webhook` + sistema emissor | webhooks HMAC | Semestral |
 | `CRON_SECRET` | env das edges agendadas | pg_cron → edges | Semestral |
+| `REPORT_SCHEDULER_SECRET` | env de `processar-agendamentos` e `enviar-relatorio` | autentica somente o salto interno de entrega de relatórios | Semestral ou sob suspeita |
 | `SENTRY_DSN` | env frontend/edges | observabilidade | Anual |
 | **ACCESS_KEY do `migrate-helper`** | ⚠️ **estava commitada no repo** (`8775…a23f`) | ninguém (função removida em 30/08/2026) | **Revogar/rotacionar imediatamente** — ver §3 |
 
