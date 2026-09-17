@@ -42,8 +42,8 @@ export default function FolhaPage() {
 
 
   // Summary KPIs from loaded data
-  const totais: any = (folhas || []).reduce(
-    (acc: any, f: any) => ({
+  const totais = (folhas || []).reduce(
+    (acc, f) => ({
       proventos: acc.proventos + (f.total_proventos || 0),
       descontos: acc.descontos + (f.total_descontos || 0),
       liquido: acc.liquido + (f.total_liquido || 0),
@@ -161,7 +161,7 @@ export default function FolhaPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {folhas.map((f: any) => (
+                {folhas.map((f) => (
                   <TableRow key={f.id} className="hover:bg-accent/30 transition-colors group">
                     <TableCell className="font-body font-semibold">{f.competencia}</TableCell>
                     <TableCell className="capitalize font-body text-muted-foreground">{(f.tipo || '').replace('_', ' ')}</TableCell>
@@ -204,7 +204,7 @@ export default function FolhaPage() {
 
           {/* Mobile Cards */}
           <div className="md:hidden space-y-3">
-            {folhas.map((f: any, i: number) => (
+            {folhas.map((f, i) => (
               <motion.div
                 key={f.id}
                 initial={{ opacity: 0, y: 10 }}

@@ -27,6 +27,21 @@ export interface CalculoResultado {
   }>;
 }
 
+export interface CalculoParams {
+  adicionais?: number;
+  descontosExtras?: number;
+  dependentes?: number;
+  horasExtras50?: number;
+  horasExtras100?: number;
+  meses13?: number;
+  parcela13?: 1 | 2;
+  jornada?: number;
+  horasFalta?: number;
+  diasUteis?: number;
+  domingosFeriados?: number;
+  eventos?: Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number }>;
+}
+
 const TETO_INSS = FAIXAS_INSS_2026[FAIXAS_INSS_2026.length - 1].limite;
 
 function descreverFaixaInss(salarioBruto: number): string {
@@ -65,23 +80,7 @@ export const folhaCalc = {
   calcularDSR,
   calcular13Salario,
 
-  processar: (
-    salarioBase: number,
-    params: {
-      adicionais?: number;
-      descontosExtras?: number;
-      dependentes?: number;
-      horasExtras50?: number;
-      horasExtras100?: number;
-      meses13?: number;
-      parcela13?: 1 | 2;
-      jornada?: number;
-      horasFalta?: number;
-      diasUteis?: number;
-      domingosFeriados?: number;
-      eventos?: Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number }>;
-    } = {}
-  ): CalculoResultado => {
+  processar: (salarioBase: number, params: CalculoParams = {}): CalculoResultado => {
     const {
       adicionais = 0,
       descontosExtras = 0,
