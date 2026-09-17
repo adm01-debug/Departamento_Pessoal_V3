@@ -83,7 +83,7 @@ export function RubricasDialog() {
         automatico: false,
         ativo: true});
     },
-    onError: (error: any) => {
+    onError: (error: unknown) => {
       toast.error(safeErrorMessage(error, 'Erro ao criar rubrica.'));
     }});
 
@@ -99,7 +99,7 @@ export function RubricasDialog() {
       queryClient.invalidateQueries({ queryKey: ['rubricas_folha'] });
       toast.success('Rubrica removida com sucesso');
     },
-    onError: (error: any) => {
+    onError: (error: unknown) => {
       toast.error(safeErrorMessage(error, 'Erro ao remover rubrica.'));
     }});
 
@@ -162,7 +162,7 @@ export function RubricasDialog() {
                 <Label htmlFor="tipo">Tipo</Label>
                 <Select
                   value={newRubrica.tipo}
-                  onValueChange={(val: any) => setNewRubrica({ ...newRubrica, tipo: val })}
+                  onValueChange={(val: 'provento' | 'desconto') => setNewRubrica({ ...newRubrica, tipo: val })}
                 >
                   <SelectTrigger id="tipo" className="rounded-xl">
                     <SelectValue />

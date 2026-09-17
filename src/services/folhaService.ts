@@ -1,19 +1,7 @@
 import { BaseService, ListOptions, ListResponse } from './baseService';
+import type { Tables } from '@/integrations/supabase/database.types';
 
-export interface FolhaRecord {
-  id: string;
-  empresa_id: string;
-  competencia: string;
-  data_pagamento?: string;
-  salario_base?: number;
-  total_proventos?: number;
-  total_descontos?: number;
-  total_liquido?: number;
-  status: string;
-  version?: number;
-  created_at?: string;
-  updated_at?: string;
-}
+export type FolhaRecord = Tables<'folhas_pagamento'>;
 
 export interface FolhaFilters {
   competencia?: string;

@@ -16,6 +16,12 @@ import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
 import { toast } from 'sonner';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import { DistribuirHoleritesButton } from '@/components/folha/DistribuirHoleritesButton';
+import type { Tables } from '@/integrations/supabase/database.types';
+
+type HoleriteRow = Tables<'folha_itens'> & {
+  folha: Pick<Tables<'folhas_pagamento'>, 'competencia' | 'tipo'> | null;
+  colaborador: Pick<Tables<'colaboradores'>, 'nome_completo' | 'cpf' | 'cargo'> | null;
+};
 
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL', minimumFractionDigits: 2 }).format(value);
@@ -39,13 +45,13 @@ export default function HoleritesPage() {
         .order('created_at', { ascending: false });
 
       if (error) throw error;
-      return data || [];
+      return (data as HoleriteRow[]) || [];
     },
   });
 
   const filtered = useMemo(() => {
     return holerites?.filter(h => {
-      const colab = h.colaborador as any;
+      const colab = h.colaborador;
       return (
         colab?.nome_completo?.toLowerCase().includes(busca.toLowerCase()) ||
         colab?.cpf?.includes(busca)
@@ -64,11 +70,11 @@ export default function HoleritesPage() {
     );
   }, [filtered]);
 
-  const handleDownload = (h: any) => {
+  const handleDownload = (h: HoleriteRow) => {
     try {
-      const colab = h.colaborador as any;
-      const folha = h.folha as any;
-      
+      const colab = h.colaborador;
+      const folha = h.folha;
+
       gerarPDFHolerite({
         colaborador_nome: colab?.nome_completo || 'N/A',
         colaborador_cpf: colab?.cpf || 'N/A',
@@ -188,7 +194,7 @@ export default function HoleritesPage() {
                       <TableBody>
                         <AnimatePresence>
                           {filtered.map((h, i) => {
-                            const colab = h.colaborador as any;
+                            const colab = h.colaborador;
                             return (
                               <motion.tr 
                                 key={h.id} 
