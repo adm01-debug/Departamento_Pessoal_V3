@@ -2,7 +2,7 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/AppSidebar.tsx e os imports de cada tela)",
   "resumo": {
-    "urls": 113,
+    "urls": 114,
     "telas": 108,
     "itens_de_menu": 87,
     "urls_admin": 23,
@@ -258,6 +258,15 @@
       "caminho": "/beneficios",
       "componente": "BeneficiosPage",
       "arquivo": "src/pages/BeneficiosPage.tsx",
+      "layout": false,
+      "protegida": true,
+      "admin": false,
+      "redireciona": null
+    },
+    {
+      "caminho": "/beneficios/:id/editar",
+      "componente": "BeneficioFormPage",
+      "arquivo": "src/pages/BeneficioFormPage.tsx",
       "layout": false,
       "protegida": true,
       "admin": false,
@@ -3263,6 +3272,7 @@
       "arquivo": "src/pages/BeneficioFormPage.tsx",
       "componente": "BeneficioFormPage",
       "urls": [
+        "/beneficios/:id/editar",
         "/beneficios/novo"
       ],
       "menu": [],
