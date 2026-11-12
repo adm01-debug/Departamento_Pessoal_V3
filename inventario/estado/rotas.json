@@ -3280,7 +3280,7 @@
       "hooks": [
         {
           "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
+          "arquivo": "src/contexts/AuthContext.tsx"
         },
         {
           "nome": "useBackGesture",
