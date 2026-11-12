@@ -43,7 +43,7 @@ export default defineConfig(({ mode }) => {
       // inline do react-refresh e quebraria o HMR — removemos só em `vite dev`.
       {
         name: 'strip-csp-meta-in-dev',
-        apply: 'serve',
+        apply: 'serve' as const,
         transformIndexHtml: (html: string) => html.replace(/\s*<meta http-equiv="Content-Security-Policy"[^>]*>/, ''),
       },
       // W91a: injeta <meta name="build-sha"> no HTML publicado para o
@@ -64,27 +64,28 @@ export default defineConfig(({ mode }) => {
           return html.includes('</head>') ? html.replace('</head>', `${tag}  </head>`) : html + tag;
         },
       },
-      // P1-022: Babel-based plugin required for React Compiler
+      // P1-022: React Compiler — compila automaticamente components/hooks com
+      // dependências estáveis (elimina useMemo/useCallback redundantes).
+      // @vitejs/plugin-react v6 removeu a opção `babel` (era ignorada em
+      // silêncio); agora é `compiler`, que exige `oxc-transform-react`.
+      // Experimental, desligado por padrão — ativar com:
+      //   VITE_REACT_COMPILER=1 npm run build
       react({
-        // React Compiler: compila automaticamente components/hooks com dependências
-        // estáveis — elimina useMemo/useCallback redundantes automaticamente.
-        // babel-plugin-react-compiler@^1.0.0. Experimental — ativar com:
-        //   VITE_REACT_COMPILER=1 npm run build
-        babel: {
-          plugins: process.env.VITE_REACT_COMPILER === '1' ? [['babel-plugin-react-compiler', { target: '19' }]] : [],
-        },
+        compiler: process.env.VITE_REACT_COMPILER === '1',
       }),
       imagetools(),
       // P3-053: source maps upload automático para Sentry em builds de prod
       mode === 'production' &&
-        process.env.VITE_SENTRY_DSN &&
+        Boolean(process.env.VITE_SENTRY_DSN) &&
         sentryVitePlugin({
           org: process.env.VITE_SENTRY_ORG ?? 'dp-team',
           project: process.env.VITE_SENTRY_PROJECT ?? 'departamento-pessoal-v2',
           authToken: process.env.SENTRY_AUTH_TOKEN,
-          telemetries: 'debug',
-          setCommits: { auto: true },
-          deploy: { env: mode },
+          // `setCommits`/`deploy`/`telemetries` estavam no nível errado e eram
+          // ignorados pelo plugin v5 (o lugar certo é `release: { setCommits,
+          // deploy }`). Removidos sem mudar o comportamento atual; ligá-los faz
+          // o build criar release/deploy no Sentry e, por padrão, FALHAR se isso
+          // falhar — decisão pendente, validar num deploy de preview antes.
         }),
       // Service worker único: public/sw-custom.js (allowlist E-037, fail-closed).
       // O vite-plugin-pwa gerava um segundo SW (workbox sw.js) + registerSW.js —
