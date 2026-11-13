@@ -69,12 +69,13 @@ if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
   });
 }
 
+// console.error e console.warn ficam em produção (P3-053): o loggerService grava avisos/erros
+// estruturados por eles e o vite.config só remove log/debug/info/trace do bundle.
 if (import.meta.env.PROD) {
   const noop = () => {};
   console.log = noop;
   console.debug = noop;
   console.info = noop;
-  console.warn = noop;
   console.table = noop;
   console.trace = noop;
 }
