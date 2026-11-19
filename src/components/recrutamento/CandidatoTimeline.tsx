@@ -3,7 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Spinner } from '@/components/ui/spinner';
-import { Calendar, Clock, MessageSquare, Video, Phone, MapPin, CheckCircle2 } from 'lucide-react';
+import { Calendar, Clock, MessageSquare, Video, Phone, MapPin, CheckCircle2, History } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { cn } from '@/lib/utils';
@@ -55,12 +55,25 @@ export function CandidatoTimeline({ candidaturaId }: CandidatoTimelineProps) {
   const temEventos = (timeline?.length ?? 0) > 0;
 
   return (
-    <div
-      className={cn(
-        'space-y-6 relative',
-        temEventos && 'before:absolute before:left-[17px] before:top-2 before:bottom-2 before:w-[2px] before:bg-muted'
-      )}
+    <section
+      aria-label="Histórico do processo"
+      className="min-w-0"
     >
+      <div className="mb-3 flex items-center justify-between gap-3">
+        <h3 className="inline-flex min-w-0 items-center gap-2 font-display text-[13px] font-semibold leading-none text-foreground">
+          <History className="h-4 w-4 shrink-0 text-primary" aria-hidden />
+          Histórico do processo
+        </h3>
+        <span className="shrink-0 rounded-full border border-border/40 bg-muted/30 px-2 py-0.5 text-[10px] font-medium leading-none tabular-nums text-muted-foreground">
+          {temEventos ? timeline!.length : 0} {temEventos && timeline!.length === 1 ? 'registro' : 'registros'}
+        </span>
+      </div>
+      <div
+        className={cn(
+          'space-y-6 relative',
+          temEventos && 'before:absolute before:left-[17px] before:top-2 before:bottom-2 before:w-[2px] before:bg-muted'
+        )}
+      >
       {temEventos ? (
         (timeline ?? []).map((item) => (
           <div key={item.id} className="relative pl-10">
@@ -158,8 +171,9 @@ export function CandidatoTimeline({ candidaturaId }: CandidatoTimelineProps) {
         <div className="flex items-center gap-2.5 rounded-xl border border-dashed border-border/40 bg-background/30 px-3.5 py-3">
           <Clock className="h-4 w-4 shrink-0 text-muted-foreground/50" aria-hidden />
           <p className="text-[12px] leading-snug text-muted-foreground">Inicie o processo para ver o histórico aqui.</p>
-        </div>
-      )}
-    </div>
+          </div>
+        )}
+      </div>
+    </section>
   );
 }
