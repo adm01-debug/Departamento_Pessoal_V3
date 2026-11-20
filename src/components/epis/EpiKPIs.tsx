@@ -90,7 +90,9 @@ export function EpiKPIs({ stats }: EpiKPIsProps) {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: i * 0.05, duration: 0.3 }}
                 >
-                  <Card className={`border ${kpi.borderColor} ${kpi.bgColor} shadow-xs rounded-2xl cursor-default hover:shadow-md transition-shadow`}>
+                  <Card
+                    className={`border ${kpi.borderColor} ${kpi.bgColor} shadow-xs rounded-2xl cursor-default hover:shadow-md transition-shadow`}
+                  >
                     <CardContent className="pt-4 pb-3 px-4">
                       <div className="flex items-center justify-between mb-2">
                         <Icon className={`h-4 w-4 ${kpi.color}`} />
@@ -123,7 +125,8 @@ export function EpiKPIs({ stats }: EpiKPIsProps) {
         >
           <AlertTriangle className="h-4 w-4 text-destructive shrink-0" />
           <span className="text-foreground font-body">
-            <strong>{stats.semCA}</strong> EPI{stats.semCA > 1 ? 's' : ''} sem Certificado de Aprovação — obrigatório pela NR-6 para uso em ambiente de trabalho.
+            <strong>{stats.semCA}</strong> EPI{stats.semCA > 1 ? 's' : ''} sem Certificado de Aprovação — obrigatório
+            pela NR-6 para uso em ambiente de trabalho.
           </span>
         </motion.div>
       )}
