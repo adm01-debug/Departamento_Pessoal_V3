@@ -252,7 +252,9 @@ jobs:
             20261122130000_indices_fk_join_ponto_pix.sql \
             20261123150000_ponto_rep_feriados_horarios.sql \
             20261122041500_guias_fgts_digital_rls_por_empresa.sql \
-            20261123180000_dreno_fila_notificacoes_cron.sql
+            # 20261123180000_dreno_fila_notificacoes_cron.sql aplicada em 24/11 e no
+            # ledger; saiu daqui. A correcao do search_path dela e a 20261124120000.
+            20261124120000_dreno_search_path_extensao.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
