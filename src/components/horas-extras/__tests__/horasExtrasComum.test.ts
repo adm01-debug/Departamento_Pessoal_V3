@@ -123,7 +123,9 @@ describe('horasExtrasComum — status', () => {
     // Nada de fundo sólido e nada do cinza antigo (que lia como texto apagado).
     expect(pendente).not.toContain('bg-secondary');
     expect(pendente).not.toContain('text-secondary-foreground');
-    expect(pendente).not.toMatch(/\bbg-warning\s|\bbg-warning$/);
+    // Lookahead em vez de alternativas: `bg-warning` só é sólido quando NÃO é
+    // seguido de `/` (a opacidade do fundo) — sem misturar `$` com outro ramo.
+    expect(pendente).not.toMatch(/\bbg-warning(?![/\w-])/);
     // O peso não muda: `font-semibold` alargaria o pill e mexeria no respiro
     // do cabeçalho do cartão (o pedido era só de cor).
     expect(pendente).toContain('font-medium');
