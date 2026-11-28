@@ -104,20 +104,18 @@ export interface Ferias {
   colaborador_id: string;
   data_inicio: string;
   data_fim: string;
+  // Espelha public.ferias.chk_ferias_status (migration 20261128120000).
   status:
-    | 'pendente'
-    | 'solicitada'
-    | 'programada'
+    | 'solicitada' /* estado inicial */
+    | 'em_analise'
+    | 'pendente_aprovacao'
     | 'aprovada'
-    | 'aprovado'
     | 'rejeitada'
-    | 'em_gozo'
-    | 'gozando'
-    | 'em_andamento'
-    | 'concluida'
-    | 'vencida'
     | 'cancelada'
-    | 'paga';
+    | 'agendada'
+    | 'em_gozo'
+    | 'concluida'
+    | 'vencida';
   empresa_id: string;
   created_at?: string;
   colaborador_nome?: string;

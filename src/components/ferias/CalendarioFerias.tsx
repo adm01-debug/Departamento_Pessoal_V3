@@ -56,7 +56,9 @@ export function CalendarioFerias() {
         return 'bg-success/10 border-success/30 text-success';
       case 'em_gozo':
         return 'bg-info/10 border-info/30 text-info';
-      case 'pendente':
+      case 'solicitada':
+      case 'em_analise':
+      case 'pendente_aprovacao':
         return 'bg-warning/10 border-warning/30 text-warning';
       case 'concluida':
         return 'bg-muted/50 border-border/40 text-muted-foreground';

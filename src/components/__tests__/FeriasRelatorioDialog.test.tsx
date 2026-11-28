@@ -58,7 +58,7 @@ const MOCK_DATA: Ferias[] = [
     empresa_id: 'e1',
     data_inicio: '2026-05-01',
     data_fim: '2026-05-20',
-    status: 'pendente',
+    status: 'solicitada',
     colaborador: { nome_completo: 'Maria Souza' },
   },
 ];

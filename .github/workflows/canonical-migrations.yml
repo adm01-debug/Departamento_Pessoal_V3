@@ -290,6 +290,13 @@ jobs:
           # deny-by-default.
           # LOTE 5 (26/11/2026): indicadores de pessoal. O lote 4 saiu daqui
                     # porque foi APLICADO e esta no ledger (PR #909 mergeada).
+                    #  - 20261128120000: férias. Ver o bloco LOTE 6 acima.
+                    #    Corrige o cancelamento de férias aprovadas no banco e
+                    #    alinha o app ao ciclo de vida real (DashboardPage,
+                    #    PassivoTrabalhistaPage, FeriasPage, CalendarioFerias,
+                    #    FeriasRelatorioDialog, useExecutiveDashboard).
+                    # O lote anterior (20261126163000) saiu daqui porque foi
+                    # APLICADO e esta no ledger.
                     #  - 20261126163000: public.get_indicadores_pessoal(empresa, dias,
                     #    meses) expoe as 4 MVs de dashboard (mv_headcount_daily,
                     #    mv_turnover_rate, mv_ferias_balance, mv_afastamento_summary) que
@@ -299,8 +306,23 @@ jobs:
                     #    authenticated vazaria dados entre empresas; a unica porta passa a
                     #    ser o RPC SECURITY DEFINER com search_path fixo e guarda
                     #    user_belongs_to_empresa. Idempotente (CREATE OR REPLACE).
+          # LOTE 6 (28/11/2026): férias. O catalogo do canonico tem DOIS CHECKs de
+          # status em public.ferias -- o estreito ferias_status_check
+          # (programada|aprovada|em_gozo|concluida|cancelada) e o largo
+          # chk_ferias_status (10 grafias). A interseccao vale, e ela NAO tem
+          # 'cancelada': o trigger trg_ferias_status_transition conduz
+          # aprovada -> cancelada e o banco recusa, entao cancelar ferias
+          # aprovada falha. Do outro lado, o app filtrava 'aprovado' e
+          # 'cancelado', que nenhum dos dois aceita -- dashboard e passivo
+          # liam sempre zero.
+          #  - 20261128120000: remove o CHECK estreito e reescreve o largo com
+          #    as 10 grafias + 'cancelada'. Nao altera linha, coluna, policy
+          #    nem grant. NOT VALID + VALIDATE: se houver legado fora do ciclo,
+          #    a restricao fica NOT VALID com WARNING em vez de derrubar o lote.
+          #    O sidecar .verify.sql devolve 'ok' so quando so existe um CHECK,
+          #    ele e validado e cobre o ciclo de vida.
           for migration in \
-                      20261126163000_indicadores_pessoal_rpc.sql
+                      20261128120000_ferias_status_ciclo_de_vida.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
@@ -486,6 +508,8 @@ jobs:
           node -e '
             const r = JSON.parse(process.argv[1]);
             const ok =
+              // LOTE 6 (ferias): o ledger tem 1 versao neste lote e o CHECK
+              // unico ja foi aplicado no canonico.
               Number(r.ledger_count) === 1 &&
               r.notificacoes_chk_wide === true &&
               r.logs_sistema_unlocked === true &&
@@ -573,6 +597,9 @@ jobs:
               r.wa_fn_gone === true &&
               r.wa_backlog_drained === true &&
               r.wa_retire_stmts_recorded === true &&
+              r.ferias_chk_lifecycle === true &&
+              r.ferias_single_chk === true &&
+              r.ferias_transition_trigger_ok === true &&
                             r.indicadores_rpc_ok === true;
             if (!ok) process.exit(1);
           ' "$result"
