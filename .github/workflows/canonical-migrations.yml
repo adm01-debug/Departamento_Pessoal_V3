@@ -299,8 +299,26 @@ jobs:
                     #    authenticated vazaria dados entre empresas; a unica porta passa a
                     #    ser o RPC SECURITY DEFINER com search_path fixo e guarda
                     #    user_belongs_to_empresa. Idempotente (CREATE OR REPLACE).
+          # LOTE 6 (28/11/2026): férias e Regras de Ponto.
+          #  - 20261128120000 (férias): o catálogo do canônico tem DOIS CHECKs
+          #    de status em public.ferias — o estreito ferias_status_check
+          #    (programada|aprovada|em_gozo|concluida|cancelada) e o largo
+          #    chk_ferias_status (10 grafias). A interseção vale e NÃO tem
+          #    'cancelada', enquanto trg_ferias_status_transition conduz
+          #    aprovada -> cancelada: cancelar férias aprovadas falhava. E o
+          #    app filtrava 'aprovado'/'cancelado', que nenhum dos dois aceita,
+          #    então dashboard e passivo liam sempre zero. A migration remove o
+          #    CHECK estreito e reescreve o largo com as 10 grafias + cancelada
+          #    (NOT VALID + VALIDATE; legado fora do ciclo fica em WARNING).
+          #  - 20261128130000 (ponto): validate_ponto_compliance lia
+          #    configuracoes_ponto para dentro de v_config e nunca usava o
+          #    resultado — permite_ponto_offline, exige_geolocalizacao e
+          #    exige_reconhecimento_facial eram decorativas. Passa a gerar
+          #    alerta em conformidade_ponto_logs. CREATE OR REPLACE, sem DDL
+          #    de estrutura.
           for migration in \
-                      20261126163000_indicadores_pessoal_rpc.sql
+                      20261128120000_ferias_status_ciclo_de_vida.sql \
+                      20261128130000_ponto_compliance_usa_config.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
@@ -573,6 +591,10 @@ jobs:
               r.wa_fn_gone === true &&
               r.wa_backlog_drained === true &&
               r.wa_retire_stmts_recorded === true &&
+              r.ferias_chk_lifecycle === true &&
+              r.ferias_single_chk === true &&
+              r.ferias_transition_trigger_ok === true &&
+                            r.ponto_compliance_usa_config === true &&
                             r.indicadores_rpc_ok === true;
             if (!ok) process.exit(1);
           ' "$result"
