@@ -11,6 +11,7 @@ import {
   type ScheduleResult,
 } from "./scheduleContract.ts";
 import { drenarFilaNotificacoes } from "./filaNotificacoes.ts";
+import { processarFolhaAutomatica } from "./folhaAutomatica.ts";
 import { checkRateLimit, rateLimitResponse } from "../_shared/rateLimit.ts";
 
 serve(async (req: Request): Promise<Response> => {
@@ -294,11 +295,22 @@ serve(async (req: Request): Promise<Response> => {
       return null;
     });
 
+    // E-FLX-26b: a folha automatica configurada em Parametros de Folha. Best-effort
+    // como o dreno das filas: uma falha aqui nao invalida os relatorios agendados.
+    const folhaAutomatica = await processarFolhaAutomatica(supabase, agora).catch((e) => {
+      console.error("[processar-agendamentos] folha automatica falhou:", e);
+      try {
+        captureException(e, { fn: "processar-agendamentos:folha-automatica" });
+      } catch { /* noop */ }
+      return null;
+    });
+
     const resumo = summarizeScheduleResults(resultados);
     return new Response(
       JSON.stringify({
         ...resumo,
         filas: filas ? { fila_notificacoes: filas } : { fila_notificacoes: "erro_no_dreno" },
+        folha_automatica: folhaAutomatica ?? "erro",
         resultados,
       }),
       {

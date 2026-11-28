@@ -523,5 +523,21 @@ jsonb_build_object(
         AND p.prosrc LIKE '%permite_ponto_offline%'
         AND p.prosrc LIKE '%exige_geolocalizacao%'
         AND p.prosrc LIKE '%exige_reconhecimento_facial%'
+    ),
+    -- 20261128140000: os tres parametros gravados pela tela de Folha precisam
+    -- ser lidos por uma unica fonte (a RPC do cron). Sem ela a folha nunca
+    -- abre sozinha no dia do fechamento configurado.
+    'folha_automatica_parametros', EXISTS (
+      SELECT 1 FROM pg_catalog.pg_proc p
+      WHERE p.pronamespace = 'public'::regnamespace
+        AND p.proname = 'empresas_folha_automatica'
+        AND p.pronargs = 1
+        AND p.prosecdef
+        AND p.prosrc LIKE '%folha.dia_fechamento%'
+        AND p.prosrc LIKE '%folha.dia_pagamento%'
+        AND p.prosrc LIKE '%folha.calculo_automatico%'
+        AND NOT has_function_privilege('anon', p.oid, 'EXECUTE')
+        AND NOT has_function_privilege('authenticated', p.oid, 'EXECUTE')
+        AND has_function_privilege('service_role', p.oid, 'EXECUTE')
     )
 );
