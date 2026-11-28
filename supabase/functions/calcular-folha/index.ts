@@ -248,12 +248,16 @@ Deno.serve(async (req) => {
     const itens: FolhaItemCalculado[] = [];
     const eventosPorColaborador = new Map<string, Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number }>>();
     const salarioBasePorColaborador = new Map<string, number>();
+    // Dados cadastrais exigidos por `holerites` (NOT NULL no schema canônico).
+    const cpfsPorColaborador = new Map<string, string>();
+    const departamentosPorColaborador = new Map<string, string>();
+    const totalDependentesPorColaborador = new Map<string, number>();
     const totais = { bruto: 0, descontos: 0, liquido: 0, fgts: 0, inss: 0, irrf: 0 };
 
     for (let offset = 0; offset < totalColabs; offset += CHUNK_SIZE) {
       const { data: colabs, error: e } = await admin
         .from('colaboradores')
-        .select('id, nome_completo, salario_base, cargo, departamento, jornada_horas_mensais')
+        .select('id, nome_completo, salario_base, cargo, departamento, cpf, jornada_horas_mensais')
         .eq('empresa_id', empresa_id)
         .eq('status', 'ativo')
         .range(offset, offset + CHUNK_SIZE - 1);
@@ -281,6 +285,10 @@ Deno.serve(async (req) => {
       if (depsErr) throw depsErr;
       const dependentesPorColaborador = new Map<string, number>();
       const salFamiliaDepsPorColaborador = new Map<string, number>();
+      for (const c of colabs ?? []) {
+        cpfsPorColaborador.set(c.id as string, (c.cpf as string | null) ?? 'N/A');
+        departamentosPorColaborador.set(c.id as string, (c.departamento as string | null) ?? 'N/A');
+      }
       for (const d of depsRows ?? []) {
         const key = d.colaborador_id as string;
         if (d.para_irrf === true) dependentesPorColaborador.set(key, (dependentesPorColaborador.get(key) ?? 0) + 1);
@@ -288,6 +296,7 @@ Deno.serve(async (req) => {
           salFamiliaDepsPorColaborador.set(key, (salFamiliaDepsPorColaborador.get(key) ?? 0) + 1);
         }
       }
+      for (const [key, qtd] of dependentesPorColaborador) totalDependentesPorColaborador.set(key, qtd);
 
       // Apuração de ponto aprovada da competência (HE 50%/100%, adicional
       // noturno) — uma query em lote por chunk. Fonte: registros_ponto
@@ -656,6 +665,33 @@ Deno.serve(async (req) => {
       .from('folha_itens')
       .upsert(itemRows, { onConflict: 'folha_id,colaborador_id' });
     if (itemUpsertError) throw itemUpsertError;
+
+    // E-FLX-02: o holerite é a fonte de verdade financeira do colaborador e o
+    // que `verifyFolhaIntegrity` soma contra `folha_itens` antes de fechar a
+    // folha. Antes disso nada criava esta linha com valores (só
+    // `assinarHolerite` gravava dados cadastrais, totais zerados), então
+    // `fechar-folha` caía em FOLHA_EMPTY. Mesma chave de conflito de
+    // `folha_itens` para o recálculo ser idempotente.
+    const holeriteRows = itens.map((item) => ({
+      folha_id: upserted.id,
+      colaborador_id: item.colaborador_id,
+      colaborador_nome: item.nome ?? 'N/A',
+      colaborador_cpf: cpfsPorColaborador.get(item.colaborador_id) ?? 'N/A',
+      colaborador_cargo: item.cargo ?? 'N/A',
+      colaborador_departamento: departamentosPorColaborador.get(item.colaborador_id) ?? 'N/A',
+      salario_base: salarioBasePorColaborador.get(item.colaborador_id) ?? item.salario_bruto,
+      total_proventos: item.salario_bruto,
+      total_descontos: item.total_descontos,
+      liquido: item.salario_liquido,
+      valor_inss: item.inss,
+      valor_irrf: item.irrf,
+      valor_fgts: item.fgts,
+      dependentes_irrf: totalDependentesPorColaborador.get(item.colaborador_id) ?? 0,
+    }));
+    const { error: holeriteUpsertError } = await admin
+      .from('holerites')
+      .upsert(holeriteRows, { onConflict: 'folha_id,colaborador_id' });
+    if (holeriteUpsertError) throw holeriteUpsertError;
 
     // Snapshot canônico dos totais + contagem de itens → SHA-256 (integridade financeira não-repudiável).
     // Permite verificação posterior: qualquer alteração no cálculo produz hash diferente.
