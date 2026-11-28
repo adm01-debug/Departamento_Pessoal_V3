@@ -513,5 +513,15 @@ jsonb_build_object(
         AND p.proname = 'trg_ferias_status_transition'
         AND pg_get_functiondef(p.oid) LIKE '%pendente_aprovacao%'
         AND pg_get_functiondef(p.oid) NOT LIKE '%aprovado"%'
+    ),
+    -- 20261128130000: validate_ponto_compliance precisa CONSUMIR as flags de
+    -- configuracoes_ponto que le. Antes, v_config era carregada e descartada.
+    'ponto_compliance_usa_config', EXISTS (
+      SELECT 1 FROM pg_catalog.pg_proc p
+      WHERE p.pronamespace = 'public'::regnamespace
+        AND p.proname = 'validate_ponto_compliance'
+        AND p.prosrc LIKE '%permite_ponto_offline%'
+        AND p.prosrc LIKE '%exige_geolocalizacao%'
+        AND p.prosrc LIKE '%exige_reconhecimento_facial%'
     )
 );

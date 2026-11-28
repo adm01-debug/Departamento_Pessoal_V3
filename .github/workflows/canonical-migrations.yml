@@ -321,8 +321,15 @@ jobs:
           #    a restricao fica NOT VALID com WARNING em vez de derrubar o lote.
           #    O sidecar .verify.sql devolve 'ok' so quando so existe um CHECK,
           #    ele e validado e cobre o ciclo de vida.
+          #  - 20261128130000: Regras de Ponto. validate_ponto_compliance lia
+          #    configuracoes_ponto para dentro de v_config e nunca usava o
+          #    resultado -- permite_ponto_offline, exige_geolocalizacao e
+          #    exige_reconhecimento_facial eram decorativas. Passa a gerar
+          #    alerta em conformidade_ponto_logs. CREATE OR REPLACE, sem DDL
+          #    de estrutura.
           for migration in \
-                      20261128120000_ferias_status_ciclo_de_vida.sql
+                      20261128120000_ferias_status_ciclo_de_vida.sql \
+                      20261128130000_ponto_compliance_usa_config.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
@@ -508,8 +515,8 @@ jobs:
           node -e '
             const r = JSON.parse(process.argv[1]);
             const ok =
-              // LOTE 6 (ferias): o ledger tem 1 versao neste lote e o CHECK
-              // unico ja foi aplicado no canonico.
+              // LOTE 6 (ferias + ponto): o ledger tem 1 versao em ferias e o
+              // CHECK unico ja foi aplicado no canonico.
               Number(r.ledger_count) === 1 &&
               r.notificacoes_chk_wide === true &&
               r.logs_sistema_unlocked === true &&
@@ -600,6 +607,7 @@ jobs:
               r.ferias_chk_lifecycle === true &&
               r.ferias_single_chk === true &&
               r.ferias_transition_trigger_ok === true &&
+                            r.ponto_compliance_usa_config === true &&
                             r.indicadores_rpc_ok === true;
             if (!ok) process.exit(1);
           ' "$result"
