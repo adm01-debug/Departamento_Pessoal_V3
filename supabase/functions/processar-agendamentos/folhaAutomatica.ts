@@ -101,10 +101,33 @@ export interface EmpresaParaFolha {
   calculo_automatico: string | null;
 }
 
+/** Dublê estrutural do client Supabase: só o que o fluxo de folha usa. */
 export interface SupabaseLike {
-  from: (tabela: string) => any;
-  rpc: (fn: string, args: Record<string, unknown>) => any;
+  from: (tabela: string) => unknown;
+  rpc: (
+    fn: string,
+    args: Record<string, unknown>,
+  ) => PromiseLike<{ data: unknown; error: { message: string } | null }>;
 }
+
+/** Cadeia PostgREST mínima usada aqui (o client real não é atribuível a ela). */
+type QueryChain = {
+  select: (cols?: string) => QueryChain;
+  eq: (col: string, val: unknown) => QueryChain;
+  maybeSingle: () => Promise<{ data: Record<string, unknown> | null; error: { message: string } | null }>;
+  insert: (payload: Record<string, unknown>) => {
+    select: (cols?: string) => {
+      single: () => Promise<{ data: { id?: string } | null; error: { message: string } | null }>;
+    };
+  };
+  update: (payload: Record<string, unknown>) => {
+    eq: (col: string, val: unknown) => {
+      eq: (col: string, val: unknown) => Promise<{ error: { message: string } | null }>;
+    };
+  };
+};
+
+const tabela = (supabase: SupabaseLike, nome: string) => supabase.from(nome) as QueryChain;
 
 /**
  * Para cada empresa ativa com calculo automatico ligado cujo dia de fechamento
@@ -149,8 +172,7 @@ export async function processarFolhaAutomatica(
       continue;
     }
 
-    const { data: existente, error: buscarErr } = await supabase
-      .from('folhas_pagamento')
+    const { data: existente, error: buscarErr } = await tabela(supabase, 'folhas_pagamento')
       .select('id, status, alerta_calculo')
       .eq('empresa_id', empresa.empresa_id)
       .eq('competencia', competencia)
@@ -171,8 +193,7 @@ export async function processarFolhaAutomatica(
     }
 
     if (!folhaId) {
-      const { data: nova, error: criarErr } = await supabase
-        .from('folhas_pagamento')
+      const { data: nova, error: criarErr } = await tabela(supabase, 'folhas_pagamento')
         .insert({
           empresa_id: empresa.empresa_id,
           competencia,
@@ -187,13 +208,12 @@ export async function processarFolhaAutomatica(
         resultados.push({ ...base, motivo: `erro_criacao: ${criarErr.message}` });
         continue;
       }
-      folhaId = nova.id as string;
+      folhaId = nova?.id;
       base.criada = true;
     }
 
     if (!existente?.alerta_calculo) {
-      const { error: marcarErr } = await supabase
-        .from('folhas_pagamento')
+      const { error: marcarErr } = await tabela(supabase, 'folhas_pagamento')
         .update({
           alerta_calculo: {
             origem: 'calculo_automatico',
