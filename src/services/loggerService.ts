@@ -185,8 +185,12 @@ export const loggerService = {
     // senha ou bootstrap sem sessão só cria uma segunda falha de telemetria e
     // não consegue registrar nada. O evento continua emitido localmente pelo
     // logger estruturado e será persistido normalmente após autenticação.
-    const getSession = (supabase as { auth?: { getSession?: unknown } } | undefined)?.auth?.getSession;
-    if (typeof getSession !== 'function') {
+    // Chamar como método de `auth`: o GoTrueClient usa `this` dentro de
+    // getSession; extraída solta, ela lança e nenhum lote chegava ao banco.
+    const auth = (
+      supabase as { auth?: { getSession?: () => Promise<{ data: { session: unknown } | null }> } } | undefined
+    )?.auth;
+    if (typeof auth?.getSession !== 'function') {
       if (import.meta.env.DEV) {
         console.debug('[logger] sessão indisponível — descartando lote remoto.');
       }
@@ -194,7 +198,7 @@ export const loggerService = {
     }
 
     try {
-      const { data } = await getSession();
+      const { data } = await auth.getSession();
       if (!data?.session) {
         if (import.meta.env.DEV) {
           console.debug('[logger] sem sessão — descartando lote remoto.');
