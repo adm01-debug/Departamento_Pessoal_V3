@@ -62,3 +62,10 @@ verify_jwt = false
 # (E-030: sem secret configurado → 503, nunca aceita sem verificar).
 [functions.webhook]
 verify_jwt = false
+
+# Disparo OUTBOUND dos webhooks cadastrados em `webhooks_config`. Chamado por
+# job interno/automação, sem JWT de usuário; autenticação própria por chave
+# compartilhada (`x-dispatch-key` contra WEBHOOK_DISPATCH_KEY) com fail-closed
+# — sem a variável, a função responde 503 e não entrega nada.
+[functions.disparo-webhooks]
+verify_jwt = false

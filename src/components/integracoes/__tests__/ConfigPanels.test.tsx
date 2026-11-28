@@ -209,14 +209,45 @@ describe('CnabConfigPanel', () => {
 });
 
 describe('WebhookConfigPanel', () => {
-  it('Novo Webhook fica desativado enquanto não existe disparo de webhooks', async () => {
+  it('Novo Webhook abre o formulário e cria o webhook da empresa', async () => {
     svc.listar.mockResolvedValue([]);
+    svc.criar.mockResolvedValue(undefined);
+    const user = userEvent.setup();
     const { wrapper } = createWrapper();
     render(<WebhookConfigPanel />, { wrapper });
 
-    expect(screen.getByRole('button', { name: /Novo Webhook/ })).toBeDisabled();
-    expect(screen.getByText(/Disparo de webhooks ainda não implementado/)).toBeInTheDocument();
-    expect(svc.criar).not.toHaveBeenCalled();
+    await user.click(screen.getByRole('button', { name: /Novo Webhook/ }));
+    await user.type(screen.getByLabelText(/URL de destino/), 'https://hooks.test/rh');
+    await user.type(screen.getByLabelText(/Eventos/), 'colaborador.criado');
+    await user.click(screen.getByRole('button', { name: 'Criar Webhook' }));
+
+    await waitFor(() =>
+      expect(svc.criar).toHaveBeenCalledWith(
+        'empresa-1',
+        expect.objectContaining({
+          url: 'https://hooks.test/rh',
+          eventos: ['colaborador.criado'],
+          ativo: true,
+        })
+      )
+    );
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Webhook criado.'));
+  });
+
+  it('Novo Webhook sem eventos assina todos (curinga *)', async () => {
+    svc.listar.mockResolvedValue([]);
+    svc.criar.mockResolvedValue(undefined);
+    const user = userEvent.setup();
+    const { wrapper } = createWrapper();
+    render(<WebhookConfigPanel />, { wrapper });
+
+    await user.click(screen.getByRole('button', { name: /Novo Webhook/ }));
+    await user.type(screen.getByLabelText(/URL de destino/), 'https://hooks.test/rh');
+    await user.click(screen.getByRole('button', { name: 'Criar Webhook' }));
+
+    await waitFor(() =>
+      expect(svc.criar).toHaveBeenCalledWith('empresa-1', expect.objectContaining({ eventos: ['*'] }))
+    );
   });
 
   it('Remover pede confirmação e exclui o webhook da empresa', async () => {
