@@ -103,7 +103,7 @@ async function entregar(
 
   let statusCode: number | null = null;
   let resposta: string | null = null;
-  let erro: string | null = null;
+  let erro: string | null;
 
   // Uma retentativa imediata para erro de rede/5xx. O agendador que chama esta
   // função também pode reenviar — por isso o registro em log é por tentativa.
