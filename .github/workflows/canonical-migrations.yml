@@ -316,9 +316,16 @@ jobs:
           #    exige_reconhecimento_facial eram decorativas. Passa a gerar
           #    alerta em conformidade_ponto_logs. CREATE OR REPLACE, sem DDL
           #    de estrutura.
+          #  - 20261128140000 (folha): a tela Parâmetros de Folha gravava
+          #    folha.dia_fechamento, folha.dia_pagamento e
+          #    folha.calculo_automatico em parametros_sistema e nada lia.
+          #    Cria a RPC public.empresas_folha_automatica(text) que devolve a
+          #    configuração por empresa; o cron processar-agendamentos passa a
+          #    abrir e marcar a folha. Objeto NOVO, aditivo, sem tocar dados.
           for migration in \
                       20261128120000_ferias_status_ciclo_de_vida.sql \
-                      20261128130000_ponto_compliance_usa_config.sql
+                      20261128130000_ponto_compliance_usa_config.sql \
+                      20261128140000_folha_automatica_parametros.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
