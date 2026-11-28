@@ -15,6 +15,7 @@ import { requireRh } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 import { calcularINSSCents } from '../_shared/inss.ts';
+import { calcIRRF } from '../_shared/irrf.ts';
 
 const CHUNK = 500;
 const MAX_COLABS = 50_000;
@@ -52,13 +53,8 @@ async function sha256Hex(s: string): Promise<string> {
   return Array.from(new Uint8Array(hash)).map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-function calcularIRRFCents(baseCents: bigint): bigint {
-  if (baseCents <= 225_920n) return 0n;
-  if (baseCents <= 282_665n) { const v = (baseCents * 75n) / 1000n - 16_944n; return v > 0n ? v : 0n; }
-  if (baseCents <= 375_105n) { const v = (baseCents * 150n) / 1000n - 38_144n; return v > 0n ? v : 0n; }
-  if (baseCents <= 466_468n) { const v = (baseCents * 225n) / 1000n - 66_277n; return v > 0n ? v : 0n; }
-  const v = (baseCents * 275n) / 1000n - 89_600n;
-  return v > 0n ? v : 0n;
+function calcularIRRFCents(brutoCents: bigint, competencia: string): bigint {
+  return reaisToCents(calcIRRF(centsToReais(brutoCents), 0, competencia));
 }
 
 function calcularVencimento(competencia: string, dia: number): { data: string; alertaDiaUtil: boolean } {
@@ -167,7 +163,7 @@ serve(async (req: Request): Promise<Response> => {
         totINSSEmpCents += inssEmp;
         totINSSPatCents += (sc * 200n) / 1000n;
         totRATCents += (sc * 30n) / 1000n;
-        totIRRFCents += calcularIRRFCents(sc - inssEmp);
+        totIRRFCents += calcularIRRFCents(sc, competencia);
         totFGTSCents += (sc * 80n) / 1000n;
       }
     }
