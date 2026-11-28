@@ -7771,11 +7771,11 @@
   {
    "arquivo": "supabase/functions/_shared/irrf.test.ts",
    "tipo": "unit",
-   "linhas": 51,
+   "linhas": 62,
    "testa": [
     "supabase/functions/_shared/irrf.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/_shared/ocr.test.ts",

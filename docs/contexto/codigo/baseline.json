@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2935b8025578faeea4a19e466ea22312f4e34743",
+  "commit": "40826cb967ca62304dcca62f70e10771a1211bd9",
   "branch": "main",
-  "data_commit": "2026-11-28T20:04:00-03:00",
+  "data_commit": "2026-11-28T20:51:35-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "40826cb",
+    "data": "2026-11-28",
+    "assunto": "fix: IRRF de férias, 13º e guias com a tabela de 2026 (#918)"
+   },
    {
     "sha": "2935b80",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "c87122f",
     "data": "2026-11-25",
     "assunto": "docs(auditoria): fecha o mapa do port do Muri com a escala do dia (#892) e a fila ja resgatada (#893)"
-   },
-   {
-    "sha": "58eab8d",
-    "data": "2026-11-25",
-    "assunto": "feat: edita a escala do dia direto do card Hoje (port do Muri) (#892)"
    }
   ],
-  "arquivos_mudados_7d": 705,
+  "arquivos_mudados_7d": 707,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "src/components/layout",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4265,
   "arquivos_codigo": 2324,
-  "linhas_codigo": 471024,
+  "linhas_codigo": 470999,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -724,7 +724,7 @@
   },
   "supabase/functions": {
    "arquivos": 198,
-   "linhas": 29461
+   "linhas": 29436
   },
   "supabase/tests": {
    "arquivos": 3,

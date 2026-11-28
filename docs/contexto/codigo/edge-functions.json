@@ -593,7 +593,7 @@
    "nome": "calcular-13-salario",
    "entrada": "supabase/functions/calcular-13-salario/index.ts",
    "arquivos": 2,
-   "linhas": 259,
+   "linhas": 250,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -616,6 +616,7 @@
     "contract.ts",
     "csrf.ts",
     "inss.ts",
+    "irrf.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
@@ -631,7 +632,7 @@
    "nome": "calcular-ferias",
    "entrada": "supabase/functions/calcular-ferias/index.ts",
    "arquivos": 2,
-   "linhas": 262,
+   "linhas": 239,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -657,6 +658,7 @@
     "contract.ts",
     "csrf.ts",
     "inss.ts",
+    "irrf.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
@@ -1540,7 +1542,7 @@
    "nome": "gerar-guias",
    "entrada": "supabase/functions/gerar-guias/index.ts",
    "arquivos": 2,
-   "linhas": 347,
+   "linhas": 343,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1565,6 +1567,7 @@
     "contract.ts",
     "csrf.ts",
     "inss.ts",
+    "irrf.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],

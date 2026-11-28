@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: IRRF de férias, 13º e guias com a tabela de 2026 (#918)",
    "docs: auditoria técnica de 20 dimensões (2026-11-28) (#917)",
    "feat: resgata a pilula deslizante do alternador Tabela/Diretorio e o teste da dobra da vaga (#914)",
    "docs: registra o veredito dos descartes do resgate do agente Muri (#913)",
-   "chore: resgata as 3 docs de design system que o codigo da main cita (#912)",
-   "feat: expõe indicadores de pessoal das MVs de dashboard (RPC com guarda de tenant + tela) (#911)"
+   "chore: resgata as 3 docs de design system que o codigo da main cita (#912)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

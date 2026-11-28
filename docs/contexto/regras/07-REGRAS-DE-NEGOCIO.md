@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2935b80255` · branch `main` · 2026-11-28 23:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `40826cb967` · branch `main` · 2026-11-28 23:56 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4198,17 +4198,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   return BigInt(Math.round(v * 100));
   ```
-- **calcularIRRFCents(baseCents: bigint, dependentes: number)** — `supabase/functions/calcular-13-salario/index.ts`
+- **calcularIRRFCents(brutoCents: bigint, dependentes: number, competencia: string)** — `supabase/functions/calcular-13-salario/index.ts`
   ```
-  const deducaoDep = BigInt(dependentes) * 18_959n; // R$ 189,59 const bLegal = baseCents - deducaoDep; // Desconto simplificado R$564,80 = 56_480 centavos (Art. 1°, Lei 13.149/2015) const bSimplificado = baseCents - 56_480n; const b = bLegal < bSimplificado ? bLegal : bSimplificado; if (b <= 225_920n) return 0n; if (b <= 282_665n) { const v = (b * 75n) / 1000n - 16_944n; return v > 0n ? v : 0n; } if (b <= 375_105n) { const v = (b * 150n) / 1000n - 38_144n; return v > 0n ? v : 0n; } if (b <= 466_4 …
+  return reaisToCents(calcIRRF(centsToReais(brutoCents), dependentes, competencia));
   ```
 - **round2(n: number)** — `supabase/functions/calcular-ferias/index.ts`
   ```
   Math.round((n + Number.EPSILON) * 100) / 100;
-  ```
-- **calcIRRF(bruto: number, dependentes = 0, referencia: string)** — `supabase/functions/calcular-ferias/index.ts`
-  ```
-  if (!Number.isFinite(bruto) || bruto <= 0) return 0; const inss = calcularINSS(bruto, referencia); const baseLegal = bruto - inss - dependentes * DEDUCAO_DEPENDENTE_IRRF; const baseSimplificada = bruto - DEDUCAO_SIMPLIFICADA_IRRF; const base = Math.max(0, Math.min(baseLegal, baseSimplificada)); if (base <= 0) return 0; for (const f of FAIXAS_IRRF) { if (base <= f.l) return Math.max(0, trunc2(base * f.a - f.d)); } return 0;
   ```
 - **round2(n: number)** — `supabase/functions/calcular-folha/index.ts`
   ```
@@ -4254,9 +4250,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   return BigInt(Math.round(v * 100));
   ```
-- **calcularIRRFCents(baseCents: bigint)** — `supabase/functions/gerar-guias/index.ts`
+- **calcularIRRFCents(brutoCents: bigint, competencia: string)** — `supabase/functions/gerar-guias/index.ts`
   ```
-  if (baseCents <= 225_920n) return 0n; if (baseCents <= 282_665n) { const v = (baseCents * 75n) / 1000n - 16_944n; return v > 0n ? v : 0n; } if (baseCents <= 375_105n) { const v = (baseCents * 150n) / 1000n - 38_144n; return v > 0n ? v : 0n; } if (baseCents <= 466_468n) { const v = (baseCents * 225n) / 1000n - 66_277n; return v > 0n ? v : 0n; } const v = (baseCents * 275n) / 1000n - 89_600n; return v > 0n ? v : 0n;
+  return reaisToCents(calcIRRF(centsToReais(brutoCents), 0, competencia));
   ```
 - **calcularVencimento(competencia: string, dia: number)** — `supabase/functions/gerar-guias/index.ts`
   ```
@@ -4931,7 +4927,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `BLOCOS_CASCATA` | `3` | `src/components/turnos/DialogoConflitos.tsx` |
 | `BLOCOS_CASCATA` | `4` | `src/components/turnos/DialogoDetalhesEscala.tsx` |
 | `BLOCOS_CASCATA` | `3` | `src/components/turnos/DialogoDiaEscalas.tsx` |
-| … +245 linhas — lista completa em `context.json` | | |
+| … +243 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5666,7 +5662,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (10542 testes em 833 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (10543 testes em 833 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6338,4 +6334,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * HABILITAÇÃO (regra ÚNICA, a MESMA do servidor — `pode_aprovar_colaborador` | `src/components/avaliacao/feedbackCanonico.ts` |
 | ENCAMINHAMENTO (RH/admin) — visível apenas para quem pode encaminhar E na | `src/components/avaliacao/feedbackCanonico.ts` |
 | VALIDAÇÃO DO POTENCIAL (RH) — controle LEGADO. O fluxo atual termina na | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1096 linhas — lista completa em `context.json` | |
+| … +1095 linhas — lista completa em `context.json` | |
