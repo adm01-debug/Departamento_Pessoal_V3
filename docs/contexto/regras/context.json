@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "068b8bcb418c0075495afc3de9da598978d340a0",
+  "sha": "2935b8025578faeea4a19e466ea22312f4e34743",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-11-27 00:56 UTC",
-  "files_total": 4278,
+  "generated_at": "2026-11-28 23:19 UTC",
+  "files_total": 4279,
   "code_files": 3677,
   "code_lines": 546666
  },
@@ -350477,10 +350477,19 @@
   }
  },
  "git": {
-  "sha": "068b8bcb418c0075495afc3de9da598978d340a0",
+  "sha": "2935b8025578faeea4a19e466ea22312f4e34743",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "2935b80",
+    "date": "2026-11-28",
+    "author": "adm01-debug",
+    "subject": "docs: auditoria técnica de 20 dimensões (2026-11-28) (#917)",
+    "files": [
+     "docs/auditoria/AUDITORIA_TECNICA_2026-11-28.md"
+    ]
+   },
    {
     "sha": "068b8bc",
     "date": "2026-11-26",
@@ -350884,27 +350893,6 @@
      "src/pages/RecrutamentoPage.tsx",
      "src/pages/__tests__/RecrutamentoPage.vagaForm.test.tsx"
     ]
-   },
-   {
-    "sha": "58dd46c",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "feat: resgata os cards de resumo do ponto (indicadores, equipe, pendencias e fechamento) (#886)",
-    "files": [
-     "scripts/.bundle-budget.json",
-     "src/components/ponto/PontoBancoHorasCard.tsx",
-     "src/components/ponto/PontoEquipeStatusCard.tsx",
-     "src/components/ponto/PontoFechamentoCard.tsx",
-     "src/components/ponto/PontoIndicadoresKpi.tsx",
-     "src/components/ponto/PontoPendenciasCard.tsx",
-     "src/components/ponto/indicadoresPonto.ts",
-     "src/hooks/usePontoDashboard.ts",
-     "src/pages/PontoPage.tsx",
-     "src/utils/__tests__/pontoDuracao.test.ts",
-     "src/utils/__tests__/pontoEquipe.test.ts",
-     "src/utils/pontoDuracao.ts",
-     "src/utils/pontoEquipe.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -350917,11 +350905,11 @@
     8
    ],
    [
-    "scripts/.bundle-budget.json",
-    5
+    "scripts/canonical-invariants.sql",
+    4
    ],
    [
-    "scripts/canonical-invariants.sql",
+    "scripts/.bundle-budget.json",
     4
    ],
    [
@@ -350930,10 +350918,6 @@
    ],
    [
     ".github/workflows/ci.yml",
-    3
-   ],
-   [
-    "src/pages/PontoPage.tsx",
     3
    ],
    [
@@ -350957,6 +350941,10 @@
     2
    ],
    [
+    "src/pages/PontoPage.tsx",
+    2
+   ],
+   [
     "src/index.css",
     2
    ],
@@ -350967,6 +350955,10 @@
    [
     "src/pages/__tests__/RecrutamentoPage.vagaForm.test.tsx",
     2
+   ],
+   [
+    "docs/auditoria/AUDITORIA_TECNICA_2026-11-28.md",
+    1
    ],
    [
     "docs/auditoria/VEREDITOS_BRANCHES_RESGATE_2026-11-27.md",
@@ -350982,10 +350974,6 @@
    ],
    [
     "src/components/recrutamento/__tests__/animacaoDetalheVaga.test.ts",
-    1
-   ],
-   [
-    "docs/auditoria/VEREDITOS_DESCARTES_RESGATE_2026-11-26.md",
     1
    ]
   ]

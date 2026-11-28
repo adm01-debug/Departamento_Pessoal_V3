@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "068b8bcb418c0075495afc3de9da598978d340a0",
+  "commit": "2935b8025578faeea4a19e466ea22312f4e34743",
   "branch": "main",
-  "data_commit": "2026-11-26T21:52:57-03:00",
+  "data_commit": "2026-11-28T20:04:00-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "2935b80",
+    "data": "2026-11-28",
+    "assunto": "docs: auditoria técnica de 20 dimensões (2026-11-28) (#917)"
+   },
    {
     "sha": "068b8bc",
     "data": "2026-11-26",
@@ -126,14 +131,9 @@
     "sha": "58eab8d",
     "data": "2026-11-25",
     "assunto": "feat: edita a escala do dia direto do card Hoje (port do Muri) (#892)"
-   },
-   {
-    "sha": "c697595",
-    "data": "2026-11-25",
-    "assunto": "feat: resgata recorte de período/vaga e exportação CSV da Analytics (port do Muri) (#891)"
    }
   ],
-  "arquivos_mudados_7d": 772,
+  "arquivos_mudados_7d": 705,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -234,12 +234,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 9
+    "arquivo": "package.json",
+    "mudancas": 8
    },
    {
     "arquivo": "src/index.css",
@@ -247,10 +247,6 @@
    },
    {
     "arquivo": "docs/auditoria/sql-preservado/README.md",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 7
    },
    {
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "docs/auditoria/VEREDITO_MURI_2026-11-17.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 6
    },
    {
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4264,
+  "arquivos_total": 4265,
   "arquivos_codigo": 2324,
   "linhas_codigo": 471024,
   "rotas": 117,
@@ -331,7 +331,7 @@
   "testes": 878,
   "workflows": 21,
   "scripts": 138,
-  "docs_md": 352
+  "docs_md": 353
  },
  "por_pasta": {
   "capacitor.config.ts": {

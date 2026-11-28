@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `068b8bcb418c0075495afc3de9da598978d340a0` (2026-11-26T21:52:57-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2935b8025578faeea4a19e466ea22312f4e34743` (2026-11-28T20:04:00-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2180), SQL (1355), Markdown (352), JavaScript (137), JSON (64), Shell (60), YAML (56), Python (8)
+- linguagens: TypeScript (2180), SQL (1355), Markdown (353), JavaScript (137), JSON (64), Shell (60), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4264 |
+| arquivos_total | 4265 |
 | arquivos_codigo | 2324 |
 | linhas_codigo | 471024 |
 | rotas | 117 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 878 |
 | workflows | 21 |
 | scripts | 138 |
-| docs_md | 352 |
+| docs_md | 353 |
 
 ## Onde ficam as coisas
 - telas: src/pages (111), src/components (1)
@@ -405,8 +405,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 30087 nós · 68556 arestas · 2855 comunidades · grafo do commit `068b8bcb`
-- comunidades maiores: 20260831_corrected_public.sql (485), canonical_schema.sql (481), button.tsx (465), lucide-react (430), cn (381), @tanstack/react-query (347), vitest (307), useEmpresas (304), Tables (240), react (202), App.tsx (166), "public"."empresas" (164)
+- 30116 nós · 68592 arestas · 2877 comunidades · grafo do commit `2935b802`
+- comunidades maiores: lucide-react (582), button.tsx (539), 20260831_corrected_public.sql (485), canonical_schema.sql (481), useEmpresas (478), client.ts (373), cn (358), vitest (270), react (232), ColaboradorDetalhesPage.tsx (224), contract.ts (210), App.tsx (168)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), validateInput() (src/schemas/validate.ts), formatDateLocalISO() (src/utils/dateLocal.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -420,12 +420,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/ColaboradorDetalhesPage.tsx (11)
 - docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md (10)
 - src/schemas/tableColumns.ts (10)
-- package.json (9)
 - scripts/automation.config.json (9)
+- package.json (8)
 - src/index.css (8)
 - docs/auditoria/sql-preservado/README.md (7)
-- package-lock.json (7)
 - src/pages/CalculadoraRescisaoPage.tsx (7)
+- src/pages/ColaboradoresPage.tsx (7)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -664,10 +664,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/treinamentos-imagens-fase3b-prep.md` — Fase 3B — preparação final (relatório) (133 linhas)
 - `docs/treinamentos-imagens-homologacao.md` — Homologação isolada — Hub de imagens (alternativa ao Docker) (233 linhas)
 - `docs/treinamentos-imagens.md` — Imagens do Hub de Treinamentos — Fase 2 (auditoria) + preparação da Fase 3 (426 linhas)
-- subpastas de docs/: docs/auditoria (71), docs/_archive (41), docs/guides (33), docs/adr (7), docs/agentes (6), docs/contexto (2), docs/lgpd (2), docs/pendencias (2), docs/contratos (1), docs/protegido (1), docs/seguranca (1)
+- subpastas de docs/: docs/auditoria (72), docs/_archive (41), docs/guides (33), docs/adr (7), docs/agentes (6), docs/contexto (2), docs/lgpd (2), docs/pendencias (2), docs/contratos (1), docs/protegido (1), docs/seguranca (1)
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-11-28 `2935b80` docs: auditoria técnica de 20 dimensões (2026-11-28) (#917)
 - 2026-11-26 `068b8bc` feat: resgata a pilula deslizante do alternador Tabela/Diretorio e o teste da dobra da vaga (#914)
 - 2026-11-26 `61fc8ae` docs: registra o veredito dos descartes do resgate do agente Muri (#913)
 - 2026-11-26 `6e8a84b` chore: resgata as 3 docs de design system que o codigo da main cita (#912)
@@ -682,7 +683,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `5519e66` infra: da ao ci_auditor leitura do ledger de migrations (#903)
 - 2026-11-26 `cd4ba1a` fix: compara storage.objects.owner (uuid) com auth.uid() sem cast para text (#902)
 - 2026-11-26 `1c25596` infra: cria as policies de Storage que faltam em 8 buckets usados pelo app (#901)
-- 2026-11-26 `4d80e95` docs: registra a causa raiz do Supabase Preview (drift de ledger de 33 migrations, bloqueado pelo runbook) (#900)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
