@@ -11196,7 +11196,7 @@
     "PesquisasClimaPage"
    ],
    "export_default": "PesquisasClimaPage",
-   "linhas": 776,
+   "linhas": 946,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"

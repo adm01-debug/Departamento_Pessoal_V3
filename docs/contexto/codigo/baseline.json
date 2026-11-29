@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "969c5d3aaee798905f31a961503121752019248a",
+  "commit": "463a2c4c090fdc41cc2eb97012cd98cd22aa2002",
   "branch": "main",
-  "data_commit": "2026-11-29T11:13:02-03:00",
+  "data_commit": "2026-11-29T14:38:09Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "463a2c4",
+    "data": "2026-11-29",
+    "assunto": "feat(pesquisas): perguntas do rascunho e recusa de publicar pesquisa sem pergunta (#922)"
+   },
    {
     "sha": "969c5d3",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "3c8c484",
     "data": "2026-11-25",
     "assunto": "chore: resgata testes do port que ainda valem na main e fecha a re-auditoria do resgate (#896)"
-   },
-   {
-    "sha": "1d76c02",
-    "data": "2026-11-25",
-    "assunto": "feat: resgata Central de Ajustes e Auditoria do Ponto do port do Muri (#895)"
    }
   ],
-  "arquivos_mudados_7d": 674,
+  "arquivos_mudados_7d": 672,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -184,11 +184,11 @@
     "mudancas": 40
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 38
+    "pasta": "src/pages/__tests__",
+    "mudancas": 39
    },
    {
-    "pasta": "src/pages/__tests__",
+    "pasta": "src/components/dashboard",
     "mudancas": 38
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4267,
-  "arquivos_codigo": 2326,
-  "linhas_codigo": 471181,
+  "arquivos_total": 4268,
+  "arquivos_codigo": 2327,
+  "linhas_codigo": 471529,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 438,
   "migrations": 1281,
   "cron_jobs": 43,
-  "testes": 880,
+  "testes": 881,
   "workflows": 21,
   "scripts": 138,
   "docs_md": 353
@@ -683,8 +683,8 @@
    "linhas": 4291
   },
   "src/pages": {
-   "arquivos": 148,
-   "linhas": 52740
+   "arquivos": 149,
+   "linhas": 53088
   },
   "src/providers": {
    "arquivos": 5,
@@ -845,16 +845,16 @@
    "linhas": 977
   },
   {
+   "arquivo": "src/pages/PesquisasClimaPage.tsx",
+   "linhas": 946
+  },
+  {
    "arquivo": "scripts/ai-context/gerar.mjs",
    "linhas": 940
   },
   {
    "arquivo": "src/components/desligamentos/trilhaDerivacoes.ts",
    "linhas": 923
-  },
-  {
-   "arquivo": "src/components/avaliacao/FeedbackAcoesRodape.tsx",
-   "linhas": 914
   }
  ],
  "qualidade": {

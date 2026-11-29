@@ -9044,7 +9044,7 @@
    "modulo": "pages",
    "arquivos": 116,
    "testes": 0,
-   "linhas": 47482,
+   "linhas": 47652,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -10214,7 +10214,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 32,
+   "testes": 33,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

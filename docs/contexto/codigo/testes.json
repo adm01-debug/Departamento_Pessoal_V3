@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 880,
+ "total": 881,
  "por_tipo": {
   "contrato": 4,
   "e2e": 36,
   "pytest": 3,
-  "unit": 835
+  "unit": 836
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 741
+   "arquivos": 742
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -6219,6 +6219,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx",
+   "tipo": "unit",
+   "linhas": 178,
+   "testa": [
+    "src/pages/PesquisasClimaPage.tsx"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/pages/__tests__/PlanosSaudePage.test.tsx",
    "tipo": "unit",
    "linhas": 64,
@@ -8791,6 +8800,7 @@
   "src/pages/OnboardingPage.tsx": 1,
   "src/pages/OrganogramaPage.tsx": 1,
   "src/pages/PensoesPage.tsx": 1,
+  "src/pages/PesquisasClimaPage.tsx": 1,
   "src/pages/PlanosSaudePage.tsx": 1,
   "src/pages/PontoKioskPage.tsx": 1,
   "src/pages/PremiacoesPage.tsx": 1,
@@ -9059,7 +9069,6 @@
    "src/pages/NotificacoesPage.tsx",
    "src/pages/PassivoTrabalhistaPage.tsx",
    "src/pages/PerfilPage.tsx",
-   "src/pages/PesquisasClimaPage.tsx",
    "src/pages/PlanoCargosSalariosPage.tsx",
    "src/pages/PontoPage.tsx",
    "src/pages/PortalPage.tsx",

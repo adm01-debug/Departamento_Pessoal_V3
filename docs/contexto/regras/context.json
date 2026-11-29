@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "969c5d3aaee798905f31a961503121752019248a",
+  "sha": "463a2c4c090fdc41cc2eb97012cd98cd22aa2002",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-11-29 14:14 UTC",
-  "files_total": 4281,
-  "code_files": 3679,
-  "code_lines": 546823
+  "generated_at": "2026-11-29 14:38 UTC",
+  "files_total": 4282,
+  "code_files": 3680,
+  "code_lines": 547171
  },
  "version": "1.3.2",
- "facts_hash": "29080e52b19729b3",
+ "facts_hash": "69729bab94345105",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,7 +389,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1355,
-   ".tsx": 1152,
+   ".tsx": 1153,
    ".ts": 1030,
    ".mjs": 111,
    ".js": 15,
@@ -105870,8 +105870,8 @@
   },
   {
    "module": "src/pages",
-   "files": 148,
-   "lines": 52740,
+   "files": 149,
+   "lines": 53088,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -119750,11 +119750,31 @@
    },
    {
     "file": "src/pages/PesquisasClimaPage.tsx",
+    "msg": "Adicione ao menos uma pergunta antes de publicar."
+   },
+   {
+    "file": "src/pages/PesquisasClimaPage.tsx",
+    "msg": "Não foi possível adicionar a pergunta"
+   },
+   {
+    "file": "src/pages/PesquisasClimaPage.tsx",
     "msg": "Não foi possível alterar o status da pesquisa"
    },
    {
     "file": "src/pages/PesquisasClimaPage.tsx",
+    "msg": "Não foi possível conferir as perguntas da pesquisa"
+   },
+   {
+    "file": "src/pages/PesquisasClimaPage.tsx",
     "msg": "Não foi possível excluir a pesquisa"
+   },
+   {
+    "file": "src/pages/PesquisasClimaPage.tsx",
+    "msg": "Não foi possível remover a pergunta"
+   },
+   {
+    "file": "src/pages/PesquisasClimaPage.tsx",
+    "msg": "Pergunta sem texto"
    },
    {
     "file": "src/pages/PlanosSaudePage.tsx",
@@ -125623,6 +125643,14 @@
    {
     "file": "src/pages/OrganogramaPage.tsx",
     "text": "filtro não pode ficar \"esquecido\" aberto pra reaparecer expandido quando a"
+   },
+   {
+    "file": "src/pages/PesquisasClimaPage.tsx",
+    "text": "leque no banco, em vez de aceitar texto livre numa coluna sem validação."
+   },
+   {
+    "file": "src/pages/PesquisasClimaPage.tsx",
+    "text": "Publicar sem pergunta abre uma pesquisa que não pode ser respondida —"
    },
    {
     "file": "src/pages/PesquisasClimaPage.tsx",
@@ -168462,6 +168490,12 @@
     "body": "qc.invalidateQueries({ queryKey: ['pesquisas'] });"
    },
    {
+    "file": "src/pages/PesquisasClimaPage.tsx",
+    "name": "invalidarPerguntas",
+    "params": "pesquisaId: string",
+    "body": ""
+   },
+   {
     "file": "src/pages/PontoPage.tsx",
     "name": "calculateDistance",
     "params": "lat1: number, lon1: number, lat2: number, lon2: number",
@@ -200274,6 +200308,34 @@
    {
     "file": "src/pages/__tests__/PensoesPage.test.tsx",
     "name": "mostra erro quando o update falha"
+   },
+   {
+    "file": "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx",
+    "name": "PesquisasClimaPage — perguntas do rascunho"
+   },
+   {
+    "file": "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx",
+    "name": "recusa publicar pesquisa SEM nenhuma pergunta"
+   },
+   {
+    "file": "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx",
+    "name": "publica quando existe pelo menos uma pergunta"
+   },
+   {
+    "file": "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx",
+    "name": "o rascunho aberto lista as perguntas que já tem"
+   },
+   {
+    "file": "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx",
+    "name": "adicionar pergunta grava texto, tipo, obrigatoriedade e ordem"
+   },
+   {
+    "file": "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx",
+    "name": "avisa que não pode publicar quando o rascunho está sem pergunta"
+   },
+   {
+    "file": "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx",
+    "name": "remover pergunta passa o tenant para o service"
    },
    {
     "file": "src/pages/__tests__/PlanosSaudePage.test.tsx",
@@ -318903,13 +318965,18 @@
   },
   "src/pages/PesquisasClimaPage.tsx": {
    "path": "src/pages/PesquisasClimaPage.tsx",
-   "lines": 776,
+   "lines": 946,
    "exports": [
     "function PesquisasClimaPage"
    ],
    "errors": [
+    "Adicione ao menos uma pergunta antes de publicar.",
+    "Não foi possível adicionar a pergunta",
     "Não foi possível alterar o status da pesquisa",
-    "Não foi possível excluir a pesquisa"
+    "Não foi possível conferir as perguntas da pesquisa",
+    "Não foi possível excluir a pesquisa",
+    "Não foi possível remover a pergunta",
+    "Pergunta sem texto"
    ],
    "html_constraints": [
     {
@@ -318965,6 +319032,8 @@
     }
    ],
    "rule_comments": [
+    "leque no banco, em vez de aceitar texto livre numa coluna sem validação.",
+    "Publicar sem pergunta abre uma pesquisa que não pode ser respondida —",
     "Estado vazio: a criação agora mora apenas no \"+ Nova Pesquisa\" do"
    ],
    "calc_fns": [
@@ -318972,6 +319041,11 @@
      "name": "invalidar",
      "params": "",
      "body": "qc.invalidateQueries({ queryKey: ['pesquisas'] });"
+    },
+    {
+     "name": "invalidarPerguntas",
+     "params": "pesquisaId: string",
+     "body": ""
     }
    ],
    "percents": [
@@ -320892,6 +320966,20 @@
     "exclui por id e mostra erro quando nenhuma linha é removida",
     "não mostra Nova Pensão/Editar/Excluir para quem não é RH/admin (CPF e conta ficam mascarados)",
     "mostra erro quando o update falha"
+   ]
+  },
+  "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx": {
+   "path": "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx",
+   "lines": 178,
+   "is_test": true,
+   "tests": [
+    "PesquisasClimaPage — perguntas do rascunho",
+    "recusa publicar pesquisa SEM nenhuma pergunta",
+    "publica quando existe pelo menos uma pergunta",
+    "o rascunho aberto lista as perguntas que já tem",
+    "adicionar pergunta grava texto, tipo, obrigatoriedade e ordem",
+    "avisa que não pode publicar quando o rascunho está sem pergunta",
+    "remover pergunta passa o tenant para o service"
    ]
   },
   "src/pages/__tests__/PlanosSaudePage.test.tsx": {
@@ -350495,10 +350583,21 @@
   }
  },
  "git": {
-  "sha": "969c5d3aaee798905f31a961503121752019248a",
+  "sha": "463a2c4c090fdc41cc2eb97012cd98cd22aa2002",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "463a2c4",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat(pesquisas): perguntas do rascunho e recusa de publicar pesquisa sem pergunta (#922)",
+    "files": [
+     "scripts/.bundle-budget.json",
+     "src/pages/PesquisasClimaPage.tsx",
+     "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx"
+    ]
+   },
    {
     "sha": "969c5d3",
     "date": "2026-11-29",
@@ -350887,27 +350986,20 @@
      "src/components/ui/flow-hover-button.tsx",
      "src/index.css"
     ]
-   },
-   {
-    "sha": "43dd2de",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix(db): fecha record_backup_run para anon e tira backup_logs do claim de JWT (#890)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261125140000_backup_logs_revoke_anon_e_tenant_real.sql",
-     "supabase/migrations/20261125140000_backup_logs_revoke_anon_e_tenant_real.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
-    ".github/workflows/canonical-migrations.yml",
+    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
     7
    ],
    [
-    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-    7
+    ".github/workflows/canonical-migrations.yml",
+    6
+   ],
+   [
+    "scripts/.bundle-budget.json",
+    4
    ],
    [
     "scripts/canonical-invariants.sql",
@@ -350919,10 +351011,6 @@
    ],
    [
     ".github/workflows/ci.yml",
-    3
-   ],
-   [
-    "scripts/.bundle-budget.json",
     3
    ],
    [
@@ -350954,6 +351042,14 @@
     2
    ],
    [
+    "src/pages/PesquisasClimaPage.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx",
+    1
+   ],
+   [
     "src/pages/CalculadoraRescisaoPage.tsx",
     1
    ],
@@ -350971,14 +351067,6 @@
    ],
    [
     "src/services/__tests__/loggerService.sessionThis.test.ts",
-    1
-   ],
-   [
-    "src/services/loggerService.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/irrf.test.ts",
     1
    ]
   ]
