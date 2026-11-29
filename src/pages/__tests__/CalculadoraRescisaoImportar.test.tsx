@@ -207,7 +207,10 @@ describe('CalculadoraRescisaoPage — importar colaborador', () => {
 
     // 2) tenta importar o SEGUNDO (2002) e a consulta FALHA
     erroNoImport = true;
-    await userEvent.click((await screen.findByText('José Silva')).closest('button')!);
+    // O nome aparece em DOIS lugares depois de importar: no gatilho do seletor e
+    // no cartao de confirmacao. Só o gatilho esta dentro de um <button>, então
+    // `.closest(button)` descarta o cartao e sobra o gatilho.
+    await userEvent.click((await screen.findAllByText('José Silva')).map((el) => el.closest('button')).find(Boolean)!);
     await userEvent.type(await screen.findByPlaceholderText(/buscar por nome/i), '2002');
     await userEvent.click(await screen.findByText('2002'));
     erroNoImport = false;
@@ -241,6 +244,82 @@ describe('CalculadoraRescisaoPage — importar colaborador', () => {
     renderPagina();
     await screen.findByText(/selecione para preencher/i);
     expect(screen.queryByRole('button', { name: /remover colaborador importado/i })).not.toBeInTheDocument();
+  });
+
+  /**
+   * Cartão de confirmação do import, resgatado da PR #546 (muri). Lá ele era
+   * alimentado por MOCK VISUAL (`getMockColaboradorParaRescisao`), removido
+   * desta base pelas PRs #210/#471; aqui ele lê o `select('*')` real do import,
+   * uma pessoa por vez. Sem ele, importar só preenchia os campos — com dois
+   * homônimos não havia como saber se veio a pessoa certa.
+   */
+  it('o cartão de confirmação mostra QUEM foi importado: matrícula, cargo e departamento', async () => {
+    renderPagina();
+    await userEvent.click((await screen.findByText(/selecione para preencher/i)).closest('button')!);
+    await userEvent.type(await screen.findByPlaceholderText(/buscar por nome/i), '2002');
+
+    colaboradorImportado = {
+      id: 'c2',
+      nome_completo: 'José Silva',
+      cpf: '00000000000',
+      cargo: 'Analista',
+      departamento: 'Financeiro',
+      matricula: '2002',
+      foto_url: null,
+      salario_base: 3000,
+      data_admissao: '2024-01-10',
+    };
+    await userEvent.click(await screen.findByText('2002'));
+
+    const cartao = await screen.findByTestId('cartao-colaborador-importado');
+    expect(cartao).toHaveTextContent('José Silva');
+    expect(cartao).toHaveTextContent('2002 · Analista · Financeiro');
+  });
+
+  it('campo ausente no cartão vira travessão — nada é inventado', async () => {
+    renderPagina();
+    await userEvent.click((await screen.findByText(/selecione para preencher/i)).closest('button')!);
+    await userEvent.type(await screen.findByPlaceholderText(/buscar por nome/i), '1111');
+
+    colaboradorImportado = {
+      id: 'c3',
+      nome_completo: 'Bruno Costa',
+      cpf: '00000000000',
+      cargo: '',
+      departamento: null,
+      matricula: null,
+      foto_url: null,
+      salario_base: 2000,
+      data_admissao: '2024-05-01',
+    };
+    await userEvent.click(await screen.findByText('Bruno Costa'));
+
+    const cartao = await screen.findByTestId('cartao-colaborador-importado');
+    expect(cartao).toHaveTextContent('Bruno Costa');
+    expect(cartao).toHaveTextContent('— · — · —');
+  });
+
+  it('remover o colaborador apaga o cartão de confirmação', async () => {
+    renderPagina();
+    await userEvent.click((await screen.findByText(/selecione para preencher/i)).closest('button')!);
+    await userEvent.type(await screen.findByPlaceholderText(/buscar por nome/i), '1001');
+
+    colaboradorImportado = {
+      id: 'c1',
+      nome_completo: 'José Silva',
+      cpf: '00000000000',
+      cargo: 'Analista',
+      departamento: 'TI',
+      matricula: '1001',
+      foto_url: null,
+      salario_base: 3000,
+      data_admissao: '2024-01-10',
+    };
+    await userEvent.click(await screen.findByText('1001'));
+    await screen.findByTestId('cartao-colaborador-importado');
+
+    await userEvent.click(screen.getByRole('button', { name: /remover colaborador importado/i }));
+    await waitFor(() => expect(screen.queryByTestId('cartao-colaborador-importado')).not.toBeInTheDocument());
   });
 });
 
