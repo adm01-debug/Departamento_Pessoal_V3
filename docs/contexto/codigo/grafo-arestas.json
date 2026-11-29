@@ -8045,6 +8045,9 @@
    "src/pages/TreinamentosPage.tsx",
    "src/pages/UsuariosPage.tsx"
   ],
+  "src/providers/QueryProvider.tsx": [
+   "src/lib/queryClient.ts"
+  ],
   "src/providers/ToastProvider.tsx": [
    "src/components/ui/sonner.tsx",
    "src/components/ui/toaster.tsx"

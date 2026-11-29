@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 878,
+ "total": 880,
  "por_tipo": {
   "contrato": 4,
   "e2e": 36,
   "pytest": 3,
-  "unit": 833
+  "unit": 835
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 739
+   "arquivos": 741
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -6274,6 +6274,16 @@
    "casos": 2
   },
   {
+   "arquivo": "src/providers/__tests__/QueryProvider.test.tsx",
+   "tipo": "unit",
+   "linhas": 24,
+   "testa": [
+    "src/lib/queryClient.ts",
+    "src/providers/QueryProvider.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/schemas/__tests__/validate.test.ts",
    "tipo": "unit",
    "linhas": 109,
@@ -6855,6 +6865,15 @@
     "src/services/localTrabalhoService.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/services/__tests__/loggerService.sessionThis.test.ts",
+   "tipo": "unit",
+   "linhas": 34,
+   "testa": [
+    "src/services/loggerService.ts"
+   ],
+   "casos": 1
   },
   {
    "arquivo": "src/services/__tests__/loggerService.test.ts",
@@ -8744,7 +8763,7 @@
   "src/lib/masks.ts": 1,
   "src/lib/motionMode.ts": 1,
   "src/lib/organogramaTree.ts": 4,
-  "src/lib/queryClient.ts": 1,
+  "src/lib/queryClient.ts": 2,
   "src/lib/reciboAssinaturaPdf.ts": 1,
   "src/lib/retry.ts": 2,
   "src/lib/utils.ts": 1,
@@ -8783,6 +8802,7 @@
   "src/pages/colaboradorFormSchema.ts": 1,
   "src/pages/colaboradorPayload.ts": 1,
   "src/pages/folhaResumo.ts": 1,
+  "src/providers/QueryProvider.tsx": 1,
   "src/schemas/common.ts": 1,
   "src/schemas/esocial/helpers.ts": 1,
   "src/schemas/esocial/naoPeriodicosValidators.ts": 2,
@@ -8842,7 +8862,7 @@
   "src/services/jornadaHorariosService.ts": 1,
   "src/services/lgpdService.ts": 1,
   "src/services/localTrabalhoService.ts": 2,
-  "src/services/loggerService.ts": 2,
+  "src/services/loggerService.ts": 3,
   "src/services/medidasDisciplinaresService.ts": 1,
   "src/services/notificacoesService.ts": 1,
   "src/services/onboardingJornadaService.ts": 3,

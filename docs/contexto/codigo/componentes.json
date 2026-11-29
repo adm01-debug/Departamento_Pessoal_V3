@@ -11643,7 +11643,7 @@
     "QueryProvider"
    ],
    "export_default": null,
-   "linhas": 35,
+   "linhas": 21,
    "dominio": "providers",
    "hooks_locais": [],
    "tabelas": [],

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `40826cb967` · branch `main` · 2026-11-28 23:56 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `52bf51f6b3` · branch `main` · 2026-11-29 13:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5030,8 +5030,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `const diffHours = (now - created.getTime()) / (1000 * 60 * 60);` | `src/pages/WorkflowsPage.tsx` |
 | `const horasDecorridas = Math.round((now - new Date(e.created_at).getTime()) / (1000 * 60 * 60));` | `src/pages/WorkflowsPage.tsx` |
 | `if (houveObito) d.setTime(d.getTime() + 24 * 60 * 60 * 1000);` | `src/pages/adminCatEdicao.ts` |
-| `gcTime: 30 * 60 * 1000,` | `src/providers/QueryProvider.tsx` |
-| `staleTime: 5 * 60 * 1000,` | `src/providers/QueryProvider.tsx` |
 | `const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24)) + 1;` | `src/services/afastamentoService.ts` |
 | `const staleBefore = new Date(Date.now() - 10 * 60 * 1000).toISOString();` | `src/services/cnabService.ts` |
 | `flushTimeout = setTimeout(() => { void this.flush(); }, 10000);` | `src/services/loggerService.ts` |
@@ -5662,7 +5660,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (10543 testes em 833 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (10547 testes em 835 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5966,7 +5964,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/QuickActionsGrid.test.tsx` | 11 | QuickActionsGrid · renders Ações Rápidas heading · renders Novo Colaborador action · renders Lançar Ponto action … |
 | `src/components/__tests__/auditoriaDerivacoes.test.ts` | 11 | auditoriaDerivacoes · conta os status e as fatias do resumo (nunca NaN) · conta os eventos dos últimos 30 dias · detecta filtros ativos (inclusive os do painel avançado) … |
 | `src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx` | 11 | CandidatoDetalhesDialog · mostra identificação, cargo, departamento e etapa atual · destaca SOMENTE a etapa efetiva do candidato no indicador · não inventa contato ausente (nem  … |
-| … +533 linhas — lista completa em `context.json` | | |
+| … +535 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

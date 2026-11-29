@@ -823,12 +823,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "contexts",
-    "hooks"
+    "hooks",
+    "providers"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -3518,7 +3519,7 @@
     "redactLogText"
    ],
    "export_default": null,
-   "linhas": 278,
+   "linhas": 282,
    "tabelas": [],
    "rpcs": [
     "log_frontend_error"
@@ -3549,7 +3550,7 @@
     "services/tabelas",
     "utils"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 3,
    "orfao": false
   },
   {

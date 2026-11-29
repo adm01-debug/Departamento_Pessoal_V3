@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "40826cb967ca62304dcca62f70e10771a1211bd9",
+  "commit": "52bf51f6b3562efaccb4e28fac0ca416f9fbf705",
   "branch": "main",
-  "data_commit": "2026-11-28T20:51:35-03:00",
+  "data_commit": "2026-11-29T10:51:16-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "52bf51f",
+    "data": "2026-11-29",
+    "assunto": "fix: logout limpa o cache das telas e erros de tela voltam a ser gravados (#919)"
+   },
    {
     "sha": "40826cb",
     "data": "2026-11-28",
@@ -126,14 +131,9 @@
     "sha": "7a0aee8",
     "data": "2026-11-25",
     "assunto": "feat: resgata a ordem aprovada da coluna de Feedbacks e os ajustes de login do port do Muri (#894)"
-   },
-   {
-    "sha": "c87122f",
-    "data": "2026-11-25",
-    "assunto": "docs(auditoria): fecha o mapa do port do Muri com a escala do dia (#892) e a fila ja resgatada (#893)"
    }
   ],
-  "arquivos_mudados_7d": 707,
+  "arquivos_mudados_7d": 672,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 95
+    "mudancas": 96
    },
    {
     "pasta": "src/components/avaliacao",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4265,
-  "arquivos_codigo": 2324,
-  "linhas_codigo": 470999,
+  "arquivos_total": 4267,
+  "arquivos_codigo": 2326,
+  "linhas_codigo": 471047,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 98,
-  "modulos": 86,
+  "modulos": 87,
   "componentes": 716,
   "hooks": 128,
   "edge_functions": 68,
   "tabelas": 438,
   "migrations": 1281,
   "cron_jobs": 43,
-  "testes": 878,
+  "testes": 880,
   "workflows": 21,
   "scripts": 138,
   "docs_md": 353
@@ -687,16 +687,16 @@
    "linhas": 52606
   },
   "src/providers": {
-   "arquivos": 4,
-   "linhas": 68
+   "arquivos": 5,
+   "linhas": 78
   },
   "src/schemas": {
    "arquivos": 33,
    "linhas": 8883
   },
   "src/services": {
-   "arquivos": 198,
-   "linhas": 42502
+   "arquivos": 199,
+   "linhas": 42540
   },
   "src/setupTests.ts": {
    "arquivos": 1,

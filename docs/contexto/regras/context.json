@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "40826cb967ca62304dcca62f70e10771a1211bd9",
+  "sha": "52bf51f6b3562efaccb4e28fac0ca416f9fbf705",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-11-28 23:56 UTC",
-  "files_total": 4279,
-  "code_files": 3677,
-  "code_lines": 546641
+  "generated_at": "2026-11-29 13:52 UTC",
+  "files_total": 4281,
+  "code_files": 3679,
+  "code_lines": 546689
  },
  "version": "1.3.2",
- "facts_hash": "de1251d67b204f48",
+ "facts_hash": "5cbad74c9f1a3add",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,8 +389,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1355,
-   ".tsx": 1151,
-   ".ts": 1029,
+   ".tsx": 1152,
+   ".ts": 1030,
    ".mjs": 111,
    ".js": 15,
    ".cjs": 11,
@@ -106125,8 +106125,8 @@
   },
   {
    "module": "src/providers",
-   "files": 4,
-   "lines": 68,
+   "files": 5,
+   "lines": 78,
    "tables": [],
    "exports": [
     "QueryProvider.tsx: QueryProvider",
@@ -106142,16 +106142,20 @@
    "deps": [
     "@tanstack/react-query",
     "@tanstack/react-query-devtools",
-    "react"
+    "@testing-library/react",
+    "react",
+    "vitest"
    ],
    "imports_modules": [
-    "src/components"
+    "src/components",
+    "src/lib"
    ],
    "file_list": [
     "src/providers/QueryProvider.tsx",
     "src/providers/ThemeProvider.tsx",
     "src/providers/ToastProvider.tsx",
-    "src/providers/index.ts"
+    "src/providers/index.ts",
+    "src/providers/__tests__/QueryProvider.test.tsx"
    ]
   },
   {
@@ -106239,8 +106243,8 @@
   },
   {
    "module": "src/services",
-   "files": 198,
-   "lines": 42502,
+   "files": 199,
+   "lines": 42540,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -169792,14 +169796,6 @@
     "line": "if (houveObito) d.setTime(d.getTime() + 24 * 60 * 60 * 1000);"
    },
    {
-    "file": "src/providers/QueryProvider.tsx",
-    "line": "gcTime: 30 * 60 * 1000,"
-   },
-   {
-    "file": "src/providers/QueryProvider.tsx",
-    "line": "staleTime: 5 * 60 * 1000,"
-   },
-   {
     "file": "src/services/afastamentoService.ts",
     "line": "const days = Math.ceil(diffMs / (1000 * 60 * 60 * 24)) + 1;"
    },
@@ -200488,6 +200484,14 @@
     "name": "keeps the selected header identity and state when it has no item rows"
    },
    {
+    "file": "src/providers/__tests__/QueryProvider.test.tsx",
+    "name": "QueryProvider"
+   },
+   {
+    "file": "src/providers/__tests__/QueryProvider.test.tsx",
+    "name": "expõe às telas o mesmo QueryClient que o logout limpa"
+   },
+   {
     "file": "src/schemas/__tests__/validate.test.ts",
     "name": "validateInput"
    },
@@ -206738,6 +206742,14 @@
    {
     "file": "src/services/__tests__/localTrabalhoService.test.ts",
     "name": "exposes excluir method"
+   },
+   {
+    "file": "src/services/__tests__/loggerService.sessionThis.test.ts",
+    "name": "loggerService com getSession que depende de this"
+   },
+   {
+    "file": "src/services/__tests__/loggerService.sessionThis.test.ts",
+    "name": "grava o erro pela RPC em vez de descartar o lote"
    },
    {
     "file": "src/services/__tests__/loggerService.test.ts",
@@ -320987,15 +320999,11 @@
   },
   "src/providers/QueryProvider.tsx": {
    "path": "src/providers/QueryProvider.tsx",
-   "lines": 35,
+   "lines": 21,
    "exports": [
     "function QueryProvider"
    ],
-   "doc": "V15-348",
-   "temporal": [
-    "gcTime: 30 * 60 * 1000,",
-    "staleTime: 5 * 60 * 1000,"
-   ]
+   "doc": "V15-348"
   },
   "src/providers/ThemeProvider.tsx": {
    "path": "src/providers/ThemeProvider.tsx",
@@ -321024,6 +321032,15 @@
    "path": "src/providers/index.ts",
    "lines": 5,
    "doc": "V15-351"
+  },
+  "src/providers/__tests__/QueryProvider.test.tsx": {
+   "path": "src/providers/__tests__/QueryProvider.test.tsx",
+   "lines": 24,
+   "is_test": true,
+   "tests": [
+    "QueryProvider",
+    "expõe às telas o mesmo QueryClient que o logout limpa"
+   ]
   },
   "src/schemas/admissao.ts": {
    "path": "src/schemas/admissao.ts",
@@ -325863,7 +325880,7 @@
   },
   "src/services/loggerService.ts": {
    "path": "src/services/loggerService.ts",
-   "lines": 278,
+   "lines": 282,
    "exports": [
     "type LogLevel",
     "interface LogEntry",
@@ -329604,6 +329621,15 @@
     "exposes criar method",
     "exposes atualizar method",
     "exposes excluir method"
+   ]
+  },
+  "src/services/__tests__/loggerService.sessionThis.test.ts": {
+   "path": "src/services/__tests__/loggerService.sessionThis.test.ts",
+   "lines": 34,
+   "is_test": true,
+   "tests": [
+    "loggerService com getSession que depende de this",
+    "grava o erro pela RPC em vez de descartar o lote"
    ]
   },
   "src/services/__tests__/loggerService.test.ts": {
@@ -350449,10 +350475,22 @@
   }
  },
  "git": {
-  "sha": "40826cb967ca62304dcca62f70e10771a1211bd9",
+  "sha": "52bf51f6b3562efaccb4e28fac0ca416f9fbf705",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "52bf51f",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: logout limpa o cache das telas e erros de tela voltam a ser gravados (#919)",
+    "files": [
+     "src/providers/QueryProvider.tsx",
+     "src/providers/__tests__/QueryProvider.test.tsx",
+     "src/services/__tests__/loggerService.sessionThis.test.ts",
+     "src/services/loggerService.ts"
+    ]
+   },
    {
     "sha": "40826cb",
     "date": "2026-11-28",
@@ -350841,28 +350879,6 @@
      "supabase/migrations/20261125130000_provisoes_folha_tenant_pertence.sql",
      "supabase/migrations/20261125130000_provisoes_folha_tenant_pertence.verify.sql"
     ]
-   },
-   {
-    "sha": "ced6c84",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "feat: resgata a janela Ver todas do desempenho de vagas (port do Muri) (#888)",
-    "files": [
-     "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-     "scripts/.bundle-budget.json",
-     "src/components/recrutamento/AnalyticsRecrutamento.tsx",
-     "src/components/recrutamento/AnalyticsVagas.tsx",
-     "src/components/recrutamento/DesempenhoVagasDialog.tsx",
-     "src/components/recrutamento/__tests__/analyticsComum.test.ts",
-     "src/components/recrutamento/__tests__/desempenhoVagasModal.test.tsx",
-     "src/components/recrutamento/analyticsComum.ts",
-     "src/components/recrutamento/analyticsVagasFiltros.ts",
-     "src/components/recrutamento/analyticsVisual.ts",
-     "src/components/recrutamento/animacaoDetalheVaga.ts",
-     "src/components/recrutamento/barraProgressoAnalytics.tsx",
-     "src/components/ui/interacao-cards.ts",
-     "src/pages/__tests__/RecrutamentoPage.vagaForm.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -350872,14 +350888,10 @@
    ],
    [
     "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-    8
+    7
    ],
    [
     "scripts/canonical-invariants.sql",
-    4
-   ],
-   [
-    "scripts/.bundle-budget.json",
     4
    ],
    [
@@ -350888,6 +350900,10 @@
    ],
    [
     ".github/workflows/ci.yml",
+    3
+   ],
+   [
+    "scripts/.bundle-budget.json",
     3
    ],
    [
@@ -350919,8 +350935,20 @@
     2
    ],
    [
-    "src/components/recrutamento/AnalyticsRecrutamento.tsx",
-    2
+    "src/providers/QueryProvider.tsx",
+    1
+   ],
+   [
+    "src/providers/__tests__/QueryProvider.test.tsx",
+    1
+   ],
+   [
+    "src/services/__tests__/loggerService.sessionThis.test.ts",
+    1
+   ],
+   [
+    "src/services/loggerService.ts",
+    1
    ],
    [
     "supabase/functions/_shared/irrf.test.ts",
@@ -350932,18 +350960,6 @@
    ],
    [
     "supabase/functions/calcular-ferias/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/gerar-guias/index.ts",
-    1
-   ],
-   [
-    "docs/auditoria/AUDITORIA_TECNICA_2026-11-28.md",
-    1
-   ],
-   [
-    "docs/auditoria/VEREDITOS_BRANCHES_RESGATE_2026-11-27.md",
     1
    ]
   ]
