@@ -299,8 +299,23 @@ jobs:
                     #    authenticated vazaria dados entre empresas; a unica porta passa a
                     #    ser o RPC SECURITY DEFINER com search_path fixo e guarda
                     #    user_belongs_to_empresa. Idempotente (CREATE OR REPLACE).
+          # 20261126163000 saiu daqui porque foi APLICADO e esta no ledger.
+          # LOTE 6 (29/11/2026): auditoria de 2026-11-28 (docs/auditoria/),
+          # achados 1 e 3 de Autorização/Autenticação.
+          #  - 20261129140000: dropa as 3 policies de solicitacoes_ajuste_ponto
+          #    que confiavam em profiles.role_display (sem filtro de empresa_id
+          #    e sem WITH CHECK na policy de update de profiles -- qualquer
+          #    logado se dava admin/gestor via PATCH em /rest/v1/profiles e
+          #    lia/alterava/apagava ajuste de ponto de qualquer empresa). As
+          #    duas policies legitimas (via public.user_roles) continuam. Soma
+          #    um trigger em profiles que congela role_display e as 5 colunas
+          #    gov.br para quem nao e service_role, e revoga EXECUTE de
+          #    authenticated em record_failed_login()/(text,text) e
+          #    check_login_lock(text,text) -- qualquer logado conseguia
+          #    bloquear o login de outra conta (DoS); nada no app chama essas
+          #    3 RPCs como authenticated hoje (useBruteForceProtection.ts:62).
           for migration in \
-                      20261126163000_indicadores_pessoal_rpc.sql
+                      20261129140000_fecha_escalada_role_display_lockout.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
