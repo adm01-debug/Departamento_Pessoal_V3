@@ -104,6 +104,18 @@ const ABAS: Array<{ valor: AbaFiltro; rotulo: string; tema: (typeof PALETAS_CHIP
   { valor: 'rascunho', rotulo: 'Rascunhos', tema: PALETAS_CHIP.amber },
 ];
 
+/**
+ * Tipos de pergunta. `pesquisas_perguntas.tipo` é `text` sem CHECK no banco,
+ * então o conjunto fechado vive aqui — e some do formulário se alguém abrir o
+ * leque no banco, em vez de aceitar texto livre numa coluna sem validação.
+ */
+const TIPOS_PERGUNTA = [
+  { valor: 'escala', rotulo: 'Escala 0–10' },
+  { valor: 'texto_livre', rotulo: 'Texto livre' },
+  { valor: 'sim_nao', rotulo: 'Sim / Não' },
+] as const;
+type TipoPergunta = (typeof TIPOS_PERGUNTA)[number]['valor'];
+
 interface FormPesquisa {
   titulo: string;
   descricao: string;
@@ -145,6 +157,10 @@ export default function PesquisasClimaPage() {
   const [editando, setEditando] = useState<PesquisaListada | null>(null);
   const [form, setForm] = useState<FormPesquisa>(FORM_VAZIO);
   const [resultados, setResultados] = useState<PesquisaListada | null>(null);
+  /** Texto da pergunta sendo redigida no rascunho aberto. */
+  const [novaPergunta, setNovaPergunta] = useState('');
+  const [novoTipoPergunta, setNovoTipoPergunta] = useState<TipoPergunta>('escala');
+  const [novaObrigatoria, setNovaObrigatoria] = useState(true);
 
   // Atalho ⌘/Ctrl+K leva o foco à busca (o mesmo hint exibido dentro do campo).
   useEffect(() => {
@@ -228,6 +244,57 @@ export default function PesquisasClimaPage() {
     onError: () => toast.error('Não foi possível excluir a pesquisa'),
   });
 
+  /* ─── Perguntas do rascunho ──────────────────────────────────────────────────
+   * `pesquisaService` já expunha listarPerguntas/criarPergunta/excluirPergunta
+   * desde sempre e NINGUÉM chamava: dava para criar e publicar uma pesquisa com
+   * zero perguntas, ou seja coletar resposta de nada. Fluxo pela metade
+   * (AGENTS.md, seção 3). Aqui ele fecha, e `publicar` passa a recusar pesquisa
+   * sem pergunta.
+   *
+   * O recorte por empresa é da RLS: as 4 policies de `pesquisas_perguntas`
+   * exigem `pesquisas.empresa_id IN get_user_empresas(auth.uid())` pelo pai
+   * (20260315222047:65-105), e o service ainda confere o tenant na exclusão.
+   */
+  const pesquisaEmEdicao = editando?.id;
+  const { data: perguntas = [], isLoading: carregandoPerguntas } = useQuery({
+    queryKey: ['pesquisas-perguntas', pesquisaEmEdicao],
+    queryFn: () => pesquisaService.listarPerguntas(pesquisaEmEdicao!),
+    enabled: !!pesquisaEmEdicao,
+  });
+
+  const invalidarPerguntas = (pesquisaId: string) =>
+    qc.invalidateQueries({ queryKey: ['pesquisas-perguntas', pesquisaId] });
+
+  const adicionarPergunta = useMutation({
+    mutationFn: async () => {
+      const texto = novaPergunta.trim();
+      if (!texto || !pesquisaEmEdicao) throw new Error('Pergunta sem texto');
+      return pesquisaService.criarPergunta({
+        pesquisa_id: pesquisaEmEdicao,
+        texto,
+        tipo: novoTipoPergunta,
+        obrigatoria: novaObrigatoria,
+        // A ordem nasce no fim da lista: o service já ordena por `ordem`.
+        ordem: perguntas.length + 1,
+      });
+    },
+    onSuccess: () => {
+      setNovaPergunta('');
+      if (pesquisaEmEdicao) void invalidarPerguntas(pesquisaEmEdicao);
+      toast.success('Pergunta adicionada');
+    },
+    onError: () => toast.error('Não foi possível adicionar a pergunta'),
+  });
+
+  const removerPergunta = useMutation({
+    mutationFn: (id: string) => pesquisaService.excluirPergunta(id, empresaAtual!.id),
+    onSuccess: () => {
+      if (pesquisaEmEdicao) void invalidarPerguntas(pesquisaEmEdicao);
+      toast.success('Pergunta removida');
+    },
+    onError: () => toast.error('Não foi possível remover a pergunta'),
+  });
+
   /* ─── Derivados ──────────────────────────────────────────────────────────── */
   // Mesmo padrão de `PremiacoesPage`: "hoje" é fixado uma vez por render e a
   // inteligência fica em funções puras (`pesquisasComum`) — nada de cálculo
@@ -278,8 +345,21 @@ export default function PesquisasClimaPage() {
     salvar.mutate();
   }
 
-  function publicar(pesquisa: PesquisaListada) {
+  async function publicar(pesquisa: PesquisaListada) {
     if (bloquearEscritaPesquisas('Publicar pesquisa')) return;
+    // Publicar sem pergunta abre uma pesquisa que não pode ser respondida —
+    // coleta de nada. A contagem é lida na hora, não da lista, porque a lista
+    // não carrega perguntas e o rascunho pode ter sido editado em outra aba.
+    try {
+      const doBanco = await pesquisaService.listarPerguntas(pesquisa.id);
+      if (doBanco.length === 0) {
+        toast.error('Adicione ao menos uma pergunta antes de publicar.');
+        return;
+      }
+    } catch {
+      toast.error('Não foi possível conferir as perguntas da pesquisa');
+      return;
+    }
     alterarStatus.mutate({ id: pesquisa.id, status: 'ativa' });
   }
 
@@ -655,6 +735,96 @@ export default function PesquisasClimaPage() {
                 />
                 <Label htmlFor="pesquisa-anonima">Respostas anônimas</Label>
               </div>
+
+              {editando ? (
+                <div className="space-y-2 rounded-xl border border-border/40 bg-muted/30 p-3">
+                  <div className="flex items-baseline justify-between">
+                    <Label>Perguntas</Label>
+                    <span className="font-body text-[11px] text-muted-foreground">
+                      {perguntas.length === 0
+                        ? 'nenhuma — a pesquisa não pode ser publicada'
+                        : `${perguntas.length} ${perguntas.length === 1 ? 'pergunta' : 'perguntas'}`}
+                    </span>
+                  </div>
+
+                  {carregandoPerguntas ? (
+                    <Spinner />
+                  ) : (
+                    <ul className="space-y-1" data-testid="lista-perguntas">
+                      {perguntas.map((p, indice) => (
+                        <li key={p.id} className="flex items-center gap-2 rounded-lg bg-card/60 px-2 py-1.5">
+                          <span className="font-body text-[11px] text-muted-foreground">{indice + 1}.</span>
+                          <span className="min-w-0 flex-1 truncate font-body text-xs">{p.texto}</span>
+                          <span className="shrink-0 font-body text-[10px] uppercase text-muted-foreground">
+                            {p.tipo ?? '—'}
+                            {p.obrigatoria ? ' · obrigatória' : ''}
+                          </span>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="h-7 w-7 shrink-0"
+                            aria-label={`Remover pergunta ${indice + 1}`}
+                            disabled={removerPergunta.isPending}
+                            onClick={() => removerPergunta.mutate(p.id)}
+                          >
+                            <X className="h-3.5 w-3.5" />
+                          </Button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+
+                  <div className="flex items-end gap-2">
+                    <div className="min-w-0 flex-1 space-y-1">
+                      <Label htmlFor="nova-pergunta" className="text-[11px]">
+                        Nova pergunta
+                      </Label>
+                      <Input
+                        id="nova-pergunta"
+                        value={novaPergunta}
+                        onChange={(event) => setNovaPergunta(event.target.value)}
+                        placeholder="Ex: Você recomendaria a empresa a um amigo?"
+                      />
+                    </div>
+                    <Select
+                      value={novoTipoPergunta}
+                      onValueChange={(valor) => setNovoTipoPergunta(valor as TipoPergunta)}
+                    >
+                      <SelectTrigger className="w-[9.5rem] shrink-0" aria-label="Tipo da pergunta">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {TIPOS_PERGUNTA.map((t) => (
+                          <SelectItem key={t.valor} value={t.valor}>
+                            {t.rotulo}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                    <Button
+                      variant="outline"
+                      className="shrink-0"
+                      disabled={!novaPergunta.trim() || adicionarPergunta.isPending}
+                      onClick={() => adicionarPergunta.mutate()}
+                    >
+                      <Plus className="mr-1 h-3.5 w-3.5" />
+                      Adicionar
+                    </Button>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <Switch id="nova-obrigatoria" checked={novaObrigatoria} onCheckedChange={setNovaObrigatoria} />
+                    <Label htmlFor="nova-obrigatoria" className="text-[11px]">
+                      Resposta obrigatória
+                    </Label>
+                  </div>
+                </div>
+              ) : (
+                <p className="font-body text-[11px] text-muted-foreground">
+                  As perguntas são adicionadas depois de criar o rascunho — reabra a pesquisa em &ldquo;Editar
+                  rascunho&rdquo;.
+                </p>
+              )}
             </div>
           </motion.div>
 
