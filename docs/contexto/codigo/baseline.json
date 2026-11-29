@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "26695ae80ee3cff4c6242cb54ce510ed1b98ae03",
+  "commit": "7cf384b229cd8b7d9964baea827417429a4a26e3",
   "branch": "main",
-  "data_commit": "2026-11-29T12:17:29-03:00",
+  "data_commit": "2026-11-29T12:47:10-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "7cf384b",
+    "data": "2026-11-29",
+    "assunto": "docs(auditoria): resgata o levantamento exaustivo planejado-x-implementado de 29/11 (#924)"
+   },
    {
     "sha": "26695ae",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "8324c3d",
     "data": "2026-11-25",
     "assunto": "fix: remove seletor duplicado de ciclo do Nine-Box (#899)"
-   },
-   {
-    "sha": "8697240",
-    "data": "2026-11-25",
-    "assunto": "fix: prevent_empty_empresa_id compara uuid com text e para de derrubar toda escrita (#897)"
    }
   ],
-  "arquivos_mudados_7d": 678,
+  "arquivos_mudados_7d": 696,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4272,
+  "arquivos_total": 4297,
   "arquivos_codigo": 2331,
   "linhas_codigo": 472210,
   "rotas": 117,
@@ -331,7 +331,7 @@
   "testes": 883,
   "workflows": 21,
   "scripts": 138,
-  "docs_md": 353
+  "docs_md": 376
  },
  "por_pasta": {
   "capacitor.config.ts": {

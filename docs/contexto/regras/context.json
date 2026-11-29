@@ -1,10 +1,10 @@
 {
  "meta": {
-  "sha": "26695ae80ee3cff4c6242cb54ce510ed1b98ae03",
+  "sha": "7cf384b229cd8b7d9964baea827417429a4a26e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-11-29 15:18 UTC",
-  "files_total": 4286,
+  "generated_at": "2026-11-29 16:14 UTC",
+  "files_total": 4311,
   "code_files": 3684,
   "code_lines": 547852
  },
@@ -350706,10 +350706,43 @@
   }
  },
  "git": {
-  "sha": "26695ae80ee3cff4c6242cb54ce510ed1b98ae03",
+  "sha": "7cf384b229cd8b7d9964baea827417429a4a26e3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "7cf384b",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "docs(auditoria): resgata o levantamento exaustivo planejado-x-implementado de 29/11 (#924)",
+    "files": [
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/01-folha-pagamento.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/02-esocial-fiscal-guias.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/03-rescisao-desligamento.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/04-seguranca-rbac-lgpd-auditoria.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/05-banco-migrations-rls.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/06-ponto-jornada.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/07-ferias-afastamentos.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/08-beneficios-descontos-consignado.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/09-admissao-onboarding.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/10-colaboradores-cadastros-organizacao.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/11-documentos-contratos-assinatura.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/12-sst-saude-ocupacional.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/13-edge-functions-backend.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/14-integracoes-externas.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/15-avaliacao-ninebox-feedback.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/16-recrutamento-selecao.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/17-treinamentos.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/18-relatorios-dashboards-ia.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/19-infra-ci-deploy-observabilidade.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/20-testes-qualidade.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/21-ui-ux-design-system-pwa.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/22-outros.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/README.md",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/commits-desde-19-11.txt",
+     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv"
+    ]
+   },
    {
     "sha": "26695ae",
     "date": "2026-11-29",
@@ -351090,19 +351123,6 @@
     "files": [
      "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md"
     ]
-   },
-   {
-    "sha": "58eab8d",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "feat: edita a escala do dia direto do card Hoje (port do Muri) (#892)",
-    "files": [
-     "src/components/__tests__/PontoTodayCard.test.tsx",
-     "src/components/ponto/EditarEscalaDialog.tsx",
-     "src/components/ponto/PontoTodayCard.tsx",
-     "src/components/ponto/__tests__/EditarEscalaDialog.test.tsx",
-     "src/pages/PontoPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -351151,39 +351171,39 @@
     2
    ],
    [
-    "src/pages/PontoPage.tsx",
-    2
-   ],
-   [
-    "src/components/__tests__/DepartmentsCard.cicloDeVida.test.tsx",
+    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/01-folha-pagamento.md",
     1
    ],
    [
-    "src/components/__tests__/HeadcountOverviewCard.test.tsx",
+    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/02-esocial-fiscal-guias.md",
     1
    ],
    [
-    "src/components/dashboard/DepartmentsCard.tsx",
+    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/03-rescisao-desligamento.md",
     1
    ],
    [
-    "src/components/dashboard/HeadcountOverviewCard.tsx",
+    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/04-seguranca-rbac-lgpd-auditoria.md",
     1
    ],
    [
-    "src/components/dashboard/index.ts",
+    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/05-banco-migrations-rls.md",
     1
    ],
    [
-    "src/pages/DashboardPage.tsx",
+    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/06-ponto-jornada.md",
     1
    ],
    [
-    "src/pages/PesquisasClimaPage.tsx",
+    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/07-ferias-afastamentos.md",
     1
    ],
    [
-    "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx",
+    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/08-beneficios-descontos-consignado.md",
+    1
+   ],
+   [
+    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/09-admissao-onboarding.md",
     1
    ]
   ]
