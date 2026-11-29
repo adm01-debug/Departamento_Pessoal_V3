@@ -93600,9 +93600,13 @@
             {
               "file": "supabase/functions/auth-login/index.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -93779,9 +93783,17 @@
             {
               "file": "supabase/migrations/20260722101753_35b6be04-0274-4e97-986f-1e45f18286ed.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
+              "hits": 3
+            },
+            {
+              "file": "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -106124,9 +106136,17 @@
             {
               "file": "supabase/migrations/20260728215654_6bec8125-b645-452a-a3e9-46c1fc2f2a0b.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
+              "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -106175,9 +106195,17 @@
             {
               "file": "supabase/migrations/20260728215654_6bec8125-b645-452a-a3e9-46c1fc2f2a0b.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
+              "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 7,
           "cron": [],
           "db": [],
           "triggers": [],

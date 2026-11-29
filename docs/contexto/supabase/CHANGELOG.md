@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-11-29 17:12 UTC
+
+- **functions** alterado (4): `public.check_account_lockout(p_email text)`, `public.check_login_lock(p_identifier text, p_identifier_type text)`, `public.record_failed_login()`, `public.record_failed_login(p_identifier text, p_identifier_type text)`
+
 ## 2026-11-29 03:17 UTC
 
 - **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_12_02`
