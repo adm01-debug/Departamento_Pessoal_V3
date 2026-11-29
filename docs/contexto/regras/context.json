@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "463a2c4c090fdc41cc2eb97012cd98cd22aa2002",
+  "sha": "26695ae80ee3cff4c6242cb54ce510ed1b98ae03",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-11-29 14:38 UTC",
-  "files_total": 4282,
-  "code_files": 3680,
-  "code_lines": 547171
+  "generated_at": "2026-11-29 15:18 UTC",
+  "files_total": 4286,
+  "code_files": 3684,
+  "code_lines": 547852
  },
  "version": "1.3.2",
- "facts_hash": "69729bab94345105",
+ "facts_hash": "0c7c66d79ea1c35c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,7 +389,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1355,
-   ".tsx": 1153,
+   ".tsx": 1157,
    ".ts": 1030,
    ".mjs": 111,
    ".js": 15,
@@ -93682,7 +93682,7 @@
      "registrar_auditoria",
      "set_own_default_empresa"
     ],
-    "deps_count": 103
+    "deps_count": 108
    },
    {
     "path": "",
@@ -100385,8 +100385,10 @@
      "empresas",
      "esocial_eventos",
      "exames",
+     "folha_itens",
      "notificacoes",
      "pendencias",
+     "personnel_budget",
      "push_subscriptions",
      "versao_banco"
     ],
@@ -100397,12 +100399,13 @@
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
      "get_my_user_empresas",
+     "get_personnel_cost_projection",
      "get_user_roles",
      "log_frontend_error",
      "record_pii_access",
      "set_own_default_empresa"
     ],
-    "deps_count": 79
+    "deps_count": 85
    }
   ],
   "edge_functions": [
@@ -103484,7 +103487,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1165,
+  "components_count": 1169,
   "hooks": [
    {
     "name": "useContacts",
@@ -105163,8 +105166,8 @@
   },
   {
    "module": "src/components",
-   "files": 1165,
-   "lines": 222824,
+   "files": 1169,
+   "lines": 223470,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -105871,7 +105874,7 @@
   {
    "module": "src/pages",
    "files": 149,
-   "lines": 53088,
+   "lines": 53123,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -123883,6 +123886,18 @@
    {
     "file": "src/components/colaboradores/RecontratarColaboradorDialog.tsx",
     "text": "regra — o formulário sozinho não protege o dado gravado."
+   },
+   {
+    "file": "src/components/dashboard/DepartmentsCard.tsx",
+    "text": "apenas o skeleton estático. Como a montagem acontece com os dados já na"
+   },
+   {
+    "file": "src/components/dashboard/DepartmentsCard.tsx",
+    "text": "animação não pode ser \"engolida\" por um re-render com dados na tela."
+   },
+   {
+    "file": "src/components/dashboard/DepartmentsCard.tsx",
+    "text": "dispara na montagem — ela não pode ser consumida enquanto o"
    },
    {
     "file": "src/components/dashboard/MetricCard.tsx",
@@ -170776,12 +170791,20 @@
     "line": "transition={{ duration: 0.6, delay: i * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}"
    },
    {
+    "file": "src/components/dashboard/DepartmentsCard.tsx",
+    "line": "delay: movimentoReduzido ? 0 : 0.5 + i * 0.15,"
+   },
+   {
     "file": "src/components/dashboard/DonutChart.tsx",
     "line": "const strokeOffset = -seg.offset + circumference * 0.25; // start from top"
    },
    {
     "file": "src/components/dashboard/EventTimeline.tsx",
     "line": "transition={{ delay: i * 0.08 }}"
+   },
+   {
+    "file": "src/components/dashboard/HeadcountOverviewCard.tsx",
+    "line": "100% da largura — revelando o desenho da esquerda pra"
    },
    {
     "file": "src/components/dashboard/MetricCard.tsx",
@@ -177794,6 +177817,30 @@
     "name": "preserva badge, ícone, textos, grid e alturas (só a cor mudou)"
    },
    {
+    "file": "src/components/__tests__/DepartmentsCard.cicloDeVida.test.tsx",
+    "name": "DepartmentsCard — ciclo de vida (renderização condicional estrita)"
+   },
+   {
+    "file": "src/components/__tests__/DepartmentsCard.cicloDeVida.test.tsx",
+    "name": "enquanto isLoading não monta gráfico nem legendas (só o skeleton)"
+   },
+   {
+    "file": "src/components/__tests__/DepartmentsCard.cicloDeVida.test.tsx",
+    "name": "monta o gráfico e as legendas somente quando isLoading vira false"
+   },
+   {
+    "file": "src/components/__tests__/DepartmentsCard.cicloDeVida.test.tsx",
+    "name": "monta o arco do zero ("
+   },
+   {
+    "file": "src/components/__tests__/DepartmentsCard.cicloDeVida.test.tsx",
+    "name": "monta as legendas em cascata (0,4 s, 0,5 s + 0,15 s por linha)"
+   },
+   {
+    "file": "src/components/__tests__/DepartmentsCard.cicloDeVida.test.tsx",
+    "name": "lista vazia (fim do loading sem dados) mostra o estado vazio, sem gráfico"
+   },
+   {
     "file": "src/components/__tests__/DependentesTab.test.tsx",
     "name": "DependentesTab"
    },
@@ -182104,6 +182151,30 @@
    {
     "file": "src/components/__tests__/GuidedTour.test.tsx",
     "name": "renders nothing when tour already completed"
+   },
+   {
+    "file": "src/components/__tests__/HeadcountOverviewCard.test.tsx",
+    "name": "HeadcountOverviewCard"
+   },
+   {
+    "file": "src/components/__tests__/HeadcountOverviewCard.test.tsx",
+    "name": "título e período aparecem mesmo em loading"
+   },
+   {
+    "file": "src/components/__tests__/HeadcountOverviewCard.test.tsx",
+    "name": "isLoading mostra o skeleton — nem o estado vazio nem o gráfico"
+   },
+   {
+    "file": "src/components/__tests__/HeadcountOverviewCard.test.tsx",
+    "name": "isEmpty (ou série vazia) mostra o estado vazio, sem gráfico"
+   },
+   {
+    "file": "src/components/__tests__/HeadcountOverviewCard.test.tsx",
+    "name": "com dados: soma admissões e demissões do período para os totais da coluna lateral"
+   },
+   {
+    "file": "src/components/__tests__/HeadcountOverviewCard.test.tsx",
+    "name": "variação do último mês some quando não há base de comparação (série com 1 ponto)"
    },
    {
     "file": "src/components/__tests__/HealthTrendCard.test.tsx",
@@ -281215,6 +281286,19 @@
     "preserva badge, ícone, textos, grid e alturas (só a cor mudou)"
    ]
   },
+  "src/components/__tests__/DepartmentsCard.cicloDeVida.test.tsx": {
+   "path": "src/components/__tests__/DepartmentsCard.cicloDeVida.test.tsx",
+   "lines": 149,
+   "is_test": true,
+   "tests": [
+    "DepartmentsCard — ciclo de vida (renderização condicional estrita)",
+    "enquanto isLoading não monta gráfico nem legendas (só o skeleton)",
+    "monta o gráfico e as legendas somente quando isLoading vira false",
+    "monta o arco do zero (",
+    "monta as legendas em cascata (0,4 s, 0,5 s + 0,15 s por linha)",
+    "lista vazia (fim do loading sem dados) mostra o estado vazio, sem gráfico"
+   ]
+  },
   "src/components/__tests__/DependentesTab.test.tsx": {
    "path": "src/components/__tests__/DependentesTab.test.tsx",
    "lines": 99,
@@ -283114,6 +283198,19 @@
     "shows first step description text",
     "Anterior button is disabled on step 1",
     "renders nothing when tour already completed"
+   ]
+  },
+  "src/components/__tests__/HeadcountOverviewCard.test.tsx": {
+   "path": "src/components/__tests__/HeadcountOverviewCard.test.tsx",
+   "lines": 82,
+   "is_test": true,
+   "tests": [
+    "HeadcountOverviewCard",
+    "título e período aparecem mesmo em loading",
+    "isLoading mostra o skeleton — nem o estado vazio nem o gráfico",
+    "isEmpty (ou série vazia) mostra o estado vazio, sem gráfico",
+    "com dados: soma admissões e demissões do período para os totais da coluna lateral",
+    "variação do último mês some quando não há base de comparação (série com 1 ponto)"
    ]
   },
   "src/components/__tests__/HealthTrendCard.test.tsx": {
@@ -293098,6 +293195,21 @@
     "function DashboardHeader"
    ]
   },
+  "src/components/dashboard/DepartmentsCard.tsx": {
+   "path": "src/components/dashboard/DepartmentsCard.tsx",
+   "lines": 112,
+   "exports": [
+    "function DepartmentsCard"
+   ],
+   "rule_comments": [
+    "apenas o skeleton estático. Como a montagem acontece com os dados já na",
+    "animação não pode ser \"engolida\" por um re-render com dados na tela.",
+    "dispara na montagem — ela não pode ser consumida enquanto o"
+   ],
+   "percents": [
+    "delay: movimentoReduzido ? 0 : 0.5 + i * 0.15,"
+   ]
+  },
   "src/components/dashboard/DonutChart.tsx": {
    "path": "src/components/dashboard/DonutChart.tsx",
    "lines": 174,
@@ -293141,6 +293253,17 @@
    ],
    "pagination": [
     "10"
+   ]
+  },
+  "src/components/dashboard/HeadcountOverviewCard.tsx": {
+   "path": "src/components/dashboard/HeadcountOverviewCard.tsx",
+   "lines": 299,
+   "exports": [
+    "interface EvolucaoPonto",
+    "function HeadcountOverviewCard"
+   ],
+   "percents": [
+    "100% da largura — revelando o desenho da esquerda pra"
    ]
   },
   "src/components/dashboard/MetricCard.tsx": {
@@ -293343,7 +293466,7 @@
   },
   "src/components/dashboard/index.ts": {
    "path": "src/components/dashboard/index.ts",
-   "lines": 22
+   "lines": 26
   },
   "src/components/dashboard/useMorningBriefing.ts": {
    "path": "src/components/dashboard/useMorningBriefing.ts",
@@ -316887,7 +317010,7 @@
   },
   "src/pages/DashboardPage.tsx": {
    "path": "src/pages/DashboardPage.tsx",
-   "lines": 488,
+   "lines": 523,
    "exports": [
     "interface Pendencia",
     "function DashboardPage"
@@ -350583,10 +350706,25 @@
   }
  },
  "git": {
-  "sha": "463a2c4c090fdc41cc2eb97012cd98cd22aa2002",
+  "sha": "26695ae80ee3cff4c6242cb54ce510ed1b98ae03",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "26695ae",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat(dashboard): liga Visão Geral da Empresa e Departamentos ao Dashboard (#923)",
+    "files": [
+     "scripts/.bundle-budget.json",
+     "src/components/__tests__/DepartmentsCard.cicloDeVida.test.tsx",
+     "src/components/__tests__/HeadcountOverviewCard.test.tsx",
+     "src/components/dashboard/DepartmentsCard.tsx",
+     "src/components/dashboard/HeadcountOverviewCard.tsx",
+     "src/components/dashboard/index.ts",
+     "src/pages/DashboardPage.tsx"
+    ]
+   },
    {
     "sha": "463a2c4",
     "date": "2026-11-29",
@@ -350965,36 +351103,15 @@
      "src/components/ponto/__tests__/EditarEscalaDialog.test.tsx",
      "src/pages/PontoPage.tsx"
     ]
-   },
-   {
-    "sha": "c697595",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "feat: resgata recorte de período/vaga e exportação CSV da Analytics (port do Muri) (#891)",
-    "files": [
-     "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-     "scripts/.bundle-budget.json",
-     "src/components/dashboard/DashboardHeader.tsx",
-     "src/components/recrutamento/AnalyticsBarraFiltros.tsx",
-     "src/components/recrutamento/AnalyticsRecrutamento.tsx",
-     "src/components/recrutamento/__tests__/AnalyticsRecrutamento.recorte.test.tsx",
-     "src/components/recrutamento/__tests__/analyticsExportarAnimacao.test.tsx",
-     "src/components/recrutamento/__tests__/analyticsFiltros.test.ts",
-     "src/components/recrutamento/__tests__/analyticsRelatorio.test.ts",
-     "src/components/recrutamento/analyticsFiltros.ts",
-     "src/components/recrutamento/analyticsRelatorio.ts",
-     "src/components/ui/flow-hover-button.tsx",
-     "src/index.css"
-    ]
    }
   ],
   "hot_files": [
    [
-    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-    7
+    ".github/workflows/canonical-migrations.yml",
+    6
    ],
    [
-    ".github/workflows/canonical-migrations.yml",
+    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
     6
    ],
    [
@@ -351038,8 +351155,28 @@
     2
    ],
    [
-    "src/index.css",
-    2
+    "src/components/__tests__/DepartmentsCard.cicloDeVida.test.tsx",
+    1
+   ],
+   [
+    "src/components/__tests__/HeadcountOverviewCard.test.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/DepartmentsCard.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/HeadcountOverviewCard.tsx",
+    1
+   ],
+   [
+    "src/components/dashboard/index.ts",
+    1
+   ],
+   [
+    "src/pages/DashboardPage.tsx",
+    1
    ],
    [
     "src/pages/PesquisasClimaPage.tsx",
@@ -351047,26 +351184,6 @@
    ],
    [
     "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx",
-    1
-   ],
-   [
-    "src/pages/CalculadoraRescisaoPage.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx",
-    1
-   ],
-   [
-    "src/providers/QueryProvider.tsx",
-    1
-   ],
-   [
-    "src/providers/__tests__/QueryProvider.test.tsx",
-    1
-   ],
-   [
-    "src/services/__tests__/loggerService.sessionThis.test.ts",
     1
    ]
   ]

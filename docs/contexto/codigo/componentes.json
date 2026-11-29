@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 716,
+ "total": 718,
  "orfaos": 24,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -2890,7 +2890,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "orfao": false
   },
   {
@@ -2963,6 +2963,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/dashboard/DepartmentsCard.tsx",
+   "exports": [
+    "DepartmentsCard"
+   ],
+   "export_default": null,
+   "linhas": 112,
+   "dominio": "components/dashboard",
+   "hooks_locais": [
+    "useMovimentoReduzido"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/dashboard/DonutChart.tsx",
    "exports": [
     "DonutChart"
@@ -2975,7 +2991,7 @@
    ],
    "tabelas": [],
    "edges": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "orfao": false
   },
   {
@@ -2995,6 +3011,21 @@
    ],
    "edges": [],
    "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/dashboard/HeadcountOverviewCard.tsx",
+   "exports": [
+    "EvolucaoPonto",
+    "HeadcountOverviewCard"
+   ],
+   "export_default": null,
+   "linhas": 299,
+   "dominio": "components/dashboard",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -8496,7 +8527,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 246,
+   "usado_por": 247,
    "orfao": false
   },
   {
@@ -8546,7 +8577,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 297,
+   "usado_por": 299,
    "orfao": false
   },
   {
@@ -8973,7 +9004,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 20,
    "orfao": false
   },
   {
@@ -9079,7 +9110,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -9492,7 +9523,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -10406,10 +10437,11 @@
     "Pendencia"
    ],
    "export_default": "DashboardPage",
-   "linhas": 488,
+   "linhas": 523,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
+    "useExecutiveKPIs",
     "useMorningBriefing",
     "usePendencias",
     "useRealtimeDashboard"

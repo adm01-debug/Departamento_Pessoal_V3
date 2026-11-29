@@ -7,7 +7,7 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (597)",
+   "src/components (599)",
    "src/pages (111)",
    "src/contexts (3)"
   ],
@@ -22,7 +22,7 @@
    "src/schemas (25)"
   ],
   "testes": [
-   "co-localizado (__tests__) (742)",
+   "co-localizado (__tests__) (744)",
    "co-localizado (*.test) (80)",
    "e2e/ (33)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 24,
  "extensao_componentes": [
-  ".tsx (716)"
+  ".tsx (718)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(dashboard): liga Visão Geral da Empresa e Departamentos ao Dashboard (#923)",
    "feat(pesquisas): perguntas do rascunho e recusa de publicar pesquisa sem pergunta (#922)",
    "feat(rescisão): cartão de confirmação de quem foi importado e máscara no campo Art. 480 (#921)",
    "fix: logout limpa o cache das telas e erros de tela voltam a ser gravados (#919)",
-   "fix: IRRF de férias, 13º e guias com a tabela de 2026 (#918)",
-   "docs: auditoria técnica de 20 dimensões (2026-11-28) (#917)"
+   "fix: IRRF de férias, 13º e guias com a tabela de 2026 (#918)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

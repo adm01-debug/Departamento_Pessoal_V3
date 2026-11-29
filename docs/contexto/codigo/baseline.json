@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "463a2c4c090fdc41cc2eb97012cd98cd22aa2002",
+  "commit": "26695ae80ee3cff4c6242cb54ce510ed1b98ae03",
   "branch": "main",
-  "data_commit": "2026-11-29T14:38:09Z",
+  "data_commit": "2026-11-29T12:17:29-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "26695ae",
+    "data": "2026-11-29",
+    "assunto": "feat(dashboard): liga Visão Geral da Empresa e Departamentos ao Dashboard (#923)"
+   },
    {
     "sha": "463a2c4",
     "data": "2026-11-29",
@@ -126,18 +131,13 @@
     "sha": "8697240",
     "data": "2026-11-25",
     "assunto": "fix: prevent_empty_empresa_id compara uuid com text e para de derrubar toda escrita (#897)"
-   },
-   {
-    "sha": "3c8c484",
-    "data": "2026-11-25",
-    "assunto": "chore: resgata testes do port que ainda valem na main e fecha a re-auditoria do resgate (#896)"
    }
   ],
-  "arquivos_mudados_7d": 672,
+  "arquivos_mudados_7d": 678,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 394
+    "mudancas": 396
    },
    {
     "pasta": "src/components/ui",
@@ -180,16 +180,16 @@
     "mudancas": 44
    },
    {
+    "pasta": "src/components/dashboard",
+    "mudancas": 41
+   },
+   {
     "pasta": ".github/workflows/canonical-migrations.yml",
     "mudancas": 40
    },
    {
     "pasta": "src/pages/__tests__",
     "mudancas": 39
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 38
    },
    {
     "pasta": "src/utils/__tests__",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4268,
-  "arquivos_codigo": 2327,
-  "linhas_codigo": 471529,
+  "arquivos_total": 4272,
+  "arquivos_codigo": 2331,
+  "linhas_codigo": 472210,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 98,
   "modulos": 87,
-  "componentes": 716,
+  "componentes": 718,
   "hooks": 128,
   "edge_functions": 68,
   "tabelas": 438,
   "migrations": 1281,
   "cron_jobs": 43,
-  "testes": 881,
+  "testes": 883,
   "workflows": 21,
   "scripts": 138,
   "docs_md": 353
@@ -643,8 +643,8 @@
    "linhas": 2201
   },
   "src/components": {
-   "arquivos": 1165,
-   "linhas": 222824
+   "arquivos": 1169,
+   "linhas": 223470
   },
   "src/constants": {
    "arquivos": 7,
@@ -684,7 +684,7 @@
   },
   "src/pages": {
    "arquivos": 149,
-   "linhas": 53088
+   "linhas": 53123
   },
   "src/providers": {
    "arquivos": 5,
@@ -863,7 +863,7 @@
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 29,
-  "arquivos_acima_500_linhas": 128
+  "arquivos_acima_500_linhas": 129
  },
  "todos": [
   {

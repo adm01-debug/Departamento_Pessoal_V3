@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `463a2c4c09` · branch `main` · 2026-11-29 14:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `26695ae80e` · branch `main` · 2026-11-29 15:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4424,8 +4424,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `* damping 30 → ζ ≈ 0,86: passa ~1% do alvo (um "respiro" de 0,4 px,` | `src/components/colaboradores/ColaboradorViewSwitcher.tsx` |
 | `transition={{ delay: 0.5 + i * 0.05 }}` | `src/components/dashboard/BarChartWidget.tsx` |
 | `transition={{ duration: 0.6, delay: i * 0.08, ease: [0.25, 0.46, 0.45, 0.94] }}` | `src/components/dashboard/BarChartWidget.tsx` |
+| `delay: movimentoReduzido ? 0 : 0.5 + i * 0.15,` | `src/components/dashboard/DepartmentsCard.tsx` |
 | `const strokeOffset = -seg.offset + circumference * 0.25; // start from top` | `src/components/dashboard/DonutChart.tsx` |
 | `transition={{ delay: i * 0.08 }}` | `src/components/dashboard/EventTimeline.tsx` |
+| `100% da largura — revelando o desenho da esquerda pra` | `src/components/dashboard/HeadcountOverviewCard.tsx` |
 | `* [ícone 36] Título [ +20% ]` | `src/components/dashboard/MetricCard.tsx` |
 | `// linha de apoio caber em UMA linha ("150% vs. período` | `src/components/dashboard/MetricCard.tsx` |
 | `transition: { delay: i * 0.08, duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] as const },` | `src/components/dashboard/MetricCard.tsx` |
@@ -4621,9 +4623,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `valor_irrf: Math.round(salario * 0.05),` | `src/mocks/colaboradoresMock.ts` |
 | `* → variações reais do mock: total +8%, dentro +8%, fora 0%, distância -12%` | `src/mocks/pontoGeoMock.ts` |
 | `transition={{ delay: 0.2 + i * 0.08 }}` | `src/pages/AssistenteIAPage.tsx` |
-| `transition={{ delay: index * 0.01 }}` | `src/pages/AuditoriaPage.tsx` |
-| `* Só um payload 100% UUID vai à RPC real — mesmo com mocks exibidos na tela.` | `src/pages/AvaliacaoPage.tsx` |
-| … +122 linhas — lista completa em `context.json` | |
+| … +124 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -5664,7 +5664,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (10557 testes em 836 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (10569 testes em 838 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5968,7 +5968,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/PontoTodayCard.test.tsx` | 11 | PontoTodayCard · renders Hoje title · shows empty state when no registro · renders Progresso da Jornada when registro present … |
 | `src/components/__tests__/QuickActionsGrid.test.tsx` | 11 | QuickActionsGrid · renders Ações Rápidas heading · renders Novo Colaborador action · renders Lançar Ponto action … |
 | `src/components/__tests__/auditoriaDerivacoes.test.ts` | 11 | auditoriaDerivacoes · conta os status e as fatias do resumo (nunca NaN) · conta os eventos dos últimos 30 dias · detecta filtros ativos (inclusive os do painel avançado) … |
-| … +536 linhas — lista completa em `context.json` | | |
+| … +538 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6336,4 +6336,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * HABILITAÇÃO (regra ÚNICA, a MESMA do servidor — `pode_aprovar_colaborador` | `src/components/avaliacao/feedbackCanonico.ts` |
 | ENCAMINHAMENTO (RH/admin) — visível apenas para quem pode encaminhar E na | `src/components/avaliacao/feedbackCanonico.ts` |
 | VALIDAÇÃO DO POTENCIAL (RH) — controle LEGADO. O fluxo atual termina na | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1098 linhas — lista completa em `context.json` | |
+| … +1101 linhas — lista completa em `context.json` | |

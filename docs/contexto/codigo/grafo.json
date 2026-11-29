@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1448,
- "arestas": 7123,
+ "nos": 1450,
+ "arestas": 7140,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -10,11 +10,11 @@
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 339
+   "importado_por": 340
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 297
+   "importado_por": 299
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 246
+   "importado_por": 247
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -149,11 +149,11 @@
    "importado_por": 39
   },
   {
-   "arquivo": "src/hooks/useColaboradorDetalhes.ts",
-   "importado_por": 34
+   "arquivo": "src/lib/motionMode.ts",
+   "importado_por": 35
   },
   {
-   "arquivo": "src/lib/motionMode.ts",
+   "arquivo": "src/hooks/useColaboradorDetalhes.ts",
    "importado_por": 34
   },
   {

@@ -1984,6 +1984,14 @@
    "src/components/ui/flow-hover-button.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/dashboard/DepartmentsCard.tsx": [
+   "src/components/dashboard/DonutChart.tsx",
+   "src/components/dashboard/analytics/widgets.tsx",
+   "src/components/dashboard/donutMotion.ts",
+   "src/components/ui/card.tsx",
+   "src/components/ui/module-skeleton.tsx",
+   "src/lib/motionMode.ts"
+  ],
   "src/components/dashboard/DonutChart.tsx": [
    "src/lib/motionMode.ts"
   ],
@@ -1994,6 +2002,14 @@
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts",
    "src/services/auditoriaService.ts"
+  ],
+  "src/components/dashboard/HeadcountOverviewCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/module-skeleton.tsx",
+   "src/components/ui/revelacaoGrafico.tsx",
+   "src/components/ui/tooltipGrafico.tsx",
+   "src/lib/utils.ts"
   ],
   "src/components/dashboard/MetricCard.tsx": [
    "src/components/dashboard/AnimatedNumber.tsx",
@@ -2091,8 +2107,10 @@
    "src/components/dashboard/AnalyticsSection.tsx",
    "src/components/dashboard/AnimatedNumber.tsx",
    "src/components/dashboard/BarChartWidget.tsx",
+   "src/components/dashboard/DepartmentsCard.tsx",
    "src/components/dashboard/DonutChart.tsx",
    "src/components/dashboard/EventTimeline.tsx",
+   "src/components/dashboard/HeadcountOverviewCard.tsx",
    "src/components/dashboard/MetricCard.tsx",
    "src/components/dashboard/MiniSparkline.tsx",
    "src/components/dashboard/QuickActionsGrid.tsx",
@@ -6783,6 +6801,8 @@
    "src/components/admin/HealthTrendCard.tsx",
    "src/components/dashboard/AnalyticsSection.tsx",
    "src/components/dashboard/DashboardHeader.tsx",
+   "src/components/dashboard/DepartmentsCard.tsx",
+   "src/components/dashboard/HeadcountOverviewCard.tsx",
    "src/components/dashboard/MetricCard.tsx",
    "src/components/dashboard/MorningBriefing.tsx",
    "src/components/dashboard/ProximasAtividadesCard.tsx",
@@ -6794,6 +6814,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/module-skeleton.tsx",
    "src/contexts/AuthContext.tsx",
+   "src/hooks/useExecutiveDashboard.ts",
    "src/hooks/useRealtimeDashboard.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts",
