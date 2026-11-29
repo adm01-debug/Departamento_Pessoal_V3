@@ -7,6 +7,8 @@ import { DonutChart } from './DonutChart';
 import { BarChartWidget } from './BarChartWidget';
 import { MiniSparkline } from './MiniSparkline';
 import { AnimatedNumber } from './AnimatedNumber';
+import { DepartmentsCard } from './DepartmentsCard';
+import { HeadcountOverviewCard } from './HeadcountOverviewCard';
 
 export {
   AnalyticsSection,
@@ -17,5 +19,7 @@ export {
   DonutChart,
   BarChartWidget,
   MiniSparkline,
-  AnimatedNumber
+  AnimatedNumber,
+  DepartmentsCard,
+  HeadcountOverviewCard,
 };
