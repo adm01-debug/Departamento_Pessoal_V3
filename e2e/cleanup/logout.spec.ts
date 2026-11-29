@@ -1,4 +1,4 @@
-﻿import { test, expect } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 
 /**
  * Teste de LOGOUT isolado em um projeto próprio (`cleanup`) que roda DEPOIS de
