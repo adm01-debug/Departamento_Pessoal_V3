@@ -7,14 +7,13 @@ vi.mock('@/services/desligamentoService', () => ({
 }));
 
 vi.mock('@/services/rescisaoService', () => ({
-  rescisaoService: { calcularESalvar: vi.fn(), homologar: vi.fn(), obterVerbas: vi.fn().mockResolvedValue([]) },
+  rescisaoService: { calcularESalvar: vi.fn(), homologar: vi.fn() },
 }));
 
 vi.mock('@/utils/rescisaoPDF', () => ({ gerarPDFRescisao: vi.fn() }));
 
 vi.mock('@tanstack/react-query', () => ({
   useQueryClient: vi.fn(() => ({ invalidateQueries: vi.fn() })),
-  useQuery: vi.fn(() => ({ data: [], isLoading: false })),
 }));
 
 vi.mock('react-router-dom', () => ({
@@ -50,7 +49,6 @@ vi.mock('@/components/ui/separator', () => ({
 }));
 
 vi.mock('@/components/ui/button', () => ({
-  buttonVariants: () => '',
   Button: ({ children, onClick, disabled }: { children?: ReactNode; onClick?: () => void; disabled?: boolean }) => (
     <button onClick={onClick} disabled={disabled}>
       {children}
@@ -128,8 +126,8 @@ describe('DesligamentoDetailSheet', () => {
     expect(screen.getByText('Rescisão')).toBeInTheDocument();
   });
 
-  it('mostra o cartao de andamento do processo quando ha etapa', () => {
+  it('renders Etapa Atual card when etapa is set', () => {
     render(<DesligamentoDetailSheet desligamento={MOCK_DESL} open={true} onClose={vi.fn()} />);
-    expect(screen.getByText('Andamento do processo')).toBeInTheDocument();
+    expect(screen.getByText('Etapa Atual')).toBeInTheDocument();
   });
 });

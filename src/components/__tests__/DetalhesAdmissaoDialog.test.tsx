@@ -1,35 +1,6 @@
 import type { ReactNode } from 'react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-
-const { maybeSingleMock, enviarLinkMock, toastMock, workflowMock } = vi.hoisted(() => ({
-  maybeSingleMock: vi.fn(),
-  enviarLinkMock: vi.fn(),
-  toastMock: { success: vi.fn(), error: vi.fn() },
-  workflowMock: vi.fn(),
-}));
-
-vi.mock('sonner', () => ({ toast: toastMock }));
-
-// A lista de anexos dispara a própria consulta (useQuery) e tem teste dedicado
-// em ArquivosAdmissaoLista.test.tsx. Aqui ela é isolada para os testes do
-// diálogo não exigirem QueryClientProvider em cada render.
-vi.mock('@/components/admissoes/ArquivosAdmissaoLista', () => ({
-  ArquivosAdmissaoLista: () => null,
-}));
-
-vi.mock('react-router-dom', () => ({ useNavigate: () => vi.fn() }));
-
-vi.mock('@/integrations/supabase/client', () => {
-  const chain: Record<string, unknown> = {};
-  for (const m of ['select', 'eq', 'gt', 'order', 'limit']) chain[m] = () => chain;
-  chain.maybeSingle = maybeSingleMock;
-  return { supabase: { from: () => chain } };
-});
-
-vi.mock('@/services/contratacaoService', () => ({
-  contratacaoService: { enviarLinkCandidato: enviarLinkMock, transmitirESocial: vi.fn() },
-}));
+import { describe, it, expect, vi } from 'vitest';
+import { render, screen } from '@testing-library/react';
 
 vi.mock('@tanstack/react-query', async (importOriginal) => {
   const actual = await importOriginal<typeof import('@tanstack/react-query')>();
@@ -46,7 +17,11 @@ vi.mock('@/hooks/useContratacaoDigital', () => ({
 }));
 
 vi.mock('@/hooks/useAdmissaoWorkflow', () => ({
-  useAdmissaoWorkflow: workflowMock,
+  useAdmissaoWorkflow: vi.fn(() => ({ workflow: [] })),
+}));
+
+vi.mock('@/hooks/useESocial', () => ({
+  useESocial: vi.fn(() => ({ enviarEvento: vi.fn() })),
 }));
 
 vi.mock('@/hooks/useEmpresas', () => ({
@@ -77,7 +52,6 @@ vi.mock('@/components/ui/dialog', () => ({
   DialogHeader: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
   DialogTitle: ({ children }: { children?: ReactNode }) => <h2>{children}</h2>,
   DialogDescription: ({ children }: { children?: ReactNode }) => <p>{children}</p>,
-  DialogFooter: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
 }));
 
 vi.mock('@/components/ui/badge', () => ({
@@ -85,21 +59,8 @@ vi.mock('@/components/ui/badge', () => ({
 }));
 
 vi.mock('@/components/ui/button', () => ({
-  buttonVariants: () => '',
-  Button: ({
-    children,
-    onClick,
-    disabled,
-    title,
-  }: {
-    children?: ReactNode;
-    onClick?: () => void;
-    disabled?: boolean;
-    title?: string;
-  }) => (
-    <button onClick={onClick} disabled={disabled} title={title}>
-      {children}
-    </button>
+  Button: ({ children, onClick }: { children?: ReactNode; onClick?: () => void }) => (
+    <button onClick={onClick}>{children}</button>
   ),
 }));
 
@@ -142,10 +103,6 @@ const MOCK_ADMISSAO = {
 } as unknown as Tables<'admissoes'>;
 
 describe('DetalhesAdmissaoDialog', () => {
-  beforeEach(() => {
-    workflowMock.mockReturnValue({ workflow: null, isLoading: false, isError: false });
-  });
-
   it('returns null when admissao is null', () => {
     const { container } = render(<DetalhesAdmissaoDialog admissao={null} open={true} onOpenChange={vi.fn()} />);
     expect(container.firstChild).toBeNull();
@@ -158,71 +115,31 @@ describe('DetalhesAdmissaoDialog', () => {
 
   it('renders etapa badge', () => {
     render(<DetalhesAdmissaoDialog admissao={MOCK_ADMISSAO} open={true} onOpenChange={vi.fn()} />);
-    expect(screen.getByText('Docs Pendentes')).toBeInTheDocument();
+    expect(screen.getByText('documentos')).toBeInTheDocument();
   });
 
-  it('renders cargo e departamento na descrição', () => {
+  it('renders Gerenciamento de admissão digital description', () => {
     render(<DetalhesAdmissaoDialog admissao={MOCK_ADMISSAO} open={true} onOpenChange={vi.fn()} />);
-    expect(screen.getAllByText('Analista').length).toBeGreaterThanOrEqual(1);
+    expect(screen.getByText(/Gerenciamento de admissão digital/i)).toBeInTheDocument();
   });
 
-  it('renders seção Dados da admissão', () => {
+  it('renders Geral tab', () => {
     render(<DetalhesAdmissaoDialog admissao={MOCK_ADMISSAO} open={true} onOpenChange={vi.fn()} />);
-    expect(screen.getByRole('heading', { name: /Dados da admissão/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Geral/i })).toBeInTheDocument();
   });
 
-  it('renders seção Documentos', () => {
+  it('renders Documentos tab', () => {
     render(<DetalhesAdmissaoDialog admissao={MOCK_ADMISSAO} open={true} onOpenChange={vi.fn()} />);
-    expect(screen.getByRole('heading', { name: /Documentos/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Documentos/i })).toBeInTheDocument();
   });
 
-  it('renders seção Histórico', () => {
+  it('renders Histórico tab', () => {
     render(<DetalhesAdmissaoDialog admissao={MOCK_ADMISSAO} open={true} onOpenChange={vi.fn()} />);
-    expect(screen.getByRole('heading', { name: /Histórico/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Histórico/i })).toBeInTheDocument();
   });
 
-  it('copia o link do portal (sem abrir sessão do candidato) e gera token se não houver vigente', async () => {
-    maybeSingleMock.mockResolvedValueOnce({ data: null, error: null });
-    enviarLinkMock.mockResolvedValueOnce({ token: 'tok-novo' });
-    const writeText = vi.fn().mockResolvedValue(undefined);
-    Object.defineProperty(navigator, 'clipboard', { value: { writeText }, configurable: true });
-    const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
+  it('renders Ver Portal button', () => {
     render(<DetalhesAdmissaoDialog admissao={MOCK_ADMISSAO} open={true} onOpenChange={vi.fn()} />);
-    fireEvent.click(screen.getByRole('button', { name: /Copiar link do Portal/i }));
-    await waitFor(() => expect(writeText).toHaveBeenCalledWith(`${window.location.origin}/contratacao?token=tok-novo`));
-    expect(enviarLinkMock).toHaveBeenCalledWith('adm-1', 'fernanda@test.com');
-    expect(toastMock.success).toHaveBeenCalledWith('Link copiado — envie ao candidato');
-    expect(openSpy).not.toHaveBeenCalled();
-    openSpy.mockRestore();
-  });
-
-  it('desabilita o link do portal em admissão encerrada e não gera token', () => {
-    enviarLinkMock.mockClear();
-    const encerrada = { ...MOCK_ADMISSAO, etapa: 'concluida' } as Tables<'admissoes'>;
-    render(<DetalhesAdmissaoDialog admissao={encerrada} open={true} onOpenChange={vi.fn()} />);
-    const btn = screen.getByRole('button', { name: /Copiar link do Portal/i });
-    expect(btn).toBeDisabled();
-    expect(btn).toHaveAttribute('title', expect.stringMatching(/Admissão encerrada/));
-    fireEvent.click(btn);
-    expect(enviarLinkMock).not.toHaveBeenCalled();
-  });
-
-  it('não afirma histórico vazio enquanto a consulta do workflow carrega', () => {
-    workflowMock.mockReturnValue({ workflow: null, isLoading: true, isError: false });
-    render(<DetalhesAdmissaoDialog admissao={MOCK_ADMISSAO} open={true} onOpenChange={vi.fn()} />);
-    expect(screen.queryByText(/Nenhum evento registrado/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/Carregando histórico/i)).toBeInTheDocument();
-  });
-
-  it('não afirma histórico vazio quando a consulta do workflow falha', () => {
-    workflowMock.mockReturnValue({ workflow: null, isLoading: false, isError: true });
-    render(<DetalhesAdmissaoDialog admissao={MOCK_ADMISSAO} open={true} onOpenChange={vi.fn()} />);
-    expect(screen.queryByText(/Nenhum evento registrado/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/NÃO significa que não houve evento/i)).toBeInTheDocument();
-  });
-
-  it('afirma histórico vazio só quando a consulta terminou sem erro', () => {
-    render(<DetalhesAdmissaoDialog admissao={MOCK_ADMISSAO} open={true} onOpenChange={vi.fn()} />);
-    expect(screen.getByText(/Nenhum evento registrado/i)).toBeInTheDocument();
+    expect(screen.getByText(/Ver Portal/i)).toBeInTheDocument();
   });
 });

@@ -3,33 +3,39 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const serviceName = process.argv[2];
-if (!serviceName || !/^[a-z][A-Za-z0-9]*$/.test(serviceName)) {
-  console.error('Usage: node generate-service.js serviceName (camelCase)');
+if (!serviceName) {
+  console.error('Usage: node generate-service.js serviceName');
   process.exit(1);
 }
 
-const servicePath = path.join(import.meta.dirname, '../src/services', `${serviceName}Service.ts`);
+const serviceContent = `import { api } from '@/lib/api';
 
-const className = `${serviceName[0].toUpperCase()}${serviceName.slice(1)}Service`;
-const serviceContent = `import { BaseService } from './baseService';
+export const ${serviceName}Service = {
+  async listar() {
+    const { data } = await api.get('/${serviceName}');
+    return data;
+  },
 
-class ${className} extends BaseService<Record<string, unknown>> {
-  constructor() {
-    super('${serviceName}');
-  }
-}
+  async buscar(id: string) {
+    const { data } = await api.get(\`/${serviceName}/\${id}\`);
+    return data;
+  },
 
-export const ${serviceName}Service = new ${className}();
+  async criar(dados: any) {
+    const { data } = await api.post('/${serviceName}', dados);
+    return data;
+  },
+
+  async atualizar(id: string, dados: any) {
+    const { data } = await api.put(\`/${serviceName}/\${id}\`, dados);
+    return data;
+  },
+
+  async excluir(id: string) {
+    await api.delete(\`/${serviceName}/\${id}\`);
+  },
+};
 `;
 
-// 'wx' cria de forma exclusiva e atômica: não sobrescreve arquivo existente nem corre contra outro processo.
-try {
-  fs.writeFileSync(servicePath, serviceContent, { flag: 'wx' });
-} catch (err) {
-  if (err.code === 'EEXIST') {
-    console.error(`${servicePath} already exists; nothing was written.`);
-    process.exit(1);
-  }
-  throw err;
-}
+fs.writeFileSync(path.join('src/services', `${serviceName}Service.ts`), serviceContent);
 console.log(`Service ${serviceName}Service created!`);

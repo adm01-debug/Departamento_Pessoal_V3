@@ -303,7 +303,7 @@ const staticCommands: CommandItem[] = [
     description: 'Cadastrar empresa',
     icon: Plus,
     category: 'action',
-    path: '/empresas/novo',
+    path: '/empresas/nova',
     gradient: 'from-primary/80 to-primary',
   },
   {

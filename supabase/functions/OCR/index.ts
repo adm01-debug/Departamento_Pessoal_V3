@@ -5,13 +5,12 @@
 //   repassada como image_url para o gateway de IA)
 // • Erros genéricos ao cliente (antes: error.message podia vazar detalhes)
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
-import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
-import { z } from 'npm:zod@3.23.8';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { z } from 'https://esm.sh/zod@3.23.8';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 import { safeFetchWithRetry } from '../_shared/safe-fetch.ts';
-import { AI_CHAT_URL, AI_NO_THINKING, aiApiKey, aiModel } from '../_shared/aiProvider.ts';
 
 // Só buckets de documentos de identidade/admissão fazem sentido para OCR;
 // nunca aceitar um bucket arbitrário informado pelo cliente.
@@ -112,8 +111,8 @@ serve(async (req: Request): Promise<Response> => {
       return json({ success: false, error: 'URL do arquivo não obtida' }, 400);
     }
 
-    const aiKey = aiApiKey();
-    if (!aiKey) {
+    const lovableApiKey = Deno.env.get('LOVABLE_API_KEY');
+    if (!lovableApiKey) {
       return json({ success: false, error: 'Serviço OCR não configurado', code: 'OCR_NOT_CONFIGURED' }, 503);
     }
 
@@ -127,13 +126,12 @@ serve(async (req: Request): Promise<Response> => {
     const prompt = prompts[documentType] || prompts.generic;
 
     const aiResponse = await safeFetchWithRetry(
-      AI_CHAT_URL,
+      'https://api.lovable.dev/v1/chat/completions',
       {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${aiKey}` },
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${lovableApiKey}` },
         body: JSON.stringify({
-          model: aiModel(),
-          ...AI_NO_THINKING,
+          model: 'google/gemini-2.5-flash',
           messages: [{ role: 'user', content: [{ type: 'text', text: prompt }, { type: 'image_url', image_url: { url: imageUrl } }] }],
           max_tokens: 1000,
         }),

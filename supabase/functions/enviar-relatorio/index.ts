@@ -2,8 +2,8 @@ import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import {
   createClient,
   type SupabaseClient,
-} from "npm:@supabase/supabase-js@2.112.4";
-import { z } from "npm:zod@3.23.8";
+} from "https://esm.sh/@supabase/supabase-js@2";
+import { z } from "https://esm.sh/zod@3.23.8";
 import { verifyCsrf } from "../_shared/csrf.ts";
 import { captureException } from "../_shared/sentry.ts";
 import {
@@ -27,7 +27,6 @@ import {
 } from "./internalDispatch.ts";
 import { requireCompleteReportRows, toCsv } from "./reportContent.ts";
 import { reportEmailPayload, scheduledReportPath, stableJson } from './dispatchPayload.ts';
-import { checkRateLimit, rateLimitResponse } from "../_shared/rateLimit.ts";
 
 /**
  * enviar-relatorio — Onda 20 hardening
@@ -279,6 +278,9 @@ serve(async (req: Request): Promise<Response> => {
       if (authz.denied) return authz.denied;
     }
 
+    const { checkRateLimit, rateLimitResponse } = await import(
+      "../_shared/rateLimit.ts"
+    );
     const rl = await checkRateLimit(admin, {
       key: `enviar-relatorio:${userId}`,
       limit: 5,
@@ -454,7 +456,7 @@ serve(async (req: Request): Promise<Response> => {
             : {}),
         },
         body: JSON.stringify({
-          from: Deno.env.get("EMAIL_FROM") || "Sistema DP <onboarding@resend.dev>",
+          from: "Sistema DP <onboarding@resend.dev>",
           to: [body.emailDestinatario],
           subject,
           html,

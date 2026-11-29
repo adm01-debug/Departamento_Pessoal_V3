@@ -294,9 +294,6 @@ jobs:
     needs: changes
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # Edge Functions não usam package.json: bump do front não pode quebrar --frozen.
-    env:
-      DENO_NO_PACKAGE_JSON: '1'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         if: github.event_name != 'pull_request' || needs.changes.outputs.edge == 'true'
@@ -378,8 +375,6 @@ jobs:
           node scripts/audit-security-config.mjs
           node scripts/audit-required-checks.mjs
           node scripts/audit-bridge-frontend-contract.mjs
-          node scripts/ratchet-any.mjs
-          node --test scripts/tests/audit-baseline-portabilidade.test.mjs
           node scripts/validate-plan-50.mjs
           node scripts/audit-canonical-project.mjs
           node scripts/audit-migration-style.mjs
@@ -395,9 +390,6 @@ jobs:
         run: bash scripts/tests/lockfile-single.test.sh
       - name: Paridade package.json ↔ package-lock.json (W98)
         run: bash scripts/tests/lockfile-parity.test.sh
-      - name: Testes do coletor do relógio de ponto (Python, sem dependência)
-        # Lógica pura de tools/coletor-ponto-atecsoft (sem banco Firebird nem rede).
-        run: python3 -m unittest discover -s tools/coletor-ponto-atecsoft/tests
       - name: Resumo dos contratos (GITHUB_STEP_SUMMARY)
         if: always()
         run: |
@@ -406,10 +398,8 @@ jobs:
             echo "| Script | Status |"
             echo "|--------|--------|"
             echo "| workflows-contract | ${{ job.status }} |"
-            echo "| baseline-portabilidade | ${{ job.status }} |"
             echo "| lockfile-single | ${{ job.status }} |"
             echo "| lockfile-parity | ${{ job.status }} |"
-            echo "| coletor-ponto (python) | ${{ job.status }} |"
           } >> "$GITHUB_STEP_SUMMARY"
 
   p0-database-migrations:
@@ -505,7 +495,7 @@ jobs:
       github.event_name == 'workflow_dispatch' ||
       (github.event_name == 'pull_request' &&
        github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-24.04 # ubuntu-latest=26.04 não tem postgresql-client-16 (W41)
+    runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
       DATABASE_URL: ${{ secrets.SUPABASE_DB_URL_READONLY }}
@@ -592,30 +582,6 @@ jobs:
         # quebra só aparece em runtime como PGRST200. Também reprova FKs
         # duplicadas, que reintroduzem a ambiguidade de relacionamento.
         run: node scripts/audit-embed-hints.mjs
-      - name: Contrato do gate de drift (--warn-only em pull_request)
-        # Roda o script de verdade com um psql falso e ledger vazio: prova que
-        # migration sem registro reprova em main e vira aviso em PR. É puro
-        # (não toca banco), então roda mesmo sem o alvo canônico disponível.
-        run: npm run test:drift-gate
-      - name: Migration no repositório sem registro no ledger de produção
-        if: steps.db-access.outputs.skip_live != 'true'
-        # A-036: o lote de hardening de RLS de 19-31/07/2026 ficou no
-        # repositório sem nunca ter rodado em produção, e nenhum gate
-        # comparava repositório x banco vivo — todo achado "corrigido no
-        # código" nesse intervalo era enganoso. Este é o único script do job
-        # que lê `supabase_migrations.schema_migrations` (metadado de
-        # escrituração, não dado de negócio).
-        # Corte em 13/10/2026: antes disso a convenção de gravar no ledger
-        # nunca foi seguida de forma consistente (a maior parte do histórico
-        # foi aplicada por um caminho que não escreve nessa tabela), então
-        # avaliar o histórico inteiro reprovaria ~40% das migrations. Daqui
-        # pra frente, migration nova que entrar no repo sem registro reprova.
-        # Em pull_request o achado é aviso (--warn-only): o canonical-
-        # migrations.yml só aceita `apply` a partir de `main`, então nenhuma
-        # PR que adiciona migration consegue satisfazer o gate antes do merge
-        # — reprovar ali bloquearia toda PR de migration por construção. Em
-        # push na main o gate reprova de verdade.
-        run: node scripts/audit-schema-drift.mjs --since=20261013 ${{ github.event_name == 'pull_request' && '--warn-only' || '' }}
       - name: Resumo da integridade do banco (GITHUB_STEP_SUMMARY)
         if: always()
         run: |
@@ -664,7 +630,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+      - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v4.6.0
         with:
           fail-on-severity: high
           deny-licenses: GPL-2.0, GPL-3.0, AGPL-3.0

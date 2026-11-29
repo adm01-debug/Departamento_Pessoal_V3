@@ -17,7 +17,6 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
-import { useAuth } from '@/hooks/useAuth';
 
 interface QuickAction {
   label: string;
@@ -25,8 +24,6 @@ interface QuickAction {
   path: string;
   desc: string;
   gradient: string;
-  /** Só admin/RH: RLS de `ferias` só permite INSERT com pode_gerir_rh. */
-  somenteRh?: boolean;
 }
 
 const actions: QuickAction[] = [
@@ -55,9 +52,8 @@ const actions: QuickAction[] = [
     label: 'Solicitar Férias',
     icon: Calendar,
     gradient: 'from-primary-glow to-primary',
-    path: '/ferias?solicitar=1',
+    path: '/ferias',
     desc: 'Nova solicitação',
-    somenteRh: true,
   },
   {
     label: 'Obrigações Fiscais',
@@ -99,9 +95,6 @@ const actions: QuickAction[] = [
 
 export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const navigate = useNavigate();
-  const { isAdmin, hasRole } = useAuth();
-  const podeSolicitarFerias = isAdmin || hasRole('rh');
-  const visibleActions = actions.filter((action) => !action.somenteRh || podeSolicitarFerias);
 
   const handleAction = (path: string) => {
     onOpenChange(false);
@@ -138,7 +131,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
                   <Zap className="h-5 w-5 text-primary" />
                 </div>
                 <div>
-                  <h2 className="text-h2 font-display font-medium">Ações Rápidas</h2>
+                  <h2 className="text-h2 font-display font-bold">Ações Rápidas</h2>
                   <p className="text-caption text-muted-foreground">O que você deseja fazer agora?</p>
                 </div>
               </div>
@@ -154,7 +147,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
             </div>
 
             <div className="grid grid-cols-2 gap-3 mb-4">
-              {visibleActions.map((action, i) => (
+              {actions.map((action, i) => (
                 <motion.button
                   key={action.path}
                   initial={{ opacity: 0, scale: 0.9 }}
@@ -169,7 +162,7 @@ export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOp
                     <action.icon className="h-4 w-4" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-xs font-medium truncate">{action.label}</p>
+                    <p className="text-xs font-bold truncate">{action.label}</p>
                     <p className="text-[9px] text-muted-foreground truncate">{action.desc}</p>
                   </div>
                 </motion.button>

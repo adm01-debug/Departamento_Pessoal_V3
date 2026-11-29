@@ -121,17 +121,8 @@ function emitStructured(entry: LogEntry): void {
       console.debug(tag, entry.mensagem, entry.contexto);
     }
   } else {
-    // Em prod, JSON puro para ingestão. O build remove console.log/debug/info/trace
-    // (vite.config.ts, manualPureFunctions) e mantém console.error/warn: erros e
-    // avisos precisam sair por eles para não sumirem do log de produção.
-    const linha = JSON.stringify(payload);
-    if (entry.nivel === 'error' || entry.nivel === 'fatal') {
-      console.error(linha);
-    } else if (entry.nivel === 'warn') {
-      console.warn(linha);
-    } else {
-      console.info(linha);
-    }
+    // Em prod, JSON puro para ingestão
+    console.log(JSON.stringify(payload));
   }
 }
 
@@ -185,12 +176,8 @@ export const loggerService = {
     // senha ou bootstrap sem sessão só cria uma segunda falha de telemetria e
     // não consegue registrar nada. O evento continua emitido localmente pelo
     // logger estruturado e será persistido normalmente após autenticação.
-    // Chamar como método de `auth`: o GoTrueClient usa `this` dentro de
-    // getSession; extraída solta, ela lança e nenhum lote chegava ao banco.
-    const auth = (
-      supabase as { auth?: { getSession?: () => Promise<{ data: { session: unknown } | null }> } } | undefined
-    )?.auth;
-    if (typeof auth?.getSession !== 'function') {
+    const getSession = (supabase as { auth?: { getSession?: unknown } } | undefined)?.auth?.getSession;
+    if (typeof getSession !== 'function') {
       if (import.meta.env.DEV) {
         console.debug('[logger] sessão indisponível — descartando lote remoto.');
       }
@@ -198,7 +185,7 @@ export const loggerService = {
     }
 
     try {
-      const { data } = await auth.getSession();
+      const { data } = await getSession();
       if (!data?.session) {
         if (import.meta.env.DEV) {
           console.debug('[logger] sem sessão — descartando lote remoto.');

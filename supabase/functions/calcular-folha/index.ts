@@ -6,7 +6,7 @@
 // • Precisão financeira via helper round2 + banker-safe
 // • Auditoria PAYROLL_CALC em audit_log
 // • Sem vazamento de PII em erros; captureException em falhas
-import { createClient } from "npm:@supabase/supabase-js@2.112.4";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { validateRequest, corsHeaders, createErrorResponse } from '../_shared/contract.ts';
 import { calcularFolhaSchema } from '../_shared/schemas/common.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
@@ -383,10 +383,8 @@ Deno.serve(async (req) => {
       // agregação aplicada no lote do front (calculoLoteService).
       const { data: pensoesRows, error: pensoesErr } = await admin
         .from('pensoes')
-        // O banco ao vivo não tem `pensoes.empresa_id` (42703): filtra pela
-        // empresa do colaborador via inner join.
-        .select('colaborador_id, percentual, valor_fixo, beneficiario, colaboradores!pensoes_colaborador_id_fkey!inner(empresa_id)')
-        .eq('colaboradores.empresa_id', empresa_id)
+        .select('colaborador_id, percentual, valor_fixo, beneficiario')
+        .eq('empresa_id', empresa_id)
         .eq('ativo', true)
         .in('colaborador_id', colabIds);
       if (pensoesErr) throw pensoesErr;

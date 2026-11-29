@@ -72,14 +72,14 @@ describe('PagamentoBancarioWizard', () => {
     expect(button).toBeDisabled();
   });
 
-  it('renders Arquivo de Pagamento heading', () => {
+  it('renders Liquidação de Folha heading', () => {
     render(<PagamentoBancarioWizard folhaId="f-001" />);
-    expect(screen.getByText('Arquivo de Pagamento')).toBeInTheDocument();
+    expect(screen.getByText('Liquidação de Folha')).toBeInTheDocument();
   });
 
-  it('renders Lote PIX ou Remessa CNAB subtitle', () => {
+  it('renders Ambiente de Operações Bancárias subtitle', () => {
     render(<PagamentoBancarioWizard folhaId="f-001" />);
-    expect(screen.getByText('Lote PIX ou Remessa CNAB')).toBeInTheDocument();
+    expect(screen.getByText(/Ambiente de Operações Bancárias/i)).toBeInTheDocument();
   });
 
   it('renders Lote PIX option', () => {

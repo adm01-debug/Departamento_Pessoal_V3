@@ -282,10 +282,7 @@ Deno.test("listas: sanidade e disjunção", () => {
   ok(TABLE_DENYLIST.size >= 15, "denylist com tamanho esperado");
   // A lista cobre o contrato de produção do frontend, mas continua fechada:
   // rotinas de lockout, IP, rate-limit e manutenção não atravessam o bridge.
-  // Teto = alarme de crescimento da lista aberta, não orçamento a gastar:
-  // 121 entradas desde a inclusão de alert_stale_backup (painel de backup
-  // do Admin Operação) — subir este número exige justificar a RPC nova.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 125, "rpc allowlist com tamanho esperado");
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 100, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });
@@ -337,37 +334,6 @@ Deno.test("single: ausente tem semântica de array (não-single)", () => {
   ok(parsed.success, "body sem single deve passar");
   ok(parsed.data?.single === undefined, "single ausente é undefined");
   // O handler trata undefined como não-single (PostgREST default = array)
-});
-
-Deno.test("single: maybeSingle true é aceito em SELECT", () => {
-  const parsed = BodySchema.safeParse({
-    action: "select",
-    table: "colaboradores",
-    maybeSingle: true,
-  });
-  ok(parsed.success, "body com maybeSingle=true deve passar validação");
-  ok(parsed.data?.maybeSingle === true, "valor maybeSingle=true preservado");
-});
-
-Deno.test("single: maybeSingle false explícito é aceito", () => {
-  const parsed = BodySchema.safeParse({
-    action: "select",
-    table: "colaboradores",
-    maybeSingle: false,
-  });
-  ok(parsed.success, "body com maybeSingle=false deve passar validação");
-  ok(parsed.data?.maybeSingle === false, "valor maybeSingle=false preservado");
-});
-
-Deno.test("single: maybeSingle tipos não-boolean são rejeitados", () => {
-  for (const v of ["true", 1, 0, null, {}, [], "yes"]) {
-    const parsed = BodySchema.safeParse({
-      action: "select",
-      table: "colaboradores",
-      maybeSingle: v as unknown,
-    });
-    ok(!parsed.success, `maybeSingle=${JSON.stringify(v)} deve ser rejeitado`);
-  }
 });
 
 Deno.test("single: zero rows com single=true resultaria em PGRST116", () => {

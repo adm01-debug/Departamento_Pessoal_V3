@@ -4,12 +4,9 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useDataAccessLog } from '@/hooks/useDataAccessLog';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { usePiiMask } from '@/hooks/usePiiMask';
-import { usePDFExport } from '@/hooks/usePDFExport';
-import { useProximosEventos } from '@/hooks/useProximosEventos';
 import { useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { AnimatedTabsList, AnimatedTabsTrigger } from '@/components/ui/animated-tabs';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Spinner } from '@/components/ui/spinner';
@@ -29,13 +26,6 @@ import {
   Stethoscope,
   User as UserIcon,
   Gift,
-  GitCommitVertical,
-  Clock,
-  UserPlus,
-  AlertTriangle,
-  GraduationCap,
-  HeartPulse,
-  FileWarning,
 } from 'lucide-react';
 import {
   DependentesTab,
@@ -53,31 +43,9 @@ import {
   EstagiarioTab,
   HistoricoContratosTab,
   ColaboradorHistory,
-  HistoricoColaborador,
   BeneficiosTab,
   ColaboradorDocuments,
-  TrabalhoHierarquiaTab,
-  JornadaPontoTab,
-  FeriasResumoTab,
-  DesenvolvimentoResumoTab,
-  DocumentosComplianceResumoTab,
-  HoleritesTab,
-  CamposCustomizadosTab,
-  SSTResumoTab,
-  FinanceiroKpiRow,
-  ResumoRemuneracaoCard,
-  HoleritesPreviewCard,
-  FinanceiroPendenciasCard,
 } from '@/components/colaborador-detalhes';
-import { RecontratarColaboradorDialog } from '@/components/colaboradores/RecontratarColaboradorDialog';
-import { PendenciasDialog, type PendenciaItem } from '@/components/colaborador-detalhes/PendenciasDialog';
-import { ProximosEventosDialog, type EventoDetalhado } from '@/components/colaborador-detalhes/ProximosEventosDialog';
-import { AfastamentosTab } from '@/components/colaborador-detalhes/AfastamentosTab';
-import { DadosPessoaisTab } from '@/components/colaborador-detalhes/DadosPessoaisTab';
-import { destinoPendencia, destinoEvento, type DestinoDossie } from '@/components/colaborador-detalhes/destinosDossie';
-import { format } from 'date-fns';
-import { parseDateLocalISO, todayLocalISO } from '@/utils/dateLocal';
-import { usePendenciasColaborador } from '@/hooks/usePendenciasColaborador';
 import { Card, CardContent } from '@/components/ui/card';
 import {
   DropdownMenu,
@@ -88,19 +56,14 @@ import {
 
 export default function ColaboradorDetalhesPage() {
   const pii = usePiiMask();
-  const { exportarPDF } = usePDFExport();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const { empresaAtual } = useEmpresas();
   const [activeMainTab, setActiveMainTab] = useState('geral');
-  const [activePessoalTab, setActivePessoalTab] = useState('identificacao');
-  const [activeProfissionalTab, setActiveProfissionalTab] = useState('trabalho');
+  const [activePessoalTab, setActivePessoalTab] = useState('dependentes');
+  const [activeProfissionalTab, setActiveProfissionalTab] = useState('historico');
   const [activeFinanceiroTab, setActiveFinanceiroTab] = useState('contas');
-  const [activeDocumentosTab, setActiveDocumentosTab] = useState('compliance');
-  const [activeJornadaTab, setActiveJornadaTab] = useState('ponto');
-  const [recontratarAberto, setRecontratarAberto] = useState(false);
-  const [pendenciasAberto, setPendenciasAberto] = useState(false);
-  const [eventosAberto, setEventosAberto] = useState(false);
+  const [activeDocumentosTab, setActiveDocumentosTab] = useState('pessoais');
 
   const { data: colaborador, isLoading } = useQuery({
     queryKey: ['colaborador', id, empresaAtual?.id],
@@ -109,94 +72,6 @@ export default function ColaboradorDetalhesPage() {
   });
 
   useDataAccessLog('colaboradores', id, colaborador?.empresa_id);
-
-  const proximosEventos = useProximosEventos(id!, empresaAtual?.id);
-
-  // Pendencias do dossie — resgate da branch `muri`. O hook decide O QUE e
-  // pendencia; a pagina decide o ICONE e PARA ONDE o "Resolver agora" leva,
-  // porque so ela conhece as abas e as rotas.
-  const { pendencias } = usePendenciasColaborador(id!, empresaAtual?.id);
-
-  // Aplica o destino: aba principal E sub-aba. Os dois estados sao
-  // independentes, por isso as duas trocas tem de acontecer juntas.
-  const irPara = (d: DestinoDossie) => {
-    setActiveMainTab(d.principal);
-    if (!d.sub) return;
-    if (d.principal === 'jornada') setActiveJornadaTab(d.sub);
-    else if (d.principal === 'profissional') setActiveProfissionalTab(d.sub);
-    else if (d.principal === 'documentos') setActiveDocumentosTab(d.sub);
-    else if (d.principal === 'pessoal') setActivePessoalTab(d.sub);
-    else if (d.principal === 'financeiro') setActiveFinanceiroTab(d.sub);
-  };
-  const ICONE_PENDENCIA = {
-    ponto: Clock,
-    onboarding: GraduationCap,
-    aso: HeartPulse,
-    documentos: FileWarning,
-  } as const;
-  const pendenciasDetalhadas: PendenciaItem[] = pendencias.map((p) => ({
-    icon: ICONE_PENDENCIA[p.chave],
-    texto: p.texto,
-    contexto: p.contexto,
-    itens: p.itens,
-    severidade: p.severidade,
-    // Aba principal E sub-aba: trocar so a principal deixa a sub-aba no padrao
-    // dela, entao o botao prometia um destino e entregava outro. Achado do
-    // Devin e do Codex na #641; o mesmo defeito veio da #639, corrigido aqui.
-    onClick: () => irPara(destinoPendencia(p.chave)),
-  }));
-
-  // Proximos Eventos — o cartao da aba Geral era TEXTO FIXO ("Periodo vence em
-  // 45 dias", "ASO em conformidade") mesmo com `useProximosEventos` ja
-  // carregado na pagina e alimentando a timeline. Agora o cartao le os eventos
-  // de verdade, e o detalhe abre no dialogo resgatado da `muri`.
-  const ICONE_EVENTO: Record<string, typeof Calendar> = {
-    experiencia: Clock,
-    ferias_vencimento: Calendar,
-    ferias_inicio: Calendar,
-    aso: Stethoscope,
-    documento: FileWarning,
-    onboarding: GraduationCap,
-  };
-  // Por que cada evento importa, em portugues de RH. O hook nao preenche
-  // `descricao` (campo opcional, nunca setado), entao o texto mora aqui.
-  const CONTEXTO_EVENTO: Record<string, string> = {
-    experiencia:
-      'Fim do periodo de experiencia. Depois desta data o contrato passa a ser por prazo indeterminado: se a intencao for nao efetivar, a rescisao precisa acontecer ANTES do prazo, senao incide aviso previo e multa do FGTS.',
-    ferias_vencimento:
-      'Limite legal para conceder as ferias deste periodo aquisitivo (CLT art. 134). Passando a data, a empresa paga em dobro.',
-    ferias_inicio:
-      'Inicio de ferias ja programadas. O aviso ao colaborador deve sair com 30 dias de antecedencia e o pagamento, 2 dias antes do inicio.',
-    aso: 'Vencimento do Atestado de Saude Ocupacional. Pela NR-7 (PCMSO), o exame precisa ser renovado antes de vencer.',
-    documento:
-      'Vencimento de documento pessoal cadastrado. Documento vencido trava compliance, beneficios e auditoria.',
-    onboarding:
-      'Prazo de tarefa do plano de integracao. Atraso pode travar acessos, equipamentos e beneficios do periodo de adaptacao.',
-  };
-  function quandoLabel(dataISO: string): string {
-    const d = parseDateLocalISO(dataISO);
-    const hoje = parseDateLocalISO(todayLocalISO());
-    if (!d || !hoje) return '';
-    const dias = Math.round((d.getTime() - hoje.getTime()) / 86400000);
-    if (dias < 0) return 'atrasado';
-    if (dias === 0) return 'hoje';
-    if (dias === 1) return 'amanha';
-    return `em ${dias} dias`;
-  }
-  function dataBRevento(dataISO: string): string {
-    const d = parseDateLocalISO(dataISO);
-    return d ? format(d, 'dd/MM/yyyy') : '—';
-  }
-  const eventosDetalhados: EventoDetalhado[] = proximosEventos.eventos.map((e) => ({
-    icon: ICONE_EVENTO[e.tipo] ?? Calendar,
-    titulo: e.titulo,
-    categoria: e.categoria,
-    dataFormatada: dataBRevento(e.data),
-    quandoLabel: quandoLabel(e.data),
-    badge: e.badge,
-    contexto: e.descricao ?? CONTEXTO_EVENTO[e.tipo] ?? '',
-    onClick: () => irPara(destinoEvento(e.tipo)),
-  }));
 
   if (isLoading)
     return (
@@ -220,7 +95,7 @@ export default function ColaboradorDetalhesPage() {
               variant="outline"
               size="sm"
               className="rounded-xl border-primary/30 text-primary hover:bg-primary/5"
-              onClick={() => navigate(`/colaboradores/editar/${id}`)}
+              onClick={() => navigate(`/colaboradores/${id}/editar`)}
             >
               <Edit className="h-4 w-4 mr-1.5" /> Editar Perfil
             </Button>
@@ -231,42 +106,12 @@ export default function ColaboradorDetalhesPage() {
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="rounded-xl">
-                <DropdownMenuItem
-                  className="gap-2 cursor-pointer"
-                  onSelect={() =>
-                    void exportarPDF(
-                      `Ficha - ${colaborador.nome_completo}`,
-                      [
-                        { Campo: 'Nome', Valor: colaborador.nome_completo },
-                        { Campo: 'CPF', Valor: colaborador.cpf ? pii.cpf(colaborador.cpf) : '—' },
-                        { Campo: 'Cargo', Valor: colaborador.cargo || '—' },
-                        { Campo: 'Departamento', Valor: colaborador.departamento || '—' },
-                        { Campo: 'Status', Valor: colaborador.status || '—' },
-                        { Campo: 'Admissão', Valor: colaborador.data_admissao || '—' },
-                        {
-                          Campo: 'Salário Base',
-                          Valor: Number(colaborador.salario_base).toLocaleString('pt-BR', {
-                            style: 'currency',
-                            currency: 'BRL',
-                          }),
-                        },
-                        { Campo: 'E-mail', Valor: colaborador.email ? pii.email(colaborador.email) : '—' },
-                        {
-                          Campo: 'Cidade/UF',
-                          Valor: colaborador.cidade ? `${colaborador.cidade} - ${colaborador.uf ?? ''}` : '—',
-                        },
-                      ],
-                      ['Campo', 'Valor']
-                    )
-                  }
-                >
+                <DropdownMenuItem className="gap-2 cursor-pointer">
                   <FileText className="h-4 w-4" /> Exportar Ficha (PDF)
                 </DropdownMenuItem>
-                {colaborador.status === 'desligado' && (
-                  <DropdownMenuItem className="gap-2 cursor-pointer" onSelect={() => setRecontratarAberto(true)}>
-                    <UserPlus className="h-4 w-4" /> Recontratar Colaborador
-                  </DropdownMenuItem>
-                )}
+                <DropdownMenuItem className="gap-2 cursor-pointer text-destructive">
+                  <MoreHorizontal className="h-4 w-4" /> Outras Ações
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
           </div>
@@ -320,46 +165,29 @@ export default function ColaboradorDetalhesPage() {
 
         {/* Master Tabs */}
         <Tabs value={activeMainTab} onValueChange={setActiveMainTab} className="space-y-6">
-          {/* Indicador deslizante entre abas, resgatado da PR #546 (muri),
-              AnimatedDossieTabs.tsx. A muri trazia um componente NOVO; a main já
-              tem o mesmo recurso em ui/animated-tabs.tsx, usado por Avaliação e
-              Premiações — então aqui se APLICA o que existe em vez de duplicar.
-              Os 9 valores, ícones e rótulos são os mesmos de antes. */}
-          <AnimatedTabsList
-            value={activeMainTab}
-            onValueChange={setActiveMainTab}
-            containerClassName="bg-muted/50 rounded-xl p-1 border border-border/30 w-full overflow-x-auto no-scrollbar"
-            highlightClassName="rounded-lg bg-background shadow-xs"
-            listClassName="flex w-full items-center justify-start text-muted-foreground"
-          >
-            <AnimatedTabsTrigger value="geral" className="rounded-lg font-body px-6 gap-2">
+          <TabsList className="bg-muted/50 rounded-xl p-1 border border-border/30 w-full justify-start overflow-x-auto no-scrollbar">
+            <TabsTrigger value="geral" className="rounded-lg font-body px-6 gap-2">
               <Info className="h-4 w-4" /> Resumo
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="pessoal" className="rounded-lg font-body px-6 gap-2">
+            </TabsTrigger>
+            <TabsTrigger value="pessoal" className="rounded-lg font-body px-6 gap-2">
               <Users className="h-4 w-4" /> Pessoal
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="profissional" className="rounded-lg font-body px-6 gap-2">
+            </TabsTrigger>
+            <TabsTrigger value="profissional" className="rounded-lg font-body px-6 gap-2">
               <Briefcase className="h-4 w-4" /> Carreira
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="jornada" className="rounded-lg font-body px-6 gap-2">
-              <Clock className="h-4 w-4" /> Jornada & Ponto
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="financeiro" className="rounded-lg font-body px-6 gap-2">
+            </TabsTrigger>
+            <TabsTrigger value="financeiro" className="rounded-lg font-body px-6 gap-2">
               <Landmark className="h-4 w-4" /> Financeiro
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="documentos" className="rounded-lg font-body px-6 gap-2">
+            </TabsTrigger>
+            <TabsTrigger value="documentos" className="rounded-lg font-body px-6 gap-2">
               <FileText className="h-4 w-4" /> Documentação
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="beneficios" className="rounded-lg font-body px-6 gap-2">
+            </TabsTrigger>
+            <TabsTrigger value="beneficios" className="rounded-lg font-body px-6 gap-2">
               <Gift className="h-4 w-4" /> Benefícios
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="historico" className="rounded-lg font-body px-6 gap-2">
+            </TabsTrigger>
+            <TabsTrigger value="historico" className="rounded-lg font-body px-6 gap-2">
               <HistoryIcon className="h-4 w-4" /> Histórico
-            </AnimatedTabsTrigger>
-            <AnimatedTabsTrigger value="timeline" className="rounded-lg font-body px-6 gap-2">
-              <GitCommitVertical className="h-4 w-4" /> Timeline
-            </AnimatedTabsTrigger>
-          </AnimatedTabsList>
+            </TabsTrigger>
+          </TabsList>
 
           <TabsContent value="geral">
             {activeMainTab === 'geral' && (
@@ -407,80 +235,31 @@ export default function ColaboradorDetalhesPage() {
                   </CardContent>
                 </Card>
 
-                {pendenciasDetalhadas.length > 0 && (
-                  <Card className="border border-warning/30 rounded-2xl overflow-hidden shadow-elevated">
-                    <CardContent className="p-6 space-y-4">
-                      <div className="flex items-center gap-2 font-display font-bold text-lg">
-                        <AlertTriangle className="h-5 w-5 text-warning" /> Pendências
-                        <Badge variant="warning" size="sm" className="ml-auto">
-                          {pendenciasDetalhadas.length}
-                        </Badge>
-                      </div>
-                      <ul className="space-y-2">
-                        {pendenciasDetalhadas.map((p) => (
-                          <li key={p.texto} className="flex items-center gap-3 text-sm">
-                            <p.icon
-                              className={`h-4 w-4 shrink-0 ${p.severidade === 'alta' ? 'text-destructive' : 'text-warning'}`}
-                            />
-                            <span className="min-w-0">{p.texto}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      <Button variant="outline" size="sm" className="w-full" onClick={() => setPendenciasAberto(true)}>
-                        Ver detalhes
-                      </Button>
-                    </CardContent>
-                  </Card>
-                )}
-
                 <Card className="border border-border/30 rounded-2xl overflow-hidden shadow-elevated">
                   <CardContent className="p-6 space-y-6">
                     <div className="flex items-center gap-2 font-display font-bold text-lg">
                       <Calendar className="h-5 w-5 text-primary" /> Próximos Eventos
                     </div>
-                    {/* Dados REAIS de `useProximosEventos`. Antes isto era texto fixo
-                        ("Período vence em 45 dias", "ASO em conformidade") — dizia
-                        conformidade mesmo para quem tinha ASO vencido. O hook
-                        distingue lista vazia de falha de carga (`isError`), e o
-                        cartão respeita essa diferença: ver o comentário em
-                        `ProximosEventosResultado`. */}
-                    {proximosEventos.isError ? (
-                      <p className="text-xs text-muted-foreground">
-                        Não foi possível carregar os próximos eventos. A lista pode estar incompleta.
-                      </p>
-                    ) : eventosDetalhados.length === 0 ? (
-                      <p className="text-xs text-muted-foreground">
-                        {proximosEventos.isLoading ? 'Carregando…' : 'Nenhum evento futuro identificado.'}
-                      </p>
-                    ) : (
-                      <div className="space-y-3">
-                        {eventosDetalhados.slice(0, 3).map((e) => (
-                          <div
-                            key={`${e.titulo}-${e.dataFormatada}`}
-                            className="flex items-center gap-3 p-3 rounded-xl border border-border/30 bg-muted/20"
-                          >
-                            <div className="h-8 w-8 rounded-lg bg-primary/10 flex items-center justify-center shrink-0">
-                              <e.icon className="h-4 w-4 text-primary" />
-                            </div>
-                            <div className="min-w-0 flex-1">
-                              <p className="text-xs font-bold truncate">{e.titulo}</p>
-                              <p className="text-[10px] text-muted-foreground">
-                                {e.dataFormatada}
-                                {e.quandoLabel ? ` · ${e.quandoLabel}` : ''}
-                              </p>
-                            </div>
-                            <Badge variant={e.badge.tone} size="sm" className="shrink-0">
-                              {e.badge.label}
-                            </Badge>
-                          </div>
-                        ))}
-                        <Button variant="outline" size="sm" className="w-full" onClick={() => setEventosAberto(true)}>
-                          {eventosDetalhados.length > 3
-                            ? `Ver todos os ${eventosDetalhados.length} eventos`
-                            : 'Ver detalhes'}
-                        </Button>
+                    <div className="space-y-4">
+                      <div className="flex items-center gap-3 p-3 rounded-xl border border-warning/20 bg-warning/5">
+                        <div className="h-8 w-8 rounded-lg bg-warning/10 flex items-center justify-center">
+                          <Calendar className="h-4 w-4 text-warning" />
+                        </div>
+                        <div>
+                          <p className="text-xs font-bold">Férias</p>
+                          <p className="text-[10px] text-muted-foreground">Período vence em 45 dias</p>
+                        </div>
                       </div>
-                    )}
+                      <div className="flex items-center gap-3 p-3 rounded-xl border border-success/20 bg-success/5">
+                        <div className="h-8 w-8 rounded-lg bg-success/10 flex items-center justify-center">
+                          <Stethoscope className="h-4 w-4 text-success" />
+                        </div>
+                        <div>
+                          <p className="text-xs font-bold">Exame Periódico</p>
+                          <p className="text-[10px] text-muted-foreground">ASO em conformidade</p>
+                        </div>
+                      </div>
+                    </div>
                   </CardContent>
                 </Card>
               </div>
@@ -490,12 +269,6 @@ export default function ColaboradorDetalhesPage() {
           <TabsContent value="pessoal">
             <Tabs value={activePessoalTab} onValueChange={setActivePessoalTab} className="space-y-4">
               <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border/20 rounded-none w-full justify-start overflow-x-auto no-scrollbar">
-                <TabsTrigger
-                  value="identificacao"
-                  className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
-                >
-                  Identificação
-                </TabsTrigger>
                 <TabsTrigger
                   value="dependentes"
                   className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
@@ -521,15 +294,6 @@ export default function ColaboradorDetalhesPage() {
                   Estrangeiro
                 </TabsTrigger>
               </TabsList>
-              {/* Resgatada da `muri`, onde mostrava CPF, RG, e-mail, telefone e
-                  endereço SEM máscara (0 usos de usePiiMask). Aqui cada campo
-                  passa pelo contrato de PII da main. Antes disso, nome social,
-                  RG, estado civil, e-mail pessoal, CEP, logradouro e
-                  complemento não apareciam em lugar nenhum do dossiê — só
-                  abrindo o formulário de edição. */}
-              <TabsContent value="identificacao">
-                {activePessoalTab === 'identificacao' && <DadosPessoaisTab colaborador={colaborador} />}
-              </TabsContent>
               <TabsContent value="dependentes">
                 {activePessoalTab === 'dependentes' && <DependentesTab colaboradorId={id!} />}
               </TabsContent>
@@ -546,12 +310,6 @@ export default function ColaboradorDetalhesPage() {
           <TabsContent value="profissional">
             <Tabs value={activeProfissionalTab} onValueChange={setActiveProfissionalTab} className="space-y-4">
               <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border/20 rounded-none w-full justify-start overflow-x-auto no-scrollbar">
-                <TabsTrigger
-                  value="trabalho"
-                  className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
-                >
-                  Trabalho &amp; Hierarquia
-                </TabsTrigger>
                 <TabsTrigger
                   value="historico"
                   className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
@@ -577,27 +335,12 @@ export default function ColaboradorDetalhesPage() {
                   Formação
                 </TabsTrigger>
                 <TabsTrigger
-                  value="desenvolvimento"
-                  className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
-                >
-                  Desenvolvimento
-                </TabsTrigger>
-                <TabsTrigger
                   value="aso"
                   className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
                 >
                   ASO / Exames
                 </TabsTrigger>
-                <TabsTrigger
-                  value="sst"
-                  className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
-                >
-                  SST
-                </TabsTrigger>
               </TabsList>
-              <TabsContent value="trabalho">
-                {activeProfissionalTab === 'trabalho' && <TrabalhoHierarquiaTab colaboradorId={id!} />}
-              </TabsContent>
               <TabsContent value="historico">
                 {activeProfissionalTab === 'historico' && <HistoricoSalarialTab colaboradorId={id!} />}
               </TabsContent>
@@ -610,67 +353,11 @@ export default function ColaboradorDetalhesPage() {
               <TabsContent value="formacao">
                 {activeProfissionalTab === 'formacao' && <FormacaoTab colaboradorId={id!} />}
               </TabsContent>
-              <TabsContent value="desenvolvimento">
-                {activeProfissionalTab === 'desenvolvimento' && <DesenvolvimentoResumoTab colaboradorId={id!} />}
-              </TabsContent>
               <TabsContent value="aso">{activeProfissionalTab === 'aso' && <ASOTab colaboradorId={id!} />}</TabsContent>
-              <TabsContent value="sst">
-                {activeProfissionalTab === 'sst' && <SSTResumoTab colaboradorId={id!} />}
-              </TabsContent>
-            </Tabs>
-          </TabsContent>
-
-          <TabsContent value="jornada">
-            <Tabs value={activeJornadaTab} onValueChange={setActiveJornadaTab} className="space-y-4">
-              <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border/20 rounded-none w-full justify-start overflow-x-auto no-scrollbar">
-                <TabsTrigger
-                  value="ponto"
-                  className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
-                >
-                  Jornada &amp; Ponto
-                </TabsTrigger>
-                <TabsTrigger
-                  value="ferias"
-                  className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
-                >
-                  Férias &amp; Afastamentos
-                </TabsTrigger>
-              </TabsList>
-              <TabsContent value="ponto">
-                {activeJornadaTab === 'ponto' && <JornadaPontoTab colaboradorId={id!} />}
-              </TabsContent>
-              <TabsContent value="ferias">
-                {activeJornadaTab === 'ferias' && (
-                  <div className="space-y-8">
-                    <FeriasResumoTab colaboradorId={id!} />
-                    {/* A sub-aba se chama "Ferias & Afastamentos" e mostrava SO
-                        ferias — o rotulo prometia afastamento e a tela nao
-                        entregava nenhum. Componente resgatado da `muri`. */}
-                    <AfastamentosTab colaboradorId={id!} />
-                  </div>
-                )}
-              </TabsContent>
             </Tabs>
           </TabsContent>
 
           <TabsContent value="financeiro">
-            {/*
-              Resumo cross-aba antes das sub-abas: ate aqui a aba Financeiro
-              eram tres tabelas, e o RH nao via em lugar nenhum salario base,
-              total de beneficios, desconto em folha, competencia do ultimo
-              holerite nem o alerta de "nenhuma conta principal" / "mais de uma
-              conta principal" — erro que hoje passa batido e vai parar na
-              folha. Reusa as MESMAS query keys das sub-abas, entao o React
-              Query dedupa: nenhuma chamada extra a rede.
-            */}
-            <div className="space-y-4 mb-4">
-              <FinanceiroKpiRow colaboradorId={id!} colaborador={colaborador} />
-              <div className="grid gap-4 lg:grid-cols-2">
-                <ResumoRemuneracaoCard colaboradorId={id!} colaborador={colaborador} />
-                <HoleritesPreviewCard colaboradorId={id!} onVerTodos={() => setActiveFinanceiroTab('holerites')} />
-              </div>
-              <FinanceiroPendenciasCard colaboradorId={id!} />
-            </div>
             <Tabs value={activeFinanceiroTab} onValueChange={setActiveFinanceiroTab} className="space-y-4">
               <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border/20 rounded-none w-full justify-start">
                 <TabsTrigger
@@ -685,12 +372,6 @@ export default function ColaboradorDetalhesPage() {
                 >
                   Períodos Aquisitivos
                 </TabsTrigger>
-                <TabsTrigger
-                  value="holerites"
-                  className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
-                >
-                  Holerites
-                </TabsTrigger>
               </TabsList>
               <TabsContent value="contas">
                 {activeFinanceiroTab === 'contas' && <ContasBancariasTab colaboradorId={id!} />}
@@ -698,21 +379,12 @@ export default function ColaboradorDetalhesPage() {
               <TabsContent value="aquisitivos">
                 {activeFinanceiroTab === 'aquisitivos' && <AquisitivosTab colaboradorId={id!} />}
               </TabsContent>
-              <TabsContent value="holerites">
-                {activeFinanceiroTab === 'holerites' && <HoleritesTab colaboradorId={id!} />}
-              </TabsContent>
             </Tabs>
           </TabsContent>
 
           <TabsContent value="documentos">
             <Tabs value={activeDocumentosTab} onValueChange={setActiveDocumentosTab} className="space-y-4">
               <TabsList className="bg-transparent h-auto p-0 gap-4 border-b border-border/20 rounded-none w-full justify-start">
-                <TabsTrigger
-                  value="compliance"
-                  className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
-                >
-                  Compliance
-                </TabsTrigger>
                 <TabsTrigger
                   value="pessoais"
                   className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
@@ -731,16 +403,7 @@ export default function ColaboradorDetalhesPage() {
                 >
                   Dados Estagiário
                 </TabsTrigger>
-                <TabsTrigger
-                  value="customizados"
-                  className="data-[state=active]:border-primary border-b-2 border-transparent rounded-none px-1 pb-2 shadow-none bg-transparent"
-                >
-                  Campos Personalizados
-                </TabsTrigger>
               </TabsList>
-              <TabsContent value="compliance">
-                {activeDocumentosTab === 'compliance' && <DocumentosComplianceResumoTab colaboradorId={id!} />}
-              </TabsContent>
               <TabsContent value="pessoais">
                 {activeDocumentosTab === 'pessoais' && (
                   <div className="space-y-8">
@@ -755,9 +418,6 @@ export default function ColaboradorDetalhesPage() {
               <TabsContent value="estagiario">
                 {activeDocumentosTab === 'estagiario' && <EstagiarioTab colaboradorId={id!} />}
               </TabsContent>
-              <TabsContent value="customizados">
-                {activeDocumentosTab === 'customizados' && <CamposCustomizadosTab colaboradorId={id!} />}
-              </TabsContent>
             </Tabs>
           </TabsContent>
 
@@ -768,28 +428,8 @@ export default function ColaboradorDetalhesPage() {
           <TabsContent value="historico">
             {activeMainTab === 'historico' && <ColaboradorHistory colaboradorId={id!} />}
           </TabsContent>
-
-          <TabsContent value="timeline">
-            {activeMainTab === 'timeline' && (
-              <HistoricoColaborador
-                colaboradorId={id!}
-                proximosEventos={proximosEventos.eventos}
-                proximosEventosIndisponiveis={proximosEventos.isError}
-              />
-            )}
-          </TabsContent>
         </Tabs>
       </PageLayout>
-
-      <RecontratarColaboradorDialog
-        colaborador={colaborador}
-        open={recontratarAberto}
-        onOpenChange={setRecontratarAberto}
-      />
-
-      <PendenciasDialog open={pendenciasAberto} onOpenChange={setPendenciasAberto} pendencias={pendenciasDetalhadas} />
-
-      <ProximosEventosDialog open={eventosAberto} onOpenChange={setEventosAberto} eventos={eventosDetalhados} />
     </>
   );
 }

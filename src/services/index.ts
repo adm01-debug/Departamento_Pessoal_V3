@@ -13,7 +13,6 @@ export { pontoAbertoService } from './pontoAbertoService';
 export { pesquisaService } from './pesquisaService';
 export { workflowService } from './workflowService';
 export { turnoService } from './turnoService';
-export { vinculoService } from './vinculoService';
 export { comunicacaoService } from './comunicacaoService';
 export { despesaService } from './despesaService';
 export { controleAcessoService } from './controleAcessoService';
@@ -23,7 +22,6 @@ export { batidasPontoService } from './batidasPontoService';
 export { faltasService } from './faltasService';
 export { medidasDisciplinaresService } from './medidasDisciplinaresService';
 export { episService, episEntregasService } from './episService';
-export { jornadaService } from './jornadaService';
 export { jornadaHorariosService } from './jornadaHorariosService';
 export { bancoHorasConfigService } from './bancoHorasConfigService';
 export { pontoService } from './pontoService';
@@ -48,3 +46,4 @@ export { admissaoService } from './admissaoService';
 
 // Utilities
 export const fgtsService = { calcular: (salario: number) => salario * 0.08 };
+

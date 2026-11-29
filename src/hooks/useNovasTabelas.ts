@@ -1,5 +1,5 @@
 import type { MedidaDisciplinarInsert } from '@/types/medidasDisciplinares';
-import type { Tables, TablesInsert, TablesUpdate } from '@/integrations/supabase/types';
+import type { TablesInsert, TablesUpdate } from '@/integrations/supabase/types';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEmpresas } from './useEmpresas';
 import { batidasPontoService } from '@/services/batidasPontoService';
@@ -8,9 +8,6 @@ import { medidasDisciplinaresService } from '@/services/medidasDisciplinaresServ
 import { episService, episEntregasService } from '@/services/episService';
 import { jornadaHorariosService } from '@/services/jornadaHorariosService';
 import { bancoHorasConfigService } from '@/services/bancoHorasConfigService';
-import { bancoHorasService } from '@/services/bancoHorasService';
-import { pontoService } from '@/services/pontoService';
-import { mockOr, getMockSaldoBancoHoras, getMockRegistrosPontoSemana } from '@/mocks/colaboradoresMock';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 
@@ -60,10 +57,7 @@ export function useFaltas() {
 export function useFaltasColaborador(colaboradorId: string) {
   const { empresaAtual } = useEmpresas();
   return useQuery({
-    // Família ['faltas'], que os writers de falta invalidam. A chave irmã
-    // 'faltas-colaborador' NÃO casa por prefixo: o React Query compara
-    // segmento a segmento e o primeiro já difere.
-    queryKey: ['faltas', 'colaborador', colaboradorId, empresaAtual?.id],
+    queryKey: ['faltas-colaborador', colaboradorId, empresaAtual?.id],
     queryFn: () => faltasService.buscarPorColaborador(colaboradorId, empresaAtual!.id),
     enabled: !!colaboradorId && !!empresaAtual?.id,
   });
@@ -121,12 +115,7 @@ export function useMedidasDisciplinares() {
 export function useMedidasDisciplinaresColaborador(colaboradorId: string) {
   const { empresaAtual } = useEmpresas();
   return useQuery({
-    // Dentro da família ['medidas-disciplinares'], que as 4 mutations do app
-    // invalidam (useNovasTabelas.ts:129,143 e MedidaContestacaoDialog.tsx:60,72).
-    // Chave irmã 'medidas-disciplinares-colaborador' NÃO casa por prefixo (o
-    // primeiro segmento é outro) e ficava fora de todas elas — a Timeline
-    // mostrava medida já excluída por 5 min.
-    queryKey: ['medidas-disciplinares', 'colaborador', colaboradorId, empresaAtual?.id],
+    queryKey: ['medidas-disciplinares-colaborador', colaboradorId, empresaAtual?.id],
     queryFn: () => medidasDisciplinaresService.buscarPorColaborador(colaboradorId, empresaAtual!.id),
     enabled: !!colaboradorId && !!empresaAtual?.id,
   });
@@ -187,7 +176,6 @@ export function useAtualizarEpi() {
     mutationFn: ({ id, ...d }: { id: string } & DataRecord) => episService.atualizar(id, d, empresaAtual!.id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['epis'] });
-      qc.invalidateQueries({ queryKey: ['epis-entregas'] });
       toast.success('EPI atualizado');
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar operação.')),
@@ -220,8 +208,7 @@ export function useEpisEntregas() {
 export function useEpisEntregasColaborador(colaboradorId: string) {
   const { empresaAtual } = useEmpresas();
   return useQuery({
-    // Família ['epis-entregas'] — ver o comentário em useFaltasColaborador.
-    queryKey: ['epis-entregas', 'colaborador', colaboradorId, empresaAtual?.id],
+    queryKey: ['epis-entregas-colaborador', colaboradorId, empresaAtual?.id],
     queryFn: () => episEntregasService.buscarPorColaborador(colaboradorId, empresaAtual!.id),
     enabled: !!colaboradorId && !!empresaAtual?.id,
   });
@@ -294,32 +281,5 @@ export function useSalvarBancoHorasConfig() {
       toast.success('Configuração salva');
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao processar operação.')),
-  });
-}
-
-// === SALDO DO BANCO DE HORAS (Dossiê → Jornada & Ponto) ===
-// Chave dentro da família `banco_horas` já usada pelas leituras da área
-// (useBancoHoras), e não uma chave própria: assim qualquer writer que
-// invalide ['banco_horas'] também derruba este saldo.
-export function useSaldoBancoHoras(colaboradorId: string) {
-  const { empresaAtual } = useEmpresas();
-  return useQuery({
-    queryKey: ['banco_horas', 'saldo', colaboradorId, empresaAtual?.id],
-    queryFn: async () =>
-      mockOr(getMockSaldoBancoHoras(colaboradorId)) ?? bancoHorasService.getSaldo(colaboradorId, empresaAtual!.id),
-    enabled: !!colaboradorId && !!empresaAtual?.id,
-  });
-}
-
-// === REGISTROS DE PONTO DA SEMANA (Dossiê → Jornada & Ponto) ===
-// Família ['registros-ponto'], que os writers de ponto já invalidam — bater
-// ponto atualiza este resumo sem esperar os 5 min de staleTime.
-export function useRegistrosPontoSemana(colaboradorId: string) {
-  return useQuery({
-    queryKey: ['registros-ponto', 'semana', colaboradorId],
-    queryFn: async () =>
-      (mockOr(getMockRegistrosPontoSemana(colaboradorId)) as Tables<'registros_ponto'>[] | undefined) ??
-      pontoService.buscarRegistrosSemana(colaboradorId),
-    enabled: !!colaboradorId,
   });
 }

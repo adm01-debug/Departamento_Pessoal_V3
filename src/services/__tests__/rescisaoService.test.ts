@@ -1,7 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { rescisaoService } from '../rescisaoService';
 import { supabase } from '@/integrations/supabase/client';
-import { vinculoService } from '../vinculoService';
 
 // Mock dependências
 vi.mock('@/integrations/supabase/client', () => ({
@@ -19,18 +18,9 @@ vi.mock('@/utils/auditLogger', () => ({
   },
 }));
 
-// Isola o teste de orquestração de processarPagamento da lógica interna de
-// vínculo (já coberta em vinculoService.test.ts).
-vi.mock('../vinculoService', () => ({
-  vinculoService: { fecharVinculoAberto: vi.fn().mockResolvedValue(undefined) },
-}));
-
-const { mockLoggerError, mockLoggerWarn } = vi.hoisted(() => ({
-  mockLoggerError: vi.fn(),
-  mockLoggerWarn: vi.fn(),
-}));
+const { mockLoggerError } = vi.hoisted(() => ({ mockLoggerError: vi.fn() }));
 vi.mock('../loggerService', () => ({
-  loggerService: { error: mockLoggerError, warn: mockLoggerWarn },
+  loggerService: { error: mockLoggerError },
 }));
 
 describe('rescisaoService', () => {
@@ -106,7 +96,6 @@ describe('rescisaoService', () => {
       const fromMock = supabase.from as unknown as ReturnType<typeof vi.fn>;
       const updateFn = vi.fn().mockReturnThis();
       const selectAnteriorFn = vi.fn().mockReturnThis();
-      const insertVerbasFn = vi.fn().mockResolvedValue({ error: null });
       fromMock
         // 1) select do desligamento + colaborador embutido
         .mockReturnValueOnce({
@@ -135,14 +124,6 @@ describe('rescisaoService', () => {
           eq: vi.fn().mockReturnThis(),
           select: vi.fn().mockReturnThis(),
           single: vi.fn().mockResolvedValue({ data: novo, error: null }),
-        })
-        // 5) delete do itemizado anterior em `verbas_rescisorias`
-        .mockReturnValueOnce({
-          delete: vi.fn().mockReturnValue({ eq: vi.fn().mockResolvedValue({ error: null }) }),
-        })
-        // 6) insert do itemizado novo
-        .mockReturnValueOnce({
-          insert: insertVerbasFn,
         });
 
       const result = await rescisaoService.calcularESalvar(
@@ -164,18 +145,6 @@ describe('rescisaoService', () => {
       expect(selectString).not.toMatch(/\bnome\b/);
       expect(selectString).not.toContain('dependentes_irrf');
       expect(selectString).toContain('data_admissao');
-
-      // Itemização: as linhas de `verbas_rescisorias` têm de fechar com os
-      // totais gravados em `desligamentos` (era o gap E-CAL-14 — tabela
-      // existia com RLS e nenhum escritor).
-      const linhas = insertVerbasFn.mock.calls[0][0] as Array<Record<string, unknown>>;
-      expect(linhas.length).toBeGreaterThan(0);
-      expect(linhas.every((l) => l.desligamento_id === 'd1')).toBe(true);
-      const centavos = (tipo: string) =>
-        linhas.filter((l) => l.tipo === tipo).reduce((acc, l) => acc + Math.round(Number(l.valor) * 100), 0);
-      const detalhes = payload.detalhes_calculo as { totalProventos: number; totalDescontos: number };
-      expect(centavos('provento')).toBe(Math.round(detalhes.totalProventos * 100));
-      expect(centavos('desconto')).toBe(Math.round(detalhes.totalDescontos * 100));
     });
   });
 
@@ -360,18 +329,6 @@ describe('rescisaoService', () => {
 
     it('exige empresa_id', async () => {
       await expect(rescisaoService.processarPagamento('d1', '')).rejects.toThrow(/empresa_id/);
-    });
-
-    it('fecha o vínculo em aberto do colaborador após confirmar o pagamento', async () => {
-      mockPagamentoCalls();
-      await rescisaoService.processarPagamento('d1', EMP);
-      expect(vinculoService.fecharVinculoAberto).toHaveBeenCalledWith('c1', '2026-06-01');
-    });
-
-    it('bloqueia o pagamento (e não fecha vínculo) se a rescisão não estiver assinada pelas duas partes', async () => {
-      mockPagamentoCalls({ deslig: { ...desligRow, assinado_colaborador: false } });
-      await expect(rescisaoService.processarPagamento('d1', EMP)).rejects.toThrow(/assinada/);
-      expect(vinculoService.fecharVinculoAberto).not.toHaveBeenCalled();
     });
   });
 });

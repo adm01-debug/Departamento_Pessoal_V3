@@ -1,6 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
-import { Link } from 'react-router-dom';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -15,8 +14,6 @@ import {
   WebhookConfigPanel,
   WhatsAppConfigPanel,
 } from '@/components/integracoes/ConfigPanels';
-import { RelogiosPanel } from '@/components/ponto/relogio/RelogiosPanel';
-import { useEmpresas } from '@/hooks/useEmpresas';
 
 interface Integracao {
   id: string;
@@ -25,7 +22,6 @@ interface Integracao {
   status: 'ativo' | 'inativo' | 'configurando';
   gradient: string;
   icon: string;
-  rota: string;
 }
 
 const integracoesFixas: Integracao[] = [
@@ -36,7 +32,6 @@ const integracoesFixas: Integracao[] = [
     status: 'inativo',
     gradient: 'from-primary-glow to-primary',
     icon: '📊',
-    rota: '/contabilidade',
   },
   {
     id: 'esocial',
@@ -45,7 +40,6 @@ const integracoesFixas: Integracao[] = [
     status: 'configurando',
     gradient: 'from-primary to-primary-glow',
     icon: '🏛️',
-    rota: '/esocial',
   },
   {
     id: 'ponto',
@@ -54,7 +48,6 @@ const integracoesFixas: Integracao[] = [
     status: 'inativo',
     gradient: 'from-primary/60 to-primary/90',
     icon: '⏰',
-    rota: '/ponto',
   },
 ];
 
@@ -69,7 +62,6 @@ export default function IntegracoesPage() {
   const [cnabOpen, setCnabOpen] = useState(false);
   const [webhookOpen, setWebhookOpen] = useState(false);
   const [whatsappOpen, setWhatsappOpen] = useState(false);
-  const { empresaAtual } = useEmpresas();
 
   return (
     <>
@@ -270,25 +262,18 @@ export default function IntegracoesPage() {
                   <CardContent>
                     <p className="text-sm text-muted-foreground font-body mb-4">{integ.descricao}</p>
                     <Button
-                      asChild
                       variant="outline"
                       size="sm"
                       className="w-full rounded-xl font-body gap-2 group-hover:border-primary/30"
                     >
-                      <Link to={integ.rota}>
-                        <ExternalLink className="h-3.5 w-3.5" />
-                        Configurar
-                      </Link>
+                      <ExternalLink className="h-3.5 w-3.5" />
+                      Configurar
                     </Button>
                   </CardContent>
                 </Card>
               </motion.div>
             );
           })}
-        </div>
-
-        <div className="mt-6">
-          <RelogiosPanel empresaId={empresaAtual?.id} />
         </div>
       </PageLayout>
     </>

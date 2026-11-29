@@ -29,7 +29,6 @@ import { AfastamentoTable } from '@/components/afastamentos/AfastamentoTable';
 import { AfastamentoForm } from '@/components/afastamentos/AfastamentoForm';
 import { AfastamentoDocumentManager } from '@/components/afastamentos/AfastamentoDocumentManager';
 import { AfastamentoTimeline } from '@/components/afastamentos/AfastamentoTimeline';
-import { ProrrogacaoDialog } from '@/components/afastamentos/ProrrogacaoDialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Spinner } from '@/components/ui/spinner';
@@ -74,7 +73,6 @@ export default function AfastamentosPage() {
   const [isFormOpen, setIsFormOpen] = useState(false);
   const [isDocOpen, setIsDocOpen] = useState(false);
   const [isTimelineOpen, setIsTimelineOpen] = useState(false);
-  const [isProrrOpen, setIsProrrOpen] = useState(false);
   const [selectedAfastamento, setSelectedAfastamento] = useState<AfastamentoCrudItem | null>(null);
 
   const stats = {
@@ -124,11 +122,6 @@ export default function AfastamentosPage() {
   const handleDocuments = (af: AfastamentoCrudItem) => {
     setSelectedAfastamento({ ...af });
     setIsDocOpen(true);
-  };
-
-  const handleProrrogacao = (af: AfastamentoCrudItem) => {
-    setSelectedAfastamento({ ...af });
-    setIsProrrOpen(true);
   };
 
   const handleTimeline = (af: AfastamentoCrudItem) => {
@@ -326,7 +319,7 @@ export default function AfastamentosPage() {
                   data={filteredAfastamentos}
                   onEdit={handleEdit}
                   onDocuments={handleDocuments}
-                  onProrrogacao={handleProrrogacao}
+                  onProrrogacao={handleEdit}
                   onTimeline={handleTimeline}
                 />
               )}
@@ -524,8 +517,6 @@ export default function AfastamentosPage() {
           {selectedAfastamento && <AfastamentoTimeline afastamentoId={selectedAfastamento.id} />}
         </DialogContent>
       </Dialog>
-
-      <ProrrogacaoDialog open={isProrrOpen} onOpenChange={setIsProrrOpen} afastamento={selectedAfastamento} />
     </PageLayout>
   );
 }
