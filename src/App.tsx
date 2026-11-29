@@ -2,14 +2,12 @@ import { Routes, Route, Navigate } from 'react-router-dom';
 import { MainLayout } from '@/components/layout';
 import { ProtectedRoute } from '@/components/ProtectedRoute';
 import { AdminRoute } from '@/components/AdminRoute';
-import { PermissionRoute } from '@/components/PermissionRoute';
-import { RouteErrorBoundary, clearChunkReloadGuard } from '@/components/RouteErrorBoundary';
-import { lazy, Suspense, useEffect } from 'react';
+import { RouteErrorBoundary } from '@/components/RouteErrorBoundary';
+import { lazy, Suspense } from 'react';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useSessionTimeout } from '@/hooks/useSessionTimeout';
 import { useSecureVisibility } from '@/hooks/useSecureVisibility';
 import { useSecurityMonitor } from '@/hooks/useSecurityMonitor';
-import { useStaggerCards } from '@/hooks/use-stagger-cards';
 
 // Core pages with optimized pre-loading
 import LoginPage from '@/pages/LoginPage';
@@ -51,7 +49,6 @@ const BackupPage = lazy(() => import('@/pages/BackupPage'));
 const OrganogramaPage = lazy(() => import('@/pages/OrganogramaPage'));
 const PortalPage = lazy(() => import('@/pages/PortalPage'));
 const AvaliacaoPage = lazy(() => import('@/pages/AvaliacaoPage'));
-const NineBoxPreviewPage = lazy(() => import('@/pages/NineBoxPreviewPage'));
 const TreinamentosPage = lazy(() => import('@/pages/TreinamentosPage'));
 const RecrutamentoPage = lazy(() => import('@/pages/RecrutamentoPage'));
 const ContratacaoPage = lazy(() => import('@/pages/ContratacaoPage'));
@@ -95,11 +92,9 @@ const LotacoesPage = lazy(() => import('@/pages/LotacoesPage'));
 const AssistenteIAPage = lazy(() => import('@/pages/AssistenteIAPage'));
 const GeradorDocumentosPage = lazy(() => import('@/pages/GeradorDocumentosPage'));
 const SSTPage = lazy(() => import('@/pages/SSTPage'));
-const EPIsPage = lazy(() => import('@/pages/EPIsPage'));
 const CalculadoraRescisaoPage = lazy(() => import('@/pages/CalculadoraRescisaoPage'));
 const ImportacaoPage = lazy(() => import('@/pages/ImportacaoPage'));
 const DashboardExecutivoPage = lazy(() => import('@/pages/DashboardExecutivoPage'));
-const IndicadoresPessoalPage = lazy(() => import('@/pages/IndicadoresPessoalPage'));
 const AdminTelemetriaPage = lazy(() => import('@/pages/AdminTelemetriaPage'));
 const AdminIdempotenciaPage = lazy(() => import('@/pages/AdminIdempotenciaPage'));
 const AdminOperacaoPage = lazy(() => import('@/pages/AdminOperacaoPage'));
@@ -162,20 +157,11 @@ function PageLoader() {
   );
 }
 
-function RotaCarregada({ children }: { children: React.ReactNode }) {
-  // Chunk carregado: libera o guard de reload para que uma falha futura (outro
-  // deploy, outra rota) ainda consiga se auto-recuperar uma vez.
-  useEffect(() => clearChunkReloadGuard(), []);
-  return <>{children}</>;
-}
-
-function LazyPage({ Component }: { Component: React.LazyExoticComponent<() => React.ReactElement | null> }) {
+function LazyPage({ Component }: { Component: React.LazyExoticComponent<() => React.ReactElement> }) {
   return (
     <RouteErrorBoundary>
       <Suspense fallback={<PageLoader />}>
-        <RotaCarregada>
-          <Component />
-        </RotaCarregada>
+        <Component />
       </Suspense>
     </RouteErrorBoundary>
   );
@@ -185,10 +171,6 @@ export default function App() {
   useSessionTimeout();
   useSecureVisibility();
   useSecurityMonitor();
-  // Cascata de entrada dos Card. O CSS da `.animate-squash` ja usa `backwards`
-  // justamente para suportar `animation-delay` (src/index.css:652-667); sem este
-  // hook o delay nunca era escrito e todos os cards entravam juntos.
-  useStaggerCards(60);
 
   return (
     <Routes>
@@ -218,7 +200,6 @@ export default function App() {
         <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="dashboard" element={<DashboardPage />} />
         <Route path="dashboard-executivo" element={<LazyPage Component={DashboardExecutivoPage} />} />
-        <Route path="indicadores-pessoal" element={<LazyPage Component={IndicadoresPessoalPage} />} />
 
         {/* Colaboradores */}
         <Route path="colaboradores" element={<LazyPage Component={ColaboradoresPage} />} />
@@ -236,7 +217,6 @@ export default function App() {
         <Route path="faltas" element={<LazyPage Component={FaltasPage} />} />
         <Route path="beneficios" element={<LazyPage Component={BeneficiosPage} />} />
         <Route path="beneficios/novo" element={<LazyPage Component={BeneficioFormPage} />} />
-        <Route path="beneficios/:id/editar" element={<LazyPage Component={BeneficioFormPage} />} />
 
         {/* Folha e Financeiro */}
         <Route path="folha" element={<LazyPage Component={FolhaPage} />} />
@@ -267,9 +247,6 @@ export default function App() {
 
         {/* Gestão e Performance */}
         <Route path="avaliacao" element={<LazyPage Component={AvaliacaoPage} />} />
-        {import.meta.env.DEV && NineBoxPreviewPage && (
-          <Route path="avaliacao/ninebox-preview" element={<LazyPage Component={NineBoxPreviewPage} />} />
-        )}
         <Route path="treinamentos" element={<LazyPage Component={TreinamentosPage} />} />
         <Route path="recrutamento" element={<LazyPage Component={RecrutamentoPage} />} />
         <Route path="onboarding" element={<LazyPage Component={OnboardingPage} />} />
@@ -282,20 +259,12 @@ export default function App() {
         <Route path="esocial" element={<LazyPage Component={ESocialPage} />} />
         <Route path="obrigacoes-fiscais" element={<LazyPage Component={ObrigacoesFiscaisPage} />} />
         <Route path="sst" element={<LazyPage Component={SSTPage} />} />
-        <Route path="epis" element={<LazyPage Component={EPIsPage} />} />
-        {/*
-          Primeira rota por PERMISSAO, nao por papel: a matriz
-          `public.permissions` concede `auditoria.read` a admin, gestor e rh,
-          e o `AdminRoute` bloquearia gestor e rh. Enquanto a matriz estiver
-          vazia o comportamento e IDENTICO ao de antes — admin entra pelo
-          atalho de admin e os demais veem "Acesso Restrito" (fail-closed).
-        */}
         <Route
           path="auditoria"
           element={
-            <PermissionRoute permission="auditoria.read">
+            <AdminRoute>
               <LazyPage Component={AuditoriaPage} />
-            </PermissionRoute>
+            </AdminRoute>
           }
         />
         <Route path="canal-etica" element={<LazyPage Component={CanalEticaPage} />} />

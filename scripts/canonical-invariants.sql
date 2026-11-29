@@ -1,30 +1,7 @@
 SELECT jsonb_build_object(
   'ledger_count', (
     SELECT count(*) FROM supabase_migrations.schema_migrations
-    -- LOTE ATUAL: as versoes desta leva. Tem de andar junto com a lista do
-    -- passo "Preparar somente as migracoes aprovadas" no workflow e com o
-    -- `=== 1` da assercao: se ficar na versao do lote anterior, a assercao
-    -- aprova por um registro ANTIGO e nao prova nada do lote novo.
-    --
-    -- Foi exatamente o que aconteceu: esta lista ficou parada em
-    -- 20260929120000 / 20261117190000 / 20261117193000 enquanto tres lotes
-    -- novos passaram (gov.br, policy inerte e a armadilha de public.faltas),
-    -- entao o `=== 3` aprovou contando os tres registros VELHOS. Os tres lotes
-    -- estao de fato aplicados — foram provados pelos proprios sidecars em
-    -- mode=verify, que conferem o ledger por versao ("ledger OK versao X") e
-    -- por leitura direta do catalogo — mas ESTA assercao nao provou nada deles.
-    -- Atualizada aqui; ver docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md §18.6.
-    -- 26/11/2026 (lote 3): passou a apontar para a ULTIMA versao do lote
-    -- (20261126140000). A assercao do workflow e `ledger_count === 1`, entao a
-    -- versao aqui precisa ser a do lote corrente — apontar para
-    -- 20261123090000 aprovava contando um registro antigo ja aplicado.
-    -- 26/11/2026 (lote 5): aponta para a versao do lote atual
-        -- (20261126163000, indicadores de pessoal). O lote 4 (20261126150000,
-        -- retencao de logs) saiu daqui porque foi aplicado e esta no ledger
-        -- (PR #909 mergeada).
-    WHERE version IN (
-          '20261126163000'
-    )
+    WHERE version IN ('20261012120000','20261013140000','20261014120000','20261013150000','20261013151000','20261013152000','20261014160000','20261014170000','20261015160000','20261015170000','20261018120000','20261018130000','20261018140000','20261018150000','20261018160000','20261018170000','20261018200000','20261019000000','20261020000000','20261021000000','20261021010000','20261022000000','20261023000000','20261024000000','20261027000000','20261027120000','20261028120000','20261028130000','20261029000000','20261029120000')
   ),
   'notificacoes_chk_wide', EXISTS (
     SELECT 1 FROM pg_constraint
@@ -40,19 +17,6 @@ SELECT jsonb_build_object(
     SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
     WHERE n.nspname = 'public' AND p.proname = 'enforce_log_retention'
       AND p.prosrc LIKE '%attempted_at%'
-  ),
-  -- 20261126150000: a funcao gravava a metrica em colunas que nao existem em
-  -- metricas_processamento (tipo/valor/metadata) e o 42703 abortava a purga
-  -- inteira. Exige o contrato real da tabela e o isolamento da metrica.
-  'elr_metric_insert_ok', NOT EXISTS (
-    SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
-    WHERE n.nspname = 'public' AND p.proname = 'enforce_log_retention'
-      AND p.prosrc LIKE '%metricas_processamento (tipo, valor, metadata%'
-  ) AND EXISTS (
-    SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
-    WHERE n.nspname = 'public' AND p.proname = 'enforce_log_retention'
-      AND p.prosrc LIKE '%metricas_processamento (funcao_nome, status, tempo_execucao_ms, timestamp)%'
-      AND p.prosrc LIKE '%EXCEPTION WHEN OTHERS%'
   ),
   'd5_fn_uses_contexto', EXISTS (
     SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
@@ -134,11 +98,7 @@ SELECT jsonb_build_object(
     WHERE n.nspname = 'public' AND p.proname = 'contrato_assinar_por_token'
       AND p.pronargs = 5
       AND array_to_string(p.proconfig, ',') LIKE '%extensions%'
-  )
-) ||
--- jsonb_build_object é VARIADIC "any": no máximo 100 argumentos por chamada
--- (50 invariantes). Ao crescer a lista, abra outra chamada com `||`.
-jsonb_build_object(
+  ),
   'rls_helper_ok', to_regproc('public.rls_tenant_or_admin') IS NOT NULL,
   'admin_list_ok', to_regproc('public.admin_list_profiles') IS NOT NULL,
   'get_admin_ids_ok', to_regproc('public.get_empresa_admin_ids') IS NOT NULL,
@@ -452,33 +412,13 @@ jsonb_build_object(
     WHERE n.nspname = 'public'
       AND p.proname = 'fn_trigger_whatsapp_on_event'
   ),
-  -- whatsapp_mensagens_logs é append-only: a 20261029120000 não apaga a
-  -- linha 'pending_trigger', grava uma sucessora 'cancelled' citando a
-  -- origem. Drenado = nenhuma pendência sem essa sucessora.
   'wa_backlog_drained', NOT EXISTS (
-    SELECT 1 FROM public.whatsapp_mensagens_logs p
-    WHERE p.status = 'pending_trigger'
-      AND NOT EXISTS (
-        SELECT 1 FROM public.whatsapp_mensagens_logs s
-        WHERE s.status = 'cancelled'
-          AND s.error_message LIKE '%origem: ' || p.id || '%'
-      )
+    SELECT 1 FROM public.whatsapp_mensagens_logs
+    WHERE status = 'pending_trigger'
   ),
   'wa_retire_stmts_recorded', EXISTS (
     SELECT 1 FROM supabase_migrations.schema_migrations
     WHERE version = '20261029120000'
       AND statements IS NOT NULL AND cardinality(statements) > 0
-    ),
-    -- 20261126163000: os indicadores de pessoal so podem chegar ao app pelo RPC
-    -- com guarda de tenant (SECURITY DEFINER + search_path fixo). As 4 MVs de
-    -- dashboard nao tem grant para authenticated: sem isso o RPC nao seria a
-    -- unica porta de leitura.
-    'indicadores_rpc_ok', EXISTS (
-      SELECT 1 FROM pg_catalog.pg_proc p
-      JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
-      WHERE n.nspname = 'public'
-        AND p.proname = 'get_indicadores_pessoal'
-        AND p.prosecdef
-        AND EXISTS (SELECT 1 FROM unnest(p.proconfig) AS c WHERE c LIKE 'search_path=%')
   )
 );

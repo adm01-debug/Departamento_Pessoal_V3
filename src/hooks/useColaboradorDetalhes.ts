@@ -1,7 +1,6 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useEmpresas } from './useEmpresas';
 import * as service from '@/services/colaboradorDetalhesService';
-import { mockOr, getMockFerias } from '@/mocks/colaboradoresMock';
 import type { Updatable, Insertable } from '@/integrations/supabase/database.types';
 
 // Dependentes
@@ -55,15 +54,6 @@ export function useCriarContatoEmergencia() {
   return useMutation({
     mutationFn: service.criarContatoEmergencia,
     onSuccess: (_, vars) => qc.invalidateQueries({ queryKey: ['contatos-emergencia', vars.colaborador_id] }),
-  });
-}
-
-export function useAtualizarContatoEmergencia(colaboradorId: string) {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: ({ id, dados }: { id: string; dados: Updatable<'contatos_emergencia'> }) =>
-      service.atualizarContatoEmergencia(id, dados, colaboradorId),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['contatos-emergencia', colaboradorId] }),
   });
 }
 
@@ -125,15 +115,6 @@ export function useCriarFormacao() {
   return useMutation({
     mutationFn: service.criarFormacao,
     onSuccess: (_, vars) => qc.invalidateQueries({ queryKey: ['formacoes', vars.colaborador_id] }),
-  });
-}
-
-export function useAtualizarFormacao(colaboradorId: string) {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: ({ id, dados }: { id: string; dados: Updatable<'formacoes_academicas'> }) =>
-      service.atualizarFormacao(colaboradorId, id, dados),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['formacoes', colaboradorId] }),
   });
 }
 
@@ -235,27 +216,6 @@ export function useExcluirAnotacao(colaboradorId: string) {
 }
 
 // Períodos Aquisitivos
-// `empresaId` vem por parâmetro (e não de `useEmpresas` como os hooks acima)
-// porque os consumidores — useProximosEventos e useHistoricoColaborador — já
-// resolveram a empresa e precisam passá-la adiante.
-export function useFeriasResumoColaborador(colaboradorId: string, empresaId?: string) {
-  return useQuery({
-    queryKey: ['ferias-resumo-colaborador', colaboradorId, empresaId],
-    queryFn: async () =>
-      mockOr(getMockFerias(colaboradorId)) ?? service.listarFeriasColaborador(colaboradorId, empresaId!),
-    enabled: !!colaboradorId && !!empresaId,
-  });
-}
-
-// Holerites — dossiê do colaborador
-export function useHoleritesColaborador(colaboradorId: string) {
-  return useQuery({
-    queryKey: ['holerites-colaborador', colaboradorId],
-    queryFn: () => service.listarHoleritesColaborador(colaboradorId),
-    enabled: !!colaboradorId,
-  });
-}
-
 export function usePeriodosAquisitivos(colaboradorId: string) {
   const { empresaAtual } = useEmpresas();
   return useQuery({
@@ -328,32 +288,8 @@ export function useCriarFeriasColetivas() {
 // Campos Customizados
 export function useCamposCustomizados(empresaId?: string) {
   return useQuery({
-    // `ativos` no meio da chave de proposito: `listarCamposCustomizados` filtra
-    // `ativo = true`, enquanto src/components/settings/CamposCustomizadosTab.tsx
-    // consulta a MESMA tabela sem esse filtro. Com a chave identica e staleTime de
-    // 5 min, quem montasse primeiro servia o conjunto errado para a outra tela (o
-    // dossie deixaria preencher campo desativado; as configuracoes parariam de
-    // mostrar os desativados para reativar). O prefixo segue sendo
-    // `campos-customizados`, entao o invalidateQueries daquela tela cobre as duas.
-    queryKey: ['campos-customizados', 'ativos', empresaId],
+    queryKey: ['campos-customizados', empresaId],
     queryFn: () => service.listarCamposCustomizados(empresaId!),
     enabled: !!empresaId,
-  });
-}
-
-export function useValoresCamposCustomizados(colaboradorId?: string) {
-  return useQuery({
-    queryKey: ['valores-campos-customizados', colaboradorId],
-    queryFn: () => service.obterValoresCamposCustomizados(colaboradorId!),
-    enabled: !!colaboradorId,
-  });
-}
-
-export function useSalvarValorCampoCustomizado(colaboradorId: string) {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: ({ campoId, valor }: { campoId: string; valor: string }) =>
-      service.salvarValorCampoCustomizado(campoId, colaboradorId, valor),
-    onSuccess: () => qc.invalidateQueries({ queryKey: ['valores-campos-customizados', colaboradorId] }),
   });
 }

@@ -8,21 +8,17 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
-import { CurrencyInput } from '@/components/ui/currency-input';
-import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
-import { Calculator, Check, ChevronsUpDown, Download, History, Save, Shield, Loader2, X } from 'lucide-react';
+import { Calculator, Download, Save, Shield, Loader2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { aliquotaEfetiva, calcularRescisao, fmt, type RescisaoResult } from '@/utils/rescisaoCalc';
-import { LABEL_ORIGEM_CALCULO, formatarMomentoCalculo, gerarPDFRescisao } from '@/utils/rescisaoPDF';
+import { calcularRescisao, fmt, type RescisaoResult } from '@/utils/rescisaoCalc';
+import { gerarPDFRescisao } from '@/utils/rescisaoPDF';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
-import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useQuery } from '@tanstack/react-query';
 import { useDataAccessLog } from '@/hooks/useDataAccessLog';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import type { Json, Database } from '@/integrations/supabase/types';
@@ -49,58 +45,11 @@ function mapTipoDesligamentoDB(tipo: string): Database['public']['Enums']['tipo_
   }
 }
 
-/**
- * Contorno de foco do campo de busca do combobox, resgatado da PR #546
- * (muri), FormularioRescisao.tsx:183-209.
- *
- * O CommandInput do cmdk renderiza um wrapper [cmdk-input-wrapper] com a LUPA
- * e o input como IRMAOS. O anel de foco global do design system
- * (:focus-visible -> ring-2 ring-ring, em src/index.css) incide so no input,
- * entao a borda de foco COMECAVA DEPOIS da lupa: quem navega por teclado via o
- * realce cortado no meio do campo. Aqui o anel passa a envolver o conjunto.
- *
- * O ajuste fica NO CALL SITE, nao em ui/command.tsx, porque aquele componente e
- * compartilhado com outros comboboxes (Afastamentos) e mudar o global
- * arrastaria telas fora desta tarefa.
- *
- * Tres utilitarios, nao sete: a primeira versao desta constante adicionava
- * m-2, rounded-lg, border, border-border/50, px-3 e transition-colors, e
- * estourou o orcamento de CSS do repo em 1 KB (gate check-bundle-budget:
- * css_total_kb 351 > 350). Encolhida em vez de levantar o limite — levantar o
- * orcamento para caber acabamento visual e exatamente o que ele existe para
- * impedir. O que saiu era redundante ou cosmetico: o wrapper do cmdk JA tem
- * "flex items-center border-b px-3" (ui/command.tsx:45), e ring-inset dispensa
- * a margem porque desenha o anel POR DENTRO, sem ser cortado pelo Command
- * (que e overflow-hidden). ring-1/ring-inset/ring-primary ja sao usados pelo
- * Input do design system, entao nao criam CSS novo.
- */
-const CAMPO_BUSCA_COLABORADOR =
-  '[&_[cmdk-input-wrapper]:focus-within]:ring-1 ' +
-  '[&_[cmdk-input-wrapper]:focus-within]:ring-inset ' +
-  '[&_[cmdk-input-wrapper]:focus-within]:ring-primary';
-
 export default function CalculadoraRescisaoPage() {
   const { user } = useAuth();
   const { empresaAtual } = useEmpresas();
   const [loadingColab, setLoadingColab] = useState(false);
   const [selectedColabId, setSelectedColabId] = useState<string | undefined>(undefined);
-  const [seletorAberto, setSeletorAberto] = useState(false);
-  /**
-   * Confirmação de QUEM foi importado: foto, matrícula, cargo e departamento.
-   * Antes, importar só preenchia os campos e o seletor passava a exibir o nome
-   * — com homônimos não dava para saber se veio a pessoa certa, e a tela é de
-   * rescisão. Não vem da lista do seletor (que carrega apenas nome, matrícula e
-   * `cpf_last4`, para não jogar PII de toda a empresa no navegador): vem do
-   * `select('*')` do próprio import, uma pessoa por vez, já coberto pelo
-   * `useDataAccessLog` acima.
-   */
-  const [colabImportado, setColabImportado] = useState<{
-    nome: string;
-    cargo: string;
-    departamento: string;
-    matricula: string;
-    fotoUrl: string | null;
-  } | null>(null);
 
   useDataAccessLog('colaboradores', selectedColabId, empresaAtual?.id);
 
@@ -126,35 +75,14 @@ export default function CalculadoraRescisaoPage() {
   const [result, setResult] = useState<RescisaoResult | null>(null);
   const [saving, setSaving] = useState(false);
   const [calcServidor, setCalcServidor] = useState(false);
-  // Qual motor produziu o `result` em cena. Os dois botões escrevem no mesmo
-  // estado, e sem isto a tela e o TRCT não dizem de onde veio o número — uma
-  // homologação feita com a regra "errada" não deixava rastro.
-  const [origemCalculo, setOrigemCalculo] = useState<'local' | 'servidor' | null>(null);
-
-  /**
-   * Desfaz um import errado: limpa só o que o import preencheu e zera o
-   * resultado em cena, pela mesma razão do `set` — mostrar o cálculo velho ao
-   * lado de dados novos já causou homologação errada.
-   */
-  const limparColaboradorImportado = () => {
-    setSelectedColabId(undefined);
-    setResult(null);
-    setOrigemCalculo(null);
-    setForm((p) => ({ ...p, nomeColaborador: '', cpf: '', cargo: '', salario: '', dataAdmissao: '' }));
-    setColabImportado(null);
-  };
 
   const handleSelectColaborador = async (id: string) => {
     if (!id) return;
     setLoadingColab(true);
+    setSelectedColabId(id);
     try {
       const { data, error } = await supabase.from('colaboradores').select('*').eq('id', id).single();
       if (error) throw error;
-      // O id entra DEPOIS da consulta dar certo, junto com os dados. Marcá-lo
-      // antes deixava id e formulário apontando para pessoas diferentes quando
-      // a consulta falhava: com dois homônimos, o desligamento ia para o id da
-      // importação que falhou, carregando os dados da anterior.
-      setSelectedColabId(id);
       setForm((p) => ({
         ...p,
         nomeColaborador: data.nome_completo,
@@ -163,13 +91,6 @@ export default function CalculadoraRescisaoPage() {
         salario: data.salario_base?.toString() || '',
         dataAdmissao: data.data_admissao || '',
       }));
-      setColabImportado({
-        nome: data.nome_completo,
-        cargo: data.cargo || '',
-        departamento: data.departamento || '',
-        matricula: data.matricula || '',
-        fotoUrl: data.foto_url ?? null,
-      });
       toast.success('Dados do colaborador importados!');
     } catch (err) {
       toast.error('Erro ao buscar colaborador');
@@ -184,48 +105,11 @@ export default function CalculadoraRescisaoPage() {
       if (!empresaAtual?.id) return [];
       const { data, error } = await supabase
         .from('colaboradores')
-        // `cpf_last4` e não `cpf`: a busca precisa desambiguar homônimos, não
-        // expor o CPF inteiro de toda a empresa no navegador. O log de acesso a
-        // PII desta tela é por colaborador selecionado (useDataAccessLog acima),
-        // então carregar a lista completa de CPFs seria leitura em massa sem
-        // registro — a coluna `cpf_last4` existe no banco exatamente para isso.
-        .select('id, nome_completo, matricula, cpf_last4')
+        .select('id, nome_completo')
         .eq('empresa_id', empresaAtual.id)
         .eq('status', 'ativo')
         .order('nome_completo');
       if (error) throw error;
-      return data || [];
-    },
-    enabled: !!empresaAtual?.id,
-  });
-
-  const colaboradorSelecionado = colaboradores.find((c) => c.id === selectedColabId);
-
-  const queryClient = useQueryClient();
-
-  /**
-   * A tela GRAVAVA em `historico_rescisoes` (ver `salvarHistorico`) e NUNCA lia:
-   * o botão "Salvar" mandava o cálculo para uma tabela que nenhuma tela exibia.
-   * Fluxo pela metade (AGENTS.md, seção 3). Aqui ele fecha.
-   */
-  const { data: historico = [], isLoading: carregandoHistorico } = useQuery({
-    queryKey: ['historico-rescisoes', empresaAtual?.id],
-    queryFn: async () => {
-      if (!empresaAtual?.id) return [];
-      const { data, error } = await supabase
-        .from('historico_rescisoes')
-        .select('id, created_at, nome_colaborador, cargo, tipo_rescisao, data_desligamento, total_liquido')
-        .eq('empresa_id', empresaAtual.id)
-        .order('created_at', { ascending: false })
-        .limit(10);
-      if (error) throw error;
-      // Trilha LGPD: a lista traz nome e cargo de quem foi desligado.
-      if ((data?.length ?? 0) > 0) {
-        void registrarAcessoPII('historico_rescisoes', 'select', {
-          empresaId: empresaAtual.id,
-          registroCount: data?.length ?? 0,
-        });
-      }
       return data || [];
     },
     enabled: !!empresaAtual?.id,
@@ -268,7 +152,6 @@ export default function CalculadoraRescisaoPage() {
       const data = result;
       if (data?.resultado) {
         setResult(data.resultado);
-        setOrigemCalculo('servidor');
         toast.success('Rescisão calculada no servidor!');
       } else {
         toast.error('Servidor não retornou um resultado válido');
@@ -299,7 +182,6 @@ export default function CalculadoraRescisaoPage() {
     });
 
     setResult(result);
-    setOrigemCalculo('local');
     toast.success('Rescisão calculada com sucesso!');
   }, [form, validarForm]);
 
@@ -340,26 +222,7 @@ export default function CalculadoraRescisaoPage() {
       if (histError) throw histError;
 
       // 2. Integration with Desligamentos Table
-      // Casar por NOME aqui registrava o desligamento na PESSOA ERRADA quando
-      // existem homônimos: `find` devolve o primeiro da lista, não o que o RH
-      // escolheu. Usa o id importado, e só cai no nome quando ele é único —
-      // nunca adivinha entre homônimos.
-      // O nome ainda tem de bater com o do colaborador importado: se o RH
-      // importou alguém e depois EDITOU o campo de nome, o id em memória já não
-      // corresponde a quem está na tela.
-      const colabPorId =
-        colaboradorSelecionado && colaboradorSelecionado.nome_completo === form.nomeColaborador
-          ? colaboradorSelecionado
-          : undefined;
-      const homonimos = colaboradores.filter((c) => c.nome_completo === form.nomeColaborador);
-      const colabDesl = colabPorId ?? (homonimos.length === 1 ? homonimos[0] : undefined);
-
-      if (form.dataDesligamento && !colabDesl && homonimos.length > 1 && mapTipoDesligamentoDB(form.tipo)) {
-        toast.info(
-          `Há ${homonimos.length} colaboradores com este nome. Importe a pessoa pelo seletor para registrar o desligamento.`
-        );
-      }
-
+      const colabDesl = colaboradores.find((c) => c.nome_completo === form.nomeColaborador);
       if (form.dataDesligamento && colabDesl && mapTipoDesligamentoDB(form.tipo)) {
         const { error: deslError } = await supabase.from('desligamentos').insert(
           validateTablePayload(
@@ -386,9 +249,6 @@ export default function CalculadoraRescisaoPage() {
         }
       }
 
-      // Sem isto o cálculo recém-salvo não aparece na lista abaixo até a tela
-      // ser recarregada.
-      void queryClient.invalidateQueries({ queryKey: ['historico-rescisoes', empresaAtual.id] });
       toast.success('Cálculo salvo no histórico!');
     } catch (err) {
       toast.error(safeErrorMessage(err, 'Erro ao salvar cálculo.'));
@@ -396,12 +256,11 @@ export default function CalculadoraRescisaoPage() {
       setSaving(false);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [result, form, user, colaboradorSelecionado, colaboradores]);
+  }, [result, form, user]);
   const set = (k: keyof typeof form, v: string | boolean) => {
     // Qualquer edição nos inputs invalida o resultado exibido — mostrar o
     // cálculo velho ao lado dos dados novos já causou homologação errada.
     setResult(null);
-    setOrigemCalculo(null);
     setForm((p) => ({ ...p, [k]: v }));
   };
 
@@ -426,111 +285,18 @@ export default function CalculadoraRescisaoPage() {
             <CardContent className="space-y-4">
               <div className="space-y-1.5">
                 <Label className="font-body text-xs">Importar Colaborador Ativo</Label>
-                {/* Combobox com busca digitável, resgatado da PR #546
-                    (FormularioRescisao.tsx:274-335). Com muitos ativos, o
-                    `Select` simples obrigava a rolar a lista inteira. O `X`
-                    desfaz um import errado, que antes não tinha como desfazer. */}
-                <div className="flex items-center gap-2">
-                  <Popover open={seletorAberto} onOpenChange={setSeletorAberto}>
-                    <PopoverTrigger asChild>
-                      <Button
-                        variant="outline"
-                        role="combobox"
-                        aria-expanded={seletorAberto}
-                        disabled={loadingColab}
-                        className="flex-1 justify-between rounded-xl font-body font-normal"
-                      >
-                        <span className="truncate">
-                          {colaboradorSelecionado?.nome_completo ?? 'Selecione para preencher automaticamente'}
-                        </span>
-                        {loadingColab ? (
-                          <Loader2 className="ml-2 h-4 w-4 shrink-0 animate-spin" />
-                        ) : (
-                          <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
-                        )}
-                      </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-[--radix-popover-trigger-width] p-0" align="start">
-                      <Command className={CAMPO_BUSCA_COLABORADOR}>
-                        <CommandInput
-                          placeholder="Buscar por nome, matrícula ou 4 últimos do CPF..."
-                          className="focus-visible:ring-0"
-                        />
-                        <CommandList>
-                          <CommandEmpty>Nenhum colaborador ativo encontrado.</CommandEmpty>
-                          <CommandGroup>
-                            {colaboradores.map((c) => (
-                              <CommandItem
-                                key={c.id}
-                                // O `value` é o texto que o cmdk usa para filtrar. Com
-                                // homônimos ("José Silva" duas vezes) o nome não
-                                // desambigua, e errar a pessoa numa tela de rescisão
-                                // gera homologação errada — então matrícula e os 4
-                                // últimos dígitos do CPF também entram no filtro. Só no
-                                // filtro: o CPF inteiro nunca é carregado.
-                                value={[c.nome_completo, c.matricula ?? '', c.cpf_last4 ?? ''].join(' ')}
-                                onSelect={() => {
-                                  setSeletorAberto(false);
-                                  void handleSelectColaborador(c.id);
-                                }}
-                              >
-                                <Check
-                                  className={`mr-2 h-4 w-4 ${c.id === selectedColabId ? 'opacity-100' : 'opacity-0'}`}
-                                />
-                                <span className="truncate">{c.nome_completo}</span>
-                                {c.matricula && (
-                                  <span className="ml-auto shrink-0 pl-2 text-[11px] text-muted-foreground">
-                                    {c.matricula}
-                                  </span>
-                                )}
-                              </CommandItem>
-                            ))}
-                          </CommandGroup>
-                        </CommandList>
-                      </Command>
-                    </PopoverContent>
-                  </Popover>
-                  {selectedColabId && (
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label="Remover colaborador importado"
-                      onClick={limparColaboradorImportado}
-                      className="rounded-xl"
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
-                  )}
-                </div>
-                {colabImportado && (
-                  <div
-                    data-testid="cartao-colaborador-importado"
-                    className="mt-2 flex items-center gap-3 rounded-xl border border-border/40 bg-muted/40 px-3 py-2"
-                  >
-                    <Avatar className="h-9 w-9">
-                      {colabImportado.fotoUrl && <AvatarImage src={colabImportado.fotoUrl} alt="" />}
-                      <AvatarFallback className="text-[11px] font-body">
-                        {colabImportado.nome
-                          .split(' ')
-                          .filter(Boolean)
-                          .slice(0, 2)
-                          .map((p) => p[0]?.toUpperCase() ?? '')
-                          .join('')}
-                      </AvatarFallback>
-                    </Avatar>
-                    <div className="min-w-0 leading-tight">
-                      <p className="truncate font-body text-xs font-medium">{colabImportado.nome}</p>
-                      <p className="truncate font-body text-[11px] text-muted-foreground">
-                        {/* Campo ausente vira travessão: nada é inventado numa tela de rescisão. */}
-                        {[
-                          colabImportado.matricula || '—',
-                          colabImportado.cargo || '—',
-                          colabImportado.departamento || '—',
-                        ].join(' · ')}
-                      </p>
-                    </div>
-                  </div>
-                )}
+                <Select onValueChange={handleSelectColaborador} disabled={loadingColab}>
+                  <SelectTrigger className="rounded-xl">
+                    <SelectValue placeholder="Selecione para preencher automaticamente" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {colaboradores.map((c) => (
+                      <SelectItem key={c.id} value={c.id}>
+                        {c.nome_completo}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
@@ -560,10 +326,12 @@ export default function CalculadoraRescisaoPage() {
                 </div>
                 <div>
                   <Label className="font-body text-xs">Salário Base (R$)</Label>
-                  <CurrencyInput
-                    value={form.salario ? Number(form.salario) : undefined}
-                    onChange={(v) => set('salario', v ? String(v) : '')}
+                  <Input
+                    type="number"
+                    value={form.salario}
+                    onChange={(e) => set('salario', e.target.value)}
                     className="rounded-xl"
+                    placeholder="0.00"
                   />
                 </div>
               </div>
@@ -572,7 +340,6 @@ export default function CalculadoraRescisaoPage() {
                   <Label className="font-body text-xs">Data Admissão</Label>
                   <Input
                     type="date"
-                    aria-label="Data Admissão"
                     value={form.dataAdmissao}
                     onChange={(e) => set('dataAdmissao', e.target.value)}
                     className="rounded-xl"
@@ -582,7 +349,6 @@ export default function CalculadoraRescisaoPage() {
                   <Label className="font-body text-xs">Data Desligamento</Label>
                   <Input
                     type="date"
-                    aria-label="Data Desligamento"
                     value={form.dataDesligamento}
                     onChange={(e) => set('dataDesligamento', e.target.value)}
                     className="rounded-xl"
@@ -637,12 +403,11 @@ export default function CalculadoraRescisaoPage() {
               {form.tipo === 'termino_contrato' && form.terminoIniciativa === 'empregado' && (
                 <div>
                   <Label className="font-body text-xs">Perdas apuradas do empregador — Art. 480 (opcional)</Label>
-                  {/* Era `Input type="number"`, o único campo de dinheiro da tela
-                      sem máscara: aceitava 1500 e 1500.00 sem formatar, enquanto
-                      salário e os demais já usam CurrencyInput. */}
-                  <CurrencyInput
-                    value={form.indenizacaoArt480Prejuizo ? Number(form.indenizacaoArt480Prejuizo) : undefined}
-                    onChange={(v) => set('indenizacaoArt480Prejuizo', v ? String(v) : '')}
+                  <Input
+                    type="number"
+                    min={0}
+                    value={form.indenizacaoArt480Prejuizo}
+                    onChange={(e) => set('indenizacaoArt480Prejuizo', e.target.value)}
                     className="rounded-xl"
                     placeholder="Em branco: teto legal (50% dos dias restantes)"
                   />
@@ -676,10 +441,12 @@ export default function CalculadoraRescisaoPage() {
               </div>
               <div>
                 <Label className="font-body text-xs">Saldo FGTS (R$)</Label>
-                <CurrencyInput
-                  value={form.saldoFGTS ? Number(form.saldoFGTS) : undefined}
-                  onChange={(v) => set('saldoFGTS', v ? String(v) : '')}
+                <Input
+                  type="number"
+                  value={form.saldoFGTS}
+                  onChange={(e) => set('saldoFGTS', e.target.value)}
                   className="rounded-xl"
+                  placeholder="0.00"
                 />
               </div>
               <div className="flex items-center justify-between">
@@ -792,30 +559,6 @@ export default function CalculadoraRescisaoPage() {
                       </div>
                     </div>
 
-                    {/* Memória de cálculo: sobre quanto cada encargo incidiu e
-                        qual foi a alíquota EFETIVA. Vem pronta do motor
-                        (`rescisaoCalc.ts`), nunca derivada aqui — INSS e IRRF
-                        incidem em duas parcelas separadas e a multa do FGTS
-                        soma o FGTS da rescisão ao saldo informado. Ausente em
-                        rescisão gravada antes dessa memória existir. */}
-                    {result.basesCalculo?.length ? (
-                      <>
-                        <Separator />
-                        <div className="space-y-2">
-                          <p className="text-xs font-display font-semibold text-muted-foreground">BASE DE CÁLCULO</p>
-                          {result.basesCalculo.map((linha) => (
-                            <div key={linha.descricao} className="flex justify-between gap-2 text-xs font-body">
-                              <span className="text-muted-foreground">{linha.descricao}</span>
-                              <span className="text-numeric whitespace-nowrap">
-                                R$ {fmt(linha.base)} → R$ {fmt(linha.encargo)}
-                                <span className="ml-1 text-muted-foreground">({fmt(aliquotaEfetiva(linha))}%)</span>
-                              </span>
-                            </div>
-                          ))}
-                        </div>
-                      </>
-                    ) : null}
-
                     <Separator />
 
                     <div className="space-y-2">
@@ -855,32 +598,10 @@ export default function CalculadoraRescisaoPage() {
                       </div>
                     </div>
 
-                    {/* Procedência do número em cena. O motor já produz
-                        `timestamp` e `assinaturaDigital` (rescisaoCalc.ts) e a
-                        tela os descartava: o usuário gerava o TRCT sem saber de
-                        quando era o cálculo nem se ele estava assinado. */}
-                    <div className="space-y-1 rounded-xl border border-border/40 p-3">
-                      <p className="text-xs font-display font-semibold text-muted-foreground">PROCEDÊNCIA</p>
-                      <div className="flex justify-between text-xs font-body">
-                        <span className="text-muted-foreground">Calculado em</span>
-                        <span className="text-numeric">{formatarMomentoCalculo(result.timestamp)}</span>
-                      </div>
-                      <div className="flex justify-between text-xs font-body">
-                        <span className="text-muted-foreground">Motor</span>
-                        <span>{origemCalculo ? LABEL_ORIGEM_CALCULO[origemCalculo] : 'não registrado'}</span>
-                      </div>
-                      <div className="flex justify-between text-xs font-body">
-                        <span className="text-muted-foreground">Assinatura digital</span>
-                        <span className={result.assinaturaDigital ? 'text-numeric' : 'text-destructive font-medium'}>
-                          {result.assinaturaDigital ? `${result.assinaturaDigital.slice(0, 16)}…` : 'ausente'}
-                        </span>
-                      </div>
-                    </div>
-
                     <div className="flex gap-2">
                       <Button
                         onClick={() => {
-                          gerarPDFRescisao(form, result, undefined, origemCalculo ?? undefined);
+                          gerarPDFRescisao(form, result);
                           // Trilha LGPD — o TRCT carrega dados rescisórios do colaborador.
                           void registrarAcessoPII('rescisoes', 'export', {
                             empresaId: empresaAtual?.id,
@@ -918,81 +639,6 @@ export default function CalculadoraRescisaoPage() {
             )}
           </div>
         </div>
-
-        {/* Histórico — a contraparte de leitura do botão "Salvar". */}
-        <Card className="mt-6 border-border/30 rounded-2xl">
-          <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2 text-base font-display">
-              <History className="h-4 w-4 text-primary" />
-              Últimos cálculos salvos
-            </CardTitle>
-            <CardDescription className="font-body">
-              Os 10 mais recentes desta empresa. Cada linha é um clique no botão "Salvar" acima.
-            </CardDescription>
-          </CardHeader>
-          <CardContent className="p-0">
-            {carregandoHistorico ? (
-              <div className="flex justify-center py-10">
-                <Loader2 className="h-5 w-5 animate-spin text-muted-foreground" />
-              </div>
-            ) : historico.length === 0 ? (
-              <div className="py-10 text-center">
-                <p className="text-sm font-body text-muted-foreground">Nenhum cálculo salvo ainda.</p>
-                <p className="mt-1 text-xs font-body text-muted-foreground/60">
-                  Calcule uma rescisão e clique em "Salvar" para guardar aqui.
-                </p>
-              </div>
-            ) : (
-              <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead>
-                    <tr className="border-b border-border/30 bg-muted/30">
-                      <th className="px-4 py-3 text-left text-[10px] font-display font-semibold uppercase tracking-wider text-muted-foreground">
-                        Colaborador
-                      </th>
-                      <th className="px-4 py-3 text-left text-[10px] font-display font-semibold uppercase tracking-wider text-muted-foreground">
-                        Tipo
-                      </th>
-                      <th className="px-4 py-3 text-left text-[10px] font-display font-semibold uppercase tracking-wider text-muted-foreground">
-                        Desligamento
-                      </th>
-                      <th className="px-4 py-3 text-right text-[10px] font-display font-semibold uppercase tracking-wider text-muted-foreground">
-                        Líquido
-                      </th>
-                      <th className="px-4 py-3 text-left text-[10px] font-display font-semibold uppercase tracking-wider text-muted-foreground">
-                        Salvo em
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {historico.map((h) => (
-                      <tr key={h.id} className="border-b border-border/20">
-                        <td className="px-4 py-3">
-                          <p className="text-sm font-body font-medium">{h.nome_colaborador || '—'}</p>
-                          <p className="text-[11px] font-body text-muted-foreground">{h.cargo || '—'}</p>
-                        </td>
-                        <td className="px-4 py-3 text-sm font-body text-muted-foreground">
-                          {(h.tipo_rescisao || '—').replace(/_/g, ' ')}
-                        </td>
-                        <td className="px-4 py-3 text-sm font-body tabular-nums text-muted-foreground">
-                          {h.data_desligamento
-                            ? new Date(`${h.data_desligamento}T12:00:00`).toLocaleDateString('pt-BR')
-                            : '—'}
-                        </td>
-                        <td className="px-4 py-3 text-right text-sm font-body font-medium tabular-nums">
-                          {typeof h.total_liquido === 'number' ? fmt(h.total_liquido) : '—'}
-                        </td>
-                        <td className="px-4 py-3 text-[11px] font-body tabular-nums text-muted-foreground">
-                          {h.created_at ? new Date(h.created_at).toLocaleString('pt-BR') : '—'}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-          </CardContent>
-        </Card>
       </PageLayout>
     </>
   );

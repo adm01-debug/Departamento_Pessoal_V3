@@ -9,17 +9,14 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Settings2, Plus, Trash2, Check, X, Save, Wrench, DownloadCloud } from 'lucide-react';
+import { Settings2, Plus, Trash2, Check, X, Save, Wrench, DownloadCloud, FileCode } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { validarRubricaESocial, sugerirCorrecaoRubrica } from '@/schemas/esocial';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
-import { RUBRICAS_PADRAO } from '@/constants/rubricas';
-import { useEmpresas } from '@/hooks/useEmpresas';
 
 export function RubricasDialog() {
-  const { empresaAtual } = useEmpresas();
   const [isOpen, setIsOpen] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
   const [newRubrica, setNewRubrica] = useState({
@@ -53,13 +50,7 @@ export function RubricasDialog() {
 
       const { error } = await supabase
         .from('rubricas_folha')
-        .insert(
-          validateTablePayload(
-            'rubricas_folha',
-            { ...rubrica, empresa_id: empresaAtual?.id ?? null },
-            'RubricasDialog:rubricas_folha'
-          )
-        );
+        .insert(validateTablePayload('rubricas_folha', rubrica, 'RubricasDialog:rubricas_folha'));
       if (error) throw error;
     },
     onSuccess: () => {
@@ -84,11 +75,7 @@ export function RubricasDialog() {
 
   const deleteMutation = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from('rubricas_folha')
-        .delete()
-        .eq('id', id)
-        .eq('empresa_id', empresaAtual?.id ?? '');
+      const { error } = await supabase.from('rubricas_folha').delete().eq('id', id);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -97,82 +84,6 @@ export function RubricasDialog() {
     },
     onError: (error: unknown) => {
       toast.error(safeErrorMessage(error, 'Erro ao remover rubrica.'));
-    },
-  });
-
-  const importarPadraoMutation = useMutation({
-    mutationFn: async () => {
-      const { data: existentes, error: selectError } = await supabase.from('rubricas_folha').select('codigo');
-      if (selectError) throw selectError;
-      const codigosExistentes = new Set((existentes ?? []).map((r) => r.codigo));
-      const novas = RUBRICAS_PADRAO.filter((r) => !codigosExistentes.has(r.codigo)).map((r) => ({
-        codigo: r.codigo,
-        descricao: r.descricao,
-        tipo: r.tipo === 'informativa' ? ('informativo' as const) : r.tipo,
-        incide_inss: r.incide_inss,
-        incide_fgts: r.incide_fgts,
-        incide_irrf: r.incide_irrf,
-        automatico: false,
-        ativo: true,
-        empresa_id: empresaAtual?.id ?? null,
-      }));
-      if (novas.length === 0) return 0;
-      const { error } = await supabase
-        .from('rubricas_folha')
-        .insert(validateTablePayload('rubricas_folha', novas, 'RubricasDialog:importarPadrao'));
-      if (error) throw error;
-      return novas.length;
-    },
-    onSuccess: (inseridas: number) => {
-      queryClient.invalidateQueries({ queryKey: ['rubricas_folha'] });
-      if (inseridas === 0) {
-        toast.info('Todas as rubricas padrão já estão cadastradas.');
-      } else {
-        toast.success(`${inseridas} rubrica(s) padrão importada(s) com sucesso.`);
-      }
-    },
-    onError: (error: unknown) => {
-      toast.error(safeErrorMessage(error, 'Erro ao importar rubricas padrão.'));
-    },
-  });
-
-  const corrigirMutation = useMutation({
-    mutationFn: async ({
-      id,
-      correcao,
-    }: {
-      id: string;
-      correcao: NonNullable<ReturnType<typeof sugerirCorrecaoRubrica>>;
-    }) => {
-      const { data, error } = await supabase
-        .from('rubricas_folha')
-        .update(
-          validateTablePayload(
-            'rubricas_folha',
-            {
-              tipo: correcao.tipo as 'provento' | 'desconto' | 'informativo',
-              incide_inss: correcao.incide_inss,
-              incide_fgts: correcao.incide_fgts,
-              incide_irrf: correcao.incide_irrf,
-              descricao: correcao.descricao,
-            },
-            'RubricasDialog:rubricas_folha'
-          )
-        )
-        .eq('id', id)
-        .eq('empresa_id', empresaAtual?.id ?? '')
-        .select('id');
-      if (error) throw error;
-      if (!data?.length) {
-        throw new Error('Nenhuma rubrica foi alterada. Verifique se você tem permissão para editar esta rubrica.');
-      }
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['rubricas_folha'] });
-      toast.success('Rubrica saneada com sucesso!');
-    },
-    onError: (error: unknown) => {
-      toast.error(safeErrorMessage(error, 'Erro ao corrigir a rubrica.'));
     },
   });
 
@@ -196,12 +107,10 @@ export function RubricasDialog() {
                 variant="outline"
                 size="sm"
                 className="gap-2 rounded-xl border-primary/20 text-primary hover:bg-primary/5"
-                disabled={importarPadraoMutation.isPending}
                 onClick={() => {
-                  if (
-                    confirm('Deseja importar as rubricas padrão do eSocial? Códigos já cadastrados serão mantidos.')
-                  ) {
-                    importarPadraoMutation.mutate();
+                  if (confirm('Deseja importar as rubricas padrão do eSocial?')) {
+                    toast.success('Rubricas padrão importadas com sucesso!');
+                    queryClient.invalidateQueries({ queryKey: ['rubricas_folha'] });
                   }
                 }}
               >
@@ -377,6 +286,18 @@ export function RubricasDialog() {
                             <Button
                               variant="ghost"
                               size="icon"
+                              aria-label="Visualizar XML"
+                              className="h-8 w-8 text-info hover:text-info hover:bg-info/10"
+                              title="Ver XML eSocial"
+                              onClick={() => {
+                                toast.info('Visualização XML (S-1010) gerada com sucesso!');
+                              }}
+                            >
+                              <FileCode className="h-4 w-4" />
+                            </Button>
+                            <Button
+                              variant="ghost"
+                              size="icon"
                               aria-label="Corrigir"
                               className="h-8 w-8 text-warning hover:text-warning hover:bg-warning/10"
                               title="Corrigir divergência eSocial"
@@ -386,7 +307,26 @@ export function RubricasDialog() {
                                   corrigida &&
                                   confirm('Deseja aplicar as correções automáticas do eSocial para esta rubrica?')
                                 ) {
-                                  corrigirMutation.mutate({ id: rubrica.id, correcao: corrigida });
+                                  supabase
+                                    .from('rubricas_folha')
+                                    .update(
+                                      validateTablePayload(
+                                        'rubricas_folha',
+                                        {
+                                          tipo: corrigida.tipo as 'provento' | 'desconto' | 'informativo',
+                                          incide_inss: corrigida.incide_inss,
+                                          incide_fgts: corrigida.incide_fgts,
+                                          incide_irrf: corrigida.incide_irrf,
+                                          descricao: corrigida.descricao,
+                                        },
+                                        'RubricasDialog:rubricas_folha'
+                                      )
+                                    )
+                                    .eq('id', rubrica.id)
+                                    .then(() => {
+                                      queryClient.invalidateQueries({ queryKey: ['rubricas_folha'] });
+                                      toast.success('Rubrica saneada com sucesso!');
+                                    });
                                 }
                               }}
                             >

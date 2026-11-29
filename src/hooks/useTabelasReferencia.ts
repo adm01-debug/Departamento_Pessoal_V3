@@ -92,16 +92,9 @@ export function useContasBancarias(colaboradorId: string) {
 
 export function useCriarContaBancaria() {
   const qc = useQueryClient();
-  const { empresaAtual } = useEmpresas();
   return useMutation({
     mutationFn: async (data: Insertable<'contas_bancarias'>) => {
-      // `empresa_id` vem SEMPRE do contexto, nunca de campo do formulario. Sem
-      // empresa selecionada, `empresaAtual!.id` estourava TypeError no
-      // navegador; agora a mensagem diz o que fazer.
-      if (!empresaAtual?.id) {
-        throw new Error('Nenhuma empresa selecionada. Selecione uma empresa antes de cadastrar uma conta bancária.');
-      }
-      return await service.criarContaBancaria(data, empresaAtual.id);
+      return await service.criarContaBancaria(data);
     },
     onSuccess: (_data: unknown, vars: Insertable<'contas_bancarias'>) =>
       qc.invalidateQueries({ queryKey: ['contas-bancarias', vars.colaborador_id] }),
@@ -113,12 +106,7 @@ export function useAtualizarContaBancaria() {
   const { empresaAtual } = useEmpresas();
   return useMutation({
     mutationFn: async ({ id, dados }: { id: string; dados: Updatable<'contas_bancarias'> }) => {
-      // Mesma guarda do criar: sem empresa no contexto, `empresaAtual!.id`
-      // estourava TypeError no navegador em vez de dizer o que fazer.
-      if (!empresaAtual?.id) {
-        throw new Error('Nenhuma empresa selecionada. Selecione uma empresa antes de editar uma conta bancária.');
-      }
-      return await service.atualizarContaBancaria(id, dados, empresaAtual.id);
+      return await service.atualizarContaBancaria(id, dados, empresaAtual!.id);
     },
     onSuccess: () => qc.invalidateQueries({ queryKey: ['contas-bancarias'] }),
   });

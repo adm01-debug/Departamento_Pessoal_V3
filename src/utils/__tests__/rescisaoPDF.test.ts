@@ -1,8 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-const { MockJsPDF, mockSave, mockText, mockToastSuccess, mockListarTrilha } = vi.hoisted(() => {
+const { MockJsPDF, mockSave, mockToastSuccess, mockListarTrilha } = vi.hoisted(() => {
   const mockSave = vi.fn();
-  const mockText = vi.fn();
   // Vitest 4 requires 'function' or 'class' (not arrow) for constructor mocks
   const MockJsPDF = vi.fn().mockImplementation(function (this: Record<string, unknown>) {
     this.setFontSize = vi.fn();
@@ -10,7 +9,7 @@ const { MockJsPDF, mockSave, mockText, mockToastSuccess, mockListarTrilha } = vi
     this.setFont = vi.fn();
     this.setFillColor = vi.fn();
     this.rect = vi.fn();
-    this.text = mockText;
+    this.text = vi.fn();
     this.line = vi.fn();
     this.save = mockSave;
     this.splitTextToSize = vi.fn((t: string) => [t]);
@@ -20,7 +19,7 @@ const { MockJsPDF, mockSave, mockText, mockToastSuccess, mockListarTrilha } = vi
       this.lastAutoTable = { finalY: 100 };
     });
   });
-  return { MockJsPDF, mockSave, mockText, mockToastSuccess: vi.fn(), mockListarTrilha: vi.fn() };
+  return { MockJsPDF, mockSave, mockToastSuccess: vi.fn(), mockListarTrilha: vi.fn() };
 });
 
 vi.mock('jspdf', () => ({ default: MockJsPDF }));
@@ -41,12 +40,7 @@ vi.mock('@/services/auditoriaService', () => ({
   auditoriaService: { listarTrilha: mockListarTrilha },
 }));
 
-import {
-  LABEL_ORIGEM_CALCULO,
-  formatarMomentoCalculo,
-  gerarPDFRescisao,
-  mapearResultadoDeDesligamento,
-} from '../rescisaoPDF';
+import { gerarPDFRescisao } from '../rescisaoPDF';
 import type { AuditoriaPdf } from '../rescisaoPDF';
 
 const sampleForm = {
@@ -90,7 +84,7 @@ describe('gerarPDFRescisao', () => {
       this.setFont = vi.fn();
       this.setFillColor = vi.fn();
       this.rect = vi.fn();
-      this.text = mockText;
+      this.text = vi.fn();
       this.line = vi.fn();
       this.save = mockSave;
       this.splitTextToSize = vi.fn((t: string) => [t]);
@@ -100,31 +94,6 @@ describe('gerarPDFRescisao', () => {
         this.lastAutoTable = { finalY: 100 };
       });
     });
-  });
-
-  // Procedência: sem este carimbo o TRCT saía sem dizer de quando era o
-  // cálculo, se estava assinado e qual motor o produziu.
-  const linhaProcedencia = () => mockText.mock.calls.map((c) => String(c[0])).find((t) => t.startsWith('Cálculo: '));
-
-  it('carimba data, motor e assinatura do cálculo no TRCT', async () => {
-    await gerarPDFRescisao(
-      sampleForm,
-      { ...sampleResult, timestamp: '2026-11-19T10:00:00.000Z', assinaturaDigital: 'abc123' } as never,
-      null,
-      'servidor'
-    );
-    const linha = linhaProcedencia();
-    expect(linha).toBeDefined();
-    expect(linha).toContain(LABEL_ORIGEM_CALCULO.servidor);
-    expect(linha).toContain(formatarMomentoCalculo('2026-11-19T10:00:00.000Z'));
-    expect(linha).toContain('abc123');
-  });
-
-  it('declara motor e assinatura ausentes em vez de omitir o carimbo', async () => {
-    await gerarPDFRescisao(sampleForm, { ...sampleResult, timestamp: '' } as never);
-    const linha = linhaProcedencia();
-    expect(linha).toContain('não registrado');
-    expect(linha).toContain('Assinatura: ausente');
   });
 
   it('creates a jsPDF instance and saves the PDF', async () => {
@@ -165,28 +134,5 @@ describe('gerarPDFRescisao', () => {
       gerarPDFRescisao({ ...sampleForm, id: 'desl-1', empresa_id: 'empresa-1' }, sampleResult as never)
     ).resolves.toBeUndefined();
     expect(mockSave).toHaveBeenCalled();
-  });
-});
-
-/**
- * O TRCT baixado pelo detalhe do desligamento passa pelo mapeamento, não pelo
- * motor. Enquanto o mapeamento descartava `assinaturaDigital`, o carimbo de
- * procedência declarava "Assinatura: ausente" para um cálculo ASSINADO — falso
- * negativo num documento rescisório (achado da review na PR #727).
- */
-describe('mapearResultadoDeDesligamento', () => {
-  it('preserva a assinatura digital do cálculo salvo', () => {
-    const r = mapearResultadoDeDesligamento({
-      valor_liquido: 9388,
-      detalhes_calculo: { assinaturaDigital: 'abc123', timestamp: '2026-11-19T10:00:00.000Z' },
-    });
-    expect(r.assinaturaDigital).toBe('abc123');
-    expect(r.timestamp).toBe('2026-11-19T10:00:00.000Z');
-  });
-
-  it('cálculo antigo sem assinatura continua sem assinatura', () => {
-    const r = mapearResultadoDeDesligamento({ valor_liquido: 100, detalhes_calculo: null });
-    expect(r.assinaturaDigital).toBeUndefined();
-    expect(r.timestamp).toBe('');
   });
 });

@@ -1,11 +1,8 @@
-import { useCallback, useState } from 'react';
+import { useCallback } from 'react';
 import { cn } from '@/lib/utils';
 import { ColaboradorFilters } from '@/components/colaboradores/ColaboradorFilters';
-import type { ActiveFilter } from '@/components/colaboradores/ColaboradorActiveFilterChips';
 import { TableCell, TableRow } from '@/components/ui/table';
 import { ColaboradorStatus } from '@/components/ui/status-badge';
-import { Badge } from '@/components/ui/badge';
-import { useVinculosResumo } from '@/hooks/useVinculos';
 import { Button } from '@/components/ui/button';
 import { UserAvatar } from '@/components/ui/user-avatar';
 import { Eye, Edit, Users, Download, FileSpreadsheet, FileText } from 'lucide-react';
@@ -13,6 +10,8 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useExcelExport } from '@/hooks/useExcelExport';
 import { usePDFExport } from '@/hooks/usePDFExport';
+import { useDepartamentos } from '@/hooks/useDepartamentos';
+import { useCargos } from '@/hooks/useCargos';
 import { useColaboradores } from '@/hooks/useColaboradores';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
@@ -26,22 +25,18 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
 import { EntityPageContainer } from '@/components/layout/EntityPageContainer';
-import { ColaboradorKpiCards } from '@/components/colaboradores/ColaboradorKpiCards';
-import { ColaboradorDirectoryGrid } from '@/components/colaboradores/ColaboradorDirectoryGrid';
-import { ColaboradorTable, COLABORADOR_TABLE_COLUMNS } from '@/components/colaboradores/ColaboradorTable';
-import { ColaboradorViewSwitcher, type ColaboradorViewMode } from '@/components/colaboradores/ColaboradorViewSwitcher';
 import type { Colaborador } from '@/types/entities';
+import { StatCardSkeleton } from '@/components/ui/module-skeleton';
 import { loggerService } from '@/services/loggerService';
 
 export default function ColaboradoresPage() {
   const navigate = useNavigate();
+  const { departamentos } = useDepartamentos();
+  const { cargos } = useCargos();
   const { exportarExcel } = useExcelExport();
   const { exportarPDF } = usePDFExport();
   const { empresaAtual } = useEmpresas();
   const pii = usePiiMask();
-  // Tabela segue sendo o padrão (é o que o RH já conhece); a grade de cartões
-  // da `muri` entra como alternativa, não como substituta.
-  const [viewMode, setViewMode] = useState<ColaboradorViewMode>('tabela');
 
   const {
     colaboradores,
@@ -62,15 +57,7 @@ export default function ColaboradoresPage() {
     setCargo,
     refetch,
     summary,
-    departamentosDisponiveis,
-    cargosDisponiveis,
   } = useColaboradores();
-
-  // Uma consulta so para a pagina inteira (`.in('colaborador_id', ids)`), nao
-  // uma por linha — ver vinculoService.contarPassagensPorColaboradores. Alimenta
-  // o selo de recontratacao na tabela E na grade: a grade ja sabia desenhar o
-  // selo, mas ninguem passava o dado, entao ele nunca aparecia.
-  const { data: passagensPorId } = useVinculosResumo(colaboradores.map((c) => c.id));
 
   const handlePageChange = useCallback(
     (p: number) => {
@@ -112,48 +99,13 @@ export default function ColaboradoresPage() {
     [setCargo, setPage]
   );
 
-  // Limpa os 4 filtros de uma vez e volta para a primeira pagina (senao o
-  // usuario cairia numa pagina que pode nao existir mais no conjunto sem filtro).
-  const handleClearAllFilters = useCallback(() => {
-    setSearch('');
-    setStatus('all');
-    setDepartamento('all');
-    setCargo('all');
-    setPage(1);
-  }, [setSearch, setStatus, setDepartamento, setCargo, setPage]);
-
   const statusOptions = [
     { value: 'ativo', label: 'Ativos' },
-    // 'inativo' NAO existe no enum `status_colaborador` (ativo, ferias,
-    // afastado, desligado, pendente): a opcao filtrava por um valor que nenhuma
-    // linha pode ter, e 'pendente' — que existe e o hook ja conta em `summary` —
-    // nao tinha como ser filtrado. Correcao resgatada da branch `muri`.
-    { value: 'pendente', label: 'Pendentes' },
+    { value: 'inativo', label: 'Inativos' },
     { value: 'desligado', label: 'Desligados' },
     { value: 'ferias', label: 'Em Férias' },
     { value: 'afastado', label: 'Afastados' },
   ];
-
-  // Chips de filtro ativo (vem da `muri`). A busca por texto NAO vira chip: o
-  // proprio campo ja tem como limpar, e o texto pode ser longo. 'all' significa
-  // "sem filtro", entao nao gera chip.
-  const activeFilterChips = [
-    status !== 'all' && {
-      key: 'status',
-      label: statusOptions.find((o) => o.value === status)?.label ?? status,
-      onRemove: () => handleStatusChange('all'),
-    },
-    departamento !== 'all' && {
-      key: 'departamento',
-      label: departamento,
-      onRemove: () => handleDeptoChange('all'),
-    },
-    cargo !== 'all' && {
-      key: 'cargo',
-      label: cargo,
-      onRemove: () => handleCargoChange('all'),
-    },
-  ].filter(Boolean) as ActiveFilter[];
 
   const handleExportExcel = async () => {
     if (!empresaAtual?.id) return;
@@ -260,8 +212,6 @@ export default function ColaboradoresPage() {
       onRefetch={refetch}
       actions={
         <div className="flex items-center gap-2">
-          <ColaboradorViewSwitcher value={viewMode} onChange={setViewMode} />
-
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" className="h-11 rounded-xl gap-2 px-4 shadow-xs bg-card/50">
@@ -291,16 +241,47 @@ export default function ColaboradoresPage() {
         </div>
       }
       stats={
-        <ColaboradorKpiCards
-          statusOptions={statusOptions}
-          activeStatus={status}
-          /* Mesmo comportamento do bloco inline anterior: clicar no KPI já
-             ativo volta o filtro para "all". A decisão fica aqui porque é a
-             página que é dona do estado do filtro. */
-          onToggle={(statusKey) => setStatus(status === statusKey ? 'all' : statusKey)}
-          summary={summary as Record<string, number> | null | undefined}
-          isLoading={isLoading}
-        />
+        <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-6">
+          {statusOptions.map((opt, i) => {
+            const statusKey = opt.value;
+            const isActive = status === statusKey;
+
+            if (!summary && isLoading) return <StatCardSkeleton key={i} />;
+
+            const count = summary ? (summary as Record<string, number | undefined>)[statusKey] || 0 : 0;
+
+            return (
+              <motion.button
+                key={statusKey}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: i * 0.1 }}
+                onClick={() => setStatus(isActive ? 'all' : statusKey)}
+                className={cn(
+                  'p-4 rounded-2xl border transition-all text-left group relative overflow-hidden',
+                  isActive
+                    ? 'bg-primary/5 border-primary shadow-xs'
+                    : 'bg-card/50 border-border/40 hover:border-primary/20 hover:bg-card'
+                )}
+              >
+                {isActive && (
+                  <motion.div layoutId="active-indicator" className="absolute top-0 left-0 w-[2px] h-full bg-primary" />
+                )}
+                <p className="text-[10px] font-bold uppercase tracking-widest text-muted-foreground mb-1">
+                  {opt.label}
+                </p>
+                <div className="flex items-end justify-between">
+                  <p className={cn('text-2xl font-display font-bold', isActive ? 'text-primary' : 'text-foreground')}>
+                    {count}
+                  </p>
+                  <Users
+                    className={cn('h-4 w-4 transition-colors', isActive ? 'text-primary' : 'text-muted-foreground/30')}
+                  />
+                </div>
+              </motion.button>
+            );
+          })}
+        </div>
       }
       customFilters={
         <ColaboradorFilters
@@ -308,36 +289,95 @@ export default function ColaboradoresPage() {
           onStatusChange={handleStatusChange}
           onDeptoChange={handleDeptoChange}
           onCargoChange={handleCargoChange}
-          /* Opções vindas dos valores gravados em `colaboradores` (texto livre),
-             não das tabelas mestre: ver colaboradorService.listarOpcoesFiltro.
-             O componente espera {id, nome} — o próprio nome serve de id aqui. */
-          departamentos={departamentosDisponiveis.map((nome) => ({ id: nome, nome }))}
-          cargos={cargosDisponiveis.map((nome) => ({ id: nome, nome }))}
+          departamentos={departamentos}
+          cargos={cargos}
           currentFilters={{
             search,
             status,
             departamento,
             cargo,
           }}
-          activeFilterChips={activeFilterChips}
-          onClearAllFilters={handleClearAllFilters}
         />
       }
-      /* Contagem de colunas do esqueleto de carregamento. A tabela que desenha
-         de fato e a `ColaboradorTable`, entao as colunas vem dela — assim o
-         esqueleto nunca fica com numero de colunas diferente do conteudo. */
-      columns={COLABORADOR_TABLE_COLUMNS}
-      /* As DUAS visoes entram por `renderBody`: a grade de cartoes e a tabela
-         densa da `muri` (6 colunas, com Admissao e o selo de recontratacao).
-         A tabela genérica do container nao e mais usada nesta pagina; o resto
-         (paginacao, filtros, KPIs, estados de erro/vazio) segue igual. */
-      renderBody={
-        viewMode === 'diretorio' ? (
-          <ColaboradorDirectoryGrid items={colaboradores} isFetching={isFetching} passagensPorId={passagensPorId} />
-        ) : (
-          <ColaboradorTable items={colaboradores} isFetching={isFetching} passagensPorId={passagensPorId} />
-        )
-      }
+      columns={[
+        { header: 'Colaborador', className: 'pl-6' },
+        { header: 'Identificação', hidden: 'sm' },
+        { header: 'Posição', hidden: 'md' },
+        { header: 'Status' },
+        { header: 'Ações', className: 'pr-6 text-right', width: '120px' },
+      ]}
+      renderRow={(c) => (
+        <TableRow
+          key={c.id}
+          className="hover:bg-primary/5 border-b border-border/10 last:border-0 transition-colors cursor-pointer group"
+          onClick={() => navigate(`/colaboradores/${c.id}`)}
+        >
+          <TableCell className="py-4 pl-6">
+            <div className="flex items-center gap-4">
+              <UserAvatar
+                name={c.nome_completo}
+                size="md"
+                className="rounded-xl shadow-xs group-hover:scale-110 transition-transform"
+              />
+              <div>
+                <p className="font-display font-bold text-base leading-tight group-hover:text-primary transition-colors">
+                  {c.nome_completo}
+                </p>
+                <p className="text-xs text-muted-foreground font-body mt-0.5">
+                  {c.email ? pii.email(c.email) : 'Sem e-mail cadastrado'}
+                </p>
+              </div>
+            </div>
+          </TableCell>
+          <TableCell className="hidden sm:table-cell">
+            <div className="flex flex-col">
+              <span className="font-body font-medium text-sm">CPF: {c.cpf ? pii.cpf(c.cpf) : '—'}</span>
+              <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider">
+                MAT: {c.matricula || 'N/A'}
+              </span>
+            </div>
+          </TableCell>
+          <TableCell className="hidden md:table-cell">
+            <div className="flex flex-col">
+              <span className="font-body font-medium text-sm">{c.cargo}</span>
+              <span className="text-[10px] text-primary font-bold uppercase tracking-wider">{c.departamento}</span>
+            </div>
+          </TableCell>
+          <TableCell>
+            <ColaboradorStatus status={c.status} />
+          </TableCell>
+          <TableCell className="pr-6 text-right">
+            <div className="flex justify-end gap-1 opacity-40 group-hover:opacity-100 transition-opacity">
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Visualizar"
+                className="h-9 w-9 rounded-xl hover:bg-info/10 text-info"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigate(`/colaboradores/${c.id}`);
+                }}
+                title="Ver Perfil"
+              >
+                <Eye className="h-4.5 w-4.5" />
+              </Button>
+              <Button
+                variant="ghost"
+                size="icon"
+                aria-label="Editar"
+                className="h-9 w-9 rounded-xl hover:bg-primary/10 text-primary"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  navigate(`/colaboradores/editar/${c.id}`);
+                }}
+                title="Editar"
+              >
+                <Edit className="h-4.5 w-4.5" />
+              </Button>
+            </div>
+          </TableCell>
+        </TableRow>
+      )}
     />
   );
 }

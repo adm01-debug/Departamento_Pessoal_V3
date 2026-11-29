@@ -3,15 +3,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const pageName = process.argv[2];
-if (!pageName || !/^[A-Z][A-Za-z0-9]*$/.test(pageName)) {
-  console.error('Usage: node generate-page.js PageName (PascalCase)');
+if (!pageName) {
+  console.error('Usage: node generate-page.js PageName');
   process.exit(1);
 }
 
-const pagePath = path.join(import.meta.dirname, '../src/pages', `${pageName}Page.tsx`);
-
 const pageContent = `import React from 'react';
-import { PageHeader } from '@/components/layout/PageHeader';
+import { PageHeader } from '@/components/common/PageHeader';
 
 export default function ${pageName}Page() {
   return (
@@ -25,14 +23,5 @@ export default function ${pageName}Page() {
 }
 `;
 
-// 'wx' cria de forma exclusiva e atômica: não sobrescreve arquivo existente nem corre contra outro processo.
-try {
-  fs.writeFileSync(pagePath, pageContent, { flag: 'wx' });
-} catch (err) {
-  if (err.code === 'EEXIST') {
-    console.error(`${pagePath} already exists; nothing was written.`);
-    process.exit(1);
-  }
-  throw err;
-}
+fs.writeFileSync(path.join('src/pages', `${pageName}Page.tsx`), pageContent);
 console.log(`Page ${pageName}Page created!`);

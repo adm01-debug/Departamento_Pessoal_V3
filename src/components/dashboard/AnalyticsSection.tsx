@@ -22,8 +22,8 @@ import {
   Target,
   Zap,
   Scale,
-  Brain,
 } from 'lucide-react';
+import { MiniSparkline } from './MiniSparkline';
 import { useNavigate } from 'react-router-dom';
 import { AnimatedNumber } from './AnimatedNumber';
 import { BarChartWidget } from './BarChartWidget';
@@ -61,12 +61,9 @@ import {
   IndicatorRow,
   QuickStat,
   PendenciaItem,
-  AlertasRHWidget,
-  CadastroIncompletoWidget,
   ESocialMonitorWidget,
   type PendenciaSummary,
 } from './analytics/widgets';
-import { AlertasPreditivosWidget } from './analytics/AlertasPreditivosWidget';
 import { validateTablePayload } from '@/schemas/validate';
 export type { PendenciaSummary } from './analytics/widgets';
 
@@ -518,100 +515,6 @@ export function AnalyticsSection({
         </MotionCard>
       </div>
 
-      {/* Row 1b: os dois widgets que existiam e NUNCA eram renderizados.
-          `AlertasRHWidget` e `CadastroIncompletoWidget` estavam definidos em
-          `analytics/widgets.tsx` e apenas RE-EXPORTADOS acima — nenhum arquivo
-          do `src` os colocava em tela, então `vw_alertas_rh` e
-          `vw_cadastro_incompleto` eram consultadas por componentes que nunca
-          montavam. Medido em 18/11/2026 no banco de produção: 47 alertas (todos
-          "Férias iniciada SEM pagamento — Art. 145 CLT", de 13/11 a 18/11) e 15
-          cadastros incompletos, invisíveis ao RH. As duas views têm
-          `security_invoker=true`, então cada usuário vê só a própria empresa. */}
-      <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
-        <MotionCard
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.56 }}
-          className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:border-destructive/20 transition-all"
-        >
-          <CardHeader className="pb-3 flex flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
-              <div className="p-1.5 rounded-lg bg-gradient-to-br from-destructive to-destructive/70">
-                <AlertCircle className="h-4 w-4 text-white" />
-              </div>
-              Alertas de RH
-            </CardTitle>
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label="Ver relatórios"
-              onClick={() => navigate('/relatorios')}
-              className="h-8 w-8 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </Button>
-          </CardHeader>
-          <CardContent>
-            <AlertasRHWidget />
-          </CardContent>
-        </MotionCard>
-
-        <MotionCard
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.58 }}
-          className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:border-warning/20 transition-all"
-        >
-          <CardHeader className="pb-3 flex flex-row items-center justify-between">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
-              <div className="p-1.5 rounded-lg bg-gradient-to-br from-warning to-warning/70">
-                <Database className="h-4 w-4 text-white" />
-              </div>
-              Cadastros incompletos
-            </CardTitle>
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label="Ver colaboradores"
-              onClick={() => navigate('/colaboradores')}
-              className="h-8 w-8 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </Button>
-          </CardHeader>
-          <CardContent>
-            <CadastroIncompletoWidget />
-          </CardContent>
-        </MotionCard>
-      </div>
-
-      {/* Row 1c: a edge `alertas-preditivos` (434 linhas, publicada em producao)
-          nao tinha nenhuma porta de entrada na UI — nenhum arquivo do `src` a
-          invocava, entao o RH nunca via os sinais de risco de saida e de
-          absenteismo que ela calcula. Fica fora das rows automaticas de cima
-          porque a edge GRAVA em `notificacoes` (index.ts:408): quem dispara e
-          o usuario, no botao, nao o carregamento da tela. */}
-      <div className="grid gap-4 grid-cols-1">
-        <MotionCard
-          initial={{ opacity: 0, y: 15 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-          className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden group hover:border-primary/20 transition-all"
-        >
-          <CardHeader className="pb-3">
-            <CardTitle className="flex items-center gap-2.5 text-h3 font-display">
-              <div className="p-1.5 rounded-lg bg-gradient-to-br from-primary to-primary/70">
-                <Brain className="h-4 w-4 text-white" />
-              </div>
-              Riscos previstos
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <AlertasPreditivosWidget />
-          </CardContent>
-        </MotionCard>
-      </div>
-
       {/* Row 2: 4-col details */}
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
         {/* Passivo Trabalhista Widget */}
@@ -656,6 +559,24 @@ export function AnalyticsSection({
                 <p className="text-[10px] text-muted-foreground uppercase tracking-widest font-bold">
                   Projeção Acumulada
                 </p>
+              </div>
+              <div className="h-10 w-20 opacity-60">
+                <MiniSparkline data={[40, 60, 45, 80, 55, 90]} color="hsl(var(--destructive))" />
+              </div>
+            </div>
+
+            <div className="space-y-2">
+              <div className="flex justify-between text-[11px]">
+                <span className="text-muted-foreground font-medium">Provisionamento</span>
+                <span className="font-bold text-destructive">Crítico</span>
+              </div>
+              <div className="h-1.5 bg-destructive/10 rounded-full overflow-hidden">
+                <motion.div
+                  initial={{ width: 0 }}
+                  animate={{ width: '85%' }}
+                  transition={{ duration: 1.5, delay: 0.5 }}
+                  className="h-full bg-destructive rounded-full"
+                />
               </div>
             </div>
           </CardContent>

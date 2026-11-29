@@ -4,13 +4,11 @@ import { supabase } from '@/integrations/supabase/client';
 import type { Session, AuthError } from '@supabase/supabase-js';
 import { sanitizePlainText } from '@/utils/sanitizeHtml';
 import { loggerService } from '@/services/loggerService';
-import { pushNotificationService } from '@/services/pushNotificationService';
 import { queryClient } from '@/lib/queryClient';
 import { validatePasswordFull } from '@/utils/passwordPolicy';
 
-// Enum canônico do banco (migrations 20251220135248 + 20261112010000):
-// ('admin','gestor','rh','user','supervisor','coordenador').
-export type AppRole = 'admin' | 'gestor' | 'rh' | 'user' | 'supervisor' | 'coordenador';
+// Enum canônico do banco (migrations 20251220135248): ('admin','gestor','rh','user').
+export type AppRole = 'admin' | 'gestor' | 'rh' | 'user';
 
 export interface User {
   id: string;
@@ -19,18 +17,6 @@ export interface User {
   roles: AppRole[];
 }
 
-/**
- * Estado da leitura dos papeis do usuario. Existe para separar "ainda nao sei"
- * e "falhei ao descobrir" de "descobri que o usuario nao tem o papel".
- *
- * Por que importa: `fetchUserRoles` cai em `['user']` quando o RPC
- * `get_user_roles` falha ou estoura o timeout. Sem este estado, uma falha de
- * rede rebaixa silenciosamente um gestor a `user` e a tela diz "Acesso
- * Restrito" — o usuario legitimo acha que perdeu permissao. Com ele, a guarda
- * consegue mostrar "nao foi possivel verificar" em vez de negar.
- */
-export type RolesStatus = 'loading' | 'success' | 'error';
-
 export interface AuthContextType {
   user: User | null;
   session: Session | null;
@@ -38,10 +24,6 @@ export interface AuthContextType {
   isReady: boolean;
   isAdmin: boolean;
   hasRole: (role: AppRole) => boolean;
-  /** Ver `RolesStatus`: `error` NAO significa "sem permissao". */
-  rolesStatus: RolesStatus;
-  /** Descricao da falha de leitura dos papeis; `null` quando nao houve. */
-  rolesError: string | null;
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
   signUp: (email: string, password: string, name: string) => Promise<void>;
@@ -54,46 +36,36 @@ export const AuthContext = createContext<AuthContextType | undefined>(undefined)
 const AUTH_INIT_TIMEOUT_MS = 10000;
 const USER_ROLES_TIMEOUT_MS = 5000;
 
-/**
- * Resultado da leitura de papeis. O fallback `['user']` continua igual ao de
- * antes — o que muda e que a falha passa a ser REPORTADA em `erro`, em vez de
- * virar indistinguivel de "o usuario e mesmo so user".
- */
-interface ResultadoPapeis {
-  roles: AppRole[];
-  erro: string | null;
-}
-
-async function fetchUserRoles(userId: string): Promise<ResultadoPapeis> {
+async function fetchUserRoles(userId: string): Promise<AppRole[]> {
   try {
     const { data, error } = await supabase.rpc('get_user_roles', { _user_id: userId });
     if (error) {
       loggerService.error('Error fetching user roles', { userId, error });
-      return { roles: ['user'], erro: error.message || 'Falha ao consultar os papéis do usuário.' };
+      return ['user'];
     }
-    return { roles: (data as AppRole[]) || ['user'], erro: null };
+    return (data as AppRole[]) || ['user'];
   } catch (e) {
     loggerService.error('Exception fetching user roles', { userId }, e as Error);
-    return { roles: ['user'], erro: (e as Error)?.message || 'Falha ao consultar os papéis do usuário.' };
+    return ['user'];
   }
 }
 
-function fetchUserRolesWithTimeout(userId: string): Promise<ResultadoPapeis> {
+function fetchUserRolesWithTimeout(userId: string): Promise<AppRole[]> {
   return new Promise((resolve) => {
     const timeoutId = window.setTimeout(() => {
       loggerService.warn('User roles fetch timed out', { userId });
-      resolve({ roles: ['user'], erro: 'Tempo esgotado ao verificar as permissões do usuário.' });
+      resolve(['user']);
     }, USER_ROLES_TIMEOUT_MS);
 
     fetchUserRoles(userId)
-      .then((resultado) => {
+      .then((roles) => {
         window.clearTimeout(timeoutId);
-        resolve(resultado);
+        resolve(roles);
       })
       .catch((error) => {
         window.clearTimeout(timeoutId);
         loggerService.error('Failed to fetch user roles', { userId }, error);
-        resolve({ roles: ['user'], erro: (error as Error)?.message || 'Falha ao verificar as permissões.' });
+        resolve(['user']);
       });
   });
 }
@@ -115,18 +87,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [loading, setLoading] = useState(true);
   const [isReady, setIsReady] = useState(false);
-  const [rolesStatus, setRolesStatus] = useState<RolesStatus>('loading');
-  const [rolesError, setRolesError] = useState<string | null>(null);
   // Ref espelha `isReady` para leitura no callback do timeout de inicialização
   // sem re-executar o useEffect (que re-subscreveria em onAuthStateChange).
   const isReadyRef = useRef(false);
-  // Ref espelha `user`: `signOut` mantem identidade estavel (nao pode depender de
-  // `user`, senao o callback do contexto e recriado a cada login) e ainda assim
-  // precisa do id atual — sem o ref, a closure do primeiro render veria null.
-  const userRef = useRef<User | null>(null);
-  useEffect(() => {
-    userRef.current = user;
-  }, [user]);
 
   const markReady = useCallback(() => {
     setLoading(false);
@@ -136,10 +99,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const enrichUserWithRoles = useCallback(
     async (supabaseUser: { id: string; email?: string | null; user_metadata?: Record<string, unknown> }) => {
-      const { roles, erro } = await fetchUserRolesWithTimeout(supabaseUser.id);
+      const roles = await fetchUserRolesWithTimeout(supabaseUser.id);
       setUser((prevUser) => (prevUser && prevUser.id === supabaseUser.id ? buildUser(supabaseUser, roles) : prevUser));
-      setRolesError(erro);
-      setRolesStatus(erro ? 'error' : 'success');
     },
     []
   );
@@ -153,8 +114,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       } else {
         setSession(null);
         setUser(null);
-        setRolesStatus('loading');
-        setRolesError(null);
       }
       markReady();
     },
@@ -328,10 +287,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const signOut = useCallback(async () => {
     try {
-      // Antes de matar a sessão: o cancelamento do push precisa do JWT para
-      // desativar a inscrição no banco (RLS por usuário).
-      const userId = userRef.current?.id;
-      if (userId) await pushNotificationService.unsubscribeCurrentDevice(userId);
       const { error } = await supabase.auth.signOut();
       if (error) throw error;
     } catch (e) {
@@ -363,8 +318,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       setUser(null);
       setSession(null);
-      setRolesStatus('loading');
-      setRolesError(null);
       loggerService.info('User signed out - all local state cleared');
     }
   }, []);
@@ -409,21 +362,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const hasRole = useCallback((role: AppRole) => user?.roles?.includes(role) ?? false, [user]);
 
   const value = useMemo(
-    () => ({
-      user,
-      session,
-      loading,
-      isReady,
-      isAdmin,
-      hasRole,
-      rolesStatus,
-      rolesError,
-      signIn,
-      signOut,
-      signUp,
-      resetPassword,
-    }),
-    [user, session, loading, isReady, isAdmin, hasRole, rolesStatus, rolesError, signIn, signOut, signUp, resetPassword]
+    () => ({ user, session, loading, isReady, isAdmin, hasRole, signIn, signOut, signUp, resetPassword }),
+    [user, session, loading, isReady, isAdmin, hasRole, signIn, signOut, signUp, resetPassword]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

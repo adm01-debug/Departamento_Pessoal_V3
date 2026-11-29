@@ -110,10 +110,8 @@ const VERIFICADORES_DE_PAPEL = [
  */
 const AUTO_ACESSO = [
   /\bsou_o_colaborador\b/i,
-  // Aceita também a forma initplan `( SELECT auth.uid() AS uid)`, como o
-  // Postgres decompila `user_id = (select auth.uid())`.
-  /\buser_id\s*=\s*(?:\(\s*select\s+)?auth\.uid\s*\(\s*\)/i,
-  /\bauth\.uid\s*\(\s*\)(?:\s+as\s+\w+\s*\))?\s*=\s*user_id\b/i,
+  /\buser_id\s*=\s*auth\.uid\s*\(\s*\)/i,
+  /\bauth\.uid\s*\(\s*\)\s*=\s*user_id\b/i,
 ];
 
 /**
@@ -147,7 +145,7 @@ const ISENCOES = new Map([
     'Canal de ética é anônimo por design (coluna `anonimo`, sem colaborador_id) ' +
       '— autoatendimento de denúncia precisa ficar aberto a qualquer colaborador ' +
       'do tenant. Leitura e tratamento da denúncia são RH-only via ' +
-      'canal_etica_rh_select/canal_etica_rh_update; exclusão só admin.',
+      'canal_etica_rh_manage.',
   ],
 ]);
 
@@ -241,9 +239,7 @@ function main() {
     return 1;
   }
 
-  // O corpo pode conter TAB (indentação), que é também o separador de campos:
-  // reagrupa tudo após o nome, senão o helper era truncado no primeiro TAB.
-  const bodies = parseRows(functionOutput, 2).map(([name, ...src]) => [name, src.join(' ')]);
+  const bodies = parseRows(functionOutput, 2).map(([name, src]) => [name, src]);
   const violacoes = [];
   let inspecionadas = 0;
 

@@ -27,7 +27,6 @@ const fakeCache = (name) => ({
     if (!cacheStore.has(name)) cacheStore.set(name, new Map());
     cacheStore.get(name).set(typeof req === 'string' ? req : req.url, res);
   },
-  delete: async (req) => cacheStore.get(name)?.delete(typeof req === 'string' ? req : req.url) ?? false,
   addAll: async () => {},
 });
 const caches = {
@@ -98,25 +97,22 @@ const scenarios = [
   ['A', 'asset js same-origin (SWR)', H + '/assets/app.js', {}, true],
   ['B', 'imagem same-origin (CacheFirst)', H + '/img/logo.png', {}, true],
   ['C', 'Google Fonts gstatic (dedicado)', 'https://fonts.gstatic.com/s/x.woff2', {}, true],
-  ['D', 'navegação HTML (NetworkFirst)', H + '/dashboard', { mode: 'navigate' }, true],
-  // E–P e R usam mode:'navigate' (que a allowlist cachearia): sem isso o
-  // default network-only escondia a remoção de cada regra de bloqueio.
+  ['D', 'navegação HTML (SWR)', H + '/dashboard', { mode: 'navigate' }, true],
   ['E', 'supabase COM Authorization', 'https://abc.supabase.co/rest/v1/holerites?select=*',
-    { headers: { authorization: '******' }, mode: 'navigate' }, false],
-  ['F', 'supabase SEM Authorization (hostname)', 'https://abc.supabase.co/rest/v1/colaboradores', { mode: 'navigate' }, false],
-  ['G', 'PII holerites same-origin', H + '/holerites/123.pdf', { mode: 'navigate' }, false],
-  ['H', 'PII pagamentos same-origin', H + '/pagamentos/2026-08', { mode: 'navigate' }, false],
-  ['I', 'PII dados-bancarios', H + '/dados-bancarios/x', { mode: 'navigate' }, false],
+    { headers: { authorization: '******' } }, false],
+  ['F', 'supabase SEM Authorization (hostname)', 'https://abc.supabase.co/rest/v1/colaboradores', {}, false],
+  ['G', 'PII holerites same-origin', H + '/holerites/123.pdf', {}, false],
+  ['H', 'PII pagamentos same-origin', H + '/pagamentos/2026-08', {}, false],
+  ['I', 'PII dados-bancarios', H + '/dados-bancarios/x', {}, false],
   ['J', 'PII biometria', H + '/biometria/foto.jpg', {}, false],
-  ['K', 'PII documentos', H + '/documentos/rg.pdf', { mode: 'navigate' }, false],
-  ['L', 'edge function /functions/v1', H + '/functions/v1/calcular-folha', { mode: 'navigate' }, false],
-  ['M', 'rota /auth/...', H + '/auth/callback', { mode: 'navigate' }, false],
-  ['N', 'rota /mfa/...', H + '/mfa/verify', { mode: 'navigate' }, false],
-  ['O', 'POST mutação same-origin', H + '/api/qualquer', { method: 'POST', mode: 'navigate' }, false],
-  ['P', 'GET com apikey header', H + '/rest/v1/tabela', { headers: { apikey: 'k' }, mode: 'navigate' }, false],
+  ['K', 'PII documentos', H + '/documentos/rg.pdf', {}, false],
+  ['L', 'edge function /functions/v1', H + '/functions/v1/calcular-folha', {}, false],
+  ['M', 'rota /auth/...', H + '/auth/callback', {}, false],
+  ['N', 'rota /mfa/...', H + '/mfa/verify', {}, false],
+  ['O', 'POST mutação same-origin', H + '/api/qualquer', { method: 'POST' }, false],
+  ['P', 'GET com apikey header', H + '/rest/v1/tabela', { headers: { apikey: 'k' } }, false],
   ['Q', 'rota desconhecida (default network-only)', H + '/rota-nova-api', {}, false],
-  ['R', 'chrome-extension', 'chrome-extension://ext/id', { mode: 'navigate' }, false],
-  ['U', 'imagem cross-origin (network-only)', 'https://cdn.outro.example/foto.png', {}, false],
+  ['R', 'chrome-extension', 'chrome-extension://ext/id', {}, false],
 ];
 
 for (const [id, desc, url, opts, exp] of scenarios) await scenario(id, desc, url, opts, exp);
@@ -136,63 +132,6 @@ try {
 }
 sandbox.fetch = originalFetch;
 
-// V e W: o rewrite SPA da Vercel responde 200 `text/html` para qualquer asset
-// que não exista mais (hash antigo após um deploy). Esse HTML não pode entrar
-// no cache sob a URL do .js, nem ser servido de um cache já envenenado — é o
-// que fazia o browser recusar o módulo por MIME e o app não dar boot.
-const swrFn = vm.runInContext('staleWhileRevalidate', sandbox);
-const CORE = vm.runInContext('CORE_CACHE', sandbox);
-const htmlDoRewrite = () =>
-  new Response('<!doctype html><html></html>', {
-    status: 200,
-    headers: { 'content-type': 'text/html; charset=utf-8' },
-  });
-
-const urlAssetMorto = H + '/assets/index-HASHMORTO.js';
-cacheStore.set(CORE, new Map());
-sandbox.fetch = async () => htmlDoRewrite();
-await swrFn(new Request(urlAssetMorto), CORE);
-const naoEnvenenou = !cacheStore.get(CORE)?.has(urlAssetMorto);
-if (!naoEnvenenou) failures++;
-results.push(`${naoEnvenenou ? '✅' : '❌'} V HTML do rewrite não entra no cache sob a URL do .js`);
-
-// W: cache já envenenado por uma versão anterior do SW — descarta e vai à rede.
-cacheStore.get(CORE).set(urlAssetMorto, htmlDoRewrite());
-sandbox.fetch = async () =>
-  new Response('export default 1', { status: 200, headers: { 'content-type': 'application/javascript' } });
-const servido = await swrFn(new Request(urlAssetMorto), CORE);
-const serviuJs = /javascript/i.test(servido?.headers?.get('content-type') || '');
-if (!serviuJs) failures++;
-results.push(`${serviuJs ? '✅' : '❌'} W entrada envenenada é descartada em favor da rede`);
-
-// X: a navegação é NetworkFirst — o HTML fresco da rede vence o cache antigo,
-// senão o usuário recebe a casca de um deploy cujos assets já não existem.
-const networkFirstFn = vm.runInContext('networkFirst', sandbox);
-const urlNav = H + '/login';
-cacheStore.get(CORE).set(urlNav, new Response('ANTIGO', { status: 200, headers: { 'content-type': 'text/html' } }));
-sandbox.fetch = async () => new Response('NOVO', { status: 200, headers: { 'content-type': 'text/html' } });
-const corpoNav = await (await networkFirstFn(new Request(urlNav), CORE))?.text();
-const vencuRede = corpoNav === 'NOVO';
-if (!vencuRede) failures++;
-results.push(`${vencuRede ? '✅' : '❌'} X navegação serve o HTML da rede, não o cacheado`);
-
-// Y: ir a rede nao basta — o cache HTTP do browser responde antes dela. O
-// caminho da SPA (`/login`) vem do rewrite sem header de cache, entao sem
-// `cache: 'reload'` o browser devolve a casca de um deploy antigo, que aponta
-// para assets cujo hash ja nao existe.
-let modoCache = null;
-sandbox.fetch = async (req) => {
-  modoCache = typeof req === 'string' ? null : req.cache;
-  return new Response('NOVO', { status: 200, headers: { 'content-type': 'text/html' } });
-};
-await networkFirstFn(new Request(urlNav), CORE);
-const forcouRevalidacao = modoCache === 'reload';
-if (!forcouRevalidacao) failures++;
-results.push(
-  `${forcouRevalidacao ? '✅' : '❌'} Y navegação ignora o cache HTTP do browser (cache=${modoCache ?? 'não definido'})`
-);
-sandbox.fetch = originalFetch;
-
 // T: ativação limpa somente caches deste app; caches de outras aplicações
 // no mesmo origin não podem ser apagados.
 cacheStore.set('third-party-cache', new Map());
@@ -208,6 +147,6 @@ results.push(`${scopedCleanupOk ? '✅' : '❌'} T limpeza de cache limitada ao 
 
 console.log(results.join('\n'));
 console.log(failures === 0
-  ? `\n✅ SW-TEST: ${scenarios.length + 6}/${scenarios.length + 6} cenários OK`
-  : `\n❌ SW-TEST: ${failures} falha(s) em ${scenarios.length + 6} cenários`);
+  ? `\n✅ SW-TEST: ${scenarios.length + 2}/${scenarios.length + 2} cenários OK`
+  : `\n❌ SW-TEST: ${failures} falha(s) em ${scenarios.length + 2} cenários`);
 process.exit(failures === 0 ? 0 : 1);

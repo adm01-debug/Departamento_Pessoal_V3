@@ -9,13 +9,6 @@ interface PhoneInputProps {
   placeholder?: string;
   className?: string;
   disabled?: boolean;
-  /**
-   * Sem `id` o `<label htmlFor>` de quem usa este campo não associa nada, e
-   * duas caixas de telefone na mesma tela ficam indistinguíveis — para leitor
-   * de tela e para teste.
-   */
-  id?: string;
-  'aria-label'?: string;
 }
 
 const formatPhone = (value: string): string => {
@@ -26,15 +19,7 @@ const formatPhone = (value: string): string => {
   return `(${cleaned.slice(0, 2)}) ${cleaned.slice(2, 7)}-${cleaned.slice(7)}`;
 };
 
-export function PhoneInput({
-  value: controlledValue,
-  onChange,
-  placeholder = '(00) 00000-0000',
-  className,
-  disabled,
-  id,
-  'aria-label': ariaLabel,
-}: PhoneInputProps) {
+export function PhoneInput({ value: controlledValue, onChange, placeholder = '(00) 00000-0000', className, disabled }: PhoneInputProps) {
   const [displayValue, setDisplayValue] = useState(controlledValue ? formatPhone(controlledValue) : '');
   const [lastControlled, setLastControlled] = useState(controlledValue);
 
@@ -50,15 +35,5 @@ export function PhoneInput({
     onChange?.(e.target.value.replace(/\D/g, ''));
   };
 
-  return (
-    <Input
-      id={id}
-      aria-label={ariaLabel}
-      value={displayValue}
-      onChange={handleChange}
-      placeholder={placeholder}
-      className={cn(className)}
-      disabled={disabled}
-    />
-  );
+  return <Input value={displayValue} onChange={handleChange} placeholder={placeholder} className={cn(className)} disabled={disabled} />;
 }

@@ -18,7 +18,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState, useRef, useCallback } from 'react';
-import { avisoRecusaRelogio, pontoOfflineService } from '@/services/pontoOfflineService';
+import { pontoOfflineService } from '@/services/pontoOfflineService';
 import { loggerService } from '@/services/loggerService';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
@@ -38,8 +38,6 @@ interface PontoClockRegisterProps {
   // configuracoes_ponto.exige_reconhecimento_facial — antes o switch da
   // aba de Configurações não era consultado: a câmera abria sempre.
   exigeBiometria?: boolean;
-  // D2: colaborador vinculado a relógio ativo não registra pelo app.
-  usaRelogio?: boolean;
 }
 
 const buttons = [
@@ -56,7 +54,6 @@ export function PontoClockRegister({
   onRegistrar,
   ultimoRegistro,
   exigeBiometria = true,
-  usaRelogio = false,
 }: PontoClockRegisterProps) {
   const { user } = useAuth();
   const [offlineQueueSize, setOfflineQueueSize] = useState(0);
@@ -78,9 +75,6 @@ export function PontoClockRegister({
       const result = await pontoOfflineService.syncOfflineQueue();
       if (result.synced > 0) {
         toast.success(`${result.synced} registros offline sincronizados!`);
-      }
-      if (result.recusadasRelogio) {
-        toast.error(avisoRecusaRelogio(result.recusadasRelogio));
       }
     } catch (e) {
       loggerService.error('Erro na sincronização automática', {}, e instanceof Error ? e : new Error(String(e)));
@@ -293,40 +287,31 @@ export function PontoClockRegister({
           <p className="text-center text-sm text-muted-foreground font-body mb-4">
             {time.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' })}
           </p>
-          {usaRelogio ? (
-            <p
-              role="status"
-              className="rounded-xl border border-info/30 bg-info/10 p-4 text-center text-sm font-medium text-info"
-            >
-              Seu ponto é registrado no relógio da unidade.
-            </p>
-          ) : (
-            <div className="grid grid-cols-2 gap-3">
-              {buttons.map(({ tipo, label, icon: Icon, gradient }) => (
-                <Button
-                  key={tipo}
-                  onClick={() => startScan(tipo)}
-                  disabled={loading !== null}
-                  className={cn(
-                    'h-12 rounded-xl bg-gradient-to-r text-primary-foreground hover:opacity-90 shadow-lg transition-all font-body font-medium',
-                    gradient
-                  )}
-                >
-                  {loading === tipo && geoStatus === 'capturing' ? (
-                    <>
-                      <MapPin className="h-4 w-4 mr-2 animate-bounce" />
-                      Capturando GPS...
-                    </>
-                  ) : (
-                    <>
-                      <Icon className="h-4 w-4 mr-2" />
-                      {loading === tipo ? 'Registrando...' : label}
-                    </>
-                  )}
-                </Button>
-              ))}
-            </div>
-          )}
+          <div className="grid grid-cols-2 gap-3">
+            {buttons.map(({ tipo, label, icon: Icon, gradient }) => (
+              <Button
+                key={tipo}
+                onClick={() => startScan(tipo)}
+                disabled={loading !== null}
+                className={cn(
+                  'h-12 rounded-xl bg-gradient-to-r text-primary-foreground hover:opacity-90 shadow-lg transition-all font-body font-medium',
+                  gradient
+                )}
+              >
+                {loading === tipo && geoStatus === 'capturing' ? (
+                  <>
+                    <MapPin className="h-4 w-4 mr-2 animate-bounce" />
+                    Capturando GPS...
+                  </>
+                ) : (
+                  <>
+                    <Icon className="h-4 w-4 mr-2" />
+                    {loading === tipo ? 'Registrando...' : label}
+                  </>
+                )}
+              </Button>
+            ))}
+          </div>
 
           <AnimatePresence>
             {showConfetti && (
