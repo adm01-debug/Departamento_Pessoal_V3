@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
@@ -16,14 +17,38 @@ import { render, screen } from '@testing-library/react';
  */
 
 /** Props capturadas de cada elemento animado (na ordem de montagem). */
-const capturas = vi.hoisted(() => [] as { tag: string; initial: any; animate: any; transition: any }[]);
+type PropsAnimadas = Record<string, unknown>;
+const capturas = vi.hoisted(
+  () => [] as { tag: string; initial: PropsAnimadas; animate: PropsAnimadas; transition: PropsAnimadas }[]
+);
 
 vi.mock('framer-motion', () => {
+  // Sem `Tag = tag as any`: cada elemento SVG/HTML tem sua própria tag JSX
+  // literal — o branch explícito evita o cast e mantém o ratchet de `any`
+  // em testes (baseline 0 para src/components) sem regressão.
   const criar = (tag: 'div' | 'li' | 'circle') => {
-    const Comp = ({ initial, animate, transition, children, ...rest }: any) => {
-      capturas.push({ tag, initial, animate, transition });
-      const Tag = tag as any;
-      return <Tag {...rest}>{children}</Tag>;
+    const Comp = ({
+      initial,
+      animate,
+      transition,
+      children,
+      ...rest
+    }: {
+      initial?: PropsAnimadas | boolean;
+      animate?: PropsAnimadas;
+      transition?: PropsAnimadas;
+      children?: ReactNode;
+      [key: string]: unknown;
+    }) => {
+      capturas.push({
+        tag,
+        initial: (initial ?? {}) as PropsAnimadas,
+        animate: (animate ?? {}) as PropsAnimadas,
+        transition: (transition ?? {}) as PropsAnimadas,
+      });
+      if (tag === 'li') return <li {...rest}>{children}</li>;
+      if (tag === 'circle') return <circle {...rest}>{children}</circle>;
+      return <div {...rest}>{children}</div>;
     };
     Comp.displayName = `motion.${tag}`;
     return Comp;
@@ -35,7 +60,7 @@ vi.mock('framer-motion', () => {
       li: criar('li'),
       circle: criar('circle'),
       // `analytics/widgets.tsx` faz `motion.create(Card)` (MotionCard).
-      create: (Comp: any) => Comp,
+      create: <P extends object>(Componente: React.ComponentType<P>) => Componente,
     },
     // O gráfico desenha quando está na viewport; aqui ele sempre "está".
     useInView: () => true,
