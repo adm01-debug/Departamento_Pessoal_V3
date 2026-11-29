@@ -480,5 +480,38 @@ jsonb_build_object(
         AND p.proname = 'get_indicadores_pessoal'
         AND p.prosecdef
         AND EXISTS (SELECT 1 FROM unnest(p.proconfig) AS c WHERE c LIKE 'search_path=%')
-  )
+  ),
+    -- 20261128120000: o CHECK largo (chk_ferias_status) admitia 10 grafias e
+    -- convivia com o estreito (ferias_status_check, 5). Os triggers de
+    -- transicao gravavam 'cancelada'/'pendente_aprovacao' e o banco recusava;
+    -- e o codigo filtrava 'aprovado'/'cancelado', que nenhum CHECK aceitava.
+    -- Estado correto: SO o CHECK largo, com as 11 grafias do ciclo de vida,
+    -- e nenhuma policy/grant novo.
+    'ferias_single_chk', NOT EXISTS (
+      SELECT 1 FROM pg_constraint
+      WHERE conrelid = 'public.ferias'::regclass
+        AND conname = 'ferias_status_check'
+    ),
+    'ferias_chk_lifecycle', EXISTS (
+      SELECT 1 FROM pg_constraint
+      WHERE conrelid = 'public.ferias'::regclass
+        AND conname = 'chk_ferias_status'
+        AND pg_get_constraintdef(oid) LIKE '%cancelada%'
+        AND pg_get_constraintdef(oid) LIKE '%pendente_aprovacao%'
+        AND pg_get_constraintdef(oid) LIKE '%em_analise%'
+        AND pg_get_constraintdef(oid) NOT LIKE '%''aprovado''%'
+        AND pg_get_constraintdef(oid) NOT LIKE '%''cancelado''%'
+    ),
+    -- O trigger de transicao so aceita as grafias do ciclo de vida. Se alguem
+    -- reintroduzir 'aprovado'/'cancelado' no CHECK, o filtro do app volta a
+    -- mentir sobre o status e os KPIs zeram de novo.
+    'ferias_transition_trigger_ok', EXISTS (
+      SELECT 1 FROM pg_catalog.pg_proc p
+      JOIN pg_catalog.pg_trigger t ON t.tgfoid = p.oid
+      WHERE t.tgrelid = 'public.ferias'::regclass
+        AND NOT t.tgisinternal
+        AND p.proname = 'trg_ferias_status_transition'
+        AND pg_get_functiondef(p.oid) LIKE '%pendente_aprovacao%'
+        AND pg_get_functiondef(p.oid) NOT LIKE '%aprovado"%'
+    )
 );
