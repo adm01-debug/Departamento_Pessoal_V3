@@ -10,13 +10,13 @@ SELECT jsonb_build_object(
     -- 20260929120000 / 20261117190000 / 20261117193000 enquanto tres lotes
     -- novos passaram (gov.br, policy inerte e a armadilha de public.faltas),
     -- entao o `=== 3` aprovou contando os tres registros VELHOS. Os tres lotes
-    -- estao de fato aplicados — foram provados pelos proprios sidecars em
+    -- estao de fato aplicados â€” foram provados pelos proprios sidecars em
     -- mode=verify, que conferem o ledger por versao ("ledger OK versao X") e
-    -- por leitura direta do catalogo — mas ESTA assercao nao provou nada deles.
-    -- Atualizada aqui; ver docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md §18.6.
+    -- por leitura direta do catalogo â€” mas ESTA assercao nao provou nada deles.
+    -- Atualizada aqui; ver docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md Â§18.6.
     -- 26/11/2026 (lote 3): passou a apontar para a ULTIMA versao do lote
     -- (20261126140000). A assercao do workflow e `ledger_count === 1`, entao a
-    -- versao aqui precisa ser a do lote corrente — apontar para
+    -- versao aqui precisa ser a do lote corrente â€” apontar para
     -- 20261123090000 aprovava contando um registro antigo ja aplicado.
     -- 26/11/2026 (lote 5): aponta para a versao do lote atual
         -- (20261126163000, indicadores de pessoal). O lote 4 (20261126150000,
@@ -136,7 +136,7 @@ SELECT jsonb_build_object(
       AND array_to_string(p.proconfig, ',') LIKE '%extensions%'
   )
 ) ||
--- jsonb_build_object é VARIADIC "any": no máximo 100 argumentos por chamada
+-- jsonb_build_object Ã© VARIADIC "any": no mÃ¡ximo 100 argumentos por chamada
 -- (50 invariantes). Ao crescer a lista, abra outra chamada com `||`.
 jsonb_build_object(
   'rls_helper_ok', to_regproc('public.rls_tenant_or_admin') IS NOT NULL,
@@ -452,9 +452,9 @@ jsonb_build_object(
     WHERE n.nspname = 'public'
       AND p.proname = 'fn_trigger_whatsapp_on_event'
   ),
-  -- whatsapp_mensagens_logs é append-only: a 20261029120000 não apaga a
+  -- whatsapp_mensagens_logs Ã© append-only: a 20261029120000 nÃ£o apaga a
   -- linha 'pending_trigger', grava uma sucessora 'cancelled' citando a
-  -- origem. Drenado = nenhuma pendência sem essa sucessora.
+  -- origem. Drenado = nenhuma pendÃªncia sem essa sucessora.
   'wa_backlog_drained', NOT EXISTS (
     SELECT 1 FROM public.whatsapp_mensagens_logs p
     WHERE p.status = 'pending_trigger'
@@ -480,5 +480,64 @@ jsonb_build_object(
         AND p.proname = 'get_indicadores_pessoal'
         AND p.prosecdef
         AND EXISTS (SELECT 1 FROM unnest(p.proconfig) AS c WHERE c LIKE 'search_path=%')
-  )
+  ),
+    -- 20261128120000: o CHECK largo (chk_ferias_status) admitia 10 grafias e
+    -- convivia com o estreito (ferias_status_check, 5). Os triggers de
+    -- transicao gravavam 'cancelada'/'pendente_aprovacao' e o banco recusava;
+    -- e o codigo filtrava 'aprovado'/'cancelado', que nenhum CHECK aceitava.
+    -- Estado correto: SO o CHECK largo, com as 11 grafias do ciclo de vida,
+    -- e nenhuma policy/grant novo.
+    'ferias_single_chk', NOT EXISTS (
+      SELECT 1 FROM pg_constraint
+      WHERE conrelid = 'public.ferias'::regclass
+        AND conname = 'ferias_status_check'
+    ),
+    'ferias_chk_lifecycle', EXISTS (
+      SELECT 1 FROM pg_constraint
+      WHERE conrelid = 'public.ferias'::regclass
+        AND conname = 'chk_ferias_status'
+        AND pg_get_constraintdef(oid) LIKE '%cancelada%'
+        AND pg_get_constraintdef(oid) LIKE '%pendente_aprovacao%'
+        AND pg_get_constraintdef(oid) LIKE '%em_analise%'
+        AND pg_get_constraintdef(oid) NOT LIKE '%''aprovado''%'
+        AND pg_get_constraintdef(oid) NOT LIKE '%''cancelado''%'
+    ),
+    -- O trigger de transicao so aceita as grafias do ciclo de vida. Se alguem
+    -- reintroduzir 'aprovado'/'cancelado' no CHECK, o filtro do app volta a
+    -- mentir sobre o status e os KPIs zeram de novo.
+    'ferias_transition_trigger_ok', EXISTS (
+      SELECT 1 FROM pg_catalog.pg_proc p
+      JOIN pg_catalog.pg_trigger t ON t.tgfoid = p.oid
+      WHERE t.tgrelid = 'public.ferias'::regclass
+        AND NOT t.tgisinternal
+        AND p.proname = 'trg_ferias_status_transition'
+        AND pg_get_functiondef(p.oid) LIKE '%pendente_aprovacao%'
+        AND pg_get_functiondef(p.oid) NOT LIKE '%aprovado"%'
+    ),
+    -- 20261128130000: validate_ponto_compliance precisa CONSUMIR as flags de
+    -- configuracoes_ponto que le. Antes, v_config era carregada e descartada.
+    'ponto_compliance_usa_config', EXISTS (
+      SELECT 1 FROM pg_catalog.pg_proc p
+      WHERE p.pronamespace = 'public'::regnamespace
+        AND p.proname = 'validate_ponto_compliance'
+        AND p.prosrc LIKE '%permite_ponto_offline%'
+        AND p.prosrc LIKE '%exige_geolocalizacao%'
+        AND p.prosrc LIKE '%exige_reconhecimento_facial%'
+    ),
+    -- 20261128140000: os tres parametros gravados pela tela de Folha precisam
+    -- ser lidos por uma unica fonte (a RPC do cron). Sem ela a folha nunca
+    -- abre sozinha no dia do fechamento configurado.
+    'folha_automatica_parametros', EXISTS (
+      SELECT 1 FROM pg_catalog.pg_proc p
+      WHERE p.pronamespace = 'public'::regnamespace
+        AND p.proname = 'empresas_folha_automatica'
+        AND p.pronargs = 1
+        AND p.prosecdef
+        AND p.prosrc LIKE '%folha.dia_fechamento%'
+        AND p.prosrc LIKE '%folha.dia_pagamento%'
+        AND p.prosrc LIKE '%folha.calculo_automatico%'
+        AND NOT has_function_privilege('anon', p.oid, 'EXECUTE')
+        AND NOT has_function_privilege('authenticated', p.oid, 'EXECUTE')
+        AND has_function_privilege('service_role', p.oid, 'EXECUTE')
+    )
 );

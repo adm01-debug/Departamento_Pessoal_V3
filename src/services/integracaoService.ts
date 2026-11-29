@@ -72,6 +72,8 @@ export const cnabService = {
 };
 
 export const webhookService = {
+  // A tabela canônica é `webhooks_config` — o mesmo par que a Edge Function
+  // `disparo-webhooks` lê para entregar os eventos (e gravar em `webhooks_logs`).
   // BUG corrigido: o select pedia `nome`, que não existe em
   // `webhooks_config` (não há coluna de nome de exibição nessa tabela).
   async listar(empresaId: string): Promise<WebhookConfig[]> {
