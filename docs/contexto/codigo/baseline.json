@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7cf384b229cd8b7d9964baea827417429a4a26e3",
+  "commit": "82a8817c1533419cea9aca5e84dfb1418528a09c",
   "branch": "main",
-  "data_commit": "2026-11-29T12:47:10-03:00",
+  "data_commit": "2026-11-29T14:10:09-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "82a8817",
+    "data": "2026-11-29",
+    "assunto": "fix: fecha escalada por profiles.role_display e DoS de lockout (#920)"
+   },
    {
     "sha": "7cf384b",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "b4f3428",
     "data": "2026-11-25",
     "assunto": "docs: fecha a causa raiz do E2E vermelho e a fatia de turnos no ledger do resgate (#898)"
-   },
-   {
-    "sha": "8324c3d",
-    "data": "2026-11-25",
-    "assunto": "fix: remove seletor duplicado de ciclo do Nine-Box (#899)"
    }
   ],
-  "arquivos_mudados_7d": 696,
+  "arquivos_mudados_7d": 698,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -180,12 +180,12 @@
     "mudancas": 44
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": ".github/workflows/canonical-migrations.yml",
     "mudancas": 41
    },
    {
-    "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 40
+    "pasta": "src/components/dashboard",
+    "mudancas": 41
    },
    {
     "pasta": "src/pages/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4297,
+  "arquivos_total": 4299,
   "arquivos_codigo": 2331,
   "linhas_codigo": 472210,
   "rotas": 117,
@@ -326,7 +326,7 @@
   "hooks": 128,
   "edge_functions": 68,
   "tabelas": 438,
-  "migrations": 1281,
+  "migrations": 1283,
   "cron_jobs": 43,
   "testes": 883,
   "workflows": 21,

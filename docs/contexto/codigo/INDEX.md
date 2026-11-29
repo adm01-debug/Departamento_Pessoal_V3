@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7cf384b229cd8b7d9964baea827417429a4a26e3` (2026-11-29T12:47:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `82a8817c1533419cea9aca5e84dfb1418528a09c` (2026-11-29T14:10:09-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2187), SQL (1355), Markdown (376), JavaScript (137), JSON (64), Shell (60), YAML (56), Python (8)
+- linguagens: TypeScript (2187), SQL (1357), Markdown (376), JavaScript (137), JSON (64), Shell (60), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,7 +34,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4297 |
+| arquivos_total | 4299 |
 | arquivos_codigo | 2331 |
 | linhas_codigo | 472210 |
 | rotas | 117 |
@@ -46,7 +46,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 128 |
 | edge_functions | 68 |
 | tabelas | 438 |
-| migrations | 1281 |
+| migrations | 1283 |
 | cron_jobs | 43 |
 | testes | 883 |
 | workflows | 21 |
@@ -405,13 +405,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 30283 nós · 68871 arestas · 2933 comunidades · grafo do commit `7cf384b2`
-- comunidades maiores: cn (715), useEmpresas (515), 20260831_corrected_public.sql (493), canonical_schema.sql (481), react (432), client.ts (384), vitest (353), App.tsx (250), contract.ts (230), table.tsx (223), AvaliacaoPage.tsx (192), "public"."empresas" (164)
+- 30288 nós · 68874 arestas · 2877 comunidades · grafo do commit `82a8817c`
+- comunidades maiores: react (514), useEmpresas (501), 20260831_corrected_public.sql (485), canonical_schema.sql (481), card.tsx (419), lucide-react (401), client.ts (288), vitest (260), cn (250), contract.ts (248), GestaoCandidatos.tsx (173), App.tsx (166)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), validateInput() (src/schemas/validate.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/canonical-migrations.yml (40)
+- .github/workflows/canonical-migrations.yml (41)
 - scripts/canonical-invariants.sql (23)
 - inventario/estado/rotas.json (18)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
@@ -668,6 +668,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-11-29 `82a8817` fix: fecha escalada por profiles.role_display e DoS de lockout (#920)
 - 2026-11-29 `7cf384b` docs(auditoria): resgata o levantamento exaustivo planejado-x-implementado de 29/11 (#924)
 - 2026-11-29 `26695ae` feat(dashboard): liga Visão Geral da Empresa e Departamentos ao Dashboard (#923)
 - 2026-11-29 `463a2c4` feat(pesquisas): perguntas do rascunho e recusa de publicar pesquisa sem pergunta (#922)
@@ -682,7 +683,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `76140dc` fix: invariantes do canônico voltam a rodar (limite de 100 args) (#910)
 - 2026-11-26 `d131539` fix: retencao de logs volta a purgar no canonico (job 35 falhava todo dia) (#909)
 - 2026-11-26 `9af3c57` feat: registra execucoes de backup e expoe painel de saude no Admin Operacao (#908)
-- 2026-11-26 `c215d18` fix: destrava o envio de documentos da contratacao publica e remove policies sem consumidor (#906)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

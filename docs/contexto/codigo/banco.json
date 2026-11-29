@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1281,
+ "migrations": 1283,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
@@ -530,6 +530,7 @@
   "process_lgpd_cleanup_queue",
   "processar_ajuste_aprovado",
   "processar_auditoria_premiacao",
+  "profiles_congela_colunas_privilegiadas",
   "programacao_ferias_aprovar_gestor",
   "programacao_ferias_aprovar_rh",
   "programacao_ferias_converter",
@@ -2510,6 +2511,13 @@
    "evento": "update",
    "tabela": "premiacoes_pagamentos",
    "funcao": "update_updated_at_column"
+  },
+  {
+   "nome": "trg_profiles_congela_colunas_privilegiadas",
+   "quando": "before",
+   "evento": "update",
+   "tabela": "profiles",
+   "funcao": "profiles_congela_colunas_privilegiadas"
   },
   {
    "nome": "update_profiles_updated_at",
@@ -49760,6 +49768,7 @@
     "auth-gov-br"
    ],
    "triggers": [
+    "trg_profiles_congela_colunas_privilegiadas",
     "update_profiles_updated_at"
    ],
    "sem_rls": false,
@@ -55341,24 +55350,6 @@
     {
      "nome": "solicitacoes_ajuste_ponto_tenant_select",
      "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "solicitacoes_delete_policy",
-     "comando": "delete",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "solicitacoes_select_policy",
-     "comando": "select",
-     "para": "authenticated",
-     "tipo": "permissive"
-    },
-    {
-     "nome": "solicitacoes_update_policy",
-     "comando": "update",
      "para": "authenticated",
      "tipo": "permissive"
     }

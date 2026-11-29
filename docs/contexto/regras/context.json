@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7cf384b229cd8b7d9964baea827417429a4a26e3",
+  "sha": "82a8817c1533419cea9aca5e84dfb1418528a09c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-11-29 16:14 UTC",
-  "files_total": 4311,
-  "code_files": 3684,
-  "code_lines": 547852
+  "generated_at": "2026-11-29 17:11 UTC",
+  "files_total": 4313,
+  "code_files": 3686,
+  "code_lines": 548019
  },
  "version": "1.3.2",
- "facts_hash": "0c7c66d79ea1c35c",
+ "facts_hash": "80b66482501dc0da",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -388,7 +388,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1355,
+   ".sql": 1357,
    ".tsx": 1157,
    ".ts": 1030,
    ".mjs": 111,
@@ -74257,6 +74257,8 @@
    "supabase/migrations/20261126150000_fix_enforce_log_retention_metricas_processamento.verify.sql",
    "supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql",
    "supabase/migrations/20261126163000_indicadores_pessoal_rpc.verify.sql",
+   "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
+   "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql",
    "supabase/rebaseline/20260831_corrected_public.sql",
    "supabase/rebaseline/20260831_security_remediation.sql",
    "supabase/rebaseline/20260831_storage_remediation.sql",
@@ -107162,8 +107164,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1281,
-   "lines": 88796,
+   "files": 1283,
+   "lines": 88963,
    "tables": [
     "profiles",
     "recibos_ferias",
@@ -253594,6 +253596,7 @@
    "supabase/migrations/20261126150000_fix_enforce_log_retention_metricas_processamento.sql",
    "supabase/migrations/20261126150000_fix_enforce_log_retention_metricas_processamento.verify.sql",
    "supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql",
+   "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
    "supabase/rebaseline/20260831_security_remediation.sql",
    "supabase/rebaseline/20260831_storage_remediation.sql",
    "supabase/rebaseline/20260902_secdef_authz_remediation.sql",
@@ -350311,6 +350314,15 @@
    "path": "supabase/migrations/20261126163000_indicadores_pessoal_rpc.verify.sql",
    "lines": 45
   },
+  "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql": {
+   "path": "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
+   "lines": 124,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql": {
+   "path": "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql",
+   "lines": 43
+  },
   "supabase/rebaseline/20260831_security_remediation.sql": {
    "path": "supabase/rebaseline/20260831_security_remediation.sql",
    "lines": 656,
@@ -350706,10 +350718,21 @@
   }
  },
  "git": {
-  "sha": "7cf384b229cd8b7d9964baea827417429a4a26e3",
+  "sha": "82a8817c1533419cea9aca5e84dfb1418528a09c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "82a8817",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "fix: fecha escalada por profiles.role_display e DoS de lockout (#920)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
+     "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql"
+    ]
+   },
    {
     "sha": "7cf384b",
     "date": "2026-11-29",
@@ -351114,25 +351137,16 @@
      "src/index.css",
      "src/pages/LoginPage.tsx"
     ]
-   },
-   {
-    "sha": "c87122f",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "docs(auditoria): fecha o mapa do port do Muri com a escala do dia (#892) e a fila ja resgatada (#893)",
-    "files": [
-     "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    6
+    7
    ],
    [
     "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-    6
+    5
    ],
    [
     "scripts/.bundle-budget.json",
@@ -351171,6 +351185,14 @@
     2
    ],
    [
+    "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql",
+    1
+   ],
+   [
     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/01-folha-pagamento.md",
     1
    ],
@@ -351196,14 +351218,6 @@
    ],
    [
     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/07-ferias-afastamentos.md",
-    1
-   ],
-   [
-    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/08-beneficios-descontos-consignado.md",
-    1
-   ],
-   [
-    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/09-admissao-onboarding.md",
     1
    ]
   ]
