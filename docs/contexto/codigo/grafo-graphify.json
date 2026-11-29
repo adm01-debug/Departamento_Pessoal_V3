@@ -4,10 +4,10 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: npm run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "52bf51f6b3562efaccb4e28fac0ca416f9fbf705",
+ "commit_do_grafo": "969c5d3aaee798905f31a961503121752019248a",
  "grafo_atual": true,
  "nos": 30119,
- "arestas": 68617,
+ "arestas": 68621,
  "comunidades_total": 2848,
  "relacoes": {
   "calls": 6901,
@@ -16,8 +16,8 @@
   "defines": 159,
   "dynamic_import": 176,
   "extends": 7,
-  "imports": 15219,
-  "imports_from": 12841,
+  "imports": 15222,
+  "imports_from": 12842,
   "indexes": 2281,
   "indirect_call": 346,
   "inherits": 43,
@@ -29,16 +29,16 @@
   "triggers": 1016
  },
  "origem": {
-  "EXTRACTED": 66824,
+  "EXTRACTED": 66828,
   "INFERRED": 1793
  },
  "comunidades": [
   {
    "id": 0,
    "nome": "react",
-   "nos": 546,
-   "callables": 168,
-   "arquivos": 207,
+   "nos": 549,
+   "callables": 169,
+   "arquivos": 208,
    "exemplos_arquivos": [
     "docs/motion-regua-global.md",
     "package.json",
@@ -124,8 +124,8 @@
   {
    "id": 6,
    "nome": "cn",
-   "nos": 351,
-   "callables": 141,
+   "nos": 360,
+   "callables": 148,
    "arquivos": 125,
    "exemplos_arquivos": [
     "package.json",
@@ -158,9 +158,9 @@
   {
    "id": 8,
    "nome": "badge.tsx",
-   "nos": 217,
-   "callables": 94,
-   "arquivos": 74,
+   "nos": 224,
+   "callables": 99,
+   "arquivos": 77,
    "exemplos_arquivos": [
     "package.json",
     "src/App.tsx",
@@ -472,23 +472,6 @@
   },
   {
    "id": 29,
-   "nome": "AnalyticsSection.tsx",
-   "nos": 109,
-   "callables": 64,
-   "arquivos": 37,
-   "exemplos_arquivos": [
-    "docs/auditoria/REAUDITORIA_DESCARTES_2026-11-18.md",
-    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-    "docs/auditoria/resgate/desligamentos-organograma-e-dashboards.md",
-    "src/components/__tests__/AnimatedNumber.test.tsx",
-    "src/components/__tests__/BarChartWidget.test.tsx",
-    "src/components/__tests__/ColaboradorHistory.test.tsx",
-    "src/components/__tests__/PontoAuditTimeline.test.tsx",
-    "src/components/colaboradores/ColaboradorHistory.tsx"
-   ]
-  },
-  {
-   "id": 30,
    "nome": "nineBoxComum.ts",
    "nos": 106,
    "callables": 68,
@@ -505,7 +488,7 @@
    ]
   },
   {
-   "id": 31,
+   "id": 30,
    "nome": "anon",
    "nos": 105,
    "callables": 3,
@@ -522,7 +505,7 @@
    ]
   },
   {
-   "id": 32,
+   "id": 31,
    "nome": "auth.users",
    "nos": 105,
    "callables": 0,
@@ -532,7 +515,7 @@
    ]
   },
   {
-   "id": 33,
+   "id": 32,
    "nome": "auth.users",
    "nos": 102,
    "callables": 0,
@@ -542,7 +525,7 @@
    ]
   },
   {
-   "id": 34,
+   "id": 33,
    "nome": "FeedbackAcoesRodape.tsx",
    "nos": 100,
    "callables": 55,
@@ -559,7 +542,7 @@
    ]
   },
   {
-   "id": 35,
+   "id": 34,
    "nome": "ref_https",
    "nos": 99,
    "callables": 38,
@@ -576,7 +559,7 @@
    ]
   },
   {
-   "id": 36,
+   "id": 35,
    "nome": "snapshot.py",
    "nos": 98,
    "callables": 76,
@@ -588,7 +571,7 @@
    ]
   },
   {
-   "id": 37,
+   "id": 36,
    "nome": "GestaoDesligamentos.tsx",
    "nos": 97,
    "callables": 52,
@@ -605,7 +588,7 @@
    ]
   },
   {
-   "id": 38,
+   "id": 37,
    "nome": "useColaboradorDetalhes.ts",
    "nos": 97,
    "callables": 60,
@@ -622,7 +605,7 @@
    ]
   },
   {
-   "id": 39,
+   "id": 38,
    "nome": "centralAuditoria.ts",
    "nos": 96,
    "callables": 69,
@@ -639,7 +622,7 @@
    ]
   },
   {
-   "id": 40,
+   "id": 39,
    "nome": "AvaliacaoPage.tsx",
    "nos": 93,
    "callables": 71,
@@ -656,7 +639,7 @@
    ]
   },
   {
-   "id": 41,
+   "id": 40,
    "nome": "Plano Exaustivo de Correções e Melhorias — 100 Etapas",
    "nos": 92,
    "callables": 0,
@@ -666,7 +649,7 @@
    ]
   },
   {
-   "id": 42,
+   "id": 41,
    "nome": "TrilhaAuditoriaDesligamentos.tsx",
    "nos": 92,
    "callables": 71,
@@ -677,6 +660,23 @@
     "src/components/desligamentos/desligamentosDerivacoes.ts",
     "src/components/desligamentos/trilhaComum.ts",
     "src/components/desligamentos/trilhaDerivacoes.ts"
+   ]
+  },
+  {
+   "id": 42,
+   "nome": "AnalyticsSection.tsx",
+   "nos": 90,
+   "callables": 51,
+   "arquivos": 34,
+   "exemplos_arquivos": [
+    "docs/auditoria/REAUDITORIA_DESCARTES_2026-11-18.md",
+    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
+    "docs/auditoria/resgate/desligamentos-organograma-e-dashboards.md",
+    "src/components/__tests__/AnimatedNumber.test.tsx",
+    "src/components/__tests__/BarChartWidget.test.tsx",
+    "src/components/__tests__/ColaboradorHistory.test.tsx",
+    "src/components/__tests__/PontoAuditTimeline.test.tsx",
+    "src/components/colaboradores/ColaboradorHistory.tsx"
    ]
   },
   {
@@ -2845,7 +2845,7 @@
   "src/components/__tests__/EstagiarioTab.test.tsx": "hooks/index.ts",
   "src/components/__tests__/EstrangeiroTab.test.tsx": "useColaboradorDetalhes.ts",
   "src/components/__tests__/EventTimeline.test.tsx": "@testing-library/user-event",
-  "src/components/__tests__/ExameFormDialog.test.tsx": "cn",
+  "src/components/__tests__/ExameFormDialog.test.tsx": "react",
   "src/components/__tests__/ExameKPIs.test.tsx": "cn",
   "src/components/__tests__/ExameTable.test.tsx": "badge.tsx",
   "src/components/__tests__/ExameTipoChart.test.tsx": "cn",
@@ -3279,7 +3279,7 @@
   "src/components/colaboradores/ColaboradorDirectoryGrid.tsx": "TrabalhoHierarquiaTab.tsx",
   "src/components/colaboradores/ColaboradorFilters.tsx": "cn",
   "src/components/colaboradores/ColaboradorHistory.tsx": "AnalyticsSection.tsx",
-  "src/components/colaboradores/ColaboradorKpiCards.tsx": "AnalyticsSection.tsx",
+  "src/components/colaboradores/ColaboradorKpiCards.tsx": "cn",
   "src/components/colaboradores/ColaboradorTable.tsx": "TrabalhoHierarquiaTab.tsx",
   "src/components/colaboradores/ColaboradorViewSwitcher.tsx": "ColaboradorViewSwitcher.tsx",
   "src/components/colaboradores/RecontratarColaboradorDialog.tsx": "TrabalhoHierarquiaTab.tsx",
@@ -3454,7 +3454,7 @@
   "src/components/layout/Container.tsx": "Container.tsx",
   "src/components/layout/EmpresaSelector.tsx": "cn",
   "src/components/layout/EmpresaSwitcher.tsx": "cn",
-  "src/components/layout/EntityGridPageContainer.tsx": "AnalyticsSection.tsx",
+  "src/components/layout/EntityGridPageContainer.tsx": "badge.tsx",
   "src/components/layout/EntityPageContainer.tsx": "badge.tsx",
   "src/components/layout/Flex.tsx": "LayoutPrimitives.test.tsx",
   "src/components/layout/Footer.tsx": "LayoutPrimitives.test.tsx",
@@ -3815,7 +3815,7 @@
   "src/components/ui/cpf-input.tsx": "cpf-input.tsx",
   "src/components/ui/crescimentoBarras.ts": "crescimentoBarras.ts",
   "src/components/ui/currency-input.tsx": "TrabalhoHierarquiaTab.tsx",
-  "src/components/ui/data-table-pagination.tsx": "AnalyticsSection.tsx",
+  "src/components/ui/data-table-pagination.tsx": "badge.tsx",
   "src/components/ui/data-table-toolbar.tsx": "cn",
   "src/components/ui/data-table.tsx": "badge.tsx",
   "src/components/ui/date-picker.tsx": "react",

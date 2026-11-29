@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `52bf51f6b3562efaccb4e28fac0ca416f9fbf705` (2026-11-29T10:51:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `969c5d3aaee798905f31a961503121752019248a` (2026-11-29T11:13:02-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4267 |
 | arquivos_codigo | 2326 |
-| linhas_codigo | 471047 |
+| linhas_codigo | 471181 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
@@ -405,8 +405,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 30119 nós · 68617 arestas · 2848 comunidades · grafo do commit `52bf51f6`
-- comunidades maiores: react (546), utils.ts (510), 20260831_corrected_public.sql (485), canonical_schema.sql (481), @tanstack/react-query (415), useEmpresas (365), cn (351), vitest (237), badge.tsx (217), contract.ts (181), "public"."empresas" (164), "public"."empresas" (158)
+- 30119 nós · 68621 arestas · 2848 comunidades · grafo do commit `969c5d3a`
+- comunidades maiores: react (549), utils.ts (510), 20260831_corrected_public.sql (485), canonical_schema.sql (481), @tanstack/react-query (415), useEmpresas (365), cn (360), vitest (237), badge.tsx (224), contract.ts (181), "public"."empresas" (164), "public"."empresas" (158)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), validateInput() (src/schemas/validate.ts), formatDateLocalISO() (src/utils/dateLocal.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -423,8 +423,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (9)
 - package.json (8)
 - src/index.css (8)
+- src/pages/CalculadoraRescisaoPage.tsx (8)
 - docs/auditoria/sql-preservado/README.md (7)
-- src/pages/CalculadoraRescisaoPage.tsx (7)
 - src/pages/ColaboradoresPage.tsx (7)
 
 ## Workflows
@@ -668,6 +668,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-11-29 `969c5d3` feat(rescisão): cartão de confirmação de quem foi importado e máscara no campo Art. 480 (#921)
 - 2026-11-29 `52bf51f` fix: logout limpa o cache das telas e erros de tela voltam a ser gravados (#919)
 - 2026-11-28 `40826cb` fix: IRRF de férias, 13º e guias com a tabela de 2026 (#918)
 - 2026-11-28 `2935b80` docs: auditoria técnica de 20 dimensões (2026-11-28) (#917)
@@ -682,7 +683,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `55c8036` docs: registra a auditoria de Storage e o fechamento do drift de ledger (#905)
 - 2026-11-26 `7f047bc` fix: gate de drift nao reprova PR que adiciona migration (#907)
 - 2026-11-26 `c2e89e1` infra: liga o gate de drift de migrations no CI com corte de data (#904)
-- 2026-11-26 `5519e66` infra: da ao ci_auditor leitura do ledger de migrations (#903)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

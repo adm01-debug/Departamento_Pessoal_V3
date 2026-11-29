@@ -6438,6 +6438,7 @@
   "src/pages/CalculadoraRescisaoPage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
+   "src/components/ui/avatar.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/command.tsx",

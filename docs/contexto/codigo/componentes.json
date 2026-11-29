@@ -8481,7 +8481,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "orfao": false
   },
   {
@@ -10080,7 +10080,7 @@
     "CalculadoraRescisaoPage"
    ],
    "export_default": "CalculadoraRescisaoPage",
-   "linhas": 945,
+   "linhas": 1000,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

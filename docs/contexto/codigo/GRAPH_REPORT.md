@@ -1,17 +1,17 @@
 # Graph Report - Departamento_Pessoal_V3  (2026-11-29)
 
 ## Corpus Check
-- 4163 files · ~3,857,326 words
+- 4163 files · ~3,857,884 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 39 file(s) not represented in the graph (top: (none) 17, .toml 5, .conf 4)
 
 ## Summary
-- 30119 nodes · 68617 edges · 2848 communities (1399 shown, 1449 thin omitted)
+- 30119 nodes · 68621 edges · 2848 communities (1399 shown, 1449 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 1793 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `52bf51f6`
+- Built from commit: `969c5d3a`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -45,7 +45,6 @@
 - HistoricoSolicitacoes.tsx
 - @testing-library/user-event
 - external-db-bridge/index.ts
-- AnalyticsSection.tsx
 - nineBoxComum.ts
 - anon
 - auth.users
@@ -59,6 +58,7 @@
 - AvaliacaoPage.tsx
 - Plano Exaustivo de Correções e Melhorias — 100 Etapas
 - TrilhaAuditoriaDesligamentos.tsx
+- AnalyticsSection.tsx
 - TrabalhoHierarquiaTab.tsx
 - treinamentosDerivacoes.ts
 - colaboradorDetalhesService.ts
@@ -2029,7 +2029,7 @@
 
 ### Community 0 - "react"
 Cohesion: 0.02
-Nodes (334): 9. Janelas — uma única coreografia (`CascadeDialogFrame`), lucide-react, @radix-ui/react-dialog, react, sonner, SeverityFilter, TelemetryFilters(), TelemetryFiltersProps (+326 more)
+Nodes (336): 9. Janelas — uma única coreografia (`CascadeDialogFrame`), lucide-react, @radix-ui/react-dialog, react, sonner, SeverityFilter, TelemetryFilters(), TelemetryFiltersProps (+328 more)
 
 ### Community 1 - "utils.ts"
 Cohesion: 0.01
@@ -2053,7 +2053,7 @@ Nodes (317): Domínio 20/37 — Hooks e estado React (ESLint: 15 erros, 71 warni
 
 ### Community 6 - "cn"
 Cohesion: 0.01
-Nodes (256): class-variance-authority, CalculadoraRescisaoPage, AdmissaoChecklist(), AdmissaoChecklistProps, Documento, AfastamentoDocumentManager(), AfastamentoForm(), schema (+248 more)
+Nodes (262): class-variance-authority, CalculadoraRescisaoPage, AdmissaoChecklist(), AdmissaoChecklistProps, Documento, AfastamentoDocumentManager(), AfastamentoForm(), schema (+254 more)
 
 ### Community 7 - "vitest"
 Cohesion: 0.01
@@ -2061,7 +2061,7 @@ Nodes (104): @testing-library/react, vitest, OnboardingDashboard(), BeneficioCom
 
 ### Community 8 - "badge.tsx"
 Cohesion: 0.03
-Nodes (146): date-fns, AdminAgendamentoExamesPage, BeneficioHistorico(), BeneficioHistoricoProps, BeneficiosTabProps, VinculoForm, AnotacaoDetalhada, AnotacoesInternasDialog() (+138 more)
+Nodes (151): date-fns, AdminAgendamentoExamesPage, BeneficioHistorico(), BeneficioHistoricoProps, BeneficiosTabProps, VinculoForm, AnotacaoDetalhada, AnotacoesInternasDialog() (+143 more)
 
 ### Community 9 - "contract.ts"
 Cohesion: 0.03
@@ -2143,61 +2143,61 @@ Nodes (52): @testing-library/user-event, rpc, AUDIT_UNIFIED_LIMIT, LoginForm, Co
 Cohesion: 0.03
 Nodes (97): 3. Auditoria do `external-db-bridge` vs. o que o CLAUDE.md alega, Achado próprio do bridge: proteção de login é um stub, 2.9 Fechados desde a fonte (verificados em 12/10/2026 — não reabrir), external-db-bridge — os 10 gaps de `infra/runbooks/BRIDGE_PERFORMANCE.md` (estado real no HEAD bb6756cb5), BLOCO 2 — RUNBOOKS (infra/runbooks/*, 12 arquivos, 1.067 linhas, lidos integralmente), Correção de configuração adicional, Execução do PLANO_100 — Relatório de 30/08/2026, P0 — Contenção (E-001..E-031) (+89 more)
 
-### Community 29 - "AnalyticsSection.tsx"
-Cohesion: 0.03
-Nodes (82): 5. Perdas reais encontradas nesta reauditoria, e o que foi feito, Cards de composição do Dashboard (uma tela só), Descartado nesta área, Decisão de tela (nada foi removido), ColaboradorHistory(), ColaboradorHistoryProps, ColaboradorKpiCardsProps, DEFAULT_STATUS_ICON (+74 more)
-
-### Community 30 - "nineBoxComum.ts"
+### Community 29 - "nineBoxComum.ts"
 Cohesion: 0.04
 Nodes (86): 8.8 Integração aprovação → Nine-Box (correção de 19/10/2026), 3. Componentes que consomem cada fonte, 14.4 Fase E — integração local preparada (DESLIGADA por padrão) ✅, 14.5 Procedimento de ativação (após aprovação), 15. CONTROLES VISUAIS NECESSÁRIOS (PARA APROVAÇÃO — NADA IMPLEMENTADO), aplicarAprovacaoLocal(), EstadoLocalDemo, iniciais() (+78 more)
 
-### Community 31 - "anon"
+### Community 30 - "anon"
 Cohesion: 0.02
 Nodes (103): 2. Resumo por documento, D-01 · `AUDIT_REPORT.md` — Auditoria Enterprise (14/05/2026), D-02 · `CONTRACT_AUDIT_REPORT.md` — Auditoria de Contratos (23/05/2026), D-03 · `SECURITY_AUDIT_REPORT.md` — Auditoria de Segurança (2025-06), D-04 · `QA_SIMULATION_REPORT.md` — QA Report (14/06/2026), D-05 · `CODE_REVIEW.md` — Code Review Cline (28/05/2026), D-06 · `AUDITORIA.md` — Auditoria Total (30/08/2026), D-07 · `PLANO_100.md` — Plano de 100 Etapas (30/08/2026) (+95 more)
 
-### Community 32 - "auth.users"
+### Community 31 - "auth.users"
 Cohesion: 0.02
 Nodes (105): idx_adiantamentos_salariais_aprovado_por, idx_adiantamentos_salariais_colaborador_id, idx_adiantamentos_salariais_empresa_id, idx_aej_geracoes_empresa_periodo, idx_aej_geracoes_gerado_por, idx_auditoria_contratual_alterado_por, idx_auditoria_contratual_colaborador_id, idx_auth_gov_br_sessions_user_id (+97 more)
 
-### Community 33 - "auth.users"
+### Community 32 - "auth.users"
 Cohesion: 0.02
 Nodes (102): idx_adiantamentos_salariais_aprovado_por, idx_adiantamentos_salariais_colaborador_id, idx_adiantamentos_salariais_empresa_id, idx_aej_geracoes_empresa_periodo, idx_aej_geracoes_gerado_por, idx_auditoria_contratual_alterado_por, idx_auditoria_contratual_colaborador_id, idx_auth_gov_br_sessions_user_id (+94 more)
 
-### Community 34 - "FeedbackAcoesRodape.tsx"
+### Community 33 - "FeedbackAcoesRodape.tsx"
 Cohesion: 0.04
 Nodes (81): Tabela das 50 etapas (estado em bb6756cb5), 1. Código já implementado (o que existe e o que falta), 7.1 Diagnóstico (leitura no banco em 16/10/2026 — nenhuma escrita), 7.2 A CAUSA (100% no front, não no banco), 7.3 A CORREÇÃO (mínima, sem mexer em layout nem em permissões), 7.4 Validação no navegador (A/B, mesma sessão), 7.5 O que falta para a APROVAÇÃO REAL (parado, aguardando autorização), 7. Conta com VÁRIOS papéis (causa exata do "tratado só como admin") (+73 more)
 
-### Community 35 - "ref_https"
+### Community 34 - "ref_https"
 Cohesion: 0.03
 Nodes (55): ref_https, ALERT_EMAIL_UNAVAILABLE_MESSAGE, alertDeliveryHttpStatus(), AlertEmailDeliveryStatus, anon, canRun, empresaId, jwt (+47 more)
 
-### Community 36 - "snapshot.py"
+### Community 35 - "snapshot.py"
 Cohesion: 0.06
 Nodes (96): Any, Interpreter guard for subcommands, Step 2 - Detect files, Connection, decimal, Exception, 🟠 P1 — Robustez e Consistência, psycopg (+88 more)
 
-### Community 37 - "GestaoDesligamentos.tsx"
+### Community 36 - "GestaoDesligamentos.tsx"
 Cohesion: 0.04
 Nodes (78): Desligamentos: vocabulário, derivações puras, Gestão e faixa de atenção, Migration incremental preparada, 9. Cancelamento e auditoria, 4. Bloco L2 — T11 (lógica · SQL Editor), 5. Divergências comprovadas, 9. Proposta de fonte única oficial, 4. ETAPA 4 — impacto nas políticas RLS (inventário antes de revogar), 5. ETAPA 5 — integração com o Nine-Box (sem ativar nada agora) (+70 more)
 
-### Community 38 - "useColaboradorDetalhes.ts"
+### Community 37 - "useColaboradorDetalhes.ts"
 Cohesion: 0.04
 Nodes (79): AnotacoesTab(), AquisitivosTab(), CamposCustomizadosTab(), lerOpcoes(), DependentesTab(), AdicionarFormacaoDialog(), AnotacoesInternasCard(), EmergenciaTab() (+71 more)
 
-### Community 39 - "centralAuditoria.ts"
+### Community 38 - "centralAuditoria.ts"
 Cohesion: 0.06
 Nodes (86): crypto-js, AuditoriaPonto(), ResultadoTrilha, TABELAS_PONTO, capitalizar(), dataBR(), dataHoraDoEvento(), dataLocalDoEvento() (+78 more)
 
-### Community 40 - "AvaliacaoPage.tsx"
+### Community 39 - "AvaliacaoPage.tsx"
 Cohesion: 0.05
 Nodes (81): AvaliacaoPage, aprovacoesLocais(), chaveLocal(), decidirLocal(), decisaoComoLinha(), DecisaoLocal, EncaminhamentoLocal, encaminharLocal() (+73 more)
 
-### Community 41 - "Plano Exaustivo de Correções e Melhorias — 100 Etapas"
+### Community 40 - "Plano Exaustivo de Correções e Melhorias — 100 Etapas"
 Cohesion: 0.02
 Nodes (92): 10 subetapas, 10 subetapas, 10 subetapas, 10 subetapas, 10 subetapas, 10 subetapas, 10 subetapas, 10 subetapas (+84 more)
 
-### Community 42 - "TrilhaAuditoriaDesligamentos.tsx"
+### Community 41 - "TrilhaAuditoriaDesligamentos.tsx"
 Cohesion: 0.06
 Nodes (84): inicioDoDia(), AcaoEvento(), AutorEvento(), chaveEvento(), ColunaMetadado(), DetalheEventoTrilha(), DetalheTrilhaProps, EventoResumo() (+76 more)
+
+### Community 42 - "AnalyticsSection.tsx"
+Cohesion: 0.04
+Nodes (69): 5. Perdas reais encontradas nesta reauditoria, e o que foi feito, Cards de composição do Dashboard (uma tela só), Descartado nesta área, Decisão de tela (nada foi removido), ColaboradorHistory(), ColaboradorHistoryProps, Notificacao, NotificationsDialog() (+61 more)
 
 ### Community 43 - "TrabalhoHierarquiaTab.tsx"
 Cohesion: 0.04
@@ -7663,7 +7663,7 @@ Nodes (3): "public"."sst_regimento_ass_imutavel", "trg_regimento_ass_no_delete",
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `react`, `utils.ts`, `@tanstack/react-query`, `useEmpresas`, `cn`, `badge.tsx`, `ref_node_fs`, `PremiacoesPage.tsx`, `colaboradoresMock.ts`, `ExtratoBancoHoras.tsx`, `feedbackCanonico.ts`, `turmasDerivacoes.ts`, `MedidasDisciplinaresPage.tsx`, `ObrigacoesFiscaisPage.tsx`, `esocialService.ts`, `HistoricoSolicitacoes.tsx`, `@testing-library/user-event`, `AnalyticsSection.tsx`, `nineBoxComum.ts`, `FeedbackAcoesRodape.tsx`, `GestaoDesligamentos.tsx`, `useColaboradorDetalhes.ts`, `FolhaDashboard`, `AvaliacaoPage.tsx`, `centralAuditoria.ts`, `TrilhaAuditoriaDesligamentos.tsx`, `TrabalhoHierarquiaTab.tsx`, `treinamentosDerivacoes.ts`, `ordenarEtapas.test.ts`, `AuditoriaTab.tsx`, `useBruteForceProtection.ts`, `useMovimentoReduzido`, `colaboradorDetalhesService.ts`, `pesquisaService.test.ts`, `TurnosConteudo.tsx`, `BaseService`, `turnoService.test.ts`, `feedbacksComum.ts`, `PontoGeofencingPainel.tsx`, `InscricoesPainel.tsx`, `AnaliticosDesempenho.tsx`, `AlertasPreditivosWidget.test.tsx`, `deepChain`, `nineBoxConsolidacao.ts`, `AuditoriaAdmissoesContent.tsx`, `entradaCard`, `trainingImages/index.ts`, `📋 IMPLEMENTATION NOTES — Commits de Referência (2026-07-23/24)`, `clientBridge.test.ts`, `pdiComum.ts`, `vagasComum.ts`, `NewLoanDialog.test.tsx`, `BeneficiosSettingsTabCriar.test.tsx`, `CascadeDialogFrameAnimacao.test.tsx`, `ColaboradorTable.test.tsx`, `pipelineEtapas.ts`, `EspelhosPapelPanel.test.tsx`, `AnalyticsRecrutamento.tsx`, `ColaboradorViewSwitcher.tsx`, `centralAjustes.ts`, `AuditoriaChips.test.tsx`, `GestaoCandidatos.tsx`, `metasComum.ts`, `MFASetup.test.tsx`, `simuladorRoiComum.ts`, `package.json`, `HistoricoColaborador.tsx`, `logExecucao.ts`, `useDocumentOCR.test.ts`, `useExcelExport.test.ts`, `usePendencias.test.tsx`, `useSystemHealth.test.ts`, `previewAuthStorage.test.ts`, `useNovasTabelas.ts`, `CalculadoraRescisaoImportar.test.tsx`, `statusFeedback.ts`, `onboardingJornadaService.ts`, `hooks/index.ts`, `DesempenhoVagasDialog.tsx`, `Admissoes, onboarding e kanban`, `feriasService.ts`, `nineBox360.ts`, `certificadosDerivacoes.ts`, `analyticsComum.ts`, `errors/index.ts`, `entradaGlobal.ts`, `src/schemas/common.ts`, `TabelaCandidatos.tsx`, `escritaOperacional.ts`, `TreinamentoBadges.tsx`, `trilhasDerivacoes.ts`, `useAssinaturaDigital.test.ts`, `usePiiMask`, `ESocialAlteracaoComponents.test.tsx`, `KanbanCard.tsx`, `AprovacoesPendentes.test.tsx`, `CardPesquisa.test.tsx`, `AnimatedTabs.test.tsx`, `ESocialPagamentosAndSST.test.tsx`, `pagamentosComum.ts`, `pontoOfflineService.ts`, `useMoreGenericCrudHooks.test.ts`, `useNotificacoes.test.ts`, `trabalhistas.ts`, `retry.ts`, `premiacoesComum.ts`, `SegurosVidaPage.test.tsx`, `admissaoService.test.ts`, `afastamentoService.ts`, `EspelhosPapelPanel.tsx`, `avaliacaoService.test.ts`, `canalContabilidadeService.test.ts`, `useGenericCrud`, `catalogoCursoService.test.ts`, `comunicacaoService.test.ts`, `faltasService.test.ts`, `intervaloService.test.ts`, `medidasDisciplinaresService.test.ts`, `openaiProvider.ts`, `tabelas.ts`, `useToast.ts`, `FeriasResumoTab.tsx`, `hooks/useTranslation.ts`, `avaliacao/auditoriaComum.ts`, `desligamentoExcel.ts`, `aprovacaoGestor.ts`, `OrganogramaNode.test.tsx`, `ColaboradorFormPage.test.tsx`, `criarCandidatura`, `HistoricoFeedbackDialog.tsx`, `TrabalhoHierarquiaTab.test.tsx`, `useContratoTokenTimeline.ts`, `FeriasForm.test.tsx`, `competenciasComum.ts`, `workflow-status.ts`, `formatDateLocalISO`, `filter-chip.tsx`, `colaboradorLotacaoService.ts`, `useIdempotencyKey`, `integracaoService.ts`, `lgpdService.test.ts`, `RouteErrorBoundary`, `parseDateSafe`, `regrasSolicitacaoFerias.ts`, `masks.ts`, `CascataHistorico.test.tsx`, `BarraAdesaoAnim.test.ts`, `AuditoriaAnimacao.test.tsx`, `sanitizeHtml.ts`, `PerformanceAuditTimeline.tsx`, `2. Dimensões`, `jspdf`, `KitOnboardingDialog`, `NineBoxMatrix.test.tsx`, `MiniSparkline.tsx`, `ColaboradorDirectoryGridPii.test.tsx`, `ColaboradorSeloPassagem.test.tsx`, `RewardsSimulator.test.tsx`, `invalidacaoColaborador.test.ts`, `useCalcular13Salario.test.tsx`, `useCalcular13Salario.test.ts`, `desligamentoService.ts`, `useCalculoFolha.test.ts`, `pipeline.ts`, `useSSTColaborador.ts`, `OrganogramaNode.tsx`, `request.ts`, `rpc-permissions.test.ts`, `calculoFerias.ts`, `chipFiltroComum.ts`, `useGrupo.ts`, `3. Achados graves`, `auditLogger.ts`, `PermissionRoute.tsx`, `rescisaoCalc.ts`, `calculatorExtra.test.ts`, `useReconciliacaoLogs.ts`, `layout.test.tsx`, `DepartmentRow.tsx`, `reportScheduleContract.ts`, `useFolha.test.ts`, `IndicadorPesquisa.test.tsx`, `RubricasDialog.test.tsx`, `pipeline-e2e.ts`, `useAssinaturas.test.ts`, `usePendenciasColaborador.ts`, `useDocumentos.test.ts`, `CampanhaTabela.tsx`, `useFeriados.test.ts`, `useImportacaoColaboradores.test.ts`, `useOrganograma.test.ts`, `usePeriodosAquisitivos.test.ts`, `usePontoMelhorado.test.ts`, `hooks/__tests__/validators.test.ts`, `encryptionService.test.ts`, `pushNotificationService.test.ts`, `main.tsx`, `AdminAgendamentoExamesPage.test.tsx`, `criacaoFeedback.ts`, `SeletorCor.tsx`, `useGerarComunicadoColetivas.ts`, `calculoLoteService.ts`, `OrganogramaPage.tsx`, `LayoutGridSection.test.tsx`, `OrganogramaToolbar.tsx`, `usePontosAbertos.test.ts`, `H — Infra/CI, Agendamentos, Observabilidade, Testes, Scripts, DB (complemento)`, `PerformanceAuditTimelineCascata.test.tsx`, `HealthTrendCard.tsx`, `ScenarioParameterCard.tsx`, `secureJsonParse`, `LayoutPrimitives.test.tsx`, `rescisaoService.ts`, `workflowService.test.ts`, `EmployeeRow.tsx`, `whatsappService.ts`, `rhService.ts`, `BackupHealthSection.test.tsx`, `TelemetryTopOffenders.tsx`, `HoleritesTab.test.tsx`, `AnimacaoDetalhesSolicitacao.test.tsx`, `Container.tsx`, `PontoGeoDistancia.test.tsx`, `TelemetryStatsCards.tsx`, `AuditoriaPonto.test.tsx`, `HistoricoSimulacoesDialog.test.tsx`, `TurnosConteudo.test.tsx`, `reciboAssinaturaPdf.ts`, `colaboradorPayload.test.ts`, `folhaResumo.ts`, `assistenteIAService.ts`, `calculoBeneficiosService.ts`, `TrilhaAuditoriaDesligamentos.test.tsx`, `tabelasReferenciaService.ts`, `CentralAjustesKpis.tsx`, `OnboardingCard.tsx`, `ContasBancariasTab.test.tsx`, `esocial/index.ts`, `auditoriaAdmissoesService.ts`, `ComparacaoCenarios.tsx`, `useExecutiveDashboard.test.ts`, `StatusComplianceCardErro.test.tsx`, `Revisão de implementação — 50 etapas, código, GitHub e canônico`, `recrutamentoService.test.ts`, `beneficioService.test.ts`, `episService.test.ts`, `timelineService.test.ts`, `pontosService.test.ts`, `SEÇÃO 3: FALHAS MEDIUM (82 achados)`, `CircuitBreaker`, `PremiacoesPage.test.tsx`, `rescisaoService.test.ts`, `EmprestimosFinanceiros.test.tsx`, `trilhaReveal.ts`, `NotificationItem.tsx`, `pesquisasComum.test.ts`, `validadorFolha.test.ts`, `animacaoDetalheVaga.ts`, `AdmissoesDashboard.test.tsx`, `AnimacaoNovaSolicitacao.test.tsx`, `PontoInconsistencyPanel.test.tsx`, `cpf-input.tsx`, `useBackGesture.test.ts`, `useEmpresas.test.ts`, `ColaboradoresPage.test.tsx`, `OrganogramaPage.test.tsx`, `loggerService.test.ts`?**
+- **Why does `vitest` connect `vitest` to `react`, `utils.ts`, `@tanstack/react-query`, `useEmpresas`, `cn`, `badge.tsx`, `ref_node_fs`, `PremiacoesPage.tsx`, `colaboradoresMock.ts`, `ExtratoBancoHoras.tsx`, `feedbackCanonico.ts`, `turmasDerivacoes.ts`, `MedidasDisciplinaresPage.tsx`, `ObrigacoesFiscaisPage.tsx`, `esocialService.ts`, `HistoricoSolicitacoes.tsx`, `@testing-library/user-event`, `nineBoxComum.ts`, `FeedbackAcoesRodape.tsx`, `GestaoDesligamentos.tsx`, `useColaboradorDetalhes.ts`, `centralAuditoria.ts`, `FolhaDashboard`, `AvaliacaoPage.tsx`, `TrilhaAuditoriaDesligamentos.tsx`, `AnalyticsSection.tsx`, `TrabalhoHierarquiaTab.tsx`, `treinamentosDerivacoes.ts`, `ordenarEtapas.test.ts`, `AuditoriaTab.tsx`, `useBruteForceProtection.ts`, `useMovimentoReduzido`, `colaboradorDetalhesService.ts`, `pesquisaService.test.ts`, `TurnosConteudo.tsx`, `BaseService`, `turnoService.test.ts`, `feedbacksComum.ts`, `PontoGeofencingPainel.tsx`, `InscricoesPainel.tsx`, `AnaliticosDesempenho.tsx`, `AlertasPreditivosWidget.test.tsx`, `deepChain`, `nineBoxConsolidacao.ts`, `AuditoriaAdmissoesContent.tsx`, `entradaCard`, `trainingImages/index.ts`, `📋 IMPLEMENTATION NOTES — Commits de Referência (2026-07-23/24)`, `clientBridge.test.ts`, `pdiComum.ts`, `vagasComum.ts`, `NewLoanDialog.test.tsx`, `BeneficiosSettingsTabCriar.test.tsx`, `CascadeDialogFrameAnimacao.test.tsx`, `ColaboradorTable.test.tsx`, `pipelineEtapas.ts`, `EspelhosPapelPanel.test.tsx`, `AnalyticsRecrutamento.tsx`, `ColaboradorViewSwitcher.tsx`, `centralAjustes.ts`, `AuditoriaChips.test.tsx`, `GestaoCandidatos.tsx`, `metasComum.ts`, `MFASetup.test.tsx`, `simuladorRoiComum.ts`, `package.json`, `HistoricoColaborador.tsx`, `logExecucao.ts`, `useDocumentOCR.test.ts`, `useExcelExport.test.ts`, `usePendencias.test.tsx`, `useSystemHealth.test.ts`, `previewAuthStorage.test.ts`, `useNovasTabelas.ts`, `CalculadoraRescisaoImportar.test.tsx`, `statusFeedback.ts`, `onboardingJornadaService.ts`, `hooks/index.ts`, `DesempenhoVagasDialog.tsx`, `Admissoes, onboarding e kanban`, `feriasService.ts`, `nineBox360.ts`, `certificadosDerivacoes.ts`, `analyticsComum.ts`, `errors/index.ts`, `entradaGlobal.ts`, `src/schemas/common.ts`, `TabelaCandidatos.tsx`, `escritaOperacional.ts`, `TreinamentoBadges.tsx`, `trilhasDerivacoes.ts`, `useAssinaturaDigital.test.ts`, `usePiiMask`, `ESocialAlteracaoComponents.test.tsx`, `KanbanCard.tsx`, `AprovacoesPendentes.test.tsx`, `CardPesquisa.test.tsx`, `AnimatedTabs.test.tsx`, `ESocialPagamentosAndSST.test.tsx`, `pagamentosComum.ts`, `pontoOfflineService.ts`, `useMoreGenericCrudHooks.test.ts`, `useNotificacoes.test.ts`, `trabalhistas.ts`, `retry.ts`, `premiacoesComum.ts`, `SegurosVidaPage.test.tsx`, `admissaoService.test.ts`, `afastamentoService.ts`, `EspelhosPapelPanel.tsx`, `avaliacaoService.test.ts`, `canalContabilidadeService.test.ts`, `useGenericCrud`, `catalogoCursoService.test.ts`, `comunicacaoService.test.ts`, `faltasService.test.ts`, `intervaloService.test.ts`, `medidasDisciplinaresService.test.ts`, `openaiProvider.ts`, `tabelas.ts`, `useToast.ts`, `FeriasResumoTab.tsx`, `hooks/useTranslation.ts`, `avaliacao/auditoriaComum.ts`, `desligamentoExcel.ts`, `aprovacaoGestor.ts`, `OrganogramaNode.test.tsx`, `ColaboradorFormPage.test.tsx`, `criarCandidatura`, `HistoricoFeedbackDialog.tsx`, `TrabalhoHierarquiaTab.test.tsx`, `useContratoTokenTimeline.ts`, `FeriasForm.test.tsx`, `competenciasComum.ts`, `workflow-status.ts`, `formatDateLocalISO`, `filter-chip.tsx`, `colaboradorLotacaoService.ts`, `useIdempotencyKey`, `integracaoService.ts`, `lgpdService.test.ts`, `RouteErrorBoundary`, `parseDateSafe`, `regrasSolicitacaoFerias.ts`, `masks.ts`, `CascataHistorico.test.tsx`, `BarraAdesaoAnim.test.ts`, `AuditoriaAnimacao.test.tsx`, `sanitizeHtml.ts`, `PerformanceAuditTimeline.tsx`, `2. Dimensões`, `jspdf`, `KitOnboardingDialog`, `NineBoxMatrix.test.tsx`, `MiniSparkline.tsx`, `ColaboradorDirectoryGridPii.test.tsx`, `ColaboradorSeloPassagem.test.tsx`, `RewardsSimulator.test.tsx`, `invalidacaoColaborador.test.ts`, `useCalcular13Salario.test.tsx`, `useCalcular13Salario.test.ts`, `desligamentoService.ts`, `useCalculoFolha.test.ts`, `pipeline.ts`, `useSSTColaborador.ts`, `OrganogramaNode.tsx`, `request.ts`, `rpc-permissions.test.ts`, `calculoFerias.ts`, `chipFiltroComum.ts`, `useGrupo.ts`, `3. Achados graves`, `auditLogger.ts`, `PermissionRoute.tsx`, `rescisaoCalc.ts`, `calculatorExtra.test.ts`, `useReconciliacaoLogs.ts`, `layout.test.tsx`, `DepartmentRow.tsx`, `reportScheduleContract.ts`, `useFolha.test.ts`, `IndicadorPesquisa.test.tsx`, `RubricasDialog.test.tsx`, `pipeline-e2e.ts`, `useAssinaturas.test.ts`, `usePendenciasColaborador.ts`, `useDocumentos.test.ts`, `CampanhaTabela.tsx`, `useFeriados.test.ts`, `useImportacaoColaboradores.test.ts`, `useOrganograma.test.ts`, `usePeriodosAquisitivos.test.ts`, `usePontoMelhorado.test.ts`, `hooks/__tests__/validators.test.ts`, `encryptionService.test.ts`, `pushNotificationService.test.ts`, `main.tsx`, `AdminAgendamentoExamesPage.test.tsx`, `criacaoFeedback.ts`, `SeletorCor.tsx`, `useGerarComunicadoColetivas.ts`, `calculoLoteService.ts`, `OrganogramaPage.tsx`, `LayoutGridSection.test.tsx`, `OrganogramaToolbar.tsx`, `usePontosAbertos.test.ts`, `H — Infra/CI, Agendamentos, Observabilidade, Testes, Scripts, DB (complemento)`, `PerformanceAuditTimelineCascata.test.tsx`, `HealthTrendCard.tsx`, `ScenarioParameterCard.tsx`, `secureJsonParse`, `LayoutPrimitives.test.tsx`, `rescisaoService.ts`, `workflowService.test.ts`, `EmployeeRow.tsx`, `whatsappService.ts`, `rhService.ts`, `BackupHealthSection.test.tsx`, `TelemetryTopOffenders.tsx`, `HoleritesTab.test.tsx`, `AnimacaoDetalhesSolicitacao.test.tsx`, `Container.tsx`, `PontoGeoDistancia.test.tsx`, `TelemetryStatsCards.tsx`, `AuditoriaPonto.test.tsx`, `HistoricoSimulacoesDialog.test.tsx`, `TurnosConteudo.test.tsx`, `reciboAssinaturaPdf.ts`, `colaboradorPayload.test.ts`, `folhaResumo.ts`, `assistenteIAService.ts`, `calculoBeneficiosService.ts`, `TrilhaAuditoriaDesligamentos.test.tsx`, `tabelasReferenciaService.ts`, `CentralAjustesKpis.tsx`, `OnboardingCard.tsx`, `ContasBancariasTab.test.tsx`, `esocial/index.ts`, `auditoriaAdmissoesService.ts`, `ComparacaoCenarios.tsx`, `useExecutiveDashboard.test.ts`, `StatusComplianceCardErro.test.tsx`, `Revisão de implementação — 50 etapas, código, GitHub e canônico`, `recrutamentoService.test.ts`, `beneficioService.test.ts`, `episService.test.ts`, `timelineService.test.ts`, `pontosService.test.ts`, `SEÇÃO 3: FALHAS MEDIUM (82 achados)`, `CircuitBreaker`, `PremiacoesPage.test.tsx`, `rescisaoService.test.ts`, `EmprestimosFinanceiros.test.tsx`, `trilhaReveal.ts`, `NotificationItem.tsx`, `pesquisasComum.test.ts`, `validadorFolha.test.ts`, `animacaoDetalheVaga.ts`, `AdmissoesDashboard.test.tsx`, `AnimacaoNovaSolicitacao.test.tsx`, `PontoInconsistencyPanel.test.tsx`, `cpf-input.tsx`, `useBackGesture.test.ts`, `useEmpresas.test.ts`, `ColaboradoresPage.test.tsx`, `OrganogramaPage.test.tsx`, `loggerService.test.ts`?**
   _High betweenness centrality (0.109) - this node is a cross-community bridge._
 - **Why does `resumo()` connect `public.medidas_disciplinares` to `vagasComum.ts`?**
   _High betweenness centrality (0.081) - this node is a cross-community bridge._
@@ -7672,7 +7672,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **What connects `session-start.sh script`, `PATH`, `capacitorConfig` to the rest of the system?**
   _8364 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `react` be split into smaller, more focused modules?**
-  _Cohesion score 0.02248882615855093 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.022276734075226356 - nodes in this community are weakly interconnected._
 - **Should `utils.ts` be split into smaller, more focused modules?**
   _Cohesion score 0.012365653530567433 - nodes in this community are weakly interconnected._
 - **Should `20260831_corrected_public.sql` be split into smaller, more focused modules?**

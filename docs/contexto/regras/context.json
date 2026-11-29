@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "52bf51f6b3562efaccb4e28fac0ca416f9fbf705",
+  "sha": "969c5d3aaee798905f31a961503121752019248a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-11-29 13:52 UTC",
+  "generated_at": "2026-11-29 14:14 UTC",
   "files_total": 4281,
   "code_files": 3679,
-  "code_lines": 546689
+  "code_lines": 546823
  },
  "version": "1.3.2",
- "facts_hash": "5cbad74c9f1a3add",
+ "facts_hash": "29080e52b19729b3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -105871,7 +105871,7 @@
   {
    "module": "src/pages",
    "files": 148,
-   "lines": 52606,
+   "lines": 52740,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -125515,6 +125515,10 @@
    {
     "file": "src/pages/CalculadoraRescisaoPage.tsx",
     "text": "css_total_kb 351 > 350). Encolhida em vez de levantar o limite — levantar o"
+   },
+   {
+    "file": "src/pages/CalculadoraRescisaoPage.tsx",
+    "text": "rescisão. Não vem da lista do seletor (que carrega apenas nome, matrícula e"
    },
    {
     "file": "src/pages/CalculadoraRescisaoPage.tsx",
@@ -168317,7 +168321,7 @@
     "file": "src/pages/CalculadoraRescisaoPage.tsx",
     "name": "CalculadoraRescisaoPage",
     "params": "",
-    "body": "const { user } = useAuth(); const { empresaAtual } = useEmpresas(); const [loadingColab, setLoadingColab] = useState(false); const [selectedColabId, setSelectedColabId] = useState<string | undefined>(undefined); const [seletorAberto, setSeletorAberto] = useState(false); useDataAccessLog('colaboradores', selectedColabId, empresaAtual?.id); const [form, setForm] = useState({ nomeColaborador: '', cpf: '', cargo: '', salario: '', dataAdmissao: '', dataDesligamento: '', tipo: 'sem_justa_causa', aviso …"
+    "body": "const { user } = useAuth(); const { empresaAtual } = useEmpresas(); const [loadingColab, setLoadingColab] = useState(false); const [selectedColabId, setSelectedColabId] = useState<string | undefined>(undefined); const [seletorAberto, setSeletorAberto] = useState(false); /** * Confirmação de QUEM foi importado: foto, matrícula, cargo e departamento. * Antes, importar só preenchia os campos e o seletor passava a exibir o nome * — com homônimos não dava para saber se veio a pessoa certa, e a tela é …"
    },
    {
     "file": "src/pages/CargosPage.tsx",
@@ -199602,6 +199606,18 @@
    {
     "file": "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx",
     "name": "não oferece o botão de remover antes de importar alguém"
+   },
+   {
+    "file": "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx",
+    "name": "o cartão de confirmação mostra QUEM foi importado: matrícula, cargo e departamento"
+   },
+   {
+    "file": "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx",
+    "name": "campo ausente no cartão vira travessão — nada é inventado"
+   },
+   {
+    "file": "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx",
+    "name": "remover o colaborador apaga o cartão de confirmação"
    },
    {
     "file": "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx",
@@ -316017,7 +316033,7 @@
   },
   "src/pages/CalculadoraRescisaoPage.tsx": {
    "path": "src/pages/CalculadoraRescisaoPage.tsx",
-   "lines": 945,
+   "lines": 1000,
    "exports": [
     "function CalculadoraRescisaoPage"
    ],
@@ -316149,13 +316165,14 @@
    ],
    "rule_comments": [
     "css_total_kb 351 > 350). Encolhida em vez de levantar o limite — levantar o",
+    "rescisão. Não vem da lista do seletor (que carrega apenas nome, matrícula e",
     "homologação feita com a regra \"errada\" não deixava rastro."
    ],
    "calc_fns": [
     {
      "name": "CalculadoraRescisaoPage",
      "params": "",
-     "body": "const { user } = useAuth(); const { empresaAtual } = useEmpresas(); const [loadingColab, setLoadingColab] = useState(false); const [selectedColabId, setSelectedColabId] = useState<string | undefined>(undefined); const [seletorAberto, setSeletorAberto] = useState(false); useDataAccessLog('colaboradores', selectedColabId, empresaAtual?.id); const [form, setForm] = useState({ nomeColaborador: '', cpf: '', cargo: '', salario: '', dataAdmissao: '', dataDesligamento: '', tipo: 'sem_justa_causa', aviso …"
+     "body": "const { user } = useAuth(); const { empresaAtual } = useEmpresas(); const [loadingColab, setLoadingColab] = useState(false); const [selectedColabId, setSelectedColabId] = useState<string | undefined>(undefined); const [seletorAberto, setSeletorAberto] = useState(false); /** * Confirmação de QUEM foi importado: foto, matrícula, cargo e departamento. * Antes, importar só preenchia os campos e o seletor passava a exibir o nome * — com homônimos não dava para saber se veio a pessoa certa, e a tela é …"
     }
    ],
    "pagination": [
@@ -320504,7 +320521,7 @@
   },
   "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx": {
    "path": "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx",
-   "lines": 272,
+   "lines": 351,
    "is_test": true,
    "tests": [
     "CalculadoraRescisaoPage — importar colaborador",
@@ -320516,6 +320533,9 @@
     "import que falha não troca a pessoa do desligamento",
     "a matrícula aparece na linha, o CPF completo nunca é carregado",
     "não oferece o botão de remover antes de importar alguém",
+    "o cartão de confirmação mostra QUEM foi importado: matrícula, cargo e departamento",
+    "campo ausente no cartão vira travessão — nada é inventado",
+    "remover o colaborador apaga o cartão de confirmação",
     "CalculadoraRescisaoPage — foco do campo de busca",
     "o contorno de foco envolve a caixa inteira, não só o input"
    ]
@@ -350475,10 +350495,20 @@
   }
  },
  "git": {
-  "sha": "52bf51f6b3562efaccb4e28fac0ca416f9fbf705",
+  "sha": "969c5d3aaee798905f31a961503121752019248a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "969c5d3",
+    "date": "2026-11-29",
+    "author": "adm01-debug",
+    "subject": "feat(rescisão): cartão de confirmação de quem foi importado e máscara no campo Art. 480 (#921)",
+    "files": [
+     "src/pages/CalculadoraRescisaoPage.tsx",
+     "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx"
+    ]
+   },
    {
     "sha": "52bf51f",
     "date": "2026-11-29",
@@ -350868,23 +350898,12 @@
      "supabase/migrations/20261125140000_backup_logs_revoke_anon_e_tenant_real.sql",
      "supabase/migrations/20261125140000_backup_logs_revoke_anon_e_tenant_real.verify.sql"
     ]
-   },
-   {
-    "sha": "c71a391",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: policies de escrita de provisoes_folha e historico_calculos_folha usam pertence_a_empresa (#881)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261125130000_provisoes_folha_tenant_pertence.sql",
-     "supabase/migrations/20261125130000_provisoes_folha_tenant_pertence.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    8
+    7
    ],
    [
     "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
@@ -350935,6 +350954,14 @@
     2
    ],
    [
+    "src/pages/CalculadoraRescisaoPage.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx",
+    1
+   ],
+   [
     "src/providers/QueryProvider.tsx",
     1
    ],
@@ -350952,14 +350979,6 @@
    ],
    [
     "supabase/functions/_shared/irrf.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/calcular-13-salario/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/calcular-ferias/index.ts",
     1
    ]
   ]

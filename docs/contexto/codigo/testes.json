@@ -6032,11 +6032,11 @@
   {
    "arquivo": "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx",
    "tipo": "unit",
-   "linhas": 272,
+   "linhas": 351,
    "testa": [
     "src/pages/CalculadoraRescisaoPage.tsx"
    ],
-   "casos": 9
+   "casos": 12
   },
   {
    "arquivo": "src/pages/__tests__/CanalEticaPage.test.tsx",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "52bf51f6b3562efaccb4e28fac0ca416f9fbf705",
+  "commit": "969c5d3aaee798905f31a961503121752019248a",
   "branch": "main",
-  "data_commit": "2026-11-29T10:51:16-03:00",
+  "data_commit": "2026-11-29T11:13:02-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "969c5d3",
+    "data": "2026-11-29",
+    "assunto": "feat(rescisão): cartão de confirmação de quem foi importado e máscara no campo Art. 480 (#921)"
+   },
    {
     "sha": "52bf51f",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "1d76c02",
     "data": "2026-11-25",
     "assunto": "feat: resgata Central de Ajustes e Auditoria do Ponto do port do Muri (#895)"
-   },
-   {
-    "sha": "7a0aee8",
-    "data": "2026-11-25",
-    "assunto": "feat: resgata a ordem aprovada da coluna de Feedbacks e os ajustes de login do port do Muri (#894)"
    }
   ],
-  "arquivos_mudados_7d": 672,
+  "arquivos_mudados_7d": 674,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 37
+    "mudancas": 38
    },
    {
     "pasta": "src/utils/__tests__",
@@ -246,11 +246,11 @@
     "mudancas": 8
    },
    {
-    "arquivo": "docs/auditoria/sql-preservado/README.md",
-    "mudancas": 7
+    "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
+    "mudancas": 8
    },
    {
-    "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
+    "arquivo": "docs/auditoria/sql-preservado/README.md",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4267,
   "arquivos_codigo": 2326,
-  "linhas_codigo": 471047,
+  "linhas_codigo": 471181,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -684,7 +684,7 @@
   },
   "src/pages": {
    "arquivos": 148,
-   "linhas": 52606
+   "linhas": 52740
   },
   "src/providers": {
    "arquivos": 5,
@@ -833,16 +833,16 @@
    "linhas": 1029
   },
   {
+   "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
+   "linhas": 1000
+  },
+  {
    "arquivo": "scripts/graphify-local.mjs",
    "linhas": 997
   },
   {
    "arquivo": "src/components/premiacoes/AuditoriaTab.tsx",
    "linhas": 977
-  },
-  {
-   "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
-   "linhas": 945
   },
   {
    "arquivo": "scripts/ai-context/gerar.mjs",
