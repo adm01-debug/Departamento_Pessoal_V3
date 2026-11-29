@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
 import { CurrencyInput } from '@/components/ui/currency-input';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Calculator, Check, ChevronsUpDown, Download, History, Save, Shield, Loader2, X } from 'lucide-react';
@@ -84,6 +85,22 @@ export default function CalculadoraRescisaoPage() {
   const [loadingColab, setLoadingColab] = useState(false);
   const [selectedColabId, setSelectedColabId] = useState<string | undefined>(undefined);
   const [seletorAberto, setSeletorAberto] = useState(false);
+  /**
+   * Confirmação de QUEM foi importado: foto, matrícula, cargo e departamento.
+   * Antes, importar só preenchia os campos e o seletor passava a exibir o nome
+   * — com homônimos não dava para saber se veio a pessoa certa, e a tela é de
+   * rescisão. Não vem da lista do seletor (que carrega apenas nome, matrícula e
+   * `cpf_last4`, para não jogar PII de toda a empresa no navegador): vem do
+   * `select('*')` do próprio import, uma pessoa por vez, já coberto pelo
+   * `useDataAccessLog` acima.
+   */
+  const [colabImportado, setColabImportado] = useState<{
+    nome: string;
+    cargo: string;
+    departamento: string;
+    matricula: string;
+    fotoUrl: string | null;
+  } | null>(null);
 
   useDataAccessLog('colaboradores', selectedColabId, empresaAtual?.id);
 
@@ -124,6 +141,7 @@ export default function CalculadoraRescisaoPage() {
     setResult(null);
     setOrigemCalculo(null);
     setForm((p) => ({ ...p, nomeColaborador: '', cpf: '', cargo: '', salario: '', dataAdmissao: '' }));
+    setColabImportado(null);
   };
 
   const handleSelectColaborador = async (id: string) => {
@@ -145,6 +163,13 @@ export default function CalculadoraRescisaoPage() {
         salario: data.salario_base?.toString() || '',
         dataAdmissao: data.data_admissao || '',
       }));
+      setColabImportado({
+        nome: data.nome_completo,
+        cargo: data.cargo || '',
+        departamento: data.departamento || '',
+        matricula: data.matricula || '',
+        fotoUrl: data.foto_url ?? null,
+      });
       toast.success('Dados do colaborador importados!');
     } catch (err) {
       toast.error('Erro ao buscar colaborador');
@@ -477,6 +502,35 @@ export default function CalculadoraRescisaoPage() {
                     </Button>
                   )}
                 </div>
+                {colabImportado && (
+                  <div
+                    data-testid="cartao-colaborador-importado"
+                    className="mt-2 flex items-center gap-3 rounded-xl border border-border/40 bg-muted/40 px-3 py-2"
+                  >
+                    <Avatar className="h-9 w-9">
+                      {colabImportado.fotoUrl && <AvatarImage src={colabImportado.fotoUrl} alt="" />}
+                      <AvatarFallback className="text-[11px] font-body">
+                        {colabImportado.nome
+                          .split(' ')
+                          .filter(Boolean)
+                          .slice(0, 2)
+                          .map((p) => p[0]?.toUpperCase() ?? '')
+                          .join('')}
+                      </AvatarFallback>
+                    </Avatar>
+                    <div className="min-w-0 leading-tight">
+                      <p className="truncate font-body text-xs font-medium">{colabImportado.nome}</p>
+                      <p className="truncate font-body text-[11px] text-muted-foreground">
+                        {/* Campo ausente vira travessão: nada é inventado numa tela de rescisão. */}
+                        {[
+                          colabImportado.matricula || '—',
+                          colabImportado.cargo || '—',
+                          colabImportado.departamento || '—',
+                        ].join(' · ')}
+                      </p>
+                    </div>
+                  </div>
+                )}
               </div>
 
               <div className="grid grid-cols-2 gap-3">
@@ -583,11 +637,12 @@ export default function CalculadoraRescisaoPage() {
               {form.tipo === 'termino_contrato' && form.terminoIniciativa === 'empregado' && (
                 <div>
                   <Label className="font-body text-xs">Perdas apuradas do empregador — Art. 480 (opcional)</Label>
-                  <Input
-                    type="number"
-                    min={0}
-                    value={form.indenizacaoArt480Prejuizo}
-                    onChange={(e) => set('indenizacaoArt480Prejuizo', e.target.value)}
+                  {/* Era `Input type="number"`, o único campo de dinheiro da tela
+                      sem máscara: aceitava 1500 e 1500.00 sem formatar, enquanto
+                      salário e os demais já usam CurrencyInput. */}
+                  <CurrencyInput
+                    value={form.indenizacaoArt480Prejuizo ? Number(form.indenizacaoArt480Prejuizo) : undefined}
+                    onChange={(v) => set('indenizacaoArt480Prejuizo', v ? String(v) : '')}
                     className="rounded-xl"
                     placeholder="Em branco: teto legal (50% dos dias restantes)"
                   />
