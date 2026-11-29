@@ -267,20 +267,14 @@ class AfastamentoService extends BaseService<AfastamentoRow> {
 
       if (error) throw error;
 
-      try {
-        await this.atualizar(
-          d.afastamento_id,
-          {
-            data_fim_prevista: d.data_fim_nova,
-            status: 'prorrogado',
-          },
-          empresaId
-        );
-      } catch (e) {
-        // Compensação: sem o afastamento atualizado, a prorrogação não pode ficar órfã.
-        if (data?.id) await supabase.from('prorrogacoes_afastamento').delete().eq('id', data.id);
-        throw e;
-      }
+      await this.atualizar(
+        d.afastamento_id,
+        {
+          data_fim_prevista: d.data_fim_nova,
+          status: 'prorrogado',
+        },
+        empresaId
+      );
 
       return data;
     } catch (e) {

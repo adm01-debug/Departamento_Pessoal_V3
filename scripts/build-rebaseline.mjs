@@ -18,19 +18,9 @@ const remediationPaths = [
 ].map((path) => resolve(root, path));
 const storagePath = resolve(root, 'supabase/rebaseline/20260831_storage_remediation.sql');
 
-// Entrada ausente/ilegivel precisa dizer QUAL arquivo falta. Sem isto o
-// script morria com o stack do Node (ENOENT no meio de um Promise.all), e quem
-// roda a rebaseline tinha de abrir o traceback para descobrir o caminho.
-// Resgatado da PR #391 (fechada sem merge).
-let publicDump, remediations, storage;
-try {
-  publicDump = (await readFile(publicDumpPath, 'utf8')).replace(/\r\n/g, '\n');
-  remediations = await Promise.all(remediationPaths.map((path) => readFile(path, 'utf8')));
-  storage = await readFile(storagePath, 'utf8');
-} catch (err) {
-  process.stderr.write(`build-rebaseline: arquivo de entrada ausente ou ilegivel - ${err.message}\n`);
-  process.exit(1);
-}
+const publicDump = (await readFile(publicDumpPath, 'utf8')).replace(/\r\n/g, '\n');
+const remediations = await Promise.all(remediationPaths.map((path) => readFile(path, 'utf8')));
+const storage = await readFile(storagePath, 'utf8');
 
 const sanitizedDump = publicDump
   .split('\n')
@@ -123,8 +113,7 @@ const result = [prelude, sanitizedDump, ...remediations.map((content) => content
 if (/^\\(?:un)?restrict\b/m.test(result)) {
   throw new Error('A migração não pode conter metacomandos exclusivos do psql.');
 }
-// O dump usa identificadores entre aspas (CREATE SCHEMA "public"): dado vazado viria como INSERT INTO "public"."t".
-if (/^COPY\s|^INSERT INTO "?(?:auth|public)"?\./im.test(result)) {
+if (/^COPY\s|^INSERT INTO auth\.|^INSERT INTO public\./m.test(result)) {
   throw new Error('A migração squash não pode conter dados de Auth ou negócio.');
 }
 if (/CREATE SCHEMA "public";/.test(result)) {

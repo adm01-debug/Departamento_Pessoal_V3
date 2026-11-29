@@ -5,7 +5,7 @@
 //
 // Generic data operations require a verified JWT. The external database sees
 // that same JWT on reads/RPCs, so its RLS policies remain authoritative.
-import { createClient, type SupabaseClient } from "npm:@supabase/supabase-js@2.49.1";
+import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
 import { verifyCsrf } from "../_shared/csrf.ts";
 import { logRpcError } from "../_shared/rpc-error-logging.ts";
 import { corsHeaders, enforceOrigin, handlePreflight } from '../_shared/contract.ts';
@@ -678,7 +678,6 @@ Deno.serve(async (req) => {
       }
       if (body.order) query = query.order(body.order.column, { ascending: body.order.ascending !== false });
       if (body.single) query = query.single();
-      else if (body.maybeSingle) query = query.maybeSingle();
 
       const { data: selectData, error, count } = await query;
       const durationMs = Math.round(performance.now() - t0);

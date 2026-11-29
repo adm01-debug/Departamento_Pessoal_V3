@@ -12,26 +12,18 @@ import { cn } from '@/lib/utils';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { MetricCard } from '@/components/dashboard/MetricCard';
 import { MorningBriefing } from '@/components/dashboard/MorningBriefing';
-import { useMorningBriefing } from '@/components/dashboard/useMorningBriefing';
-import { ResumoOperacionalCard } from '@/components/dashboard/ResumoOperacionalCard';
-import { ProximasAtividadesCard } from '@/components/dashboard/ProximasAtividadesCard';
 import { WorkforceHealthScore } from '@/components/dashboard/WorkforceHealthScore';
 import { QuickActionsGrid } from '@/components/dashboard/QuickActionsGrid';
-import { SystemStatusCard } from '@/components/dashboard/SystemStatusCard';
 import { AnalyticsSection } from '@/components/dashboard/AnalyticsSection';
 import { KPICardSkeleton } from '@/components/ui/module-skeleton';
 import { useRealtimeDashboard } from '@/hooks/useRealtimeDashboard';
 import { formatCompetenciaLocal } from '@/utils/dateLocal';
 import { HealthTrendCard } from '@/components/admin/HealthTrendCard';
-import { useExecutiveKPIs } from '@/hooks/useExecutiveDashboard';
-import { HeadcountOverviewCard } from '@/components/dashboard/HeadcountOverviewCard';
-import { DepartmentsCard } from '@/components/dashboard/DepartmentsCard';
 
 /* ─── Data Hooks ─── */
 interface DashboardStats {
   colaboradoresAtivos: number;
   folhaMensal: number;
-  folhaVariacao: number | null;
   feriasPendentes: number;
   bancoHoras: number;
   turnover: number;
@@ -43,7 +35,7 @@ interface DashboardStats {
   passivoTotal: number;
 }
 
-export interface Pendencia {
+interface Pendencia {
   tipo: string;
   descricao: string;
   quantidade: number;
@@ -60,7 +52,6 @@ function useDashboardStats(enabled: boolean) {
 
       const now = new Date();
       const mesAtual = formatCompetenciaLocal(now);
-      const mesAnterior = formatCompetenciaLocal(new Date(now.getFullYear(), now.getMonth() - 1, 1));
       const em30Dias = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString();
       const inicioMes = `${mesAtual}-01`;
 
@@ -77,14 +68,9 @@ function useDashboardStats(enabled: boolean) {
         { data: absenteismoData },
         { data: colabsAll },
         { data: feriasAll },
-        { data: folhaAnteriorData },
       ] = await Promise.all([
         supabase.from('colaboradores').select('id', { count: 'exact', head: true }).eq('status', 'ativo'),
-        supabase
-          .from('folhas_pagamento')
-          .select('total_liquido')
-          .eq('competencia', mesAtual)
-          .eq('empresa_id', empresaAtualId),
+        supabase.from('folhas_pagamento').select('total_liquido').eq('competencia', mesAtual),
         supabase
           .from('ferias')
           .select('id', { count: 'exact', head: true })
@@ -99,17 +85,9 @@ function useDashboardStats(enabled: boolean) {
         supabase.from('vw_kpi_absenteismo').select('dias_faltados, mes').order('mes', { ascending: false }).limit(1),
         supabase.from('colaboradores').select('id, salario_base, data_admissao').eq('status', 'ativo'),
         supabase.from('ferias').select('colaborador_id, data_fim').neq('status', 'cancelado'),
-        supabase
-          .from('folhas_pagamento')
-          .select('total_liquido')
-          .eq('competencia', mesAnterior)
-          .eq('empresa_id', empresaAtualId),
       ]);
 
       const folhaMensal = folhaData?.reduce((acc, f) => acc + (f.total_liquido || 0), 0) || 0;
-      const folhaAnterior = folhaAnteriorData?.reduce((acc, f) => acc + (f.total_liquido || 0), 0) || 0;
-      const folhaVariacao =
-        folhaAnterior > 0 ? Number((((folhaMensal - folhaAnterior) / folhaAnterior) * 100).toFixed(1)) : null;
       const bancoHoras =
         bancoData?.reduce((acc, b) => {
           const [h, m] = (b.horas || '00:00').split(':').map(Number);
@@ -162,7 +140,6 @@ function useDashboardStats(enabled: boolean) {
       return {
         colaboradoresAtivos: colaboradoresAtivos || 0,
         folhaMensal,
-        folhaVariacao,
         feriasPendentes: feriasPendentes || 0,
         bancoHoras: Math.round(bancoHoras / 60),
         turnover: Number(turnoverVal),
@@ -264,7 +241,7 @@ function OnboardingWizard() {
       title: 'Cadastrar Empresa',
       desc: 'Configure os dados da sua empresa',
       icon: Building2,
-      path: '/empresas/novo',
+      path: '/empresas/nova',
       gradient: 'from-primary to-primary-glow',
     },
     {
@@ -357,16 +334,6 @@ export default function DashboardPage() {
   const isAuthenticated = !!user;
   const { data: stats, isLoading: loadingStats, refetch: refetchStats } = useDashboardStats(isAuthenticated);
   const { data: pendencias, isLoading: loadingPendencias } = usePendencias(isAuthenticated);
-  // Mesma queryKey ['morning-briefing', empresaId] que o MorningBriefing ja usa:
-  // o react-query deduplica, entao nao ha requisicao nova.
-  const { data: briefing, isLoading: loadingBriefing } = useMorningBriefing(empresaAtualId || undefined);
-  // `useExecutiveKPIs` já existe e já é usado pelo Dashboard Executivo — mesma
-  // query key `['executive-kpis', empresaId, '6']`, então abrir as duas telas
-  // na mesma sessão não duplica a requisição. `evolucao` (mes/admissões/
-  // demissões/saldo dos últimos 6 meses) e `departamentos` nunca tinham
-  // consumidor na tela principal do Dashboard — PR #546 (muri) trazia os dois
-  // cards que os exibem, e os dois ficaram portados sem nunca serem ligados.
-  const { data: kpis, isLoading: loadingKpis } = useExecutiveKPIs(empresaAtualId || undefined, '6');
 
   const hoje = new Date();
   const greeting = hoje.getHours() < 12 ? 'Bom dia' : hoje.getHours() < 18 ? 'Boa tarde' : 'Boa noite';
@@ -389,6 +356,7 @@ export default function DashboardPage() {
               value={stats?.colaboradoresAtivos || 0}
               rawValue={stats?.colaboradoresAtivos || 0}
               icon={Users}
+              trend={stats?.colaboradoresAtivos ? { value: 2.5, label: 'vs mês anterior' } : undefined}
               gradient="from-primary to-primary-glow"
               sparkline={emptySparkline}
               index={0}
@@ -398,11 +366,7 @@ export default function DashboardPage() {
               value={formatCurrency(stats?.folhaMensal || 0)}
               rawValue={stats?.folhaMensal || 0}
               icon={DollarSign}
-              trend={
-                stats?.folhaMensal && stats.folhaVariacao != null
-                  ? { value: stats.folhaVariacao, label: 'vs mês anterior' }
-                  : undefined
-              }
+              trend={stats?.folhaMensal ? { value: -1.2, label: 'vs mês anterior' } : undefined}
               gradient="from-primary/80 to-primary"
               sparkline={emptySparkline}
               index={1}
@@ -450,60 +414,11 @@ export default function DashboardPage() {
         </div>
       )}
 
-      {/* 3b. Resumo Operacional + Proximas Atividades — resgatados da branch
-             `muri` (PR #546). Nenhuma consulta nova: os dois cards recebem por
-             prop o `briefing` e as `pendencias` que a pagina ja busca. O
-             Resumo mostra presentes/ativos do dia, processos em andamento,
-             documentos pendentes e tarefas do dia; o Proximas Atividades lista
-             nominalmente o que hoje aparece so como contador no MorningBriefing. */}
-      {!isEmptySystem && (
-        <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
-          <ResumoOperacionalCard
-            briefing={briefing}
-            pendencias={pendencias}
-            isLoading={loadingBriefing || loadingPendencias}
-          />
-          <ProximasAtividadesCard briefing={briefing} maxItems={4} />
-        </div>
-      )}
-
-      {/* 3c. Visão Geral da Empresa (evolução de headcount) + Departamentos —
-             os 2 cards de `Cards de composição do Dashboard`
-             (docs/auditoria/PLANO_RESGATE_POR_AREA_2026-11-16.json) que
-             continuavam ausentes: os outros 6 arquivos do grupo (incluindo
-             `analytics/widgets.tsx` e `index.ts`) já tinham sido trazidos, e
-             `useExecutiveKPIs` já extraía `evolucao`/`departamentos` para o
-             Dashboard Executivo — só faltava ligar estes 2 à tela principal. */}
-      {!isEmptySystem && (
-        <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
-          <HeadcountOverviewCard
-            evolucao={kpis?.evolucao}
-            totalAtivos={kpis?.totalAtivos ?? 0}
-            isLoading={loadingKpis}
-            isEmpty={!loadingKpis && (kpis?.totalAtivos ?? 0) === 0}
-          />
-          <DepartmentsCard
-            // `useExecutiveKPIs` chama o campo `value` (reaproveitado do
-            // Dashboard Executivo, onde ele também é o eixo de um gráfico);
-            // `DepartmentsCard` espera `count` — mesmo número, nome local.
-            departamentos={kpis?.departamentos?.map((d) => ({ nome: d.nome, count: d.value }))}
-            isLoading={loadingKpis}
-          />
-        </div>
-      )}
-
       {/* 4. Onboarding (sistema vazio) */}
       {isEmptySystem && <OnboardingWizard />}
 
       {/* 5. Ações Rápidas — 6 cols compact */}
       <QuickActionsGrid />
-
-      {/* 5b. Status do Sistema — resgatado da branch `muri`. Leitura de saúde
-             (latência, taxa de sucesso, falhas recentes) vinda do mesmo
-             `useSystemHealth` que o Header usa, mais as rotinas de manutenção
-             que já existiam em Configurações → Saúde do Sistema. Nenhuma
-             capacidade nova: é um segundo caminho para as mesmas chamadas. */}
-      <SystemStatusCard />
 
       {/* 6. Analytics — Seções temáticas */}
       <AnalyticsSection

@@ -25,13 +25,12 @@ Opções: `--steps eslint,any,format,ratchet` · `--max-runs 150` (orçamento de
 
 ## Garantias
 
-- O escopo é tipo/estilo; os gates verificam regressões detectáveis pelas ferramentas, sem provar equivalência de comportamento.
+- Edições são só de tipo/estilo; nenhuma muda comportamento em runtime.
 - Gate final: `tsc` sem erro novo, eslint sem aviso/erro a mais, arquivos tocados no padrão do Prettier,
   `ratchet-any` passando. Se qualquer um falha, **tudo é desfeito**.
 - O modo padrão nunca toca no seu checkout e nunca faz push. Cada etapa vira um commit na branch `autofix/<data>`.
 - Idempotente: se existe uma branch `autofix/*` com conteúdo ainda não integrado na base, a execução é pulada (não empilha PRs). Como os PRs entram por squash, a branch é considerada integrada quando simular o merge na base não altera a árvore (`git merge-tree --write-tree`); nesse caso ela é removida sozinha. Conflito ou erro conta como pendente.
-- Uma execução por vez (trava em `~/.cache/dp-autofix/run.lock`) e prioridade baixa (`nice 10`).
-- Falhas de execução do ESLint ou do Prettier reprovam o gate, inclusive quando não há saída em stdout. Regressões desses casos: `node --test scripts/autofix/lib.unit.mjs`.
+- Uma execução por vez (trava em `/tmp/dp-autofix.lock`) e prioridade baixa (`nice 10`).
 - Relatório em `~/.autofix-reports/Departamento_Pessoal_V3/<data>.{md,json}`.
 
 ## Fora do escopo (de propósito)

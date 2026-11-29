@@ -26,40 +26,10 @@ comita e abre um PR com `gh pr create` — nunca abre PR vazio.
 
 <!-- REPORT:START -->
 
-> Última execução automática: 2026-11-25 (workflows-report.yml)
+> Última execução automática: 2026-11-08 (workflows-report.yml)
 
-# Relatório de Workflows
-
-| Workflow | Median (min) | P95 (min) | Runs |
-|----------|-------------|-----------|------|
-| Automação local | 0 | 1 | 48 |
-| Branch Hygiene Audit | 4 | 4 | 3 |
-| Canonical Supabase — Edge Functions | 2 | 6 | 48 |
-| Canonical database — scoped migrations | 1 | 1 | 48 |
-| Canonical database — read-only security probes | 353 ⚠️ | 34284 | 25 |
-| Canonical database — read-only SQL diagnostic | 1 | 1 | 50 |
-| Continuous Integration & Delivery | 9 | 11 | 44 |
-| Contexto para agentes de IA (10 min) | 1 | 5 | 50 |
-| DB Migration Tests (PLANO_100) | 0 | 7 | 34 |
-| Manual & Preview Deploy | 1 | 3 | 49 |
-| E2E Tests (Playwright) | 2 | 8 | 48 |
-| Gitleaks | 1 | 1 | 48 |
-| Environment Healthcheck | 0 | 23 | 50 |
-| Inventário do estado real (semanal) | 2 | 3 | 5 |
-| .github/workflows/main.yml | 0 | 0 | 3 |
-| Notifica falha na main | — | — | 0 |
-| OSSF Scorecard | 1 | 1 | 6 |
-| Post-deploy smoke | 1 | 3 | 8 |
-| Ruleset sync | 0 | 0 | 9 |
-| Security Scan & Code Quality | 4 | 5 | 46 |
-| Settings Guard | 0 | 2 | 15 |
-| Temp Prettier Dump | 0 | 2 | 6 |
-| Workflow lint (actionlint) | 0 | 2 | 50 |
-| Workflows report | 1 | 16 | 6 |
-| Copilot | 5 | 15 | 20 |
-| Copilot cloud agent | 2 | 2 | 2 |
-| Dependabot Updates | 3 | 9 | 50 |
-| Dependency Graph | 1 | 1 | 4 |
+[report-workflows] GitHub API 401 — token sem escopo "actions:read" ou expirado.
+Token atual: proxy-in... (primeiros 8 chars)
 
 <!-- REPORT:END -->
 

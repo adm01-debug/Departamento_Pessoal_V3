@@ -134,10 +134,6 @@ export const RPC_ALLOWLIST = new Set<string>([
   "get_dlq_stats", "folha_conflict_stats", "get_query_telemetry",
   "get_idempotency_health", "get_cron_jobs_health",
   "get_security_alerts_summary", "resolve_security_alert",
-  // P3-060: alerta de backup atrasado (>24h sem sucesso). INVOKER, não
-  // SECURITY DEFINER: quem limita as linhas é a policy tenant de backup_logs
-  // (backup_logs_tenant_all) aplicada ao chamador autenticado.
-  "alert_stale_backup",
   "get_audit_trail", "listar_auditoria", "registrar_auditoria", "search_audit_unified",
   "log_frontend_error", "record_pii_access", "sec_audit_policies",
   "claim_admission_esocial_event", "complete_admission_esocial_event", "fail_admission_esocial_event",
@@ -156,12 +152,6 @@ export const RPC_ALLOWLIST = new Set<string>([
   "reconciliar_afdt", "notificar_divergencias_afdt",
   "resolver_divergencia_afdt", "criar_batida_da_divergencia_afdt",
   "associar_pis_colaborador_afdt", "aplicar_medida_folha_ponto",
-  // relógio de ponto Henry/AtecSoft (docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md).
-  // SECURITY DEFINER com checagem de papel e empresa por dentro.
-  "gerar_token_coletor_ponto", "revogar_coletor_ponto",
-  "vincular_funcionario_relogio", "desvincular_funcionario_relogio",
-  "definir_tipo_dia_justificativa_relogio",
-  "colaborador_usa_relogio", "colaborador_usa_relogio_por_id",
   // contratos por token e gestão autenticada
   "contrato_consultar_por_token", "contrato_preview_url_por_token",
   "contrato_assinar_por_token", "contrato_verificar_autenticidade_v2",
@@ -197,19 +187,6 @@ export const RPC_ALLOWLIST = new Set<string>([
   // as duas verificam permissão/lockout por dentro (ver
   // 20260924160000_e50_33_pin_quiosque_ponto.sql)
   "admin_definir_pin_quiosque", "verificar_pin_quiosque",
-  // avaliacao/desempenho (NineBox) - RPCs SECURITY DEFINER portadas da muri nas
-  // migrations 20261015_20261028_ninebox_*; autorizacao fina (papel/tenant) no banco.
-  "pode_gerir_avaliacoes", "pode_validar_potencial", "finalizar_feedback",
-  "validar_potencial_avaliacao", "criar_feedback_seguro", "editar_feedback_seguro",
-  "pode_aprovar_colaborador", "enviar_avaliacao_ao_gestor", "decidir_aprovacao_gestor",
-  "pode_finalizar_feedback", "situacao_aprovacao", "listar_historico_feedback",
-  "pode_editar_feedback", "pode_editar_colaborador", "versao_consolidada_avaliacao",
-  "sincronizar_consolidacao_avaliacao",
-  // indicadores de pessoal — leitura das 4 materialized views de dashboard
-  // (turnover, headcount, férias, absenteísmo). As MVs não aceitam RLS, então
-  // não são legíveis direto pelo cliente: a RPC é SECURITY DEFINER com guarda
-  // user_belongs_to_empresa. Ver 20261126163000_indicadores_pessoal_rpc.sql.
-  "get_indicadores_pessoal",
 ]);
 
 // -------------------- Allowlist de operadores --------------------

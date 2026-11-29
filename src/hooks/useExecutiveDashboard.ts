@@ -9,47 +9,6 @@ type FolhaResumo = {
   total_descontos: number | null;
 };
 
-// PostgREST corta respostas em max-rows (1000 por padrão): busca todas as páginas.
-const PAGE_SIZE = 1000;
-async function fetchAllPages<T>(
-  buildPage: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>
-): Promise<T[]> {
-  const rows: T[] = [];
-  for (let from = 0; ; from += PAGE_SIZE) {
-    const { data, error } = await buildPage(from, from + PAGE_SIZE - 1);
-    if (error) throw error;
-    rows.push(...(data ?? []));
-    if (!data || data.length < PAGE_SIZE) return rows;
-  }
-}
-
-/**
- * Reconstrói o QUADRO DE PESSOAL mês a mês a partir do total de ativos de hoje,
- * descontando o saldo (admissões − demissões) dos meses POSTERIORES a cada
- * ponto. O banco não guarda histórico de headcount, e `evolucao` é o único dado
- * real disponível — nada aqui é inventado.
- *
- * Resgatado da PR #546 (muri), `HeadcountOverviewCard.tsx:78-86`.
- */
-export function reconstruirHeadcountPorMes(evolucao: { saldo: number }[], totalAtivos: number): number[] {
-  return evolucao.map((_, i) => Math.max(totalAtivos - evolucao.slice(i + 1).reduce((acc, p) => acc + p.saldo, 0), 0));
-}
-
-/**
- * Variação percentual do último mês contra o anterior.
- *
- * `undefined` — e NÃO 0 — quando não há base de comparação: devolver zero diria
- * "estável" para quem não tem com o que comparar, e o painel mostraria um
- * "+0,0%" falso. Origem: PR #546, `HeadcountOverviewCard.tsx:26-32`.
- */
-export function variacaoUltimoMes(serie: number[]): number | undefined {
-  if (serie.length < 2) return undefined;
-  const atual = serie[serie.length - 1];
-  const anterior = serie[serie.length - 2];
-  if (!anterior) return undefined;
-  return ((atual - anterior) / anterior) * 100;
-}
-
 export function useExecutiveKPIs(empresaId?: string, periodo = '6') {
   return useQuery({
     queryKey: ['executive-kpis', empresaId, periodo],
@@ -60,6 +19,7 @@ export function useExecutiveKPIs(empresaId?: string, periodo = '6') {
       const hoje = new Date();
       const mesAtual = format(hoje, 'yyyy-MM');
       const mesAnterior = format(subMonths(hoje, 1), 'yyyy-MM');
+      const inicioMes = format(startOfMonth(hoje), 'yyyy-MM-dd');
 
       const monthRanges = Array.from({ length: meses }, (_, i) => {
         const mesRef = subMonths(hoje, meses - 1 - i);
@@ -73,12 +33,12 @@ export function useExecutiveKPIs(empresaId?: string, periodo = '6') {
 
       const [
         { count: totalAtivos },
-        colabs,
+        { data: colabs },
         { data: folhaAtual },
         { data: folhaAnterior },
         { count: feriasPendentes },
         { count: afastamentosAtivos },
-        { data: absenteismoRow },
+        { count: diasFalta },
         { count: pontoPendentes },
         ...monthResults
       ] = await Promise.all([
@@ -87,18 +47,10 @@ export function useExecutiveKPIs(empresaId?: string, periodo = '6') {
           .select('*', { count: 'exact', head: true })
           .eq('status', 'ativo')
           .eq('empresa_id', empresaId!),
-        fetchAllPages((from, to) =>
-          supabase
-            .from('colaboradores')
-            .select('id, departamento')
-            .eq('status', 'ativo')
-            .eq('empresa_id', empresaId!)
-            .order('id')
-            .range(from, to)
-        ),
+        supabase.from('colaboradores').select('departamento').eq('status', 'ativo').eq('empresa_id', empresaId!),
         supabase
           .from('folhas_pagamento')
-          .select('id, total_liquido')
+          .select('total_liquido')
           .eq('competencia', mesAtual)
           .eq('empresa_id', empresaId!),
         supabase
@@ -117,11 +69,11 @@ export function useExecutiveKPIs(empresaId?: string, periodo = '6') {
           .in('status', ['ativo', 'prorrogado'])
           .eq('empresa_id', empresaId!),
         supabase
-          .from('vw_kpi_absenteismo')
-          .select('dias_faltados, mes')
+          .from('batidas_ponto')
+          .select('*', { count: 'exact', head: true })
           .eq('empresa_id', empresaId!)
-          .order('mes', { ascending: false })
-          .limit(1),
+          .gte('data', inicioMes)
+          .gt('horas_falta', '00:00:00'),
         supabase
           .from('solicitacoes_ajuste_ponto')
           .select('*', { count: 'exact', head: true })
@@ -164,47 +116,13 @@ export function useExecutiveKPIs(empresaId?: string, periodo = '6') {
         };
       });
 
-      // Custo real por departamento: itens da folha da competência atual (escopo da empresa via folha_id)
-      const folhaIds = (folhaAtual ?? []).map((f) => f.id);
-      const itensFolha = folhaIds.length
-        ? await fetchAllPages((from, to) =>
-            supabase
-              .from('folha_itens')
-              .select('id, colaborador_id, total_liquido')
-              .in('folha_id', folhaIds)
-              .order('id')
-              .range(from, to)
-          )
-        : [];
-
       const deptMap: Record<string, number> = {};
-      const deptPorColab: Record<string, string> = {};
-      colabs.forEach((c) => {
+      colabs?.forEach((c) => {
         const dept = c.departamento ?? 'Sem departamento';
         deptMap[dept] = (deptMap[dept] || 0) + 1;
-        deptPorColab[c.id] = dept;
-      });
-      // Itens de quem saiu no mês (não está mais ativo) também entram no custo do departamento
-      const semDept = [...new Set(itensFolha.map((it) => it.colaborador_id).filter((id) => !deptPorColab[id]))];
-      if (semDept.length) {
-        const { data: desligados, error } = await supabase
-          .from('colaboradores')
-          .select('id, departamento')
-          .eq('empresa_id', empresaId!)
-          .in('id', semDept);
-        if (error) throw error;
-        desligados?.forEach((c) => {
-          deptPorColab[c.id] = c.departamento ?? 'Sem departamento';
-        });
-      }
-      const custoDept: Record<string, number> = {};
-      itensFolha.forEach((it) => {
-        const dept = deptPorColab[it.colaborador_id] ?? 'Sem departamento';
-        custoDept[dept] = (custoDept[dept] || 0) + (it.total_liquido || 0);
-        if (!(dept in deptMap)) deptMap[dept] = 0;
       });
       const departamentos = Object.entries(deptMap)
-        .map(([nome, value]) => ({ nome, value, custo: custoDept[nome] || 0 }))
+        .map(([nome, value]) => ({ nome, value }))
         .sort((a, b) => b.value - a.value)
         .slice(0, 8);
 
@@ -213,21 +131,12 @@ export function useExecutiveKPIs(empresaId?: string, periodo = '6') {
       const variacaoFolha =
         totalFolhaAnterior > 0 ? ((totalFolhaAtual - totalFolhaAnterior) / totalFolhaAnterior) * 100 : 0;
       const custoMedio = totalAtivos && totalAtivos > 0 ? totalFolhaAtual / totalAtivos : 0;
-      const headcountPorMes = reconstruirHeadcountPorMes(evolucao, totalAtivos || 0);
-      const variacaoHeadcount = variacaoUltimoMes(headcountPorMes);
-
       const demissoesPeriodo = evolucao.reduce((s, e) => s + e.demissoes, 0);
       const turnover = totalAtivos && totalAtivos > 0 ? (demissoesPeriodo / totalAtivos) * 100 : 0;
-      // AbsenteÃ­smo do mÃªs corrente: dias_faltados do Ãºltimo mÃªs da view
-      // vw_kpi_absenteismo (fonte canÃ´nica — DashboardPage usa a mesma view),
-      // base de dias Ãºteis = ativos * 22 (mesmo divisor do layout anterior).
-      const diasFalta = absenteismoRow?.[0]?.dias_faltados ?? 0;
       const absenteismo = totalAtivos && totalAtivos > 0 ? ((diasFalta || 0) / (totalAtivos * 22)) * 100 : 0;
 
       return {
         totalAtivos: totalAtivos || 0,
-        variacaoHeadcount,
-        headcountPorMes,
         evolucao,
         departamentos,
         custosMensal,

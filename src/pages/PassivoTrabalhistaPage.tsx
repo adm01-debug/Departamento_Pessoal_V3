@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -132,7 +131,7 @@ export default function PassivoTrabalhistaPage() {
         .from('provisoes_mensais')
         .select('colaborador_id, tipo, total')
         .eq('empresa_id', empresaAtualId!)
-        .eq('competencia', folhaAtual?.competencia ? `${folhaAtual.competencia}-01` : format(new Date(), 'yyyy-MM-dd'));
+        .eq('competencia', folhaAtual?.competencia ?? format(new Date(), 'yyyy-MM'));
       const provMap = new Map<string, number>();
       for (const p of provs ?? []) provMap.set(`${p.colaborador_id}_${p.tipo}`, Number(p.total));
 
@@ -418,7 +417,7 @@ export default function PassivoTrabalhistaPage() {
                           {d.tipo}
                         </Badge>
                       </td>
-                      <td className="px-4 py-2 text-right text-numeric text-warning">{formatCurrency(d.diff)}</td>
+                      <td className="px-4 py-2 text-right font-mono text-warning">{formatCurrency(d.diff)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -584,13 +583,13 @@ export default function PassivoTrabalhistaPage() {
                           />
                         </div>
                       </td>
-                      <td className="px-4 py-3 text-right text-numeric text-xs">
+                      <td className="px-4 py-3 text-right font-mono text-xs">
                         {formatCurrency(emp.valorFerias + emp.terco)}
                       </td>
-                      <td className="px-4 py-3 text-right text-numeric text-xs text-warning">
+                      <td className="px-4 py-3 text-right font-mono text-xs text-warning">
                         {formatCurrency(emp.fgtsFerias + emp.fgts13)}
                       </td>
-                      <td className="px-4 py-3 text-right text-numeric text-xs text-destructive">
+                      <td className="px-4 py-3 text-right font-mono text-xs text-destructive">
                         {formatCurrency(emp.multa)}
                       </td>
                       <td className="px-4 py-3 text-right font-bold">{formatCurrency(emp.totalProvisionado)}</td>
@@ -604,14 +603,11 @@ export default function PassivoTrabalhistaPage() {
                       </td>
                       <td className="px-4 py-3 text-right">
                         <Button
-                          asChild
                           variant="ghost"
                           size="sm"
                           className="h-8 w-8 rounded-full p-0 group-hover:bg-primary group-hover:text-primary-foreground"
                         >
-                          <Link to={`/colaboradores/${emp.id}`} aria-label={`Abrir ficha de ${emp.nome}`}>
-                            <ArrowRight className="h-4 w-4" />
-                          </Link>
+                          <ArrowRight className="h-4 w-4" />
                         </Button>
                       </td>
                     </tr>

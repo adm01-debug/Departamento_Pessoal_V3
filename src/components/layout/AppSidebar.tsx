@@ -37,7 +37,6 @@ import {
   Receipt,
   GitBranch,
   CalendarClock,
-  CalendarX,
   Fingerprint,
   ShieldCheck,
   Scale,
@@ -50,13 +49,12 @@ import {
   MessageSquareText,
   Activity,
   ShieldAlert,
-  HardHat,
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
 import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { useState, memo, useCallback, useEffect, useMemo } from 'react';
+import { useState, memo, useCallback, useEffect } from 'react';
 import { useQueryClient, useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
@@ -75,8 +73,6 @@ interface MenuItem {
   label: string;
   path: string;
   color: string;
-  /** Rota sob AdminRoute: item some do menu para quem não é admin. */
-  adminOnly?: boolean;
 }
 interface MenuGroup {
   id: string;
@@ -86,11 +82,7 @@ interface MenuGroup {
   items: MenuItem[];
 }
 
-// Exportado só para teste (`__tests__/AppSidebar.menu.test.ts`): é esta config
-// que alimenta o `to` de cada NavLink, e montar o AppSidebar inteiro exigiria
-// mockar auth/PWA/notificações/edge functions que não têm mock neste arquivo.
-// eslint-disable-next-line react-refresh/only-export-components
-export const menuGroups: MenuGroup[] = [
+const menuGroups: MenuGroup[] = [
   {
     id: 'principal',
     label: 'Principal',
@@ -99,7 +91,6 @@ export const menuGroups: MenuGroup[] = [
     items: [
       { icon: LayoutDashboard, label: 'Dashboard', path: '/dashboard', color: 'text-primary' },
       { icon: BarChart3, label: 'Dashboard Executivo', path: '/dashboard-executivo', color: 'text-success' },
-      { icon: TrendingUp, label: 'Indicadores de Pessoal', path: '/indicadores-pessoal', color: 'text-warning' },
       { icon: Scale, label: 'Passivo Trabalhista', path: '/passivo-trabalhista', color: 'text-destructive' },
       { icon: Users, label: 'Colaboradores', path: '/colaboradores', color: 'text-info' },
       { icon: Network, label: 'Organograma', path: '/organograma', color: 'text-info' },
@@ -135,13 +126,7 @@ export const menuGroups: MenuGroup[] = [
     color: 'text-info',
     items: [
       { icon: Clock, label: 'Ponto', path: '/ponto', color: 'text-info' },
-      {
-        icon: ClipboardList,
-        label: 'Divergências de Ponto',
-        path: '/admin/ponto/divergencias',
-        color: 'text-warning',
-        adminOnly: true,
-      },
+      { icon: ClipboardList, label: 'Divergências de Ponto', path: '/admin/ponto/divergencias', color: 'text-warning' },
       { icon: Timer, label: 'Horas Extras', path: '/horas-extras', color: 'text-warning' },
       { icon: Clock, label: 'Jornadas', path: '/jornadas', color: 'text-primary' },
       { icon: CalendarClock, label: 'Escalas', path: '/escalas', color: 'text-info' },
@@ -149,12 +134,8 @@ export const menuGroups: MenuGroup[] = [
       { icon: CalendarClock, label: 'Turnos & Escalas', path: '/turnos', color: 'text-primary' },
       { icon: Umbrella, label: 'Férias', path: '/ferias', color: 'text-warning' },
       { icon: Heart, label: 'Afastamentos', path: '/afastamentos', color: 'text-destructive' },
-      // `/faltas` (FaltasPage, 485 linhas) estava registrada em App.tsx:219 e
-      // nao tinha entrada de menu nenhuma — tela pronta e inalcancavel. Nem a
-      // branch `muri` tinha: a lacuna e da propria main.
-      { icon: CalendarX, label: 'Faltas', path: '/faltas', color: 'text-destructive' },
       { icon: Calendar, label: 'Feriados', path: '/feriados', color: 'text-warning' },
-      { icon: Fingerprint, label: 'Controle Acesso', path: '/controle-acesso', color: 'text-primary', adminOnly: true },
+      { icon: Fingerprint, label: 'Controle Acesso', path: '/controle-acesso', color: 'text-primary' },
     ],
   },
   {
@@ -174,9 +155,6 @@ export const menuGroups: MenuGroup[] = [
       { icon: BookOpen, label: 'Rubricas', path: '/rubricas', color: 'text-info' },
       { icon: TrendingUp, label: 'Provisões', path: '/provisoes', color: 'text-warning' },
       { icon: ShieldCheck, label: 'Compliance Folha', path: '/folha/compliance', color: 'text-success' },
-      // `/obrigacoes-fiscais` (ObrigacoesFiscaisPage, 506 linhas) idem:
-      // registrada em App.tsx:266, sem caminho de navegacao.
-      { icon: FileCheck, label: 'Obrigações Fiscais', path: '/obrigacoes-fiscais', color: 'text-info' },
       { icon: Landmark, label: 'Convênios', path: '/convenios', color: 'text-info' },
       { icon: Gift, label: 'Vales', path: '/vales', color: 'text-warning' },
       { icon: Heart, label: 'Planos de Saúde', path: '/planos-saude', color: 'text-destructive' },
@@ -194,7 +172,6 @@ export const menuGroups: MenuGroup[] = [
       { icon: Briefcase, label: 'Cargos', path: '/cargos', color: 'text-warning' },
       { icon: TrendingUp, label: 'Cargos & Salários (PCS)', path: '/cargos-salarios', color: 'text-success' },
       { icon: Building2, label: 'Departamentos', path: '/departamentos', color: 'text-info' },
-      { icon: Wallet, label: 'Centros de Custo', path: '/centros-custo', color: 'text-warning' },
       { icon: MapPin, label: 'Locais de Trabalho', path: '/locais-trabalho', color: 'text-success' },
     ],
   },
@@ -208,21 +185,14 @@ export const menuGroups: MenuGroup[] = [
       { icon: FileText, label: 'Gerador Docs', path: '/gerador-documentos', color: 'text-info' },
       { icon: PenTool, label: 'Assinaturas', path: '/assinaturas', color: 'text-primary' },
       { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success' },
-      { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', adminOnly: true },
-      { icon: ShieldCheck, label: 'LGPD', path: '/lgpd', color: 'text-primary', adminOnly: true },
-      {
-        icon: FileCheck,
-        label: 'Contratos Gerados',
-        path: '/contratos-gerados',
-        color: 'text-success',
-        adminOnly: true,
-      },
+      { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary' },
+      { icon: ShieldCheck, label: 'LGPD', path: '/lgpd', color: 'text-primary' },
+      { icon: FileCheck, label: 'Contratos Gerados', path: '/contratos-gerados', color: 'text-success' },
       {
         icon: FileText,
         label: 'Templates de Contrato',
         path: '/configuracoes/contratos-templates',
         color: 'text-info',
-        adminOnly: true,
       },
       { icon: Megaphone, label: 'Canal Ética', path: '/canal-etica', color: 'text-warning' },
     ],
@@ -233,46 +203,15 @@ export const menuGroups: MenuGroup[] = [
     icon: ShieldCheck,
     color: 'text-success',
     items: [
-      {
-        icon: LayoutDashboard,
-        label: 'Dashboard SST',
-        path: '/admin/sst/dashboard',
-        color: 'text-success',
-        adminOnly: true,
-      },
+      { icon: LayoutDashboard, label: 'Dashboard SST', path: '/admin/sst/dashboard', color: 'text-success' },
       { icon: Shield, label: 'Visão Geral SST', path: '/sst', color: 'text-success' },
-      {
-        icon: Building2,
-        label: 'Clínicas Parceiras',
-        path: '/admin/sst/clinicas',
-        color: 'text-info',
-        adminOnly: true,
-      },
-      {
-        icon: CalendarClock,
-        label: 'Agendamento de Exames',
-        path: '/admin/sst/agendamentos',
-        color: 'text-info',
-        adminOnly: true,
-      },
-      { icon: FileCheck, label: 'ASO Workflow', path: '/admin/sst/aso', color: 'text-primary', adminOnly: true },
-      { icon: HardHat, label: 'EPIs', path: '/epis', color: 'text-warning' },
-      { icon: Fingerprint, label: 'Fichas de EPI', path: '/admin/sst/epis', color: 'text-warning', adminOnly: true },
-      {
-        icon: ShieldAlert,
-        label: 'Extintores (NR-23)',
-        path: '/admin/sst/extintores',
-        color: 'text-destructive',
-        adminOnly: true,
-      },
-      { icon: FileText, label: 'CAT Eletrônica', path: '/admin/sst/cat', color: 'text-warning', adminOnly: true },
-      {
-        icon: ClipboardList,
-        label: 'Regimento Interno',
-        path: '/admin/sst/regimento',
-        color: 'text-primary',
-        adminOnly: true,
-      },
+      { icon: Building2, label: 'Clínicas Parceiras', path: '/admin/sst/clinicas', color: 'text-info' },
+      { icon: CalendarClock, label: 'Agendamento de Exames', path: '/admin/sst/agendamentos', color: 'text-info' },
+      { icon: FileCheck, label: 'ASO Workflow', path: '/admin/sst/aso', color: 'text-primary' },
+      { icon: Fingerprint, label: 'Fichas de EPI', path: '/admin/sst/epis', color: 'text-warning' },
+      { icon: ShieldAlert, label: 'Extintores (NR-23)', path: '/admin/sst/extintores', color: 'text-destructive' },
+      { icon: FileText, label: 'CAT Eletrônica', path: '/admin/sst/cat', color: 'text-warning' },
+      { icon: ClipboardList, label: 'Regimento Interno', path: '/admin/sst/regimento', color: 'text-primary' },
       { icon: Heart, label: 'Exames', path: '/exames', color: 'text-destructive' },
     ],
   },
@@ -288,33 +227,20 @@ export const menuGroups: MenuGroup[] = [
       { icon: Calculator, label: 'Rescisão', path: '/calculadora-rescisao', color: 'text-warning' },
       { icon: Users, label: 'Importação', path: '/importacao', color: 'text-info' },
       { icon: Megaphone, label: 'Comunicação', path: '/comunicacao-interna', color: 'text-warning' },
-      { icon: Shield, label: 'Usuários', path: '/usuarios', color: 'text-warning', adminOnly: true },
-      {
-        icon: Settings,
-        label: 'Configurações',
-        path: '/configuracoes',
-        color: 'text-muted-foreground',
-        adminOnly: true,
-      },
+      { icon: Shield, label: 'Usuários', path: '/usuarios', color: 'text-warning' },
+      { icon: Settings, label: 'Configurações', path: '/configuracoes', color: 'text-muted-foreground' },
       { icon: Gift, label: 'Promo Brindes', path: '/promo-brindes', color: 'text-warning' },
       { icon: GitBranch, label: 'Vínculos Promo', path: '/promo-brindes/vinculos', color: 'text-info' },
       { icon: ClipboardList, label: 'Integrações', path: '/integracoes', color: 'text-info' },
-      { icon: Activity, label: 'Telemetria', path: '/admin/telemetria', color: 'text-primary', adminOnly: true },
-      { icon: ShieldCheck, label: 'Idempotência', path: '/admin/idempotencia', color: 'text-success', adminOnly: true },
-      { icon: Activity, label: 'Operação (Painel)', path: '/admin/operacao', color: 'text-primary', adminOnly: true },
-      {
-        icon: ShieldAlert,
-        label: 'Segurança (Alertas)',
-        path: '/admin/security',
-        color: 'text-destructive',
-        adminOnly: true,
-      },
+      { icon: Activity, label: 'Telemetria', path: '/admin/telemetria', color: 'text-primary' },
+      { icon: ShieldCheck, label: 'Idempotência', path: '/admin/idempotencia', color: 'text-success' },
+      { icon: Activity, label: 'Operação (Painel)', path: '/admin/operacao', color: 'text-primary' },
+      { icon: ShieldAlert, label: 'Segurança (Alertas)', path: '/admin/security', color: 'text-destructive' },
       {
         icon: Activity,
         label: 'Diagnóstico Migração',
         path: '/admin/diagnostico-migracao',
         color: 'text-muted-foreground',
-        adminOnly: true,
       },
     ],
   },
@@ -352,7 +278,7 @@ const SidebarMenuItem = memo(function SidebarMenuItem({
       to={item.path}
       onMouseEnter={handleMouseEnter}
       className={cn(
-        'flex items-center gap-3 px-3 py-1.5 rounded-lg transition-all duration-200 group',
+        'flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-200 group',
         isActive
           ? 'bg-sidebar-accent text-sidebar-accent-foreground'
           : 'text-sidebar-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-accent-foreground',
@@ -367,14 +293,7 @@ const SidebarMenuItem = memo(function SidebarMenuItem({
       />
       {!collapsed && (
         <>
-          <span
-            className={cn(
-              'text-[13px] tracking-wide leading-snug truncate flex-1',
-              isActive ? 'font-medium' : 'font-normal'
-            )}
-          >
-            {item.label}
-          </span>
+          <span className="text-sm font-medium truncate flex-1">{item.label}</span>
           {item.path === '/colaboradores' && <ColaboradoresCount />}
           {item.path === '/admin/security' && <SecurityAlertsCount />}
           {isActive && <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />}
@@ -431,7 +350,7 @@ const SidebarMenuGroup = memo(function SidebarMenuGroup({
       <CollapsibleTrigger asChild>
         <button
           className={cn(
-            'flex items-center gap-3 w-full px-3 py-1.5 rounded-lg transition-all duration-200 group',
+            'flex items-center gap-3 w-full px-3 py-2 rounded-lg transition-all duration-200 group',
             'text-sidebar-foreground hover:bg-sidebar-accent/30',
             hasActiveItem && 'bg-sidebar-accent/20'
           )}
@@ -444,7 +363,7 @@ const SidebarMenuGroup = memo(function SidebarMenuGroup({
           />
           <span
             className={cn(
-              'text-overline font-medium flex-1 text-left',
+              'text-xs font-semibold uppercase tracking-wider flex-1 text-left',
               hasActiveItem ? 'text-sidebar-foreground' : 'text-sidebar-foreground/70'
             )}
           >
@@ -484,7 +403,7 @@ const ColaboradoresCount = memo(function ColaboradoresCount() {
   if (isLoading || !count) return null;
 
   return (
-    <span className="ml-auto bg-primary/10 text-primary text-overline font-medium px-1.5 py-0.5 rounded-full ring-1 ring-primary/20">
+    <span className="ml-auto bg-primary/10 text-primary text-[10px] font-bold px-1.5 py-0.5 rounded-full ring-1 ring-primary/20">
       {count}
     </span>
   );
@@ -532,7 +451,7 @@ const SecurityAlertsCount = memo(function SecurityAlertsCount() {
   if (!count) return null;
 
   return (
-    <span className="ml-auto bg-destructive/10 text-destructive text-overline font-medium px-1.5 py-0.5 rounded-full ring-1 ring-destructive/30 animate-pulse">
+    <span className="ml-auto bg-destructive/10 text-destructive text-[10px] font-bold px-1.5 py-0.5 rounded-full ring-1 ring-destructive/30 animate-pulse">
       {count > 99 ? '99+' : count}
     </span>
   );
@@ -582,7 +501,7 @@ const SystemStatus = memo(function SystemStatus({ collapsed }: { collapsed: bool
               : 'bg-destructive shadow-[0_0_8px_rgba(239,68,68,0.5)]'
         )}
       />
-      <span className="text-overline font-medium text-muted-foreground">
+      <span className="text-[10px] font-medium text-muted-foreground uppercase tracking-wider">
         {isLoading ? 'Verificando...' : isHealthy ? 'Sistemas Online' : 'Erro de Conexão'}
       </span>
     </div>
@@ -600,16 +519,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
   });
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, signOut, isAdmin } = useAuth();
-  const visibleGroups = useMemo(
-    () =>
-      isAdmin
-        ? menuGroups
-        : menuGroups
-            .map((group) => ({ ...group, items: group.items.filter((item) => !item.adminOnly) }))
-            .filter((group) => group.items.length > 0),
-    [isAdmin]
-  );
+  const { user, signOut } = useAuth();
   const { isInstallable, installApp } = usePWA();
 
   const handleLogout = async () => {
@@ -651,8 +561,8 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
                   <Users className="w-4 h-4 text-primary-foreground" />
                 </div>
                 <div>
-                  <h1 className="text-heading font-medium text-foreground">TIME | PROMO BRINDES</h1>
-                  <p className="text-overline normal-case tracking-normal text-muted-foreground">Gestão de Pessoas</p>
+                  <h1 className="font-display font-bold text-foreground text-sm">TIME | PROMO BRINDES</h1>
+                  <p className="text-[10px] text-muted-foreground">Sistema de Gestão de Pessoas</p>
                 </div>
               </div>
             )}
@@ -696,8 +606,8 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
             <Search className="h-4 w-4 shrink-0" />
             {!collapsed && (
               <>
-                <span className="flex-1 text-left text-body">Buscar...</span>
-                <kbd className="hidden md:inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-overline font-medium text-muted-foreground">
+                <span className="flex-1 text-left text-sm">Buscar...</span>
+                <kbd className="hidden md:inline-flex h-5 select-none items-center gap-1 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
                   <span className="text-xs">⌘</span>K
                 </kbd>
               </>
@@ -713,7 +623,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
 
         {/* Navigation */}
         <nav className="flex-1 p-2 space-y-1 overflow-y-auto scrollbar-thin">
-          {visibleGroups.map((group) => (
+          {menuGroups.map((group) => (
             <SidebarMenuGroup
               key={group.id}
               group={group}
@@ -772,7 +682,7 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
                       location.pathname === '/perfil' && 'ring-2 ring-primary'
                     )}
                   >
-                    <span className="text-caption font-medium text-primary">
+                    <span className="text-xs font-semibold text-primary">
                       {user?.name ? getInitials(user.name) : '??'}
                     </span>
                   </NavLink>
@@ -803,15 +713,15 @@ export function AppSidebar({ onSearchOpen }: AppSidebarProps) {
                 )}
               >
                 <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 flex items-center justify-center ring-2 ring-primary/20">
-                  <span className="text-caption font-medium text-primary">
+                  <span className="text-xs font-semibold text-primary">
                     {user?.name ? getInitials(user.name) : '??'}
                   </span>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-body font-medium text-foreground truncate">
+                  <p className="text-sm font-medium text-foreground truncate">
                     {user?.name || user?.email || 'Carregando...'}
                   </p>
-                  <p className="text-caption text-muted-foreground truncate">Usuário</p>
+                  <p className="text-xs text-muted-foreground truncate">Usuário</p>
                 </div>
               </NavLink>
               <Button

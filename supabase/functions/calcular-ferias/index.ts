@@ -6,17 +6,40 @@
 // - Auditoria não-bloqueante
 // - Erros genéricos, sem vazar stack
 
-import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
-import { z } from 'npm:zod@3.23.8';
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+import { z } from 'https://esm.sh/zod@3.23.8';
 import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { calcularINSS } from '../_shared/inss.ts';
-import { calcIRRF } from '../_shared/irrf.ts';
 
 const noStore = { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 const round2 = (n: number): number => Math.round((n + Number.EPSILON) * 100) / 100;
+const trunc2 = (n: number): number => Math.trunc(n * 100) / 100;
+const DEDUCAO_SIMPLIFICADA_IRRF = 564.80; // Lei 14.663/2023
+const DEDUCAO_DEPENDENTE_IRRF = 189.59;
+
+const FAIXAS_IRRF = [
+  { l: 2259.20, a: 0, d: 0 },
+  { l: 2826.65, a: 0.075, d: 169.44 },
+  { l: 3751.05, a: 0.15, d: 381.44 },
+  { l: 4664.68, a: 0.225, d: 662.77 },
+  { l: Infinity, a: 0.275, d: 896.00 },
+];
+
+function calcIRRF(bruto: number, dependentes = 0, referencia: string): number {
+  if (!Number.isFinite(bruto) || bruto <= 0) return 0;
+  const inss = calcularINSS(bruto, referencia);
+  const baseLegal = bruto - inss - dependentes * DEDUCAO_DEPENDENTE_IRRF;
+  const baseSimplificada = bruto - DEDUCAO_SIMPLIFICADA_IRRF;
+  const base = Math.max(0, Math.min(baseLegal, baseSimplificada));
+  if (base <= 0) return 0;
+  for (const f of FAIXAS_IRRF) {
+    if (base <= f.l) return Math.max(0, trunc2(base * f.a - f.d));
+  }
+  return 0;
+}
 
 const BodySchema = z.object({
   salario_base: z.number().positive().max(1_000_000),

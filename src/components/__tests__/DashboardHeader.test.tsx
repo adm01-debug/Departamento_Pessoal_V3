@@ -35,9 +35,9 @@ describe('DashboardHeader', () => {
     expect(screen.getByText('Sincronizar')).toBeInTheDocument();
   });
 
-  it('does not render inert Exportar menu', () => {
+  it('renders Exportar button', () => {
     render(<DashboardHeader greeting="Olá" isLoading={false} onRefresh={vi.fn()} />);
-    expect(screen.queryByText('Exportar')).not.toBeInTheDocument();
+    expect(screen.getByText('Exportar')).toBeInTheDocument();
   });
 
   it('renders Configurações button', () => {
@@ -45,21 +45,18 @@ describe('DashboardHeader', () => {
     expect(screen.getByRole('button', { name: /Configurações/i })).toBeInTheDocument();
   });
 
-  it('does not render inert search input', () => {
+  it('renders search input with placeholder', () => {
     render(<DashboardHeader greeting="Olá" isLoading={false} onRefresh={vi.fn()} />);
-    expect(screen.queryByPlaceholderText(/Pesquisar colaboradores/i)).not.toBeInTheDocument();
+    expect(screen.getByPlaceholderText(/Pesquisar colaboradores/i)).toBeInTheDocument();
   });
 
-  it('renders current competência instead of a fixed month', () => {
+  it('renders month filter button', () => {
     render(<DashboardHeader greeting="Olá" isLoading={false} onRefresh={vi.fn()} />);
-    const now = new Date();
-    const atual = `${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
-    expect(screen.getByLabelText('Competência exibida')).toHaveTextContent(atual);
-    expect(screen.queryByText('05/2026')).toBeNull();
+    expect(screen.getByText('05/2026')).toBeInTheDocument();
   });
 
-  it('does not render inert department filter', () => {
+  it('renders Todos os Departamentos filter', () => {
     render(<DashboardHeader greeting="Olá" isLoading={false} onRefresh={vi.fn()} />);
-    expect(screen.queryByText('Todos os Departamentos')).not.toBeInTheDocument();
+    expect(screen.getByText('Todos os Departamentos')).toBeInTheDocument();
   });
 });

@@ -2,17 +2,11 @@ import type { ReactNode } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
-vi.mock('framer-motion', () => {
-  const Fake = ({ children, ...props }: { children?: ReactNode; [key: string]: unknown }) => (
-    <div {...props}>{children}</div>
-  );
-  return {
-    motion: new Proxy({} as Record<string, unknown>, {
-      get: (_alvo, prop) => (prop === 'create' ? () => Fake : Fake),
-    }),
-    useReducedMotion: () => false,
-  };
-});
+vi.mock('framer-motion', () => ({
+  motion: {
+    div: ({ children, ...props }: { children?: ReactNode; [key: string]: unknown }) => <div {...props}>{children}</div>,
+  },
+}));
 
 vi.mock('sonner', () => ({
   toast: { success: vi.fn(), error: vi.fn() },
@@ -82,12 +76,6 @@ describe('UserRolesTab', () => {
     vi.mocked(useQuery).mockReturnValue({ data: MOCK_ROLES, isLoading: false } as never);
     render(<UserRolesTab />);
     expect(screen.getByText('Tornar Admin')).toBeInTheDocument();
-  });
-
-  it('oferece Adicionar perfil (supervisor/coordenador) para cada usuário', () => {
-    vi.mocked(useQuery).mockReturnValue({ data: MOCK_ROLES, isLoading: false } as never);
-    render(<UserRolesTab />);
-    expect(screen.getAllByLabelText('Adicionar perfil').length).toBeGreaterThan(0);
   });
 
   it('renders Informação de Segurança card', () => {

@@ -13,7 +13,7 @@
 #   3. branch adiantado, divergente ou com upstream apagado -> só avisa.
 #
 # Nunca faz: reset, rebase, merge com commit, checkout, stash, force, delete de branch, push.
-# Uma execução por vez (flock); falha de rede sai 75 (atenção: tenta de novo na próxima hora; 3 seguidas = erro no run-all).
+# Uma execução por vez (flock); falha de rede não é erro (tenta de novo na próxima hora).
 set -uo pipefail
 # PATH explícito: sob o systemd o PATH não inclui ~/.local/bin (onde está o gitleaks) e as travas falham fechadas.
 export PATH="$HOME/.local/bin:$HOME/.local/opt/node/bin:/usr/local/bin:/usr/bin:/bin:$PATH"
@@ -26,10 +26,10 @@ DRY=0
 QUIET=0
 while [ $# -gt 0 ]; do
   case "$1" in
-    --repo) REPO="${2:?--repo exige um valor}"; shift 2 ;;
+    --repo) REPO="${2:-}"; shift 2 ;;
     --dry-run) DRY=1; shift ;;
     --quiet) QUIET=1; shift ;;
-    -h|--help) sed -n '2,16p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help) sed -n '2,17p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     *) echo "opção desconhecida: $1" >&2; exit 2 ;;
   esac
 done
@@ -67,13 +67,9 @@ flock -n 9 || { say "outra sincronização em andamento; pulando"; exit 0; }
 export GIT_TERMINAL_PROMPT=0   # nunca ficar esperando senha
 
 # 1. fetch
-# `9>&-` nos git que podem disparar o gc automático: o gc fica em segundo plano e, herdando o fd do trinco, o segurava depois
-# do fim do script — o script seguinte do mesmo timer (mirror -> sync) saía com "outra sincronização em andamento".
-if ! timeout 180 "${G[@]}" fetch --all --prune --quiet 2>"$STATE/$KEY.err" 9>&-; then
+if ! timeout 180 "${G[@]}" fetch --all --prune --quiet 2>"$STATE/$KEY.err"; then
   say "fetch falhou (rede/credencial?): $(head -c 200 "$STATE/$KEY.err" | tr '\n' ' ') — tentarei na próxima execução"
-  # (12/11) era exit 0: nos repositórios mirror=ext (Sicoob, Fast) o sync é o único passo da hora e uma credencial vencida
-  # deixava tudo parado sem aviso. 75 = atenção (igual ao mirror-github.sh); 3 seguidas aparecem em systemctl --failed.
-  exit 75
+  exit 0
 fi
 
 # mapa branch -> worktree (caminho) para quem está com checkout
@@ -88,7 +84,7 @@ done < <("${G[@]}" worktree list --porcelain)
 
 atualizados=0; pulados=0; avisos=0
 
-while IFS='|' read -r branch upstream track upref; do
+while IFS='|' read -r branch upstream track; do
   [ -n "$upstream" ] || continue
   case "$track" in
     "") continue ;;                                   # já em dia
@@ -106,15 +102,13 @@ while IFS='|' read -r branch upstream track upref; do
       say "PULEI $branch ($track): há alterações locais não commitadas em $wt"; pulados=$((pulados+1)); continue
     fi
     if [ "$DRY" -eq 1 ]; then say "[dry-run] avançaria $branch ($track) por fast-forward em $wt"; continue; fi
-    # --no-overwrite-ignore: sem isso o fast-forward sobrescreve calado um arquivo IGNORADO local (.env) que o remoto passou a rastrear
-    if git -C "$wt" merge --ff-only --no-overwrite-ignore --quiet "$upstream" 2>/dev/null 9>&-; then say "ATUALIZADO $branch ($track) em $wt"; atualizados=$((atualizados+1)); else say "PULEI $branch: fast-forward recusado pelo git (arquivo não rastreado ou ignorado no caminho?)"; pulados=$((pulados+1)); fi
+    if git -C "$wt" merge --ff-only --quiet "$upstream" 2>/dev/null; then say "ATUALIZADO $branch ($track) em $wt"; atualizados=$((atualizados+1)); else say "PULEI $branch: fast-forward recusado pelo git"; pulados=$((pulados+1)); fi
   else
     if [ "$DRY" -eq 1 ]; then say "[dry-run] avançaria $branch ($track) por fast-forward"; continue; fi
-    # `fetch . origem:destino` só aceita fast-forward; recusa qualquer outra coisa. Origem = ref completa do upstream (pode
-    # ser uma branch LOCAL: `refs/remotes/<nome curto>` não existia e a branch era pulada a cada hora, para sempre)
-    if "${G[@]}" fetch --quiet . "$upref:refs/heads/$branch" 2>/dev/null 9>&-; then say "ATUALIZADO $branch ($track)"; atualizados=$((atualizados+1)); else say "PULEI $branch: fast-forward recusado pelo git"; pulados=$((pulados+1)); fi
+    # `fetch . origem:destino` só aceita fast-forward; recusa qualquer outra coisa
+    if "${G[@]}" fetch --quiet . "refs/remotes/$upstream:refs/heads/$branch" 2>/dev/null; then say "ATUALIZADO $branch ($track)"; atualizados=$((atualizados+1)); else say "PULEI $branch: fast-forward recusado pelo git"; pulados=$((pulados+1)); fi
   fi
-done < <("${G[@]}" for-each-ref --format='%(refname:short)|%(upstream:short)|%(upstream:track)|%(upstream)' refs/heads)
+done < <("${G[@]}" for-each-ref --format='%(refname:short)|%(upstream:short)|%(upstream:track)' refs/heads)
 
 # 3. computador_local acompanha a branch padrão ENQUANTO não tem commits próprios (o upstream dela é ela mesma, então o passo 2
 #    nunca a avança e ela ficava para trás da main). Com commits próprios só avisa; com alterações locais não mexe.
@@ -134,8 +128,8 @@ if "${G[@]}" rev-parse -q --verify "refs/heads/$CL" >/dev/null 2>&1 && [ -n "${W
           if [ -n "$(git -C "$wt" status --porcelain --untracked-files=no 2>/dev/null)" ]; then
             say "PULEI $CL (${n} atrás de $DEF): há alterações locais não commitadas em $wt"; pulados=$((pulados+1))
           elif [ "$DRY" -eq 1 ]; then say "[dry-run] avançaria $CL ${n} commit(s) até $DEF em $wt"
-          elif git -C "$wt" merge --ff-only --no-overwrite-ignore --quiet "$DEF" 2>/dev/null 9>&-; then say "ATUALIZADO $CL (+${n} commit(s) de $DEF) em $wt"; atualizados=$((atualizados+1))
-          else say "PULEI $CL: fast-forward para $DEF recusado pelo git (arquivo não rastreado ou ignorado no caminho?)"; pulados=$((pulados+1)); fi
+          elif git -C "$wt" merge --ff-only --quiet "$DEF" 2>/dev/null; then say "ATUALIZADO $CL (+${n} commit(s) de $DEF) em $wt"; atualizados=$((atualizados+1))
+          else say "PULEI $CL: fast-forward para $DEF recusado pelo git (arquivo não rastreado no caminho?)"; pulados=$((pulados+1)); fi
         else
           own="$("${G[@]}" rev-list --count "$DEF..$hw")"; beh="$("${G[@]}" rev-list --count "$hw..$hd")"
           aviso "$CL" proprios "$CL tem $own commit(s) próprio(s) fora de $DEF e está $beh atrás dela: integre (PR/rebase) quando quiser; não mexo"; avisos=$((avisos+1))

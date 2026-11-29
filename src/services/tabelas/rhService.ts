@@ -20,11 +20,6 @@ type OnboardingTemplateTarefaRow = Tables<'onboarding_template_tarefas'>;
 type OnboardingColaboradorRow = Tables<'onboarding_colaborador'>;
 type OnboardingTarefaRow = Tables<'onboarding_tarefas'>;
 type TreinamentoParticipanteRow = Tables<'treinamento_participantes'>;
-/** Linha de participante com a turma embutida — o que `listarPorColaborador`
- * realmente devolve (o select já traz o join). */
-export type TreinamentoParticipanteComTurma = TreinamentoParticipanteRow & {
-  treinamento: Pick<Tables<'treinamentos'>, 'nome' | 'descricao' | 'data' | 'carga_horaria'> | null;
-};
 
 export const configAfastamentosService = {
   obter: async (): Promise<ConfigAfastamentosRow | null> => {
@@ -169,20 +164,6 @@ export const onboardingService = {
     if (error) throw error;
     return data || [];
   },
-  // Dossiê → Desenvolvimento: o onboarding de UM colaborador. `listarColaboradores`
-  // acima só recorta por empresa, não por colaborador.
-  buscarPorColaborador: async (colaboradorId: string, empresaId: string): Promise<OnboardingColaboradorRow | null> => {
-    if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    const { data, error } = await supabase
-      .from('onboarding_colaborador')
-      .select('*')
-      .eq('colaborador_id', colaboradorId)
-      .eq('empresa_id', empresaId)
-      .order('created_at', { ascending: false })
-      .limit(1);
-    if (error) throw error;
-    return data?.[0] ?? null;
-  },
   iniciarOnboarding: async (d: TablesInsert<'onboarding_colaborador'>): Promise<OnboardingColaboradorRow | null> => {
     validateInput(onboardingColaboradorSchema, d, 'onboarding.iniciarOnboarding');
     const { data, error } = await supabase
@@ -240,16 +221,5 @@ export const treinamentoParticipantesService = {
       .eq('id', id)
       .eq('treinamento_id', treinamentoId);
     if (error) throw error;
-  },
-  // Dossiê → Desenvolvimento: treinamentos de UM colaborador. `listar` acima só
-  // filtra por turma (`treinamento_id`), não por colaborador.
-  listarPorColaborador: async (colaboradorId: string): Promise<TreinamentoParticipanteComTurma[]> => {
-    const { data, error } = await supabase
-      .from('treinamento_participantes')
-      .select('*, treinamento:treinamentos(nome, descricao, data, carga_horaria)')
-      .eq('colaborador_id', colaboradorId)
-      .order('created_at', { ascending: false });
-    if (error) throw error;
-    return (data as unknown as TreinamentoParticipanteComTurma[]) || [];
   },
 };

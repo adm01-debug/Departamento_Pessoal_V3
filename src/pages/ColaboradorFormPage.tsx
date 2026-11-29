@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
 import { useEffect, useState } from 'react';
 import { PageLayout } from '@/components/layout';
 import { FormField, FormSelect } from '@/components/forms';
@@ -15,8 +16,6 @@ import { Spinner } from '@/components/ui/spinner';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { colaboradorService } from '@/services';
-import { normalizarPayloadColaborador } from './colaboradorPayload';
-import { colaboradorFormSchema, type ColaboradorFormData, type ColaboradorFormInput } from './colaboradorFormSchema';
 import { useNotification } from '@/contexts';
 import { User, MapPin, Landmark, Briefcase, FileText, Save, Loader2, Camera } from 'lucide-react';
 import { motion } from 'framer-motion';
@@ -28,8 +27,55 @@ import { useServerValidation } from '@/hooks/useServerValidation';
 import { useEmpresas } from '@/hooks';
 import { DefinirPinQuiosqueDialog } from '@/components/ponto/DefinirPinQuiosqueDialog';
 
-type FormData = ColaboradorFormData;
-type FormInput = ColaboradorFormInput;
+const schema = z.object({
+  // Geral
+  nome_completo: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres'),
+  nome_social: z.string().optional(),
+  cpf: z.string().length(11, 'CPF inválido'),
+  email: z.string().email('Email inválido').optional().or(z.literal('')),
+  telefone: z.string().optional(),
+  celular: z.string().optional(),
+  data_nascimento: z.string().min(1, 'Data de nascimento obrigatória'),
+  sexo: z.enum(['masculino', 'feminino']).default('masculino'),
+  estado_civil: z.enum(['solteiro', 'casado', 'divorciado', 'viuvo', 'separado', 'uniao_estavel']).default('solteiro'),
+  nome_mae: z.string().min(1, 'Nome da mãe obrigatório'),
+  nome_pai: z.string().optional(),
+
+  // Endereço
+  cep: z.string().optional(),
+  logradouro: z.string().optional(),
+  numero: z.string().optional(),
+  complemento: z.string().optional(),
+  bairro: z.string().optional(),
+  cidade: z.string().optional(),
+  uf: z.string().optional(),
+
+  // Profissional
+  data_admissao: z.string().min(1, 'Data obrigatória'),
+  salario_base: z.number().positive('Salário deve ser positivo'),
+  cargo: z.string().min(1, 'Cargo obrigatório'),
+  departamento: z.string().min(1, 'Departamento obrigatório'),
+  tipo_contrato: z.enum(['clt', 'pj', 'estagiario', 'temporario', 'intermitente', 'aprendiz']).default('clt'),
+  status: z.string().default('ativo'),
+  matricula: z.string().optional(),
+
+  // Bancário
+  banco_codigo: z.string().optional(),
+  agencia: z.string().optional(),
+  conta: z.string().optional(),
+  tipo_conta: z.string().optional(),
+  pix_chave: z.string().optional(),
+
+  // Documentos
+  rg: z.string().optional(),
+  rg_orgao_emissor: z.string().optional(),
+  pis_pasep: z.string().optional(),
+  ctps_numero: z.string().optional(),
+  ctps_serie: z.string().optional(),
+});
+
+type FormData = z.infer<typeof schema>;
+type FormInput = z.input<typeof schema>;
 
 export default function ColaboradorFormPage() {
   const { id } = useParams();
@@ -40,10 +86,8 @@ export default function ColaboradorFormPage() {
   const [activeTab, setActiveTab] = useState('geral');
   const isEditing = !!id;
 
-  // pageSize 100 (teto do BaseService): os selects do formulario precisam da
-  // lista inteira da empresa, nao da primeira pagina da tela administrativa.
-  const { departamentos } = useDepartamentos({ pageSize: 100 });
-  const { cargos } = useCargos({ pageSize: 100 });
+  const { departamentos } = useDepartamentos();
+  const { cargos } = useCargos();
   const { empresaAtual } = useEmpresas();
 
   const { data: colaborador, isLoading } = useQuery({
@@ -61,7 +105,7 @@ export default function ColaboradorFormPage() {
     watch,
     setError,
   } = useForm<FormInput, unknown, FormData>({
-    resolver: zodResolver(colaboradorFormSchema),
+    resolver: zodResolver(schema),
     defaultValues: {
       status: 'ativo',
       estado_civil: 'solteiro',
@@ -82,21 +126,13 @@ export default function ColaboradorFormPage() {
   const mutation = useMutation({
     mutationFn: (data: FormData) => {
       if (!empresaAtual?.id) throw new Error('Empresa atual não identificada');
-      // Campo opcional em branco precisa virar NULL, não '' — ver
-      // `colaboradorPayload.ts` (o índice único de `matricula` colide em '').
-      const payload = normalizarPayloadColaborador(data);
       return isEditing
-        ? colaboradorService.atualizar(id!, payload, empresaAtual.id)
-        : colaboradorService.criar({ ...payload, empresa_id: empresaAtual.id });
+        ? colaboradorService.atualizar(id!, data, empresaAtual.id)
+        : colaboradorService.criar({ ...data, empresa_id: empresaAtual.id });
     },
 
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['colaboradores'] });
-      // ['colaboradores'] (plural) NÃO casa com ['colaborador', id, empresaId]:
-      // o React Query compara segmento a segmento e o primeiro já difere. Sem
-      // esta linha, o dossiê do colaborador seguia mostrando o dado antigo por
-      // até 5 minutos (staleTime) depois de uma edição.
-      queryClient.invalidateQueries({ queryKey: ['colaborador'] });
       success(isEditing ? 'Colaborador atualizado!' : 'Colaborador criado!');
       navigate('/colaboradores');
     },
@@ -230,31 +266,11 @@ export default function ColaboradorFormPage() {
                         placeholder="joao@exemplo.com"
                       />
 
-                      {/* Dois campos independentes. Antes havia UM só, que
-                          mostrava `celular || telefone` e gravava apenas em
-                          `celular`: o telefone fixo do cadastro aparecia dentro
-                          da caixa do celular e não tinha como ser corrigido nem
-                          cadastrado pela tela — editar ali criava um celular e
-                          deixava o fixo desatualizado para sempre. */}
                       <div className="space-y-2">
-                        <label className="text-sm font-medium" htmlFor="colaborador-celular">
-                          Celular (WhatsApp)
-                        </label>
+                        <label className="text-sm font-medium">Celular (WhatsApp)</label>
                         <PhoneInput
-                          id="colaborador-celular"
-                          value={watch('celular') ?? ''}
-                          onChange={(v) => setValue('celular', v, { shouldDirty: true })}
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <label className="text-sm font-medium" htmlFor="colaborador-telefone">
-                          Telefone fixo
-                        </label>
-                        <PhoneInput
-                          id="colaborador-telefone"
-                          value={watch('telefone') ?? ''}
-                          onChange={(v) => setValue('telefone', v, { shouldDirty: true })}
+                          value={watch('celular') || watch('telefone')}
+                          onChange={(v) => setValue('celular', v)}
                         />
                       </div>
                     </div>
@@ -356,15 +372,9 @@ export default function ColaboradorFormPage() {
                         { value: 'ativo', label: 'Ativo' },
                         { value: 'afastado', label: 'Afastado' },
                         { value: 'ferias', label: 'Em Férias' },
-                        // Era `inativo`, valor que NÃO existe no enum
-                        // `status_colaborador` do banco (ativo | ferias |
-                        // afastado | desligado | pendente): escolher
-                        // "Desligado" aqui fazia o salvamento falhar com erro
-                        // cru do Postgres.
-                        { value: 'desligado', label: 'Desligado' },
-                        { value: 'pendente', label: 'Pendente' },
+                        { value: 'inativo', label: 'Desligado' },
                       ]}
-                      onChange={(v) => setValue('status', v as FormData['status'])}
+                      onChange={(v) => setValue('status', v)}
                     />
                   </div>
                 </CardContent>

@@ -25,8 +25,7 @@ const RAIZ_PADRAO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 const SAIDA_REL = 'inventario/estado/rotas.json';
 const ARQ_ROTAS = 'src/App.tsx';
 const ARQ_MENU = 'src/components/layout/AppSidebar.tsx';
-const EXTENSOES = ['.tsx', '.ts', '.jsx', '.js'];
-const EXTENSOES_INDICE = ['index.tsx', 'index.ts'];
+const EXTENSOES = ['.tsx', '.ts', '.jsx', '.js', '/index.tsx', '/index.ts'];
 const INVOLUCROS = new Set(['ProtectedRoute', 'AdminRoute', 'Navigate', 'Route', 'Suspense', 'ErrorBoundary', 'RouteErrorBoundary', 'LazyPage']);
 
 const ler = (raiz, rel) => fs.readFileSync(path.join(raiz, rel), 'utf8');
@@ -41,13 +40,6 @@ export function resolverImport(raiz, deArquivoAbs, especificador) {
   else return null;
   if (fs.existsSync(base) && fs.statSync(base).isFile()) return base;
   for (const ext of EXTENSOES) if (fs.existsSync(base + ext)) return base + ext;
-  // Caminho sempre com path.sep: o predicado `dentro()` de fechoDaTela compara por prefixo e
-  // um alvo com '/' solto no meio (ex.: `.../src/hooks` + '/index.ts') nao casaria no Windows,
-  // cortando a travessia no barrel e gerando inventario diferente do Linux.
-  for (const nome of EXTENSOES_INDICE) {
-    const cand = path.join(base, nome);
-    if (fs.existsSync(cand) && fs.statSync(cand).isFile()) return cand;
-  }
   return undefined; // local, mas nao existe
 }
 
@@ -121,45 +113,17 @@ export function extrairChamadas(texto) {
     rpcs: [...pegar(/(?:\.|\b)rpc\(\s*['"`]([A-Za-z0-9_]+)['"`]/g), ...pegar(/\/rest\/v1\/rpc\/([A-Za-z0-9_]+)/g)],
     // `functions.invoke` (inclusive quebrado em linha) e o atalho `invokeEdge<T>(...)` de
     // src/lib/invokeEdge.ts; `invoke('evolution-api/connect')` conta como a edge `evolution-api`.
-    // No DP o wrapper e `handleInvoke('x')` (src/services/edgeFunctionsService.ts); o generico pode
-    // ter um nivel aninhado e quebra de linha: `invoke<\n Partial<T> & { ok?: boolean }\n>('x')`.
     // `fetch(`${SUPABASE_URL}/functions/v1/get-call-recording`)` (chamada direta pela URL): so dentro
     // de string/template; a URL mostrada como texto em JSX (ex.: GmailWebhookMonitor) nao e chamada.
     edges: [
-      ...pegar(/(?:functions\s*\.\s*invoke|\binvokeEdge|\bhandleInvoke)(?:<(?:[^<>()]|<[^<>()]*>)*>)?\(\s*['"`]([A-Za-z0-9_-]+)(?:\/[^'"`]*)?['"`]/g),
+      ...pegar(/(?:functions\s*\.\s*invoke|\binvokeEdge)(?:<[^>()]*>)?\(\s*['"`]([A-Za-z0-9_-]+)(?:\/[^'"`]*)?['"`]/g),
       ...pegar(/['"`][^'"`\n]*\/functions\/v1\/([A-Za-z0-9_-]+)/g),
     ],
   };
 }
 
-/** O `/*` da posicao i esta dentro de string na mesma linha (accept="image/*", path="/x/*")? Aspa colada em letra e apostrofo de texto. */
-function dentroDeString(texto, i) {
-  let aspas = null;
-  for (let j = texto.lastIndexOf('\n', i) + 1; j < i; j += 1) {
-    const c = texto[j];
-    if (aspas) { if (c === '\\') j += 1; else if (c === aspas) aspas = null; }
-    else if ((c === '"' || c === "'" || c === '`') && !/[\p{L}\p{N}_]/u.test(texto[j - 1] || '')) aspas = c;
-  }
-  return aspas !== null;
-}
-
-/**
- * Tira comentarios de bloco e linhas inteiras de `//` (nao mexe em `//` dentro de string, ex.: URL).
- * `/*` dentro de string nao abre comentario: sem isso, tudo ate o proximo fim de comentario sumia.
- */
-export function semComentarios(texto) {
-  let out = '';
-  let i = 0;
-  for (;;) {
-    const a = texto.indexOf('/*', i);
-    if (a === -1) { out += texto.slice(i); break; }
-    const b = dentroDeString(texto, a) ? -1 : texto.indexOf('*/', a + 2);
-    if (b === -1) { out += texto.slice(i, a + 2); i = a + 2; continue; }
-    out += texto.slice(i, a);
-    i = b + 2;
-  }
-  return out.replace(/^\s*\/\/.*$/gm, '');
-}
+/** Tira comentarios de bloco e linhas inteiras de `//` (nao mexe em `//` dentro de string, ex.: URL). */
+export const semComentarios = (texto) => texto.replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '');
 
 const ehTeste = (p) => /(\.test\.|\.spec\.|__tests__|\.stories\.)/.test(p);
 
@@ -186,14 +150,13 @@ export function fechoDaTela(raiz, arquivoTelaAbs) {
     if (saltosVistos.has(atual) && saltosVistos.get(atual) <= saltos) continue;
     const primeiraVez = !saltosVistos.has(atual);
     saltosVistos.set(atual, saltos);
-    // Comentario nao e codigo: `// export * from './X'` desligado nao pode virar import quebrado, e o
-    // exemplo de um JSDoc (`* supabase.functions.invoke('calcular-folha')`) nao e chamada da tela.
-    const texto = semComentarios(fs.readFileSync(atual, 'utf8'));
+    const texto = fs.readFileSync(atual, 'utf8');
     if (primeiraVez) {
       const c = extrairChamadas(texto);
       for (const k of Object.keys(chamadas)) chamadas[k].push(...c[k]);
     }
-    for (const imp of extrairImports(texto)) {
+    // Comentario nao e import: `// export * from './X'` desligado nao pode virar import quebrado.
+    for (const imp of extrairImports(semComentarios(texto))) {
       const alvo = resolverImport(raiz, atual, imp.especificador);
       if (alvo === undefined && !/\.(css|scss|svg|png|jpe?g|webp|gif|json)(\?.*)?$|\?/.test(imp.especificador)) {
         quebrados.add(`${rel(raiz, atual)} -> ${imp.especificador}`);
@@ -277,7 +240,7 @@ export function importsDeComponentes(texto) {
 
 /** URLs do react-router em src/App.tsx, com caminho completo e protecao herdada dos pais. */
 export function lerUrls(raiz) {
-  const texto = semComentarios(ler(raiz, ARQ_ROTAS)); // rota comentada ({/* <Route .../> */} ou //) nao e rota
+  const texto = ler(raiz, ARQ_ROTAS);
   const abs = path.join(raiz, ARQ_ROTAS);
   const imports = importsDeComponentes(texto);
   const tags = lerTagsDeRota(texto);
@@ -313,7 +276,7 @@ export function lerUrls(raiz) {
 /** Itens do menu lateral: [{ grupo, rotulo, caminho }] de `menuGroups` (+ `portalItem`). */
 export function lerMenu(raiz) {
   if (!fs.existsSync(path.join(raiz, ARQ_MENU))) return [];
-  const texto = semComentarios(ler(raiz, ARQ_MENU)); // item de menu comentado nao e item
+  const texto = ler(raiz, ARQ_MENU);
   const ini = texto.indexOf('const menuGroups');
   const itens = [];
   if (ini !== -1) {
@@ -321,9 +284,7 @@ export function lerMenu(raiz) {
     const grupos = [...bloco.matchAll(/\bid:\s*'([^']+)',\s*\n\s*label:\s*'([^']+)'/g)].map((m) => ({ id: m[1], label: m[2], pos: m.index }));
     for (const m of bloco.matchAll(/\{\s*icon:\s*\w+,\s*label:\s*'([^']+)',\s*path:\s*'([^']+)'/g)) {
       const grupo = grupos.filter((g) => g.pos < m.index).pop();
-      // `adminOnly: true` no objeto do item = o AppSidebar esconde o item de quem nao e admin
-      const soAdmin = /\badminOnly:\s*true\b/.test(bloco.slice(m.index, bloco.indexOf('}', m.index)));
-      itens.push({ grupo: grupo?.label ?? null, rotulo: m[1], caminho: m[2], ...(soAdmin ? { so_admin: true } : {}) });
+      itens.push({ grupo: grupo?.label ?? null, rotulo: m[1], caminho: m[2] });
     }
   }
   const portal = texto.match(/const\s+portalItem[^=]*=\s*\{[^}]*label:\s*'([^']+)',\s*path:\s*'([^']+)'/);
@@ -333,7 +294,7 @@ export function lerMenu(raiz) {
 
 /** O caminho do menu casa com algum padrao de rota (`:param` casa um segmento; `*` nao conta)? */
 export function casaRota(caminho, padroes) {
-  const partes = caminho.replace(/[?#].*$/, '').replace(/\/$/, '').split('/'); // `/x?aba=1` e `/x#secao` abrem a rota `/x`
+  const partes = caminho.replace(/\/$/, '').split('/');
   return padroes.some((p) => {
     if (p.endsWith('*')) return false;
     const pp = p.replace(/\/$/, '').split('/');
@@ -368,7 +329,7 @@ export function gerarRotas(raiz = RAIZ_PADRAO) {
   const problemas = [
     ...menu.filter((m) => !casaRota(m.caminho, padroes))
       .map((m) => ({ tipo: 'menu_sem_rota', id: m.caminho, detalhe: `item "${m.rotulo}" (${m.grupo ?? 'sem grupo'}) nao casa com nenhuma <Route>: cai no NotFound` })),
-    ...menu.filter((m) => !m.so_admin && casaRota(m.caminho, admin))
+    ...menu.filter((m) => casaRota(m.caminho, admin))
       .map((m) => ({ tipo: 'menu_aponta_rota_admin', id: m.caminho, detalhe: `item "${m.rotulo}" aparece para todos no menu, mas a rota exige AdminRoute` })),
     ...urls.filter((u) => u.componente && !u.arquivo && !u.redireciona && !u.layout)
       .map((u) => ({ tipo: 'url_sem_arquivo', id: u.caminho, detalhe: `${u.componente} nao resolve em ${ARQ_ROTAS}` })),
@@ -404,23 +365,12 @@ export function gerarRotas(raiz = RAIZ_PADRAO) {
 
 export const serializar = (inv) => JSON.stringify(inv, null, 2) + '\n';
 
-// Compara conteudo, nao bytes: o lint-staged roda prettier no rotas.json (.lintstagedrc.json) e muda a formatacao.
-export function emDia(atual, inv) {
-  if (!atual || !atual.trim()) return false;
-  try {
-    return JSON.stringify(JSON.parse(atual)) === JSON.stringify(inv);
-  } catch {
-    return false;
-  }
-}
-
 function main(argv) {
   const saida = path.join(RAIZ_PADRAO, SAIDA_REL);
-  const inv = gerarRotas(RAIZ_PADRAO);
-  const conteudo = serializar(inv);
+  const conteudo = serializar(gerarRotas(RAIZ_PADRAO));
   if (argv.includes('--check')) {
     const atual = fs.existsSync(saida) ? fs.readFileSync(saida, 'utf8') : '';
-    if (!emDia(atual, inv)) {
+    if (atual !== conteudo) {
       console.error(`${SAIDA_REL} desatualizado: rode node scripts/inventario/gerar-rotas.mjs e commite o resultado.`);
       process.exit(1);
     }

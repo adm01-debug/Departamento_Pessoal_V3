@@ -21,7 +21,7 @@
  * P3-057: Integração com v_login_anomalies para alertas de segurança.
  */
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "npm:@supabase/supabase-js@2.112.4";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { verifyCsrf } from "../_shared/csrf.ts";
 import { captureException } from "../_shared/sentry.ts";
 import {
@@ -33,8 +33,6 @@ import {
 import { safeFetch } from "../_shared/safe-fetch.ts";
 import { requireRh } from "../_shared/authz.ts";
 import { resendDeliveryId } from "../_shared/resendDelivery.ts";
-import { emailsEntregaveis } from "../_shared/outboundDelivery.ts";
-import { checkRateLimit, rateLimitResponse } from "../_shared/rateLimit.ts";
 import {
   ALERT_EMAIL_UNAVAILABLE_MESSAGE,
   alertDeliveryHttpStatus,
@@ -97,6 +95,9 @@ serve(async (req: Request): Promise<Response> => {
       auth: { persistSession: false, autoRefreshToken: false },
     });
 
+    const { checkRateLimit, rateLimitResponse } = await import(
+      "../_shared/rateLimit.ts"
+    );
     const rl = await checkRateLimit(supabase, {
       key: `alertas-dp:${userData.user.id}`,
       limit: 5,
@@ -309,24 +310,16 @@ serve(async (req: Request): Promise<Response> => {
         .in("role", ["admin", "rh"])
       : { data: [], error: null };
     if (rolesError) throw rolesError;
-    const { data: recipients, error: recipientsError } = (roles ?? []).length
+    const recipientUserIds = [
+      ...new Set((roles ?? []).map((item) => item.user_id)),
+    ];
+    const { data: recipients, error: recipientsError } = recipientUserIds.length
       ? await supabase.rpc("get_company_rh_recipient_emails", {
         p_empresa_id: empresaId,
         p_limit: 50,
       })
       : { data: [], error: null };
     if (recipientsError) throw recipientsError;
-    // Fonte de destinatários: o RPC acima, que só devolve quem ainda existe em
-    // auth.users. `user_roles` guarda vínculos de contas já removidas, e usar
-    // esses ids no INSERT de `notificacoes` viola a FK `notificacoes_user_id_fkey`
-    // (usuário 4fe3f97b e outros 2 admins órfãos derrubavam a edge com 500).
-    const recipientUserIds = [
-      ...new Set(
-        (recipients ?? [])
-          .map((recipient: { user_id?: unknown }) => recipient.user_id)
-          .filter((id: unknown): id is string => typeof id === "string"),
-      ),
-    ];
     const recipientUserIdSet = new Set(recipientUserIds);
     const recipientEmails = (recipients ?? [])
       .filter((recipient: { user_id?: unknown }) =>
@@ -337,10 +330,6 @@ serve(async (req: Request): Promise<Response> => {
         typeof email === "string" && email.length > 0
       )
       .slice(0, 50);
-    // O lote é único para a empresa: um endereço não-roteável (conta de teste
-    // @example.com, por exemplo) faz a Resend rejeitar a requisição inteira e
-    // NENHUM destinatário recebe. Só enviamos para quem um provedor entrega.
-    const destinatariosEntregaveis = emailsEntregaveis(recipientEmails);
 
     // ── Construir HTML do e-mail ──────────────────────────────────────────
     const URGENCY_COLOR: Record<string, { border: string; bg: string }> = {
@@ -447,7 +436,7 @@ serve(async (req: Request): Promise<Response> => {
     let providerMessageId: string | null = null;
     if (!resendApiKey) {
       emailDelivery = "not_configured";
-    } else if (destinatariosEntregaveis.length === 0) {
+    } else if (recipientEmails.length === 0) {
       emailDelivery = "no_recipients";
     } else {
       try {
@@ -458,8 +447,8 @@ serve(async (req: Request): Promise<Response> => {
             "Authorization": `Bearer ${resendApiKey}`,
           },
           body: JSON.stringify({
-            from: Deno.env.get("EMAIL_FROM") || "DP Alertas <onboarding@resend.dev>",
-            to: destinatariosEntregaveis,
+            from: "DP Alertas <onboarding@resend.dev>",
+            to: recipientEmails,
             subject: `${alertas.length} Alerta(s) DP — ${
               hoje.toLocaleDateString("pt-BR")
             }`,
@@ -486,8 +475,7 @@ serve(async (req: Request): Promise<Response> => {
       JSON.stringify({
         success: emailDelivery === "accepted",
         alertas_processados: alertas.length,
-        destinatarios: destinatariosEntregaveis.length,
-        destinatarios_ignorados: recipientEmails.length - destinatariosEntregaveis.length,
+        destinatarios: recipientEmails.length,
         email_delivery: emailDelivery,
         provider_message_id: providerMessageId,
         error: emailDelivery === "accepted"

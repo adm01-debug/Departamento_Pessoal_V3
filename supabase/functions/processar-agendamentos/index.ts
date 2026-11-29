@@ -1,5 +1,5 @@
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "npm:@supabase/supabase-js@2.112.4";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 import { verifyCsrf } from "../_shared/csrf.ts";
 import { captureException } from "../_shared/sentry.ts";
 import { enforceOrigin, getCorsHeaders, handlePreflight } from "../_shared/contract.ts";
@@ -11,7 +11,6 @@ import {
   type ScheduleResult,
 } from "./scheduleContract.ts";
 import { drenarFilaNotificacoes } from "./filaNotificacoes.ts";
-import { checkRateLimit, rateLimitResponse } from "../_shared/rateLimit.ts";
 
 serve(async (req: Request): Promise<Response> => {
   const preflight = handlePreflight(req);
@@ -84,6 +83,9 @@ serve(async (req: Request): Promise<Response> => {
           auth: { persistSession: false, autoRefreshToken: false },
         });
 
+        const { checkRateLimit, rateLimitResponse } = await import(
+          "../_shared/rateLimit.ts"
+        );
         const rl = await checkRateLimit(admin, {
           key: `agendamentos:${userData.user.id}`,
           limit: 5,
