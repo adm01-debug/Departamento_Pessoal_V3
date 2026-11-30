@@ -47,6 +47,14 @@ export function validateCanonicalDbUrl(raw) {
     connectionKind: isDirect ? 'direct' : 'pooler',
     hostFingerprint: createHash('sha256').update(safeTarget).digest('hex').slice(0, 16),
     tls: sslmode,
+    // URI com a senha percent-encoded (WHATWG). O painel do Supabase monta a
+    // connection string colando a senha crua: uma senha com `@` (ou `/`, `:`,
+    // `#`, `?`) vira `user:pa@ss@host`, e o libpq, que corta no PRIMEIRO `@`,
+    // lê host `@host` -- um socket Unix do namespace abstrato -- e falha com
+    // "connection to server on socket "@host/.s.PGSQL.5432"". O `new URL` acima
+    // corta no ÚLTIMO `@` e acerta; `href` devolve a mesma conexão escrita de
+    // um jeito que o libpq também entende. Nunca logar este valor.
+    normalizedUrl: url.href,
   };
 }
 
@@ -55,7 +63,15 @@ export function validateCanonicalDbUrl(raw) {
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   try {
     const result = validateCanonicalDbUrl(process.env.SUPABASE_DB_URL);
-    process.stdout.write(`${JSON.stringify(result)}\n`);
+    // --emit-normalized: só a URI normalizada, para o workflow reexportar
+    // SUPABASE_DB_URL mascarada. O modo padrão continua imprimindo o JSON sem
+    // segredo (o normalizedUrl fica fora dele de propósito).
+    if (process.argv.includes('--emit-normalized')) {
+      process.stdout.write(`${result.normalizedUrl}\n`);
+    } else {
+      const { normalizedUrl: _omitido, ...semSegredo } = result;
+      process.stdout.write(`${JSON.stringify(semSegredo)}\n`);
+    }
   } catch (error) {
     process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
     process.exitCode = 1;
