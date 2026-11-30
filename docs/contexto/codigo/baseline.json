@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "82a8817c1533419cea9aca5e84dfb1418528a09c",
+  "commit": "03d42b1ec0753f7a6125676b30a11df04ebfc877",
   "branch": "main",
-  "data_commit": "2026-11-29T14:10:09-03:00",
+  "data_commit": "2026-11-30T10:28:35-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "03d42b1",
+    "data": "2026-11-30",
+    "assunto": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#931)"
+   },
    {
     "sha": "82a8817",
     "data": "2026-11-29",
@@ -126,14 +131,9 @@
     "sha": "256e836",
     "data": "2026-11-26",
     "assunto": "chore: bump das actions por SHA com catalogo action-pins coerente (substitui #863) (#876)"
-   },
-   {
-    "sha": "b4f3428",
-    "data": "2026-11-25",
-    "assunto": "docs: fecha a causa raiz do E2E vermelho e a fatia de turnos no ledger do resgate (#898)"
    }
   ],
-  "arquivos_mudados_7d": 698,
+  "arquivos_mudados_7d": 681,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 41
+    "mudancas": 40
    },
    {
     "pasta": "src/pages/__tests__",
@@ -222,11 +222,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/pages/ColaboradorDetalhesPage.tsx",
-    "mudancas": 11
+    "arquivo": "docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md",
+    "mudancas": 10
    },
    {
-    "arquivo": "docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md",
+    "arquivo": "src/pages/ColaboradorDetalhesPage.tsx",
     "mudancas": 10
    },
    {

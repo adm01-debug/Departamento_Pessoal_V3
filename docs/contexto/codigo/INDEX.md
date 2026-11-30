@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `82a8817c1533419cea9aca5e84dfb1418528a09c` (2026-11-29T14:10:09-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `03d42b1ec0753f7a6125676b30a11df04ebfc877` (2026-11-30T10:28:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -405,8 +405,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 30288 nós · 68874 arestas · 2877 comunidades · grafo do commit `82a8817c`
-- comunidades maiores: react (514), useEmpresas (501), 20260831_corrected_public.sql (485), canonical_schema.sql (481), card.tsx (419), lucide-react (401), client.ts (288), vitest (260), cn (250), contract.ts (248), GestaoCandidatos.tsx (173), App.tsx (166)
+- 30289 nós · 68875 arestas · 2878 comunidades · grafo do commit `03d42b1e`
+- comunidades maiores: 20260831_corrected_public.sql (493), lucide-react (489), canonical_schema.sql (481), react (427), @tanstack/react-query (400), App.tsx (399), vitest (287), useEmpresas (247), contract.ts (210), useAuth (187), entradaCard (170), "public"."empresas" (164)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), validateInput() (src/schemas/validate.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -417,8 +417,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
 - src/integrations/supabase/types.ts (14)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
-- src/pages/ColaboradorDetalhesPage.tsx (11)
 - docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md (10)
+- src/pages/ColaboradorDetalhesPage.tsx (10)
 - src/schemas/tableColumns.ts (10)
 - scripts/automation.config.json (9)
 - package.json (8)
@@ -532,7 +532,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Documentos (raiz e docs/)
 - `.github/PULL_REQUEST_TEMPLATE.md` — cole aqui o trecho do log, resultado de query ou request que prova que funciona (29 linhas)
-- `AGENTS.md` — AGENTS.md — Departamento_Pessoal_V3 (116 linhas)
+- `AGENTS.md` — AGENTS.md — Departamento_Pessoal_V3 (128 linhas)
 - `ARCHITECTURE.md` — Arquitetura e Fluxo de Dados - RH ERP (125 linhas)
 - `AUDITORIA.md` — Auditoria total — Departamento Pessoal V3 (414 linhas)
 - `AUDITORIA_10_10.md` (71 linhas)
@@ -668,6 +668,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-11-30 `03d42b1` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#931)
 - 2026-11-29 `82a8817` fix: fecha escalada por profiles.role_display e DoS de lockout (#920)
 - 2026-11-29 `7cf384b` docs(auditoria): resgata o levantamento exaustivo planejado-x-implementado de 29/11 (#924)
 - 2026-11-29 `26695ae` feat(dashboard): liga Visão Geral da Empresa e Departamentos ao Dashboard (#923)
@@ -682,7 +683,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `6fdcd20` feat: expõe indicadores de pessoal das MVs de dashboard (RPC com guarda de tenant + tela) (#911)
 - 2026-11-26 `76140dc` fix: invariantes do canônico voltam a rodar (limite de 100 args) (#910)
 - 2026-11-26 `d131539` fix: retencao de logs volta a purgar no canonico (job 35 falhava todo dia) (#909)
-- 2026-11-26 `9af3c57` feat: registra execucoes de backup e expoe painel de saude no Admin Operacao (#908)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

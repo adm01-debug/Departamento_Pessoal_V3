@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "82a8817c1533419cea9aca5e84dfb1418528a09c",
+  "sha": "03d42b1ec0753f7a6125676b30a11df04ebfc877",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-11-29 17:11 UTC",
+  "generated_at": "2026-11-30 14:16 UTC",
   "files_total": 4313,
   "code_files": 3686,
   "code_lines": 548019
@@ -350718,10 +350718,19 @@
   }
  },
  "git": {
-  "sha": "82a8817c1533419cea9aca5e84dfb1418528a09c",
+  "sha": "03d42b1ec0753f7a6125676b30a11df04ebfc877",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "03d42b1",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#931)",
+    "files": [
+     "AGENTS.md"
+    ]
+   },
    {
     "sha": "82a8817",
     "date": "2026-11-29",
@@ -351122,21 +351131,6 @@
      "src/pages/PontoPage.tsx",
      "src/services/exportService.ts"
     ]
-   },
-   {
-    "sha": "7a0aee8",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "feat: resgata a ordem aprovada da coluna de Feedbacks e os ajustes de login do port do Muri (#894)",
-    "files": [
-     "scripts/.bundle-budget.json",
-     "src/components/__tests__/CascadeDialogFrameAnimacao.test.tsx",
-     "src/components/__tests__/FeedbacksResumoOrdem.test.tsx",
-     "src/components/__tests__/LoginPageAjustesVisuais.test.ts",
-     "src/components/avaliacao/FeedbacksResumo.tsx",
-     "src/index.css",
-     "src/pages/LoginPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -351149,12 +351143,12 @@
     5
    ],
    [
-    "scripts/.bundle-budget.json",
+    "scripts/canonical-invariants.sql",
     4
    ],
    [
-    "scripts/canonical-invariants.sql",
-    4
+    "scripts/.bundle-budget.json",
+    3
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -351183,6 +351177,10 @@
    [
     "supabase/migrations/20261126090000_storage_policies_buckets_app.sql",
     2
+   ],
+   [
+    "AGENTS.md",
+    1
    ],
    [
     "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
@@ -351214,10 +351212,6 @@
    ],
    [
     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/06-ponto-jornada.md",
-    1
-   ],
-   [
-    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/07-ferias-afastamentos.md",
     1
    ]
   ]

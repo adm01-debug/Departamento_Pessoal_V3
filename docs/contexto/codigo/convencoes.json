@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#931)",
    "fix: fecha escalada por profiles.role_display e DoS de lockout (#920)",
    "docs(auditoria): resgata o levantamento exaustivo planejado-x-implementado de 29/11 (#924)",
    "feat(dashboard): liga Visão Geral da Empresa e Departamentos ao Dashboard (#923)",
-   "feat(pesquisas): perguntas do rascunho e recusa de publicar pesquisa sem pergunta (#922)",
-   "feat(rescisão): cartão de confirmação de quem foi importado e máscara no campo Art. 480 (#921)"
+   "feat(pesquisas): perguntas do rascunho e recusa de publicar pesquisa sem pergunta (#922)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
