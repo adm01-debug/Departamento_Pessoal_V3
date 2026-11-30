@@ -8,11 +8,12 @@
  *   • o formulário abre preenchido (todos os campos originais);
  *   • salvar envia os dados alterados com `status: 'pendente'` (reabertura
  *     explícita — concluída não é alterada em silêncio);
- *   • a permissão da ação é RH/admin (gestor sozinho não edita).
+ *   • a permissão da ação é RH/admin (gestor sozinho não edita);
+ *   • gravação que falha NÃO fecha nem limpa o formulário (issue #571, item 11).
  * ============================================================================
  */
 import { beforeEach, describe, it, expect, vi } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 const historicoMock = vi.hoisted(() => ({ eventos: [] as unknown[] }));
 // O card consulta o histórico compartilhado; este dublê permite provar tanto o
@@ -196,5 +197,56 @@ describe('formulário de edição — mesmo modal, preenchido', () => {
     expect(salvar).toHaveAttribute('title', expect.stringMatching(/cancelado/i));
     fireEvent.click(salvar);
     expect(onSubmit).not.toHaveBeenCalled();
+  });
+});
+
+describe('gravação que falha não perde o texto digitado (issue #571, item 11)', () => {
+  function abrirNovo(onSubmit: (d: Record<string, unknown>) => unknown, onOpenChange = vi.fn()) {
+    render(
+      <NovoFeedbackDialog
+        aberto
+        onOpenChange={onOpenChange}
+        colaboradores={[
+          { id: 'colab-1', nome_completo: 'Ana Souza' },
+          { id: 'colab-2', nome_completo: 'Bruno Lima' },
+        ]}
+        ciclos={[{ id: 'ciclo-1', nome: 'Ciclo S1 2026' }]}
+        registro={canonico({ status: 'pendente' })}
+        onSubmit={onSubmit as (d: Record<string, unknown>) => boolean}
+      />
+    );
+    fireEvent.change(screen.getByDisplayValue('Bom ciclo'), { target: { value: 'Texto que não pode sumir' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Salvar alterações' }));
+    return onOpenChange;
+  }
+
+  it('erro (Promise que resolve false) mantém o diálogo aberto e o texto na tela', async () => {
+    const onSubmit = vi.fn(() => Promise.resolve(false));
+    const onOpenChange = abrirNovo(onSubmit);
+
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    await Promise.resolve();
+    expect(onOpenChange).not.toHaveBeenCalled();
+    expect(screen.getByDisplayValue('Texto que não pode sumir')).toBeInTheDocument();
+  });
+
+  it('rejeição da gravação também mantém o diálogo aberto', async () => {
+    const onSubmit = vi.fn(() => Promise.reject(new Error('rede caiu')));
+    const onOpenChange = abrirNovo(onSubmit);
+
+    await waitFor(() => expect(onSubmit).toHaveBeenCalledTimes(1));
+    await Promise.resolve();
+    expect(onOpenChange).not.toHaveBeenCalled();
+    expect(screen.getByDisplayValue('Texto que não pode sumir')).toBeInTheDocument();
+  });
+
+  it('sucesso confirmado (Promise que resolve true) fecha o diálogo', async () => {
+    const onOpenChange = abrirNovo(vi.fn(() => Promise.resolve(true)));
+    await waitFor(() => expect(onOpenChange).toHaveBeenCalledWith(false));
+  });
+
+  it('retorno síncrono sem valor continua fechando na hora (compatibilidade)', () => {
+    const onOpenChange = abrirNovo(vi.fn());
+    expect(onOpenChange).toHaveBeenCalledWith(false);
   });
 });

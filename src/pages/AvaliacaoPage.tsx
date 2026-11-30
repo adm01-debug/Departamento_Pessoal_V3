@@ -1420,9 +1420,19 @@ export default function AvaliacaoPage() {
                 colaboradoresReais={colaboradoresReais}
                 ciclosReais={ciclosReais}
                 pdis={pdis}
-                onCriarFeedback={(dados) => criarFeedback.mutate(dados)}
+                /* O formulário só fecha com a gravação confirmada: `false` em erro
+                   (o `onError` da mutation já mostra o motivo) mantém o texto. */
+                onCriarFeedback={(dados) =>
+                  criarFeedback.mutateAsync(dados).then(
+                    () => true,
+                    () => false
+                  )
+                }
                 onEditarFeedback={(item, dados) =>
-                  editarFeedback.mutate({ id: String((item.feedback as { id?: unknown })?.id ?? ''), dados })
+                  editarFeedback.mutateAsync({ id: String((item.feedback as { id?: unknown })?.id ?? ''), dados }).then(
+                    () => true,
+                    () => false
+                  )
                 }
                 salvandoFeedback={criarFeedback.isPending || editarFeedback.isPending}
                 /* ── Subaba "Aguardando gestor" ────────────────────────────────

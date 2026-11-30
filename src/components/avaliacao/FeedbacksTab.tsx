@@ -9,7 +9,7 @@ import { FeedbacksFiltros } from './FeedbacksFiltros';
 import { FeedbacksFocoBanner } from './FeedbacksFocoBanner';
 import { FeedbacksResumo } from './FeedbacksResumo';
 import { FeedbacksTimeline } from './FeedbacksTimeline';
-import { NovoFeedbackDialog } from './NovoFeedbackDialog';
+import { NovoFeedbackDialog, type ResultadoEnvioFeedback } from './NovoFeedbackDialog';
 import { PendenciasAprovacao } from './PendenciasAprovacao';
 import { normalizarFeedback, type FeedbackCanonico } from './feedbackCanonico';
 import { impedimentoEdicaoFeedback } from './edicaoFeedback';
@@ -97,14 +97,14 @@ interface FeedbacksTabProps {
   /** PDIs já carregados (competência em foco do avaliado). */
   pdis?: any[];
   /** Cria o feedback (mutation real da página). */
-  onCriarFeedback?: (dados: Record<string, unknown>) => void;
+  onCriarFeedback?: (dados: Record<string, unknown>) => ResultadoEnvioFeedback;
   /**
    * SALVA a edição de um registro existente (formulário reutilizado). No modo
    * real passa pela RPC `editar_feedback_seguro`; na vitrine, pelo armazenamento
    * local. Concluída é reaberta e as aprovações da versão anterior são
    * invalidadas pela versão consolidada.
    */
-  onEditarFeedback?: (item: FeedbackCanonico, dados: Record<string, unknown>) => void;
+  onEditarFeedback?: (item: FeedbackCanonico, dados: Record<string, unknown>) => ResultadoEnvioFeedback;
   /** Estado de envio do dialog de novo feedback. */
   salvandoFeedback?: boolean;
   /* ── Subaba "Aguardando gestor" (fluxo de aprovação do gestor) ─────────────
@@ -728,11 +728,8 @@ export function FeedbacksTab({
         cicloIdPadrao={String(ciclo?.id || (ciclosReais && ciclosReais.length ? ciclosReais[0].id : '') || '')}
         registro={editando}
         onSubmit={(dados) => {
-          if (editando) {
-            onEditarFeedback?.(editando, dados);
-            return;
-          }
-          onCriarFeedback?.(dados);
+          if (editando) return onEditarFeedback?.(editando, dados);
+          return onCriarFeedback?.(dados);
         }}
         salvando={salvandoFeedback}
       />
