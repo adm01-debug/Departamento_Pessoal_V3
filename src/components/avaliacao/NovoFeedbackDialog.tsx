@@ -69,6 +69,9 @@ const TIPOS: TipoFeedback[] = ['gestor', 'par', 'auto', 'subordinado'];
  */
 const BLOCOS_CASCATA = 4;
 
+/** `false` = gravação falhou: o formulário continua aberto e preenchido. */
+export type ResultadoEnvioFeedback = boolean | void | Promise<boolean | void>;
+
 interface NovoFeedbackDialogProps {
   aberto: boolean;
   onOpenChange: (aberto: boolean) => void;
@@ -83,7 +86,11 @@ interface NovoFeedbackDialogProps {
    * preenchido (não existe segundo modal) e o texto do rodapé muda.
    */
   registro?: FeedbackCanonico | null;
-  onSubmit: (dados: Record<string, unknown>) => void;
+  /**
+   * Retornar `false` (ou uma Promise que resolve `false`) mantém o diálogo
+   * aberto com o texto digitado — usado quando a gravação falhou.
+   */
+  onSubmit: (dados: Record<string, unknown>) => ResultadoEnvioFeedback;
   salvando?: boolean;
 }
 
@@ -138,13 +145,26 @@ export function NovoFeedbackDialog({
        */
       status: 'pendente',
     };
-    onSubmit(dados);
-    onOpenChange(false);
-    if (!emEdicao) {
-      setPontosFortes('');
-      setPontosMelhoria('');
-      setComentarios('');
+    /* Item 11 da issue #571: fecha/limpa o formulário SÓ depois da gravação
+       confirmada. Em erro de rede/validação o texto digitado permanece na tela
+       e o usuário reenvia a mesma tentativa (a chave de idempotência é
+       reutilizada pelo pai) — nunca se perde o que foi digitado. */
+    const concluir = (resultado: boolean | void) => {
+      if (resultado === false) return;
+      onOpenChange(false);
+      if (!emEdicao) {
+        setPontosFortes('');
+        setPontosMelhoria('');
+        setComentarios('');
+      }
+    };
+    const resultado = onSubmit(dados);
+    if (resultado instanceof Promise) {
+      // Rejeição = falha: o pai já avisou o motivo; o formulário fica aberto.
+      resultado.then(concluir, () => undefined);
+      return;
     }
+    concluir(resultado);
   };
 
   // Variants da referência (fonte única): o número de blocos só recalcula o
