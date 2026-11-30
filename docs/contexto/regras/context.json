@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "03d42b1ec0753f7a6125676b30a11df04ebfc877",
+  "sha": "b02eb719de5bb9793f527e6c053639add3e47787",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-11-30 14:16 UTC",
+  "generated_at": "2026-11-30 18:56 UTC",
   "files_total": 4313,
   "code_files": 3686,
-  "code_lines": 548019
+  "code_lines": 548053
  },
  "version": "1.3.2",
- "facts_hash": "80b66482501dc0da",
+ "facts_hash": "8fb0f9e5e8b6836d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -104708,7 +104708,7 @@
   {
    "module": "(raiz)",
    "files": 13,
-   "lines": 879,
+   "lines": 913,
    "tables": [],
    "exports": [
     "capacitor.config.ts: capacitorConfig",
@@ -273159,7 +273159,7 @@
   },
   "tailwind.config.js": {
    "path": "tailwind.config.js",
-   "lines": 108,
+   "lines": 142,
    "doc": "@type {import('tailwindcss').Config}"
   },
   "vite.analyze.config.ts": {
@@ -350718,10 +350718,21 @@
   }
  },
  "git": {
-  "sha": "03d42b1ec0753f7a6125676b30a11df04ebfc877",
+  "sha": "b02eb719de5bb9793f527e6c053639add3e47787",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b02eb71",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix(design): declara no Tailwind os tokens danger/status/destructive-vivid/glow que as telas já usam (#933)",
+    "files": [
+     "scripts/.bundle-budget.json",
+     "src/index.css",
+     "tailwind.config.js"
+    ]
+   },
    {
     "sha": "03d42b1",
     "date": "2026-11-30",
@@ -351092,45 +351103,6 @@
      "src/components/__tests__/BancoHorasCabecalho.test.tsx",
      "src/components/__tests__/ColaboradorCamposCustomizadosTab.test.tsx"
     ]
-   },
-   {
-    "sha": "1d76c02",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "feat: resgata Central de Ajustes e Auditoria do Ponto do port do Muri (#895)",
-    "files": [
-     "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-     "scripts/.bundle-budget.json",
-     "src/components/__tests__/AuditoriaPonto.test.tsx",
-     "src/components/__tests__/PontoAdjustmentRequests.test.tsx",
-     "src/components/__tests__/PontoCentralAjustesFiltros.test.tsx",
-     "src/components/__tests__/PontoCentralAjustesPainel.test.tsx",
-     "src/components/__tests__/PontoCentralAjustesTabelaSelecao.test.tsx",
-     "src/components/__tests__/centralAjustes.test.ts",
-     "src/components/__tests__/centralAuditoria.test.ts",
-     "src/components/__tests__/pontoAuditoriaMock.test.ts",
-     "src/components/dashboard/MetricCard.tsx",
-     "src/components/ponto/AuditoriaPonto.tsx",
-     "src/components/ponto/CentralAjustesBuscaFiltros.tsx",
-     "src/components/ponto/CentralAjustesCabecalho.tsx",
-     "src/components/ponto/CentralAjustesDetalhesDialog.tsx",
-     "src/components/ponto/CentralAjustesFiltros.tsx",
-     "src/components/ponto/CentralAjustesKpis.tsx",
-     "src/components/ponto/CentralAjustesPaginacao.tsx",
-     "src/components/ponto/CentralAjustesPainel.tsx",
-     "src/components/ponto/CentralAjustesTabela.tsx",
-     "src/components/ponto/CentralAuditoriaCabecalho.tsx",
-     "src/components/ponto/CentralAuditoriaDetalhes.tsx",
-     "src/components/ponto/CentralAuditoriaFiltros.tsx",
-     "src/components/ponto/CentralAuditoriaKpis.tsx",
-     "src/components/ponto/CentralAuditoriaTimeline.tsx",
-     "src/components/ponto/PontoAdjustmentRequests.tsx",
-     "src/components/ponto/centralAjustes.ts",
-     "src/components/ponto/centralAuditoria.ts",
-     "src/mocks/pontoAuditoriaMock.ts",
-     "src/pages/PontoPage.tsx",
-     "src/services/exportService.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -351139,11 +351111,11 @@
     7
    ],
    [
-    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-    5
+    "scripts/canonical-invariants.sql",
+    4
    ],
    [
-    "scripts/canonical-invariants.sql",
+    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
     4
    ],
    [
@@ -351179,6 +351151,14 @@
     2
    ],
    [
+    "src/index.css",
+    1
+   ],
+   [
+    "tailwind.config.js",
+    1
+   ],
+   [
     "AGENTS.md",
     1
    ],
@@ -351204,14 +351184,6 @@
    ],
    [
     "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/04-seguranca-rbac-lgpd-auditoria.md",
-    1
-   ],
-   [
-    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/05-banco-migrations-rls.md",
-    1
-   ],
-   [
-    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/06-ponto-jornada.md",
     1
    ]
   ]

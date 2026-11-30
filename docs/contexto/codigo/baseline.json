@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "03d42b1ec0753f7a6125676b30a11df04ebfc877",
+  "commit": "b02eb719de5bb9793f527e6c053639add3e47787",
   "branch": "main",
-  "data_commit": "2026-11-30T10:28:35-03:00",
+  "data_commit": "2026-11-30T15:55:18-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b02eb71",
+    "data": "2026-11-30",
+    "assunto": "fix(design): declara no Tailwind os tokens danger/status/destructive-vivid/glow que as telas já usam (#933)"
+   },
    {
     "sha": "03d42b1",
     "data": "2026-11-30",
@@ -126,14 +131,9 @@
     "sha": "4d80e95",
     "data": "2026-11-26",
     "assunto": "docs: registra a causa raiz do Supabase Preview (drift de ledger de 33 migrations, bloqueado pelo runbook) (#900)"
-   },
-   {
-    "sha": "256e836",
-    "data": "2026-11-26",
-    "assunto": "chore: bump das actions por SHA com catalogo action-pins coerente (substitui #863) (#876)"
    }
   ],
-  "arquivos_mudados_7d": 681,
+  "arquivos_mudados_7d": 679,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 90
+    "mudancas": 89
    },
    {
     "pasta": "src/components/recrutamento",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 40
+    "mudancas": 39
    },
    {
     "pasta": "src/pages/__tests__",
@@ -226,10 +226,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/ColaboradorDetalhesPage.tsx",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 10
    },
@@ -238,11 +234,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 8
+    "arquivo": "src/index.css",
+    "mudancas": 9
    },
    {
-    "arquivo": "src/index.css",
+    "arquivo": "src/pages/ColaboradorDetalhesPage.tsx",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "package.json",
     "mudancas": 8
    },
    {
@@ -282,10 +282,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/colaborador-detalhes/index.ts",
-    "mudancas": 6
-   },
-   {
     "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "docs/auditoria/RESGATE_MURI_PENDENTE_2026-11-19.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 5
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4299,
   "arquivos_codigo": 2331,
-  "linhas_codigo": 472210,
+  "linhas_codigo": 472244,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -732,7 +732,7 @@
   },
   "tailwind.config.js": {
    "arquivos": 1,
-   "linhas": 108
+   "linhas": 142
   },
   "tools/coletor-ponto-atecsoft": {
    "arquivos": 3,
