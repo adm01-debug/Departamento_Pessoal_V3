@@ -1,0 +1,693 @@
+%PDF-1.3
+%ºß¬à
+3 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 4 0 R
+>>
+endobj
+4 0 obj
+<<
+/Length 5796
+>>
+stream
+0.5670000000000001 w
+0 G
+BT
+/F1 16 Tf
+18.3999999999999986 TL
+0 g
+28.3464566929133888 785.1970866141732586 Td
+(Auditoria Enterprise e Inventário de Funcionalidades) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 756.8506299212598378 Td
+(# Auditoria Enterprise e Inventário de Funcionalidades - Sistema de Gestão de RH) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 728.5041732283464171 Td
+(Este documento apresenta uma varredura exaustiva e minuciosa do sistema, detalhando funcionalidades) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 714.3309448818897636 Td
+(implementadas, módulos, arquitetura e matriz de riscos.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 685.9844881889763428 Td
+(## 1. Inventário de Módulos e Funcionalidades) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 657.6380314960629221 Td
+(### 1.1 Módulo: Gestão de Ponto \(Time Tracking\)) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 643.4648031496062686 Td
+(**Finalidade:** Controle preciso de jornada, conformidade com a CLT e redução de passivo trabalhista.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 615.1183464566928478 Td
+(| Funcionalidade | Status | Localização/Referência | Motivo |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 600.9451181102361943 Td
+(| :--- | :--- | :--- | :--- |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 586.7718897637794271 Td
+(| Registro de Ponto Web | Implementado | `src/components/ponto/PontoRegister.tsx` | Permitir batida de ponto via) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 572.5986614173227736 Td
+(navegador. |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 558.42543307086612 Td
+(| Geolocalização de Batida | Implementado | `src/hooks/useGeolocation.ts` | Validar local de trabalho em regime) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 544.2522047244094665 Td
+(remoto/externo. |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 530.0789763779526993 Td
+(| Detecção de GPS Spoofing | Implementado | `supabase/functions/verify-location/` | Evitar fraudes de localização. |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 515.9057480314959321 Td
+(| Banco de Horas Automático | Implementado | `supabase/functions/calculate-hours/` | Processamento em tempo) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 501.7325196850393354 Td
+(real de horas extras/débitos. |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 487.559291338582625 Td
+(| Ajuste de Ponto por Gestor | Implementado | `src/pages/ponto/Ajustes.tsx` | Correção de esquecimentos ou erros) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 473.3860629921259147 Td
+(técnicos. |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 445.0396062992125508 Td
+(### 1.2 Módulo: Gestão de Benefícios) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 430.8663779527558404 Td
+(**Finalidade:** Administração de Total Rewards e integração com folha.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 402.5199212598424765 Td
+(| Funcionalidade | Status | Localização/Referência | Motivo |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 388.3466929133857661 Td
+(| :--- | :--- | :--- | :--- |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 374.1734645669290558 Td
+(| Gestão de VT/VR/VA | Implementado | `src/pages/beneficios/Config.tsx` | Configuração de valores e regras de) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 360.0002362204724022 Td
+(elegibilidade. |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 345.8270078740156919 Td
+(| Adesão a Plano de Saúde | Implementado | `src/components/beneficios/HealthPlanEnrollment.tsx` | Digitalizar o) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 331.6537795275589815 Td
+(processo de adesão. |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 317.480551181102328 Td
+(| Cálculo de Desconto em Folha| Implementado | `src/utils/benefitCalculators.ts` | Automatizar descontos) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 303.3073228346455608 Td
+(proporcionais. |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 289.1340944881889072 Td
+(| Portal de Autoatendimento | Implementado | `src/pages/MeusBeneficios.tsx` | Transparência para o colaborador. |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 260.7876377952754865 Td
+(### 1.3 Módulo: Recrutamento e Seleção \(ATS\)) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 246.614409448818833 Td
+(**Finalidade:** Otimização do funil de contratação.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 218.2679527559054122 Td
+(| Funcionalidade | Status | Localização/Referência | Motivo |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 204.0947244094487587 Td
+(| :--- | :--- | :--- | :--- |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 189.9214960629919915 Td
+(| Publicação de Vagas | Implementado | `src/pages/vagas/NewJob.tsx` | Gestão centralizada de oportunidades. |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 175.748267716535338 Td
+(| Triagem com IA | Implementado | `supabase/functions/ai-resume-screener/` | Agilizar a análise de currículos. |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 161.5750393700786844 Td
+(| Pipeline de Candidatos | Implementado | `src/components/ats/KanbanBoard.tsx` | Visualização clara das etapas) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 147.4018110236219172 Td
+(do processo. |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 119.0553543307086102 Td
+(---) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 90.7088976377951894 Td
+(## 2. Matriz de Riscos \(Probabilidade x Impacto\)) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 62.3624409448817687 Td
+(| Categoria | Risco | Probabilidade | Impacto | Mitigação |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 48.1892125984251152 Td
+(| :--- | :--- | :---: | :---: | :--- |) Tj
+ET
+endstream
+endobj
+5 0 obj
+<</Type /Page
+/Parent 1 0 R
+/Resources 2 0 R
+/MediaBox [0 0 595.2799999999999727 841.8899999999999864]
+/Contents 6 0 R
+>>
+endobj
+6 0 obj
+<<
+/Length 3086
+>>
+stream
+0.5670000000000001 w
+0 G
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 785.1970866141732586 Td
+(| Segurança | Vazamento de Dados Sensíveis \(LGPD\) | Baixa | Crítico | Criptografia em repouso e RLS no) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 771.0238582677164914 Td
+(Supabase. |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 756.8506299212598378 Td
+(| Conformidade | Erro no Cálculo de Horas Extras | Média | Alto | Testes unitários no motor de cálculo. |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 742.6774015748030706 Td
+(| Integridade | Manipulação de Logs de Ponto | Baixa | Alto | Logs auditáveis e imutáveis no banco. |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 728.5041732283464171 Td
+(| Disponibilidade| Queda do serviço em horários de pico | Baixa | Média | Escalabilidade automática via Edge) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 714.3309448818897636 Td
+(Functions. |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 685.9844881889763428 Td
+(---) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 657.6380314960629221 Td
+(## 3. Checklist Operacional de Auditoria Contínua) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 629.291574803149615 Td
+(| Frequência | Ação | Responsável | Módulo |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 615.1183464566928478 Td
+(| :--- | :--- | :--- | :--- |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 600.9451181102361943 Td
+(| Diária | Monitoramento de erros nas Edge Functions | DevOps | Infraestrutura |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 586.7718897637794271 Td
+(| Semanal | Auditoria de batidas de ponto sem localização | RH/Gestor | Ponto |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 572.5986614173227736 Td
+(| Mensal | Reconciliação de faturas de benefícios vs. adesões | Financeiro | Benefícios |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 558.42543307086612 Td
+(| Semestral | Revisão de permissões de acesso \(RBAC\) | Segurança | Geral |) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 530.0789763779526993 Td
+(---) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 501.7325196850393354 Td
+(## 4. Gaps e Melhorias Prioritárias) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 473.3860629921259147 Td
+(1.  **Dashboard de Passivo Trabalhista \(Alta Prioridade\):** Implementação de visão analítica para projeção de) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 459.2128346456692611 Td
+(custos de férias e multas.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 445.0396062992125508 Td
+(2.  **Integração de Folha \(Média Prioridade\):** Exportação direta em formato universal \(CNAB/CSV customizado\).) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 430.8663779527558404 Td
+(3.  **App Mobile Nativo \(Baixa Prioridade\):** Melhorar experiência de campo e notificações push.) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 402.5199212598424765 Td
+(---) Tj
+ET
+BT
+/F1 10 Tf
+11.5 TL
+0 g
+28.3464566929133888 388.3466929133857661 Td
+(*Relatório gerado em 14/05/2026 - Versão 1.0 \(Enterprise Standard\)*) Tj
+ET
+endstream
+endobj
+1 0 obj
+<</Type /Pages
+/Kids [3 0 R 5 0 R ]
+/Count 2
+>>
+endobj
+7 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+8 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+9 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+10 0 obj
+<<
+/Type /Font
+/BaseFont /Helvetica-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+11 0 obj
+<<
+/Type /Font
+/BaseFont /Courier
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+12 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+13 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-Oblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+14 0 obj
+<<
+/Type /Font
+/BaseFont /Courier-BoldOblique
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+15 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Roman
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+16 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Bold
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+17 0 obj
+<<
+/Type /Font
+/BaseFont /Times-Italic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+18 0 obj
+<<
+/Type /Font
+/BaseFont /Times-BoldItalic
+/Subtype /Type1
+/Encoding /WinAnsiEncoding
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+19 0 obj
+<<
+/Type /Font
+/BaseFont /ZapfDingbats
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+20 0 obj
+<<
+/Type /Font
+/BaseFont /Symbol
+/Subtype /Type1
+/FirstChar 32
+/LastChar 255
+>>
+endobj
+2 0 obj
+<<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/Font <<
+/F1 7 0 R
+/F2 8 0 R
+/F3 9 0 R
+/F4 10 0 R
+/F5 11 0 R
+/F6 12 0 R
+/F7 13 0 R
+/F8 14 0 R
+/F9 15 0 R
+/F10 16 0 R
+/F11 17 0 R
+/F12 18 0 R
+/F13 19 0 R
+/F14 20 0 R
+>>
+/XObject <<
+>>
+>>
+endobj
+21 0 obj
+<<
+/Producer (jsPDF 4.2.1)
+/CreationDate (D:20261118201609-03'00')
+>>
+endobj
+22 0 obj
+<<
+/Type /Catalog
+/Pages 1 0 R
+/OpenAction [3 0 R /FitH null]
+/PageLayout /OneColumn
+>>
+endobj
+xref
+0 23
+0000000000 65535 f 
+0000009275 00000 n 
+0000011100 00000 n 
+0000000015 00000 n 
+0000000152 00000 n 
+0000006000 00000 n 
+0000006137 00000 n 
+0000009338 00000 n 
+0000009463 00000 n 
+0000009593 00000 n 
+0000009726 00000 n 
+0000009864 00000 n 
+0000009988 00000 n 
+0000010117 00000 n 
+0000010249 00000 n 
+0000010385 00000 n 
+0000010513 00000 n 
+0000010640 00000 n 
+0000010769 00000 n 
+0000010902 00000 n 
+0000011004 00000 n 
+0000011350 00000 n 
+0000011436 00000 n 
+trailer
+<<
+/Size 23
+/Root 22 0 R
+/Info 21 0 R
+/ID [ <8431266383D997F9ACB3EB7E4D2E5532> <8431266383D997F9ACB3EB7E4D2E5532> ]
+>>
+startxref
+11540
+%%EOF
