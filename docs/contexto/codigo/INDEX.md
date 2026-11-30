@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b02eb719de5bb9793f527e6c053639add3e47787` (2026-11-30T15:55:18-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2e16d32cc49b84f461907a6743b7d2ffa324a6eb` (2026-11-30T15:55:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4299 |
 | arquivos_codigo | 2331 |
-| linhas_codigo | 472244 |
+| linhas_codigo | 472323 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
@@ -405,8 +405,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 30289 nós · 68875 arestas · 2878 comunidades · grafo do commit `b02eb719`
-- comunidades maiores: 20260831_corrected_public.sql (493), lucide-react (489), canonical_schema.sql (481), react (427), @tanstack/react-query (400), App.tsx (399), vitest (287), useEmpresas (247), contract.ts (210), useAuth (187), entradaCard (170), "public"."empresas" (164)
+- 30291 nós · 68880 arestas · 2910 comunidades · grafo do commit `2e16d32c`
+- comunidades maiores: lucide-react (584), button.tsx (488), 20260831_corrected_public.sql (485), canonical_schema.sql (481), client.ts (357), useEmpresas (352), cn (334), react (299), vitest (293), rateLimit.ts (188), ExtratoBancoHoras.tsx (173), "public"."empresas" (164)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), validateInput() (src/schemas/validate.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -419,10 +419,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
 - docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md (10)
 - src/schemas/tableColumns.ts (10)
-- scripts/automation.config.json (9)
 - src/index.css (9)
 - src/pages/ColaboradorDetalhesPage.tsx (9)
 - package.json (8)
+- scripts/automation.config.json (8)
 - src/pages/CalculadoraRescisaoPage.tsx (8)
 - docs/auditoria/sql-preservado/README.md (7)
 - src/pages/ColaboradoresPage.tsx (7)
@@ -668,6 +668,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-11-30 `2e16d32` fix(avaliacao): formulário de feedback só fecha depois da gravação confirmada (#934)
 - 2026-11-30 `b02eb71` fix(design): declara no Tailwind os tokens danger/status/destructive-vivid/glow que as telas já usam (#933)
 - 2026-11-30 `03d42b1` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#931)
 - 2026-11-29 `82a8817` fix: fecha escalada por profiles.role_display e DoS de lockout (#920)
@@ -682,7 +683,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-26 `61fc8ae` docs: registra o veredito dos descartes do resgate do agente Muri (#913)
 - 2026-11-26 `6e8a84b` chore: resgata as 3 docs de design system que o codigo da main cita (#912)
 - 2026-11-26 `6fdcd20` feat: expõe indicadores de pessoal das MVs de dashboard (RPC com guarda de tenant + tela) (#911)
-- 2026-11-26 `76140dc` fix: invariantes do canônico voltam a rodar (limite de 100 args) (#910)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

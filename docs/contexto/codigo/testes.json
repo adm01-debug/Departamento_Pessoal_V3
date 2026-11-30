@@ -2057,14 +2057,14 @@
   {
    "arquivo": "src/components/__tests__/FeedbackEdicao.test.tsx",
    "tipo": "unit",
-   "linhas": 201,
+   "linhas": 253,
    "testa": [
     "src/components/avaliacao/FeedbackCard.tsx",
     "src/components/avaliacao/NovoFeedbackDialog.tsx",
     "src/components/avaliacao/feedbackCanonico.ts",
     "src/components/avaliacao/feedbacksComum.ts"
    ],
-   "casos": 7
+   "casos": 11
   },
   {
    "arquivo": "src/components/__tests__/FeedbackPadronizacao.test.tsx",

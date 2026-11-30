@@ -993,7 +993,7 @@
     "FeedbacksTab"
    ],
    "export_default": null,
-   "linhas": 742,
+   "linhas": 739,
    "dominio": "components/avaliacao",
    "hooks_locais": [
     "useMovimentoReduzido"
@@ -1284,10 +1284,11 @@
   {
    "arquivo": "src/components/avaliacao/NovoFeedbackDialog.tsx",
    "exports": [
-    "NovoFeedbackDialog"
+    "NovoFeedbackDialog",
+    "ResultadoEnvioFeedback"
    ],
    "export_default": null,
-   "linhas": 353,
+   "linhas": 373,
    "dominio": "components/avaliacao",
    "hooks_locais": [],
    "tabelas": [],
@@ -10029,7 +10030,7 @@
     "AvaliacaoPage"
    ],
    "export_default": "AvaliacaoPage",
-   "linhas": 1581,
+   "linhas": 1591,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

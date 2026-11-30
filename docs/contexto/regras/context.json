@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b02eb719de5bb9793f527e6c053639add3e47787",
+  "sha": "2e16d32cc49b84f461907a6743b7d2ffa324a6eb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-11-30 18:56 UTC",
+  "generated_at": "2026-11-30 18:58 UTC",
   "files_total": 4313,
   "code_files": 3686,
-  "code_lines": 548053
+  "code_lines": 548132
  },
  "version": "1.3.2",
- "facts_hash": "8fb0f9e5e8b6836d",
+ "facts_hash": "f61904d5e4bcfcf6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -105169,7 +105169,7 @@
   {
    "module": "src/components",
    "files": 1169,
-   "lines": 223470,
+   "lines": 223539,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -105876,7 +105876,7 @@
   {
    "module": "src/pages",
    "files": 149,
-   "lines": 53123,
+   "lines": 53133,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -180513,6 +180513,26 @@
    {
     "file": "src/components/__tests__/FeedbackEdicao.test.tsx",
     "name": "cancelado NÃO pode ser salvo pelo formulário, mesmo aberto por chamada direta"
+   },
+   {
+    "file": "src/components/__tests__/FeedbackEdicao.test.tsx",
+    "name": "gravação que falha não perde o texto digitado (issue #571, item 11)"
+   },
+   {
+    "file": "src/components/__tests__/FeedbackEdicao.test.tsx",
+    "name": "erro (Promise que resolve false) mantém o diálogo aberto e o texto na tela"
+   },
+   {
+    "file": "src/components/__tests__/FeedbackEdicao.test.tsx",
+    "name": "rejeição da gravação também mantém o diálogo aberto"
+   },
+   {
+    "file": "src/components/__tests__/FeedbackEdicao.test.tsx",
+    "name": "sucesso confirmado (Promise que resolve true) fecha o diálogo"
+   },
+   {
+    "file": "src/components/__tests__/FeedbackEdicao.test.tsx",
+    "name": "retorno síncrono sem valor continua fechando na hora (compatibilidade)"
    },
    {
     "file": "src/components/__tests__/FeedbackPadronizacao.test.tsx",
@@ -282439,11 +282459,11 @@
   },
   "src/components/__tests__/FeedbackEdicao.test.tsx": {
    "path": "src/components/__tests__/FeedbackEdicao.test.tsx",
-   "lines": 201,
+   "lines": 253,
    "is_test": true,
    "rule_comments": [
     "• a LISTA oferece SOMENTE \"Editar feedback\" (nenhum controle de aprovação);",
-    "• a permissão da ação é RH/admin (gestor sozinho não edita)."
+    "• a permissão da ação é RH/admin (gestor sozinho não edita);"
    ],
    "tests": [
     "filtros normais — somente Editar feedback",
@@ -282454,7 +282474,12 @@
     "formulário de edição — mesmo modal, preenchido",
     "abre como ",
     "salva as alterações com reabertura explícita (status pendente)",
-    "cancelado NÃO pode ser salvo pelo formulário, mesmo aberto por chamada direta"
+    "cancelado NÃO pode ser salvo pelo formulário, mesmo aberto por chamada direta",
+    "gravação que falha não perde o texto digitado (issue #571, item 11)",
+    "erro (Promise que resolve false) mantém o diálogo aberto e o texto na tela",
+    "rejeição da gravação também mantém o diálogo aberto",
+    "sucesso confirmado (Promise que resolve true) fecha o diálogo",
+    "retorno síncrono sem valor continua fechando na hora (compatibilidade)"
    ]
   },
   "src/components/__tests__/FeedbackPadronizacao.test.tsx": {
@@ -288902,7 +288927,7 @@
   },
   "src/components/avaliacao/FeedbacksTab.tsx": {
    "path": "src/components/avaliacao/FeedbacksTab.tsx",
-   "lines": 742,
+   "lines": 739,
    "exports": [
     "function FeedbacksTab"
    ],
@@ -289235,8 +289260,9 @@
   },
   "src/components/avaliacao/NovoFeedbackDialog.tsx": {
    "path": "src/components/avaliacao/NovoFeedbackDialog.tsx",
-   "lines": 353,
+   "lines": 373,
    "exports": [
+    "type ResultadoEnvioFeedback",
     "function NovoFeedbackDialog"
    ],
    "params": [
@@ -315989,7 +316015,7 @@
   },
   "src/pages/AvaliacaoPage.tsx": {
    "path": "src/pages/AvaliacaoPage.tsx",
-   "lines": 1581,
+   "lines": 1591,
    "exports": [
     "function AvaliacaoPage"
    ],
@@ -350718,10 +350744,23 @@
   }
  },
  "git": {
-  "sha": "b02eb719de5bb9793f527e6c053639add3e47787",
+  "sha": "2e16d32cc49b84f461907a6743b7d2ffa324a6eb",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "2e16d32",
+    "date": "2026-11-30",
+    "author": "adm01-debug",
+    "subject": "fix(avaliacao): formulário de feedback só fecha depois da gravação confirmada (#934)",
+    "files": [
+     "scripts/.bundle-budget.json",
+     "src/components/__tests__/FeedbackEdicao.test.tsx",
+     "src/components/avaliacao/FeedbacksTab.tsx",
+     "src/components/avaliacao/NovoFeedbackDialog.tsx",
+     "src/pages/AvaliacaoPage.tsx"
+    ]
+   },
    {
     "sha": "b02eb71",
     "date": "2026-11-30",
@@ -351092,17 +351131,6 @@
      "supabase/migrations/20261125200000_fix_prevent_empty_empresa_id_uuid_cast.sql",
      "supabase/migrations/20261125200000_fix_prevent_empty_empresa_id_uuid_cast.verify.sql"
     ]
-   },
-   {
-    "sha": "3c8c484",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "chore: resgata testes do port que ainda valem na main e fecha a re-auditoria do resgate (#896)",
-    "files": [
-     "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-     "src/components/__tests__/BancoHorasCabecalho.test.tsx",
-     "src/components/__tests__/ColaboradorCamposCustomizadosTab.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -351111,24 +351139,28 @@
     7
    ],
    [
+    "scripts/.bundle-budget.json",
+    4
+   ],
+   [
     "scripts/canonical-invariants.sql",
     4
-   ],
-   [
-    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-    4
-   ],
-   [
-    "scripts/.bundle-budget.json",
-    3
    ],
    [
     "src/integrations/supabase/types.ts",
     3
    ],
    [
+    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
+    3
+   ],
+   [
     ".github/workflows/ci.yml",
     3
+   ],
+   [
+    "src/pages/AvaliacaoPage.tsx",
+    2
    ],
    [
     "supabase/functions/external-db-bridge/validation.ts",
@@ -351151,6 +351183,18 @@
     2
    ],
    [
+    "src/components/__tests__/FeedbackEdicao.test.tsx",
+    1
+   ],
+   [
+    "src/components/avaliacao/FeedbacksTab.tsx",
+    1
+   ],
+   [
+    "src/components/avaliacao/NovoFeedbackDialog.tsx",
+    1
+   ],
+   [
     "src/index.css",
     1
    ],
@@ -351168,22 +351212,6 @@
    ],
    [
     "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql",
-    1
-   ],
-   [
-    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/01-folha-pagamento.md",
-    1
-   ],
-   [
-    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/02-esocial-fiscal-guias.md",
-    1
-   ],
-   [
-    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/03-rescisao-desligamento.md",
-    1
-   ],
-   [
-    "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/04-seguranca-rbac-lgpd-auditoria.md",
     1
    ]
   ]
