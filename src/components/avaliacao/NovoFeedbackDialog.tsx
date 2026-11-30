@@ -83,7 +83,7 @@ interface NovoFeedbackDialogProps {
    * preenchido (não existe segundo modal) e o texto do rodapé muda.
    */
   registro?: FeedbackCanonico | null;
-  onSubmit: (dados: Record<string, unknown>) => void;
+  onSubmit: (dados: Record<string, unknown>) => boolean | void | Promise<boolean | void>;
   salvando?: boolean;
 }
 
@@ -119,7 +119,7 @@ export function NovoFeedbackDialog({
   const bloqueioEdicao = emEdicao ? impedimentoEdicaoFeedback(inicial.status) : null;
   const podeSalvar = Boolean(avaliadoId && avaliadorId) && !salvando && !bloqueioEdicao;
 
-  const enviar = () => {
+  const enviar = async () => {
     if (!podeSalvar) return;
     const dados = {
       avaliado_id: avaliadoId,
@@ -138,7 +138,12 @@ export function NovoFeedbackDialog({
        */
       status: 'pendente',
     };
-    onSubmit(dados);
+    /* Item 11 da issue #571: fecha/limpa o formulário SÓ após o `onSuccess` da
+           gravação. Em erro de rede/validação o texto digitado permanece na tela e
+           o usuário pode reenviar a mesma tentativa (a chave de idempotência é
+           reutilizada pelo pai) — nunca se perde o que foi digitado. */
+        const concluido = await onSubmit(dados);
+        if (concluido === false) return;
     onOpenChange(false);
     if (!emEdicao) {
       setPontosFortes('');
