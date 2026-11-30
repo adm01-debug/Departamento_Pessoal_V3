@@ -31,11 +31,11 @@
           "usename": "supabase_admin"
         }
       ],
-      "database_bytes": 77737107,
+      "database_bytes": 77753491,
       "queues": [],
       "schema_bytes": [
         {
-          "bytes": 38215680,
+          "bytes": 38223872,
           "schema": "public"
         }
       ],
@@ -58,12 +58,12 @@
           "total_ms": 1230597
         },
         {
-          "calls": 1088,
-          "mean_ms": 635.83,
+          "calls": 1090,
+          "mean_ms": 634.89,
           "query": "SELECT n.nspname AS schema, c.relname AS \"table\", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS \"default\", NULLIF(",
           "role": "ci_auditor",
-          "rows": 5381997,
-          "total_ms": 691782
+          "rows": 5392273,
+          "total_ms": 692031
         },
         {
           "calls": 1463,
@@ -74,12 +74,12 @@
           "total_ms": 466415
         },
         {
-          "calls": 1089,
-          "mean_ms": 327.65,
+          "calls": 1091,
+          "mean_ms": 327.07,
           "query": "SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE",
           "role": "ci_auditor",
           "rows": 0,
-          "total_ms": 356808
+          "total_ms": 356833
         },
         {
           "calls": 1916,
@@ -90,36 +90,36 @@
           "total_ms": 315734
         },
         {
-          "calls": 1089,
-          "mean_ms": 271.05,
+          "calls": 1091,
+          "mean_ms": 270.8,
           "query": "SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o",
           "role": "ci_auditor",
-          "rows": 9010,
-          "total_ms": 295172
+          "rows": 9030,
+          "total_ms": 295444
         },
         {
-          "calls": 1089,
-          "mean_ms": 180.89,
+          "calls": 1091,
+          "mean_ms": 180.69,
           "query": "SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 ELSE $3 END AS kind, pg_get_viewdef(c.oid, $4) AS definition, c.reloptions AS options, pg_get_userbyid(c.relowner) AS owner, obj_description(c",
           "role": "ci_auditor",
-          "rows": 58613,
-          "total_ms": 196992
+          "rows": 58735,
+          "total_ms": 197130
         },
         {
-          "calls": 1089,
-          "mean_ms": 148.73,
+          "calls": 1091,
+          "mean_ms": 148.5,
           "query": "SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 END AS kind, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, pg_get_userbyid(c.relowner)",
           "role": "ci_auditor",
-          "rows": 426063,
-          "total_ms": 161965
+          "rows": 426865,
+          "total_ms": 162014
         },
         {
-          "calls": 1089,
-          "mean_ms": 142,
+          "calls": 1091,
+          "mean_ms": 141.82,
           "query": "SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH",
           "role": "ci_auditor",
-          "rows": 440251,
-          "total_ms": 154643
+          "rows": 441119,
+          "total_ms": 154727
         },
         {
           "calls": 480,
@@ -130,12 +130,12 @@
           "total_ms": 154412
         },
         {
-          "calls": 1089,
-          "mean_ms": 138,
+          "calls": 1091,
+          "mean_ms": 137.92,
           "query": "SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.",
           "role": "ci_auditor",
-          "rows": 426063,
-          "total_ms": 150277
+          "rows": 426865,
+          "total_ms": 150466
         },
         {
           "calls": 1434,
@@ -146,20 +146,20 @@
           "total_ms": 145738
         },
         {
-          "calls": 1089,
-          "mean_ms": 110.85,
+          "calls": 1091,
+          "mean_ms": 110.82,
           "query": "SELECT n.nspname AS schema, t.relname AS \"table\", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth",
           "role": "ci_auditor",
-          "rows": 1437635,
-          "total_ms": 120714
+          "rows": 1440405,
+          "total_ms": 120909
         },
         {
-          "calls": 638,
-          "mean_ms": 121.5,
+          "calls": 640,
+          "mean_ms": 121.35,
           "query": "SELECT n.nspname AS schema, c.relname AS \"table\", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai",
           "role": "ci_auditor",
-          "rows": 862227,
-          "total_ms": 77517
+          "rows": 865009,
+          "total_ms": 77664
         }
       ]
     },
@@ -691,7 +691,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_audit_log_created_at",
-        "scans": 22500,
+        "scans": 22522,
         "schema": "public",
         "table": "audit_log"
       },
@@ -808,7 +808,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_audit_unified_occurred_desc",
-        "scans": 367,
+        "scans": 371,
         "schema": "public",
         "table": "audit_log_unified"
       },
@@ -1654,7 +1654,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_blocked_ips_expires",
-        "scans": 848,
+        "scans": 849,
         "schema": "public",
         "table": "blocked_ips"
       },
@@ -6199,7 +6199,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_folha_lock_conflicts_folha",
-        "scans": 1050,
+        "scans": 1051,
         "schema": "public",
         "table": "folha_lock_conflicts"
       },
@@ -6892,7 +6892,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_idempotency_expires",
-        "scans": 3259,
+        "scans": 3261,
         "schema": "public",
         "table": "idempotency_keys"
       },
@@ -6919,7 +6919,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_idempotency_status",
-        "scans": 12966,
+        "scans": 12968,
         "schema": "public",
         "table": "idempotency_keys"
       },
@@ -7342,7 +7342,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_login_attempts_email_created",
-        "scans": 5,
+        "scans": 6,
         "schema": "public",
         "table": "login_attempts"
       },
@@ -7792,7 +7792,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_metricas_processamento_timestamp_desc",
-        "scans": 38699,
+        "scans": 38700,
         "schema": "public",
         "table": "metricas_processamento"
       },
@@ -8647,7 +8647,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_periodos_aquisitivos_colaborador_id",
-        "scans": 1627,
+        "scans": 1643,
         "schema": "public",
         "table": "periodos_aquisitivos"
       },
@@ -8890,7 +8890,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_pii_access_logs_tabela_ts",
-        "scans": 72,
+        "scans": 73,
         "schema": "public",
         "table": "pii_access_logs"
       },
@@ -9898,7 +9898,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_query_telemetry_created_at",
-        "scans": 122591,
+        "scans": 122596,
         "schema": "public",
         "table": "query_telemetry"
       },
@@ -9907,7 +9907,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_query_telemetry_empresa_created",
-        "scans": 84199,
+        "scans": 84203,
         "schema": "public",
         "table": "query_telemetry"
       },
@@ -12635,7 +12635,7 @@
         "dead_rows": 54,
         "est_rows": 7326,
         "heap_bytes": 3866624,
-        "idx_scan": 1283,
+        "idx_scan": 1287,
         "index_bytes": 2719744,
         "last_autoanalyze": "2026-11-29T17:13:58.328132+00:00",
         "last_autovacuum": "2026-11-22T20:05:46.486359+00:00",
@@ -12648,7 +12648,7 @@
         "dead_rows": 0,
         "est_rows": 4168,
         "heap_bytes": 1417216,
-        "idx_scan": 76,
+        "idx_scan": 77,
         "index_bytes": 1179648,
         "last_autoanalyze": "2026-11-26T17:50:32.338504+00:00",
         "last_autovacuum": "2026-11-21T14:54:08.326962+00:00",
@@ -12661,7 +12661,7 @@
         "dead_rows": 0,
         "est_rows": 3628,
         "heap_bytes": 532480,
-        "idx_scan": 83,
+        "idx_scan": 84,
         "index_bytes": 1810432,
         "last_autoanalyze": "2026-11-26T23:04:39.566109+00:00",
         "last_autovacuum": "2026-11-23T15:56:10.818340+00:00",
@@ -12674,7 +12674,7 @@
         "dead_rows": 40,
         "est_rows": 1105,
         "heap_bytes": 958464,
-        "idx_scan": 23017,
+        "idx_scan": 23039,
         "index_bytes": 557056,
         "last_autoanalyze": "2026-11-26T17:30:31.801175+00:00",
         "last_autovacuum": "2026-11-26T11:41:23.943684+00:00",
@@ -12693,7 +12693,7 @@
         "last_autovacuum": "2026-11-29T22:34:04.587960+00:00",
         "name": "rate_limits",
         "schema": "public",
-        "seq_scan": 1486,
+        "seq_scan": 1488,
         "total_bytes": 1269760
       },
       {
@@ -12712,7 +12712,7 @@
       {
         "dead_rows": 0,
         "est_rows": 4028,
-        "heap_bytes": 630784,
+        "heap_bytes": 638976,
         "idx_scan": 19,
         "index_bytes": 253952,
         "last_autoanalyze": "2026-11-25T04:00:43.272295+00:00",
@@ -12720,7 +12720,7 @@
         "name": "sec_policy_regressions",
         "schema": "public",
         "seq_scan": 5,
-        "total_bytes": 925696
+        "total_bytes": 933888
       },
       {
         "dead_rows": 4,
@@ -12732,7 +12732,7 @@
         "last_autovacuum": null,
         "name": "colaboradores",
         "schema": "public",
-        "seq_scan": 96674,
+        "seq_scan": 96676,
         "total_bytes": 466944
       },
       {
@@ -12778,7 +12778,7 @@
         "dead_rows": 42,
         "est_rows": 125,
         "heap_bytes": 73728,
-        "idx_scan": 222530,
+        "idx_scan": 222539,
         "index_bytes": 147456,
         "last_autoanalyze": "2026-11-23T15:56:12.628601+00:00",
         "last_autovacuum": "2026-11-23T15:56:12.595887+00:00",
@@ -12797,7 +12797,7 @@
         "last_autovacuum": null,
         "name": "batidas_ponto",
         "schema": "public",
-        "seq_scan": 8041,
+        "seq_scan": 8042,
         "total_bytes": 229376
       },
       {
@@ -12810,7 +12810,7 @@
         "last_autovacuum": "2026-11-24T01:18:04.510643+00:00",
         "name": "folhas_pagamento",
         "schema": "public",
-        "seq_scan": 1792,
+        "seq_scan": 1793,
         "total_bytes": 229376
       },
       {
@@ -12823,7 +12823,7 @@
         "last_autovacuum": null,
         "name": "desligamentos",
         "schema": "public",
-        "seq_scan": 3628,
+        "seq_scan": 3629,
         "total_bytes": 212992
       },
       {
@@ -12836,7 +12836,7 @@
         "last_autovacuum": null,
         "name": "ferias",
         "schema": "public",
-        "seq_scan": 1879,
+        "seq_scan": 1882,
         "total_bytes": 212992
       },
       {
@@ -12849,7 +12849,7 @@
         "last_autovacuum": null,
         "name": "asos",
         "schema": "public",
-        "seq_scan": 55,
+        "seq_scan": 56,
         "total_bytes": 204800
       },
       {
@@ -12888,7 +12888,7 @@
         "last_autovacuum": null,
         "name": "afastamentos",
         "schema": "public",
-        "seq_scan": 325,
+        "seq_scan": 326,
         "total_bytes": 180224
       },
       {
@@ -12953,7 +12953,7 @@
         "last_autovacuum": null,
         "name": "sst_cat",
         "schema": "public",
-        "seq_scan": 49,
+        "seq_scan": 50,
         "total_bytes": 163840
       },
       {
@@ -13005,7 +13005,7 @@
         "last_autovacuum": null,
         "name": "cnab_remessas",
         "schema": "public",
-        "seq_scan": 1074,
+        "seq_scan": 1075,
         "total_bytes": 122880
       },
       {
@@ -13291,7 +13291,7 @@
         "last_autovacuum": null,
         "name": "holerites",
         "schema": "public",
-        "seq_scan": 58,
+        "seq_scan": 59,
         "total_bytes": 98304
       },
       {
@@ -13538,7 +13538,7 @@
         "last_autovacuum": null,
         "name": "epis_entregas",
         "schema": "public",
-        "seq_scan": 39,
+        "seq_scan": 40,
         "total_bytes": 81920
       },
       {
@@ -13655,7 +13655,7 @@
         "last_autovacuum": null,
         "name": "esocial_eventos",
         "schema": "public",
-        "seq_scan": 52454,
+        "seq_scan": 52455,
         "total_bytes": 73728
       },
       {
@@ -13837,14 +13837,14 @@
         "last_autovacuum": null,
         "name": "medidas_disciplinares",
         "schema": "public",
-        "seq_scan": 59,
+        "seq_scan": 60,
         "total_bytes": 65536
       },
       {
         "dead_rows": 0,
         "est_rows": 0,
         "heap_bytes": 8192,
-        "idx_scan": 38699,
+        "idx_scan": 38700,
         "index_bytes": 49152,
         "last_autoanalyze": null,
         "last_autovacuum": null,
@@ -13883,13 +13883,13 @@
         "dead_rows": 49,
         "est_rows": 0,
         "heap_bytes": 8192,
-        "idx_scan": 1672,
+        "idx_scan": 1688,
         "index_bytes": 49152,
         "last_autoanalyze": null,
         "last_autovacuum": null,
         "name": "periodos_aquisitivos",
         "schema": "public",
-        "seq_scan": 122,
+        "seq_scan": 123,
         "total_bytes": 65536
       },
       {
@@ -14149,7 +14149,7 @@
         "last_autovacuum": null,
         "name": "dp_retention_policy",
         "schema": "public",
-        "seq_scan": 556,
+        "seq_scan": 560,
         "total_bytes": 57344
       },
       {
@@ -14182,13 +14182,13 @@
         "dead_rows": 0,
         "est_rows": 0,
         "heap_bytes": 0,
-        "idx_scan": 16226,
+        "idx_scan": 16230,
         "index_bytes": 49152,
         "last_autoanalyze": null,
         "last_autovacuum": null,
         "name": "idempotency_keys",
         "schema": "public",
-        "seq_scan": 16468,
+        "seq_scan": 16470,
         "total_bytes": 57344
       },
       {
@@ -14201,7 +14201,7 @@
         "last_autovacuum": null,
         "name": "logs_sistema",
         "schema": "public",
-        "seq_scan": 152,
+        "seq_scan": 153,
         "total_bytes": 57344
       },
       {
@@ -14214,7 +14214,7 @@
         "last_autovacuum": null,
         "name": "security_alerts",
         "schema": "public",
-        "seq_scan": 730,
+        "seq_scan": 731,
         "total_bytes": 57344
       },
       {
@@ -14273,7 +14273,7 @@
         "dead_rows": 0,
         "est_rows": 0,
         "heap_bytes": 0,
-        "idx_scan": 863,
+        "idx_scan": 864,
         "index_bytes": 40960,
         "last_autoanalyze": null,
         "last_autovacuum": null,
@@ -14396,7 +14396,7 @@
         "last_autovacuum": null,
         "name": "documentos_assinatura",
         "schema": "public",
-        "seq_scan": 39,
+        "seq_scan": 40,
         "total_bytes": 49152
       },
       {
@@ -14578,7 +14578,7 @@
         "last_autovacuum": null,
         "name": "pii_access_alerts",
         "schema": "public",
-        "seq_scan": 24,
+        "seq_scan": 25,
         "total_bytes": 49152
       },
       {
@@ -15111,7 +15111,7 @@
         "last_autovacuum": null,
         "name": "login_rate_limits",
         "schema": "public",
-        "seq_scan": 310,
+        "seq_scan": 312,
         "total_bytes": 40960
       },
       {
@@ -15657,7 +15657,7 @@
         "last_autovacuum": null,
         "name": "govbr_auth_state",
         "schema": "public",
-        "seq_scan": 100,
+        "seq_scan": 101,
         "total_bytes": 32768
       },
       {
@@ -16691,7 +16691,7 @@
         "dead_rows": 0,
         "est_rows": 0,
         "heap_bytes": 0,
-        "idx_scan": 1051,
+        "idx_scan": 1052,
         "index_bytes": 16384,
         "last_autoanalyze": null,
         "last_autovacuum": null,
@@ -17620,7 +17620,7 @@
         "last_autovacuum": null,
         "name": "geo_blocked_attempts",
         "schema": "public",
-        "seq_scan": 1042,
+        "seq_scan": 1043,
         "total_bytes": 16384
       },
       {
