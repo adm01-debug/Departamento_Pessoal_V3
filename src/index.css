@@ -57,6 +57,13 @@
     --warning-foreground: 240 20% 10%;
     --info: 199 89% 48%;
     --info-foreground: 0 0% 100%;
+    /* Vermelho vibrante das ações destrutivas de Horas Extras e veredito
+       translúcido do histórico (design do Muri). Consumidos por `bg-danger*`
+       e `text-status-*` do tailwind.config.js. */
+    --danger-primary: 0 72% 51%;
+    --danger-hover: 0 66% 44%;
+    --status-aprovada: 142 71% 38%;
+    --status-rejeitada: 0 72% 51%;
     --border: 240 8% 87%;
     --input: 240 8% 87%;
     --ring: 68 100% 48%;
@@ -192,6 +199,10 @@
     --warning-foreground: 240 20% 6%;
     --info: 199 89% 50%;
     --info-foreground: 60 10% 92%;
+    --danger-primary: 0 84% 60%;
+    --danger-hover: 0 78% 52%;
+    --status-aprovada: 142 76% 40%;
+    --status-rejeitada: 0 84% 60%;
     --border: 216 37% 16%;
     --input: 216 37% 16%;
     --ring: 68 100% 48%;
