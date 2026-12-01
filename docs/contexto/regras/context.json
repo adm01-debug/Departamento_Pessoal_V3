@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2e16d32cc49b84f461907a6743b7d2ffa324a6eb",
+  "sha": "e78f9bbd088bc14ae78f23da489595eb27cc327f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-11-30 18:58 UTC",
+  "generated_at": "2026-12-01 11:25 UTC",
   "files_total": 4313,
   "code_files": 3686,
-  "code_lines": 548132
+  "code_lines": 548147
  },
  "version": "1.3.2",
- "facts_hash": "f61904d5e4bcfcf6",
+ "facts_hash": "4538f17d2b5013b3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -105169,7 +105169,7 @@
   {
    "module": "src/components",
    "files": 1169,
-   "lines": 223539,
+   "lines": 223554,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -282774,8 +282774,14 @@
   },
   "src/components/__tests__/FeriasRelatorioDialog.test.tsx": {
    "path": "src/components/__tests__/FeriasRelatorioDialog.test.tsx",
-   "lines": 107,
+   "lines": 122,
    "is_test": true,
+   "rule_comments": [
+    "código. Fixar o relógio mantém a asserção sobre a regra, não sobre o calendário."
+   ],
+   "temporal": [
+    "// `subMonths(new Date(), 6)` (FeriasRelatorioDialog.tsx:30-32). Com MOCK_DATA em"
+   ],
    "tests": [
     "FeriasRelatorioDialog",
     "renders Relatório PDF trigger button",
@@ -350744,10 +350750,19 @@
   }
  },
  "git": {
-  "sha": "2e16d32cc49b84f461907a6743b7d2ffa324a6eb",
+  "sha": "e78f9bbd088bc14ae78f23da489595eb27cc327f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "e78f9bb",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: fixa o relogio no teste do relatorio de ferias (#940)",
+    "files": [
+     "src/components/__tests__/FeriasRelatorioDialog.test.tsx"
+    ]
+   },
    {
     "sha": "2e16d32",
     "date": "2026-11-30",
@@ -351120,23 +351135,12 @@
      "src/components/avaliacao/nineBoxMock.ts",
      "src/pages/AvaliacaoPage.tsx"
     ]
-   },
-   {
-    "sha": "8697240",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: prevent_empty_empresa_id compara uuid com text e para de derrubar toda escrita (#897)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261125200000_fix_prevent_empty_empresa_id_uuid_cast.sql",
-     "supabase/migrations/20261125200000_fix_prevent_empty_empresa_id_uuid_cast.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    7
+    6
    ],
    [
     "scripts/.bundle-budget.json",
@@ -351183,6 +351187,10 @@
     2
    ],
    [
+    "src/components/__tests__/FeriasRelatorioDialog.test.tsx",
+    1
+   ],
+   [
     "src/components/__tests__/FeedbackEdicao.test.tsx",
     1
    ],
@@ -351208,10 +351216,6 @@
    ],
    [
     "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
-    1
-   ],
-   [
-    "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql",
     1
    ]
   ]

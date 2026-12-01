@@ -2213,7 +2213,7 @@
   {
    "arquivo": "src/components/__tests__/FeriasRelatorioDialog.test.tsx",
    "tipo": "unit",
-   "linhas": 107,
+   "linhas": 122,
    "testa": [
     "src/components/ferias/FeriasRelatorioDialog.tsx",
     "src/types/entities.ts",

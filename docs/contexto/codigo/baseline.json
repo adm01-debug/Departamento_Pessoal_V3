@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2e16d32cc49b84f461907a6743b7d2ffa324a6eb",
+  "commit": "e78f9bbd088bc14ae78f23da489595eb27cc327f",
   "branch": "main",
-  "data_commit": "2026-11-30T15:55:30-03:00",
+  "data_commit": "2026-12-01T08:21:10-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "e78f9bb",
+    "data": "2026-12-01",
+    "assunto": "fix: fixa o relogio no teste do relatorio de ferias (#940)"
+   },
    {
     "sha": "2e16d32",
     "data": "2026-11-30",
@@ -126,18 +131,13 @@
     "sha": "cd4ba1a",
     "data": "2026-11-26",
     "assunto": "fix: compara storage.objects.owner (uuid) com auth.uid() sem cast para text (#902)"
-   },
-   {
-    "sha": "1c25596",
-    "data": "2026-11-26",
-    "assunto": "infra: cria as policies de Storage que faltam em 8 buckets usados pelo app (#901)"
    }
   ],
-  "arquivos_mudados_7d": 682,
+  "arquivos_mudados_7d": 657,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 397
+    "mudancas": 398
    },
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 89
+    "mudancas": 86
    },
    {
     "pasta": "src/components/recrutamento",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 18
+    "mudancas": 17
    },
    {
     "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
@@ -234,10 +234,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/ColaboradorDetalhesPage.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 8
    },
@@ -247,6 +243,10 @@
    },
    {
     "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/ColaboradorDetalhesPage.tsx",
     "mudancas": 8
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4299,
   "arquivos_codigo": 2331,
-  "linhas_codigo": 472323,
+  "linhas_codigo": 472338,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -644,7 +644,7 @@
   },
   "src/components": {
    "arquivos": 1169,
-   "linhas": 223539
+   "linhas": 223554
   },
   "src/constants": {
    "arquivos": 7,
