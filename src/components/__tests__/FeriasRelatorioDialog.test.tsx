@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { describe, it, expect, vi } from 'vitest';
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
 vi.mock('@/components/ui/dialog', () => ({
@@ -64,6 +64,21 @@ const MOCK_DATA: Ferias[] = [
 ];
 
 describe('FeriasRelatorioDialog', () => {
+  // O filtro padrão do diálogo é "Últimos 6 meses" e compara `data_inicio` com
+  // `subMonths(new Date(), 6)` (FeriasRelatorioDialog.tsx:30-32). Com MOCK_DATA em
+  // datas fixas, o resultado passava a depender do dia em que a suíte rodasse: em
+  // 2026-12-01 o corte alcançou exatamente 2026-06-01 e o `isAfter` estrito passou a
+  // excluir o registro de "João Silva", quebrando o teste sem nenhuma mudança de
+  // código. Fixar o relógio mantém a asserção sobre a regra, não sobre o calendário.
+  beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date('2026-06-15T12:00:00Z'));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   it('renders Relatório PDF trigger button', () => {
     render(<FeriasRelatorioDialog stats={MOCK_STATS} data={[]} />);
     expect(screen.getByRole('button', { name: /Relat.*rio PDF/i })).toBeInTheDocument();
