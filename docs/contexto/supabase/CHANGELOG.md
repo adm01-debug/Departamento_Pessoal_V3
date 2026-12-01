@@ -2,6 +2,16 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 00:49 UTC
+
+- **colunas** adicionado (10): `public.dp_audit_log_2027_02.actor_role`, `public.dp_audit_log_2027_02.actor_user_id`, `public.dp_audit_log_2027_02.created_at`, `public.dp_audit_log_2027_02.event`, `public.dp_audit_log_2027_02.event_type`, `public.dp_audit_log_2027_02.id`, `public.dp_audit_log_2027_02.ip_address`, `public.dp_audit_log_2027_02.payload`, `public.dp_audit_log_2027_02.request_id`, `public.dp_audit_log_2027_02.session_id`
+- **constraints** adicionado (6): `public.dp_audit_log_2027_02.dp_audit_log_2027_02_pkey`, `public.dp_audit_log_2027_02.dp_audit_log_actor_role_valid`, `public.dp_audit_log_2027_02.dp_audit_log_event_length`, `public.dp_audit_log_2027_02.dp_audit_log_event_nonempty`, `public.dp_audit_log_2027_02.dp_audit_log_event_type_valid`, `public.dp_audit_log_2027_02.dp_audit_log_payload_must_be_object`
+- **functions** alterado (2): `public.dp_audit_log_immutable()`, `public.dp_audit_log_prevent_future()`
+- **grants** adicionado (2): `public.dp_audit_log_2027_02:dp_mcp_role`, `public.dp_audit_log_2027_02:service_role`
+- **indexes** adicionado (8): `public.dp_audit_log_2027_02_actor_user_id_idx`, `public.dp_audit_log_2027_02_created_at_idx`, `public.dp_audit_log_2027_02_event_idx`, `public.dp_audit_log_2027_02_event_type_idx`, `public.dp_audit_log_2027_02_ip_address_idx`, `public.dp_audit_log_2027_02_payload_idx`, `public.dp_audit_log_2027_02_pkey`, `public.dp_audit_log_2027_02_request_id_idx`
+- **tabelas** adicionado (1): `public.dp_audit_log_2027_02`
+- **triggers** adicionado (3): `public.dp_audit_log_2027_02.dp_audit_log_integrity_check`, `public.dp_audit_log_2027_02.dp_audit_log_no_delete`, `public.dp_audit_log_2027_02.dp_audit_log_no_update`
+
 ## 2026-11-30 14:16 UTC
 
 - **realtime** removido (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_26`

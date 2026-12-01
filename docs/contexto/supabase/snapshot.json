@@ -20729,6 +20729,136 @@
       },
       {
         "comment": null,
+        "default": "gen_random_uuid()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "event",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "'system'::text",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "event_type",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "actor_user_id",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "actor_role",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ip_address",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02",
+        "type": "inet"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "request_id",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "session_id",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "payload",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02",
+        "type": "jsonb"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": false,
+        "position": 10,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
         "default": null,
         "generated": null,
         "identity": null,
@@ -75029,6 +75159,109 @@
       },
       {
         "columns": [
+          "id",
+          "created_at"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (id, created_at)",
+        "name": "dp_audit_log_2027_02_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "actor_role"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (actor_role IS NULL OR (actor_role = ANY (ARRAY['colaborador'::text, 'gestor'::text, 'rh'::text, 'admin'::text, 'sistema'::text, 'auditoria'::text])))",
+        "name": "dp_audit_log_actor_role_valid",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "event"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(event) <= 200)",
+        "name": "dp_audit_log_event_length",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "event"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (length(TRIM(BOTH FROM event)) > 0)",
+        "name": "dp_audit_log_event_nonempty",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "event_type"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (event_type = ANY (ARRAY['system'::text, 'user'::text, 'admin'::text, 'compliance'::text, 'security'::text, 'error'::text]))",
+        "name": "dp_audit_log_event_type_valid",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
+          "payload"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (payload IS NULL OR jsonb_typeof(payload) = 'object'::text)",
+        "name": "dp_audit_log_payload_must_be_object",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02",
+        "type": "CHECK",
+        "validated": true
+      },
+      {
+        "columns": [
           "actor_role"
         ],
         "deferrable": false,
@@ -95567,6 +95800,8 @@
             "public.dp_audit_log_2026_12.dp_audit_log_no_update",
             "public.dp_audit_log_2027_01.dp_audit_log_no_delete",
             "public.dp_audit_log_2027_01.dp_audit_log_no_update",
+            "public.dp_audit_log_2027_02.dp_audit_log_no_delete",
+            "public.dp_audit_log_2027_02.dp_audit_log_no_update",
             "public.dp_audit_log_default.dp_audit_log_no_delete",
             "public.dp_audit_log_default.dp_audit_log_no_update"
           ],
@@ -95621,6 +95856,7 @@
             "public.dp_audit_log_2026_11.dp_audit_log_integrity_check",
             "public.dp_audit_log_2026_12.dp_audit_log_integrity_check",
             "public.dp_audit_log_2027_01.dp_audit_log_integrity_check",
+            "public.dp_audit_log_2027_02.dp_audit_log_integrity_check",
             "public.dp_audit_log_default.dp_audit_log_integrity_check"
           ],
           "views": []
@@ -114665,6 +114901,18 @@
           "table": "dp_audit_log_2027_01"
         },
         {
+          "grantee": "dp_mcp_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "dp_audit_log_2027_02"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "dp_audit_log_2027_02"
+        },
+        {
           "grantee": "authenticated",
           "privileges": "MAINTAIN, SELECT",
           "schema": "public",
@@ -129210,6 +129458,119 @@
         "predicate": "(request_id IS NOT NULL)",
         "schema": "public",
         "table": "dp_audit_log_2027_01"
+      },
+      {
+        "columns": [
+          "actor_user_id"
+        ],
+        "definition": "CREATE INDEX dp_audit_log_2027_02_actor_user_id_idx ON public.dp_audit_log_2027_02 USING btree (actor_user_id) WHERE (actor_user_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "dp_audit_log_2027_02_actor_user_id_idx",
+        "predicate": "(actor_user_id IS NOT NULL)",
+        "schema": "public",
+        "table": "dp_audit_log_2027_02"
+      },
+      {
+        "columns": [
+          "created_at"
+        ],
+        "definition": "CREATE INDEX dp_audit_log_2027_02_created_at_idx ON public.dp_audit_log_2027_02 USING btree (created_at DESC)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "dp_audit_log_2027_02_created_at_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02"
+      },
+      {
+        "columns": [
+          "event"
+        ],
+        "definition": "CREATE INDEX dp_audit_log_2027_02_event_idx ON public.dp_audit_log_2027_02 USING btree (event)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "dp_audit_log_2027_02_event_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02"
+      },
+      {
+        "columns": [
+          "event_type"
+        ],
+        "definition": "CREATE INDEX dp_audit_log_2027_02_event_type_idx ON public.dp_audit_log_2027_02 USING btree (event_type)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "dp_audit_log_2027_02_event_type_idx",
+        "predicate": null,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02"
+      },
+      {
+        "columns": [
+          "ip_address"
+        ],
+        "definition": "CREATE INDEX dp_audit_log_2027_02_ip_address_idx ON public.dp_audit_log_2027_02 USING btree (ip_address) WHERE (ip_address IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "dp_audit_log_2027_02_ip_address_idx",
+        "predicate": "(ip_address IS NOT NULL)",
+        "schema": "public",
+        "table": "dp_audit_log_2027_02"
+      },
+      {
+        "columns": [
+          "payload"
+        ],
+        "definition": "CREATE INDEX dp_audit_log_2027_02_payload_idx ON public.dp_audit_log_2027_02 USING gin (payload) WHERE (payload IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "gin",
+        "name": "dp_audit_log_2027_02_payload_idx",
+        "predicate": "(payload IS NOT NULL)",
+        "schema": "public",
+        "table": "dp_audit_log_2027_02"
+      },
+      {
+        "columns": [
+          "id",
+          "created_at"
+        ],
+        "definition": "CREATE UNIQUE INDEX dp_audit_log_2027_02_pkey ON public.dp_audit_log_2027_02 USING btree (id, created_at)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "dp_audit_log_2027_02_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "dp_audit_log_2027_02"
+      },
+      {
+        "columns": [
+          "request_id"
+        ],
+        "definition": "CREATE INDEX dp_audit_log_2027_02_request_id_idx ON public.dp_audit_log_2027_02 USING btree (request_id) WHERE (request_id IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "dp_audit_log_2027_02_request_id_idx",
+        "predicate": "(request_id IS NOT NULL)",
+        "schema": "public",
+        "table": "dp_audit_log_2027_02"
       },
       {
         "columns": [
@@ -161900,6 +162261,21 @@
         "from_extension": false,
         "is_partition": true,
         "kind": "table",
+        "name": "dp_audit_log_2027_02",
+        "owner": "postgres",
+        "parent": "public.dp_audit_log",
+        "partition_bound": "FOR VALUES FROM ('2027-02-01 00:00:00+00') TO ('2027-03-01 00:00:00+00')",
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": true,
+        "kind": "table",
         "name": "dp_audit_log_default",
         "owner": "postgres",
         "parent": "public.dp_audit_log",
@@ -168222,6 +168598,39 @@
         "schema": "public",
         "status": "enabled",
         "table": "dp_audit_log_2027_01",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER dp_audit_log_integrity_check BEFORE INSERT ON dp_audit_log_2027_02 FOR EACH ROW EXECUTE FUNCTION dp_audit_log_prevent_future()",
+        "events": "INSERT",
+        "function": "public.dp_audit_log_prevent_future",
+        "level": "ROW",
+        "name": "dp_audit_log_integrity_check",
+        "schema": "public",
+        "status": "enabled",
+        "table": "dp_audit_log_2027_02",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER dp_audit_log_no_delete BEFORE DELETE ON dp_audit_log_2027_02 FOR EACH ROW EXECUTE FUNCTION dp_audit_log_immutable()",
+        "events": "DELETE",
+        "function": "public.dp_audit_log_immutable",
+        "level": "ROW",
+        "name": "dp_audit_log_no_delete",
+        "schema": "public",
+        "status": "enabled",
+        "table": "dp_audit_log_2027_02",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER dp_audit_log_no_update BEFORE UPDATE ON dp_audit_log_2027_02 FOR EACH ROW EXECUTE FUNCTION dp_audit_log_immutable()",
+        "events": "UPDATE",
+        "function": "public.dp_audit_log_immutable",
+        "level": "ROW",
+        "name": "dp_audit_log_no_update",
+        "schema": "public",
+        "status": "enabled",
+        "table": "dp_audit_log_2027_02",
         "timing": "BEFORE"
       },
       {

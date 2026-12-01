@@ -463,6 +463,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.dp_audit_log_2026_12 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.dp_audit_log_2027_01 | dp_mcp_role | SELECT |
 | public.dp_audit_log_2027_01 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.dp_audit_log_2027_02 | dp_mcp_role | SELECT |
+| public.dp_audit_log_2027_02 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.dp_audit_log_colaborador | authenticated | MAINTAIN, SELECT |
 | public.dp_audit_log_colaborador | dp_mcp_role | SELECT |
 | public.dp_audit_log_colaborador | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |

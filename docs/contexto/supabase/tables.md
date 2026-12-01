@@ -124,6 +124,7 @@ Um arquivo por tabela em `tables/<schema>/<tabela>.md` (colunas, constraints, í
 | [public.dp_audit_log_2026_11](tables/public/dp_audit_log_2026_11.md) | table (partição) | sim | 0 | 10 | não |  |
 | [public.dp_audit_log_2026_12](tables/public/dp_audit_log_2026_12.md) | table (partição) | sim | 0 | 10 | não |  |
 | [public.dp_audit_log_2027_01](tables/public/dp_audit_log_2027_01.md) | table (partição) | sim | 0 | 10 | não |  |
+| [public.dp_audit_log_2027_02](tables/public/dp_audit_log_2027_02.md) | table (partição) | sim | 0 | 10 | não |  |
 | [public.dp_audit_log_default](tables/public/dp_audit_log_default.md) | table (partição) | sim | 0 | 10 | não |  |
 | [public.dp_backup_runbook](tables/public/dp_backup_runbook.md) | table | sim | 1 | 7 | não | Runbook de backup/restore E migracao de secrets. Ver steps 10-14 para Item 7. STATUS Item 7: Chave PII migrada para Vault (vault.secrets.dp_pii_master_key). PENDENTE: DATABASE_URL e SERVICE_ROLE_KEY ainda em plaintext no compose da stack 182. Migracao para Docker Secrets requer modificacao do MCP para ler _FILE suffix. |
 | [public.dp_data_catalog](tables/public/dp_data_catalog.md) | table | sim | 2 | 13 | não | Inventário de dados pessoais (Data Map) — LGPD Art. 37. Obrigatório manter atualizado. Auditado pelo Encarregado (DPO). |
