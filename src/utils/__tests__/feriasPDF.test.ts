@@ -54,7 +54,7 @@ const sampleSolicitacao: Ferias = {
   id: 'f1',
   colaborador_id: 'c1',
   empresa_id: 'e1',
-  status: 'pendente',
+  status: 'solicitada',
   colaborador: { nome_completo: 'João Silva', cpf: '123.456.789-00', cargo: 'Dev', departamento: 'TI' },
   data_inicio: '2024-07-01',
   data_fim: '2024-07-30',
@@ -179,7 +179,7 @@ describe('feriasPDF.gerarRelatorioKPIs', () => {
     await feriasPDF.gerarRelatorioKPIs(KPI, [sampleSolicitacao]);
     const detail = mockAutoTable.mock.calls[1]?.[1] as { body: string[][] };
     expect(detail.body[0]?.[0]).toBe('JOÃO SILVA');
-    expect(detail.body[0]?.[4]).toBe('PENDENTE');
+    expect(detail.body[0]?.[4]).toBe('SOLICITADA');
   });
 
   it('usa fallback LOVABLE HR sem empresa', async () => {
@@ -198,8 +198,8 @@ describe('feriasPDF.gerarRelatorioKPIs', () => {
   });
 
   it('inclui linha de filtros quando search/status informados', async () => {
-    await feriasPDF.gerarRelatorioKPIs(KPI, [], { search: 'joao', status: 'pendente' });
+    await feriasPDF.gerarRelatorioKPIs(KPI, [], { search: 'joao', status: 'solicitada' });
     const texts = mockText.mock.calls.map((c) => String(c[0]));
-    expect(texts.some((t) => t.includes('Busca: "joao"') && t.includes('Status: pendente'))).toBe(true);
+    expect(texts.some((t) => t.includes('Busca: "joao"') && t.includes('Status: solicitada'))).toBe(true);
   });
 });

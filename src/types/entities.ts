@@ -104,20 +104,18 @@ export interface Ferias {
   colaborador_id: string;
   data_inicio: string;
   data_fim: string;
+  // Espelha o mapa de transicoes de trg_ferias_status_transition no banco.
   status:
-    | 'pendente'
-    | 'solicitada'
-    | 'programada'
+    | 'solicitada' /* estado inicial */
+    | 'em_analise'
+    | 'pendente_aprovacao'
     | 'aprovada'
-    | 'aprovado'
     | 'rejeitada'
-    | 'em_gozo'
-    | 'gozando'
-    | 'em_andamento'
-    | 'concluida'
-    | 'vencida'
     | 'cancelada'
-    | 'paga';
+    | 'agendada'
+    | 'em_gozo'
+    | 'concluida'
+    | 'vencida';
   empresa_id: string;
   created_at?: string;
   colaborador_nome?: string;
