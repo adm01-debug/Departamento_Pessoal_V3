@@ -16,6 +16,26 @@ export function validateCanonicalDbUrl(raw) {
   if (!['postgres:', 'postgresql:'].includes(url.protocol)) {
     throw new Error('SUPABASE_DB_URL deve usar postgresql://');
   }
+  // O libpq e o parser de URL do Node discordam quando a autoridade tem mais de
+  // um `@`: o Node corta no ULTIMO (a senha fica com o `@` dentro e a URL passa
+  // como válida), o libpq corta no PRIMEIRO e o resto da autoridade vira host.
+  // Um host que começa com `@` é lido pelo libpq como socket Unix abstrato, e o
+  // psql morre com "Connection refused" sem nunca sair da máquina. Foi o que
+  // aconteceu em produção: `SUPABASE_DB_URL` aprovada por este validador e
+  // recusada pelo psql em todo workflow de banco, de 26/11 a 01/12/2026. Este
+  // gate só é honesto se os dois parsers lerem o mesmo host.
+  if (!raw.includes('://')) {
+    throw new Error('SUPABASE_DB_URL deve ter autoridade (postgresql://usuario:senha@host:porta/postgres)');
+  }
+  const autoridade = raw.slice(raw.indexOf('://') + 3).split(/[/?#]/, 1)[0];
+  const hostLibpq = autoridade.includes('@')
+    ? autoridade.slice(autoridade.indexOf('@') + 1)
+    : autoridade;
+  if (hostLibpq.toLowerCase() !== url.host.toLowerCase()) {
+    throw new Error(
+      'SUPABASE_DB_URL tem caractere sem escape na autoridade: o psql leria outro host. Use %40 no lugar de @, %3A no lugar de : e %2F no lugar de / dentro da senha',
+    );
+  }
   if (!url.password) throw new Error('SUPABASE_DB_URL não contém senha');
   if (url.pathname !== '/postgres') throw new Error('SUPABASE_DB_URL deve apontar para o database postgres');
   const sslmode = url.searchParams.get('sslmode');
