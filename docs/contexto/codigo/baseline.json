@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "874f8998431d27b221b05f432ee4eca2cedeaed8",
+  "commit": "25cec7928ccb4848684ddd44c0299073b30ad647",
   "branch": "main",
-  "data_commit": "2026-12-01T12:33:59-03:00",
+  "data_commit": "2026-12-01T14:37:02-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "25cec79",
+    "data": "2026-12-01",
+    "assunto": "fix: ferias com um vocabulario de status coerente com o mapa de transicoes (#946)"
+   },
    {
     "sha": "874f899",
     "data": "2026-12-01",
@@ -126,18 +131,13 @@
     "sha": "9af3c57",
     "data": "2026-11-26",
     "assunto": "feat: registra execucoes de backup e expoe painel de saude no Admin Operacao (#908)"
-   },
-   {
-    "sha": "c215d18",
-    "data": "2026-11-26",
-    "assunto": "fix: destrava o envio de documentos da contratacao publica e remove policies sem consumidor (#906)"
    }
   ],
-  "arquivos_mudados_7d": 355,
+  "arquivos_mudados_7d": 357,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 397
+    "mudancas": 393
    },
    {
     "pasta": "src/components/ui",
@@ -181,15 +181,15 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 39
+    "mudancas": 38
    },
    {
     "pasta": "src/utils/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
@@ -314,7 +314,7 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4306,
+  "arquivos_total": 4308,
   "arquivos_codigo": 2332,
   "linhas_codigo": 472480,
   "rotas": 117,
@@ -326,7 +326,7 @@
   "hooks": 128,
   "edge_functions": 68,
   "tabelas": 438,
-  "migrations": 1283,
+  "migrations": 1285,
   "cron_jobs": 43,
   "testes": 884,
   "workflows": 21,

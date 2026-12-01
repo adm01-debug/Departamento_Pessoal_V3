@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: ferias com um vocabulario de status coerente com o mapa de transicoes (#946)",
    "fix: app de ferias para de filtrar por status que o banco nunca aceita (#948)",
    "fix: validador recusa URL de banco que o psql leria com outro host (#947)",
    "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#939)",
-   "fix: recalculo de folha apaga os itens que sairam do calculo (#941)",
-   "chore: auditoria de QA completa + plano de correcao em 318 etapas (#938)"
+   "fix: recalculo de folha apaga os itens que sairam do calculo (#941)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

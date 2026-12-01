@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "874f8998431d27b221b05f432ee4eca2cedeaed8",
+  "sha": "25cec7928ccb4848684ddd44c0299073b30ad647",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-01 15:35 UTC",
-  "files_total": 4320,
-  "code_files": 3687,
-  "code_lines": 548289
+  "generated_at": "2026-12-01 17:37 UTC",
+  "files_total": 4322,
+  "code_files": 3689,
+  "code_lines": 548500
  },
  "version": "1.3.2",
- "facts_hash": "372a34b7910123ad",
+ "facts_hash": "2a8f207360279d32",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -388,7 +388,7 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1357,
+   ".sql": 1359,
    ".tsx": 1157,
    ".ts": 1031,
    ".mjs": 111,
@@ -74259,6 +74259,8 @@
    "supabase/migrations/20261126163000_indicadores_pessoal_rpc.verify.sql",
    "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
    "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql",
+   "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.sql",
+   "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.verify.sql",
    "supabase/rebaseline/20260831_corrected_public.sql",
    "supabase/rebaseline/20260831_security_remediation.sql",
    "supabase/rebaseline/20260831_storage_remediation.sql",
@@ -86759,6 +86761,22 @@
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "programacao_ferias_converter",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "programacao_ferias_converter",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.sql"
    },
    {
     "kind": "revoke",
@@ -107164,8 +107182,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1283,
-   "lines": 88963,
+   "files": 1285,
+   "lines": 89174,
    "tables": [
     "profiles",
     "recibos_ferias",
@@ -266032,6 +266050,22 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "programacao_ferias_converter",
+    "objkind": "function",
+    "roles": "PUBLIC, anon",
+    "src": "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "programacao_ferias_converter",
+    "objkind": "function",
+    "roles": "authenticated",
+    "src": "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "user_belongs_to_empresa",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -350456,6 +350490,14 @@
    "path": "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql",
    "lines": 43
   },
+  "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.sql": {
+   "path": "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.sql",
+   "lines": 148
+  },
+  "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.verify.sql": {
+   "path": "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.verify.sql",
+   "lines": 63
+  },
   "supabase/rebaseline/20260831_security_remediation.sql": {
    "path": "supabase/rebaseline/20260831_security_remediation.sql",
    "lines": 656,
@@ -350851,10 +350893,21 @@
   }
  },
  "git": {
-  "sha": "874f8998431d27b221b05f432ee4eca2cedeaed8",
+  "sha": "25cec7928ccb4848684ddd44c0299073b30ad647",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "25cec79",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: ferias com um vocabulario de status coerente com o mapa de transicoes (#946)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.sql",
+     "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.verify.sql"
+    ]
+   },
    {
     "sha": "874f899",
     "date": "2026-12-01",
@@ -351234,21 +351287,12 @@
      "supabase/migrations/20261126100000_grant_ci_auditor_migration_ledger.sql",
      "supabase/migrations/20261126100000_grant_ci_auditor_migration_ledger.verify.sql"
     ]
-   },
-   {
-    "sha": "cd4ba1a",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: compara storage.objects.owner (uuid) com auth.uid() sem cast para text (#902)",
-    "files": [
-     "supabase/migrations/20261126090000_storage_policies_buckets_app.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    5
+    6
    ],
    [
     "scripts/.bundle-budget.json",
@@ -351287,6 +351331,14 @@
     2
    ],
    [
+    "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.sql",
+    1
+   ],
+   [
+    "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.verify.sql",
+    1
+   ],
+   [
     "src/components/__tests__/AssinarAvisoDialog.test.tsx",
     1
    ],
@@ -351316,14 +351368,6 @@
    ],
    [
     "src/pages/PassivoTrabalhistaPage.tsx",
-    1
-   ],
-   [
-    "src/types/entities.ts",
-    1
-   ],
-   [
-    "src/utils/__tests__/feriasPDF.test.ts",
     1
    ]
   ]
