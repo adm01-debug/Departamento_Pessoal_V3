@@ -26,8 +26,21 @@ assert.equal(
   'verify-full',
 );
 
+// Regressão de produção (26/11 a 01/12/2026): com `@` sem escape na senha, o
+// Node corta no último `@` e aprova, o libpq corta no primeiro e le o host como
+// socket Unix ("@db.<ref>.supabase.co"). Senha com %40 continua valendo.
+assert.equal(
+  validateCanonicalDbUrl(
+    `postgresql://postgres:senha%40@db.${CANONICAL_PROJECT_REF}.supabase.co:5432/postgres?sslmode=require`,
+  ).connectionKind,
+  'direct',
+);
+
 for (const [label, value] of [
   ['missing', ''],
+  ['@ sem escape no fim da senha (regressao de producao)', `postgresql://postgres:senha@@db.${CANONICAL_PROJECT_REF}.supabase.co:5432/postgres?sslmode=require`],
+  ['@ sem escape no meio da senha', `postgresql://postgres:se@nha@db.${CANONICAL_PROJECT_REF}.supabase.co:5432/postgres?sslmode=require`],
+  ['sem autoridade', 'postgresql:postgres?sslmode=require'],
   ['wrong protocol', 'https://example.test'],
   ['wrong direct ref', 'postgresql://postgres:secret@db.wrong.supabase.co:5432/postgres?sslmode=require'],
   ['wrong pooler user', 'postgresql://postgres.wrong:secret@aws-1-us-east-2.pooler.supabase.com:5432/postgres?sslmode=require'],
