@@ -674,7 +674,7 @@
    "nome": "calcular-folha",
    "entrada": "supabase/functions/calcular-folha/index.ts",
    "arquivos": 2,
-   "linhas": 734,
+   "linhas": 784,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e78f9bbd088bc14ae78f23da489595eb27cc327f` (2026-12-01T08:21:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `615d5d1f54831a9521efc70e80a2a6c0e231546d` (2026-12-01T09:09:50-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2187), SQL (1357), Markdown (376), JavaScript (137), JSON (64), Shell (60), YAML (56), Python (8)
+- linguagens: TypeScript (2187), SQL (1357), Markdown (382), JavaScript (137), JSON (64), Shell (60), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4299 |
+| arquivos_total | 4305 |
 | arquivos_codigo | 2331 |
-| linhas_codigo | 472338 |
+| linhas_codigo | 472388 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
@@ -51,7 +51,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | testes | 883 |
 | workflows | 21 |
 | scripts | 138 |
-| docs_md | 376 |
+| docs_md | 382 |
 
 ## Onde ficam as coisas
 - telas: src/pages (111), src/components (1)
@@ -405,15 +405,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 30291 nós · 68880 arestas · 2910 comunidades · grafo do commit `e78f9bbd`
-- comunidades maiores: lucide-react (584), button.tsx (488), 20260831_corrected_public.sql (485), canonical_schema.sql (481), client.ts (357), useEmpresas (352), cn (334), react (299), vitest (293), rateLimit.ts (188), ExtratoBancoHoras.tsx (173), "public"."empresas" (164)
+- 31098 nós · 70175 arestas · 2867 comunidades · grafo do commit `615d5d1f`
+- comunidades maiores: useEmpresas (576), 20260831_corrected_public.sql (493), canonical_schema.sql (481), react (479), cn (453), lucide-react (425), App.tsx (387), vitest (359), ref_https (241), FeedbackAcoesRodape.tsx (212), ref_node_fs (212), supabase/types.ts (207)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), validateInput() (src/schemas/validate.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/canonical-migrations.yml (41)
 - scripts/canonical-invariants.sql (23)
-- inventario/estado/rotas.json (17)
+- inventario/estado/rotas.json (16)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
 - src/integrations/supabase/types.ts (14)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
@@ -664,10 +664,12 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `docs/treinamentos-imagens-fase3b-prep.md` — Fase 3B — preparação final (relatório) (133 linhas)
 - `docs/treinamentos-imagens-homologacao.md` — Homologação isolada — Hub de imagens (alternativa ao Docker) (233 linhas)
 - `docs/treinamentos-imagens.md` — Imagens do Hub de Treinamentos — Fase 2 (auditoria) + preparação da Fase 3 (426 linhas)
-- subpastas de docs/: docs/auditoria (95), docs/_archive (41), docs/guides (33), docs/adr (7), docs/agentes (6), docs/contexto (2), docs/lgpd (2), docs/pendencias (2), docs/contratos (1), docs/protegido (1), docs/seguranca (1)
+- subpastas de docs/: docs/auditoria (95), docs/_archive (41), docs/guides (33), docs/adr (7), docs/agentes (6), docs/qa (6), docs/contexto (2), docs/lgpd (2), docs/pendencias (2), docs/contratos (1), docs/protegido (1), docs/seguranca (1)
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-01 `615d5d1` fix: recalculo de folha apaga os itens que sairam do calculo (#941)
+- 2026-12-01 `767a9df` chore: auditoria de QA completa + plano de correcao em 318 etapas (#938)
 - 2026-12-01 `e78f9bb` fix: fixa o relogio no teste do relatorio de ferias (#940)
 - 2026-11-30 `2e16d32` fix(avaliacao): formulário de feedback só fecha depois da gravação confirmada (#934)
 - 2026-11-30 `b02eb71` fix(design): declara no Tailwind os tokens danger/status/destructive-vivid/glow que as telas já usam (#933)
@@ -681,8 +683,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-28 `40826cb` fix: IRRF de férias, 13º e guias com a tabela de 2026 (#918)
 - 2026-11-28 `2935b80` docs: auditoria técnica de 20 dimensões (2026-11-28) (#917)
 - 2026-11-26 `068b8bc` feat: resgata a pilula deslizante do alternador Tabela/Diretorio e o teste da dobra da vaga (#914)
-- 2026-11-26 `61fc8ae` docs: registra o veredito dos descartes do resgate do agente Muri (#913)
-- 2026-11-26 `6e8a84b` chore: resgata as 3 docs de design system que o codigo da main cita (#912)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

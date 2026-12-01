@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e78f9bbd088bc14ae78f23da489595eb27cc327f",
+  "commit": "615d5d1f54831a9521efc70e80a2a6c0e231546d",
   "branch": "main",
-  "data_commit": "2026-12-01T08:21:10-03:00",
+  "data_commit": "2026-12-01T09:09:50-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "615d5d1",
+    "data": "2026-12-01",
+    "assunto": "fix: recalculo de folha apaga os itens que sairam do calculo (#941)"
+   },
+   {
+    "sha": "767a9df",
+    "data": "2026-12-01",
+    "assunto": "chore: auditoria de QA completa + plano de correcao em 318 etapas (#938)"
+   },
    {
     "sha": "e78f9bb",
     "data": "2026-12-01",
@@ -121,19 +131,9 @@
     "sha": "c2e89e1",
     "data": "2026-11-26",
     "assunto": "infra: liga o gate de drift de migrations no CI com corte de data (#904)"
-   },
-   {
-    "sha": "5519e66",
-    "data": "2026-11-26",
-    "assunto": "infra: da ao ci_auditor leitura do ledger de migrations (#903)"
-   },
-   {
-    "sha": "cd4ba1a",
-    "data": "2026-11-26",
-    "assunto": "fix: compara storage.objects.owner (uuid) com auth.uid() sem cast para text (#902)"
    }
   ],
-  "arquivos_mudados_7d": 657,
+  "arquivos_mudados_7d": 664,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "src/components/treinamentos",
-    "mudancas": 67
+    "mudancas": 66
    },
    {
     "pasta": "src/components/ponto",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4299,
+  "arquivos_total": 4305,
   "arquivos_codigo": 2331,
-  "linhas_codigo": 472338,
+  "linhas_codigo": 472388,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -331,7 +331,7 @@
   "testes": 883,
   "workflows": 21,
   "scripts": 138,
-  "docs_md": 376
+  "docs_md": 382
  },
  "por_pasta": {
   "capacitor.config.ts": {
@@ -724,7 +724,7 @@
   },
   "supabase/functions": {
    "arquivos": 198,
-   "linhas": 29436
+   "linhas": 29486
   },
   "supabase/tests": {
    "arquivos": 3,

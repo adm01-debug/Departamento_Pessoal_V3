@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e78f9bbd088bc14ae78f23da489595eb27cc327f",
+  "sha": "615d5d1f54831a9521efc70e80a2a6c0e231546d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-01 11:25 UTC",
-  "files_total": 4313,
+  "generated_at": "2026-12-01 12:10 UTC",
+  "files_total": 4319,
   "code_files": 3686,
-  "code_lines": 548147
+  "code_lines": 548197
  },
  "version": "1.3.2",
- "facts_hash": "4538f17d2b5013b3",
+ "facts_hash": "56213207ef285966",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -106909,7 +106909,7 @@
   {
    "module": "supabase/functions",
    "files": 198,
-   "lines": 29436,
+   "lines": 29486,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -108926,7 +108926,8 @@
      "src/services/folha/calculoLoteService.ts",
      "src/services/folhaPagamentoService.ts",
      "src/utils/folha/validadorFolha.ts",
-     "supabase/functions/_shared/folhaIntegrity.ts"
+     "supabase/functions/_shared/folhaIntegrity.ts",
+     "supabase/functions/calcular-folha/index.ts"
     ],
     "upsert": [
      "src/hooks/useCalculoFolha.ts",
@@ -108936,6 +108937,9 @@
     ],
     "ref": [
      "src/services/cnabService.ts"
+    ],
+    "delete": [
+     "supabase/functions/calcular-folha/index.ts"
     ]
    },
    "folha_lock_conflicts": {
@@ -111486,6 +111490,7 @@
     "fgts_mes",
     "folha_id",
     "id",
+    "status_pagamento",
     "total_descontos",
     "total_liquido",
     "total_proventos"
@@ -338361,7 +338366,7 @@
   },
   "supabase/functions/calcular-folha/index.ts": {
    "path": "supabase/functions/calcular-folha/index.ts",
-   "lines": 717,
+   "lines": 767,
    "tables": [
     {
      "table": "audit_log",
@@ -338438,6 +338443,14 @@
     {
      "table": "folha_itens",
      "op": "upsert"
+    },
+    {
+     "table": "folha_itens",
+     "op": "select"
+    },
+    {
+     "table": "folha_itens",
+     "op": "delete"
     },
     {
      "table": "audit_log",
@@ -338523,6 +338536,11 @@
      "empresa_id",
      "status",
      "valor_solicitado"
+    ],
+    "folha_itens": [
+     "colaborador_id",
+     "folha_id",
+     "status_pagamento"
     ]
    },
    "env": [
@@ -350750,10 +350768,33 @@
   }
  },
  "git": {
-  "sha": "e78f9bbd088bc14ae78f23da489595eb27cc327f",
+  "sha": "615d5d1f54831a9521efc70e80a2a6c0e231546d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "615d5d1",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: recalculo de folha apaga os itens que sairam do calculo (#941)",
+    "files": [
+     "supabase/functions/calcular-folha/index.ts"
+    ]
+   },
+   {
+    "sha": "767a9df",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "chore: auditoria de QA completa + plano de correcao em 318 etapas (#938)",
+    "files": [
+     "docs/qa/00-RESUMO.md",
+     "docs/qa/01-INVENTARIO.md",
+     "docs/qa/02-CENARIOS.md",
+     "docs/qa/03-ACHADOS.md",
+     "docs/qa/04-PLANO.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "e78f9bb",
     "date": "2026-12-01",
@@ -351113,28 +351154,6 @@
      ".github/workflows/workflow-lint.yml",
      "infra/github/action-pins.json"
     ]
-   },
-   {
-    "sha": "b4f3428",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "docs: fecha a causa raiz do E2E vermelho e a fatia de turnos no ledger do resgate (#898)",
-    "files": [
-     "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md"
-    ]
-   },
-   {
-    "sha": "8324c3d",
-    "date": "2026-11-25",
-    "author": "adm01-debug",
-    "subject": "fix: remove seletor duplicado de ciclo do Nine-Box (#899)",
-    "files": [
-     "src/components/__tests__/NineBoxCicloUnico.test.tsx",
-     "src/components/avaliacao/NineBoxFiltros.tsx",
-     "src/components/avaliacao/NineBoxTab.tsx",
-     "src/components/avaliacao/nineBoxMock.ts",
-     "src/pages/AvaliacaoPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -351155,16 +351174,8 @@
     3
    ],
    [
-    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-    3
-   ],
-   [
     ".github/workflows/ci.yml",
     3
-   ],
-   [
-    "src/pages/AvaliacaoPage.tsx",
-    2
    ],
    [
     "supabase/functions/external-db-bridge/validation.ts",
@@ -351179,6 +351190,10 @@
     2
    ],
    [
+    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
+    2
+   ],
+   [
     "scripts/audit-schema-drift.mjs",
     2
    ],
@@ -351187,35 +351202,39 @@
     2
    ],
    [
+    "supabase/functions/calcular-folha/index.ts",
+    1
+   ],
+   [
+    "docs/qa/00-RESUMO.md",
+    1
+   ],
+   [
+    "docs/qa/01-INVENTARIO.md",
+    1
+   ],
+   [
+    "docs/qa/02-CENARIOS.md",
+    1
+   ],
+   [
+    "docs/qa/03-ACHADOS.md",
+    1
+   ],
+   [
+    "docs/qa/04-PLANO.md",
+    1
+   ],
+   [
+    "docs/qa/05-PROGRESSO.md",
+    1
+   ],
+   [
     "src/components/__tests__/FeriasRelatorioDialog.test.tsx",
     1
    ],
    [
     "src/components/__tests__/FeedbackEdicao.test.tsx",
-    1
-   ],
-   [
-    "src/components/avaliacao/FeedbacksTab.tsx",
-    1
-   ],
-   [
-    "src/components/avaliacao/NovoFeedbackDialog.tsx",
-    1
-   ],
-   [
-    "src/index.css",
-    1
-   ],
-   [
-    "tailwind.config.js",
-    1
-   ],
-   [
-    "AGENTS.md",
-    1
-   ],
-   [
-    "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
     1
    ]
   ]

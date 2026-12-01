@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: recalculo de folha apaga os itens que sairam do calculo (#941)",
+   "chore: auditoria de QA completa + plano de correcao em 318 etapas (#938)",
    "fix: fixa o relogio no teste do relatorio de ferias (#940)",
    "fix(avaliacao): formulário de feedback só fecha depois da gravação confirmada (#934)",
-   "fix(design): declara no Tailwind os tokens danger/status/destructive-vivid/glow que as telas já usam (#933)",
-   "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#931)",
-   "fix: fecha escalada por profiles.role_display e DoS de lockout (#920)"
+   "fix(design): declara no Tailwind os tokens danger/status/destructive-vivid/glow que as telas já usam (#933)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

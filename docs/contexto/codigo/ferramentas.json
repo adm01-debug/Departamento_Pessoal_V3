@@ -5,7 +5,7 @@
   "linguagens": [
    "TypeScript (2187)",
    "SQL (1357)",
-   "Markdown (376)",
+   "Markdown (382)",
    "JavaScript (137)",
    "JSON (64)",
    "Shell (60)",
@@ -1593,6 +1593,10 @@
   },
   {
    "pasta": "docs/agentes",
+   "arquivos_md": 6
+  },
+  {
+   "pasta": "docs/qa",
    "arquivos_md": 6
   },
   {
