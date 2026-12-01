@@ -14,8 +14,16 @@ SELECT jsonb_build_object(
     -- mode=verify, que conferem o ledger por versao ("ledger OK versao X") e
     -- por leitura direta do catalogo — mas ESTA assercao nao provou nada deles.
     -- Atualizada aqui; ver docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md §18.6.
+    -- 26/11/2026 (lote 3): passou a apontar para a ULTIMA versao do lote
+    -- (20261126140000). A assercao do workflow e `ledger_count === 1`, entao a
+    -- versao aqui precisa ser a do lote corrente — apontar para
+    -- 20261123090000 aprovava contando um registro antigo ja aplicado.
+    -- 26/11/2026 (lote 5): aponta para a versao do lote atual
+        -- (20261126163000, indicadores de pessoal). O lote 4 (20261126150000,
+        -- retencao de logs) saiu daqui porque foi aplicado e esta no ledger
+        -- (PR #909 mergeada).
     WHERE version IN (
-      '20261123090000'
+          '20261126163000'
     )
   ),
   'notificacoes_chk_wide', EXISTS (
@@ -32,6 +40,19 @@ SELECT jsonb_build_object(
     SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
     WHERE n.nspname = 'public' AND p.proname = 'enforce_log_retention'
       AND p.prosrc LIKE '%attempted_at%'
+  ),
+  -- 20261126150000: a funcao gravava a metrica em colunas que nao existem em
+  -- metricas_processamento (tipo/valor/metadata) e o 42703 abortava a purga
+  -- inteira. Exige o contrato real da tabela e o isolamento da metrica.
+  'elr_metric_insert_ok', NOT EXISTS (
+    SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+    WHERE n.nspname = 'public' AND p.proname = 'enforce_log_retention'
+      AND p.prosrc LIKE '%metricas_processamento (tipo, valor, metadata%'
+  ) AND EXISTS (
+    SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
+    WHERE n.nspname = 'public' AND p.proname = 'enforce_log_retention'
+      AND p.prosrc LIKE '%metricas_processamento (funcao_nome, status, tempo_execucao_ms, timestamp)%'
+      AND p.prosrc LIKE '%EXCEPTION WHEN OTHERS%'
   ),
   'd5_fn_uses_contexto', EXISTS (
     SELECT 1 FROM pg_proc p JOIN pg_namespace n ON n.oid = p.pronamespace
@@ -113,7 +134,11 @@ SELECT jsonb_build_object(
     WHERE n.nspname = 'public' AND p.proname = 'contrato_assinar_por_token'
       AND p.pronargs = 5
       AND array_to_string(p.proconfig, ',') LIKE '%extensions%'
-  ),
+  )
+) ||
+-- jsonb_build_object é VARIADIC "any": no máximo 100 argumentos por chamada
+-- (50 invariantes). Ao crescer a lista, abra outra chamada com `||`.
+jsonb_build_object(
   'rls_helper_ok', to_regproc('public.rls_tenant_or_admin') IS NOT NULL,
   'admin_list_ok', to_regproc('public.admin_list_profiles') IS NOT NULL,
   'get_admin_ids_ok', to_regproc('public.get_empresa_admin_ids') IS NOT NULL,
@@ -443,5 +468,17 @@ jsonb_build_object(
     SELECT 1 FROM supabase_migrations.schema_migrations
     WHERE version = '20261029120000'
       AND statements IS NOT NULL AND cardinality(statements) > 0
+    ),
+    -- 20261126163000: os indicadores de pessoal so podem chegar ao app pelo RPC
+    -- com guarda de tenant (SECURITY DEFINER + search_path fixo). As 4 MVs de
+    -- dashboard nao tem grant para authenticated: sem isso o RPC nao seria a
+    -- unica porta de leitura.
+    'indicadores_rpc_ok', EXISTS (
+      SELECT 1 FROM pg_catalog.pg_proc p
+      JOIN pg_catalog.pg_namespace n ON n.oid = p.pronamespace
+      WHERE n.nspname = 'public'
+        AND p.proname = 'get_indicadores_pessoal'
+        AND p.prosecdef
+        AND EXISTS (SELECT 1 FROM unnest(p.proconfig) AS c WHERE c LIKE 'search_path=%')
   )
 );

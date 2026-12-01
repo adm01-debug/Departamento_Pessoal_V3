@@ -3,6 +3,7 @@ import type { QueryBuilderType } from '@/integrations/supabase/client';
 import type { Database } from '@/integrations/supabase/types';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { workflowDefinicaoSchema, workflowEtapaSchema } from '@/schemas/workflowsPremiacoesCnab';
+import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 
 // ── Tipos ───────────────────────────────────────────────────────────────────
 
@@ -117,6 +118,36 @@ async function proximaEtapa(workflowId: string, ordemAtual: number): Promise<Eta
 }
 
 // ── Serviço ─────────────────────────────────────────────────────────────────
+
+// -- Notificacoes de workflow (best-effort) ------------------------------------
+
+/** Enum aceito pela edge `notificacao` (schemas/common.ts notificacaoSchema). */
+type NotificacaoTipo = 'info' | 'aviso' | 'erro' | 'sucesso';
+
+/** Resolve destinatarios de uma etapa: por aprovador_id direto ou por papel via RPC. */
+async function resolverDestinatariosEtapa(etapa: Etapa, empresaId: string): Promise<{ user_id: string }[]> {
+  if (!etapa.aprovador_tipo) return [];
+  if (etapa.aprovador_id) return [{ user_id: etapa.aprovador_id }];
+
+  // Papel ? usa get_empresa_admin_ids (RPC SECURITY DEFINER, E-077 compliant).
+  // Retorna admin+gestor+rh da empresa; para notificacoes de workflow e suficiente.
+  const { data } = await supabase.rpc('get_empresa_admin_ids', { p_empresa_id: empresaId });
+  return (data ?? []).map((r: { user_id: string }) => ({ user_id: r.user_id }));
+}
+
+/** Envia notificacao de workflow via edge (best-effort). */
+function notificarWorkflow(
+  empresaId: string,
+  destinatarios: { user_id: string }[],
+  assunto: string,
+  conteudo: string,
+  tipo: NotificacaoTipo = 'info'
+): void {
+  if (!destinatarios.length) return;
+  void edgeFunctionsService
+    .enviarNotificacao({ action: 'enviar', empresaId, tipo, destinatarios, assunto, conteudo })
+    .catch((e) => console.warn('[workflowService] falha ao notificar workflow', e));
+}
 
 export const workflowService = {
   // ── CRUD (já existente) ────────────────────────────────────────────────
@@ -365,6 +396,19 @@ export const workflowService = {
       )
     );
 
+    // Notifica o aprovador da primeira etapa (best-effort)
+    void resolverDestinatariosEtapa(primeiraEtapa as unknown as Etapa, empresaId)
+      .then((dest) => {
+        notificarWorkflow(
+          empresaId,
+          dest,
+          `Aprovacao necessaria: ${primeiraEtapa.nome ?? 'etapa inicial'}`,
+          `Um novo workflow foi iniciado e aguarda sua aprovacao na etapa "${primeiraEtapa.nome ?? 'inicial'}".`,
+          'aviso'
+        );
+      })
+      .catch(() => {});
+
     return execucao as unknown as Execucao;
   },
 
@@ -500,6 +544,46 @@ export const workflowService = {
       )
       .select()
       .maybeSingle();
+
+    // Notificacoes pos-acao (best-effort)
+    if (!aprovado) {
+      // Rejeicao: notifica o solicitante
+      const solicitanteId = (execucao as unknown as { solicitante_id: string | null }).solicitante_id;
+      if (solicitanteId) {
+        notificarWorkflow(
+          empresaId,
+          [{ user_id: solicitanteId }],
+          `Workflow rejeitado na etapa "${etapa.nome ?? 'etapa'}"`,
+          `Sua solicitacao foi rejeitada na etapa "${etapa.nome ?? 'etapa'}"${observacao ? ': ' + observacao : '.'}`,
+          'erro'
+        );
+      }
+    } else if (!proxima) {
+      // Conclusao: notifica o solicitante
+      const solicitanteId = (execucao as unknown as { solicitante_id: string | null }).solicitante_id;
+      if (solicitanteId) {
+        notificarWorkflow(
+          empresaId,
+          [{ user_id: solicitanteId }],
+          'Workflow concluido com sucesso',
+          'Sua solicitacao foi aprovada em todas as etapas e esta concluida.',
+          'sucesso'
+        );
+      }
+    } else {
+      // Avanco: notifica o aprovador da proxima etapa
+      void resolverDestinatariosEtapa(proxima as unknown as Etapa, empresaId)
+        .then((dest) => {
+          notificarWorkflow(
+            empresaId,
+            dest,
+            `Aprovacao necessaria: ${proxima.nome ?? 'proxima etapa'}`,
+            `A etapa "${etapa.nome ?? 'anterior'}" foi aprovada. Aguarda sua aprovacao em "${proxima.nome ?? 'proxima etapa'}".`,
+            'aviso'
+          );
+        })
+        .catch(() => {});
+    }
 
     return { execucao: updated as unknown as Execucao, historico: historico as unknown as Historico };
   },

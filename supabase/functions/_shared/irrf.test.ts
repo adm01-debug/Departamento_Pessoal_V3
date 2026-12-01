@@ -48,3 +48,14 @@ Deno.test('calcIRRF devolve 0 para entradas inválidas', () => {
   assertEquals(calcIRRF(-500, 0, '2026-01'), 0);
   assertEquals(calcIRRF(NaN, 0, '2026-01'), 0);
 });
+
+// calcular-ferias, calcular-13-salario e gerar-guias usam esta função desde
+// 2026-11-28 (antes tinham a tabela de 2024 copiada, sem a redução de 2026).
+Deno.test('calcIRRF nos casos de férias e 13º de 2026', () => {
+  // férias de 30 dias sobre R$ 4.000: base = 4.000 + 1/3 = 5.333,33
+  assertEquals(calcIRRF(5333.33, 0, '2026-12'), 122.45);
+  // 13º integral de R$ 4.000: isento pela redução (≤ R$ 5.000)
+  assertEquals(calcIRRF(4000, 0, '2026-12'), 0);
+  // 13º de R$ 10.000: desconto simplificado substitui o INSS, não soma com ele
+  assertEquals(calcIRRF(10000, 0, '2026-12'), 1569.55);
+});

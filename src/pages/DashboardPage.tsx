@@ -23,6 +23,9 @@ import { KPICardSkeleton } from '@/components/ui/module-skeleton';
 import { useRealtimeDashboard } from '@/hooks/useRealtimeDashboard';
 import { formatCompetenciaLocal } from '@/utils/dateLocal';
 import { HealthTrendCard } from '@/components/admin/HealthTrendCard';
+import { useExecutiveKPIs } from '@/hooks/useExecutiveDashboard';
+import { HeadcountOverviewCard } from '@/components/dashboard/HeadcountOverviewCard';
+import { DepartmentsCard } from '@/components/dashboard/DepartmentsCard';
 
 /* ─── Data Hooks ─── */
 interface DashboardStats {
@@ -357,6 +360,13 @@ export default function DashboardPage() {
   // Mesma queryKey ['morning-briefing', empresaId] que o MorningBriefing ja usa:
   // o react-query deduplica, entao nao ha requisicao nova.
   const { data: briefing, isLoading: loadingBriefing } = useMorningBriefing(empresaAtualId || undefined);
+  // `useExecutiveKPIs` já existe e já é usado pelo Dashboard Executivo — mesma
+  // query key `['executive-kpis', empresaId, '6']`, então abrir as duas telas
+  // na mesma sessão não duplica a requisição. `evolucao` (mes/admissões/
+  // demissões/saldo dos últimos 6 meses) e `departamentos` nunca tinham
+  // consumidor na tela principal do Dashboard — PR #546 (muri) trazia os dois
+  // cards que os exibem, e os dois ficaram portados sem nunca serem ligados.
+  const { data: kpis, isLoading: loadingKpis } = useExecutiveKPIs(empresaAtualId || undefined, '6');
 
   const hoje = new Date();
   const greeting = hoje.getHours() < 12 ? 'Bom dia' : hoje.getHours() < 18 ? 'Boa tarde' : 'Boa noite';
@@ -454,6 +464,31 @@ export default function DashboardPage() {
             isLoading={loadingBriefing || loadingPendencias}
           />
           <ProximasAtividadesCard briefing={briefing} maxItems={4} />
+        </div>
+      )}
+
+      {/* 3c. Visão Geral da Empresa (evolução de headcount) + Departamentos —
+             os 2 cards de `Cards de composição do Dashboard`
+             (docs/auditoria/PLANO_RESGATE_POR_AREA_2026-11-16.json) que
+             continuavam ausentes: os outros 6 arquivos do grupo (incluindo
+             `analytics/widgets.tsx` e `index.ts`) já tinham sido trazidos, e
+             `useExecutiveKPIs` já extraía `evolucao`/`departamentos` para o
+             Dashboard Executivo — só faltava ligar estes 2 à tela principal. */}
+      {!isEmptySystem && (
+        <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
+          <HeadcountOverviewCard
+            evolucao={kpis?.evolucao}
+            totalAtivos={kpis?.totalAtivos ?? 0}
+            isLoading={loadingKpis}
+            isEmpty={!loadingKpis && (kpis?.totalAtivos ?? 0) === 0}
+          />
+          <DepartmentsCard
+            // `useExecutiveKPIs` chama o campo `value` (reaproveitado do
+            // Dashboard Executivo, onde ele também é o eixo de um gráfico);
+            // `DepartmentsCard` espera `count` — mesmo número, nome local.
+            departamentos={kpis?.departamentos?.map((d) => ({ nome: d.nome, count: d.value }))}
+            isLoading={loadingKpis}
+          />
         </div>
       )}
 

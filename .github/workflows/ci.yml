@@ -592,6 +592,30 @@ jobs:
         # quebra só aparece em runtime como PGRST200. Também reprova FKs
         # duplicadas, que reintroduzem a ambiguidade de relacionamento.
         run: node scripts/audit-embed-hints.mjs
+      - name: Contrato do gate de drift (--warn-only em pull_request)
+        # Roda o script de verdade com um psql falso e ledger vazio: prova que
+        # migration sem registro reprova em main e vira aviso em PR. É puro
+        # (não toca banco), então roda mesmo sem o alvo canônico disponível.
+        run: npm run test:drift-gate
+      - name: Migration no repositório sem registro no ledger de produção
+        if: steps.db-access.outputs.skip_live != 'true'
+        # A-036: o lote de hardening de RLS de 19-31/07/2026 ficou no
+        # repositório sem nunca ter rodado em produção, e nenhum gate
+        # comparava repositório x banco vivo — todo achado "corrigido no
+        # código" nesse intervalo era enganoso. Este é o único script do job
+        # que lê `supabase_migrations.schema_migrations` (metadado de
+        # escrituração, não dado de negócio).
+        # Corte em 13/10/2026: antes disso a convenção de gravar no ledger
+        # nunca foi seguida de forma consistente (a maior parte do histórico
+        # foi aplicada por um caminho que não escreve nessa tabela), então
+        # avaliar o histórico inteiro reprovaria ~40% das migrations. Daqui
+        # pra frente, migration nova que entrar no repo sem registro reprova.
+        # Em pull_request o achado é aviso (--warn-only): o canonical-
+        # migrations.yml só aceita `apply` a partir de `main`, então nenhuma
+        # PR que adiciona migration consegue satisfazer o gate antes do merge
+        # — reprovar ali bloquearia toda PR de migration por construção. Em
+        # push na main o gate reprova de verdade.
+        run: node scripts/audit-schema-drift.mjs --since=20261013 ${{ github.event_name == 'pull_request' && '--warn-only' || '' }}
       - name: Resumo da integridade do banco (GITHUB_STEP_SUMMARY)
         if: always()
         run: |
@@ -640,7 +664,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v4.6.0
+      - uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           fail-on-severity: high
           deny-licenses: GPL-2.0, GPL-3.0, AGPL-3.0

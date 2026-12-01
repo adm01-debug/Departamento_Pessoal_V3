@@ -1384,6 +1384,54 @@ export type Database = {
         }
         Relationships: []
       }
+      backup_logs: {
+        Row: {
+          acao: string
+          created_by: string | null
+          duration_ms: number | null
+          empresa_id: string | null
+          error_message: string | null
+          finished_at: string | null
+          id: string
+          metadata: Json | null
+          records_count: number | null
+          started_at: string
+          status: string
+          storage_path: string | null
+          tables_count: number | null
+        }
+        Insert: {
+          acao?: string | null
+          created_by?: string | null
+          duration_ms?: number | null
+          empresa_id?: string | null
+          error_message?: string | null
+          finished_at?: string | null
+          id?: string
+          metadata?: Json | null
+          records_count?: number | null
+          started_at?: string
+          status: string
+          storage_path?: string | null
+          tables_count?: number | null
+        }
+        Update: {
+          acao?: string | null
+          created_by?: string | null
+          duration_ms?: number | null
+          empresa_id?: string | null
+          error_message?: string | null
+          finished_at?: string | null
+          id?: string
+          metadata?: Json | null
+          records_count?: number | null
+          started_at?: string
+          status?: string
+          storage_path?: string | null
+          tables_count?: number | null
+        }
+        Relationships: []
+      }
       banco_horas: {
         Row: {
           colaborador_id: string
@@ -6947,6 +6995,7 @@ export type Database = {
           id: string
           nome_arquivo: string
           observacoes: string | null
+          substituido_em: string | null
           tamanho_bytes: number | null
           tipo: string
           updated_at: string
@@ -6961,6 +7010,7 @@ export type Database = {
           id?: string
           nome_arquivo: string
           observacoes?: string | null
+          substituido_em?: string | null
           tamanho_bytes?: number | null
           tipo: string
           updated_at?: string
@@ -6975,6 +7025,7 @@ export type Database = {
           id?: string
           nome_arquivo?: string
           observacoes?: string | null
+          substituido_em?: string | null
           tamanho_bytes?: number | null
           tipo?: string
           updated_at?: string
@@ -23589,6 +23640,17 @@ export type Database = {
           user_id: string
         }[]
       }
+      alert_stale_backup: {
+        Args: never
+        Returns: {
+          empresa_id: string | null
+          empresa_nome: string | null
+          hours_since: number
+          last_backup_at: string
+          records_backup: number | null
+          tables_backup: number | null
+        }[]
+      }
       admin_list_security_definer_rpcs: {
         Args: never
         Returns: {
@@ -24067,6 +24129,10 @@ export type Database = {
       get_empresa_admin_ids: {
         Args: { p_empresa_id: string }
         Returns: { user_id: string }[]
+      }
+      get_indicadores_pessoal: {
+        Args: { p_empresa_id: string; p_dias?: number; p_meses?: number }
+        Returns: Json
       }
       get_idempotency_health: {
         Args: never

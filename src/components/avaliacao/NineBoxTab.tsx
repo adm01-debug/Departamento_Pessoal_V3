@@ -5,6 +5,7 @@ import { NineBoxFiltros } from './NineBoxFiltros';
 import { NineBoxFocoBanner } from './NineBoxFocoBanner';
 import { NineBoxKpis, type IndicadorNineBox } from './NineBoxKpis';
 import { NineBoxLateral } from './NineBoxLateral';
+import { NineBoxTalentosDialog } from './NineBoxTalentosDialog';
 import { NineBoxMatriz } from './NineBoxMatriz';
 import { NineBoxQuadranteDialog } from './NineBoxQuadranteDialog';
 // ⚠️ TEMPORÁRIO — mock visual do Nine-Box. Remover este import junto com o
@@ -59,11 +60,10 @@ import {
 interface NineBoxTabProps {
   /** Feedbacks da empresa (mesma lista que a página já carregava). */
   feedbacks: any[];
-  /** Ciclos cadastrados (opções do seletor "Visão atual" + ciclo anterior). */
+  /** Ciclos cadastrados (base do ciclo anterior usado no comparativo). */
   ciclos?: any[];
   /** Ciclo em foco (o mesmo selecionado na página). `''` = todos. */
   cicloId?: string;
-  onCicloId?: (cicloId: string) => void;
   /** Colaboradores já carregados pela página (cargo/departamento/foto). */
   colaboradores?: ColaboradorNineBox[];
   /** PDIs já carregados pela página (relação real por `colaborador_id`). */
@@ -102,7 +102,6 @@ export function NineBoxTab({
   feedbacks,
   ciclos = [],
   cicloId = '',
-  onCicloId,
   colaboradores = [],
   pdis = [],
   empresaId,
@@ -126,6 +125,9 @@ export function NineBoxTab({
   // sairia sem animação (é o `aberto` que dispara o `exit` do `AnimatePresence`).
   const [quadranteAtivo, setQuadranteAtivo] = useState<QuadranteKey | null>(null);
   const [quadranteAberto, setQuadranteAberto] = useState(false);
+
+  // Janela "Ver todos" de Talentos em destaque.
+  const [talentosAberto, setTalentosAberto] = useState(false);
 
   /* ⚠️ TEMPORÁRIO — MOCK VISUAL DO NINE-BOX (ver `nineBoxMock.ts`) ⚠️
      Injeta colaboradores e feedbacks fictícios SÓ nesta aba, depois de receber
@@ -348,7 +350,7 @@ export function NineBoxTab({
           onVerDetalhes={atencao.total > 0 ? () => setEmAtencao((v) => !v) : undefined}
         />
 
-        {/* C · Busca + filtros + comparativo + ciclo em visão. */}
+        {/* C · Busca + filtros + comparativo. */}
         <NineBoxFiltros
           indice={5}
           busca={busca}
@@ -365,9 +367,6 @@ export function NineBoxTab({
           onEmAtencao={setEmAtencao}
           comparar={comparar}
           onComparar={setComparar}
-          ciclos={ciclosOrdenados}
-          cicloId={cicloId}
-          onCicloId={(id) => onCicloId?.(id)}
           filtrosAtivos={filtrosAtivos}
           onLimpar={limparFiltros}
         />
@@ -383,7 +382,7 @@ export function NineBoxTab({
             porQuadrante={(chave) => pontosDoQuadrante(filtrados, chave)}
             onAbrirQuadrante={abrirQuadrante}
           />
-          <NineBoxLateral indice={7} ranking={ranking} insights={insights} />
+          <NineBoxLateral indice={7} ranking={ranking} insights={insights} onVerTodos={() => setTalentosAberto(true)} />
         </div>
 
         <NineBoxQuadranteDialog
@@ -391,6 +390,22 @@ export function NineBoxTab({
           aberto={quadranteAberto}
           onOpenChange={setQuadranteAberto}
           pessoas={quadranteAtivo ? pontosDoQuadrante(filtrados, quadranteAtivo) : []}
+        />
+
+        {/* "Ver todos" dos Talentos em destaque — MESMA janela do popup
+
+            "Pendências" (`AnimatedCascadeDialog`), com a lista completa do
+
+            ranking do recorte. Fica FORA dos cards e recebe o ranking inteiro,
+
+            não as 3 linhas da vitrine. */}
+
+        <NineBoxTalentosDialog
+          aberto={talentosAberto}
+
+          onOpenChange={setTalentosAberto}
+
+          ranking={ranking}
         />
       </div>
     </EntradaPresenca>

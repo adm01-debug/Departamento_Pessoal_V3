@@ -14,6 +14,7 @@ import { requireRh } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 import { calcularINSSCents } from '../_shared/inss.ts';
+import { calcIRRF } from '../_shared/irrf.ts';
 
 const MAX_SALARIO_CENTS = 100_000_000n; // R$ 1.000.000,00
 
@@ -45,19 +46,9 @@ function centsToReais(c: bigint): number {
   return Number(c) / 100;
 }
 
-// IRRF progressivo (retorna centavos)
-function calcularIRRFCents(baseCents: bigint, dependentes: number): bigint {
-  const deducaoDep = BigInt(dependentes) * 18_959n; // R$ 189,59
-  const bLegal = baseCents - deducaoDep;
-  // Desconto simplificado R$564,80 = 56_480 centavos (Art. 1°, Lei 13.149/2015)
-  const bSimplificado = baseCents - 56_480n;
-  const b = bLegal < bSimplificado ? bLegal : bSimplificado;
-  if (b <= 225_920n) return 0n;
-  if (b <= 282_665n) { const v = (b * 75n) / 1000n - 16_944n; return v > 0n ? v : 0n; }
-  if (b <= 375_105n) { const v = (b * 150n) / 1000n - 38_144n; return v > 0n ? v : 0n; }
-  if (b <= 466_468n) { const v = (b * 225n) / 1000n - 66_277n; return v > 0n ? v : 0n; }
-  const v = (b * 275n) / 1000n - 89_600n;
-  return v > 0n ? v : 0n;
+// IRRF da tabela vigente na competência (inclui a redução da Lei 15.270/2025), em centavos
+function calcularIRRFCents(brutoCents: bigint, dependentes: number, competencia: string): bigint {
+  return reaisToCents(calcIRRF(centsToReais(brutoCents), dependentes, competencia));
 }
 
 async function sha256Hex(s: string): Promise<string> {
@@ -182,13 +173,13 @@ serve(async (req: Request): Promise<Response> => {
     } else if (d.parcela === '2') {
       adiantamento1Cents = brutoIntegralCents / 2n;
       inssCents = calcularINSSCents(brutoIntegralCents, d.competencia);
-      irrfCents = calcularIRRFCents(brutoIntegralCents - inssCents, d.dependentes_irrf);
+      irrfCents = calcularIRRFCents(brutoIntegralCents, d.dependentes_irrf, d.competencia);
       valorParcelaCents = brutoIntegralCents - adiantamento1Cents;
       dataLimite = `${anoRef}-12-20`;
     } else {
       // integral: única tributação (rescisão etc.)
       inssCents = calcularINSSCents(brutoIntegralCents, d.competencia);
-      irrfCents = calcularIRRFCents(brutoIntegralCents - inssCents, d.dependentes_irrf);
+      irrfCents = calcularIRRFCents(brutoIntegralCents, d.dependentes_irrf, d.competencia);
       valorParcelaCents = brutoIntegralCents;
       dataLimite = `${anoRef}-12-20`;
     }

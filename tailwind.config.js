@@ -9,6 +9,10 @@ export default {
       fontFamily: {
         display: ['"Plus Jakarta Sans"', 'sans-serif'],
         body: ['"Outfit"', 'sans-serif'],
+        // `sans` explícito: sem ele, `font-sans` cairia no system-ui e criaria
+        // uma identidade tipográfica paralela (design do Muri).
+        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
       colors: {
         border: 'hsl(var(--border))',
@@ -18,7 +22,11 @@ export default {
         foreground: 'hsl(var(--foreground))',
         primary: { DEFAULT: 'hsl(var(--primary))', foreground: 'hsl(var(--primary-foreground))', glow: 'hsl(var(--primary-glow))' },
         secondary: { DEFAULT: 'hsl(var(--secondary))', foreground: 'hsl(var(--secondary-foreground))' },
-        destructive: { DEFAULT: 'hsl(var(--destructive))', foreground: 'hsl(var(--destructive-foreground))' },
+        destructive: {
+          DEFAULT: 'hsl(var(--destructive))',
+          foreground: 'hsl(var(--destructive-foreground))',
+          vivid: 'hsl(var(--destructive-vivid))',
+        },
         muted: { DEFAULT: 'hsl(var(--muted))', foreground: 'hsl(var(--muted-foreground))' },
         accent: { DEFAULT: 'hsl(var(--accent))', foreground: 'hsl(var(--accent-foreground))' },
         popover: { DEFAULT: 'hsl(var(--popover))', foreground: 'hsl(var(--popover-foreground))' },
@@ -26,6 +34,11 @@ export default {
         success: { DEFAULT: 'hsl(var(--success))', foreground: 'hsl(var(--success-foreground))' },
         warning: { DEFAULT: 'hsl(var(--warning))', foreground: 'hsl(var(--warning-foreground))' },
         info: { DEFAULT: 'hsl(var(--info))', foreground: 'hsl(var(--info-foreground))' },
+        danger: { DEFAULT: 'hsl(var(--danger-primary))', hover: 'hsl(var(--danger-hover))' },
+        status: {
+          aprovada: 'hsl(var(--status-aprovada))',
+          rejeitada: 'hsl(var(--status-rejeitada))',
+        },
         // Gamification tokens
         xp: { DEFAULT: 'hsl(var(--xp))', foreground: 'hsl(var(--xp-foreground))' },
         coins: { DEFAULT: 'hsl(var(--coins))', foreground: 'hsl(var(--coins-foreground))' },
@@ -67,6 +80,12 @@ export default {
         'glow-xp': '0 0 20px -5px hsl(var(--xp) / 0.4)',
         'glow-coins': '0 0 20px -5px hsl(var(--coins) / 0.4)',
         'glow-streak': '0 0 20px -5px hsl(var(--streak) / 0.4)',
+        'glow-destructive': '0 0 20px -5px hsl(var(--destructive-vivid) / 0.4)',
+        'glow-info': '0 0 20px -5px hsl(var(--info) / 0.4)',
+        'glow-success': '0 0 20px -5px hsl(var(--success) / 0.4)',
+        'glow-warning': '0 0 20px -5px hsl(var(--warning) / 0.4)',
+        'glow-chart-4': '0 0 20px -5px hsl(var(--chart-4) / 0.4)',
+        'glow-neutral': '0 0 20px -5px hsl(var(--foreground) / 0.18)',
         elevated: '0 10px 30px -10px hsl(var(--foreground) / 0.1)',
         glass: '0 8px 32px 0 hsl(var(--foreground) / 0.06)',
       },
@@ -82,6 +101,18 @@ export default {
         'slide-in-right': { '0%': { transform: 'translateX(100%)' }, '100%': { transform: 'translateX(0)' } },
         'slide-out-right': { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(100%)' } },
         'pulse-glow': { '0%, 100%': { boxShadow: '0 0 5px hsl(var(--xp) / 0.2)' }, '50%': { boxShadow: '0 0 20px hsl(var(--xp) / 0.6)' } },
+        'pulse-glow-lime': {
+          '0%, 100%': { boxShadow: '0 0 12px -4px hsl(var(--primary) / 0.18), 0 0 2px 0 hsl(var(--primary) / 0.12)' },
+          '50%': { boxShadow: '0 0 24px -2px hsl(var(--primary) / 0.3), 0 0 6px 0 hsl(var(--primary) / 0.2)' },
+        },
+        'pulse-glow-success': {
+          '0%, 100%': { boxShadow: '0 0 4px 0 hsl(var(--success) / 0.35)' },
+          '50%': { boxShadow: '0 0 9px 2px hsl(var(--success) / 0.6)' },
+        },
+        'pulse-glow-warning': {
+          '0%, 100%': { boxShadow: '0 0 4px 0 hsl(var(--warning) / 0.35)' },
+          '50%': { boxShadow: '0 0 9px 2px hsl(var(--warning) / 0.6)' },
+        },
         'xp-pop': { '0%': { transform: 'scale(0) translateY(0)', opacity: '1' }, '50%': { transform: 'scale(1.2) translateY(-10px)', opacity: '1' }, '100%': { transform: 'scale(1) translateY(-20px)', opacity: '0' } },
         'coin-spin': { '0%': { transform: 'rotateY(0deg)' }, '100%': { transform: 'rotateY(360deg)' } },
         'streak-fire': { '0%, 100%': { transform: 'scaleY(1)' }, '50%': { transform: 'scaleY(1.1) scaleX(0.95)' } },
@@ -96,6 +127,9 @@ export default {
         'slide-in-right': 'slide-in-right 0.3s ease-out',
         'slide-out-right': 'slide-out-right 0.3s ease-out',
         'pulse-glow': 'pulse-glow 2s ease-in-out infinite',
+        'pulse-glow-lime': 'pulse-glow-lime 2.5s ease-in-out infinite',
+        'pulse-glow-success': 'pulse-glow-success 3s ease-in-out infinite',
+        'pulse-glow-warning': 'pulse-glow-warning 3s ease-in-out infinite',
         'xp-pop': 'xp-pop 0.6s ease-out forwards',
         'coin-spin': 'coin-spin 0.8s ease-in-out',
         'streak-fire': 'streak-fire 0.5s ease-in-out infinite',

@@ -244,14 +244,78 @@ jobs:
           # 23/11/2026: ponto_rep_feriados/ponto_rep_horarios (etapa 53 do plano
           # do relogio de ponto). Aditiva; o coletor 1.0.1 so grava nestas
           # tabelas depois que a Edge nova estiver publicada.
+          # 24/11/2026: 20261123180000_dreno_fila_notificacoes_cron.sql aplicada e no
+          # ledger, saiu daqui. A correcao do search_path dela vem na 20261124120000.
+          # 24/11/2026: lote aditivo de observabilidade. Os 7 arquivos abaixo existem
+          # no repo desde julho/agosto mas nunca chegaram ao canonico (nao estao no
+          # ledger): views de seguranca, 4 MVs de dashboard, indices compostos, a
+          # tabela backup_logs e as policies de provisoes_folha. Todos aditivos e
+          # idempotentes (IF NOT EXISTS / to_regclass / DO+EXCEPTION).
+          # LOTE ADITIVO DE OBSERVABILIDADE (24/11/2026): 7 migrations que
+          # existem no repo desde jul/ago mas nunca estiveram nesta lista.
+          # Diagnostico read-only no canonico (run 45461193100): idx_seg=f,
+          # backup_logs=f, mv_headcount=f, mv_turnover=f, v_sec=f,
+          # fn_audit_del=0, provisoes_folha=t. As write policies de
+          # provisoes_folha tambem faltam: o catalogo so tem
+          # provisoes_folha_rh_read (SELECT). A 20261124150000 fecha o RLS da
+          # backup_logs - a 20260725100000 cria a tabela sem RLS nem policy e,
+          # com os GRANTs default do Supabase, ela ficaria legivel por
+          # anon/authenticated sem filtro de empresa.
+          # 25/11/2026: 20261125130000 troca a origem do tenant das policies de
+          # escrita de provisoes_folha e de historico_calculos_folha. Elas liam
+          # app_metadata->>'empresa_id' do JWT (claim forjavel pelo cliente) e o
+          # gate de RLS sobre PII reprovava. Passam a usar public.pertence_a_empresa.
+          # 26/11/2026: a lista abaixo e o LOTE ATUAL, com UM alvo - as
+          # policies de Storage que faltam nos buckets consumidos pelo app
+          # (auditoria de 26/11/2026: 20 buckets, 11 sem nenhuma policy, 8
+          # usados pelo client). As 19 migrations que estavam aqui
+          # (20261123090000 ... 20261125200000) saem do lote e voltam num
+          # dispatch proprio: 20 arquivos de uma vez tornariam impossivel
+          # atribuir um efeito em producao a um unico lote.
+          # 26/11/2026 (lote 2): 20261126100000 da ao role de leitura do CI
+          # (ci_auditor, secret SUPABASE_DB_URL_READONLY) USAGE em
+          # supabase_migrations + SELECT em schema_migrations. Sem isso o gate
+          # de drift de migrations nao consegue ler o ledger e reprova por
+          # credencial ("permission denied for schema supabase_migrations", o
+          # mesmo erro que impedia diagnosticar o Supabase Preview). So
+          # metadado de escrituracao: nada de public, nada gravavel.
+          # A 20261126090000 segue na lista porque o apply pula versao ja
+          # registrada no ledger.
+          # 26/11/2026 (lote 3): 20261126120000 desfaz a parte da 090000 que
+          # estava errada -- as duas policies de `documentos-admissao`. O bucket
+          # nao tem consumidor autenticado (o unico uso era o portal publico
+          # /contratacao, sem sessao) e o documento do candidato passa pela edge
+          # `admissao-publica` no bucket `documentos`. Volta ao estado que a
+          # 20261117193000 fixou de proposito: bucket sem policy,
+          # deny-by-default.
+          # LOTE 5 (26/11/2026): indicadores de pessoal. O lote 4 saiu daqui
+                    # porque foi APLICADO e esta no ledger (PR #909 mergeada).
+                    #  - 20261126163000: public.get_indicadores_pessoal(empresa, dias,
+                    #    meses) expoe as 4 MVs de dashboard (mv_headcount_daily,
+                    #    mv_turnover_rate, mv_ferias_balance, mv_afastamento_summary) que
+                    #    o cron 71 ja refrescava mas nenhum caminho do app lia: as ACLs
+                    #    eram {postgres, service_role, dp_mcp_role}, sem grant para
+                    #    anon/authenticated. MV nao aceita RLS, entao GRANT direto em
+                    #    authenticated vazaria dados entre empresas; a unica porta passa a
+                    #    ser o RPC SECURITY DEFINER com search_path fixo e guarda
+                    #    user_belongs_to_empresa. Idempotente (CREATE OR REPLACE).
+          # 20261126163000 saiu daqui porque foi APLICADO e esta no ledger.
+          # LOTE 6 (29/11/2026): auditoria de 2026-11-28 (docs/auditoria/),
+          # achados 1 e 3 de Autorização/Autenticação.
+          #  - 20261129140000: dropa as 3 policies de solicitacoes_ajuste_ponto
+          #    que confiavam em profiles.role_display (sem filtro de empresa_id
+          #    e sem WITH CHECK na policy de update de profiles -- qualquer
+          #    logado se dava admin/gestor via PATCH em /rest/v1/profiles e
+          #    lia/alterava/apagava ajuste de ponto de qualquer empresa). As
+          #    duas policies legitimas (via public.user_roles) continuam. Soma
+          #    um trigger em profiles que congela role_display e as 5 colunas
+          #    gov.br para quem nao e service_role, e revoga EXECUTE de
+          #    authenticated em record_failed_login()/(text,text) e
+          #    check_login_lock(text,text) -- qualquer logado conseguia
+          #    bloquear o login de outra conta (DoS); nada no app chama essas
+          #    3 RPCs como authenticated hoje (useBruteForceProtection.ts:62).
           for migration in \
-            20261123090000_ponto_rep_converter_batidas.sql \
-            20261122090000_recibos_ferias_criar_tabela_ausente.sql \
-            20261122110000_ponto_rep_funcionarios_mascara_cpf.sql \
-            20261122110500_ponto_rep_vinculo_unicidade_reversa.sql \
-            20261122130000_indices_fk_join_ponto_pix.sql \
-            20261123150000_ponto_rep_feriados_horarios.sql \
-            20261122041500_guias_fgts_digital_rls_por_empresa.sql
+                      20261129140000_fecha_escalada_role_display_lockout.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
@@ -299,10 +363,25 @@ jobs:
             echo 'CANONICAL_MIGRATION_DRY_RUN_OK'
             exit 0
           fi
+          # As migrations do repo trazem BEGIN;/COMMIT; proprios. Dentro do
+          # wrapper BEGIN...ROLLBACK abaixo, o COMMIT interno COMMITA o lote
+          # simulado: o que ja rodou fica de verdade no banco mesmo quando a
+          # migration seguinte falha e o ROLLBACK nunca e alcancado. Foi o que
+          # aconteceu no run 45595150531 (25/11/2026): 4 migrations do lote
+          # ficaram no canonico sem entrada no ledger. A simulacao passa a ler
+          # copias sem BEGIN;/COMMIT; soltos - eles sao redundantes dentro do
+          # wrapper e so existem nos arquivos para uso manual no psql.
+          sim_dir="$(mktemp -d)"
+          sim_migrations=()
+          for migration in "${migrations[@]}"; do
+            sim_file="$sim_dir/$(basename "$migration")"
+            grep -viE '^[[:space:]]*(BEGIN|COMMIT)[[:space:]]*;[[:space:]]*$' "$migration" > "$sim_file" || true
+            sim_migrations+=("$sim_file")
+          done
           sidecar_out="$(mktemp)"
           {
             echo 'BEGIN;'
-            for migration in "${migrations[@]}"; do
+            for migration in "${sim_migrations[@]}"; do
               printf '\\i %s\n' "$migration"
             done
             if [ "${#sidecars[@]}" -gt 0 ]; then
@@ -426,6 +505,7 @@ jobs:
               r.notificacoes_chk_wide === true &&
               r.logs_sistema_unlocked === true &&
               r.elr_uses_created_at === true &&
+              r.elr_metric_insert_ok === true &&
               r.d5_fn_uses_contexto === true &&
               r.auto_purge_allowed === true &&
               Number(r.onda3b_jobs_ok) === 15 &&
@@ -507,7 +587,8 @@ jobs:
               r.wa_trigger_gone === true &&
               r.wa_fn_gone === true &&
               r.wa_backlog_drained === true &&
-              r.wa_retire_stmts_recorded === true;
+              r.wa_retire_stmts_recorded === true &&
+                            r.indicadores_rpc_ok === true;
             if (!ok) process.exit(1);
           ' "$result"
           echo 'CANONICAL_SCHEMA_INVARIANTS_OK'
