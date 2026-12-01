@@ -59,7 +59,7 @@ const BASE_SOLICITACAO = {
   aprovado_rh: false,
   enviado_contabilidade: false,
   cancelado: false,
-  status: 'pendente',
+  status: 'solicitada',
 } as const;
 
 const DEFAULT_PROPS = {
