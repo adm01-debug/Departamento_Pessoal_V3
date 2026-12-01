@@ -2,6 +2,12 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 18:22 UTC
+
+- **functions** alterado (2): `public.has_role(_user_id uuid, _role app_role)`, `public.user_belongs_to_empresa(_user_id uuid, _empresa_id uuid)`
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages`
+- **realtime** removido (7): `supabase_realtime_messages_publication:realtime.messages_2026_11_28`, `supabase_realtime_messages_publication:realtime.messages_2026_11_29`, `supabase_realtime_messages_publication:realtime.messages_2026_11_30`, `supabase_realtime_messages_publication:realtime.messages_2026_12_01`, `supabase_realtime_messages_publication:realtime.messages_2026_12_02`, `supabase_realtime_messages_publication:realtime.messages_2026_12_03`, `supabase_realtime_messages_publication:realtime.messages_2026_12_04`
+
 ## 2026-12-01 12:27 UTC
 
 - **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_12_04`
