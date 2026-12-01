@@ -1,0 +1,699 @@
+# 05 — Progresso da execução
+
+> Checklist do plano `docs/qa/04-PLANO.md`. O agente executor marca aqui, **uma etapa por vez**, na ordem
+> de cima para baixo. Uma etapa só é marcada quando a verificação do campo `Como verificar` foi executada
+> e a evidência está anotada. "Deveria funcionar" não conclui etapa.
+
+## Como marcar
+
+- `[x]` concluída, com a evidência colada na linha de anotação logo abaixo (saída do comando, resultado da
+  consulta ou resposta do request) e o link da PR.
+- `[~]` PR aberta aguardando o dono (etapas marcadas com aprovação humana).
+- `[!]` parada: o código já não corresponde à evidência da etapa, ou a etapa travou. Escreva o motivo na
+  linha de anotação e siga para a próxima etapa independente.
+- `[ ]` ainda não começou.
+
+Anotações livres (problema novo encontrado no caminho, decisão tomada, número de PR) vão em
+**Anotações da execução**, no fim do arquivo. Problema novo **não** é corrigido na hora.
+
+## Legenda das colunas
+
+`[ ] NNN — título — onda — severidade — aprovação do dono — depende de`
+
+## Onda 1 — Segurança e risco de perda de dado · 68 etapas · 16C / 31A / 18M / 3B · 52 com aprovação do dono
+
+- [ ] **305** — Tornar o duplo-envio de token CSRF obrigatório nas funções chamadas por sessão de navegador _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **306** — Dar às chamadas máquina-a-máquina um caminho de autenticação próprio, sem cabeçalho de navegador _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 305
+  - evidência:
+- [ ] **309** — Derivar a etapa da homologação da rescisão do estado gravado, não do argumento recebido _(Fase 3 — cenários)_ — onda 1 — crítica — merge direto — depende de: —
+  - evidência:
+- [ ] **310** — Exigir sessão com segundo fator em calcular-folha, com caminho de elevação na tela _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **313** — Recusar ou marcar para aprovação a batida offline fora da janela de retroatividade, usando o relógio do servidor _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **317** — Derivar do gateway o IP da evidência de ciência da medida disciplinar, em vez de aceitá-lo do cliente _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **001** — Criar o hook e o componente únicos de confirmação de exclusão (`useConfirm` + `ConfirmDialog`) — onda 1 — crítica — merge direto — depende de: —
+  - evidência:
+- [ ] **002** — Exigir confirmação antes de apagar documento de RH em `/documentos` — onda 1 — crítica — merge direto — depende de: 001
+  - evidência:
+- [ ] **003** — Exigir confirmação nas 21 exclusões diretas das páginas (`src/pages`) — onda 1 — crítica — merge direto — depende de: 001
+  - evidência:
+- [ ] **004** — Exigir confirmação nas 12 exclusões diretas dos componentes (`src/components`) — onda 1 — crítica — merge direto — depende de: 001
+  - evidência:
+- [ ] **005** — Unificar os dois `QueryClient` em uma única instância — onda 1 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **006** — Garantir que sair do sistema apague de fato o cache da sessão anterior — onda 1 — alta — merge direto — depende de: 005
+  - evidência:
+- [ ] **007** — Colocar `empresa_id` em toda chave de cache por empresa e descartar o cache na troca de empresa — onda 1 — média — merge direto — depende de: 005
+  - evidência:
+- [ ] **008** — Levantar no banco canônico o estado real dos buckets e das policies de `storage.objects` — onda 1 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **009** — Derrubar as policies antigas sem escopo de empresa dos buckets `documentos-colaboradores` e `afastamentos` — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 008
+  - evidência:
+- [ ] **010** — Reconciliar as migrations de storage fora do ledger e fechar o estado dos três buckets de documento — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 008, 009
+  - evidência:
+- [ ] **011** — Fazer o documento enviado pelo candidato cair num caminho que o RH consegue ler — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 008
+  - evidência:
+- [ ] **012** — Corrigir o caminho da foto de ponto, deixar de engolir a falha de upload e escopar a policy de gestor por empresa — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 008
+  - evidência:
+- [ ] **013** — Pôr escopo de empresa nos buckets `contratacao` e `recrutamento-curriculos` — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 008
+  - evidência:
+- [ ] **014** — Higiene dos buckets: derrubar a policy pública de `assinaturas`, criar os três buckets que só existem à mão, pôr limite de tamanho/MIME e fechar `avatars` — onda 1 — média — APROVAÇÃO DO DONO — depende de: 008
+  - evidência:
+- [ ] **015** — Parar de gravar URL assinada de 1 ano no banco; guardar o caminho e assinar sob demanda — onda 1 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **016** — Fazer o OCR de admissão voltar a funcionar: URL assinada em vez de pública e remoção do arquivo temporário — onda 1 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **017** — Unificar a validação de upload: magic bytes, nome de arquivo saneado no caminho e decisão sobre varredura de conteúdo — onda 1 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **018** — Fechar por empresa a RLS de `esocial_transmissao_logs` (e levantar no catálogo as 8 policies irmãs) — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **019** — Fechar por empresa a RLS de `fgts_digital_logs` — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: 018
+  - evidência:
+- [ ] **020** — Fechar por empresa a RLS de `recrutamento_agendamentos` — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: 018
+  - evidência:
+- [ ] **021** — Fechar por empresa a RLS de `sst_programas` — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: 018
+  - evidência:
+- [ ] **022** — Fechar por empresa a RLS de `sst_riscos_ambientais` — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: 018
+  - evidência:
+- [ ] **023** — Fechar por empresa a RLS de `treinamento_certificados` — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: 018
+  - evidência:
+- [ ] **024** — Fechar por empresa a RLS de `whatsapp_templates` — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: 018
+  - evidência:
+- [ ] **025** — Fechar por empresa a RLS de `whatsapp_mensagens_logs` — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: 018
+  - evidência:
+- [ ] **026** — Fechar por empresa e por papel as tabelas de SST que hoje qualquer um escreve (`sst_incidentes`, `sst_extintores`, `sst_extintores_inspecoes`) — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 018
+  - evidência:
+- [ ] **027** — Derrubar a policy de `logs_sistema` que confia em metadado editável pelo próprio usuário — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 018
+  - evidência:
+- [ ] **028** — Tirar de `authenticated` o direito de inserir linhas em `login_attempts` e `rate_limit_logs` — onda 1 — média — APROVAÇÃO DO DONO — depende de: 018
+  - evidência:
+- [ ] **029** — Decidir a convenção de vínculo login-colaborador, corrigir `sou_o_colaborador()` e tornar o espelho de ponto alcançável — onda 1 — média — APROVAÇÃO DO DONO — depende de: 018
+  - evidência:
+- [ ] **030** — Levar ao dono a decisão de papel por empresa e, se aprovada, escopar a trilha de auditoria — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **031** — Fazer os três auditores de RLS rodarem contra o banco no CI e fechar os privilégios das tabelas sem policy — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **032** — Fazer o OCR resolver o dono do documento no banco antes de assinar a URL — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **033** — Fechar o único caminho que resta no OCR (bucket `documentos-admissao`) e travar a regressão com teste — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 032
+  - evidência:
+- [ ] **034** — Exigir papel de RH, e não só vínculo com a empresa, nas quatro Edge Functions que escrevem com service_role — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **035** — Escopar por empresa o processamento do ponto e as métricas de folha nas Edge Functions — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **036** — Fechar os quatro furos de validação e saneamento de entrada e saída (alias no gateway, erro do Postgres, UUID em filtro, nome de tag no XML) — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **037** — Consertar os três furos do freio de requisições (IP forjável, teto escolhido pelo cliente, fallback por isolate) — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **038** — Tornar de uso único os tokens de autenticação e de admissão (state do gov.br e `admissao_tokens`) — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **039** — Fechar os quatro pontos de endurecimento que sobraram nas Edge Functions (origem em GET, rate limit no upload de certificado, exceção contraditória do bridge, método livre no healthcheck) — onda 1 — baixa — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **040** — Impedir que o token do webhook Bitrix24 apareça na resposta HTTP e no log do banco — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **041** — Parar de apagar a chave da Evolution API ao salvar a tela de WhatsApp — onda 1 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **042** — Cifrar a `api_key` da Evolution API no banco e parar de entregá-la ao navegador — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 041
+  - evidência:
+- [ ] **043** — Parar de usar um modelo de conversa como verificação biométrica — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **044** — Documentar a base legal e minimizar o envio de biometria e documento de identidade ao provedor de IA — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **045** — Validar o histórico do assistente de IA e conferir o `id_token`/`nonce` do gov.br — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **046** — Aplicar o mascaramento de PII na trilha que realmente recebe a linha do colaborador (`auditoria_logs`) — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **047** — Completar a lista de dados sensíveis do log do front e configurar a máscara do Session Replay — onda 1 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **048** — Revogar o `EXECUTE` público de `purge_old_records`, a função que apaga linhas de qualquer tabela — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **049** — Extrair o neutralizador de fórmula de planilha para um util compartilhado e usá-lo nas 8 exportações do navegador — onda 1 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **050** — Decidir e aplicar a criptografia de CPF que foi declarada em migration e nunca chegou ao banco — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **051** — Escopar `verificar_pin_quiosque` e parar de engolir erro no encaminhamento da trilha de auditoria — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **052** — Projetar CPF, PIS e salário por papel no servidor, em vez de mascarar no navegador — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **053** — Pôr guarda de permissão na rota de colaboradores e estreitar a policy de leitura da tabela — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 052
+  - evidência:
+- [ ] **054** — Corrigir a fila offline de ponto: chave de verdade, limpeza em todo logout e validade máxima — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **055** — Fechar o MFA do `ProtectedRoute` em caso de falha e esconder `/design-system` da produção — onda 1 — baixa — merge direto — depende de: —
+  - evidência:
+- [ ] **056** — Mover o registro de acesso a PII para o servidor e tirar o token de assinatura do caminho da URL — onda 1 — baixa — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **057** — Impedir que `EXTRA_ALLOWED_ORIGINS` e `EXTRA_ALLOWED_LOCAL_PORTS` afrouxem o CORS de produção — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **058** — Travar o bypass de MFA do E2E a builds de desenvolvimento e barrá-lo no CI — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **059** — Tirar do repositório a credencial versionada, fechar o `.gitignore` e varrer o histórico — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **060** — Ampliar o gate de segredo hardcoded e parar de engolir a falha do registro de consulta SQL — onda 1 — média — APROVAÇÃO DO DONO — depende de: 059
+  - evidência:
+- [ ] **061** — Fazer o teste de permissões de RPC/RLS rodar antes do merge, não depois — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **062** — Fazer o CI executar o teste que prova que um usuário autenticado da empresa A não lê dado da empresa B — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: 061
+  - evidência:
+
+## Onda 2 — Fluxos principais quebrados · 49 etapas · 5C / 32A / 11M / 1B · 16 com aprovação do dono
+
+- [ ] **301** — Confirmar no banco canônico se o gatilho que popula holerites existe e se a tabela está sendo preenchida _(Fase 3 — cenários)_ — onda 2 — crítica — merge direto — depende de: —
+  - evidência:
+- [ ] **302** — Garantir que todo cálculo de folha popule holerites, por gatilho, com sidecar e entrada no lote de migrations _(Fase 3 — cenários)_ — onda 2 — crítica — APROVAÇÃO DO DONO — depende de: 301
+  - evidência:
+- [ ] **303** — Apagar os itens de folha que deixaram de existir no recálculo, na mesma operação _(Fase 3 — cenários)_ — onda 2 — crítica — merge direto — depende de: 301
+  - evidência:
+- [ ] **304** — Transformar a recusa de integridade do fechamento em mensagem com caminho de saída na tela _(Fase 3 — cenários)_ — onda 2 — crítica — merge direto — depende de: 302, 303
+  - evidência:
+- [ ] **307** — Permitir reassinar o espelho de ponto depois de revogado, trocando o índice único por um índice parcial _(Fase 3 — cenários)_ — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **308** — Revogar o espelho automaticamente quando a batida da competência assinada mudar, e expor a revogação na tela _(Fase 3 — cenários)_ — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 307
+  - evidência:
+- [ ] **063** — Trocar etapa='finalizado' por 'concluido' na RPC pagar_desligamento — onda 2 — crítica — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **064** — Alinhar ORDEM_ETAPAS do serviço de rescisão ao vocabulário do banco — onda 2 — alta — merge direto — depende de: 063
+  - evidência:
+- [ ] **065** — Aplicar o lote pendente de migrations para criar recibos_ferias no banco canônico — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **066** — Confirmar as funções de conversão do ponto REP no catálogo e destravar ingest-ponto-rep — onda 2 — média — APROVAÇÃO DO DONO — depende de: 065
+  - evidência:
+- [ ] **067** — Marcar como legadas as 46 tabelas declaradas em migrations que não existem no banco — onda 2 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **068** — Criar o ponto de chamada das edges de pagamento (cnab-remessa, pix-lote) atrás de flag — onda 2 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **069** — Passar a geração de remessa CNAB pela edge cnab-remessa (atrás da flag) — onda 2 — alta — merge direto — depende de: 068
+  - evidência:
+- [ ] **070** — Passar o lote PIX pela edge pix-lote, com criação e aprovação separadas — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 068
+  - evidência:
+- [ ] **071** — Ligar a flag em produção e remover o caminho de pagamento do navegador — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 069, 070
+  - evidência:
+- [ ] **072** — Criar o helper que faz uma consulta falha falhar de verdade e o estado de erro padrão — onda 2 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **073** — Dashboard: fazer as 12 consultas falharem de verdade e mostrar erro em vez de zeros — onda 2 — alta — merge direto — depende de: 072
+  - evidência:
+- [ ] **074** — Portal do colaborador: carregando e erro em vez de tela vazia — onda 2 — alta — merge direto — depende de: 072
+  - evidência:
+- [ ] **075** — Tela de ponto: estado de carregando e de erro nas 8 consultas — onda 2 — alta — merge direto — depende de: 072
+  - evidência:
+- [ ] **076** — Ramo de erro em Usuários, Auditoria e Holerites — onda 2 — alta — merge direto — depende de: 072
+  - evidência:
+- [ ] **077** — Ramo de erro em Banco de Horas, Controle de Acesso e Contratos Gerados — onda 2 — alta — merge direto — depende de: 072
+  - evidência:
+- [ ] **078** — Fechar a varredura de estado de erro e criar teste que impede recaída — onda 2 — alta — merge direto — depende de: 072, 076, 077
+  - evidência:
+- [ ] **079** — Desligar o mock visual que inventa progresso no ciclo de avaliação — onda 2 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **080** — Parar de perder batidas enfileiradas durante a sincronização do ponto offline — onda 2 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **081** — Impedir que duas abas sincronizem a mesma fila de ponto ao mesmo tempo — onda 2 — alta — merge direto — depende de: 080
+  - evidência:
+- [ ] **082** — Preservar a fila de ponto quando a descriptografia falha — onda 2 — alta — merge direto — depende de: 080
+  - evidência:
+- [ ] **083** — Webhook: parar de engolir o erro do registro de desfecho — onda 2 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **084** — Registrar o desfecho do webhook em auditoria, que aceita escrita — onda 2 — alta — merge direto — depende de: 083
+  - evidência:
+- [ ] **085** — Webhook de entrada: parar de responder 'processado' quando nada é processado — onda 2 — alta — merge direto — depende de: 083
+  - evidência:
+- [ ] **086** — Tirar das telas os selos que prometem o que o sistema não faz (webhooks e conciliação eSocial) — onda 2 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **087** — Implementar o despachante de webhooks de saída e reabilitar o cadastro — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 086
+  - evidência:
+- [ ] **088** — Parar de chamar 'protocolo' o identificador interno das guias na tela — onda 2 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **089** — Gravar status e identificador que não afirmem transmissão ao governo — onda 2 — alta — merge direto — depende de: 088
+  - evidência:
+- [ ] **090** — Marcar como não pagável a guia gravada sem código de barras — onda 2 — alta — merge direto — depende de: 088
+  - evidência:
+- [ ] **091** — Montar código de barras e linha digitável FEBRABAN para a guia de arrecadação — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 090
+  - evidência:
+- [ ] **092** — eSocial: impedir que o modo simulado passe por transmissão e rotular protocolos de sandbox — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **093** — A função integracao parar de responder queued:true sem enfileirar nada — onda 2 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **094** — Versionar o agendamento que roda a fila de notificações e os relatórios periódicos — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **095** — Acionar o alerta de coletor de ponto parado, que hoje não tem chamador — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 094
+  - evidência:
+- [ ] **096** — Painel de operação: dizer que a fila de falhas não tem worker — onda 2 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **097** — Reconciliar as duas grafias de status nos índices parciais de fila_processamento — onda 2 — média — APROVAÇÃO DO DONO — depende de: 096
+  - evidência:
+- [ ] **098** — Parar de enfileirar push enquanto não existir envio de push — onda 2 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **099** — A função backup parar de responder 'backup concluído' sem gravar backup — onda 2 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **100** — Deixar playwright test --list funcionar sem os segredos de E2E — onda 2 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **101** — Impedir que VITE_SUPABASE_FUNCTIONS_BASE chegue a produção e derrube o login — onda 2 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **102** — Resolver o deploy de Edge Function que fica esperando aprovação depois do merge — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **103** — Unificar a invalidação de cache das notificações entre o sino e a página — onda 2 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **104** — Dashboard: tirar as notificações do useState e escrever com escopo de empresa — onda 2 — média — merge direto — depende de: 103
+  - evidência:
+- [ ] **105** — Corrigir o prefetch do menu que não busca nada e dar saída ao usuário sem empresa — onda 2 — baixa — merge direto — depende de: —
+  - evidência:
+
+## Onda 3 — Integridade de dados e regras de negócio · 57 etapas · 6C / 23A / 23M / 5B · 31 com aprovação do dono
+
+- [ ] **311** — Limpar data_fechamento e fechada_por quando a folha é reaberta _(Fase 3 — cenários)_ — onda 3 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **312** — Bloquear a distribuição de holerites de folha que não esteja fechada ou paga _(Fase 3 — cenários)_ — onda 3 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **315** — Exigir a aprovação do gestor antes de o RH aprovar as férias _(Fase 3 — cenários)_ — onda 3 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **316** — Criar trct e grrf com RLS por empresa e passar a gravá-las no pagamento do desligamento _(Fase 3 — cenários)_ — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **106** — Substituir a tabela de IRRF local de `gerar-guias` pelo módulo compartilhado `_shared/irrf.ts` — onda 3 — crítica — merge direto — depende de: —
+  - evidência:
+- [ ] **107** — Calcular a DARF a partir de `folha_itens` da competência, não do salário cadastrado — onda 3 — crítica — merge direto — depende de: 106
+  - evidência:
+- [ ] **108** — Fazer `calcular-ferias` importar o IRRF compartilhado em vez da tabela de 2025 local — onda 3 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **109** — Fazer `calcular-13-salario` importar o IRRF compartilhado e parar de aplicar o desconto simplificado sobre base líquida — onda 3 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **110** — Corrigir os avos do 13º na edge: fração de 15 dias ou mais conta o mês inteiro — onda 3 — média — merge direto — depende de: 109
+  - evidência:
+- [ ] **111** — Fazer o motor do front falhar fechado quando o ano não tem tabela de INSS/IRRF homologada — onda 3 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **112** — Dar ano às constantes fiscais: salário mínimo da rescisão e a tabela `parametros_fiscais` de 2024 — onda 3 — baixa — APROVAÇÃO DO DONO — depende de: 111
+  - evidência:
+- [ ] **113** — Criar o teste que proíbe qualquer tabela de imposto fora dos módulos canônicos — onda 3 — baixa — merge direto — depende de: 106, 108, 109, 111
+  - evidência:
+- [ ] **114** — Definir a política única de arredondamento de dinheiro e criar o helper que a implementa — onda 3 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **115** — Aplicar a política de arredondamento nas verbas de férias (front e edge) — onda 3 — média — merge direto — depende de: 108, 114
+  - evidência:
+- [ ] **116** — Aplicar a política de arredondamento no motor de folha (edge e lote do front) — onda 3 — média — APROVAÇÃO DO DONO — depende de: 114
+  - evidência:
+- [ ] **117** — Aplicar a política de arredondamento no motor de rescisão e nas funções de benefícios — onda 3 — média — APROVAÇÃO DO DONO — depende de: 114
+  - evidência:
+- [ ] **118** — Bloquear a reabertura de folha quando existir item já pago — onda 3 — crítica — merge direto — depende de: —
+  - evidência:
+- [ ] **119** — Fazer o recálculo em lote recusar folha com item pago e travar o status antes de gravar os itens — onda 3 — alta — merge direto — depende de: 118
+  - evidência:
+- [ ] **120** — Criar no banco o gatilho que impede alterar item de folha fechada ou já pago — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 118, 119
+  - evidência:
+- [ ] **121** — Escrever os testes que provam as três travas de folha paga — onda 3 — média — merge direto — depende de: 118, 119, 120
+  - evidência:
+- [ ] **122** — Criar o gatilho de transição de status em `folhas_pagamento` — onda 3 — média — APROVAÇÃO DO DONO — depende de: 120
+  - evidência:
+- [ ] **123** — Alinhar o espelho de status do front com os vocabulários reais e corrigir a transição de etapa da rescisão — onda 3 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **124** — Creditar banco de horas com o adicional devido, separando 50% e 100% — onda 3 — crítica — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **125** — Fazer o saldo do banco de horas vencer pelo `prazo_meses` e respeitar o teto configurado — onda 3 — crítica — APROVAÇÃO DO DONO — depende de: 124
+  - evidência:
+- [ ] **126** — Pagar na folha o saldo de banco de horas vencido, com o adicional de cada natureza — onda 3 — crítica — APROVAÇÃO DO DONO — depende de: 124, 125
+  - evidência:
+- [ ] **127** — Escrever os testes de regra do banco de horas (crédito, vencimento, teto, liquidação) — onda 3 — média — merge direto — depende de: 124, 125, 126
+  - evidência:
+- [ ] **128** — Pagar em dobro as férias concedidas fora do prazo do art. 137 da CLT — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 108, 115
+  - evidência:
+- [ ] **129** — Fazer o motor da folha na edge respeitar os flags de incidência da rubrica — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 116
+  - evidência:
+- [ ] **130** — Fazer o motor de folha do front aplicar os mesmos flags de incidência — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 129
+  - evidência:
+- [ ] **131** — Tirar o salário-família das bases de INSS, IRRF e FGTS nos dois motores — onda 3 — média — APROVAÇÃO DO DONO — depende de: 129, 130
+  - evidência:
+- [ ] **132** — Unificar a base de comparação e o arredondamento do salário-família nas três implementações — onda 3 — baixa — merge direto — depende de: 114, 131
+  - evidência:
+- [ ] **133** — Unificar os códigos de rubrica dos motores com a tabela canônica — onda 3 — média — APROVAÇÃO DO DONO — depende de: 129
+  - evidência:
+- [ ] **134** — Limpar `src/calculators/beneficios.ts`: hora noturna reduzida e função de horas extras duplicada — onda 3 — média — merge direto — depende de: 117
+  - evidência:
+- [ ] **135** — Usar uma única alíquota de encargos na provisão de férias e 13º, com o regime tributário — onda 3 — média — merge direto — depende de: 117
+  - evidência:
+- [ ] **136** — Criar o cadastro de grau de insalubridade e de periculosidade — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **137** — Fazer os dois motores de folha pagarem insalubridade e periculosidade — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 129, 130, 136
+  - evidência:
+- [ ] **138** — Exigir vínculo ativo para aprovar, agendar ou calcular férias — onda 3 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **139** — Validar dígito verificador de CPF e PIS no cadastro, com um único validador — onda 3 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **140** — Bloquear no cadastro salário abaixo do mínimo e idade inferior à permitida — onda 3 — baixa — merge direto — depende de: 111, 139
+  - evidência:
+- [ ] **141** — Criar os índices únicos que impedem guia FGTS e DCTFWeb duplicadas — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **142** — Dar idempotência a `fgts-digital` e `dctfweb` e tratar a violação de unicidade como duplicata — onda 3 — alta — merge direto — depende de: 141
+  - evidência:
+- [ ] **143** — Fazer `gerar-holerite` ler o resultado persistido da folha em vez de recalcular — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **144** — Tornar a importação idempotente e fazer a resposta refletir o lote parcial — onda 3 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **145** — Fechar a corrida de adiantamento salarial e de margem do consignado — onda 3 — média — APROVAÇÃO DO DONO — depende de: 141
+  - evidência:
+- [ ] **146** — Fazer o dedupe de batida offline usar a chave que o banco realmente garante — onda 3 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **147** — Levantar no catálogo do banco o estado real de `empresa_id`, CHECKs de status, FKs e políticas de exclusão — onda 3 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **148** — Preencher os `empresa_id` nulos das tabelas que a RLS filtra por empresa — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 147
+  - evidência:
+- [ ] **149** — Aplicar NOT NULL em `empresa_id` nas tabelas já saneadas — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 147, 148
+  - evidência:
+- [ ] **150** — Fazer a rescisão criada por medida disciplinar nascer com empresa e não engolir o erro — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 147, 149
+  - evidência:
+- [ ] **151** — Fazer a auditoria de colaboradores e folha gravar `empresa_id` — onda 3 — média — APROVAÇÃO DO DONO — depende de: 147
+  - evidência:
+- [ ] **152** — Criar CHECK nas colunas de status em texto livre que mais pesam — onda 3 — média — APROVAÇÃO DO DONO — depende de: 123, 147
+  - evidência:
+- [ ] **153** — Criar as chaves estrangeiras das tabelas filhas que hoje apontam para o vazio — onda 3 — média — APROVAÇÃO DO DONO — depende de: 147
+  - evidência:
+- [ ] **154** — Criar o caminho de encerramento de empresa e de exclusão de usuário (LGPD) — onda 3 — média — APROVAÇÃO DO DONO — depende de: 147, 149
+  - evidência:
+- [ ] **155** — Fechar duas pendências de DDL: `security_invoker` nas views novas e a guarda do DROP de `ferias_programacao` — onda 3 — baixa — APROVAÇÃO DO DONO — depende de: 147
+  - evidência:
+- [ ] **156** — Travar a aprovação de ajuste de ponto: filtro por status no UPDATE e botões de lote desabilitados — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **157** — Exigir estado aprovado para marcar despesa como paga — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **158** — Escopar por empresa as consultas e as chaves de cache das telas multiempresa — onda 3 — alta — merge direto — depende de: —
+  - evidência:
+
+## Onda 4 — Funcionalidades incompletas · 30 etapas · 0C / 4A / 23M / 3B · 11 com aprovação do dono
+
+- [ ] **159** — Criar as policies de escrita por empresa na tabela de riscos ambientais da SST — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **160** — Ligar cadastro, edição e exclusão de riscos ambientais na aba Riscos da SST — onda 4 — média — merge direto — depende de: 159
+  - evidência:
+- [ ] **161** — Criar as policies de escrita por empresa na tabela de programas de SST — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **162** — Permitir cadastrar e editar programa de SST emitido fora do sistema na aba Programas — onda 4 — média — merge direto — depende de: 161
+  - evidência:
+- [ ] **163** — Parar de afirmar quais NRs são obrigatórias para a empresa sem olhar o dado da empresa — onda 4 — média — merge direto — depende de: 160
+  - evidência:
+- [ ] **164** — Criar a RPC que remove perfil de usuário e liberá-la no gateway — onda 4 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **165** — Colocar o botão de remover perfil na tela de Perfis de Usuário — onda 4 — alta — merge direto — depende de: 164
+  - evidência:
+- [ ] **166** — Criar a edge function que convida usuário e desativa acesso — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **167** — Ligar convite e desativação de acesso na tela de Usuários — onda 4 — média — merge direto — depende de: 166
+  - evidência:
+- [ ] **168** — Tornar "Empresa Ativa" um controle de verdade no cadastro da empresa — onda 4 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **169** — Fazer os seletores de cadastro pararem de oferecer departamento inativo — onda 4 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **170** — Trazer ativar/inativar e excluir plano de benefício para a própria tela de Benefícios — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **171** — Permitir apagar cadastro duplicado de colaborador, só para admin e só sem histórico — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **172** — Permitir corrigir uma medida disciplinar ainda em rascunho — onda 4 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **173** — Permitir corrigir o empréstimo consignado enquanto nenhuma parcela foi paga — onda 4 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **174** — Permitir cancelar adiantamento aprovado por engano e fechar o update por empresa — onda 4 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **175** — Criar a coluna de progresso do PDI no banco — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **176** — Ligar o acompanhamento de progresso do PDI e tirar o mock visual da tela — onda 4 — média — merge direto — depende de: 175
+  - evidência:
+- [ ] **177** — Transformar a aba Notificações das Configurações em preferências que funcionam — onda 4 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **178** — Acabar com os botões que não fazem nada e com o caminho de rota errado anunciado na tela — onda 4 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **179** — Remover os painéis duplicados mortos que convivem com a versão viva — onda 4 — baixa — merge direto — depende de: —
+  - evidência:
+- [ ] **180** — Remover o módulo de tradução duplicado em src/i18n — onda 4 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **181** — Resolver os primitivos de layout órfãos e registrar a decisão sobre os componentes de biblioteca — onda 4 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **182** — Eliminar a segunda implementação de feriados (hook sem consumidor) — onda 4 — baixa — merge direto — depende de: —
+  - evidência:
+- [ ] **183** — Tirar do ar a edge function warmup, que ninguém chama — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **184** — Levantar as invocações reais de cnab-remessa e pix-lote e registrar a decisão sobre elas — onda 4 — baixa — merge direto — depende de: —
+  - evidência:
+- [ ] **185** — Remover as funções de rescisão que duplicam a regra que roda de verdade — onda 4 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **186** — Remover as funções de benefícios e jornada que duplicam a regra que roda de verdade — onda 4 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **187** — Levantar o que realmente está agendado no banco canônico — onda 4 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **188** — Desduplicar os agendamentos e decidir a reativação dos que ficaram comentados — onda 4 — média — APROVAÇÃO DO DONO — depende de: 187
+  - evidência:
+
+## Onda 5 — Robustez: erros, estados e concorrência · 44 etapas · 0C / 5A / 29M / 10B · 11 com aprovação do dono
+
+- [ ] **314** — Fatiar a fila de ponto offline em lotes de 100 no cliente _(Fase 3 — cenários)_ — onda 5 — alta — merge direto — depende de: 313
+  - evidência:
+- [ ] **318** — Sincronizar a troca de empresa ativa entre as abas abertas _(Fase 3 — cenários)_ — onda 5 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **189** — Criar o helper de escrita obrigatória das Edge Functions e aplicá-lo às cinco auditorias "bloqueantes" que ignoram o erro do insert — onda 5 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **190** — Dar tratamento de erro padrão às mutations do front criando o `onError` global do MutationCache — onda 5 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **191** — Fazer as exclusões do dossiê do colaborador avisarem quando falham — onda 5 — alta — merge direto — depende de: 190
+  - evidência:
+- [ ] **192** — Limitar a concorrência e paginar a leitura de holerites em distribuir-holerites — onda 5 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **193** — Impedir reenvio de holerite por WhatsApp fazendo o claim da linha antes de chamar o provedor — onda 5 — alta — merge direto — depende de: 192
+  - evidência:
+- [ ] **194** — Verificar o erro das três escritas de banco de horas em processar-ponto — onda 5 — média — merge direto — depende de: 189
+  - evidência:
+- [ ] **195** — Fazer a rotina de limpeza reportar falha em vez de "0 limpos" — onda 5 — média — merge direto — depende de: 189
+  - evidência:
+- [ ] **196** — Verificar o resultado das compensações manuais antes de afirmar que a operação foi revertida — onda 5 — média — merge direto — depende de: 189
+  - evidência:
+- [ ] **197** — Aguardar e checar a auditoria de calcular-ferias e calcular-rescisao — onda 5 — média — merge direto — depende de: 189
+  - evidência:
+- [ ] **198** — Gravar cabeçalho e itens da folha numa única RPC transacional — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **199** — Fechar o log de execução de calcular-provisoes no erro, em vez de deixá-lo em PROCESSANDO — onda 5 — média — merge direto — depende de: 189
+  - evidência:
+- [ ] **200** — Liberar a chave de idempotência no catch externo de fechar-folha — onda 5 — baixa — merge direto — depende de: 196
+  - evidência:
+- [ ] **201** — Dar idempotência ao upload de certificado digital — onda 5 — baixa — merge direto — depende de: —
+  - evidência:
+- [ ] **202** — Decidir o destino de pix-lote (função sem chamador) antes de ligar a dupla aprovação — onda 5 — baixa — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **203** — Desabilitar durante o envio os botões cujo clique duplo cria registro — onda 5 — baixa — merge direto — depende de: —
+  - evidência:
+- [ ] **204** — Validar com Zod a batida offline e devolver erro por campo em vez de "Falha ao processar registro" — onda 5 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **205** — Padronizar as respostas de erro de processar-ponto e processar-ponto-offline pelo contrato compartilhado — onda 5 — média — merge direto — depende de: 204
+  - evidência:
+- [ ] **206** — Validar com Zod o corpo das funções de negócio que gravam dado sem schema — onda 5 — média — merge direto — depende de: 205
+  - evidência:
+- [ ] **207** — Validar formato e tamanho do período em gerar-afd e gerar-aej — onda 5 — média — merge direto — depende de: 206
+  - evidência:
+- [ ] **208** — Distinguir queda do provedor de IA de reprovação na validação biométrica — onda 5 — média — merge direto — depende de: 206
+  - evidência:
+- [ ] **209** — Dar limite de tentativas e estado terminal ao envio de relatório agendado — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **210** — Documentar no .env.example os nomes de todas as variáveis de servidor das Edge Functions — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **211** — Extrair emissor e validade do próprio arquivo PKCS#12 no upload de certificado — onda 5 — média — APROVAÇÃO DO DONO — depende de: 201
+  - evidência:
+- [ ] **212** — Exigir sessão com segundo fator (AAL2) nas funções fiscais — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **213** — Exigir empresaId na sincronização do Bitrix24 em vez de pegar uma configuração qualquer — onda 5 — média — merge direto — depende de: 206
+  - evidência:
+- [ ] **214** — Passar as duas últimas chamadas externas pelo safeFetch (timeout e cancelamento) — onda 5 — baixa — merge direto — depende de: —
+  - evidência:
+- [ ] **215** — Fazer o coletor de ponto avisar o DP quando o servidor recusa o envio — onda 5 — baixa — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **216** — Fazer o AdminRoute esperar os papéis resolverem e separar falha técnica de negativa — onda 5 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **217** — Alinhar quem pode ver a auditoria: matriz de permissões do front x regra da RPC — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **218** — Tratar sessão expirada no caminho de dados: renovar o token e, falhando, levar ao login sem perder o formulário — onda 5 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **219** — Validar o conteúdo das escritas no gateway external-db-bridge, por tabela — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **220** — Colocar no banco as garantias de valor que hoje só existem no navegador (CHECK em colaboradores) — onda 5 — média — APROVAÇÃO DO DONO — depende de: 219
+  - evidência:
+- [ ] **221** — Resolver o colaborador uma única vez na tela de ponto — onda 5 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **222** — Cancelar a busca de histórico de afastamento ao trocar de colaborador — onda 5 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **223** — Assinar o realtime do dashboard por tabela, em vez do schema inteiro — onda 5 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **224** — Invalidar também a lista de colaboradores elegíveis ao vincular funcionário do relógio — onda 5 — média — merge direto — depende de: 190
+  - evidência:
+- [ ] **225** — Dar nome único aos canais realtime com nome fixo — onda 5 — baixa — merge direto — depende de: —
+  - evidência:
+- [ ] **226** — Corrigir as dependências dos useMemo que congelam dado na tela — onda 5 — baixa — merge direto — depende de: —
+  - evidência:
+- [ ] **227** — Registrar a falha da limpeza de arquivo órfão no Storage — onda 5 — baixa — merge direto — depende de: —
+  - evidência:
+- [ ] **228** — Unificar num único helper a sanitização do filtro `.or()` do PostgREST — onda 5 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **229** — Levantar qual é a trilha de auditoria real e eleger a canônica — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **230** — Corrigir o cabeçalho de segurança do OCR, que afirma ter removido um parâmetro que continua existindo — onda 5 — baixa — merge direto — depende de: —
+  - evidência:
+
+## Onda 6 — Performance · 20 etapas · 0C / 11A / 8M / 1B · 8 com aprovação do dono
+
+- [ ] **231** — Levantar no catálogo do Postgres a lista real de índices, FKs e duplicatas antes de qualquer migration de índice — onda 6 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **232** — Criar índice apenas para as FKs que o catálogo mostrou sem índice — onda 6 — baixa — APROVAÇÃO DO DONO — depende de: 231
+  - evidência:
+- [ ] **233** — Remover os índices equivalentes que o catálogo confirmou duplicados e que não são usados — onda 6 — média — APROVAÇÃO DO DONO — depende de: 231
+  - evidência:
+- [ ] **234** — Confirmar e corrigir purge_old_records, que conta linhas apagadas com EXECUTE ... INTO em vez de GET DIAGNOSTICS — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **235** — Levantar tamanho e volume reais das tabelas de log sem política de retenção — onda 6 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **236** — Estender a política de retenção às tabelas de log levantadas, começando em dry-run — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 234, 235
+  - evidência:
+- [ ] **237** — Confirmar o teto de linhas do PostgREST e registrar o número que todas as correções de paginação vão usar — onda 6 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **238** — Paginar a leitura de colaboradores em gerar-afd e gerar-aej para o arquivo legal deixar de sair incompleto — onda 6 — alta — merge direto — depende de: 237
+  - evidência:
+- [ ] **239** — Paginar e fatiar o laço dias × colaboradores de processar-ponto — onda 6 — alta — merge direto — depende de: 238
+  - evidência:
+- [ ] **240** — Limitar a concorrência e permitir reprocessar falhas em distribuir-holerites — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 238
+  - evidência:
+- [ ] **241** — Fatiar a gravação dos itens de folha e enxugar o corpo de resposta de calcular-folha — onda 6 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **242** — Impedir que backup-automatico monte o snapshot inteiro em memória — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **243** — Paginar o vínculo automático de ingest-ponto-rep e trocar o UPDATE por iteração por gravação em lote — onda 6 — média — merge direto — depende de: 237, 238
+  - evidência:
+- [ ] **244** — Fazer as agregações de folha-metrics serem contadas pelo banco, não em JavaScript — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 237
+  - evidência:
+- [ ] **245** — Fazer colaboradorService.list deixar de cortar a lista em 1.000 registros — onda 6 — média — merge direto — depende de: 237
+  - evidência:
+- [ ] **246** — Dar limite e escopo aos seletores de colaborador do organograma, convênios e seguros de vida — onda 6 — alta — merge direto — depende de: 237, 245
+  - evidência:
+- [ ] **247** — Paginar as consultas de relatórios, holerites e remessa bancária, que hoje montam tudo em memória — onda 6 — alta — merge direto — depende de: 237
+  - evidência:
+- [ ] **248** — Acabar com o N+1 de permissões da tela de Avaliação, que se repete a cada 30 segundos — onda 6 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **249** — Paginar e filtrar no servidor as telas de Exames/ASO e Rubricas — onda 6 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **250** — Paginar e filtrar no servidor as telas de Canal de Ética, LGPD e Promo Brindes — onda 6 — média — merge direto — depende de: 245, 249
+  - evidência:
+
+## Onda 7 — Experiência de uso e consistência · 16 etapas · 0C / 0A / 12M / 4B · 1 com aprovação do dono
+
+- [ ] **251** — Definir e documentar o padrão de rótulo acessível e aplicá-lo nos componentes de formulário base — onda 7 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **252** — Ligar rótulo e campo nas telas de folha, benefícios, financeiro e saúde — onda 7 — média — merge direto — depende de: 251
+  - evidência:
+- [ ] **253** — Ligar rótulo e campo nas telas de SST, admin, pessoas e treinamento — onda 7 — média — merge direto — depende de: 251, 252
+  - evidência:
+- [ ] **254** — Ligar rótulo e campo nos componentes de dossiê, eSocial, configurações e avaliação — onda 7 — média — merge direto — depende de: 251
+  - evidência:
+- [ ] **255** — Dar nome acessível aos botões de ícone que apagam dado — onda 7 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **256** — Dar nome acessível aos demais botões de ícone (navegação, zoom, ações auxiliares) — onda 7 — média — merge direto — depende de: 255
+  - evidência:
+- [ ] **257** — Unificar a confirmação de exclusão no componente único, eliminando o confirm() do navegador — onda 7 — média — merge direto — depende de: 255
+  - evidência:
+- [ ] **258** — Criar o mapa de mensagens de erro e aplicá-lo nos seis pontos que hoje mostram texto técnico do banco — onda 7 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **259** — Parar de devolver a mensagem interna de erro em integracao e sincronizar-bitrix — onda 7 — média — merge direto — depende de: 258
+  - evidência:
+- [ ] **260** — Padronizar o vocabulário: a entidade é colaborador em todos os pontos de entrada — onda 7 — baixa — merge direto — depende de: —
+  - evidência:
+- [ ] **261** — Fechar a rota de vitrine do design system e corrigir o link que recarrega o aplicativo — onda 7 — baixa — merge direto — depende de: —
+  - evidência:
+- [ ] **262** — Resolver a colisão de nomes das máscaras de CPF e remover o useTranslation morto — onda 7 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **263** — Centralizar o escape de HTML num utilitário compartilhado das Edge Functions — onda 7 — baixa — merge direto — depende de: —
+  - evidência:
+- [ ] **264** — Eliminar as migrations duplicadas e padronizar o nome das 58 fora do padrão — onda 7 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **265** — Fazer o schema declarado de audit_log bater com a produção e gerar os tipos das 4 tabelas usadas sem tipo — onda 7 — baixa — merge direto — depende de: —
+  - evidência:
+- [ ] **266** — Acertar os textos e modelos que mentem: README do coletor, .env.example e o título de teste corrompido — onda 7 — média — merge direto — depende de: —
+  - evidência:
+
+## Onda 8 — Higiene: código morto, CI e observabilidade · 34 etapas · 0C / 8A / 20M / 6B · 25 com aprovação do dono
+
+- [ ] **267** — Tornar obrigatório o check que de fato audita o banco (RLS, PII, SECURITY DEFINER) — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **268** — Fazer `ci:verify` rodar o mesmo conjunto de gates que o CI — onda 8 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **269** — Criar um projeto E2E autenticado somente-leitura e torná-lo check obrigatório de PR — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 267
+  - evidência:
+- [ ] **270** — Alertar quando um workflow crítico for cancelado, expirar ou for pulado, e cobrir os workflows hoje sem vigia — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **271** — Garantir que o painel de erros de produção (Sentry) existe e recebe sourcemap — onda 8 — média — APROVAÇÃO DO DONO — depende de: 270
+  - evidência:
+- [ ] **272** — Impedir que o canário pós-deploy pare de rodar em silêncio — onda 8 — média — APROVAÇÃO DO DONO — depende de: 270
+  - evidência:
+- [ ] **273** — Apagar o teste de RLS que certifica o modelo de segurança abandonado — onda 8 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **274** — Fazer os E2E de contratos, eSocial e férias poderem reprovar — onda 8 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **275** — Fazer rodar os 20 testes Deno de Edge Function que estão sempre ignorados — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **276** — Executar o diretório `supabase/tests/`, que nenhum runner conhece — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 275
+  - evidência:
+- [ ] **277** — Criar o teste de contrato da única Edge Function pública sem JWT e sem teste (`admissao-publica`) — onda 8 — alta — merge direto — depende de: —
+  - evidência:
+- [ ] **278** — Criar o ratchet que impede nascer Edge Function sem teste — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 277
+  - evidência:
+- [ ] **279** — Fazer o mock global do Supabase recusar tabela e coluna que não existem — onda 8 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **280** — Dar asserção aos testes que não verificam nada (4 arquivos) — onda 8 — média — merge direto — depende de: —
+  - evidência:
+- [ ] **281** — Criar o ratchet de asserção fraca (`toHaveBeenCalled()` nu) e corrigir os casos citados — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 280
+  - evidência:
+- [ ] **282** — Exercitar o portão de MFA pelo menos uma vez no E2E — onda 8 — média — APROVAÇÃO DO DONO — depende de: 269
+  - evidência:
+- [ ] **283** — Rodar os testes de Edge Function também quando só o consumidor no front mudar — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **284** — Publicar um resumo único de testes que inclua as três suítes — onda 8 — média — APROVAÇÃO DO DONO — depende de: 276
+  - evidência:
+- [ ] **285** — Reconciliar o piso de cobertura com o número medido — onda 8 — baixa — merge direto — depende de: 280
+  - evidência:
+- [ ] **286** — Travar por teste as barreiras que confinam o E2E autenticado no banco de produção — onda 8 — baixa — merge direto — depende de: —
+  - evidência:
+- [ ] **287** — Dar meta de redução ao baseline de drift de tipos (72 tabelas congeladas) — onda 8 — média — APROVAÇÃO DO DONO — depende de: 279
+  - evidência:
+- [ ] **288** — Exigir o sidecar `.verify.sql` de toda migration nova — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **289** — Mostrar quais migrations da `main` nunca entraram num lote do workflow — onda 8 — média — APROVAÇÃO DO DONO — depende de: 288
+  - evidência:
+- [ ] **290** — Tornar visível se as rotinas agendadas do banco estão mesmo rodando — onda 8 — média — APROVAÇÃO DO DONO — depende de: 289
+  - evidência:
+- [ ] **291** — Fechar o buraco real do scanner de segredos (padrões não-provedor) e tornar o gitleaks obrigatório — onda 8 — média — APROVAÇÃO DO DONO — depende de: 267
+  - evidência:
+- [ ] **292** — Pôr dono no lockfile e na lista de exceções do scanner de segredos — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **293** — Enxergar quem pode furar a proteção da `main` e conferir o perímetro todo dia — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **294** — Decidir o destino do zizmor: ligar o bloqueio ou registrar a dispensa com data — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **295** — Zerar as 5 vulnerabilidades HIGH de devDependency e fechar a faixa aberta do `sharp` — onda 8 — média — APROVAÇÃO DO DONO — depende de: 292
+  - evidência:
+- [ ] **296** — Fazer os auditores de banco falharem fechados também fora do CI — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 267
+  - evidência:
+- [ ] **297** — Remover os dois jobs de CI duplicados (npm audit de produção e OSSF Scorecard) — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 295
+  - evidência:
+- [ ] **298** — Tirar o bloco `builds` legado do `vercel.json` — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **299** — Resolver o caminho Docker, que está quebrado e não é usado por nada — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência:
+- [ ] **300** — Travar por teste a proteção contra XSS e SQL dinâmico que hoje está correta — onda 8 — baixa — merge direto — depende de: —
+  - evidência:
+
+---
+
+## Resumo
+
+|                                              |         |
+| -------------------------------------------- | ------- |
+| Etapas no plano                              | **318** |
+| Concluídas                                   | 0       |
+| PR aberta aguardando o dono                  | 0       |
+| Paradas                                      | 0       |
+| Precisam de aprovação do dono antes do merge | 155     |
+
+## Anotações da execução
+
+> Um item por linha, com data, número da etapa e arquivo:linha quando for problema novo.
+
+-
