@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `615d5d1f54831a9521efc70e80a2a6c0e231546d` (2026-12-01T09:09:50-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a3164709a0284459d769c41971db5c8676dba644` (2026-12-01T12:26:51Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -405,7 +405,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 31098 nós · 70175 arestas · 2867 comunidades · grafo do commit `615d5d1f`
+- 31098 nós · 70175 arestas · 2867 comunidades · grafo do commit `a3164709`
 - comunidades maiores: useEmpresas (576), 20260831_corrected_public.sql (493), canonical_schema.sql (481), react (479), cn (453), lucide-react (425), App.tsx (387), vitest (359), ref_https (241), FeedbackAcoesRodape.tsx (212), ref_node_fs (212), supabase/types.ts (207)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), validateInput() (src/schemas/validate.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -413,19 +413,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/canonical-migrations.yml (41)
 - scripts/canonical-invariants.sql (23)
-- inventario/estado/rotas.json (16)
+- inventario/estado/rotas.json (15)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
 - src/integrations/supabase/types.ts (14)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
 - docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md (10)
 - src/schemas/tableColumns.ts (10)
-- src/index.css (9)
 - package.json (8)
 - scripts/automation.config.json (8)
+- src/index.css (8)
 - src/pages/CalculadoraRescisaoPage.tsx (8)
 - src/pages/ColaboradorDetalhesPage.tsx (8)
 - docs/auditoria/sql-preservado/README.md (7)
-- src/pages/ColaboradoresPage.tsx (7)
+- package-lock.json (7)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -668,6 +668,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-01 `a316470` fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#939)
 - 2026-12-01 `615d5d1` fix: recalculo de folha apaga os itens que sairam do calculo (#941)
 - 2026-12-01 `767a9df` chore: auditoria de QA completa + plano de correcao em 318 etapas (#938)
 - 2026-12-01 `e78f9bb` fix: fixa o relogio no teste do relatorio de ferias (#940)
@@ -682,7 +683,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `52bf51f` fix: logout limpa o cache das telas e erros de tela voltam a ser gravados (#919)
 - 2026-11-28 `40826cb` fix: IRRF de férias, 13º e guias com a tabela de 2026 (#918)
 - 2026-11-28 `2935b80` docs: auditoria técnica de 20 dimensões (2026-11-28) (#917)
-- 2026-11-26 `068b8bc` feat: resgata a pilula deslizante do alternador Tabela/Diretorio e o teste da dobra da vaga (#914)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

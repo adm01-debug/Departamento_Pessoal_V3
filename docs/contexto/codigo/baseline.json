@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "615d5d1f54831a9521efc70e80a2a6c0e231546d",
+  "commit": "a3164709a0284459d769c41971db5c8676dba644",
   "branch": "main",
-  "data_commit": "2026-12-01T09:09:50-03:00",
+  "data_commit": "2026-12-01T12:26:51Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "a316470",
+    "data": "2026-12-01",
+    "assunto": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#939)"
+   },
    {
     "sha": "615d5d1",
     "data": "2026-12-01",
@@ -126,18 +131,13 @@
     "sha": "7f047bc",
     "data": "2026-11-26",
     "assunto": "fix: gate de drift nao reprova PR que adiciona migration (#907)"
-   },
-   {
-    "sha": "c2e89e1",
-    "data": "2026-11-26",
-    "assunto": "infra: liga o gate de drift de migrations no CI com corte de data (#904)"
    }
   ],
-  "arquivos_mudados_7d": 664,
+  "arquivos_mudados_7d": 662,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 398
+    "mudancas": 396
    },
    {
     "pasta": "src/components/ui",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
@@ -230,15 +230,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/index.css",
-    "mudancas": 9
-   },
-   {
     "arquivo": "package.json",
     "mudancas": 8
    },
    {
     "arquivo": "scripts/automation.config.json",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/index.css",
     "mudancas": 8
    },
    {
@@ -251,6 +251,10 @@
    },
    {
     "arquivo": "docs/auditoria/sql-preservado/README.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 7
    },
    {
@@ -271,10 +275,6 @@
    },
    {
     "arquivo": "docs/auditoria/VEREDITO_MURI_2026-11-17.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 6
    },
    {

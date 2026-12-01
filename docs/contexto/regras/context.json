@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "615d5d1f54831a9521efc70e80a2a6c0e231546d",
+  "sha": "a3164709a0284459d769c41971db5c8676dba644",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-01 12:10 UTC",
+  "generated_at": "2026-12-01 13:20 UTC",
   "files_total": 4319,
   "code_files": 3686,
   "code_lines": 548197
@@ -350768,10 +350768,19 @@
   }
  },
  "git": {
-  "sha": "615d5d1f54831a9521efc70e80a2a6c0e231546d",
+  "sha": "a3164709a0284459d769c41971db5c8676dba644",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "a316470",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#939)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "615d5d1",
     "date": "2026-12-01",
@@ -351141,19 +351150,6 @@
     "files": [
      "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md"
     ]
-   },
-   {
-    "sha": "256e836",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "chore: bump das actions por SHA com catalogo action-pins coerente (substitui #863) (#876)",
-    "files": [
-     ".github/workflows/ci.yml",
-     ".github/workflows/ossf-scorecard.yml",
-     ".github/workflows/security.yml",
-     ".github/workflows/workflow-lint.yml",
-     "infra/github/action-pins.json"
-    ]
    }
   ],
   "hot_files": [
@@ -351174,10 +351170,6 @@
     3
    ],
    [
-    ".github/workflows/ci.yml",
-    3
-   ],
-   [
     "supabase/functions/external-db-bridge/validation.ts",
     2
    ],
@@ -351194,12 +351186,20 @@
     2
    ],
    [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
     "scripts/audit-schema-drift.mjs",
     2
    ],
    [
     "supabase/migrations/20261126090000_storage_policies_buckets_app.sql",
     2
+   ],
+   [
+    "package-lock.json",
+    1
    ],
    [
     "supabase/functions/calcular-folha/index.ts",
@@ -351231,10 +351231,6 @@
    ],
    [
     "src/components/__tests__/FeriasRelatorioDialog.test.tsx",
-    1
-   ],
-   [
-    "src/components/__tests__/FeedbackEdicao.test.tsx",
     1
    ]
   ]
