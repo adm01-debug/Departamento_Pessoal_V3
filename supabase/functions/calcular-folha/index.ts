@@ -657,6 +657,55 @@ Deno.serve(async (req) => {
       .upsert(itemRows, { onConflict: 'folha_id,colaborador_id' });
     if (itemUpsertError) throw itemUpsertError;
 
+    // Reconciliação do conjunto de itens. O recálculo precisa significar "o
+    // conteúdo da folha é exatamente este conjunto", não "insere/atualiza o que
+    // eu calculei": o cabeçalho é refeito só com colaboradores `status='ativo'`,
+    // mas o upsert acima nunca apaga linha. Quem é desligado depois do primeiro
+    // cálculo deixa um item órfão, SUM(folha_itens) passa a divergir do
+    // cabeçalho e `fechar-folha` devolve 422 INTEGRITY_MISMATCH_CROSS — a
+    // competência trava, porque recalcular é justamente quem cria o órfão.
+    // Apaga DEPOIS do upsert: apagar antes deixaria a folha sem item nenhum se
+    // o upsert falhasse.
+    const calculados = new Set(itemRows.map((r) => r.colaborador_id));
+    const existentes: Array<{ colaborador_id: string; status_pagamento: string | null }> = [];
+    for (let offset = 0; ; offset += CHUNK_SIZE) {
+      const { data: pagina, error: itemReadError } = await admin
+        .from('folha_itens')
+        .select('colaborador_id, status_pagamento')
+        .eq('folha_id', upserted.id)
+        .order('colaborador_id', { ascending: true })
+        .range(offset, offset + CHUNK_SIZE - 1);
+      if (itemReadError) throw itemReadError;
+      if (!pagina || pagina.length === 0) break;
+      existentes.push(...pagina);
+      if (pagina.length < CHUNK_SIZE) break;
+    }
+
+    const aRemover = existentes.filter((r) => !calculados.has(r.colaborador_id));
+    // Trava obrigatória: apagar item já pago destruiria prova de pagamento.
+    const pagos = aRemover.filter((r) => r.status_pagamento === 'pago');
+    if (pagos.length > 0) {
+      await failIdempotency(admin, idempotencyId);
+      return createErrorResponse(
+        'Itens já pagos nesta competência não podem sair do recálculo',
+        409,
+        'PAYROLL_ITEM_PAID',
+        pagos.map((r) => ({ field: r.colaborador_id, message: 'item de folha já pago' })),
+      );
+    }
+
+    let itensRemovidos = 0;
+    for (let i = 0; i < aRemover.length; i += CHUNK_SIZE) {
+      const lote = aRemover.slice(i, i + CHUNK_SIZE).map((r) => r.colaborador_id);
+      const { error: itemDeleteError } = await admin
+        .from('folha_itens')
+        .delete()
+        .eq('folha_id', upserted.id)
+        .in('colaborador_id', lote);
+      if (itemDeleteError) throw itemDeleteError;
+      itensRemovidos += lote.length;
+    }
+
     // Snapshot canônico dos totais + contagem de itens → SHA-256 (integridade financeira não-repudiável).
     // Permite verificação posterior: qualquer alteração no cálculo produz hash diferente.
     const integritySnapshot = {
@@ -680,6 +729,7 @@ Deno.serve(async (req) => {
         competencia,
         total_colaboradores: totalColabs,
         itens_count: itens.length,
+        itens_removidos: itensRemovidos,
         idempotency_id: idempotencyId ?? null,
         integrity_hash: integrityHash,
         integrity_alg: 'sha256-canonical',
