@@ -54,9 +54,15 @@ export function validateCanonicalDbUrl(raw) {
   }
 
   const directHost = `db.${CANONICAL_PROJECT_REF}.supabase.co`;
-  const isDirect = url.hostname === directHost && url.username === 'postgres';
+  // O diagnóstico de catálogo (canonical-sql-diag.yml com allow_pii=false) conecta
+  // com a credencial do auditor em vez do admin: o próprio script já roda
+  // `SET LOCAL ROLE ci_auditor` (scripts/diag/run-sql-diag.mjs:225), então conectar
+  // como admin ali não acrescenta privilégio nenhum, só risco. `ci_auditor` é a
+  // única role de LOGIN criada por migration (20261015160000:19).
+  const ALLOWED_USERS = ['postgres', 'ci_auditor'];
+  const isDirect = url.hostname === directHost && ALLOWED_USERS.includes(url.username);
   const isPooler = url.hostname.endsWith('.pooler.supabase.com') &&
-    url.username === `postgres.${CANONICAL_PROJECT_REF}`;
+    ALLOWED_USERS.some((user) => url.username === `${user}.${CANONICAL_PROJECT_REF}`);
   if (!isDirect && !isPooler) {
     throw new Error('SUPABASE_DB_URL não pertence ao projeto canônico');
   }
@@ -65,6 +71,7 @@ export function validateCanonicalDbUrl(raw) {
   return {
     projectRef: CANONICAL_PROJECT_REF,
     connectionKind: isDirect ? 'direct' : 'pooler',
+    role: url.username,
     hostFingerprint: createHash('sha256').update(safeTarget).digest('hex').slice(0, 16),
     tls: sslmode,
   };
