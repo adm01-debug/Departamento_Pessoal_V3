@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "25cec7928ccb4848684ddd44c0299073b30ad647",
+  "commit": "c1a16eb0e7a03ef00df0bc56e02f6a76dc39a88a",
   "branch": "main",
-  "data_commit": "2026-12-01T14:37:02-03:00",
+  "data_commit": "2026-12-01T14:51:39-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "c1a16eb",
+    "data": "2026-12-01",
+    "assunto": "infra: diagnostico de catalogo conecta como ci_auditor, nao como admin (#945)"
+   },
    {
     "sha": "25cec79",
     "data": "2026-12-01",
@@ -126,14 +131,9 @@
     "sha": "d131539",
     "data": "2026-11-26",
     "assunto": "fix: retencao de logs volta a purgar no canonico (job 35 falhava todo dia) (#909)"
-   },
-   {
-    "sha": "9af3c57",
-    "data": "2026-11-26",
-    "assunto": "feat: registra execucoes de backup e expoe painel de saude no Admin Operacao (#908)"
    }
   ],
-  "arquivos_mudados_7d": 357,
+  "arquivos_mudados_7d": 358,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -145,15 +145,15 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 110
-   },
-   {
-    "pasta": "src/services/__tests__",
-    "mudancas": 96
+    "mudancas": 106
    },
    {
     "pasta": "src/components/avaliacao",
     "mudancas": 95
+   },
+   {
+    "pasta": "src/services/__tests__",
+    "mudancas": 93
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -258,10 +258,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/ColaboradoresPage.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/PontoPage.tsx",
     "mudancas": 7
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "scripts/e2e/ensure-fixtures.mjs",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/ColaboradoresPage.tsx",
     "mudancas": 6
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4308,
   "arquivos_codigo": 2332,
-  "linhas_codigo": 472480,
+  "linhas_codigo": 472503,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -600,7 +600,7 @@
   },
   "scripts/tests": {
    "arquivos": 23,
-   "linhas": 2510
+   "linhas": 2526
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -616,7 +616,7 @@
   },
   "scripts/validate-canonical-db-url.mjs": {
    "arquivos": 1,
-   "linhas": 84
+   "linhas": 91
   },
   "scripts/validate-plan-50.mjs": {
    "arquivos": 1,

@@ -572,7 +572,7 @@
   {
    "arquivo": "scripts/tests/validate-canonical-db-url.test.mjs",
    "tipo": "unit",
-   "linhas": 79,
+   "linhas": 95,
    "testa": [
     "scripts/validate-canonical-db-url.mjs"
    ],

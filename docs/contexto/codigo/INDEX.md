@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `25cec7928ccb4848684ddd44c0299073b30ad647` (2026-12-01T14:37:02-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c1a16eb0e7a03ef00df0bc56e02f6a76dc39a88a` (2026-12-01T14:51:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4308 |
 | arquivos_codigo | 2332 |
-| linhas_codigo | 472480 |
+| linhas_codigo | 472503 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
@@ -405,8 +405,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 31107 nós · 70183 arestas · 2925 comunidades · grafo do commit `25cec792`
-- comunidades maiores: 20260831_corrected_public.sql (493), react (484), canonical_schema.sql (481), framer-motion (451), @tanstack/react-query (389), useEmpresas (381), cn (372), vitest (370), ref_https (246), DetalhesAdmissaoDialog.tsx (194), react-router-dom (190), "public"."empresas" (164)
+- 31109 nós · 70185 arestas · 2936 comunidades · grafo do commit `c1a16eb0`
+- comunidades maiores: useEmpresas (726), lucide-react (552), 20260831_corrected_public.sql (493), button.tsx (483), canonical_schema.sql (481), cn (298), vitest (272), ref_https (263), ColaboradorDetalhesPage.tsx (263), ref_node_fs (207), DetalhesAdmissaoDialog.tsx (200), react (190)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), validateInput() (src/schemas/validate.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -668,6 +668,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-01 `c1a16eb` infra: diagnostico de catalogo conecta como ci_auditor, nao como admin (#945)
 - 2026-12-01 `25cec79` fix: ferias com um vocabulario de status coerente com o mapa de transicoes (#946)
 - 2026-12-01 `874f899` fix: app de ferias para de filtrar por status que o banco nunca aceita (#948)
 - 2026-12-01 `c67f826` fix: validador recusa URL de banco que o psql leria com outro host (#947)
@@ -682,7 +683,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-11-29 `7cf384b` docs(auditoria): resgata o levantamento exaustivo planejado-x-implementado de 29/11 (#924)
 - 2026-11-29 `26695ae` feat(dashboard): liga Visão Geral da Empresa e Departamentos ao Dashboard (#923)
 - 2026-11-29 `463a2c4` feat(pesquisas): perguntas do rascunho e recusa de publicar pesquisa sem pergunta (#922)
-- 2026-11-29 `969c5d3` feat(rescisão): cartão de confirmação de quem foi importado e máscara no campo Art. 480 (#921)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

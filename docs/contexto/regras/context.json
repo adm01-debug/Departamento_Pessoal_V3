@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "25cec7928ccb4848684ddd44c0299073b30ad647",
+  "sha": "c1a16eb0e7a03ef00df0bc56e02f6a76dc39a88a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-01 17:37 UTC",
+  "generated_at": "2026-12-01 17:57 UTC",
   "files_total": 4322,
   "code_files": 3689,
-  "code_lines": 548500
+  "code_lines": 548523
  },
  "version": "1.3.2",
- "facts_hash": "2a8f207360279d32",
+ "facts_hash": "31765c45da5ec8c6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -104875,7 +104875,7 @@
   {
    "module": "scripts",
    "files": 156,
-   "lines": 35503,
+   "lines": 35526,
    "tables": [
     "a",
     "anexos",
@@ -274826,7 +274826,7 @@
   },
   "scripts/validate-canonical-db-url.mjs": {
    "path": "scripts/validate-canonical-db-url.mjs",
-   "lines": 84,
+   "lines": 91,
    "exports": [
     "const CANONICAL_PROJECT_REF",
     "function validateCanonicalDbUrl"
@@ -277722,7 +277722,7 @@
   },
   "scripts/tests/validate-canonical-db-url.test.mjs": {
    "path": "scripts/tests/validate-canonical-db-url.test.mjs",
-   "lines": 79,
+   "lines": 95,
    "is_test": true,
    "temporal": [
     "`[REDACTED]db.${CANONICAL_PROJECT_REF}.supabase.co:5432/postgres?sslmode=verify-full&connect_timeout=10&application_name=ci`,"
@@ -350893,10 +350893,21 @@
   }
  },
  "git": {
-  "sha": "25cec7928ccb4848684ddd44c0299073b30ad647",
+  "sha": "c1a16eb0e7a03ef00df0bc56e02f6a76dc39a88a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "c1a16eb",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "infra: diagnostico de catalogo conecta como ci_auditor, nao como admin (#945)",
+    "files": [
+     ".github/workflows/canonical-sql-diag.yml",
+     "scripts/tests/validate-canonical-db-url.test.mjs",
+     "scripts/validate-canonical-db-url.mjs"
+    ]
+   },
    {
     "sha": "25cec79",
     "date": "2026-12-01",
@@ -351276,23 +351287,12 @@
      ".github/workflows/ci.yml",
      "scripts/audit-schema-drift.mjs"
     ]
-   },
-   {
-    "sha": "5519e66",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "infra: da ao ci_auditor leitura do ledger de migrations (#903)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261126100000_grant_ci_auditor_migration_ledger.sql",
-     "supabase/migrations/20261126100000_grant_ci_auditor_migration_ledger.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    6
+    5
    ],
    [
     "scripts/.bundle-budget.json",
@@ -351305,6 +351305,14 @@
    [
     "src/integrations/supabase/types.ts",
     3
+   ],
+   [
+    "scripts/tests/validate-canonical-db-url.test.mjs",
+    2
+   ],
+   [
+    "scripts/validate-canonical-db-url.mjs",
+    2
    ],
    [
     "src/components/__tests__/FeriasRelatorioDialog.test.tsx",
@@ -351329,6 +351337,10 @@
    [
     "scripts/audit-schema-drift.mjs",
     2
+   ],
+   [
+    ".github/workflows/canonical-sql-diag.yml",
+    1
    ],
    [
     "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.sql",
@@ -351356,18 +351368,6 @@
    ],
    [
     "src/components/ferias/__tests__/feriasStatusCicloDeVida.test.ts",
-    1
-   ],
-   [
-    "src/hooks/useExecutiveDashboard.ts",
-    1
-   ],
-   [
-    "src/pages/FeriasPage.tsx",
-    1
-   ],
-   [
-    "src/pages/PassivoTrabalhistaPage.tsx",
     1
    ]
   ]
