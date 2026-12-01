@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 12:27 UTC
+
+- **realtime** adicionado (1): `supabase_realtime_messages_publication:realtime.messages_2026_12_04`
+- **realtime** removido (1): `supabase_realtime_messages_publication:realtime.messages_2026_11_27`
+
 ## 2026-12-01 00:49 UTC
 
 - **colunas** adicionado (10): `public.dp_audit_log_2027_02.actor_role`, `public.dp_audit_log_2027_02.actor_user_id`, `public.dp_audit_log_2027_02.created_at`, `public.dp_audit_log_2027_02.event`, `public.dp_audit_log_2027_02.event_type`, `public.dp_audit_log_2027_02.id`, `public.dp_audit_log_2027_02.ip_address`, `public.dp_audit_log_2027_02.payload`, `public.dp_audit_log_2027_02.request_id`, `public.dp_audit_log_2027_02.session_id`
