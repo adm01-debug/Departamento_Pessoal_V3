@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a3164709a0284459d769c41971db5c8676dba644",
+  "commit": "874f8998431d27b221b05f432ee4eca2cedeaed8",
   "branch": "main",
-  "data_commit": "2026-12-01T12:26:51Z",
+  "data_commit": "2026-12-01T12:33:59-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "874f899",
+    "data": "2026-12-01",
+    "assunto": "fix: app de ferias para de filtrar por status que o banco nunca aceita (#948)"
+   },
+   {
+    "sha": "c67f826",
+    "data": "2026-12-01",
+    "assunto": "fix: validador recusa URL de banco que o psql leria com outro host (#947)"
+   },
    {
     "sha": "a316470",
     "data": "2026-12-01",
@@ -121,23 +131,13 @@
     "sha": "c215d18",
     "data": "2026-11-26",
     "assunto": "fix: destrava o envio de documentos da contratacao publica e remove policies sem consumidor (#906)"
-   },
-   {
-    "sha": "55c8036",
-    "data": "2026-11-26",
-    "assunto": "docs: registra a auditoria de Storage e o fechamento do drift de ledger (#905)"
-   },
-   {
-    "sha": "7f047bc",
-    "data": "2026-11-26",
-    "assunto": "fix: gate de drift nao reprova PR que adiciona migration (#907)"
    }
   ],
-  "arquivos_mudados_7d": 662,
+  "arquivos_mudados_7d": 355,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 396
+    "mudancas": 397
    },
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/recrutamento",
-    "mudancas": 67
+    "mudancas": 66
    },
    {
     "pasta": "src/components/treinamentos",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 34
+    "mudancas": 35
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -206,16 +206,16 @@
     "mudancas": 23
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 15
-   },
-   {
     "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
     "mudancas": 14
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 14
+   },
+   {
+    "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 13
    },
    {
     "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4305,
-  "arquivos_codigo": 2331,
-  "linhas_codigo": 472388,
+  "arquivos_total": 4306,
+  "arquivos_codigo": 2332,
+  "linhas_codigo": 472480,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 438,
   "migrations": 1283,
   "cron_jobs": 43,
-  "testes": 883,
+  "testes": 884,
   "workflows": 21,
   "scripts": 138,
   "docs_md": 382
@@ -600,7 +600,7 @@
   },
   "scripts/tests": {
    "arquivos": 23,
-   "linhas": 2497
+   "linhas": 2510
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -616,7 +616,7 @@
   },
   "scripts/validate-canonical-db-url.mjs": {
    "arquivos": 1,
-   "linhas": 64
+   "linhas": 84
   },
   "scripts/validate-plan-50.mjs": {
    "arquivos": 1,
@@ -643,8 +643,8 @@
    "linhas": 2201
   },
   "src/components": {
-   "arquivos": 1169,
-   "linhas": 223554
+   "arquivos": 1170,
+   "linhas": 223613
   },
   "src/constants": {
    "arquivos": 7,
@@ -684,7 +684,7 @@
   },
   "src/pages": {
    "arquivos": 149,
-   "linhas": 53133
+   "linhas": 53135
   },
   "src/providers": {
    "arquivos": 5,
@@ -712,7 +712,7 @@
   },
   "src/types": {
    "arquivos": 13,
-   "linhas": 891
+   "linhas": 889
   },
   "src/utils": {
    "arquivos": 77,

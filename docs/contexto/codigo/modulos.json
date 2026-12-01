@@ -2516,8 +2516,8 @@
   {
    "modulo": "components/ferias",
    "arquivos": 22,
-   "testes": 0,
-   "linhas": 3441,
+   "testes": 1,
+   "linhas": 3445,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9050,7 +9050,7 @@
    "modulo": "pages",
    "arquivos": 116,
    "testes": 0,
-   "linhas": 47697,
+   "linhas": 47699,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -11464,7 +11464,7 @@
    "modulo": "types",
    "arquivos": 13,
    "testes": 0,
-   "linhas": 891,
+   "linhas": 889,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

@@ -22,7 +22,7 @@
    "src/schemas (25)"
   ],
   "testes": [
-   "co-localizado (__tests__) (744)",
+   "co-localizado (__tests__) (745)",
    "co-localizado (*.test) (80)",
    "e2e/ (33)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: app de ferias para de filtrar por status que o banco nunca aceita (#948)",
+   "fix: validador recusa URL de banco que o psql leria com outro host (#947)",
    "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#939)",
    "fix: recalculo de folha apaga os itens que sairam do calculo (#941)",
-   "chore: auditoria de QA completa + plano de correcao em 318 etapas (#938)",
-   "fix: fixa o relogio no teste do relatorio de ferias (#940)",
-   "fix(avaliacao): formulário de feedback só fecha depois da gravação confirmada (#934)"
+   "chore: auditoria de QA completa + plano de correcao em 318 etapas (#938)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

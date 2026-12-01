@@ -3869,7 +3869,7 @@
     "FeriasItem"
    ],
    "export_default": null,
-   "linhas": 220,
+   "linhas": 222,
    "dominio": "components/ferias",
    "hooks_locais": [
     "useFerias"
@@ -4049,7 +4049,7 @@
     "FeriasRelatorioDialog"
    ],
    "export_default": null,
-   "linhas": 165,
+   "linhas": 167,
    "dominio": "components/ferias",
    "hooks_locais": [
     "useEmpresas"
@@ -10710,7 +10710,7 @@
     "FeriasPage"
    ],
    "export_default": "FeriasPage",
-   "linhas": 511,
+   "linhas": 513,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

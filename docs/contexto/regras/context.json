@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a3164709a0284459d769c41971db5c8676dba644",
+  "sha": "874f8998431d27b221b05f432ee4eca2cedeaed8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-01 13:20 UTC",
-  "files_total": 4319,
-  "code_files": 3686,
-  "code_lines": 548197
+  "generated_at": "2026-12-01 15:35 UTC",
+  "files_total": 4320,
+  "code_files": 3687,
+  "code_lines": 548289
  },
  "version": "1.3.2",
- "facts_hash": "56213207ef285966",
+ "facts_hash": "372a34b7910123ad",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -390,7 +390,7 @@
   "languages": {
    ".sql": 1357,
    ".tsx": 1157,
-   ".ts": 1030,
+   ".ts": 1031,
    ".mjs": 111,
    ".js": 15,
    ".cjs": 11,
@@ -103489,7 +103489,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1169,
+  "components_count": 1170,
   "hooks": [
    {
     "name": "useContacts",
@@ -104857,7 +104857,7 @@
   {
    "module": "scripts",
    "files": 156,
-   "lines": 35470,
+   "lines": 35503,
    "tables": [
     "a",
     "anexos",
@@ -105168,8 +105168,8 @@
   },
   {
    "module": "src/components",
-   "files": 1169,
-   "lines": 223554,
+   "files": 1170,
+   "lines": 223613,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -105876,7 +105876,7 @@
   {
    "module": "src/pages",
    "files": 149,
-   "lines": 53133,
+   "lines": 53135,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -106682,7 +106682,7 @@
   {
    "module": "src/types",
    "files": 13,
-   "lines": 891,
+   "lines": 889,
    "tables": [],
    "exports": [
     "afastamentos.ts: AfastamentoRow, AfastamentoInsert, AfastamentoUpdate, ConfigAfastamentoRow, DocumentoAfastamentoRow, ProrrogacaoAfastamentoRow",
@@ -117840,6 +117840,10 @@
    },
    {
     "file": "scripts/validate-canonical-db-url.mjs",
+    "msg": "SUPABASE_DB_URL deve ter autoridade ([REDACTED]host:porta/postgres)"
+   },
+   {
+    "file": "scripts/validate-canonical-db-url.mjs",
     "msg": "SUPABASE_DB_URL deve usar postgresql://"
    },
    {
@@ -117857,6 +117861,10 @@
    {
     "file": "scripts/validate-canonical-db-url.mjs",
     "msg": "SUPABASE_DB_URL não é uma URI válida"
+   },
+   {
+    "file": "scripts/validate-canonical-db-url.mjs",
+    "msg": "SUPABASE_DB_URL tem caractere sem escape na autoridade: o psql leria outro host. Use %40 no lugar de @, %3A no lugar de : e %2F no lugar de / dentro da senha"
    },
    {
     "file": "scripts/ai-context/cenarios.mjs",
@@ -157046,7 +157054,19 @@
    {
     "file": "src/components/ferias/CalendarioFerias.tsx",
     "field": "status",
-    "value": "pendente",
+    "value": "solicitada",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/ferias/CalendarioFerias.tsx",
+    "field": "status",
+    "value": "em_analise",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/ferias/CalendarioFerias.tsx",
+    "field": "status",
+    "value": "pendente_aprovacao",
     "kind": "compara"
    },
    {
@@ -157160,7 +157180,7 @@
    {
     "file": "src/components/ferias/FeriasRelatorioDialog.tsx",
     "field": "status",
-    "value": "pendente",
+    "value": "solicitada",
     "kind": "compara"
    },
    {
@@ -159692,7 +159712,7 @@
    {
     "file": "src/hooks/useExecutiveDashboard.ts",
     "field": "status",
-    "value": "pendente",
+    "value": "solicitada",
     "kind": "filtra"
    },
    {
@@ -162548,7 +162568,7 @@
    {
     "file": "src/pages/DashboardPage.tsx",
     "field": "status",
-    "value": "aprovado",
+    "value": "aprovada",
     "kind": "filtra"
    },
    {
@@ -162566,13 +162586,13 @@
    {
     "file": "src/pages/DashboardPage.tsx",
     "field": "status",
-    "value": "cancelado",
+    "value": "cancelada",
     "kind": "filtra"
    },
    {
     "file": "src/pages/DashboardPage.tsx",
     "field": "status",
-    "value": "pendente",
+    "value": "solicitada",
     "kind": "filtra"
    },
    {
@@ -162752,7 +162772,19 @@
    {
     "file": "src/pages/FeriasPage.tsx",
     "field": "status",
-    "value": "pendente",
+    "value": "solicitada",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/FeriasPage.tsx",
+    "field": "status",
+    "value": "em_analise",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/FeriasPage.tsx",
+    "field": "status",
+    "value": "pendente_aprovacao",
     "kind": "compara"
    },
    {
@@ -163160,7 +163192,7 @@
    {
     "file": "src/pages/PassivoTrabalhistaPage.tsx",
     "field": "status",
-    "value": "cancelado",
+    "value": "cancelada",
     "kind": "filtra"
    },
    {
@@ -190738,6 +190770,18 @@
    {
     "file": "src/components/colaboradores/__tests__/RecontratarColaboradorDialog.test.tsx",
     "name": "não envia nada enquanto a recontratação está em andamento"
+   },
+   {
+    "file": "src/components/ferias/__tests__/feriasStatusCicloDeVida.test.ts",
+    "name": "ferias.status: o app fala a lingua do ciclo de vida"
+   },
+   {
+    "file": "src/components/ferias/__tests__/feriasStatusCicloDeVida.test.ts",
+    "name": "o tipo TS cobre todo o ciclo de vida e nao as grafias inexistentes"
+   },
+   {
+    "file": "src/components/ferias/__tests__/feriasStatusCicloDeVida.test.ts",
+    "name": "nenhum filtro de ferias no app usa grafias que o CHECK recusa"
    },
    {
     "file": "src/components/folha/__tests__/folhaDashboardData.test.ts",
@@ -244501,14 +244545,11 @@
       "compara:src/components/desligamentos/desligamentosDerivacoes.ts",
       "compara:src/components/esocial/ESocialAuditDialog.tsx",
       "compara:src/components/esocial/tabs.tsx",
-      "compara:src/components/ferias/CalendarioFerias.tsx",
-      "compara:src/components/ferias/FeriasRelatorioDialog.tsx",
       "compara:src/hooks/useAssinaturas.ts",
       "compara:src/hooks/usePontoDashboard.ts",
       "compara:src/pages/AdminEpisFichasPage.tsx",
       "compara:src/pages/DespesasPage.tsx",
       "compara:src/pages/ESocialPage.tsx",
-      "compara:src/pages/FeriasPage.tsx",
       "compara:src/pages/LGPDPage.tsx",
       "compara:src/pages/WorkflowsPage.tsx",
       "compara:src/services/cnabService.ts",
@@ -244541,7 +244582,6 @@
       "escreve:supabase/functions/pix-lote/index.ts",
       "escreve:supabase/functions/processar-agendamentos/filaNotificacoes.ts",
       "escreve:supabase/functions/processar-agendamentos/index.ts",
-      "filtra:src/hooks/useExecutiveDashboard.ts",
       "filtra:src/hooks/usePontoDashboard.ts",
       "filtra:src/pages/DashboardPage.tsx",
       "filtra:src/pages/PortalPage.tsx",
@@ -244653,9 +244693,7 @@
       "compara:src/hooks/useProximosEventos.ts",
       "compara:src/pages/AdminAgendamentoExamesPage.tsx",
       "escreve:src/components/descontos/EmprestimosTable.tsx",
-      "escreve:src/pages/AdminAgendamentoExamesPage.tsx",
-      "filtra:src/pages/DashboardPage.tsx",
-      "filtra:src/pages/PassivoTrabalhistaPage.tsx"
+      "escreve:src/pages/AdminAgendamentoExamesPage.tsx"
      ],
      "aprovada_gestor": [
       "compara:src/components/avaliacao/FeedbackAcoesRodape.tsx",
@@ -244748,7 +244786,8 @@
       "escreve:src/services/feriasService.ts",
       "escreve:src/services/horaExtraService.ts",
       "filtra:src/components/dashboard/useMorningBriefing.ts",
-      "filtra:src/hooks/useNotificacoes.ts"
+      "filtra:src/hooks/useNotificacoes.ts",
+      "filtra:src/pages/DashboardPage.tsx"
      ],
      "em_gozo": [
       "compara:src/components/colaborador-detalhes/FeriasResumoTab.tsx",
@@ -244769,7 +244808,9 @@
       "compara:src/components/ferias/CalendarioFerias.tsx",
       "compara:src/components/ferias/FeriasAuditTimeline.tsx",
       "compara:src/utils/regrasSolicitacaoFerias.ts",
-      "escreve:src/services/feriasService.ts"
+      "escreve:src/services/feriasService.ts",
+      "filtra:src/pages/DashboardPage.tsx",
+      "filtra:src/pages/PassivoTrabalhistaPage.tsx"
      ],
      "rejeitada": [
       "compara:src/components/colaborador-detalhes/FeriasResumoTab.tsx",
@@ -244845,7 +244886,6 @@
       "escreve:src/services/notificacoesService.ts",
       "escreve:src/services/rescisaoService.ts",
       "escreve:src/services/tabelas/pontoService.ts",
-      "filtra:src/pages/DashboardPage.tsx",
       "filtra:src/services/despesaService.ts",
       "filtra:src/services/folha/calculoLoteService.ts",
       "filtra:supabase/functions/calcular-folha/index.ts"
@@ -244859,6 +244899,8 @@
      ],
      "em_analise": [
       "compara:src/components/dashboard/AnalyticsSection.tsx",
+      "compara:src/components/ferias/CalendarioFerias.tsx",
+      "compara:src/pages/FeriasPage.tsx",
       "compara:src/pages/SegurosVidaPage.tsx",
       "escreve:src/components/dashboard/analytics/PendenciasDetailDialog.tsx"
      ],
@@ -244999,6 +245041,19 @@
      ],
      "pagamento": [
       "compara:src/components/desligamentos/trilhaDerivacoes.ts"
+     ],
+     "solicitada": [
+      "compara:src/components/ferias/CalendarioFerias.tsx",
+      "compara:src/components/ferias/FeriasRelatorioDialog.tsx",
+      "compara:src/pages/FeriasPage.tsx",
+      "filtra:src/hooks/useExecutiveDashboard.ts",
+      "filtra:src/pages/DashboardPage.tsx"
+     ],
+     "pendente_aprovacao": [
+      "compara:src/components/ferias/CalendarioFerias.tsx",
+      "compara:src/pages/FeriasPage.tsx",
+      "compara:supabase/functions/pix-lote/index.ts",
+      "escreve:supabase/functions/pix-lote/index.ts"
      ],
      "adquirido": [
       "compara:src/components/ferias/FeriasForm.tsx",
@@ -245439,10 +245494,6 @@
      "received": [
       "escreve:supabase/functions/integracao/index.ts",
       "escreve:supabase/functions/webhook/index.ts"
-     ],
-     "pendente_aprovacao": [
-      "compara:supabase/functions/pix-lote/index.ts",
-      "escreve:supabase/functions/pix-lote/index.ts"
      ],
      "aprovado_parcial": [
       "compara:supabase/functions/pix-lote/index.ts"
@@ -274741,7 +274792,7 @@
   },
   "scripts/validate-canonical-db-url.mjs": {
    "path": "scripts/validate-canonical-db-url.mjs",
-   "lines": 64,
+   "lines": 84,
    "exports": [
     "const CANONICAL_PROJECT_REF",
     "function validateCanonicalDbUrl"
@@ -274754,17 +274805,19 @@
     "SUPABASE_DB_URL ausente",
     "SUPABASE_DB_URL deve apontar para o database postgres",
     "SUPABASE_DB_URL deve exigir TLS com sslmode=require, verify-ca ou verify-full",
+    "SUPABASE_DB_URL deve ter autoridade ([REDACTED]host:porta/postgres)",
     "SUPABASE_DB_URL deve usar postgresql://",
     "SUPABASE_DB_URL não contém senha",
     "SUPABASE_DB_URL não pertence ao projeto canônico",
     "SUPABASE_DB_URL não pode sobrescrever host, porta, database, usuário ou sslmode na query string",
-    "SUPABASE_DB_URL não é uma URI válida"
+    "SUPABASE_DB_URL não é uma URI válida",
+    "SUPABASE_DB_URL tem caractere sem escape na autoridade: o psql leria outro host. Use %40 no lugar de @, %3A no lugar de : e %2F no lugar de / dentro da senha"
    ],
    "calc_fns": [
     {
      "name": "validateCanonicalDbUrl",
      "params": "raw",
-     "body": "if (!raw || typeof raw !== 'string') throw new Error('SUPABASE_DB_URL ausente'); let url; try { url = new URL(raw); } catch { throw new Error('SUPABASE_DB_URL não é uma URI válida'); } if (!['postgres:', 'postgresql:'].includes(url.protocol)) { throw new Error('SUPABASE_DB_URL deve usar postgresql://'); } if (!url.password) throw new Error('SUPABASE_DB_URL não contém senha'); if (url.pathname !== '/postgres') throw new Error('SUPABASE_DB_URL deve apontar para o database postgres'); const sslmode …"
+     "body": "if (!raw || typeof raw !== 'string') throw new Error('SUPABASE_DB_URL ausente'); let url; try { url = new URL(raw); } catch { throw new Error('SUPABASE_DB_URL não é uma URI válida'); } if (!['postgres:', 'postgresql:'].includes(url.protocol)) { throw new Error('SUPABASE_DB_URL deve usar postgresql://'); } // O libpq e o parser de URL do Node discordam quando a autoridade tem mais de // um `@`: o Node corta no ULTIMO (a senha fica com o `@` dentro e a URL passa // como válida), o libpq corta no P …"
     }
    ]
   },
@@ -277635,7 +277688,7 @@
   },
   "scripts/tests/validate-canonical-db-url.test.mjs": {
    "path": "scripts/tests/validate-canonical-db-url.test.mjs",
-   "lines": 66,
+   "lines": 79,
    "is_test": true,
    "temporal": [
     "`[REDACTED]db.${CANONICAL_PROJECT_REF}.supabase.co:5432/postgres?sslmode=verify-full&connect_timeout=10&application_name=ci`,"
@@ -295333,7 +295386,7 @@
   },
   "src/components/ferias/CalendarioFerias.tsx": {
    "path": "src/components/ferias/CalendarioFerias.tsx",
-   "lines": 220,
+   "lines": 222,
    "exports": [
     "type FeriasItem",
     "function CalendarioFerias"
@@ -295361,7 +295414,17 @@
     },
     {
      "field": "status",
-     "value": "pendente",
+     "value": "solicitada",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "em_analise",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pendente_aprovacao",
      "kind": "compara"
     },
     {
@@ -295637,7 +295700,7 @@
   },
   "src/components/ferias/FeriasRelatorioDialog.tsx": {
    "path": "src/components/ferias/FeriasRelatorioDialog.tsx",
-   "lines": 165,
+   "lines": 167,
    "exports": [
     "function FeriasRelatorioDialog"
    ],
@@ -295649,7 +295712,7 @@
     },
     {
      "field": "status",
-     "value": "pendente",
+     "value": "solicitada",
      "kind": "compara"
     },
     {
@@ -295745,6 +295808,16 @@
   "src/components/ferias/index.ts": {
    "path": "src/components/ferias/index.ts",
    "lines": 16
+  },
+  "src/components/ferias/__tests__/feriasStatusCicloDeVida.test.ts": {
+   "path": "src/components/ferias/__tests__/feriasStatusCicloDeVida.test.ts",
+   "lines": 55,
+   "is_test": true,
+   "tests": [
+    "ferias.status: o app fala a lingua do ciclo de vida",
+    "o tipo TS cobre todo o ciclo de vida e nao as grafias inexistentes",
+    "nenhum filtro de ferias no app usa grafias que o CHECK recusa"
+   ]
   },
   "src/components/ferias/programacao/CardProgramacao.tsx": {
    "path": "src/components/ferias/programacao/CardProgramacao.tsx",
@@ -308650,7 +308723,7 @@
     },
     {
      "field": "status",
-     "value": "pendente",
+     "value": "solicitada",
      "kind": "filtra"
     },
     {
@@ -317221,7 +317294,7 @@
     },
     {
      "field": "status",
-     "value": "aprovado",
+     "value": "aprovada",
      "kind": "filtra"
     },
     {
@@ -317236,12 +317309,12 @@
     },
     {
      "field": "status",
-     "value": "cancelado",
+     "value": "cancelada",
      "kind": "filtra"
     },
     {
      "field": "status",
-     "value": "pendente",
+     "value": "solicitada",
      "kind": "filtra"
     },
     {
@@ -317701,7 +317774,7 @@
   },
   "src/pages/FeriasPage.tsx": {
    "path": "src/pages/FeriasPage.tsx",
-   "lines": 511,
+   "lines": 513,
    "exports": [
     "function FeriasPage"
    ],
@@ -317715,7 +317788,17 @@
    "status_values": [
     {
      "field": "status",
-     "value": "pendente",
+     "value": "solicitada",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "em_analise",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pendente_aprovacao",
      "kind": "compara"
     },
     {
@@ -318986,7 +319069,7 @@
     },
     {
      "field": "status",
-     "value": "cancelado",
+     "value": "cancelada",
      "kind": "filtra"
     }
    ],
@@ -332915,7 +332998,7 @@
   },
   "src/types/entities.ts": {
    "path": "src/types/entities.ts",
-   "lines": 203,
+   "lines": 201,
    "exports": [
     "interface Cargo",
     "interface Departamento",
@@ -350768,10 +350851,40 @@
   }
  },
  "git": {
-  "sha": "a3164709a0284459d769c41971db5c8676dba644",
+  "sha": "874f8998431d27b221b05f432ee4eca2cedeaed8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "874f899",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: app de ferias para de filtrar por status que o banco nunca aceita (#948)",
+    "files": [
+     "src/components/__tests__/AssinarAvisoDialog.test.tsx",
+     "src/components/__tests__/FeriasActions.test.tsx",
+     "src/components/__tests__/FeriasRelatorioDialog.test.tsx",
+     "src/components/ferias/CalendarioFerias.tsx",
+     "src/components/ferias/FeriasRelatorioDialog.tsx",
+     "src/components/ferias/__tests__/feriasStatusCicloDeVida.test.ts",
+     "src/hooks/useExecutiveDashboard.ts",
+     "src/pages/DashboardPage.tsx",
+     "src/pages/FeriasPage.tsx",
+     "src/pages/PassivoTrabalhistaPage.tsx",
+     "src/types/entities.ts",
+     "src/utils/__tests__/feriasPDF.test.ts"
+    ]
+   },
+   {
+    "sha": "c67f826",
+    "date": "2026-12-01",
+    "author": "adm01-debug",
+    "subject": "fix: validador recusa URL de banco que o psql leria com outro host (#947)",
+    "files": [
+     "scripts/tests/validate-canonical-db-url.test.mjs",
+     "scripts/validate-canonical-db-url.mjs"
+    ]
+   },
    {
     "sha": "a316470",
     "date": "2026-12-01",
@@ -351130,32 +351243,12 @@
     "files": [
      "supabase/migrations/20261126090000_storage_policies_buckets_app.sql"
     ]
-   },
-   {
-    "sha": "1c25596",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "infra: cria as policies de Storage que faltam em 8 buckets usados pelo app (#901)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261126090000_storage_policies_buckets_app.sql",
-     "supabase/migrations/20261126090000_storage_policies_buckets_app.verify.sql"
-    ]
-   },
-   {
-    "sha": "4d80e95",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "docs: registra a causa raiz do Supabase Preview (drift de ledger de 33 migrations, bloqueado pelo runbook) (#900)",
-    "files": [
-     "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    6
+    5
    ],
    [
     "scripts/.bundle-budget.json",
@@ -351170,19 +351263,19 @@
     3
    ],
    [
+    "src/components/__tests__/FeriasRelatorioDialog.test.tsx",
+    2
+   ],
+   [
+    "src/pages/DashboardPage.tsx",
+    2
+   ],
+   [
     "supabase/functions/external-db-bridge/validation.ts",
     2
    ],
    [
     "src/schemas/tableColumns.ts",
-    2
-   ],
-   [
-    "supabase/migrations/20261126090000_storage_policies_buckets_app.verify.sql",
-    2
-   ],
-   [
-    "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
     2
    ],
    [
@@ -351194,43 +351287,43 @@
     2
    ],
    [
-    "supabase/migrations/20261126090000_storage_policies_buckets_app.sql",
-    2
-   ],
-   [
-    "package-lock.json",
+    "src/components/__tests__/AssinarAvisoDialog.test.tsx",
     1
    ],
    [
-    "supabase/functions/calcular-folha/index.ts",
+    "src/components/__tests__/FeriasActions.test.tsx",
     1
    ],
    [
-    "docs/qa/00-RESUMO.md",
+    "src/components/ferias/CalendarioFerias.tsx",
     1
    ],
    [
-    "docs/qa/01-INVENTARIO.md",
+    "src/components/ferias/FeriasRelatorioDialog.tsx",
     1
    ],
    [
-    "docs/qa/02-CENARIOS.md",
+    "src/components/ferias/__tests__/feriasStatusCicloDeVida.test.ts",
     1
    ],
    [
-    "docs/qa/03-ACHADOS.md",
+    "src/hooks/useExecutiveDashboard.ts",
     1
    ],
    [
-    "docs/qa/04-PLANO.md",
+    "src/pages/FeriasPage.tsx",
     1
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
+    "src/pages/PassivoTrabalhistaPage.tsx",
     1
    ],
    [
-    "src/components/__tests__/FeriasRelatorioDialog.test.tsx",
+    "src/types/entities.ts",
+    1
+   ],
+   [
+    "src/utils/__tests__/feriasPDF.test.ts",
     1
    ]
   ]

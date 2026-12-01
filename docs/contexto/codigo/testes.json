@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 883,
+ "total": 884,
  "por_tipo": {
   "contrato": 4,
   "e2e": 36,
   "pytest": 3,
-  "unit": 838
+  "unit": 839
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 744
+   "arquivos": 745
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -572,7 +572,7 @@
   {
    "arquivo": "scripts/tests/validate-canonical-db-url.test.mjs",
    "tipo": "unit",
-   "linhas": 66,
+   "linhas": 79,
    "testa": [
     "scripts/validate-canonical-db-url.mjs"
    ],
@@ -4096,6 +4096,13 @@
     "src/utils/dateLocal.ts"
    ],
    "casos": 15
+  },
+  {
+   "arquivo": "src/components/ferias/__tests__/feriasStatusCicloDeVida.test.ts",
+   "tipo": "unit",
+   "linhas": 55,
+   "testa": [],
+   "casos": 2
   },
   {
    "arquivo": "src/components/folha/__tests__/folhaDashboardData.test.ts",
