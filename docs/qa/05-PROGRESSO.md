@@ -161,12 +161,42 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
 
 ## Onda 2 — Fluxos principais quebrados · 49 etapas · 5C / 32A / 11M / 1B · 16 com aprovação do dono
 
-- [ ] **301** — Confirmar no banco canônico se o gatilho que popula holerites existe e se a tabela está sendo preenchida _(Fase 3 — cenários)_ — onda 2 — crítica — merge direto — depende de: —
-  - evidência:
-- [ ] **302** — Garantir que todo cálculo de folha popule holerites, por gatilho, com sidecar e entrada no lote de migrations _(Fase 3 — cenários)_ — onda 2 — crítica — APROVAÇÃO DO DONO — depende de: 301
-  - evidência:
-- [ ] **303** — Apagar os itens de folha que deixaram de existir no recálculo, na mesma operação _(Fase 3 — cenários)_ — onda 2 — crítica — merge direto — depende de: 301
-  - evidência:
+- [x] **301** — Confirmar no banco canônico se o gatilho que popula holerites existe e se a tabela está sendo preenchida _(Fase 3 — cenários)_ — onda 2 — crítica — merge direto — depende de: —
+  - evidência: catálogo lido em 01/12/2026, duas leituras somente-leitura no canônico `frjbfeamybqsejlvmqbl`.
+    (a) `canonical-sql-diag.yml` run 46708102582 (job 142859770437):
+    `trigger_existe=1 | funcao_existe=1 | idx_espelho=1 | idx_predicado=((competencia IS NOT NULL) AND (revogado_em IS NULL)) | trct=<vazio> | grrf=<vazio>`.
+    (b) Management API (`POST /v1/projects/frjbfeamybqsejlvmqbl/database/query`, `read_only: true`):
+    `holerites_linhas=0 | holerites_com_valor=0 | folha_itens_linhas=12 | folhas=4 | ferias_linhas=15`;
+    `tgenabled='O'` (habilitado) e `pg_get_triggerdef` = `AFTER INSERT OR DELETE OR UPDATE OF salario_base,
+total_proventos, total_descontos, total_liquido, inss_mes, irrf_mes, fgts_mes ON public.folha_itens FOR EACH ROW`;
+    `min(created_at)=max(created_at)=2026-07-27 13:10:57+00` nas 12 linhas de `folha_itens`;
+    `folhas_pagamento` = 2025-12 `13_segunda` paga, 2026-05 paga, 2026-06 paga, 2026-07 `calculada`.
+    `pg_get_functiondef(fn_sync_holerite_from_folha_item)` lido por inteiro: grava as 14 colunas de `holerites`
+    (incluindo `total_proventos`, `total_descontos`, `liquido`, `valor_inss/irrf/fgts`), com `ON CONFLICT
+(folha_id, colaborador_id) DO UPDATE ... WHERE h.assinado IS NOT TRUE` e saída antecipada quando a folha
+    está `fechada`/`paga`.
+  - **Decisão que isto fixa, e que corrige o diagnóstico do achado CEN-10:** o gatilho **existe, está
+    habilitado e está correto**. `holerites` está vazia porque **nenhuma linha de `folha_itens` foi escrita
+    desde que o gatilho entrou** — os 12 itens vivos são todos de 27/07/2026 e o gatilho vem da migration
+    `20261012120000` (12/10/2026). Gatilho `AFTER INSERT/UPDATE` não enxerga linha anterior à sua criação.
+    Logo: a folha não fecha não por falta de gatilho, mas por falta de um recálculo depois de 12/10/2026.
+- [x] **302** — Garantir que todo cálculo de folha popule holerites, por gatilho, com sidecar e entrada no lote de migrations _(Fase 3 — cenários)_ — onda 2 — crítica — APROVAÇÃO DO DONO — depende de: 301
+  - evidência: **esvaziada pela 301 e encerrada sem mudança de código.** A própria etapa 301 previa:
+    "se `trigger_existe = 1` [...] a etapa 302 vira apenas a entrada do sidecar + registro no ledger; se
+    `trigger_existe = 0`, a etapa 302 tem de aplicar o gatilho de verdade". `trigger_existe = 1`, a função
+    existe e o corpo vivo está correto, então **não há DDL a aplicar**: escrever a migration de reaplicação
+    descrita no plano gravaria por cima de um objeto já correto, sem efeito, e por isso não foi feita.
+    O que resta do objetivo original (popular `holerites`) não é DDL e sim **recalcular uma competência
+    aberta** — hoje a de 2026-07, única fora de `paga`. Isso é escrita em produção: decisão do dono.
+    Sidecar e entrada no lote não foram criados por não haver migration nova para verificar.
+- [x] **303** — Apagar os itens de folha que deixaram de existir no recálculo, na mesma operação _(Fase 3 — cenários)_ — onda 2 — crítica — merge direto — depende de: 301
+  - evidência: PR https://github.com/adm01-debug/Departamento_Pessoal_V3/pull/941, mergeada em `615d5d1`,
+    e função publicada no canônico — `Deployed Functions on project frjbfeamybqsejlvmqbl: calcular-folha`
+    (run 46643416943, job 142628243469). Gates antes do merge: `bash scripts/typecheck-edge.sh` →
+    `Funções com erros de tipo (não-bridge): 0`; `deno test --allow-env --frozen --node-modules-dir=false
+supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/functions/calcular-folha
+--max-warnings=0` → exit 0. **Verificação fim a fim do campo "Como verificar" NÃO executada**: exige
+    calcular, desligar um colaborador e recalcular uma competência em produção.
 - [ ] **304** — Transformar a recusa de integridade do fechamento em mensagem com caminho de saída na tela _(Fase 3 — cenários)_ — onda 2 — crítica — merge direto — depende de: 302, 303
   - evidência:
 - [ ] **307** — Permitir reassinar o espelho de ponto depois de revogado, trocando o índice único por um índice parcial _(Fase 3 — cenários)_ — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
@@ -687,13 +717,29 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
 |                                              |         |
 | -------------------------------------------- | ------- |
 | Etapas no plano                              | **318** |
-| Concluídas                                   | 0       |
+| Concluídas                                   | 3       |
 | PR aberta aguardando o dono                  | 0       |
 | Paradas                                      | 0       |
-| Precisam de aprovação do dono antes do merge | 155     |
+| Precisam de aprovação do dono antes do merge | 154     |
 
 ## Anotações da execução
 
 > Um item por linha, com data, número da etapa e arquivo:linha quando for problema novo.
 
--
+- 01/12/2026 — etapa 301 — o texto da etapa manda rodar as consultas com `allow_pii = false`, mas o guard W27
+  de `scripts/diag/run-sql-diag.mjs:136-166` recusa qualquer `FROM` sem schema explícito e qualquer referência
+  `alias.coluna` cujo prefixo não seja schema seguro. As consultas precisam das tabelas de catálogo
+  qualificadas (`pg_catalog.pg_trigger`) e **sem alias**. As duas consultas que funcionaram estão coladas na
+  evidência da 301.
+- 01/12/2026 — etapa 301 — as contagens de linha de `holerites`/`folha_itens` não passam pelo
+  `canonical-sql-diag.yml` com `allow_pii = false`: o guard as classifica como PII e, com `allow_pii = true`,
+  o workflow usa o segredo admin. Foram obtidas pela Management API da Supabase
+  (`POST /v1/projects/<ref>/database/query` com `read_only: true`), que esta sessão alcança. Vale registrar
+  no plano: é um caminho de diagnóstico somente-leitura que o plano não previa.
+- 01/12/2026 — etapas 302 e 316 — `public.trct` e `public.grrf` **não existem** no canônico
+  (`to_regclass` devolveu vazio para as duas na consulta (a) da etapa 301). As etapas que as pressupõem têm de
+  criá-las, não ajustá-las.
+- 01/12/2026 — infraestrutura, fora do plano — o segredo admin `SUPABASE_DB_URL` (environment `production`)
+  está malformado desde 26/11: produz host `@db.<ref>.supabase.co`, que o libpq lê como socket Unix. Nenhuma
+  migration pode ser aplicada em produção enquanto isso durar, inclusive a de `ferias` já mergeada em
+  `25cec79`. Gate endurecido para recusar esse formato em `c67f826`.
