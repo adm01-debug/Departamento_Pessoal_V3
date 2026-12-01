@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore: registra o resultado da etapa 301 e encerra a 302 no plano de QA (#950)",
    "infra: diagnostico de catalogo conecta como ci_auditor, nao como admin (#945)",
    "fix: ferias com um vocabulario de status coerente com o mapa de transicoes (#946)",
    "fix: app de ferias para de filtrar por status que o banco nunca aceita (#948)",
-   "fix: validador recusa URL de banco que o psql leria com outro host (#947)",
-   "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#939)"
+   "fix: validador recusa URL de banco que o psql leria com outro host (#947)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

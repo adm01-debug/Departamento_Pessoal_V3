@@ -625,7 +625,7 @@ Uso e tamanho em `stats.md`.
 | public.ferias | idx_ferias_empresa_status | btree | empresa_id, status | não | sim |  |
 | public.ferias | idx_ferias_pagamento_pend | btree | empresa_id, data_inicio | não | sim | `((pagamento_confirmado_em IS NULL) AND ((status)::text = ANY (ARRAY[('aprovada'::character varying)::text, ('programada'::character varying)::text])))` |
 | public.ferias | idx_ferias_periodo_aquisitivo_id | btree | periodo_aquisitivo_id | não | sim |  |
-| public.ferias | idx_ferias_vencendo | btree | data_fim | não | sim | `((status)::text <> ALL ((ARRAY['concluida'::character varying, 'cancelada'::character varying])::text[]))` |
+| public.ferias | idx_ferias_vencendo | btree | data_fim | não | sim | `((status)::text <> ALL (ARRAY[('concluida'::character varying)::text, ('cancelada'::character varying)::text]))` |
 | public.ferias | uq_ferias_adiant13_ano | btree | colaborador_id, adiantamento_13_ano_exercicio | sim | sim | `((adiantamento_13o = true) AND (adiantamento_13_ano_exercicio IS NOT NULL))` |
 | public.ferias_aprovacoes | ferias_aprovacoes_pkey | btree | id | sim | sim |  |
 | public.ferias_aprovacoes | idx_ferias_aprovacoes_ferias_id | btree | ferias_id | não | sim |  |

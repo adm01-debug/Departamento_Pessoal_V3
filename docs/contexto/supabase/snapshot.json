@@ -77481,7 +77481,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status IS NULL OR (status::text = ANY (ARRAY['pendente'::character varying, 'programada'::character varying, 'solicitada'::character varying, 'em_analise'::character varying, 'aprovada'::character varying, 'rejeitada'::character varying, 'cancelada'::character varying, 'agendada'::character varying, 'em_gozo'::character varying, 'concluida'::character varying, 'pendente_aprovacao'::character varying, 'vencida'::character varying]::text[]))) NOT VALID",
+        "definition": "CHECK (status IS NULL OR (status::text = ANY (ARRAY['pendente'::character varying::text, 'programada'::character varying::text, 'solicitada'::character varying::text, 'em_analise'::character varying::text, 'aprovada'::character varying::text, 'rejeitada'::character varying::text, 'cancelada'::character varying::text, 'agendada'::character varying::text, 'em_gozo'::character varying::text, 'concluida'::character varying::text, 'pendente_aprovacao'::character varying::text, 'vencida'::character varying::text]))) NOT VALID",
         "name": "chk_ferias_status",
         "on_delete": null,
         "on_update": null,
@@ -77643,7 +77643,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status IS NULL OR (status::text = ANY (ARRAY['pendente'::character varying, 'programada'::character varying, 'solicitada'::character varying, 'em_analise'::character varying, 'aprovada'::character varying, 'rejeitada'::character varying, 'cancelada'::character varying, 'agendada'::character varying, 'em_gozo'::character varying, 'concluida'::character varying, 'pendente_aprovacao'::character varying, 'vencida'::character varying]::text[]))) NOT VALID",
+        "definition": "CHECK (status IS NULL OR (status::text = ANY (ARRAY['pendente'::character varying::text, 'programada'::character varying::text, 'solicitada'::character varying::text, 'em_analise'::character varying::text, 'aprovada'::character varying::text, 'rejeitada'::character varying::text, 'cancelada'::character varying::text, 'agendada'::character varying::text, 'em_gozo'::character varying::text, 'concluida'::character varying::text, 'pendente_aprovacao'::character varying::text, 'vencida'::character varying::text]))) NOT VALID",
         "name": "ferias_status_check",
         "on_delete": null,
         "on_update": null,
@@ -91986,10 +91986,10 @@
         "version": "1.6.4"
       },
       {
-        "available_version": "1.6.1",
+        "available_version": "1.6.3",
         "name": "pg_graphql",
         "schema": "graphql",
-        "version": "1.6.1"
+        "version": "1.6.3"
       },
       {
         "available_version": "0.20.4",
@@ -92028,10 +92028,10 @@
         "version": "1.0"
       },
       {
-        "available_version": "0.3.1",
+        "available_version": "0.3.2",
         "name": "supabase_vault",
         "schema": "vault",
-        "version": "0.3.1"
+        "version": "0.3.2"
       },
       {
         "available_version": "1.1",
@@ -131256,13 +131256,13 @@
         "columns": [
           "data_fim"
         ],
-        "definition": "CREATE INDEX idx_ferias_vencendo ON public.ferias USING btree (data_fim) WHERE ((status)::text <> ALL ((ARRAY['concluida'::character varying, 'cancelada'::character varying])::text[]))",
+        "definition": "CREATE INDEX idx_ferias_vencendo ON public.ferias USING btree (data_fim) WHERE ((status)::text <> ALL (ARRAY[('concluida'::character varying)::text, ('cancelada'::character varying)::text]))",
         "is_primary": false,
         "is_unique": false,
         "is_valid": true,
         "method": "btree",
         "name": "idx_ferias_vencendo",
-        "predicate": "((status)::text <> ALL ((ARRAY['concluida'::character varying, 'cancelada'::character varying])::text[]))",
+        "predicate": "((status)::text <> ALL (ARRAY[('concluida'::character varying)::text, ('cancelada'::character varying)::text]))",
         "schema": "public",
         "table": "ferias"
       },
@@ -160240,7 +160240,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "bitrix24_config_id_seq",
-        "owned_by": null,
+        "owned_by": "public.onboarding_templates.ativo",
         "schema": "public",
         "start_value": 1
       },
@@ -160249,7 +160249,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "categorias_trabalhador_id_seq",
-        "owned_by": null,
+        "owned_by": "public.onboarding_templates.created_at",
         "schema": "public",
         "start_value": 1
       },
@@ -160258,7 +160258,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "condicoes_ingresso_id_seq",
-        "owned_by": null,
+        "owned_by": "public.onboarding_templates.updated_at",
         "schema": "public",
         "start_value": 1
       },
@@ -160267,7 +160267,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "descricoes_logradouro_id_seq",
-        "owned_by": null,
+        "owned_by": "public.paises.id",
         "schema": "public",
         "start_value": 1
       },
@@ -160294,7 +160294,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "generos_documento_id_seq",
-        "owned_by": null,
+        "owned_by": "public.paises.created_at",
         "schema": "public",
         "start_value": 1
       },
@@ -160303,7 +160303,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "motivos_afastamento_id_seq",
-        "owned_by": null,
+        "owned_by": "public.parametros_fiscais.id",
         "schema": "public",
         "start_value": 1
       },
@@ -160312,7 +160312,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "nacionalidades_id_seq",
-        "owned_by": null,
+        "owned_by": "public.parametros_fiscais.ativo",
         "schema": "public",
         "start_value": 1
       },
@@ -160321,7 +160321,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "paises_id_seq",
-        "owned_by": null,
+        "owned_by": "public.parametros_fiscais.created_at",
         "schema": "public",
         "start_value": 1
       },
@@ -160330,7 +160330,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "relacionamentos_contato_emergencia_id_seq",
-        "owned_by": null,
+        "owned_by": "public.parametros_sistema.id",
         "schema": "public",
         "start_value": 1
       },
@@ -160339,7 +160339,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "relacionamentos_dependentes_id_seq",
-        "owned_by": null,
+        "owned_by": "public.parametros_sistema.tipo_dado",
         "schema": "public",
         "start_value": 1
       },
@@ -160348,7 +160348,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "tempos_residencia_id_seq",
-        "owned_by": null,
+        "owned_by": "public.parametros_sistema.created_at",
         "schema": "public",
         "start_value": 1
       },
@@ -160357,7 +160357,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "tipos_aviso_previo_id_seq",
-        "owned_by": null,
+        "owned_by": "public.parametros_sistema.updated_at",
         "schema": "public",
         "start_value": 1
       },
@@ -160366,7 +160366,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "tipos_deficiencia_id_seq",
-        "owned_by": null,
+        "owned_by": "public.password_history.id",
         "schema": "public",
         "start_value": 1
       },
@@ -160375,7 +160375,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "tipos_desligamento_id_seq",
-        "owned_by": null,
+        "owned_by": "public.password_history.created_at",
         "schema": "public",
         "start_value": 1
       },
@@ -160384,7 +160384,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "tipos_pagamento_id_seq",
-        "owned_by": null,
+        "owned_by": "public.password_policies.id",
         "schema": "public",
         "start_value": 1
       },
@@ -160393,7 +160393,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "tipos_salario_id_seq",
-        "owned_by": null,
+        "owned_by": "public.password_policies.min_length",
         "schema": "public",
         "start_value": 1
       },
@@ -160402,7 +160402,7 @@
         "data_type": "integer",
         "increment": 1,
         "name": "tipos_visto_id_seq",
-        "owned_by": null,
+        "owned_by": "public.password_policies.require_uppercase",
         "schema": "public",
         "start_value": 1
       }
@@ -160418,7 +160418,7 @@
       "max_parallel_workers": "2",
       "max_wal_size": "4096",
       "max_worker_processes": "6",
-      "server_version": "17.6",
+      "server_version": "17.12",
       "shared_buffers": "32768",
       "statement_timeout": "90000",
       "wal_level": "logical",
@@ -172045,7 +172045,7 @@
       },
       {
         "comment": null,
-        "definition": " SELECT empresa_id,\n    departamento,\n    id AS colaborador_id,\n    nome_completo AS colaborador_nome,\n    data_admissao,\n    GREATEST(0::numeric, EXTRACT(year FROM age(now(), data_admissao::timestamp with time zone)) * 30::numeric - COALESCE(( SELECT sum(f.dias_gozo) AS sum\n           FROM ferias f\n          WHERE f.colaborador_id = c.id AND (f.status::text = ANY (ARRAY['aprovada'::character varying, 'agendada'::character varying, 'programada'::character varying, 'em_gozo'::character varying, 'concluida'::character varying]::text[]))), 0::bigint)::numeric) AS saldo_dias,\n    EXTRACT(year FROM age(now(), data_admissao::timestamp with time zone)) AS anos_trabalhados,\n    ( SELECT count(*) AS count\n           FROM ferias f\n          WHERE f.colaborador_id = c.id AND f.status::text = 'concluida'::text AND f.data_fim >= (now() - '1 year'::interval)) AS gozos_12m\n   FROM colaboradores c\n  WHERE status = ANY (ARRAY['ativo'::status_colaborador, 'ferias'::status_colaborador]);",
+        "definition": " SELECT empresa_id,\n    departamento,\n    id AS colaborador_id,\n    nome_completo AS colaborador_nome,\n    data_admissao,\n    GREATEST(0::numeric, EXTRACT(year FROM age(now(), data_admissao::timestamp with time zone)) * 30::numeric - COALESCE(( SELECT sum(f.dias_gozo) AS sum\n           FROM ferias f\n          WHERE f.colaborador_id = c.id AND (f.status::text = ANY (ARRAY['aprovada'::character varying::text, 'agendada'::character varying::text, 'programada'::character varying::text, 'em_gozo'::character varying::text, 'concluida'::character varying::text]))), 0::bigint)::numeric) AS saldo_dias,\n    EXTRACT(year FROM age(now(), data_admissao::timestamp with time zone)) AS anos_trabalhados,\n    ( SELECT count(*) AS count\n           FROM ferias f\n          WHERE f.colaborador_id = c.id AND f.status::text = 'concluida'::text AND f.data_fim >= (now() - '1 year'::interval)) AS gozos_12m\n   FROM colaboradores c\n  WHERE status = ANY (ARRAY['ativo'::status_colaborador, 'ferias'::status_colaborador]);",
         "depends_on": [
           "public.colaboradores",
           "public.ferias"
@@ -172329,7 +172329,7 @@
       },
       {
         "comment": null,
-        "definition": " SELECT id,\n    empresa_id,\n    colaborador_id,\n    data_inicio,\n    data_pagamento,\n    pagamento_confirmado_em,\n    status,\n    data_inicio - CURRENT_DATE AS dias_ate_inicio,\n        CASE\n            WHEN pagamento_confirmado_em IS NOT NULL THEN 'ok'::text\n            WHEN data_inicio < CURRENT_DATE THEN 'violacao_grave'::text\n            WHEN CURRENT_DATE >= deadline_legal_pagamento_ferias(data_inicio) THEN 'critico'::text\n            WHEN (data_inicio - CURRENT_DATE) <= 5 THEN 'atencao'::text\n            ELSE 'ok'::text\n        END AS severidade\n   FROM ferias f\n  WHERE (status::text = ANY (ARRAY['aprovada'::character varying, 'programada'::character varying, 'em_gozo'::character varying]::text[])) AND cancelado IS NOT TRUE;",
+        "definition": " SELECT id,\n    empresa_id,\n    colaborador_id,\n    data_inicio,\n    data_pagamento,\n    pagamento_confirmado_em,\n    status,\n    data_inicio - CURRENT_DATE AS dias_ate_inicio,\n        CASE\n            WHEN pagamento_confirmado_em IS NOT NULL THEN 'ok'::text\n            WHEN data_inicio < CURRENT_DATE THEN 'violacao_grave'::text\n            WHEN CURRENT_DATE >= deadline_legal_pagamento_ferias(data_inicio) THEN 'critico'::text\n            WHEN (data_inicio - CURRENT_DATE) <= 5 THEN 'atencao'::text\n            ELSE 'ok'::text\n        END AS severidade\n   FROM ferias f\n  WHERE (status::text = ANY (ARRAY['aprovada'::character varying::text, 'programada'::character varying::text, 'em_gozo'::character varying::text])) AND cancelado IS NOT TRUE;",
         "depends_on": [
           "public.ferias"
         ],
@@ -172559,7 +172559,8 @@
         "definition": " SELECT bh.colaborador_id,\n    c.nome_completo,\n    bh.empresa_id,\n    sum(\n        CASE\n            WHEN bh.tipo::text = 'credito'::text THEN split_part(bh.horas::text, ':'::text, 1)::integer * 60 + COALESCE(split_part(bh.horas::text, ':'::text, 2)::integer, 0)\n            ELSE - (split_part(bh.horas::text, ':'::text, 1)::integer * 60 + COALESCE(split_part(bh.horas::text, ':'::text, 2)::integer, 0))\n        END) AS saldo_minutos,\n        CASE\n            WHEN sum(\n            CASE\n                WHEN bh.tipo::text = 'credito'::text THEN split_part(bh.horas::text, ':'::text, 1)::integer * 60 + COALESCE(split_part(bh.horas::text, ':'::text, 2)::integer, 0)\n                ELSE - (split_part(bh.horas::text, ':'::text, 1)::integer * 60 + COALESCE(split_part(bh.horas::text, ':'::text, 2)::integer, 0))\n            END) < '-480'::integer THEN 'critico'::text\n            WHEN sum(\n            CASE\n                WHEN bh.tipo::text = 'credito'::text THEN split_part(bh.horas::text, ':'::text, 1)::integer * 60 + COALESCE(split_part(bh.horas::text, ':'::text, 2)::integer, 0)\n                ELSE - (split_part(bh.horas::text, ':'::text, 1)::integer * 60 + COALESCE(split_part(bh.horas::text, ':'::text, 2)::integer, 0))\n            END) < '-240'::integer THEN 'alerta'::text\n            ELSE 'normal'::text\n        END AS nivel_alerta\n   FROM banco_horas bh\n     JOIN colaboradores c ON c.id = bh.colaborador_id\n  GROUP BY bh.colaborador_id, c.nome_completo, bh.empresa_id\n HAVING sum(\n        CASE\n            WHEN bh.tipo::text = 'credito'::text THEN split_part(bh.horas::text, ':'::text, 1)::integer * 60 + COALESCE(split_part(bh.horas::text, ':'::text, 2)::integer, 0)\n            ELSE - (split_part(bh.horas::text, ':'::text, 1)::integer * 60 + COALESCE(split_part(bh.horas::text, ':'::text, 2)::integer, 0))\n        END) < 0;",
         "depends_on": [
           "public.banco_horas",
-          "public.colaboradores"
+          "public.colaboradores",
+          "public.config_afastamentos"
         ],
         "kind": "view",
         "name": "vw_alertas_compensacao",
@@ -172741,6 +172742,7 @@
         "definition": " SELECT f.id,\n    f.colaborador_id,\n    f.data_inicio,\n    f.data_fim,\n    f.status,\n    f.dias_gozo,\n    f.dias_abono,\n    f.empresa_id,\n    c.nome_completo,\n    c.departamento,\n    c.cargo,\n    c.data_admissao\n   FROM ferias f\n     JOIN colaboradores c ON c.id = f.colaborador_id;",
         "depends_on": [
           "public.colaboradores",
+          "public.configuracoes",
           "public.ferias"
         ],
         "kind": "view",
@@ -172790,6 +172792,7 @@
         "comment": null,
         "definition": " SELECT to_char(data::timestamp with time zone, 'YYYY-MM'::text) AS mes,\n    count(*) AS total_faltas,\n    sum(dias_total) AS dias_faltados,\n    empresa_id\n   FROM faltas f\n  WHERE data >= (CURRENT_DATE - '1 year'::interval)\n  GROUP BY (to_char(data::timestamp with time zone, 'YYYY-MM'::text)), empresa_id\n  ORDER BY (to_char(data::timestamp with time zone, 'YYYY-MM'::text));",
         "depends_on": [
+          "public.configuracoes_alertas",
           "public.faltas"
         ],
         "kind": "view",
@@ -172823,6 +172826,7 @@
         "definition": " SELECT rp.colaborador_id,\n    c.nome_completo,\n    c.empresa_id,\n    to_char(rp.data::timestamp with time zone, 'YYYY-MM'::text) AS mes,\n    count(*) AS dias_registrados,\n    count(*) FILTER (WHERE rp.entrada_1 IS NOT NULL) AS dias_com_entrada,\n    count(*) FILTER (WHERE rp.saida_1 IS NOT NULL) AS dias_com_saida\n   FROM registros_ponto rp\n     JOIN colaboradores c ON c.id = rp.colaborador_id\n  GROUP BY rp.colaborador_id, c.nome_completo, c.empresa_id, (to_char(rp.data::timestamp with time zone, 'YYYY-MM'::text));",
         "depends_on": [
           "public.colaboradores",
+          "public.configuracoes_alertas",
           "public.registros_ponto"
         ],
         "kind": "view",
@@ -172873,6 +172877,7 @@
         "comment": null,
         "definition": " SELECT tipo_tarefa,\n    count(*) FILTER (WHERE status = 'completed'::text) AS sucessos,\n    count(*) FILTER (WHERE status = 'failed'::text) AS falhas,\n    avg(EXTRACT(epoch FROM updated_at - created_at)) AS tempo_medio_segundos\n   FROM fila_processamento\n  GROUP BY tipo_tarefa;",
         "depends_on": [
+          "public.configuracoes_esocial",
           "public.fila_processamento"
         ],
         "kind": "view",

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c1a16eb0e7a03ef00df0bc56e02f6a76dc39a88a",
+  "commit": "02a8e65ae187d1e8c5b629f898571d9462f8e923",
   "branch": "main",
-  "data_commit": "2026-12-01T14:51:39-03:00",
+  "data_commit": "2026-12-01T16:15:57-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "02a8e65",
+    "data": "2026-12-01",
+    "assunto": "chore: registra o resultado da etapa 301 e encerra a 302 no plano de QA (#950)"
+   },
    {
     "sha": "c1a16eb",
     "data": "2026-12-01",
@@ -126,18 +131,13 @@
     "sha": "76140dc",
     "data": "2026-11-26",
     "assunto": "fix: invariantes do canônico voltam a rodar (limite de 100 args) (#910)"
-   },
-   {
-    "sha": "d131539",
-    "data": "2026-11-26",
-    "assunto": "fix: retencao de logs volta a purgar no canonico (job 35 falhava todo dia) (#909)"
    }
   ],
   "arquivos_mudados_7d": 358,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 393
+    "mudancas": 391
    },
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 106
+    "mudancas": 104
    },
    {
     "pasta": "src/components/avaliacao",
@@ -153,11 +153,11 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 93
+    "mudancas": 90
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 86
+    "mudancas": 81
    },
    {
     "pasta": "src/components/recrutamento",
@@ -214,11 +214,11 @@
     "mudancas": 14
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 12
+    "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
+    "mudancas": 11
    },
    {
-    "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 11
    },
    {
@@ -246,15 +246,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/ColaboradorDetalhesPage.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "docs/auditoria/sql-preservado/README.md",
     "mudancas": 7
    },
    {
     "arquivo": "package-lock.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/ColaboradorDetalhesPage.tsx",
     "mudancas": 7
    },
    {

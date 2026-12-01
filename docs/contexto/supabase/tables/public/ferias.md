@@ -92,7 +92,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | chk_ferias_periodo_coerente | CHECK | `CHECK (data_inicio IS NULL OR data_fim IS NULL OR data_fim >= data_inicio) NOT VALID` |  |  | não |
-| chk_ferias_status | CHECK | `CHECK (status IS NULL OR (status::text = ANY (ARRAY['pendente'::character varying, 'programada'::character varying, 'solicitada'::character varying, 'em_analise'::character varying, 'aprovada'::character varying, 'rejeitada'::character varying, 'cancelada'::character varying, 'agendada'::character varying, 'em_gozo'::character varying, 'concluida'::character varying, 'pendente_aprovacao'::character varying, 'vencida'::character varying]::text[]))) NOT VALID` |  |  | não |
+| chk_ferias_status | CHECK | `CHECK (status IS NULL OR (status::text = ANY (ARRAY['pendente'::character varying::text, 'programada'::character varying::text, 'solicitada'::character varying::text, 'em_analise'::character varying::text, 'aprovada'::character varying::text, 'rejeitada'::character varying::text, 'cancelada'::character varying::text, 'agendada'::character varying::text, 'em_gozo'::character varying::text, 'concluida'::character varying::text, 'pendente_aprovacao'::character varying::text, 'vencida'::character varying::text]))) NOT VALID` |  |  | não |
 | ferias_colaborador_id_fkey | FOREIGN KEY | `FOREIGN KEY (colaborador_id) REFERENCES colaboradores(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | ferias_datas_coerentes | CHECK | `CHECK (data_fim >= data_inicio)` |  |  | sim |
 | ferias_dias_abono_clt | CHECK | `CHECK (dias_abono >= 0 AND dias_abono <= 10)` |  |  | sim |
@@ -101,7 +101,7 @@
 | ferias_pagamento_confirmado_por_fkey | FOREIGN KEY | `FOREIGN KEY (pagamento_confirmado_por) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
 | ferias_periodo_aquisitivo_id_fkey | FOREIGN KEY | `FOREIGN KEY (periodo_aquisitivo_id) REFERENCES periodos_aquisitivos(id)` | NO ACTION | NO ACTION | sim |
 | ferias_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| ferias_status_check | CHECK | `CHECK (status IS NULL OR (status::text = ANY (ARRAY['pendente'::character varying, 'programada'::character varying, 'solicitada'::character varying, 'em_analise'::character varying, 'aprovada'::character varying, 'rejeitada'::character varying, 'cancelada'::character varying, 'agendada'::character varying, 'em_gozo'::character varying, 'concluida'::character varying, 'pendente_aprovacao'::character varying, 'vencida'::character varying]::text[]))) NOT VALID` |  |  | não |
+| ferias_status_check | CHECK | `CHECK (status IS NULL OR (status::text = ANY (ARRAY['pendente'::character varying::text, 'programada'::character varying::text, 'solicitada'::character varying::text, 'em_analise'::character varying::text, 'aprovada'::character varying::text, 'rejeitada'::character varying::text, 'cancelada'::character varying::text, 'agendada'::character varying::text, 'em_gozo'::character varying::text, 'concluida'::character varying::text, 'pendente_aprovacao'::character varying::text, 'vencida'::character varying::text]))) NOT VALID` |  |  | não |
 
 
 ## Referenciada por (FKs de outras tabelas)
@@ -131,7 +131,7 @@
 | idx_ferias_empresa_status | btree | empresa_id, status | não | sim |  | `CREATE INDEX idx_ferias_empresa_status ON public.ferias USING btree (empresa_id, status)` |
 | idx_ferias_pagamento_pend | btree | empresa_id, data_inicio | não | sim | `((pagamento_confirmado_em IS NULL) AND ((status)::text = ANY (ARRAY[('aprovada'::character varying)::text, ('programada'::character varying)::text])))` | `CREATE INDEX idx_ferias_pagamento_pend ON public.ferias USING btree (empresa_id, data_inicio) WHERE ((pagamento_confirmado_em IS NULL) AND ((status)::text = ANY (ARRAY[('aprovada'::character varying)::text, ('programada'::character varying)::text])))` |
 | idx_ferias_periodo_aquisitivo_id | btree | periodo_aquisitivo_id | não | sim |  | `CREATE INDEX idx_ferias_periodo_aquisitivo_id ON public.ferias USING btree (periodo_aquisitivo_id)` |
-| idx_ferias_vencendo | btree | data_fim | não | sim | `((status)::text <> ALL ((ARRAY['concluida'::character varying, 'cancelada'::character varying])::text[]))` | `CREATE INDEX idx_ferias_vencendo ON public.ferias USING btree (data_fim) WHERE ((status)::text <> ALL ((ARRAY['concluida'::character varying, 'cancelada'::character varying])::text[]))` |
+| idx_ferias_vencendo | btree | data_fim | não | sim | `((status)::text <> ALL (ARRAY[('concluida'::character varying)::text, ('cancelada'::character varying)::text]))` | `CREATE INDEX idx_ferias_vencendo ON public.ferias USING btree (data_fim) WHERE ((status)::text <> ALL (ARRAY[('concluida'::character varying)::text, ('cancelada'::character varying)::text]))` |
 | uq_ferias_adiant13_ano | btree | colaborador_id, adiantamento_13_ano_exercicio | sim | sim | `((adiantamento_13o = true) AND (adiantamento_13_ano_exercicio IS NOT NULL))` | `CREATE UNIQUE INDEX uq_ferias_adiant13_ano ON public.ferias USING btree (colaborador_id, adiantamento_13_ano_exercicio) WHERE ((adiantamento_13o = true) AND (adiantamento_13_ano_exercicio IS NOT NULL))` |
 
 

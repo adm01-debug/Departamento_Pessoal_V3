@@ -2,6 +2,13 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-01 20:19 UTC
+
+- **constraints** alterado (2): `public.ferias.chk_ferias_status`, `public.ferias.ferias_status_check`
+- **extensions** alterado (2): `pg_graphql`, `supabase_vault`
+- **indexes** alterado (1): `public.idx_ferias_vencendo`
+- **views** alterado (7): `public.mv_ferias_balance`, `public.v_ferias_alerta_pagamento_d2`, `public.vw_alertas_compensacao`, `public.vw_ferias_resumo`, `public.vw_kpi_absenteismo`, `public.vw_kpi_ponto_resumo`, `public.vw_metricas_fila`
+
 ## 2026-12-01 18:22 UTC
 
 - **functions** alterado (2): `public.has_role(_user_id uuid, _role app_role)`, `public.user_belongs_to_empresa(_user_id uuid, _empresa_id uuid)`

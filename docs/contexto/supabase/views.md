@@ -247,7 +247,7 @@ SELECT empresa_id,
     data_admissao,
     GREATEST(0::numeric, EXTRACT(year FROM age(now(), data_admissao::timestamp with time zone)) * 30::numeric - COALESCE(( SELECT sum(f.dias_gozo) AS sum
            FROM ferias f
-          WHERE f.colaborador_id = c.id AND (f.status::text = ANY (ARRAY['aprovada'::character varying, 'agendada'::character varying, 'programada'::character varying, 'em_gozo'::character varying, 'concluida'::character varying]::text[]))), 0::bigint)::numeric) AS saldo_dias,
+          WHERE f.colaborador_id = c.id AND (f.status::text = ANY (ARRAY['aprovada'::character varying::text, 'agendada'::character varying::text, 'programada'::character varying::text, 'em_gozo'::character varying::text, 'concluida'::character varying::text]))), 0::bigint)::numeric) AS saldo_dias,
     EXTRACT(year FROM age(now(), data_admissao::timestamp with time zone)) AS anos_trabalhados,
     ( SELECT count(*) AS count
            FROM ferias f
@@ -867,7 +867,7 @@ SELECT id,
             ELSE 'ok'::text
         END AS severidade
    FROM ferias f
-  WHERE (status::text = ANY (ARRAY['aprovada'::character varying, 'programada'::character varying, 'em_gozo'::character varying]::text[])) AND cancelado IS NOT TRUE;
+  WHERE (status::text = ANY (ARRAY['aprovada'::character varying::text, 'programada'::character varying::text, 'em_gozo'::character varying::text])) AND cancelado IS NOT TRUE;
 ```
 
 ## public.v_ferias_alertas_criticos (view)
@@ -1320,7 +1320,7 @@ SELECT id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.banco_horas, public.colaboradores |
+| depende de | public.banco_horas, public.colaboradores, public.config_afastamentos |
 | populada | n/a |
 | comentário |  |
 
@@ -1716,7 +1716,7 @@ SELECT id AS feedback_id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.colaboradores, public.ferias |
+| depende de | public.colaboradores, public.configuracoes, public.ferias |
 | populada | n/a |
 | comentário |  |
 
@@ -1816,7 +1816,7 @@ SELECT rp.colaborador_id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.faltas |
+| depende de | public.configuracoes_alertas, public.faltas |
 | populada | n/a |
 | comentário |  |
 
@@ -1864,7 +1864,7 @@ SELECT tipo,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.colaboradores, public.registros_ponto |
+| depende de | public.colaboradores, public.configuracoes_alertas, public.registros_ponto |
 | populada | n/a |
 | comentário |  |
 
@@ -1941,7 +1941,7 @@ SELECT f.avaliado_id,
 | owner | postgres |
 | security_invoker | sim |
 | opções | security_invoker=true |
-| depende de | public.fila_processamento |
+| depende de | public.configuracoes_esocial, public.fila_processamento |
 | populada | n/a |
 | comentário |  |
 
