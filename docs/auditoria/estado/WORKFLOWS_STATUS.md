@@ -26,36 +26,36 @@ comita e abre um PR com `gh pr create` — nunca abre PR vazio.
 
 <!-- REPORT:START -->
 
-> Última execução automática: 2026-11-25 (workflows-report.yml)
+> Última execução automática: 2026-12-02 (workflows-report.yml)
 
 # Relatório de Workflows
 
 | Workflow | Median (min) | P95 (min) | Runs |
 |----------|-------------|-----------|------|
-| Automação local | 0 | 1 | 48 |
-| Branch Hygiene Audit | 4 | 4 | 3 |
-| Canonical Supabase — Edge Functions | 2 | 6 | 48 |
-| Canonical database — scoped migrations | 1 | 1 | 48 |
-| Canonical database — read-only security probes | 353 ⚠️ | 34284 | 25 |
-| Canonical database — read-only SQL diagnostic | 1 | 1 | 50 |
-| Continuous Integration & Delivery | 9 | 11 | 44 |
-| Contexto para agentes de IA (10 min) | 1 | 5 | 50 |
+| Automação local | 1 | 8 | 49 |
+| Branch Hygiene Audit | 4 | 4 | 4 |
+| Canonical Supabase — Edge Functions | 4 | 12 | 48 |
+| Canonical database — scoped migrations | 1 | 5 | 50 |
+| Canonical database — read-only security probes | 353 ⚠️ | 34284 | 26 |
+| Canonical database — read-only SQL diagnostic | 1 | 7 | 50 |
+| Continuous Integration & Delivery | 11 | 24 | 48 |
+| Contexto para agentes de IA (10 min) | 1 | 7 | 50 |
 | DB Migration Tests (PLANO_100) | 0 | 7 | 34 |
-| Manual & Preview Deploy | 1 | 3 | 49 |
-| E2E Tests (Playwright) | 2 | 8 | 48 |
-| Gitleaks | 1 | 1 | 48 |
-| Environment Healthcheck | 0 | 23 | 50 |
-| Inventário do estado real (semanal) | 2 | 3 | 5 |
+| Manual & Preview Deploy | 1 | 4 | 50 |
+| E2E Tests (Playwright) | 3 | 12 | 50 |
+| Gitleaks | 1 | 12 | 49 |
+| Environment Healthcheck | 0 | 2 | 50 |
+| Inventário do estado real (semanal) | 2 | 3 | 6 |
 | .github/workflows/main.yml | 0 | 0 | 3 |
-| Notifica falha na main | — | — | 0 |
-| OSSF Scorecard | 1 | 1 | 6 |
-| Post-deploy smoke | 1 | 3 | 8 |
-| Ruleset sync | 0 | 0 | 9 |
-| Security Scan & Code Quality | 4 | 5 | 46 |
-| Settings Guard | 0 | 2 | 15 |
+| Notifica falha na main | 0 | 0 | 6 |
+| OSSF Scorecard | 1 | 1 | 7 |
+| Post-deploy smoke | 2 | 4 | 7 |
+| Ruleset sync | 0 | 0 | 10 |
+| Security Scan & Code Quality | 4 | 15 | 50 |
+| Settings Guard | 0 | 1 | 22 |
 | Temp Prettier Dump | 0 | 2 | 6 |
-| Workflow lint (actionlint) | 0 | 2 | 50 |
-| Workflows report | 1 | 16 | 6 |
+| Workflow lint (actionlint) | 1 | 5 | 49 |
+| Workflows report | 1 | 16 | 7 |
 | Copilot | 5 | 15 | 20 |
 | Copilot cloud agent | 2 | 2 | 2 |
 | Dependabot Updates | 3 | 9 | 50 |
