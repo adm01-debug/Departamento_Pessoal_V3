@@ -31,7 +31,7 @@
           "usename": "supabase_admin"
         }
       ],
-      "database_bytes": 79910579,
+      "database_bytes": 79943347,
       "queues": [],
       "schema_bytes": [
         {
@@ -42,124 +42,124 @@
       "storage": null,
       "top_queries": [
         {
-          "calls": 3,
-          "mean_ms": 122.93,
+          "calls": 5,
+          "mean_ms": 125.65,
           "query": "SELECT n.nspname AS schema, c.relname AS \"table\", a.attnum AS position, a.attname AS name, format_type(a.atttypid, a.atttypmod) AS type, NOT a.attnotnull AS nullable, pg_get_expr(d.adbin, d.adrelid) AS \"default\", NULLIF(",
           "role": "ci_auditor",
-          "rows": 15444,
-          "total_ms": 369
+          "rows": 25740,
+          "total_ms": 628
         },
         {
-          "calls": 3,
-          "mean_ms": 105.29,
+          "calls": 5,
+          "mean_ms": 116.15,
           "query": "SELECT e.extname AS name, e.extversion AS version, n.nspname AS schema, (SELECT default_version FROM pg_available_extensions a WHERE a.name = e.extname) AS available_version FROM pg_extension e JOIN pg_namespace n ON n.o",
           "role": "ci_auditor",
-          "rows": 30,
-          "total_ms": 316
+          "rows": 50,
+          "total_ms": 581
         },
         {
-          "calls": 3,
-          "mean_ms": 104.34,
+          "calls": 5,
+          "mean_ms": 101.53,
           "query": "SELECT n.nspname AS schema, c.relname AS name, GREATEST(c.reltuples::bigint, $1) AS est_rows, pg_total_relation_size(c.oid) AS total_bytes, pg_relation_size(c.oid) AS heap_bytes, pg_indexes_size(c.oid) AS index_bytes, s.",
           "role": "ci_auditor",
-          "rows": 1206,
-          "total_ms": 313
+          "rows": 2010,
+          "total_ms": 508
         },
         {
-          "calls": 3,
-          "mean_ms": 95.92,
+          "calls": 5,
+          "mean_ms": 98.1,
           "query": "SELECT n.nspname AS schema, t.relname AS \"table\", ic.relname AS name, pg_get_indexdef(ix.indexrelid) AS definition, ix.indisunique AS is_unique, ix.indisprimary AS is_primary, ix.indisvalid AS is_valid, am.amname AS meth",
           "role": "ci_auditor",
-          "rows": 4179,
-          "total_ms": 288
+          "rows": 6965,
+          "total_ms": 491
         },
         {
-          "calls": 3,
-          "mean_ms": 76.66,
+          "calls": 5,
+          "mean_ms": 74.89,
           "query": "SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 ELSE $3 END AS kind, pg_get_viewdef(c.oid, $4) AS definition, c.reloptions AS options, pg_get_userbyid(c.relowner) AS owner, obj_description(c",
           "role": "ci_auditor",
-          "rows": 183,
-          "total_ms": 230
+          "rows": 305,
+          "total_ms": 374
         },
         {
-          "calls": 3,
-          "mean_ms": 67.65,
+          "calls": 5,
+          "mean_ms": 71.56,
           "query": "SELECT n.nspname AS schema, c.relname AS \"table\", con.conname AS name, CASE con.contype WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 WHEN $7 THEN $8 WHEN $9 THEN $10 ELSE con.contype::text END AS type, pg_get_constrai",
           "role": "ci_auditor",
-          "rows": 4191,
-          "total_ms": 203
+          "rows": 6985,
+          "total_ms": 358
         },
         {
-          "calls": 3,
-          "mean_ms": 45.22,
+          "calls": 5,
+          "mean_ms": 44.08,
           "query": "SELECT n.nspname AS schema, p.proname AS name, pg_get_function_identity_arguments(p.oid) AS args, pg_get_function_result(p.oid) AS returns, l.lanname AS language, CASE p.prokind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 TH",
           "role": "ci_auditor",
-          "rows": 1302,
-          "total_ms": 136
+          "rows": 2170,
+          "total_ms": 220
         },
         {
-          "calls": 3,
-          "mean_ms": 38.61,
+          "calls": 5,
+          "mean_ms": 40.33,
           "query": "SELECT schemaname AS schema, tablename AS \"table\", policyname AS name, permissive, roles, cmd, qual AS \"using\", with_check FROM pg_policies WHERE schemaname NOT IN ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,",
           "role": "ci_auditor",
-          "rows": 2076,
+          "rows": 3460,
+          "total_ms": 202
+        },
+        {
+          "calls": 5,
+          "mean_ms": 31.67,
+          "query": "SELECT schemaname AS schema, tablename AS \"table\", policyname AS name, coalesce(qual, $1) || $2 || coalesce(with_check, $3) AS expr FROM pg_policies WHERE schemaname NOT IN ($4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $1",
+          "role": "ci_auditor",
+          "rows": 3460,
+          "total_ms": 158
+        },
+        {
+          "calls": 5,
+          "mean_ms": 23.69,
+          "query": "WITH acl AS ( SELECT n.nspname AS schema, c.relname AS \"table\", CASE WHEN a.grantee = $1 THEN $2 ELSE pg_get_userbyid(a.grantee) END AS grantee, a.privilege_type FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamesp",
+          "role": "ci_auditor",
+          "rows": 8530,
+          "total_ms": 118
+        },
+        {
+          "calls": 5,
+          "mean_ms": 23.1,
+          "query": "SELECT n.nspname AS schema, sum(pg_total_relation_size(c.oid)) AS bytes FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.relkind IN ($1,$2,$3) AND n.nspname NOT IN ($4, $5, $6, $7, $8, $9, $10, $11, ",
+          "role": "ci_auditor",
+          "rows": 5,
           "total_ms": 116
         },
         {
-          "calls": 3,
-          "mean_ms": 31.93,
-          "query": "SELECT schemaname AS schema, tablename AS \"table\", policyname AS name, coalesce(qual, $1) || $2 || coalesce(with_check, $3) AS expr FROM pg_policies WHERE schemaname NOT IN ($4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $1",
-          "role": "ci_auditor",
-          "rows": 2076,
-          "total_ms": 96
-        },
-        {
-          "calls": 3,
-          "mean_ms": 23.7,
-          "query": "WITH acl AS ( SELECT n.nspname AS schema, c.relname AS \"table\", CASE WHEN a.grantee = $1 THEN $2 ELSE pg_get_userbyid(a.grantee) END AS grantee, a.privilege_type FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamesp",
-          "role": "ci_auditor",
-          "rows": 5118,
-          "total_ms": 71
-        },
-        {
-          "calls": 3,
-          "mean_ms": 22.98,
-          "query": "SELECT n.nspname AS schema, sum(pg_total_relation_size(c.oid)) AS bytes FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace WHERE c.relkind IN ($1,$2,$3) AND n.nspname NOT IN ($4, $5, $6, $7, $8, $9, $10, $11, ",
-          "role": "ci_auditor",
-          "rows": 3,
-          "total_ms": 69
-        },
-        {
-          "calls": 3,
-          "mean_ms": 18.13,
-          "query": "SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 END AS kind, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, pg_get_userbyid(c.relowner)",
-          "role": "ci_auditor",
-          "rows": 1206,
-          "total_ms": 54
-        },
-        {
-          "calls": 3,
-          "mean_ms": 17.62,
+          "calls": 5,
+          "mean_ms": 18.55,
           "query": "SELECT n.nspname AS schema, t.relname AS \"table\", ic.relname AS name, pg_relation_size(ix.indexrelid) AS bytes, COALESCE(s.idx_scan, $1) AS scans, ix.indisunique AS is_unique, ix.indisprimary AS is_primary FROM pg_index ",
           "role": "ci_auditor",
-          "rows": 4179,
-          "total_ms": 53
+          "rows": 6965,
+          "total_ms": 93
         },
         {
-          "calls": 3,
-          "mean_ms": 16.99,
+          "calls": 5,
+          "mean_ms": 17.17,
+          "query": "SELECT n.nspname AS schema, c.relname AS name, CASE c.relkind WHEN $1 THEN $2 WHEN $3 THEN $4 WHEN $5 THEN $6 END AS kind, c.relrowsecurity AS rls_enabled, c.relforcerowsecurity AS rls_forced, pg_get_userbyid(c.relowner)",
+          "role": "ci_auditor",
+          "rows": 2010,
+          "total_ms": 86
+        },
+        {
+          "calls": 5,
+          "mean_ms": 15.06,
           "query": "SELECT version, name, statements FROM supabase_migrations.schema_migrations ORDER BY version",
           "role": "ci_auditor",
-          "rows": 3438,
-          "total_ms": 51
+          "rows": 5730,
+          "total_ms": 75
         },
         {
-          "calls": 3,
-          "mean_ms": 14.79,
+          "calls": 5,
+          "mean_ms": 13.21,
           "query": "SELECT jobid, runid, status, start_time, end_time, EXTRACT($2 FROM (end_time - start_time))::numeric(10,2) AS seconds, left(return_message, $3) AS return_message FROM (SELECT *, row_number() OVER (PARTITION BY jobid ORDE",
           "role": "ci_auditor",
           "rows": 0,
-          "total_ms": 44
+          "total_ms": 66
         }
       ]
     },
@@ -691,7 +691,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_audit_log_created_at",
-        "scans": 28,
+        "scans": 58,
         "schema": "public",
         "table": "audit_log"
       },
@@ -9970,7 +9970,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_query_telemetry_created_at",
-        "scans": 5,
+        "scans": 10,
         "schema": "public",
         "table": "query_telemetry"
       },
@@ -9979,7 +9979,7 @@
         "is_primary": false,
         "is_unique": false,
         "name": "idx_query_telemetry_empresa_created",
-        "scans": 5,
+        "scans": 10,
         "schema": "public",
         "table": "query_telemetry"
       },
@@ -12746,7 +12746,7 @@
         "dead_rows": 64,
         "est_rows": 1205,
         "heap_bytes": 958464,
-        "idx_scan": 28,
+        "idx_scan": 58,
         "index_bytes": 573440,
         "last_autoanalyze": null,
         "last_autovacuum": null,
@@ -12765,7 +12765,7 @@
         "last_autovacuum": "2026-12-01T20:07:37.187397+00:00",
         "name": "rate_limits",
         "schema": "public",
-        "seq_scan": 5,
+        "seq_scan": 7,
         "total_bytes": 1302528
       },
       {
@@ -12850,7 +12850,7 @@
         "dead_rows": 42,
         "est_rows": 86,
         "heap_bytes": 73728,
-        "idx_scan": 10,
+        "idx_scan": 20,
         "index_bytes": 147456,
         "last_autoanalyze": null,
         "last_autovacuum": null,
@@ -14273,7 +14273,7 @@
         "last_autovacuum": null,
         "name": "idempotency_keys",
         "schema": "public",
-        "seq_scan": 12,
+        "seq_scan": 16,
         "total_bytes": 57344
       },
       {
