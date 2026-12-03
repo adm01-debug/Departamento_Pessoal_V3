@@ -314,8 +314,29 @@ jobs:
           #    check_login_lock(text,text) -- qualquer logado conseguia
           #    bloquear o login de outra conta (DoS); nada no app chama essas
           #    3 RPCs como authenticated hoje (useBruteForceProtection.ts:62).
+          # 01/12/2026: 20261201143000 reconcilia o vocabulario de status de
+          #    public.ferias com o unico lugar onde o ciclo de vida esta
+          #    declarado -- o mapa de transicoes de trg_ferias_status_transition
+          #    (20260713124342:47-55), cujo estado inicial e 'solicitada'.
+          #    Hoje a tabela tem DOIS CHECKs de status e vale a intersecao
+          #    deles, {aprovada, em_gozo, concluida, cancelada}: 'solicitada',
+          #    'em_analise', 'pendente_aprovacao', 'rejeitada', 'agendada' e
+          #    'vencida' nao entram, ou seja metade do mapa nao cabe nas
+          #    constraints. Alem disso programacao_ferias_converter grava
+          #    'pendente' (20260723104000:266) e o default da coluna e um dos
+          #    valores historicos ('pendente' em 003:65, 'programada' registrado
+          #    como estado de producao em 20261019000000:12-13) -- nenhum dos
+          #    dois existe no mapa, logo ferias criada pela conversao ou pela
+          #    tela nasce num estado sem transicao permitida. A migration deixa
+          #    UM CHECK com as 10 grafias do mapa, poe o default em 'solicitada'
+          #    e re-asserta a funcao gravando 'solicitada'. Nao apaga linha, nao
+          #    remove coluna, nao mexe em policy nem grant; idempotente.
+          #    Com linha legada fora do ciclo, o CHECK fica NOT VALID e o
+          #    sidecar reprova de proposito (fail-closed): regularizar o
+          #    historico e decisao do dono, nao da migration.
           for migration in \
-                      20261129140000_fecha_escalada_role_display_lockout.sql
+                      20261129140000_fecha_escalada_role_display_lockout.sql \
+                      20261201143000_ferias_status_ciclo_de_vida_coerente.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
