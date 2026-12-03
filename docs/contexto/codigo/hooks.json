@@ -2935,7 +2935,7 @@
    "hooks_exportados": [
     "usePontoOffline"
    ],
-   "linhas": 108,
+   "linhas": 115,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],

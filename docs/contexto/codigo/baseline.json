@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "24de31d48d8b8df99b4c677d731e32de7b031dd2",
+  "commit": "de12a7aec291c0b3b3db986e704527cae4d6df27",
   "branch": "main",
-  "data_commit": "2026-12-03T13:46:48-03:00",
+  "data_commit": "2026-12-03T14:05:43-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "de12a7a",
+    "data": "2026-12-03",
+    "assunto": "fix: resgata a protecao da fila de ponto offline de outra sessao (#961)"
+   },
    {
     "sha": "24de31d",
     "data": "2026-12-03",
@@ -126,18 +131,13 @@
     "sha": "26695ae",
     "data": "2026-11-29",
     "assunto": "feat(dashboard): liga Visão Geral da Empresa e Departamentos ao Dashboard (#923)"
-   },
-   {
-    "sha": "463a2c4",
-    "data": "2026-11-29",
-    "assunto": "feat(pesquisas): perguntas do rascunho e recusa de publicar pesquisa sem pergunta (#922)"
    }
   ],
-  "arquivos_mudados_7d": 170,
+  "arquivos_mudados_7d": 178,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 381
+    "mudancas": 382
    },
    {
     "pasta": "src/components/ui",
@@ -148,12 +148,12 @@
     "mudancas": 106
    },
    {
-    "pasta": "src/components/avaliacao",
-    "mudancas": 95
+    "pasta": "src/services/__tests__",
+    "mudancas": 97
    },
    {
-    "pasta": "src/services/__tests__",
-    "mudancas": 93
+    "pasta": "src/components/avaliacao",
+    "mudancas": 95
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4360,
-  "arquivos_codigo": 2380,
-  "linhas_codigo": 483170,
+  "arquivos_total": 4363,
+  "arquivos_codigo": 2383,
+  "linhas_codigo": 483671,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 438,
   "migrations": 1289,
   "cron_jobs": 43,
-  "testes": 902,
+  "testes": 905,
   "workflows": 21,
   "scripts": 138,
   "docs_md": 382
@@ -660,7 +660,7 @@
   },
   "src/hooks": {
    "arquivos": 216,
-   "linhas": 25427
+   "linhas": 25434
   },
   "src/i18n": {
    "arquivos": 2,
@@ -695,8 +695,8 @@
    "linhas": 8897
   },
   "src/services": {
-   "arquivos": 209,
-   "linhas": 44025
+   "arquivos": 212,
+   "linhas": 44519
   },
   "src/setupTests.ts": {
    "arquivos": 1,

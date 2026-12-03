@@ -22,7 +22,7 @@
    "src/schemas (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (760)",
+   "co-localizado (__tests__) (763)",
    "co-localizado (*.test) (83)",
    "e2e/ (33)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: resgata a protecao da fila de ponto offline de outra sessao (#961)",
    "fix: homologacao da rescisao deriva a etapa do estado gravado (etapa 309) (#958)",
    "chore(deps): bump nginx (#952)",
    "feat: regras de ponto com efeito real e folha automatica lendo os parametros da tela (#916)",
-   "chore(ci): abre folga no orcamento de bundle para absorver a variacao do runner (#955)",
-   "chore(deps-dev): bump the testing group across 1 directory with 2 updates (#928)"
+   "chore(ci): abre folga no orcamento de bundle para absorver a variacao do runner (#955)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

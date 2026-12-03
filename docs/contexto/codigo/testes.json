@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 902,
+ "total": 905,
  "por_tipo": {
   "contrato": 4,
   "e2e": 36,
   "pytest": 3,
-  "unit": 857
+  "unit": 860
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 760
+   "arquivos": 763
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -7120,9 +7120,39 @@
    "casos": 8
   },
   {
+   "arquivo": "src/services/__tests__/pontoOfflineService.corrompida.test.ts",
+   "tipo": "unit",
+   "linhas": 110,
+   "testa": [
+    "src/services/loggerService.ts",
+    "src/services/pontoOfflineService.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/services/__tests__/pontoOfflineService.lock.test.ts",
+   "tipo": "unit",
+   "linhas": 125,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/services/pontoOfflineService.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/services/__tests__/pontoOfflineService.merge.test.ts",
+   "tipo": "unit",
+   "linhas": 101,
+   "testa": [
+    "src/integrations/supabase/client.ts",
+    "src/services/pontoOfflineService.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/services/__tests__/pontoOfflineService.test.ts",
    "tipo": "unit",
-   "linhas": 232,
+   "linhas": 236,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/pontoOfflineService.ts"
@@ -8958,7 +8988,7 @@
   "src/hooks/useWebhooksAvancados.ts": 2,
   "src/hooks/validators.ts": 1,
   "src/integrations/lovable/index.ts": 1,
-  "src/integrations/supabase/client.ts": 28,
+  "src/integrations/supabase/client.ts": 30,
   "src/integrations/supabase/database.types.ts": 13,
   "src/integrations/supabase/previewAuthStorage.ts": 1,
   "src/integrations/supabase/types.ts": 13,
@@ -9076,7 +9106,7 @@
   "src/services/jornadaHorariosService.ts": 1,
   "src/services/lgpdService.ts": 1,
   "src/services/localTrabalhoService.ts": 2,
-  "src/services/loggerService.ts": 3,
+  "src/services/loggerService.ts": 4,
   "src/services/medidasDisciplinaresService.ts": 1,
   "src/services/notificacoesService.ts": 1,
   "src/services/onboardingJornadaService.ts": 3,
@@ -9086,7 +9116,7 @@
   "src/services/pontoAbertoService.ts": 1,
   "src/services/pontoAuditService.ts": 1,
   "src/services/pontoMonitorService.ts": 1,
-  "src/services/pontoOfflineService.ts": 2,
+  "src/services/pontoOfflineService.ts": 5,
   "src/services/pontoService.ts": 1,
   "src/services/pontosService.ts": 1,
   "src/services/premiacoesService.ts": 4,

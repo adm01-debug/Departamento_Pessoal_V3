@@ -391,7 +391,7 @@
     "utils",
     "utils/folha"
    ],
-   "coberto_por_testes": 28,
+   "coberto_por_testes": 30,
    "orfao": false
   },
   {
@@ -3778,7 +3778,7 @@
     "services/tabelas",
     "utils"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -4117,7 +4117,7 @@
     "pontoOfflineService"
    ],
    "export_default": null,
-   "linhas": 241,
+   "linhas": 395,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -4138,7 +4138,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 2,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "24de31d48d8b8df99b4c677d731e32de7b031dd2",
+  "sha": "de12a7aec291c0b3b3db986e704527cae4d6df27",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-03 16:49 UTC",
-  "files_total": 4374,
-  "code_files": 3741,
-  "code_lines": 559498
+  "generated_at": "2026-12-03 17:09 UTC",
+  "files_total": 4378,
+  "code_files": 3744,
+  "code_lines": 559999
  },
  "version": "1.3.2",
- "facts_hash": "142d720916bf7408",
+ "facts_hash": "b52343f155964dbc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -390,7 +390,7 @@
   "languages": {
    ".sql": 1363,
    ".tsx": 1157,
-   ".ts": 1079,
+   ".ts": 1082,
    ".mjs": 111,
    ".js": 15,
    ".cjs": 11,
@@ -105612,7 +105612,7 @@
   {
    "module": "src/hooks",
    "files": 216,
-   "lines": 25427,
+   "lines": 25434,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -106392,8 +106392,8 @@
   },
   {
    "module": "src/services",
-   "files": 209,
-   "lines": 44025,
+   "files": 212,
+   "lines": 44519,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -119490,6 +119490,10 @@
     "msg": "Falha ao salvar ponto offline."
    },
    {
+    "file": "src/hooks/usePontoOffline.ts",
+    "msg": "Não foi possível ler a fila local de batidas. Os dados foram preservados para análise e nenhuma batida foi enviada — registre as batidas novamente."
+   },
+   {
     "file": "src/hooks/useSSTColaborador.ts",
     "msg": "empresa_id obrigatório para isolamento de tenant"
    },
@@ -126611,7 +126615,15 @@
    },
    {
     "file": "src/services/pontoOfflineService.ts",
-    "text": "Armazenar foto no IndexedDB se existir (sem limite prático de tamanho)"
+    "text": "CPF e foto (LGPD). Mantém no máximo `QUARENTENA_MAX` blobs para não estourar o"
+   },
+   {
+    "file": "src/services/pontoOfflineService.ts",
+    "text": "expira, senão uma aba fechada no meio travaria o sync para sempre."
+   },
+   {
+    "file": "src/services/pontoOfflineService.ts",
+    "text": "* Remove da fila atual apenas os registros enviados nesta sincronização. */"
    },
    {
     "file": "src/services/pontoOfflineService.ts",
@@ -126619,7 +126631,19 @@
    },
    {
     "file": "src/services/pontoOfflineService.ts",
+    "text": "Relê a fila: o que outra aba enfileirou durante o envio não pode ser perdido."
+   },
+   {
+    "file": "src/services/pontoOfflineService.ts",
+    "text": "Limpar fotos do IndexedDB apenas dos itens enviados"
+   },
+   {
+    "file": "src/services/pontoOfflineService.ts",
     "text": "Limpar fotos apenas dos itens sincronizados"
+   },
+   {
+    "file": "src/services/pontoOfflineService.ts",
+    "text": "Armazenar foto no IndexedDB se existir (sem limite prático de tamanho)"
    },
    {
     "file": "src/services/premiacoesService.ts",
@@ -154284,6 +154308,16 @@
     "file": "src/services/pcsService.ts",
     "name": "MAX_ROWS",
     "value": "500"
+   },
+   {
+    "file": "src/services/pontoOfflineService.ts",
+    "name": "QUARENTENA_MAX",
+    "value": "3"
+   },
+   {
+    "file": "src/services/pontoOfflineService.ts",
+    "name": "LOCK_LEASE_MS",
+    "value": "60"
    },
    {
     "file": "src/services/premiacoesService.ts",
@@ -210612,6 +210646,62 @@
     "name": "does not call toast.error when errorCount is 0"
    },
    {
+    "file": "src/services/__tests__/pontoOfflineService.corrompida.test.ts",
+    "name": "pontoOfflineService — fila ilegível preservada em quarentena"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.corrompida.test.ts",
+    "name": "preserva o blob ilegível em quarentena e sinaliza filaIlegivel"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.corrompida.test.ts",
+    "name": "não registra o conteúdo da fila no log (LGPD), apenas o tamanho"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.corrompida.test.ts",
+    "name": "mantém no máximo 3 cópias em quarentena, descartando a mais antiga"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.corrompida.test.ts",
+    "name": "fila legível não cria quarentena"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.lock.test.ts",
+    "name": "pontoOfflineService.syncOfflineQueue — lock entre abas"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.lock.test.ts",
+    "name": "duas sincronizações concorrentes enviam a fila uma única vez"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.lock.test.ts",
+    "name": "não sincroniza enquanto outra aba detém o lock vigente"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.lock.test.ts",
+    "name": "reivindica o lock quando a lease da outra aba já expirou"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.lock.test.ts",
+    "name": "libera o lock mesmo quando o envio falha"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.merge.test.ts",
+    "name": "pontoOfflineService.syncOfflineQueue — fila enfileirada durante a sincronização"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.merge.test.ts",
+    "name": "preserva batida enfileirada enquanto o lote estava em envio"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.merge.test.ts",
+    "name": "preserva batida enfileirada durante o await e mantém na fila a que falhou no lote"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.merge.test.ts",
+    "name": "esvazia a fila quando nada novo chegou"
+   },
+   {
     "file": "src/services/__tests__/pontoOfflineService.test.ts",
     "name": "pontoOfflineService.generateIntegrityHash"
    },
@@ -210673,7 +210763,7 @@
    },
    {
     "file": "src/services/__tests__/pontoOfflineService.test.ts",
-    "name": "dados corrompidos: errors:1 e remove a fila"
+    "name": "dados corrompidos: errors:1, sinaliza filaIlegivel e remove a fila"
    },
    {
     "file": "src/services/__tests__/pontoOfflineService.test.ts",
@@ -313932,13 +314022,14 @@
   },
   "src/hooks/usePontoOffline.ts": {
    "path": "src/hooks/usePontoOffline.ts",
-   "lines": 108,
+   "lines": 115,
    "exports": [
     "function usePontoOffline"
    ],
    "errors": [
     "${result.errors} batida(s) não puderam ser sincronizadas e permanecem na fila.",
-    "Falha ao salvar ponto offline."
+    "Falha ao salvar ponto offline.",
+    "Não foi possível ler a fila local de batidas. Os dados foram preservados para análise e nenhuma batida foi enviada — registre as batidas novamente."
    ],
    "status_values": [
     {
@@ -332668,7 +332759,7 @@
   },
   "src/services/pontoOfflineService.ts": {
    "path": "src/services/pontoOfflineService.ts",
-   "lines": 241,
+   "lines": 395,
    "exports": [
     "interface OfflineRegistro",
     "function avisoRecusaRelogio",
@@ -332678,6 +332769,16 @@
    "invokes": [
     "processar-ponto-offline"
    ],
+   "params": [
+    {
+     "name": "QUARENTENA_MAX",
+     "value": "3"
+    },
+    {
+     "name": "LOCK_LEASE_MS",
+     "value": "60"
+    }
+   ],
    "status_values": [
     {
      "field": "tipo",
@@ -332686,9 +332787,14 @@
     }
    ],
    "rule_comments": [
-    "Armazenar foto no IndexedDB se existir (sem limite prático de tamanho)",
+    "CPF e foto (LGPD). Mantém no máximo `QUARENTENA_MAX` blobs para não estourar o",
+    "expira, senão uma aba fechada no meio travaria o sync para sempre.",
+    "* Remove da fila atual apenas os registros enviados nesta sincronização. */",
     "Se houver erros específicos de registros, mantemos apenas os que falharam na fila",
-    "Limpar fotos apenas dos itens sincronizados"
+    "Relê a fila: o que outra aba enfileirou durante o envio não pode ser perdido.",
+    "Limpar fotos do IndexedDB apenas dos itens enviados",
+    "Limpar fotos apenas dos itens sincronizados",
+    "Armazenar foto no IndexedDB se existir (sem limite prático de tamanho)"
    ],
    "side_effects": [
     "invoke("
@@ -336152,9 +336258,54 @@
     "does not call toast.error when errorCount is 0"
    ]
   },
+  "src/services/__tests__/pontoOfflineService.corrompida.test.ts": {
+   "path": "src/services/__tests__/pontoOfflineService.corrompida.test.ts",
+   "lines": 110,
+   "is_test": true,
+   "params": [
+    {
+     "name": "FILA",
+     "value": "'ponto_offline_queue'"
+    },
+    {
+     "name": "QUARENTENA",
+     "value": "'ponto_offline_queue_corrompida_'"
+    }
+   ],
+   "tests": [
+    "pontoOfflineService — fila ilegível preservada em quarentena",
+    "preserva o blob ilegível em quarentena e sinaliza filaIlegivel",
+    "não registra o conteúdo da fila no log (LGPD), apenas o tamanho",
+    "mantém no máximo 3 cópias em quarentena, descartando a mais antiga",
+    "fila legível não cria quarentena"
+   ]
+  },
+  "src/services/__tests__/pontoOfflineService.lock.test.ts": {
+   "path": "src/services/__tests__/pontoOfflineService.lock.test.ts",
+   "lines": 125,
+   "is_test": true,
+   "tests": [
+    "pontoOfflineService.syncOfflineQueue — lock entre abas",
+    "duas sincronizações concorrentes enviam a fila uma única vez",
+    "não sincroniza enquanto outra aba detém o lock vigente",
+    "reivindica o lock quando a lease da outra aba já expirou",
+    "libera o lock mesmo quando o envio falha"
+   ]
+  },
+  "src/services/__tests__/pontoOfflineService.merge.test.ts": {
+   "path": "src/services/__tests__/pontoOfflineService.merge.test.ts",
+   "lines": 101,
+   "is_test": true,
+   "tests": [
+    "pontoOfflineService.syncOfflineQueue — fila enfileirada durante a sincronização",
+    "preserva batida enfileirada enquanto o lote estava em envio",
+    "preserva batida enfileirada durante o await e mantém na fila a que falhou no lote",
+    "esvazia a fila quando nada novo chegou"
+   ]
+  },
   "src/services/__tests__/pontoOfflineService.test.ts": {
    "path": "src/services/__tests__/pontoOfflineService.test.ts",
-   "lines": 232,
+   "lines": 236,
    "is_test": true,
    "tests": [
     "pontoOfflineService.generateIntegrityHash",
@@ -336172,7 +336323,7 @@
     "reutiliza hash já calculado quando fornecido",
     "foto vai para o IndexedDB e não para a fila local",
     "pontoOfflineService.syncOfflineQueue — caminhos de sincronização",
-    "dados corrompidos: errors:1 e remove a fila",
+    "dados corrompidos: errors:1, sinaliza filaIlegivel e remove a fila",
     "sucesso total: sincroniza e esvazia a fila",
     "falha de comunicação: errors = tamanho da fila e fila preservada",
     "details: mantém na fila apenas os registros que falharam",
@@ -357171,10 +357322,26 @@
   }
  },
  "git": {
-  "sha": "24de31d48d8b8df99b4c677d731e32de7b031dd2",
+  "sha": "de12a7aec291c0b3b3db986e704527cae4d6df27",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "de12a7a",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix: resgata a protecao da fila de ponto offline de outra sessao (#961)",
+    "files": [
+     ".git-msg.tmp",
+     "src/components/__tests__/PontoClockRegister.test.tsx",
+     "src/hooks/usePontoOffline.ts",
+     "src/services/__tests__/pontoOfflineService.corrompida.test.ts",
+     "src/services/__tests__/pontoOfflineService.lock.test.ts",
+     "src/services/__tests__/pontoOfflineService.merge.test.ts",
+     "src/services/__tests__/pontoOfflineService.test.ts",
+     "src/services/pontoOfflineService.ts"
+    ]
+   },
    {
     "sha": "24de31d",
     "date": "2026-12-03",
@@ -357574,18 +357741,6 @@
     "files": [
      "docs/auditoria/AUDITORIA_TECNICA_2026-11-28.md"
     ]
-   },
-   {
-    "sha": "068b8bc",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: resgata a pilula deslizante do alternador Tabela/Diretorio e o teste da dobra da vaga (#914)",
-    "files": [
-     "docs/auditoria/VEREDITOS_BRANCHES_RESGATE_2026-11-27.md",
-     "src/components/__tests__/ColaboradorViewSwitcher.test.tsx",
-     "src/components/colaboradores/ColaboradorViewSwitcher.tsx",
-     "src/components/recrutamento/__tests__/animacaoDetalheVaga.test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -357638,35 +357793,35 @@
     2
    ],
    [
-    "src/components/__tests__/DesligamentoDetailSheet.test.tsx",
+    ".git-msg.tmp",
     1
    ],
    [
-    "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx",
+    "src/components/__tests__/PontoClockRegister.test.tsx",
     1
    ],
    [
-    "src/components/desligamentos/DesligamentoDetailSheet.tsx",
+    "src/hooks/usePontoOffline.ts",
     1
    ],
    [
-    "src/services/__tests__/rescisaoService.test.ts",
+    "src/services/__tests__/pontoOfflineService.corrompida.test.ts",
     1
    ],
    [
-    "src/services/rescisaoService.ts",
+    "src/services/__tests__/pontoOfflineService.lock.test.ts",
     1
    ],
    [
-    "Dockerfile",
+    "src/services/__tests__/pontoOfflineService.merge.test.ts",
     1
    ],
    [
-    "Dockerfile.prod",
+    "src/services/__tests__/pontoOfflineService.test.ts",
     1
    ],
    [
-    "scripts/audit-security-config.mjs",
+    "src/services/pontoOfflineService.ts",
     1
    ]
   ]
