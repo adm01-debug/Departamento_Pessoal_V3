@@ -53,9 +53,16 @@ serve(async (req: Request): Promise<Response> => {
   }
 
   try {
-    // CSRF fail-closed
-    const csrf = await verifyCsrf(req.clone());
-    if (!csrf.ok) return csrf.response!;
+    // Etapa 306: rota de serviço (coletor de ponto, sem navegador e sem
+    // cookie) entra por segredo dedicado; o ramo de navegador mantém CSRF.
+    const serviceCall = hasValidServiceSecret(
+      req.headers.get('x-point-service-secret') ?? '',
+      Deno.env.get('POINT_COLLECTOR_SECRET') ?? '',
+    );
+    if (!serviceCall) {
+      const csrf = await verifyCsrf(req.clone());
+      if (!csrf.ok) return csrf.response!;
+    }
 
     // JWT auth obrigatória
     const authHeader = req.headers.get('Authorization') ?? '';

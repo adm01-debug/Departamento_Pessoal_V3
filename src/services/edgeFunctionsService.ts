@@ -50,12 +50,14 @@ const handleInvoke = async <T>(name: string, options: InvokeOptions, breaker = g
     // Etapa 305: envia o par cookie x header mesmo quando o chamador passou
     // headers próprios (que substituem o `global.headers` do client).
     const csrfToken = getCsrfToken();
-    const invokeOptions = (csrfToken
-      ? {
-          ...options,
-          headers: { ...options.headers, [CSRF_HEADER_NAME]: csrfToken },
-        }
-      : options) as Parameters<typeof supabase.functions.invoke>[1];
+    const invokeOptions = (
+      csrfToken
+        ? {
+            ...options,
+            headers: { ...options.headers, [CSRF_HEADER_NAME]: csrfToken },
+          }
+        : options
+    ) as Parameters<typeof supabase.functions.invoke>[1];
     const result = await breaker.execute(async () => {
       const { data, error, response } = await supabase.functions.invoke(name, invokeOptions);
       if (error) {

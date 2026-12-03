@@ -1,6 +1,6 @@
 import { assertEquals } from 'https://deno.land/std@0.208.0/assert/mod.ts';
 import { enforceOrigin, getCorsHeaders, handlePreflight } from './contract.ts';
-import { isCsrfEnforced, verifyCsrf } from './csrf.ts';
+import { hasValidServiceSecret, isCsrfEnforced, verifyCsrf } from './csrf.ts';
 
 const CANONICAL_ORIGIN = 'https://departamento-pessoal-v3.vercel.app';
 const WRONG_LEGACY_ORIGIN = 'https://sistema-dp.lovable.app';
@@ -60,6 +60,14 @@ Deno.test('CSRF exige origem em mutação e valida double-submit token', async (
     'x-csrf-token': 'shared-token',
   });
   assertEquals((await verifyCsrf(matching)).ok, true);
+});
+
+Deno.test('rota de serviço (etapa 306) só abre com o segredo dedicado', () => {
+  assertEquals(hasValidServiceSecret('segredo-abc', 'segredo-abc'), true);
+  assertEquals(hasValidServiceSecret('segredo-abd', 'segredo-abc'), false);
+  assertEquals(hasValidServiceSecret('segredo-abc', ''), false);
+  assertEquals(hasValidServiceSecret('', ''), false);
+  assertEquals(hasValidServiceSecret('', 'segredo-abc'), false);
 });
 
 Deno.test('CSRF_DOUBLE_SUBMIT=off mantém duplo envio opcional', async () => {
