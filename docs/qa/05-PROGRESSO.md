@@ -53,10 +53,10 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência: `await queryClient.removeQueries()` antes de `clear()` em `AuthContext.tsx` (signOut), `useSessionTimeout.ts` e `useSecurityMonitor.ts`; teste novo `signOut deixa o cache do react-query vazio` em `src/contexts/__tests__/AuthContext.test.tsx` → `vitest run src/contexts/__tests__/AuthContext.test.tsx` 17/17 verde; `tsc --noEmit` 0 erros. — PR #965
 - [x] **007** — Colocar `empresa_id` em toda chave de cache por empresa e descartar o cache na troca de empresa — onda 1 — média — merge direto — depende de: 005
   - evidência: `removeQueries` com o mesmo predicate em `useEmpresas.ts:352`; `empresaAtualId` exposto por `EmpresaContext`; chaves `['holerites', empresaAtualId, mesFiltro]`, `['security_alerts', empresaAtualId]`, `['blocked_ips', ...]`, `['login_attempts', ...]`, `['geo_blocked', ...]`, `['usuarios-profiles', empresaAtualId]`. — PR #965
-- [ ] **008** — Levantar no banco canônico o estado real dos buckets e das policies de `storage.objects` — onda 1 — alta — merge direto — depende de: —
-  - evidência:
+- [x] **008** — Levantar no banco canônico o estado real dos buckets e das policies de `storage.objects` — onda 1 — alta — merge direto — depende de: —
+  - evidência: 41 policies em `storage.objects`, 26 com escopo de empresa; 11 nos três buckets de documento, todas com `user_belongs_to_empresa(auth.uid(), storage_path_empresa_id(name))` no `qual` **e** no `with_check`. Runs `47225205995`, `47226008867`, `47226764947` do `canonical-sql-diag.yml` (de `main`). Relatório em `docs/auditoria/STORAGE_POLICIES_CANONICO_2026-12-03.md`. Não foi possível ler `storage.buckets`/contagem de objetos (role `ci_auditor` sem `USAGE` no schema). — PR #965
 - [ ] **009** — Derrubar as policies antigas sem escopo de empresa dos buckets `documentos-colaboradores` e `afastamentos` — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 008
-  - evidência:
+  - evidência: levantamento da 008 mostra que `Auth users view documentos-colaboradores` e `Autenticados podem ver arquivos de afastamento` **já não existem** no canônico; as leituras vigentes usam `user_belongs_to_empresa`. Falta só a decisão do dono sobre a PR de migration idempotente (`DROP POLICY IF EXISTS`) para registrar o estado no ledger.
 - [ ] **010** — Reconciliar as migrations de storage fora do ledger e fechar o estado dos três buckets de documento — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 008, 009
   - evidência:
 - [ ] **011** — Fazer o documento enviado pelo candidato cair num caminho que o RH consegue ler — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 008
