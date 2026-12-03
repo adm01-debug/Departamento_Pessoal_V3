@@ -27,6 +27,7 @@ import { cnabService, webhookService } from '@/services/integracaoService';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import type { WhatsAppConfig } from '@/services/whatsappService';
+import type { Insertable } from '@/integrations/supabase/database.types';
 import { whatsappService } from '@/services/whatsappService';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { useAuth } from '@/contexts';
@@ -491,6 +492,10 @@ export function CnabConfigPanel() {
 
 export function WebhookConfigPanel() {
   const [tab, setTab] = useState('webhooks');
+  const [formAberto, setFormAberto] = useState(false);
+  const [url, setUrl] = useState('');
+  const [eventos, setEventos] = useState('');
+  const [secret, setSecret] = useState('');
   const { empresaAtual } = useEmpresas();
   const empresaId = empresaAtual?.id || '';
   const { data: webhooks = [], isLoading: loadWebhooks } = useQuery({
@@ -505,6 +510,30 @@ export function WebhookConfigPanel() {
   });
 
   const qc = useQueryClient();
+  const criarWebhook = useMutation({
+    mutationFn: async () => {
+      const listaEventos = eventos
+        .split(',')
+        .map((e) => e.trim())
+        .filter(Boolean);
+      return webhookService.criar(empresaId, {
+        url: url.trim(),
+        eventos: listaEventos.length > 0 ? listaEventos : ['*'],
+        secret: secret.trim() || null,
+        ativo: true,
+      } as Insertable<'webhooks_config'>);
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['webhooks', empresaId] });
+      qc.invalidateQueries({ queryKey: ['webhook_logs', empresaId] });
+      toast.success('Webhook criado.');
+      setFormAberto(false);
+      setUrl('');
+      setEventos('');
+      setSecret('');
+    },
+    onError: (err: unknown) => toast.error(safeErrorMessage(err, 'Erro ao criar webhook')),
+  });
   const removerWebhook = useMutation({
     mutationFn: (id: string) => webhookService.excluir(empresaId, id),
     onSuccess: () => {
@@ -539,16 +568,74 @@ export function WebhookConfigPanel() {
           <div className="flex justify-between items-center mb-6">
             <div>
               <h3 className="font-semibold text-lg">Seus Webhooks</h3>
-              <p className="text-sm text-muted-foreground">Configure URLs para receber eventos do sistema</p>
-              <p className="text-xs text-warning mt-1">
-                Disparo de webhooks ainda não implementado: o cadastro de novos webhooks está desativado.
+              <p className="text-sm text-muted-foreground">
+                Configure URLs para receber eventos do sistema (assinados com HMAC-SHA256 no header{' '}
+                <code className="text-xs">x-webhook-signature</code>)
               </p>
             </div>
-            <Button size="sm" className="rounded-xl" disabled title="Disparo de webhooks ainda não implementado">
+            <Button
+              size="sm"
+              className="rounded-xl"
+              onClick={() => setFormAberto((v) => !v)}
+              disabled={!empresaId || criarWebhook.isPending}
+            >
               <Plus className="h-4 w-4 mr-2" />
               Novo Webhook
             </Button>
           </div>
+          {formAberto && (
+            <Card className="mb-6 border-none bg-muted/30 rounded-2xl">
+              <CardContent className="p-4 space-y-3">
+                <div className="space-y-1">
+                  <Label htmlFor="webhook-url" className="text-xs">
+                    URL de destino (https)
+                  </Label>
+                  <Input
+                    id="webhook-url"
+                    placeholder="https://seu-sistema.com/webhooks/rh"
+                    value={url}
+                    onChange={(e) => setUrl(e.target.value)}
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="webhook-eventos" className="text-xs">
+                    Eventos (separados por vírgula; vazio = todos)
+                  </Label>
+                  <Input
+                    id="webhook-eventos"
+                    placeholder="colaborador.criado, ferias.aprovada"
+                    value={eventos}
+                    onChange={(e) => setEventos(e.target.value)}
+                  />
+                </div>
+                <div className="space-y-1">
+                  <Label htmlFor="webhook-secret" className="text-xs">
+                    Segredo para assinatura (opcional)
+                  </Label>
+                  <Input
+                    id="webhook-secret"
+                    type="password"
+                    placeholder="usado no HMAC-SHA256 do payload"
+                    value={secret}
+                    onChange={(e) => setSecret(e.target.value)}
+                  />
+                </div>
+                <div className="flex justify-end gap-2">
+                  <Button variant="ghost" size="sm" className="rounded-xl" onClick={() => setFormAberto(false)}>
+                    Cancelar
+                  </Button>
+                  <Button
+                    size="sm"
+                    className="rounded-xl"
+                    disabled={!url.trim() || criarWebhook.isPending}
+                    onClick={() => criarWebhook.mutate()}
+                  >
+                    {criarWebhook.isPending ? 'Salvando...' : 'Criar Webhook'}
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          )}
           {loadWebhooks ? (
             <Spinner />
           ) : (
