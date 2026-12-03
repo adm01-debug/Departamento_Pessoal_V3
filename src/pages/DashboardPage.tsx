@@ -23,6 +23,8 @@ import { KPICardSkeleton } from '@/components/ui/module-skeleton';
 import { useRealtimeDashboard } from '@/hooks/useRealtimeDashboard';
 import { formatCompetenciaLocal } from '@/utils/dateLocal';
 import { HealthTrendCard } from '@/components/admin/HealthTrendCard';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { mensagemErroConsulta, unwrap, unwrapCount } from '@/lib/supabaseResult';
 import { useExecutiveKPIs } from '@/hooks/useExecutiveDashboard';
 import { HeadcountOverviewCard } from '@/components/dashboard/HeadcountOverviewCard';
 import { DepartmentsCard } from '@/components/dashboard/DepartmentsCard';
@@ -66,44 +68,67 @@ function useDashboardStats(enabled: boolean) {
 
       // Executing queries in parallel but with optimized selection
       const [
-        { count: colaboradoresAtivos },
-        { data: folhaData },
-        { count: feriasPendentes },
-        { data: bancoData },
-        { count: admissoesMes },
-        { count: demissoesMes },
-        { data: deptData },
-        { data: turnoverData },
-        { data: absenteismoData },
-        { data: colabsAll },
-        { data: feriasAll },
-        { data: folhaAnteriorData },
+        colaboradoresAtivos,
+        folhaData,
+        feriasPendentes,
+        bancoData,
+        admissoesMes,
+        demissoesMes,
+        deptData,
+        turnoverData,
+        absenteismoData,
+        colabsAll,
+        feriasAll,
+        folhaAnteriorData,
       ] = await Promise.all([
-        supabase.from('colaboradores').select('id', { count: 'exact', head: true }).eq('status', 'ativo'),
-        supabase
-          .from('folhas_pagamento')
-          .select('total_liquido')
-          .eq('competencia', mesAtual)
-          .eq('empresa_id', empresaAtualId),
-        supabase
-          .from('ferias')
-          .select('id', { count: 'exact', head: true })
-          .eq('status', 'aprovada')
-          .gte('data_inicio', now.toISOString())
-          .lte('data_inicio', em30Dias),
-        supabase.from('banco_horas').select('horas, tipo'),
-        supabase.from('admissoes').select('id', { count: 'exact', head: true }).gte('data_prevista', inicioMes),
-        supabase.from('desligamentos').select('id', { count: 'exact', head: true }).gte('data_desligamento', inicioMes),
-        supabase.from('colaboradores').select('departamento').eq('status', 'ativo'),
-        supabase.from('vw_kpi_turnover').select('taxa_turnover, mes').order('mes', { ascending: false }).limit(1),
-        supabase.from('vw_kpi_absenteismo').select('dias_faltados, mes').order('mes', { ascending: false }).limit(1),
-        supabase.from('colaboradores').select('id, salario_base, data_admissao').eq('status', 'ativo'),
-        supabase.from('ferias').select('colaborador_id, data_fim').neq('status', 'cancelada'),
-        supabase
-          .from('folhas_pagamento')
-          .select('total_liquido')
-          .eq('competencia', mesAnterior)
-          .eq('empresa_id', empresaAtualId),
+        unwrapCount(
+          await supabase.from('colaboradores').select('id', { count: 'exact', head: true }).eq('status', 'ativo'),
+        ),
+        unwrap(
+          await supabase
+            .from('folhas_pagamento')
+            .select('total_liquido')
+            .eq('competencia', mesAtual)
+            .eq('empresa_id', empresaAtualId),
+        ),
+        unwrapCount(
+          await supabase
+            .from('ferias')
+            .select('id', { count: 'exact', head: true })
+            .eq('status', 'aprovada')
+            .gte('data_inicio', now.toISOString())
+            .lte('data_inicio', em30Dias),
+        ),
+        unwrap(await supabase.from('banco_horas').select('horas, tipo')),
+        unwrapCount(
+          await supabase.from('admissoes').select('id', { count: 'exact', head: true }).gte('data_prevista', inicioMes),
+        ),
+        unwrapCount(
+          await supabase
+            .from('desligamentos')
+            .select('id', { count: 'exact', head: true })
+            .gte('data_desligamento', inicioMes),
+        ),
+        unwrap(await supabase.from('colaboradores').select('departamento').eq('status', 'ativo')),
+        unwrap(
+          await supabase.from('vw_kpi_turnover').select('taxa_turnover, mes').order('mes', { ascending: false }).limit(1),
+        ),
+        unwrap(
+          await supabase
+            .from('vw_kpi_absenteismo')
+            .select('dias_faltados, mes')
+            .order('mes', { ascending: false })
+            .limit(1),
+        ),
+        unwrap(await supabase.from('colaboradores').select('id, salario_base, data_admissao').eq('status', 'ativo')),
+        unwrap(await supabase.from('ferias').select('colaborador_id, data_fim').neq('status', 'cancelada')),
+        unwrap(
+          await supabase
+            .from('folhas_pagamento')
+            .select('total_liquido')
+            .eq('competencia', mesAnterior)
+            .eq('empresa_id', empresaAtualId),
+        ),
       ]);
 
       const folhaMensal = folhaData?.reduce((acc, f) => acc + (f.total_liquido || 0), 0) || 0;
@@ -186,20 +211,34 @@ function usePendencias(enabled: boolean) {
     enabled,
     queryFn: async () => {
       const [
-        { count: feriasPendentes },
-        { count: afastamentosAtivos },
-        { count: admissoesPendentes },
-        { count: assinaturasPendentes },
-        { count: pontoPendente },
+        feriasPendentes,
+        afastamentosAtivos,
+        admissoesPendentes,
+        assinaturasPendentes,
+        pontoPendente,
       ] = await Promise.all([
-        supabase.from('ferias').select('*', { count: 'exact', head: true }).eq('status', 'solicitada'),
-        supabase.from('afastamentos').select('*', { count: 'exact', head: true }).eq('status', 'ativo'),
-        supabase
-          .from('admissoes')
-          .select('*', { count: 'exact', head: true })
-          .filter('etapa', 'not.in', '("concluida","cancelada")'),
-        supabase.from('documentos_assinatura').select('*', { count: 'exact', head: true }).eq('status', 'pendente'),
-        supabase.from('solicitacoes_ajuste_ponto').select('*', { count: 'exact', head: true }).eq('status', 'pendente'),
+        unwrapCount(await supabase.from('ferias').select('*', { count: 'exact', head: true }).eq('status', 'solicitada')),
+        unwrapCount(
+          await supabase.from('afastamentos').select('*', { count: 'exact', head: true }).eq('status', 'ativo'),
+        ),
+        unwrapCount(
+          await supabase
+            .from('admissoes')
+            .select('*', { count: 'exact', head: true })
+            .filter('etapa', 'not.in', '("concluida","cancelada")'),
+        ),
+        unwrapCount(
+          await supabase
+            .from('documentos_assinatura')
+            .select('*', { count: 'exact', head: true })
+            .eq('status', 'pendente'),
+        ),
+        unwrapCount(
+          await supabase
+            .from('solicitacoes_ajuste_ponto')
+            .select('*', { count: 'exact', head: true })
+            .eq('status', 'pendente'),
+        ),
       ]);
       const pendencias: Pendencia[] = [];
       if (feriasPendentes && feriasPendentes > 0)
@@ -355,8 +394,20 @@ export default function DashboardPage() {
   const { user, isAdmin } = useAuth();
   const { empresaAtualId } = useRealtimeDashboard();
   const isAuthenticated = !!user;
-  const { data: stats, isLoading: loadingStats, refetch: refetchStats } = useDashboardStats(isAuthenticated);
-  const { data: pendencias, isLoading: loadingPendencias } = usePendencias(isAuthenticated);
+  const {
+    data: stats,
+    isLoading: loadingStats,
+    isError: erroStats,
+    error: erroStatsDetalhe,
+    refetch: refetchStats,
+  } = useDashboardStats(isAuthenticated);
+  const {
+    data: pendencias,
+    isLoading: loadingPendencias,
+    isError: erroPendencias,
+    error: erroPendenciasDetalhe,
+    refetch: refetchPendencias,
+  } = usePendencias(isAuthenticated);
   // Mesma queryKey ['morning-briefing', empresaId] que o MorningBriefing ja usa:
   // o react-query deduplica, entao nao ha requisicao nova.
   const { data: briefing, isLoading: loadingBriefing } = useMorningBriefing(empresaAtualId || undefined);
@@ -370,15 +421,33 @@ export default function DashboardPage() {
 
   const hoje = new Date();
   const greeting = hoje.getHours() < 12 ? 'Bom dia' : hoje.getHours() < 18 ? 'Boa tarde' : 'Boa noite';
-  const isEmptySystem = !loadingStats && stats?.colaboradoresAtivos === 0 && stats?.folhaMensal === 0;
+  const falhaConsulta = !!erroStats || !!erroPendencias;
+  const isEmptySystem =
+    !falhaConsulta && !loadingStats && stats?.colaboradoresAtivos === 0 && stats?.folhaMensal === 0;
+  // Consulta que falhou nunca mais vira "0" no painel: o erro toma o lugar dos KPIs.
+  const mensagemFalha =
+    mensagemErroConsulta(erroStatsDetalhe) || mensagemErroConsulta(erroPendenciasDetalhe, 'Não foi possível carregar o painel');
+
+  const tentarNovamente = () => {
+    void refetchStats();
+    void refetchPendencias();
+  };
 
   return (
     <div className="space-y-6 max-w-[1400px] mx-auto pb-10">
       <DashboardHeader greeting={greeting} isLoading={loadingStats} onRefresh={() => refetchStats()} />
 
+      {falhaConsulta && (
+        <EstadoErroConsulta titulo="Não foi possível carregar os indicadores" erro={mensagemFalha} onTentarNovamente={tentarNovamente} />
+      )}
+
       {/* 2. KPIs Primários — métricas críticas no topo */}
       <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
-        {loadingStats ? (
+        {falhaConsulta ? (
+          <div className="sm:col-span-2 lg:col-span-4 text-sm text-muted-foreground">
+            Indicadores indisponíveis até a consulta ser refeita.
+          </div>
+        ) : loadingStats ? (
           Array(4)
             .fill(0)
             .map((_, i) => <KPICardSkeleton key={i} index={i} />)
@@ -456,7 +525,7 @@ export default function DashboardPage() {
              Resumo mostra presentes/ativos do dia, processos em andamento,
              documentos pendentes e tarefas do dia; o Proximas Atividades lista
              nominalmente o que hoje aparece so como contador no MorningBriefing. */}
-      {!isEmptySystem && (
+      {!isEmptySystem && !falhaConsulta && (
         <div className="grid gap-4 grid-cols-1 lg:grid-cols-2">
           <ResumoOperacionalCard
             briefing={briefing}
@@ -493,7 +562,7 @@ export default function DashboardPage() {
       )}
 
       {/* 4. Onboarding (sistema vazio) */}
-      {isEmptySystem && <OnboardingWizard />}
+      {isEmptySystem && !falhaConsulta && <OnboardingWizard />}
 
       {/* 5. Ações Rápidas — 6 cols compact */}
       <QuickActionsGrid />
