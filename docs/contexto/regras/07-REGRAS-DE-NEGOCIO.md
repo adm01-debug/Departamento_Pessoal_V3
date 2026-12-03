@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `02a8e65ae1` · branch `main` · 2026-12-01 20:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `23e564bcd0` · branch `main` · 2026-12-03 11:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1481,6 +1481,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `promocao` | escreve | `src/hooks/useHistoricoColaborador.ts` |
 | `type` | `refactor` | escreve | `release.config.js` |
 | `type` | `residencia` | escreve | `src/pages/ContratacaoPage.tsx` |
+| `type` | `resource` | escreve | `src/lib/detectorReactDuplicado.ts` |
 | `type` | `rg` | escreve | `src/pages/ContratacaoPage.tsx` |
 | `type` | `salario` | escreve | `src/hooks/useHistoricoColaborador.ts`<br>`src/mocks/colaboradoresMock.ts` |
 | `type` | `server` | escreve | `src/hooks/useServerValidation.ts` |
@@ -1500,7 +1501,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `warning` | compara, escreve | `src/components/esocial/ESocialAuditDialog.tsx`<br>`src/components/ferias/FeriasInsights.tsx`<br>`src/components/folha/FolhaValidationAlerts.tsx` |
 | `type` | `webhook` | compara, escreve | `src/components/workflows/NodeInspector.tsx`<br>`src/components/workflows/WorkflowDesigner.tsx` |
 | `type` | `window` | escreve | `public/sw-custom.js` |
+| `tipo` | `12x36` | escreve | `src/mocks/layoutMock/dados.ts` |
+| `tipo` | `13` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `13_salario` | escreve | `supabase/functions/calcular-provisoes/index.ts` |
+| `tipo` | `4x2` | escreve | `src/mocks/layoutMock/dados.ts` |
+| `tipo` | `5x2` | escreve | `src/mocks/layoutMock/dados.ts` |
+| `tipo` | `6x1` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `Admissional` | escreve | `src/mocks/colaboradoresMock.ts` |
 | `tipo` | `Admissão` | escreve | `src/mocks/colaboradoresMock.ts`<br>`src/services/vinculoService.ts` |
 | `tipo` | `Auditiva` | escreve | `src/mocks/colaboradoresMock.ts` |
@@ -1518,7 +1524,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `Periódico` | escreve | `src/mocks/colaboradoresMock.ts` |
 | `tipo` | `Readmissão` | escreve | `src/mocks/colaboradoresMock.ts` |
 | `tipo` | `S-1000` | compara | `src/utils/esocialXmlGenerator.ts`<br>`supabase/functions/enviar-esocial/index.ts` |
-| `tipo` | `S-2200` | compara | `src/utils/esocialXmlGenerator.ts`<br>`supabase/functions/enviar-esocial/index.ts` |
+| `tipo` | `S-1200` | escreve | `src/mocks/gestaoMock/dados.ts`<br>`src/utils/esocialEventosPeriodicos.ts` |
+| `tipo` | `S-1210` | escreve | `src/utils/esocialEventosPeriodicos.ts` |
+| `tipo` | `S-1280` | escreve | `src/mocks/gestaoMock/dados.ts`<br>`src/utils/esocialEventosPeriodicos.ts` |
+| `tipo` | `S-2200` | compara, escreve | `src/mocks/gestaoMock/dados.ts`<br>`src/utils/esocialXmlGenerator.ts`<br>`supabase/functions/enviar-esocial/index.ts` |
+| `tipo` | `S-2230` | escreve | `src/mocks/gestaoMock/dados.ts` |
+| `tipo` | `S-2299` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `TODAS` | compara | `supabase/functions/gerar-guias/index.ts` |
 | `tipo` | `VA` | escreve | `src/pages/ValesPage.tsx` |
 | `tipo` | `aberta` | compara, escreve | `src/components/recrutamento/vagasComum.ts` |
@@ -1526,6 +1537,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `acesso` | escreve | `src/pages/LGPDPage.tsx` |
 | `tipo` | `acidente_grave` | compara | `src/components/sst/SSTIncidentesTab.tsx` |
 | `tipo` | `acidente_leve` | compara | `src/components/sst/SSTIncidentesTab.tsx` |
+| `tipo` | `acidente_trabalho` | escreve | `src/mocks/layoutMock/dados.ts` |
+| `tipo` | `acidente_trajeto` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `acordo` | compara | `src/components/desligamentos/desligamentosDerivacoes.ts`<br>`src/utils/rescisaoCalc.ts`<br>`supabase/functions/calcular-rescisao/motor.ts` |
 | `tipo` | `acordo_mutuo` | compara | `src/pages/CalculadoraRescisaoPage.tsx`<br>`src/utils/rescisaoCalc.ts`<br>`supabase/functions/calcular-rescisao/motor.ts` |
 | `tipo` | `admissoes` | escreve | `src/pages/DashboardPage.tsx` |
@@ -1535,20 +1548,25 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `afastamentos` | escreve | `src/pages/DashboardPage.tsx` |
 | `tipo` | `afastamentos_ativos` | compara | `supabase/functions/enviar-relatorio/index.ts` |
 | `tipo` | `aleatoria` | compara | `supabase/functions/pix-lote/index.ts` |
-| `tipo` | `alerta` | escreve | `src/components/ponto/PontoInconsistencyPanel.tsx` |
+| `tipo` | `alerta` | escreve | `src/components/ponto/PontoInconsistencyPanel.tsx`<br>`src/services/automacaoService.ts` |
 | `tipo` | `alimentacao` | escreve | `src/mocks/colaboradoresMock.ts`<br>`src/pages/BeneficioFormPage.tsx` |
 | `tipo` | `alimenticia` | escreve | `src/pages/PensoesPage.tsx` |
 | `tipo` | `alta` | compara | `src/components/dashboard/analytics/widgets.tsx` |
+| `tipo` | `alterdata` | escreve | `src/services/dominioAlterdataService.ts` |
 | `tipo` | `anual` | escreve | `src/mocks/desempenhoMock.ts` |
 | `tipo` | `aprovacao` | escreve | `src/components/premiacoes/premiacoesComum.ts` |
-| `tipo` | `aso` | compara, escreve | `src/components/colaborador-detalhes/destinosDossie.ts`<br>`src/hooks/useProximosEventos.ts` |
+| `tipo` | `aso` | compara, escreve | `src/components/colaborador-detalhes/destinosDossie.ts`<br>`src/hooks/useProximosEventos.ts`<br>`src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `assinaturas` | compara, escreve | `src/components/dashboard/ResumoOperacionalCard.tsx`<br>`src/components/dashboard/analytics/PendenciasDetailDialog.tsx`<br>`src/pages/DashboardExecutivoPage.tsx`<br>`src/pages/DashboardPage.tsx` |
 | `tipo` | `atestado_medico` | compara | `src/pages/FaltasPage.tsx` |
+| `tipo` | `ativo` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `atraso` | compara, escreve | `src/components/ponto/PontoOcorrenciasCard.tsx` |
 | `tipo` | `auditoria` | compara | `supabase/functions/relatorio/index.ts` |
 | `tipo` | `auto` | escreve | `src/mocks/desempenhoMock.ts` |
+| `tipo` | `auxilio_creche` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `avancar` | compara, escreve | `src/components/premiacoes/PagamentosTabela.tsx`<br>`src/components/premiacoes/pagamentosComum.ts` |
 | `tipo` | `aviso` | escreve | `src/pages/ComunicacaoInternaPage.tsx` |
+| `tipo` | `bem_estar` | escreve | `src/mocks/gestaoMock/dados.ts` |
+| `tipo` | `booleano` | compara | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `cancelado` | compara | `src/components/avaliacao/historicoFeedback.ts` |
 | `tipo` | `cancelar` | compara, escreve | `src/pages/AdminAgendamentoExamesPage.tsx` |
 | `tipo` | `certificate` | compara | `src/services/trainingImages/briefing.ts`<br>`supabase/functions/_shared/trainingImages/briefing.ts` |
@@ -1557,34 +1575,43 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `cnpj` | compara | `supabase/functions/pix-lote/index.ts` |
 | `tipo` | `colaboradores` | compara | `supabase/functions/relatorio/index.ts` |
 | `tipo` | `com_justa_causa` | compara | `src/utils/rescisaoCalc.ts`<br>`supabase/functions/calcular-rescisao/motor.ts` |
+| `tipo` | `competencia` | compara | `src/mocks/gestaoMock/dados.ts` |
+| `tipo` | `comprovante_endereco` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `conciliacao` | escreve | `src/components/premiacoes/premiacoesComum.ts` |
 | `tipo` | `conciliar` | compara, escreve | `src/components/premiacoes/PagamentosTab.tsx`<br>`src/components/premiacoes/PagamentosTabela.tsx`<br>`src/components/premiacoes/pagamentosComum.ts` |
 | `tipo` | `configuracao` | escreve | `src/components/premiacoes/premiacoesComum.ts` |
+| `tipo` | `contrato` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `contrato_vencendo` | compara, escreve, filtra | `src/hooks/useNotificacoes.ts` |
 | `tipo` | `conversao` | escreve | `src/components/recrutamento/analyticsComum.ts` |
 | `tipo` | `course` | compara | `src/services/trainingImages/briefing.ts`<br>`supabase/functions/_shared/trainingImages/briefing.ts` |
-| `tipo` | `cpf` | compara | `supabase/functions/pix-lote/index.ts` |
-| `tipo` | `credito` | compara, escreve, filtra | `src/components/ponto/PontoBancoHorasCard.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/PontoPage.tsx`<br>`src/services/bancoHorasService.ts`<br>`supabase/functions/processar-ponto/index.ts` |
+| `tipo` | `cpf` | compara, escreve | `src/mocks/gestaoMock/dados.ts`<br>`supabase/functions/pix-lote/index.ts` |
+| `tipo` | `credito` | compara, escreve, filtra | `src/components/ponto/PontoBancoHorasCard.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/PontoPage.tsx`<br>`src/services/bancoHorasService.ts`<br>… +1 |
+| `tipo` | `ctps` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `culpa_reciproca` | compara | `src/utils/rescisaoCalc.ts`<br>`supabase/functions/calcular-rescisao/motor.ts` |
 | `tipo` | `currency` | escreve | `src/components/premiacoes/RewardsSimulator.tsx` |
 | `tipo` | `custom` | escreve | `src/mocks/pesquisasClimaMock.ts` |
 | `tipo` | `darf` | escreve | `src/services/edgeFunctionsService.ts` |
-| `tipo` | `data` | compara | `src/components/colaborador-detalhes/CamposCustomizadosTab.tsx` |
-| `tipo` | `debito` | compara | `src/components/banco-horas/ExtratoBancoHoras.tsx` |
+| `tipo` | `data` | compara | `src/components/colaborador-detalhes/CamposCustomizadosTab.tsx`<br>`src/mocks/gestaoMock/dados.ts` |
+| `tipo` | `debito` | compara, escreve | `src/components/banco-horas/ExtratoBancoHoras.tsx`<br>`src/mocks/layoutMock/dados.ts` |
 | `tipo` | `dependente` | escreve | `src/pages/PlanosSaudePage.tsx` |
-| `tipo` | `desconto` | compara, escreve | `src/components/desligamentos/DesligamentoDetailSheet.tsx`<br>`src/components/folha/LancamentosDialog.tsx`<br>`src/constants/rubricas.ts`<br>`src/pages/RubricasPage.tsx`<br>`src/services/folha/calculoLoteService.ts`<br>… +5 |
+| `tipo` | `desconto` | compara, escreve | `src/calculators/folhaCompleta.ts`<br>`src/components/desligamentos/DesligamentoDetailSheet.tsx`<br>`src/components/folha/LancamentosDialog.tsx`<br>`src/constants/rubricas.ts`<br>`src/mocks/gestaoMock/dados.ts`<br>… +7 |
 | `tipo` | `desconto_excessivo` | escreve | `src/utils/folha/validadorFolha.ts` |
 | `tipo` | `desistencia` | escreve | `src/components/recrutamento/analyticsComum.ts` |
+| `tipo` | `despesa` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `detalhes` | compara, escreve | `src/components/premiacoes/PagamentosTab.tsx`<br>`src/components/premiacoes/PagamentosTabela.tsx`<br>`src/components/premiacoes/pagamentosComum.ts` |
 | `tipo` | `divergencia_esocial` | escreve | `src/utils/folha/validadorFolha.ts` |
-| `tipo` | `documento` | compara, escreve | `src/components/colaborador-detalhes/destinosDossie.ts`<br>`src/hooks/useProximosEventos.ts` |
+| `tipo` | `documento` | compara, escreve | `src/components/colaborador-detalhes/destinosDossie.ts`<br>`src/hooks/useProximosEventos.ts`<br>`src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `documento_vencendo` | compara, escreve, filtra | `src/hooks/useNotificacoes.ts` |
+| `tipo` | `doenca` | escreve | `src/mocks/layoutMock/dados.ts` |
+| `tipo` | `dominio` | escreve | `src/services/dominioAlterdataService.ts` |
 | `tipo` | `elogio` | escreve | `src/mocks/colaboradoresMock.ts` |
 | `tipo` | `email` | compara, escreve | `supabase/functions/enviar-email-admissao/index.ts`<br>`supabase/functions/notificacao/index.ts`<br>`supabase/functions/pix-lote/index.ts`<br>`supabase/functions/processar-agendamentos/filaNotificacoes.ts` |
-| `tipo` | `empresa` | escreve | `src/mocks/desempenhoMock.ts`<br>`src/services/rescisaoService.ts` |
+| `tipo` | `empresa` | compara, escreve | `src/mocks/desempenhoMock.ts`<br>`src/mocks/layoutMock/dados.ts`<br>`src/services/rescisaoService.ts` |
 | `tipo` | `enps` | compara, escreve | `src/components/pesquisas/pesquisasComum.ts`<br>`src/mocks/pesquisasClimaMock.ts` |
-| `tipo` | `entrada` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/hooks/usePonto.ts`<br>`src/hooks/usePontoOffline.ts`<br>`src/mocks/pontoAuditoriaMock.ts`<br>`src/mocks/pontoGeoMock.ts`<br>… +8 |
+| `tipo` | `entrada` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/hooks/usePonto.ts`<br>`src/hooks/usePontoOffline.ts`<br>`src/mocks/layoutMock/dados.ts`<br>`src/mocks/pontoAuditoriaMock.ts`<br>… +9 |
 | `tipo` | `equipe` | escreve | `src/mocks/desempenhoMock.ts` |
+| `tipo` | `esocial` | escreve | `src/mocks/gestaoMock/dados.ts` |
+| `tipo` | `estagiario` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `evp` | compara | `supabase/functions/pix-lote/index.ts` |
 | `tipo` | `exame` | escreve | `src/components/dashboard/useMorningBriefing.ts` |
 | `tipo` | `excessive_overtime` | escreve | `src/components/ponto/PontoInconsistencyPanel.tsx` |
@@ -1592,9 +1619,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `falecimento` | compara | `src/pages/CalculadoraRescisaoPage.tsx` |
 | `tipo` | `falta` | escreve | `src/components/ponto/PontoOcorrenciasCard.tsx` |
 | `tipo` | `falta_informacao` | escreve | `src/utils/folha/validadorFolha.ts` |
+| `tipo` | `farmacia` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `fatigue_risk` | compara, escreve | `src/components/ponto/PontoInconsistencyPanel.tsx` |
 | `tipo` | `feedback` | escreve | `src/mocks/colaboradoresMock.ts` |
-| `tipo` | `ferias` | compara, escreve | `src/components/dashboard/analytics/PendenciasDetailDialog.tsx`<br>`src/hooks/usePendencias.ts`<br>`src/pages/DashboardExecutivoPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`src/pages/ProvisoesPage.tsx`<br>… +3 |
+| `tipo` | `ferias` | compara, escreve | `src/components/dashboard/analytics/PendenciasDetailDialog.tsx`<br>`src/hooks/usePendencias.ts`<br>`src/mocks/gestaoMock/dados.ts`<br>`src/pages/DashboardExecutivoPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>… +4 |
 | `tipo` | `ferias_aprovada` | escreve | `src/hooks/useFeriasAprovacao.ts` |
 | `tipo` | `ferias_inicio` | compara, escreve | `src/components/colaborador-detalhes/destinosDossie.ts`<br>`src/hooks/useProximosEventos.ts` |
 | `tipo` | `ferias_proximas` | compara | `supabase/functions/enviar-relatorio/index.ts` |
@@ -1604,7 +1632,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `fgts` | compara, escreve | `src/pages/ObrigacoesFiscaisPage.tsx` |
 | `tipo` | `fim_contrato` | compara | `src/components/desligamentos/desligamentosDerivacoes.ts`<br>`src/utils/rescisaoCalc.ts`<br>`supabase/functions/calcular-rescisao/motor.ts` |
 | `tipo` | `fixo` | escreve | `src/components/workflows/WorkflowDesigner.tsx` |
-| `tipo` | `folha` | compara | `supabase/functions/relatorio/index.ts` |
+| `tipo` | `folha` | compara, escreve | `src/mocks/gestaoMock/dados.ts`<br>`supabase/functions/relatorio/index.ts` |
 | `tipo` | `folha_resumo` | compara | `supabase/functions/enviar-relatorio/index.ts` |
 | `tipo` | `forgotten_out` | compara, escreve | `src/components/ponto/PontoInconsistencyPanel.tsx` |
 | `tipo` | `gargalo` | escreve | `src/components/recrutamento/analyticsComum.ts` |
@@ -1612,42 +1640,63 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `gestor` | escreve | `src/components/avaliacao/nineBoxMock.ts`<br>`src/mocks/desempenhoMock.ts`<br>`src/pages/NineBoxPreviewPage.tsx`<br>`src/services/avaliacaoService.ts` |
 | `tipo` | `historico` | escreve | `src/components/avaliacao/nineBoxComum.ts` |
 | `tipo` | `holerite_disponivel` | escreve | `supabase/functions/distribuir-holerites/index.ts` |
+| `tipo` | `id` | compara | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `indicadores_dp` | compara | `supabase/functions/enviar-relatorio/index.ts` |
 | `tipo` | `individual` | escreve | `src/mocks/desempenhoMock.ts` |
+| `tipo` | `info` | escreve | `src/services/automacaoService.ts` |
 | `tipo` | `informativa` | compara, escreve | `src/components/folha/RubricasDialog.tsx`<br>`src/constants/rubricas.ts`<br>`src/schemas/esocial/rubricaValidator.ts` |
 | `tipo` | `informativo` | compara | `src/pages/RubricasPage.tsx` |
 | `tipo` | `injustificada` | compara, escreve | `src/pages/FaltasPage.tsx` |
+| `tipo` | `inss` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `integer` | escreve | `src/components/premiacoes/RewardsSimulator.tsx` |
+| `tipo` | `irrf` | escreve | `src/mocks/gestaoMock/dados.ts` |
+| `tipo` | `json` | compara | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `justa_causa` | compara, escreve | `src/components/desligamentos/desligamentosDerivacoes.ts`<br>`src/components/medidas-disciplinares/MedidasGravityScale.tsx`<br>`src/pages/CalculadoraRescisaoPage.tsx`<br>`src/pages/MedidasDisciplinaresPage.tsx`<br>`src/utils/rescisaoCalc.ts`<br>… +1 |
 | `tipo` | `justificada` | compara | `src/pages/FaltasPage.tsx` |
 | `tipo` | `learning_path` | compara | `src/services/trainingImages/briefing.ts`<br>`supabase/functions/_shared/trainingImages/briefing.ts` |
+| `tipo` | `licenca_casamento` | escreve | `src/mocks/layoutMock/dados.ts` |
+| `tipo` | `licenca_maternidade` | escreve | `src/mocks/layoutMock/dados.ts` |
+| `tipo` | `licenca_nao_remunerada` | escreve | `src/mocks/layoutMock/dados.ts` |
+| `tipo` | `licenca_obito` | escreve | `src/mocks/layoutMock/dados.ts` |
+| `tipo` | `licenca_paternidade` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `linha` | escreve | `src/components/desligamentos/TurnoverChart.tsx` |
 | `tipo` | `liquido_negativo` | escreve | `src/utils/folha/validadorFolha.ts` |
+| `tipo` | `lista` | compara | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `lista_colaboradores` | compara | `supabase/functions/enviar-relatorio/index.ts` |
 | `tipo` | `ltcat` | escreve | `src/components/sst/GerarLtcatOsButton.tsx` |
+| `tipo` | `mandato_sindical` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `media` | compara | `src/components/dashboard/analytics/widgets.tsx` |
-| `tipo` | `mensal` | escreve, filtra | `src/components/folha/FolhaDashboard.tsx`<br>`src/hooks/useCalculoFolha.ts`<br>`src/pages/FolhaPagamentoPage.tsx`<br>`src/pages/ObrigacoesFiscaisPage.tsx`<br>`src/services/edgeFunctionsService.ts`<br>… +1 |
+| `tipo` | `mensal` | escreve, filtra | `src/components/folha/FolhaDashboard.tsx`<br>`src/hooks/useCalculoFolha.ts`<br>`src/mocks/gestaoMock/dados.ts`<br>`src/pages/FolhaPagamentoPage.tsx`<br>`src/pages/ObrigacoesFiscaisPage.tsx`<br>… +2 |
+| `tipo` | `mensalista` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `meta` | compara, escreve | `src/pages/AvaliacaoPage.tsx` |
 | `tipo` | `moeda` | escreve | `src/components/premiacoes/RewardsSimulator.tsx` |
 | `tipo` | `negativos` | compara | `src/components/banco-horas/FiltrosCabecalhoBancoHoras.tsx`<br>`src/components/banco-horas/bancoHorasComum.ts` |
-| `tipo` | `numero` | compara, escreve | `src/components/colaborador-detalhes/CamposCustomizadosTab.tsx`<br>`src/components/premiacoes/RewardsSimulator.tsx` |
+| `tipo` | `numero` | compara, escreve | `src/components/colaborador-detalhes/CamposCustomizadosTab.tsx`<br>`src/components/premiacoes/RewardsSimulator.tsx`<br>`src/mocks/gestaoMock/dados.ts` |
+| `tipo` | `odontologico` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `onboarding` | compara, escreve | `src/components/colaborador-detalhes/destinosDossie.ts`<br>`src/hooks/useProximosEventos.ts` |
 | `tipo` | `oportunidade` | escreve | `src/components/avaliacao/nineBoxComum.ts` |
 | `tipo` | `os` | compara, escreve | `src/components/sst/GerarLtcatOsButton.tsx`<br>`supabase/functions/gerar-ltcat-os/index.ts` |
+| `tipo` | `outros` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `padrao` | escreve | `src/pages/JornadasPage.tsx` |
 | `tipo` | `par` | escreve | `src/mocks/desempenhoMock.ts` |
+| `tipo` | `passivo` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `pdi` | escreve | `src/components/avaliacao/nineBoxComum.ts`<br>`src/pages/AvaliacaoPage.tsx` |
 | `tipo` | `pedido_demissao` | compara | `src/components/desligamentos/desligamentosDerivacoes.ts`<br>`src/pages/CalculadoraRescisaoPage.tsx`<br>`src/utils/rescisaoCalc.ts`<br>`supabase/functions/calcular-rescisao/motor.ts` |
 | `tipo` | `percentage` | escreve | `src/components/premiacoes/RewardsSimulator.tsx` |
 | `tipo` | `percentual` | escreve | `src/components/premiacoes/RewardsSimulator.tsx` |
 | `tipo` | `periodo_aquisitivo` | compara, escreve, filtra | `src/hooks/useNotificacoes.ts` |
+| `tipo` | `personalizada` | escreve | `src/mocks/layoutMock/dados.ts` |
+| `tipo` | `plano_odontologico` | escreve | `src/mocks/gestaoMock/dados.ts` |
+| `tipo` | `plano_saude` | escreve | `src/mocks/gestaoMock/dados.ts` |
+| `tipo` | `politica` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `ponto` | compara, escreve | `src/components/dashboard/AnalyticsSection.tsx`<br>`src/components/dashboard/analytics/PendenciasDetailDialog.tsx`<br>`src/pages/DashboardExecutivoPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>`supabase/functions/relatorio/index.ts` |
 | `tipo` | `ponto_aprovado` | compara | `src/components/dashboard/AnalyticsSection.tsx`<br>`src/components/dashboard/analytics/NotificationsDialog.tsx` |
 | `tipo` | `ponto_recusado` | compara | `src/components/dashboard/analytics/NotificationsDialog.tsx` |
 | `tipo` | `potencial` | escreve | `src/components/avaliacao/nineBoxComum.ts` |
 | `tipo` | `pp` | compara, escreve | `src/components/premiacoes/RewardsSimulator.tsx` |
 | `tipo` | `premiacao_critica` | escreve | `src/services/premiacoesService.ts` |
-| `tipo` | `provento` | compara, escreve | `src/components/desligamentos/DesligamentoDetailSheet.tsx`<br>`src/components/folha/RelatorioContabilDialog.tsx`<br>`src/components/folha/RubricasDialog.tsx`<br>`src/constants/rubricas.ts`<br>`src/pages/RubricasPage.tsx`<br>… +5 |
+| `tipo` | `previdenciario` | escreve | `src/mocks/gestaoMock/dados.ts` |
+| `tipo` | `provento` | compara, escreve | `src/calculators/folhaCompleta.ts`<br>`src/components/desligamentos/DesligamentoDetailSheet.tsx`<br>`src/components/folha/RelatorioContabilDialog.tsx`<br>`src/components/folha/RubricasDialog.tsx`<br>`src/constants/rubricas.ts`<br>… +8 |
 | `tipo` | `push` | compara, escreve | `supabase/functions/notificacao/index.ts`<br>`supabase/functions/processar-agendamentos/filaNotificacoes.ts` |
 | `tipo` | `quase_acidente` | compara, escreve | `src/components/sst/SSTIncidentesTab.tsx`<br>`src/pages/SSTPage.tsx` |
 | `tipo` | `reembolso` | escreve | `src/pages/DespesasPage.tsx` |
@@ -1655,79 +1704,30 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `rejeitar` | compara | `src/components/premiacoes/PagamentosTab.tsx` |
 | `tipo` | `remarcar` | compara, escreve | `src/pages/AdminAgendamentoExamesPage.tsx` |
 | `tipo` | `remoto` | compara | `src/components/recrutamento/CandidatoTimeline.tsx` |
-| `tipo` | `retorno_almoco` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`supabase/functions/processar-ponto-offline/index.ts` |
+| `tipo` | `retorno_almoco` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`supabase/functions/processar-ponto-offline/index.ts` |
 | `tipo` | `revogar` | compara, escreve | `src/components/ponto/relogio/RelogiosPanel.tsx` |
+| `tipo` | `rg` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `risco` | escreve | `src/components/avaliacao/nineBoxComum.ts` |
 | `tipo` | `rotacionar` | compara, escreve | `src/components/ponto/relogio/RelogiosPanel.tsx` |
-| `tipo` | `saida` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/pontoAuditoriaMock.ts`<br>`src/pages/ControleAcessoPage.tsx`<br>`src/utils/pontoEquipe.ts`<br>`supabase/functions/processar-ponto/index.ts`<br>… +1 |
-| `tipo` | `saida_almoco` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/utils/pontoEquipe.ts` |
+| `tipo` | `saida` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`src/mocks/pontoAuditoriaMock.ts`<br>`src/pages/ControleAcessoPage.tsx`<br>`src/utils/pontoEquipe.ts`<br>… +2 |
+| `tipo` | `saida_almoco` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`src/utils/pontoEquipe.ts` |
 | `tipo` | `satisfacao` | escreve | `src/mocks/pesquisasClimaMock.ts` |
-| `tipo` | `saude` | escreve | `src/mocks/colaboradoresMock.ts`<br>`src/pages/PlanosSaudePage.tsx` |
+| `tipo` | `saude` | escreve | `src/mocks/colaboradoresMock.ts`<br>`src/mocks/gestaoMock/dados.ts`<br>`src/pages/PlanosSaudePage.tsx` |
 | `tipo` | `seguro` | escreve | `src/mocks/colaboradoresMock.ts` |
+| `tipo` | `seguro_vida` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `selecao` | compara, escreve | `src/components/colaborador-detalhes/CamposCustomizadosTab.tsx`<br>`src/components/settings/CamposCustomizadosTab.tsx`<br>`src/mocks/colaboradoresMock.ts` |
 | `tipo` | `sem_batida` | compara | `src/pages/AdminPontoDivergenciasPage.tsx` |
 | `tipo` | `sem_colaborador` | compara | `src/pages/AdminPontoDivergenciasPage.tsx` |
 | `tipo` | `sem_justa_causa` | compara, escreve | `src/calculators/rescisao.ts`<br>`src/components/desligamentos/NovoDesligamentoDialog.tsx`<br>`src/components/desligamentos/desligamentosDerivacoes.ts`<br>`src/pages/CalculadoraRescisaoPage.tsx`<br>`src/utils/rescisaoCalc.ts`<br>… +1 |
 | `tipo` | `semestral` | escreve | `src/mocks/desempenhoMock.ts` |
+| `tipo` | `servico_militar` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `short_break` | compara, escreve | `src/components/ponto/PontoInconsistencyPanel.tsx` |
+| `tipo` | `sst` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `string` | compara | `src/components/admissoes/ArquivosAdmissaoLista.tsx` |
 | `tipo` | `subordinado` | escreve | `src/mocks/desempenhoMock.ts` |
 | `tipo` | `sucesso` | escreve | `src/services/notificacoesService.ts` |
 | `tipo` | `suspensao` | compara, escreve | `src/components/medidas-disciplinares/MedidasGravityScale.tsx`<br>`src/components/medidas-disciplinares/MedidasTable.tsx`<br>`src/pages/MedidasDisciplinaresPage.tsx`<br>`supabase/functions/gerar-medida-disciplinar-pdf/index.ts` |
-| `tipo` | `telefone` | compara | `src/components/recrutamento/CandidatoTimeline.tsx`<br>`supabase/functions/pix-lote/index.ts` |
-| `tipo` | `termino_contrato` | compara | `src/pages/CalculadoraRescisaoPage.tsx`<br>`src/utils/rescisaoCalc.ts`<br>`supabase/functions/calcular-rescisao/motor.ts` |
-| `tipo` | `textarea` | compara, escreve | `src/components/colaborador-detalhes/CamposCustomizadosTab.tsx`<br>`src/mocks/colaboradoresMock.ts` |
-| `tipo` | `texto` | escreve | `src/components/settings/CamposCustomizadosTab.tsx` |
-| `tipo` | `todos` | compara, escreve | `src/components/banco-horas/ExtratoBancoHoras.tsx`<br>`src/components/banco-horas/bancoHorasComum.ts`<br>`src/components/desligamentos/GestaoDesligamentos.tsx`<br>`src/components/pesquisas/pesquisasComum.ts`<br>`src/components/premiacoes/auditoriaComum.ts`<br>… +2 |
-| `tipo` | `total` | compara, escreve | `src/components/desligamentos/TurnoverChart.tsx` |
-| `tipo` | `training_session` | compara | `src/services/trainingImages/briefing.ts`<br>`supabase/functions/_shared/trainingImages/briefing.ts` |
-| `tipo` | `transporte` | compara, escreve | `src/mocks/colaboradoresMock.ts`<br>`src/services/calculoBeneficiosService.ts` |
-| `tipo` | `turnover` | compara, escreve | `supabase/functions/alertas-preditivos/index.ts` |
-| `tipo` | `vaga` | escreve | `src/components/recrutamento/analyticsComum.ts` |
-| `tipo` | `variacao_salarial` | escreve | `src/utils/folha/validadorFolha.ts` |
-| `tipo` | `vida` | escreve, filtra | `src/mocks/colaboradoresMock.ts`<br>`src/services/calculoBeneficiosService.ts` |
-| `tipo` | `whatsapp` | escreve | `src/services/contratacaoService.ts` |
-| `status` | `ARQUIVADO` | compara, escreve | `src/pages/AdminRegimentoInternoPage.tsx` |
-| `status` | `ATIVO` | escreve | `src/pages/AdminExtintoresPage.tsx` |
-| `status` | `Ativo` | escreve | `supabase/functions/sincronizar-bitrix/index.ts` |
-| `status` | `CHANNEL_ERROR` | compara | `src/hooks/useRealTimeSubscription.ts` |
-| `status` | `CONCLUIDO` | compara, escreve, filtra | `src/pages/ProvisoesPage.tsx`<br>`supabase/functions/calcular-provisoes/index.ts` |
-| `status` | `ERRO` | compara | `src/pages/ProvisoesPage.tsx` |
-| `status` | `Estado` | escreve | `src/i18n/index.ts` |
-| `status` | `PROCESSANDO` | compara, escreve | `src/pages/ProvisoesPage.tsx`<br>`supabase/functions/calcular-provisoes/index.ts` |
-| `status` | `PUBLICADO` | compara, filtra | `src/components/portal/PortalRegimentoCard.tsx`<br>`src/pages/AdminRegimentoInternoPage.tsx` |
-| `status` | `RASCUNHO` | compara, escreve, filtra | `src/pages/AdminRegimentoInternoPage.tsx` |
-| `status` | `SUBSCRIBED` | compara | `src/hooks/useRealTimeSubscription.ts` |
-| `status` | `Status` | escreve | `src/components/desligamentos/trilhaDerivacoes.ts`<br>`src/i18n/index.ts` |
-| `status` | `aberta` | compara, escreve, filtra | `src/components/recrutamento/AnalyticsVagas.tsx`<br>`src/components/recrutamento/analyticsComum.ts`<br>`src/components/recrutamento/vagasComum.ts`<br>`src/hooks/useCalculoFolha.ts`<br>`src/pages/ObrigacoesFiscaisPage.tsx`<br>… +4 |
-| `status` | `aberto` | compara, escreve | `src/components/ferias/GerenciamentoPeriodos.tsx`<br>`src/pages/CanalEticaPage.tsx`<br>`src/pages/ComunicacaoInternaPage.tsx`<br>`src/pages/SegurosVidaPage.tsx`<br>`src/services/cnabService.ts` |
-| `status` | `accepted` | compara, escreve | `src/components/folha/FolhaESocialSync.tsx`<br>`supabase/functions/alertas-dp/deliveryStatus.ts`<br>`supabase/functions/enviar-relatorio/index.ts` |
-| `status` | `active` | escreve | `supabase/functions/webhook/contract_test.ts` |
-| `status` | `adquirido` | compara, filtra | `src/components/ferias/FeriasForm.tsx`<br>`src/hooks/useNotificacoes.ts` |
-| `status` | `afastado` | compara, escreve, filtra | `src/mocks/colaboradoresMock.ts`<br>`supabase/functions/enviar-relatorio/index.ts`<br>`supabase/functions/metricas/index.ts` |
-| `status` | `agendada` | compara | `src/components/recrutamento/CandidatoTimeline.tsx` |
-| `status` | `agendado` | compara, escreve | `src/components/ponto/EditarEscalaDialog.tsx`<br>`src/components/turnos/DialogoNovaEscala.tsx`<br>`src/pages/AdminAgendamentoExamesPage.tsx` |
-| `status` | `aguardando_gestor` | compara | `src/components/avaliacao/aprovacaoGestor.ts` |
-| `status` | `aguardando_inicio` | escreve | `src/mocks/treinamentosMock.ts` |
-| `status` | `aguardando_inss` | compara, escreve | `src/pages/AfastamentosPage.tsx`<br>`src/services/afastamentoService.ts` |
-| `status` | `all` | compara | `src/hooks/ferias/useProgramacaoFerias.ts`<br>`src/pages/ColaboradoresPage.tsx`<br>`src/services/colaboradorService.ts`<br>`src/services/feriasService.ts` |
-| `status` | `aprovada` | compara, escreve, filtra | `src/components/colaborador-detalhes/FeriasResumoTab.tsx`<br>`src/components/dashboard/useMorningBriefing.ts`<br>`src/components/ferias/CalendarioFerias.tsx`<br>`src/components/ferias/FeriasDashboard.tsx`<br>`src/components/horas-extras/horasExtrasComum.ts`<br>… +9 |
-| `status` | `aprovada_gestor` | compara | `src/components/avaliacao/FeedbackAcoesRodape.tsx`<br>`src/components/avaliacao/FeedbacksTab.tsx`<br>`src/components/avaliacao/aprovacaoGestor.ts` |
-| `status` | `aprovadasRejeitadas` | escreve | `src/components/horas-extras/horasExtrasComum.ts` |
-| `status` | `aprovado` | compara, escreve, filtra | `src/components/dashboard/AnalyticsSection.tsx`<br>`src/components/dashboard/analytics/PendenciasDetailDialog.tsx`<br>`src/components/descontos/AdiantamentosTable.tsx`<br>`src/components/ferias/FeriasAuditTimeline.tsx`<br>`src/components/ferias/FeriasWorkflowStepper.tsx`<br>… +13 |
-| `status` | `aprovado_financeiro` | compara | `src/components/premiacoes/pagamentosComum.ts`<br>`src/services/premiacoesService.ts` |
-| `status` | `aprovado_gestor` | compara | `src/components/ferias/programacao/CardProgramacao.tsx`<br>`src/pages/FeriasProgramacaoPage.tsx` |
-| `status` | `aprovado_parcial` | compara | `supabase/functions/pix-lote/index.ts` |
-| `status` | `aprovado_rh` | compara | `src/components/ferias/programacao/CardProgramacao.tsx`<br>`src/pages/FeriasProgramacaoPage.tsx` |
-| `status` | `arquivada` | escreve | `supabase/functions/gerar-ltcat-os/index.ts` |
-| `status` | `arquivado` | compara, escreve | `src/pages/CanalContabilidadePage.tsx`<br>`supabase/functions/gerar-ltcat-os/index.ts`<br>`supabase/functions/gerar-pgr/index.ts` |
-| `status` | `assinada` | compara, escreve | `src/pages/AdminEpisFichasPage.tsx` |
-| `status` | `assinado` | compara, escreve | `src/components/contratos/ContratosVencendoPanel.tsx`<br>`src/components/portal/PortalDocumentosTab.tsx`<br>`src/hooks/useAssinaturas.ts`<br>`src/pages/ContratosGeradosPage.tsx` |
-| `status` | `ativa` | compara, escreve, filtra | `src/components/pesquisas/pesquisasComum.ts`<br>`src/mocks/pesquisasClimaMock.ts`<br>`src/pages/PesquisasClimaPage.tsx`<br>`supabase/functions/gerar-ltcat-os/index.ts` |
-| `status` | `ativo` | compara, escreve, filtra | `src/components/dashboard/useMorningBriefing.ts`<br>`src/components/descontos/EmprestimosTable.tsx`<br>`src/components/descontos/FinancialSummaryCards.tsx`<br>`src/components/descontos/NewLoanDialog.tsx`<br>`src/components/desligamentos/NovoDesligamentoDialog.tsx`<br>… +59 |
-| `status` | `ativos` | compara | `src/components/admissoes/GestaoKits.tsx` |
-| `status` | `calculada` | compara, escreve | `src/services/folhaPagamentoService.ts`<br>`supabase/functions/calcular-folha/index.ts`<br>`supabase/functions/fechar-folha/index.ts` |
-| … +228 linhas — lista completa em `context.json` | | | |
+| … +290 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1832,6 +1832,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | OrdemExtrato | recentes \| antigos | `src/components/banco-horas/bancoHorasComum.ts` |
 | DirecaoVariacao | aumento \| queda \| estavel \| sem-base | `src/components/banco-horas/bancoHorasComum.ts` |
 | MetricaMiniBarra | movimentacoes \| credito \| debito | `src/components/banco-horas/bancoHorasComum.ts` |
+| MecanismoCalculo | local \| servidor | `src/components/calculadoraRescisao/rescisaoView.ts` |
+| TomResumo | success \| destructive \| info \| primary | `src/components/calculadoraRescisao/rescisaoView.ts` |
+| TIPOS_RESCISAO | { value: 'sem_justa_causa', label: 'Sem Justa Causa' }, { value: 'justa_causa', label: 'Justa Causa' }, { value: 'pedido_demissao', label: 'Pedido de Demissão' }, | `src/components/calculadoraRescisao/rescisaoView.ts` |
 | AbaPrincipal | geral \| pessoal \| profissional \| jornada \| financeiro \| documentos \| beneficios \| historico \| timeline | `src/components/colaborador-detalhes/destinosDossie.ts` |
 | ColaboradorViewMode | tabela \| diretorio | `src/components/colaboradores/ColaboradorViewSwitcher.tsx` |
 | MetricTone | primary \| warning \| destructive \| muted \| info \| accent \| success | `src/components/dashboard/MetricCard.tsx` |
@@ -1890,6 +1893,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | OrdenacaoDesempenho | candidatos \| maior-conversao \| menor-conversao \| titulo | `src/components/recrutamento/analyticsVagasFiltros.ts` |
 | SituacaoCandidato | todas \| em_processo \| contratados \| reprovados \| arquivados | `src/components/recrutamento/candidatosComum.ts` |
 | OrdenacaoCandidato | recentes \| antigos \| avaliacao \| pretensao \| nome \| experiencia | `src/components/recrutamento/candidatosComum.ts` |
+| NovaVagaStatus | aberta \| rascunho | `src/components/recrutamento/novaVagaRascunho.ts` |
+| OPCOES_TIPO_CONTRATO | 'CLT', 'PJ', 'Estágio', 'Aprendiz', 'Temporário' | `src/components/recrutamento/novaVagaRascunho.ts` |
+| OPCOES_SENIORIDADE | 'Júnior', 'Pleno', 'Sênior', 'Especialista' | `src/components/recrutamento/novaVagaRascunho.ts` |
+| OPCOES_MODALIDADE | 'Presencial', 'Híbrido', 'Remoto' | `src/components/recrutamento/novaVagaRascunho.ts` |
 | EtapaPipelineId | triagem \| entrevista \| teste \| proposta \| contratado | `src/components/recrutamento/pipelineEtapas.ts` |
 | TomStatusCard | success \| info \| warning \| chart-4 \| chart-5 | `src/components/recrutamento/pipelineEtapas.ts` |
 | FiltroStatusVaga | todas \| aberta \| fechada | `src/components/recrutamento/vagasComum.ts` |
@@ -1959,6 +1966,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TONS_AVATAR | 'bg-primary/20 text-primary', 'bg-info/20 text-info', 'bg-success/20 text-success', 'bg-xp/20 text-xp', 'bg-warning/20 text-warning', | `src/lib/avatarTons.ts` |
 | CircuitState | CLOSED \| OPEN \| HALF_OPEN | `src/lib/circuitBreaker.ts` |
 | MotionReducedMode | user \| never | `src/lib/motionMode.ts` |
+| TipoColuna | id \| numero \| booleano \| data \| competencia \| json \| lista \| texto | `src/mocks/gestaoMock/esquema.ts` |
+| ROTAS_GESTAO_EXCLUIDAS | '/sst/colaborador', // dossiê do colaborador → já vem do colaboradoresMock '/sst/portal', | `src/mocks/gestaoMock/gate.ts` |
+| ROTAS_LAYOUT_MOCK | '/ponto', '/horas-extras', '/banco-horas', '/turnos', '/escalas', '/ferias', '/afastamentos', '/feriados', '/controle-acesso', | `src/mocks/layoutMock/index.ts` |
 | NULLABLE_TEXT_FIELDS | 'nome_social', 'telefone', 'celular', 'nome_pai', 'cep', 'logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'uf', 'matricula', 'banco_codigo', 'agencia', 'conta', 'pix_chave', 'rg', 'rg_orgao_emissor', 'pis_pasep', 'ctps_numero', 'ctps_serie', | `src/pages/colaboradorPayload.ts` |
 | TABELAS_TRILHA_ADMISSAO | 'admissoes', 'onboarding_colaborador', 'onboarding_tarefas' | `src/services/auditoriaAdmissoesService.ts` |
 | ThreadStatus | aberto \| respondido \| resolvido \| arquivado | `src/services/canalContabilidadeService.ts` |
@@ -1968,6 +1978,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | TipoContrato | clt_indeterminado \| clt_experiencia \| clt_determinado \| estagio \| pj \| temporario \| intermitente \| jovem_aprendiz | `src/services/contratoTemplateService.ts` |
 | DespesaStatus | rascunho \| pendente \| aprovado \| rejeitado \| integrado_folha \| pago \| cancelado | `src/services/despesaService.ts` |
 | DespesaTipo | reembolso \| adiantamento \| despesa_viagem \| material \| alimentacao \| transporte \| outro | `src/services/despesaService.ts` |
+| DomainType | cbo \| cnae \| irrf \| inss \| feriados \| rubricas | `src/services/dominioService.ts` |
 | LogLevel | info \| warn \| error \| fatal | `src/services/loggerService.ts` |
 | PiiAcao | select \| export \| print \| download | `src/services/piiAccessLogService.ts` |
 | VinculoMetodo | cpf \| pis \| matricula \| manual | `src/services/relogio/vinculosService.ts` |
@@ -2175,6 +2186,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **folhaSchema** (`src/schemas/folha.ts`, z.object):
   ```ts
   { competencia: z.string().regex(/^\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM'), empresa_id: uuidPg().optional(), status: z.enum(['aberta', 'calculada', 'fechada', 'paga']).default('aberta'), }
+  ```
+- **pontoSchema** (`src/schemas/ponto.ts`, z.object):
+  ```ts
+  { colaborador_id: z.string().uuid('Colaborador obrigatório'), data: z.string().min(1, 'Data obrigatória'), entrada_1: z.string().optional(), saida_intervalo: z.string().optional(), retorno_intervalo: z.string().optional(), saida_1: z.string().optional(), observacoes: z.string().optional(), }
   ```
 - **dataISO** (`src/schemas/recrutamento.ts`, z.string):
   ```ts
@@ -2634,6 +2649,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `nova-escala-ocorrencias` | type=number, min=1, max=MAX_OCORRENCIAS_ESCALA | `src/components/turnos/DialogoNovaEscala.tsx` |
 | `turno-intervalo` | type=number, min=0 | `src/components/turnos/DialogoTurno.tsx` |
 | `id` | disabled=disabled | `src/components/ui/phone-input.tsx` |
+| `email` | type=email, required | `src/hooks/useActionStateHelper.ts` |
 | `nova-data-agendada` | type=datetime-local | `src/pages/AdminAgendamentoExamesPage.tsx` |
 | `cargo-nivel` | type=number, min=1, step=1 | `src/pages/CargosPage.tsx` |
 | `banco_codigo` | required | `src/pages/FinanceiroBancarioPage.tsx` |
@@ -2853,6 +2869,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **calcularEmprestimoConsignado(salarioLiquido: number, parcela: number)** — `src/calculators/beneficios.ts`
   ```
   parcela: number; margemDisponivel: number
+  ```
+- **calcularFolhaCompleta(params: ParamsFolhaCompleta)** — `src/calculators/folhaCompleta.ts`
+  ```
+  const { salarioBase, horasExtras50 = 0, horasExtras100 = 0, horasNoturnas = 0, adicionalNoturnoPerc = 20, insalubridade = null, periculosidade = false, dependentes = 0, valeTransporte = 0, pensaoPercentual = 0, outrosDescontos = 0, outrosProventos = 0, diasUteis = 26, domingosEFeriados = 4, } = params; const he = calcularHorasExtras(salarioBase, horasExtras50, horasExtras100, 220, diasUteis, domingosEFeriados); const adNoturno = horasNoturnas > 0 ? calcularAdicionalNoturno(salarioBase, horasNotu …
+  ```
+- **calcularSalarioLiquido(params: { salarioBruto: number; dependentes?: number; outrasDeducoes?: number; valeTransporte?: number; })** — `src/calculators/folhaCompleta.ts`
+  ```
+  const { salarioBruto, dependentes = 0, outrasDeducoes = 0, valeTransporte = 0 } = params; const inss = calcularINSS(salarioBruto); const irrf = calcularIRRF(salarioBruto, dependentes, outrasDeducoes); const fgts = calcularFGTS(salarioBruto); const descontoVT = valeTransporte > 0 ? calcularDescontoVT(salarioBruto, valeTransporte) : 0; const totalDescontos = inss + irrf + descontoVT; const liquido = Math.trunc((salarioBruto - totalDescontos) * 100) / 100; return { salarioBruto, inss, irrf, fgts, d …
   ```
 - **calcularINSS(salarioBruto: number, ano = 2026)** — `src/calculators/impostos.ts`
   ```
@@ -3406,6 +3430,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const daJanela = candidaturas.filter((candidatura) => { const criada = dataValida(candidatura.created_at); if (!criada) return false; const fim = inicioDoDia(referencia) + DIA_MS - deslocamento * JANELA_COMPARACAO_DIAS * DIA_MS; const inicio = fim - JANELA_COMPARACAO_DIAS * DIA_MS; return criada.getTime() >= inicio && criada.getTime() < fim; }); if (daJanela.length === 0) return null; return arredondar((daJanela.filter(ehContratada).length / daJanela.length) * 100);
   ```
+- **validarEtapa(etapa: EtapaNovaVaga, rascunho: RascunhoVaga)** — `src/components/recrutamento/novaVagaRascunho.ts`
+  ```
+  const erros: ErrosRascunho = {}; if (etapa === 1) { const titulo = rascunho.titulo.trim(); if (!titulo) erros.titulo = 'Informe o título da vaga.'; else if (titulo.length < LIMITES.titulo.min) erros.titulo = 'O título precisa de pelo menos 3 caracteres.'; if (!rascunho.departamento.trim()) erros.departamento = 'Informe o departamento.'; if (!rascunho.tipoContrato.trim()) erros.tipoContrato = 'Selecione o tipo de contratação.'; if (!rascunho.senioridade.trim()) erros.senioridade = 'Selecione a se …
+  ```
+- **podeSalvarRascunho(rascunho: RascunhoVaga)** — `src/components/recrutamento/novaVagaRascunho.ts`
+  ```
+  return rascunho.titulo.trim().length >= LIMITES.titulo.min;
+  ```
 - **podeArrastarCandidatura(status: string | null | undefined)** — `src/components/recrutamento/pipelineDragDrop.ts`
   ```
   const normalizado = (status ?? '').trim().toLowerCase(); return !STATUS_FORA_DO_FLUXO.includes(normalizado as (typeof STATUS_FORA_DO_FLUXO)[number]);
@@ -3577,6 +3609,22 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **mockFormatCurrency(v: number | null | undefined)** — `src/mocks/colaboradoresMock.ts`
   ```
   if (v === null || v === undefined) return '—'; return Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  ```
+- **arredondar(valor: number)** — `src/mocks/gestaoMock/dados.ts`
+  ```
+  Math.round(valor * 100) / 100;
+  ```
+- **valorGenerico(tabela: string, coluna: string, tipo: TipoColuna, indice: number)** — `src/mocks/gestaoMock/dados.ts`
+  ```
+  if (coluna === 'id') return `${tabela}-${indice + 1}`; if (tipo === 'id') { if (coluna === 'empresa_id') return EMPRESA_ID; if (coluna === 'colaborador_id') return ciclo(ATIVOS, indice).id; const base = coluna.slice(0, -3); const alvo = TABELA_DA_FK[base] ?? (ESQUEMA_TABELAS[`${base}s`] ? `${base}s` : undefined); return idDaTabela(alvo, indice); } if (tipo === 'numero') { if (/salario|vencimento|provento|liquido/.test(coluna)) return brl(3200 + indice * 480); if (/valor|total|base|capital|premio …
+  ```
+- **calcularItens(indiceCompetencia: number)** — `src/mocks/gestaoMock/dados.ts`
+  ```
+  return ATIVOS.map((c, i) => { const salario = c.salario_base; const extras = (i + indiceCompetencia) % 3 === 0 ? brl((salario / 220) * 10 * 1.5) : 0; const gratificacao = /Gerente|Supervisor|Coordenador/.test(c.cargo) ? brl(salario * 0.1) : 0; const proventos = brl(salario + extras + gratificacao); const inss = brl(Math.min(proventos, 8157.41) * 0.14); const irrf = brl(Math.max(0, (proventos - inss - 528) * 0.15 - 896)); const vt = brl(salario * 0.06); const va = 550; const plano = 180; const de …
+  ```
+- **semearDescontos(semear: Semear)** — `src/mocks/gestaoMock/dados.ts`
+  ```
+  semear( 'adiantamentos_salariais', ATIVOS.slice(0, 6).map((c, i) => ({ id: `adiantamento-${i + 1}`, colaborador_id: c.id, valor_solicitado: brl(c.salario_base * 0.4), data_solicitacao: dia(-12 + i), data_pagamento: i < 4 ? dia(-10 + i) : null, competencia_desconto: competencia(0), status: i < 4 ? 'aprovado' : 'pendente', motivo: 'Adiantamento quinzenal solicitado pelo colaborador (demonstração).', aprovado_por: i < 4 ? RH : null, created_at: instante(-12 + i, '08:20'), updated_at: instante(-9 + …
   ```
 - **invalidarDemo()** — `src/pages/AvaliacaoPage.tsx`
   ```
@@ -3910,6 +3958,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const { data, error } = await supabase .from('beneficios') .select('id, valor, tipo') .eq('empresa_id', empresaId) .eq('tipo', 'vida'); if (error) throw error; if (!data || data.length === 0) return 0; let totalPremiums = 0; let totalParticipants = 0; for (const beneficio of data) { const { count, error: countError } = await ( supabase .from('beneficios_colaborador') .select('*', { count: 'exact', head: true }) as unknown as QBuilder<BeneficioColaboradorRow> ) .eq('beneficio_id', beneficio.id) . …
   ```
+- **generateCNAB240Real(empresaId: string, folhaId: string)** — `src/services/cnabLayoutService.ts`
+  ```
+  return cnabService.generateCNAB240(empresaId, folhaId);
+  ```
 - **validarCPF(cpf: string)** — `src/services/cnabService.ts`
   ```
   const clean = cpf.replace(/\D/g, ''); if (clean.length !== 11) return false; if (/^(\d)\1+$/.test(clean)) return false; let s = 0; for (let i = 0; i < 9; i++) s += parseInt(clean[i], 10) * (10 - i); let d = 11 - (s % 11); if (d >= 10) d = 0; if (parseInt(clean[9], 10) !== d) return false; s = 0; for (let i = 0; i < 10; i++) s += parseInt(clean[i], 10) * (11 - i); d = 11 - (s % 11); if (d >= 10) d = 0; return parseInt(clean[10], 10) === d;
@@ -3953,6 +4005,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **gerarTokenAssinatura(contratoId: string, opts: { email?: string; cpf?: string; validadeDias?: number } = {})** — `src/services/contratoTemplateService.ts`
   ```
   token: string; url: string; expira_em: string
+  ```
+- **invalidateDomainCache(type?: DomainType)** — `src/services/dominioService.ts`
+  ```
+  if (type) { localCache.delete(type); } else { localCache.clear(); }
   ```
 - **validateCPF(cpf: string)** — `src/services/encryptionService.ts`
   ```
@@ -4010,6 +4066,18 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const config = etapa.config ?? {}; const slaHoras = config.sla_horas ?? 48; const started = execucao.sla_iniciado_em ?? execucao.updated_at; const deadlineMs = new Date(started).getTime() + slaHoras * 60 * 60 * 1000; const nowMs = Date.now(); const hoursRemaining = (deadlineMs - nowMs) / (60 * 60 * 1000); return { expired: nowMs > deadlineMs, hoursRemaining: Math.round(hoursRemaining * 10) / 10, deadlineUtc: new Date(deadlineMs).toISOString(), };
   ```
+- **round2(value: number)** — `src/services/folha/provisoesService.ts`
+  ```
+  return Math.round((value + Number.EPSILON) * 100) / 100;
+  ```
+- **calcularProvisaoColaborador(salarioBase: number)** — `src/services/folha/provisoesService.ts`
+  ```
+  const base = Number.isFinite(salarioBase) && salarioBase > 0 ? salarioBase : 0; const valor13 = round2(base / 12); const valorFerias = round2((base / 12) * (1 + TERCO_CONSTITUCIONAL)); const encargos = round2((valor13 + valorFerias) * ALIQUOTA_ENCARGOS_PROVISAO); return { valor_13_salario: valor13, valor_ferias: valorFerias, encargos_provisao: encargos, valor_total: round2(valor13 + valorFerias + encargos), };
+  ```
+- **calcularProvisoesMensais(empresaId: string, competencia: string)** — `src/services/folha/provisoesService.ts`
+  ```
+  if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant'); if (!competencia) throw new Error('competência obrigatória'); const { data: colaboradores, error } = await supabase .from('colaboradores') .select('id, salario_base, nome_completo') .eq('empresa_id', empresaId) .eq('status', 'ativo'); if (error) throw error; if (!colaboradores) return undefined; for (const colaborador of colaboradores as Array<Record<string, unknown>>) { const valores = calcularProvisaoColaborad …
+  ```
 - **gerarToken(empresaId: string, unidade: string, nome: string)** — `src/services/relogio/coletoresService.ts`
   ```
   exigirEmpresa(empresaId); const { data, error } = await supabase.rpc('gerar_token_coletor_ponto', { _empresa_id: empresaId, _unidade: unidade.trim(), _nome: nome.trim(), }); if (error) throw error; const linha = Array.isArray(data) ? data[0] : null; if (!linha?.token) throw new Error('O banco não devolveu o token do coletor.'); return { dispositivo_id: linha.dispositivo_id, token: linha.token };
@@ -4041,6 +4109,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **gerarComunicadoSindicato(input: ComunicadoColetivasInput)** — `src/utils/comunicadoFeriasColetivasPDF.ts`
   ```
   const { coletiva, empresa, sindicato, totalColaboradores } = input; const doc = baseDoc(); cabecalhoEmpresa(doc, empresa); const cidade = empresa.cidade || '__________'; const uf = empresa.uf || '__'; doc.setFont('helvetica', 'bold').setFontSize(12); doc.text('COMUNICADO DE FÉRIAS COLETIVAS — SINDICATO', 105, 45, { align: 'center' }); doc.setFont('helvetica', 'normal').setFontSize(9); doc.text('Fundamento legal: CLT art. 139, §2º', 105, 50, { align: 'center' }); doc.setFontSize(10); doc.text(`${ …
+  ```
+- **gerarEventosMensais(empresaId: string, competencia: string)** — `src/utils/esocialEventosPeriodicos.ts`
+  ```
+  const eventos = [ { tipo: 'S-1200', descricao: 'Remuneração' }, { tipo: 'S-1210', descricao: 'Pagamentos' }, { tipo: 'S-1280', descricao: 'Informações Complementares' }, ]; const results = []; for (const evt of eventos) { results.push( await criarEvento({ empresa_id: empresaId, tipo_evento: evt.tipo, competencia, dados: {}, // Em um cenário real, buscaria dados da folha }) ); } return results;
+  ```
+- **gerarEventosSST(empresaId: string, dados: { acidente?: PayloadEvento; exame?: PayloadEvento; riscos?: PayloadEvento })** — `src/utils/esocialEventosSST.ts`
+  ```
+  // Mapeamento de eventos de Saúde e Segurança do Trabalho const eventos = []; if (dados.acidente) { eventos.push( await criarEvento({ empresa_id: empresaId, tipo_evento: 'S-2210', dados: dados.acidente, }) ); } if (dados.exame) { eventos.push( await criarEvento({ empresa_id: empresaId, tipo_evento: 'S-2220', dados: dados.exame, }) ); } if (dados.riscos) { eventos.push( await criarEvento({ empresa_id: empresaId, tipo_evento: 'S-2240', dados: dados.riscos, }) ); } return eventos;
   ```
 - **gerarXmlESocial({ tipo, dados, empresa, ambiente = '2' }: ESocialXmlParams)** — `src/utils/esocialXmlGenerator.ts`
   ```
@@ -4621,9 +4697,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `valor_fgts: Math.round(salario * 0.08),` | `src/mocks/colaboradoresMock.ts` |
 | `valor_inss: Math.round(salario * 0.09),` | `src/mocks/colaboradoresMock.ts` |
 | `valor_irrf: Math.round(salario * 0.05),` | `src/mocks/colaboradoresMock.ts` |
+| `* 06:00 e 17:00, com a chegada forte das 08:00 (6 = 25% do total, o pico).` | `src/mocks/pontoFluxoMock.ts` |
 | `* → variações reais do mock: total +8%, dentro +8%, fora 0%, distância -12%` | `src/mocks/pontoGeoMock.ts` |
-| `transition={{ delay: 0.2 + i * 0.08 }}` | `src/pages/AssistenteIAPage.tsx` |
-| … +124 linhas — lista completa em `context.json` | |
+| … +143 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -4931,7 +5007,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `BLOCOS_CASCATA` | `3` | `src/components/turnos/DialogoConflitos.tsx` |
 | `BLOCOS_CASCATA` | `4` | `src/components/turnos/DialogoDetalhesEscala.tsx` |
 | `BLOCOS_CASCATA` | `3` | `src/components/turnos/DialogoDiaEscalas.tsx` |
-| … +243 linhas — lista completa em `context.json` | | |
+| … +253 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5014,6 +5090,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gcTime: 30 * 60 * 1000,` | `src/hooks/ferias/useReconciliacaoLogs.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/ferias/useReconciliacaoLogs.ts` |
 | `const TIMEOUT = 2000;` | `src/integrations/supabase/previewAuthStorage.ts` |
+| `window.setTimeout(() => verificar(true), 5000);` | `src/lib/detectorReactDuplicado.ts` |
 | `const diffDays = Math.max(0, Math.floor(diffMs / (1000 * 60 * 60 * 24)));` | `src/pages/DashboardPage.tsx` |
 | `const em30Dias = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString();` | `src/pages/DashboardPage.tsx` |
 | `gcTime: 15 * 60 * 1000,` | `src/pages/DashboardPage.tsx` |
@@ -5589,7 +5666,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Não foi possível copiar o código | `src/components/treinamentos/CertificadoDetalheDialog.tsx` |
 |        className= | `src/components/treinamentos/InscricoesPainel.tsx` |
 | Data/horário inválidos | `src/components/treinamentos/NovaTurmaDialog.tsx` |
-| … +729 linhas — lista completa em `context.json` | |
+| … +738 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5664,7 +5741,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (10577 testes em 839 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (10759 testes em 854 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5720,6 +5797,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/AcoesFeedback.test.ts` | 32 | perfilOperador (app_role real: admin\|gestor\|rh\|user) · mapeia os papéis administrativos e operacionais · papel ausente/desconhecido não vira permissão · podeValidarPotencial — exclusivo do RH … |
 | `src/components/__tests__/PagamentosComum.test.ts` | 32 | mapa status → etapa do fluxo · coloca cada status real em NO MÁXIMO uma das cinco etapas · mapeia a cadeia de aprovação como o quadro antigo (e deixa auditoria fora) · conta as etapas e fecha o total com o que está fora do fluxo … |
 | `src/components/__tests__/centralAuditoria.test.ts` | 32 | normalização · lê a linha legada (colunas no topo) · lê a linha nova (payload aninhado) · descarta linha sem id ou sem data … |
+| `src/components/recrutamento/__tests__/novaVagaRascunho.test.ts` | 32 | validarEtapa · aceita um rascunho completo na etapa 1 · exige título, departamento, contratação, senioridade e modalidade · cobra o mínimo de 3 caracteres no título … |
 | `src/pages/__tests__/OnboardingParidade.test.tsx` | 32 | PARIDADE — progresso, conclusão e contadores (mesma fixture) · percentual: a regra nova é idêntica à antiga em TODOS os registros · contadores do topo batem com o cálculo antigo da aba de Admissões · a divisão das abas (em andamento) bate com a régua antiga da Jornada … |
 | `src/components/__tests__/AuditoriaAdmissoesContent.test.tsx` | 31 | AuditoriaAdmissoesContent · renderiza os 4 KPI Cards no MESMO padrão do Dashboard de Admissões · coloca o tom semântico no ÍCONE e mantém o valor principal neutro · renderiza os 8 chips rápidos com a contagem real … |
 | `src/components/__tests__/FeedbacksDerivacoes.test.tsx` | 31 | feedbacksComum — tipo do feedback (texto livre) · normaliza os quatro tipos reais, aceitando caixa e rótulo por extenso · cai em gestor sem valor utilizável (nunca inventa categoria) · agrupa subordinado no chip de Gestor … |
@@ -5803,6 +5881,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/trainingImages/__tests__/guardrails.test.ts` | 20 | nenhuma conexão com a OpenAI nesta fase · não há endpoint, SDK ou chave da OpenAI no código do frontend · não há chamada de rede no módulo de provedor nem no serviço de solicitação · .env.example expõe apenas a flag de LEITURA, nunca uma chave de cliente … |
 | `src/services/trainingImages/__tests__/openaiProvider.test.ts` | 20 | configuração e chave · sem chave não se declara configurado e não chama fetch · recusa parâmetros fora do contrato antes de qualquer chamada · requisição e resposta … |
 | `src/utils/__tests__/pontoGeofencing.test.ts` | 20 | pontoGeofencing · distância e situação · mede a distância com a mesma fórmula do registro de ponto · descarta registros sem coordenada válida e recalcula a situação pelo raio atual · normaliza hora, iniciais e origem para os rótulos da tela … |
+| `src/calculators/__tests__/folhaCompleta.test.ts` | 19 | calcularFolhaCompleta · returns all top-level keys · proventos.totalProventos equals salarioBase when no extras · proventos.salarioBase is the original base … |
 | `src/components/__tests__/FeriasForm.test.tsx` | 19 | FeriasForm · não renderiza quando fechado · lista só colaboradores não desligados · envia a solicitação com datas e valores calculados e fecha o diálogo … |
 | `src/components/__tests__/LayoutPrimitives.test.tsx` | 19 | PageContainer · renders children · renders title when provided · renders description when provided … |
 | `src/components/__tests__/PendenciasAprovacao.test.tsx` | 19 | fila de aprovação — controles padronizados por vínculo · registro REAL com vínculo provado: Ver, Devolver e Aprovar habilitados (nesta ordem) · registro REAL SEM o vínculo: os controles continuam VISÍVEIS, porém desabilitados · registro REAL com vínculo não avaliável ( … |
@@ -5819,10 +5898,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/treinamentos/__tests__/certificadosDerivacoes.test.ts` | 18 | classificação de validade · preserva a regra atual: data nula = vitalício · não presume vitalício para data inválida · usa a janela de 30 dias já adotada pelo sistema … |
 | `src/components/turnos/__tests__/turnosCalendario.test.ts` | 18 | turnosCalendario · período · monta a semana de segunda a domingo a partir de qualquer dia dela · monta o mês inteiro (28 a 31 dias) · desloca a âncora por semana ou por mês … |
 | `src/constants/__tests__/regimes.test.ts` | 18 | REGIMES_TRIBUTARIOS · defines all 4 regime types · each regime has required fields · simples_nacional does NOT collect INSS patronal … |
+| `src/hooks/__tests__/useActionStateHelper.test.ts` | 18 | useFormActionState · inicializa com o estado fornecido · transiciona para pending durante execução · captura erros lançados pela action … |
 | `src/hooks/ferias/__tests__/useProgramacaoFerias.test.ts` | 18 | useProgramacaoFerias · uses ferias-programacao queryKey with ano and filters · is enabled when empresaId is present · returns data from query … |
 | `src/services/__tests__/baseService.test.ts` | 18 | BaseService.listar · returns data and total from supabase · returns empty data with total 0 when supabase returns null · queries page 2 with correct range offset … |
 | `src/services/__tests__/documentUploadService.test.ts` | 18 | documentUploadService · uploadDocumentFile · valida, envia o arquivo pro bucket e devolve o storage_path/meta · o primeiro segmento do path é sempre a empresa … |
 | `src/services/trainingImages/__tests__/briefing.test.ts` | 18 | briefing por assunto · panificação → padaria, fermentação e pães · segurança do trabalho → proteção e ambiente sinalizado · programação/tecnologia → software e ambiente técnico … |
+| `src/utils/__tests__/esocialEventos.test.ts` | 18 | gerarEventosMensais · creates exactly 3 events (S-1200, S-1210, S-1280) · creates S-1200 (Remuneração) event · creates S-1210 (Pagamentos) event … |
 | `src/utils/__tests__/pontoDuracao.test.ts` | 18 | pontoDuracao · minutosDeDuracao · converte HH:MM em minutos · ignora os segundos de HH:MM:SS (formato gravado pela edge function) … |
 | `src/utils/__tests__/uploadValidation.test.ts` | 18 | validateUploadFile · accepts a valid PDF file · accepts a valid JPEG image · throws when file exceeds size limit … |
 | `scripts/tests/inventario-banco.test.mjs` | 17 | banco.sql tem as secoes esperadas e cada uma devolve a coluna j · banco.sql so le: nenhum comando de escrita e nada do command do cron · banco.sql: nome de tabela entra escapado na regex de citada_no_banco · banco.sql: count(*) exato so sem RLS no caminho (tabela sem RLS ou papel que ignora RLS) … |
@@ -5837,6 +5918,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useNotificacoes.test.ts` | 17 | useNotificacoes · returns empty notificacoes initially · naoLidas count is 0 when all notificacoes are read · naoLidas counts unread notificacoes … |
 | `src/hooks/__tests__/usePcs.test.ts` | 17 | usePcsPlanos · lista planos da empresa atual · criar semeia os fatores da metodologia padrão no plano novo · atualizar delega ao service e toasta sucesso … |
 | `src/pages/__tests__/adminCatEdicao.test.ts` | 17 | podeEditarCat · permite editar CAT pendente sem protocolo nem envio · bloqueia status %s · bloqueia quando já há protocolo ou data de envio … |
+| `src/services/__tests__/automacaoService.test.ts` | 17 | automacaoService.notificarAniversariantes · does nothing when no aniversariantes found · creates notification for each aniversariante · sends WhatsApp message when colaborador has telefone … |
 | `src/services/__tests__/avaliacaoAprovacaoService.test.ts` | 17 | avaliação — RPCs reais de aprovação do gestor · enviar: chama  · enviar: recusa identificador fictício ANTES da rede · aprovar: envia decisão + justificativa + idempotência para a RPC … |
 | `src/services/tabelas/__tests__/adminService.test.ts` | 17 | logEnvioRelatoriosService · listar queries log_envio_relatorios · listar with empresaId filters via relatorios_agendados first · listar with empresaId returns [] when the empresa has no agendamentos … |
 | `src/services/tabelas/__tests__/documentosService.test.ts` | 17 | documentoTemplatesService · listar queries documento_templates · listar returns [] when data is null · criar calls insert on documento_templates … |
@@ -5852,6 +5934,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/colaboradores/__tests__/RecontratarColaboradorDialog.test.tsx` | 16 | RecontratarColaboradorDialog · mostra skeleton enquanto o resumo de vínculos carrega · não inventa  · mostra estado vazio honesto quando não há vínculo anterior … |
 | `src/hooks/__tests__/useGenericCrudHooks.test.ts` | 16 | useCargos · passes cargoService to useGenericCrud · exposes cargos as alias for items · criar injects empresa_id from empresaAtual … |
 | `src/hooks/__tests__/useToast.test.ts` | 16 | useToast reducer · ADD_TOAST · adds a toast to an empty state · prepends the newest toast (newest first) … |
+| `src/lib/detectorReactDuplicado.test.ts` | 16 | nomeDoModuloReact · reconhece os arquivos servidos pelo Vite para React e ReactDOM · funciona sem query string (URL limpa) · ignora URLs que não são módulos do React … |
 | `src/schemas/esocial/__tests__/rubricaValidator.test.ts` | 16 | validarRubricaESocial · returns valid for unknown codigo with correct required fields · errors when codigo is missing · errors when descricao is missing … |
 | `src/services/__tests__/backupService.test.ts` | 16 | exportarBackupCSV · returns blob, fileName and stats when data is present · fileName includes date from formatDateLocalISO · stats.tabelas equals the number of tables passed … |
 | `src/services/__tests__/contabilidadeService.test.ts` | 16 | contabilidadeService.listLancamentos · returns lancamentos ordered by data_lancamento desc · returns empty array when data is null · throws on DB error … |
@@ -5941,6 +6024,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/hooks/__tests__/useLocalStorage.test.ts` | 12 | useLocalStorage · returns initial value when key does not exist · returns stored value when key exists · stores value and updates state … |
 | `src/hooks/__tests__/useMediaQuery.test.ts` | 12 | useMediaQuery · returns initial match state · returns false when query does not match · updates when media query changes … |
 | `src/hooks/__tests__/useServerValidation.test.ts` | 12 | useServerValidation · returns handleServerError function · shows generic toast for unknown error · handles VALIDATION_ERROR with field errors … |
+| `src/mocks/gestaoMock/__tests__/dados.test.ts` | 12 | dataset do mock de demonstração (áreas operacionais) · nunca liga em ambiente de teste · não deixa tabela coberta vazia · reaproveita os mesmos 13 colaboradores fictícios dos outros mocks … |
 | `src/services/__tests__/authService.test.ts` | 12 | authService.forgotPassword · returns success when supabase auth succeeds · throws when supabase auth returns error · throws with fallback message when error has no message … |
 | `src/services/__tests__/contratacaoService.xss.test.ts` | 12 | contratacaoService.gerarTemplateContrato — regressão XSS · escapa payload malicioso em admissao.nome: %s · escapa payload em admissao.cargo e admissao.departamento · escapa payload dentro de metadata.endereco (input do candidato) … |
 | `src/services/__tests__/controleAcessoService.test.ts` | 12 | controleAcessoService.listar · returns all records without filter · returns empty array when data is null · applies empresa_id filter when provided … |
@@ -5961,14 +6045,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/GestaoDesligamentos.test.tsx` | 11 | GestaoDesligamentos — paginação, ordenação e etapa · mostra só a primeira página (5 de 7) e avança para a segunda · ordena por nome e troca quem aparece na primeira página · ordena por maior valor … |
 | `src/components/__tests__/GestaoPontoAnalytics.test.tsx` | 11 | GestaoPontoAnalytics · renders Painel de Gestão Estratégica title · renders subtitle text · renders IA Monitorando badge … |
 | `src/components/__tests__/MedidaContestacaoDialog.test.tsx` | 11 | MedidaContestacaoDialog · returns null when medida is null · does not render dialog content when open is false · renders dialog when open is true with medida … |
-| `src/components/__tests__/MobileBottomNav.test.tsx` | 11 | MobileBottomNav · renders nav with aria-label · renders Home link · renders Equipe link … |
-| `src/components/__tests__/MorningBriefing.test.tsx` | 11 | MorningBriefing · separa o cache por empresa e não consulta sem tenant selecionado · shows skeleton when loading · renders error state when error occurs … |
-| `src/components/__tests__/NineBoxTalentosDialog.test.tsx` | 11 | NineBoxTalentosDialog — a MESMA janela de  · monta véu, casca e conteúdo com a receita do  · tem o título do card e o ícone de destaque · não renderiza nada com a janela fechada … |
-| `src/components/__tests__/PontoCentralAjustesFiltros.test.tsx` | 11 | CentralAjustesFiltros — chips de status · renderiza os quatro filtros como pílulas do Design System · não usa mais ícones — a leitura é a bolinha colorida · pinta cada filtro com a cor do seu status (indicador, borda, fundo e texto) … |
-| `src/components/__tests__/PontoInconsistencyPanel.test.tsx` | 11 | PontoInconsistencyPanel · renders without crash when registros is empty · shows Insights de Inteligência when inconsistency detected · shows Resolução Assistida Ativa badge when inconsistencies exist … |
-| `src/components/__tests__/PontoTodayCard.test.tsx` | 11 | PontoTodayCard · renders Hoje title · shows empty state when no registro · renders Progresso da Jornada when registro present … |
-| `src/components/__tests__/QuickActionsGrid.test.tsx` | 11 | QuickActionsGrid · renders Ações Rápidas heading · renders Novo Colaborador action · renders Lançar Ponto action … |
-| … +539 linhas — lista completa em `context.json` | | |
+| … +554 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6003,7 +6080,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `invoke(` | `src/hooks/useCalcular13Salario.ts` |
 | `invoke(` | `src/hooks/useDocumentOCR.ts` |
 | `invoke(` | `src/hooks/useSystemHealth.ts` |
+| `invoke(` | `src/lib/functionsUrl.ts` |
 | `invoke(` | `src/lib/retry.ts` |
+| `notify_admins` | `src/mocks/gestaoMock/esquema.ts` |
+| `notify_user_on_approval` | `src/mocks/gestaoMock/esquema.ts` |
+| `notify_user_on_rejection` | `src/mocks/gestaoMock/esquema.ts` |
 | `invoke(` | `src/pages/AdminDiagnosticoMigracaoPage.tsx` |
 | `invoke(` | `src/pages/AuthCallbackPage.tsx` |
 | `invoke(` | `src/pages/LoginPage.tsx` |
@@ -6012,6 +6093,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `notify_user_on_rejection` | `src/schemas/tableColumns.ts` |
 | `invoke(` | `src/services/contratacaoService.ts` |
 | `invoke(` | `src/services/contratoTemplateService.ts` |
+| `invoke(` | `src/services/dominioService.ts` |
 | `invoke(` | `src/services/edgeFunctionsService.ts` |
 | `invoke(` | `src/services/esocialService.ts` |
 | `invoke(` | `src/services/folhaPagamentoService.ts` |
@@ -6336,4 +6418,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * HABILITAÇÃO (regra ÚNICA, a MESMA do servidor — `pode_aprovar_colaborador` | `src/components/avaliacao/feedbackCanonico.ts` |
 | ENCAMINHAMENTO (RH/admin) — visível apenas para quem pode encaminhar E na | `src/components/avaliacao/feedbackCanonico.ts` |
 | VALIDAÇÃO DO POTENCIAL (RH) — controle LEGADO. O fluxo atual termina na | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1101 linhas — lista completa em `context.json` | |
+| … +1135 linhas — lista completa em `context.json` | |

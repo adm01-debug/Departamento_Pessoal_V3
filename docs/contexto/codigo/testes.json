@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 884,
+ "total": 899,
  "por_tipo": {
   "contrato": 4,
   "e2e": 36,
   "pytest": 3,
-  "unit": 839
+  "unit": 854
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 745
+   "arquivos": 759
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 80
+   "arquivos": 81
   },
   {
    "padrao": "e2e/",
@@ -612,6 +612,15 @@
     "src/calculators/trabalhista-base.ts"
    ],
    "casos": 32
+  },
+  {
+   "arquivo": "src/calculators/__tests__/folhaCompleta.test.ts",
+   "tipo": "unit",
+   "linhas": 114,
+   "testa": [
+    "src/calculators/folhaCompleta.ts"
+   ],
+   "casos": 17
   },
   {
    "arquivo": "src/calculators/__tests__/impostos.test.ts",
@@ -4434,6 +4443,15 @@
    "casos": 17
   },
   {
+   "arquivo": "src/components/recrutamento/__tests__/novaVagaRascunho.test.ts",
+   "tipo": "unit",
+   "linhas": 220,
+   "testa": [
+    "src/components/recrutamento/novaVagaRascunho.ts"
+   ],
+   "casos": 23
+  },
+  {
    "arquivo": "src/components/recrutamento/__tests__/PipelineBoard.test.tsx",
    "tipo": "unit",
    "linhas": 252,
@@ -4973,6 +4991,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/hooks/__tests__/useActionStateHelper.test.ts",
+   "tipo": "unit",
+   "linhas": 295,
+   "testa": [
+    "src/hooks/useActionStateHelper.ts"
+   ],
+   "casos": 14
+  },
+  {
    "arquivo": "src/hooks/__tests__/useAdmissaoWorkflow.test.ts",
    "tipo": "unit",
    "linhas": 92,
@@ -5079,6 +5106,15 @@
     "src/hooks/useCalcular13Salario.ts"
    ],
    "casos": 11
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useCalculoFeriasPreview.test.ts",
+   "tipo": "unit",
+   "linhas": 80,
+   "testa": [
+    "src/hooks/useCalculoFeriasPreview.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/useCalculoFolha.test.ts",
@@ -6000,6 +6036,55 @@
    "casos": 26
   },
   {
+   "arquivo": "src/lib/detectorReactDuplicado.test.ts",
+   "tipo": "unit",
+   "linhas": 138,
+   "testa": [
+    "src/lib/detectorReactDuplicado.ts"
+   ],
+   "casos": 13
+  },
+  {
+   "arquivo": "src/mocks/__tests__/layoutMockAjustes.test.ts",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "src/components/ponto/centralAjustes.ts",
+    "src/mocks/layoutMock/dados.ts",
+    "src/utils/dateLocal.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/mocks/__tests__/pontoFluxoMock.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "src/mocks/pontoFluxoMock.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/mocks/__tests__/pontoGeoDistribuicao.test.ts",
+   "tipo": "unit",
+   "linhas": 68,
+   "testa": [
+    "src/mocks/layoutMock/dados.ts",
+    "src/utils/pontoGeofencing.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/mocks/gestaoMock/__tests__/dados.test.ts",
+   "tipo": "unit",
+   "linhas": 95,
+   "testa": [
+    "src/mocks/gestaoMock/dados.ts",
+    "src/mocks/gestaoMock/gate.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "src/pages/__tests__/AdminAgendamentoExamesPage.test.tsx",
    "tipo": "unit",
    "linhas": 103,
@@ -6452,6 +6537,16 @@
    "casos": 9
   },
   {
+   "arquivo": "src/services/__tests__/automacaoService.test.ts",
+   "tipo": "unit",
+   "linhas": 228,
+   "testa": [
+    "src/services/automacaoService.ts",
+    "src/utils/dateLocal.ts"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "src/services/__tests__/avaliacaoAprovacaoService.test.ts",
    "tipo": "unit",
    "linhas": 241,
@@ -6576,6 +6671,16 @@
     "src/services/catalogoCursoService.ts"
    ],
    "casos": 29
+  },
+  {
+   "arquivo": "src/services/__tests__/cnabLayoutService.test.ts",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "src/services/cnabLayoutService.ts",
+    "src/services/cnabService.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/services/__tests__/cnabService.test.ts",
@@ -7177,6 +7282,15 @@
    "casos": 14
   },
   {
+   "arquivo": "src/services/folha/__tests__/provisoesService.test.ts",
+   "tipo": "unit",
+   "linhas": 110,
+   "testa": [
+    "src/services/folha/provisoesService.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/services/tabelas/__tests__/adminService.test.ts",
    "tipo": "unit",
    "linhas": 194,
@@ -7480,6 +7594,34 @@
     "src/utils/desligamentoExcel.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/utils/__tests__/esocialEventos.test.ts",
+   "tipo": "unit",
+   "linhas": 147,
+   "testa": [
+    "src/utils/esocialEventosPeriodicos.ts",
+    "src/utils/esocialEventosSST.ts"
+   ],
+   "casos": 16
+  },
+  {
+   "arquivo": "src/utils/__tests__/esocialEventosPeriodicos.test.ts",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "src/utils/esocialEventosPeriodicos.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/utils/__tests__/esocialEventosSST.test.ts",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [
+    "src/utils/esocialEventosSST.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/utils/__tests__/esocialXmlGenerator.test.ts",
@@ -8222,6 +8364,7 @@
   "scripts/validate-canonical-db-url.mjs": 1,
   "src/calculators/auditHelper.ts": 1,
   "src/calculators/beneficios.ts": 2,
+  "src/calculators/folhaCompleta.ts": 1,
   "src/calculators/impostos.ts": 3,
   "src/calculators/rescisao.ts": 3,
   "src/calculators/tabelas.ts": 1,
@@ -8561,7 +8704,7 @@
   "src/components/ponto/PontoStreakCard.tsx": 1,
   "src/components/ponto/PontoTodayCard.tsx": 1,
   "src/components/ponto/PontoWeekSummary.tsx": 1,
-  "src/components/ponto/centralAjustes.ts": 4,
+  "src/components/ponto/centralAjustes.ts": 5,
   "src/components/ponto/centralAuditoria.ts": 3,
   "src/components/ponto/relogio/JustificativasRelogioTab.tsx": 1,
   "src/components/ponto/relogio/RelogiosPanel.tsx": 1,
@@ -8600,6 +8743,7 @@
   "src/components/recrutamento/animacaoDetalheVaga.ts": 1,
   "src/components/recrutamento/candidatosComum.ts": 1,
   "src/components/recrutamento/competenciasComum.ts": 1,
+  "src/components/recrutamento/novaVagaRascunho.ts": 1,
   "src/components/recrutamento/pipelineDragDrop.ts": 1,
   "src/components/recrutamento/pipelineEtapas.ts": 1,
   "src/components/recrutamento/vagasComum.ts": 2,
@@ -8697,6 +8841,7 @@
   "src/hooks/index.ts": 3,
   "src/hooks/use-mobile.tsx": 1,
   "src/hooks/use-stagger-cards.ts": 1,
+  "src/hooks/useActionStateHelper.ts": 1,
   "src/hooks/useAdmissaoWorkflow.ts": 1,
   "src/hooks/useAdmissoes.ts": 1,
   "src/hooks/useAfastamentos.ts": 4,
@@ -8710,6 +8855,7 @@
   "src/hooks/useBeneficiosColaborador.ts": 2,
   "src/hooks/useBruteForceProtection.ts": 1,
   "src/hooks/useCalcular13Salario.ts": 2,
+  "src/hooks/useCalculoFeriasPreview.ts": 1,
   "src/hooks/useCalculoFolha.ts": 1,
   "src/hooks/useCargos.ts": 2,
   "src/hooks/useColaboradorDetalhes.ts": 16,
@@ -8796,6 +8942,7 @@
   "src/lib/avatarTons.ts": 1,
   "src/lib/circuitBreaker.ts": 2,
   "src/lib/cursor.ts": 1,
+  "src/lib/detectorReactDuplicado.ts": 1,
   "src/lib/masks.ts": 1,
   "src/lib/motionMode.ts": 1,
   "src/lib/organogramaTree.ts": 4,
@@ -8803,7 +8950,11 @@
   "src/lib/reciboAssinaturaPdf.ts": 1,
   "src/lib/retry.ts": 2,
   "src/lib/utils.ts": 1,
+  "src/mocks/gestaoMock/dados.ts": 1,
+  "src/mocks/gestaoMock/gate.ts": 1,
+  "src/mocks/layoutMock/dados.ts": 2,
   "src/mocks/pontoAuditoriaMock.ts": 1,
+  "src/mocks/pontoFluxoMock.ts": 1,
   "src/mocks/pontoGeoMock.ts": 2,
   "src/pages/AdminAgendamentoExamesPage.tsx": 1,
   "src/pages/AdminExtintoresPage.tsx": 1,
@@ -8854,6 +9005,7 @@
   "src/services/auditoriaAdmissoesService.ts": 1,
   "src/services/auditoriaService.ts": 2,
   "src/services/authService.ts": 1,
+  "src/services/automacaoService.ts": 1,
   "src/services/avaliacaoService.ts": 4,
   "src/services/backupService.ts": 1,
   "src/services/bancoHorasConfigService.ts": 2,
@@ -8865,7 +9017,8 @@
   "src/services/canalContabilidadeService.ts": 1,
   "src/services/cargoService.ts": 1,
   "src/services/catalogoCursoService.ts": 1,
-  "src/services/cnabService.ts": 2,
+  "src/services/cnabLayoutService.ts": 1,
+  "src/services/cnabService.ts": 3,
   "src/services/colaboradorDetalhesService.ts": 2,
   "src/services/colaboradorLotacaoService.ts": 1,
   "src/services/colaboradorService.ts": 2,
@@ -8889,6 +9042,7 @@
   "src/services/faltasService.ts": 1,
   "src/services/feriasService.ts": 1,
   "src/services/folha/calculoLoteService.ts": 1,
+  "src/services/folha/provisoesService.ts": 1,
   "src/services/folhaPagamentoService.ts": 1,
   "src/services/folhaService.ts": 1,
   "src/services/historicoContratoService.ts": 1,
@@ -8946,8 +9100,10 @@
   "src/utils/calculoFerias.ts": 1,
   "src/utils/comunicadoFeriasColetivasPDF.ts": 1,
   "src/utils/cursorPagination.ts": 1,
-  "src/utils/dateLocal.ts": 10,
+  "src/utils/dateLocal.ts": 12,
   "src/utils/desligamentoExcel.ts": 1,
+  "src/utils/esocialEventosPeriodicos.ts": 2,
+  "src/utils/esocialEventosSST.ts": 2,
   "src/utils/esocialXmlGenerator.ts": 1,
   "src/utils/evaluationPDF.ts": 1,
   "src/utils/feriasPDF.ts": 2,
@@ -8966,7 +9122,7 @@
   "src/utils/piiMask.ts": 5,
   "src/utils/pontoDuracao.ts": 1,
   "src/utils/pontoEquipe.ts": 1,
-  "src/utils/pontoGeofencing.ts": 2,
+  "src/utils/pontoGeofencing.ts": 3,
   "src/utils/regrasSolicitacaoFerias.ts": 1,
   "src/utils/rescisaoCalc.ts": 2,
   "src/utils/rescisaoPDF.ts": 1,
@@ -9127,6 +9283,7 @@
    "src/components/ui/use-toast.ts",
    "src/hooks/useColetoresPonto.ts",
    "src/hooks/useEntradaCardConcluida.ts",
+   "src/hooks/useFeriasCursor.ts",
    "src/hooks/useIndicadoresPessoal.ts",
    "src/hooks/useJornadaOnboarding.ts",
    "src/hooks/usePontoDashboard.ts",
@@ -9134,7 +9291,8 @@
    "src/hooks/useVinculos.ts",
    "src/i18n/useTranslation.ts",
    "src/providers/index.ts",
-   "src/providers/ThemeProvider.tsx"
+   "src/providers/ThemeProvider.tsx",
+   "src/services/metabaseService.ts"
   ],
   "edges": [
    "adiantamento-salarial",

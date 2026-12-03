@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1450,
- "arestas": 7140,
+ "nos": 1478,
+ "arestas": 7176,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 282
+   "importado_por": 285
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -46,7 +46,7 @@
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
-   "importado_por": 138
+   "importado_por": 139
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/utils/dateLocal.ts",
-   "importado_por": 76
+   "importado_por": 81
   },
   {
    "arquivo": "supabase/functions/_shared/contract.ts",
@@ -97,12 +97,12 @@
    "importado_por": 62
   },
   {
-   "arquivo": "supabase/functions/_shared/sentry.ts",
-   "importado_por": 57
+   "arquivo": "src/services/loggerService.ts",
+   "importado_por": 58
   },
   {
-   "arquivo": "src/services/loggerService.ts",
-   "importado_por": 56
+   "arquivo": "supabase/functions/_shared/sentry.ts",
+   "importado_por": 57
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -141,12 +141,12 @@
    "importado_por": 40
   },
   {
-   "arquivo": "src/types/entities.ts",
+   "arquivo": "src/services/index.ts",
    "importado_por": 40
   },
   {
-   "arquivo": "src/services/index.ts",
-   "importado_por": 39
+   "arquivo": "src/types/entities.ts",
+   "importado_por": 40
   },
   {
    "arquivo": "src/lib/motionMode.ts",
@@ -202,12 +202,15 @@
   "lighthouserc.cjs",
   "public/sw-custom.js",
   "src/assets/index.ts",
+  "src/calculators/folhaCompleta.ts",
   "src/components/admissoes/OnboardingDashboard.tsx",
   "src/components/animate-ui/components/animate/tabs.tsx",
   "src/components/auth/index.ts",
   "src/components/avaliacao/NineBoxMatrix.tsx",
+  "src/components/calculadoraRescisao/rescisaoView.ts",
   "src/components/colaboradores/index.ts",
   "src/components/dashboard/SectionHeader.tsx",
+  "src/components/dashboard/arcoDonutMotion.ts",
   "src/components/index.ts",
   "src/components/layout/Breadcrumb.tsx",
   "src/components/layout/Column.tsx",
@@ -225,6 +228,7 @@
   "src/components/notifications/NotificationCenter.tsx",
   "src/components/notifications/index.ts",
   "src/components/ponto/PontoLeaderboard.tsx",
+  "src/components/recrutamento/novaVagaRascunho.ts",
   "src/components/ui/data-table.tsx",
   "src/components/ui/form.tsx",
   "src/components/ui/masked-input.tsx",
@@ -232,12 +236,28 @@
   "src/components/ui/sidebar.tsx",
   "src/components/ui/use-toast.ts",
   "src/constants/workflow-status.ts",
-  "src/hooks/validators.ts",
+  "src/hooks/useActionStateHelper.ts",
+  "src/hooks/useCalculoFeriasPreview.ts",
+  "src/hooks/useFeriasCursor.ts",
   "src/i18n/useTranslation.ts",
   "src/integrations/supabase/index.ts",
+  "src/lib/detectorReactDuplicado.ts",
+  "src/lib/functionsUrl.ts",
+  "src/mocks/gestaoMock/index.ts",
+  "src/mocks/layoutMock/index.ts",
+  "src/mocks/pontoFluxoMock.ts",
+  "src/schemas/ponto.ts",
+  "src/services/automacaoService.ts",
+  "src/services/cnabLayoutService.ts",
+  "src/services/dominioAlterdataService.ts",
+  "src/services/dominioService.ts",
   "src/services/encryptionService.ts",
+  "src/services/folha/provisoesService.ts",
+  "src/services/metabaseService.ts",
   "src/setupTests.ts",
   "src/utils/cursorPagination.ts",
+  "src/utils/esocialEventosPeriodicos.ts",
+  "src/utils/esocialEventosSST.ts",
   "supabase/functions/backup-automatico/config.ts",
   "supabase/functions/calcular-13-salario/config.ts",
   "supabase/functions/calcular-ferias/config.ts",
@@ -284,7 +304,7 @@
   {
    "modulo": "utils",
    "depende_de": 5,
-   "importado_por": 39
+   "importado_por": 40
   },
   {
    "modulo": "lib",

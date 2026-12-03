@@ -188,6 +188,10 @@
    "src/calculators/impostos.ts",
    "src/calculators/tabelas.ts"
   ],
+  "src/calculators/folhaCompleta.ts": [
+   "src/calculators/beneficios.ts",
+   "src/calculators/impostos.ts"
+  ],
   "src/calculators/impostos.ts": [
    "src/calculators/tabelas.ts"
   ],
@@ -1215,6 +1219,9 @@
    "src/components/ui/card.tsx",
    "src/integrations/supabase/types.ts"
   ],
+  "src/components/calculadoraRescisao/rescisaoView.ts": [
+   "src/utils/rescisaoCalc.ts"
+  ],
   "src/components/colaborador-detalhes/ASOTab.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -2102,6 +2109,9 @@
    "src/components/ui/module-skeleton.tsx",
    "src/lib/utils.ts",
    "src/services/tabelasComplementaresService.ts"
+  ],
+  "src/components/dashboard/arcoDonutMotion.ts": [
+   "src/components/dashboard/donutMotion.ts"
   ],
   "src/components/dashboard/index.ts": [
    "src/components/dashboard/AnalyticsSection.tsx",
@@ -5532,6 +5542,10 @@
   "src/hooks/use-mobile.tsx": [
    "src/hooks/useMountEffects.ts"
   ],
+  "src/hooks/useActionStateHelper.ts": [
+   "src/hooks/validators.ts",
+   "src/utils/toError.ts"
+  ],
   "src/hooks/useAdmissaoWorkflow.ts": [
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
@@ -5590,6 +5604,9 @@
   "src/hooks/useCalcular13Salario.ts": [
    "src/integrations/supabase/client.ts",
    "src/utils/safeError.ts"
+  ],
+  "src/hooks/useCalculoFeriasPreview.ts": [
+   "src/utils/calculoFerias.ts"
   ],
   "src/hooks/useCalculoFolha.ts": [
    "src/integrations/supabase/client.ts",
@@ -5753,6 +5770,11 @@
    "src/hooks/useNotificacoes.ts",
    "src/services/index.ts",
    "src/utils/safeError.ts"
+  ],
+  "src/hooks/useFeriasCursor.ts": [
+   "src/hooks/useEmpresas.ts",
+   "src/services/index.ts",
+   "src/types/pagination.ts"
   ],
   "src/hooks/useFolha.ts": [
    "src/hooks/useEmpresas.ts",
@@ -6045,6 +6067,29 @@
    "src/components/avaliacao/nineBoxModo.ts",
    "src/mocks/colaboradoresMock.ts",
    "src/utils/dateLocal.ts"
+  ],
+  "src/mocks/gestaoMock/dados.ts": [
+   "src/mocks/colaboradoresMock.ts",
+   "src/mocks/gestaoMock/esquema.ts",
+   "src/mocks/layoutMock/dados.ts",
+   "src/mocks/layoutMock/postgrest.ts",
+   "src/utils/dateLocal.ts"
+  ],
+  "src/mocks/gestaoMock/index.ts": [
+   "src/mocks/gestaoMock/dados.ts",
+   "src/mocks/gestaoMock/gate.ts",
+   "src/mocks/layoutMock/dados.ts",
+   "src/mocks/layoutMock/postgrest.ts"
+  ],
+  "src/mocks/layoutMock/dados.ts": [
+   "src/mocks/colaboradoresMock.ts",
+   "src/mocks/layoutMock/postgrest.ts",
+   "src/utils/dateLocal.ts"
+  ],
+  "src/mocks/layoutMock/index.ts": [
+   "src/mocks/layoutMock/dados.ts",
+   "src/mocks/layoutMock/gate.ts",
+   "src/mocks/layoutMock/postgrest.ts"
   ],
   "src/mocks/pesquisasClimaMock.ts": [
    "src/mocks/colaboradoresMock.ts"
@@ -8198,6 +8243,12 @@
    "src/integrations/supabase/client.ts",
    "src/utils/passwordPolicy.ts"
   ],
+  "src/services/automacaoService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/services/notificacoesService.ts",
+   "src/services/whatsappService.ts",
+   "src/utils/dateLocal.ts"
+  ],
   "src/services/avaliacaoService.ts": [
    "src/components/avaliacao/escritaOperacional.ts",
    "src/integrations/supabase/client.ts"
@@ -8259,6 +8310,9 @@
    "src/integrations/supabase/database.types.ts",
    "src/schemas/cursos.ts",
    "src/schemas/validate.ts"
+  ],
+  "src/services/cnabLayoutService.ts": [
+   "src/services/cnabService.ts"
   ],
   "src/services/cnabService.ts": [
    "src/integrations/supabase/client.ts",
@@ -8345,6 +8399,10 @@
    "src/services/baseService.ts",
    "src/types/entities.ts"
   ],
+  "src/services/dominioService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/services/loggerService.ts"
+  ],
   "src/services/edgeFunctionsService.ts": [
    "src/integrations/supabase/client.ts",
    "src/lib/circuitBreaker.ts",
@@ -8402,6 +8460,9 @@
    "src/utils/folha/pontoIntegracaoUtils.ts",
    "src/utils/folhaCalc.ts",
    "src/utils/safeError.ts"
+  ],
+  "src/services/folha/provisoesService.ts": [
+   "src/integrations/supabase/client.ts"
   ],
   "src/services/folhaPagamentoService.ts": [
    "src/integrations/supabase/client.ts",
@@ -8504,6 +8565,9 @@
    "src/integrations/supabase/client.ts",
    "src/schemas/validate.ts",
    "src/types/medidasDisciplinares.ts"
+  ],
+  "src/services/metabaseService.ts": [
+   "src/services/loggerService.ts"
   ],
   "src/services/notificacoesService.ts": [
    "src/integrations/supabase/client.ts",
@@ -8778,6 +8842,12 @@
    "src/services/desligamentoService.ts",
    "src/utils/dateLocal.ts",
    "src/utils/importacao/excelDownload.ts"
+  ],
+  "src/utils/esocialEventosPeriodicos.ts": [
+   "src/services/esocialService.ts"
+  ],
+  "src/utils/esocialEventosSST.ts": [
+   "src/services/esocialService.ts"
   ],
   "src/utils/esocialXmlGenerator.ts": [
    "src/integrations/supabase/types.ts"

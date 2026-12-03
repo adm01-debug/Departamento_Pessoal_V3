@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2188)",
+   "TypeScript (2231)",
    "SQL (1359)",
    "Markdown (382)",
    "JavaScript (137)",
@@ -1657,7 +1657,16 @@
    "VITE_COLABORADORES_MOCK",
    "VITE_DESEMPENHO_MOCK",
    "VITE_E2E_BYPASS_MFA",
+   "VITE_GESTAO_MOCK",
    "VITE_HOMOLOG_ORIGEM",
+   "VITE_LAYOUT_MOCK",
+   "VITE_METABASE_DASHBOARD_ESOCIAL",
+   "VITE_METABASE_DASHBOARD_FOLHA",
+   "VITE_METABASE_DASHBOARD_PASSIVO",
+   "VITE_METABASE_DASHBOARD_RH",
+   "VITE_METABASE_SECRET_KEY",
+   "VITE_METABASE_SITE_URL",
+   "VITE_METABASE_URL",
    "VITE_NINEBOX_MODO_REAL",
    "VITE_PDI_MOCK",
    "VITE_PESQUISAS_MOCK",
@@ -1772,7 +1781,16 @@
    "VITE_COLABORADORES_MOCK",
    "VITE_DESEMPENHO_MOCK",
    "VITE_E2E_BYPASS_MFA",
+   "VITE_GESTAO_MOCK",
    "VITE_HOMOLOG_ORIGEM",
+   "VITE_LAYOUT_MOCK",
+   "VITE_METABASE_DASHBOARD_ESOCIAL",
+   "VITE_METABASE_DASHBOARD_FOLHA",
+   "VITE_METABASE_DASHBOARD_PASSIVO",
+   "VITE_METABASE_DASHBOARD_RH",
+   "VITE_METABASE_SECRET_KEY",
+   "VITE_METABASE_SITE_URL",
+   "VITE_METABASE_URL",
    "VITE_NINEBOX_MODO_REAL",
    "VITE_PDI_MOCK",
    "VITE_PESQUISAS_MOCK",
@@ -1919,6 +1937,10 @@
     "arquivos": 3
    },
    {
+    "host": "example.invalid",
+    "arquivos": 3
+   },
+   {
     "host": "tile.openstreetmap.org",
     "arquivos": 3
    },
@@ -1928,10 +1950,6 @@
    },
    {
     "host": "brasilapi.com.br",
-    "arquivos": 2
-   },
-   {
-    "host": "example.invalid",
     "arquivos": 2
    },
    {
@@ -2044,6 +2062,10 @@
    },
    {
     "host": "exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "exemplo.invalid",
     "arquivos": 1
    },
    {
@@ -2161,6 +2183,7 @@
    "TRAINING_IMAGE_DISPATCH_SECRET",
    "TURNSTILE_SECRET_KEY",
    "VITE_AUTH_GOOGLE_ENABLED",
+   "VITE_METABASE_SECRET_KEY",
    "VITE_SENTRY_DSN",
    "VITE_SENTRY_ORG",
    "VITE_SENTRY_PROJECT",

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `02a8e65ae1` · branch `main` · 2026-12-01 20:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `23e564bcd0` · branch `main` · 2026-12-03 11:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `pcs_avaliacoes_cargo` | Cargo evaluation whose total is always calculated by a trigger. | 10 colunas | migration |
 | `pcs_fatores` | Server-validated weighted PCS factors and allowed scores. | 9 colunas | migration |
-| … +446 linhas — lista completa em `context.json` | | | |
+| … +457 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -370,6 +370,8 @@
 | status | valor `all` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/ferias/useProgramacaoFerias.ts`<br>`compara:src/pages/ColaboradoresPage.tsx`<br>`compara:src/services/colaboradorService.ts`<br>`compara:src/services/feriasService.ts` |
 | status | valor `Estado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/i18n/index.ts` |
 | status | valor `aguardando_inicio` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/treinamentosMock.ts` |
+| status | valor `contabilizado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/gestaoMock/dados.ts` |
+| status | valor `planejada` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/layoutMock/dados.ts` |
 | status | valor `idle` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/AdminDiagnosticoMigracaoPage.tsx` |
 | status | valor `running` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/AdminDiagnosticoMigracaoPage.tsx`<br>`escreve:src/pages/AdminDiagnosticoMigracaoPage.tsx` |
 | status | valor `fail` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/AdminDiagnosticoMigracaoPage.tsx`<br>`escreve:src/pages/AdminDiagnosticoMigracaoPage.tsx` |
@@ -645,9 +647,7 @@
 | segurança | função `sst_regimento_publicar` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sugerir_proxima_medida` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `trg_audit_status_change` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `trg_contab_msg_bump_thread` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `trg_contrato_token_auditar` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +44 linhas — lista completa em `context.json` | | |
+| … +46 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 128,
+ "total": 132,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -854,6 +854,27 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useActionStateHelper.ts",
+   "hooks_exportados": [
+    "useActionState",
+    "useFormActionState"
+   ],
+   "linhas": 115,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useFormActionStateFallback",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useAdmissaoWorkflow.ts",
    "hooks_exportados": [
     "useAdmissaoWorkflow"
@@ -1183,6 +1204,24 @@
     "src/components/folha/Simulador13Dialog.tsx"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useCalculoFeriasPreview.ts",
+   "hooks_exportados": [
+    "useCalculoFeriasPreview"
+   ],
+   "linhas": 35,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMemo"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useCalculoFolha.ts",
@@ -1803,7 +1842,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 132,
+   "usado_por": 133,
    "usado_por_arquivos": [
     "src/components/admissoes/AdmissoesKanban.tsx",
     "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
@@ -2020,6 +2059,27 @@
     "src/pages/FeriasPage.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useFeriasCursor.ts",
+   "hooks_exportados": [
+    "useFeriasCursor"
+   ],
+   "linhas": 108,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useEmpresas",
+    "useQuery",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useFolha.ts",
@@ -3544,6 +3604,22 @@
     "src/components/ui/theme-toggle.tsx",
     "src/providers/index.ts"
    ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/services/metabaseService.ts",
+   "hooks_exportados": [
+    "useMetabaseEmbed"
+   ],
+   "linhas": 156,
+   "dominio": "services",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   }
  ]

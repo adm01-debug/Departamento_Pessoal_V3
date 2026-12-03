@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "02a8e65ae187d1e8c5b629f898571d9462f8e923",
+  "commit": "23e564bcd01fde179b107c60179775c71dc3b91f",
   "branch": "main",
-  "data_commit": "2026-12-01T16:15:57-03:00",
+  "data_commit": "2026-12-03T08:37:40-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "23e564b",
+    "data": "2026-12-03",
+    "assunto": "feat: preserva modulos orfaos do agente Muri (34 arquivos, 138 testes verdes) (#953)"
+   },
    {
     "sha": "02a8e65",
     "data": "2026-12-01",
@@ -126,18 +131,13 @@
     "sha": "6fdcd20",
     "data": "2026-11-26",
     "assunto": "feat: expõe indicadores de pessoal das MVs de dashboard (RPC com guarda de tenant + tela) (#911)"
-   },
-   {
-    "sha": "76140dc",
-    "data": "2026-11-26",
-    "assunto": "fix: invariantes do canônico voltam a rodar (limite de 100 args) (#910)"
    }
   ],
-  "arquivos_mudados_7d": 358,
+  "arquivos_mudados_7d": 174,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 391
+    "mudancas": 390
    },
    {
     "pasta": "src/components/ui",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 104
+    "mudancas": 106
    },
    {
     "pasta": "src/components/avaliacao",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 90
+    "mudancas": 92
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/recrutamento",
-    "mudancas": 66
+    "mudancas": 68
    },
    {
     "pasta": "src/components/treinamentos",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "pasta": "src/pages/__tests__",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 35
+    "mudancas": 38
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4308,
-  "arquivos_codigo": 2332,
-  "linhas_codigo": 472503,
+  "arquivos_total": 4351,
+  "arquivos_codigo": 2375,
+  "linhas_codigo": 482004,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 98,
-  "modulos": 87,
+  "modulos": 88,
   "componentes": 718,
-  "hooks": 128,
+  "hooks": 132,
   "edge_functions": 68,
   "tabelas": 438,
   "migrations": 1285,
   "cron_jobs": 43,
-  "testes": 884,
+  "testes": 899,
   "workflows": 21,
   "scripts": 138,
   "docs_md": 382
@@ -639,12 +639,12 @@
    "linhas": 3
   },
   "src/calculators": {
-   "arquivos": 16,
-   "linhas": 2201
+   "arquivos": 18,
+   "linhas": 2468
   },
   "src/components": {
-   "arquivos": 1170,
-   "linhas": 223613
+   "arquivos": 1174,
+   "linhas": 224479
   },
   "src/constants": {
    "arquivos": 7,
@@ -659,8 +659,8 @@
    "linhas": 176
   },
   "src/hooks": {
-   "arquivos": 211,
-   "linhas": 24794
+   "arquivos": 216,
+   "linhas": 25427
   },
   "src/i18n": {
    "arquivos": 2,
@@ -671,16 +671,16 @@
    "linhas": 26739
   },
   "src/lib": {
-   "arquivos": 22,
-   "linhas": 2743
+   "arquivos": 25,
+   "linhas": 3351
   },
   "src/main.tsx": {
    "arquivos": 1,
    "linhas": 213
   },
   "src/mocks": {
-   "arquivos": 6,
-   "linhas": 4291
+   "arquivos": 19,
+   "linhas": 9653
   },
   "src/pages": {
    "arquivos": 149,
@@ -691,12 +691,12 @@
    "linhas": 78
   },
   "src/schemas": {
-   "arquivos": 33,
-   "linhas": 8883
+   "arquivos": 34,
+   "linhas": 8897
   },
   "src/services": {
-   "arquivos": 199,
-   "linhas": 42540
+   "arquivos": 208,
+   "linhas": 43857
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -711,12 +711,12 @@
    "linhas": 276
   },
   "src/types": {
-   "arquivos": 13,
-   "linhas": 889
+   "arquivos": 14,
+   "linhas": 973
   },
   "src/utils": {
-   "arquivos": 77,
-   "linhas": 10149
+   "arquivos": 82,
+   "linhas": 10499
   },
   "stylelint.config.js": {
    "arquivos": 1,
@@ -769,6 +769,10 @@
    "linhas": 2183
   },
   {
+   "arquivo": "src/mocks/gestaoMock/dados.ts",
+   "linhas": 2082
+  },
+  {
    "arquivo": "src/mocks/colaboradoresMock.ts",
    "linhas": 1988
   },
@@ -787,6 +791,10 @@
   {
    "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
    "linhas": 1582
+  },
+  {
+   "arquivo": "src/mocks/layoutMock/dados.ts",
+   "linhas": 1503
   },
   {
    "arquivo": "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
@@ -847,23 +855,15 @@
   {
    "arquivo": "src/pages/PesquisasClimaPage.tsx",
    "linhas": 946
-  },
-  {
-   "arquivo": "scripts/ai-context/gerar.mjs",
-   "linhas": 940
-  },
-  {
-   "arquivo": "src/components/desligamentos/trilhaDerivacoes.ts",
-   "linhas": 923
   }
  ],
  "qualidade": {
   "any": 187,
-  "console_log": 416,
+  "console_log": 423,
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 29,
-  "arquivos_acima_500_linhas": 129
+  "arquivos_acima_500_linhas": 132
  },
  "todos": [
   {
@@ -1058,7 +1058,6 @@
    "pix-lote",
    "process-document-ocr",
    "relatorio",
-   "tabelas-dominio",
    "training-image-dispatch",
    "training-image-generate",
    "warmup"
@@ -1241,7 +1240,16 @@
    "VITE_COLABORADORES_MOCK",
    "VITE_DESEMPENHO_MOCK",
    "VITE_E2E_BYPASS_MFA",
+   "VITE_GESTAO_MOCK",
    "VITE_HOMOLOG_ORIGEM",
+   "VITE_LAYOUT_MOCK",
+   "VITE_METABASE_DASHBOARD_ESOCIAL",
+   "VITE_METABASE_DASHBOARD_FOLHA",
+   "VITE_METABASE_DASHBOARD_PASSIVO",
+   "VITE_METABASE_DASHBOARD_RH",
+   "VITE_METABASE_SECRET_KEY",
+   "VITE_METABASE_SITE_URL",
+   "VITE_METABASE_URL",
    "VITE_NINEBOX_MODO_REAL",
    "VITE_PDI_MOCK",
    "VITE_PESQUISAS_MOCK",
