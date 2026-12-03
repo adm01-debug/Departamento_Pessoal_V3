@@ -2,6 +2,14 @@
 # projeto antigo/errado; ver ESTADO_ATUAL.md §8 item 6).
 project_id = "frjbfeamybqsejlvmqbl"
 
+# ── CSRF_DOUBLE_SUBMIT (secrets das Edge Functions) ──────────────────────────
+# Etapa 305 do docs/qa/04-PLANO.md. `off` (padrão quando ausente): o token de
+# duplo envio é comparado quando o cliente o envia, mas não é obrigatório.
+# `enforce`: mutação vinda de navegador sem `x-csrf-token` igual ao cookie
+# `csrf_token` recebe 403 `CSRF_TOKEN_MISSING` em `_shared/csrf.ts`.
+# Ligar SÓ depois da etapa 306 (chamadas máquina-a-máquina com autenticação
+# própria). O front emite o par cookie x header por `src/lib/csrf.ts`.
+
 # ── verify_jwt ───────────────────────────────────────────────────────────────
 # PLANO_100 · E-029/E-031. Regra: deny-by-default — toda função NÃO listada
 # aqui exige JWT válido no gateway (default do Supabase). Apenas endpoints
