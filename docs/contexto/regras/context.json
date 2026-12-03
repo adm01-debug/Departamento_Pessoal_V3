@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "23e564bcd01fde179b107c60179775c71dc3b91f",
+  "sha": "b13546234a1c9c40e47517b13903fd6fedc90de9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-03 11:38 UTC",
+  "generated_at": "2026-12-03 11:41 UTC",
   "files_total": 4365,
   "code_files": 3732,
-  "code_lines": 558024
+  "code_lines": 558067
  },
  "version": "1.3.2",
- "facts_hash": "d2e1d5b1073a6217",
+ "facts_hash": "ef3f2494a62178a2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -107245,7 +107245,7 @@
   {
    "module": "supabase/migrations",
    "files": 1285,
-   "lines": 89174,
+   "lines": 89217,
    "tables": [
     "profiles",
     "recibos_ferias",
@@ -351065,7 +351065,7 @@
   },
   "supabase/migrations/20260317001935_1663bc94-c134-4084-9b08-4b4257a48256.sql": {
    "path": "supabase/migrations/20260317001935_1663bc94-c134-4084-9b08-4b4257a48256.sql",
-   "lines": 123
+   "lines": 166
   },
   "supabase/migrations/20260317002430_fixup_ferias_beneficios_cols.sql": {
    "path": "supabase/migrations/20260317002430_fixup_ferias_beneficios_cols.sql",
@@ -356583,10 +356583,19 @@
   }
  },
  "git": {
-  "sha": "23e564bcd01fde179b107c60179775c71dc3b91f",
+  "sha": "b13546234a1c9c40e47517b13903fd6fedc90de9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b135462",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix: views de marco nao tentam mais renomear coluna no replay do preview (#949)",
+    "files": [
+     "supabase/migrations/20260317001935_1663bc94-c134-4084-9b08-4b4257a48256.sql"
+    ]
+   },
    {
     "sha": "23e564b",
     "date": "2026-12-03",
@@ -357007,15 +357016,6 @@
      "supabase/migrations/20261126140000_documentos_admissao_substituicao.sql",
      "supabase/migrations/20261126140000_documentos_admissao_substituicao.verify.sql"
     ]
-   },
-   {
-    "sha": "55c8036",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "docs: registra a auditoria de Storage e o fechamento do drift de ledger (#905)",
-    "files": [
-     "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md"
-    ]
    }
   ],
   "hot_files": [
@@ -357072,6 +357072,10 @@
     2
    ],
    [
+    "supabase/migrations/20260317001935_1663bc94-c134-4084-9b08-4b4257a48256.sql",
+    1
+   ],
+   [
     "src/calculators/__tests__/folhaCompleta.test.ts",
     1
    ],
@@ -357093,10 +357097,6 @@
    ],
    [
     "src/components/recrutamento/novaVagaRascunho.ts",
-    1
-   ],
-   [
-    "src/hooks/__tests__/useActionStateHelper.test.ts",
     1
    ]
   ]
