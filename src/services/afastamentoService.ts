@@ -18,6 +18,7 @@ import type {
 
 import { validateTablePayload } from '@/schemas/validate';
 import { afastamentoSchema } from '@/schemas/afastamento';
+import { csvEscapeCell } from '@/utils/csv';
 /** Evita que o supabase-js parseie a select string no nível de tipo. */
 const sel = (s: string): string => s;
 
@@ -333,7 +334,9 @@ class AfastamentoService extends BaseService<AfastamentoRow> {
         af.status,
       ]);
 
-      const csvContent = [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
+      const csvContent = [headers, ...rows]
+        .map((linha) => linha.map((celula) => csvEscapeCell(celula)).join(','))
+        .join('\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
