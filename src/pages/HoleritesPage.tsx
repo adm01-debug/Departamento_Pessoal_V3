@@ -4,6 +4,7 @@ import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Spinner } from '@/components/ui/spinner';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { supabase } from '@/integrations/supabase/client';
 import { useState, useMemo } from 'react';
@@ -36,7 +37,13 @@ export default function HoleritesPage() {
   const [busca, setBusca] = useState('');
   const [mesFiltro, setMesFiltro] = useState(currentCompetenciaLocal());
 
-  const { data: holerites, isLoading } = useQuery({
+  const {
+    data: holerites,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
     queryKey: ['holerites', mesFiltro],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -183,6 +190,14 @@ export default function HoleritesPage() {
                   <div className="flex flex-col items-center justify-center py-20 gap-4">
                     <Spinner size="lg" className="text-primary" />
                     <p className="text-sm text-muted-foreground animate-pulse">Carregando demonstrativos...</p>
+                  </div>
+                ) : isError ? (
+                  <div className="p-6">
+                    <EstadoErroConsulta
+                      titulo="Não foi possível carregar os holerites"
+                      erro={error}
+                      onTentarNovamente={() => refetch()}
+                    />
                   </div>
                 ) : filtered.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-20 text-center px-6">

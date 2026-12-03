@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { EmptyList } from '@/components/ui/empty-state';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { Spinner } from '@/components/ui/spinner';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
@@ -12,7 +13,13 @@ import { motion } from 'framer-motion';
 export default function UsuariosPage() {
   // RLS de profiles só retorna a própria linha — a listagem admin sai por
   // RPC SECURITY DEFINER estreita (verifica is_admin dentro do banco).
-  const { data: profiles, isLoading } = useQuery({
+  const {
+    data: profiles,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
     queryKey: ['usuarios-profiles'],
     queryFn: async () => {
       const { data, error } = await supabase.rpc('admin_list_profiles');
@@ -34,6 +41,12 @@ export default function UsuariosPage() {
           <div className="flex justify-center p-8">
             <Spinner size="lg" />
           </div>
+        ) : isError ? (
+          <EstadoErroConsulta
+            titulo="Não foi possível carregar os usuários"
+            erro={error}
+            onTentarNovamente={() => refetch()}
+          />
         ) : !profiles?.length ? (
           <EmptyList entityName="usuário" />
         ) : (
