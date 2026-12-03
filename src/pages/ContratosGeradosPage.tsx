@@ -28,6 +28,7 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { loggerService } from '@/services/loggerService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
+import { csvEscapeCell } from '@/utils/csv';
 
 type EventoContrato = {
   id: string;
@@ -212,7 +213,7 @@ export default function ContratosGeradosPage() {
       return;
     }
     const headers = ['Colaborador', 'CPF', 'Status', 'Gerado em', 'Assinado em', 'Hash SHA-256', 'Link Público'];
-    const escape = (v: string) => `"${v.replace(/"/g, '""')}"`;
+    const escape = (v: string) => csvEscapeCell(v, ';');
     const linhas = filtrados.map((c) => {
       const col = c.colaborador_id ? colaboradores[c.colaborador_id] : undefined;
       const linkPublico =
