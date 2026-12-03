@@ -26,7 +26,7 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência:
 - [ ] **306** — Dar às chamadas máquina-a-máquina um caminho de autenticação próprio, sem cabeçalho de navegador _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 305
   - evidência:
-- [ ] **309** — Derivar a etapa da homologação da rescisão do estado gravado, não do argumento recebido _(Fase 3 — cenários)_ — onda 1 — crítica — merge direto — depende de: —
+- [x] **309** — Derivar a etapa da homologação da rescisão do estado gravado, não do argumento recebido _(Fase 3 — cenários)_ — onda 1 — crítica — merge direto — depende de: —
   - evidência:
 - [~] **310** — Exigir sessão com segundo fator em calcular-folha, com caminho de elevação na tela _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - Feito:
@@ -67,7 +67,7 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência:
 - [ ] **014** — Higiene dos buckets: derrubar a policy pública de `assinaturas`, criar os três buckets que só existem à mão, pôr limite de tamanho/MIME e fechar `avatars` — onda 1 — média — APROVAÇÃO DO DONO — depende de: 008
   - evidência:
-- [ ] **015** — Parar de gravar URL assinada de 1 ano no banco; guardar o caminho e assinar sob demanda — onda 1 — alta — merge direto — depende de: —
+- [x] **015** — Parar de gravar URL assinada de 1 ano no banco; guardar o caminho e assinar sob demanda — onda 1 — alta — merge direto — depende de: —
   - evidência:
 - [ ] **016** — Fazer o OCR de admissão voltar a funcionar: URL assinada em vez de pública e remoção do arquivo temporário — onda 1 — média — merge direto — depende de: —
   - evidência:
@@ -119,7 +119,7 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência:
 - [ ] **040** — Impedir que o token do webhook Bitrix24 apareça na resposta HTTP e no log do banco — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **041** — Parar de apagar a chave da Evolution API ao salvar a tela de WhatsApp — onda 1 — alta — merge direto — depende de: —
+- [x] **041** — Parar de apagar a chave da Evolution API ao salvar a tela de WhatsApp — onda 1 — alta — merge direto — depende de: —
   - evidência:
 - [ ] **042** — Cifrar a `api_key` da Evolution API no banco e parar de entregá-la ao navegador — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 041
   - evidência:
@@ -135,7 +135,7 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência:
 - [ ] **048** — Revogar o `EXECUTE` público de `purge_old_records`, a função que apaga linhas de qualquer tabela — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **049** — Extrair o neutralizador de fórmula de planilha para um util compartilhado e usá-lo nas 8 exportações do navegador — onda 1 — alta — merge direto — depende de: —
+- [x] **049** — Extrair o neutralizador de fórmula de planilha para um util compartilhado e usá-lo nas 8 exportações do navegador — onda 1 — alta — merge direto — depende de: —
   - evidência:
 - [ ] **050** — Decidir e aplicar a criptografia de CPF que foi declarada em migration e nunca chegou ao banco — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
@@ -240,7 +240,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **078** — Fechar a varredura de estado de erro e criar teste que impede recaída — onda 2 — alta — merge direto — depende de: 072, 076, 077
   - evidência:
-- [ ] **079** — Desligar o mock visual que inventa progresso no ciclo de avaliação — onda 2 — alta — merge direto — depende de: —
+- [x] **079** — Desligar o mock visual que inventa progresso no ciclo de avaliação — onda 2 — alta — merge direto — depende de: —
   - evidência:
 - [ ] **080** — Parar de perder batidas enfileiradas durante a sincronização do ponto offline — onda 2 — alta — merge direto — depende de: —
   - evidência:
