@@ -29,6 +29,39 @@ function encryptQueue(queue: OfflineRegistro[]): string {
   return CryptoJS.AES.encrypt(JSON.stringify(queue), getCryptoKey()).toString();
 }
 
+const PONTO_OFFLINE_QUARENTENA_PREFIX = 'ponto_offline_queue_corrompida_';
+const QUARENTENA_MAX = 3;
+
+/**
+ * Guarda o blob ilegível em uma chave de quarentena antes de descartar a fila.
+ * A marcação de ponto é obrigação legal: em vez de apagar em silêncio, preservamos
+ * o conteúdo bruto para o suporte recuperar. Loga só o tamanho — o blob pode ter
+ * CPF e foto (LGPD). Mantém no máximo `QUARENTENA_MAX` blobs para não estourar o
+ * `localStorage`.
+ */
+function preservarFilaIlegivel(blob: string) {
+  loggerService.error(
+    '[OfflineSync] Fila local ilegível — preservada em quarentena',
+    { bytes: blob.length },
+    new Error('ponto_offline_queue não pôde ser descriptografada')
+  );
+  try {
+    const chaves = Object.keys(localStorage)
+      .filter((k) => k.startsWith(PONTO_OFFLINE_QUARENTENA_PREFIX))
+      .sort();
+    for (const antiga of chaves.slice(0, Math.max(0, chaves.length - (QUARENTENA_MAX - 1)))) {
+      localStorage.removeItem(antiga);
+    }
+    localStorage.setItem(`${PONTO_OFFLINE_QUARENTENA_PREFIX}${Date.now()}`, blob);
+  } catch (e) {
+    loggerService.error(
+      '[OfflineSync] Não foi possível gravar a quarentena da fila local',
+      { bytes: blob.length },
+      e instanceof Error ? e : new Error(String(e))
+    );
+  }
+}
+
 const PONTO_OFFLINE_LOCK_KEY = 'ponto_offline_sync_lock';
 const LOCK_LEASE_MS = 60_000;
 const LOCK_OWNER = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
@@ -146,7 +179,12 @@ export function avisoRecusaRelogioQuiosque(qtd: number): string {
  * Corpo da sincronização, já sob o lock de origem. Fica fora do objeto exportado
  * para que `syncOfflineQueue` seja só o invólucro que adquire e libera o lock.
  */
-async function executarSync(): Promise<{ synced: number; errors: number; recusadasRelogio: number }> {
+async function executarSync(): Promise<{
+  synced: number;
+  errors: number;
+  recusadasRelogio: number;
+  filaIlegivel?: boolean;
+}> {
   const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
   if (!stored) return { synced: 0, errors: 0, recusadasRelogio: 0 };
 
@@ -155,8 +193,9 @@ async function executarSync(): Promise<{ synced: number; errors: number; recusad
     queue = decryptQueue(stored);
     if (!queue.length && stored) throw new Error('empty');
   } catch (e) {
+    preservarFilaIlegivel(stored);
     localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
-    return { synced: 0, errors: 1, recusadasRelogio: 0 };
+    return { synced: 0, errors: 1, recusadasRelogio: 0, filaIlegivel: true };
   }
 
   if (queue.length === 0) return { synced: 0, errors: 0, recusadasRelogio: 0 };
@@ -301,6 +340,7 @@ export const pontoOfflineService = {
       try {
         queue = decryptQueue(stored);
       } catch (e) {
+        preservarFilaIlegivel(stored);
         queue = [];
       }
     }
@@ -320,6 +360,7 @@ export const pontoOfflineService = {
     errors: number;
     recusadasRelogio: number;
     ignorado?: boolean;
+    filaIlegivel?: boolean;
   }> => {
     // Mesma aba: `localStorage` é síncrono mas a checagem+escrita do lock não é atômica
     // entre awaits, então uma chamada local concorrente também precisa ser barrada.

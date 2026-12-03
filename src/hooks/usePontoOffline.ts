@@ -74,7 +74,11 @@ export function usePontoOffline() {
       if (result.recusadasRelogio) {
         toast.error(avisoRecusaRelogio(result.recusadasRelogio));
       }
-      if (result.errors > 0) {
+      if (result.filaIlegivel) {
+        toast.error(
+          'Não foi possível ler a fila local de batidas. Os dados foram preservados para análise e nenhuma batida foi enviada — registre as batidas novamente.'
+        );
+      } else if (result.errors > 0) {
         toast.error(`${result.errors} batida(s) não puderam ser sincronizadas e permanecem na fila.`);
       }
     } catch (error) {
