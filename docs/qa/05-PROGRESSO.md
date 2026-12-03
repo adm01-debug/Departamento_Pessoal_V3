@@ -32,7 +32,7 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - Feito (PR #959): hasValidServiceSecret em _shared/csrf.ts e ramo de serviço em processar-ponto-offline (x-point-service-secret × POINT_COLLECTOR_SECRET); JWT segue obrigatório. 9 testes Deno em originSecurity.test.ts, deno check ok.
   - Falta (dono): criar POINT_COLLECTOR_SECRET nos secrets das Edge Functions e no coletor antes de CSRF_DOUBLE_SUBMIT=enforce.
   - evidência:
-- [ ] **309** — Derivar a etapa da homologação da rescisão do estado gravado, não do argumento recebido _(Fase 3 — cenários)_ — onda 1 — crítica — merge direto — depende de: —
+- [x] **309** — Derivar a etapa da homologação da rescisão do estado gravado, não do argumento recebido _(Fase 3 — cenários)_ — onda 1 — crítica — merge direto — depende de: —
   - evidência:
 - [~] **310** — Exigir sessão com segundo fator em calcular-folha, com caminho de elevação na tela _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - Feito:
