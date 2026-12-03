@@ -1,13 +1,17 @@
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Download, ExternalLink, FileText, X } from 'lucide-react';
+import { useEffect, useState } from 'react';
 import { safeHref } from '@/utils/safeUrl';
+import { supabase } from '@/integrations/supabase/client';
 import type { DocumentoListItem } from '@/services/documentoService';
+
+const BUCKET = 'documentos';
 
 /** Campos usados pelo preview — superset estrutural de DocumentoListItem e de fixtures leves. */
 type DocumentoPreviewDoc = Pick<
   DocumentoListItem,
-  'nome' | 'nome_arquivo' | 'tipo' | 'mime_type' | 'url' | 'created_at'
+  'nome' | 'nome_arquivo' | 'tipo' | 'mime_type' | 'url' | 'storage_path' | 'created_at'
 >;
 
 interface DocumentoPreviewProps {
@@ -17,9 +21,36 @@ interface DocumentoPreviewProps {
 }
 
 export function DocumentoPreview({ documento, isOpen, onClose }: DocumentoPreviewProps) {
+  const [url, setUrl] = useState('');
+
+  // A URL assinada caduca; geramos na abertura em vez de guardar no registro.
+  useEffect(() => {
+    let cancelled = false;
+    const resolver = async () => {
+      if (!documento) {
+        if (!cancelled) setUrl('');
+        return;
+      }
+      if (!documento.storage_path && /^https?:\/\//.test(documento.url || '')) {
+        setUrl(safeHref(documento.url));
+        return;
+      }
+      const path = documento.storage_path || documento.url?.split(`${BUCKET}/`).pop() || documento.url;
+      if (!path) {
+        setUrl('');
+        return;
+      }
+      const { data } = await supabase.storage.from(BUCKET).createSignedUrl(path, 300);
+      if (!cancelled) setUrl(data?.signedUrl ? safeHref(data.signedUrl) : '');
+    };
+    void resolver();
+    return () => {
+      cancelled = true;
+    };
+  }, [documento]);
+
   if (!documento) return null;
 
-  const url = safeHref(documento.url);
   const isPDF = documento.mime_type === 'application/pdf' || documento.url?.endsWith('.pdf');
   const isImage = documento.mime_type?.startsWith('image/') || /\.(jpg|jpeg|png|gif)$/i.test(documento.url || '');
 
