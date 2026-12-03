@@ -11,7 +11,8 @@ import { Plus, Trash2 } from 'lucide-react';
 import { usePcsBenchmark } from '@/hooks/usePcs';
 import { todayLocalISO } from '@/utils/dateLocal';
 
-const brl = (v: number | null) => (v === null ? '—' : Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' }));
+const brl = (v: number | null) =>
+  v === null ? '—' : Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 
 const FORM_INICIAL = {
   cargo_referencia: '',
@@ -51,14 +52,24 @@ export function PcsBenchmarkTab() {
         p90: num(form.p90),
         amostra: num(form.amostra),
       },
-      { onSuccess: () => { setForm(FORM_INICIAL); setOpen(false); } },
+      {
+        onSuccess: () => {
+          setForm(FORM_INICIAL);
+          setOpen(false);
+        },
+      }
     );
   };
 
   const campo = (key: keyof typeof FORM_INICIAL, label: string, type = 'text') => (
     <div className="space-y-1.5">
       <Label htmlFor={`bm-${key}`}>{label}</Label>
-      <Input id={`bm-${key}`} type={type} value={form[key]} onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))} />
+      <Input
+        id={`bm-${key}`}
+        type={type}
+        value={form[key]}
+        onChange={(e) => setForm((f) => ({ ...f, [key]: e.target.value }))}
+      />
     </div>
   );
 
@@ -71,10 +82,15 @@ export function PcsBenchmarkTab() {
           </p>
           <Dialog open={open} onOpenChange={setOpen}>
             <DialogTrigger asChild>
-              <Button><Plus className="mr-2 h-4 w-4" />Nova referência</Button>
+              <Button>
+                <Plus className="mr-2 h-4 w-4" />
+                Nova referência
+              </Button>
             </DialogTrigger>
             <DialogContent className="max-h-[85vh] overflow-y-auto">
-              <DialogHeader><DialogTitle>Nova referência de mercado</DialogTitle></DialogHeader>
+              <DialogHeader>
+                <DialogTitle>Nova referência de mercado</DialogTitle>
+              </DialogHeader>
               <div className="space-y-4">
                 {campo('cargo_referencia', 'Cargo de referência')}
                 <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -89,7 +105,9 @@ export function PcsBenchmarkTab() {
                   {campo('p90', 'P90', 'number')}
                 </div>
                 {campo('amostra', 'Tamanho da amostra', 'number')}
-                <Button className="w-full" onClick={submit} disabled={criar.isPending}>Salvar referência</Button>
+                <Button className="w-full" onClick={submit} disabled={criar.isPending}>
+                  Salvar referência
+                </Button>
               </div>
             </DialogContent>
           </Dialog>
@@ -97,7 +115,9 @@ export function PcsBenchmarkTab() {
       </Card>
 
       {isLoading ? (
-        <div className="flex justify-center p-8"><Spinner size="lg" /></div>
+        <div className="flex justify-center p-8">
+          <Spinner size="lg" />
+        </div>
       ) : (
         <div className="overflow-hidden rounded-2xl border border-border/30">
           <Table>

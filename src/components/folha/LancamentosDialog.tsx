@@ -227,7 +227,12 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
                       <TableCell>
                         <ConfirmDialog
                           trigger={
-                            <Button variant="ghost" size="icon" aria-label="Excluir lançamento" disabled={excluirMutation.isPending}>
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              aria-label="Excluir lançamento"
+                              disabled={excluirMutation.isPending}
+                            >
                               <Trash2 className="h-4 w-4" />
                             </Button>
                           }

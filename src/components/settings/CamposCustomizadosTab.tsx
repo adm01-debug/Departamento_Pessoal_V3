@@ -301,17 +301,22 @@ export function CamposCustomizadosTab() {
                         >
                           <Edit2 className="h-3.5 w-3.5" />
                         </Button>
-                          <ConfirmDialog
-                            trigger={
-                              <Button size="icon" variant="ghost" aria-label="Excluir" className="h-7 w-7 text-destructive">
-                                <Trash2 className="h-3.5 w-3.5" />
-                              </Button>
-                            }
-                            titulo={`Excluir o campo ${c.nome}?`}
-                            descricao="O campo sai dos formulários e os valores já preenchidos nele deixam de aparecer. Não há como desfazer."
-                            onConfirm={() => excluir.mutateAsync(c.id)}
-                            pendente={excluir.isPending}
-                          />
+                        <ConfirmDialog
+                          trigger={
+                            <Button
+                              size="icon"
+                              variant="ghost"
+                              aria-label="Excluir"
+                              className="h-7 w-7 text-destructive"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </Button>
+                          }
+                          titulo={`Excluir o campo ${c.nome}?`}
+                          descricao="O campo sai dos formulários e os valores já preenchidos nele deixam de aparecer. Não há como desfazer."
+                          onConfirm={() => excluir.mutateAsync(c.id)}
+                          pendente={excluir.isPending}
+                        />
                       </div>
                     </TableCell>
                   </TableRow>
