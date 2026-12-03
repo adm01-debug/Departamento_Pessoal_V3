@@ -51,11 +51,11 @@ const ETAPAS_CICLO = ['Planejamento', 'Avaliações', 'Feedbacks', 'Calibração
  * alteram nenhuma regra de negócio: são só os três estados que o componente já
  * sabe desenhar (`concluida` / `atual` / `futura`).
  *
- * Para voltar ao comportamento anterior (todos os marcos neutros), basta
- * desligar `MOCK_VISUAL_TRILHA`. Quando existir um campo real de fase, troque
+ * Para voltar ao mock (só em desenvolvimento), defina `VITE_MOCK_TRILHA=true`.
+ * Quando existir um campo real de fase, troque
  * `estadoDaEtapa` por esse dado e remova este bloco.
  */
-const MOCK_VISUAL_TRILHA = true;
+const MOCK_VISUAL_TRILHA = import.meta.env.DEV && import.meta.env.VITE_MOCK_TRILHA === 'true';
 /** Índice da etapa atual do mock (2 = "Feedbacks", como na referência). */
 const MOCK_VISUAL_ETAPA_ATUAL = 2;
 
@@ -135,7 +135,7 @@ function estadoDaEtapa(indice: number): EstadoEtapa {
 }
 
 /** Deriva as cinco etapas com seus estados (hoje vindos do mock visual). */
-function construirEtapas(): EtapaCiclo[] {
+export function construirEtapas(): EtapaCiclo[] {
   return ETAPAS_CICLO.map((rotulo, indice) => ({ rotulo, estado: estadoDaEtapa(indice) }));
 }
 
@@ -253,7 +253,7 @@ export function CicloAtivoPanel({ ciclo, progresso, contadores, onNavigate, indi
         <EntradaPresenca>
           <div
             className="relative"
-            title="Etapas do processo de avaliação. O sistema ainda não registra o estado individual de cada etapa — os estados exibidos aqui são um mock visual local de layout."
+            title="Etapas do processo de avaliação. O sistema ainda não registra o estado individual de cada etapa, por isso nenhuma etapa é marcada como concluída ou atual."
           >
             {/* Camada da LINHA (fica ATRÁS dos marcadores). `top-3` é o centro
                 da caixa de 24px (`h-6`) que envolve cada marcador — assim o traço
