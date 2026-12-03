@@ -38,10 +38,12 @@ import {
   Search,
   Filter,
   History,
+  ExternalLink,
 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
+import { safeHref } from '@/utils/safeUrl';
 import { validateUploadFile } from '@/utils/uploadValidation';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import { DocumentoTimeline } from '@/components/documents/DocumentoTimeline';
@@ -145,13 +147,12 @@ export default function DocumentosPage() {
       const { error: uploadErr } = await supabase.storage.from(BUCKET).upload(storagePath, file);
       if (uploadErr) throw uploadErr;
 
-      const { data: urlData } = await supabase.storage.from(BUCKET).createSignedUrl(storagePath, 60 * 60 * 24 * 365);
-
+      // Guarda só o caminho: a URL assinada é gerada sob demanda (e caduca em minutos).
       await documentoService.criar({
         nome: file.name,
         nome_arquivo: file.name,
         tipo,
-        url: urlData?.signedUrl || storagePath,
+        url: storagePath,
         tamanho: file.size,
         mime_type: file.type,
         storage_path: storagePath,
@@ -223,6 +224,29 @@ export default function DocumentosPage() {
 
   const handleView = async (doc: DocumentoListItem) => {
     setSelectedDocForPreview(doc);
+  };
+
+  /** Resolve o link de abertura: caminho no bucket é assinado na hora, URL antiga é usada como veio. */
+  const linkDoDocumento = async (doc: DocumentoListItem): Promise<string | null> => {
+    const path = doc.storage_path || doc.url?.split(`${BUCKET}/`).pop();
+    if (!path) return null;
+    if (!doc.storage_path && /^https?:\/\//.test(doc.url || '')) return doc.url ?? null;
+    const { data, error } = await supabase.storage.from(BUCKET).createSignedUrl(path, 300);
+    if (error) return null;
+    return data?.signedUrl || null;
+  };
+
+  const abrirDocumento = async (doc: DocumentoListItem) => {
+    try {
+      const link = await linkDoDocumento(doc);
+      if (!link) {
+        toast.error('Arquivo não encontrado');
+        return;
+      }
+      window.open(safeHref(link), '_blank', 'noopener');
+    } catch (e: unknown) {
+      toast.error(safeErrorMessage(e, 'Erro ao processar documento.'));
+    }
   };
 
   const toOcrDocumentType = (tipo: string | undefined): 'cpf' | 'rg' | 'ctps' | 'comprovante_endereco' | undefined => {
@@ -385,6 +409,15 @@ export default function DocumentosPage() {
                           title="Visualizar"
                         >
                           <Eye className="h-4 w-4" />
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="rounded-xl hover:bg-info/10"
+                          onClick={() => void abrirDocumento(doc)}
+                          title="Abrir arquivo"
+                        >
+                          <ExternalLink className="h-4 w-4" />
                         </Button>
                         <Button
                           variant="ghost"

@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { todayLocalISO } from '@/utils/dateLocal';
+import { csvEscapeCell } from '@/utils/csv';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { usePiiMask } from '@/hooks/usePiiMask';
@@ -409,13 +410,15 @@ const AdminRegimentoInternoPage = () => {
               const rows = pendentes
                 .map((p) =>
                   [
-                    (p.nome ?? '').replace(/;/g, ','),
-                    (p.email ?? '').replace(/;/g, ','),
-                    (p.cargo ?? '').replace(/;/g, ','),
-                    (p.departamento ?? '').replace(/;/g, ','),
+                    p.nome ?? '',
+                    p.email ?? '',
+                    p.cargo ?? '',
+                    p.departamento ?? '',
                     p.tem_usuario ? 'Sim' : 'Não',
                     p.ultima_notificacao ? new Date(p.ultima_notificacao).toLocaleString('pt-BR') : '—',
-                  ].join(';')
+                  ]
+                    .map((celula) => csvEscapeCell(celula, ';'))
+                    .join(';')
                 )
                 .join('\n');
               const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });

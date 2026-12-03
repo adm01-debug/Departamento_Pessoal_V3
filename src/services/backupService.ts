@@ -1,5 +1,6 @@
 import { supabase } from '@/integrations/supabase/client';
 import { formatDateLocalISO } from '@/utils/dateLocal';
+import { csvEscapeCell } from '@/utils/csv';
 
 export interface BackupRecord {
   id: string;
@@ -107,7 +108,7 @@ export async function exportarBackupCSV(
     if (data.length > 0) {
       csvContent += `\n### TABELA: ${table.toUpperCase()} (${count} registros) ###\n`;
       const headers = Object.keys(data[0]);
-      csvContent += headers.join(';') + '\n';
+      csvContent += headers.map((header) => csvEscapeCell(header, ';')).join(';') + '\n';
       for (const row of data) {
         csvContent +=
           headers
@@ -115,9 +116,7 @@ export async function exportarBackupCSV(
               const value = row[header];
               if (value === null || value === undefined) return '';
               const stringValue = typeof value === 'object' ? (JSON.stringify(value) ?? '') : String(value);
-              return stringValue.includes(';') || stringValue.includes('\n')
-                ? `"${stringValue.replace(/"/g, '""')}"`
-                : stringValue;
+              return csvEscapeCell(stringValue, ';');
             })
             .join(';') + '\n';
       }
