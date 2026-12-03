@@ -29,6 +29,43 @@ function encryptQueue(queue: OfflineRegistro[]): string {
   return CryptoJS.AES.encrypt(JSON.stringify(queue), getCryptoKey()).toString();
 }
 
+/** Remove da fila atual apenas os registros enviados nesta sincronização. */
+function removerEnviados(idsEnviados: string[]): { restante: OfflineRegistro[]; restanteIds: string[] } {
+  const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
+  const atual = stored ? decryptQueue(stored) : [];
+  const restante = atual.filter((r) => !idsEnviados.includes(r.id));
+  return { restante, restanteIds: restante.map((r) => r.id) };
+}
+
+/**
+ * Regrava a fila lendo o localStorage no momento da gravação: o que outra aba
+ * enfileirou durante o await é preservado, e os registros que falharam no lote voltam.
+ */
+async function gravarFilaPreservando(idsEnviados: string[], falhas: OfflineRegistro[]) {
+  const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
+  const atual = stored ? decryptQueue(stored) : [];
+  const novas = atual.filter((r) => !idsEnviados.includes(r.id));
+  const idsNovos = new Set(novas.map((r) => r.id));
+  const restante = [...novas, ...falhas.filter((f) => !idsNovos.has(f.id))];
+  if (restante.length === 0) {
+    localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
+  } else {
+    localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, encryptQueue(restante));
+  }
+}
+
+/** Apaga do IndexedDB as fotos de registros que não estão mais na fila. */
+async function limparFotosOrfas(
+  db: { keys?: (store: string) => Promise<IDBValidKey[]>; delete: (store: string, key: string) => Promise<void> },
+  restanteIds: string[]
+) {
+  if (typeof db.keys !== 'function') return;
+  const todas = (await db.keys('photos')) as string[];
+  for (const key of todas) {
+    if (!restanteIds.includes(key)) await db.delete('photos', key);
+  }
+}
+
 export interface OfflineRegistro {
   id: string;
   tipo: 'entrada' | 'saida_almoco' | 'retorno_almoco' | 'saida';
@@ -155,6 +192,8 @@ export const pontoOfflineService = {
     let errors = 0;
     let recusadasRelogio = 0;
     const remaining: OfflineRegistro[] = [];
+    // Ids enviados neste lote: o que sair da fila é exatamente isso (nunca o que chegou depois).
+    const idsEnviados = queue.map((r) => r.id);
 
     // Notificar monitoramento sobre início do sync
     const startSyncTime = Date.now();
@@ -209,10 +248,19 @@ export const pontoOfflineService = {
     // Notificar monitoramento sobre conclusão
     await (await import('./pontoMonitorService')).pontoMonitorService.trackOfflineSync(synced, errors);
 
+    // Falhas conhecidas do lote: precisam voltar à fila mesmo que outra aba já tenha regravado.
     if (remaining.length === 0 && (synced > 0 || errors > 0 || recusadasRelogio > 0)) {
-      localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
-      // Limpar fotos do IndexedDB após sync total
-      await db.clear('photos');
+      // Reler a fila: batidas enfileiradas durante o await acima não podem ser apagadas.
+      const { restante, restanteIds } = removerEnviados(idsEnviados);
+      for (const id of idsEnviados) {
+        await db.delete('photos', id);
+      }
+      if (restante.length === 0) {
+        localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
+      } else {
+        localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, encryptQueue(restante));
+      }
+      await limparFotosOrfas(db, restanteIds);
     } else if (remaining.length > 0) {
       // Limpar fotos apenas dos itens sincronizados
       const failedIds = remaining.map((r) => r.id);
@@ -221,8 +269,7 @@ export const pontoOfflineService = {
           await db.delete('photos', item.id);
         }
       }
-      const encrypted = encryptQueue(remaining);
-      localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, encrypted);
+      await gravarFilaPreservando(idsEnviados, remaining);
     }
     return { synced, errors, recusadasRelogio };
   },

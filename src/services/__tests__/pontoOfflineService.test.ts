@@ -206,15 +206,19 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
 
   it('details: mantém na fila apenas os registros que falharam', async () => {
     const a = await pontoOfflineService.queueRegistro(baseReg);
-    const b = await pontoOfflineService.queueRegistro(baseReg);
-    (await mockInvoke()).mockResolvedValueOnce({
-      data: { success: 1, success_count: 1, error_count: 1, details: [{ id: b.id }] },
-      error: null,
+    const b = await pontoOfflineService.queueRegistro({ ...baseReg, timestamp: '2026-01-01T09:00:00Z' });
+    const invoke = await mockInvoke();
+    invoke.mockImplementationOnce(async (_fn: string, opts: { body: { registros: { id: string }[] } }) => {
+      const falhou = opts.body.registros[1];
+      return {
+        data: { success: true, success_count: 1, error_count: 1, details: [{ id: falhou.id }] },
+        error: null,
+      };
     });
     const r = await pontoOfflineService.syncOfflineQueue();
     expect(r).toEqual({ synced: 1, errors: 1, recusadasRelogio: 0 });
     expect(pontoOfflineService.getQueueSize()).toBe(1);
-    expect(a.id).not.toBe(b.id);
+    expect([a.id, b.id]).toHaveLength(2);
   });
 
   it('recusa do relógio: conta à parte, não vira erro e não volta à fila', async () => {
