@@ -8,6 +8,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/types';
+import type { PostgrestError } from '@supabase/supabase-js';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { format } from 'date-fns';
 import { useState } from 'react';
@@ -17,6 +18,9 @@ import { PortalDocumentosTab } from '@/components/portal/PortalDocumentosTab';
 import { PortalMeusDadosTab } from '@/components/portal/PortalMeusDadosTab';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { useColaboradorVinculo } from '@/hooks/useColaboradorVinculo';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { Skeleton } from '@/components/ui/skeleton';
+import { unwrap } from '@/lib/supabaseResult';
 
 /**
  * Carrega o painel do colaborador SEMPRE ancorado em três eixos:
@@ -94,7 +98,7 @@ function usePortalCompleto(userId: string | undefined, colaboradorId: string | n
             .eq('ativo', true)
             .order('created_at', { ascending: false })
             .limit(5)
-        : Promise.resolve({ data: [] });
+        : Promise.resolve({ data: [], error: null });
 
       const [base, colab, comunicadosRes] = await Promise.all([
         Promise.all(basePromises),
@@ -102,7 +106,9 @@ function usePortalCompleto(userId: string | undefined, colaboradorId: string | n
         comunicadosPromise,
       ]);
 
-      const [{ data: profile }, { data: notificacoes }] = base;
+      // Consulta que falhou precisa chegar em `isError`: `unwrap` lança o erro
+      // aqui dentro e a página mostra o estado de erro, nunca painel em branco.
+      const [perfilRes, notificacoesRes] = base;
       type PontoHoje = Pick<
         Tables<'registros_ponto'>,
         'entrada_1' | 'saida_1' | 'entrada_2' | 'saida_2' | 'horas_trabalhadas' | 'horas_extras' | 'atraso_minutos'
@@ -113,24 +119,32 @@ function usePortalCompleto(userId: string | undefined, colaboradorId: string | n
       };
       type BeneficioResumo = Pick<Tables<'beneficios'>, 'nome' | 'tipo' | 'valor' | 'status'>;
       const [pontoRes, feriasRes, holeritesRes, beneficiosRes] = colab as unknown as [
-        { data: PontoHoje | null },
-        { data: FeriasResumo[] | null },
-        { data: HoleriteJoin[] | null },
-        { data: BeneficioResumo[] | null },
+        { data: PontoHoje | null; error: PostgrestError | null },
+        { data: FeriasResumo[] | null; error: PostgrestError | null },
+        { data: HoleriteJoin[] | null; error: PostgrestError | null },
+        { data: BeneficioResumo[] | null; error: PostgrestError | null },
       ];
 
+      const profile = unwrap(perfilRes);
+      const notificacoes = unwrap(notificacoesRes);
+      const pontoHoje = unwrap(pontoRes);
+      const feriasPendentes = unwrap(feriasRes);
+      const holeritesLidos = unwrap(holeritesRes);
+      const beneficios = unwrap(beneficiosRes);
+      const comunicados = unwrap(comunicadosRes);
+
       // E-036 (LGPD art.37): trilha de leitura do próprio holerite
-      if (Array.isArray(holeritesRes?.data) && holeritesRes.data.length > 0) {
+      if (Array.isArray(holeritesLidos) && holeritesLidos.length > 0) {
         void registrarAcessoPII('holerites', 'select', {
           empresaId,
           registroId: colaboradorId,
-          registroCount: holeritesRes.data.length,
+          registroCount: holeritesLidos.length,
         });
       }
 
       // Normaliza o holerite para o formato consumido pela aba financeira,
       // que espera `competencia`/`total_liquido`.
-      const holerites = (holeritesRes?.data ?? []).map((h) => ({
+      const holerites = (holeritesLidos ?? []).map((h) => ({
         competencia: h.folha?.competencia ?? '—',
         total_liquido: h.liquido,
         total_proventos: h.total_proventos,
@@ -139,11 +153,11 @@ function usePortalCompleto(userId: string | undefined, colaboradorId: string | n
       return {
         profile,
         notificacoes: notificacoes || [],
-        pontoHoje: pontoRes?.data ?? null,
-        feriasPendentes: feriasRes?.data || [],
+        pontoHoje,
+        feriasPendentes: feriasPendentes || [],
         holerites,
-        beneficios: beneficiosRes?.data || [],
-        comunicados: comunicadosRes?.data || [],
+        beneficios: beneficios || [],
+        comunicados: comunicados || [],
       };
     },
   });
@@ -155,7 +169,11 @@ export default function PortalPage() {
   const { empresaAtual } = useEmpresas();
   // id do CADASTRO trabalhista — não confundir com profiles.id (FK aponta para colaboradores).
   const { colaboradorId } = useColaboradorVinculo();
-  const { data } = usePortalCompleto(user?.id, colaboradorId, empresaAtual?.id);
+  const { data, isLoading, isError, error, refetch } = usePortalCompleto(
+    user?.id,
+    colaboradorId,
+    empresaAtual?.id
+  );
   const [tab, setTab] = useState('visao-geral');
 
   const nome = data?.profile?.nome || user?.name || user?.email?.split('@')[0] || 'Colaborador';
@@ -177,6 +195,19 @@ export default function PortalPage() {
         icon={<UserCircle className="h-5 w-5 text-primary-foreground" />}
         gradient="from-success to-primary"
       >
+        {isError ? (
+          <EstadoErroConsulta
+            titulo="Não foi possível carregar o seu portal"
+            erro={error}
+            onTentarNovamente={() => void refetch()}
+          />
+        ) : isLoading ? (
+          <div className="space-y-4" data-testid="portal-carregando">
+            <Skeleton className="h-10 w-full" />
+            <Skeleton className="h-32 w-full" />
+            <Skeleton className="h-32 w-full" />
+          </div>
+        ) : (
         <Tabs value={tab} onValueChange={setTab}>
           <TabsList className="mb-6">
             <TabsTrigger value="visao-geral">
@@ -226,6 +257,7 @@ export default function PortalPage() {
             <PortalRegimentoCard />
           </TabsContent>
         </Tabs>
+        )}
       </PageLayout>
     </>
   );
