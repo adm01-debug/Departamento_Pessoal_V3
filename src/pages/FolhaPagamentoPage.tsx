@@ -17,6 +17,8 @@ import {
 } from '@/components/ui/alert-dialog';
 import { Upload, RefreshCw, Shield, Loader2, Banknote, Lock } from 'lucide-react';
 import { edgeFunctionsService, isDefinitiveIdempotencyFailure } from '@/services/edgeFunctionsService';
+import { useStepUpMfa, isAal2Required } from '@/hooks/useStepUpMfa';
+import { MfaStepUpDialog } from '@/components/MfaStepUpDialog';
 import { folhaPagamentoService } from '@/services/folhaPagamentoService';
 import { PageLayout } from '@/components/layout';
 import { LancamentosDialog } from '@/components/folha/LancamentosDialog';
@@ -119,6 +121,7 @@ export default function FolhaPagamentoPage() {
   useDataAccessLog('folhas_pagamento', resumo?.id, empresaAtual?.id);
 
   const { key: idemKey, reset: idemReset } = useIdempotencyKey();
+  const stepUp = useStepUpMfa();
   const [mesComp, anoComp] = competencia.split('/');
   const competenciaDB = `${anoComp}-${mesComp}`;
   const calcularFolhaServidor = async () => {
@@ -145,10 +148,26 @@ export default function FolhaPagamentoPage() {
       // uma nova intenção após o usuário corrigir o domínio. Falhas de rede,
       // timeout e 5xx preservam a chave para replay/reconciliação segura.
       if (isDefinitiveIdempotencyFailure(err)) idemReset(intent);
+      // Etapa 310: calcular-folha exige sessão aal2. Em vez de um toast
+      // genérico, abre o desafio TOTP e repete o cálculo após a elevação.
+      if (isAal2Required(err)) {
+        const opened = await stepUp.begin();
+        if (!opened) {
+          toast.error('Sua conta não tem segundo fator cadastrado. Cadastre o MFA para calcular a folha.');
+        }
+        return;
+      }
       toast.error(safeErrorMessage(err, 'Erro ao calcular folha no servidor.'));
     } finally {
       setCalcServidor(false);
     }
+  };
+
+  const confirmarStepUp = async (codigo: string) => {
+    const elevado = await stepUp.verify(codigo);
+    if (!elevado) return;
+    toast.success('Verificação concluída. Calculando a folha...');
+    await calcularFolhaServidor();
   };
 
   const encerrarFolha = useMutation({
@@ -216,6 +235,13 @@ export default function FolhaPagamentoPage() {
             </Button>
             <RubricasDialog />
             <LancamentosDialog empresaId={empresaAtual?.id} competencia={competenciaDB} />
+            <MfaStepUpDialog
+              open={stepUp.pending}
+              loading={stepUp.loading}
+              error={stepUp.error}
+              onCancel={stepUp.cancel}
+              onConfirm={confirmarStepUp}
+            />
             <Simulador13Dialog />
             <SimuladorWhatIf />
             <AlertDialog>
