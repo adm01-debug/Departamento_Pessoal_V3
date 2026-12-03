@@ -10,6 +10,7 @@ import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { controleAcessoService } from '@/services/controleAcessoService';
 import { colaboradorService } from '@/services';
@@ -23,7 +24,13 @@ export default function ControleAcessoPage() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ colaborador_id: '', tipo: 'entrada', metodo: 'manual', local: '', area: '' });
 
-  const { data: registros = [], isLoading } = useQuery({
+  const {
+    data: registros = [],
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery({
     queryKey: ['controle_acesso', empresaAtual?.id],
     queryFn: () => controleAcessoService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -181,7 +188,13 @@ export default function ControleAcessoPage() {
           </Dialog>
         </div>
 
-        {isLoading ? (
+        {isError ? (
+          <EstadoErroConsulta
+            titulo="Não foi possível carregar os registros de acesso"
+            erro={error}
+            onTentarNovamente={() => refetch()}
+          />
+        ) : isLoading ? (
           <Spinner />
         ) : (
           <Card>

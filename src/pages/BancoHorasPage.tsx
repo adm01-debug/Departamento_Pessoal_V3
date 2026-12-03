@@ -85,6 +85,7 @@ import {
   type RegistroBancoHoras,
 } from '@/components/banco-horas/bancoHorasComum';
 import { exportarExtratoBancoHoras } from '@/components/banco-horas/exportarBancoHoras';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { useEmpresas } from '@/hooks';
 import { bancoHorasService } from '@/services/bancoHorasService';
 
@@ -118,7 +119,13 @@ const PILHA_LATERAL = 'flex min-w-0 flex-col gap-[11px]';
 export default function BancoHorasPage() {
   const { empresaAtual } = useEmpresas();
 
-  const { data: registros = [], isLoading } = useQuery<RegistroBancoHoras[]>({
+  const {
+    data: registros = [],
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useQuery<RegistroBancoHoras[]>({
     queryKey: ['banco_horas', empresaAtual?.id],
     queryFn: () => bancoHorasService.listarDaEmpresa(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -166,45 +173,55 @@ export default function BancoHorasPage() {
       <PageTitle title="Banco de Horas" description="Controle de banco de horas" />
 
       <PageLayout className="flex w-full flex-col gap-[12px] space-y-0">
-        <CabecalhoBancoHoras
-          periodo={periodo}
-          onPeriodoChange={setPeriodo}
-          filtros={filtros}
-          onFiltrosChange={setFiltros}
-          onLimparFiltros={limparFiltros}
-          onExportar={() => exportarExtratoBancoHoras(recorte, periodo)}
-          podeExportar={recorte.length > 0}
-          index={0}
-        />
-
-        <BancoHorasKpis
-          resumo={resumo}
-          situacao={situacao}
-          periodoAtivo={periodoAtivo}
-          comparativo={comparativo}
-          onVerSaldosNegativos={temNegativos ? irParaSaldosNegativos : undefined}
-          index={0}
-        />
-
-        <div className={GRADE_COLUNAS}>
-          <ExtratoBancoHoras
-            registros={recorte}
-            totalBase={registros.length}
-            filtros={filtros}
-            onFiltrosChange={setFiltros}
-            isLoading={isLoading}
-            index={0}
+        {isError ? (
+          <EstadoErroConsulta
+            titulo="Não foi possível carregar o banco de horas"
+            erro={error}
+            onTentarNovamente={() => refetch()}
           />
+        ) : (
+          <>
+            <CabecalhoBancoHoras
+              periodo={periodo}
+              onPeriodoChange={setPeriodo}
+              filtros={filtros}
+              onFiltrosChange={setFiltros}
+              onLimparFiltros={limparFiltros}
+              onExportar={() => exportarExtratoBancoHoras(recorte, periodo)}
+              podeExportar={recorte.length > 0}
+              index={0}
+            />
 
-          <div className={PILHA_LATERAL}>
-            <SituacaoSaldosCard situacao={situacao} isLoading={isLoading} index={1} />
-            <TotaisHorasCard resumo={resumo} periodoAtivo={periodoAtivo} index={2} />
-            {/* O alerta devolve `null` quando ninguém está no vermelho — por isso
-                a evolução recua um slot da fila nesse caso. */}
-            <AlertaSaldoNegativoCard saldos={saldos} index={3} />
-            <EvolucaoSaldoCard pontos={pontosEvolucao} index={temNegativos ? 4 : 3} />
-          </div>
-        </div>
+            <BancoHorasKpis
+              resumo={resumo}
+              situacao={situacao}
+              periodoAtivo={periodoAtivo}
+              comparativo={comparativo}
+              onVerSaldosNegativos={temNegativos ? irParaSaldosNegativos : undefined}
+              index={0}
+            />
+
+            <div className={GRADE_COLUNAS}>
+              <ExtratoBancoHoras
+                registros={recorte}
+                totalBase={registros.length}
+                filtros={filtros}
+                onFiltrosChange={setFiltros}
+                isLoading={isLoading}
+                index={0}
+              />
+
+              <div className={PILHA_LATERAL}>
+                <SituacaoSaldosCard situacao={situacao} isLoading={isLoading} index={1} />
+                <TotaisHorasCard resumo={resumo} periodoAtivo={periodoAtivo} index={2} />
+                {/* O alerta devolve `null` quando ninguém está no vermelho — por isso
+                    a evolução recua um slot da fila nesse caso. */}
+                <AlertaSaldoNegativoCard saldos={saldos} index={3} />
+                <EvolucaoSaldoCard pontos={pontosEvolucao} index={temNegativos ? 4 : 3} />
+              </div>
+            </div>
+          </>
+        )}
       </PageLayout>
     </>
   );

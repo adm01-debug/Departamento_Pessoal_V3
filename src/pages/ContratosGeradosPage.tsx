@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Skeleton } from '@/components/ui/skeleton';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetDescription } from '@/components/ui/sheet';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -136,6 +137,7 @@ export default function ContratosGeradosPage() {
   const contratos = contratosQuery.data?.contratos ?? EMPTY_CONTRATOS;
   const colaboradores = contratosQuery.data?.colaboradores ?? EMPTY_COLS;
   const loading = contratosQuery.isPending && !!empresaId;
+  const falhouConsulta = contratosQuery.isError && !!empresaId;
 
   const carregar = () => {
     void contratosQuery.refetch();
@@ -327,6 +329,14 @@ export default function ContratosGeradosPage() {
               {Array.from({ length: 5 }).map((_, i) => (
                 <Skeleton key={i} className="h-12 w-full" />
               ))}
+            </div>
+          ) : falhouConsulta ? (
+            <div className="p-2">
+              <EstadoErroConsulta
+                titulo="Não foi possível carregar os contratos gerados"
+                erro={contratosQuery.error}
+                onTentarNovamente={carregar}
+              />
             </div>
           ) : filtrados.length === 0 ? (
             <p className="text-center text-sm text-muted-foreground py-10">
