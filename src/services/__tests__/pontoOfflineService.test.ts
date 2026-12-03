@@ -182,10 +182,10 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
     localStorage.clear();
   });
 
-  it('dados corrompidos: errors:1 e remove a fila', async () => {
+  it('dados corrompidos: errors:1, sinaliza filaIlegivel e remove a fila', async () => {
     localStorage.setItem('ponto_offline_queue', 'corrupted-blob');
     const r = await pontoOfflineService.syncOfflineQueue();
-    expect(r).toEqual({ synced: 0, errors: 1, recusadasRelogio: 0 });
+    expect(r).toEqual({ synced: 0, errors: 1, recusadasRelogio: 0, filaIlegivel: true });
     expect(localStorage.getItem('ponto_offline_queue')).toBeNull();
   });
 
