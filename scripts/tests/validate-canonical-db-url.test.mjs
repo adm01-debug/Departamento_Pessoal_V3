@@ -36,11 +36,27 @@ assert.equal(
   'direct',
 );
 
+// A credencial do auditor (role ci_auditor) é aceita nos dois formatos: é com ela
+// que canonical-sql-diag.yml faz o diagnóstico de catálogo (allow_pii=false).
+const auditorDirect = validateCanonicalDbUrl(
+  `postgresql://ci_auditor:encoded%40password@db.${CANONICAL_PROJECT_REF}.supabase.co:5432/postgres?sslmode=require`,
+);
+assert.equal(auditorDirect.connectionKind, 'direct');
+assert.equal(auditorDirect.role, 'ci_auditor');
+
+const auditorPooler = validateCanonicalDbUrl(
+  `postgresql://ci_auditor.${CANONICAL_PROJECT_REF}:secret@aws-1-us-east-2.pooler.supabase.com:5432/postgres?sslmode=require`,
+);
+assert.equal(auditorPooler.connectionKind, 'pooler');
+assert.equal(auditorPooler.role, `ci_auditor.${CANONICAL_PROJECT_REF}`);
+
 for (const [label, value] of [
   ['missing', ''],
   ['@ sem escape no fim da senha (regressao de producao)', `postgresql://postgres:senha@@db.${CANONICAL_PROJECT_REF}.supabase.co:5432/postgres?sslmode=require`],
   ['@ sem escape no meio da senha', `postgresql://postgres:se@nha@db.${CANONICAL_PROJECT_REF}.supabase.co:5432/postgres?sslmode=require`],
   ['sem autoridade', 'postgresql:postgres?sslmode=require'],
+  ['usuário fora da lista (direct)', `postgresql://readonly:secret@db.${CANONICAL_PROJECT_REF}.supabase.co:5432/postgres?sslmode=require`],
+  ['auditor com ref errada (pooler)', 'postgresql://ci_auditor.wrong:secret@aws-1-us-east-2.pooler.supabase.com:5432/postgres?sslmode=require'],
   ['wrong protocol', 'https://example.test'],
   ['wrong direct ref', 'postgresql://postgres:secret@db.wrong.supabase.co:5432/postgres?sslmode=require'],
   ['wrong pooler user', 'postgresql://postgres.wrong:secret@aws-1-us-east-2.pooler.supabase.com:5432/postgres?sslmode=require'],

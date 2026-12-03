@@ -49,7 +49,17 @@ jobs:
       # Definido no job (não no workflow) para satisfazer Scorecard Token-Permissions
       actions: write
     env:
-      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      # Com allow_pii=false o próprio script roda `SET LOCAL ROLE ci_auditor`
+      # (scripts/diag/run-sql-diag.mjs:225): a consulta já fica limitada ao
+      # catálogo, então conectar como admin ali não acrescenta privilégio
+      # nenhum. Conectar direto com a credencial do auditor reduz o raio de
+      # ação e mantém o diagnóstico de catálogo funcionando quando o segredo
+      # admin está indisponível. allow_pii=true continua exigindo admin: essa
+      # consulta lê tabela de negócio, onde ci_auditor não tem SELECT
+      # (20261015160000_ci_auditor_readonly_role.sql:65).
+      SUPABASE_DB_URL: ${{ inputs.allow_pii == true && secrets.SUPABASE_DB_URL || secrets.SUPABASE_DB_URL_READONLY }}
+      # O registro em audit_log é escrita: sempre pela credencial admin.
+      AUDIT_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
       CANONICAL_REF: frjbfeamybqsejlvmqbl
       CONFIRM_PROJECT_REF: ${{ inputs.confirm_project_ref }}
       DIAG_QUERY: ${{ inputs.query }}
@@ -124,7 +134,7 @@ jobs:
           RUN_ID: ${{ github.run_id }}
         run: |
           QUERY_HASH="$(sha256sum <<< "$DIAG_QUERY" | awk '{print $1}')"
-          psql "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -q <<SQL || true
+          psql "$AUDIT_DB_URL" -X -v ON_ERROR_STOP=1 -q <<SQL || true
           INSERT INTO audit_log(acao, tabela, registro_id, dados_novos)
           VALUES (
             'SYSTEM_ACTION',
