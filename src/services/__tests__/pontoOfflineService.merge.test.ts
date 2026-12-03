@@ -64,7 +64,7 @@ describe('pontoOfflineService.syncOfflineQueue — fila enfileirada durante a si
 
     const r = await pontoOfflineService.syncOfflineQueue();
 
-    expect(r).toEqual({ synced: 1, errors: 0, recusadasRelogio: 0 });
+    expect(r).toEqual({ synced: 1, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 });
     expect(pontoOfflineService.getQueueSize()).toBe(1);
   });
 
@@ -82,7 +82,7 @@ describe('pontoOfflineService.syncOfflineQueue — fila enfileirada durante a si
 
     const r = await pontoOfflineService.syncOfflineQueue();
 
-    expect(r).toEqual({ synced: 0, errors: 1, recusadasRelogio: 0 });
+    expect(r).toEqual({ synced: 0, errors: 1, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 });
     // A que falhou continua na fila e a nova (enfileirada no meio do envio) não foi perdida.
     expect(pontoOfflineService.getQueueSize()).toBe(2);
     expect(a.id).toBeTruthy();

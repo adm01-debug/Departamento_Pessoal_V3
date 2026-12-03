@@ -89,7 +89,7 @@ describe('pontoOfflineService.syncOfflineQueue — lock entre abas', () => {
 
     const r = await aba.syncOfflineQueue();
 
-    expect(r).toEqual({ synced: 0, errors: 0, recusadasRelogio: 0, ignorado: true });
+    expect(r).toEqual({ synced: 0, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0, ignorado: true });
     expect(invoke).not.toHaveBeenCalled();
     expect(aba.getQueueSize()).toBe(1);
     // O lock de outra aba não é removido por quem não o detém.
@@ -105,7 +105,7 @@ describe('pontoOfflineService.syncOfflineQueue — lock entre abas', () => {
 
     const r = await aba.syncOfflineQueue();
 
-    expect(r).toEqual({ synced: 1, errors: 0, recusadasRelogio: 0 });
+    expect(r).toEqual({ synced: 1, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 });
     expect(invoke).toHaveBeenCalledTimes(1);
     expect(aba.getQueueSize()).toBe(0);
   });
@@ -118,7 +118,7 @@ describe('pontoOfflineService.syncOfflineQueue — lock entre abas', () => {
 
     const r = await aba.syncOfflineQueue();
 
-    expect(r).toEqual({ synced: 0, errors: 1, recusadasRelogio: 0 });
+    expect(r).toEqual({ synced: 0, errors: 1, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 });
     expect(localStorage.getItem(LOCK_KEY)).toBeNull();
   });
 });

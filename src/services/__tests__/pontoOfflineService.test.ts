@@ -26,7 +26,12 @@ vi.mock('@/services/pontoMonitorService', () => ({
   },
 }));
 
-import { avisoRecusaRelogio, pontoOfflineService } from '../pontoOfflineService';
+import {
+  avisoBatidaForaDaJanela,
+  avisoBatidaRetroativa,
+  avisoRecusaRelogio,
+  pontoOfflineService,
+} from '../pontoOfflineService';
 
 describe('pontoOfflineService.generateIntegrityHash', () => {
   it('returns a non-empty string', () => {
@@ -114,7 +119,7 @@ describe('pontoOfflineService.syncOfflineQueue', () => {
 
   it('returns {synced:0, errors:0} when queue is empty', async () => {
     const result = await pontoOfflineService.syncOfflineQueue();
-    expect(result).toEqual({ synced: 0, errors: 0, recusadasRelogio: 0 });
+    expect(result).toEqual({ synced: 0, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 });
   });
 });
 
@@ -185,14 +190,21 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
   it('dados corrompidos: errors:1, sinaliza filaIlegivel e remove a fila', async () => {
     localStorage.setItem('ponto_offline_queue', 'corrupted-blob');
     const r = await pontoOfflineService.syncOfflineQueue();
-    expect(r).toEqual({ synced: 0, errors: 1, recusadasRelogio: 0, filaIlegivel: true });
+    expect(r).toEqual({
+      synced: 0,
+      errors: 1,
+      recusadasRelogio: 0,
+      foraDaJanela: 0,
+      retroativas: 0,
+      filaIlegivel: true,
+    });
     expect(localStorage.getItem('ponto_offline_queue')).toBeNull();
   });
 
   it('sucesso total: sincroniza e esvazia a fila', async () => {
     await pontoOfflineService.queueRegistro(baseReg);
     const r = await pontoOfflineService.syncOfflineQueue();
-    expect(r).toEqual({ synced: 1, errors: 0, recusadasRelogio: 0 });
+    expect(r).toEqual({ synced: 1, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 });
     expect(pontoOfflineService.getQueueSize()).toBe(0);
   });
 
@@ -200,7 +212,7 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
     await pontoOfflineService.queueRegistro(baseReg);
     (await mockInvoke()).mockResolvedValueOnce({ data: null, error: { message: 'offline' } });
     const r = await pontoOfflineService.syncOfflineQueue();
-    expect(r).toEqual({ synced: 0, errors: 1, recusadasRelogio: 0 });
+    expect(r).toEqual({ synced: 0, errors: 1, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 });
     expect(pontoOfflineService.getQueueSize()).toBe(1);
   });
 
@@ -216,7 +228,7 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
       };
     });
     const r = await pontoOfflineService.syncOfflineQueue();
-    expect(r).toEqual({ synced: 1, errors: 1, recusadasRelogio: 0 });
+    expect(r).toEqual({ synced: 1, errors: 1, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 });
     expect(pontoOfflineService.getQueueSize()).toBe(1);
     expect([a.id, b.id]).toHaveLength(2);
   });
@@ -228,8 +240,65 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
       error: null,
     });
     const r = await pontoOfflineService.syncOfflineQueue();
-    expect(r).toEqual({ synced: 0, errors: 0, recusadasRelogio: 1 });
+    expect(r).toEqual({ synced: 0, errors: 0, recusadasRelogio: 1, foraDaJanela: 0, retroativas: 0 });
     expect(pontoOfflineService.getQueueSize()).toBe(0);
     expect(avisoRecusaRelogio(1)).toContain('relógio da unidade');
+  });
+
+  it('batida fora da janela do servidor: recusa definitiva sai da fila e avisa', async () => {
+    const a = await pontoOfflineService.queueRegistro(baseReg);
+    (await mockInvoke()).mockResolvedValueOnce({
+      data: {
+        success: true,
+        success_count: 0,
+        error_count: 1,
+        details: [],
+        rejected_fora_da_janela: [{ id: a.id, code: 'TIMESTAMP_FORA_DA_JANELA' }],
+      },
+      error: null,
+    });
+    const r = await pontoOfflineService.syncOfflineQueue();
+    expect(r).toEqual({ synced: 0, errors: 0, recusadasRelogio: 0, foraDaJanela: 1, retroativas: 0 });
+    // Recusa definitiva não volta para a fila: reenviar nunca passaria.
+    expect(pontoOfflineService.getQueueSize()).toBe(0);
+    expect(avisoBatidaForaDaJanela(1)).toContain('fora do prazo aceito');
+  });
+
+  it('batida retroativa marcada para conferência: conta o aviso sem virar erro', async () => {
+    const a = await pontoOfflineService.queueRegistro(baseReg);
+    (await mockInvoke()).mockResolvedValueOnce({
+      data: {
+        success: true,
+        success_count: 1,
+        error_count: 0,
+        details: [],
+        marcadas_para_conferencia: [{ id: a.id, atraso_horas: 80 }],
+      },
+      error: null,
+    });
+    const r = await pontoOfflineService.syncOfflineQueue();
+    expect(r).toEqual({ synced: 1, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 1 });
+    expect(pontoOfflineService.getQueueSize()).toBe(0);
+    expect(avisoBatidaRetroativa(1)).toContain('conferência do RH');
+  });
+
+  it('recusa definitiva preserva a batida que outra aba enfileirou durante o envio', async () => {
+    const a = await pontoOfflineService.queueRegistro(baseReg);
+    (await mockInvoke()).mockImplementationOnce(async () => {
+      // Outra aba enfileira enquanto o lote está no ar.
+      await pontoOfflineService.queueRegistro(baseReg);
+      return {
+        data: {
+          success: true,
+          success_count: 0,
+          error_count: 1,
+          details: [],
+          rejected_fora_da_janela: [{ id: a.id, code: 'TIMESTAMP_FUTURO' }],
+        },
+        error: null,
+      };
+    });
+    await pontoOfflineService.syncOfflineQueue();
+    expect(pontoOfflineService.getQueueSize()).toBe(1);
   });
 });
