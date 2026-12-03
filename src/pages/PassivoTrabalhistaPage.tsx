@@ -126,7 +126,7 @@ export default function PassivoTrabalhistaPage() {
         .from('ferias')
         .select('colaborador_id, data_fim, status')
         .eq('empresa_id', empresaAtualId!)
-        .neq('status', 'cancelado');
+        .neq('status', 'cancelada');
 
       const { data: provs } = await supabase
         .from('provisoes_mensais')

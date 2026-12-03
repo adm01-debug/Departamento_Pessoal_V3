@@ -16,6 +16,26 @@ export function validateCanonicalDbUrl(raw) {
   if (!['postgres:', 'postgresql:'].includes(url.protocol)) {
     throw new Error('SUPABASE_DB_URL deve usar postgresql://');
   }
+  // O libpq e o parser de URL do Node discordam quando a autoridade tem mais de
+  // um `@`: o Node corta no ULTIMO (a senha fica com o `@` dentro e a URL passa
+  // como válida), o libpq corta no PRIMEIRO e o resto da autoridade vira host.
+  // Um host que começa com `@` é lido pelo libpq como socket Unix abstrato, e o
+  // psql morre com "Connection refused" sem nunca sair da máquina. Foi o que
+  // aconteceu em produção: `SUPABASE_DB_URL` aprovada por este validador e
+  // recusada pelo psql em todo workflow de banco, de 26/11 a 01/12/2026. Este
+  // gate só é honesto se os dois parsers lerem o mesmo host.
+  if (!raw.includes('://')) {
+    throw new Error('SUPABASE_DB_URL deve ter autoridade (postgresql://usuario:senha@host:porta/postgres)');
+  }
+  const autoridade = raw.slice(raw.indexOf('://') + 3).split(/[/?#]/, 1)[0];
+  const hostLibpq = autoridade.includes('@')
+    ? autoridade.slice(autoridade.indexOf('@') + 1)
+    : autoridade;
+  if (hostLibpq.toLowerCase() !== url.host.toLowerCase()) {
+    throw new Error(
+      'SUPABASE_DB_URL tem caractere sem escape na autoridade: o psql leria outro host. Use %40 no lugar de @, %3A no lugar de : e %2F no lugar de / dentro da senha',
+    );
+  }
   if (!url.password) throw new Error('SUPABASE_DB_URL não contém senha');
   if (url.pathname !== '/postgres') throw new Error('SUPABASE_DB_URL deve apontar para o database postgres');
   const sslmode = url.searchParams.get('sslmode');
@@ -34,9 +54,15 @@ export function validateCanonicalDbUrl(raw) {
   }
 
   const directHost = `db.${CANONICAL_PROJECT_REF}.supabase.co`;
-  const isDirect = url.hostname === directHost && url.username === 'postgres';
+  // O diagnóstico de catálogo (canonical-sql-diag.yml com allow_pii=false) conecta
+  // com a credencial do auditor em vez do admin: o próprio script já roda
+  // `SET LOCAL ROLE ci_auditor` (scripts/diag/run-sql-diag.mjs:225), então conectar
+  // como admin ali não acrescenta privilégio nenhum, só risco. `ci_auditor` é a
+  // única role de LOGIN criada por migration (20261015160000:19).
+  const ALLOWED_USERS = ['postgres', 'ci_auditor'];
+  const isDirect = url.hostname === directHost && ALLOWED_USERS.includes(url.username);
   const isPooler = url.hostname.endsWith('.pooler.supabase.com') &&
-    url.username === `postgres.${CANONICAL_PROJECT_REF}`;
+    ALLOWED_USERS.some((user) => url.username === `${user}.${CANONICAL_PROJECT_REF}`);
   if (!isDirect && !isPooler) {
     throw new Error('SUPABASE_DB_URL não pertence ao projeto canônico');
   }
@@ -45,6 +71,7 @@ export function validateCanonicalDbUrl(raw) {
   return {
     projectRef: CANONICAL_PROJECT_REF,
     connectionKind: isDirect ? 'direct' : 'pooler',
+    role: url.username,
     hostFingerprint: createHash('sha256').update(safeTarget).digest('hex').slice(0, 16),
     tls: sslmode,
   };

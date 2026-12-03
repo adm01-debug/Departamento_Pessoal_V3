@@ -31,7 +31,9 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
       const sixMonthsAgo = subMonths(now, 6);
       filtered = data.filter((f) => isAfter(new Date(f.data_inicio), sixMonthsAgo));
     } else if (periodo === 'vencidos') {
-      filtered = data.filter((f) => f.status === 'vencida' || (new Date(f.data_fim) < now && f.status === 'pendente'));
+      filtered = data.filter(
+        (f) => f.status === 'vencida' || (new Date(f.data_fim) < now && f.status === 'solicitada')
+      );
     } else if (periodo === 'ano_atual') {
       const startOfYear = new Date(now.getFullYear(), 0, 1);
       filtered = data.filter((f) => isAfter(new Date(f.data_inicio), startOfYear));

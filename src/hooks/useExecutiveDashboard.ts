@@ -109,7 +109,7 @@ export function useExecutiveKPIs(empresaId?: string, periodo = '6') {
         supabase
           .from('ferias')
           .select('*', { count: 'exact', head: true })
-          .eq('status', 'pendente')
+          .in('status', ['solicitada', 'em_analise', 'pendente_aprovacao'])
           .eq('empresa_id', empresaId!),
         supabase
           .from('afastamentos')

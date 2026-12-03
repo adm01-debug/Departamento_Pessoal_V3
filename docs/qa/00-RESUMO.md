@@ -126,5 +126,16 @@ automação de CI, segredo, infraestrutura ou apagam dado.
 leitura), `302` (fazer o holerite ser gravado) e `303` (parar de travar a competência quando alguém é
 desligado no meio do mês). São elas que destravam o fechamento da folha.
 
+> **ATUALIZAÇÃO 01/12/2026 — as três já foram feitas.** A `301` leu o banco e virou a mesa: o gatilho que
+> grava o holerite **existe, está habilitado e está correto**. A tabela está vazia porque nenhuma
+> competência foi recalculada desde que o gatilho entrou, em 12/10/2026 — os itens de folha vivos são todos
+> de 27/07/2026, e gatilho não enxerga linha anterior a ele. Por isso a `302` foi encerrada sem mudança
+> nenhuma: não havia o que aplicar. A `303` foi corrigida e publicada (`615d5d1`).
+>
+> **O que destrava o fechamento da folha agora é um recálculo**: a competência `2026-07` é a única que não
+> está `paga`, e recalculá-la faz o gatilho preencher o holerite. É escrita em produção, portanto decisão
+> sua. Detalhe e evidência em `docs/qa/05-PROGRESSO.md` (etapa 301) e na nota da etapa 302 em
+> `docs/qa/04-PLANO.md`.
+
 **A mais barata de todas:** a etapa `063` troca uma palavra numa função do banco e volta a permitir o
 pagamento de rescisão.

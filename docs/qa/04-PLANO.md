@@ -1540,6 +1540,34 @@ gravado com valor e nenhuma competência de folha consegue fechar.
 
 ### Etapa 302 — Garantir que todo cálculo de folha popule `holerites`, por gatilho, com sidecar e entrada no lote de migrations
 
+> **ATUALIZAÇÃO 01/12/2026 — esta etapa está encerrada sem mudança de código. Leia isto antes do resto.**
+>
+> A etapa 301 foi executada e o catálogo do canônico respondeu `trigger_existe = 1`, `funcao_existe = 1`,
+> `tgenabled = 'O'` (habilitado), com `pg_get_triggerdef` exatamente no formato que esta etapa queria
+> garantir (`AFTER INSERT OR DELETE OR UPDATE OF` só das colunas financeiras) e o corpo vivo de
+> `fn_sync_holerite_from_folha_item` gravando as 14 colunas de `holerites`, com
+> `ON CONFLICT (folha_id, colaborador_id) DO UPDATE ... WHERE h.assinado IS NOT TRUE`. Evidência completa
+> em `docs/qa/05-PROGRESSO.md`, etapa 301.
+>
+> **O gatilho já está aplicado e correto. Não há DDL a escrever aqui** — a migration de reaplicação descrita
+> abaixo gravaria por cima de um objeto já certo, e o sidecar verificaria uma migration que não precisa
+> existir. Não os crie.
+>
+> **O diagnóstico do achado CEN-10 estava errado na causa, certo no efeito.** `holerites` está vazia
+> (`holerites_linhas = 0`), mas não por falta de gatilho: as 12 linhas vivas de `folha_itens` são todas de
+> `2026-07-27` e o gatilho entrou pela migration `20261012120000`, de 12/10/2026. Um gatilho
+> `AFTER INSERT/UPDATE` não enxerga linha anterior à sua criação. A folha não fecha porque **nenhuma
+> competência foi recalculada depois de 12/10/2026**.
+>
+> **O que de fato falta**, e que é escrita em produção, não DDL: recalcular uma competência que não esteja
+> `paga`. Hoje existe exatamente uma — `2026-07`, status `calculada` (as outras três, 2025-12 `13_segunda`,
+> 2026-05 e 2026-06, estão `paga`, e a própria função do gatilho sai antes de gravar quando a folha está
+> `fechada`/`paga`). Recalcular aquela competência faz o gatilho popular `holerites` e tira o
+> `422 FOLHA_EMPTY` do fechamento. **Isso é decisão do dono** — e já conta com a reconciliação de itens
+> órfãos da etapa 303, mergeada em `615d5d1` e publicada no canônico.
+>
+> A etapa 304, que dependia de `302, 303`, passa a depender só da 303.
+
 - **Onda / Severidade / Camada:** O2 · critica · banco
 - **Achados resolvidos:** CEN-10
 - **Problema hoje:** Nenhum fluxo grava os valores do holerite. O holerite é a peça que o colaborador recebe e é também o que `fechar-folha` soma para conferir a folha: com a tabela vazia (ou com linhas zeradas), o fechamento devolve 422 `FOLHA_EMPTY` (`supabase/functions/_shared/folhaIntegrity.ts:65-68`) e a competência não fecha — e, se as linhas existirem com total zero, o fechamento devolve `INTEGRITY_MISMATCH_HEADER` (`folhaIntegrity.ts:80-94`). A migration que resolve isso (`supabase/migrations/20261012120000_holerites_espelho_folha_itens.sql`) existe no repositório, define `fn_sync_holerite_from_folha_item` + `trg_sync_holerite_folha_item` em `folha_itens`, mas não tem o par `.verify.sql` e não está em nenhum lote do workflow. (não passou por verificação independente — reler a evidência antes de mexer)
