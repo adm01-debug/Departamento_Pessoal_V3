@@ -32,7 +32,7 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência:
 - [ ] **313** — Recusar ou marcar para aprovação a batida offline fora da janela de retroatividade, usando o relógio do servidor _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **317** — Derivar do gateway o IP da evidência de ciência da medida disciplinar, em vez de aceitá-lo do cliente _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+- [~] **317** — Derivar do gateway o IP da evidência de ciência da medida disciplinar, em vez de aceitá-lo do cliente _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **001** — Criar o hook e o componente únicos de confirmação de exclusão (`useConfirm` + `ConfirmDialog`) — onda 1 — crítica — merge direto — depende de: —
   - evidência:
