@@ -114,7 +114,7 @@ describe('pontoOfflineService.syncOfflineQueue', () => {
 
   it('returns {synced:0, errors:0} when queue is empty', async () => {
     const result = await pontoOfflineService.syncOfflineQueue();
-    expect(result).toEqual({ synced: 0, errors: 0 });
+    expect(result).toEqual({ synced: 0, errors: 0, recusadasRelogio: 0 });
   });
 });
 
@@ -182,10 +182,10 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
     localStorage.clear();
   });
 
-  it('dados corrompidos: errors:1 e remove a fila', async () => {
+  it('dados corrompidos: errors:1, sinaliza filaIlegivel e remove a fila', async () => {
     localStorage.setItem('ponto_offline_queue', 'corrupted-blob');
     const r = await pontoOfflineService.syncOfflineQueue();
-    expect(r).toEqual({ synced: 0, errors: 1 });
+    expect(r).toEqual({ synced: 0, errors: 1, recusadasRelogio: 0, filaIlegivel: true });
     expect(localStorage.getItem('ponto_offline_queue')).toBeNull();
   });
 
@@ -200,21 +200,25 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
     await pontoOfflineService.queueRegistro(baseReg);
     (await mockInvoke()).mockResolvedValueOnce({ data: null, error: { message: 'offline' } });
     const r = await pontoOfflineService.syncOfflineQueue();
-    expect(r).toEqual({ synced: 0, errors: 1 });
+    expect(r).toEqual({ synced: 0, errors: 1, recusadasRelogio: 0 });
     expect(pontoOfflineService.getQueueSize()).toBe(1);
   });
 
   it('details: mantém na fila apenas os registros que falharam', async () => {
     const a = await pontoOfflineService.queueRegistro(baseReg);
-    const b = await pontoOfflineService.queueRegistro(baseReg);
-    (await mockInvoke()).mockResolvedValueOnce({
-      data: { success: 1, success_count: 1, error_count: 1, details: [{ id: b.id }] },
-      error: null,
+    const b = await pontoOfflineService.queueRegistro({ ...baseReg, timestamp: '2026-01-01T09:00:00Z' });
+    const invoke = await mockInvoke();
+    invoke.mockImplementationOnce(async (_fn: string, opts: { body: { registros: { id: string }[] } }) => {
+      const falhou = opts.body.registros[1];
+      return {
+        data: { success: true, success_count: 1, error_count: 1, details: [{ id: falhou.id }] },
+        error: null,
+      };
     });
     const r = await pontoOfflineService.syncOfflineQueue();
     expect(r).toEqual({ synced: 1, errors: 1, recusadasRelogio: 0 });
     expect(pontoOfflineService.getQueueSize()).toBe(1);
-    expect(a.id).not.toBe(b.id);
+    expect([a.id, b.id]).toHaveLength(2);
   });
 
   it('recusa do relógio: conta à parte, não vira erro e não volta à fila', async () => {
