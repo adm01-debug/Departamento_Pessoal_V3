@@ -34,12 +34,23 @@ export const CSRF_HEADER_NAME = 'x-csrf-token';
 /**
  * `CSRF_DOUBLE_SUBMIT=enforce` torna o token obrigatório em mutações vindas de
  * navegador (requisição com Origin/Referer de origem permitida). Chamadas
- * server-to-server (sem Origin/Referer) já são barradas pelo gate de origem nas
- * funções que o aplicam e não carregam cookie do usuário — exigir token delas
- * quebraria cron e integrações sem reduzir risco.
+ * server-to-server (sem Origin/Referer) carregam `Authorization` de service_role
+ * e segredo próprio (etapa 306) — exigir cookie de usuário delas quebraria cron
+ * e integrações.
  */
 export function isCsrfEnforced(): boolean {
   return (Deno.env.get('CSRF_DOUBLE_SUBMIT') ?? '').trim().toLowerCase() === 'enforce';
+}
+
+/**
+ * Etapa 306 — a rota de serviço só entra quando a função tem segredo dedicado
+ * configurado e o request prova a posse dele por igualdade em tempo constante.
+ * Comparar contra env vazia nunca vale: sem o segredo, o caminho M2M não existe.
+ */
+export function hasValidServiceSecret(received: string, expected: string): boolean {
+  const secret = expected.trim();
+  if (!secret || !received) return false;
+  return constantTimeEqual(received, secret);
 }
 
 function constantTimeEqual(a: string, b: string): boolean {
