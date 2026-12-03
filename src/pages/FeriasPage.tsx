@@ -147,7 +147,9 @@ export default function FeriasPage() {
 
   const stats = {
     total: totalCount,
-    pendentes: ferias?.filter((s) => s.status === 'pendente').length || 0, // This is local but we might want global stats
+    pendentes:
+      ferias?.filter((s) => s.status === 'solicitada' || s.status === 'em_analise' || s.status === 'pendente_aprovacao')
+        .length || 0, // This is local but we might want global stats
     aprovadas: ferias?.filter((s) => s.status === 'aprovada' || s.aprovado_rh).length || 0,
     emGozo: ferias?.filter((s) => s.status === 'em_gozo').length || 0,
     abonoPecuniario: ferias?.filter((s) => s.abono_pecuniario).length || 0,
