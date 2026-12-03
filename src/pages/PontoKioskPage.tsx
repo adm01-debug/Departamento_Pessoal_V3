@@ -6,7 +6,7 @@ import { Clock, User, Fingerprint, WifiOff, RefreshCw, Smartphone } from 'lucide
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { pontoService } from '@/services/pontoService';
-import { avisoRecusaRelogioQuiosque, pontoOfflineService } from '@/services/pontoOfflineService';
+import { avisoRecusaRelogioQuiosque, avisoBatidaRetroativa, pontoOfflineService } from '@/services/pontoOfflineService';
 import { supabase } from '@/integrations/supabase/client';
 import { Badge } from '@/components/ui/badge';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -61,6 +61,14 @@ export default function PontoKioskPage() {
       }
       if (result.recusadasRelogio) {
         toast.error(avisoRecusaRelogioQuiosque(result.recusadasRelogio));
+      }
+      if (result.foraDaJanela) {
+        toast.error(
+          `${result.foraDaJanela} batida(s) offline foram descartadas: data/hora do aparelho fora do prazo aceito.`
+        );
+      }
+      if (result.retroativas) {
+        toast.warning(avisoBatidaRetroativa(result.retroativas));
       }
     } catch (e) {
       loggerService.error('Erro na sincronização do quiosque', {}, e instanceof Error ? e : new Error(String(e)));

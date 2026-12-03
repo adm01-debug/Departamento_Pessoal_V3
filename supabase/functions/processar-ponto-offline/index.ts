@@ -33,6 +33,27 @@ function safeEqual(a: string, b: string): boolean {
   return diff === 0;
 }
 
+/**
+ * Janela de retroatividade da batida offline, sempre medida contra o relógio do
+ * servidor: o aparelho não é fonte confiável de horário. Os números são decisão
+ * de negócio do dono — trocar só as constantes, não a lógica.
+ */
+export const TOLERANCIA_FUTURO_MIN = 5;
+export const JANELA_RETROATIVA_HORAS = 72;
+export const LIMITE_ABSOLUTO_DIAS = 30;
+
+/** `data` (YYYY-MM-DD) e `hora` (HH:mm) a partir do timestamp do cliente, sem estourar com formato torto. */
+export function partirTimestamp(timestamp: string): { data: string; hora: string } | null {
+  const m = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(timestamp);
+  if (!m) return null;
+  return { data: `${m[1]}-${m[2]}-${m[3]}`, hora: `${m[4]}:${m[5]}` };
+}
+
+/** Atraso medido pelo relógio do servidor, em horas (negativo = horário no futuro). */
+export function atrasoEmHoras(timestamp: string, agoraMs: number): number {
+  return (agoraMs - Date.parse(timestamp)) / 3_600_000;
+}
+
 serve(async (req: Request): Promise<Response> => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') {
@@ -177,16 +198,67 @@ serve(async (req: Request): Promise<Response> => {
       rejected_invalid_hash: number;
       details: Array<{ id?: string; error: string; code?: string }>;
       rejected_usa_relogio: Array<{ id?: string; error: string; code: string; status: number }>;
+      rejected_fora_da_janela: Array<{ id?: string; error: string; code: string; atraso_horas?: number }>;
+      marcadas_para_conferencia: Array<{ id?: string; atraso_horas: number }>;
       batch_integrity_hash?: string;
-    } = { success_count: 0, error_count: 0, rejected_invalid_hash: 0, details: [], rejected_usa_relogio: [] };
+    } = {
+      success_count: 0,
+      error_count: 0,
+      rejected_invalid_hash: 0,
+      details: [],
+      rejected_usa_relogio: [],
+      rejected_fora_da_janela: [],
+      marcadas_para_conferencia: [],
+    };
 
     const processedIds: string[] = [];
+    const agoraMs = Date.now();
 
     for (const reg of registros) {
       try {
         if (!reg?.empresa_id || !reg?.colaborador_id || !reg?.timestamp || !reg?.tipo || !reg?.dispositivoId) {
           throw new Error('Campos obrigatórios ausentes (empresa_id, colaborador_id, timestamp, tipo, dispositivoId)');
         }
+
+        // Janela de retroatividade (relógio do servidor). Recusas aqui são
+        // definitivas e por isso ficam FORA de `details`: o cliente reenfileira
+        // tudo o que volta em `details`, e uma recusa definitiva nunca passaria.
+        const partes = partirTimestamp(String(reg.timestamp));
+        const atrasoHoras = Number.isFinite(Date.parse(reg.timestamp)) ? atrasoEmHoras(reg.timestamp, agoraMs) : NaN;
+        if (!partes || !Number.isFinite(atrasoHoras)) {
+          results.rejected_fora_da_janela.push({
+            id: reg.id,
+            error: 'Data e hora da batida em formato inválido',
+            code: 'TIMESTAMP_INVALIDO',
+          });
+          results.error_count++;
+          continue;
+        }
+        if (atrasoHoras < -TOLERANCIA_FUTURO_MIN / 60) {
+          results.rejected_fora_da_janela.push({
+            id: reg.id,
+            error: 'O relógio do aparelho está adiantado — ajuste a data e a hora e registre novamente.',
+            code: 'TIMESTAMP_FUTURO',
+            atraso_horas: Math.round(atrasoHoras * 10) / 10,
+          });
+          results.error_count++;
+          continue;
+        }
+        if (atrasoHoras > LIMITE_ABSOLUTO_DIAS * 24) {
+          results.rejected_fora_da_janela.push({
+            id: reg.id,
+            error: `Batida de ${Math.round(atrasoHoras / 24)} dia(s) atrás fora do limite de ${LIMITE_ABSOLUTO_DIAS} dias.`,
+            code: 'TIMESTAMP_FORA_DA_JANELA',
+            atraso_horas: Math.round(atrasoHoras * 10) / 10,
+          });
+          results.error_count++;
+          continue;
+        }
+        // Faixa intermediária: grava, mas marcada para o RH conferir.
+        const marcarAnomalia = atrasoHoras > JANELA_RETROATIVA_HORAS;
+        const justificativaAnomalia = marcarAnomalia
+          ? `Batida offline retroativa (${Math.round(atrasoHoras)}h) sincronizada em ${new Date(agoraMs).toISOString()}`
+          : null;
 
         const expected = await computeExpectedHash({
           colaborador_id: reg.colaborador_id,
@@ -209,8 +281,8 @@ serve(async (req: Request): Promise<Response> => {
           }
         }
 
-        const timestampDate = reg.timestamp.split('T')[0];
-        const timestampTime = reg.timestamp.split('T')[1].split('.')[0].substring(0, 5);
+        const timestampDate = partes.data;
+        const timestampTime = partes.hora;
         const tipoMapped = reg.tipo === 'entrada' || reg.tipo === 'retorno_almoco' ? 'entrada' : 'saida';
 
         // Deduplicação
@@ -282,10 +354,14 @@ serve(async (req: Request): Promise<Response> => {
             // sela a linha gravada. Enviá-lo aqui faria o banco recusar a
             // sincronização por selo divergente.
             foto_biometria_url: finalFotoUrl,
+            anomalia_detectada: marcarAnomalia,
+            justificativa_anomalia: justificativaAnomalia,
             // A coluna em batidas_ponto chama-se device_metadata (não metadata).
             device_metadata: {
               offline_original_type: reg.tipo,
               offline_timestamp: reg.timestamp,
+              atraso_horas: Math.round(atrasoHoras * 10) / 10,
+              janela_aplicada: marcarAnomalia ? 'conferencia' : 'normal',
               client_hash: reg.hash ?? null,
               device_hash: expected,
               hash_enforced: enforceHash,
@@ -299,6 +375,9 @@ serve(async (req: Request): Promise<Response> => {
         if (error) throw error;
         if (inserted?.id) processedIds.push(String(inserted.id));
         results.success_count++;
+        if (marcarAnomalia) {
+          results.marcadas_para_conferencia.push({ id: reg.id, atraso_horas: Math.round(atrasoHoras * 10) / 10 });
+        }
       } catch (err) {
         // Colaborador do relógio: recusa definitiva (409), não erro interno.
         // Fica fora de `details` para o cliente não reenfileirar para sempre.

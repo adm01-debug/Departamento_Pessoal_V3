@@ -118,7 +118,13 @@ describe('usePontoOffline', () => {
   });
 
   it('reconexão com recusa do relógio: só o aviso do relógio aparece', async () => {
-    mockSyncOfflineQueue.mockResolvedValue({ synced: 0, errors: 0, recusadasRelogio: 1 });
+    mockSyncOfflineQueue.mockResolvedValue({
+      synced: 0,
+      errors: 0,
+      recusadasRelogio: 1,
+      foraDaJanela: 0,
+      retroativas: 0,
+    });
     Object.defineProperty(navigator, 'onLine', { value: true, configurable: true });
     const { result } = renderHook(() => usePontoOffline());
 

@@ -159,6 +159,10 @@ interface OfflineSyncResponse {
   details?: { id: string }[];
   /** Batidas recusadas porque o colaborador registra no relógio da unidade (não voltam à fila). */
   rejected_usa_relogio?: { id?: string }[];
+  /** Batidas recusadas pelo relógio do servidor (futuro, formato inválido ou além de 30 dias) — não voltam à fila. */
+  rejected_fora_da_janela?: { id?: string; code?: string }[];
+  /** Batidas antigas gravadas, mas marcadas para o RH conferir. */
+  marcadas_para_conferencia?: { id?: string; atraso_horas?: number }[];
 }
 
 /** Aviso ao usuário quando batidas offline foram recusadas por ele usar o relógio da unidade. */
@@ -176,6 +180,20 @@ export function avisoRecusaRelogioQuiosque(qtd: number): string {
 }
 
 /**
+ * Aviso ao usuário quando batidas offline caíram fora da janela aceita pelo
+ * relógio do servidor (aparelho adiantado ou batida velha demais). Elas não
+ * voltam para a fila: reenviar nunca passaria.
+ */
+export function avisoBatidaForaDaJanela(qtd: number): string {
+  return `${qtd} batida(s) feita(s) sem internet não foram aceitas: a data/hora do aparelho ficou fora do prazo aceito (até 30 dias atrás e sem adiantar o relógio). Fale com o RH.`;
+}
+
+/** Aviso quando batidas antigas foram gravadas, mas marcadas para conferência do RH. */
+export function avisoBatidaRetroativa(qtd: number): string {
+  return `${qtd} batida(s) sincronizada(s) com mais de 72 horas de atraso foram registradas e marcadas para conferência do RH.`;
+}
+
+/**
  * Corpo da sincronização, já sob o lock de origem. Fica fora do objeto exportado
  * para que `syncOfflineQueue` seja só o invólucro que adquire e libera o lock.
  */
@@ -183,10 +201,12 @@ async function executarSync(): Promise<{
   synced: number;
   errors: number;
   recusadasRelogio: number;
+  foraDaJanela: number;
+  retroativas: number;
   filaIlegivel?: boolean;
 }> {
   const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
-  if (!stored) return { synced: 0, errors: 0, recusadasRelogio: 0 };
+  if (!stored) return { synced: 0, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 };
 
   let queue: OfflineRegistro[];
   try {
@@ -195,16 +215,18 @@ async function executarSync(): Promise<{
   } catch (e) {
     preservarFilaIlegivel(stored);
     localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
-    return { synced: 0, errors: 1, recusadasRelogio: 0, filaIlegivel: true };
+    return { synced: 0, errors: 1, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0, filaIlegivel: true };
   }
 
-  if (queue.length === 0) return { synced: 0, errors: 0, recusadasRelogio: 0 };
+  if (queue.length === 0) return { synced: 0, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 };
 
   const idsEnviados = queue.map((r) => r.id);
 
   let synced = 0;
   let errors = 0;
   let recusadasRelogio = 0;
+  let foraDaJanela = 0;
+  let retroativas = 0;
   const remaining: OfflineRegistro[] = [];
 
   // Notificar monitoramento sobre início do sync
@@ -238,13 +260,27 @@ async function executarSync(): Promise<{
     if (data.success) {
       synced = data.success_count ?? Number(data.success);
       recusadasRelogio = data.rejected_usa_relogio?.length ?? 0;
-      errors = Math.max(0, (data.error_count || data.errors || 0) - recusadasRelogio);
+      foraDaJanela = data.rejected_fora_da_janela?.length ?? 0;
+      retroativas = data.marcadas_para_conferencia?.length ?? 0;
+      errors = Math.max(0, (data.error_count || data.errors || 0) - recusadasRelogio - foraDaJanela);
+
+      // Recusas definitivas por relógio: saem da fila agora, preservando o que outra
+      // aba enfileirou enquanto o lote estava no ar (antes só `details` virava `remaining`).
+      if (recusadasRelogio > 0 || foraDaJanela > 0) {
+        const definitivas = new Set(
+          [...(data.rejected_usa_relogio ?? []), ...(data.rejected_fora_da_janela ?? [])]
+            .map((r) => r.id)
+            .filter((id): id is string => !!id)
+        );
+        const { restante } = removerEnviados(idsEnviados);
+        for (const item of restante) if (!definitivas.has(item.id)) remaining.push(item);
+      }
 
       // Se houver erros específicos de registros, mantemos apenas os que falharam na fila
       if (data.details && data.details.length > 0) {
         const failedIds = data.details.map((d) => d.id);
         queue.forEach((item) => {
-          if (failedIds.includes(item.id)) remaining.push(item);
+          if (failedIds.includes(item.id) && !remaining.some((r) => r.id === item.id)) remaining.push(item);
         });
       }
     }
@@ -254,12 +290,12 @@ async function executarSync(): Promise<{
       { queueLength: queue.length },
       err instanceof Error ? err : new Error(String(err))
     );
-    return { synced: 0, errors: queue.length, recusadasRelogio: 0 };
+    return { synced: 0, errors: queue.length, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 };
   }
   // Notificar monitoramento sobre conclusão
   await (await import('./pontoMonitorService')).pontoMonitorService.trackOfflineSync(synced, errors);
 
-  if (remaining.length === 0 && (synced > 0 || errors > 0 || recusadasRelogio > 0)) {
+  if (remaining.length === 0 && (synced > 0 || errors > 0 || recusadasRelogio > 0 || foraDaJanela > 0)) {
     // Relê a fila: o que outra aba enfileirou durante o envio não pode ser perdido.
     const { restante, restanteIds } = removerEnviados(idsEnviados);
     // Limpar fotos do IndexedDB apenas dos itens enviados
@@ -283,7 +319,7 @@ async function executarSync(): Promise<{
     }
     await gravarFilaPreservando(idsEnviados, remaining);
   }
-  return { synced, errors, recusadasRelogio };
+  return { synced, errors, recusadasRelogio, foraDaJanela, retroativas };
 }
 
 export const pontoOfflineService = {
@@ -359,16 +395,20 @@ export const pontoOfflineService = {
     synced: number;
     errors: number;
     recusadasRelogio: number;
+    foraDaJanela: number;
+    retroativas: number;
     ignorado?: boolean;
     filaIlegivel?: boolean;
   }> => {
     // Mesma aba: `localStorage` é síncrono mas a checagem+escrita do lock não é atômica
     // entre awaits, então uma chamada local concorrente também precisa ser barrada.
-    if (syncEmAndamento) return { synced: 0, errors: 0, recusadasRelogio: 0, ignorado: true };
+    if (syncEmAndamento)
+      return { synced: 0, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0, ignorado: true };
     syncEmAndamento = true;
     try {
       // Outra aba já está sincronizando a mesma fila (localStorage compartilhado).
-      if (!adquirirLock()) return { synced: 0, errors: 0, recusadasRelogio: 0, ignorado: true };
+      if (!adquirirLock())
+        return { synced: 0, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0, ignorado: true };
     } catch (e) {
       syncEmAndamento = false;
       throw e;
