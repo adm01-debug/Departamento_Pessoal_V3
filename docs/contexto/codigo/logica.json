@@ -4438,10 +4438,14 @@
    "camada": "services",
    "exports": [
     "CalcularRescisaoParams",
-    "rescisaoService"
+    "EtapaHomologacao",
+    "ROTULOS_HOMOLOGACAO_INTERNO",
+    "SEQUENCIA_HOMOLOGACAO",
+    "rescisaoService",
+    "rotuloEtapaHomologacao"
    ],
    "export_default": null,
-   "linhas": 429,
+   "linhas": 495,
    "tabelas": [
     "dependentes",
     "desligamentos",

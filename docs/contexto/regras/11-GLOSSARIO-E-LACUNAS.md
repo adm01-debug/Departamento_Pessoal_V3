@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `61d2253629` · branch `main` · 2026-12-03 14:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `24de31d48d` · branch `main` · 2026-12-03 16:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `pcs_avaliacoes_cargo` | Cargo evaluation whose total is always calculated by a trigger. | 10 colunas | migration |
 | `pcs_fatores` | Server-validated weighted PCS factors and allowed scores. | 9 colunas | migration |
-| … +457 linhas — lista completa em `context.json` | | | |
+| … +458 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -402,7 +402,6 @@
 | status | valor `banco` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/portal/PortalDocumentosTab.tsx` |
 | status | valor `banco-sem-arquivo` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/portal/PortalDocumentosTab.tsx` |
 | status | valor `outras` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/recrutamento/PipelineBoard.tsx`<br>`compara:src/components/recrutamento/vagasComum.ts` |
-| status | valor `juridico` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/services/rescisaoService.ts` |
 | status | valor `animando` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/desligamentos/TurnoverChart.tsx`<br>`escreve:src/components/avaliacao/PerformanceAuditTimeline.tsx` |
 | status | valor `recolhido` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/PerformanceAuditTimeline.tsx` |
 | status | valor `recolhendo` para `fase` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/PerformanceAuditTimeline.tsx` |
@@ -647,7 +646,8 @@
 | segurança | função `sst_regimento_pendentes_lista` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sst_regimento_publicar` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sugerir_proxima_medida` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +47 linhas — lista completa em `context.json` | | |
+| segurança | função `trg_audit_status_change` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| … +46 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

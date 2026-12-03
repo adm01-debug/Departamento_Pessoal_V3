@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "61d22536298d4830dcc30e52478f01e1dc9c127a",
+  "commit": "24de31d48d8b8df99b4c677d731e32de7b031dd2",
   "branch": "main",
-  "data_commit": "2026-12-03T14:18:02Z",
+  "data_commit": "2026-12-03T13:46:48-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "24de31d",
+    "data": "2026-12-03",
+    "assunto": "fix: homologacao da rescisao deriva a etapa do estado gravado (etapa 309) (#958)"
+   },
+   {
+    "sha": "d2c1234",
+    "data": "2026-12-03",
+    "assunto": "chore(deps): bump nginx (#952)"
+   },
    {
     "sha": "61d2253",
     "data": "2026-12-03",
@@ -121,19 +131,9 @@
     "sha": "463a2c4",
     "data": "2026-11-29",
     "assunto": "feat(pesquisas): perguntas do rascunho e recusa de publicar pesquisa sem pergunta (#922)"
-   },
-   {
-    "sha": "969c5d3",
-    "data": "2026-11-29",
-    "assunto": "feat(rescisão): cartão de confirmação de quem foi importado e máscara no campo Art. 480 (#921)"
-   },
-   {
-    "sha": "52bf51f",
-    "data": "2026-11-29",
-    "assunto": "fix: logout limpa o cache das telas e erros de tela voltam a ser gravados (#919)"
    }
   ],
-  "arquivos_mudados_7d": 188,
+  "arquivos_mudados_7d": 170,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 92
+    "mudancas": 93
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -184,16 +184,16 @@
     "mudancas": 43
    },
    {
-    "pasta": "src/components/dashboard",
-    "mudancas": 39
-   },
-   {
     "pasta": "src/pages/__tests__",
     "mudancas": 38
    },
    {
     "pasta": "src/utils/__tests__",
     "mudancas": 38
+   },
+   {
+    "pasta": "src/components/dashboard",
+    "mudancas": 33
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -250,10 +250,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/index.css",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/ColaboradorDetalhesPage.tsx",
     "mudancas": 7
    },
@@ -275,6 +271,10 @@
    },
    {
     "arquivo": "scripts/e2e/ensure-fixtures.mjs",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/index.css",
     "mudancas": 6
    },
    {
@@ -301,22 +301,22 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 289
+    "commits": 288
+   },
+   {
+    "autor": "dependabot[bot]",
+    "commits": 6
    },
    {
     "autor": "github-actions[bot]",
     "commits": 6
-   },
-   {
-    "autor": "dependabot[bot]",
-    "commits": 5
    }
   ]
  },
  "contagens": {
   "arquivos_total": 4360,
   "arquivos_codigo": 2380,
-  "linhas_codigo": 483014,
+  "linhas_codigo": 483170,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -644,7 +644,7 @@
   },
   "src/components": {
    "arquivos": 1174,
-   "linhas": 224686
+   "linhas": 224717
   },
   "src/constants": {
    "arquivos": 7,
@@ -696,7 +696,7 @@
   },
   "src/services": {
    "arquivos": 209,
-   "linhas": 43900
+   "linhas": 44025
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -813,11 +813,11 @@
    "linhas": 1299
   },
   {
-   "arquivo": "src/components/admissoes/AuditoriaAdmissoesContent.tsx",
-   "linhas": 1231
+   "arquivo": "src/components/desligamentos/DesligamentoDetailSheet.tsx",
+   "linhas": 1252
   },
   {
-   "arquivo": "src/components/desligamentos/DesligamentoDetailSheet.tsx",
+   "arquivo": "src/components/admissoes/AuditoriaAdmissoesContent.tsx",
    "linhas": 1231
   },
   {

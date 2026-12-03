@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `61d2253629` · branch `main` · 2026-12-03 14:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `24de31d48d` · branch `main` · 2026-12-03 16:49 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1727,7 +1727,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `string` | compara | `src/components/admissoes/ArquivosAdmissaoLista.tsx` |
 | `tipo` | `subordinado` | escreve | `src/mocks/desempenhoMock.ts` |
 | `tipo` | `sucesso` | escreve | `src/services/notificacoesService.ts` |
-| … +291 linhas — lista completa em `context.json` | | | |
+| … +288 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -1981,6 +1981,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | DomainType | cbo \| cnae \| irrf \| inss \| feriados \| rubricas | `src/services/dominioService.ts` |
 | LogLevel | info \| warn \| error \| fatal | `src/services/loggerService.ts` |
 | PiiAcao | select \| export \| print \| download | `src/services/piiAccessLogService.ts` |
+| SEQUENCIA_HOMOLOGACAO | 'rh', 'financeiro', 'juridico', 'colaborador' | `src/services/rescisaoService.ts` |
 | VinculoMetodo | cpf \| pis \| matricula \| manual | `src/services/relogio/vinculosService.ts` |
 | TIPOS_DIA_RELOGIO | 'normal', 'feriado', 'compensado', 'folga', 'falta', 'atestado', 'ferias', 'licenca', | `src/services/relogio/vinculosService.ts` |
 | TRAINING_IMAGES_MIME_TYPES | 'image/webp', 'image/png', 'image/jpeg' | `src/services/trainingImages/config.ts` |
@@ -4059,6 +4060,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const { data, error } = await supabase.functions.invoke<CalcularProvisoesResult>('calcular-provisoes', { body: { empresa_id: empresaId, competencia }, }); if (error) throw error; if (!data) throw new Error('Nenhuma resposta recebida ao calcular provisões.'); return data;
   ```
+- **calcularEtapaDevida(aprovadas: Set<EtapaHomologacao>)** — `src/services/rescisaoService.ts`
+  ```
+  return SEQUENCIA_HOMOLOGACAO.find((e) => !aprovadas.has(e)) ?? null;
+  ```
 - **validarTransicao(id: string, novaEtapa: string, empresaId: string)** — `src/services/rescisaoService.ts`
   ```
   try { const { data: atual, error } = await supabase .from('desligamentos') .select('etapa, status') .eq('id', id) .eq('empresa_id', empresaId) .single(); if (error) throw new Error('Erro ao buscar dados do desligamento'); const indexAtual = ORDEM_ETAPAS.indexOf(atual.etapa || 'comunicacao'); const indexNova = ORDEM_ETAPAS.indexOf(novaEtapa); if (indexNova > indexAtual + 1) { throw new Error( `Transição bloqueada: Você deve concluir a etapa '${ORDEM_ETAPAS[indexAtual]}' e passar por '${ORDEM_ETAP …
@@ -5667,7 +5672,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Não foi possível copiar o código | `src/components/treinamentos/CertificadoDetalheDialog.tsx` |
 |        className= | `src/components/treinamentos/InscricoesPainel.tsx` |
 | Data/horário inválidos | `src/components/treinamentos/NovaTurmaDialog.tsx` |
-| … +739 linhas — lista completa em `context.json` | |
+| … +742 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5742,7 +5747,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (10780 testes em 857 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (10784 testes em 857 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5815,6 +5820,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/pesquisaService.test.ts` | 29 | pesquisaService.listar · returns pesquisas without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/whatsappService.test.ts` | 29 | whatsappService · getConfig · returns config data when found · returns null when no config found … |
 | `src/services/__tests__/pushNotificationService.test.ts` | 28 | pushNotificationService.isSupported · returns false when serviceWorker is absent · returns false when PushManager is absent · pushNotificationService.getSubscription … |
+| `src/services/__tests__/rescisaoService.test.ts` | 28 | rescisaoService · validarTransicao · should block jumping more than one stage · should block homologation if status is not calculado … |
 | `src/utils/__tests__/format.test.ts` | 28 | format — resiliência a entradas inválidas · formatDate(%p) → fallback · formatCurrency(%p) → fallback · respeita fallback customizado … |
 | `supabase/functions/external-db-bridge/validation.test.ts` | 28 | tabela: injeção rejeitada · tabela: nomes legítimos aceitos · denylist: tabelas sensíveis presentes · colunas: injeção/subquery rejeitada … |
 | `src/components/__tests__/PontoGeoEstrutura.test.ts` | 27 | Geofencing · mapa · desenha o perímetro com o raio REAL da unidade e borda tracejada · mantém as três visualizações reais (mapa, satélite e calor) · não usa o renderer de canvas do Leaflet (intercepta o ponteiro) … |
@@ -5839,7 +5845,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/treinamentos/__tests__/trilhasDerivacoes.test.ts` | 24 | título, nível e status · lê titulo ou nome (as duas colunas existentes) · traduz os três níveis reais e nunca inventa · distingue ativo=false de ativo ausente … |
 | `src/hooks/__tests__/validators.test.ts` | 24 | required · rejeita null, undefined e string vazia · aceita valores presentes, incluindo 0 e false · isValidEmail … |
 | `src/services/__tests__/avaliacaoCriacaoSegura.test.ts` | 24 | flag do Nine-Box desligada NÃO bloqueia a escrita de UUID real · criarFeedbackSeguro chama a RPC com IDs reais · finalizarFeedback chama a RPC com feedback real · finalizarFeedback sem auditoria NÃO é aceito como persistência confirmada … |
-| `src/services/__tests__/rescisaoService.test.ts` | 24 | rescisaoService · validarTransicao · should block jumping more than one stage · should block homologation if status is not calculado … |
 | `src/services/__tests__/vinculoService.test.ts` | 24 | vinculoService.contarPassagensPorColaboradores · retorna objeto vazio sem chamar o supabase quando não há ids · faz UMA única query .in() para N colaboradores (sem N+1) · 1 vínculo => quantidadePassagens 1, quantidadeRecontratacoes 0 … |
 | `src/utils/__tests__/esocialXmlGenerator.test.ts` | 24 | gerarXmlESocial · returns valid XML declaration · wraps output in eSocial root element · uses testing environment by default (tpAmb=2) … |
 | `src/components/__tests__/AdmissoesDashboard.test.tsx` | 23 | AdmissoesDashboard · renders Total Iniciadas KPI · renders Em Andamento KPI · renders Finalizadas KPI … |
@@ -6419,4 +6424,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * HABILITAÇÃO (regra ÚNICA, a MESMA do servidor — `pode_aprovar_colaborador` | `src/components/avaliacao/feedbackCanonico.ts` |
 | ENCAMINHAMENTO (RH/admin) — visível apenas para quem pode encaminhar E na | `src/components/avaliacao/feedbackCanonico.ts` |
 | VALIDAÇÃO DO POTENCIAL (RH) — controle LEGADO. O fluxo atual termina na | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1136 linhas — lista completa em `context.json` | |
+| … +1137 linhas — lista completa em `context.json` | |

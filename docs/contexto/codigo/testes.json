@@ -1541,7 +1541,7 @@
   {
    "arquivo": "src/components/__tests__/DesligamentoDetailSheet.test.tsx",
    "tipo": "unit",
-   "linhas": 136,
+   "linhas": 143,
    "testa": [
     "src/components/desligamentos/DesligamentoDetailSheet.tsx",
     "src/services/desligamentoService.ts"
@@ -1551,7 +1551,7 @@
   {
    "arquivo": "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx",
    "tipo": "unit",
-   "linhas": 331,
+   "linhas": 334,
    "testa": [
     "src/components/desligamentos/DesligamentoDetailSheet.tsx"
    ],
@@ -7197,13 +7197,13 @@
   {
    "arquivo": "src/services/__tests__/rescisaoService.test.ts",
    "tipo": "unit",
-   "linhas": 378,
+   "linhas": 437,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/rescisaoService.ts",
     "src/services/vinculoService.ts"
    ],
-   "casos": 18
+   "casos": 22
   },
   {
    "arquivo": "src/services/__tests__/securityService.test.ts",

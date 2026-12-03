@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `61d22536298d4830dcc30e52478f01e1dc9c127a` (2026-12-03T14:18:02Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `24de31d48d8b8df99b4c677d731e32de7b031dd2` (2026-12-03T13:46:48-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4360 |
 | arquivos_codigo | 2380 |
-| linhas_codigo | 483014 |
+| linhas_codigo | 483170 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
@@ -406,8 +406,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 31535 nós · 71210 arestas · 2885 comunidades · grafo do commit `61d22536`
-- comunidades maiores: useEmpresas (656), lucide-react (607), cn (518), 20260831_corrected_public.sql (493), canonical_schema.sql (481), button.tsx (443), App.tsx (347), ref_https (266), @testing-library/react (243), react (218), vitest (181), usePiiMask (177)
+- 31541 nós · 71218 arestas · 2863 comunidades · grafo do commit `24de31d4`
+- comunidades maiores: react (783), lucide-react (756), useEmpresas (703), button.tsx (618), 20260831_corrected_public.sql (493), canonical_schema.sql (481), cn (303), ref_https (283), nineBoxComum.ts (180), ColaboradoresPage.tsx (174), DetalhesAdmissaoDialog.tsx (172), "public"."empresas" (164)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), formatDateLocalISO() (src/utils/dateLocal.ts), validateInput() (src/schemas/validate.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -425,8 +425,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (8)
 - src/pages/CalculadoraRescisaoPage.tsx (8)
 - docs/auditoria/sql-preservado/README.md (7)
-- src/index.css (7)
 - src/pages/ColaboradorDetalhesPage.tsx (7)
+- src/pages/PontoPage.tsx (7)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -669,6 +669,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-03 `24de31d` fix: homologacao da rescisao deriva a etapa do estado gravado (etapa 309) (#958)
+- 2026-12-03 `d2c1234` chore(deps): bump nginx (#952)
 - 2026-12-03 `61d2253` feat: regras de ponto com efeito real e folha automatica lendo os parametros da tela (#916)
 - 2026-12-03 `55389e1` chore(ci): abre folga no orcamento de bundle para absorver a variacao do runner (#955)
 - 2026-12-03 `4691f24` chore(deps-dev): bump the testing group across 1 directory with 2 updates (#928)
@@ -682,8 +684,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `874f899` fix: app de ferias para de filtrar por status que o banco nunca aceita (#948)
 - 2026-12-01 `c67f826` fix: validador recusa URL de banco que o psql leria com outro host (#947)
 - 2026-12-01 `a316470` fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#939)
-- 2026-12-01 `615d5d1` fix: recalculo de folha apaga os itens que sairam do calculo (#941)
-- 2026-12-01 `767a9df` chore: auditoria de QA completa + plano de correcao em 318 etapas (#938)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
