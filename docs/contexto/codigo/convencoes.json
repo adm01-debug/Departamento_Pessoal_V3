@@ -22,8 +22,8 @@
    "src/schemas (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (759)",
-   "co-localizado (*.test) (81)",
+   "co-localizado (__tests__) (760)",
+   "co-localizado (*.test) (83)",
    "e2e/ (33)"
   ],
   "edge_functions": "supabase/functions",
@@ -43,7 +43,7 @@
   "componentes": "PascalCase (89%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (98%)",
-  "edge_functions": "kebab-case (69%)",
+  "edge_functions": "kebab-case (70%)",
   "tabelas": "snake_case (85%)"
  },
  "barrels_index": 25,
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: regras de ponto com efeito real e folha automatica lendo os parametros da tela (#916)",
+   "chore(ci): abre folga no orcamento de bundle para absorver a variacao do runner (#955)",
    "chore(deps-dev): bump the testing group across 1 directory with 2 updates (#928)",
    "chore(deps-dev): bump @testing-library/jest-dom from 7.0.1 to 8.0.0 (#930)",
-   "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#951)",
-   "fix: views de marco nao tentam mais renomear coluna no replay do preview (#949)",
-   "feat: preserva modulos orfaos do agente Muri (34 arquivos, 138 testes verdes) (#953)"
+   "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#951)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

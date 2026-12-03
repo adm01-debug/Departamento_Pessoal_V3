@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1285,
+ "migrations": 1289,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
@@ -348,6 +348,7 @@
   "eh_dia_valido_inicio_ferias",
   "eh_feriado_fixo_br",
   "empresa_do_colaborador",
+  "empresas_folha_automatica",
   "encrypt_contas_bancarias_fields",
   "encrypt_dados_bancarios",
   "encrypt_pii",
@@ -17465,7 +17466,9 @@
     "so_no_types": []
    },
    "usada_no_front": 4,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "processar-ponto"
+   ],
    "triggers": [
     "tr_updated_at_config_ponto"
    ],
@@ -35681,6 +35684,7 @@
    "usada_no_front": 3,
    "usada_em_edges": [
     "_shared",
+    "calcular-folha",
     "distribuir-holerites"
    ],
    "triggers": [
@@ -64031,7 +64035,9 @@
     "so_no_types": []
    },
    "usada_no_front": 3,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "disparo-webhooks"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -64122,7 +64128,9 @@
     "so_no_types": []
    },
    "usada_no_front": 2,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "disparo-webhooks"
+   ],
    "triggers": [],
    "sem_rls": false,
    "nao_usada": false
@@ -65265,6 +65273,11 @@
   },
   {
    "nome": "editar_feedback_seguro",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "empresas_folha_automatica",
    "definida": true,
    "usada_em": 1
   },

@@ -245,7 +245,7 @@
   {
    "arquivo": "scripts/audit-security-config.mjs",
    "descricao": "* E-077 · Gate estático de configuração de segurança (sem acesso a banco).",
-   "linhas": 193,
+   "linhas": 195,
    "env": [],
    "npm_scripts": [],
    "workflows": [
@@ -403,7 +403,7 @@
   {
    "arquivo": "scripts/canonical-invariants.sql",
    "descricao": null,
-   "linhas": 485,
+   "linhas": 544,
    "env": [],
    "npm_scripts": [],
    "workflows": [],

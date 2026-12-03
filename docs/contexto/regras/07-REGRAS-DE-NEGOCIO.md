@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4691f2474e` · branch `main` · 2026-12-03 13:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `61d2253629` · branch `main` · 2026-12-03 14:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1451,7 +1451,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `critical` | compara, escreve | `src/components/esocial/ESocialAuditDialog.tsx`<br>`src/components/ferias/FeriasInsights.tsx`<br>`src/components/folha/FolhaValidationAlerts.tsx` |
 | `type` | `ctps` | escreve | `src/pages/ContratacaoPage.tsx` |
 | `type` | `date` | compara, escreve | `src/components/ui/input.tsx` |
-| `type` | `day` | compara | `src/components/colaborador-detalhes/historico/HistoryEventRow.tsx` |
+| `type` | `day` | compara | `src/components/colaborador-detalhes/historico/HistoryEventRow.tsx`<br>`supabase/functions/processar-agendamentos/folhaAutomatica.ts` |
 | `type` | `delay` | compara, escreve | `src/components/workflows/NodeInspector.tsx`<br>`src/components/workflows/WorkflowDesigner.tsx` |
 | `type` | `desligamento` | escreve | `src/hooks/useHistoricoColaborador.ts` |
 | `type` | `disabled` | escreve | `supabase/functions/_shared/aiProvider.ts` |
@@ -1473,7 +1473,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `magiclink` | escreve | `src/pages/AuthCallbackPage.tsx`<br>`supabase/functions/auth-gov-br/index.ts` |
 | `type` | `medida_disciplinar` | escreve | `src/hooks/useHistoricoColaborador.ts`<br>`src/mocks/colaboradoresMock.ts` |
 | `type` | `module` | escreve | `vite.config.pwa.ts` |
-| `type` | `month` | compara | `src/components/colaborador-detalhes/historico/HistoryEventRow.tsx` |
+| `type` | `month` | compara | `src/components/colaborador-detalhes/historico/HistoryEventRow.tsx`<br>`supabase/functions/processar-agendamentos/folhaAutomatica.ts` |
 | `type` | `object` | compara | `src/components/animate-ui/primitives/animate/slot.tsx` |
 | `type` | `onboarding` | escreve | `src/hooks/useHistoricoColaborador.ts` |
 | `type` | `oxc` | escreve | `vite.config.ts` |
@@ -1501,6 +1501,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `warning` | compara, escreve | `src/components/esocial/ESocialAuditDialog.tsx`<br>`src/components/ferias/FeriasInsights.tsx`<br>`src/components/folha/FolhaValidationAlerts.tsx` |
 | `type` | `webhook` | compara, escreve | `src/components/workflows/NodeInspector.tsx`<br>`src/components/workflows/WorkflowDesigner.tsx` |
 | `type` | `window` | escreve | `public/sw-custom.js` |
+| `type` | `year` | compara | `supabase/functions/processar-agendamentos/folhaAutomatica.ts` |
 | `tipo` | `12x36` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `13` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `13_salario` | escreve | `supabase/functions/calcular-provisoes/index.ts` |
@@ -1666,7 +1667,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `ltcat` | escreve | `src/components/sst/GerarLtcatOsButton.tsx` |
 | `tipo` | `mandato_sindical` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `media` | compara | `src/components/dashboard/analytics/widgets.tsx` |
-| `tipo` | `mensal` | escreve, filtra | `src/components/folha/FolhaDashboard.tsx`<br>`src/hooks/useCalculoFolha.ts`<br>`src/mocks/gestaoMock/dados.ts`<br>`src/pages/FolhaPagamentoPage.tsx`<br>`src/pages/ObrigacoesFiscaisPage.tsx`<br>… +2 |
+| `tipo` | `mensal` | escreve, filtra | `src/components/folha/FolhaDashboard.tsx`<br>`src/hooks/useCalculoFolha.ts`<br>`src/mocks/gestaoMock/dados.ts`<br>`src/pages/FolhaPagamentoPage.tsx`<br>`src/pages/ObrigacoesFiscaisPage.tsx`<br>… +3 |
 | `tipo` | `mensalista` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `meta` | compara, escreve | `src/pages/AvaliacaoPage.tsx` |
 | `tipo` | `moeda` | escreve | `src/components/premiacoes/RewardsSimulator.tsx` |
@@ -1726,8 +1727,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `string` | compara | `src/components/admissoes/ArquivosAdmissaoLista.tsx` |
 | `tipo` | `subordinado` | escreve | `src/mocks/desempenhoMock.ts` |
 | `tipo` | `sucesso` | escreve | `src/services/notificacoesService.ts` |
-| `tipo` | `suspensao` | compara, escreve | `src/components/medidas-disciplinares/MedidasGravityScale.tsx`<br>`src/components/medidas-disciplinares/MedidasTable.tsx`<br>`src/pages/MedidasDisciplinaresPage.tsx`<br>`supabase/functions/gerar-medida-disciplinar-pdf/index.ts` |
-| … +290 linhas — lista completa em `context.json` | | | |
+| … +291 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2631,6 +2631,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ferias-dias-abono` | type=number, min=0, max=10 | `src/components/ferias/FeriasForm.tsx` |
 | `he-data` | type=date | `src/components/horas-extras/NovaSolicitacaoDialog.tsx` |
 | `he-horas` | type=number, step=0.5, min=0.5 | `src/components/horas-extras/NovaSolicitacaoDialog.tsx` |
+| `webhook-secret` | type=password | `src/components/integracoes/ConfigPanels.tsx` |
 | `pcs-encargos` | type=number, min=0, max=200 | `src/components/pcs/PcsEquidadeTab.tsx` |
 | `pcs-grades-n` | type=number, min=2, max=30 | `src/components/pcs/PcsGradesTab.tsx` |
 | `pcs-grades-base` | type=number, min=0 | `src/components/pcs/PcsGradesTab.tsx` |
@@ -5007,7 +5008,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `BLOCOS_CASCATA` | `3` | `src/components/turnos/DialogoConflitos.tsx` |
 | `BLOCOS_CASCATA` | `4` | `src/components/turnos/DialogoDetalhesEscala.tsx` |
 | `BLOCOS_CASCATA` | `3` | `src/components/turnos/DialogoDiaEscalas.tsx` |
-| … +253 linhas — lista completa em `context.json` | | |
+| … +256 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5666,7 +5667,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Não foi possível copiar o código | `src/components/treinamentos/CertificadoDetalheDialog.tsx` |
 |        className= | `src/components/treinamentos/InscricoesPainel.tsx` |
 | Data/horário inválidos | `src/components/treinamentos/NovaTurmaDialog.tsx` |
-| … +738 linhas — lista completa em `context.json` | |
+| … +739 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5741,7 +5742,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (10759 testes em 854 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (10780 testes em 857 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5932,6 +5933,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/PageContainer.test.tsx` | 16 | PageContainer · renders children · renders title when provided · does not render h1 when title is omitted … |
 | `src/components/colaborador-detalhes/__tests__/EditarJornadaDialog.test.tsx` | 16 | EditarJornadaDialog — escala do dia · não renderiza a seção de escala sem colaboradorId · mostra carregando antes da escala do dia chegar · em falha de consulta mostra erro honesto, não  … |
 | `src/components/colaboradores/__tests__/RecontratarColaboradorDialog.test.tsx` | 16 | RecontratarColaboradorDialog · mostra skeleton enquanto o resumo de vínculos carrega · não inventa  · mostra estado vazio honesto quando não há vínculo anterior … |
+| `src/components/integracoes/__tests__/ConfigPanels.test.tsx` | 16 | CnabConfigPanel · Salvar Configurações grava os dados editados e invalida a configuração · não salva sem os campos obrigatórios · Salvar Configurações fica desabilitado enquanto a config carrega … |
 | `src/hooks/__tests__/useGenericCrudHooks.test.ts` | 16 | useCargos · passes cargoService to useGenericCrud · exposes cargos as alias for items · criar injects empresa_id from empresaAtual … |
 | `src/hooks/__tests__/useToast.test.ts` | 16 | useToast reducer · ADD_TOAST · adds a toast to an empty state · prepends the newest toast (newest first) … |
 | `src/lib/detectorReactDuplicado.test.ts` | 16 | nomeDoModuloReact · reconhece os arquivos servidos pelo Vite para React e ReactDOM · funciona sem query string (URL limpa) · ignora URLs que não são módulos do React … |
@@ -5949,7 +5951,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/LoginPageAjustesVisuais.test.ts` | 15 | Login — campos começam vazios e usam placeholder · estado inicial do e-mail e da senha é string vazia · nenhum valor estático é passado para os inputs · o exemplo virou placeholder real nos dois campos … |
 | `src/components/__tests__/NewLoanDialog.test.tsx` | 15 | NewLoanDialog · renders Novo Empréstimo trigger button · renders Registrar Empréstimo Consignado title · renders Compliance L10.820 badge … |
 | `src/components/__tests__/TrilhaAuditoriaDesligamentos.test.tsx` | 15 | TrilhaAuditoriaDesligamentos — coluna de ações uniforme · renderiza um  · usa um único container horizontal (flex-nowrap, items-center, justify-end) em TODOS os eventos · coloca o selo  … |
-| `src/components/integracoes/__tests__/ConfigPanels.test.tsx` | 15 | CnabConfigPanel · Salvar Configurações grava os dados editados e invalida a configuração · não salva sem os campos obrigatórios · Salvar Configurações fica desabilitado enquanto a config carrega … |
 | `src/components/recrutamento/__tests__/CandidatosPainel.test.tsx` | 15 | CandidatosPainel — indicadores e tabela · mostra as cinco contagens reais e oito linhas na primeira página · usa os indicadores como filtros e não perde a sincronização · mostra avatar (iniciais), origem, vaga, etapa, experiência, pretensão e avaliação reais … |
 | `src/components/treinamentos/__tests__/inscricoesDerivacoes.test.ts` | 15 | montarInscricoes · faz join de colaborador, curso e certificado sem inventar dados · preserva o status original e não exibe underscore no rótulo · usa Não informado quando datas não existem e nunca transforma status em progresso … |
 | `src/hooks/__tests__/useGrupo.test.tsx` | 15 | useGrupo · initial state: isLoading=true, empty arrays · returns all empresas after query resolves · empresasAtivas only includes ativa=true entries … |
@@ -6045,7 +6046,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/GestaoDesligamentos.test.tsx` | 11 | GestaoDesligamentos — paginação, ordenação e etapa · mostra só a primeira página (5 de 7) e avança para a segunda · ordena por nome e troca quem aparece na primeira página · ordena por maior valor … |
 | `src/components/__tests__/GestaoPontoAnalytics.test.tsx` | 11 | GestaoPontoAnalytics · renders Painel de Gestão Estratégica title · renders subtitle text · renders IA Monitorando badge … |
 | `src/components/__tests__/MedidaContestacaoDialog.test.tsx` | 11 | MedidaContestacaoDialog · returns null when medida is null · does not render dialog content when open is false · renders dialog when open is true with medida … |
-| … +554 linhas — lista completa em `context.json` | | |
+| … +557 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6418,4 +6419,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * HABILITAÇÃO (regra ÚNICA, a MESMA do servidor — `pode_aprovar_colaborador` | `src/components/avaliacao/feedbackCanonico.ts` |
 | ENCAMINHAMENTO (RH/admin) — visível apenas para quem pode encaminhar E na | `src/components/avaliacao/feedbackCanonico.ts` |
 | VALIDAÇÃO DO POTENCIAL (RH) — controle LEGADO. O fluxo atual termina na | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1135 linhas — lista completa em `context.json` | |
+| … +1136 linhas — lista completa em `context.json` | |

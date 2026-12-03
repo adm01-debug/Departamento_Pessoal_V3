@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4691f2474eef25fd278a3f14a81f695dc2cb14b0",
+  "sha": "61d22536298d4830dcc30e52478f01e1dc9c127a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-03 13:04 UTC",
-  "files_total": 4365,
-  "code_files": 3732,
-  "code_lines": 558067
+  "generated_at": "2026-12-03 14:21 UTC",
+  "files_total": 4374,
+  "code_files": 3741,
+  "code_lines": 559342
  },
  "version": "1.3.2",
- "facts_hash": "3490bee92a3de716",
+ "facts_hash": "99cce4e5517d3b7f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -388,9 +388,9 @@
   ],
   "package_manager": "npm",
   "languages": {
-   ".sql": 1359,
+   ".sql": 1363,
    ".tsx": 1157,
-   ".ts": 1074,
+   ".ts": 1079,
    ".mjs": 111,
    ".js": 15,
    ".cjs": 11,
@@ -405,7 +405,8 @@
     "metrics",
     "admissao-publica",
     "ingest-ponto-rep",
-    "webhook"
+    "webhook",
+    "disparo-webhooks"
    ],
    "auth": {}
   },
@@ -66170,6 +66171,21 @@
      "mv_turnover_rate"
     ]
    },
+   "empresas_folha_automatica": {
+    "args": "p_competencia text",
+    "returns": "TABLE (\n  empresa_id uuid,\n  empresa_nome text,\n  dia_fechamento text,\n  dia_pagamento text,\n  calculo_automatico text\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261128140000_folha_automatica_parametros.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH parametros AS ( SELECT p.empresa_id, max(p.valor) FILTER (WHERE p.nome = 'folha.dia_fechamento') AS dia_fechamento, max(p.valor) FILTER (WHERE p.nome = 'folha.dia_pagamento') AS dia_pagamento, max(p.valor) FILTER (WHERE p.nome = 'folha.calculo_automatico') AS calculo_automatico FROM public.parametros_sistema p WHERE p.nome IN ('folha.dia_fechamento', 'folha.dia_pagamento', 'folha.calculo_automatico') GROUP BY p.empresa_id ) SELECT e.id AS empresa_id, (to_jsonb(e) ->> 'nome') AS empresa_nome, p.dia_fechamento, p.dia_pagamento, p.calculo_automatico FROM public.empresas e LEFT JOIN parametros p ON p.empresa_id = e.id WHERE (NOT (to_jsonb(e) ? 'ativo')) OR (to_jsonb(e) ->> 'ativo') IS DISTI …",
+    "raises": [],
+    "tables": [
+     "empresas",
+     "parametros",
+     "parametros_sistema"
+    ]
+   },
    "fn_trigger_whatsapp_on_event": {
     "args": "",
     "returns": "?",
@@ -74257,6 +74273,10 @@
    "supabase/migrations/20261126150000_fix_enforce_log_retention_metricas_processamento.verify.sql",
    "supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql",
    "supabase/migrations/20261126163000_indicadores_pessoal_rpc.verify.sql",
+   "supabase/migrations/20261128130000_ponto_compliance_usa_config.sql",
+   "supabase/migrations/20261128130000_ponto_compliance_usa_config.verify.sql",
+   "supabase/migrations/20261128140000_folha_automatica_parametros.sql",
+   "supabase/migrations/20261128140000_folha_automatica_parametros.verify.sql",
    "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
    "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql",
    "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.sql",
@@ -86761,6 +86781,30 @@
     "objkind": "table",
     "roles": "PUBLIC, anon, authenticated",
     "src": "supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "empresas_folha_automatica",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261128140000_folha_automatica_parametros.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "empresas_folha_automatica",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261128140000_folha_automatica_parametros.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "empresas_folha_automatica",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261128140000_folha_automatica_parametros.sql"
    },
    {
     "kind": "revoke",
@@ -100833,6 +100877,7 @@
      "folha_itens",
      "folha_lock_conflicts",
      "folhas_pagamento",
+     "holerites",
      "idempotency_keys",
      "pensoes",
      "registros_ponto",
@@ -101021,6 +101066,31 @@
     "side_effects": [],
     "webhook_events": [],
     "idempotency": false
+   },
+   {
+    "name": "disparo-webhooks",
+    "file": "supabase/functions/disparo-webhooks/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "webhooks_config",
+     "webhooks_logs",
+     "whatsapp_config"
+    ],
+    "env": [
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL",
+     "WEBHOOK_DISPATCH_KEY"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "disparo-webhooks — entrega outbound dos webhooks cadastrados em `webhooks_config` (a mesma tabela que a tela /integracoes usa). Antes desta função não existia NENHUM disparo de saída no sistema: a tela desabilitava o botão \"Novo Webhook\" com o aviso \"Disparo de webhooks ainda não implementado\", e o …",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": true
    },
    {
     "name": "distribuir-holerites",
@@ -101929,6 +101999,7 @@
      "banco_horas_config",
      "batidas_ponto",
      "colaboradores",
+     "configuracoes_ponto",
      "escalas_trabalho",
      "feriados",
      "idempotency_keys",
@@ -104891,7 +104962,7 @@
   {
    "module": "scripts",
    "files": 156,
-   "lines": 35526,
+   "lines": 35587,
    "tables": [
     "a",
     "anexos",
@@ -105206,7 +105277,7 @@
   {
    "module": "src/components",
    "files": 1174,
-   "lines": 224479,
+   "lines": 224686,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -105947,7 +106018,7 @@
   {
    "module": "src/pages",
    "files": 149,
-   "lines": 53135,
+   "lines": 53138,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -106321,8 +106392,8 @@
   },
   {
    "module": "src/services",
-   "files": 208,
-   "lines": 43857,
+   "files": 209,
+   "lines": 43900,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -106988,8 +107059,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 198,
-   "lines": 29486,
+   "files": 202,
+   "lines": 30241,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -107017,6 +107088,7 @@
     "cnab_remessas",
     "colaboradores",
     "configuracoes_esocial",
+    "configuracoes_ponto",
     "contrato_templates",
     "contratos_gerados",
     "convenios",
@@ -107096,6 +107168,8 @@
     "vales_transporte",
     "verification_tokens",
     "webhook_logs",
+    "webhooks_config",
+    "webhooks_logs",
     "whatsapp_config",
     "whatsapp_mensagens_logs",
     "whatsapp_templates"
@@ -107244,8 +107318,8 @@
   },
   {
    "module": "supabase/migrations",
-   "files": 1285,
-   "lines": 89217,
+   "files": 1289,
+   "lines": 89423,
    "tables": [
     "profiles",
     "recibos_ferias",
@@ -108250,7 +108324,8 @@
      "src/components/settings/InlineTabs.tsx",
      "src/hooks/usePontoGeofencing.ts",
      "src/pages/PontoPage.tsx",
-     "src/services/pontoService.ts"
+     "src/services/pontoService.ts",
+     "supabase/functions/processar-ponto/index.ts"
     ],
     "insert": [
      "scripts/e2e/ensure-fixtures.mjs",
@@ -109205,6 +109280,9 @@
     ],
     "ref": [
      "src/services/folhaPagamentoService.ts"
+    ],
+    "upsert": [
+     "supabase/functions/calcular-folha/index.ts"
     ]
    },
    "homologacoes_rescisao": {
@@ -110860,7 +110938,8 @@
     "select": [
      "src/components/settings/InlineTabs.tsx",
      "src/services/colaboradorDetalhesService.ts",
-     "src/services/integracaoService.ts"
+     "src/services/integracaoService.ts",
+     "supabase/functions/disparo-webhooks/index.ts"
     ],
     "insert": [
      "src/services/colaboradorDetalhesService.ts",
@@ -110869,12 +110948,18 @@
     "delete": [
      "src/services/colaboradorDetalhesService.ts",
      "src/services/integracaoService.ts"
+    ],
+    "update": [
+     "supabase/functions/disparo-webhooks/index.ts"
     ]
    },
    "webhooks_logs": {
     "select": [
      "src/components/settings/InlineTabs.tsx",
      "src/services/integracaoService.ts"
+    ],
+    "insert": [
+     "supabase/functions/disparo-webhooks/index.ts"
     ]
    },
    "whatsapp_config": {
@@ -112459,8 +112544,11 @@
     "webhook_id"
    ],
    "webhooks_config": [
+    "ativo",
     "empresa_id",
+    "eventos",
     "id",
+    "secret",
     "url"
    ],
    "webhooks_logs": [
@@ -113180,6 +113268,7 @@
     "supabase/functions/consultarCNPJ/index.ts",
     "supabase/functions/criptografia/index.ts",
     "supabase/functions/dctfweb/index.ts",
+    "supabase/functions/disparo-webhooks/index.ts",
     "supabase/functions/distribuir-holerites/index.ts",
     "supabase/functions/emprestimo-consignado/index.ts",
     "supabase/functions/enviar-email-admissao/index.ts",
@@ -113265,6 +113354,7 @@
     "supabase/functions/consultarCNPJ/index.ts",
     "supabase/functions/criptografia/index.ts",
     "supabase/functions/dctfweb/index.ts",
+    "supabase/functions/disparo-webhooks/index.ts",
     "supabase/functions/distribuir-holerites/index.ts",
     "supabase/functions/emprestimo-consignado/index.ts",
     "supabase/functions/enviar-email-admissao/index.ts",
@@ -113519,6 +113609,9 @@
    "VITE_VAPID_PUBLIC_KEY": [
     "src/services/pushNotificationService.ts"
    ],
+   "WEBHOOK_DISPATCH_KEY": [
+    "supabase/functions/disparo-webhooks/index.ts"
+   ],
    "WEBHOOK_REQUIRE_TIMESTAMP": [
     "supabase/functions/webhook/index.ts"
    ],
@@ -113687,6 +113780,9 @@
    ],
    "editar_feedback_seguro": [
     "src/services/avaliacaoService.ts"
+   ],
+   "empresas_folha_automatica": [
+    "supabase/functions/processar-agendamentos/folhaAutomatica.ts"
    ],
    "encrypt_dados_bancarios": [
     "supabase/functions/upload-certificado/index.ts"
@@ -114335,6 +114431,10 @@
    },
    {
     "file": "supabase/functions/importacao/index.ts",
+    "count": 1
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
     "count": 1
    },
    {
@@ -116486,6 +116586,11 @@
     "file": "src/components/horas-extras/NovaSolicitacaoDialog.tsx",
     "field": "he-horas",
     "rules": "type=number, step=0.5, min=0.5"
+   },
+   {
+    "file": "src/components/integracoes/ConfigPanels.tsx",
+    "field": "webhook-secret",
+    "rules": "type=password"
    },
    {
     "file": "src/components/pcs/PcsEquidadeTab.tsx",
@@ -121666,6 +121771,10 @@
    {
     "file": "supabase/functions/metrics/metricsMath.ts",
     "msg": "Contagens de telemetria devem ser números finitos não negativos"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
+    "msg": "empresas_folha_automatica falhou: ${error.message}"
    },
    {
     "file": "supabase/functions/processar-agendamentos/index.ts",
@@ -128086,6 +128195,10 @@
    {
     "file": "supabase/migrations/20261118160000_empresa_id_not_null_rh.verify.sql",
     "text": ") de verificacao, e CREATE TRIGGER, que apenas REGISTRA"
+   },
+   {
+    "file": "supabase/migrations/20261128130000_ponto_compliance_usa_config.sql",
+    "text": "INTO v_config FROM public.configuracoes_ponto WHERE empresa_id = NEW.empresa_id LIMIT 1;"
    },
    {
     "file": "supabase/rollback/20261015090000_ninebox_finalizacao_e_potencial.rollback-seguranca.sql",
@@ -154614,6 +154727,21 @@
     "value": "128"
    },
    {
+    "file": "supabase/functions/disparo-webhooks/index.ts",
+    "name": "MAX_PAYLOAD_BYTES",
+    "value": "1"
+   },
+   {
+    "file": "supabase/functions/disparo-webhooks/index.ts",
+    "name": "TIMEOUT_MS",
+    "value": "10"
+   },
+   {
+    "file": "supabase/functions/disparo-webhooks/index.ts",
+    "name": "RETRY_BACKOFF_MS",
+    "value": "500"
+   },
+   {
     "file": "supabase/functions/emprestimo-consignado/index.ts",
     "name": "MARGEM_CONSIGNAVEL_PCT",
     "value": "35"
@@ -168777,6 +168905,54 @@
     "field": "tipo",
     "value": "email",
     "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
+    "field": "tipo",
+    "value": "mensal",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
+    "field": "status",
+    "value": "aberta",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
+    "field": "type",
+    "value": "year",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
+    "field": "type",
+    "value": "month",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
+    "field": "type",
+    "value": "day",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
+    "field": "status",
+    "value": "aberta",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
+    "field": "tipo",
+    "value": "mensal",
+    "kind": "filtra"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
+    "field": "status",
+    "value": "aberta",
+    "kind": "filtra"
    },
    {
     "file": "supabase/functions/processar-agendamentos/index.ts",
@@ -193634,7 +193810,11 @@
    },
    {
     "file": "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
-    "name": "Novo Webhook fica desativado enquanto não existe disparo de webhooks"
+    "name": "Novo Webhook abre o formulário e cria o webhook da empresa"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
+    "name": "Novo Webhook sem eventos assina todos (curinga *)"
    },
    {
     "file": "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
@@ -196407,6 +196587,22 @@
    {
     "file": "src/components/workflows/__tests__/WorkflowDesigner.test.tsx",
     "name": "Limpar com conexão pendente não derruba o canvas"
+   },
+   {
+    "file": "src/components/workflows/__tests__/WorkflowDesigner.test.tsx",
+    "name": "ciclo A → B → A é bloqueado: nenhum save e aviso ao usuário"
+   },
+   {
+    "file": "src/components/workflows/__tests__/WorkflowDesigner.test.tsx",
+    "name": "nó sem entrada ou sem saída bloqueia o save"
+   },
+   {
+    "file": "src/components/workflows/__tests__/WorkflowDesigner.test.tsx",
+    "name": "fluxo válido persiste nós e conexões com os SLA configurados"
+   },
+   {
+    "file": "src/components/workflows/__tests__/WorkflowDesigner.test.tsx",
+    "name": "remover um nó derruba as conexões dele, sem deixar aresta pendurada"
    },
    {
     "file": "src/components/workflows/__tests__/logExecucao.test.ts",
@@ -210333,6 +210529,22 @@
     "name": "deve validar regra de geofencing (raio permitido)"
    },
    {
+    "file": "src/services/__tests__/pontoConfigConsumida.test.ts",
+    "name": "configuracoes_ponto tem consumidor real"
+   },
+   {
+    "file": "src/services/__tests__/pontoConfigConsumida.test.ts",
+    "name": "validate_ponto_compliance usa as tres flags que le"
+   },
+   {
+    "file": "src/services/__tests__/pontoConfigConsumida.test.ts",
+    "name": "o motor de ponto le tolerancia_minutos em vez de fixar 10"
+   },
+   {
+    "file": "src/services/__tests__/pontoConfigConsumida.test.ts",
+    "name": "a tolerancia resolvida chega ao calculo de atraso e de HE"
+   },
+   {
     "file": "src/services/__tests__/pontoMonitorService.test.ts",
     "name": "pontoMonitorService.logEvent"
    },
@@ -216889,6 +217101,14 @@
     "name": "fetchAllRowsPaginated aborta acima do teto de segurança em vez de crescer sem limite"
    },
    {
+    "file": "supabase/functions/calcular-folha/holerites.test.ts",
+    "name": "holerites e folha_itens fecham com os mesmos totais"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/holerites.test.ts",
+    "name": "holerite preserva INSS, IRRF e FGTS do item"
+   },
+   {
     "file": "supabase/functions/calcular-rescisao/motor.test.ts",
     "name": "sem justa causa: multa FGTS fora do líquido (GRRF)"
    },
@@ -217291,6 +217511,46 @@
    {
     "file": "supabase/functions/pagar-desligamento/rpcErrors.test.ts",
     "name": "permissão, inexistente e desconhecido"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts",
+    "name": "dia fora de 1..28 cai no padrao da tela"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts",
+    "name": "sem parametros gravados a folha usa os mesmos defaults da tela"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts",
+    "name": "calculo_automatico so desliga com o valor explicito false"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts",
+    "name": "competencia e dia saem no fuso de Brasilia, nao em UTC"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts",
+    "name": "data de pagamento cai no mes seguinte a competencia"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts",
+    "name": "no dia do fechamento com calculo ligado a folha do mes e criada e marcada"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts",
+    "name": "antes do dia configurado nada e criado"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts",
+    "name": "com calculo automatico desligado a folha nao e tocada"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts",
+    "name": "folha ja calculada nao e reaberta nem recalculada"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts",
+    "name": "rodar duas vezes no mesmo dia nao repete o alerta"
    },
    {
     "file": "supabase/functions/processar-agendamentos/scheduleContract.test.ts",
@@ -241111,6 +241371,21 @@
      "mv_turnover_rate"
     ]
    },
+   "empresas_folha_automatica": {
+    "args": "p_competencia text",
+    "returns": "TABLE (\n  empresa_id uuid,\n  empresa_nome text,\n  dia_fechamento text,\n  dia_pagamento text,\n  calculo_automatico text\n)",
+    "lang": "sql",
+    "src": "supabase/migrations/20261128140000_folha_automatica_parametros.sql",
+    "security_definer": true,
+    "search_path": true,
+    "body": "WITH parametros AS ( SELECT p.empresa_id, max(p.valor) FILTER (WHERE p.nome = 'folha.dia_fechamento') AS dia_fechamento, max(p.valor) FILTER (WHERE p.nome = 'folha.dia_pagamento') AS dia_pagamento, max(p.valor) FILTER (WHERE p.nome = 'folha.calculo_automatico') AS calculo_automatico FROM public.parametros_sistema p WHERE p.nome IN ('folha.dia_fechamento', 'folha.dia_pagamento', 'folha.calculo_automatico') GROUP BY p.empresa_id ) SELECT e.id AS empresa_id, (to_jsonb(e) ->> 'nome') AS empresa_nome, p.dia_fechamento, p.dia_pagamento, p.calculo_automatico FROM public.empresas e LEFT JOIN parametros p ON p.empresa_id = e.id WHERE (NOT (to_jsonb(e) ? 'ativo')) OR (to_jsonb(e) ->> 'ativo') IS DISTI …",
+    "raises": [],
+    "tables": [
+     "empresas",
+     "parametros",
+     "parametros_sistema"
+    ]
+   },
    "fn_trigger_whatsapp_on_event": {
     "args": "",
     "returns": "?",
@@ -246478,10 +246753,12 @@
       "escreve:src/pages/DashboardPage.tsx"
      ],
      "day": [
-      "compara:src/components/colaborador-detalhes/historico/HistoryEventRow.tsx"
+      "compara:src/components/colaborador-detalhes/historico/HistoryEventRow.tsx",
+      "compara:supabase/functions/processar-agendamentos/folhaAutomatica.ts"
      ],
      "month": [
-      "compara:src/components/colaborador-detalhes/historico/HistoryEventRow.tsx"
+      "compara:src/components/colaborador-detalhes/historico/HistoryEventRow.tsx",
+      "compara:supabase/functions/processar-agendamentos/folhaAutomatica.ts"
      ],
      "admissao": [
       "escreve:src/components/dashboard/EventTimeline.tsx"
@@ -246702,6 +246979,9 @@
      ],
      "event": [
       "escreve:supabase/functions/_shared/sentry.ts"
+     ],
+     "year": [
+      "compara:supabase/functions/processar-agendamentos/folhaAutomatica.ts"
      ],
      "literal": [
       "compara:supabase/functions/processar-agendamentos/scheduleContract.ts"
@@ -246948,11 +247228,13 @@
       "escreve:src/pages/ObrigacoesFiscaisPage.tsx",
       "escreve:src/services/edgeFunctionsService.ts",
       "escreve:src/services/folha/calculoLoteService.ts",
+      "escreve:supabase/functions/processar-agendamentos/folhaAutomatica.ts",
       "filtra:src/components/folha/FolhaDashboard.tsx",
       "filtra:src/hooks/useCalculoFolha.ts",
       "filtra:src/pages/FolhaPagamentoPage.tsx",
       "filtra:src/pages/ObrigacoesFiscaisPage.tsx",
-      "filtra:src/services/folha/calculoLoteService.ts"
+      "filtra:src/services/folha/calculoLoteService.ts",
+      "filtra:supabase/functions/processar-agendamentos/folhaAutomatica.ts"
      ],
      "informativa": [
       "compara:src/components/folha/RubricasDialog.tsx",
@@ -248383,10 +248665,13 @@
       "compara:src/pages/ObrigacoesFiscaisPage.tsx",
       "compara:src/services/folhaPagamentoService.ts",
       "compara:supabase/functions/fechar-folha/index.ts",
+      "compara:supabase/functions/processar-agendamentos/folhaAutomatica.ts",
       "escreve:src/hooks/useCalculoFolha.ts",
       "escreve:src/services/folha/calculoLoteService.ts",
+      "escreve:supabase/functions/processar-agendamentos/folhaAutomatica.ts",
       "escreve:supabase/functions/reabrir-folha/index.ts",
-      "filtra:supabase/functions/fechar-folha/index.ts"
+      "filtra:supabase/functions/fechar-folha/index.ts",
+      "filtra:supabase/functions/processar-agendamentos/folhaAutomatica.ts"
      ],
      "realizada": [
       "compara:src/components/recrutamento/CandidatoTimeline.tsx"
@@ -256568,6 +256853,7 @@
    "scripts/audit-rls-tenant-open.mjs",
    "scripts/autofix/regras/dados.mjs",
    "scripts/autofix/regras/dados.test.mjs",
+   "scripts/canonical-invariants.sql",
    "scripts/e2e/ensure-fixtures.mjs",
    "scripts/e2e/seed.mjs",
    "scripts/e2e/verify-seed.mjs",
@@ -256626,6 +256912,7 @@
    "supabase/functions/consultarCNPJ/index.ts",
    "supabase/functions/criptografia/index.ts",
    "supabase/functions/dctfweb/index.ts",
+   "supabase/functions/disparo-webhooks/index.ts",
    "supabase/functions/distribuir-holerites/index.ts",
    "supabase/functions/emprestimo-consignado/index.ts",
    "supabase/functions/enviar-email-admissao/index.ts",
@@ -256895,6 +257182,8 @@
    "supabase/migrations/20261126150000_fix_enforce_log_retention_metricas_processamento.sql",
    "supabase/migrations/20261126150000_fix_enforce_log_retention_metricas_processamento.verify.sql",
    "supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql",
+   "supabase/migrations/20261128140000_folha_automatica_parametros.sql",
+   "supabase/migrations/20261128140000_folha_automatica_parametros.verify.sql",
    "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
    "supabase/rebaseline/20260831_security_remediation.sql",
    "supabase/rebaseline/20260831_storage_remediation.sql",
@@ -257010,6 +257299,7 @@
    "edge_rate_limit_check",
    "edge_rate_limit_check_dual",
    "empresa_do_colaborador",
+   "empresas_folha_automatica",
    "encrypt_contas_bancarias_fields",
    "encrypt_dados_bancarios",
    "encrypt_pii",
@@ -257240,7 +257530,8 @@
    "metrics",
    "admissao-publica",
    "ingest-ponto-rep",
-   "webhook"
+   "webhook",
+   "disparo-webhooks"
   ],
   "auth_config": {},
   "grants": [
@@ -269255,6 +269546,30 @@
    {
     "kind": "revoke",
     "privs": "all",
+    "object": "empresas_folha_automatica",
+    "objkind": "function",
+    "roles": "PUBLIC",
+    "src": "supabase/migrations/20261128140000_folha_automatica_parametros.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
+    "object": "empresas_folha_automatica",
+    "objkind": "function",
+    "roles": "anon, authenticated",
+    "src": "supabase/migrations/20261128140000_folha_automatica_parametros.sql"
+   },
+   {
+    "kind": "grant",
+    "privs": "execute",
+    "object": "empresas_folha_automatica",
+    "objkind": "function",
+    "roles": "service_role",
+    "src": "supabase/migrations/20261128140000_folha_automatica_parametros.sql"
+   },
+   {
+    "kind": "revoke",
+    "privs": "all",
     "object": "programacao_ferias_converter",
     "objkind": "function",
     "roles": "PUBLIC, anon",
@@ -274718,6 +275033,13 @@
     "kind": "dinâmico",
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
+     "supabase/functions/processar-agendamentos/folhaAutomatica.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
      "supabase/functions/tabelas-dominio/index.ts"
     ]
    },
@@ -277617,7 +277939,7 @@
   },
   "scripts/audit-security-config.mjs": {
    "path": "scripts/audit-security-config.mjs",
-   "lines": 193,
+   "lines": 195,
    "params": [
     {
      "name": "ANY",
@@ -277712,10 +278034,11 @@
   },
   "scripts/canonical-invariants.sql": {
    "path": "scripts/canonical-invariants.sql",
-   "lines": 485,
+   "lines": 544,
    "side_effects": [
     "notify_fn_fixed"
-   ]
+   ],
+   "uses_service_role": true
   },
   "scripts/capturar-referencias-protegidas.mjs": {
    "path": "scripts/capturar-referencias-protegidas.mjs",
@@ -300504,7 +300827,7 @@
   },
   "src/components/integracoes/ConfigPanels.tsx": {
    "path": "src/components/integracoes/ConfigPanels.tsx",
-   "lines": 784,
+   "lines": 871,
    "exports": [
     "function Bitrix24ConfigPanel",
     "function CnabConfigPanel",
@@ -300522,6 +300845,12 @@
     "URL do webhook inválida.",
     "URL do webhook não pode apontar para host local."
    ],
+   "html_constraints": [
+    {
+     "field": "webhook-secret",
+     "rules": "type=password"
+    }
+   ],
    "role_checks": [
     "rh"
    ],
@@ -300534,7 +300863,7 @@
   },
   "src/components/integracoes/__tests__/ConfigPanels.test.tsx": {
    "path": "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
-   "lines": 270,
+   "lines": 301,
    "is_test": true,
    "role_checks": [
     "admin",
@@ -300550,7 +300879,8 @@
     "esconde o Download da remessa para quem não é RH nem admin",
     "admin vê o Download da remessa",
     "WebhookConfigPanel",
-    "Novo Webhook fica desativado enquanto não existe disparo de webhooks",
+    "Novo Webhook abre o formulário e cria o webhook da empresa",
+    "Novo Webhook sem eventos assina todos (curinga *)",
     "Remover pede confirmação e exclui o webhook da empresa",
     "WhatsAppConfigPanel",
     "colaborador vê o aviso de restrição e não busca a configuração",
@@ -310452,13 +310782,20 @@
   },
   "src/components/workflows/__tests__/WorkflowDesigner.test.tsx": {
    "path": "src/components/workflows/__tests__/WorkflowDesigner.test.tsx",
-   "lines": 61,
+   "lines": 150,
    "is_test": true,
+   "rule_comments": [
+    "sem o aprovador o fluxo não passa na validação: nada é salvo"
+   ],
    "tests": [
     "WorkflowDesigner — conexões",
     "porta de entrada do nó Fim recebe conexão e o fluxo salva",
     "porta de entrada de aprovador recebe conexão (Start → Aprovador → Fim)",
-    "Limpar com conexão pendente não derruba o canvas"
+    "Limpar com conexão pendente não derruba o canvas",
+    "ciclo A → B → A é bloqueado: nenhum save e aviso ao usuário",
+    "nó sem entrada ou sem saída bloqueia o save",
+    "fluxo válido persiste nós e conexões com os SLA configurados",
+    "remover um nó derruba as conexões dele, sem deixar aresta pendurada"
    ]
   },
   "src/components/workflows/__tests__/logExecucao.test.ts": {
@@ -322376,7 +322713,7 @@
   },
   "src/pages/DashboardPage.tsx": {
    "path": "src/pages/DashboardPage.tsx",
-   "lines": 523,
+   "lines": 526,
    "exports": [
     "interface Pendencia",
     "function DashboardPage"
@@ -331441,7 +331778,7 @@
   },
   "src/services/integracaoService.ts": {
    "path": "src/services/integracaoService.ts",
-   "lines": 131,
+   "lines": 133,
    "exports": [
     "type CnabConfig",
     "type WebhookConfig",
@@ -335729,6 +336066,27 @@
     "deve gerar e validar hash SHA256 de integridade corretamente",
     "deve detectar falha de integridade se os dados forem alterados",
     "deve validar regra de geofencing (raio permitido)"
+   ]
+  },
+  "src/services/__tests__/pontoConfigConsumida.test.ts": {
+   "path": "src/services/__tests__/pontoConfigConsumida.test.ts",
+   "lines": 41,
+   "is_test": true,
+   "params": [
+    {
+     "name": "ENGINE",
+     "value": "'supabase/functions/processar-ponto/index.ts'"
+    },
+    {
+     "name": "LOGICA",
+     "value": "'supabase/functions/processar-ponto/logica.ts'"
+    }
+   ],
+   "tests": [
+    "configuracoes_ponto tem consumidor real",
+    "validate_ponto_compliance usa as tres flags que le",
+    "o motor de ponto le tolerancia_minutos em vez de fixar 10",
+    "a tolerancia resolvida chega ao calculo de atraso e de HE"
    ]
   },
   "src/services/__tests__/pontoMonitorService.test.ts": {
@@ -344163,6 +344521,16 @@
    ],
    "doc": "E2E — Fase 2: concorrência real sobre `calcular-folha` ------------------------------------------------------- Este teste dispara N chamadas paralelas com a MESMA Idempotency-Key contra a edge function já deployada e valida: 1) Apenas uma resposta 200 (winner) — as demais são 409 IN_PROGRESS ou 200 …"
   },
+  "supabase/functions/calcular-folha/holerites.test.ts": {
+   "path": "supabase/functions/calcular-folha/holerites.test.ts",
+   "lines": 72,
+   "is_test": true,
+   "doc": "E-FLX-02: o cálculo da folha precisa materializar `holerites` com os mesmos valores de `folha_itens`. Sem isso `verifyFolhaIntegrity` (fechar-folha) devolve FOLHA_EMPTY 422 e a folha nunca fecha. O teste extrai do código-fonte a montagem de `holeriteRows` e executa contra os mesmos itens que o motor …",
+   "tests": [
+    "holerites e folha_itens fecham com os mesmos totais",
+    "holerite preserva INSS, IRRF e FGTS do item"
+   ]
+  },
   "supabase/functions/calcular-folha/index.test.ts": {
    "path": "supabase/functions/calcular-folha/index.test.ts",
    "lines": 35,
@@ -344173,7 +344541,7 @@
   },
   "supabase/functions/calcular-folha/index.ts": {
    "path": "supabase/functions/calcular-folha/index.ts",
-   "lines": 767,
+   "lines": 802,
    "tables": [
     {
      "table": "audit_log",
@@ -344252,6 +344620,10 @@
      "op": "upsert"
     },
     {
+     "table": "holerites",
+     "op": "upsert"
+    },
+    {
      "table": "folha_itens",
      "op": "select"
     },
@@ -344276,6 +344648,7 @@
     ],
     "colaboradores": [
      "cargo",
+     "cpf",
      "departamento",
      "empresa_id",
      "id",
@@ -345217,6 +345590,59 @@
    "pagination": [
     "1"
    ],
+   "uses_service_role": true
+  },
+  "supabase/functions/disparo-webhooks/index.ts": {
+   "path": "supabase/functions/disparo-webhooks/index.ts",
+   "lines": 216,
+   "tables": [
+    {
+     "table": "webhooks_logs",
+     "op": "insert"
+    },
+    {
+     "table": "webhooks_config",
+     "op": "update"
+    },
+    {
+     "table": "webhooks_config",
+     "op": "update"
+    },
+    {
+     "table": "webhooks_config",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "webhooks_config": [
+     "ativo",
+     "empresa_id",
+     "eventos",
+     "id",
+     "secret",
+     "url"
+    ]
+   },
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "WEBHOOK_DISPATCH_KEY"
+   ],
+   "params": [
+    {
+     "name": "MAX_PAYLOAD_BYTES",
+     "value": "1"
+    },
+    {
+     "name": "TIMEOUT_MS",
+     "value": "10"
+    },
+    {
+     "name": "RETRY_BACKOFF_MS",
+     "value": "500"
+    }
+   ],
+   "doc": "disparo-webhooks — entrega outbound dos webhooks cadastrados em `webhooks_config` (a mesma tabela que a tela /integracoes usa). Antes desta função não existia NENHUM disparo de saída no sistema: a tela desabilitava o botão \"Novo Webhook\" com o aviso \"Disparo de webhooks ainda não implementado\", e o …",
    "uses_service_role": true
   },
   "supabase/functions/distribuir-holerites/index.ts": {
@@ -349023,9 +349449,93 @@
     "10"
    ]
   },
+  "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts": {
+   "path": "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts",
+   "lines": 157,
+   "is_test": true,
+   "tests": [
+    "dia fora de 1..28 cai no padrao da tela",
+    "sem parametros gravados a folha usa os mesmos defaults da tela",
+    "calculo_automatico so desliga com o valor explicito false",
+    "competencia e dia saem no fuso de Brasilia, nao em UTC",
+    "data de pagamento cai no mes seguinte a competencia",
+    "no dia do fechamento com calculo ligado a folha do mes e criada e marcada",
+    "antes do dia configurado nada e criado",
+    "com calculo automatico desligado a folha nao e tocada",
+    "folha ja calculada nao e reaberta nem recalculada",
+    "rodar duas vezes no mesmo dia nao repete o alerta"
+   ]
+  },
+  "supabase/functions/processar-agendamentos/folhaAutomatica.ts": {
+   "path": "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
+   "lines": 240,
+   "exports": [
+    "interface ParametrosFolha",
+    "const PARAMETROS_PADRAO",
+    "function normalizarDia",
+    "function lerParametrosFolha",
+    "function competenciaDe",
+    "function diaDoMes",
+    "function dataPagamentoDa",
+    "interface FolhaEmpresa",
+    "interface EmpresaParaFolha",
+    "interface SupabaseLike",
+    "function processarFolhaAutomatica"
+   ],
+   "dyn_from": 1,
+   "rpc": [
+    "empresas_folha_automatica"
+   ],
+   "errors": [
+    "empresas_folha_automatica falhou: ${error.message}"
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "mensal",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "aberta",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "year",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "month",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "day",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "aberta",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "mensal",
+     "kind": "filtra"
+    },
+    {
+     "field": "status",
+     "value": "aberta",
+     "kind": "filtra"
+    }
+   ],
+   "doc": "E-FLX-26b — a folha automatica prometida na tela de Parametros de Folha. `src/components/settings/InlineTabs.tsx` (FolhaConfigTab) grava tres parametros por empresa em `parametros_sistema`: folha.dia_fechamento (1..28) -> dia do mes em que a folha fecha folha.dia_pagamento (1..28) -> dia em que o sa …"
+  },
   "supabase/functions/processar-agendamentos/index.ts": {
    "path": "supabase/functions/processar-agendamentos/index.ts",
-   "lines": 326,
+   "lines": 338,
    "tables": [
     {
      "table": "log_envio_relatorios",
@@ -349214,7 +349724,7 @@
   },
   "supabase/functions/processar-ponto/index.ts": {
    "path": "supabase/functions/processar-ponto/index.ts",
-   "lines": 553,
+   "lines": 576,
    "tables": [
     {
      "table": "escalas_trabalho",
@@ -349234,6 +349744,10 @@
     },
     {
      "table": "banco_horas_config",
+     "op": "select"
+    },
+    {
+     "table": "configuracoes_ponto",
      "op": "select"
     },
     {
@@ -349311,6 +349825,10 @@
      "compensacao_automatica",
      "empresa_id",
      "prazo_meses"
+    ],
+    "configuracoes_ponto": [
+     "empresa_id",
+     "tolerancia_minutos"
     ],
     "feriados": [
      "data"
@@ -356171,6 +356689,27 @@
    "path": "supabase/migrations/20261126163000_indicadores_pessoal_rpc.verify.sql",
    "lines": 45
   },
+  "supabase/migrations/20261128130000_ponto_compliance_usa_config.sql": {
+   "path": "supabase/migrations/20261128130000_ponto_compliance_usa_config.sql",
+   "lines": 79,
+   "rule_comments": [
+    "INTO v_config FROM public.configuracoes_ponto WHERE empresa_id = NEW.empresa_id LIMIT 1;"
+   ]
+  },
+  "supabase/migrations/20261128130000_ponto_compliance_usa_config.verify.sql": {
+   "path": "supabase/migrations/20261128130000_ponto_compliance_usa_config.verify.sql",
+   "lines": 35
+  },
+  "supabase/migrations/20261128140000_folha_automatica_parametros.sql": {
+   "path": "supabase/migrations/20261128140000_folha_automatica_parametros.sql",
+   "lines": 63,
+   "uses_service_role": true
+  },
+  "supabase/migrations/20261128140000_folha_automatica_parametros.verify.sql": {
+   "path": "supabase/migrations/20261128140000_folha_automatica_parametros.verify.sql",
+   "lines": 29,
+   "uses_service_role": true
+  },
   "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql": {
    "path": "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.sql",
    "lines": 124,
@@ -356583,10 +357122,48 @@
   }
  },
  "git": {
-  "sha": "4691f2474eef25fd278a3f14a81f695dc2cb14b0",
+  "sha": "61d22536298d4830dcc30e52478f01e1dc9c127a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "61d2253",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "feat: regras de ponto com efeito real e folha automatica lendo os parametros da tela (#916)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "scripts/audit-security-config.mjs",
+     "scripts/canonical-invariants.sql",
+     "src/components/integracoes/ConfigPanels.tsx",
+     "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
+     "src/components/workflows/__tests__/WorkflowDesigner.test.tsx",
+     "src/pages/DashboardPage.tsx",
+     "src/services/__tests__/pontoConfigConsumida.test.ts",
+     "src/services/integracaoService.ts",
+     "supabase/config.toml",
+     "supabase/functions/calcular-folha/holerites.test.ts",
+     "supabase/functions/calcular-folha/index.ts",
+     "supabase/functions/disparo-webhooks/index.ts",
+     "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts",
+     "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
+     "supabase/functions/processar-agendamentos/index.ts",
+     "supabase/functions/processar-ponto/index.ts",
+     "supabase/migrations/20261128130000_ponto_compliance_usa_config.sql",
+     "supabase/migrations/20261128130000_ponto_compliance_usa_config.verify.sql",
+     "supabase/migrations/20261128140000_folha_automatica_parametros.sql",
+     "supabase/migrations/20261128140000_folha_automatica_parametros.verify.sql"
+    ]
+   },
+   {
+    "sha": "55389e1",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "chore(ci): abre folga no orcamento de bundle para absorver a variacao do runner (#955)",
+    "files": [
+     "scripts/.bundle-budget.json"
+    ]
+   },
    {
     "sha": "4691f24",
     "date": "2026-12-03",
@@ -356957,49 +357534,28 @@
      "docs/motion-regua-global.md",
      "docs/tooltips-graficos.md"
     ]
-   },
-   {
-    "sha": "6fdcd20",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: expõe indicadores de pessoal das MVs de dashboard (RPC com guarda de tenant + tela) (#911)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "inventario/estado/rotas.json",
-     "scripts/canonical-invariants.sql",
-     "src/App.tsx",
-     "src/components/layout/AppSidebar.tsx",
-     "src/hooks/useIndicadoresPessoal.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/IndicadoresPessoalPage.tsx",
-     "src/pages/__tests__/IndicadoresPessoalPage.test.tsx",
-     "supabase/functions/external-db-bridge/validation.ts",
-     "supabase/migrations/20261126163000_indicadores_pessoal_rpc.sql",
-     "supabase/migrations/20261126163000_indicadores_pessoal_rpc.verify.sql"
-    ]
-   },
-   {
-    "sha": "76140dc",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: invariantes do canônico voltam a rodar (limite de 100 args) (#910)",
-    "files": [
-     "scripts/canonical-invariants.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/.bundle-budget.json",
-    4
+    5
+   ],
+   [
+    ".github/workflows/canonical-migrations.yml",
+    3
+   ],
+   [
+    "src/pages/DashboardPage.tsx",
+    3
    ],
    [
     "package-lock.json",
     3
    ],
    [
-    ".github/workflows/canonical-migrations.yml",
-    3
+    "supabase/functions/calcular-folha/index.ts",
+    2
    ],
    [
     "package.json",
@@ -357030,43 +357586,35 @@
     2
    ],
    [
-    "src/pages/DashboardPage.tsx",
-    2
+    "scripts/audit-security-config.mjs",
+    1
    ],
    [
     "scripts/canonical-invariants.sql",
-    2
-   ],
-   [
-    "docs/auditoria/estado/WORKFLOWS_STATUS.md",
     1
    ],
    [
-    "supabase/migrations/20260317001935_1663bc94-c134-4084-9b08-4b4257a48256.sql",
+    "src/components/integracoes/ConfigPanels.tsx",
     1
    ],
    [
-    "src/calculators/__tests__/folhaCompleta.test.ts",
+    "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
     1
    ],
    [
-    "src/calculators/folhaCompleta.ts",
+    "src/components/workflows/__tests__/WorkflowDesigner.test.tsx",
     1
    ],
    [
-    "src/components/calculadoraRescisao/rescisaoView.ts",
+    "src/services/__tests__/pontoConfigConsumida.test.ts",
     1
    ],
    [
-    "src/components/dashboard/arcoDonutMotion.ts",
+    "src/services/integracaoService.ts",
     1
    ],
    [
-    "src/components/recrutamento/__tests__/novaVagaRascunho.test.ts",
-    1
-   ],
-   [
-    "src/components/recrutamento/novaVagaRascunho.ts",
+    "supabase/config.toml",
     1
    ]
   ]

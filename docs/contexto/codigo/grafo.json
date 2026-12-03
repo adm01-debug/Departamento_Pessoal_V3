@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1478,
- "arestas": 7176,
+ "nos": 1480,
+ "arestas": 7181,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -70,7 +70,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/database.types.ts",
-   "importado_por": 88
+   "importado_por": 89
   },
   {
    "arquivo": "src/components/layout/index.ts",
@@ -82,7 +82,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/contract.ts",
-   "importado_por": 76
+   "importado_por": 77
   },
   {
    "arquivo": "supabase/functions/_shared/rateLimit.ts",

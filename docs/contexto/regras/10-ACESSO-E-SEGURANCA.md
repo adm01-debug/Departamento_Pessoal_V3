@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4691f2474e` · branch `main` · 2026-12-03 13:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `61d2253629` · branch `main` · 2026-12-03 14:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 352 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 356 arquivo(s)
 
 - `docs/auditoria/sql-preservado/20260820000000_p0_fix_auditoria_rpc.sql`
 - `docs/auditoria/sql-preservado/FIX_APLICAR_REGISTRAR_AUDITORIA.sql`
@@ -335,6 +335,7 @@
 - `scripts/audit-rls-tenant-open.mjs`
 - `scripts/autofix/regras/dados.mjs`
 - `scripts/autofix/regras/dados.test.mjs`
+- `scripts/canonical-invariants.sql`
 - `scripts/e2e/ensure-fixtures.mjs`
 - `scripts/e2e/seed.mjs`
 - `scripts/e2e/verify-seed.mjs`
@@ -393,6 +394,7 @@
 - `supabase/functions/consultarCNPJ/index.ts`
 - `supabase/functions/criptografia/index.ts`
 - `supabase/functions/dctfweb/index.ts`
+- `supabase/functions/disparo-webhooks/index.ts`
 - `supabase/functions/distribuir-holerites/index.ts`
 - `supabase/functions/emprestimo-consignado/index.ts`
 - `supabase/functions/enviar-email-admissao/index.ts`
@@ -470,9 +472,7 @@
 - `supabase/migrations/20260712212841_b1877f49-57bf-4aec-9c48-bc33d212289d.sql`
 - `supabase/migrations/20260712213138_d047bbd8-ce51-4489-ba34-cca9843e27a6.sql`
 - `supabase/migrations/20260712213253_6b730cf1-b93d-4117-8b98-7ff65a2820aa.sql`
-- `supabase/migrations/20260712213407_20d37218-3f4b-4337-a867-a6b356d472c2.sql`
-- `supabase/migrations/20260712213908_2a68d8c6-5402-4526-b55c-9b3f89124bbb.sql`
-- … +202 (lista completa em `context.json`)
+- … +206 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -577,6 +577,7 @@
 - `edge_rate_limit_check`
 - `edge_rate_limit_check_dual`
 - `empresa_do_colaborador`
+- `empresas_folha_automatica`
 - `encrypt_contas_bancarias_fields`
 - `encrypt_dados_bancarios`
 - `encrypt_pii`
@@ -809,6 +810,7 @@
 - `admissao-publica`
 - `ingest-ponto-rep`
 - `webhook`
+- `disparo-webhooks`
 
 ## Rotas protegidas no front
 
@@ -871,11 +873,11 @@ Middleware matcher (Next.js): nenhum
 | grant | ci_auditor | select | `cron.job`, `supabase_migrations.schema_migrations` |
 | grant | dp_mcp_role | select | `ninebox_permissoes_homologacao` |
 | grant | service_role | all | `logs_sistema`, `login_lockouts`, `idempotency_keys`, `folha_lock_conflicts`, `audit_log_unified`, `audit_log_unified_archive`, `rate_limits`, `rate_limit_logs`, `rate_limit_config`, `despesas_aprovacoes_log`, `contabilidade_contatos`, `contabilidade_threads`, `contabilidade_mensagens`, `holerite_distribuicoes`, `afdt_importacoes` … +58 |
-| grant | service_role | execute | `detectar_fraude_ponto`, `check_brute_force`, `check_rate_limit`, `is_ip_blocked`, `is_ip_whitelisted`, `is_country_allowed`, `fn_link_gov_br_account`, `processar_ajuste_aprovado`, `purge_expired_idempotency_keys`, `check_idempotency_anomalies`, `enforce_folha_pagamento_hash`, `proibir_delete_folha_fechada`, `enforce_holerite_signed_hash`, `enforce_esocial_evento_hash`, `enforce_cnab_remessa_hash` … +118 |
+| grant | service_role | execute | `detectar_fraude_ponto`, `check_brute_force`, `check_rate_limit`, `is_ip_blocked`, `is_ip_whitelisted`, `is_country_allowed`, `fn_link_gov_br_account`, `processar_ajuste_aprovado`, `purge_expired_idempotency_keys`, `check_idempotency_anomalies`, `enforce_folha_pagamento_hash`, `proibir_delete_folha_fechada`, `enforce_holerite_signed_hash`, `enforce_esocial_evento_hash`, `enforce_cnab_remessa_hash` … +119 |
 | grant | service_role | select | `vw_folha_compliance`, `v_idempotency_metrics`, `feedbacks_360_consolidacoes`, `feedbacks_360_aprovacoes_gestor`, `health_checks`, `mv_folha_summary`, `health_checks` |
 | grant | service_role | select, insert, delete | `pii_access_logs`, `pii_access_alerts` |
 | grant | service_role | select, insert, update, delete, truncate, references, trigger | `ninebox_permissoes_homologacao` |
-| revoke | PUBLIC | all | `_is_admin_bypass`, `_purge_audit_log_internal`, `_scan_status_anomalies_global`, `admin_list_security_definer_rpcs`, `admin_list_user_roles`, `admin_set_user_role`, `anonimizar_dados_pessoais`, `aplicar_medida_folha_ponto`, `aprovar_despesa`, `assinar_aviso_ferias`, `assinar_desligamento`, `assinar_espelho_ponto`, `associar_pis_colaborador_afdt`, `auto_vincular_admins_empresa`, `check_idempotency_anomalies` … +323 |
+| revoke | PUBLIC | all | `_is_admin_bypass`, `_purge_audit_log_internal`, `_scan_status_anomalies_global`, `admin_list_security_definer_rpcs`, `admin_list_user_roles`, `admin_set_user_role`, `anonimizar_dados_pessoais`, `aplicar_medida_folha_ponto`, `aprovar_despesa`, `assinar_aviso_ferias`, `assinar_desligamento`, `assinar_espelho_ponto`, `associar_pis_colaborador_afdt`, `auto_vincular_admins_empresa`, `check_idempotency_anomalies` … +324 |
 | revoke | PUBLIC | execute | `has_role`, `is_admin`, `get_user_roles`, `get_user_default_empresa`, `get_user_empresas`, `user_belongs_to_empresa`, `anonimizar_dados_pessoais`, `fn_link_gov_br_account`, `processar_ajuste_aprovado`, `get_colaborador_banco_horas`, `check_processamento_timeout`, `fn_alert_severe_disciplinary_measure`, `fn_audit_biometric_failure`, `fn_auto_generate_training_certificate`, `fn_consolidar_batidas` … +38 |
 | revoke | PUBLIC, anon | all | `get_idempotency_health`, `check_idempotency_anomalies`, `v_slow_queries_top50`, `get_query_telemetry`, `get_dlq_stats`, `get_audit_trail_by_user`, `get_audit_trail_by_entity`, `search_audit_unified`, `rate_limit_logs`, `rate_limit_config`, `purge_audit_log_old`, `resolve_security_alert`, `refresh_dashboard_mvs`, `mv_status_change_daily`, `mv_anomalies_hourly` … +118 |
 | revoke | PUBLIC, anon | execute | `get_cron_jobs_health`, `get_security_alerts_summary`, `resolve_security_alert`, `pode_gerir_rh`, `pode_gerir_pessoas`, `sou_o_colaborador`, `empresa_do_colaborador`, `is_admin`, `sou_o_colaborador` |
@@ -894,7 +896,7 @@ Middleware matcher (Next.js): nenhum
 | revoke | anon | truncate | `feedbacks_360`, `feedbacks_360`, `feedbacks_360` |
 | revoke | anon | update | `feedbacks_360` |
 | revoke | anon, PUBLIC | execute | `rls_tenant_or_admin`, `contrato_verificar_autenticidade`, `get_empresa_admin_ids`, `get_empresa_admin_ids` |
-| revoke | anon, authenticated | all | `edge_rate_limit_check`, `purge_rate_limits`, `check_account_lockout`, `record_login_attempt`, `run_lgpd_purge`, `drenar_fila_limpeza_lgpd`, `run_lgpd_purge`, `drenar_fila_limpeza_lgpd`, `process_lgpd_cleanup_queue`, `run_lgpd_purge`, `training_image_settings`, `training_image_requests` |
+| revoke | anon, authenticated | all | `edge_rate_limit_check`, `purge_rate_limits`, `check_account_lockout`, `record_login_attempt`, `run_lgpd_purge`, `drenar_fila_limpeza_lgpd`, `run_lgpd_purge`, `drenar_fila_limpeza_lgpd`, `process_lgpd_cleanup_queue`, `run_lgpd_purge`, `training_image_settings`, `training_image_requests`, `empresas_folha_automatica` |
 | revoke | anon, authenticated | execute | `maintenance_archive_old_audit`, `_admissao_token_row`, `claim_training_image`, `reconcile_training_image`, `claim_training_image_requests`, `finish_training_image_request`, `set_training_image_autoqueue`, `backfill_training_image_requests`, `edge_rate_limit_check_dual`, `agendar_dreno_fila_notificacoes` |
 | revoke | anon, authenticated | insert, update, delete | `training_images` |
 | revoke | anon, authenticated | references, trigger, truncate, maintain | `pii_access_logs` |

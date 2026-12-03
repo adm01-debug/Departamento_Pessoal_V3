@@ -3,8 +3,8 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2231)",
-   "SQL (1359)",
+   "TypeScript (2236)",
+   "SQL (1363)",
    "Markdown (382)",
    "JavaScript (137)",
    "JSON (64)",
@@ -1740,6 +1740,7 @@
    "TRAINING_IMAGE_QUALITY",
    "TRAINING_IMAGE_SIZE",
    "TURNSTILE_SECRET_KEY",
+   "WEBHOOK_DISPATCH_KEY",
    "WEBHOOK_REQUIRE_TIMESTAMP",
    "WEBHOOK_SECRET"
   ],
@@ -2133,6 +2134,10 @@
     "arquivos": 1
    },
    {
+    "host": "seu-sistema.com",
+    "arquivos": 1
+   },
+   {
     "host": "signed.invalid",
     "arquivos": 1
    },
@@ -2188,6 +2193,7 @@
    "VITE_SENTRY_ORG",
    "VITE_SENTRY_PROJECT",
    "VITE_SENTRY_RELEASE",
+   "WEBHOOK_DISPATCH_KEY",
    "WEBHOOK_REQUIRE_TIMESTAMP",
    "WEBHOOK_SECRET"
   ],
@@ -2195,6 +2201,7 @@
    "admissao-publica",
    "auth-gov-br",
    "auth-login",
+   "disparo-webhooks",
    "healthcheck",
    "ingest-ponto-rep",
    "metrics",
@@ -2234,7 +2241,7 @@
    },
    {
     "papel": "gestor",
-    "ocorrencias": 13
+    "ocorrencias": 14
    },
    {
     "papel": "group",

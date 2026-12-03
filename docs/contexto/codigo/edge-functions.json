@@ -2,11 +2,12 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 68,
+ "total": 69,
  "verify_jwt_false": [
   "admissao-publica",
   "auth-gov-br",
   "auth-login",
+  "disparo-webhooks",
   "healthcheck",
   "ingest-ponto-rep",
   "metrics",
@@ -674,7 +675,7 @@
    "nome": "calcular-folha",
    "entrada": "supabase/functions/calcular-folha/index.ts",
    "arquivos": 2,
-   "linhas": 784,
+   "linhas": 819,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -691,6 +692,7 @@
     "folha_itens",
     "folha_lock_conflicts",
     "folhas_pagamento",
+    "holerites",
     "pensoes",
     "registros_ponto",
     "vales_alimentacao",
@@ -723,7 +725,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "calcular-provisoes",
@@ -989,6 +991,40 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
+   "testes": 0
+  },
+  {
+   "nome": "disparo-webhooks",
+   "entrada": "supabase/functions/disparo-webhooks/index.ts",
+   "arquivos": 1,
+   "linhas": 216,
+   "verify_jwt": false,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [
+    "webhooks_config",
+    "webhooks_logs"
+   ],
+   "rpcs": [],
+   "env": [
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL",
+    "WEBHOOK_DISPATCH_KEY"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "outboundDelivery.ts",
+    "safe-fetch.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
    "testes": 0
   },
   {
@@ -2210,8 +2246,8 @@
   {
    "nome": "processar-agendamentos",
    "entrada": "supabase/functions/processar-agendamentos/index.ts",
-   "arquivos": 3,
-   "linhas": 697,
+   "arquivos": 4,
+   "linhas": 949,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -2223,6 +2259,7 @@
    ],
    "rpcs": [
     "claim_due_report_schedules",
+    "empresas_folha_automatica",
     "finish_report_schedule_claim",
     "is_admin"
    ],
@@ -2253,13 +2290,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "processar-ponto",
    "entrada": "supabase/functions/processar-ponto/index.ts",
    "arquivos": 3,
-   "linhas": 722,
+   "linhas": 745,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2270,6 +2307,7 @@
     "banco_horas_config",
     "batidas_ponto",
     "colaboradores",
+    "configuracoes_ponto",
     "escalas_trabalho",
     "feriados",
     "jornadas",

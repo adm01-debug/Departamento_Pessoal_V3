@@ -4702,7 +4702,7 @@
     "WhatsAppConfigPanel"
    ],
    "export_default": null,
-   "linhas": 784,
+   "linhas": 871,
    "dominio": "components/integracoes",
    "hooks_locais": [
     "useAuth",
@@ -10438,7 +10438,7 @@
     "Pendencia"
    ],
    "export_default": "DashboardPage",
-   "linhas": 523,
+   "linhas": 526,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

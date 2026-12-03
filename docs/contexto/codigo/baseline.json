@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4691f2474eef25fd278a3f14a81f695dc2cb14b0",
+  "commit": "61d22536298d4830dcc30e52478f01e1dc9c127a",
   "branch": "main",
-  "data_commit": "2026-12-03T13:03:18Z",
+  "data_commit": "2026-12-03T14:18:02Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "61d2253",
+    "data": "2026-12-03",
+    "assunto": "feat: regras de ponto com efeito real e folha automatica lendo os parametros da tela (#916)"
+   },
+   {
+    "sha": "55389e1",
+    "data": "2026-12-03",
+    "assunto": "chore(ci): abre folga no orcamento de bundle para absorver a variacao do runner (#955)"
+   },
    {
     "sha": "4691f24",
     "data": "2026-12-03",
@@ -121,23 +131,13 @@
     "sha": "52bf51f",
     "data": "2026-11-29",
     "assunto": "fix: logout limpa o cache das telas e erros de tela voltam a ser gravados (#919)"
-   },
-   {
-    "sha": "40826cb",
-    "data": "2026-11-28",
-    "assunto": "fix: IRRF de férias, 13º e guias com a tabela de 2026 (#918)"
-   },
-   {
-    "sha": "2935b80",
-    "data": "2026-11-28",
-    "assunto": "docs: auditoria técnica de 20 dimensões (2026-11-28) (#917)"
    }
   ],
-  "arquivos_mudados_7d": 172,
+  "arquivos_mudados_7d": 188,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 383
+    "mudancas": 381
    },
    {
     "pasta": "src/components/ui",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
-    "mudancas": 23
+    "mudancas": 24
    },
    {
     "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
@@ -282,6 +282,10 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/pages/DashboardPage.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
     "mudancas": 6
    },
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "docs/auditoria/RESGATE_MURI_PENDENTE_2026-11-19.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4351,
-  "arquivos_codigo": 2375,
-  "linhas_codigo": 482004,
+  "arquivos_total": 4360,
+  "arquivos_codigo": 2380,
+  "linhas_codigo": 483014,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -324,11 +324,11 @@
   "modulos": 88,
   "componentes": 718,
   "hooks": 132,
-  "edge_functions": 68,
+  "edge_functions": 69,
   "tabelas": 438,
-  "migrations": 1285,
+  "migrations": 1289,
   "cron_jobs": 43,
-  "testes": 899,
+  "testes": 902,
   "workflows": 21,
   "scripts": 138,
   "docs_md": 382
@@ -456,7 +456,7 @@
   },
   "scripts/audit-security-config.mjs": {
    "arquivos": 1,
-   "linhas": 193
+   "linhas": 195
   },
   "scripts/audit-types-drift.mjs": {
    "arquivos": 1,
@@ -644,7 +644,7 @@
   },
   "src/components": {
    "arquivos": 1174,
-   "linhas": 224479
+   "linhas": 224686
   },
   "src/constants": {
    "arquivos": 7,
@@ -684,7 +684,7 @@
   },
   "src/pages": {
    "arquivos": 149,
-   "linhas": 53135
+   "linhas": 53138
   },
   "src/providers": {
    "arquivos": 5,
@@ -695,8 +695,8 @@
    "linhas": 8897
   },
   "src/services": {
-   "arquivos": 208,
-   "linhas": 43857
+   "arquivos": 209,
+   "linhas": 43900
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -723,8 +723,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 198,
-   "linhas": 29486
+   "arquivos": 202,
+   "linhas": 30241
   },
   "supabase/tests": {
    "arquivos": 3,

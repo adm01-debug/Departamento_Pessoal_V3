@@ -424,13 +424,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 75,
+   "usado_por": 76,
    "usado_por_modulos": [
     "components/admissoes",
     "components/colaborador-detalhes",
     "components/desligamentos",
     "components/ferias",
     "components/folha",
+    "components/integracoes",
     "components/settings",
     "hooks",
     "pages",
@@ -3580,7 +3581,7 @@
     "webhookService"
    ],
    "export_default": null,
-   "linhas": 131,
+   "linhas": 133,
    "tabelas": [
     "cnab_configuracoes",
     "cnab_remessas",

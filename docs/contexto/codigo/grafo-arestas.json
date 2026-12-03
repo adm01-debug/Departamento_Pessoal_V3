@@ -3044,6 +3044,7 @@
    "src/contexts/index.ts",
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/database.types.ts",
    "src/services/integracaoService.ts",
    "src/services/tabelasComplementaresService.ts",
    "src/services/whatsappService.ts",
@@ -9160,6 +9161,11 @@
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts"
   ],
+  "supabase/functions/disparo-webhooks/index.ts": [
+   "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/outboundDelivery.ts",
+   "supabase/functions/_shared/safe-fetch.ts"
+  ],
   "supabase/functions/distribuir-holerites/index.ts": [
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
@@ -9421,6 +9427,7 @@
    "supabase/functions/_shared/safe-fetch.ts",
    "supabase/functions/_shared/sentry.ts",
    "supabase/functions/processar-agendamentos/filaNotificacoes.ts",
+   "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
    "supabase/functions/processar-agendamentos/scheduleContract.ts"
   ],
   "supabase/functions/processar-ponto-offline/index.ts": [

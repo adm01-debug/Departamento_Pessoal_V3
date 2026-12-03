@@ -5,21 +5,21 @@
   "vitest",
   "playwright"
  ],
- "total": 899,
+ "total": 902,
  "por_tipo": {
   "contrato": 4,
   "e2e": 36,
   "pytest": 3,
-  "unit": 854
+  "unit": 857
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 759
+   "arquivos": 760
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 81
+   "arquivos": 83
   },
   {
    "padrao": "e2e/",
@@ -4232,11 +4232,11 @@
   {
    "arquivo": "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
    "tipo": "unit",
-   "linhas": 270,
+   "linhas": 301,
    "testa": [
     "src/components/integracoes/ConfigPanels.tsx"
    ],
-   "casos": 12
+   "casos": 13
   },
   {
    "arquivo": "src/components/kanban/__tests__/entradaKanban.test.ts",
@@ -4905,11 +4905,11 @@
   {
    "arquivo": "src/components/workflows/__tests__/WorkflowDesigner.test.tsx",
    "tipo": "unit",
-   "linhas": 61,
+   "linhas": 150,
    "testa": [
     "src/components/workflows/WorkflowDesigner.tsx"
    ],
-   "casos": 3
+   "casos": 7
   },
   {
    "arquivo": "src/constants/__tests__/regimes.test.ts",
@@ -7104,6 +7104,13 @@
    "casos": 3
   },
   {
+   "arquivo": "src/services/__tests__/pontoConfigConsumida.test.ts",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "src/services/__tests__/pontoMonitorService.test.ts",
    "tipo": "unit",
    "linhas": 129,
@@ -8082,6 +8089,13 @@
    "casos": 1
   },
   {
+   "arquivo": "supabase/functions/calcular-folha/holerites.test.ts",
+   "tipo": "unit",
+   "linhas": 72,
+   "testa": [],
+   "casos": 2
+  },
+  {
    "arquivo": "supabase/functions/calcular-folha/index.test.ts",
    "tipo": "unit",
    "linhas": 35,
@@ -8256,6 +8270,15 @@
     "supabase/functions/pagar-desligamento/rpcErrors.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts",
+   "tipo": "unit",
+   "linhas": 157,
+   "testa": [
+    "supabase/functions/processar-agendamentos/folhaAutomatica.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "supabase/functions/processar-agendamentos/scheduleContract.test.ts",
@@ -9181,6 +9204,7 @@
   "supabase/functions/metrics/metricsMath.ts": 1,
   "supabase/functions/notificacao/plainText.ts": 1,
   "supabase/functions/pagar-desligamento/rpcErrors.ts": 1,
+  "supabase/functions/processar-agendamentos/folhaAutomatica.ts": 1,
   "supabase/functions/processar-agendamentos/scheduleContract.ts": 1,
   "supabase/functions/processar-ponto/logica.ts": 1,
   "supabase/functions/upload-certificado/certRow.ts": 1
@@ -9311,6 +9335,7 @@
    "consultarCNPJ",
    "criptografia",
    "dctfweb",
+   "disparo-webhooks",
    "distribuir-holerites",
    "emprestimo-consignado",
    "exportacao",
