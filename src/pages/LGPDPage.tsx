@@ -5,6 +5,7 @@ import { useNow } from '@/hooks/useNow';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -375,14 +376,20 @@ export default function LGPDPage() {
                           </TableCell>
                           <TableCell>
                             {c.aceito && (
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                className="text-destructive text-xs h-7 rounded-lg"
-                                onClick={() => revogar.mutate(c.id)}
-                              >
-                                Revogar
-                              </Button>
+                              <ConfirmDialog
+                                trigger={
+                                  <Button size="sm" variant="ghost" className="text-destructive text-xs h-7 rounded-lg">
+                                    Revogar
+                                  </Button>
+                                }
+                                titulo="Revogar este consentimento?"
+                                descricao="O titular perde o consentimento registrado e a base legal desta finalidade. O titular pode consentir de novo depois."
+                                textoConfirmar="Revogar"
+                                onConfirm={async () => {
+                                  await revogar.mutateAsync(c.id);
+                                }}
+                                pendente={revogar.isPending}
+                              />
                             )}
                           </TableCell>
                         </TableRow>

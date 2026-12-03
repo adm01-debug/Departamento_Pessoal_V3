@@ -4,6 +4,7 @@ import { useNow } from '@/hooks/useNow';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
@@ -381,15 +382,18 @@ export default function WorkflowsPage() {
                           <Badge variant="outline" className="text-[10px] font-body">
                             {w.tipo}
                           </Badge>
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            className="text-destructive h-7 text-xs rounded-lg"
-                            onClick={() => excluir.mutate(w.id)}
-                          >
-                            <Trash2 className="h-3 w-3 mr-1" />
-                            Excluir
-                          </Button>
+                          <ConfirmDialog
+                            trigger={
+                              <Button size="sm" variant="ghost" className="text-destructive h-7 text-xs rounded-lg">
+                                <Trash2 className="h-3 w-3 mr-1" />
+                                Excluir
+                              </Button>
+                            }
+                            titulo={`Excluir o workflow ${w.nome}?`}
+                            descricao="Novas movimentações deixam de seguir este fluxo. Não há como desfazer."
+                            onConfirm={() => excluir.mutateAsync(w.id)}
+                            pendente={excluir.isPending}
+                          />
                         </div>
                       </CardContent>
                     </Card>

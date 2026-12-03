@@ -5,6 +5,7 @@ import { PageLayout } from '@/components/layout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -404,14 +405,17 @@ export default function RubricasPage() {
                           >
                             <Edit2 className="h-3 w-3" />
                           </Button>
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            className="h-7 w-7 p-0 rounded-lg text-destructive"
-                            onClick={() => excluir.mutate(r.id)}
-                          >
-                            <Trash2 className="h-3 w-3" />
-                          </Button>
+                          <ConfirmDialog
+                            trigger={
+                              <Button size="sm" variant="ghost" className="h-7 w-7 p-0 rounded-lg text-destructive">
+                                <Trash2 className="h-3 w-3" />
+                              </Button>
+                            }
+                            titulo="Excluir esta rubrica?"
+                            descricao="A rubrica sai dos próximos cálculos de folha; lançamentos já fechados não mudam. Não há como desfazer."
+                            onConfirm={() => excluir.mutateAsync(r.id)}
+                            pendente={excluir.isPending}
+                          />
                         </div>
                       </TableCell>
                     </motion.tr>

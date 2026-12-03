@@ -3,6 +3,7 @@ import { useLocaisTrabalho } from '@/hooks/useLocaisTrabalho';
 import type { Tables } from '@/integrations/supabase/types';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
@@ -26,6 +27,7 @@ export default function LocaisTrabalhoPage() {
     criar,
     atualizar,
     excluir,
+    isDeleting,
     refetch,
   } = useLocaisTrabalho();
 
@@ -219,15 +221,22 @@ export default function LocaisTrabalhoPage() {
             >
               <Pencil className="h-4 w-4" />
             </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label="Excluir"
-              onClick={() => excluir(l.id)}
-              className="h-8 w-8 rounded-lg text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
-            >
-              <Trash2 className="h-4 w-4" />
-            </Button>
+            <ConfirmDialog
+              trigger={
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Excluir"
+                  className="h-8 w-8 rounded-lg text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+              }
+              titulo={`Excluir o local ${l.nome}?`}
+              descricao="Ele deixa de aparecer no ponto e na alocação dos colaboradores. Não há como desfazer."
+              onConfirm={() => excluir(l.id)}
+              pendente={isDeleting}
+            />
           </TableCell>
         </TableRow>
       )}

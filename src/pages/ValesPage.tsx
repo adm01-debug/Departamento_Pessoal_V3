@@ -6,6 +6,7 @@ import { PageLayout } from '@/components/layout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -410,16 +411,24 @@ export default function ValesPage() {
                               <Pencil className="h-4 w-4" />
                             </Button>
                             {r.ativo && (
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                aria-label="Inativar VA/VR"
-                                title="Inativar"
-                                disabled={inativarVA.isPending}
-                                onClick={() => inativarVA.mutate(r.id)}
-                              >
-                                <Ban className="h-4 w-4 text-destructive" />
-                              </Button>
+                              <ConfirmDialog
+                                trigger={
+                                  <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    aria-label="Inativar VA/VR"
+                                    title="Inativar"
+                                    disabled={inativarVA.isPending}
+                                  >
+                                    <Ban className="h-4 w-4 text-destructive" />
+                                  </Button>
+                                }
+                                titulo="Inativar este VA/VR?"
+                                descricao="O colaborador deixa de receber o vale-alimentação/refeição nos próximos ciclos. É reversível: dá para reativar depois."
+                                textoConfirmar="Inativar"
+                                onConfirm={() => inativarVA.mutateAsync(r.id)}
+                                pendente={inativarVA.isPending}
+                              />
                             )}
                           </TableCell>
                         </TableRow>
@@ -559,16 +568,24 @@ export default function ValesPage() {
                               <Pencil className="h-4 w-4" />
                             </Button>
                             {r.optante && (
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                aria-label="Desativar VT"
-                                title="Desativar"
-                                disabled={inativarVT.isPending}
-                                onClick={() => inativarVT.mutate(r.id)}
-                              >
-                                <Ban className="h-4 w-4 text-destructive" />
-                              </Button>
+                              <ConfirmDialog
+                                trigger={
+                                  <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    aria-label="Desativar VT"
+                                    title="Desativar"
+                                    disabled={inativarVT.isPending}
+                                  >
+                                    <Ban className="h-4 w-4 text-destructive" />
+                                  </Button>
+                                }
+                                titulo="Desativar este VT?"
+                                descricao="O colaborador deixa de receber o vale-transporte nos próximos ciclos. É reversível: dá para reativar depois."
+                                textoConfirmar="Desativar"
+                                onConfirm={() => inativarVT.mutateAsync(r.id)}
+                                pendente={inativarVT.isPending}
+                              />
                             )}
                           </TableCell>
                         </TableRow>

@@ -370,7 +370,9 @@ export default function PesquisasClimaPage() {
 
   function excluirPesquisa(pesquisa: PesquisaListada) {
     if (bloquearEscritaPesquisas('Excluir pesquisa')) return;
-    excluir.mutate(pesquisa.id);
+    void excluir.mutateAsync(pesquisa.id).catch(() => {
+      /* toast no onError da mutation */
+    });
   }
 
   function limparFiltros() {

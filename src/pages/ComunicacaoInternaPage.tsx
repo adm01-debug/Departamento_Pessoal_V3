@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -266,15 +267,22 @@ export default function ComunicacaoInternaPage() {
                   >
                     <Pencil className="h-3.5 w-3.5" />
                   </Button>
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    aria-label="Excluir"
-                    className="h-8 w-8 opacity-0 group-hover:opacity-100 text-destructive rounded-lg"
-                    onClick={() => excluirCom.mutate(c.id)}
-                  >
-                    <Trash2 className="h-3.5 w-3.5" />
-                  </Button>
+                  <ConfirmDialog
+                    trigger={
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        aria-label="Excluir"
+                        className="h-8 w-8 opacity-0 group-hover:opacity-100 text-destructive rounded-lg"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </Button>
+                    }
+                    titulo="Excluir esta comunicação?"
+                    descricao="Ela sai da caixa de entrada de todos os colaboradores que ainda não leram. Não há como desfazer."
+                    onConfirm={() => excluirCom.mutateAsync(c.id)}
+                    pendente={excluirCom.isPending}
+                  />
                 </>
               )}
             </div>

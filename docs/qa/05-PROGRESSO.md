@@ -43,7 +43,7 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência:
 - [~] **002** — Exigir confirmação antes de apagar documento de RH em `/documentos` — onda 1 — crítica — merge direto — depende de: 001
   - evidência:
-- [ ] **003** — Exigir confirmação nas 21 exclusões diretas das páginas (`src/pages`) — onda 1 — crítica — merge direto — depende de: 001
+- [~] **003** — Exigir confirmação nas 21 exclusões diretas das páginas (`src/pages`) — onda 1 — crítica — merge direto — depende de: 001
   - evidência:
 - [ ] **004** — Exigir confirmação nas 12 exclusões diretas dos componentes (`src/components`) — onda 1 — crítica — merge direto — depende de: 001
   - evidência:
