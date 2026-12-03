@@ -39,6 +39,9 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { unwrap } from '@/lib/supabaseResult';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { Skeleton } from '@/components/ui/skeleton';
 import { supabase } from '@/integrations/supabase/client';
 import { GestaoRegistrosPonto } from '@/components/ponto/GestaoRegistrosPonto';
 import { PontoStreakCard } from '@/components/ponto/PontoStreakCard';
@@ -75,7 +78,7 @@ export default function PontoPage() {
   // PontoClockRegister (o switch da aba Configurações agora tem efeito).
   const [abaPrincipal, setAbaPrincipal] = useState<'meu-ponto' | 'gestao'>('meu-ponto');
 
-  const { data: pontoCfg } = useQuery({
+  const { data: pontoCfg, isLoading: carregandoCfg, isError: falhouCfg, error: erroCfg } = useQuery({
     queryKey: ['configuracoes-ponto-clock', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -89,7 +92,12 @@ export default function PontoPage() {
     enabled: !!empresaAtual?.id,
   });
 
-  const { data: locaisTrabalho } = useQuery({
+  const {
+    data: locaisTrabalho,
+    isLoading: carregandoLocais,
+    isError: falhouLocais,
+    error: erroLocais,
+  } = useQuery({
     queryKey: ['locais-trabalho-ponto', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -109,23 +117,33 @@ export default function PontoPage() {
   }, []);
   const today = todayLocalISO();
 
-  const { data: meuColaborador } = useQuery({
+  const {
+    data: meuColaborador,
+    isLoading: carregandoColaborador,
+    isError: falhouColaborador,
+    error: erroColaborador,
+  } = useQuery({
     queryKey: ['me-colaborador-ponto', user?.email],
     queryFn: async () => {
       if (!user?.email) return null;
-      const { data } = await supabase
+      const resposta = await supabase
         .from('colaboradores')
         .select('id, nome_completo')
         .eq('email', user.email)
         .maybeSingle();
-      return data;
+      return unwrap(resposta);
     },
     enabled: !!user?.email,
   });
 
   // D2: quem bate no relógio da unidade não registra pelo app. Erro na consulta
   // não bloqueia a tela — o banco recusa a batida de qualquer forma (gatilho).
-  const { data: usaRelogio = false } = useQuery({
+  const {
+    data: usaRelogio = false,
+    isLoading: carregandoRelogio,
+    isError: falhouRelogio,
+    error: erroRelogio,
+  } = useQuery({
     queryKey: ['colaborador-usa-relogio', user?.id],
     queryFn: async () => {
       const { data, error } = await supabase.rpc('colaborador_usa_relogio');
@@ -135,15 +153,22 @@ export default function PontoPage() {
     enabled: !!user?.id,
   });
 
-  const { data: registroHoje, refetch: refetchRegistro } = useQuery({
+  const {
+    data: registroHoje,
+    refetch: refetchRegistro,
+    isLoading: carregandoRegistro,
+    isError: falhouRegistro,
+    error: erroRegistro,
+  } = useQuery({
     queryKey: ['registro-ponto-hoje', user?.id, today],
     queryFn: async () => {
       if (!user?.id) return null;
-      const { data: colab } = await supabase
+      const colabRes = await supabase
         .from('colaboradores')
         .select('id')
         .eq('email', user.email || '')
         .maybeSingle();
+      const colab = unwrap(colabRes);
       if (!colab) return null;
       const { data, error } = await supabase
         .from('registros_ponto')
@@ -158,22 +183,34 @@ export default function PontoPage() {
     refetchInterval: 30000,
   });
 
-  const { data: batidasHoje = [], refetch: refetchBatidas } = useQuery({
+  const {
+    data: batidasHoje = [],
+    refetch: refetchBatidas,
+    isLoading: carregandoBatidas,
+    isError: falhouBatidas,
+    error: erroBatidas,
+  } = useQuery({
     queryKey: ['batidas-hoje', empresaAtual?.id, today],
     queryFn: () => batidasPontoService.listarPorData(today, empresaAtual?.id ?? ''),
     enabled: !!empresaAtual?.id,
     refetchInterval: 30000,
   });
 
-  const { data: registrosSemana = [] } = useQuery({
+  const {
+    data: registrosSemana = [],
+    isLoading: carregandoSemana,
+    isError: falhouSemana,
+    error: erroSemana,
+  } = useQuery({
     queryKey: ['registros-semana', user?.id],
     queryFn: async () => {
       if (!user?.id) return [];
-      const { data: colab } = await supabase
+      const colabRes = await supabase
         .from('colaboradores')
         .select('id')
         .eq('email', user.email || '')
         .maybeSingle();
+      const colab = unwrap(colabRes);
       if (!colab) return [];
       const w = new Date();
       w.setDate(w.getDate() - 7);
@@ -215,21 +252,26 @@ export default function PontoPage() {
     };
   }, [registrosSemana]);
 
-  const { data: bancoResumo } = useQuery({
+  const {
+    data: bancoResumo,
+    isLoading: carregandoBanco,
+    isError: falhouBanco,
+    error: erroBanco,
+  } = useQuery({
     queryKey: ['banco-horas-resumo', user?.id],
     queryFn: async () => {
       if (!user?.id) return null;
-      const { data: colab } = await supabase
+      const colabRes = await supabase
         .from('colaboradores')
         .select('id')
         .eq('email', user.email || '')
         .maybeSingle();
+      const colab = unwrap(colabRes);
       if (!colab) return null;
 
-      const { data: bancoData } = await supabase
-        .from('banco_horas')
-        .select('horas, tipo')
-        .eq('colaborador_id', colab.id);
+      const bancoData = unwrap(
+        await supabase.from('banco_horas').select('horas, tipo').eq('colaborador_id', colab.id)
+      );
 
       if (!bancoData) return { saldo: '00:00', saldoMinutos: 0, tipo: 'credito' } as BancoHorasResumo;
 
@@ -259,6 +301,34 @@ export default function PontoPage() {
   const { data: colaboradoresEquipe = [] } = useColaboradoresEquipePonto();
   const { data: registrosCompetencia = [] } = useRegistrosPontoEmpresa(periodoCompetencia);
   const { data: ajustesPendentes = 0 } = useSolicitacoesAjustePontoPendentes();
+
+  // Uma falha em qualquer consulta da tela precisa aparecer como erro: antes
+  // ela virava zero/lista vazia e a tela mostrava "sem registros" sem motivo.
+  const carregandoConsultas =
+    carregandoCfg ||
+    carregandoLocais ||
+    carregandoColaborador ||
+    carregandoRelogio ||
+    carregandoRegistro ||
+    carregandoBatidas ||
+    carregandoSemana ||
+    carregandoBanco;
+  const falhasConsulta = [
+    { falhou: falhouCfg, erro: erroCfg },
+    { falhou: falhouLocais, erro: erroLocais },
+    { falhou: falhouColaborador, erro: erroColaborador },
+    { falhou: falhouRelogio, erro: erroRelogio },
+    { falhou: falhouRegistro, erro: erroRegistro },
+    { falhou: falhouBatidas, erro: erroBatidas },
+    { falhou: falhouSemana, erro: erroSemana },
+    { falhou: falhouBanco, erro: erroBanco },
+  ].filter((item) => item.falhou);
+  const falhouConsulta = falhasConsulta.length > 0;
+  const erroConsulta = falhasConsulta.find((item) => !!item.erro)?.erro ?? null;
+  const recarregarConsultas = () => {
+    void refetchRegistro();
+    void refetchBatidas();
+  };
 
   const resumoEquipe = useMemo(
     () => resumirEquipeDoDia(batidasHoje, colaboradoresEquipe.length),
@@ -475,6 +545,20 @@ export default function PontoPage() {
           </div>
         }
       >
+        {falhouConsulta && (
+          <EstadoErroConsulta
+            titulo="Não foi possível carregar os dados do ponto"
+            erro={erroConsulta}
+            onTentarNovamente={recarregarConsultas}
+            className="mb-6"
+          />
+        )}
+        {!falhouConsulta && carregandoConsultas && (
+          <div className="mb-6 space-y-3" data-testid="ponto-carregando">
+            <Skeleton className="h-24 w-full rounded-2xl" />
+            <Skeleton className="h-40 w-full rounded-2xl" />
+          </div>
+        )}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
