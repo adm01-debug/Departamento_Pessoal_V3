@@ -1,4 +1,4 @@
-import { supabase } from '@/integrations/supabase/client';
+﻿import { supabase } from '@/integrations/supabase/client';
 import CryptoJS from 'crypto-js';
 import { loggerService } from './loggerService';
 
@@ -27,6 +27,43 @@ function decryptQueue(stored: string): OfflineRegistro[] {
 
 function encryptQueue(queue: OfflineRegistro[]): string {
   return CryptoJS.AES.encrypt(JSON.stringify(queue), getCryptoKey()).toString();
+}
+
+const PONTO_OFFLINE_LOCK_KEY = 'ponto_offline_sync_lock';
+const LOCK_LEASE_MS = 60_000;
+const LOCK_OWNER = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+let syncEmAndamento = false;
+
+/**
+ * Lock de origem para a fila: `localStorage` é compartilhado por todas as abas, então
+ * o guard `isSyncing` de cada componente não basta. Lease curta e reivindicável quando
+ * expira, senão uma aba fechada no meio travaria o sync para sempre.
+ */
+function adquirirLock(): boolean {
+  const now = Date.now();
+  const raw = localStorage.getItem(PONTO_OFFLINE_LOCK_KEY);
+  if (raw) {
+    try {
+      const lock = JSON.parse(raw) as { owner: string; expiresAt: number };
+      if (lock.expiresAt > now && lock.owner !== LOCK_OWNER) return false;
+    } catch {
+      // lock ilegível: treat como expirado, será sobrescrito abaixo
+    }
+  }
+  localStorage.setItem(PONTO_OFFLINE_LOCK_KEY, JSON.stringify({ owner: LOCK_OWNER, expiresAt: now + LOCK_LEASE_MS }));
+  // Confirma que ninguém sobrescreveu depois da nossa escrita.
+  return (JSON.parse(localStorage.getItem(PONTO_OFFLINE_LOCK_KEY) || '{}') as { owner?: string }).owner === LOCK_OWNER;
+}
+
+function liberarLock() {
+  try {
+    const raw = localStorage.getItem(PONTO_OFFLINE_LOCK_KEY);
+    if (raw && (JSON.parse(raw) as { owner: string }).owner === LOCK_OWNER) {
+      localStorage.removeItem(PONTO_OFFLINE_LOCK_KEY);
+    }
+  } catch {
+    localStorage.removeItem(PONTO_OFFLINE_LOCK_KEY);
+  }
 }
 
 /** Remove da fila atual apenas os registros enviados nesta sincronização. */
@@ -105,6 +142,111 @@ export function avisoRecusaRelogioQuiosque(qtd: number): string {
   return `${qtd} batida(s) offline não foram aceitas: o ponto desses colaboradores é registrado no relógio da unidade.`;
 }
 
+/**
+ * Corpo da sincronização, já sob o lock de origem. Fica fora do objeto exportado
+ * para que `syncOfflineQueue` seja só o invólucro que adquire e libera o lock.
+ */
+async function executarSync(): Promise<{ synced: number; errors: number; recusadasRelogio: number }> {
+  const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
+  if (!stored) return { synced: 0, errors: 0, recusadasRelogio: 0 };
+
+  let queue: OfflineRegistro[];
+  try {
+    queue = decryptQueue(stored);
+    if (!queue.length && stored) throw new Error('empty');
+  } catch (e) {
+    localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
+    return { synced: 0, errors: 1, recusadasRelogio: 0 };
+  }
+
+  if (queue.length === 0) return { synced: 0, errors: 0, recusadasRelogio: 0 };
+
+  const idsEnviados = queue.map((r) => r.id);
+
+  let synced = 0;
+  let errors = 0;
+  let recusadasRelogio = 0;
+  const remaining: OfflineRegistro[] = [];
+
+  // Notificar monitoramento sobre início do sync
+  await (
+    await import('./pontoMonitorService')
+  ).pontoMonitorService.logEvent('OFFLINE_SYNC_START', {
+    queueSize: queue.length,
+    timestamp: new Date().toISOString(),
+  });
+
+  // Re-anexar fotos do IndexedDB antes do sync
+  const db = await pontoOfflineService.openDB();
+  const queueWithPhotos = await Promise.all(
+    queue.map(async (item) => {
+      if (item.has_photo_in_idb) {
+        const photo = await db.get('photos', item.id);
+        return { ...item, foto_base64: photo };
+      }
+      return item;
+    })
+  );
+
+  // 1. Enviar lote para a Edge Function de processamento
+  try {
+    const { data, error } = (await supabase.functions.invoke('processar-ponto-offline', {
+      body: { registros: queueWithPhotos },
+    })) as { data: OfflineSyncResponse; error: { message: string } | null };
+
+    if (error) throw error;
+
+    if (data.success) {
+      synced = data.success_count ?? Number(data.success);
+      recusadasRelogio = data.rejected_usa_relogio?.length ?? 0;
+      errors = Math.max(0, (data.error_count || data.errors || 0) - recusadasRelogio);
+
+      // Se houver erros específicos de registros, mantemos apenas os que falharam na fila
+      if (data.details && data.details.length > 0) {
+        const failedIds = data.details.map((d) => d.id);
+        queue.forEach((item) => {
+          if (failedIds.includes(item.id)) remaining.push(item);
+        });
+      }
+    }
+  } catch (err: unknown) {
+    loggerService.error(
+      '[OfflineSync] Falha na comunicação com o servidor',
+      { queueLength: queue.length },
+      err instanceof Error ? err : new Error(String(err))
+    );
+    return { synced: 0, errors: queue.length, recusadasRelogio: 0 };
+  }
+  // Notificar monitoramento sobre conclusão
+  await (await import('./pontoMonitorService')).pontoMonitorService.trackOfflineSync(synced, errors);
+
+  if (remaining.length === 0 && (synced > 0 || errors > 0 || recusadasRelogio > 0)) {
+    // Relê a fila: o que outra aba enfileirou durante o envio não pode ser perdido.
+    const { restante, restanteIds } = removerEnviados(idsEnviados);
+    // Limpar fotos do IndexedDB apenas dos itens enviados
+    for (const id of idsEnviados) {
+      if (restanteIds.includes(id)) continue;
+      await db.delete('photos', id);
+    }
+    if (restante.length === 0) {
+      localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
+    } else {
+      localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, encryptQueue(restante));
+    }
+    await limparFotosOrfas(db, restanteIds);
+  } else if (remaining.length > 0) {
+    // Limpar fotos apenas dos itens sincronizados
+    const failedIds = remaining.map((r) => r.id);
+    for (const item of queue) {
+      if (!failedIds.includes(item.id)) {
+        await db.delete('photos', item.id);
+      }
+    }
+    await gravarFilaPreservando(idsEnviados, remaining);
+  }
+  return { synced, errors, recusadasRelogio };
+}
+
 export const pontoOfflineService = {
   openDB: async () => {
     const { openDB } = await import('idb');
@@ -173,105 +315,29 @@ export const pontoOfflineService = {
     return entryWithId;
   },
 
-  syncOfflineQueue: async () => {
-    const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
-    if (!stored) return { synced: 0, errors: 0 };
-
-    let queue: OfflineRegistro[];
+  syncOfflineQueue: async (): Promise<{
+    synced: number;
+    errors: number;
+    recusadasRelogio: number;
+    ignorado?: boolean;
+  }> => {
+    // Mesma aba: `localStorage` é síncrono mas a checagem+escrita do lock não é atômica
+    // entre awaits, então uma chamada local concorrente também precisa ser barrada.
+    if (syncEmAndamento) return { synced: 0, errors: 0, recusadasRelogio: 0, ignorado: true };
+    syncEmAndamento = true;
     try {
-      queue = decryptQueue(stored);
-      if (!queue.length && stored) throw new Error('empty');
+      // Outra aba já está sincronizando a mesma fila (localStorage compartilhado).
+      if (!adquirirLock()) return { synced: 0, errors: 0, recusadasRelogio: 0, ignorado: true };
     } catch (e) {
-      localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
-      return { synced: 0, errors: 1 };
+      syncEmAndamento = false;
+      throw e;
     }
-
-    if (queue.length === 0) return { synced: 0, errors: 0 };
-
-    let synced = 0;
-    let errors = 0;
-    let recusadasRelogio = 0;
-    const remaining: OfflineRegistro[] = [];
-    // Ids enviados neste lote: o que sair da fila é exatamente isso (nunca o que chegou depois).
-    const idsEnviados = queue.map((r) => r.id);
-
-    // Notificar monitoramento sobre início do sync
-    const startSyncTime = Date.now();
-    await (
-      await import('./pontoMonitorService')
-    ).pontoMonitorService.logEvent('OFFLINE_SYNC_START', {
-      queueSize: queue.length,
-      timestamp: new Date().toISOString(),
-    });
-
-    // Re-anexar fotos do IndexedDB antes do sync
-    const db = await pontoOfflineService.openDB();
-    const queueWithPhotos = await Promise.all(
-      queue.map(async (item) => {
-        if (item.has_photo_in_idb) {
-          const photo = await db.get('photos', item.id);
-          return { ...item, foto_base64: photo };
-        }
-        return item;
-      })
-    );
-
-    // 1. Enviar lote para a Edge Function de processamento
     try {
-      const { data, error } = (await supabase.functions.invoke('processar-ponto-offline', {
-        body: { registros: queueWithPhotos },
-      })) as { data: OfflineSyncResponse; error: { message: string } | null };
-
-      if (error) throw error;
-
-      if (data.success) {
-        synced = data.success_count ?? Number(data.success);
-        recusadasRelogio = data.rejected_usa_relogio?.length ?? 0;
-        errors = Math.max(0, (data.error_count || data.errors || 0) - recusadasRelogio);
-
-        // Se houver erros específicos de registros, mantemos apenas os que falharam na fila
-        if (data.details && data.details.length > 0) {
-          const failedIds = data.details.map((d) => d.id);
-          queue.forEach((item) => {
-            if (failedIds.includes(item.id)) remaining.push(item);
-          });
-        }
-      }
-    } catch (err: unknown) {
-      loggerService.error(
-        '[OfflineSync] Falha na comunicação com o servidor',
-        { queueLength: queue.length },
-        err instanceof Error ? err : new Error(String(err))
-      );
-      return { synced: 0, errors: queue.length };
+      return await executarSync();
+    } finally {
+      liberarLock();
+      syncEmAndamento = false;
     }
-    // Notificar monitoramento sobre conclusão
-    await (await import('./pontoMonitorService')).pontoMonitorService.trackOfflineSync(synced, errors);
-
-    // Falhas conhecidas do lote: precisam voltar à fila mesmo que outra aba já tenha regravado.
-    if (remaining.length === 0 && (synced > 0 || errors > 0 || recusadasRelogio > 0)) {
-      // Reler a fila: batidas enfileiradas durante o await acima não podem ser apagadas.
-      const { restante, restanteIds } = removerEnviados(idsEnviados);
-      for (const id of idsEnviados) {
-        await db.delete('photos', id);
-      }
-      if (restante.length === 0) {
-        localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
-      } else {
-        localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, encryptQueue(restante));
-      }
-      await limparFotosOrfas(db, restanteIds);
-    } else if (remaining.length > 0) {
-      // Limpar fotos apenas dos itens sincronizados
-      const failedIds = remaining.map((r) => r.id);
-      for (const item of queue) {
-        if (!failedIds.includes(item.id)) {
-          await db.delete('photos', item.id);
-        }
-      }
-      await gravarFilaPreservando(idsEnviados, remaining);
-    }
-    return { synced, errors, recusadasRelogio };
   },
 
   getQueueSize: () => {

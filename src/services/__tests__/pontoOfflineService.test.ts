@@ -114,7 +114,7 @@ describe('pontoOfflineService.syncOfflineQueue', () => {
 
   it('returns {synced:0, errors:0} when queue is empty', async () => {
     const result = await pontoOfflineService.syncOfflineQueue();
-    expect(result).toEqual({ synced: 0, errors: 0 });
+    expect(result).toEqual({ synced: 0, errors: 0, recusadasRelogio: 0 });
   });
 });
 
@@ -185,7 +185,7 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
   it('dados corrompidos: errors:1 e remove a fila', async () => {
     localStorage.setItem('ponto_offline_queue', 'corrupted-blob');
     const r = await pontoOfflineService.syncOfflineQueue();
-    expect(r).toEqual({ synced: 0, errors: 1 });
+    expect(r).toEqual({ synced: 0, errors: 1, recusadasRelogio: 0 });
     expect(localStorage.getItem('ponto_offline_queue')).toBeNull();
   });
 
@@ -200,7 +200,7 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
     await pontoOfflineService.queueRegistro(baseReg);
     (await mockInvoke()).mockResolvedValueOnce({ data: null, error: { message: 'offline' } });
     const r = await pontoOfflineService.syncOfflineQueue();
-    expect(r).toEqual({ synced: 0, errors: 1 });
+    expect(r).toEqual({ synced: 0, errors: 1, recusadasRelogio: 0 });
     expect(pontoOfflineService.getQueueSize()).toBe(1);
   });
 
