@@ -88,7 +88,7 @@ function useDashboardStats(enabled: boolean) {
         supabase
           .from('ferias')
           .select('id', { count: 'exact', head: true })
-          .eq('status', 'aprovado')
+          .eq('status', 'aprovada')
           .gte('data_inicio', now.toISOString())
           .lte('data_inicio', em30Dias),
         supabase.from('banco_horas').select('horas, tipo'),
@@ -98,7 +98,7 @@ function useDashboardStats(enabled: boolean) {
         supabase.from('vw_kpi_turnover').select('taxa_turnover, mes').order('mes', { ascending: false }).limit(1),
         supabase.from('vw_kpi_absenteismo').select('dias_faltados, mes').order('mes', { ascending: false }).limit(1),
         supabase.from('colaboradores').select('id, salario_base, data_admissao').eq('status', 'ativo'),
-        supabase.from('ferias').select('colaborador_id, data_fim').neq('status', 'cancelado'),
+        supabase.from('ferias').select('colaborador_id, data_fim').neq('status', 'cancelada'),
         supabase
           .from('folhas_pagamento')
           .select('total_liquido')
@@ -192,7 +192,7 @@ function usePendencias(enabled: boolean) {
         { count: assinaturasPendentes },
         { count: pontoPendente },
       ] = await Promise.all([
-        supabase.from('ferias').select('*', { count: 'exact', head: true }).eq('status', 'pendente'),
+        supabase.from('ferias').select('*', { count: 'exact', head: true }).eq('status', 'solicitada'),
         supabase.from('afastamentos').select('*', { count: 'exact', head: true }).eq('status', 'ativo'),
         supabase
           .from('admissoes')

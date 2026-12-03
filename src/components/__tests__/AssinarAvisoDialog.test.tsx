@@ -39,7 +39,7 @@ const SOLICITACAO: Ferias = {
   id: 'sol-1',
   colaborador_id: 'c1',
   empresa_id: 'e1',
-  status: 'pendente',
+  status: 'solicitada',
   colaborador: { nome_completo: 'Carlos Andrade' },
   data_inicio: '2026-08-01',
   data_fim: '2026-08-30',
