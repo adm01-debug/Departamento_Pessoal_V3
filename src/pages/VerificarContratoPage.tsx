@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -54,9 +54,9 @@ export default function VerificarContratoPage() {
   };
 
   // Auto-verificar se veio hash na URL
-  useState(() => {
+  useEffect(() => {
     if (params.hash) void verificar(params.hash);
-  });
+  }, [params.hash]);
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">

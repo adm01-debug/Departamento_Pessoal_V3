@@ -1,4 +1,4 @@
-import { useState, type ChangeEvent } from 'react';
+import { useEffect, useState, type ChangeEvent } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent } from '@/components/ui/card';
@@ -675,6 +675,7 @@ export function WhatsAppConfigPanel() {
   // salvar.
   const podeGerir = isAdmin || hasRole('rh');
   const [loading, setLoading] = useState(false);
+  const [trocarApiKey, setTrocarApiKey] = useState(false);
   const [config, setConfig] = useState<Partial<WhatsAppConfig>>({
     instancia_url: '',
     api_key: '',
@@ -690,16 +691,28 @@ export function WhatsAppConfigPanel() {
     enabled: !!empresaAtual?.id && podeGerir,
   });
 
-  useState(() => {
-    if (existingConfig) setConfig(existingConfig);
-  });
+  // Carrega a config existente. Precisa ser efeito: no primeiro render a query
+  // ainda não resolveu, então um `useState(() => ...)` nunca via os dados.
+  // A api_key fica de fora: se entrasse no estado, o salvar reenviaria (ou
+  // apagaria) a chave sem o usuário ter mexido nela.
+  useEffect(() => {
+    if (existingConfig) setConfig({ ...existingConfig, api_key: '' });
+  }, [existingConfig]);
+
+  // A api_key nunca volta do banco para a tela: mostramos só um sinal de que
+  // existe chave salva e enviamos outra apenas quando o usuário digitar uma nova.
+  const temApiKeySalva = !!existingConfig?.api_key && !trocarApiKey;
 
   const salvar = async () => {
     if (!empresaAtual?.id) return;
     setLoading(true);
     try {
-      await whatsappService.saveConfig({ ...config, empresa_id: empresaAtual.id, status: config?.status ?? 'active' });
+      const payload = { ...config };
+      if (!payload.api_key) delete payload.api_key;
+      await whatsappService.saveConfig({ ...payload, empresa_id: empresaAtual.id, status: config?.status ?? 'active' });
       toast.success('Configuração de WhatsApp salva!');
+      setTrocarApiKey(false);
+      setConfig((p) => ({ ...p, api_key: '' }));
     } catch {
       toast.error('Erro ao salvar configuração');
     } finally {
@@ -731,14 +744,30 @@ export function WhatsAppConfigPanel() {
           />
         </div>
         <div className="space-y-2">
-          <Label>API Key</Label>
-          <Input
-            type="password"
-            autoComplete="off"
-            value={config.api_key || ''}
-            onChange={(e) => setConfig((p) => ({ ...p, api_key: e.target.value }))}
-            placeholder="Sua chave secreta"
-          />
+          <Label htmlFor="whatsapp-api-key">API Key</Label>
+          {temApiKeySalva ? (
+            <div className="flex items-center gap-2">
+              <Input
+                id="whatsapp-api-key"
+                value="••••••••"
+                readOnly
+                disabled
+                aria-label="Chave da Evolution API salva"
+              />
+              <Button type="button" variant="outline" onClick={() => setTrocarApiKey(true)}>
+                Substituir chave
+              </Button>
+            </div>
+          ) : (
+            <Input
+              id="whatsapp-api-key"
+              type="password"
+              autoComplete="off"
+              value={config.api_key || ''}
+              onChange={(e) => setConfig((p) => ({ ...p, api_key: e.target.value }))}
+              placeholder={existingConfig?.api_key ? 'Digite a nova chave' : 'Sua chave secreta'}
+            />
+          )}
         </div>
         <div className="space-y-2">
           <Label>Nome da Instância</Label>

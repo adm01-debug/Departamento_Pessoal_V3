@@ -266,4 +266,69 @@ describe('WhatsAppConfigPanel', () => {
 
     expect(await screen.findByText('API Key')).toBeInTheDocument();
   });
+
+  // Regressão: o estado inicial era montado com `useState(() => ...)`, que roda
+  // no commit da montagem — antes de a query resolver. A tela abria vazia,
+  // `salvar` enviava a config padrão (`api_key: ''`) e o upsert apagava a
+  // chave da Evolution API gravada.
+  it('preenche o formulário com a config que chega da query depois da montagem', async () => {
+    let resolver: (v: unknown) => void = () => {};
+    wa.getConfig.mockReturnValue(
+      new Promise((r) => {
+        resolver = r;
+      })
+    );
+    const { wrapper } = createWrapper();
+    render(<WhatsAppConfigPanel />, { wrapper });
+
+    resolver({
+      empresa_id: 'empresa-1',
+      instancia_url: 'https://evo.test',
+      instancia_nome: 'rh',
+      api_key: 'chave-salva',
+    });
+
+    expect(await screen.findByDisplayValue('https://evo.test')).toBeInTheDocument();
+    expect(screen.getByDisplayValue('rh')).toBeInTheDocument();
+  });
+
+  it('salvar sem digitar api_key não manda o campo no upsert', async () => {
+    wa.getConfig.mockResolvedValue({
+      empresa_id: 'empresa-1',
+      instancia_url: 'https://evo.test',
+      instancia_nome: 'rh',
+      api_key: 'chave-salva',
+      notificar_ponto: true,
+    });
+    const user = userEvent.setup();
+    const { wrapper } = createWrapper();
+    render(<WhatsAppConfigPanel />, { wrapper });
+
+    await screen.findByDisplayValue('https://evo.test');
+    // A chave salva aparece mascarada, não em texto claro.
+    expect(screen.queryByDisplayValue('chave-salva')).not.toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: /Salvar e Ativar Integração/ }));
+
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Configuração de WhatsApp salva!'));
+    const payload = wa.saveConfig.mock.calls[0][0] as Record<string, unknown>;
+    expect(payload).not.toHaveProperty('api_key');
+    expect(payload.empresa_id).toBe('empresa-1');
+    expect(payload.instancia_url).toBe('https://evo.test');
+  });
+
+  it('Substituir chave libera o campo e a nova api_key é enviada', async () => {
+    wa.getConfig.mockResolvedValue({ empresa_id: 'empresa-1', api_key: 'chave-salva' });
+    const user = userEvent.setup();
+    const { wrapper } = createWrapper();
+    render(<WhatsAppConfigPanel />, { wrapper });
+
+    await user.click(await screen.findByRole('button', { name: 'Substituir chave' }));
+    const campo = screen.getByLabelText('API Key');
+    await user.clear(campo);
+    await user.type(campo, 'chave-nova');
+    await user.click(screen.getByRole('button', { name: /Salvar e Ativar Integração/ }));
+
+    await waitFor(() => expect(wa.saveConfig).toHaveBeenCalled());
+    expect(wa.saveConfig.mock.calls[0][0]).toMatchObject({ api_key: 'chave-nova' });
+  });
 });
