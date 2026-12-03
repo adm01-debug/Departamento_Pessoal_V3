@@ -251,6 +251,19 @@ describe('useAuth', () => {
     expect(mockUnsubscribeCurrentDevice).toHaveBeenCalledWith('user-1');
   });
 
+  it('signOut deixa o cache do react-query vazio (mesma aba, outro usuario)', async () => {
+    const { queryClient } = await import('@/lib/queryClient');
+    queryClient.setQueryData(['holerites', '2026-01'], [{ cpf: '000.000.000-00' }]);
+    expect(queryClient.getQueryCache().getAll().length).toBeGreaterThan(0);
+
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    await act(async () => {
+      await result.current.signOut();
+    });
+
+    expect(queryClient.getQueryCache().getAll()).toHaveLength(0);
+  });
+
   it('signUp calls supabase.auth.signUp with name in metadata', async () => {
     const { result } = renderHook(() => useAuth(), { wrapper });
     await act(async () => {

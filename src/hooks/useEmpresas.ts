@@ -351,7 +351,10 @@ export function useEmpresas(): UseEmpresasReturn {
     // Invalidação por DENYLIST (fail-safe): tudo é considerado tenant-scoped,
     // exceto chaves globais/sessão explicitamente listadas. Uma allowlist deixava
     // qualquer chave nova (ex.: 'sst-extintores') servindo cache da empresa anterior.
-    queryClient.invalidateQueries({
+    // removeQueries (não invalidate): invalidação continua servindo o dado da
+    // empresa anterior enquanto o refetch corre — a tela pisca os números do
+    // outro tenant. Remover força estado de carregando.
+    queryClient.removeQueries({
       predicate: (query) => !isGlobalQueryKey(query.queryKey[0]),
     });
 

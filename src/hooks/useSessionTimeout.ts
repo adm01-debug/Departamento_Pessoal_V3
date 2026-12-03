@@ -78,6 +78,7 @@ export function useSessionTimeout() {
       if (!session) return;
 
       logoutInProgressRef.current = true;
+      await queryClient.removeQueries();
       queryClient.clear();
 
       // Tenta revogar a sessão no servidor, mas não deixa uma falha de rede

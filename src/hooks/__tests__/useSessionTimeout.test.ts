@@ -13,7 +13,7 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 
 vi.mock('@/lib/queryClient', () => ({
-  queryClient: { clear: vi.fn() },
+  queryClient: { clear: vi.fn(), removeQueries: vi.fn().mockResolvedValue(undefined) },
 }));
 
 import { useSessionTimeout } from '../useSessionTimeout';

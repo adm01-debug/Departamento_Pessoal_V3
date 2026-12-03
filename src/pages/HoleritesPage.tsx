@@ -32,12 +32,14 @@ function formatCurrency(value: number): string {
 
 export default function HoleritesPage() {
   const pii = usePiiMask();
-  const { empresaAtual } = useEmpresas();
+  const { empresaAtual, empresaAtualId } = useEmpresas();
   const [busca, setBusca] = useState('');
   const [mesFiltro, setMesFiltro] = useState(currentCompetenciaLocal());
 
+  // O recorte por empresa é da RLS; o id na chave evita que o cache entregue
+  // holerites da empresa anterior na primeira pintura após a troca.
   const { data: holerites, isLoading } = useQuery({
-    queryKey: ['holerites', mesFiltro],
+    queryKey: ['holerites', empresaAtualId, mesFiltro],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('folha_itens')

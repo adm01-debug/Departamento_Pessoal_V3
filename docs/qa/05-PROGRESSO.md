@@ -47,12 +47,12 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência:
 - [~] **004** — Exigir confirmação nas 12 exclusões diretas dos componentes (`src/components`) — onda 1 — crítica — merge direto — depende de: 001
   - evidência:
-- [ ] **005** — Unificar os dois `QueryClient` em uma única instância — onda 1 — alta — merge direto — depende de: —
-  - evidência:
-- [ ] **006** — Garantir que sair do sistema apague de fato o cache da sessão anterior — onda 1 — alta — merge direto — depende de: 005
-  - evidência:
-- [ ] **007** — Colocar `empresa_id` em toda chave de cache por empresa e descartar o cache na troca de empresa — onda 1 — média — merge direto — depende de: 005
-  - evidência:
+- [x] **005** — Unificar os dois `QueryClient` em uma única instância — onda 1 — alta — merge direto — depende de: —
+  - evidência: `grep -rn "new QueryClient" src` → 1 linha de produção (`src/lib/queryClient.ts:3`), resto em testes; `src/providers/QueryProvider.tsx:13` já consome o singleton (entregue no #919). Conferido nesta sessão, nada a mudar. — PR #965
+- [x] **006** — Garantir que sair do sistema apague de fato o cache da sessão anterior — onda 1 — alta — merge direto — depende de: 005
+  - evidência: `await queryClient.removeQueries()` antes de `clear()` em `AuthContext.tsx` (signOut), `useSessionTimeout.ts` e `useSecurityMonitor.ts`; teste novo `signOut deixa o cache do react-query vazio` em `src/contexts/__tests__/AuthContext.test.tsx` → `vitest run src/contexts/__tests__/AuthContext.test.tsx` 17/17 verde; `tsc --noEmit` 0 erros. — PR #965
+- [x] **007** — Colocar `empresa_id` em toda chave de cache por empresa e descartar o cache na troca de empresa — onda 1 — média — merge direto — depende de: 005
+  - evidência: `removeQueries` com o mesmo predicate em `useEmpresas.ts:352`; `empresaAtualId` exposto por `EmpresaContext`; chaves `['holerites', empresaAtualId, mesFiltro]`, `['security_alerts', empresaAtualId]`, `['blocked_ips', ...]`, `['login_attempts', ...]`, `['geo_blocked', ...]`, `['usuarios-profiles', empresaAtualId]`. — PR #965
 - [ ] **008** — Levantar no banco canônico o estado real dos buckets e das policies de `storage.objects` — onda 1 — alta — merge direto — depende de: —
   - evidência:
 - [ ] **009** — Derrubar as policies antigas sem escopo de empresa dos buckets `documentos-colaboradores` e `afastamentos` — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 008

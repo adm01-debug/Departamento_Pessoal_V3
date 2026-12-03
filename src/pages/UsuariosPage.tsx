@@ -6,14 +6,18 @@ import { EmptyList } from '@/components/ui/empty-state';
 import { Spinner } from '@/components/ui/spinner';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
+import { useEmpresa } from '@/contexts/EmpresaContext';
 import { UserCog } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function UsuariosPage() {
+  // Os vínculos usuário→empresa mudam com a empresa ativa, então o id entra
+  // na chave: sem ele a troca de tenant mostrava os vínculos anteriores.
+  const { empresaAtualId } = useEmpresa();
   // RLS de profiles só retorna a própria linha — a listagem admin sai por
   // RPC SECURITY DEFINER estreita (verifica is_admin dentro do banco).
   const { data: profiles, isLoading } = useQuery({
-    queryKey: ['usuarios-profiles'],
+    queryKey: ['usuarios-profiles', empresaAtualId],
     queryFn: async () => {
       const { data, error } = await supabase.rpc('admin_list_profiles');
       if (error) throw error;
