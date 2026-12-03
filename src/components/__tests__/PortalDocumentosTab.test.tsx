@@ -222,7 +222,7 @@ describe('PortalDocumentosTab', () => {
     expect(screen.getByText('Meus Arquivos Recentes')).toBeInTheDocument();
   });
 
-  it('upload completo: tipo + arquivo → storage upload, signed URL e criar', async () => {
+  it('upload completo: tipo + arquivo → storage upload, caminho do objeto e criar', async () => {
     renderTab();
     fireEvent.click(screen.getByRole('button', { name: /Enviar Novo/i }));
     const dialog = await screen.findByRole('dialog');
@@ -243,12 +243,13 @@ describe('PortalDocumentosTab', () => {
       expect.stringMatching(/^emp-1\/col-1\/.+\.pdf$/),
       expect.any(File)
     );
-    expect(state.storage.createSignedUrl).toHaveBeenCalled();
+    expect(state.storage.createSignedUrl).not.toHaveBeenCalled();
+    // A etapa 015 passou a gravar o caminho do objeto: a URL assinada caduca e era persistida por 1 ano.
     expect(documentoService.criar).toHaveBeenCalledWith(
       expect.objectContaining({
         nome: 'identidade.pdf',
         tipo: 'RG',
-        url: 'https://example.com/file',
+        url: expect.stringMatching(/^emp-1\/col-1\/.+\.pdf$/),
         colaborador_id: 'col-1',
         empresa_id: 'emp-1',
       })
