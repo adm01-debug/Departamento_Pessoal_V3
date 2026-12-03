@@ -32,7 +32,11 @@ describe('edgeFunctionsService.dispararAlertasDP', () => {
       error: null,
     });
     const result = await edgeFunctionsService.dispararAlertasDP('empresa-1');
-    expect(mockInvoke).toHaveBeenCalledWith('alertas-dp', { body: { empresaId: 'empresa-1' } });
+    expect(mockInvoke).toHaveBeenCalledWith('alertas-dp', {
+      body: { empresaId: 'empresa-1' },
+      // Etapa 305: toda invocação carrega o par cookie x header do CSRF.
+      headers: { 'x-csrf-token': expect.any(String) },
+    });
     expect(result).toEqual({ success: true, alertas_processados: 3, email_delivery: 'accepted' });
   });
 
@@ -70,6 +74,7 @@ describe('edgeFunctionsService.enviarRelatorioEmail', () => {
         emailDestinatario: 'rh@empresa.com',
         parametros: { empresaId: 'emp-1', competencia: '2026-07' },
       },
+      headers: { 'x-csrf-token': expect.any(String) },
     });
     expect(mockResendExecute).toHaveBeenCalled();
     expect(mockGenericExecute).not.toHaveBeenCalled();
@@ -88,7 +93,10 @@ describe('edgeFunctionsService.sincronizarBitrix', () => {
   it('calls invoke with "sincronizar-bitrix" and uses bitrixBreaker', async () => {
     mockInvoke.mockResolvedValue({ data: { synced: 10 }, error: null });
     const result = await edgeFunctionsService.sincronizarBitrix({ action: 'sync_all' });
-    expect(mockInvoke).toHaveBeenCalledWith('sincronizar-bitrix', { body: { action: 'sync_all' } });
+    expect(mockInvoke).toHaveBeenCalledWith('sincronizar-bitrix', {
+      body: { action: 'sync_all' },
+      headers: { 'x-csrf-token': expect.any(String) },
+    });
     expect(mockBitrixExecute).toHaveBeenCalled();
     expect(mockGenericExecute).not.toHaveBeenCalled();
     expect(result).toEqual({ synced: 10 });
@@ -106,7 +114,10 @@ describe('edgeFunctionsService.healthcheck', () => {
   it('calls invoke with "healthcheck" and empty body', async () => {
     mockInvoke.mockResolvedValue({ data: { status: 'ok' }, error: null });
     const result = await edgeFunctionsService.healthcheck();
-    expect(mockInvoke).toHaveBeenCalledWith('healthcheck', { body: {} });
+    expect(mockInvoke).toHaveBeenCalledWith('healthcheck', {
+      body: {},
+      headers: { 'x-csrf-token': expect.any(String) },
+    });
     expect(result).toEqual({ status: 'ok' });
   });
 });
@@ -132,6 +143,7 @@ describe('edgeFunctionsService.calcularFolha', () => {
         competencia: '2026-07',
         idempotency_key: 'idem-key-abc',
       },
+      headers: { 'x-csrf-token': expect.any(String) },
     });
   });
 
@@ -286,6 +298,7 @@ describe('edgeFunctionsService.gerarGuias', () => {
     await edgeFunctionsService.gerarGuias({ empresaId: 'emp-1', competencia: '2026-10', tipo: 'todos' });
     expect(mockInvoke).toHaveBeenCalledWith('gerar-guias', {
       body: { empresa_id: 'emp-1', competencia: '2026-10', tipo: 'TODAS' },
+      headers: { 'x-csrf-token': expect.any(String) },
     });
   });
 
@@ -315,6 +328,7 @@ describe('edgeFunctionsService.gerarGuias', () => {
       // faz a edge reapresentar o registro em vez de reinserir a guia.
       headers: {
         'Idempotency-Key': 'fgts-digital:11111111-1111-4111-8111-111111111111:2026-11:mensal',
+        'x-csrf-token': expect.any(String),
       },
       body: {
         empresa_id: '11111111-1111-4111-8111-111111111111',

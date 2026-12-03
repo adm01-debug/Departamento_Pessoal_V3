@@ -1,6 +1,6 @@
 import { assertEquals } from 'https://deno.land/std@0.208.0/assert/mod.ts';
 import { enforceOrigin, getCorsHeaders, handlePreflight } from './contract.ts';
-import { verifyCsrf } from './csrf.ts';
+import { isCsrfEnforced, verifyCsrf } from './csrf.ts';
 
 const CANONICAL_ORIGIN = 'https://departamento-pessoal-v3.vercel.app';
 const WRONG_LEGACY_ORIGIN = 'https://sistema-dp.lovable.app';
@@ -60,4 +60,43 @@ Deno.test('CSRF exige origem em mutação e valida double-submit token', async (
     'x-csrf-token': 'shared-token',
   });
   assertEquals((await verifyCsrf(matching)).ok, true);
+});
+
+Deno.test('CSRF_DOUBLE_SUBMIT=off mantém duplo envio opcional', async () => {
+  Deno.env.delete('CSRF_DOUBLE_SUBMIT');
+  assertEquals(isCsrfEnforced(), false);
+  assertEquals((await verifyCsrf(request('POST', CANONICAL_ORIGIN))).ok, true);
+});
+
+Deno.test('CSRF_DOUBLE_SUBMIT=enforce exige token em mutação de navegador', async () => {
+  Deno.env.set('CSRF_DOUBLE_SUBMIT', 'enforce');
+  try {
+    assertEquals(isCsrfEnforced(), true);
+
+    const semToken = await verifyCsrf(request('POST', CANONICAL_ORIGIN));
+    assertEquals(semToken.ok, false);
+    assertEquals(semToken.response?.status, 403);
+    assertEquals((await semToken.response!.json()).code, 'CSRF_TOKEN_MISSING');
+
+    const soHeader = await verifyCsrf(
+      request('POST', CANONICAL_ORIGIN, { 'x-csrf-token': 'abc' }),
+    );
+    assertEquals(soHeader.ok, false);
+
+    const divergente = await verifyCsrf(
+      request('POST', CANONICAL_ORIGIN, { cookie: 'csrf_token=abc', 'x-csrf-token': 'abcX' }),
+    );
+    assertEquals(divergente.ok, false);
+
+    const parCompleto = await verifyCsrf(
+      request('POST', CANONICAL_ORIGIN, { cookie: 'csrf_token=abc', 'x-csrf-token': 'abc' }),
+    );
+    assertEquals(parCompleto.ok, true);
+
+    // Chamada server-to-server (sem Origin/Referer) já é recusada pelo ramo de
+    // origem; a exigência de token não muda isso nem introduz novo caminho.
+    assertEquals((await verifyCsrf(request('POST'))).ok, false);
+  } finally {
+    Deno.env.delete('CSRF_DOUBLE_SUBMIT');
+  }
 });

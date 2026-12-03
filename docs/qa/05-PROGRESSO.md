@@ -37,8 +37,12 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
 
 ## Onda 1 — Segurança e risco de perda de dado · 68 etapas · 16C / 31A / 18M / 3B · 52 com aprovação do dono
 
-- [ ] **305** — Tornar o duplo-envio de token CSRF obrigatório nas funções chamadas por sessão de navegador _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [~] **305** — Tornar o duplo-envio de token CSRF obrigatório nas funções chamadas por sessão de navegador _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência: emissão no front (`src/lib/csrf.ts` + `global.headers` de `src/integrations/supabase/client.ts` +
+    `edgeFunctionsService.handleInvoke`) e exigência por `CSRF_DOUBLE_SUBMIT=enforce` em `_shared/csrf.ts`
+    (comparação em tempo constante, 403 `CSRF_TOKEN_MISSING`). `deno test --allow-env supabase/functions/_shared/`
+    → 104 passed / 0 failed; `vitest` dos arquivos tocados → 86 passed / 0 failed; `npm run typecheck` exit 0.
+    Falta: publicar as funções com `CSRF_DOUBLE_SUBMIT=off` e só virar para `enforce` após a 306.
 - [ ] **306** — Dar às chamadas máquina-a-máquina um caminho de autenticação próprio, sem cabeçalho de navegador _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 305
   - evidência:
 - [x] **309** — Derivar a etapa da homologação da rescisão do estado gravado, não do argumento recebido _(Fase 3 — cenários)_ — onda 1 — crítica — merge direto — depende de: —
