@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+﻿import type { ReactNode } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
@@ -7,7 +7,13 @@ vi.mock('@/services/desligamentoService', () => ({
 }));
 
 vi.mock('@/services/rescisaoService', () => ({
-  rescisaoService: { calcularESalvar: vi.fn(), homologar: vi.fn(), obterVerbas: vi.fn().mockResolvedValue([]) },
+  rescisaoService: {
+    calcularESalvar: vi.fn(),
+    homologar: vi.fn(),
+    obterVerbas: vi.fn().mockResolvedValue([]),
+    proximaEtapaHomologacao: vi.fn().mockResolvedValue('rh'),
+  },
+  rotuloEtapaHomologacao: (etapa: string) => ({ rh: 'RH', financeiro: 'Financeiro', juridico: 'Jurídico' })[etapa] ?? etapa,
 }));
 
 vi.mock('@/utils/rescisaoPDF', () => ({ gerarPDFRescisao: vi.fn() }));

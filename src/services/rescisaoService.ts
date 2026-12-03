@@ -18,6 +18,44 @@ async function sha256Hex(data: string): Promise<string> {
 // Ordem lógica das etapas para validação
 const ORDEM_ETAPAS = ['comunicacao', 'documentacao', 'calculo', 'homologacao', 'pagamento', 'finalizado'];
 
+// Ordem das conferências da homologação — a máquina de estados vive aqui, não no chamador.
+export const SEQUENCIA_HOMOLOGACAO = ['rh', 'financeiro', 'juridico', 'colaborador'] as const;
+export type EtapaHomologacao = (typeof SEQUENCIA_HOMOLOGACAO)[number];
+
+export const ROTULOS_HOMOLOGACAO_INTERNO = {
+  rh: 'RH',
+  financeiro: 'Financeiro',
+  juridico: 'Jurídico',
+  colaborador: 'Colaborador',
+} as const satisfies Record<EtapaHomologacao, string>;
+
+export function rotuloEtapaHomologacao(etapa: EtapaHomologacao): string {
+  return ROTULOS_HOMOLOGACAO_INTERNO[etapa];
+}
+
+/**
+ * Aprovações já gravadas em `homologacoes_rescisao` para um desligamento.
+ */
+async function etapasAprovadas(desligamentoId: string): Promise<Set<EtapaHomologacao>> {
+  const { data, error } = await supabase
+    .from('homologacoes_rescisao')
+    .select('etapa, status')
+    .eq('desligamento_id', desligamentoId);
+  if (error) throw error;
+  const aprovadas = new Set<EtapaHomologacao>();
+  for (const linha of data ?? []) {
+    if (linha.status === 'aprovado' && (SEQUENCIA_HOMOLOGACAO as readonly string[]).includes(linha.etapa)) {
+      aprovadas.add(linha.etapa as EtapaHomologacao);
+    }
+  }
+  return aprovadas;
+}
+
+/** Primeira conferência da sequência que ainda não foi aprovada. */
+function calcularEtapaDevida(aprovadas: Set<EtapaHomologacao>): EtapaHomologacao | null {
+  return SEQUENCIA_HOMOLOGACAO.find((e) => !aprovadas.has(e)) ?? null;
+}
+
 /**
  * Persiste o itemizado da rescisão em `verbas_rescisorias` (tabela criada na
  * migration 20260512194353 e até aqui sem nenhum escritor — a rescisão só
@@ -226,10 +264,27 @@ export const rescisaoService = {
     }
   },
 
+  /**
+   * Etapa que a homologação deve aprovar agora: a primeira da sequência sem
+   * linha `aprovado` em `homologacoes_rescisao`. `null` = todas aprovadas.
+   */
+  async proximaEtapaHomologacao(id: string, empresaId: string): Promise<EtapaHomologacao | null> {
+    if (!empresaId) throw new Error('empresa_id é obrigatório');
+    const { data, error } = await supabase
+      .from('desligamentos')
+      .select('id')
+      .eq('id', id)
+      .eq('empresa_id', empresaId)
+      .single();
+    if (error) throw error;
+    if (!data) throw new Error('Desligamento não encontrado para esta empresa.');
+    return calcularEtapaDevida(await etapasAprovadas(id));
+  },
+
   async homologar(
     id: string,
     empresaId: string,
-    etapa: 'rh' | 'financeiro' | 'juridico' | 'colaborador' = 'rh',
+    etapa?: EtapaHomologacao,
     parecer?: string
   ): Promise<Tables<'desligamentos'>> {
     if (!empresaId) throw new Error('empresa_id é obrigatório');
@@ -246,13 +301,27 @@ export const rescisaoService = {
         throw new Error('A homologação exige que o cálculo da rescisão tenha sido realizado e salvo primeiro.');
       }
 
+      // A etapa devida vem do que está gravado, nunca do argumento do chamador:
+      // aprovar fora de ordem pularia as conferências e liberaria o pagamento.
+      const aprovadas = await etapasAprovadas(id);
+      const etapaDevida = calcularEtapaDevida(aprovadas);
+      if (!etapaDevida) {
+        throw new Error('Todas as etapas da homologação já foram aprovadas.');
+      }
+      if (etapa !== undefined && etapa !== etapaDevida) {
+        throw new Error(
+          `A próxima etapa da homologação é "${rotuloEtapaHomologacao(etapaDevida)}". Conclua-a antes de "${rotuloEtapaHomologacao(etapa)}".`
+        );
+      }
+      const etapaAprovada = etapaDevida;
+
       const { data: userData } = await supabase.auth.getUser();
       const { error: homError } = await supabase.from('homologacoes_rescisao').upsert(
         validateTablePayload(
           'homologacoes_rescisao',
           {
             desligamento_id: id,
-            etapa,
+            etapa: etapaAprovada,
             status: 'aprovado',
             parecer,
             usuario_id: userData?.user?.id,
@@ -265,14 +334,11 @@ export const rescisaoService = {
 
       if (homError) throw homError;
 
-      const proximaEtapa =
-        etapa === 'rh'
-          ? 'financeiro'
-          : etapa === 'financeiro'
-            ? 'juridico'
-            : etapa === 'juridico'
-              ? 'colaborador'
-              : 'finalizado';
+      // Deriva o conjunto depois do upsert: só fecha a homologação (e libera o
+      // pagamento) quando as quatro conferências tiverem linha aprovada.
+      aprovadas.add(etapaAprovada);
+      const etapaPendente = calcularEtapaDevida(aprovadas);
+      const proximaEtapa = etapaPendente ?? 'finalizado';
       const novoStatus = proximaEtapa === 'finalizado' ? 'homologado' : 'em_homologacao';
 
       const { data, error } = await supabase
@@ -304,7 +370,7 @@ export const rescisaoService = {
           status: novoStatus,
           etapa: proximaEtapa,
           evento: 'HOMOLOGACAO_PARCIAL',
-          etapa_concluida: etapa,
+          etapa_concluida: etapaAprovada,
           timestamp: new Date().toISOString(),
         },
       });
