@@ -71,7 +71,7 @@ import {
   propsBarraProgresso,
 } from '../avaliacao/barraProgressoAnim';
 import { BarraProgresso } from '../avaliacao/barraProgresso';
-import { CicloAtivoPanel, construirEtapas } from '../avaliacao/CicloAtivoPanel';
+import { CicloAtivoPanel } from '../avaliacao/CicloAtivoPanel';
 
 describe('barra de progresso — paridade com "Amplitude de Liderança"', () => {
   it('a régua do módulo é, número por número, a do card de referência', () => {
@@ -161,8 +161,9 @@ describe('trilha do ciclo — sem progresso inventado', () => {
     expect([...container.querySelectorAll('[class*="transition-colors"]')]).toHaveLength(0);
   });
 
-  it('construirEtapas devolve todas as etapas como futura', () => {
-    expect(construirEtapas().map((e) => e.estado)).toEqual(Array(5).fill('futura'));
+  it('a trilha exibe as cinco etapas neutras (o sistema não registra fase por etapa)', () => {
+    const { container } = montar();
+    expect(container.querySelectorAll('[class*="border-muted-foreground/40"]')).toHaveLength(5);
   });
 
   it('o "Progresso geral" usa a barra padronizada (mesma régua, mesmo degradê)', () => {

@@ -134,10 +134,8 @@ function estadoDaEtapa(indice: number): EstadoEtapa {
   return 'futura';
 }
 
-/** Deriva as cinco etapas com seus estados (hoje vindos do mock visual). */
-export function construirEtapas(): EtapaCiclo[] {
-  return ETAPAS_CICLO.map((rotulo, indice) => ({ rotulo, estado: estadoDaEtapa(indice) }));
-}
+const construirEtapas = (): EtapaCiclo[] =>
+  ETAPAS_CICLO.map((rotulo, indice) => ({ rotulo, estado: estadoDaEtapa(indice) }));
 
 /**
  * Marcador de uma etapa. Proporções da referência: concluídas/futuras ~22px e a
