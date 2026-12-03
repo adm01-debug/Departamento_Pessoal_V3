@@ -29,9 +29,13 @@ const resolverJornada = async (
   empresaId: string,
   colab: any,
   diaSemana: number,
-  dataRef?: string,
+  dataRef: string | undefined,
+  toleranciaEmpresa: number,
 ): Promise<JornadaDia> => {
-  const tolerancia = 10;
+  // Tolerância vem de configuracoes_ponto.tolerancia_minutos (tela de Regras
+  // de Ponto). Era 10 fixo: a configuração salva nunca chegava ao cálculo de
+  // atraso nem ao gatilho de HE (logica.ts:137/146 — tudo ou nada).
+  const tolerancia = toleranciaEmpresa;
   const entradaColab = colab?.horario_entrada ? timeToMin(colab.horario_entrada) : null;
   const saidaColab = colab?.horario_saida ? timeToMin(colab.horario_saida) : null;
   const intervaloColab = Number(colab?.intervalo_minutos) || 0;
@@ -288,6 +292,18 @@ serve(async (req) => {
       .maybeSingle();
     const bancoAtivo = !!(bhCfg && bhCfg.acordo_tipo && bhCfg.compensacao_automatica !== false);
 
+    // Tolerância de atraso/HE da empresa (configuracoes_ponto). Ausência de
+    // linha ou valor nulo mantém o fallback legal de 10 min.
+    const { data: pontoCfg } = await supabase
+      .from('configuracoes_ponto')
+      .select('tolerancia_minutos')
+      .eq('empresa_id', empresaId)
+      .limit(1)
+      .maybeSingle();
+    const toleranciaEmpresa = Number.isFinite(Number(pontoCfg?.tolerancia_minutos))
+      ? Math.max(0, Number(pontoCfg?.tolerancia_minutos))
+      : 10;
+
     // Feriados da empresa (ou globais) dentro do período processado.
     const { data: feriadosRows } = await supabase
       .from('feriados')
@@ -377,7 +393,14 @@ serve(async (req) => {
       if (colabError) throw colabError;
 
       const diaSemana = new Date(`${dataRef}T12:00:00`).getDay();
-      const jornada = await resolverJornada(supabase, empresaId, colab, diaSemana, dataRef);
+      const jornada = await resolverJornada(
+        supabase,
+        empresaId,
+        colab,
+        diaSemana,
+        dataRef,
+        toleranciaEmpresa
+      );
       // DSR = domingo, feriado ou folga marcada na grade (dia_util=false).
       const ehDsr = diaSemana === 0 || feriados.has(dataRef) || jornada.folga === true;
       const r = apurarDia(batidas, dataRef, jornada, ehDsr, dataRef === hojeISO);
