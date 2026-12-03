@@ -100,8 +100,8 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
     },
   });
 
-  // `documentos` não tem coluna de storage — o path vem da URL assinada gravada em `url`.
-  const docPath = (doc: DocumentoListItem) => doc.url?.split(`${BUCKET}/`).pop()?.split('?')[0];
+  // `documentos` não tem coluna de storage — o path vem do `storage_path` ou da URL gravada em `url`.
+  const docPath = (doc: DocumentoListItem) => doc.storage_path || doc.url?.split(`${BUCKET}/`).pop()?.split('?')[0];
   const signedPaths = useMemo(
     () =>
       new Set(
@@ -130,12 +130,11 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
       const { error: uploadErr } = await supabase.storage.from(BUCKET).upload(storagePath, file);
       if (uploadErr) throw uploadErr;
 
-      const { data: urlData } = await supabase.storage.from(BUCKET).createSignedUrl(storagePath, 60 * 60 * 24 * 365);
-
+      // Guarda só o caminho: a URL assinada é gerada sob demanda (e caduca em minutos).
       await documentoService.criar({
         nome: file.name,
         tipo,
-        url: urlData?.signedUrl || storagePath,
+        url: storagePath,
         colaborador_id: colaboradorId,
         empresa_id: empresaId,
       });

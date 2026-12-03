@@ -142,11 +142,7 @@ class AfastamentoService extends BaseService<AfastamentoRow> {
       const { error: uploadError } = await supabase.storage.from('afastamentos').upload(fileName, file);
       if (uploadError) throw uploadError;
 
-      const { data: signedUrlData } = await supabase.storage
-        .from('afastamentos')
-        .createSignedUrl(fileName, 60 * 60 * 24 * 365);
-      const fileUrl = signedUrlData?.signedUrl || fileName;
-
+      // Guarda só o caminho: a URL assinada é gerada sob demanda (e caduca em minutos).
       const { data, error } = await supabase
         .from('documentos_afastamento')
         .insert(
@@ -156,7 +152,7 @@ class AfastamentoService extends BaseService<AfastamentoRow> {
               afastamento_id: afastamentoId,
               tipo,
               nome_arquivo: file.name,
-              url: fileUrl,
+              url: fileName,
               metadados: {
                 size: file.size,
                 type: file.type,
