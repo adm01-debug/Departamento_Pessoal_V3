@@ -334,6 +334,16 @@ jobs:
           #    Com linha legada fora do ciclo, o CHECK fica NOT VALID e o
           #    sidecar reprova de proposito (fail-closed): regularizar o
           #    historico e decisao do dono, nao da migration.
+          # 03/12/2026 (etapa 317): 20261203150000 alinha
+          #    medida_registrar_ciencia_publica ao padrao da
+          #    20261005160000. A RPC e executavel por anon e recebia p_ip do
+          #    chamador, usava no hash e gravava em ip_address -- a prova de
+          #    ciencia da medida disciplinar saia com o endereco escolhido por
+          #    quem assina. Passa a honrar p_ip so para service_role e, nos
+          #    demais, deriva do rightmost XFF do gateway. O front ja nao
+          #    envia p_ip (CienciaMedidaPage.tsx:145-150), entao nenhum
+          #    chamador legitimo muda de comportamento. CREATE OR REPLACE,
+          #    mesma assinatura, sem tocar dados.
           # LOTE 6 (28/11/2026): férias e Regras de Ponto.
           #  - 20261128120000 (férias): o catálogo do canônico tem DOIS CHECKs
           #    de status em public.ferias — o estreito ferias_status_check
@@ -459,6 +469,8 @@ jobs:
                       20261203270000_esocial_eventos_check_tipo.sql \
                       20261203280000_admissao_tokens_hash_uso_unico.sql \
                       20261203290000_whatsapp_config_api_key_cifrada.sql \
+                      20261203150000_medida_ciencia_ip_derivado_do_gateway.sql \
+                      20261129140000_fecha_escalada_role_display_lockout.sql \
                       20261201143000_ferias_status_ciclo_de_vida_coerente.sql \
                       20261128120000_ferias_status_ciclo_de_vida.sql \
                       20261128130000_ponto_compliance_usa_config.sql \
