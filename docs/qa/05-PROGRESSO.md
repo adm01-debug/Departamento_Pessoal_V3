@@ -41,7 +41,7 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência:
 - [~] **001** — Criar o hook e o componente únicos de confirmação de exclusão (`useConfirm` + `ConfirmDialog`) — onda 1 — crítica — merge direto — depende de: —
   - evidência:
-- [ ] **002** — Exigir confirmação antes de apagar documento de RH em `/documentos` — onda 1 — crítica — merge direto — depende de: 001
+- [~] **002** — Exigir confirmação antes de apagar documento de RH em `/documentos` — onda 1 — crítica — merge direto — depende de: 001
   - evidência:
 - [ ] **003** — Exigir confirmação nas 21 exclusões diretas das páginas (`src/pages`) — onda 1 — crítica — merge direto — depende de: 001
   - evidência:
