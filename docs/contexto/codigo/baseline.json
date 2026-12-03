@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e55c9b5dca2de0ea30fb27d665133be3fca4df8d",
+  "commit": "4691f2474eef25fd278a3f14a81f695dc2cb14b0",
   "branch": "main",
-  "data_commit": "2026-12-03T12:49:46Z",
+  "data_commit": "2026-12-03T13:03:18Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "4691f24",
+    "data": "2026-12-03",
+    "assunto": "chore(deps-dev): bump the testing group across 1 directory with 2 updates (#928)"
+   },
    {
     "sha": "e55c9b5",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "2935b80",
     "data": "2026-11-28",
     "assunto": "docs: auditoria técnica de 20 dimensões (2026-11-28) (#917)"
-   },
-   {
-    "sha": "068b8bc",
-    "data": "2026-11-26",
-    "assunto": "feat: resgata a pilula deslizante do alternador Tabela/Diretorio e o teste da dobra da vaga (#914)"
    }
   ],
-  "arquivos_mudados_7d": 176,
+  "arquivos_mudados_7d": 172,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -222,7 +222,7 @@
     "mudancas": 10
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
+    "arquivo": "package.json",
     "mudancas": 10
    },
    {
@@ -230,12 +230,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 9
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 290
+    "commits": 289
    },
    {
     "autor": "github-actions[bot]",
@@ -309,7 +309,7 @@
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 4
+    "commits": 5
    }
   ]
  },
