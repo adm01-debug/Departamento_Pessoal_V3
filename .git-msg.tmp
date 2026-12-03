@@ -1,5 +1,12 @@
-﻿fix: nao perder batidas enfileiradas durante a sincronizacao do ponto offline
+﻿fix: impedir que duas abas sincronizem a mesma fila de ponto
 
-A sincronizacao removia a chave do localStorage e limpava todas as fotos do IndexedDB, apagando tambem o que outra aba enfileirou durante o await da Edge Function. Agora a fila e relida no momento da gravacao: so saem os ids enviados neste lote e apenas as fotos desses registros sao apagadas.
+Duas abas abertas no mesmo navegador compartilham a mesma fila offline
+(localStorage) e podiam envia-la ao servidor ao mesmo tempo, duplicando
+batidas. Agora a sincronizacao adquire um lock em localStorage com lease
+de 60s e identificacao do dono; a segunda aba (ou uma segunda chamada
+concorrente na mesma aba) desiste sem enviar nada e sem exibir toast.
+
+O lock e liberado no finally e a lease expirada permite que uma aba
+fechada no meio do envio nao bloqueie as demais.
 
 Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>

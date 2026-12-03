@@ -65,6 +65,9 @@ export function usePontoOffline() {
       const result = await pontoOfflineService.syncOfflineQueue();
       updateSize();
 
+      // Outra aba já sincronizou esta fila: nada a avisar, evita toast duplicado.
+      if (result.ignorado) return;
+
       if (result.synced > 0) {
         toast.success(`${result.synced} batida(s) offline sincronizada(s) com sucesso!`);
       }

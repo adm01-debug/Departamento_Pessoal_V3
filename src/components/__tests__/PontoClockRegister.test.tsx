@@ -50,7 +50,7 @@ vi.mock('@/services/pontoOfflineService', () => ({
   pontoOfflineService: {
     getQueueSize: vi.fn(() => state.queueSize),
     sync: vi.fn().mockResolvedValue(undefined),
-    syncOfflineQueue: vi.fn(async () => ({ synced: 0, errors: 0 })),
+    syncOfflineQueue: vi.fn(async () => ({ synced: 0, errors: 0, recusadasRelogio: 0 })),
     queueRegistro: vi.fn(async () => undefined),
     generateIntegrityHash: vi.fn(() => 'hash-abc'),
   },
@@ -248,8 +248,8 @@ describe('PontoClockRegister', () => {
   it('badge de fila offline aparece quando há pendências e sincroniza ao clicar', async () => {
     state.queueSize = 3;
     vi.mocked(pontoOfflineService.syncOfflineQueue)
-      .mockResolvedValueOnce({ synced: 0, errors: 0 })
-      .mockResolvedValue({ synced: 3, errors: 0 });
+      .mockResolvedValueOnce({ synced: 0, errors: 0, recusadasRelogio: 0 })
+      .mockResolvedValue({ synced: 3, errors: 0, recusadasRelogio: 0 });
     renderClock();
     await waitFor(() => expect(screen.getByText(/3 pendentes/)).toBeInTheDocument());
     const syncBtn = screen.getAllByRole('button').find((b) => b.textContent === '');
