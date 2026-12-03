@@ -13,7 +13,8 @@ vi.mock('@/services/rescisaoService', () => ({
     obterVerbas: vi.fn().mockResolvedValue([]),
     proximaEtapaHomologacao: vi.fn().mockResolvedValue('rh'),
   },
-  rotuloEtapaHomologacao: (etapa: string) => ({ rh: 'RH', financeiro: 'Financeiro', juridico: 'Jurídico' })[etapa] ?? etapa,
+  rotuloEtapaHomologacao: (etapa: string) =>
+    ({ rh: 'RH', financeiro: 'Financeiro', juridico: 'Jurídico' })[etapa] ?? etapa,
 }));
 
 vi.mock('@/utils/rescisaoPDF', () => ({ gerarPDFRescisao: vi.fn() }));

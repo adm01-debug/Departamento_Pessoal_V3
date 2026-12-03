@@ -315,15 +315,13 @@ describe('rescisaoService', () => {
 
     it('proximaEtapaHomologacao devolve a primeira conferência pendente', async () => {
       const fromMock = supabase.from as unknown as ReturnType<typeof vi.fn>;
-      fromMock
-        .mockReturnValueOnce(fetchChain({ id: 'd1' }))
-        .mockReturnValueOnce(
-          listaChain([
-            { etapa: 'rh', status: 'aprovado' },
-            { etapa: 'financeiro', status: 'aprovado' },
-            { etapa: 'juridico', status: 'pendente' },
-          ])
-        );
+      fromMock.mockReturnValueOnce(fetchChain({ id: 'd1' })).mockReturnValueOnce(
+        listaChain([
+          { etapa: 'rh', status: 'aprovado' },
+          { etapa: 'financeiro', status: 'aprovado' },
+          { etapa: 'juridico', status: 'pendente' },
+        ])
+      );
       await expect(rescisaoService.proximaEtapaHomologacao('d1', EMP)).resolves.toBe('juridico');
     });
 
