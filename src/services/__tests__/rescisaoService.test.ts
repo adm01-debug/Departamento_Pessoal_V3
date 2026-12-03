@@ -53,6 +53,11 @@ describe('rescisaoService', () => {
     select: vi.fn().mockReturnThis(),
     single: vi.fn().mockResolvedValue({ data: row, error: null }),
   });
+  // Chain `select(...).eq(...)` (await direto) usada pela leitura de etapas aprovadas.
+  const listaChain = (data: unknown, error: unknown = null) => ({
+    select: vi.fn().mockReturnThis(),
+    eq: vi.fn().mockResolvedValue({ data, error }),
+  });
 
   describe('validarTransicao', () => {
     it('should block jumping more than one stage', async () => {
@@ -225,16 +230,18 @@ describe('rescisaoService', () => {
       status: 'calculado',
     };
 
-    function mockHomologarCalls(updatedRow: unknown) {
+    function mockHomologarCalls(updatedRow: unknown, linhas: { etapa: string; status: string }[] = []) {
       const fromMock = supabase.from as unknown as ReturnType<typeof vi.fn>;
       const updateFn = vi.fn().mockReturnThis();
       const upsertFn = vi.fn().mockResolvedValue({ data: null, error: null });
       fromMock
         // 1) fetch do desligamento
         .mockReturnValueOnce(fetchChain(desligRow))
-        // 2) upsert em homologacoes_rescisao
+        // 2) etapas já aprovadas em homologacoes_rescisao
+        .mockReturnValueOnce(listaChain(linhas))
+        // 3) upsert em homologacoes_rescisao
         .mockReturnValueOnce({ upsert: upsertFn })
-        // 3) update do desligamento
+        // 4) update do desligamento
         .mockReturnValueOnce(updateChain(updateFn, updatedRow));
       return { updateFn, upsertFn };
     }
@@ -259,11 +266,63 @@ describe('rescisaoService', () => {
     });
 
     it('última etapa (colaborador) marca homologado e etapa pagamento', async () => {
-      const { updateFn } = mockHomologarCalls({ id: 'd1', status: 'homologado' });
+      const { updateFn } = mockHomologarCalls({ id: 'd1', status: 'homologado' }, [
+        { etapa: 'rh', status: 'aprovado' },
+        { etapa: 'financeiro', status: 'aprovado' },
+        { etapa: 'juridico', status: 'aprovado' },
+      ]);
       await rescisaoService.homologar('d1', EMP, 'colaborador');
       expect(updateFn).toHaveBeenCalledWith(
         expect.objectContaining({ status: 'homologado', etapa: 'pagamento', checklist_homologacao: true })
       );
+    });
+
+    it('recusa pular as conferências: "colaborador" sem rh/financeiro/jurídico lança e não grava nada', async () => {
+      const fromMock = supabase.from as unknown as ReturnType<typeof vi.fn>;
+      fromMock.mockReturnValueOnce(fetchChain(desligRow)).mockReturnValueOnce(listaChain([]));
+      await expect(rescisaoService.homologar('d1', EMP, 'colaborador')).rejects.toThrow(
+        /A próxima etapa da homologação é "RH"/
+      );
+      // Só as duas leituras: nenhum upsert nem update foi tentado.
+      expect(fromMock).toHaveBeenCalledTimes(2);
+    });
+
+    it('sem argumento de etapa, aprova a etapa devida e mantém a homologação aberta', async () => {
+      const { updateFn, upsertFn } = mockHomologarCalls({ id: 'd1', status: 'em_homologacao' }, [
+        { etapa: 'rh', status: 'aprovado' },
+      ]);
+      await rescisaoService.homologar('d1', EMP);
+      expect(upsertFn).toHaveBeenCalledWith(expect.objectContaining({ etapa: 'financeiro' }), {
+        onConflict: 'desligamento_id,etapa',
+      });
+      expect(updateFn).toHaveBeenCalledWith(
+        expect.objectContaining({ status: 'em_homologacao', etapa: 'homologacao', checklist_homologacao: false })
+      );
+    });
+
+    it('sequência completa nas quatro etapas termina com checklist_homologacao = true', async () => {
+      const aprovadas: { etapa: string; status: string }[] = [];
+      const resultados: Record<string, unknown>[] = [];
+      for (const etapa of ['rh', 'financeiro', 'juridico', 'colaborador'] as const) {
+        const { updateFn } = mockHomologarCalls({ id: 'd1', status: 'homologado' }, [...aprovadas]);
+        await rescisaoService.homologar('d1', EMP, etapa);
+        resultados.push(updateFn.mock.calls[0][0] as Record<string, unknown>);
+        aprovadas.push({ etapa, status: 'aprovado' });
+      }
+      expect(resultados.map((r) => r.checklist_homologacao)).toEqual([false, false, false, true]);
+      expect(resultados[3]).toEqual(expect.objectContaining({ status: 'homologado', etapa: 'pagamento' }));
+    });
+
+    it('proximaEtapaHomologacao devolve a primeira conferência pendente', async () => {
+      const fromMock = supabase.from as unknown as ReturnType<typeof vi.fn>;
+      fromMock.mockReturnValueOnce(fetchChain({ id: 'd1' })).mockReturnValueOnce(
+        listaChain([
+          { etapa: 'rh', status: 'aprovado' },
+          { etapa: 'financeiro', status: 'aprovado' },
+          { etapa: 'juridico', status: 'pendente' },
+        ])
+      );
+      await expect(rescisaoService.proximaEtapaHomologacao('d1', EMP)).resolves.toBe('juridico');
     });
 
     it('rejeita homologar sem cálculo salvo', async () => {

@@ -25,6 +25,7 @@ import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { MetricasFolhaDashboard } from '@/components/folha/MetricasFolhaDashboard';
 import { todayLocalISO } from '@/utils/dateLocal';
+import { csvEscapeCell } from '@/utils/csv';
 
 type ComplianceRow = {
   audit_id: string | null;
@@ -80,11 +81,7 @@ function toCSV(rows: ComplianceRow[]): string {
     'override_esocial',
     'user_email',
   ];
-  const escape = (v: unknown) => {
-    if (v === null || v === undefined) return '';
-    const s = String(v).replace(/"/g, '""');
-    return /[",\n;]/.test(s) ? `"${s}"` : s;
-  };
+  const escape = (v: unknown) => csvEscapeCell(v);
   const lines = rows.map((r) => header.map((h) => escape((r as Record<string, unknown>)[h])).join(','));
   return [header.join(','), ...lines].join('\n');
 }

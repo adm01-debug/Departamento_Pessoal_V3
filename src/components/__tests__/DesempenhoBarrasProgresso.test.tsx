@@ -9,8 +9,9 @@ import type { ElementType, ReactNode } from 'react';
  *    Liderança": duração 0,6s, `easeOut`, atraso `0,15 + índice × 0,1`.
  *    As constantes são a única fonte de verdade do ritmo nesta entrega (o
  *    card de referência vive no Dashboard Executivo, onda posterior).
- * 2. A trilha do ciclo exibe o mock visual de layout (concluída / atual /
- *    pendente) e a barra do "Progresso geral" usa o mesmo padrão.
+ * 2. A trilha do ciclo exibe as cinco etapas NEUTRAS (o sistema não registra
+ *    fase por etapa, então nada de concluída/atual) e a barra do "Progresso
+ *    geral" usa o mesmo padrão.
  *
  * O mock da Motion expõe os props recebidos em data-attributes (mesma técnica de
  * `DesempenhoEntradaCascade.test.tsx`).
@@ -128,7 +129,7 @@ describe('barra de progresso — paridade com "Amplitude de Liderança"', () => 
   });
 });
 
-describe('trilha do ciclo — mock visual de layout', () => {
+describe('trilha do ciclo — sem progresso inventado', () => {
   const montar = () =>
     render(
       <CicloAtivoPanel
@@ -145,24 +146,24 @@ describe('trilha do ciclo — mock visual de layout', () => {
     });
   });
 
-  it('Planejamento e Avaliações concluídas, Feedbacks atual, duas pendentes', () => {
+  it('nenhuma etapa é marcada como concluída ou atual (não há fase real no backend)', () => {
     const { container } = montar();
-    // Concluídas: círculo success com check.
-    expect(container.querySelectorAll('.lucide-check')).toHaveLength(2);
-    // Atual: círculo lime com halo.
-    expect(container.querySelectorAll('[class*="ring-primary/20"]')).toHaveLength(1);
-    // Pendentes: aro neutro.
-    expect(container.querySelectorAll('[class*="border-muted-foreground/40"]')).toHaveLength(2);
-    // Selo abaixo da etapa atual.
-    expect(screen.getAllByText('Atual')).toHaveLength(1);
+    // Nenhuma concluída (check), nenhuma atual (halo) e nenhuma no rótulo.
+    expect(container.querySelectorAll('.lucide-check')).toHaveLength(0);
+    expect(container.querySelectorAll('[class*="ring-primary/20"]')).toHaveLength(0);
+    expect(screen.queryAllByText('Atual')).toHaveLength(0);
+    // As cinco ficam neutras.
+    expect(container.querySelectorAll('[class*="border-muted-foreground/40"]')).toHaveLength(5);
   });
 
-  it('a linha é colorida até a etapa atual (verde antes, lime na entrada)', () => {
+  it('a linha não tem trecho colorido quando não há etapa atual', () => {
     const { container } = montar();
-    const trechos = [...container.querySelectorAll('[class*="transition-colors"]')];
-    expect(trechos).toHaveLength(2);
-    expect(trechos[0].className).toContain('bg-success');
-    expect(trechos[1].className).toContain('bg-primary');
+    expect([...container.querySelectorAll('[class*="transition-colors"]')]).toHaveLength(0);
+  });
+
+  it('a trilha exibe as cinco etapas neutras (o sistema não registra fase por etapa)', () => {
+    const { container } = montar();
+    expect(container.querySelectorAll('[class*="border-muted-foreground/40"]')).toHaveLength(5);
   });
 
   it('o "Progresso geral" usa a barra padronizada (mesma régua, mesmo degradê)', () => {

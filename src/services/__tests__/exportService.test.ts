@@ -72,7 +72,8 @@ describe('exportPontoCSV', () => {
 
   it('calls Papa.unparse with the data', () => {
     exportPontoCSV(sampleData);
-    expect(mockPapaUnparse).toHaveBeenCalledWith(sampleData);
+    // escapeFormulae neutraliza célula que o Excel leria como fórmula (injeção de CSV).
+    expect(mockPapaUnparse).toHaveBeenCalledWith(sampleData, { escapeFormulae: true });
   });
 
   it('creates a download link and clicks it', () => {

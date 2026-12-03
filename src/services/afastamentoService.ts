@@ -18,6 +18,7 @@ import type {
 
 import { validateTablePayload } from '@/schemas/validate';
 import { afastamentoSchema } from '@/schemas/afastamento';
+import { csvEscapeCell } from '@/utils/csv';
 /** Evita que o supabase-js parseie a select string no nível de tipo. */
 const sel = (s: string): string => s;
 
@@ -142,11 +143,7 @@ class AfastamentoService extends BaseService<AfastamentoRow> {
       const { error: uploadError } = await supabase.storage.from('afastamentos').upload(fileName, file);
       if (uploadError) throw uploadError;
 
-      const { data: signedUrlData } = await supabase.storage
-        .from('afastamentos')
-        .createSignedUrl(fileName, 60 * 60 * 24 * 365);
-      const fileUrl = signedUrlData?.signedUrl || fileName;
-
+      // Guarda só o caminho: a URL assinada é gerada sob demanda (e caduca em minutos).
       const { data, error } = await supabase
         .from('documentos_afastamento')
         .insert(
@@ -156,7 +153,7 @@ class AfastamentoService extends BaseService<AfastamentoRow> {
               afastamento_id: afastamentoId,
               tipo,
               nome_arquivo: file.name,
-              url: fileUrl,
+              url: fileName,
               metadados: {
                 size: file.size,
                 type: file.type,
@@ -337,7 +334,9 @@ class AfastamentoService extends BaseService<AfastamentoRow> {
         af.status,
       ]);
 
-      const csvContent = [headers.join(','), ...rows.map((e) => e.join(','))].join('\n');
+      const csvContent = [headers, ...rows]
+        .map((linha) => linha.map((celula) => csvEscapeCell(celula)).join(','))
+        .join('\n');
       const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
       const url = URL.createObjectURL(blob);
       const link = document.createElement('a');

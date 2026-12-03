@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -31,32 +31,45 @@ export default function VerificarContratoPage() {
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<VerificacaoResult | null>(null);
 
-  const verificar = async (hashParaVerificar: string) => {
-    if (!hashParaVerificar || hashParaVerificar.trim().length < 32) {
-      setResult({ valido: false, motivo: 'Informe um hash válido (mínimo 32 caracteres).' });
+  /**
+   * `auto` = verificação disparada pela URL. Esse caminho roda dentro de um
+   * efeito e o `react-hooks/set-state-in-effect` da CI acusa os setState
+   * síncronos dele. O `setTimeout(0)` tira as atualizações do corpo do efeito.
+   */
+  const verificar = async (hashParaVerificar: string, auto = false) => {
+    const disparar = async () => {
+      if (!hashParaVerificar || hashParaVerificar.trim().length < 32) {
+        setResult({ valido: false, motivo: 'Informe um hash válido (mínimo 32 caracteres).' });
+        return;
+      }
+      setLoading(true);
+      try {
+        // Rate-limit server-side pelo IP real da conexão (rightmost XFF do
+        // gateway) — o cliente não envia p_ip forjável.
+        const { data, error } = await supabase.rpc('contrato_verificar_autenticidade_v2', {
+          p_hash: hashParaVerificar.trim(),
+        });
+        if (error) throw error;
+        setResult(data as unknown as VerificacaoResult);
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'Erro ao verificar contrato';
+        setResult({ valido: false, motivo: message });
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (auto) {
+      setTimeout(() => void disparar(), 0);
       return;
     }
-    setLoading(true);
-    try {
-      // Rate-limit server-side pelo IP real da conexão (rightmost XFF do
-      // gateway) — o cliente não envia p_ip forjável.
-      const { data, error } = await supabase.rpc('contrato_verificar_autenticidade_v2', {
-        p_hash: hashParaVerificar.trim(),
-      });
-      if (error) throw error;
-      setResult(data as unknown as VerificacaoResult);
-    } catch (err) {
-      const message = err instanceof Error ? err.message : 'Erro ao verificar contrato';
-      setResult({ valido: false, motivo: message });
-    } finally {
-      setLoading(false);
-    }
+    await disparar();
   };
 
   // Auto-verificar se veio hash na URL
-  useState(() => {
-    if (params.hash) void verificar(params.hash);
-  });
+  useEffect(() => {
+    if (params.hash) void verificar(params.hash, true);
+  }, [params.hash]);
 
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">

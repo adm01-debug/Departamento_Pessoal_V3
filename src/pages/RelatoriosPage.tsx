@@ -23,6 +23,7 @@ import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { RelatoriosAgendadosTab } from '@/components/relatorios/RelatoriosAgendadosTab';
 import { currentCompetenciaLocal, formatDateLocalISO } from '@/utils/dateLocal';
 import { auditoriaService } from '@/services/auditoriaService';
+import { toCsv } from '@/utils/csv';
 
 const relatorios: ReportDef[] = [
   {
@@ -233,10 +234,7 @@ function exportCSV(title: string, rows: Record<string, unknown>[], columns: stri
     toast.info('Sem dados');
     return;
   }
-  const blob = new Blob(
-    [[columns.join(';'), ...rows.map((r) => columns.map((c) => r[c] ?? '').join(';'))].join('\n')],
-    { type: 'text/csv;charset=utf-8;' }
-  );
+  const blob = new Blob([toCsv(rows, columns, { delimiter: ';' })], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;

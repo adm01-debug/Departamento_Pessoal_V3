@@ -192,7 +192,10 @@ function usePendencias(enabled: boolean) {
         { count: assinaturasPendentes },
         { count: pontoPendente },
       ] = await Promise.all([
-        supabase.from('ferias').select('*', { count: 'exact', head: true }).eq('status', 'solicitada'),
+        supabase
+          .from('ferias')
+          .select('*', { count: 'exact', head: true })
+          .in('status', ['solicitada', 'em_analise', 'pendente_aprovacao']),
         supabase.from('afastamentos').select('*', { count: 'exact', head: true }).eq('status', 'ativo'),
         supabase
           .from('admissoes')

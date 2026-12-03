@@ -593,7 +593,9 @@ describe('afastamentoService.exportarRelatorio', () => {
     const linhas = csv.split('\n');
     expect(linhas[0]).toContain('Colaborador');
     expect(linhas[0]).toContain('INSS');
-    expect(linhas[1]).toBe('abcd,Ana,doenca,-,2026-01-01,2026-01-10,10,10,0,ativo');
+    // O `-` virou `'-` de propósito: célula iniciada por sinal é fórmula no Excel
+    // (injeção de CSV) e precisa sair neutralizada da exportação.
+    expect(linhas[1]).toBe("abcd,Ana,doenca,'-,2026-01-01,2026-01-10,10,10,0,ativo");
     vi.unstubAllGlobals();
   });
 

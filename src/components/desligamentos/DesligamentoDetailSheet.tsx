@@ -1,4 +1,4 @@
-import { useState } from 'react';
+﻿import { useState } from 'react';
 import type { ComponentType, ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -41,7 +41,7 @@ import { formatCPF, formatCurrency, formatDate, formatDateTime } from '@/utils/f
 import { desligamentoService } from '@/services/desligamentoService';
 import type { DesligamentoComColaborador } from '@/services/desligamentoService';
 import type { Updatable } from '@/integrations/supabase/database.types';
-import { rescisaoService } from '@/services/rescisaoService';
+import { rescisaoService, rotuloEtapaHomologacao } from '@/services/rescisaoService';
 import { gerarPDFRescisao, mapearResultadoDeDesligamento } from '@/utils/rescisaoPDF';
 import { safeErrorMessage } from '@/utils/safeError';
 import { normalizarTipoRescisao } from '@/utils/rescisaoCalc';
@@ -178,6 +178,16 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
   });
   const verbasProvento = verbas.filter((v) => v.tipo === 'provento');
   const verbasDesconto = verbas.filter((v) => v.tipo === 'desconto');
+
+  // Próxima conferência da homologação vem do que está gravado (não do clique):
+  // sem isso o botão reaplicava sempre "rh" e o fluxo nunca avançava.
+  const homologacaoFinalizada = d?.status === 'homologado' || d?.status === 'finalizado' || d?.status === 'pago';
+  const { data: etapaHomologacao } = useQuery({
+    queryKey: ['rescisao-homologacao-etapa', d?.id],
+    queryFn: () => (d ? rescisaoService.proximaEtapaHomologacao(d.id, d.empresa_id ?? '') : Promise.resolve(null)),
+    enabled: Boolean(d?.id && d.valor_liquido && !homologacaoFinalizada),
+    staleTime: 0,
+  });
 
   if (!d) return null;
 
@@ -331,9 +341,14 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
   const handleHomologar = async () => {
     setHomologating(true);
     try {
-      await rescisaoService.homologar(d.id, d.empresa_id ?? '');
+      const homologado = await rescisaoService.homologar(d.id, d.empresa_id ?? '');
       queryClient.invalidateQueries({ queryKey: ['desligamentos'] });
-      toast.success('Homologação concluída');
+      queryClient.invalidateQueries({ queryKey: ['rescisao-homologacao-etapa', d.id] });
+      toast.success(
+        homologado?.checklist_homologacao
+          ? 'Homologação concluída'
+          : `Etapa ${etapaHomologacao ? rotuloEtapaHomologacao(etapaHomologacao) : ''} aprovada`
+      );
     } catch (err) {
       toast.error(safeErrorMessage(err, 'Erro ao homologar.'));
     } finally {
@@ -833,7 +848,13 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                 <Button
                   type="button"
                   onClick={handleHomologar}
-                  disabled={homologating || d.status === 'homologado' || d.status === 'finalizado' || !d.valor_liquido}
+                  disabled={
+                    homologating ||
+                    homologacaoFinalizada ||
+                    !d.valor_liquido ||
+                    !etapaHomologacao ||
+                    etapaHomologacao === 'colaborador'
+                  }
                   className="w-full gap-2 font-body text-xs"
                 >
                   {homologating ? (
@@ -841,7 +862,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                   ) : (
                     <BadgeCheck className="h-3.5 w-3.5" />
                   )}
-                  Homologar rescisão
+                  Aprovar conferência {etapaHomologacao ? rotuloEtapaHomologacao(etapaHomologacao) : 'da próxima etapa'}
                 </Button>
               </div>
             </TabsContent>

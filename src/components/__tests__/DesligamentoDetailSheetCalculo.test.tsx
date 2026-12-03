@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+﻿import type { ReactNode } from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
@@ -67,7 +67,10 @@ vi.mock('@/services/rescisaoService', () => ({
     calcularESalvar: mockCalcularESalvar,
     homologar: vi.fn(),
     obterVerbas: vi.fn().mockResolvedValue([]),
+    proximaEtapaHomologacao: vi.fn().mockResolvedValue('rh'),
   },
+  rotuloEtapaHomologacao: (etapa: string) =>
+    ({ rh: 'RH', financeiro: 'Financeiro', juridico: 'Jurídico' })[etapa] ?? etapa,
 }));
 
 vi.mock('@/services/desligamentoService', () => ({

@@ -36,7 +36,7 @@ export const validateExportData = (data: Record<string, unknown>[]) => {
 export const exportPontoCSV = (data: Record<string, unknown>[], filename = 'registros-ponto.csv') => {
   try {
     validateExportData(data);
-    const csv = Papa.unparse(data);
+    const csv = Papa.unparse(data, { escapeFormulae: true });
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const link = document.createElement('a');
     const url = URL.createObjectURL(blob);
