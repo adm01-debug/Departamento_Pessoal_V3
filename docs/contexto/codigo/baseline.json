@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b13546234a1c9c40e47517b13903fd6fedc90de9",
+  "commit": "e55c9b5dca2de0ea30fb27d665133be3fca4df8d",
   "branch": "main",
-  "data_commit": "2026-12-03T08:37:45-03:00",
+  "data_commit": "2026-12-03T12:49:46Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "e55c9b5",
+    "data": "2026-12-03",
+    "assunto": "chore(deps-dev): bump @testing-library/jest-dom from 7.0.1 to 8.0.0 (#930)"
+   },
+   {
+    "sha": "19fb550",
+    "data": "2026-12-03",
+    "assunto": "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#951)"
+   },
    {
     "sha": "b135462",
     "data": "2026-12-03",
@@ -121,23 +131,13 @@
     "sha": "068b8bc",
     "data": "2026-11-26",
     "assunto": "feat: resgata a pilula deslizante do alternador Tabela/Diretorio e o teste da dobra da vaga (#914)"
-   },
-   {
-    "sha": "61fc8ae",
-    "data": "2026-11-26",
-    "assunto": "docs: registra o veredito dos descartes do resgate do agente Muri (#913)"
-   },
-   {
-    "sha": "6e8a84b",
-    "data": "2026-11-26",
-    "assunto": "chore: resgata as 3 docs de design system que o codigo da main cita (#912)"
    }
   ],
-  "arquivos_mudados_7d": 175,
+  "arquivos_mudados_7d": 176,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 389
+    "mudancas": 383
    },
    {
     "pasta": "src/components/ui",
@@ -218,11 +218,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 11
+    "arquivo": "docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md",
+    "mudancas": 10
    },
    {
-    "arquivo": "docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md",
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 10
    },
    {
@@ -231,14 +231,14 @@
    },
    {
     "arquivo": "package.json",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "package-lock.json",
     "mudancas": 8
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/index.css",
     "mudancas": 8
    },
    {
@@ -250,7 +250,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "package-lock.json",
+    "arquivo": "src/index.css",
     "mudancas": 7
    },
    {
@@ -301,15 +301,15 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 292
+    "commits": 290
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 5
+    "commits": 6
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 3
+    "commits": 4
    }
   ]
  },

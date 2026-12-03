@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "b13546234a1c9c40e47517b13903fd6fedc90de9",
+  "sha": "e55c9b5dca2de0ea30fb27d665133be3fca4df8d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-03 11:41 UTC",
+  "generated_at": "2026-12-03 12:50 UTC",
   "files_total": 4365,
   "code_files": 3732,
   "code_lines": 558067
@@ -356583,10 +356583,29 @@
   }
  },
  "git": {
-  "sha": "b13546234a1c9c40e47517b13903fd6fedc90de9",
+  "sha": "e55c9b5dca2de0ea30fb27d665133be3fca4df8d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "e55c9b5",
+    "date": "2026-12-03",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump @testing-library/jest-dom from 7.0.1 to 8.0.0 (#930)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "19fb550",
+    "date": "2026-12-03",
+    "author": "github-actions[bot]",
+    "subject": "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#951)",
+    "files": [
+     "docs/auditoria/estado/WORKFLOWS_STATUS.md"
+    ]
+   },
    {
     "sha": "b135462",
     "date": "2026-12-03",
@@ -356969,59 +356988,12 @@
      "supabase/migrations/20261126150000_fix_enforce_log_retention_metricas_processamento.sql",
      "supabase/migrations/20261126150000_fix_enforce_log_retention_metricas_processamento.verify.sql"
     ]
-   },
-   {
-    "sha": "9af3c57",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "feat: registra execucoes de backup e expoe painel de saude no Admin Operacao (#908)",
-    "files": [
-     "e2e/authenticated/admin-operacao.spec.ts",
-     "src/components/admin/BackupHealthSection.tsx",
-     "src/components/admin/__tests__/BackupHealthSection.test.tsx",
-     "src/integrations/supabase/types.ts",
-     "src/pages/AdminOperacaoPage.tsx",
-     "src/schemas/tableColumns.ts",
-     "supabase/functions/backup-automatico/index.ts",
-     "supabase/functions/external-db-bridge/validation.test.ts",
-     "supabase/functions/external-db-bridge/validation.ts"
-    ]
-   },
-   {
-    "sha": "c215d18",
-    "date": "2026-11-26",
-    "author": "adm01-debug",
-    "subject": "fix: destrava o envio de documentos da contratacao publica e remove policies sem consumidor (#906)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "scripts/canonical-invariants.sql",
-     "src/components/__tests__/ArquivosAdmissaoLista.test.tsx",
-     "src/components/__tests__/DetalhesAdmissaoDialog.test.tsx",
-     "src/components/admissoes/ArquivosAdmissaoLista.tsx",
-     "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
-     "src/hooks/__tests__/useDocumentOCR.test.ts",
-     "src/hooks/useDocumentOCR.ts",
-     "src/integrations/supabase/types.ts",
-     "src/pages/ContratacaoPage.tsx",
-     "src/schemas/tableColumns.ts",
-     "supabase/functions/_shared/ocr.test.ts",
-     "supabase/functions/_shared/ocr.ts",
-     "supabase/functions/admissao-publica/index.ts",
-     "supabase/functions/process-document-ocr/index.ts",
-     "supabase/migrations/20261126090000_storage_policies_buckets_app.verify.sql",
-     "supabase/migrations/20261126120000_storage_documentos_admissao_sem_policy.sql",
-     "supabase/migrations/20261126120000_storage_documentos_admissao_sem_policy.verify.sql",
-     "supabase/migrations/20261126130000_storage_documentos_admissao_rh_read.sql",
-     "supabase/migrations/20261126130000_storage_documentos_admissao_rh_read.verify.sql",
-     "supabase/migrations/20261126140000_documentos_admissao_substituicao.sql",
-     "supabase/migrations/20261126140000_documentos_admissao_substituicao.verify.sql"
-    ]
    }
   ],
   "hot_files": [
    [
     ".github/workflows/canonical-migrations.yml",
-    5
+    4
    ],
    [
     "scripts/.bundle-budget.json",
@@ -357029,11 +357001,11 @@
    ],
    [
     "scripts/canonical-invariants.sql",
-    4
+    3
    ],
    [
-    "src/integrations/supabase/types.ts",
-    3
+    "package-lock.json",
+    2
    ],
    [
     "docs/qa/00-RESUMO.md",
@@ -357064,12 +357036,12 @@
     2
    ],
    [
-    "supabase/functions/external-db-bridge/validation.ts",
-    2
+    "package.json",
+    1
    ],
    [
-    "src/schemas/tableColumns.ts",
-    2
+    "docs/auditoria/estado/WORKFLOWS_STATUS.md",
+    1
    ],
    [
     "supabase/migrations/20260317001935_1663bc94-c134-4084-9b08-4b4257a48256.sql",

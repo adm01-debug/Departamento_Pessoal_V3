@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b13546234a1c9c40e47517b13903fd6fedc90de9` (2026-12-03T08:37:45-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e55c9b5dca2de0ea30fb27d665133be3fca4df8d` (2026-12-03T12:49:46Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -405,7 +405,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 31494 nós · 71140 arestas · 2896 comunidades · grafo do commit `b1354623`
+- 31494 nós · 71140 arestas · 2896 comunidades · grafo do commit `e55c9b5d`
 - comunidades maiores: lucide-react (612), useEmpresas (601), button.tsx (496), 20260831_corrected_public.sql (493), canonical_schema.sql (481), cn (343), vitest (321), App.tsx (217), contract.ts (212), "public"."empresas" (164), TurnosConteudo.tsx (160), "public"."colaboradores" (155)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), formatDateLocalISO() (src/utils/dateLocal.ts), validateInput() (src/schemas/validate.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -416,15 +416,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
 - src/integrations/supabase/types.ts (14)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
-- inventario/estado/rotas.json (11)
 - docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md (10)
+- inventario/estado/rotas.json (10)
 - src/schemas/tableColumns.ts (10)
-- package.json (8)
+- package.json (9)
+- package-lock.json (8)
 - scripts/automation.config.json (8)
-- src/index.css (8)
 - src/pages/CalculadoraRescisaoPage.tsx (8)
 - docs/auditoria/sql-preservado/README.md (7)
-- package-lock.json (7)
+- src/index.css (7)
 - src/pages/ColaboradorDetalhesPage.tsx (7)
 
 ## Workflows
@@ -668,6 +668,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-03 `e55c9b5` chore(deps-dev): bump @testing-library/jest-dom from 7.0.1 to 8.0.0 (#930)
+- 2026-12-03 `19fb550` docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#951)
 - 2026-12-03 `b135462` fix: views de marco nao tentam mais renomear coluna no replay do preview (#949)
 - 2026-12-03 `23e564b` feat: preserva modulos orfaos do agente Muri (34 arquivos, 138 testes verdes) (#953)
 - 2026-12-01 `02a8e65` chore: registra o resultado da etapa 301 e encerra a 302 no plano de QA (#950)
@@ -681,8 +683,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `e78f9bb` fix: fixa o relogio no teste do relatorio de ferias (#940)
 - 2026-11-30 `2e16d32` fix(avaliacao): formulário de feedback só fecha depois da gravação confirmada (#934)
 - 2026-11-30 `b02eb71` fix(design): declara no Tailwind os tokens danger/status/destructive-vivid/glow que as telas já usam (#933)
-- 2026-11-30 `03d42b1` docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#931)
-- 2026-11-29 `82a8817` fix: fecha escalada por profiles.role_display e DoS de lockout (#920)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

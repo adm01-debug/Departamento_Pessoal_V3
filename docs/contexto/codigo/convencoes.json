@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(deps-dev): bump @testing-library/jest-dom from 7.0.1 to 8.0.0 (#930)",
+   "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#951)",
    "fix: views de marco nao tentam mais renomear coluna no replay do preview (#949)",
    "feat: preserva modulos orfaos do agente Muri (34 arquivos, 138 testes verdes) (#953)",
-   "chore: registra o resultado da etapa 301 e encerra a 302 no plano de QA (#950)",
-   "infra: diagnostico de catalogo conecta como ci_auditor, nao como admin (#945)",
-   "fix: ferias com um vocabulario de status coerente com o mapa de transicoes (#946)"
+   "chore: registra o resultado da etapa 301 e encerra a 302 no plano de QA (#950)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
