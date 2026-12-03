@@ -843,7 +843,7 @@
     "CicloAtivoPanel"
    ],
    "export_default": null,
-   "linhas": 408,
+   "linhas": 406,
    "dominio": "components/avaliacao",
    "hooks_locais": [
     "useMovimentoReduzido"
@@ -3423,7 +3423,7 @@
     "DocumentoPreview"
    ],
    "export_default": null,
-   "linhas": 85,
+   "linhas": 116,
    "dominio": "components/documents",
    "hooks_locais": [],
    "tabelas": [],
@@ -4702,7 +4702,7 @@
     "WhatsAppConfigPanel"
    ],
    "export_default": null,
-   "linhas": 871,
+   "linhas": 903,
    "dominio": "components/integracoes",
    "hooks_locais": [
     "useAuth",
@@ -6453,7 +6453,7 @@
     "PortalDocumentosTab"
    ],
    "export_default": null,
-   "linhas": 472,
+   "linhas": 471,
    "dominio": "components/portal",
    "hooks_locais": [],
    "tabelas": [
@@ -9847,7 +9847,7 @@
     "AdminRegimentoInternoPage"
    ],
    "export_default": "AdminRegimentoInternoPage",
-   "linhas": 602,
+   "linhas": 605,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",
@@ -9898,7 +9898,7 @@
     "AdminTelemetriaPage"
    ],
    "export_default": "AdminTelemetriaPage",
-   "linhas": 164,
+   "linhas": 283,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -10346,7 +10346,7 @@
     "ContratosGeradosPage"
    ],
    "export_default": "ContratosGeradosPage",
-   "linhas": 527,
+   "linhas": 528,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",
@@ -10555,7 +10555,7 @@
     "DocumentosPage"
    ],
    "export_default": "DocumentosPage",
-   "linhas": 620,
+   "linhas": 653,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",
@@ -10765,7 +10765,7 @@
     "FolhaCompliancePage"
    ],
    "export_default": "FolhaCompliancePage",
-   "linhas": 297,
+   "linhas": 294,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",
@@ -11422,7 +11422,7 @@
     "RelatoriosPage"
    ],
    "export_default": "RelatoriosPage",
-   "linhas": 485,
+   "linhas": 483,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",
@@ -11627,7 +11627,7 @@
     "VerificarContratoPage"
    ],
    "export_default": "VerificarContratoPage",
-   "linhas": 176,
+   "linhas": 189,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [],

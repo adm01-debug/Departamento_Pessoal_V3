@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "de12a7aec291c0b3b3db986e704527cae4d6df27",
+  "sha": "a5561dcb1f4884e0be442a3e95d725c9a32afaf1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-03 17:09 UTC",
-  "files_total": 4378,
-  "code_files": 3744,
-  "code_lines": 559999
+  "generated_at": "2026-12-03 18:37 UTC",
+  "files_total": 4381,
+  "code_files": 3746,
+  "code_lines": 560386
  },
  "version": "1.3.2",
- "facts_hash": "b52343f155964dbc",
+ "facts_hash": "da01df5c5ec9217f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -390,7 +390,7 @@
   "languages": {
    ".sql": 1363,
    ".tsx": 1157,
-   ".ts": 1082,
+   ".ts": 1084,
    ".mjs": 111,
    ".js": 15,
    ".cjs": 11,
@@ -90619,7 +90619,7 @@
      "record_pii_access",
      "set_own_default_empresa"
     ],
-    "deps_count": 34
+    "deps_count": 35
    },
    {
     "path": "",
@@ -90660,7 +90660,7 @@
     "rpc_transitive": [
      "log_frontend_error"
     ],
-    "deps_count": 20
+    "deps_count": 21
    },
    {
     "path": "",
@@ -90884,7 +90884,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 256
+    "deps_count": 257
    },
    {
     "path": "",
@@ -90918,7 +90918,7 @@
      "registrar_auditoria",
      "set_own_default_empresa"
     ],
-    "deps_count": 109
+    "deps_count": 110
    },
    {
     "path": "",
@@ -91116,7 +91116,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 132
+    "deps_count": 133
    },
    {
     "path": "",
@@ -91358,7 +91358,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 312
+    "deps_count": 313
    },
    {
     "path": "",
@@ -91386,7 +91386,7 @@
      "record_pii_access",
      "set_own_default_empresa"
     ],
-    "deps_count": 72
+    "deps_count": 73
    },
    {
     "path": "",
@@ -91570,7 +91570,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 238
+    "deps_count": 239
    },
    {
     "path": "",
@@ -91729,7 +91729,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 149
+    "deps_count": 150
    },
    {
     "path": "",
@@ -91946,7 +91946,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 204
+    "deps_count": 205
    },
    {
     "path": "",
@@ -92129,7 +92129,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 198
+    "deps_count": 199
    },
    {
     "path": "",
@@ -92336,7 +92336,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 200
+    "deps_count": 201
    },
    {
     "path": "",
@@ -92528,7 +92528,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 316
+    "deps_count": 317
    },
    {
     "path": "",
@@ -92714,7 +92714,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 222
+    "deps_count": 223
    },
    {
     "path": "",
@@ -92922,7 +92922,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 203
+    "deps_count": 204
    },
    {
     "path": "",
@@ -93248,7 +93248,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 142
+    "deps_count": 143
    },
    {
     "path": "",
@@ -93338,7 +93338,7 @@
      "record_pii_access",
      "set_own_default_empresa"
     ],
-    "deps_count": 33
+    "deps_count": 34
    },
    {
     "path": "",
@@ -93522,7 +93522,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 207
+    "deps_count": 208
    },
    {
     "path": "",
@@ -93705,7 +93705,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 203
+    "deps_count": 204
    },
    {
     "path": "",
@@ -93956,7 +93956,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 211
+    "deps_count": 212
    },
    {
     "path": "",
@@ -94186,7 +94186,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 210
+    "deps_count": 211
    },
    {
     "path": "",
@@ -94316,7 +94316,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 153
+    "deps_count": 154
    },
    {
     "path": "",
@@ -94500,7 +94500,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 216
+    "deps_count": 217
    },
    {
     "path": "",
@@ -94669,7 +94669,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 174
+    "deps_count": 175
    },
    {
     "path": "",
@@ -94876,7 +94876,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 200
+    "deps_count": 201
    },
    {
     "path": "",
@@ -95060,7 +95060,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 215
+    "deps_count": 216
    },
    {
     "path": "",
@@ -95244,7 +95244,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 209
+    "deps_count": 210
    },
    {
     "path": "",
@@ -95416,7 +95416,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 234
+    "deps_count": 235
    },
    {
     "path": "",
@@ -95573,7 +95573,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 146
+    "deps_count": 147
    },
    {
     "path": "",
@@ -95602,7 +95602,7 @@
      "record_pii_access",
      "set_own_default_empresa"
     ],
-    "deps_count": 77
+    "deps_count": 78
    },
    {
     "path": "",
@@ -96144,7 +96144,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 200
+    "deps_count": 201
    },
    {
     "path": "",
@@ -96327,7 +96327,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 206
+    "deps_count": 207
    },
    {
     "path": "",
@@ -96535,7 +96535,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 199
+    "deps_count": 200
    },
    {
     "path": "",
@@ -96720,7 +96720,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 225
+    "deps_count": 226
    },
    {
     "path": "",
@@ -96902,7 +96902,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 209
+    "deps_count": 210
    },
    {
     "path": "",
@@ -97153,7 +97153,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 214
+    "deps_count": 215
    },
    {
     "path": "",
@@ -97422,7 +97422,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 209
+    "deps_count": 210
    },
    {
     "path": "",
@@ -97633,7 +97633,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 218
+    "deps_count": 219
    },
    {
     "path": "",
@@ -97887,7 +97887,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 210
+    "deps_count": 211
    },
    {
     "path": "",
@@ -98102,7 +98102,7 @@
      "validar_potencial_avaliacao",
      "verificar_espelho_ponto"
     ],
-    "deps_count": 294
+    "deps_count": 295
    },
    {
     "path": "",
@@ -98232,7 +98232,7 @@
      "validar_potencial_avaliacao",
      "vincular_colaborador_ao_usuario"
     ],
-    "deps_count": 154
+    "deps_count": 155
    },
    {
     "path": "",
@@ -98421,7 +98421,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 252
+    "deps_count": 253
    },
    {
     "path": "",
@@ -98576,7 +98576,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 144
+    "deps_count": 145
    },
    {
     "path": "",
@@ -98766,7 +98766,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 257
+    "deps_count": 258
    },
    {
     "path": "",
@@ -98797,7 +98797,7 @@
      "registrar_auditoria",
      "set_own_default_empresa"
     ],
-    "deps_count": 91
+    "deps_count": 92
    },
    {
     "path": "",
@@ -98981,7 +98981,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 201
+    "deps_count": 202
    },
    {
     "path": "",
@@ -99263,7 +99263,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 212
+    "deps_count": 213
    },
    {
     "path": "",
@@ -99447,7 +99447,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 199
+    "deps_count": 200
    },
    {
     "path": "",
@@ -99630,7 +99630,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 201
+    "deps_count": 202
    },
    {
     "path": "",
@@ -99814,7 +99814,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 281
+    "deps_count": 282
    },
    {
     "path": "",
@@ -100178,7 +100178,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 201
+    "deps_count": 202
    },
    {
     "path": "",
@@ -100400,7 +100400,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 213
+    "deps_count": 214
    },
    {
     "path": "/auth/callback",
@@ -105277,7 +105277,7 @@
   {
    "module": "src/components",
    "files": 1174,
-   "lines": 224717,
+   "lines": 224844,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -106018,7 +106018,7 @@
   {
    "module": "src/pages",
    "files": 149,
-   "lines": 53138,
+   "lines": 53302,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -106393,7 +106393,7 @@
   {
    "module": "src/services",
    "files": 212,
-   "lines": 44519,
+   "lines": 44525,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -106878,8 +106878,8 @@
   },
   {
    "module": "src/utils",
-   "files": 82,
-   "lines": 10499,
+   "files": 84,
+   "lines": 10589,
    "tables": [
     "folha_itens",
     "rubricas_folha"
@@ -106890,6 +106890,7 @@
     "avisoFeriasPDF.ts: AvisoFeriasInput, AvisoFeriasResult, gerarAvisoFeriasPDF",
     "calculoFerias.ts: CalculoFeriasParams, CalculoFeriasResult, calculoFerias",
     "comunicadoFeriasColetivasPDF.ts: ComunicadoColetivasInput, ComunicadoResult, gerarComunicadoMTE, gerarComunicadoSindicato",
+    "csv.ts: csvSafeValue, csvEscapeCell, toCsv",
     "cursorPagination.ts: encodeCursor, decodeCursor, CursorFilter, cursorToFilter",
     "dateLocal.ts: formatDateLocalISO, todayLocalISO, parseDateLocalISO, addDaysLocal, formatCompetenciaLocal, currentCompetenciaLocal",
     "desligamentoExcel.ts: exportarDesligamentosExcel",
@@ -106923,16 +106924,15 @@
     "validadorFolha.ts: AlertaConsistencia, validadorFolha",
     "columnMap.ts: COLUMN_MAP, TEMPLATE_HEADERS, TEMPLATE_SAMPLE_ROW, normalizeHeader, mapColumns",
     "excelDownload.ts: XLSX_MIME, downloadWorkbook, buildTabularWorkbook",
-    "parser.ts: ParsedImportRow, ParseOptions, readWorkbookRows, parseRows, parseWorkbookBuffer",
-    "template.ts: TEMPLATE_MIME, TEMPLATE_FILENAME, buildTemplateWorkbook, buildTemplateBuffer, downloadTemplate"
+    "parser.ts: ParsedImportRow, ParseOptions, readWorkbookRows, parseRows, parseWorkbookBuffer"
    ],
    "docs": [
+    "csv.ts: Neutralização de CSV para exportações do navegador. Uma célula iniciada por `= + - @` (ou tab/CR antes deles) é interpretada como fórmula por Excel/LibreOffice/Sheets. Como o texto exportado carrega dados digitados pelo usuário (nome, observação etc.), isso é injeção de fórmula. Prefixar com `'` for …",
     "cursorPagination.ts: Cursor-based pagination helpers (consumidor do P1-020 parseCursor). Tabelas com >100K linhas degradam severamente com OFFSET — keyset pagination (WHERE id > last_id ORDER BY id LIMIT N) mantém performance constante. Estes helpers são re-exportados para que hooks de listagem possam converter page/pag …",
     "esocialXmlGenerator.ts: Gerador de XML para o eSocial Gera a estrutura básica seguindo os esquemas XSD do governo",
     "fileSignature.ts: Verificação de magic bytes (assinatura real do arquivo) — §6.14. O MIME type declarado pelo navegador é auto-referido: um .exe renomeado para .pdf passa na checagem de extensão. Aqui comparamos os primeiros bytes com as assinaturas conhecidas. Qualquer upload do app deve passar por esta validação an …",
     "toError.ts: Helper para converter `unknown` (de catch) em Error tipado. Substitui o pattern `catch (err) sem tipo` que era onipresente no código. Use sempre que precisar de uma stack trace ou mensagem segura. @example try { ... } catch (err) { const e = toError(err); loggerService.error('Falhou', {}, e); }",
-    "cursorPagination.test.ts: Bateria adversarial do cursorPagination helper. Cobre: encode/decode round-trip, malformed inputs, injection attempts.",
-    "sanitizeHtml.test.ts: Regression tests for the centralized HTML sanitizer. Every attack vector below has caused a real-world XSS in some app before — we lock the hardened defaults against silent regression."
+    "cursorPagination.test.ts: Bateria adversarial do cursorPagination helper. Cobre: encode/decode round-trip, malformed inputs, injection attempts."
    ],
    "deps": [
     "date-fns",
@@ -106958,6 +106958,7 @@
     "src/utils/avisoFeriasPDF.ts",
     "src/utils/calculoFerias.ts",
     "src/utils/comunicadoFeriasColetivasPDF.ts",
+    "src/utils/csv.ts",
     "src/utils/cursorPagination.ts",
     "src/utils/dateLocal.ts",
     "src/utils/desligamentoExcel.ts",
@@ -106993,6 +106994,7 @@
     "src/utils/__tests__/avisoFeriasPDF.test.ts",
     "src/utils/__tests__/calculoFerias.test.ts",
     "src/utils/__tests__/comunicadoFeriasColetivasPDF.test.ts",
+    "src/utils/__tests__/csv.test.ts",
     "src/utils/__tests__/cursorPagination.test.ts",
     "src/utils/__tests__/dateLocal.test.ts",
     "src/utils/__tests__/desligamentoExcel.test.ts",
@@ -107030,9 +107032,7 @@
     "src/utils/importacao/parser.ts",
     "src/utils/importacao/template.ts",
     "src/utils/importacao/validators.ts",
-    "src/utils/importacao/__tests__/columnMap.test.ts",
-    "src/utils/importacao/__tests__/excelDownload.test.ts",
-    "src/utils/importacao/__tests__/parser.test.ts"
+    "src/utils/importacao/__tests__/columnMap.test.ts"
    ]
   },
   {
@@ -112709,6 +112709,7 @@
    "DEV": [
     "src/App.tsx",
     "src/components/RouteErrorBoundary.tsx",
+    "src/components/avaliacao/CicloAtivoPanel.tsx",
     "src/components/avaliacao/FeedbackAcoesRodape.tsx",
     "src/components/avaliacao/OrigemHomologacao.tsx",
     "src/components/avaliacao/nineBoxMock.ts",
@@ -113523,6 +113524,9 @@
    ],
    "VITE_METABASE_URL": [
     "src/services/metabaseService.ts"
+   ],
+   "VITE_MOCK_TRILHA": [
+    "src/components/avaliacao/CicloAtivoPanel.tsx"
    ],
    "VITE_NINEBOX_MODO_REAL": [
     "src/components/avaliacao/nineBoxMock.ts",
@@ -116598,6 +116602,16 @@
    {
     "file": "src/components/integracoes/ConfigPanels.tsx",
     "field": "webhook-secret",
+    "rules": "type=password"
+   },
+   {
+    "file": "src/components/integracoes/ConfigPanels.tsx",
+    "field": "whatsapp-api-key",
+    "rules": "readOnly, disabled"
+   },
+   {
+    "file": "src/components/integracoes/ConfigPanels.tsx",
+    "field": "whatsapp-api-key",
     "rules": "type=password"
    },
    {
@@ -124622,6 +124636,14 @@
     "text": "E50-37: checagem de forma só para feedback imediato — a validação"
    },
    {
+    "file": "src/components/integracoes/ConfigPanels.tsx",
+    "text": "o setState do corpo do efeito (regra `react-hooks/set-state-in-effect`)."
+   },
+   {
+    "file": "src/components/integracoes/ConfigPanels.tsx",
+    "text": "existe chave salva e enviamos outra apenas quando o usuário digitar uma nova."
+   },
+   {
     "file": "src/components/kanban/entradaKanban.ts",
     "text": "página/aba) que esconderiam o Kanban — a keyframe não pode rodar atrás disso,"
    },
@@ -126008,10 +126030,6 @@
    {
     "file": "src/pages/AdminSecurityPage.tsx",
     "text": "').order('created_at', { ascending: false }).limit(200);"
-   },
-   {
-    "file": "src/pages/AdminTelemetriaPage.tsx",
-    "text": "\").gte(\"created_at\", from).lte(\"created_at\", to).order(\"created_at\", { ascending: false }).limit(500);"
    },
    {
     "file": "src/pages/AdmissoesPage.tsx",
@@ -153098,6 +153116,11 @@
     "file": "src/components/desligamentos/trilhaReveal.ts",
     "name": "TRILHA_SAIDA_DURACAO",
     "value": "0.25"
+   },
+   {
+    "file": "src/components/documents/DocumentoPreview.tsx",
+    "name": "BUCKET",
+    "value": "'documentos'"
    },
    {
     "file": "src/components/ferias/FeriasReconciliacaoHistoricoCard.tsx",
@@ -180471,7 +180494,7 @@
    },
    {
     "file": "src/components/__tests__/DesempenhoBarrasProgresso.test.tsx",
-    "name": "trilha do ciclo — mock visual de layout"
+    "name": "trilha do ciclo — sem progresso inventado"
    },
    {
     "file": "src/components/__tests__/DesempenhoBarrasProgresso.test.tsx",
@@ -180479,11 +180502,15 @@
    },
    {
     "file": "src/components/__tests__/DesempenhoBarrasProgresso.test.tsx",
-    "name": "Planejamento e Avaliações concluídas, Feedbacks atual, duas pendentes"
+    "name": "nenhuma etapa é marcada como concluída ou atual (não há fase real no backend)"
    },
    {
     "file": "src/components/__tests__/DesempenhoBarrasProgresso.test.tsx",
-    "name": "a linha é colorida até a etapa atual (verde antes, lime na entrada)"
+    "name": "a linha não tem trecho colorido quando não há etapa atual"
+   },
+   {
+    "file": "src/components/__tests__/DesempenhoBarrasProgresso.test.tsx",
+    "name": "a trilha exibe as cinco etapas neutras (o sistema não registra fase por etapa)"
    },
    {
     "file": "src/components/__tests__/DesempenhoEntradaCascade.test.tsx",
@@ -189799,7 +189826,7 @@
    },
    {
     "file": "src/components/__tests__/PortalDocumentosTab.test.tsx",
-    "name": "upload completo: tipo + arquivo → storage upload, signed URL e criar"
+    "name": "upload completo: tipo + arquivo → storage upload, caminho do objeto e criar"
    },
    {
     "file": "src/components/__tests__/PortalDocumentosTab.test.tsx",
@@ -193892,6 +193919,18 @@
    {
     "file": "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
     "name": "admin sem papel rh também gerencia"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
+    "name": "preenche o formulário com a config que chega da query depois da montagem"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
+    "name": "salvar sem digitar api_key não manda o campo no upsert"
+   },
+   {
+    "file": "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
+    "name": "Substituir chave libera o campo e a nova api_key é enviada"
    },
    {
     "file": "src/components/kanban/__tests__/entradaKanban.test.ts",
@@ -214436,6 +214475,54 @@
    {
     "file": "src/utils/__tests__/comunicadoFeriasColetivasPDF.test.ts",
     "name": "handles missing sindicato endereco/cnpj gracefully"
+   },
+   {
+    "file": "src/utils/__tests__/csv.test.ts",
+    "name": "csvSafeValue"
+   },
+   {
+    "file": "src/utils/__tests__/csv.test.ts",
+    "name": "não altera texto comum"
+   },
+   {
+    "file": "src/utils/__tests__/csv.test.ts",
+    "name": "trata nulos como célula vazia"
+   },
+   {
+    "file": "src/utils/__tests__/csv.test.ts",
+    "name": "csvEscapeCell"
+   },
+   {
+    "file": "src/utils/__tests__/csv.test.ts",
+    "name": "neutraliza fórmula antes de aplicar as aspas"
+   },
+   {
+    "file": "src/utils/__tests__/csv.test.ts",
+    "name": "duplica aspas e envolve a célula"
+   },
+   {
+    "file": "src/utils/__tests__/csv.test.ts",
+    "name": "envolve a célula que contém o delimitador"
+   },
+   {
+    "file": "src/utils/__tests__/csv.test.ts",
+    "name": "envolve a célula com quebra de linha"
+   },
+   {
+    "file": "src/utils/__tests__/csv.test.ts",
+    "name": "toCsv"
+   },
+   {
+    "file": "src/utils/__tests__/csv.test.ts",
+    "name": "monta cabeçalho e linhas respeitando a ordem das colunas"
+   },
+   {
+    "file": "src/utils/__tests__/csv.test.ts",
+    "name": "escapa cada célula com o delimitador informado"
+   },
+   {
+    "file": "src/utils/__tests__/csv.test.ts",
+    "name": "devolve só o cabeçalho quando não há linhas"
    },
    {
     "file": "src/utils/__tests__/cursorPagination.test.ts",
@@ -285196,7 +285283,7 @@
   },
   "src/components/__tests__/DesempenhoBarrasProgresso.test.tsx": {
    "path": "src/components/__tests__/DesempenhoBarrasProgresso.test.tsx",
-   "lines": 180,
+   "lines": 181,
    "is_test": true,
    "tests": [
     "barra de progresso — paridade com ",
@@ -285205,10 +285292,11 @@
     "normaliza o percentual (limites 0–100 e valor inválido)",
     "com movimento reduzido nasce cheia, sem transição",
     "renderiza trilho arredondado + preenchimento em degradê",
-    "trilha do ciclo — mock visual de layout",
+    "trilha do ciclo — sem progresso inventado",
     "mostra as cinco etapas, sem dado faltando",
-    "Planejamento e Avaliações concluídas, Feedbacks atual, duas pendentes",
-    "a linha é colorida até a etapa atual (verde antes, lime na entrada)"
+    "nenhuma etapa é marcada como concluída ou atual (não há fase real no backend)",
+    "a linha não tem trecho colorido quando não há etapa atual",
+    "a trilha exibe as cinco etapas neutras (o sistema não registra fase por etapa)"
    ]
   },
   "src/components/__tests__/DesempenhoEntradaCascade.test.tsx": {
@@ -289274,7 +289362,7 @@
   },
   "src/components/__tests__/PortalDocumentosTab.test.tsx": {
    "path": "src/components/__tests__/PortalDocumentosTab.test.tsx",
-   "lines": 432,
+   "lines": 433,
    "is_test": true,
    "errors": [
     ", async () => {\n    state.fromInsert.mockResolvedValueOnce({ error: { message: ",
@@ -289296,7 +289384,7 @@
     "renders document names when data is loaded",
     "renders document type badges",
     "renders Meus Arquivos Recentes section title",
-    "upload completo: tipo + arquivo → storage upload, signed URL e criar",
+    "upload completo: tipo + arquivo → storage upload, caminho do objeto e criar",
     "arquivo com extensão perigosa é rejeitado antes do upload",
     "erro no storage.upload mostra toast.error",
     "excluir documento remove do storage e chama service.excluir",
@@ -292485,9 +292573,13 @@
   },
   "src/components/avaliacao/CicloAtivoPanel.tsx": {
    "path": "src/components/avaliacao/CicloAtivoPanel.tsx",
-   "lines": 408,
+   "lines": 406,
    "exports": [
     "function CicloAtivoPanel"
+   ],
+   "env": [
+    "DEV",
+    "VITE_MOCK_TRILHA"
    ],
    "params": [
     {
@@ -298760,9 +298852,15 @@
   },
   "src/components/documents/DocumentoPreview.tsx": {
    "path": "src/components/documents/DocumentoPreview.tsx",
-   "lines": 85,
+   "lines": 116,
    "exports": [
     "function DocumentoPreview"
+   ],
+   "params": [
+    {
+     "name": "BUCKET",
+     "value": "'documentos'"
+    }
    ]
   },
   "src/components/documents/DocumentoTimeline.tsx": {
@@ -300945,7 +301043,7 @@
   },
   "src/components/integracoes/ConfigPanels.tsx": {
    "path": "src/components/integracoes/ConfigPanels.tsx",
-   "lines": 871,
+   "lines": 903,
    "exports": [
     "function Bitrix24ConfigPanel",
     "function CnabConfigPanel",
@@ -300967,13 +301065,23 @@
     {
      "field": "webhook-secret",
      "rules": "type=password"
+    },
+    {
+     "field": "whatsapp-api-key",
+     "rules": "readOnly, disabled"
+    },
+    {
+     "field": "whatsapp-api-key",
+     "rules": "type=password"
     }
    ],
    "role_checks": [
     "rh"
    ],
    "rule_comments": [
-    "E50-37: checagem de forma só para feedback imediato — a validação"
+    "E50-37: checagem de forma só para feedback imediato — a validação",
+    "o setState do corpo do efeito (regra `react-hooks/set-state-in-effect`).",
+    "existe chave salva e enviamos outra apenas quando o usuário digitar uma nova."
    ],
    "side_effects": [
     "invoke("
@@ -300981,7 +301089,7 @@
   },
   "src/components/integracoes/__tests__/ConfigPanels.test.tsx": {
    "path": "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
-   "lines": 301,
+   "lines": 366,
    "is_test": true,
    "role_checks": [
     "admin",
@@ -301003,7 +301111,10 @@
     "WhatsAppConfigPanel",
     "colaborador vê o aviso de restrição e não busca a configuração",
     "RH vê o formulário e a configuração é buscada",
-    "admin sem papel rh também gerencia"
+    "admin sem papel rh também gerencia",
+    "preenche o formulário com a config que chega da query depois da montagem",
+    "salvar sem digitar api_key não manda o campo no upsert",
+    "Substituir chave libera o campo e a nova api_key é enviada"
    ]
   },
   "src/components/kanban/entradaKanban.ts": {
@@ -303743,7 +303854,7 @@
   },
   "src/components/portal/PortalDocumentosTab.tsx": {
    "path": "src/components/portal/PortalDocumentosTab.tsx",
-   "lines": 472,
+   "lines": 471,
    "exports": [
     "function PortalDocumentosTab"
    ],
@@ -321452,7 +321563,7 @@
   },
   "src/pages/AdminRegimentoInternoPage.tsx": {
    "path": "src/pages/AdminRegimentoInternoPage.tsx",
-   "lines": 602,
+   "lines": 605,
    "exports": [
     "default AdminRegimentoInternoPage"
    ],
@@ -321579,7 +321690,7 @@
   },
   "src/pages/AdminTelemetriaPage.tsx": {
    "path": "src/pages/AdminTelemetriaPage.tsx",
-   "lines": 164,
+   "lines": 283,
    "exports": [
     "function AdminTelemetriaPage"
    ],
@@ -321602,9 +321713,6 @@
     "Erro ao gerar PDF",
     "Erro ao limpar dados antigos",
     "Nenhum dado para exportar"
-   ],
-   "rule_comments": [
-    "\").gte(\"created_at\", from).lte(\"created_at\", to).order(\"created_at\", { ascending: false }).limit(500);"
    ],
    "pagination": [
     "500"
@@ -322621,7 +322729,7 @@
   },
   "src/pages/ContratosGeradosPage.tsx": {
    "path": "src/pages/ContratosGeradosPage.tsx",
-   "lines": 527,
+   "lines": 528,
    "exports": [
     "function ContratosGeradosPage"
    ],
@@ -323213,7 +323321,7 @@
   },
   "src/pages/DocumentosPage.tsx": {
    "path": "src/pages/DocumentosPage.tsx",
-   "lines": 620,
+   "lines": 653,
    "exports": [
     "function DocumentosPage"
    ],
@@ -323626,7 +323734,7 @@
   },
   "src/pages/FolhaCompliancePage.tsx": {
    "path": "src/pages/FolhaCompliancePage.tsx",
-   "lines": 297,
+   "lines": 294,
    "exports": [
     "function FolhaCompliancePage"
    ],
@@ -325589,7 +325697,7 @@
   },
   "src/pages/RelatoriosPage.tsx": {
    "path": "src/pages/RelatoriosPage.tsx",
-   "lines": 485,
+   "lines": 483,
    "exports": [
     "function RelatoriosPage"
    ],
@@ -326206,7 +326314,7 @@
   },
   "src/pages/VerificarContratoPage.tsx": {
    "path": "src/pages/VerificarContratoPage.tsx",
-   "lines": 176,
+   "lines": 189,
    "exports": [
     "function VerificarContratoPage"
    ],
@@ -328559,7 +328667,7 @@
   },
   "src/services/afastamentoService.ts": {
    "path": "src/services/afastamentoService.ts",
-   "lines": 358,
+   "lines": 357,
    "exports": [
     "const afastamentoService"
    ],
@@ -329077,7 +329185,7 @@
   },
   "src/services/backupService.ts": {
    "path": "src/services/backupService.ts",
-   "lines": 196,
+   "lines": 195,
    "exports": [
     "interface BackupRecord",
     "function exportarBackupCSV",
@@ -333948,7 +334056,7 @@
   },
   "src/services/whatsappService.ts": {
    "path": "src/services/whatsappService.ts",
-   "lines": 126,
+   "lines": 131,
    "exports": [
     "type WhatsAppConfig",
     "type WhatsAppLog",
@@ -334235,7 +334343,7 @@
   },
   "src/services/__tests__/afastamentoService.test.ts": {
    "path": "src/services/__tests__/afastamentoService.test.ts",
-   "lines": 605,
+   "lines": 607,
    "is_test": true,
    "errors": [
     "tabela inesperada: ${table}"
@@ -335651,7 +335759,7 @@
   },
   "src/services/__tests__/exportService.test.ts": {
    "path": "src/services/__tests__/exportService.test.ts",
-   "lines": 159,
+   "lines": 160,
    "is_test": true,
    "tests": [
     "validateExportData",
@@ -339434,6 +339542,16 @@
     "const dataLimite = subDays(new Date(coletiva.data_inicio), 15);"
    ]
   },
+  "src/utils/csv.ts": {
+   "path": "src/utils/csv.ts",
+   "lines": 33,
+   "exports": [
+    "function csvSafeValue",
+    "function csvEscapeCell",
+    "function toCsv"
+   ],
+   "doc": "Neutralização de CSV para exportações do navegador. Uma célula iniciada por `= + - @` (ou tab/CR antes deles) é interpretada como fórmula por Excel/LibreOffice/Sheets. Como o texto exportado carrega dados digitados pelo usuário (nome, observação etc.), isso é injeção de fórmula. Prefixar com `'` for …"
+  },
   "src/utils/cursorPagination.ts": {
    "path": "src/utils/cursorPagination.ts",
    "lines": 78,
@@ -340494,6 +340612,25 @@
     "returns filename starting with sindicato_",
     "creates a jsPDF document",
     "handles missing sindicato endereco/cnpj gracefully"
+   ]
+  },
+  "src/utils/__tests__/csv.test.ts": {
+   "path": "src/utils/__tests__/csv.test.ts",
+   "lines": 57,
+   "is_test": true,
+   "tests": [
+    "csvSafeValue",
+    "não altera texto comum",
+    "trata nulos como célula vazia",
+    "csvEscapeCell",
+    "neutraliza fórmula antes de aplicar as aspas",
+    "duplica aspas e envolve a célula",
+    "envolve a célula que contém o delimitador",
+    "envolve a célula com quebra de linha",
+    "toCsv",
+    "monta cabeçalho e linhas respeitando a ordem das colunas",
+    "escapa cada célula com o delimitador informado",
+    "devolve só o cabeçalho quando não há linhas"
    ]
   },
   "src/utils/__tests__/cursorPagination.test.ts": {
@@ -357322,10 +357459,41 @@
   }
  },
  "git": {
-  "sha": "de12a7aec291c0b3b3db986e704527cae4d6df27",
+  "sha": "a5561dcb1f4884e0be442a3e95d725c9a32afaf1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "a5561dc",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "fix: etapas 015, 041, 049 e 079 resgatadas de worktree local (#962)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "src/components/__tests__/DesempenhoBarrasProgresso.test.tsx",
+     "src/components/__tests__/PortalDocumentosTab.test.tsx",
+     "src/components/avaliacao/CicloAtivoPanel.tsx",
+     "src/components/documents/DocumentoPreview.tsx",
+     "src/components/integracoes/ConfigPanels.tsx",
+     "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
+     "src/components/portal/PortalDocumentosTab.tsx",
+     "src/pages/AdminRegimentoInternoPage.tsx",
+     "src/pages/AdminTelemetriaPage.tsx",
+     "src/pages/ContratosGeradosPage.tsx",
+     "src/pages/DocumentosPage.tsx",
+     "src/pages/FolhaCompliancePage.tsx",
+     "src/pages/RelatoriosPage.tsx",
+     "src/pages/VerificarContratoPage.tsx",
+     "src/services/__tests__/afastamentoService.test.ts",
+     "src/services/__tests__/exportService.test.ts",
+     "src/services/afastamentoService.ts",
+     "src/services/backupService.ts",
+     "src/services/exportService.ts",
+     "src/services/whatsappService.ts",
+     "src/utils/__tests__/csv.test.ts",
+     "src/utils/csv.ts"
+    ]
+   },
    {
     "sha": "de12a7a",
     "date": "2026-12-03",
@@ -357732,15 +357900,6 @@
      "supabase/functions/calcular-ferias/index.ts",
      "supabase/functions/gerar-guias/index.ts"
     ]
-   },
-   {
-    "sha": "2935b80",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "docs: auditoria técnica de 20 dimensões (2026-11-28) (#917)",
-    "files": [
-     "docs/auditoria/AUDITORIA_TECNICA_2026-11-28.md"
-    ]
    }
   ],
   "hot_files": [
@@ -357759,6 +357918,14 @@
    [
     "package-lock.json",
     3
+   ],
+   [
+    "src/components/integracoes/ConfigPanels.tsx",
+    2
+   ],
+   [
+    "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
+    2
    ],
    [
     "supabase/functions/calcular-folha/index.ts",
@@ -357793,35 +357960,27 @@
     2
    ],
    [
-    ".git-msg.tmp",
+    ".impeccable/hook.cache.json",
     1
    ],
    [
-    "src/components/__tests__/PontoClockRegister.test.tsx",
+    "src/components/__tests__/DesempenhoBarrasProgresso.test.tsx",
     1
    ],
    [
-    "src/hooks/usePontoOffline.ts",
+    "src/components/__tests__/PortalDocumentosTab.test.tsx",
     1
    ],
    [
-    "src/services/__tests__/pontoOfflineService.corrompida.test.ts",
+    "src/components/avaliacao/CicloAtivoPanel.tsx",
     1
    ],
    [
-    "src/services/__tests__/pontoOfflineService.lock.test.ts",
+    "src/components/documents/DocumentoPreview.tsx",
     1
    ],
    [
-    "src/services/__tests__/pontoOfflineService.merge.test.ts",
-    1
-   ],
-   [
-    "src/services/__tests__/pontoOfflineService.test.ts",
-    1
-   ],
-   [
-    "src/services/pontoOfflineService.ts",
+    "src/components/portal/PortalDocumentosTab.tsx",
     1
    ]
   ]

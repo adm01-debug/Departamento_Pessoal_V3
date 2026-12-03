@@ -2329,6 +2329,7 @@
   "src/components/documents/DocumentoPreview.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
+   "src/integrations/supabase/client.ts",
    "src/services/documentoService.ts",
    "src/utils/safeUrl.ts"
   ],
@@ -6270,6 +6271,7 @@
    "src/schemas/validate.ts",
    "src/services/loggerService.ts",
    "src/services/piiAccessLogService.ts",
+   "src/utils/csv.ts",
    "src/utils/dateLocal.ts",
    "src/utils/safeError.ts"
   ],
@@ -6298,7 +6300,8 @@
    "src/components/admin/telemetry/TelemetryTable.tsx",
    "src/components/admin/telemetry/TelemetryTopOffenders.tsx",
    "src/components/ui/button.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/utils/csv.ts"
   ],
   "src/pages/AdmissoesPage.tsx": [
    "src/components/PageTitle.tsx",
@@ -6789,7 +6792,8 @@
    "src/integrations/supabase/client.ts",
    "src/services/contratoTemplateService.ts",
    "src/services/loggerService.ts",
-   "src/services/piiAccessLogService.ts"
+   "src/services/piiAccessLogService.ts",
+   "src/utils/csv.ts"
   ],
   "src/pages/ControleAcessoPage.tsx": [
    "src/components/PageTitle.tsx",
@@ -6960,6 +6964,7 @@
    "src/services/index.ts",
    "src/services/piiAccessLogService.ts",
    "src/utils/safeError.ts",
+   "src/utils/safeUrl.ts",
    "src/utils/uploadValidation.ts"
   ],
   "src/pages/EPIsPage.tsx": [
@@ -7176,6 +7181,7 @@
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts",
    "src/services/piiAccessLogService.ts",
+   "src/utils/csv.ts",
    "src/utils/dateLocal.ts"
   ],
   "src/pages/FolhaPagamentoPage.tsx": [
@@ -7832,6 +7838,7 @@
    "src/services/auditoriaService.ts",
    "src/services/edgeFunctionsService.ts",
    "src/services/piiAccessLogService.ts",
+   "src/utils/csv.ts",
    "src/utils/dateLocal.ts",
    "src/utils/safeError.ts"
   ],
@@ -8224,6 +8231,7 @@
    "src/schemas/validate.ts",
    "src/services/baseService.ts",
    "src/types/afastamentos.ts",
+   "src/utils/csv.ts",
    "src/utils/dateLocal.ts",
    "src/utils/uploadValidation.ts"
   ],
@@ -8256,6 +8264,7 @@
   ],
   "src/services/backupService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/utils/csv.ts",
    "src/utils/dateLocal.ts"
   ],
   "src/services/bancoHorasConfigService.ts": [

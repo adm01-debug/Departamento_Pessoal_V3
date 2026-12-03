@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 905,
+ "total": 906,
  "por_tipo": {
   "contrato": 4,
   "e2e": 36,
   "pytest": 3,
-  "unit": 860
+  "unit": 861
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 763
+   "arquivos": 764
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1481,13 +1481,13 @@
   {
    "arquivo": "src/components/__tests__/DesempenhoBarrasProgresso.test.tsx",
    "tipo": "unit",
-   "linhas": 180,
+   "linhas": 181,
    "testa": [
     "src/components/avaliacao/CicloAtivoPanel.tsx",
     "src/components/avaliacao/barraProgresso.tsx",
     "src/components/avaliacao/barraProgressoAnim.ts"
    ],
-   "casos": 9
+   "casos": 10
   },
   {
    "arquivo": "src/components/__tests__/DesempenhoEntradaCascade.test.tsx",
@@ -3472,7 +3472,7 @@
   {
    "arquivo": "src/components/__tests__/PortalDocumentosTab.test.tsx",
    "tipo": "unit",
-   "linhas": 432,
+   "linhas": 433,
    "testa": [
     "src/components/portal/PortalDocumentosTab.tsx",
     "src/services/documentoService.ts",
@@ -4232,11 +4232,11 @@
   {
    "arquivo": "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
    "tipo": "unit",
-   "linhas": 301,
+   "linhas": 366,
    "testa": [
     "src/components/integracoes/ConfigPanels.tsx"
    ],
-   "casos": 13
+   "casos": 16
   },
   {
    "arquivo": "src/components/kanban/__tests__/entradaKanban.test.ts",
@@ -6491,7 +6491,7 @@
   {
    "arquivo": "src/services/__tests__/afastamentoService.test.ts",
    "tipo": "unit",
-   "linhas": 605,
+   "linhas": 607,
    "testa": [
     "src/services/afastamentoService.ts",
     "src/types/afastamentos.ts"
@@ -6895,7 +6895,7 @@
   {
    "arquivo": "src/services/__tests__/exportService.test.ts",
    "tipo": "unit",
-   "linhas": 159,
+   "linhas": 160,
    "testa": [
     "src/services/exportService.ts"
    ],
@@ -7603,6 +7603,15 @@
     "src/utils/comunicadoFeriasColetivasPDF.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "src/utils/__tests__/csv.test.ts",
+   "tipo": "unit",
+   "linhas": 57,
+   "testa": [
+    "src/utils/csv.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "src/utils/__tests__/cursorPagination.test.ts",
@@ -9152,6 +9161,7 @@
   "src/utils/avisoFeriasPDF.ts": 1,
   "src/utils/calculoFerias.ts": 1,
   "src/utils/comunicadoFeriasColetivasPDF.ts": 1,
+  "src/utils/csv.ts": 1,
   "src/utils/cursorPagination.ts": 1,
   "src/utils/dateLocal.ts": 12,
   "src/utils/desligamentoExcel.ts": 1,

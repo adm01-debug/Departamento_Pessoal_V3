@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2239)",
+   "TypeScript (2241)",
    "SQL (1363)",
    "Markdown (382)",
    "JavaScript (137)",
@@ -1667,6 +1667,7 @@
    "VITE_METABASE_SECRET_KEY",
    "VITE_METABASE_SITE_URL",
    "VITE_METABASE_URL",
+   "VITE_MOCK_TRILHA",
    "VITE_NINEBOX_MODO_REAL",
    "VITE_PDI_MOCK",
    "VITE_PESQUISAS_MOCK",
@@ -1792,6 +1793,7 @@
    "VITE_METABASE_SECRET_KEY",
    "VITE_METABASE_SITE_URL",
    "VITE_METABASE_URL",
+   "VITE_MOCK_TRILHA",
    "VITE_NINEBOX_MODO_REAL",
    "VITE_PDI_MOCK",
    "VITE_PESQUISAS_MOCK",
@@ -2059,6 +2061,10 @@
    },
    {
     "host": "evo.exemplo.com",
+    "arquivos": 1
+   },
+   {
+    "host": "evo.test",
     "arquivos": 1
    },
    {

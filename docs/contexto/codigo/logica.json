@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 203,
+ "total": 204,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -10,7 +10,7 @@
   "python": 5,
   "schemas": 26,
   "services": 106,
-  "utils": 41
+  "utils": 42
  },
  "arquivos": [
   {
@@ -350,7 +350,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 257,
+   "usado_por": 258,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -1902,7 +1902,7 @@
     "afastamentoService"
    ],
    "export_default": null,
-   "linhas": 358,
+   "linhas": 357,
    "tabelas": [
     "afastamentos",
     "cid10",
@@ -2139,7 +2139,7 @@
     "exportarBackupJSON"
    ],
    "export_default": null,
-   "linhas": 196,
+   "linhas": 195,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -5354,7 +5354,7 @@
     "whatsappService"
    ],
    "export_default": null,
-   "linhas": 126,
+   "linhas": 131,
    "tabelas": [
     "whatsapp_config",
     "whatsapp_mensagens_logs",
@@ -5544,6 +5544,32 @@
    "usado_por": 1,
    "usado_por_modulos": [
     "hooks/ferias"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/csv.ts",
+   "camada": "utils",
+   "exports": [
+    "csvEscapeCell",
+    "csvSafeValue",
+    "toCsv"
+   ],
+   "export_default": null,
+   "linhas": 33,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 7,
+   "usado_por_modulos": [
+    "pages",
+    "services"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -6480,7 +6506,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "usado_por_modulos": [
     "components/afastamentos",
     "components/colaborador-detalhes",

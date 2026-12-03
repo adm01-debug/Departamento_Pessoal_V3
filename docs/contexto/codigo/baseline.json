@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "de12a7aec291c0b3b3db986e704527cae4d6df27",
+  "commit": "a5561dcb1f4884e0be442a3e95d725c9a32afaf1",
   "branch": "main",
-  "data_commit": "2026-12-03T14:05:43-03:00",
+  "data_commit": "2026-12-03T15:32:39-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "a5561dc",
+    "data": "2026-12-03",
+    "assunto": "fix: etapas 015, 041, 049 e 079 resgatadas de worktree local (#962)"
+   },
    {
     "sha": "de12a7a",
     "data": "2026-12-03",
@@ -126,18 +131,13 @@
     "sha": "7cf384b",
     "data": "2026-11-29",
     "assunto": "docs(auditoria): resgata o levantamento exaustivo planejado-x-implementado de 29/11 (#924)"
-   },
-   {
-    "sha": "26695ae",
-    "data": "2026-11-29",
-    "assunto": "feat(dashboard): liga Visão Geral da Empresa e Departamentos ao Dashboard (#923)"
    }
   ],
-  "arquivos_mudados_7d": 178,
+  "arquivos_mudados_7d": 197,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 382
+    "mudancas": 384
    },
    {
     "pasta": "src/components/ui",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 97
+    "mudancas": 99
    },
    {
     "pasta": "src/components/avaliacao",
-    "mudancas": 95
+    "mudancas": 96
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -184,11 +184,11 @@
     "mudancas": 43
    },
    {
-    "pasta": "src/pages/__tests__",
-    "mudancas": 38
+    "pasta": "src/utils/__tests__",
+    "mudancas": 39
    },
    {
-    "pasta": "src/utils/__tests__",
+    "pasta": "src/pages/__tests__",
     "mudancas": 38
    },
    {
@@ -274,10 +274,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/index.css",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/ColaboradoresPage.tsx",
     "mudancas": 6
    },
@@ -295,6 +291,10 @@
    },
    {
     "arquivo": "docs/auditoria/RESGATE_MURI_PENDENTE_2026-11-19.md",
+    "mudancas": 5
+   },
+   {
+    "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 5
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4363,
-  "arquivos_codigo": 2383,
-  "linhas_codigo": 483671,
+  "arquivos_total": 4365,
+  "arquivos_codigo": 2385,
+  "linhas_codigo": 484058,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 438,
   "migrations": 1289,
   "cron_jobs": 43,
-  "testes": 905,
+  "testes": 906,
   "workflows": 21,
   "scripts": 138,
   "docs_md": 382
@@ -644,7 +644,7 @@
   },
   "src/components": {
    "arquivos": 1174,
-   "linhas": 224717
+   "linhas": 224844
   },
   "src/constants": {
    "arquivos": 7,
@@ -684,7 +684,7 @@
   },
   "src/pages": {
    "arquivos": 149,
-   "linhas": 53138
+   "linhas": 53302
   },
   "src/providers": {
    "arquivos": 5,
@@ -696,7 +696,7 @@
   },
   "src/services": {
    "arquivos": 212,
-   "linhas": 44519
+   "linhas": 44525
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -715,8 +715,8 @@
    "linhas": 973
   },
   "src/utils": {
-   "arquivos": 82,
-   "linhas": 10499
+   "arquivos": 84,
+   "linhas": 10589
   },
   "stylelint.config.js": {
    "arquivos": 1,
@@ -1250,6 +1250,7 @@
    "VITE_METABASE_SECRET_KEY",
    "VITE_METABASE_SITE_URL",
    "VITE_METABASE_URL",
+   "VITE_MOCK_TRILHA",
    "VITE_NINEBOX_MODO_REAL",
    "VITE_PDI_MOCK",
    "VITE_PESQUISAS_MOCK",

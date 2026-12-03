@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `de12a7aec291c0b3b3db986e704527cae4d6df27` (2026-12-03T14:05:43-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a5561dcb1f4884e0be442a3e95d725c9a32afaf1` (2026-12-03T15:32:39-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2239), SQL (1363), Markdown (382), JavaScript (137), JSON (64), Shell (60), YAML (56), Python (8)
+- linguagens: TypeScript (2241), SQL (1363), Markdown (382), JavaScript (137), JSON (64), Shell (60), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4363 |
-| arquivos_codigo | 2383 |
-| linhas_codigo | 483671 |
+| arquivos_total | 4365 |
+| arquivos_codigo | 2385 |
+| linhas_codigo | 484058 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 438 |
 | migrations | 1289 |
 | cron_jobs | 43 |
-| testes | 905 |
+| testes | 906 |
 | workflows | 21 |
 | scripts | 138 |
 | docs_md | 382 |
@@ -57,8 +57,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - telas: src/pages (111), src/components (1)
 - componentes: src/components (599), src/pages (111), src/contexts (3)
 - hooks: src/hooks (109), src/components (12), src/contexts (4)
-- servicos_logica: src/services (106), src/utils (41), src/schemas (26)
-- testes: co-localizado (__tests__) (763), co-localizado (*.test) (83), e2e/ (33)
+- servicos_logica: src/services (106), src/utils (42), src/schemas (26)
+- testes: co-localizado (__tests__) (764), co-localizado (*.test) (83), e2e/ (33)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
@@ -116,7 +116,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | services/tabelas | 0 | 0 | 8 | 0 | 0 | 47 |
 | services/trainingImages | 0 | 0 | 10 | 0 | 0 | 1 |
 | types | 0 | 0 | 14 | 0 | 0 | 0 |
-| utils | 0 | 0 | 34 | 0 | 2 | 7 |
+| utils | 0 | 0 | 35 | 0 | 2 | 7 |
 | utils/importacao | 0 | 0 | 5 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -401,13 +401,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes_orfaos: 24 — ex.: src/components/admissoes/OnboardingDashboard.tsx, src/components/animate-ui/components/animate/tabs.tsx, src/components/avaliacao/NineBoxMatrix.tsx
 - componentes_com_nome_duplicado: 24 — ex.: AlertasRHWidget, CadastroIncompletoWidget, CamposCustomizadosTab
 - scripts_orfaos: 0
-- env_usadas_nao_declaradas: 31 — ex.: CI, DEV, GITHUB_ACTIONS
+- env_usadas_nao_declaradas: 32 — ex.: CI, DEV, GITHUB_ACTIONS
 - ciclos_de_import: 4
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 31557 nós · 71257 arestas · 2924 comunidades · grafo do commit `de12a7ae`
-- comunidades maiores: @tanstack/react-query (508), lucide-react (494), 20260831_corrected_public.sql (493), canonical_schema.sql (481), button.tsx (416), useEmpresas (392), cn (302), TreinamentosPage.tsx (279), App.tsx (278), ref_https (267), vitest (240), react (222)
+- 31562 nós · 71296 arestas · 2967 comunidades · grafo do commit `a5561dcb`
+- comunidades maiores: useEmpresas (678), cn (625), lucide-react (591), 20260831_corrected_public.sql (493), canonical_schema.sql (481), react (455), vitest (428), contract.ts (273), DetalhesAdmissaoDialog.tsx (271), App.tsx (261), usePiiMask (182), hooks/index.ts (175)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), formatDateLocalISO() (src/utils/dateLocal.ts), validateInput() (src/schemas/validate.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -669,6 +669,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-03 `a5561dc` fix: etapas 015, 041, 049 e 079 resgatadas de worktree local (#962)
 - 2026-12-03 `de12a7a` fix: resgata a protecao da fila de ponto offline de outra sessao (#961)
 - 2026-12-03 `24de31d` fix: homologacao da rescisao deriva a etapa do estado gravado (etapa 309) (#958)
 - 2026-12-03 `d2c1234` chore(deps): bump nginx (#952)
@@ -683,7 +684,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-01 `c1a16eb` infra: diagnostico de catalogo conecta como ci_auditor, nao como admin (#945)
 - 2026-12-01 `25cec79` fix: ferias com um vocabulario de status coerente com o mapa de transicoes (#946)
 - 2026-12-01 `874f899` fix: app de ferias para de filtrar por status que o banco nunca aceita (#948)
-- 2026-12-01 `c67f826` fix: validador recusa URL de banco que o psql leria com outro host (#947)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
