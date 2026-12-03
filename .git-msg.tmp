@@ -1,0 +1,5 @@
+﻿fix: nao perder batidas enfileiradas durante a sincronizacao do ponto offline
+
+A sincronizacao removia a chave do localStorage e limpava todas as fotos do IndexedDB, apagando tambem o que outra aba enfileirou durante o await da Edge Function. Agora a fila e relida no momento da gravacao: so saem os ids enviados neste lote e apenas as fotos desses registros sao apagadas.
+
+Co-authored-by: Copilot App <223556219+Copilot@users.noreply.github.com>
