@@ -11,6 +11,7 @@ import { validateRequest, corsHeaders, createErrorResponse } from '../_shared/co
 import { calcularFolhaSchema } from '../_shared/schemas/common.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh, type AdminClient } from '../_shared/authz.ts';
+import { requireAal2 } from '../_shared/aal2.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { beginIdempotency, completeIdempotency, failIdempotency, extractIdempotencyKey } from '../_shared/idempotency.ts';
 import { integrityHash as computeIntegrityHash } from '../_shared/integrityHash.ts';
@@ -76,6 +77,11 @@ Deno.serve(async (req) => {
     });
     const { data: userData, error: userErr } = await userClient.auth.getUser();
     if (userErr || !userData?.user) return createErrorResponse('Sessão inválida', 401, 'UNAUTHORIZED');
+    // Etapa 310: calcular a folha decide o valor de todos os holerites, então
+    // exige o mesmo step-up AAL2 que fechar/reabrir. Antes do rate limit e da
+    // idempotência, para não gastar claim em requisição recusada.
+    const aal = requireAal2(req);
+    if (!aal.ok) return aal.response!;
     const userId = userData.user.id;
 
     const { data, errorResponse } = await validateRequest(req, calcularFolhaSchema);
