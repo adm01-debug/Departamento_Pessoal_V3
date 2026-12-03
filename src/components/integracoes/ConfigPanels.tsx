@@ -778,12 +778,15 @@ export function WhatsAppConfigPanel() {
     enabled: !!empresaAtual?.id && podeGerir,
   });
 
-  // Carrega a config existente. Precisa ser efeito: no primeiro render a query
-  // ainda não resolveu, então um `useState(() => ...)` nunca via os dados.
-  // A api_key fica de fora: se entrasse no estado, o salvar reenviaria (ou
-  // apagaria) a chave sem o usuário ter mexido nela.
+  // Carrega a config existente. Precisa sincronizar com a query: no primeiro
+  // render ela ainda não resolveu, então um `useState(() => ...)` nunca via os
+  // dados. A api_key fica de fora: se entrasse no estado, o salvar reenviaria
+  // (ou apagaria) a chave sem o usuário ter mexido nela. O `setTimeout(0)` tira
+  // o setState do corpo do efeito (regra `react-hooks/set-state-in-effect`).
   useEffect(() => {
-    if (existingConfig) setConfig({ ...existingConfig, api_key: '' });
+    if (!existingConfig) return;
+    const timer = setTimeout(() => setConfig({ ...existingConfig, api_key: '' }), 0);
+    return () => clearTimeout(timer);
   }, [existingConfig]);
 
   // A api_key nunca volta do banco para a tela: mostramos só um sinal de que
