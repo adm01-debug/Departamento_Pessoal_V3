@@ -89,6 +89,7 @@ import {
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -478,6 +479,9 @@ export function RewardsSimulator() {
     },
     onError: () => toast.error('Não foi possível excluir o cenário.'),
   });
+
+  const [cenarioAExcluir, setCenarioAExcluir] = React.useState<CenarioROI | null>(null);
+  const excluirCenario = (s: CenarioROI) => setCenarioAExcluir(s);
 
   const metricas = calcularMetricas({ employees, avgSalary, bonusPercent, performanceLevel, retentionImpact });
   const { totalBudget, savings, roi, resultadoLiquido } = metricas;
@@ -1325,7 +1329,7 @@ export function RewardsSimulator() {
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
                     <DropdownMenuItem
-                      onClick={() => deleteMutation.mutate([s.id])}
+                      onClick={() => excluirCenario(s)}
                       disabled={deleteMutation.isPending}
                       className="gap-2 text-xs text-[hsl(var(--destructive-vivid))]"
                     >
@@ -1366,6 +1370,20 @@ export function RewardsSimulator() {
           </div>
         </motion.section>
       </div>
+      <ConfirmDialog
+        titulo={`Excluir o cenário ${cenarioAExcluir ? nomeDoCenario(cenarioAExcluir) : ''}?`}
+        descricao="O cenário sai da lista de simulações salvas e não pode ser recuperado. Não há como desfazer."
+        onConfirm={async () => {
+          if (!cenarioAExcluir) return;
+          deleteMutation.mutate([cenarioAExcluir.id]);
+          setCenarioAExcluir(null);
+        }}
+        pendente={deleteMutation.isPending}
+        abertoExterno={cenarioAExcluir !== null}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto && !deleteMutation.isPending) setCenarioAExcluir(null);
+        }}
+      />
     </EntradaPresenca>
   );
 }

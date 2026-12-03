@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -300,15 +301,17 @@ export function CamposCustomizadosTab() {
                         >
                           <Edit2 className="h-3.5 w-3.5" />
                         </Button>
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          aria-label="Excluir"
-                          className="h-7 w-7 text-destructive"
-                          onClick={() => excluir.mutate(c.id)}
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </Button>
+                          <ConfirmDialog
+                            trigger={
+                              <Button size="icon" variant="ghost" aria-label="Excluir" className="h-7 w-7 text-destructive">
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </Button>
+                            }
+                            titulo={`Excluir o campo ${c.nome}?`}
+                            descricao="O campo sai dos formulários e os valores já preenchidos nele deixam de aparecer. Não há como desfazer."
+                            onConfirm={() => excluir.mutateAsync(c.id)}
+                            pendente={excluir.isPending}
+                          />
                       </div>
                     </TableCell>
                   </TableRow>

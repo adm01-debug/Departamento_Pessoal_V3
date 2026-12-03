@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -127,15 +128,23 @@ export function PcsBenchmarkTab() {
                   <TableCell className="text-right text-sm">{brl(p.p75)}</TableCell>
                   <TableCell className="text-right text-sm">{brl(p.p90)}</TableCell>
                   <TableCell className="pr-4 text-right">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label={`Remover referência ${p.cargo_referencia}`}
-                      className="h-8 w-8"
-                      onClick={() => excluir.mutate(p.id)}
-                    >
-                      <Trash2 className="h-4 w-4 text-destructive" />
-                    </Button>
+                    <ConfirmDialog
+                      trigger={
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          aria-label={`Remover referência ${p.cargo_referencia}`}
+                          className="h-8 w-8"
+                        >
+                          <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                      }
+                      titulo={`Remover a referência ${p.cargo_referencia}?`}
+                      descricao="Ela sai da mediana usada no benchmark de cargos. Não há como desfazer."
+                      textoConfirmar="Remover"
+                      onConfirm={() => excluir.mutateAsync(p.id)}
+                      pendente={excluir.isPending}
+                    />
                   </TableCell>
                 </TableRow>
               ))}

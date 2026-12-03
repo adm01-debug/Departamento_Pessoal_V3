@@ -45,7 +45,7 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência:
 - [~] **003** — Exigir confirmação nas 21 exclusões diretas das páginas (`src/pages`) — onda 1 — crítica — merge direto — depende de: 001
   - evidência:
-- [ ] **004** — Exigir confirmação nas 12 exclusões diretas dos componentes (`src/components`) — onda 1 — crítica — merge direto — depende de: 001
+- [~] **004** — Exigir confirmação nas 12 exclusões diretas dos componentes (`src/components`) — onda 1 — crítica — merge direto — depende de: 001
   - evidência:
 - [ ] **005** — Unificar os dois `QueryClient` em uma única instância — onda 1 — alta — merge direto — depende de: —
   - evidência:

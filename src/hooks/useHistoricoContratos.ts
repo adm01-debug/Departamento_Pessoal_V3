@@ -45,5 +45,6 @@ export function useHistoricoContratos(colaboradorId: string) {
     isError: query.isError,
     criar: criarMutation.mutateAsync,
     excluir: excluirMutation.mutateAsync,
+    isDeleting: excluirMutation.isPending,
   };
 }

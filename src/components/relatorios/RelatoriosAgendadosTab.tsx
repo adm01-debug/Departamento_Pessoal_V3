@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
@@ -297,15 +298,22 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
                         {a.proximo_envio ? new Date(a.proximo_envio).toLocaleString('pt-BR') : 'Aguardando...'}
                       </p>
                     </div>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label="Excluir"
-                      className="text-destructive hover:bg-destructive/10 rounded-xl"
-                      onClick={() => excluir.mutate(a.id)}
-                    >
-                      <Trash2 className="h-4 w-4" />
-                    </Button>
+                    <ConfirmDialog
+                      trigger={
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          aria-label="Excluir"
+                          className="text-destructive hover:bg-destructive/10 rounded-xl"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
+                      }
+                      titulo={`Excluir o agendamento de "${a.nome}"?`}
+                      descricao="O relatório deixa de ser enviado nos próximos ciclos. Não há como desfazer."
+                      onConfirm={() => excluir.mutateAsync(a.id)}
+                      pendente={excluir.isPending}
+                    />
                   </div>
                 </CardContent>
               </Card>
