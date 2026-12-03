@@ -36,9 +36,14 @@ export const whatsappService = {
   },
 
   async saveConfig(config: WhatsAppConfigTable['Insert']): Promise<void> {
+    // Upsert sem a chave apagaria a api_key gravada: o campo vazio na tela
+    // significa "manter a chave atual", não "remover".
+    const payload = { ...config };
+    if (!payload.api_key) delete payload.api_key;
+
     const { error } = await supabase
       .from('whatsapp_config')
-      .upsert(validateTablePayload('whatsapp_config', config, 'whatsappService:whatsapp_config'), {
+      .upsert(validateTablePayload('whatsapp_config', payload, 'whatsappService:whatsapp_config'), {
         onConflict: 'empresa_id',
       });
 
