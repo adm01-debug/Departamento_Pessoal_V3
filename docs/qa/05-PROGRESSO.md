@@ -626,7 +626,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **146** — Fazer o dedupe de batida offline usar a chave que o banco realmente garante — onda 3 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **147** — Levantar no catálogo do banco o estado real de `empresa_id`, CHECKs de status, FKs e políticas de exclusão — onda 3 — alta — merge direto — depende de: —
+- [x] **147** — Levantar no catálogo do banco o estado real de `empresa_id`, CHECKs de status, FKs e políticas de exclusão — onda 3 — alta — merge direto — depende de: —
+  - evidência: medido no catálogo, não em migration. **112** tabelas base com `empresa_id` nullable (achado dizia 105); **10 têm linha órfã real**, e 4 delas são dado de negócio invisível na RLS hoje (`rubricas_folha` 13, `afastamentos` 2, `times` 2, `departamentos` 1). **70** colunas de status sem CHECK (dizia 132) — 8 são views. **172** colunas `_id` sem FK. **303 de 600 FKs com CASCADE**, 76 em `colaboradores` e 73 em `empresas`. Views: 55, todas `security_invoker`, zero expostas ao anon (achado não se confirma). Auditoria/desligamentos já bem protegidos. Tabela completa no QA-147.
   - evidência:
 - [ ] **148** — Preencher os `empresa_id` nulos das tabelas que a RLS filtra por empresa — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 147
   - evidência:

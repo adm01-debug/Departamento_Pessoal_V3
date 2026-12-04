@@ -511,3 +511,60 @@ entradas que o ratchet espera.
 
 **Por que não se aplica nem se dropa:** aplicar as migrations legadas criaria 45 tabelas mortas em produção;
 dropar o que não existe é ruído; e apagar as migrations muda hashes do ledger (proibido no plano).
+
+### QA-147 — estado real do banco medido no catálogo (base das etapas 148-155)
+
+Medido em **04/12/2026** direto em `information_schema` / `pg_constraint` / `pg_class` do projeto
+`frjbfeamybqsejlvmqbl`. Os numeros do achado original (lidos de migration) estavam errados em todos os itens.
+
+**1) `empresa_id` nullable — 112 tabelas BASE** (o achado dizia 105; contando views seriam 146). O que importa
+nao e a nullable em si, e onde ja existe linha orfa. **10 tabelas tem `empresa_id` NULL de verdade:**
+
+| Tabela | Linhas com `empresa_id` NULL |
+| --- | --- |
+| `audit_log_unified` | 4012 |
+| `audit_log` | 728 |
+| `auditoria_logs` | 590 |
+| `query_telemetry` | 68 |
+| `logs_sistema` | 16 |
+| `rubricas_folha` | **13** |
+| `afastamentos` | **2** |
+| `times` | **2** |
+| `departamentos` | **1** |
+| `backup_logs` | 1 |
+
+As seis primeiras sao log/telemetria — NULL nelas e esperado (evento de sistema, sem tenant). **As quatro em
+negrito sao dado de negocio filtrado por `empresa_id` na RLS**: `rubricas_folha` (13), `afastamentos` (2),
+`times` (2) e `departamentos` (1) estao **invisiveis para todos os usuarios** hoje, porque predicado com NULL
+nao retorna true. Sao 18 linhas. E a entrada prioritaria da etapa 148.
+
+**2) coluna de `status` sem CHECK — 70 colunas** (o achado dizia 132, contando `colaboradores.status`, que e
+enum, e tabelas que ja tem CHECK). Das 70, **8 sao views** (`v_contratos_*`, `vw_*`) e nao precisam de CHECK.
+Sobram **62 colunas de tabela real** sem restricao de valor — a lista completa esta na evidencia da etapa.
+Entrada da 149/150.
+
+**3) 172 colunas `*_id` sem FK** — integridade referencial nao garantida pelo banco. Entrada da 151.
+
+**4) Regras de delete em FK — 600 FKs:**
+
+| Regra | FKs |
+| --- | --- |
+| CASCADE | **303** |
+| NO ACTION | 173 |
+| SET NULL | 99 |
+| RESTRICT | 25 |
+
+As maiores fontes de CASCADE sao as piores: **`colaboradores` (76)** e **`empresas` (73)**. Ou seja, apagar um
+colaborador ou uma empresa arrasta, em cascata, o historico ligado a ela. E o achado DB-01 confirmado com
+numero maior que o descrito. Entrada da 152.
+
+**5) Tabelas de auditoria/desligamento estao bem protegidas** (consulta 5): `auditoria_logs` tem
+`trg_auditoria_logs_append_only`, `_no_delete` e `_no_update`; `desligamentos` tem 13 triggers, incluindo
+`trg_proibir_delete_desligamento_homologado`, `trg_enforce_desligamento_hash` e
+`trg_impedir_alteracao_desligamento_homologado`. Nao ha lacuna ali — o risco e o **caminho de cima**
+(colaboradores/empresas em CASCADE), nao a tabela de destino.
+
+**6) Views estao corretas:** 55 views, **zero sem `security_invoker`**, **zero com `SELECT` para `anon`**.
+O achado de vazamento por view nao se confirma.
+
+**Nada foi alterado no banco.** E diagnostico: a correcao de cada item mora nas etapas 148-155.
