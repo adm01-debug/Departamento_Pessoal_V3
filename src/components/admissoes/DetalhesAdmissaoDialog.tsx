@@ -1195,7 +1195,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                             <h4 className="mb-1 px-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                               Arquivos enviados pelo candidato
                             </h4>
-                            <ArquivosAdmissaoLista admissaoId={a.id} />
+                            <ArquivosAdmissaoLista admissaoId={a.id} empresaId={a.empresa_id} />
                           </div>
                         </section>
                       </div>

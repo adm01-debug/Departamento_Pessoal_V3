@@ -370,8 +370,25 @@ jobs:
           #    reprova se o nome sobreviver ou se sobrar predicado sem
           #    storage_path_empresa_id/user_belongs_to_empresa. Nao toca no
           #    bucket `documentos` nem nas policies `TO service_role`.
+          #  - 20261203160000_admissao_documento_path_por_empresa: o path do
+          #    arquivo enviado pelo candidato passa de `admissao_<id>/...` para
+          #    `<empresa_id>/admissao/<admissao_id>/...`. As policies do bucket
+          #    `documentos` exigem uuid de empresa no primeiro segmento, e com o
+          #    prefixo antigo o RH nao abria nada do que o candidato enviava (o
+          #    upload passava so porque a edge usa service_role). Copia os
+          #    objetos antigos para o prefixo novo (storage.copy_object; NAO
+          #    apaga os antigos), reescreve documentos_admissao.url, estende
+          #    storage_path_admissao_id para os dois formatos e recria a policy
+          #    documentos_select_admissao_tenant. Reafirma
+          #    admissao_registrar_documento com o path novo + empresa.
+          #  - 20261203160000_admissao_documento_upload_rh: RPC
+          #    admissao_anexar_documento_rh para o RH anexar documento que
+          #    chegou por fora do portal (SECURITY DEFINER, search_path fixo,
+          #    exige user_belongs_to_empresa e valida o path).
           for migration in \
                       20261203150000_storage_drop_policies_sem_escopo.sql \
+                      20261203160000_admissao_documento_path_por_empresa.sql \
+                      20261203160000_admissao_documento_upload_rh.sql \
                       20261201143000_ferias_status_ciclo_de_vida_coerente.sql \
                       20261128120000_ferias_status_ciclo_de_vida.sql \
                       20261128130000_ponto_compliance_usa_config.sql \

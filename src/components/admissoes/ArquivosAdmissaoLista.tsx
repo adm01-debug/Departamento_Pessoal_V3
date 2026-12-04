@@ -1,13 +1,18 @@
-import { useCallback, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
-import { AlertCircle, ExternalLink, FileText, Loader2, RefreshCw } from 'lucide-react';
+import { useCallback, useRef, useState } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { AlertCircle, ExternalLink, FileText, Loader2, RefreshCw, Upload } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { toast } from 'sonner';
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { documentosAdmissaoService } from '@/services/tabelas';
 import { cn } from '@/lib/utils';
 
 const BUCKET = 'documentos';
+/** Mesmos limites da edge `admissao-publica` (o portal e o RH nao divergem). */
+const MAX_BYTES = 10 * 1024 * 1024;
+const EXTENSOES = new Set(['pdf', 'jpg', 'jpeg', 'png', 'webp']);
 
 /** Rótulos dos tipos gravados pela edge `admissao-publica`. */
 const TIPO_LABEL: Record<string, string> = {
@@ -38,6 +43,12 @@ function formatarTamanho(bytes: number | null): string | null {
 
 interface ArquivosAdmissaoListaProps {
   admissaoId: string;
+  /**
+   * Empresa da admissao. Quando presente, o RH pode anexar documento: o path
+   * precisa comecar por ela (e o que as policies do bucket `documentos`
+   * exigem) e a RPC `admissao_anexar_documento_rh` reconfere no servidor.
+   */
+  empresaId?: string | null;
 }
 
 /**
@@ -51,10 +62,14 @@ interface ArquivosAdmissaoListaProps {
  * Esta lista é o elo que faltava: o registro sempre existiu, mas nenhuma tela o
  * consumia, então o RH validava o checklist sem conseguir ver o documento.
  */
-export function ArquivosAdmissaoLista({ admissaoId }: ArquivosAdmissaoListaProps) {
+export function ArquivosAdmissaoLista({ admissaoId, empresaId }: ArquivosAdmissaoListaProps) {
   const [abrindoId, setAbrindoId] = useState<string | null>(null);
   const [erro, setErro] = useState<string | null>(null);
   const [linkBloqueado, setLinkBloqueado] = useState<{ id: string; url: string } | null>(null);
+  const [tipoEnvio, setTipoEnvio] = useState('rg');
+  const [enviando, setEnviando] = useState(false);
+  const inputArquivo = useRef<HTMLInputElement | null>(null);
+  const queryClient = useQueryClient();
 
   const {
     data: arquivos = [],
@@ -128,6 +143,93 @@ export function ArquivosAdmissaoLista({ admissaoId }: ArquivosAdmissaoListaProps
     [assinar]
   );
 
+  // Documento que chega por e-mail, WhatsApp ou presencial: o candidato não tem
+  // sessão e o RH não tinha por onde gravar. Usa o MESMO formato de path do
+  // portal (`<empresa_id>/admissao/<admissao_id>/...`), gravado por RPC que
+  // confere a empresa no servidor.
+  const enviarArquivo = useCallback(
+    async (file: File) => {
+      if (!empresaId) return;
+      const ext = file.name.split('.').pop()?.toLowerCase() ?? '';
+      if (!EXTENSOES.has(ext)) {
+        toast.error('Formato não aceito (pdf, jpg, png, webp).');
+        return;
+      }
+      if (file.size > MAX_BYTES) {
+        toast.error('Arquivo maior que 10 MB.');
+        return;
+      }
+      setEnviando(true);
+      const path = `${empresaId}/admissao/${admissaoId}/${tipoEnvio}_${Date.now()}.${ext}`;
+      let gravado = false;
+      try {
+        const { error: upErr } = await supabase.storage
+          .from(BUCKET)
+          .upload(path, file, { contentType: file.type || 'application/octet-stream', upsert: false });
+        if (upErr) throw upErr;
+        gravado = true;
+        const { error: rpcErr } = await supabase.rpc('admissao_anexar_documento_rh', {
+          _admissao_id: admissaoId,
+          _tipo: tipoEnvio,
+          _nome_arquivo: file.name,
+          _url: path,
+          _tamanho_bytes: file.size,
+        });
+        if (rpcErr) throw rpcErr;
+        toast.success('Documento anexado.');
+        await queryClient.invalidateQueries({ queryKey: ['documentos-admissao', admissaoId] });
+      } catch {
+        // Sem o registro o objeto fica orfao e ninguem o acha pela tela: desfaz.
+        if (gravado) await supabase.storage.from(BUCKET).remove([path]);
+        toast.error('Não foi possível anexar o documento.');
+      } finally {
+        setEnviando(false);
+        if (inputArquivo.current) inputArquivo.current.value = '';
+      }
+    },
+    [admissaoId, empresaId, tipoEnvio, queryClient]
+  );
+
+  const seletorEnvio = empresaId ? (
+    <div className="flex items-center gap-1 px-2 pb-1">
+      <Select value={tipoEnvio} onValueChange={setTipoEnvio}>
+        <SelectTrigger
+          className="h-7 w-auto gap-1 rounded-lg border-dashed px-2 text-[11px]"
+          aria-label="Tipo do documento"
+        >
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {Object.entries(TIPO_LABEL).map(([valor, rotulo]) => (
+            <SelectItem key={valor} value={valor}>
+              {rotulo}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+      <input
+        ref={inputArquivo}
+        type="file"
+        className="hidden"
+        accept=".pdf,.jpg,.jpeg,.png,.webp"
+        onChange={(e) => {
+          const file = e.target.files?.[0];
+          if (file) void enviarArquivo(file);
+        }}
+      />
+      <Button
+        variant="outline"
+        size="sm"
+        className="h-7 gap-1 rounded-lg px-2 text-[11px]"
+        disabled={enviando}
+        onClick={() => inputArquivo.current?.click()}
+      >
+        {enviando ? <Loader2 className="h-3 w-3 animate-spin" /> : <Upload className="h-3 w-3" />}
+        Anexar do RH
+      </Button>
+    </div>
+  ) : null;
+
   // Envio novo do mesmo tipo não apaga o anterior: a migration
   // 20261126140000 fecha a versão antiga em `substituido_em` (trigger BEFORE
   // INSERT). O RH precisa continuar conseguindo abrir o histórico, então a
@@ -166,7 +268,10 @@ export function ArquivosAdmissaoLista({ admissaoId }: ArquivosAdmissaoListaProps
 
   if (arquivos.length === 0) {
     return (
-      <p className="px-2 py-1 text-xs italic text-muted-foreground">Nenhum arquivo enviado pelo candidato ainda.</p>
+      <div className="space-y-1">
+        <p className="px-2 py-1 text-xs italic text-muted-foreground">Nenhum arquivo enviado pelo candidato ainda.</p>
+        {seletorEnvio}
+      </div>
     );
   }
 
@@ -243,6 +348,7 @@ export function ArquivosAdmissaoLista({ admissaoId }: ArquivosAdmissaoListaProps
           <AlertCircle className="h-3 w-3" /> {erro}
         </p>
       )}
+      {seletorEnvio}
     </div>
   );
 }

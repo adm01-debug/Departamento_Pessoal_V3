@@ -89,9 +89,15 @@ serve(async (req: Request): Promise<Response> => {
 
     // Valida o token exatamente como public._admissao_token_row:
     // match exato + não expirado (NULL = legado sem expiração).
+    // `admissoes(empresa_id)` entra aqui porque o path do objeto precisa
+    // começar pelo empresa_id: as policies do bucket `documentos` só liberam
+    // leitura quando o primeiro segmento é o uuid da empresa
+    // (public.storage_path_empresa_id em 20261117193000). Com o prefixo
+    // `admissao_<uuid>`, o RH não conseguia abrir nada do que o candidato
+    // enviava — o upload passava só porque esta função usa service_role.
     const { data: tokenRow, error: tokenErr } = await supabase
       .from('admissao_tokens')
-      .select('id, admissao_id, data_expiracao')
+      .select('id, admissao_id, data_expiracao, admissoes(empresa_id)')
       .eq('token', token)
       .maybeSingle();
 
@@ -102,7 +108,11 @@ serve(async (req: Request): Promise<Response> => {
       return createErrorResponse('Token inválido ou expirado', 401, 'INVALID_TOKEN', undefined, req);
     }
 
-    const storagePath = `admissao_${tokenRow.admissao_id}/${tipo}_${Date.now()}.${ext}`;
+    const empresaId = (tokenRow.admissoes as { empresa_id: string }[] | null)?.[0]?.empresa_id;
+    if (!empresaId) {
+      return createErrorResponse('Admissão sem empresa vinculada', 409, 'ADMISSAO_SEM_EMPRESA', undefined, req);
+    }
+    const storagePath = `${empresaId}/admissao/${tokenRow.admissao_id}/${tipo}_${Date.now()}.${ext}`;
     const { error: uploadErr } = await supabase.storage
       .from(BUCKET)
       .upload(storagePath, file, { contentType: file.type || 'application/octet-stream', upsert: false });
