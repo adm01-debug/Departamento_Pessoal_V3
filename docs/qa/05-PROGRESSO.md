@@ -715,7 +715,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 
 ## Onda 5 — Robustez: erros, estados e concorrência · 44 etapas · 0C / 5A / 29M / 10B · 11 com aprovação do dono
 
-- [ ] **314** — Fatiar a fila de ponto offline em lotes de 100 no cliente _(Fase 3 — cenários)_ — onda 5 — alta — merge direto — depende de: 313
+- [x] **314** — Fatiar a fila de ponto offline em lotes de 100 no cliente _(Fase 3 — cenários)_ — onda 5 — alta — merge direto — depende de: 313
+  - evidência: `pontoOfflineService.ts` envia a fila em fatias sequenciais de `TAMANHO_LOTE = 100` e acumula `synced`/`errors`/`recusadasRelogio` entre elas; falha de transporte preserva as fatias ainda não enviadas na fila (antes devolvia `errors: queue.length` e descartava o progresso). `pontoOfflineService.test.ts` 17/17, com dois casos novos: 250 registros geram 3 chamadas (100/100/50) e `synced: 250`; falha na 2ª fatia deixa 150 na fila. eslint limpo.
   - evidência:
 - [x] **318** — Sincronizar a troca de empresa ativa entre as abas abertas _(Fase 3 — cenários)_ — onda 5 — alta — merge direto — depende de: —
   - evidência: `src/hooks/useEmpresaTabSync.ts` criado — ouve `storage` só para `empresa-storage`, compara o id antes de `rehydrate()` (evita laço), remove as chaves de tenant com o mesmo predicado de `trocarEmpresa` e avisa com `toast.info`. Montado uma vez em `src/App.tsx:190`. Teste `src/hooks/__tests__/useEmpresaTabSync.test.tsx` 5/5. `eslint` e `tsc` limpos.

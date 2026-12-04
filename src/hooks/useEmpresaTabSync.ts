@@ -1,52 +1,60 @@
 import { useEffect } from 'react';
 import { useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import { useEmpresaStore, isGlobalQueryKey } from './useEmpresas';
+import { useEmpresaStore, isGlobalQueryKey, type EmpresaModo } from '@/hooks/useEmpresas';
 
-const STORAGE_KEY = 'empresa-storage';
+const EMPRESA_STORAGE_KEY = 'empresa-storage';
+
+function lerEstadoEmpresa(
+  newValue: string | null
+): { empresaAtualId: string | null; modo?: EmpresaModo } | undefined {
+  if (!newValue) return undefined;
+  try {
+    const parsed = JSON.parse(newValue) as {
+      state?: { empresaAtualId?: string | null; modo?: EmpresaModo };
+    };
+    if (!parsed?.state) return undefined;
+    return { empresaAtualId: parsed.state.empresaAtualId ?? null, modo: parsed.state.modo };
+  } catch {
+    return undefined;
+  }
+}
 
 /**
- * Etapa 318 do QA (CEN-40): o middleware `persist` do store de empresas grava
- * `empresaAtualId` em `localStorage`, mas não ouve o evento `storage` — a aba
- * que não recebeu o clique continuava mostrando, com cache quente, dados da
- * empresa anterior. Este hook espelha a troca nas abas passivas.
- *
- * Montado uma única vez em `App.tsx`: `useEmpresas` é usado por vários
- * componentes e registraria N listeners.
+ * QA 318 (CEN-40): com duas abas abertas, trocar de empresa numa delas deixava a
+ * outra lendo, com cache quente, dado da empresa anterior. O `persist` do Zustand
+ * grava no localStorage mas não ouve o evento `storage`; este hook ouve e aplica
+ * a troca na aba passiva. Montar uma única vez (App), nunca dentro de `useEmpresas`.
  */
 export function useEmpresaTabSync(): void {
   const queryClient = useQueryClient();
 
   useEffect(() => {
-    const aoMudarArmazenamento = (e: StorageEvent) => {
-      // O navegador não dispara `storage` na aba que escreveu, por isso
-      // `trocarEmpresa` continua invalidando o cache localmente.
-      if (e.key !== STORAGE_KEY || !e.newValue) return;
+    const aoTrocarEmOutraAba = (event: StorageEvent) => {
+      if (event.key !== EMPRESA_STORAGE_KEY) return;
+      const novo = lerEstadoEmpresa(event.newValue);
+      if (!novo) return;
+      // Sem esta comparação o setState regravaria o localStorage e as duas abas
+      // entrariam em laço de eventos `storage`.
+      if (novo.empresaAtualId === useEmpresaStore.getState().empresaAtualId) return;
 
-      let novoId: unknown;
-      try {
-        const gravado = JSON.parse(e.newValue) as { state?: { empresaAtualId?: unknown } };
-        novoId = gravado?.state?.empresaAtualId ?? null;
-      } catch {
-        return;
-      }
-
-      // `rehydrate` grava de volta no localStorage; sem esta comparação cada
-      // aba reagiria à escrita da outra num laço.
-      if (novoId === useEmpresaStore.getState().empresaAtualId) return;
-
-      void useEmpresaStore.persist.rehydrate();
-
-      // Mesmo predicado de `trocarEmpresa`, para as duas abas limparem o
-      // mesmo conjunto de chaves.
+      // Aplica o valor que veio no evento (é o que a outra aba gravou); não usar
+      // `persist.rehydrate()`: ele relê o localStorage, que pode já ter sido
+      // sobrescrito por esta aba.
+      useEmpresaStore.setState({
+        empresaAtualId: novo.empresaAtualId,
+        modo: novo.modo ?? useEmpresaStore.getState().modo,
+      });
+      // Mesmo predicado de `trocarEmpresa` (denylist fail-safe). removeQueries e
+      // não invalidate: invalidação serviria o dado da empresa anterior enquanto
+      // o refetch corre.
       queryClient.removeQueries({
         predicate: (query) => !isGlobalQueryKey(query.queryKey[0]),
       });
-
       toast.info('A empresa ativa foi alterada em outra aba.');
     };
 
-    window.addEventListener('storage', aoMudarArmazenamento);
-    return () => window.removeEventListener('storage', aoMudarArmazenamento);
+    window.addEventListener('storage', aoTrocarEmOutraAba);
+    return () => window.removeEventListener('storage', aoTrocarEmOutraAba);
   }, [queryClient]);
 }

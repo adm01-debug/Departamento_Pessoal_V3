@@ -10,6 +10,7 @@ import { useSessionTimeout } from '@/hooks/useSessionTimeout';
 import { useSecureVisibility } from '@/hooks/useSecureVisibility';
 import { useSecurityMonitor } from '@/hooks/useSecurityMonitor';
 import { useEmpresaTabSync } from '@/hooks/useEmpresaTabSync';
+import { useEmpresaTabSync } from '@/hooks/useEmpresaTabSync';
 import { useStaggerCards } from '@/hooks/use-stagger-cards';
 
 // Core pages with optimized pre-loading
@@ -186,6 +187,7 @@ export default function App() {
   useSessionTimeout();
   useSecureVisibility();
   useSecurityMonitor();
+  useEmpresaTabSync();
   // Etapa 318: troca de empresa ativa numa aba se propaga para as outras.
   useEmpresaTabSync();
   // Cascata de entrada dos Card. O CSS da `.animate-squash` ja usa `backwards`

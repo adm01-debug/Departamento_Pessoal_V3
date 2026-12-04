@@ -4,6 +4,13 @@ import { loggerService } from './loggerService';
 
 const PONTO_OFFLINE_STORAGE_KEY = 'ponto_offline_queue';
 
+/**
+ * Mesmo limite de `processar-ponto-offline/index.ts` (413 PAYLOAD_TOO_LARGE
+ * acima de 100 registros). Os dois números andam juntos: subir aqui sem subir
+ * lá troca o envio por 413.
+ */
+export const TAMANHO_LOTE = 100;
+
 function getCryptoKey(): string {
   const sessionData = sessionStorage.getItem('sb-session-id') || '';
   const userAgent = navigator.userAgent || '';
@@ -249,48 +256,72 @@ async function executarSync(): Promise<{
     })
   );
 
-  // 1. Enviar lote para a Edge Function de processamento
-  try {
-    const { data, error } = (await supabase.functions.invoke('processar-ponto-offline', {
-      body: { registros: queueWithPhotos },
-    })) as { data: OfflineSyncResponse; error: { message: string } | null };
+  // 1. Enviar em fatias sequenciais para a Edge Function de processamento.
+  // A edge recusa (>100) com 413 e a fila inteira voltava sempre — QA 314 (CEN-23).
+  // Sequencial e nunca Promise.all: a edge tem rate limit de 30 req/min e
+  // paralelizar transformaria o 413 em 429.
+  const fatias: OfflineRegistro[][] = [];
+  for (let i = 0; i < queueWithPhotos.length; i += TAMANHO_LOTE) {
+    fatias.push(queueWithPhotos.slice(i, i + TAMANHO_LOTE));
+  }
 
-    if (error) throw error;
-
-    if (data.success) {
-      synced = data.success_count ?? Number(data.success);
-      recusadasRelogio = data.rejected_usa_relogio?.length ?? 0;
-      foraDaJanela = data.rejected_fora_da_janela?.length ?? 0;
-      retroativas = data.marcadas_para_conferencia?.length ?? 0;
-      errors = Math.max(0, (data.error_count || data.errors || 0) - recusadasRelogio - foraDaJanela);
-
-      // Recusas definitivas por relógio: saem da fila agora, preservando o que outra
-      // aba enfileirou enquanto o lote estava no ar (antes só `details` virava `remaining`).
-      if (recusadasRelogio > 0 || foraDaJanela > 0) {
-        const definitivas = new Set(
-          [...(data.rejected_usa_relogio ?? []), ...(data.rejected_fora_da_janela ?? [])]
-            .map((r) => r.id)
-            .filter((id): id is string => !!id)
-        );
-        const { restante } = removerEnviados(idsEnviados);
-        for (const item of restante) if (!definitivas.has(item.id)) remaining.push(item);
-      }
-
-      // Se houver erros específicos de registros, mantemos apenas os que falharam na fila
-      if (data.details && data.details.length > 0) {
-        const failedIds = data.details.map((d) => d.id);
-        queue.forEach((item) => {
-          if (failedIds.includes(item.id) && !remaining.some((r) => r.id === item.id)) remaining.push(item);
-        });
-      }
-    }
-  } catch (err: unknown) {
+  // Lote que falhou no transporte volta inteiro para a fila, junto com todas as
+  // fatias que ainda não foram enviadas -- nunca perder batida por erro de rede.
+  const falhaDeTransporte = (err: unknown, naoEnviados: OfflineRegistro[]) => {
     loggerService.error(
       '[OfflineSync] Falha na comunicação com o servidor',
-      { queueLength: queue.length },
+      { queueLength: queue.length, naoEnviados: naoEnviados.length },
       err instanceof Error ? err : new Error(String(err))
     );
-    return { synced: 0, errors: queue.length, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 };
+    remaining.push(...naoEnviados);
+    errors += naoEnviados.length;
+  };
+
+  for (let f = 0; f < fatias.length; f++) {
+    const fatia = fatias[f];
+    let data: OfflineSyncResponse;
+    try {
+      const resposta = (await supabase.functions.invoke('processar-ponto-offline', {
+        body: { registros: fatia },
+      })) as { data: OfflineSyncResponse; error: { message: string } | null };
+      if (resposta.error) throw resposta.error;
+      data = resposta.data;
+    } catch (err: unknown) {
+      falhaDeTransporte(err, fatias.slice(f).flat());
+      break;
+    }
+
+    if (!data?.success) {
+      errors += fatia.length;
+      remaining.push(...fatia);
+      continue;
+    }
+
+    synced += data.success_count ?? (Number(data.success) || 0);
+    // Recusas definitivas (relógio da unidade ou fora da janela) NÃO voltam à
+    // fila e não contam como erro: o servidor as recusou de propósito.
+    const recusas = (data.rejected_usa_relogio?.length ?? 0) + (data.rejected_fora_da_janela?.length ?? 0);
+    recusadasRelogio += data.rejected_usa_relogio?.length ?? 0;
+    foraDaJanela += data.rejected_fora_da_janela?.length ?? 0;
+    retroativas += data.marcadas_para_conferencia?.length ?? 0;
+    errors += Math.max(0, (data.error_count || data.errors || 0) - recusas);
+
+    // Mantém na fila apenas os registros desta fatia que falharam de verdade.
+    const definitivas = new Set(
+      [...(data.rejected_usa_relogio ?? []), ...(data.rejected_fora_da_janela ?? [])]
+        .map((r) => r.id)
+        .filter((id): id is string => !!id)
+    );
+    const failedIds = new Set((data.details ?? []).map((d) => d.id));
+    for (const item of fatia) {
+      if (failedIds.has(item.id) && !definitivas.has(item.id)) remaining.push(item);
+    }
+  }
+
+  if (synced === 0 && errors > 0 && remaining.length === fatias.flat().length) {
+    // Nada entrou: não regravar fila, só reportar (comportamento anterior).
+    await (await import('./pontoMonitorService')).pontoMonitorService.trackOfflineSync(synced, errors);
+    return { synced, errors, recusadasRelogio, foraDaJanela, retroativas };
   }
   // Notificar monitoramento sobre conclusão
   await (await import('./pontoMonitorService')).pontoMonitorService.trackOfflineSync(synced, errors);
