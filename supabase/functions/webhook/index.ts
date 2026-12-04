@@ -132,7 +132,9 @@ serve(async (req: Request): Promise<Response> => {
     // Auditoria do recebimento (event_id UNIQUE serve como lock lógico contra corridas)
     // Auditoria do recebimento (event_id UNIQUE serve como lock lógico contra corridas).
     // Redigimos headers sensíveis para evitar vazar tokens em logs/DB.
-    const { error: insertErr } = await supabase.from('webhook_logs').insert({
+    const { data: logInserido, error: insertErr } = await supabase
+      .from('webhook_logs')
+      .insert({
       event_id: webhookData.event_id,
       evento: webhookData.event,
       payload: webhookData,
@@ -140,9 +142,9 @@ serve(async (req: Request): Promise<Response> => {
       status: 'received',
       version: webhookData.version,
       tentativa: 1,
-    });
-
-
+      })
+      .select('id')
+      .maybeSingle();
 
     // Se corrida entre 2 workers → conflito de UNIQUE → tratamos como replay
     if (insertErr && (insertErr.code === '23505' || /duplicate|unique/i.test(insertErr.message))) {
@@ -156,7 +158,11 @@ serve(async (req: Request): Promise<Response> => {
       return createErrorResponse('Erro ao registrar webhook', 500, 'LOG_ERROR');
     }
 
-    // Lógica de versionamento
+    // Etapa 083 do QA: `webhook_logs` é trilha append-only (trg_webhook_logs_no_update),
+    // então o UPDATE que marcava 'processed'/'failed' sempre falhava e o erro era
+    // engolido — todo evento ficava eternamente em 'received'. O desfecho passa a ser
+    // escrito em `auditoria` (etapa 084), que aceita escrita e já é lida pelo painel.
+    const logId = logInserido?.id ?? webhookData.event_id;
     let result;
     try {
       if (webhookData.version === 'v2') {
@@ -164,31 +170,103 @@ serve(async (req: Request): Promise<Response> => {
       } else {
         result = await processWebhookV1(webhookData, supabase);
       }
-      await supabase.from('webhook_logs').update({ status: 'processed' }).eq('event_id', webhookData.event_id);
     } catch (procErr) {
-      await supabase.from('webhook_logs').update({
-        status: 'failed',
-        erro: (procErr as Error).message
-      }).eq('event_id', webhookData.event_id);
+      await registrarDesfecho(supabase, logId, webhookData, 'WEBHOOK_FALHOU', (procErr as Error).message);
       throw procErr;
     }
 
+    // Etapa 085: nada de negócio é processado por esta função hoje. Responder 200
+    // fazia o sistema externo acreditar que o evento foi aplicado no DP.
+    const acao = result.processed ? 'WEBHOOK_PROCESSADO' : 'WEBHOOK_RECEBIDO_NAO_PROCESSADO';
+    await registrarDesfecho(supabase, logId, webhookData, acao, null);
+
     return new Response(
-      JSON.stringify({ success: true, data: result, version: webhookData.version, event_id: webhookData.event_id }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } }
+      JSON.stringify({
+        success: true,
+        processed: result.processed,
+        data: result,
+        version: webhookData.version,
+        event_id: webhookData.event_id,
+        status: result.status,
+        aviso: result.aviso,
+      }),
+      {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+        status: result.processed ? 200 : 202,
+      }
     );
   });
 });
 
 
 
-async function processWebhookV1(body: any, supabase: any) {
-  console.log('Processando Webhook V1:', body.event);
-  return { status: 'processed_v1', event: body.event };
+/**
+ * Etapa 084 do QA — desfecho durável do webhook.
+ *
+ * `webhook_logs` é append-only (não aceita UPDATE), então o desfecho vai para
+ * `auditoria`, que é lida pelo painel de auditoria. Só campos de controle:
+ * event_id, evento, versão e o motivo da falha — nunca o payload, que pode
+ * trazer dado pessoal.
+ *
+ * Sem PII: `dados_novos` carrega apenas identificadores e a mensagem de erro.
+ */
+export async function registrarDesfecho(
+  supabase: any,
+  logId: string,
+  body: { event_id: string; event: string; version?: string },
+  acao: 'WEBHOOK_PROCESSADO' | 'WEBHOOK_FALHOU' | 'WEBHOOK_RECEBIDO_NAO_PROCESSADO',
+  motivo: string | null
+): Promise<void> {
+  const { error } = await supabase.from('auditoria').insert({
+    acao,
+    entidade: 'webhook_logs',
+    entidade_id: logId,
+    dados_novos: {
+      event_id: body.event_id,
+      evento: body.event,
+      version: body.version,
+      ...(motivo ? { motivo } : {}),
+    },
+  });
+  // Falha ao escrever a trilha não pode ser silenciosa, mas também não pode
+  // transformar um evento já respondido em erro: registra e segue.
+  if (error) {
+    console.error('Falha ao registrar desfecho do webhook em auditoria', {
+      acao,
+      event_id: body.event_id,
+      error: error.message,
+    });
+  }
 }
 
-async function processWebhookV2(body: any, supabase: any) {
-  console.log('Processando Webhook V2:', body.event);
+/**
+ * Etapa 085 do QA — o que esta função faz e o que falta.
+ *
+ * Recebe o evento, valida HMAC/timestamp, bloqueia replay por `event_id` e
+ * registra em `webhook_logs` + `auditoria`. NÃO aplica o evento em nenhuma
+ * tabela de RH: os eventos candidatos (admissão, desligamento, férias,
+ * afastamento) ainda não têm contrato acordado com o emissor, e gravar dado de
+ * RH com regra inventada é pior que não gravar. Por isso a resposta é 202 com
+ * `processed: false`, para o emissor não achar que houve processamento.
+ */
+export async function processWebhookV1(body: any, supabase: any) {
+  console.log('Webhook V1 recebido, sem processamento automático:', body.event);
+  return {
+    status: 'recebido_nao_processado',
+    event: body.event,
+    processed: false,
+    aviso: 'Evento registrado para auditoria; nenhum processamento automático está implementado.',
+  };
+}
+
+export async function processWebhookV2(body: any, supabase: any) {
+  console.log('Webhook V2 recebido, sem processamento automático:', body.event);
   // V2 pode ter campos extras ou lógica diferente
-  return { status: 'processed_v2', event: body.event, metadata: { processed_at: new Date().toISOString() } };
+  return {
+    status: 'recebido_nao_processado',
+    event: body.event,
+    processed: false,
+    aviso: 'Evento registrado para auditoria; nenhum processamento automático está implementado.',
+    metadata: { received_at: new Date().toISOString() },
+  };
 }

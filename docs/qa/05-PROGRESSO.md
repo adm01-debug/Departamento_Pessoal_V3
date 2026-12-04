@@ -414,18 +414,18 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência: GlobalAuditLogTab e SSTRiscosTab corrigidos (auditoria-global-erro, sst-riscos-erro). src/tests/estado-erro-varredura.test.ts 2/2 com cota explícita (46 páginas ainda sem isError) + lista das 9 telas concluídas. estado-erro-componentes-078.test.tsx 2/2 e os testes antigos dos dois componentes seguem verdes (17/17 no conjunto).
 - [x] **079** — Desligar o mock visual que inventa progresso no ciclo de avaliação — onda 2 — alta — merge direto — depende de: —
   - evidência:
-- [ ] **080** — Parar de perder batidas enfileiradas durante a sincronização do ponto offline — onda 2 — alta — merge direto — depende de: —
-  - evidência:
-- [ ] **081** — Impedir que duas abas sincronizem a mesma fila de ponto ao mesmo tempo — onda 2 — alta — merge direto — depende de: 080
-  - evidência:
-- [ ] **082** — Preservar a fila de ponto quando a descriptografia falha — onda 2 — alta — merge direto — depende de: 080
-  - evidência:
-- [ ] **083** — Webhook: parar de engolir o erro do registro de desfecho — onda 2 — alta — merge direto — depende de: —
-  - evidência:
-- [ ] **084** — Registrar o desfecho do webhook em auditoria, que aceita escrita — onda 2 — alta — merge direto — depende de: 083
-  - evidência:
-- [ ] **085** — Webhook de entrada: parar de responder 'processado' quando nada é processado — onda 2 — alta — merge direto — depende de: 083
-  - evidência:
+- [x] **080** — Parar de perder batidas enfileiradas durante a sincronização do ponto offline — onda 2 — alta — merge direto — depende de: —
+  - evidência: já corrigido em #961 (de12a7aec2) — `gravarFilaPreservando` relê a fila depois do await e `removerEnviados` só apaga o que foi enviado; testes `pontoOfflineService.merge.test.ts` passando.
+- [x] **081** — Impedir que duas abas sincronizem a mesma fila de ponto ao mesmo tempo — onda 2 — alta — merge direto — depende de: 080
+  - evidência: já corrigido em #961 (de12a7aec2) — lock de sincronização no serviço; `pontoOfflineService.lock.test.ts` passando (suíte do serviço: 7/7).
+- [x] **082** — Preservar a fila de ponto quando a descriptografia falha — onda 2 — alta — merge direto — depende de: 080
+  - evidência: já corrigido em #961 (de12a7aec2) — `preservarFilaIlegivel` mantém a fila quando a descriptografia falha e `limparFotosOrfas` limpa só as fotos órfãs.
+- [x] **083** — Webhook: parar de engolir o erro do registro de desfecho — onda 2 — alta — merge direto — depende de: —
+  - evidência: `supabase/functions/webhook/index.ts` — os dois `update` em `webhook_logs` (append-only) foram removidos; cada tentativa e falha agora chama `registrarDesfecho`. Teste `desfecho_083_085_test.ts` 3/3; na versão anterior o arquivo nem compila (função inexistente).
+- [x] **084** — Registrar o desfecho do webhook em auditoria, que aceita escrita — onda 2 — alta — merge direto — depende de: 083
+  - evidência: desfecho gravado em `auditoria` (`acao` WEBHOOK_*_, `entidade='webhook_logs'`, `entidade_id` = id do log, `dados_novos` só com event_id/evento/version/motivo — sem payload). `auditoria` tem `GRANT ALL` para service_role e gatilhos apenas de UPDATE/DELETE.
+- [x] **085** — Webhook de entrada: parar de responder 'processado' quando nada é processado — onda 2 — alta — merge direto — depende de: 083
+  - evidência: V1/V2 retornam `status='recebido_nao_processado'`, `processed:false` e o HTTP passa a ser 202; o cabeçalho da função lista o que falta para processar eventos de RH.
 - [ ] **086** — Tirar das telas os selos que prometem o que o sistema não faz (webhooks e conciliação eSocial) — onda 2 — média — merge direto — depende de: —
   - evidência:
 - [ ] **087** — Implementar o despachante de webhooks de saída e reabilitar o cadastro — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 086
