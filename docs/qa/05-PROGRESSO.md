@@ -671,7 +671,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **167** — Ligar convite e desativação de acesso na tela de Usuários — onda 4 — média — merge direto — depende de: 166
   - evidência:
-- [ ] **168** — Tornar "Empresa Ativa" um controle de verdade no cadastro da empresa — onda 4 — média — merge direto — depende de: —
+- [x] **168** — Tornar "Empresa Ativa" um controle de verdade no cadastro da empresa — onda 4 — média — merge direto — depende de: —
+  - evidência: `EmpresaFormPage.tsx` troca o `ShieldCheck` decorativo por `Switch` ligado ao formulário (`checked={watch('ativa')}` + `setValue('ativa', v, { shouldDirty: true })`), sem mexer no nome da coluna (`ativa`, não `ativo`). `EmpresasPage.tsx` marca a inativa com ícone `Ban` e texto em `destructive`. O `EmpresaSwitcher.tsx:31` já filtrava `e.ativa`, então a inativação passa a ter efeito nos seletores. **Decisão registrada:** inativação, não exclusão — apagar empresa derruba em cascata folha, ponto, documentos e eSocial de anos, que são obrigação legal de guarda. `EmpresaFormPage.test.tsx` 3/3 (novo). eslint e `tsc` limpos.
   - evidência:
 - [ ] **169** — Fazer os seletores de cadastro pararem de oferecer departamento inativo — onda 4 — média — merge direto — depende de: —
   - evidência:

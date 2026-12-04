@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
-import { Building2, Edit, Users } from 'lucide-react';
+import { Building2, Edit, Users, Ban } from 'lucide-react';
+import { cn } from '@/lib/utils';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useTodasEmpresas } from '@/hooks/useTodasEmpresas';
@@ -87,8 +88,15 @@ export default function EmpresasPage() {
             </CardHeader>
             <CardContent>
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-1.5 text-sm text-muted-foreground font-body">
-                  <Users className="h-4 w-4" />
+                {/* QA 168: a inativa precisa ficar visualmente distinta — ela some dos
+                    seletores, e sem o selo parece que a empresa foi apagada. */}
+                <div
+                  className={cn(
+                    'flex items-center gap-1.5 text-sm font-body',
+                    empresa.ativa !== false ? 'text-muted-foreground' : 'text-destructive'
+                  )}
+                >
+                  {empresa.ativa !== false ? <Users className="h-4 w-4" /> : <Ban className="h-4 w-4" />}
                   <span>Status: {empresa.ativa !== false ? 'Ativa' : 'Inativa'}</span>
                 </div>
                 <Button

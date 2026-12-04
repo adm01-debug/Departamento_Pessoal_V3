@@ -23,6 +23,7 @@ import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Badge } from '@/components/ui/badge';
 import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 import { useFormGuard } from '@/hooks/useFormGuard';
 import { useServerValidation } from '@/hooks/useServerValidation';
 
@@ -225,12 +226,21 @@ export default function EmpresaFormPage() {
                           Define se a empresa aparece nos filtros e dashboards
                         </p>
                       </div>
-                      <ShieldCheck
-                        className={cn(
-                          'h-6 w-6 transition-colors',
-                          watch('ativa') ? 'text-success' : 'text-muted-foreground/30'
-                        )}
-                      />
+                      {/* QA 168 (UI-14): era só ícone — `ativa` nunca saía de `true` e
+                          empresa cadastrada por engano ficava para sempre nos seletores. */}
+                      <div className="flex items-center gap-2">
+                        <ShieldCheck
+                          className={cn(
+                            'h-5 w-5 transition-colors',
+                            watch('ativa') ? 'text-success' : 'text-muted-foreground/30'
+                          )}
+                        />
+                        <Switch
+                          checked={watch('ativa')}
+                          onCheckedChange={(v) => setValue('ativa', v, { shouldDirty: true })}
+                          aria-label="Empresa ativa"
+                        />
+                      </div>
                     </div>
                   </div>
                 </CardContent>
