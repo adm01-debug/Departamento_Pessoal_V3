@@ -724,7 +724,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **186** — Remover as funções de benefícios e jornada que duplicam a regra que roda de verdade — onda 4 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência: 3 cópias sem consumidor removidas de `beneficios.ts` (salário-família, banco de horas, consignado; par vivo citado no QA-186). `calcularAdicionalNoturno` e `calcularDescontoVT` foram **mantidas** — `folhaCompleta.ts:5,8` as usa. Contrato 132 reescrito comparando edge × lote. Vitest 431/432 (falha herdada em `calculoFerias`), tsc 70 herdados, eslint e build verdes.
   - evidência:
-- [ ] **187** — Levantar o que realmente está agendado no banco canônico — onda 4 — média — merge direto — depende de: —
+- [x] **187** — Levantar o que realmente está agendado no banco canônico — onda 4 — média — merge direto — depende de: —
+  - evidência: medido na Management API (não em migration): **42 jobs, 42 ativos, 0 falhas em 24 h**. Só **3 duplicatas** restam (`purge_expired_idempotency_keys`, `cleanup_security_logs`) — as outras 2 do plano já foram limpas. `refresh-passivo-23h` **não** deve voltar: a função não existe e a view é comum, não materializada (0 linhas). `training-image-dispatch` **não** deve voltar: `vault.secrets` sem segredo. Tabela completa no QA-187.
   - evidência:
 - [ ] **188** — Desduplicar os agendamentos e decidir a reativação dos que ficaram comentados — onda 4 — média — APROVAÇÃO DO DONO — depende de: 187
   - evidência:

@@ -418,3 +418,43 @@ salário-família + `describe` de banco de horas). Nenhum número do caminho viv
 **Prova:** `npx vitest run src/calculators src/utils/__tests__/{folhaCalc,calculoFerias}.test.ts` =
 **431/432** — a única falha é **herdada** (`calculoFerias.test.ts`, abono 666.66 × 666.67, arquivo não
 tocado aqui). `tsc` nos 70 herdados, `eslint src/calculators/` limpo, `npm run build` verde.
+
+### QA-187 — o que realmente está agendado (medido no banco, 04/12/2026)
+
+Medição feita na Management API do projeto `frjbfeamybqsejlvmqbl` (`cron.job`, `cron.job_run_details`,
+`pg_proc`, `pg_extension`, `vault.secrets`) — não em migration, porque declaração em migration não prova o
+que roda.
+
+**Placar: 42 jobs, 42 ativos, 0 falhas em 24 h.** O plano previa cinco rotinas duplicadas; **só três
+sobreviveram** — as outras já haviam sido limpas por migrations posteriores. Nenhum job desagendado por
+engano.
+
+**Duplicatas reais — mesma função, dois nomes ativos:**
+
+| Função chamada | Fica | Sai | Horário |
+| --- | --- | --- | --- |
+| `purge_expired_idempotency_keys()` | `purge-idempotency-daily` | `purge_expired_idempotency_keys_daily` | 03:00 × 03:15 |
+| `cleanup_security_logs()` | `cleanup-security-logs-daily` | `cleanup-rate-limits-daily` | **ambos 03:30** |
+| — (rotina separada) | `cleanup-ciencia-rate-limits` | — | 07:00, chama `cleanup_ciencia_rate_limits()`, **não** é duplicata |
+
+Atenção: o nome `cleanup-rate-limits-daily` **mente** — ele chama `cleanup_security_logs()`, não
+`purge_rate_limits()`. A limpeza de rate limit de verdade é `purge-rate-limits-hourly` (`purge_rate_limits(86400)`),
+que está fora do achado e não deve ser tocada.
+
+**Os dois agendamentos comentados — nenhum dos dois existe em `cron.job`:**
+
+- `refresh-passivo-23h`: **não reagendar.** A função `refresh_passivo_trabalhista` não existe no banco
+  (`pg_proc` não a encontra) e `refresh_dashboard_mvs` não menciona `passivo`. Logo não há nada que esteja
+  rodando para "atualizar" a view. E a view `vw_passivo_trabalhista_consolidado` **não é materializada**: é
+  uma `view` comum (`relkind = 'v'`) sobre `colaboradores` e `periodos_aquisitivos` — calcula no momento da
+  leitura, sempre fresca. Reativar o job não desatualiza nem atualiza nada; hoje ela devolve **0 linhas**
+  (sem período aquisitivo vencido na base), então o "número velho" do achado é **descartado**: o risco do
+  achado DB-14 não se materializou.
+- `training-image-dispatch`: **não reagendar.** `pg_net` está instalada (0.20.4), mas o `vault.secrets` não
+  tem nenhum segredo `%training%` nem `%service_role%` (0 linhas). Reagendar faria o job falhar a cada 2
+  minutos e encher `cron.job_run_details`. Se a automação de imagem de treinamento for retomada, o caminho é
+  configurar o segredo primeiro (ação do dono) e só depois agendar.
+
+**Entrada obrigatória da etapa 188:** a única migration autorizada a desagendar é a remoção de
+`purge_expired_idempotency_keys_daily` e `cleanup-rate-limits-daily`, com `schedule` de origem 03:15 e 03:30
+respectivamente (para rollback). Nada mais entra.
