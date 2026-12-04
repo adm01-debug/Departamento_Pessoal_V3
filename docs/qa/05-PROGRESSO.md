@@ -430,12 +430,12 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência: selo do webhook passou a ler o registro (`ativo`/`ultimo_envio`/`ultimo_status`) em `ConfigPanels.tsx` — sem entrega diz "Sem entrega", falha mostra o código; badge da página de Integrações virou "Sob demanda" e a aba do eSocial diz "(indisponível)". Teste `webhook-selo-086.test.tsx` 4/4 e `ConfigPanels.test.tsx` 16/16 (os 4 novos falham na versão anterior). O despachante `disparo-webhooks` já existe (#916) e o botão "Novo Webhook" já está habilitado.
 - [ ] **087** — Implementar o despachante de webhooks de saída e reabilitar o cadastro — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 086
   - evidência:
-- [ ] **088** — Parar de chamar 'protocolo' o identificador interno das guias na tela — onda 2 — alta — merge direto — depende de: —
-  - evidência:
-- [ ] **089** — Gravar status e identificador que não afirmem transmissão ao governo — onda 2 — alta — merge direto — depende de: 088
-  - evidência:
-- [ ] **090** — Marcar como não pagável a guia gravada sem código de barras — onda 2 — alta — merge direto — depende de: 088
-  - evidência:
+- [x] **088** — Parar de chamar 'protocolo' o identificador interno das guias na tela — onda 2 — alta — merge direto — depende de: —
+  - evidência: coluna virou "Identificador interno" e o toast de cópia também; os dois caminhos de geração (edge e `gerarGuiasServidor`) agora dizem que é lançamento interno de RH sem código de barras. `grep -rn 'Protocolo GFD' src/` sem resultado; 8/8 nos dois testes da página.
+- [x] **089** — Gravar status e identificador que não afirmem transmissão ao governo — onda 2 — alta — merge direto — depende de: 088
+  - evidência: `fgts-digital` grava `status='calculada'` e identificador `LOCAL-FGD-…` (log `GERACAO_LOCAL`); `gerar-guias` grava `LOCAL-GUIA-…` mantendo `pendente`. Na tabela, `transmitida` saiu e `calculada`/`gerada` aparecem como "Calculada (não transmitida)" — nenhum relatório filtra por `gerada` no front, então nenhuma guia some.
+- [x] **090** — Marcar como não pagável a guia gravada sem código de barras — onda 2 — alta — merge direto — depende de: 088
+  - evidência: `GuiasTable` ganhou coluna Pagamento: sem `codigo_barras` mostra "Sem código de barras — não pagável" e a guia continua visível. Teste `guias-sem-codigo-barras-090.test.tsx` 2/2.
 - [ ] **091** — Montar código de barras e linha digitável FEBRABAN para a guia de arrecadação — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 090
   - evidência:
 - [ ] **092** — eSocial: impedir que o modo simulado passe por transmissão e rotular protocolos de sandbox — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —

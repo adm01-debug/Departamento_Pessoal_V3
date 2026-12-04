@@ -2,7 +2,7 @@ import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { CheckCircle } from 'lucide-react';
+import { AlertTriangle, CheckCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
 export type GuiaTabela = 'guias_fgts' | 'guias_inss';
@@ -13,6 +13,8 @@ export type GuiaLinha = {
   valor_total: number | null;
   data_vencimento: string | null;
   status: string | null;
+  /** Nulo = guia ainda não tem código de barras FEBRABAN, logo não é pagável. */
+  codigo_barras?: string | null;
 };
 
 const statusColors: Record<string, string> = {
@@ -45,13 +47,14 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
             <TableHead className="font-display">Valor</TableHead>
             <TableHead className="font-display">Vencimento</TableHead>
             <TableHead className="font-display">Status</TableHead>
+            <TableHead className="font-display">Pagamento</TableHead>
             <TableHead className="font-display">Ações</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {guias.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={5} className="text-center text-muted-foreground py-8 font-body">
+              <TableCell colSpan={6} className="text-center text-muted-foreground py-8 font-body">
                 {emptyMessage}
               </TableCell>
             </TableRow>
@@ -82,6 +85,18 @@ export function GuiasTable({ guias, tabela, emptyMessage, onMarcarPaga }: GuiasT
                     >
                       {vencida ? 'Vencida' : g.status ? g.status.charAt(0).toUpperCase() + g.status.slice(1) : '—'}
                     </Badge>
+                  </TableCell>
+                  <TableCell className="text-xs font-body" data-testid={`guia-pagamento-${g.id}`}>
+                    {g.codigo_barras ? (
+                      <span className="text-muted-foreground font-mono">{g.codigo_barras}</span>
+                    ) : (
+                      // Etapa 090 do QA: sem código de barras a guia não pode ser
+                      // paga em banco nenhum — dizer isso evita imprimir e ir ao banco.
+                      <span className="text-warning inline-flex items-center gap-1">
+                        <AlertTriangle className="h-3 w-3" />
+                        Sem código de barras — não pagável
+                      </span>
+                    )}
                   </TableCell>
                   <TableCell>
                     <div className="flex gap-1">

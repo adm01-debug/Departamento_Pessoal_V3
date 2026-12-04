@@ -284,7 +284,8 @@ serve(async (req: Request): Promise<Response> => {
 
       const dia = t === 'FGTS' ? 7 : 20;
       const venc = calcularVencimento(competencia, dia);
-      const protocolo = `GUIA-${t}-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
+      // Etapa 089 do QA: identificador interno, sem cara de recibo do órgão.
+      const protocolo = `LOCAL-GUIA-${t}-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
       const payload = {
         tipo: t,
         competencia,

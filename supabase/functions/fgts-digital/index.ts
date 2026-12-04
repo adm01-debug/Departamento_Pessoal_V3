@@ -139,7 +139,10 @@ Deno.serve(async (req) => {
       valor_centavos: p.valor_total_centavos,
     }));
 
-    const protocolo = `FGD-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
+    // Etapa 089 do QA: nada é transmitido ao FGTS Digital (não há cliente do
+    // órgão), então o identificador é explicitamente LOCAL- e o status é
+    // `calculada`. Antes o prefixo FGD- e o status `gerada` imitavam um recibo.
+    const protocolo = `LOCAL-FGD-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
 
     const { data: guia, error: insErr } = await service
       .from('guias_fgts_digital')
@@ -149,7 +152,7 @@ Deno.serve(async (req) => {
         tipo: p.tipo,
         valor_total: p.valor_total_centavos / 100,
         vencimento: p.vencimento,
-        status: 'gerada',
+        status: 'calculada',
         gfd_protocolo: protocolo,
         gfd_data_geracao: new Date().toISOString(),
       })
@@ -160,7 +163,7 @@ Deno.serve(async (req) => {
     // Log específico
     await service.from('fgts_digital_logs').insert({
       guia_id: guia.id,
-      acao: 'GERACAO',
+      acao: 'GERACAO_LOCAL',
       detalhes: {
         protocolo,
         valor_centavos: p.valor_total_centavos,
