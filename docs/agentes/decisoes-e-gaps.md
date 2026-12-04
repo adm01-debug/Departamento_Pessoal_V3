@@ -1253,3 +1253,14 @@ aparece; "Tornar Admin" continua lá) · `tsc` e `eslint` limpos no arquivo.
 - Ordem: aplicar a 052 (projeção por papel) → dentro dela, registrar o acesso a PII na mesma transação → aí sim remover o `catch {}` do cliente.
 
 **(b) opção (ii) — token em POST em vez de path — também é decisão do dono:** muda o fluxo jurídico de assinatura (link enviado por e-mail deixa de ser clicável direto). A opção (i), feita aqui, reduz o vazamento sem mudar fluxo.
+
+## QA-058 — Bypass de MFA do E2E só vale em desenvolvimento
+
+**Achado CI-19 / FA-12.** `VITE_E2E_BYPASS_MFA=true` marcada por engano no painel da Vercel desligava o segundo fator de **todos** os usuários, inclusive nas rotas de admin, sem aviso.
+
+- Novo `src/lib/e2eBypassMfa.ts`: `bypassMfaAtivo()` = `import.meta.env.DEV === true && valor === 'true'`. As quatro ocorrências (`ProtectedRoute.tsx:24,33` e `MfaGate.tsx:97,107`) passaram a chamar o helper.
+- **Não quebrou o E2E:** o Playwright sobe o app com `npm run dev` (`playwright.config.ts:117`), que roda em modo development — `DEV` é `true`. O `VITE_E2E_BYPASS_MFA: 'true'` do `e2e.yml:146` continua funcionando.
+- **Prova no bundle de produção:** build com `VITE_E2E_BYPASS_MFA=true` gerou `function SH(){return CH(!1,`true`)}` e `function CH(e,t){return e===!0&&t===`true`}` — o `DEV` foi inlinado como `!1`, então a função devolve `false` em produção.
+- Configuração inválida (variável definida fora de dev) agora **grita**: `console.error` na carga do módulo, que vai para o Sentry. Não muda comportamento, só torna o erro visível.
+- `VITE_E2E_BYPASS_MFA` documentada no `.env.example` com aviso explícito.
+- **Pendente do dono (regra 8):** o gate em `scripts/audit-security-config.mjs`/`deploy.yml` (falhar o build se a variável existir) é arquivo de CI; e conferir `vercel env ls production | grep VITE_E2E_BYPASS_MFA` no painel.

@@ -14,6 +14,7 @@
  * mesmas condicoes e o mesmo fail-closed.
  *
  * A unica porta de saida continua sendo `VITE_E2E_BYPASS_MFA`, que ja existia
+ * e agora so vale em build de desenvolvimento (`@/lib/e2eBypassMfa`),
  * na main e serve a suite de E2E. A branch `muri`, de onde vem a ideia desta
  * extracao, tinha TAMBEM um bypass por lista de e-mail fixa no codigo; isso
  * NAO foi trazido.
@@ -27,6 +28,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { loggerService } from '@/services/loggerService';
 import { useAuth } from '@/hooks/useAuth';
+import { bypassMfaAtivo } from '@/lib/e2eBypassMfa';
 
 // 'pending-challenge' = enrolled but aal1 session — must complete TOTP before access
 type MfaState = 'checking' | 'verified' | 'pending-challenge' | 'missing';
@@ -93,7 +95,7 @@ export function MfaGate({ children }: { children: React.ReactNode }) {
   const { user, isReady } = useAuth();
   const navigate = useNavigate();
   const [mfaState, setMfaState] = useState<MfaState>(
-    import.meta.env.VITE_E2E_BYPASS_MFA === 'true' ? 'verified' : 'checking'
+    bypassMfaAtivo() ? 'verified' : 'checking'
   );
   const [factorId, setFactorId] = useState('');
   const [totpCode, setTotpCode] = useState('');
@@ -103,7 +105,7 @@ export function MfaGate({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     if (!isReady || !user) return;
-    if (import.meta.env.VITE_E2E_BYPASS_MFA === 'true') return;
+    if (bypassMfaAtivo()) return;
 
     let cancelled = false;
     supabase.auth.mfa

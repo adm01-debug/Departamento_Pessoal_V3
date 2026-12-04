@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { motion } from 'framer-motion';
 import { loggerService } from '@/services/loggerService';
+import { bypassMfaAtivo } from '@/lib/e2eBypassMfa';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -20,7 +21,7 @@ type MfaGate = 'checking' | 'ok' | 'pending-challenge' | 'indisponivel';
 
 export function ProtectedRoute({ children }: ProtectedRouteProps) {
   const { user, isReady, loading } = useAuth();
-  const [mfaGate, setMfaGate] = useState<MfaGate>(import.meta.env.VITE_E2E_BYPASS_MFA === 'true' ? 'ok' : 'checking');
+  const [mfaGate, setMfaGate] = useState<MfaGate>(bypassMfaAtivo() ? 'ok' : 'checking');
   const [factorId, setFactorId] = useState('');
   const [totpCode, setTotpCode] = useState('');
   const [challengeLoading, setChallengeLoading] = useState(false);
@@ -29,7 +30,7 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
 
   useEffect(() => {
     if (!isReady || !user) return;
-    if (import.meta.env.VITE_E2E_BYPASS_MFA === 'true') return;
+    if (bypassMfaAtivo()) return;
 
     let cancelled = false;
     supabase.auth.mfa

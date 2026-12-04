@@ -291,7 +291,8 @@ limpos no front; `node scripts/audit-migration-style.mjs` ✅ 277; `actionlint` 
   - evidência:
 - [ ] **057** — Impedir que `EXTRA_ALLOWED_ORIGINS` e `EXTRA_ALLOWED_LOCAL_PORTS` afrouxem o CORS de produção — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **058** — Travar o bypass de MFA do E2E a builds de desenvolvimento e barrá-lo no CI — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+- [~] **058** — Travar o bypass de MFA do E2E a builds de desenvolvimento e barrá-lo no CI — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência parcial: `src/lib/e2eBypassMfa.ts` exige `import.meta.env.DEV`; as 4 ocorrências usam o helper; bundle de produção provado com `CH(!1,`true`)` → `false`; `.env.example` documentado; 10/10 testes (`decidirBypass`/`decidirInvalido`). Gate em `audit-security-config.mjs`/`deploy.yml` pendente (regra 8 — CI).
   - evidência:
 - [ ] **059** — Tirar do repositório a credencial versionada, fechar o `.gitignore` e varrer o histórico — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
