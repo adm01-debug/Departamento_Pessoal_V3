@@ -9,19 +9,16 @@ import {
   calcularInsalubridade,
   calcularDescontoVT,
   calcularPensaoAlimenticia,
-  calcularSalarioFamilia,
   calcularSalarioMaternidade,
   calcularAuxilioDoenca,
   calcularSobreaviso,
   calcularProntidao,
   calcularGratificacao,
   calcularComissao,
-  calcularBancoHoras,
   calcularMedias,
   calcularLiquido,
   calcularDiarias,
   calcularQuilometragem,
-  calcularEmprestimoConsignado,
   calcularAdicionalTransferencia,
 } from '../beneficios';
 
@@ -150,16 +147,6 @@ describe('calcularPensaoAlimenticia', () => {
   });
 });
 
-describe('calcularSalarioFamilia', () => {
-  it('returns 0 for high salary', () => {
-    expect(calcularSalarioFamilia(10000, 2)).toBe(0);
-  });
-
-  it('returns benefit for eligible salary', () => {
-    expect(calcularSalarioFamilia(1500, 1)).toBeGreaterThan(0);
-  });
-});
-
 describe('calcularSalarioMaternidade', () => {
   it('is daily salary times dias', () => {
     const result = calcularSalarioMaternidade(3000, 120);
@@ -206,18 +193,6 @@ describe('calcularComissao', () => {
   });
 });
 
-describe('calcularBancoHoras', () => {
-  it('calculates saldo correctly', () => {
-    const result = calcularBancoHoras(['10:00', '5:30'], ['2:00']);
-    expect(result.saldo).toBeGreaterThan(0);
-  });
-
-  it('formats saldo as hh:mm', () => {
-    const result = calcularBancoHoras(['08:00'], ['06:00']);
-    expect(result.saldoFormatado).toBe('2:00');
-  });
-});
-
 describe('calcularMedias', () => {
   it('returns correct average', () => {
     expect(calcularMedias([100, 200, 300])).toBeCloseTo(200, 1);
@@ -255,18 +230,6 @@ describe('calcularQuilometragem', () => {
 
   it('uses custom rate', () => {
     expect(calcularQuilometragem(100, 2.0)).toBeCloseTo(200, 1);
-  });
-});
-
-describe('calcularEmprestimoConsignado', () => {
-  it('margem is 35% of liquido', () => {
-    const result = calcularEmprestimoConsignado(3000, 500);
-    expect(result.margemDisponivel).toBeCloseTo(3000 * 0.35 - 500, 1);
-  });
-
-  it('margem never goes negative', () => {
-    const result = calcularEmprestimoConsignado(1000, 5000);
-    expect(result.margemDisponivel).toBe(0);
   });
 });
 

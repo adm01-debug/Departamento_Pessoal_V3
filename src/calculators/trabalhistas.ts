@@ -22,7 +22,6 @@ export {
   calcularAuxilioDoenca,
   calcularDiarias,
   calcularQuilometragem,
-  calcularBancoHoras,
   calcularMedias,
 } from './beneficios';
 export type { ParamsDecimo13, GrauInsalubridade } from './beneficios';

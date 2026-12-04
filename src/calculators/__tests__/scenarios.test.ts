@@ -15,10 +15,8 @@ import {
   calcularAdicionalNoturno,
   calcularSobreaviso,
   calcularProntidao,
-  calcularSalarioFamilia,
   calcularDescontoVT,
   calcularValeAlimentacao,
-  calcularBancoHoras,
   calcularInsalubridade,
   calcularPericulosidade,
 } from '../beneficios';
@@ -345,10 +343,6 @@ describe('Simulação — Horas extras, DSR e adicionais (robustez de divisor)',
 });
 
 describe('Simulação — Benefícios e descontos', () => {
-  it('salário-família zera acima do teto', () => {
-    expect(calcularSalarioFamilia(5000, 2)).toBe(0);
-    expect(calcularSalarioFamilia(1500, 2)).toBeGreaterThan(0);
-  });
   it('desconto de VT limitado a 6% do salário', () => {
     expect(calcularDescontoVT(2000, 500)).toBeCloseTo(120, 2); // 6% de 2000
     expect(calcularDescontoVT(2000, 50)).toBeCloseTo(50, 2); // valor real menor
@@ -360,23 +354,6 @@ describe('Simulação — Benefícios e descontos', () => {
   it('insalubridade e periculosidade finitas e positivas', () => {
     expect(calcularInsalubridade('maximo')).toBeGreaterThan(0);
     expect(calcularPericulosidade(3000)).toBeCloseTo(900, 2);
-  });
-});
-
-describe('Simulação — Banco de horas (saldo positivo/negativo/zerado)', () => {
-  it('saldo positivo formatado corretamente', () => {
-    const r = calcularBancoHoras(['08:00', '02:30'], ['01:00']);
-    expect(r.saldo).toBe(8 * 60 + (2 * 60 + 30) - 60); // 630 - 60 = 570
-    expect(r.saldoFormatado).toBe('9:30');
-  });
-  it('saldo negativo recebe sinal', () => {
-    const r = calcularBancoHoras(['01:00'], ['03:30']);
-    expect(r.saldo).toBeLessThan(0);
-    expect(r.saldoFormatado.startsWith('-')).toBe(true);
-  });
-  it('listas vazias => saldo 0', () => {
-    const r = calcularBancoHoras([], []);
-    expect(r.saldo).toBe(0);
   });
 });
 

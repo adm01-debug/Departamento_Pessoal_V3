@@ -388,3 +388,33 @@ nenhum fluxo — decisão de negócio (o produto tem PLR?) pendente com o dono.
 `npx vitest run src/calculators src/utils/__tests__/{rescisaoCalc,folhaCalc}.test.ts` = **604/604**,
 `tsc` nos 70 herdados, `eslint src/calculators/` limpo, `npm run build` verde. Nenhum número do caminho
 vivo tocado.
+
+### QA-186 — funções de benefícios e jornada que não rodam
+
+**Decisão:** removidas as cópias de regra **sem consumidor** de `src/calculators/beneficios.ts`:
+`calcularSalarioFamilia`, `calcularBancoHoras`, `calcularEmprestimoConsignado`. Par vivo de cada uma,
+conferido no código: salário-família → `src/services/folha/calculoLoteService.ts:437-440` (por dependente
+com `para_salario_familia`) e edge `calcular-folha/index.ts:471-472`; banco de horas →
+`src/services/bancoHorasService.ts:33` (`listarDaEmpresa`, saldo por `saldo_atual` + trigger);
+consignado → `useMargemConsignavel` com `MARGEM_CONSIGNAVEL_TELA` (`NewLoanDialog.tsx:20`).
+
+**Divergência consciente do plano — 2 funções ficaram:**
+`calcularAdicionalNoturno` e `calcularDescontoVT` **têm consumidor**: `src/calculators/folhaCompleta.ts:5,8`
+os importa e usa em `:51,67,140`. Remover quebraria `folhaCompleta.test.ts` (17 casos). Ficam.
+
+**Achado novo, fora do escopo desta etapa:** `folhaCompleta.ts` não tem nenhum consumidor além do próprio
+teste (`grep folhaCompleta` em `src/` e `e2e/` só casa o arquivo e `__tests__/folhaCompleta.test.ts`). É uma
+biblioteca de cálculo de folha paralela ao motor real (`calculoLoteService` + edge `calcular-folha`), com 17
+testes verdes. Não removida: decidir se vira o motor único ou sai é mudança de arquitetura (regra "chame o
+dono"). Registrada como lacuna.
+
+**Teste preservado:** `salario-familia-132.test.ts` é o contrato da etapa 132 e a regra **continua viva** nos
+motores; foi reescrito para comparar o motor da edge com o do lote (a cópia em `calculators/` saiu), sem perder
+nenhum dos 4 casos.
+
+**Testes podados:** `beneficios.test.ts` (3 blocos das removidas) e `scenarios.test.ts` (1 `it` de
+salário-família + `describe` de banco de horas). Nenhum número do caminho vivo tocado.
+
+**Prova:** `npx vitest run src/calculators src/utils/__tests__/{folhaCalc,calculoFerias}.test.ts` =
+**431/432** — a única falha é **herdada** (`calculoFerias.test.ts`, abono 666.66 × 666.67, arquivo não
+tocado aqui). `tsc` nos 70 herdados, `eslint src/calculators/` limpo, `npm run build` verde.

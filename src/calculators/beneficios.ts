@@ -1,4 +1,11 @@
 // Cálculos de benefícios e adicionais
+//
+// QA 186: saíram daqui as cópias de regra sem consumidor. Onde cada uma roda:
+// salário-família -> `calculoLoteService.ts:437` (dependente com
+// `para_salario_familia`); banco de horas -> `bancoHorasService.ts`; consignado ->
+// `useMargemConsignavel` + `MARGEM_CONSIGNAVEL_TELA` (NewLoanDialog).
+// Ficam `calcularAdicionalNoturno` e `calcularDescontoVT`: `folhaCompleta.ts` os
+// importa. A fórmula da hora noturna reduzida é a mesma de `folhaCalc.ts:132-141`.
 import { SALARIO_MINIMO_2026, SALARIO_FAMILIA_TETO, SALARIO_FAMILIA_VALOR, VA_VR_MAX_DESCONTO_PAT } from './tabelas';
 import { calcularINSS, calcularIRRF } from './impostos';
 import { roundCents, somaCents } from '@/lib/money';
@@ -104,10 +111,6 @@ export function calcularDSR(totalVariaveis: number, diasUteis: number, domingosE
   return Math.trunc(valorDsr * 100) / 100;
 }
 
-// Etapa 134 do QA: hora noturna é reduzida — 52min30s (CLT art. 73 §1º) —, logo cada
-// hora civil noturna vale 60/52.5 horas para pagamento. Sem o fator, a tela
-// pagava 12,5% a menos que a folha (R$ 136,36 vs R$ 155,84 em 50h sobre R$ 3.000).
-// Mesma fórmula de `src/utils/folhaCalc.ts:135-141` e `calcular-folha/index.ts:445`.
 export function calcularAdicionalNoturno(
   salarioBase: number,
   horasNoturnas: number,
@@ -118,6 +121,11 @@ export function calcularAdicionalNoturno(
   return roundCents(valorHora * (60 / 52.5) * (percentual / 100) * horasNoturnas);
 }
 
+export function calcularDescontoVT(salarioBase: number, valorVTMensal: number): number {
+  const limiteDesconto = salarioBase * 0.06;
+  return Math.trunc(Math.min(valorVTMensal, limiteDesconto) * 100) / 100;
+}
+
 export function calcularPericulosidade(salarioBase: number): number {
   return Math.trunc(salarioBase * 0.3 * 100) / 100;
 }
@@ -126,11 +134,6 @@ export type GrauInsalubridade = 'minimo' | 'medio' | 'maximo';
 export function calcularInsalubridade(grau: GrauInsalubridade): number {
   const percentuais = { minimo: 0.1, medio: 0.2, maximo: 0.4 };
   return Math.trunc(SALARIO_MINIMO_2026 * percentuais[grau] * 100) / 100;
-}
-
-export function calcularDescontoVT(salarioBase: number, valorVTMensal: number): number {
-  const limiteDesconto = salarioBase * 0.06;
-  return Math.trunc(Math.min(valorVTMensal, limiteDesconto) * 100) / 100;
 }
 
 export function calcularValeAlimentacao(
@@ -156,11 +159,6 @@ export function calcularPensaoAlimenticia(baseCalculo: number, percentual: numbe
 // valor é arredondado por dependente. Antes este arquivo comparava o bruto e
 // truncava — remuneração variável perto do teto recebia o benefício em um cálculo
 // e não no outro.
-export function calcularSalarioFamilia(salarioBase: number, numeroDependentes: number): number {
-  if (salarioBase > SALARIO_FAMILIA_TETO) return 0;
-  return roundCents(SALARIO_FAMILIA_VALOR * numeroDependentes);
-}
-
 export function calcularSalarioMaternidade(salarioBase: number, diasLicenca = 120): number {
   return Math.trunc((salarioBase / 30) * diasLicenca * 100) / 100;
 }
@@ -200,20 +198,6 @@ export function calcularQuilometragem(km: number, valorPorKm = 1.2): number {
   return Math.trunc(km * valorPorKm * 100) / 100;
 }
 
-export function calcularBancoHoras(creditos: string[], debitos: string[]) {
-  const parseMinutos = (h: string) => {
-    const [hh, mm] = h.split(':').map(Number);
-    return (hh || 0) * 60 + (mm || 0);
-  };
-  const totalCreditos = creditos.reduce((a, c) => a + parseMinutos(c), 0);
-  const totalDebitos = debitos.reduce((a, d) => a + parseMinutos(d), 0);
-  const saldo = totalCreditos - totalDebitos;
-  const horas = Math.floor(Math.abs(saldo) / 60);
-  const minutos = Math.abs(saldo) % 60;
-  const saldoFormatado = `${saldo < 0 ? '-' : ''}${horas}:${minutos.toString().padStart(2, '0')}`;
-  return { totalCreditos, totalDebitos, saldo, saldoFormatado };
-}
-
 export function calcularMedias(valores: number[]): number {
   if (valores.length === 0) return 0;
   const soma = valores.reduce((acc, val) => acc + val, 0);
@@ -226,15 +210,4 @@ export function calcularLiquido(bruto: number, descontos: number): number {
 
 export function calcularAdicionalTransferencia(salarioBase: number, percentual = 25): number {
   return Math.trunc(salarioBase * (percentual / 100) * 100) / 100;
-}
-
-export function calcularEmprestimoConsignado(
-  salarioLiquido: number,
-  parcela: number
-): { parcela: number; margemDisponivel: number } {
-  const margemTotal = Math.trunc(salarioLiquido * 0.35 * 100) / 100;
-  return {
-    parcela,
-    margemDisponivel: Math.max(0, Math.trunc((margemTotal - parcela) * 100) / 100),
-  };
 }
