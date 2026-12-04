@@ -147,3 +147,26 @@ ficaram na suíte.
 Não dá para verificar nenhuma das duas neste container: a suíte autenticada precisa dos segredos
 `E2E_USER_*` e do Supabase real. Enquanto isso o `Playwright E2E` segue vermelho na `main` e **não é check
 obrigatório** — o merge não trava, mas nenhum teste de ponta a ponta protege o sistema.
+
+### QA-030 — Papel por empresa: decisão pendente do dono (03/12/2026)
+
+`public.user_roles` é `(user_id, role)` — não tem dimensão de empresa, e `is_admin()` olha só essa tabela
+(`supabase/migrations/20261013150000_onda4a_security_lockdown.sql:31-45`). Consequência prática: conceder `admin`
+a alguém de um cliente dá à pessoa a trilha de auditoria e a telemetria de **todos** os clientes:
+`Admins can view unified audit log` (`supabase/migrations/20260712222818:26`, com `GRANT SELECT` a `authenticated`
+em `:20`), `audit_log_unified_archive` (`20260712232544:15`), `logs_sistema` (`20260803000000:55`) e
+`query_telemetry` (`20260729151602:84`). As quatro tabelas têm `empresa_id` e nenhuma policy usa a coluna.
+Em `query_telemetry` o risco é menor: `20260912209000:24` revoga `PUBLIC, anon, authenticated`.
+
+**A pergunta é de negócio, não de engenharia: admin deve ser admin da plataforma (vê todos os clientes) ou admin
+de uma empresa?** A resposta muda quem vê o histórico de ação de cada cliente, então é contrato, não refactor.
+
+- **Se "por empresa":** `user_roles` ganha `empresa_id uuid NULL` (NULL = papel de plataforma), nasce
+  `has_role(uuid, app_role, uuid)` e as quatro policies passam a casar o papel com
+  `empresa_id IN (SELECT get_user_empresas(auth.uid()))`. Isso quebra o `UNIQUE (user_id, role)` de
+  `20251220135248:7-14` e toca `has_role`, `is_admin`, `pode_gerir_rh` e as ~600 policies vivas — é a mudança de
+  maior alcance da Onda 1 e precisa de plano próprio, não de uma PR.
+- **Se "de plataforma":** nenhum DDL. A ação é documental (registrar aqui) e revogar o `GRANT SELECT` de
+  `authenticated` em `audit_log_unified`, deixando o acesso só por RPC.
+
+Nenhum DDL foi escrito enquanto a decisão não existir.

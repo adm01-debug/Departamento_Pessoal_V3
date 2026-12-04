@@ -128,8 +128,30 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
 - [~] **029** — Decidir a convenção de vínculo login-colaborador, corrigir `sou_o_colaborador()` e tornar o espelho de ponto alcançável — onda 1 — média — APROVAÇÃO DO DONO — depende de: 018
   - evidência:
 - [ ] **030** — Levar ao dono a decisão de papel por empresa e, se aprovada, escopar a trilha de auditoria — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: decisão levada ao dono em `docs/agentes/decisoes-e-gaps.md` (seção `QA-030 — Papel por empresa`), com
+as quatro policies afetadas, o efeito de cada resposta e o custo de cada caminho. **Nenhum DDL foi escrito** — o próprio
+plano proíbe decidir como dev. A resposta (`admin da plataforma` ou `admin por empresa`) libera um dos caminhos:
+`empresa_id` em `user_roles` (plano próprio) ou só o `REVOKE` do `GRANT SELECT` de `authenticated` em
+`audit_log_unified`. — PR #965
   - evidência:
 - [ ] **031** — Fazer os três auditores de RLS rodarem contra o banco no CI e fechar os privilégios das tabelas sem policy — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: (b) implementado em `supabase/migrations/20261203250000_revoke_explicito_tabelas_sem_policy.sql` +
+`.verify.sql` (LOTE 8): `REVOKE ALL ... FROM PUBLIC, anon, authenticated` nas oito tabelas de RLS-08 e, por
+introspecção de `pg_inherits`, em todas as partições de `dp_audit_log`. Medido em Postgres 16 local (`qa031`):
+`GRANT SELECT ON ... TO PUBLIC` deixa `has_table_privilege('authenticated', …, 'SELECT')` verdadeiro sem concessão
+direta — por isso o REVOKE é explícito. Antes: `cnab_sequencias` e `colaboradores_pin` abertas; depois: as oito com
+`authenticated_aberta=f`/`anon_aberta=f`, sidecar `ok` nas duas checagens, reaplicação idempotente ✅, e cenário
+com `dp_audit_log` particionada reaberta fecha a partição e verifica `ok`. `audit-migration-style` ✅ (275),
+`actionlint` ✅. (a) NÃO precisou de mudança: o job `Integridade do banco canônico (live)` do `.github/workflows/ci.yml`
+já roda os quatro auditores (l.562, 570, 579, 587) com `DATABASE_URL: secrets.SUPABASE_DB_URL_READONLY` (role
+`ci_auditor`, l.511), tem `skip_live` explícito para fork/Dependabot e **reprova** quando há alvo e a consulta falha
+(`audit-rls-pii.mjs:209-213`); a mensagem de 'verificação ignorada' só sai quando não há URL nenhuma, que é a guarda
+de fork. (c) `FORCE ROW LEVEL SECURITY` **deliberadamente não ligado**: quebraria as funções `SECURITY DEFINER` que
+são a única via de escrita dessas tabelas — a barreira é o gate `audit-secdef-authz` (l.587) e a decisão ficou
+registrada no cabeçalho da migration. **Falta:** (a) o job está vermelho desde 26/11 porque o segredo
+`SUPABASE_DB_URL_READONLY` aponta para `db.<ref>.supabase.co`, que não responde do runner — enquanto o dono não
+trocar pelo pooler, nenhum dos quatro auditores roda de verdade no CI; `validate`/`apply`/`verify` do lote no
+canônico dependem do merge. — PR #965
   - evidência:
 - [ ] **032** — Fazer o OCR resolver o dono do documento no banco antes de assinar a URL — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: —
   - evidência:
