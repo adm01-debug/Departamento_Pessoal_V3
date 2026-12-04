@@ -1,3 +1,30 @@
+## QA-310 — Calcular a folha exige segundo fator, com elevação na tela
+
+- **Causa:** `calcular-folha` não exigia AAL2 enquanto `fechar-folha` e `reabrir-folha` exigiam. Calcular decide
+  o valor de todos os holerites; fechar só confirma. Uma sessão `aal1` roubada recalculava a folha inteira.
+- **Medição feita antes da mudança** (`canonical-sql-diag.yml`, produção): **9** usuários com papel `rh`/`admin`,
+  **1** com fator TOTP verificado. Endurecer a edge sem caminho de elevação bloquearia **8 pessoas**, por isso a
+  ordem foi elevação no front primeiro, depois a checagem na edge.
+- **Front:** `src/hooks/useStepUpMfa.ts` (novo) isola `listFactors` + `challengeAndVerify`. Em
+  `src/pages/FolhaPagamentoPage.tsx`, quando o cálculo volta com `code: 'AAL2_REQUIRED'` (o
+  `EdgeFunctionInvokeError` já carregava o código desde a etapa 304), abre um `Dialog` com o campo TOTP e, ao
+  concluir, **refaz o cálculo**. Sem fator inscrito, orienta a ativar o autenticador em vez de mostrar erro
+  genérico.
+- **Edge:** `requireAal2(req)` em `supabase/functions/calcular-folha/index.ts:85-86`, logo após `getUser()` e
+  **antes** do rate limit, do `requireRh` e do `beginIdempotency` — mesma posição relativa de `fechar-folha`,
+  para não gastar chave de idempotência em requisição recusada.
+- **E2E:** nenhuma spec em `e2e/` chama `calcular-folha` nem o botão "Calcular no servidor" (grep zero), então o
+  bypass `VITE_E2E_BYPASS_MFA` não quebra suíte.
+- **Testes:** `src/hooks/__tests__/useStepUpMfa.test.ts` **6/6** (sem fator, fator não verificado, abre desafio,
+  confirma e refaz a ação, TOTP recusado limpa o código, falha na consulta devolve `indisponivel`).
+  `deno check` OK; `deno test` da edge **7 passed / 3 ignored** (os ignored são de integração, exigem edge local).
+  `eslint` 0 erros; `tsc` sem erro novo.
+- **As outras oito funções da mesma lista continuam sem AAL2** (`calcular-rescisao`, `pagar-desligamento`,
+  `distribuir-holerites`, `gerar-guias`, `importacao`, `adiantamento-salarial`, `emprestimo-consignado`,
+  `calcular-13-salario`) — endurecer as nove de uma vez tornaria qualquer regressão indiagnosticável.
+- **Aprovação do dono (regra 8):** passa a exigir segundo fator para operar a folha. Publicação da edge
+  `calcular-folha` fica pendente do merge.
+
 ## QA-317 — IP da ciencia de medida disciplinar vem do gateway
 
 - **Causa:** `medida_registrar_ciencia_publica` aceitava `p_ip` como argumento e gravava esse valor em

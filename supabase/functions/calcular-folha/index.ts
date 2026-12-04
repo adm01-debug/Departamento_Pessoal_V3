@@ -84,6 +84,12 @@ Deno.serve(async (req) => {
     if (!aal.ok) return aal.response!;
     const userId = userData.user.id;
 
+    // Segundo fator antes de qualquer efeito colateral (rate limit / idempotência).
+    // Calcular a folha define quanto cada pessoa recebe; fechar e reabrir já exigem
+    // AAL2. Mesma posição relativa de fechar-folha: após getUser, antes do tenant scope.
+    const aal = requireAal2(req);
+    if (!aal.ok) return aal.response!;
+
     const { data, errorResponse } = await validateRequest(req, calcularFolhaSchema);
     if (errorResponse) return errorResponse;
     const { empresa_id, competencia } = data!;

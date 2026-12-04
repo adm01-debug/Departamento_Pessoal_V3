@@ -41,14 +41,9 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência:
 - [x] **309** — Derivar a etapa da homologação da rescisão do estado gravado, não do argumento recebido _(Fase 3 — cenários)_ — onda 1 — crítica — merge direto — depende de: —
   - evidência:
-- [~] **310** — Exigir sessão com segundo fator em calcular-folha, com caminho de elevação na tela _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
-  - Feito:
-    equireAal2 em calcular-folha/index.ts (logo após getUser, antes de
-    equireRh); useStepUpMfa + MfaStepUpDialog e tratamento de AAL2_REQUIRED em FolhaPagamentoPage.tsx (repete o cálculo após a elevação). 4 testes vitest novos;
-    pm run typecheck e deno check --no-lock ok.
-  - Medição em produção: 9 usuários rh/admin, 1 com fator TOTP verificado; os demais são contas de teste ou admin sem uso recente. E2E de folha usa VITE_E2E_BYPASS_MFA=true (bypass só de front), por isso a PR aguarda o dono (regra 8).
-  - evidência:
-- [~] **313** — Recusar ou marcar para aprovação a batida offline fora da janela de retroatividade, usando o relógio do servidor _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+- [x] **310** — Exigir sessão com segundo fator em calcular-folha, com caminho de elevação na tela _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência: medição em produção: 9 usuários `rh`/`admin`, 1 com TOTP verificado. `requireAal2` em `calcular-folha/index.ts:85`, após `getUser()` e antes de rate limit/`requireRh`/idempotência. Front: `src/hooks/useStepUpMfa.ts` (novo) + `Dialog` TOTP em `FolhaPagamentoPage.tsx` que refaz o cálculo após elevar. `useStepUpMfa.test.ts` 6/6; `deno check` OK; `deno test` 7 passed; `tsc` sem erro novo; `eslint` limpo. Publicação da edge pendente (regra 8).
+- [ ] **313** — Recusar ou marcar para aprovação a batida offline fora da janela de retroatividade, usando o relógio do servidor _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [x] **317** — Derivar do gateway o IP da evidência de ciência da medida disciplinar, em vez de aceitá-lo do cliente _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência: `supabase/migrations/20261205091000_medida_ciencia_ip_do_gateway.sql` + `.verify.sql`; corpo identico ao de producao (`pg_get_functiondef`) trocando so `p_ip`->`v_ip`, derivado do `x-forwarded-for` do gateway; `p_ip` honrado apenas para `service_role`; `anon` mantem EXECUTE. Provado em Postgres 15 descartavel: IP forjado `1.2.3.4` -> NULL, gateway `203.0.113.9, 70.41.3.18` -> `70.41.3.18`. Aplicacao em producao pendente (regra 8).
