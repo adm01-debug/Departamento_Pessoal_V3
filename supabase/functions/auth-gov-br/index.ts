@@ -6,6 +6,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { enforceOrigin, getCorsHeaders, handlePreflight, parseJsonBody } from '../_shared/contract.ts';
 import { safeFetch, safeGet } from '../_shared/safe-fetch.ts';
 import { cpfDoSub, type GovbrLookups, resolverLogin, validarVinculo } from './govbrIdentity.ts';
+import { getClientIp } from '../_shared/clientIp.ts';
 
 const GOVBR_BASE_URL = Deno.env.get('GOVBR_BASE_URL') ?? 'https://sso.acesso.gov.br';
 const GOVBR_AUTH_URL = `${GOVBR_BASE_URL}/authorize`;
@@ -101,13 +102,15 @@ serve(async (req: Request): Promise<Response> => {
     });
 
     // Rate limit: 5 tentativas/min por usuário ou por IP (fluxo anônimo).
-    const { checkRateLimit, rateLimitResponse } = await import('../_shared/rateLimit.ts');
-    const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+    const { checkRateLimit, rateLimitResponse, exigirBancoDePie } = await import('../_shared/rateLimit.ts');
+    const ip = getClientIp(req);
     const rl = await checkRateLimit(supabase, {
       key: userId ? `govbr:${userId}` : `govbr:anon:${ip}`,
       limit: 5,
       windowSec: 60,
     });
+    const indisponivel = exigirBancoDePie(rl, req);
+    if (indisponivel) return indisponivel;
     if (!rl.allowed) return rateLimitResponse(rl, req);
 
     if (body.action === 'get_auth_url') {

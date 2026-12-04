@@ -3,7 +3,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { createErrorResponse, getCorsHeaders, handlePreflight, enforceOrigin } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
+import { checkRateLimit, rateLimitResponse, exigirBancoDePie } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import { isOcrDocType, OCR_FALLBACK_ERROR, runDocumentOcr, type OcrDocType } from '../_shared/ocr.ts';
 
@@ -47,6 +47,9 @@ serve(async (req: Request): Promise<Response> => {
 
     const ip = getClientIp(req);
     const rl = await checkRateLimit(supabase, { key: `admissao-publica:${ip}`, limit: 30, windowSec: 60 });
+    // Fail-closed: rota anonima, sem banco nao ha freio compartilhado.
+    const indisponivel = exigirBancoDePie(rl, req);
+    if (indisponivel) return indisponivel;
     if (!rl.allowed) return rateLimitResponse(rl, req);
 
     const form = await req.formData().catch(() => null);
