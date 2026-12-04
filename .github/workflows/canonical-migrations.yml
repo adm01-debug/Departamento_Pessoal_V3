@@ -394,11 +394,20 @@ jobs:
           #    outra. As tres passam a usar storage_path_empresa_id +
           #    user_belongs_to_empresa, e o gestor exige pode_gerir_rh. Nao
           #    apaga objeto nenhum.
+          #  - 20261203180000_storage_reconciliar_policies_documentos: etapa 010.
+          #    NAO cria policy: confere que as 11 policies declaradas dos tres
+          #    buckets de documento (documentos, documentos-colaboradores,
+          #    afastamentos) existem, todas com escopo de empresa, e reprova se
+          #    faltar alguma ou se sobrar policy fora do conjunto. Criar policy
+          #    sem conhecer o predicado exato de cada uma arriscaria reabrir
+          #    acesso; as lacunas que dependem so de nome sao fechadas pelas
+          #    etapas 009/011/012/014 deste mesmo lote.
           for migration in \
                       20261203150000_storage_drop_policies_sem_escopo.sql \
                       20261203160000_admissao_documento_path_por_empresa.sql \
                       20261203160000_admissao_documento_upload_rh.sql \
                       20261203170000_storage_ponto_biometria_escopo.sql \
+                      20261203180000_storage_reconciliar_policies_documentos.sql \
                       20261201143000_ferias_status_ciclo_de_vida_coerente.sql \
                       20261128120000_ferias_status_ciclo_de_vida.sql \
                       20261128130000_ponto_compliance_usa_config.sql \
