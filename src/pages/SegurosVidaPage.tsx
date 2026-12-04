@@ -291,7 +291,10 @@ export default function SegurosVidaPage() {
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores-seguro', empresaAtual?.id],
     queryFn: async () => {
-      const { data, error } = await supabase.from('v_colaboradores_pii_projetada').select('id, nome_completo').eq('status', 'ativo');
+      const { data, error } = await supabase
+        .from('v_colaboradores_pii_projetada')
+        .select('id, nome_completo')
+        .eq('status', 'ativo');
       if (error) throw error;
       return data || [];
     },
@@ -502,8 +505,15 @@ export default function SegurosVidaPage() {
                               : '-'}
                           </TableCell>
                           <TableCell>
-                            <Button variant="ghost" size="sm">
-                              <Users className="h-4 w-4 mr-1" /> Ver
+                            <Button
+                              variant="ghost"
+                              size="sm"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setExpandedSeguro(expandedSeguro === r.id ? null : r.id);
+                              }}
+                            >
+                              <Users className="h-4 w-4 mr-1" /> {expandedSeguro === r.id ? 'Ocultar' : 'Ver'}
                             </Button>
                           </TableCell>
                           <TableCell className="whitespace-nowrap">

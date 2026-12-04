@@ -55,7 +55,12 @@ export default function AuditoriaPage() {
   const pii = usePiiMask();
   const empresaId = empresaAtual?.id || '';
 
-  const { data: logs, isLoading, isError, refetch } = useQuery({
+  const {
+    data: logs,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['auditoria', empresaId],
     queryFn: () => auditoriaService.listar(empresaId, { limite: 500 }),
     enabled: !!empresaId,
@@ -239,6 +244,10 @@ export default function AuditoriaPage() {
                           size="icon"
                           className="h-8 w-8 opacity-0 group-hover:opacity-100 transition-opacity"
                           aria-label="Ver detalhes"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedLog(log);
+                          }}
                         >
                           <Eye className="h-4 w-4" />
                         </Button>

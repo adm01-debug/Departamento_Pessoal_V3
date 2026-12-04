@@ -126,11 +126,7 @@ export function AnalyticsSection({
   // copia que deixava o contador do sino dessincronizado e o update sem
   // empresa_id, permitindo marcar como lida a notificacao de outra empresa.
   const [isNotifOpen, setIsNotifOpen] = useState(false);
-  const {
-    notificacoes: notificacoesHook,
-    marcarComoLida,
-    marcarTodasComoLidas,
-  } = useNotificacoes();
+  const { notificacoes: notificacoesHook, marcarComoLida, marcarTodasComoLidas } = useNotificacoes();
   const notifications: Notificacao[] = notificacoesHook;
 
   // Toast imediato para notificacao nova (o dado em si vem do hook, que tem
@@ -616,14 +612,14 @@ export function AnalyticsSection({
               </div>
               Passivo (Risco)
             </CardTitle>
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label="Próximo"
-              className="h-8 w-8 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </Button>
+            {/*
+              Icone, nao botao: o card inteiro ja navega para /passivo-trabalhista
+              e um Button sem handler aqui so promete um clique que nao existe.
+            */}
+            <ChevronRight
+              aria-hidden
+              className="h-4 w-4 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity"
+            />
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="flex items-end justify-between">

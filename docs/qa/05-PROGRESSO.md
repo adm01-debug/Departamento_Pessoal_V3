@@ -696,7 +696,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **177** — Transformar a aba Notificações das Configurações em preferências que funcionam — onda 4 — média — merge direto — depende de: —
   - evidência:
-- [ ] **178** — Acabar com os botões que não fazem nada e com o caminho de rota errado anunciado na tela — onda 4 — média — merge direto — depende de: —
+- [x] **178** — Acabar com os botões que não fazem nada e com o caminho de rota errado anunciado na tela — onda 4 — média — merge direto — depende de: —
+  - evidência: O olho de `/auditoria` agora chama `setSelectedLog(log)` com `stopPropagation` e abre o `Dialog` de detalhe que já existia; "Ver" de `/planos-saude` e `/seguros-vida` alterna o painel de beneficiários da própria linha e virou "Ocultar" quando aberto; o `<Button>` sem handler do card Passivo do dashboard virou `ChevronRight` decorativo sem `aria-label` novo, porque o card inteiro já navega; o texto da prévia do Nine-Box passou a citar `/avaliacao/ninebox-preview`, que é a rota registrada em `App.tsx` (a `/dev/...` não foi criada de propósito). `describe` do `FeedbackAcoesRodape.test.tsx` acompanhou o caminho novo. `PlanosSaudePage` + `SegurosVidaPage` + `AuditoriaDetalheDialog` + `FeedbackAcoesRodape` = 74/74; eslint limpo nos cinco arquivos.
   - evidência:
 - [ ] **179** — Remover os painéis duplicados mortos que convivem com a versão viva — onda 4 — baixa — merge direto — depende de: —
   - evidência:

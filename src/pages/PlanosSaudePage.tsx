@@ -474,8 +474,15 @@ export default function PlanosSaudePage() {
                           {p.valor_mensal ? `R$ ${Number(p.valor_mensal).toLocaleString('pt-BR')}` : '—'}
                         </TableCell>
                         <TableCell>
-                          <Button variant="ghost" size="sm">
-                            <Users className="h-4 w-4 mr-1" /> Ver
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setExpandedPlano(expandedPlano === p.id ? null : p.id);
+                            }}
+                          >
+                            <Users className="h-4 w-4 mr-1" /> {expandedPlano === p.id ? 'Ocultar' : 'Ver'}
                           </Button>
                         </TableCell>
                         <TableCell className="text-right">
