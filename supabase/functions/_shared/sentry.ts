@@ -2,6 +2,8 @@
 // Sends events to SENTRY_DSN when configured; no-op otherwise.
 // Avoids heavy Deno SDK cold-start; sends via native fetch to Sentry envelope endpoint.
 
+import { safeFetch } from './safe-fetch.ts';
+
 export interface SentryContext {
   /** Canonical Edge Function name. */
   function?: string;
@@ -90,17 +92,23 @@ export async function captureException(
     JSON.stringify(itemHeader) + '\n' +
     JSON.stringify(event);
 
+  // QA-214: sem AbortController, uma Sentry lenta segurava a função até o
+  // limite da plataforma — mesmo depois da resposta ao usuário. Timeout de 3s e
+  // falha engolida de propósito (telemetria não pode derrubar a função).
+  // `safe-fetch.ts` não importa este arquivo, então não há ciclo de import.
   try {
-    await fetch(PARSED.envelopeUrl, {
+    await safeFetch(PARSED.envelopeUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/x-sentry-envelope',
         'X-Sentry-Auth': `Sentry sentry_version=7, sentry_key=${PARSED.publicKey}, sentry_client=lovable-edge/1.0`,
       },
       body: envelope,
+      timeoutMs: 3_000,
+      tag: 'sentry',
     });
   } catch (e) {
-    console.error(`[sentry] failed to send event for ${functionName}:`, e);
+    console.warn(`[sentry] failed to send event for ${functionName}:`, e instanceof Error ? e.message : String(e));
   }
 }
 

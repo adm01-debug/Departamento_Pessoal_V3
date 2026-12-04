@@ -797,7 +797,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **213** — Exigir empresaId na sincronização do Bitrix24 em vez de pegar uma configuração qualquer — onda 5 — média — merge direto — depende de: 206
   - evidência:
-- [ ] **214** — Passar as duas últimas chamadas externas pelo safeFetch (timeout e cancelamento) — onda 5 — baixa — merge direto — depende de: —
+- [x] **214** — Passar as duas últimas chamadas externas pelo safeFetch (timeout e cancelamento) — onda 5 — baixa — merge direto — depende de: —
   - evidência:
 - [ ] **215** — Fazer o coletor de ponto avisar o DP quando o servidor recusa o envio — onda 5 — baixa — APROVAÇÃO DO DONO — depende de: —
   - evidência:

@@ -823,3 +823,27 @@ ocorrer vem do próprio RH na conferência manual — que é o comportamento cor
 **Decisão:** etapa **concluída por já satisfeita**, sem mudança de código. Não
 reabrir o provedor de IA. O que esta sessão acrescentou foi só a **validação de
 entrada** (QA-206), que não altera o veredito.
+
+### QA-214 — Últimas chamadas externas sem AbortController (IN-28)
+
+**O que mudou:** `await fetch(` fora de `_shared/safe-fetch.ts` só restava em
+**dois** pontos de código real (o resto do grep são `*.test.ts`/`e2e_*.ts`, que
+chamam o próprio projeto):
+
+1. `auth-login/index.ts:84` — verificação do Turnstile. Passou por
+   `safeFetch(..., { timeoutMs: 5_000, tag: 'turnstile' })`. Timeout, erro de
+   rede e qualquer exceção caem no mesmo caminho de **403 `CAPTCHA_FAILED`**
+   que já existia: fail-closed, o login **não** é liberado.
+2. `_shared/sentry.ts:94` — envio do envelope. Passou por `safeFetch(...,
+   { timeoutMs: 3_000, tag: 'sentry' })`, e a falha continua **engolida** (agora
+   com `console.warn` em vez de `console.error`, para não ruído de alarme):
+   telemetria não pode derrubar a função.
+
+**Ciclo de import conferido:** `safe-fetch.ts` importa só `./ssrf-guard.ts`,
+que não importa nada do projeto — não há ciclo ao usar `safeFetch` dentro de
+`sentry.ts`.
+
+**Provas:** `grep -rn "await fetch(" supabase/functions --include=*.ts` só
+retorna `_shared/safe-fetch.ts` e arquivos de teste · `deno check` limpo nos
+dois arquivos · `_shared` + `auth-login` = **139/139** · `deno lint` = 1 `any` +
+3 `no-import-prefix`, **idêntico** à baseline de HEAD.
