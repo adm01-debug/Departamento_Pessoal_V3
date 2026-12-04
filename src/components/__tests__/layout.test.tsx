@@ -4,7 +4,6 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { PageHeader } from '../layout/PageHeader';
-import { SectionHeader } from '../layout/SectionHeader';
 import { BackButton } from '../layout/BackButton';
 
 vi.mock('framer-motion', () => ({
@@ -40,24 +39,6 @@ describe('PageHeader', () => {
   it('renders actions slot', () => {
     render(<PageHeader title="Cargos" actions={<button>Adicionar</button>} />);
     expect(screen.getByText('Adicionar')).toBeInTheDocument();
-  });
-});
-
-describe('SectionHeader', () => {
-  it('renders title as h2', () => {
-    render(<SectionHeader title="Dados Pessoais" />);
-    const heading = screen.getByRole('heading', { level: 2 });
-    expect(heading).toHaveTextContent('Dados Pessoais');
-  });
-
-  it('renders description when provided', () => {
-    render(<SectionHeader title="FGTS" description="Informações do fundo" />);
-    expect(screen.getByText('Informações do fundo')).toBeInTheDocument();
-  });
-
-  it('renders actions slot', () => {
-    render(<SectionHeader title="Benefícios" actions={<button>Editar</button>} />);
-    expect(screen.getByText('Editar')).toBeInTheDocument();
   });
 });
 

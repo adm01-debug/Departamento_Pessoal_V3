@@ -261,3 +261,38 @@ de uma empresa?** A resposta muda quem vê o histórico de ação de cada client
   `authenticated` em `audit_log_unified`, deixando o acesso só por RPC.
 
 Nenhum DDL foi escrito enquanto a decisão não existir.
+### QA-180 — Dois módulos de tradução: fica o hook, sai a pasta `src/i18n` (03/12/2026)
+
+O repositório tinha dois módulos de i18n. Fica `src/hooks/useTranslation.ts` (carrega
+`src/locales/{locale}.json`, 214 chaves, consumido por `src/components/i18n/LanguageSelector.tsx`,
+que está no cabeçalho). Sai `src/i18n/` (`index.ts` + `useTranslation.ts`, 552 linhas): não tinha
+nenhum importador de produção — o grep por `from '@/i18n'`, `from '../i18n'` e `src/i18n` em
+`src/`, `e2e/` e `scripts/` voltava vazio.
+
+**Anotado, não copiado:** o módulo removido tinha 95 chaves e o vivo tem 214; 56 nomes existiam só
+no morto. Parte delas é genérica de UI (`save`, `cancel`, `delete`, `edit`, `search`, `filter`,
+`noData`, `loading`, `previous`, `next`) e parte é de domínio do DP que hoje não está traduzida em
+lugar nenhum (`fecharFolha`, `recalcular`, `feriasVencendo`, `asoVencido`, `admissao`, `demissao`,
+`contratoExperiencia`, e os eventos eSocial `s1000`, `s1010`, `s1020`, `s1202`, `s1207`, `s1250`,
+`s1260`, `s1270`, `s1280`, `s1300`). Copiar essas chaves é decisão de produto (quais telas serão
+traduzidas e para quais idiomas), não limpeza de código — por isso não foram migradas na QA 180.
+O conteúdo integral está no histórico do git, em `src/i18n/index.ts` antes deste commit.
+
+### QA-181 — Dois sistemas de layout: fica o adotado; primitivos de `ui/` ficam (03/12/2026)
+
+`src/components/layout/` tinha 13 primitivos genéricos (`Section`, `Column`, `Row`,
+`PageContainer`, `Grid`, `Container`, `NavItem`, `SidebarFooter`, `Breadcrumb`, `Flex`, `Stack`,
+`SectionHeader`, `Footer` — 876 linhas) importados **só pelos próprios testes**. Nenhum estava no
+barril `src/components/layout/index.ts`, que exporta apenas o que a aplicação usa (`Sidebar`,
+`Header`, `MainLayout`, `PageLayout`, `EmpresaSwitcher`). Foram removidos. O layout efetivo das
+telas é `PageLayout`, `EntityPageContainer` e `EntityGridPageContainer` — manter um segundo sistema
+de layout paralelo só convida o próximo agente a escrever tela nele. Homônimos que **ficaram** por
+estarem vivos: `Breadcrumbs.tsx` (plural, `Header.tsx:8` e `PageLayout.tsx:8`), `PageHeader.tsx`
+(`AdminEpisFichasPage.tsx:3`) e `BackButton.tsx`.
+
+**Decisão sobre `src/components/ui/` (registrada para não ser reaberta):** os primitivos sem
+consumidor direto (`sidebar.tsx`, `form.tsx`, `data-table.tsx`, `masked-input.tsx`,
+`flow-hover-button.tsx`, `page-header.tsx`) **ficam**. São primitivos de biblioteca (shadcn), sem
+regra de negócio dentro, e voltam a aparecer a cada `shadcn add`; removê-los gera churn recorrente
+sem benefício para o usuário. A regra de limpeza por órfão se aplica a código de produto
+(`components/layout/`, `src/i18n/`), não a primitivos vendorizados.
