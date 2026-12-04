@@ -340,6 +340,15 @@ total_proventos, total_descontos, total_liquido, inss_mes, irrf_mes, fgts_mes ON
 - [x] **303** — Apagar os itens de folha que deixaram de existir no recálculo, na mesma operação _(Fase 3 — cenários)_ — onda 2 — crítica — merge direto — depende de: 301
   - evidência: PR https://github.com/adm01-debug/Departamento_Pessoal_V3/pull/941, mergeada em `615d5d1`,
     e função publicada no canônico — `Deployed Functions on project frjbfeamybqsejlvmqbl: calcular-folha`
+  - evidência (prova, etapa 303 desta rodada): não havia teste cobrindo a reconciliação — uma regressão futura
+    a removeria sem ninguém ver. `supabase/functions/calcular-folha/reconciliacao.test.ts` (deno, padrão do
+    `holerites.test.ts`: lê a regra do código-fonte) fixa os quatro pontos que o conserto precisa manter:
+    (1) o órfão sai do conjunto e quem continua ativo fica; (2) a remoção vem **depois** do upsert (a ordem
+    inversa deixaria a folha sem item se o upsert falhasse); (3) a trava de item pago (`PAYROLL_ITEM_PAID`)
+    roda **antes** do `delete`; (4) o delete é **por lote** (`.in('colaborador_id', lote)`) e a contagem vai
+    para `audit_log.itens_removidos`. Resultado: `deno test` **3 passed / 0 failed**; `tsc --noEmit` 0.
+    **Não verificado daqui:** o fim a fim em competência real (calcular → desligar → recalcular →
+    `fechar-folha` 200 em vez de 422 `INTEGRITY_MISMATCH_CROSS`), que exige ambiente com dados.
     (run 46643416943, job 142628243469). Gates antes do merge: `bash scripts/typecheck-edge.sh` →
     `Funções com erros de tipo (não-bridge): 0`; `deno test --allow-env --frozen --node-modules-dir=false
 supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/functions/calcular-folha
