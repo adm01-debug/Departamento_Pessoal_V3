@@ -585,7 +585,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **126** — Pagar na folha o saldo de banco de horas vencido, com o adicional de cada natureza — onda 3 — crítica — APROVAÇÃO DO DONO — depende de: 124, 125
   - evidência:
-- [ ] **127** — Escrever os testes de regra do banco de horas (crédito, vencimento, teto, liquidação) — onda 3 — média — merge direto — depende de: 124, 125, 126
+- [x] **127** — Escrever os testes de regra do banco de horas (crédito, vencimento, teto, liquidação) — onda 3 — média — merge direto — depende de: 124, 125, 126
   - evidência:
 - [ ] **128** — Pagar em dobro as férias concedidas fora do prazo do art. 137 da CLT — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 108, 115
   - evidência:

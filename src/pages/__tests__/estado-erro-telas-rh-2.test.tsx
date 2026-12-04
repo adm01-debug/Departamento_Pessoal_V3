@@ -28,7 +28,11 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 vi.mock('@/contexts/EmpresaContext', () => ({ useEmpresa: () => ({ empresaAtualId: 'emp-1' }) }));
-vi.mock('@/hooks', () => ({ useEmpresas: () => ({ empresaAtual: { id: 'emp-1' }, empresaAtualId: 'emp-1' }) }));
+vi.mock('@/hooks', () => ({
+  useEmpresas: () => ({ empresaAtual: { id: 'emp-1' }, empresaAtualId: 'emp-1' }),
+  // Acordo do banco de horas: sem config o prazo cai no padrão de 6 meses.
+  useBancoHorasConfig: () => ({ data: null }),
+}));
 vi.mock('@/hooks/useEmpresas', () => ({ useEmpresas: () => ({ empresaAtual: { id: 'emp-1' }, empresaAtualId: 'emp-1' }) }));
 vi.mock('@/services/bancoHorasService', () => ({ bancoHorasService: { listarDaEmpresa: (...a: unknown[]) => listarBancoMock(...a) } }));
 vi.mock('@/services/controleAcessoService', () => ({ controleAcessoService: { listar: (...a: unknown[]) => listarAcessoMock(...a) } }));

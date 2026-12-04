@@ -627,3 +627,48 @@ a etapa 190) e o dedupe no banco do ajuste de ponto continua fora (HK-04).
 **Provas:** `MutationButton.test.tsx` 4/4; `PontoAdjustmentRequests.test.tsx` 12/12;
 `PontoCentralAjustesPainel.test.tsx` 10/10; `useContratoTemplates.test.ts` 7/7.
 `tsc` = 70 (baseline herdado), `eslint` limpo nos 4 arquivos, `npm run build` verde.
+
+## QA-127 — Regra do banco de horas: prazo e teto saíram do papel
+
+**O que o plano supunha:** a regra do art. 59 §3º vivia em três lugares (crédito,
+apuração, folha) e faltava teste de regressão.
+
+**O que o catálogo e o código mostram:**
+
+1. **Não vivia em lugar nenhum.** `banco_horas_config` tem `prazo_meses` e
+   `saldo_maximo_horas`, mas: nenhum trigger em `banco_horas%` os lê (só
+   `update_banco_horas_config_updated_at`); nenhuma função em `public` cita banco
+   de horas além de `get_colaborador_banco_horas` (que soma `registros_ponto`, não
+   aplica prazo); `useBancoHorasConfig` existia e **nenhuma tela o consumia**. Ou
+   seja: o crédito era eterno e o teto nunca mordia — exatamente o defeito que o
+   plano previa.
+2. **A parte da edge já estava pronta** (etapa 199): `processar-ponto/banco-horas.ts`
+   com `acaoBancoHoras` e 6 testes Deno de não-duplicação do crédito. Não refeito.
+3. **A folha consome o ponto, não o saldo.** `calculoLoteService.ts:294-312` soma
+   `horas_extras_50`/`_100` de `registros_ponto` aprovados; não há liquidação de
+   saldo vencido na folha. Ligar isso é mudança de motor de folha — **registrado
+   como lacuna**, não feito aqui.
+4. **A regra agora existe e é testada** em `bancoHorasComum.ts`:
+   - `apurarBancoHoras(registros, config, hoje)` — compensação **FIFO** (o débito
+     consome o crédito mais antigo), vencimento por `prazo_meses` (ausente/inválido
+     = 6 meses, o prazo legal), teto `saldo_maximo_horas` no crédito vivo, e
+     `horasAPagar = vencido + acima do teto` **sem contar duas vezes**.
+   - `hoje` é parâmetro explícito — nenhum teste depende de `new Date()`.
+   - `somarMeses` trata 31/01 + 1 mês = 28/02 e ano bissexto.
+5. **A tela passou a usar a regra:** `BancoHorasPage` lê `useBancoHorasConfig()`
+   (`todayLocalISO()`, não `toISOString` — o lint do repo barra o off-by-one de
+   fuso) e o card de alerta mostra "X a pagar (prazo do acordo)" e a lista de quem
+   tem crédito vencido/acima do teto. O card deixou de devolver `null` quando só há
+   vencimento (antes só olhava saldo negativo).
+6. **Armadilha registrada:** `dataDoRegistro` devolve **dd/mm/aaaa** (rótulo).
+   Ordenar/apurar por ela quebra a comparação de datas — a apuração usa o ISO cru
+   da coluna `data`. Foi o erro da primeira versão.
+
+**Provas:** `bancoHoras.regra.test.ts` 18/18 · `AlertaSaldoNegativoCard.test.tsx`
+4/4 · `bancoHorasService` + `bancoHorasConfigService` + demais testes de
+`banco-horas` = 49/49 · `estado-erro-telas-rh-2` 3/3 (mock de `@/hooks` atualizado
+com `useBancoHorasConfig`) · `tsc` = 70 (baseline) · `eslint` limpo · build verde.
+
+**Lacuna aberta (decisão de negócio):** o saldo vencido **não** entra na folha
+como evento de pagamento — hoje aparece na tela e não vira lançamento. Ligar isso
+exige definir rubrica (ex.: 1001 em 50% e 1002 em 100%) e o momento do pagamento.

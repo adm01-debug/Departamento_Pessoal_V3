@@ -73,6 +73,7 @@ import { TotaisHorasCard } from '@/components/banco-horas/TotaisHorasCard';
 import {
   FILTROS_EXTRATO_PADRAO,
   PERIODO_EXTRATO_PADRAO,
+  apuracoesComVencimento,
   compararPeriodos,
   evolucaoSaldo,
   recortarPorPeriodo,
@@ -85,9 +86,10 @@ import {
   type RegistroBancoHoras,
 } from '@/components/banco-horas/bancoHorasComum';
 import { exportarExtratoBancoHoras } from '@/components/banco-horas/exportarBancoHoras';
-import { useEmpresas } from '@/hooks';
+import { useBancoHorasConfig, useEmpresas } from '@/hooks';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { bancoHorasService } from '@/services/bancoHorasService';
+import { todayLocalISO } from '@/utils/dateLocal';
 
 /**
  * Colunas da área de trabalho: extrato largo + coluna de leitura estreita.
@@ -118,6 +120,9 @@ const PILHA_LATERAL = 'flex min-w-0 flex-col gap-[11px]';
 
 export default function BancoHorasPage() {
   const { empresaAtual } = useEmpresas();
+  // Acordo da empresa: `prazo_meses` e `saldo_maximo_horas` (CLT art. 59 §3º).
+  // Até a etapa 127 esses campos eram gravados e NUNCA lidos.
+  const { data: configBancoHoras } = useBancoHorasConfig();
 
   const { data: registros = [], isLoading, isError, refetch } = useQuery<RegistroBancoHoras[]>({
     queryKey: ['banco_horas', empresaAtual?.id],
@@ -142,6 +147,13 @@ export default function BancoHorasPage() {
 
   // SÉRIE do recorte (último ponto = "Saldo do período" dos KPI Cards).
   const pontosEvolucao = useMemo(() => evolucaoSaldo(recorte), [recorte]);
+
+  // VENCIMENTO E TETO — crédito que passou do prazo do acordo ou excedeu o
+  // teto não pode mais ser compensado: é devido como hora extra.
+  const apuracoes = useMemo(
+    () => apuracoesComVencimento(registros, configBancoHoras, todayLocalISO()),
+    [registros, configBancoHoras]
+  );
 
   const temNegativos = situacao.negativos > 0;
 
@@ -211,7 +223,7 @@ export default function BancoHorasPage() {
             <TotaisHorasCard resumo={resumo} periodoAtivo={periodoAtivo} index={2} />
             {/* O alerta devolve `null` quando ninguém está no vermelho — por isso
                 a evolução recua um slot da fila nesse caso. */}
-            <AlertaSaldoNegativoCard saldos={saldos} index={3} />
+            <AlertaSaldoNegativoCard saldos={saldos} apuracoes={apuracoes} index={3} />
             <EvolucaoSaldoCard pontos={pontosEvolucao} index={temNegativos ? 4 : 3} />
           </div>
         </div>

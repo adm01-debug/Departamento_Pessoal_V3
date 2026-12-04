@@ -52,7 +52,13 @@ import {
 import { VINCULO_LEGENDA, atrasoLegenda } from '@/components/dashboard/estruturaAnimacoes';
 import { UserAvatar } from '@/components/ui/user-avatar';
 import { useMovimentoReduzido } from '@/lib/motionMode';
-import { colaboradoresNegativos, formatarHorasBanco, type SaldoDoColaborador } from './bancoHorasComum';
+import {
+  colaboradoresNegativos,
+  formatarHorasBanco,
+  totalHorasAPagar,
+  type ApuracaoDoColaborador,
+  type SaldoDoColaborador,
+} from './bancoHorasComum';
 import { CartaoSecaoBancoHoras } from './CartaoSecaoBancoHoras';
 
 /** Quantos nomes cabem no card antes de virar lista infinita (o diálogo tem todos). */
@@ -61,16 +67,22 @@ const LIMITE_VISIVEL = 3;
 export interface AlertaSaldoNegativoCardProps {
   /** Saldos por colaborador (a ordem já vem do mais negativo ao mais positivo). */
   saldos: readonly SaldoDoColaborador[];
+  /**
+   * Crédito vencido ou acima do teto do acordo — é devido como hora extra
+   * (CLT art. 59 §3º). Vem de `apuracoesComVencimento`.
+   */
+  apuracoes?: readonly ApuracaoDoColaborador[];
   /** Posição na BANDA DE CONTEÚDO da fila única de entrada. */
   index?: number;
 }
 
-export function AlertaSaldoNegativoCard({ saldos, index = 0 }: AlertaSaldoNegativoCardProps) {
+export function AlertaSaldoNegativoCard({ saldos, apuracoes = [], index = 0 }: AlertaSaldoNegativoCardProps) {
   const movimentoReduzido = useMovimentoReduzido();
   const negativos = colaboradoresNegativos(saldos);
+  const horasAPagar = totalHorasAPagar(apuracoes);
 
-  // Sem ninguém no vermelho não há alerta (ver "QUANDO APARECE" acima).
-  if (negativos.length === 0) return null;
+  // Sem dívida e sem crédito vencido não há alerta (ver "QUANDO APARECE").
+  if (negativos.length === 0 && horasAPagar <= 0) return null;
 
   const exibidos = negativos.slice(0, LIMITE_VISIVEL);
   const restantes = negativos.length - exibidos.length;
@@ -94,6 +106,13 @@ export function AlertaSaldoNegativoCard({ saldos, index = 0 }: AlertaSaldoNegati
         <>
           <span className="font-semibold tabular-nums text-foreground">{formatarHorasBanco(horasEmDivida)}</span> em
           dívida com {negativos.length === 1 ? '1 colaborador' : `${negativos.length} colaboradores`}
+          {horasAPagar > 0 ? (
+            <>
+              {' · '}
+              <span className="font-semibold tabular-nums text-foreground">{formatarHorasBanco(horasAPagar)}</span> a
+              pagar (prazo do acordo)
+            </>
+          ) : null}
         </>
       }
       /* A frase ocupa duas linhas: cortar com "…" esconderia o número de pessoas. */
@@ -137,6 +156,41 @@ export function AlertaSaldoNegativoCard({ saldos, index = 0 }: AlertaSaldoNegati
           </motion.li>
         ))}
       </ul>
+
+      {/* Crédito que passou do prazo do acordo ou do teto não é mais
+          compensável — a empresa deve pagar como hora extra. */}
+      {apuracoes.length > 0 && (
+        <div className="mt-[7px] border-t border-border/40 pt-[6px]">
+          <p className="mb-[4px] text-[10px] font-medium text-muted-foreground">
+            Vencido ou acima do teto (a pagar)
+          </p>
+          <ul className="flex flex-col">
+            {apuracoes.slice(0, LIMITE_VISIVEL).map((apuracao) => (
+              <li key={apuracao.id} className="flex min-w-0 items-center gap-[7px] py-[3px] first:pt-0">
+                <UserAvatar name={apuracao.nome} size="sm" className="h-[22px] w-[22px] shrink-0 text-[10px]" />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-[11px] font-medium leading-tight text-foreground" title={apuracao.nome}>
+                    {apuracao.nome}
+                  </p>
+                  <p className="mt-[1px] truncate text-[10px] leading-tight text-muted-foreground">
+                    {apuracao.saldoVencido > 0 ? 'prazo vencido' : 'acima do teto'}
+                    {apuracao.saldoVencido > 0 && apuracao.saldoAcimaDoTeto > 0 ? ' + teto' : ''}
+                  </p>
+                </div>
+                <span className="shrink-0 text-[11px] font-semibold tabular-nums text-warning">
+                  {formatarHorasBanco(apuracao.horasAPagar)}
+                </span>
+              </li>
+            ))}
+          </ul>
+          {apuracoes.length > LIMITE_VISIVEL && (
+            <p className="mt-[4px] text-[10px] text-muted-foreground">
+              + {apuracoes.length - LIMITE_VISIVEL}{' '}
+              {apuracoes.length - LIMITE_VISIVEL === 1 ? 'outro colaborador' : 'outros colaboradores'}
+            </p>
+          )}
+        </div>
+      )}
 
       {restantes > 0 && (
         <div className="mt-[7px] flex items-center justify-between gap-[8px] border-t border-border/40 pt-[6px]">
