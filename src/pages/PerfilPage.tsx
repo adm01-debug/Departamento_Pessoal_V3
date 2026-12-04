@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts/AuthContext';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useSignedUrl } from '@/hooks/useSignedUrl';
 import {
   User,
   Mail,
@@ -71,6 +72,12 @@ export default function PerfilPage() {
       return data;
     },
   });
+
+  // `avatars` e cofre privado: o que fica gravado em profiles.avatar_url e o
+  // PATH ({user_id}/avatar.ext), nunca URL publica. Ver migration
+  // 20261203200000_storage_higiene_buckets.
+  const pathAvatar = profile?.avatar_url?.startsWith('http') ? undefined : profile?.avatar_url || undefined;
+  const { data: urlAvatar } = useSignedUrl(pathAvatar ? 'avatars' : null, pathAvatar);
 
   const [nome, setNome] = useState('');
   const [telefone, setTelefone] = useState('');
@@ -199,12 +206,9 @@ export default function PerfilPage() {
       const { error: uploadError } = await supabase.storage.from('avatars').upload(path, file, { upsert: true });
       if (uploadError) throw uploadError;
 
-      const {
-        data: { publicUrl },
-      } = supabase.storage.from('avatars').getPublicUrl(path);
       const { error: updateError } = await supabase
         .from('profiles')
-        .update(validateTablePayload('profiles', { avatar_url: `${publicUrl}?t=${Date.now()}` }, 'PerfilPage:profiles'))
+        .update(validateTablePayload('profiles', { avatar_url: path }, 'PerfilPage:profiles'))
         .eq('id', profile.id);
       if (updateError) throw updateError;
 
@@ -295,7 +299,7 @@ export default function PerfilPage() {
               <div className="flex items-center gap-4 p-4 rounded-xl bg-muted/30">
                 <div className="relative group">
                   <Avatar className="h-16 w-16 rounded-2xl border-2 border-primary/20">
-                    <AvatarImage src={profile?.avatar_url || undefined} alt={nome} />
+                    <AvatarImage src={urlAvatar || undefined} alt={nome} />
                     <AvatarFallback className="rounded-2xl bg-gradient-to-br from-primary to-primary-glow text-primary-foreground font-display font-bold text-xl">
                       {initials}
                     </AvatarFallback>
