@@ -467,7 +467,8 @@ jobs:
                       20261203330000_colaboradores_projecao_pii_por_papel.sql \
                       20261203340000_colaboradores_leitura_por_papel.sql \
                       20261203300000_auditoria_logs_mascarar_pii.sql \
-                      20261203310000_revoke_execute_purge_old_records.sql
+                      20261203310000_revoke_execute_purge_old_records.sql \
+                      20261124090000_pagar_desligamento_etapa_concluido.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
