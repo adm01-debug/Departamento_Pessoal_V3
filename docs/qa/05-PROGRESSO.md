@@ -384,7 +384,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **069** — Passar a geração de remessa CNAB pela edge cnab-remessa (atrás da flag) — onda 2 — alta — merge direto — depende de: 068
   - evidência:
-- [ ] **070** — Passar o lote PIX pela edge pix-lote, com criação e aprovação separadas — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 068
+- [x] **070** — Passar o lote PIX pela edge pix-lote, com criação e aprovação separadas — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 068
+  - evidência: `criarLotePixViaEdge`/`aprovarLotePixViaEdge`/`liberarLotePixViaEdge` em `cnabService`; passo 4 do wizard e botão "Aprovar lote" no `CNABDialog`; `cnabService.pix.edge.test.ts` 8/8; regressão 69/69; `tsc` nos 3 arquivos sem erro; eslint 0 problemas. Ver QA-070.
   - evidência:
 - [ ] **071** — Ligar a flag em produção e remover o caminho de pagamento do navegador — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 069, 070
   - evidência:

@@ -934,3 +934,37 @@ baseline 70) · `eslint` = 0 erros.
 **Risco.** Ligar a flag sem usuário com MFA deixa de gerar remessa — por isso
 ligar em produção é a etapa 071, decisão do dono. Reverter = desligar a flag na
 Vercel.
+
+### QA-070 — Lote PIX pela edge `pix-lote` (criação e aprovação separadas)
+
+**Decisão.** Com `VITE_PAGAMENTO_VIA_EDGE=true`, o PIX sai de
+`cnabService.criarLotePixViaEdge` (em vez de `generatePIXBatch` local): monta os
+favorecidos a partir de `folha_itens` + `contas_bancarias`, confere que a folha é
+da empresa, chama a edge com `action:'criar'` e `idempotency_key
+pix-<empresa>-<folha>`, e guarda o lote em `pix_lotes`. O arquivo só é gerado
+depois que o lote fica `aprovado`: `liberarLotePixViaEdge` monta o CSV pela
+`formatarCsvPixLote` (já existente, sanitiza `;`/CR/LF), grava `arquivo_lote` e
+marca `finalizado`.
+
+**Dupla aprovação.** Acima do teto, a edge devolve o lote em
+`pendente_aprovacao`; quem criou não aprova (`SEGREGATION_OF_DUTIES`). O
+`CNABDialog` mostra "Aprovar lote" em vez de "Gerar PIX" para outro usuário, e o
+`PagamentoBancarioWizard` ganha o passo 4 "Lote aguardando aprovação". Erros da
+edge passam por `mensagemPagamento`.
+
+**Limitação consciente.** `pix_itens` não tem `folha_item_id`, então a coluna
+`ID_Folha_Item` do CSV sai vazia nesse caminho (o antigo preenchia). Não afeta a
+remessa no banco (os itens ficam vinculados a `colaborador_id`), só a
+rastreabilidade no arquivo.
+
+**Provas.** `cnabService.pix.edge.test.ts` = **8/8** (cabeçalho e colunas do CSV;
+`;`/CR/LF não injetam coluna nem linha pagável; soma em centavos; `action`,
+`valor_total_centavos` e `idempotency_key` corretos; folha de outra empresa
+recusada **antes** de chamar a edge; `SEGREGATION_OF_DUTIES` traduzido; `liberar`
+devolve `null` antes da aprovação e monta o CSV depois) · regressão
+`cnabService` + `cnabLayoutService` + `cnabService.edge` +
+`edgeFunctionsService.pagamento` + `src/components/folha` = **69/69** ·
+`tsc --noEmit` sem erro nos 3 arquivos (53 herdados) · `eslint` = 0 problemas.
+
+**Risco.** Ligar a flag em produção é a etapa 071 — decisão do dono, regra 8,
+porque muda quem pode pagar e exige segundo aprovador.

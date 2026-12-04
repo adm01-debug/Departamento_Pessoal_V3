@@ -4,8 +4,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
-import { FileDown, Settings2, Loader2, Landmark, CheckCircle2, Zap, ShieldCheck } from 'lucide-react';
-import type { CNABConfig } from '@/services/cnabService';
+import { FileDown, Settings2, Loader2, Landmark, CheckCircle2, Zap, ShieldCheck, ThumbsUp } from 'lucide-react';
+import type { CNABConfig, LotePixPendente } from '@/services/cnabService';
 import { cnabService } from '@/services/cnabService';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
@@ -35,6 +35,10 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
   const [loadingConfig, setLoadingConfig] = useState(false);
   const [configEmpresaId, setConfigEmpresaId] = useState<string | null>(null);
   const [config, setConfig] = useState<CNABConfig>(() => emptyConfig());
+  // QA-070: com a flag ligada, o PIX não baixa mais sozinho — cria o lote e
+  // espera a aprovação de outra pessoa.
+  const pagamentoViaEdge = import.meta.env.VITE_PAGAMENTO_VIA_EDGE === 'true';
+  const [lotePix, setLotePix] = useState<LotePixPendente | null>(null);
   const empresaAtualIdRef = useRef<string | undefined>(empresaAtual?.id);
   const openRef = useRef(false);
   const contextVersionRef = useRef(0);
@@ -183,6 +187,82 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
     }
   };
 
+  const baixarArquivo = (content: string, nome: string, tipo: string) => {
+    const blob = new Blob([content], { type: tipo });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = nome;
+    document.body.appendChild(a);
+    a.click();
+    window.URL.revokeObjectURL(url);
+    document.body.removeChild(a);
+  };
+
+  /**
+   * QA-070 — PIX pelo servidor: criar → aprovar (outra pessoa) → liberar o CSV.
+   * Nunca baixa o arquivo antes da aprovação; sem isso o lote ficaria preso e
+   * o usuário pensaria que o sistema quebrou.
+   */
+  const handlePixViaEdge = async (empresaId: string) => {
+    const pendente = await cnabService.lotePixPendente(empresaId, folhaId);
+    if (pendente) {
+      setLotePix(pendente);
+      if (pendente.status === 'finalizado') {
+        const csv = await cnabService.liberarLotePixViaEdge(empresaId, pendente.id);
+        if (csv) {
+          baixarArquivo(csv, `LOTE_PIX_SALARIOS_${todayLocalISO()}.csv`, 'text/csv');
+          toast.success('Lote PIX aprovado — arquivo baixado.');
+        }
+      }
+      return;
+    }
+    const { loteId, exigeDuplaAprovacao } = await cnabService.criarLotePixViaEdge(empresaId, folhaId);
+    setLotePix({
+      id: loteId,
+      status: 'pendente_aprovacao',
+      valor_total: 0,
+      quantidade_pagamentos: 0,
+      exige_dupla_aprovacao: exigeDuplaAprovacao,
+      criado_por_mim: true,
+    });
+    toast.success('Lote PIX criado e enviado para aprovação de outro responsável.');
+  };
+
+  const handleAprovarPix = async () => {
+    if (!empresaAtual?.id || !lotePix) return;
+    setLoading(true);
+    try {
+      const r = await cnabService.aprovarLotePixViaEdge(lotePix.id);
+      if (r.status === 'aprovado_parcial') {
+        toast.success(`Aprovação registrada (${r.aprovacoes}). O lote ainda aguarda outra aprovação.`);
+        await carregarLotePix();
+        return;
+      }
+      const csv = await cnabService.liberarLotePixViaEdge(empresaAtual.id, lotePix.id);
+      if (csv) {
+        baixarArquivo(csv, `LOTE_PIX_SALARIOS_${todayLocalISO()}.csv`, 'text/csv');
+        toast.success('Lote aprovado — arquivo do lote PIX baixado.');
+        setLotePix(null);
+        handleOpenChange(false);
+      }
+    } catch (err) {
+      toast.error(safeErrorMessage(err, 'Não foi possível aprovar o lote PIX.'));
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  async function carregarLotePix() {
+    if (!empresaAtual?.id || !pagamentoViaEdge) return;
+    try {
+      setLotePix(await cnabService.lotePixPendente(empresaAtual.id, folhaId));
+    } catch {
+      // A tela de conferência é informativa: falha de leitura não bloqueia o diálogo.
+      setLotePix(null);
+    }
+  }
+
   const handleGeneratePIX = async () => {
     if (!empresaAtual?.id) return;
     if (saving || loadingConfig || configEmpresaId !== empresaAtual.id) {
@@ -194,6 +274,11 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
     const operationVersion = ++operationVersionRef.current;
     setLoading(true);
     try {
+      if (pagamentoViaEdge) {
+        await handlePixViaEdge(empresaId);
+        if (contextVersionRef.current !== contextVersion || operationVersionRef.current !== operationVersion) return;
+        return;
+      }
       const content = await cnabService.generatePIXBatch(empresaId, folhaId);
       if (
         !openRef.current ||
@@ -202,15 +287,7 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
         operationVersionRef.current !== operationVersion
       )
         return;
-      const blob = new Blob([content], { type: 'text/csv' });
-      const url = window.URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `LOTE_PIX_SALARIOS_${todayLocalISO()}.csv`;
-      document.body.appendChild(a);
-      a.click();
-      window.URL.revokeObjectURL(url);
-      document.body.removeChild(a);
+      baixarArquivo(content, `LOTE_PIX_SALARIOS_${todayLocalISO()}.csv`, 'text/csv');
       toast.success('Lote PIX analítico gerado com sucesso!');
       handleOpenChange(false);
     } catch (err) {
@@ -221,6 +298,12 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
       if (operationVersionRef.current === operationVersion) setLoading(false);
     }
   };
+
+  // `carregarLotePix` lê o estado atual; incluí-la recarregaria a cada render.
+  useEffect(() => {
+    if (open && pagamentoViaEdge) void carregarLotePix();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open, pagamentoViaEdge, empresaAtual?.id, folhaId]);
 
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
@@ -320,6 +403,20 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
             </CardContent>
           </Card>
 
+          {pagamentoViaEdge && lotePix && (
+            <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-3 space-y-1">
+              <p className="text-xs font-semibold text-foreground flex items-center gap-1.5">
+                <ShieldCheck className="h-3.5 w-3.5 text-amber-600" />
+                Lote PIX aguardando aprovação
+              </p>
+              <p className="text-[11px] text-muted-foreground">
+                {lotePix.criado_por_mim
+                  ? 'Quem criou o lote não pode aprová-lo. Peça a aprovação a outro responsável de RH com verificação em duas etapas.'
+                  : 'Você pode aprovar este lote. O arquivo só é liberado depois da aprovação.'}
+              </p>
+            </div>
+          )}
+
           <div className="grid grid-cols-2 gap-3 pt-2">
             <Button
               onClick={handleGenerate}
@@ -333,15 +430,23 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
               </div>
             </Button>
             <Button
-              onClick={handleGeneratePIX}
+              onClick={lotePix && !lotePix.criado_por_mim ? handleAprovarPix : handleGeneratePIX}
               variant="outline"
               className="rounded-xl gap-2 h-12 border-primary/30 hover:bg-primary/5"
               disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
             >
-              {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <Zap className="h-5 w-5 text-amber-500" />}
+              {loading ? (
+                <Loader2 className="h-5 w-5 animate-spin" />
+              ) : lotePix && !lotePix.criado_por_mim ? (
+                <ThumbsUp className="h-5 w-5 text-success" />
+              ) : (
+                <Zap className="h-5 w-5 text-amber-500" />
+              )}
               <div className="flex flex-col items-start leading-tight">
-                <span className="text-sm">PIX Analítico</span>
-                <span className="text-[10px] opacity-70 text-muted-foreground">Lote Instantâneo</span>
+                <span className="text-sm">{lotePix && !lotePix.criado_por_mim ? 'Aprovar lote' : 'PIX Analítico'}</span>
+                <span className="text-[10px] opacity-70 text-muted-foreground">
+                  {lotePix ? 'Aguardando aprovação' : 'Lote Instantâneo'}
+                </span>
               </div>
             </Button>
           </div>

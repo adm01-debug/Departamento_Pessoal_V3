@@ -3,7 +3,13 @@ import { formatDateLocalISO } from '@/utils/dateLocal';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { cnabConfiguracaoSchema } from '@/schemas/workflowsPremiacoesCnab';
 import { validarCPF } from '@/lib/documentos';
-import { edgeFunctionsService, mensagemPagamento, type ItemCnabRemessa } from '@/services/edgeFunctionsService';
+import {
+  edgeFunctionsService,
+  mensagemPagamento,
+  type ItemCnabRemessa,
+  type ItemPixLote,
+  type TipoChavePix,
+} from '@/services/edgeFunctionsService';
 
 export interface CNABConfig {
   banco_codigo: string;
@@ -413,6 +419,109 @@ export async function montarFavorecidosRemessa(folhaId: string, dataPagamento: s
     );
   }
   return favorecidos;
+}
+
+/** Um favorecido PIX da folha, no contrato da edge `pix-lote`. */
+export interface FavorecidoPix extends ItemPixLote {
+  nome_favorecido: string;
+  /** CPF do colaborador, só dígitos — coluna CPF/CNPJ do CSV analítico. */
+  cpf_favorecido: string;
+  folha_item_id: string;
+}
+
+/** Estado de um lote PIX pendente de aprovação (etapa 070). */
+export interface LotePixPendente {
+  id: string;
+  status: string;
+  valor_total: number;
+  quantidade_pagamentos: number;
+  exige_dupla_aprovacao: boolean;
+  criado_por_mim: boolean;
+}
+
+// A edge aceita só estes tipos de chave; `pix_tipo` do cadastro tem variações.
+const TIPO_CHAVE_PIX_VALIDO: TipoChavePix[] = ['cpf', 'cnpj', 'email', 'telefone', 'evp', 'aleatoria'];
+
+function normalizarTipoChavePix(bruto: unknown, chave: string): TipoChavePix {
+  const t = String(bruto ?? '').trim().toLowerCase();
+  if ((TIPO_CHAVE_PIX_VALIDO as string[]).includes(t)) return t as TipoChavePix;
+  const c = chave.trim();
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) return 'email';
+  if (/^\+[1-9]\d{7,14}$/.test(c)) return 'telefone';
+  const digitos = c.replace(/\D/g, '');
+  if (digitos.length === 11 && /^[0-9a-f-]{36}$/i.test(c) === false) return 'cpf';
+  if (digitos.length === 14) return 'cnpj';
+  return 'aleatoria';
+}
+
+/**
+ * Favorecidos PIX da folha, no contrato da edge. Só entra quem tem conta
+ * principal com chave PIX — a mesma regra do caminho antigo.
+ */
+export async function montarItensPix(folhaId: string): Promise<FavorecidoPix[]> {
+  const { data: itens, error: hError } = await supabase
+    .from('folha_itens')
+    .select(
+      `
+      *,
+      colaborador:colaboradores(id, nome_completo, cpf)
+    `
+    )
+    .eq('folha_id', folhaId);
+  if (hError) throw hError;
+  if (!itens?.length) throw new Error('Nenhum pagamento encontrado para gerar lote PIX.');
+
+  const typedItens = itens as FolhaItemRecord[];
+  const { data: contas, error: cError } = await supabase
+    .from('contas_bancarias')
+    .select('*')
+    .in('colaborador_id', typedItens.map((i) => i.colaborador_id))
+    .eq('principal', true);
+  if (cError) throw cError;
+  const typedContas = (contas as ContaBancariaRecord[]) || [];
+
+  const favorecidos: FavorecidoPix[] = [];
+  for (const item of typedItens) {
+    const conta = typedContas.find((c) => c.colaborador_id === item.colaborador_id);
+    if (!conta?.pix_chave) continue;
+    favorecidos.push({
+      colaborador_id: item.colaborador_id,
+      folha_item_id: item.id,
+      nome_favorecido: item.colaborador?.nome_completo ?? '',
+      cpf_favorecido: onlyDigits(item.colaborador?.cpf ?? ''),
+      tipo_chave: normalizarTipoChavePix(conta.pix_tipo, conta.pix_chave),
+      chave_pix: String(conta.pix_chave).trim(),
+      valor_centavos: Math.round(Number(item.total_liquido) * 100),
+      descricao: 'Pagamento Salarial',
+    });
+  }
+
+  if (favorecidos.length === 0) throw new Error('Nenhum colaborador com chave PIX cadastrada nesta folha.');
+  return favorecidos;
+}
+
+/**
+ * Mesmo CSV analítico do caminho antigo (`generatePIXBatch`), montado a partir
+ * dos itens que a edge gravou. Só é liberado depois da aprovação.
+ */
+export function formatarCsvPixLote(favorecidos: FavorecidoPix[]): { conteudo: string; totalCentavos: number } {
+  // QA-r4: campos crus permitiam injeção — ';' criava coluna extra e '\n' na
+  // chave PIX injetava uma linha pagável no arquivo.
+  const csvField = (v: unknown) =>
+    String(v ?? '')
+      .replace(/[;\r\n]/g, ' ')
+      .trim();
+  const linhas = ['Nome;CPF/CNPJ;Chave Pix;Tipo Chave;Valor;Descricao;ID_Folha_Item'];
+  let totalCentavos = 0;
+  for (const f of favorecidos) {
+    totalCentavos += f.valor_centavos;
+    linhas.push(
+      `${csvField(f.nome_favorecido)};${csvField(f.cpf_favorecido)};${csvField(f.chave_pix)};${csvField(
+        f.tipo_chave.toUpperCase()
+      )};${(f.valor_centavos / 100).toFixed(2).replace('.', ',')};Pagamento Salarial;${f.folha_item_id}`
+    );
+  }
+  return { conteudo: linhas.join('\n'), totalCentavos };
 }
 
 export const cnabService = {
@@ -874,6 +983,159 @@ export const cnabService = {
       .eq('empresa_id', empresaId);
     if (updateError) throw updateError;
 
+    return conteudo;
+  },
+
+  /**
+   * Cria o lote PIX pelo servidor (etapa 070, flag `VITE_PAGAMENTO_VIA_EDGE`).
+   *
+   * A edge `pix-lote` aplica RH + AAL2, teto por item e por lote, grava o lote
+   * como `pendente_aprovacao` e audita com hash. **Ninguém recebe arquivo
+   * aqui**: o CSV só é liberado em `liberarLotePixViaEdge`, depois da
+   * aprovação por outra pessoa (segregação de funções).
+   */
+  async criarLotePixViaEdge(empresaId: string, folhaId: string): Promise<{ loteId: string; exigeDuplaAprovacao: boolean }> {
+    const { data: folhaRow, error: folhaError } = await supabase
+      .from('folhas_pagamento')
+      .select('empresa_id')
+      .eq('id', folhaId)
+      .maybeSingle();
+    if (folhaError) throw folhaError;
+    if ((folhaRow as { empresa_id?: string } | null)?.empresa_id !== empresaId) {
+      throw new Error('Folha não pertence a esta empresa.');
+    }
+
+    const itens = await montarItensPix(folhaId);
+    const valorTotalCentavos = itens.reduce((acc, i) => acc + i.valor_centavos, 0);
+
+    try {
+      const r = await edgeFunctionsService.pixLote({
+        empresaId,
+        itens,
+        valorTotalCentavos,
+        // Clique repetido na mesma folha devolve o mesmo lote.
+        idempotencyKey: `pix-${empresaId}-${folhaId}`,
+      });
+      return { loteId: r.lote_id, exigeDuplaAprovacao: Boolean(r.exige_dupla_aprovacao) };
+    } catch (err) {
+      throw new Error(mensagemPagamento(err), { cause: err });
+    }
+  },
+
+  /** Lote PIX da folha aguardando aprovação (ou já aprovado), para a tela de conferência. */
+  async lotePixPendente(empresaId: string, folhaId: string): Promise<LotePixPendente | null> {
+    const { data, error } = await (supabase.from('pix_lotes') as unknown as QueryBuilderType)
+      .select('id, status, valor_total, quantidade_pagamentos')
+      .eq('empresa_id', empresaId)
+      .eq('folha_id', folhaId)
+      .limit(1);
+    if (error) throw error;
+    const rows = (data ?? []) as Array<{
+      id: string;
+      status: string;
+      valor_total: number | null;
+      quantidade_pagamentos: number | null;
+    }>;
+    const lote = rows[0];
+    if (!lote) return null;
+
+    // Quem criou e quem já aprovou vivem na auditoria (o schema não tem colunas
+    // dedicadas) — a edge usa a mesma fonte para a segregação.
+    const { data: authData } = await supabase.auth.getUser();
+    const meuId = authData?.user?.id ?? null;
+    const { data: auditoria } = await (supabase.from('auditoria') as unknown as QueryBuilderType)
+      .select('acao, usuario_id')
+      .eq('entidade', 'pix_lotes')
+      .eq('entidade_id', lote.id);
+    const linhas = (auditoria ?? []) as Array<{ acao: string; usuario_id: string | null }>;
+    const criador = linhas.find((a) => a.acao === 'PIX_LOTE_CRIADO')?.usuario_id;
+    const jaAprovou = linhas.some((a) => a.acao === 'PIX_LOTE_APROVADO' && a.usuario_id === meuId);
+
+    return {
+      id: lote.id,
+      status: lote.status,
+      valor_total: Number(lote.valor_total ?? 0),
+      quantidade_pagamentos: Number(lote.quantidade_pagamentos ?? 0),
+      exige_dupla_aprovacao: ['aprovado_parcial'].includes(lote.status),
+      criado_por_mim: Boolean(meuId) && criador === meuId && !jaAprovou,
+    };
+  },
+
+  /** Aprova o lote. O criador NUNCA pode aprovar — a edge recusa com `SEGREGATION_OF_DUTIES`. */
+  async aprovarLotePixViaEdge(loteId: string): Promise<{ status: string; aprovacoes: number }> {
+    try {
+      const r = await edgeFunctionsService.aprovarPixLote({ loteId });
+      return { status: r.status, aprovacoes: r.aprovacoes };
+    } catch (err) {
+      throw new Error(mensagemPagamento(err), { cause: err });
+    }
+  },
+
+  /**
+   * Libera o CSV analítico de um lote **aprovado**. Devolve `null` quando o
+   * lote ainda não foi aprovado — nesse caso não existe arquivo a baixar.
+   */
+  async liberarLotePixViaEdge(empresaId: string, loteId: string): Promise<string | null> {
+    const { data, error } = await (supabase.from('pix_lotes') as unknown as QueryBuilderType)
+      .select('id, status, arquivo_lote')
+      .eq('id', loteId)
+      .eq('empresa_id', empresaId)
+      .maybeSingle();
+    if (error) throw error;
+    const lote = data as { id: string; status: string; arquivo_lote?: string | null } | null;
+    if (!lote) throw new Error('Lote PIX não encontrado.');
+    if (lote.status !== 'aprovado') return null;
+    if (lote.arquivo_lote) return lote.arquivo_lote;
+
+    const { data: itensEdge, error: itensError } = await (supabase.from('pix_itens') as unknown as QueryBuilderType)
+      .select('chave_pix, tipo_chave, valor, colaborador_id')
+      .eq('lote_id', loteId);
+    if (itensError) throw itensError;
+
+    const { data: colabs } = await supabase
+      .from('colaboradores')
+      .select('id, nome_completo, cpf')
+      .in(
+        'id',
+        ((itensEdge ?? []) as Array<{ colaborador_id: string | null }>)
+          .map((i) => i.colaborador_id)
+          .filter((v): v is string => Boolean(v))
+      );
+    const porId = new Map(
+      ((colabs ?? []) as Array<{ id: string; nome_completo: string; cpf: string | null }>).map((c) => [c.id, c])
+    );
+
+    const favorecidos: FavorecidoPix[] = ((itensEdge ?? []) as Array<{
+      chave_pix: string;
+      tipo_chave: string;
+      valor: number;
+      colaborador_id: string | null;
+    }>).map((i) => {
+      const c = i.colaborador_id ? porId.get(i.colaborador_id) : undefined;
+      return {
+        colaborador_id: i.colaborador_id,
+        folha_item_id: '',
+        nome_favorecido: c?.nome_completo ?? '',
+        cpf_favorecido: onlyDigits(c?.cpf ?? ''),
+        tipo_chave: normalizarTipoChavePix(i.tipo_chave, i.chave_pix),
+        chave_pix: i.chave_pix,
+        valor_centavos: Math.round(Number(i.valor) * 100),
+        descricao: 'Pagamento Salarial',
+      };
+    });
+    if (favorecidos.length === 0) throw new Error('Lote aprovado sem itens — acione o suporte.');
+
+    const { conteudo, totalCentavos } = formatarCsvPixLote(favorecidos);
+    const { error: updErr } = await (supabase.from('pix_lotes') as unknown as QueryBuilderType)
+      .update({
+        status: 'finalizado',
+        arquivo_lote: conteudo,
+        valor_total: totalCentavos / 100,
+        quantidade_pagamentos: favorecidos.length,
+      })
+      .eq('id', loteId)
+      .eq('empresa_id', empresaId);
+    if (updErr) throw updErr;
     return conteudo;
   },
 
