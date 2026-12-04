@@ -227,7 +227,7 @@ serve(async (req: Request): Promise<Response> => {
       // lote — o dia continua pendente (processado_em NULL) e é reprocessado.
       let convertidos: { processados: number; batidas: number; com_erro: number } | null = null;
       const { data: conversao, error: erroConversao } = await admin
-        .rpc('ponto_rep_processar_dias', { _limite: 500 });
+        .rpc('ponto_rep_processar_dias', { _empresa_id: empresaId, _limite: 500 });
       if (erroConversao) {
         console.error('conversao de batidas falhou', erroConversao.code);
       } else {

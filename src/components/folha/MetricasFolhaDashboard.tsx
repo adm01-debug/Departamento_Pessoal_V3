@@ -1,10 +1,11 @@
 /**
  * MetricasFolhaDashboard — consome a edge `folha-metrics` (últimas 24h)
- * e apresenta KPIs + breakdowns por status/endpoint/ação.
- * Restrito a admin/rh (a edge faz o gate).
+ * e apresenta KPIs + breakdowns por status/endpoint/ação DA EMPRESA ATIVA.
+ * Restrito a RH/admin da empresa (a edge faz o gate).
  */
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { useEmpresas } from '@/hooks/useEmpresas';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Loader2, Activity, ShieldAlert, CheckCircle2, Bell } from 'lucide-react';
@@ -29,16 +30,39 @@ type Metrics = {
 };
 
 export function MetricasFolhaDashboard() {
+  const { empresaAtual } = useEmpresas();
+  const empresaId = empresaAtual?.id ?? null;
   const { data, isLoading, error } = useQuery<Metrics>({
-    queryKey: ['folha-metrics-24h'],
+    queryKey: ['folha-metrics-24h', empresaId],
     queryFn: async () => {
-      const { data, error } = await supabase.functions.invoke('folha-metrics', { method: 'GET' });
+      const { data, error } = await supabase.functions.invoke(
+        `folha-metrics?empresa_id=${encodeURIComponent(empresaId ?? '')}`,
+        { method: 'GET' },
+      );
       if (error) throw error;
       return data as Metrics;
     },
+    enabled: !!empresaId,
     staleTime: 60_000,
     refetchInterval: 5 * 60_000,
   });
+  // Construído antes dos retornos antecipados: um hook não pode vir depois de um `return`.
+  const idempotencia = (
+    <Kpi
+      title="Idempotência (24h)"
+      value={data?.idempotency.total ?? 0}
+      icon={<Activity className="h-4 w-4" />}
+    />
+  );
+  if (!empresaId) {
+    return (
+      <Card>
+        <CardContent className="py-6 text-sm text-muted-foreground">
+          Selecione uma empresa para ver as métricas de folha.
+        </CardContent>
+      </Card>
+    );
+  }
 
   if (isLoading) {
     return (
@@ -54,7 +78,7 @@ export function MetricasFolhaDashboard() {
     return (
       <Card>
         <CardContent className="py-6 text-sm text-muted-foreground">
-          Métricas indisponíveis no momento (requer perfil admin/rh).
+          Métricas indisponíveis no momento (requer perfil de RH na empresa).
         </CardContent>
       </Card>
     );
@@ -66,7 +90,7 @@ export function MetricasFolhaDashboard() {
 
   return (
     <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-      <Kpi title="Idempotência (24h)" value={data.idempotency.total} icon={<Activity className="h-4 w-4" />} />
+      {idempotencia}
       <Kpi title="Sucessos" value={succeeded} icon={<CheckCircle2 className="h-4 w-4 text-emerald-500" />} />
       <Kpi
         title="Conflitos"

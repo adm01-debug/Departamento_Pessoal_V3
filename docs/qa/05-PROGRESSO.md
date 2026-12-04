@@ -192,7 +192,21 @@ limpo; `npx vitest run src/components/__tests__/GerarLtcatOsButton.test.tsx` 7/7
 **Efeito visível:** os botões de PGR/OS/LTCAT e de importação AFDT/AEJ/AFD e de espelho passam a aparecer só para RH/admin/gestor
 (`SSTPage.tsx:43-44`, `usePodeGerirPonto` em `usePontoDashboard.ts`), senão a tela ofereceria um botão que leva 403. **Falta:** publicar
 as quatro pelo `canonical-edge-functions.yml` (mudança de autorização ⇒ regra 8) e o `curl` do plano com usuário sem papel `rh`. — PR #965
-- [ ] **035** — Escopar por empresa o processamento do ponto e as métricas de folha nas Edge Functions — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+- [~] **035** — Escopar por empresa o processamento do ponto e as métricas de folha nas Edge Functions — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: **ponto** — a RPC `ponto_rep_processar_dias(integer)` drenava `FROM ponto_rep_dias WHERE processado_em IS NULL` sem tenant
+(`20261123090000_ponto_rep_converter_batidas.sql:225-258`): o relógio de um cliente convertia as batidas de todos e recebia o contador global.
+Criei `ponto_rep_processar_dias(uuid, integer)` com filtro `d.empresa_id = _empresa_id` e `REVOKE` de PUBLIC/anon/authenticated (só `service_role`);
+a assinatura de 1 argumento continua para o cron, mas fail-closed: com pendência de mais de uma empresa levanta `empresa obrigatoria` com HINT,
+com 0 ou 1 delega à nova. Índice `idx_ponto_rep_dias_empresa_pendentes (empresa_id, data) WHERE processado_em IS NULL`. O chamador
+`ingest-ponto-rep/index.ts:230` passou a mandar `_empresa_id`. **métricas** — `folha-metrics` usava `get_user_roles` global e agregava
+`idempotency_keys`/`audit_log` sem empresa; agora `requireRh` + `empresa_id` obrigatório na query (UUID validado) + `.eq('empresa_id')` nas duas
+consultas, e o painel `MetricasFolhaDashboard.tsx` passou a usar a empresa ativa, com estado "selecione uma empresa".
+Migration validada em Postgres local (`qa035`, migration `20261203260000_ponto_rep_processar_dias_por_empresa.sql`): aplica, reaplica sem erro,
+sidecar → `ok`; 2 tenants pendentes na assinatura de 1 argumento → `ERROR: empresa obrigatoria: ha pendencia de mais de uma empresa`;
+1 tenant → converte e devolve `1|7|0`; `_empresa_id NULL` → `empresa obrigatoria`; fila vazia → `0|0|0`;
+`has_function_privilege('authenticated', …)` = `f|f`. `deno check` limpo em `folha-metrics` e `ingest-ponto-rep`; `npx tsc --noEmit` e `npx eslint`
+limpos no front; `node scripts/audit-migration-style.mjs` ✅ 277; `actionlint` limpo. Migration incluída no LOTE 8 do `canonical-migrations.yml`.
+**Falta:** o `curl` do plano com dois tenants reais (precisa de dado de produção) e o deploy das duas Edge Functions (regra 8). — PR #965
   - evidência:
 - [ ] **036** — Fechar os quatro furos de validação e saneamento de entrada e saída (alias no gateway, erro do Postgres, UUID em filtro, nome de tag no XML) — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
