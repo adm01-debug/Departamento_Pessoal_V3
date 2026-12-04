@@ -335,17 +335,12 @@ const SidebarMenuItem = memo(function SidebarMenuItem({
   isActive: boolean;
   collapsed: boolean;
 }) {
-  const queryClient = useQueryClient();
-
-  const handleMouseEnter = useCallback(() => {
-    // Prefetching logic based on path
-    const key = item.path.split('/')[1];
-    if (key === 'dashboard') {
-      queryClient.prefetchQuery({ queryKey: ['dashboard-stats'] });
-    } else if (key === 'colaboradores' && !item.path.includes('novo')) {
-      queryClient.prefetchQuery({ queryKey: ['colaboradores'] });
-    }
-  }, [item.path, queryClient]);
+  // Etapa 105 do QA: o prefetch daqui nunca buscou nada. Os dois QueryClient do
+  // app nao definem queryFn padrao e as chaves ['dashboard-stats'] e
+  // ['colaboradores'] nao existem como query real (o dashboard usa chave
+  // propria), entao a chamada ficava pendurada sem emitir requisicao.
+  // Removido em vez de inventar consulta nova; para voltar, passar o queryFn
+  // real da tela que consome a chave.
 
   const content = (
     <NavLink

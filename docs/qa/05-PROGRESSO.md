@@ -440,32 +440,32 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **092** — eSocial: impedir que o modo simulado passe por transmissão e rotular protocolos de sandbox — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **093** — A função integracao parar de responder queued:true sem enfileirar nada — onda 2 — alta — merge direto — depende de: —
-  - evidência:
+- [x] **093** — A função integracao parar de responder queued:true sem enfileirar nada — onda 2 — alta — merge direto — depende de: —
+  - evidência: `supabase/functions/integracao/index.ts` — ação `sync` responde HTTP 501 `NOT_IMPLEMENTED` e grava o rastro como `nao_implementado` em vez de `queued:true`/`received`. **Causa:** nada consome `integracao_logs`, não há fila nem provedor; a rota confirmava sincronização inexistente. Ação `status` e auditoria preservadas. `deno test sync_093_test.ts` 4/4.
 - [ ] **094** — Versionar o agendamento que roda a fila de notificações e os relatórios periódicos — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **095** — Acionar o alerta de coletor de ponto parado, que hoje não tem chamador — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 094
   - evidência:
-- [ ] **096** — Painel de operação: dizer que a fila de falhas não tem worker — onda 2 — média — merge direto — depende de: —
-  - evidência:
+- [x] **096** — Painel de operação: dizer que a fila de falhas não tem worker — onda 2 — média — merge direto — depende de: —
+  - evidência: `src/pages/AdminOperacaoPage.tsx` — o EmptyState deixou de dizer "Fila saudável" e passa a dizer que não há worker de fila; badge mostra "sem worker" em vez de "0 tipos". **Causa:** `fila_processamento` não é alimentada nem consumida por nenhum código, então vazio não é sinal de saúde. Teste `adminOperacao-dlq-096.test.ts` 4/4.
 - [ ] **097** — Reconciliar as duas grafias de status nos índices parciais de fila_processamento — onda 2 — média — APROVAÇÃO DO DONO — depende de: 096
   - evidência:
-- [ ] **098** — Parar de enfileirar push enquanto não existir envio de push — onda 2 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **099** — A função backup parar de responder 'backup concluído' sem gravar backup — onda 2 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **100** — Deixar playwright test --list funcionar sem os segredos de E2E — onda 2 — média — merge direto — depende de: —
-  - evidência:
+- [x] **098** — Parar de enfileirar push enquanto não existir envio de push — onda 2 — média — merge direto — depende de: —
+  - evidência: `supabase/functions/notificacao/index.ts` — passou a enfileirar apenas `email`; o push era recusado sempre pelo dreno (`push_sem_vapid`) e escondia falha real de e-mail. Guarda do dreno preservada para as linhas antigas; cabeçalho registra o que falta para push (VAPID, sender, subscription). `deno test fila_098_test.ts` 3/3.
+- [x] **099** — A função backup parar de responder 'backup concluído' sem gravar backup — onda 2 — média — merge direto — depende de: —
+  - evidência: `supabase/functions/backup/index.ts` — reescrita para responder HTTP 410 `GONE` apontando para `backup-automatico`; removidos o laço de leitura e o registro de backup criado. **Causa:** a rota antiga lia contagens, descartava e gravava auditoria de um backup que nunca era gravado. `deno test backup_099_test.ts` 3/3; `deno check` limpo.
+- [x] **100** — Deixar playwright test --list funcionar sem os segredos de E2E — onda 2 — média — merge direto — depende de: —
+  - evidência: `e2e/auth.setup.ts` e `e2e/auth-non-admin.setup.ts` — validação da senha movida para dentro do setup (função `requirePassword`). **Causa:** o `throw` no escopo de módulo derrubava a importação e `playwright test --list` respondia "0 tests in 0 files", indistinguível de "nada para rodar". **Verificado:** `npx playwright test --list` → `Total: 107 tests in 35 files`, idêntico sem variáveis e com `E2E_USER_PASSWORD=x E2E_NON_ADMIN_PASSWORD=x`.
 - [ ] **101** — Impedir que VITE_SUPABASE_FUNCTIONS_BASE chegue a produção e derrube o login — onda 2 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **102** — Resolver o deploy de Edge Function que fica esperando aprovação depois do merge — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **103** — Unificar a invalidação de cache das notificações entre o sino e a página — onda 2 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **104** — Dashboard: tirar as notificações do useState e escrever com escopo de empresa — onda 2 — média — merge direto — depende de: 103
-  - evidência:
-- [ ] **105** — Corrigir o prefetch do menu que não busca nada e dar saída ao usuário sem empresa — onda 2 — baixa — merge direto — depende de: —
-  - evidência:
+- [x] **103** — Unificar a invalidação de cache das notificações entre o sino e a página — onda 2 — média — merge direto — depende de: —
+  - evidência: `src/hooks/useNotificacoes.ts` — helper `invalidarNotificacoes(queryClient)` invalida `['notificacoes']` e `['notificacoes-db']`; as 6 mutations passam por ele. **Causa:** o sino consulta por empresa e a tela por usuário, chaves diferentes; invalidar só a do hook deixava a outra congelada. Teste `useNotificacoes.invalidacao.test.ts` 3/3 (inclui QueryClient real confirmando que o prefixo alcança a chave com parâmetro).
+- [x] **104** — Dashboard: tirar as notificações do useState e escrever com escopo de empresa — onda 2 — média — merge direto — depende de: 103
+  - evidência: `src/components/dashboard/AnalyticsSection.tsx` — a terceira cópia (`supabase.from('notificacoes').limit(20)` + `useState`) virou `useNotificacoes()`; `markNotifRead`/`markAllRead` chamam `marcarComoLida`/`marcarTodasComoLidas`, que gravam com `.eq('empresa_id')`. **Causa:** o update solto por `id` não tinha escopo de empresa e o estado local não invalidava cache nenhum. O toast de INSERT em tempo real foi preservado. Teste `AnalyticsSection.notificacoes.test.tsx` 5/5; tsc e eslint limpos.
+- [x] **105** — Corrigir o prefetch do menu que não busca nada e dar saída ao usuário sem empresa — onda 2 — baixa — merge direto — depende de: —
+  - evidência: `AppSidebar.tsx` — prefetch removido (as chaves `dashboard-stats`/`colaboradores` não existem como query real e nenhum QueryClient define `queryFn` padrão → não emitia requisição); comentário registra como voltar. `EmpresaSelector.tsx` — botão cinza "Nenhuma Empresa" virou bloco de orientação ("peça ao administrador do RH para liberar o acesso"), sem ação que escreva em banco. Testes `AppSidebar.prefetch.test.tsx` 2/2 e `EmpresaSelector.test.tsx` 3/3; tsc e eslint limpos.
 
 ## Onda 3 — Integridade de dados e regras de negócio · 57 etapas · 6C / 23A / 23M / 5B · 31 com aprovação do dono
 
@@ -619,10 +619,10 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **138** — Exigir vínculo ativo para aprovar, agendar ou calcular férias — onda 3 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **139** — Validar dígito verificador de CPF e PIS no cadastro, com um único validador — onda 3 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **140** — Bloquear no cadastro salário abaixo do mínimo e idade inferior à permitida — onda 3 — baixa — merge direto — depende de: 111, 139
-  - evidência:
+- [x] **139** — Validar dígito verificador de CPF e PIS no cadastro, com um único validador — onda 3 — média — merge direto — depende de: —
+  - evidência: `src/lib/documentos.ts` (novo) — `validarCPF`, `validarPIS` (peso 3..2, módulo 11), `normalizarCPF`, `somenteDigitos`. Apontam para ele: `src/utils/importacao/validators.ts` (reexporta), `src/schemas/esocial/helpers.ts` (`cpfValido`), `src/services/cnabService.ts` (`validarCpfFavorecido`) e os schemas `colaborador.ts`/`admissao.ts` via `.refine()`. **Causa:** quatro implementações de dígito e o PIS sem validação nenhuma; documento inválido só era recusado no CNAB/eSocial meses depois. `src/hooks/validators.ts` **não removido**: tem re-export vivo em `useActionStateHelper.ts:44` (o plano supunha morto). Testes `documentos.test.ts` 38/38 (com os herdados) e `documentos-139.test.ts` 5/5.
+- [x] **140** — Bloquear no cadastro salário abaixo do mínimo e idade inferior à permitida — onda 3 — baixa — merge direto — depende de: 111, 139
+  - evidência: `src/schemas/colaborador.ts` ganhou três `.refine()`: piso salarial (mínimo nacional de `SALARIO_MINIMO_2026`, aceito abaixo só com `jornada_reduzida` ou contrato com piso próprio — aprendiz/intermitente/estagiário) e faixa de idade (menor de 14 recusado; 14–16 só como aprendiz). A regra de idade foi extraída para `src/lib/regrasTrabalhistas.ts` e o validador do eSocial passou a importá-la, sem terceira versão. Testes `piso-idade-140.test.ts` 7/7; `npx vitest run src/schemas` 229/229. Piso por categoria (tabela nova com RLS) fica em Próximos passos.
 - [ ] **141** — Criar os índices únicos que impedem guia FGTS e DCTFWeb duplicadas — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **142** — Dar idempotência a `fgts-digital` e `dctfweb` e tratar a violação de unicidade como duplicata — onda 3 — alta — merge direto — depende de: 141
