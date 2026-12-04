@@ -123,8 +123,10 @@ const ALLOWLIST = new Map([
   [
     'verificar_pin_quiosque',
     'PIN é o próprio mecanismo de autenticação do quiosque de ponto -- exigir ' +
-      'auth.uid() prévio inverteria o fluxo. Retorna só boolean, com lockout ' +
-      'após 5 tentativas (mesmo padrão de check_login_lock).',
+      'auth.uid() prévio como pré-condição inverteria o fluxo. Desde a QA-051 ' +
+      '(20261203320000) o escopo por empresa é checado QUANDO há sessão ' +
+      '(auth.uid() -> get_user_empresas) e o lockout é por (colaborador, ' +
+      'origem), não global: uma origem não trava o ponto do colaborador.',
   ],
 ]);
 
