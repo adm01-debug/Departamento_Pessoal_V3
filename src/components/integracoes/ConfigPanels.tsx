@@ -791,7 +791,7 @@ export function WhatsAppConfigPanel() {
 
   // A api_key nunca volta do banco para a tela: mostramos só um sinal de que
   // existe chave salva e enviamos outra apenas quando o usuário digitar uma nova.
-  const temApiKeySalva = !!existingConfig?.api_key && !trocarApiKey;
+  const temApiKeySalva = !!existingConfig?.chave_configurada && !trocarApiKey;
 
   const salvar = async () => {
     if (!empresaAtual?.id) return;
@@ -855,7 +855,7 @@ export function WhatsAppConfigPanel() {
               autoComplete="off"
               value={config.api_key || ''}
               onChange={(e) => setConfig((p) => ({ ...p, api_key: e.target.value }))}
-              placeholder={existingConfig?.api_key ? 'Digite a nova chave' : 'Sua chave secreta'}
+              placeholder={existingConfig?.chave_configurada ? 'Digite a nova chave' : 'Sua chave secreta'}
             />
           )}
         </div>

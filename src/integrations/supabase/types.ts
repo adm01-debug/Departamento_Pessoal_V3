@@ -21769,6 +21769,7 @@ export type Database = {
       whatsapp_config: {
         Row: {
           api_key: string | null
+          api_key_encrypted: string | null
           created_at: string
           empresa_id: string
           id: string
@@ -21782,6 +21783,7 @@ export type Database = {
         }
         Insert: {
           api_key?: string | null
+          api_key_encrypted?: string | null
           created_at?: string
           empresa_id: string
           id?: string
@@ -21795,6 +21797,7 @@ export type Database = {
         }
         Update: {
           api_key?: string | null
+          api_key_encrypted?: string | null
           created_at?: string
           empresa_id?: string
           id?: string
@@ -23627,6 +23630,36 @@ export type Database = {
     }
     Functions: {
       _is_admin_bypass: { Args: never; Returns: boolean }
+      salvar_whatsapp_config: {
+        Args: {
+          _api_key?: string | null
+          _empresa_id: string
+          _habilitado?: boolean
+          _instancia_nome: string | null
+          _instancia_url: string | null
+          _notificar_ferias?: boolean
+          _notificar_holerite?: boolean
+          _notificar_ponto?: boolean
+        }
+        Returns: boolean
+      }
+      whatsapp_config_chave: { Args: { _empresa_id: string }; Returns: string | null }
+      whatsapp_config_publica: {
+        Args: never
+        Returns: {
+          chave_configurada: boolean
+          created_at: string
+          empresa_id: string
+          id: string
+          instancia_nome: string | null
+          instancia_url: string | null
+          notificar_ferias: boolean | null
+          notificar_holerite: boolean | null
+          notificar_ponto: boolean | null
+          status: string | null
+          updated_at: string
+        }[]
+      }
       _purge_audit_log_internal: { Args: { _dias?: number }; Returns: number }
       _scan_status_anomalies_global: { Args: never; Returns: number }
       admin_list_profiles: {

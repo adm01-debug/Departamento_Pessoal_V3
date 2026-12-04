@@ -316,7 +316,7 @@ describe('WhatsAppConfigPanel', () => {
       empresa_id: 'empresa-1',
       instancia_url: 'https://evo.test',
       instancia_nome: 'rh',
-      api_key: 'chave-salva',
+      chave_configurada: true,
     });
 
     expect(await screen.findByDisplayValue('https://evo.test')).toBeInTheDocument();
@@ -328,7 +328,7 @@ describe('WhatsAppConfigPanel', () => {
       empresa_id: 'empresa-1',
       instancia_url: 'https://evo.test',
       instancia_nome: 'rh',
-      api_key: 'chave-salva',
+      chave_configurada: true,
       notificar_ponto: true,
     });
     const user = userEvent.setup();
@@ -336,8 +336,8 @@ describe('WhatsAppConfigPanel', () => {
     render(<WhatsAppConfigPanel />, { wrapper });
 
     await screen.findByDisplayValue('https://evo.test');
-    // A chave salva aparece mascarada, não em texto claro.
-    expect(screen.queryByDisplayValue('chave-salva')).not.toBeInTheDocument();
+    // QA-042: a chave nem chega ao componente — só o sinal "existe chave".
+    expect(screen.getByRole('button', { name: 'Substituir chave' })).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: /Salvar e Ativar Integração/ }));
 
     await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Configuração de WhatsApp salva!'));
@@ -348,7 +348,7 @@ describe('WhatsAppConfigPanel', () => {
   });
 
   it('Substituir chave libera o campo e a nova api_key é enviada', async () => {
-    wa.getConfig.mockResolvedValue({ empresa_id: 'empresa-1', api_key: 'chave-salva' });
+    wa.getConfig.mockResolvedValue({ empresa_id: 'empresa-1', chave_configurada: true });
     const user = userEvent.setup();
     const { wrapper } = createWrapper();
     render(<WhatsAppConfigPanel />, { wrapper });

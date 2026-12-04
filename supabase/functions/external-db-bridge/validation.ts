@@ -284,7 +284,7 @@ export const SECRET_COLUMNS: Record<string, ReadonlySet<string>> = {
   configuracoes: new Set(["vapid_private_key"]),
   webhooks: new Set(["secret"]),
   webhooks_config: new Set(["secret"]),
-  whatsapp_config: new Set(["api_key"]),
+  whatsapp_config: new Set(["api_key"]),  // QA-042: escrita legada; a cifrada só pela RPC
   esocial_eventos: new Set(["transmission_claim_token"]),
   relatorios_agendados: new Set(["dispatch_claim_token"]),
   report_dispatch_attempts: new Set(["dispatch_key_hash", "request_hash", "response_body"]),
@@ -358,15 +358,18 @@ export function checkSelectColumns(
 }
 
 // Exceções controladas — o client precisa ESCREVER o valor (a leitura segue
-// bloqueada/removida): token de admissão gerado no onboarding, segredo de
-// webhook e api_key do WhatsApp configurados na tela de integrações.
+// bloqueada/removida): segredo de webhook e api_key do WhatsApp.
+// QA-042: a api_key do WhatsApp saiu da tela — quem cifra e grava é a RPC
+// `salvar_whatsapp_config` (SECURITY DEFINER, com pode_gerir_rh). O nome
+// fica aqui só enquanto a coluna legada existir; a parte 2 da migração
+// (api_key = NULL) remove as duas entradas.
 // QA-039: admissao_tokens saiu de WRITEABLE_SECRET_COLUMNS. A tabela revoga
 // INSERT/UPDATE de anon e authenticated desde a P0-004 e o token nasce pela
 // RPC do portal; a excecao so servia para, se o GRANT voltasse, deixar cunhar
 // token de admissao pela ponte sem checagem de tenant.
 export const WRITEABLE_SECRET_COLUMNS: Record<string, ReadonlySet<string>> = {
   webhooks_config: new Set(["secret"]),
-  whatsapp_config: new Set(["api_key"]),
+  whatsapp_config: new Set(["api_key"]),  // QA-042: escrita legada; a cifrada só pela RPC
 };
 
 // Bloqueia writes genéricos que carreguem coluna secreta com valor real.

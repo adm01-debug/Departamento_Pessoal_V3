@@ -1,6 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
 import type { Database } from '@/integrations/supabase/types';
-import { validateTablePayload } from '@/schemas/validate';
 
 type WhatsAppConfigTable = Database['public']['Tables']['whatsapp_config'];
 type WhatsAppLogTable = Database['public']['Tables']['whatsapp_mensagens_logs'];
@@ -23,37 +22,90 @@ export interface WhatsAppConfigData {
   notificar_holerite?: boolean;
 }
 
+/**
+ * O que a tela pode saber da configuração: tudo menos a chave. O segredo
+ * (`api_key`) não é mais legível pelo navegador — a leitura direta da coluna
+ * foi revogada na migration 20261203290000 e o PostgREST derruba o SELECT
+ * inteiro se a coluna pedida não estiver liberada.
+ */
+export type WhatsAppConfigPublica = Omit<WhatsAppConfig, 'api_key' | 'api_key_encrypted'> & {
+  /** Existe chave gravada (sem dizer qual). */
+  chave_configurada: boolean;
+};
+
 export const whatsappService = {
-  async getConfig(empresaId: string): Promise<WhatsAppConfig | null> {
+  async getConfig(empresaId: string): Promise<WhatsAppConfigPublica | null> {
     const { data, error } = await supabase
       .from('whatsapp_config')
-      .select('*')
+      .select(
+        'id, empresa_id, instancia_url, instancia_nome, status, ' +
+          'notificar_ponto, notificar_ferias, notificar_holerite, created_at, updated_at',
+      )
       .eq('empresa_id', empresaId)
       .maybeSingle();
 
     if (error) throw error;
-    return data;
+    if (!data) return null;
+
+    // "Chave configurada" vem por RPC: a coluna cifrada também não é legível
+    // pelo navegador, e o booleano basta para a tela.
+    const { data: publica, error: erroPublica } = await supabase.rpc('whatsapp_config_publica');
+    if (erroPublica) throw erroPublica;
+    const linhas = (publica ?? []) as { empresa_id: string; chave_configurada: boolean }[];
+    const linha = linhas.find((r) => r.empresa_id === empresaId);
+
+    // O builder do Supabase não infere o tipo pela string de colunas: o
+    // `select` acima devolve um shape genérico, então a base é reconstruída
+    // campo a campo a partir de `data`.
+    const base = data as unknown as Omit<WhatsAppConfig, 'api_key' | 'api_key_encrypted'>;
+    return {
+      id: base.id,
+      empresa_id: base.empresa_id,
+      instancia_url: base.instancia_url,
+      instancia_nome: base.instancia_nome,
+      status: base.status,
+      notificar_ponto: base.notificar_ponto,
+      notificar_ferias: base.notificar_ferias,
+      notificar_holerite: base.notificar_holerite,
+      created_at: base.created_at,
+      updated_at: base.updated_at,
+      chave_configurada: linha?.chave_configurada ?? false,
+    };
   },
 
+  /**
+   * Grava a configuração pela edge `whatsapp-config` (RPC `salvar_whatsapp_config`
+   * no servidor, que cifra a chave). `api_key` ausente ou vazia mantém a chave
+   * atual — nunca apaga.
+   */
   async saveConfig(config: WhatsAppConfigTable['Insert']): Promise<void> {
-    // Upsert sem a chave apagaria a api_key gravada: o campo vazio na tela
-    // significa "manter a chave atual", não "remover".
     const payload = { ...config };
     if (!payload.api_key) delete payload.api_key;
 
-    const { error } = await supabase
-      .from('whatsapp_config')
-      .upsert(validateTablePayload('whatsapp_config', payload, 'whatsappService:whatsapp_config'), {
-        onConflict: 'empresa_id',
-      });
+    const { error } = await supabase.functions.invoke('whatsapp-config', {
+      body: {
+        action: 'salvar',
+        empresa_id: payload.empresa_id,
+        instancia_url: payload.instancia_url ?? null,
+        instancia_nome: payload.instancia_nome ?? null,
+        // Sem chave nova a propriedade nem viaja: o servidor trata ausência
+        // como "manter a atual" (QA-041).
+        ...(payload.api_key ? { api_key: payload.api_key } : {}),
+        habilitado: payload.status !== 'desabilitado',
+        notificar_ponto: payload.notificar_ponto ?? false,
+        notificar_ferias: payload.notificar_ferias ?? false,
+        notificar_holerite: payload.notificar_holerite ?? false,
+      },
+    });
 
     if (error) throw error;
   },
 
   // O envio real é feito pela edge function `whatsapp-send`, que chama a
   // Evolution API no servidor (api_key nunca vai para o browser) e grava o
-  // status verdadeiro no log. Erros propagam para o caller decidir o
-  // fallback (ex.: wa.me no envio de link de admissão).
+  // status verdadeiro no log. A chave é cifrada no banco e decifrada só lá
+  // (QA-042) — nunca trafega para o navegador. Erros propagam para o caller
+  // decidir o fallback (ex.: wa.me no envio de link de admissão).
   async sendMessage(params: {
     empresaId: string;
     colaboradorId?: string;
