@@ -1,4 +1,17 @@
 # 05 — Progresso da execução
+  `25cec79`. Gate endurecido para recusar esse formato em `c67f826`.
+  - evidência: `supabase/migrations/20261203240000_sou_o_colaborador_e_espelhos_assinados.sql` + `.verify.sql` (LOTE
+8). `sou_o_colaborador` passa a aceitar as DUAS convenções — vínculo por `colaboradores.user_id` OU cadastro com o
+mesmo id do login (a antiga não abre acesso: o id vem da linha protegida). A medição que escolheria entre elas no
+`canonical-sql-diag.yml` não pôde rodar porque o segredo `SUPABASE_DB_URL` está malformado desde 26/11 (toda run falha
+em conexão); aceitar as duas é a única forma que não cega nenhum dos dois modelos e não apaga a coluna. Policies de
+`ponto_espelhos_assinados`: a policy morta `Colaboradores podem ver seus próprios espelhos` (comparava `auth.uid()` com
+FK para `colaboradores.id`) é derrubada por nome com guarda e no lugar entram SELECT por `sou_o_colaborador` OU
+`pode_gerir_rh`, INSERT e UPDATE por `pode_gerir_rh`; `REVOKE UPDATE, DELETE` de 20261023000000 continua de pé.
+Validado em Postgres 16 local (`qa029`): apply ✅, reaplicação idempotente ✅, sidecar `sou_o_colaborador`/`ponto_espelhos_assinados`
+= `ok`, e 6 cenários da função conferidos (vínculo por `user_id` → true; outro colaborador → false; id do login igual
+ao cadastro → true; sem vínculo → false; anon → false; NULL → false). `audit-migration-style` ✅ (273),
+`actionlint` ✅. **Falta:** `validate`/`apply`/`verify` do lote no canônico (só de `main`). — PR #965
 
 > Checklist do plano `docs/qa/04-PLANO.md`. O agente executor marca aqui, **uma etapa por vez**, na ordem
 > de cima para baixo. Uma etapa só é marcada quando a verificação do campo `Como verificar` foi executada
@@ -112,7 +125,7 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - migration `supabase/migrations/20261203230000_drop_policy_logs_sistema_user_metadata.sql` + `.verify.sql`: bloco `DO` fail-closed derruba `Admins can see all logs` pelo nome, reprova se algum predicado de `logs_sistema` ainda citar `raw_user_meta_data` e reprova se `admin_select_logs` ou `authenticated_insert_logs` não estiverem vivas (sem elas, o admin legítimo perde a tela e o insert do servidor para de gravar). Sidecar com o resultado + varredura geral do banco como aviso. No repositório só há essa policy decidindo por `raw_user_meta_data` (as outras duas migrations que citam a coluna não criam policy — `20260516155424` só lista colunas de `auth.users` e `20251216163151` usa em trigger de `profiles`). **Falta:** `apply`+`verify` (só de `main`). — PR #965
 - [~] **028** — Tirar de `authenticated` o direito de inserir linhas em `login_attempts` e `rate_limit_logs` — onda 1 — média — APROVAÇÃO DO DONO — depende de: 018
   - migration `supabase/migrations/20261203231000_revoke_insert_telemetria_antifraude.sql` + `.verify.sql`: derruba as policies de INSERT/ALL das duas tabelas (bloco `DO` fail-closed reprova se sobrar alguma) e faz `REVOKE INSERT ... FROM anon, authenticated`, conferindo por `has_table_privilege` dentro da transação. Quem grava é o servidor: `record_login_attempt`/`record_failed_login`/`check_rate_limit` (SECURITY DEFINER) e as edges com service_role; o navegador só lê (`securityService.getLoginAttempts`/`getRateLimitLogs`) — nenhum `insert` em `src/` ou `supabase/functions/`. Sidecar confere também que as 3 funções de gravação continuam existindo. **Falta:** `apply`+`verify` (só de `main`) e, depois do deploy, errar a senha 3x e ver `login_attempts` crescer. — PR #965
-- [ ] **029** — Decidir a convenção de vínculo login-colaborador, corrigir `sou_o_colaborador()` e tornar o espelho de ponto alcançável — onda 1 — média — APROVAÇÃO DO DONO — depende de: 018
+- [~] **029** — Decidir a convenção de vínculo login-colaborador, corrigir `sou_o_colaborador()` e tornar o espelho de ponto alcançável — onda 1 — média — APROVAÇÃO DO DONO — depende de: 018
   - evidência:
 - [ ] **030** — Levar ao dono a decisão de papel por empresa e, se aprovada, escopar a trilha de auditoria — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
