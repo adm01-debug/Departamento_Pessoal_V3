@@ -13,6 +13,8 @@ import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 import { apurarDia, fmt, minutosNoturnos, timeToMin } from './logica.ts';
 import type { BatidaDia, JornadaDia, ResultadoDia } from './logica.ts';
 
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 // Resolve a jornada do colaborador para o dia (em ordem de precedência — os
 // horários próprios do colaborador vencem qualquer grade da empresa):
 // 0) escala do dia: escalas_trabalho(colaborador_id, data) → turnos
@@ -236,6 +238,13 @@ serve(async (req) => {
     const lote = !colaboradorId && dataInicio && dataFim;
     if (!empresaId || (!colaboradorId && !lote)) {
       return new Response(JSON.stringify({ error: 'empresaId + (colaboradorId e data) ou (dataInicio e dataFim) obrigatórios' }), {
+        headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400,
+      });
+    }
+    // QA-036: `empresaId` entra numa expressão de filtro concatenada (feriados);
+    // validar o formato aqui impede que um valor malformado chegue ao PostgREST.
+    if (typeof empresaId !== 'string' || !UUID_RE.test(empresaId)) {
+      return new Response(JSON.stringify({ error: 'empresaId inválido' }), {
         headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400,
       });
     }

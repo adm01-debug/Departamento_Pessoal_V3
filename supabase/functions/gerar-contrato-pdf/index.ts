@@ -9,6 +9,7 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { logRpcError } from '../_shared/rpc-error-logging.ts';
 
 const BodySchema = z.object({
   admissao_id: z.string().uuid(),
@@ -129,13 +130,19 @@ serve(async (req: Request): Promise<Response> => {
     let tmplId = template_id ?? null;
     if (!tmplId) {
       const { data: resolved, error } = await userClient.rpc('contrato_resolver_template', { p_admissao_id: admissao_id });
-      if (error) return createErrorResponse(error.message, 403, 'FORBIDDEN');
+      if (error) {
+        logRpcError(error, { rpcName: 'contrato_resolver_template', userId, params: { p_admissao_id: admissao_id }, statusCode: 403 });
+        return createErrorResponse('Não foi possível resolver o modelo de contrato', 403, 'FORBIDDEN');
+      }
       tmplId = resolved as string | null;
     }
     if (!tmplId) return createErrorResponse('Nenhum modelo de contrato aplicável — cadastre um em Configurações › Contratos.', 404, 'TEMPLATE_NOT_FOUND');
 
     const { data: varsData, error: varsErr } = await userClient.rpc('contrato_montar_variaveis', { p_admissao_id: admissao_id });
-    if (varsErr) return createErrorResponse(varsErr.message, 403, 'FORBIDDEN');
+    if (varsErr) {
+      logRpcError(varsErr, { rpcName: 'contrato_montar_variaveis', userId, params: { p_admissao_id: admissao_id }, statusCode: 403 });
+      return createErrorResponse('Não foi possível montar as variáveis do contrato', 403, 'FORBIDDEN');
+    }
     const vars = (varsData ?? {}) as Record<string, unknown>;
 
     const { data: tmpl, error: tErr } = await admin

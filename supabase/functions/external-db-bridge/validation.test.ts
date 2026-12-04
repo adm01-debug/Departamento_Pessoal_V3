@@ -9,6 +9,8 @@ import {
   isSafeOrderColumn,
   isSafeOrExpression,
   isSafeFilterColumn,
+  checkSelectColumns,
+  stripSecretColumns,
   TABLE_DENYLIST,
   TENANT_SCOPED_TABLES,
   ADMIN_ONLY_WRITE_TABLES,
@@ -95,6 +97,51 @@ Deno.test("colunas: PostgREST legítimo aceito", () => {
     "id,empresa:empresas(razao_social)", "valor::numeric", 'a,"coluna com espaco"',
   ];
   for (const c of valid) ok(isSafeColumnsExpr(c), `colunas legítimas deveriam passar: ${c}`);
+});
+
+// QA-036: um embed com alias PostgREST não pode escapar da denylist, do
+// catálogo nem da lista de colunas secretas.
+Deno.test("colunas: embed com alias passa pelas mesmas regras", () => {
+  const allowAll = () => true;
+  const denyNone = () => false;
+  const denyAuditLog = (t: string) => t === "audit_log";
+
+  ok(
+    checkSelectColumns("idempotency_keys", "x:audit_log(dados_novos)", allowAll, denyAuditLog).code ===
+      "TABLE_DENIED",
+    "tabela da denylist embutida com alias deveria ser barrada",
+  );
+  ok(
+    checkSelectColumns("idempotency_keys", "id, segredo:user_mfa(mfa_secret)", allowAll, denyNone).code ===
+      "SECRET_COLUMN",
+    "coluna secreta pedida por embed com alias deveria ser barrada",
+  );
+  ok(
+    checkSelectColumns("idempotency_keys", "x:colaboradores(cpf)", allowAll, (t) => t === "colaboradores").code ===
+      "TABLE_DENIED",
+    "tabela da denylist embutida com alias deveria ser barrada",
+  );
+  ok(
+    checkSelectColumns("idempotency_keys", "id, empresa:empresas(id, razao_social)", allowAll, denyNone).ok,
+    "embed legítimo com alias deveria passar",
+  );
+  ok(
+    checkSelectColumns("idempotency_keys", "id, empresas!inner(id)", allowAll, denyNone).ok,
+    "embed com hint deveria continuar passando",
+  );
+});
+
+// QA-036: o embed aninhado também perde as colunas secretas antes de sair.
+Deno.test("colunas: segredo em embed aninhado é removido da resposta", () => {
+  const rows = [{
+    id: "1",
+    user_mfa: [{ user_id: "u1", mfa_secret: "SEGREDO", backup_codes: ["a"] }],
+    empresas: { id: "e1", razao_social: "X" },
+  }];
+  const out = stripSecretColumns("idempotency_keys", rows) as typeof rows;
+  ok(!("mfa_secret" in out[0].user_mfa[0]), "mfa_secret aninhado deveria sair");
+  ok(!("backup_codes" in out[0].user_mfa[0]), "backup_codes aninhado deveria sair");
+  ok(out[0].empresas.razao_social === "X", "coluna comum do embed deveria permanecer");
 });
 
 // ---------------------------------------------------------------------------

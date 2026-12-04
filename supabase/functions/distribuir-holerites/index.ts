@@ -4,6 +4,7 @@ import { corsHeaders, createErrorResponse, parseJsonBody, enforceOrigin, handleP
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { logRpcError } from '../_shared/rpc-error-logging.ts';
 import {
   beginIdempotency,
   completeIdempotency,
@@ -86,7 +87,11 @@ serve(async (req: Request): Promise<Response> => {
     .from('holerites')
     .select('id, colaborador_id, colaborador_nome')
     .eq('folha_id', folhaId);
-  if (hErr) return createErrorResponse(hErr.message, 500, 'DB_ERROR');
+  if (hErr) {
+    // QA-036: a mensagem do Postgres cita constraint/coluna — vai para o log.
+    logRpcError(hErr, { rpcName: 'distribuir-holerites:holerites', userId, empresaId: folha.empresa_id, statusCode: 500 });
+    return createErrorResponse('Falha ao carregar holerites', 500, 'DB_ERROR');
+  }
   if (!holerites?.length) {
     return createErrorResponse('Nenhum holerite encontrado', 404, 'NOT_FOUND');
   }
@@ -162,7 +167,8 @@ serve(async (req: Request): Promise<Response> => {
     .select('id, canal, colaborador_id, holerite_id');
   if (distErr) {
     await failIdempotency(admin, idem.id);
-    return createErrorResponse(distErr.message, 500, 'DB_ERROR');
+    logRpcError(distErr, { rpcName: 'distribuir-holerites:distribuicoes', userId, empresaId: folha.empresa_id, statusCode: 500 });
+    return createErrorResponse('Falha ao registrar a distribuição', 500, 'DB_ERROR');
   }
 
   // Marca portal como enviado imediatamente (canal síncrono)

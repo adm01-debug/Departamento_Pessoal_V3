@@ -330,7 +330,10 @@ export function checkSelectColumns(
   const secrets = SECRET_COLUMNS[table];
   const expr = columns ?? "*";
   for (const token of topLevelSelectTokens(expr)) {
-    const embedMatch = token.match(/^([a-zA-Z_][a-zA-Z0-9_]*)(?:!hint|![a-z_]+)?\((.*)\)$/s);
+    // QA-036: o alias PostgREST (`apelido:relacao(...)`) tem de entrar no mesmo
+    // caminho do embed — antes `x:audit_log(...)` não casava aqui e caía na
+    // checagem de coluna simples, escapando de denylist, catálogo e segredos.
+    const embedMatch = token.match(/^(?:[a-zA-Z_][a-zA-Z0-9_]*:)?([a-zA-Z_][a-zA-Z0-9_]*)(?:!hint|![a-z_]+)?\((.*)\)$/s);
     if (embedMatch) {
       const embedTable = embedMatch[1].toLowerCase();
       const embedCols = embedMatch[2];
@@ -380,6 +383,8 @@ export function findSecretWriteColumn(table: string, row: Record<string, unknown
 // Remove colunas secretas das linhas devolvidas por select e por writes
 // (o `.select()` pós-write do PostgREST retorna a linha inteira por default).
 // Colunas write-allowed permanecem — o chamador as acabou de enviar.
+// QA-036: embeds aninhados (`apelido:empresas(nome, segredo)`) também passam —
+// antes só a tabela de primeiro nível era limpa e o embed devolvia o segredo.
 export function stripSecretColumns<T>(table: string, rows: T): T {
   const secrets = SECRET_COLUMNS[table];
   if (!secrets || !Array.isArray(rows)) return rows;
@@ -388,9 +393,23 @@ export function stripSecretColumns<T>(table: string, rows: T): T {
     if (row && typeof row === "object") {
       for (const key of Object.keys(row as Record<string, unknown>)) {
         const k = key.toLowerCase();
-        if (secrets.has(k) && !writable?.has(k)) delete (row as Record<string, unknown>)[key];
+        if (secrets.has(k) && !writable?.has(k)) { delete (row as Record<string, unknown>)[key]; continue; }
+        const nested = (row as Record<string, unknown>)[key];
+        if (nested && typeof nested === "object") stripNestedSecretColumns(key, nested);
       }
     }
   }
   return rows;
+}
+
+function stripNestedSecretColumns(relation: string, value: unknown): void {
+  const secrets = SECRET_COLUMNS[relation];
+  if (!secrets) return;
+  const rows = Array.isArray(value) ? value : [value];
+  for (const row of rows) {
+    if (!row || typeof row !== "object") continue;
+    for (const key of Object.keys(row as Record<string, unknown>)) {
+      if (secrets.has(key.toLowerCase())) delete (row as Record<string, unknown>)[key];
+    }
+  }
 }
