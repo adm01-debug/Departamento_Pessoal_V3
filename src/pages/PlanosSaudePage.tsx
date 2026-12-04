@@ -138,7 +138,7 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
                     </Button>
                   }
                   titulo="Remover este beneficiário do plano?"
-                  descricao="Ele sai do plano de saúde e do desconto em folha. Não há como desfazer."
+                  descricao="Sai do plano de saúde e do desconto em folha. Sem volta."
                   textoConfirmar="Remover"
                   onConfirm={() => excluir.mutateAsync(b.id)}
                   pendente={excluir.isPending}

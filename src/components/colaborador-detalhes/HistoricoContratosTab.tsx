@@ -155,8 +155,8 @@ export function HistoricoContratosTab({ colaboradorId }: Props) {
                         <Trash2 className="h-4 w-4 text-destructive" />
                       </Button>
                     }
-                    titulo="Excluir este histórico de contrato?"
-                    descricao="Ele sai da linha do tempo do colaborador e não pode ser recuperado. Não há como desfazer."
+                    titulo="Excluir este contrato?"
+                    descricao="Sai da linha do tempo do colaborador. Sem volta."
                     onConfirm={() => excluir(h.id)}
                     pendente={isDeleting}
                   />

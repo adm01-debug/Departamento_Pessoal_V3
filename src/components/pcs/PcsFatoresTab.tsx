@@ -59,7 +59,7 @@ export function PcsFatoresTab({ planoId }: { planoId: string | null }) {
                       </Button>
                     }
                     titulo={`Remover o fator ${fator.nome}?`}
-                    descricao="Ele sai do cálculo de pontuação dos cargos. Não há como desfazer."
+                    descricao="Sai da pontuação dos cargos. Sem volta."
                     textoConfirmar="Remover"
                     onConfirm={() => excluir.mutateAsync(fator.id)}
                     pendente={excluir.isPending}

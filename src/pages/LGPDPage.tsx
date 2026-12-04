@@ -383,7 +383,7 @@ export default function LGPDPage() {
                                   </Button>
                                 }
                                 titulo="Revogar este consentimento?"
-                                descricao="O titular perde o consentimento registrado e a base legal desta finalidade. O titular pode consentir de novo depois."
+                                descricao="Perde o consentimento registrado desta finalidade. Reversível por novo consentimento."
                                 textoConfirmar="Revogar"
                                 onConfirm={async () => {
                                   await revogar.mutateAsync(c.id);

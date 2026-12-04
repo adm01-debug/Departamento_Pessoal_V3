@@ -160,7 +160,7 @@ export function PcsBenchmarkTab() {
                         </Button>
                       }
                       titulo={`Remover a referência ${p.cargo_referencia}?`}
-                      descricao="Ela sai da mediana usada no benchmark de cargos. Não há como desfazer."
+                      descricao="Sai da mediana do benchmark de cargos. Sem volta."
                       textoConfirmar="Remover"
                       onConfirm={() => excluir.mutateAsync(p.id)}
                       pendente={excluir.isPending}

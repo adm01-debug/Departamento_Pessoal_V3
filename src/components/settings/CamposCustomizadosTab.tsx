@@ -313,7 +313,7 @@ export function CamposCustomizadosTab() {
                             </Button>
                           }
                           titulo={`Excluir o campo ${c.nome}?`}
-                          descricao="O campo sai dos formulários e os valores já preenchidos nele deixam de aparecer. Não há como desfazer."
+                          descricao="Sai dos formulários e os valores já preenchidos somem. Sem volta."
                           onConfirm={() => excluir.mutateAsync(c.id)}
                           pendente={excluir.isPending}
                         />

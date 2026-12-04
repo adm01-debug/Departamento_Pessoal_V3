@@ -279,7 +279,7 @@ export default function ComunicacaoInternaPage() {
                       </Button>
                     }
                     titulo="Excluir esta comunicação?"
-                    descricao="Ela sai da caixa de entrada de todos os colaboradores que ainda não leram. Não há como desfazer."
+                    descricao="Sai da caixa de entrada de quem ainda não leu. Sem volta."
                     onConfirm={() => excluirCom.mutateAsync(c.id)}
                     pendente={excluirCom.isPending}
                   />

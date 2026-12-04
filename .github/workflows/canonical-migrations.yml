@@ -357,8 +357,21 @@ jobs:
           #    Cria a RPC public.empresas_folha_automatica(text) que devolve a
           #    configuração por empresa; o cron processar-agendamentos passa a
           #    abrir e marcar a folha. Objeto NOVO, aditivo, sem tocar dados.
+          # LOTE 7 (03/12/2026): etapa 009 do QA (docs/qa/04-PLANO.md).
+          #  - 20261203150000: derruba as policies SEM escopo de empresa dos
+          #    buckets `documentos-colaboradores` e `afastamentos`. Policies
+          #    PERMISSIVE somam por OU, e as escopadas da 20261117193000
+          #    nasceram com NOME NOVO: se as antigas sobrevivem em algum
+          #    ambiente, o isolamento por empresa fica inerte. Conferido no
+          #    canonico em 03/12/2026 (runs 47225205995, 47226008867,
+          #    47226764947, 47229304961): os dois nomes antigos ja NAO existem
+          #    em producao; a migration e idempotente e existe para descrever
+          #    o estado e para cobrir preview/restore. Block fail-closed:
+          #    reprova se o nome sobreviver ou se sobrar predicado sem
+          #    storage_path_empresa_id/user_belongs_to_empresa. Nao toca no
+          #    bucket `documentos` nem nas policies `TO service_role`.
           for migration in \
-                      20261129140000_fecha_escalada_role_display_lockout.sql \
+                      20261203150000_storage_drop_policies_sem_escopo.sql \
                       20261201143000_ferias_status_ciclo_de_vida_coerente.sql \
                       20261128120000_ferias_status_ciclo_de_vida.sql \
                       20261128130000_ponto_compliance_usa_config.sql \

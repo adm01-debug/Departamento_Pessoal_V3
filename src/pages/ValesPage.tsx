@@ -424,7 +424,7 @@ export default function ValesPage() {
                                   </Button>
                                 }
                                 titulo="Inativar este VA/VR?"
-                                descricao="O colaborador deixa de receber o vale-alimentação/refeição nos próximos ciclos. É reversível: dá para reativar depois."
+                                descricao="Para de pagar este VA/VR nos próximos ciclos. Reversível."
                                 textoConfirmar="Inativar"
                                 onConfirm={() => inativarVA.mutateAsync(r.id)}
                                 pendente={inativarVA.isPending}
@@ -581,7 +581,7 @@ export default function ValesPage() {
                                   </Button>
                                 }
                                 titulo="Desativar este VT?"
-                                descricao="O colaborador deixa de receber o vale-transporte nos próximos ciclos. É reversível: dá para reativar depois."
+                                descricao="Para de pagar este VT nos próximos ciclos. Reversível."
                                 textoConfirmar="Desativar"
                                 onConfirm={() => inativarVT.mutateAsync(r.id)}
                                 pendente={inativarVT.isPending}

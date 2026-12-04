@@ -196,7 +196,7 @@ export default function LotacoesPage() {
                               </Button>
                             }
                             titulo={`Excluir a lotação ${r.nome}?`}
-                            descricao="Ela sai dos relatórios de alocação de pessoal. Não há como desfazer."
+                            descricao="Sai dos relatórios de alocação. Sem volta."
                             onConfirm={() => excluir.mutateAsync(r.id)}
                             pendente={excluir.isPending}
                           />

@@ -233,7 +233,7 @@ export default function LocaisTrabalhoPage() {
                 </Button>
               }
               titulo={`Excluir o local ${l.nome}?`}
-              descricao="Ele deixa de aparecer no ponto e na alocação dos colaboradores. Não há como desfazer."
+              descricao="Sai do ponto e da alocação dos colaboradores. Sem volta."
               onConfirm={() => excluir(l.id)}
               pendente={isDeleting}
             />

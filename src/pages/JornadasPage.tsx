@@ -390,7 +390,7 @@ export default function JornadasPage() {
                             </Button>
                           }
                           titulo={`Excluir a jornada ${j.nome}?`}
-                          descricao="Colaboradores que usam esta jornada ficam sem horário de referência. Não há como desfazer."
+                          descricao="Quem usa esta jornada fica sem horário de referência. Sem volta."
                           onConfirm={() => excluir.mutateAsync(j.id)}
                           pendente={excluir.isPending}
                         />

@@ -179,7 +179,7 @@ export function ConfiguracoesGeraisTab() {
                             </Button>
                           }
                           titulo="Excluir esta configuração?"
-                          descricao="A regra desta chave deixa de valer para a empresa. Não há como desfazer."
+                          descricao="A regra desta chave deixa de valer. Sem volta."
                           onConfirm={() => excluir.mutateAsync(c.id)}
                           pendente={excluir.isPending}
                         />

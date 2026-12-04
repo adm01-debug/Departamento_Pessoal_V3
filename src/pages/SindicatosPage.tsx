@@ -206,7 +206,7 @@ export default function SindicatosPage() {
                             </Button>
                           }
                           titulo={`Excluir o sindicato ${s.nome}?`}
-                          descricao="Ele sai dos cálculos de contribuição sindical. Não há como desfazer."
+                          descricao="Sai do cálculo da contribuição sindical. Sem volta."
                           onConfirm={() => excluir.mutateAsync(s.id)}
                           pendente={excluir.isPending}
                         />

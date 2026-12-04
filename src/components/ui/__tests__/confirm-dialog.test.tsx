@@ -12,7 +12,7 @@ function montar(onConfirm = vi.fn()) {
         </Button>
       }
       titulo="Excluir a jornada?"
-      descricao="Esta ação não pode ser desfeita e apaga os horários vinculados."
+      descricao="Apaga também os horários vinculados. Sem volta."
       onConfirm={onConfirm}
     />
   );

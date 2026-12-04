@@ -75,3 +75,15 @@ Administrativas/serviço: `backups_service_role_all`, `training_images_{insert,s
   do catálogo `pg_catalog.pg_policies`, que é legível.
 - Se existe algum arquivo gravado fora do prefixo `{empresa_id}/...` que a função
   `storage_path_empresa_id` não reconheça — sem leitura de `storage.objects` não há como contar.
+
+## Buckets sem policy (levantamento de 03/12/2026)
+
+`contratacao`, `recrutamento-curriculos`, `assinaturas`, `documentos-admissao` e
+`medidas-*` **não têm nenhuma policy** em `storage.objects` além das três já citadas
+(`documentos_select_admissao_tenant`, `pol_contratos_trabalho_select_tenant`,
+`pol_ponto_biometria_insert_tenant`).
+
+Não é lacuna aberta: `grep` no código (`storage.from(`) mostra que **nenhuma chamada
+usa esses buckets**. Buckets sem policy e sem uso não expõem dado — o acesso fica
+negado para `authenticated`. Se algum dia forem usados, a policy nasce junto com o
+código (regra de migration do repo).

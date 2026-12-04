@@ -14,7 +14,6 @@ import {
 } from './alert-dialog';
 
 export interface ConfirmDialogProps {
-  /** Elemento que abre o diálogo (normalmente o botão de lixeira). Recebe `asChild`. */
   trigger?: React.ReactNode;
   titulo: React.ReactNode;
   /** O que exatamente some — sem isso o usuário confirma no escuro. */
@@ -22,26 +21,11 @@ export interface ConfirmDialogProps {
   textoConfirmar?: string;
   textoCancelar?: string;
   onConfirm: () => void | Promise<void>;
-  /** `true` enquanto a exclusão está no ar: mantém o diálogo aberto e travado. */
+  /** Enquanto a ação está no ar: mantém o diálogo aberto e travado. */
   pendente?: boolean;
-  /** Abertura controlada por quem chama — para ações que moram num menu, sem botão para envolver. */
   abertoExterno?: boolean;
   onAbertoExternoChange?: (aberto: boolean) => void;
 }
-
-interface DialogoProps {
-  titulo: React.ReactNode;
-  descricao: React.ReactNode;
-  textoConfirmar: string;
-  textoCancelar: string;
-  onConfirm: () => void | Promise<void>;
-  pendente: boolean;
-  aberto: boolean;
-  onAbertoChange: (aberto: boolean) => void;
-}
-
-/** Marca o botão de confirmar: o clique nele não fecha o diálogo por conta própria. */
-const MARCA_CONFIRMAR = 'data-confirmacao-destrutiva';
 
 /**
  * Um único `AlertDialog` com `open` controlado. Quando a ação mora num menu,
@@ -74,21 +58,15 @@ export function ConfirmDialog({
     else setAbertoInterno(valor);
   };
 
-  const fechar = () => {
-    if (pendente) return;
-    definirAberto(false);
-  };
-
+  // Quem chama já mostra o erro de `onConfirm`; mantê-lo aberto deixa o
+  // usuário tentar de novo sem perder o contexto da exclusão.
   const confirmar = async () => {
     if (pendente) return;
     try {
-      // `onConfirm` pode ser só o disparo de uma mutation (`mutate`) ou uma
-      // promise; `await` cobre os dois casos e mantém o diálogo aberto.
       await onConfirm();
       definirAberto(false);
     } catch {
-      // Quem chama já mostra o erro; manter o diálogo aberto deixa o usuário
-      // tentar de novo sem perder o contexto da exclusão.
+      /* erro já exibido por quem chama */
     }
   };
 
@@ -97,7 +75,7 @@ export function ConfirmDialog({
       open={visivel}
       onOpenChange={(valor) => {
         if (valor) definirAberto(true);
-        else fechar();
+        else if (!pendente) definirAberto(false);
       }}
     >
       {trigger ? <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger> : null}
@@ -120,7 +98,7 @@ export function ConfirmDialog({
               disabled={pendente}
               aria-busy={pendente}
               className="mt-2 sm:mt-0"
-              {...{ [MARCA_CONFIRMAR]: '' }}
+              data-confirmacao-destrutiva=""
               onClick={() => void confirmar()}
             >
               {pendente ? <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden /> : null}

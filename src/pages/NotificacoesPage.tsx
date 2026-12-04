@@ -387,7 +387,7 @@ export default function NotificacoesPage() {
                                   </Button>
                                 }
                                 titulo="Excluir esta notificação?"
-                                descricao="Ela sai da lista e não pode ser recuperada. Não há como desfazer."
+                                descricao="Sai da lista e não pode ser recuperada. Sem volta."
                                 onConfirm={() => excluirNotificacao.mutateAsync(n.id)}
                                 pendente={excluirNotificacao.isPending}
                               />

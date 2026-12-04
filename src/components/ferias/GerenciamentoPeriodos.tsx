@@ -286,8 +286,8 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
                               <Trash2 className="h-3.5 w-3.5" />
                             </Button>
                           }
-                          titulo="Excluir este período aquisitivo?"
-                          descricao="Apagar o período derruba o saldo de férias calculado para ele. Não há como desfazer."
+                          titulo="Excluir este período?"
+                          descricao="Apagar o período derruba o saldo de férias dele. Sem volta."
                           onConfirm={() => deleteMutation.mutateAsync(p.id)}
                           pendente={deleteMutation.isPending}
                         />

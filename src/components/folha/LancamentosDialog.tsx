@@ -236,7 +236,7 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
                               <Trash2 className="h-4 w-4" />
                             </Button>
                           }
-                          titulo="Excluir este lançamento da folha?"
+                          titulo="Excluir este lançamento?"
                           descricao="O lançamento sai do cálculo da competência aberta e o valor deixa de ser pago. Não há como desfazer."
                           onConfirm={() => excluirMutation.mutateAsync(ev.id)}
                           pendente={excluirMutation.isPending}

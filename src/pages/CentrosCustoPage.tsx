@@ -195,7 +195,7 @@ export default function CentrosCustoPage() {
                             </Button>
                           }
                           titulo={`Excluir o centro de custo ${c.nome}?`}
-                          descricao="Ele sai dos relatórios de rateio e desta lista. Não há como desfazer."
+                          descricao="Sai dos relatórios de rateio e desta lista. Sem volta."
                           onConfirm={() => excluir.mutateAsync(c.id)}
                           pendente={excluir.isPending}
                         />

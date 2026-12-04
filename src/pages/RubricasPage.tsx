@@ -412,7 +412,7 @@ export default function RubricasPage() {
                               </Button>
                             }
                             titulo="Excluir esta rubrica?"
-                            descricao="A rubrica sai dos próximos cálculos de folha; lançamentos já fechados não mudam. Não há como desfazer."
+                            descricao="Sai dos próximos cálculos de folha; folhas fechadas não mudam. Sem volta."
                             onConfirm={() => excluir.mutateAsync(r.id)}
                             pendente={excluir.isPending}
                           />

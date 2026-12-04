@@ -463,7 +463,7 @@ export default function FaltasPage() {
                             </Button>
                           }
                           titulo="Excluir esta falta?"
-                          descricao="Ela sai do desconto e do espelho de ponto do colaborador. Não há como desfazer."
+                          descricao="Sai do desconto e do espelho de ponto. Sem volta."
                           onConfirm={() => excluir.mutateAsync(f.id)}
                           pendente={excluir.isPending}
                         />

@@ -461,7 +461,7 @@ export default function ConveniosPage() {
                                 </Button>
                               }
                               titulo="Remover o colaborador deste convênio?"
-                              descricao="O vínculo com o convênio é desfeito; o cadastro do colaborador continua intacto."
+                              descricao="Desfaz o vínculo com o convênio; o cadastro do colaborador fica."
                               textoConfirmar="Remover"
                               onConfirm={() => excluirVinculo.mutateAsync(v.id)}
                               pendente={excluirVinculo.isPending}

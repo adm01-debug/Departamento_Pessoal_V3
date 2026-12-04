@@ -540,8 +540,8 @@ export function AlertasKpiTab() {
                               <Trash2 className="h-4 w-4" />
                             </Button>
                           }
-                          titulo="Excluir esta configuração de alerta?"
-                          descricao="O alerta desta chave deixa de ser disparado para a empresa. Não há como desfazer."
+                          titulo="Excluir este alerta?"
+                          descricao="O alerta desta chave deixa de ser disparado. Sem volta."
                           onConfirm={() => excluir.mutate(a.id)}
                           pendente={excluir.isPending}
                         />

@@ -414,7 +414,7 @@ export default function DespesasPage() {
                               </Button>
                             }
                             titulo="Excluir esta despesa?"
-                            descricao="Ela sai do total do período e do reembolso. Não há como desfazer."
+                            descricao="Sai do total do período e do reembolso. Sem volta."
                             onConfirm={() => excluir.mutateAsync(d.id)}
                             pendente={excluir.isPending}
                           />
