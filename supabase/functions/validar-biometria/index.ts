@@ -7,6 +7,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { verifyCsrf } from '../_shared/csrf.ts';
+import { requireDonoDoColaboradorOuRh, type AdminClient } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 import { safeFetchWithRetry } from '../_shared/safe-fetch.ts';
@@ -86,16 +87,22 @@ serve(async (req: Request): Promise<Response> => {
       });
     }
 
-    // Tenant scope: verify user has access to the colaborador's empresa
-    const { data: belongs } = await supabase.rpc('user_belongs_to_empresa', {
-      _user_id: userId,
-      _empresa_id: colaborador.empresa_id,
-    });
-    if (!belongs) {
-      return new Response(JSON.stringify({ error: 'Sem acesso a este colaborador' }), {
-        status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    }
+    // Quem manda aqui e o proprio colaborador (dono do vinculo) ou o RH da
+    // empresa. Pertencer a empresa nao basta: o colega alteraria a batida do
+    // outro. Ver _shared/authz.ts.
+    const { data: dono } = await supabase
+      .from('colaboradores')
+      .select('user_id')
+      .eq('id', colaboradorId)
+      .maybeSingle();
+    const authz = await requireDonoDoColaboradorOuRh(
+      supabase as unknown as AdminClient,
+      userId,
+      (dono?.user_id as string | null | undefined) ?? null,
+      colaborador.empresa_id,
+      req,
+    );
+    if (authz.denied) return authz.denied;
 
     if (!colaborador.foto_referencia_url) {
       await supabase

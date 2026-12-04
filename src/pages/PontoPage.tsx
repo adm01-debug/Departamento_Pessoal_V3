@@ -32,6 +32,7 @@ import { useEmpresas, usePontoOffline } from '@/hooks';
 import {
   periodoDoMesCorrente,
   useColaboradoresEquipePonto,
+  usePodeGerirPonto,
   useRegistrosPontoEmpresa,
   useSolicitacoesAjustePontoPendentes,
 } from '@/hooks/usePontoDashboard';
@@ -252,6 +253,8 @@ export default function PontoPage() {
     enabled: !!user?.id,
   });
 
+  const podeGerirPonto = usePodeGerirPonto();
+
   // Resumos do dashboard (Situação da Equipe, Pendências e Fechamento): fonte
   // única por empresa em `usePontoDashboard`, então os três cards mostram
   // números coerentes entre si e não abrem consulta própria.
@@ -436,9 +439,13 @@ export default function PontoPage() {
                 {offlineBatidasCount} Aguardando Sincronização
               </Badge>
             )}
-            <ImportarAFDTDialog />
-            <GerarAEJDialog />
-            <GerarAFDDialog />
+            {podeGerirPonto && (
+              <>
+                <ImportarAFDTDialog />
+                <GerarAEJDialog />
+                <GerarAFDDialog />
+              </>
+            )}
             <Button
               size="sm"
               variant="outline"

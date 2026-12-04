@@ -177,8 +177,21 @@ JWT real e não roda daqui. — PR #965
 3 deles só sobre caminho de outra empresa/sem dono. **Falta:** `deno test` só roda em CI após o merge; e o `curl` com JWT de
 dois tenants para `documentos-admissao` (precisa de dado real). — PR #965
   - evidência:
-- [ ] **034** — Exigir papel de RH, e não só vínculo com a empresa, nas quatro Edge Functions que escrevem com service_role — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+- [~] **034** — Exigir papel de RH, e não só vínculo com a empresa, nas quatro Edge Functions que escrevem com service_role — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
+  - evidência: as quatro trocaram `user_empresas` por `requireRh(admin, user.id, empresa_id, req)` (`_shared/authz.ts:100`) — `gerar-pgr/index.ts:58-62`,
+`gerar-ltcat-os/index.ts:239-241`, `parse-afdt/index.ts:151-153`. O comentário mentiroso do PGR ("vínculo empresa + role" sem checar papel) foi
+substituído pelo motivo real. **`validar-biometria` é o caso que o plano manda avaliar**: o chamador é o PRÓPRIO colaborador
+(`src/pages/PontoPage.tsx:369` → `pontoService.validarBiometria`), então `requireRh` puro teria quebrado o ponto de todos. Usei
+`requireDonoDoColaboradorOuRh` (novo em `_shared/authz.ts`): dono do vínculo `colaboradores.user_id` OU RH da empresa; o colega com
+vínculo na empresa agora leva 403 (`validar-biometria/index.ts:89-104`). O `user_belongs_to_empresa` saiu de lá, mas a RPC continua
+intacta para as policies de bucket (o plano proíbe mexer nela). O client service_role ficou — a correção é na porta.
+Testes: `deno test supabase/functions/_shared/authz.test.ts supabase/functions/OCR/` → **17 passed, 0 failed** (inclui vínculo sozinho
+→ 403, admin global passa, erro de RPC falha fechado, dono passa e colega não). `deno check` limpo nas quatro. `npx tsc --noEmit`
+limpo; `npx vitest run src/components/__tests__/GerarLtcatOsButton.test.tsx` 7/7; `npx eslint` limpo nos três arquivos do front.
+**Efeito visível:** os botões de PGR/OS/LTCAT e de importação AFDT/AEJ/AFD e de espelho passam a aparecer só para RH/admin/gestor
+(`SSTPage.tsx:43-44`, `usePodeGerirPonto` em `usePontoDashboard.ts`), senão a tela ofereceria um botão que leva 403. **Falta:** publicar
+as quatro pelo `canonical-edge-functions.yml` (mudança de autorização ⇒ regra 8) e o `curl` do plano com usuário sem papel `rh`. — PR #965
 - [ ] **035** — Escopar por empresa o processamento do ponto e as métricas de folha nas Edge Functions — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **036** — Fechar os quatro furos de validação e saneamento de entrada e saída (alias no gateway, erro do Postgres, UUID em filtro, nome de tag no XML) — onda 1 — média — APROVAÇÃO DO DONO — depende de: —

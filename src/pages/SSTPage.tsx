@@ -10,7 +10,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Label } from '@/components/ui/label';
 import { supabase } from '@/integrations/supabase/client';
-import { useEmpresa } from '@/contexts';
+import { useAuth, useEmpresa } from '@/contexts';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
@@ -38,6 +38,10 @@ const RISCO_LEVELS = [
 
 export default function SSTPage() {
   const { empresaAtual } = useEmpresa();
+  // PGR e OS/LTCAT passam a ser gravados só por RH/admin no servidor
+  // (supabase/functions/_shared/authz.ts); esconder de quem levaria 403.
+  const { isAdmin, hasRole } = useAuth();
+  const podeGerirSst = isAdmin || hasRole('rh');
   const qc = useQueryClient();
   const [openIncidente, setOpenIncidente] = useState(false);
   const [incidenteForm, setIncidenteForm] = useState({
@@ -148,8 +152,12 @@ export default function SSTPage() {
         gradient="from-success to-info"
         actions={
           <div className="flex gap-2">
-            <GerarPgrButton />
-            <GerarLtcatOsButton />
+            {podeGerirSst && (
+              <>
+                <GerarPgrButton />
+                <GerarLtcatOsButton />
+              </>
+            )}
             <Dialog open={openIncidente} onOpenChange={setOpenIncidente}>
               <DialogTrigger asChild>
                 <Button className="rounded-xl bg-gradient-to-r from-destructive to-warning font-body">

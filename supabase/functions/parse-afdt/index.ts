@@ -4,6 +4,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { verifyCsrf } from '../_shared/csrf.ts';
+import { requireRh, type AdminClient } from '../_shared/authz.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 
 function err(msg: string, status = 400, code = 'BAD_REQUEST') {
@@ -148,10 +149,9 @@ serve(async (req: Request): Promise<Response> => {
   const admin = createClient(supabaseUrl, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
-
-  const { data: vinc } = await admin
-    .from('user_empresas').select('empresa_id').eq('user_id', userId).eq('empresa_id', empresaId).maybeSingle();
-  if (!vinc) return err('Sem permissão nesta empresa', 403, 'FORBIDDEN');
+  // Importa AFDT/ACJEF/AEJ e grava registros brutos: ação de RH.
+  const authz = await requireRh(admin as unknown as AdminClient, userId, empresaId, req);
+  if (authz.denied) return authz.denied;
 
   const hash = await sha256(conteudo);
 

@@ -2,6 +2,7 @@ import { createClient } from "npm:@supabase/supabase-js@2.45.0";
 import { PDFDocument, StandardFonts, rgb } from "npm:pdf-lib@1.17.1";
 import { z } from "npm:zod@3.23.8";
 import { verifyCsrf } from '../_shared/csrf.ts';
+import { requireRh, type AdminClient } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 
@@ -236,9 +237,9 @@ Deno.serve(async (req) => {
     }
     const input = parsed.data;
 
-    // Autorização por empresa
-    const { data: vinculo } = await supabase.from("user_empresas").select("id").eq("user_id", user.id).eq("empresa_id", input.empresa_id).maybeSingle();
-    if (!vinculo) return new Response(JSON.stringify({ error: "forbidden_empresa" }), { status: 403, headers: { ...corsHeaders, "Content-Type": "application/json" } });
+    // Emite OS/LTCAT oficial e grava em bucket privado: ação de RH.
+    const authz = await requireRh(adminRL as unknown as AdminClient, user.id, input.empresa_id, req);
+    if (authz.denied) return authz.denied;
 
     const { data: empresa } = await supabase.from("empresas").select("razao_social, nome_fantasia").eq("id", input.empresa_id).maybeSingle();
     const empresaNome = empresa?.razao_social || empresa?.nome_fantasia || "Empresa";

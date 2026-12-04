@@ -87,6 +87,25 @@ export function podeGerirPessoas(admin: AdminClient, userId: string, empresaId: 
   return rpcBool(admin, 'pode_gerir_pessoas_para', { _user_id: userId, _empresa_id: empresaId });
 }
 
+/**
+ * É o PRÓPRIO colaborador (vínculo colaboradores.user_id) ou o RH da empresa?
+ *
+ * Para ações em que o titular opera o próprio registro — bater o ponto e
+ * validar a própria biometria. O colega não passa, o RH passa.
+ */
+export async function requireDonoDoColaboradorOuRh(
+  admin: AdminClient,
+  userId: string,
+  donoUserId: string | null | undefined,
+  empresaId: string | null | undefined,
+  req?: Request,
+): Promise<AuthzResult> {
+  if (donoUserId && donoUserId === userId) {
+    return { denied: null, isAdmin: false, isRh: false };
+  }
+  return requireRh(admin, userId, empresaId, req);
+}
+
 /** Apenas vínculo com a empresa. NÃO é autorização — veja o cabeçalho. */
 export function pertenceAEmpresa(admin: AdminClient, userId: string, empresaId: string | null | undefined): Promise<boolean> {
   if (!empresaId) return Promise.resolve(false);

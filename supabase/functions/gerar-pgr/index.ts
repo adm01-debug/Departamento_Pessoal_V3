@@ -3,6 +3,7 @@
 import { createClient } from 'npm:@supabase/supabase-js@2.45.0';
 import { PDFDocument, StandardFonts, rgb } from 'npm:pdf-lib@1.17.1';
 import { verifyCsrf } from '../_shared/csrf.ts';
+import { requireRh, type AdminClient } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 
@@ -56,14 +57,10 @@ Deno.serve(async (req) => {
     const { empresa_id, responsavel_tecnico, registro_profissional } = _pb as Record<string, unknown>;
     if (typeof empresa_id !== 'string') return json({ error: 'empresa_id é obrigatório' }, 400);
 
-    // Autorização via vínculo empresa + role
-    const { data: vinculo } = await admin
-      .from('user_empresas')
-      .select('user_id')
-      .eq('user_id', user.id)
-      .eq('empresa_id', empresa_id)
-      .maybeSingle();
-    if (!vinculo) return json({ error: 'Sem acesso a essa empresa' }, 403);
+    // Gera o PGR vigente e arquiva a versao anterior: acao de RH, nao de
+    // colaborador. Vinculo com a empresa sozinho nao autoriza (authz.ts).
+    const authz = await requireRh(admin as unknown as AdminClient, user.id, empresa_id, req);
+    if (authz.denied) return authz.denied;
 
     // Buscar dados
     const { data: empresa, error: empErr } = await admin
