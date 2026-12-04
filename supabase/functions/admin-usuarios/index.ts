@@ -22,11 +22,14 @@
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
+import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { createErrorResponse, createValidationErrorResponse, enforceOrigin, handlePreflight, parseJsonBody } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { isAdmin } from '../_shared/authz.ts';
+import type { AdminClient } from '../_shared/authz.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
+import type { Database } from '../../../src/integrations/supabase/types.ts';
 
 /** Teto de bloqueio: 100 anos, na prática "até alguém desbloquear à mão". */
 const BAN_INFINITO = '876000h';
@@ -86,13 +89,17 @@ serve(async (req: Request): Promise<Response> => {
       return createErrorResponse('Sessão inválida', 401, 'UNAUTHORIZED', undefined, req);
     }
 
-    const admin = createClient(supabaseUrl, serviceKey, {
+    // `Database` dá nome e argumentos de RPC reais ao TypeScript. Sem ele o
+    // `rpc` é `undefined` e qualquer argumento (inclusive a coluna `tabela`
+    // de audit_log) vira erro de tipo. authz.AdminClient é estruturalmente
+    // mais frouxo de propósito -- o downcast é o caminho documentado lá.
+    const admin = createClient<Database>(supabaseUrl, serviceKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
 
     // Autorização primeiro, corpo depois: quem não é admin não chega nem a ter
     // o payload validado (não revela o formato do contrato).
-    if (!(await isAdmin(admin, chamador.id))) {
+    if (!(await isAdmin(admin as unknown as AdminClient, chamador.id))) {
       return createErrorResponse('Ação restrita a administrador', 403, 'FORBIDDEN', undefined, req);
     }
 
@@ -119,7 +126,7 @@ serve(async (req: Request): Promise<Response> => {
 });
 
 async function convidar(
-  admin: ReturnType<typeof createClient>,
+  admin: SupabaseClient<Database>,
   corpo: Extract<Corpo, { acao: 'convidar' }>,
   chamadorId: string,
   req: Request,
@@ -169,7 +176,7 @@ async function convidar(
 }
 
 async function desativar(
-  admin: ReturnType<typeof createClient>,
+  admin: SupabaseClient<Database>,
   corpo: Extract<Corpo, { acao: 'desativar' }>,
   chamadorId: string,
   req: Request,
@@ -194,7 +201,16 @@ async function desativar(
   const { data: papeis } = await admin.from('user_roles').select('role').eq('user_id', corpo.user_id);
   const removidos: string[] = [];
   for (const linha of (papeis ?? []) as Array<{ role: string }>) {
-    const { error } = await admin.rpc('admin_remove_user_role', {
+    // A RPC da etapa 164 nasce nesta mesma PR (migration
+    // 20261204090000_admin_remove_user_role) e ainda não está no
+    // types.ts gerado nem no banco canônico. O retorno é tipado aqui para
+    // o nome literal continuar explícito e o `deno check` passar antes do
+    // apply; depois do apply basta regerar types.ts e apagar o cast.
+    const remocao = admin.rpc as unknown as (
+      fn: 'admin_remove_user_role',
+      args: { _target_user_id: string; _role: string },
+    ) => PromiseLike<{ data: unknown; error: unknown | null }>;
+    const { error } = await remocao('admin_remove_user_role', {
       _target_user_id: corpo.user_id,
       _role: linha.role,
     });
