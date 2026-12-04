@@ -16,7 +16,17 @@ if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
     // P3-053: release tracking + source maps upload
     release: import.meta.env.VITE_SENTRY_RELEASE ?? 'dp-v2@unknown',
     environment: import.meta.env.MODE,
-    integrations: [Sentry.browserTracingIntegration(), Sentry.replayIntegration()],
+    // QA-047: mascara explicita. O padrao do SDK depende da versao instalada
+    // (@sentry/react 11.13.0); explicito e verificavel, herdado nao. As telas
+    // deste produto mostram CPF, salario e dados bancarios.
+    integrations: [
+      Sentry.browserTracingIntegration(),
+      Sentry.replayIntegration({
+        maskAllText: true,
+        maskAllInputs: true,
+        blockAllMedia: true,
+      }),
+    ],
     tracesSampleRate: 0.1,
     replaysSessionSampleRate: 0.1,
     replaysOnErrorSampleRate: 1.0,

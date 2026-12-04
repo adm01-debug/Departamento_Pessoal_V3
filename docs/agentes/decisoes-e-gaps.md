@@ -175,6 +175,13 @@ Se o dono quiser (b) no futuro, e feature propria: troca o corpo de `validar-bio
 veredito automatico, agora legitimo.
 
 
+### QA-047 — Session Replay do Sentry: tratamento de PII por fornecedor externo (03/12/2026)
+
+- **contexto:** `src/main.tsx` ligava `Sentry.replayIntegration()` **sem argumento** — a mascara ficava por conta do padrao do SDK (`@sentry/react` 11.13.0). As telas do produto exibem CPF, salario e dados bancarios, e a gravacao de sessao e um tratamento de dado pessoal por operador externo. Taxas vigentes: `replaysSessionSampleRate: 0.1` (10% das sessoes) e `replaysOnErrorSampleRate: 1.0` (100% das sessoes com erro).
+- **decisao tomada:** mascara **explicita e total** — `maskAllText: true`, `maskAllInputs: true`, `blockAllMedia: true`. Explicito e verificavel em code review; herdado do SDK nao e. Custo aceito: o replay fica praticamente ilegivel para suporte (so o esqueleto da tela e o fluxo entre paginas).
+- **alternativa descartada (fica a criterio do dono):** mascara por seletor apenas nas telas de folha e cadastro, mantendo o resto legivel. Ganha em suporte, perde em garantia — depende de toda tela nova lembrar de marcar os campos. Trocar e mudar `replayIntegration` em `src/main.tsx`, sem tocar em mais nada.
+- **registrado aqui porque:** o Session Replay trata dado pessoal; a base legal e a retencao no Sentry seguem a mesma discussao da **QA-044** (fornecedor externo). Nao ha decisao nova a tomar, so registrada.
+
 ### QA-044 — Base legal do envio de documento ao provedor de IA: aberto com o dono (03/12/2026)
 
 **Parte de engenharia: feita.** As rotinas de OCR (`_shared/ocr.ts`, usado por `process-document-ocr` e
