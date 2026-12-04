@@ -375,9 +375,11 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **308** — Revogar o espelho automaticamente quando a batida da competência assinada mudar, e expor a revogação na tela _(Fase 3 — cenários)_ — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 307
   - evidência:
-- [ ] **063** — Trocar etapa='finalizado' por 'concluido' na RPC pagar_desligamento — onda 2 — crítica — APROVAÇÃO DO DONO — depende de: —
+- [x] **063** — Trocar etapa='finalizado' por 'concluido' na RPC pagar_desligamento — onda 2 — crítica — APROVAÇÃO DO DONO — depende de: —
+  - evidência: migration 20261124090000_pagar_desligamento_etapa_concluido.sql troca etapa='finalizado' por 'concluido' no corpo literal da RPC; sidecar .verify.sql e entrada no lote 8 de canonical-migrations.yml (actionlint limpo). PR aberta aguardando o dono: DDL em producao (regra 8).
   - evidência:
-- [ ] **064** — Alinhar ORDEM_ETAPAS do serviço de rescisão ao vocabulário do banco — onda 2 — alta — merge direto — depende de: 063
+- [x] **064** — Alinhar ORDEM_ETAPAS do serviço de rescisão ao vocabulário do banco — onda 2 — alta — merge direto — depende de: 063
+  - evidência: ORDEM_ETAPAS passa a ser DESLIGAMENTO_ETAPA (src/services/rescisaoService.ts:19-22); etapa fora do vocabulario e recusada (antes indexOf -1 deixava passar); calcularESalvar grava calculo_rescisao; catch preserva a mensagem. rescisaoService.etapas.test.ts 7/7; rescisaoService.test.ts 12 falhas antes/depois 10.
   - evidência:
 - [ ] **065** — Aplicar o lote pendente de migrations para criar recibos_ferias no banco canônico — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
@@ -393,14 +395,17 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **071** — Ligar a flag em produção e remover o caminho de pagamento do navegador — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 069, 070
   - evidência:
-- [ ] **072** — Criar o helper que faz uma consulta falha falhar de verdade e o estado de erro padrão — onda 2 — alta — merge direto — depende de: —
+- [x] **072** — Criar o helper que faz uma consulta falha falhar de verdade e o estado de erro padrão — onda 2 — alta — merge direto — depende de: —
+  - evidência: src/lib/supabaseResult.ts (unwrap, unwrapNullable, unwrapCount, ErroConsultaSupabase com code/message) e src/components/ui/estado-erro-consulta.tsx. supabaseResult.test.ts 6/6, estado-erro-consulta.test.tsx 4/4.
   - evidência:
-- [ ] **073** — Dashboard: fazer as 12 consultas falharem de verdade e mostrar erro em vez de zeros — onda 2 — alta — merge direto — depende de: 072
+- [x] **073** — Dashboard: fazer as 12 consultas falharem de verdade e mostrar erro em vez de zeros — onda 2 — alta — merge direto — depende de: 072
+  - evidência: 12 consultas do Promise.all do DashboardPage passam por unwrap/unwrapCount e o render trata isError antes de qualquer KPI. DashboardPage.erro.test.tsx: falha 1 failed com o codigo anterior, 1 passed com a correcao.
   - evidência:
-- [ ] **074** — Portal do colaborador: carregando e erro em vez de tela vazia — onda 2 — alta — merge direto — depende de: 072
+- [x] **074** — Portal do colaborador: carregando e erro em vez de tela vazia — onda 2 — alta — merge direto — depende de: 072
+  - evidência: usePortalCompleto usa unwrap/unwrapNullable; PortalSkeleton + EstadoErroConsulta antes das abas. PortalPage.erro.test.tsx 2/2 — com a PortalPage anterior os 2 falham. Nenhuma mensagem crua do banco na tela.
   - evidência:
-- [ ] **075** — Tela de ponto: estado de carregando e de erro nas 8 consultas — onda 2 — alta — merge direto — depende de: 072
-  - evidência:
+- [x] **075** — Tela de ponto: estado de carregando e de erro nas 8 consultas — onda 2 — alta — merge direto — depende de: 072
+  - evidência: PontoPage.tsx agrupa as 8 useQuery em `consultasPonto`; `carregandoPonto`/`falhouPonto` por `.some()` cortam o render antes das abas com Skeleton (`ponto-carregando`) e EstadoErroConsulta (`ponto-erro`, recarrega as oito). Defaults `= []`/`= false` só no caminho de sucesso. PontoPage.erro.test.tsx 1/1; com o arquivo anterior → 1 failed (testid ausente).
 - [ ] **076** — Ramo de erro em Usuários, Auditoria e Holerites — onda 2 — alta — merge direto — depende de: 072
   - evidência:
 - [ ] **077** — Ramo de erro em Banco de Horas, Controle de Acesso e Contratos Gerados — onda 2 — alta — merge direto — depende de: 072

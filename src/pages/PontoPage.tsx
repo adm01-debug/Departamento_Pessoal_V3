@@ -62,6 +62,8 @@ import { EspelhosPapelPanel } from '@/components/ponto/EspelhosPapelPanel';
 import { formatDateLocalISO, todayLocalISO } from '@/utils/dateLocal';
 import { resumirEquipeDoDia, temSaidaPendente } from '@/utils/pontoEquipe';
 import { loggerService } from '@/services/loggerService';
+import { Skeleton } from '@/components/ui/skeleton';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function PontoPage() {
   const [loading, setLoading] = useState<string | null>(null);
@@ -76,7 +78,7 @@ export default function PontoPage() {
   // PontoClockRegister (o switch da aba Configurações agora tem efeito).
   const [abaPrincipal, setAbaPrincipal] = useState<'meu-ponto' | 'gestao'>('meu-ponto');
 
-  const { data: pontoCfg } = useQuery({
+  const qPontoCfg = useQuery({
     queryKey: ['configuracoes-ponto-clock', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -90,7 +92,7 @@ export default function PontoPage() {
     enabled: !!empresaAtual?.id,
   });
 
-  const { data: locaisTrabalho } = useQuery({
+  const qLocaisTrabalho = useQuery({
     queryKey: ['locais-trabalho-ponto', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -110,7 +112,7 @@ export default function PontoPage() {
   }, []);
   const today = todayLocalISO();
 
-  const { data: meuColaborador } = useQuery({
+  const qMeuColaborador = useQuery({
     queryKey: ['me-colaborador-ponto', user?.email],
     queryFn: async () => {
       if (!user?.email) return null;
@@ -126,7 +128,7 @@ export default function PontoPage() {
 
   // D2: quem bate no relógio da unidade não registra pelo app. Erro na consulta
   // não bloqueia a tela — o banco recusa a batida de qualquer forma (gatilho).
-  const { data: usaRelogio = false } = useQuery({
+  const qUsaRelogio = useQuery({
     queryKey: ['colaborador-usa-relogio', user?.id],
     queryFn: async () => {
       const { data, error } = await supabase.rpc('colaborador_usa_relogio');
@@ -136,7 +138,7 @@ export default function PontoPage() {
     enabled: !!user?.id,
   });
 
-  const { data: registroHoje, refetch: refetchRegistro } = useQuery({
+  const qRegistroHoje = useQuery({
     queryKey: ['registro-ponto-hoje', user?.id, today],
     queryFn: async () => {
       if (!user?.id) return null;
@@ -159,14 +161,14 @@ export default function PontoPage() {
     refetchInterval: 30000,
   });
 
-  const { data: batidasHoje = [], refetch: refetchBatidas } = useQuery({
+  const qBatidasHoje = useQuery({
     queryKey: ['batidas-hoje', empresaAtual?.id, today],
     queryFn: () => batidasPontoService.listarPorData(today, empresaAtual?.id ?? ''),
     enabled: !!empresaAtual?.id,
     refetchInterval: 30000,
   });
 
-  const { data: registrosSemana = [] } = useQuery({
+  const qRegistrosSemana = useQuery({
     queryKey: ['registros-semana', user?.id],
     queryFn: async () => {
       if (!user?.id) return [];
@@ -191,32 +193,7 @@ export default function PontoPage() {
   });
 
   // KPIs da aba Gestão calculados dos mesmos registros que alimentam GestaoPontoAnalytics.
-  const kpisGestao = useMemo(() => {
-    const total = registrosSemana.length;
-    if (!total) return null;
-    const toMin = (v: string | null) => {
-      if (!v) return 0;
-      const [h, m] = String(v).split(':').map(Number);
-      return (h || 0) * 60 + (m || 0);
-    };
-    const faltas = registrosSemana.filter((r) => !r.entrada_1 && !r.saida_1).length;
-    const inconsistencias = registrosSemana.filter((r) => r.entrada_1 && !r.saida_1).length;
-    const heMin = registrosSemana.reduce((acc, r) => acc + toMin(r.horas_extras), 0);
-    const comViolacao = registrosSemana.filter((r) => {
-      const jornadaExcedida = toMin(r.horas_trabalhadas) >= 10 * 60;
-      const intervalo =
-        r.saida_intervalo && r.retorno_intervalo ? toMin(r.retorno_intervalo) - toMin(r.saida_intervalo) : 0;
-      return jornadaExcedida || (intervalo > 0 && intervalo < 60);
-    }).length;
-    return {
-      assiduidade: ((total - faltas) / total) * 100,
-      inconsistencias,
-      horasExtras: `${Math.floor(heMin / 60)}h${String(heMin % 60).padStart(2, '0')}`,
-      compliance: ((total - comViolacao) / total) * 100,
-    };
-  }, [registrosSemana]);
-
-  const { data: bancoResumo } = useQuery({
+  const qBancoResumo = useQuery({
     queryKey: ['banco-horas-resumo', user?.id],
     queryFn: async () => {
       if (!user?.id) return null;
@@ -252,6 +229,63 @@ export default function PontoPage() {
     },
     enabled: !!user?.id,
   });
+  const bancoResumo = qBancoResumo.data;
+  const registrosSemana = qRegistrosSemana.data ?? [];
+
+  const kpisGestao = useMemo(() => {
+    const total = registrosSemana.length;
+    if (!total) return null;
+    const toMin = (v: string | null) => {
+      if (!v) return 0;
+      const [h, m] = String(v).split(':').map(Number);
+      return (h || 0) * 60 + (m || 0);
+    };
+    const faltas = registrosSemana.filter((r) => !r.entrada_1 && !r.saida_1).length;
+    const inconsistencias = registrosSemana.filter((r) => r.entrada_1 && !r.saida_1).length;
+    const heMin = registrosSemana.reduce((acc, r) => acc + toMin(r.horas_extras), 0);
+    const comViolacao = registrosSemana.filter((r) => {
+      const jornadaExcedida = toMin(r.horas_trabalhadas) >= 10 * 60;
+      const intervalo =
+        r.saida_intervalo && r.retorno_intervalo ? toMin(r.retorno_intervalo) - toMin(r.saida_intervalo) : 0;
+      return jornadaExcedida || (intervalo > 0 && intervalo < 60);
+    }).length;
+    return {
+      assiduidade: ((total - faltas) / total) * 100,
+      inconsistencias,
+      horasExtras: `${Math.floor(heMin / 60)}h${String(heMin % 60).padStart(2, '0')}`,
+      compliance: ((total - comViolacao) / total) * 100,
+    };
+  }, [registrosSemana]);
+
+
+  // Etapa 075 do QA: as 8 consultas da tela usavam só `data` com default
+  // []/false, e `error` era descartado — falha e ausência de dado ficavam
+  // idênticas, numa tela de marcação de ponto. Aqui o estado é agrupado: o
+  // usuário precisa saber que a tela não é confiável, não qual das oito caiu.
+  const pontoCfg = qPontoCfg.data;
+  const locaisTrabalho = qLocaisTrabalho.data;
+  const meuColaborador = qMeuColaborador.data;
+  const usaRelogio = qUsaRelogio.data ?? false;
+  const registroHoje = qRegistroHoje.data;
+  const refetchRegistro = qRegistroHoje.refetch;
+  const batidasHoje = qBatidasHoje.data ?? [];
+  const refetchBatidas = qBatidasHoje.refetch;
+
+  const consultasPonto = [
+    qPontoCfg,
+    qLocaisTrabalho,
+    qMeuColaborador,
+    qUsaRelogio,
+    qRegistroHoje,
+    qBatidasHoje,
+    qRegistrosSemana,
+    qBancoResumo,
+  ];
+  const carregandoPonto = consultasPonto.some((q) => q.isLoading);
+  const falhouPonto = consultasPonto.some((q) => q.isError);
+  const recarregarPonto = () => {
+    consultasPonto.forEach((q) => void q.refetch());
+  };
 
   const podeGerirPonto = usePodeGerirPonto();
 
@@ -511,6 +545,20 @@ export default function PontoPage() {
           </div>
         </motion.div>
 
+        {carregandoPonto ? (
+          <div className="space-y-4" data-testid="ponto-carregando" aria-busy="true">
+            {[0, 1, 2].map((i) => (
+              <Skeleton key={i} className="h-28 w-full rounded-2xl" />
+            ))}
+          </div>
+        ) : falhouPonto ? (
+          <EstadoErroConsulta
+            data-testid="ponto-erro"
+            titulo="Não foi possível carregar seus registros de ponto"
+            descricao="Batidas, saldo do banco de horas e configuração do relógio não chegaram. Isto NÃO significa que você não tem registro — a tela é que não conseguiu ler."
+            onTentarNovamente={recarregarPonto}
+          />
+        ) : (
         <Tabs
           value={abaPrincipal}
           onValueChange={(valor) => setAbaPrincipal(valor as 'meu-ponto' | 'gestao')}
@@ -699,6 +747,7 @@ export default function PontoPage() {
             </Tabs>
           </TabsContent>
         </Tabs>
+        )}
 
         {batidasHoje.length > 0 && (
           <motion.div
