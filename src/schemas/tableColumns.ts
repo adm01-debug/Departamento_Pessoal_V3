@@ -24,6 +24,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'assinatura_url',
     'contrato_assinado',
     'contrato_gerado',
+    'consumido_em',
     'created_at',
     'dados_preenchidos',
     'data_expiracao',
@@ -33,6 +34,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'ip_assinatura',
     'telefone_candidato',
     'token',
+    'token_hash',
     'updated_at',
   ],
   admissoes: [

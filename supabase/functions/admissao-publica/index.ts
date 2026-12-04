@@ -6,6 +6,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { checkRateLimit, rateLimitResponse, exigirBancoDePie } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import { isOcrDocType, OCR_FALLBACK_ERROR, runDocumentOcr, type OcrDocType } from '../_shared/ocr.ts';
+import { sha256Hex } from '../_shared/integrityHash.ts';
 
 /**
  * admissao-publica — upload de documentos do portal público /contratacao.
@@ -90,8 +91,9 @@ serve(async (req: Request): Promise<Response> => {
       ocrDocType = docType;
     }
 
-    // Valida o token exatamente como public._admissao_token_row:
-    // match exato + não expirado (NULL = legado sem expiração).
+    // Valida o token pelo hash (QA-038): a coluna em claro só existe nas linhas
+    // legadas, que o backfill da migration 20261203280000 já cobriu. Consultar
+    // por token_hash usa o índice único e mantém o valor fora dos planos/logs.
     // `admissoes(empresa_id)` entra aqui porque o path do objeto precisa
     // começar pelo empresa_id: as policies do bucket `documentos` só liberam
     // leitura quando o primeiro segmento é o uuid da empresa
@@ -100,11 +102,13 @@ serve(async (req: Request): Promise<Response> => {
     // enviava — o upload passava só porque esta função usa service_role.
     const { data: tokenRow, error: tokenErr } = await supabase
       .from('admissao_tokens')
-      .select('id, admissao_id, data_expiracao, admissoes(empresa_id)')
-      .eq('token', token)
+      .select('id, admissao_id, data_expiracao, token_hash, admissoes(empresa_id)')
+      .eq('token_hash', await sha256Hex(token))
       .maybeSingle();
 
-    if (tokenErr || !tokenRow) {
+    // Sem token_hash o índice único não casa nada: trata como token inválido em
+    // vez de cair numa varredura em claro.
+    if (tokenErr || !tokenRow || !tokenRow.token_hash) {
       return createErrorResponse('Token inválido ou expirado', 401, 'INVALID_TOKEN', undefined, req);
     }
     if (tokenRow.data_expiracao && new Date(tokenRow.data_expiracao).getTime() <= Date.now()) {

@@ -169,6 +169,24 @@ serve(async (req: Request): Promise<Response> => {
         return json(req, { success: false, error: 'Estado expirado' }, 400);
       }
 
+      // QA-038: o state e nonce de uso unico — consumir e o PRIMEIRO ato do
+      // callback. O DELETE condicional (que so casa se a linha ainda existir)
+      // garante consumo unico sob callback concorrente: quem perde a corrida
+      // recebe 0 linhas e nao segue. Antes o delete ficava no fim do caminho
+      // feliz e um 502 do provedor deixava o state vivo ate o TTL.
+      const { data: consumido, error: consumeErr } = await supabase
+        .from('govbr_auth_state')
+        .delete()
+        .eq('id', authState.id)
+        .select('id');
+      if (consumeErr) {
+        // Nao segue sem ter certeza de que o state foi queimado.
+        return json(req, { success: false, error: 'Falha ao consumir estado de autenticacao' }, 503);
+      }
+      if (!consumido || consumido.length === 0) {
+        return json(req, { success: false, error: 'Estado de autenticacao ja utilizado' }, 400);
+      }
+
       const clientId = Deno.env.get('GOVBR_CLIENT_ID') ?? '';
       const clientSecret = Deno.env.get('GOVBR_CLIENT_SECRET') ?? '';
 
@@ -210,8 +228,6 @@ serve(async (req: Request): Promise<Response> => {
         return json(req, { success: false, error: 'Gov.br não retornou um CPF válido' }, 502);
       }
       const nivel = typeof userInfo.nivel === 'string' && userInfo.nivel ? userInfo.nivel : 'Bronze';
-
-      await supabase.from('govbr_auth_state').delete().eq('id', authState.id);
 
       const lookups: GovbrLookups = {
         async profilesPorGovbrUid(sub) {

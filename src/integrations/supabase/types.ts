@@ -101,6 +101,7 @@ export type Database = {
           assinado_em: string | null
           assinatura_base64: string | null
           assinatura_url: string | null
+          consumido_em: string | null
           contrato_assinado: boolean | null
           contrato_gerado: boolean | null
           created_at: string
@@ -112,6 +113,7 @@ export type Database = {
           ip_assinatura: string | null
           telefone_candidato: string | null
           token: string
+          token_hash: string | null
           updated_at: string
         }
         Insert: {
@@ -119,6 +121,7 @@ export type Database = {
           assinado_em?: string | null
           assinatura_base64?: string | null
           assinatura_url?: string | null
+          consumido_em?: string | null
           contrato_assinado?: boolean | null
           contrato_gerado?: boolean | null
           created_at?: string
@@ -130,6 +133,7 @@ export type Database = {
           ip_assinatura?: string | null
           telefone_candidato?: string | null
           token?: string
+          token_hash?: string | null
           updated_at?: string
         }
         Update: {
