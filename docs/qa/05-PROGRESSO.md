@@ -801,7 +801,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **215** — Fazer o coletor de ponto avisar o DP quando o servidor recusa o envio — onda 5 — baixa — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **216** — Fazer o AdminRoute esperar os papéis resolverem e separar falha técnica de negativa — onda 5 — média — merge direto — depende de: —
+- [x] **216** — Fazer o AdminRoute esperar os papéis resolverem e separar falha técnica de negativa — onda 5 — média — merge direto — depende de: —
   - evidência:
 - [ ] **217** — Alinhar quem pode ver a auditoria: matriz de permissões do front x regra da RPC — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:

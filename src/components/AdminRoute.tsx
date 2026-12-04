@@ -10,17 +10,30 @@
  */
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '@/hooks/useAuth';
-import { AcessoRestrito, MfaGate, VerificandoPrivilegios } from './MfaGate';
+import { AcessoRestrito, ErroVerificacaoPermissao, MfaGate, VerificandoPrivilegios } from './MfaGate';
 
 interface AdminRouteProps {
   children: React.ReactNode;
 }
 
 export function AdminRoute({ children }: AdminRouteProps) {
-  const { user, isReady, isAdmin, loading } = useAuth();
+  const { user, isReady, isAdmin, loading, rolesStatus, rolesError } = useAuth();
 
-  if (!isReady || (loading && !user)) return <VerificandoPrivilegios />;
+  // QA-216: `isReady` significa "sessao resolvida", NAO "papeis resolvidos" —
+  // o AuthContext aplica a sessao com `['user']` e so depois busca os papeis.
+  // Sem olhar `rolesStatus`, o admin legitimo via "Acesso Restrito" piscar; se o
+  // RPC de papeis falhasse, ficava negado ate recarregar. Mesma sequencia de
+  // `PermissionRoute` (que ja era a referencia correta).
+  const verificando = !isReady || (loading && !user) || (!!user && rolesStatus === 'loading');
+  if (verificando) return <VerificandoPrivilegios />;
+
   if (!user) return <Navigate to="/login" replace />;
+
+  // Falha tecnica nunca vira negativa: o admin pensaria que perdeu o acesso.
+  if (!isAdmin && rolesStatus === 'error') {
+    return <ErroVerificacaoPermissao permission="admin" detalhe={rolesError ?? 'erro desconhecido'} />;
+  }
+
   if (!isAdmin) return <AcessoRestrito />;
 
   return <MfaGate>{children}</MfaGate>;

@@ -847,3 +847,25 @@ que não importa nada do projeto — não há ciclo ao usar `safeFetch` dentro d
 retorna `_shared/safe-fetch.ts` e arquivos de teste · `deno check` limpo nos
 dois arquivos · `_shared` + `auth-login` = **139/139** · `deno lint` = 1 `any` +
 3 `no-import-prefix`, **idêntico** à baseline de HEAD.
+
+## QA-216 — AdminRoute: esperar os papéis e separar falha técnica de negativa (etapa 216)
+
+**Problema.** `AdminRoute` só olhava `isReady` (a *sessão* resolveu) e `isAdmin`.
+`isAdmin` vem do RPC de papéis, que termina **depois** da sessão. Nesse intervalo
+`isAdmin` é `false`, então o admin legítimo via **"Acesso Restrito"** por um instante
+antes de entrar — e, se o RPC falhasse, via "Acesso Restrito" para sempre, sem
+distinguir "você não é admin" de "não consegui verificar".
+
+**Correção.** `AdminRoute` passou a seguir o mesmo contrato do `PermissionRoute`
+(`PermissionRoute.tsx:30-57`), que já resolve isso: `verificando` inclui
+`rolesStatus === 'loading'` e a falha técnica (`rolesStatus === 'error'` com
+`!isAdmin`) renderiza `ErroVerificacaoPermissao permission="admin"`, não
+`AcessoRestrito`. O caminho negativo real (`rolesStatus === 'success'` e `!isAdmin`)
+continua caindo em `AcessoRestrito`, e `MfaGate` segue por dentro — MFA preservado.
+
+**Provas.** `AdminRoute.test.tsx` = **9/9**, com os 3 casos novos: papéis `loading`
+→ `Verificando privilégios...` e sem `Acesso Restrito`; papéis `error` → tela de
+falha técnica e sem `Acesso Restrito`; papéis `success` + admin → conteúdo renderiza.
+`PermissionRoute` + `ConfigPanels` = **24/24** (os outros que montam o guard).
+`tsc --noEmit` = 53 erros, **todos herdados** de outros arquivos (baseline 70;
+nenhum em `AdminRoute`) · `eslint src/components/AdminRoute.tsx` = **0 erros**.
