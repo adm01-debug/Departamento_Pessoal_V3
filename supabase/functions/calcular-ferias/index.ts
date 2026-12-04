@@ -3,7 +3,7 @@
 // - Zod strict: dias_ferias 1-30, dias_abono 0-10 (art. 143 CLT), salario > 0
 // - Tenant scope quando colaborador_id informado
 // - round2 com Number.EPSILON para eliminar drift
-// - Auditoria não-bloqueante
+// - Auditoria não-bloqueante, aguardada e reportada (auditoria_registrada)
 // - Erros genéricos, sem vazar stack
 
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
@@ -12,6 +12,7 @@ import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJ
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
+import { tryWrite } from '../_shared/db-write.ts';
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
 import { somaCents } from '../_shared/money.ts';
@@ -185,8 +186,9 @@ Deno.serve(async (req) => {
       if (upErr) throw upErr;
     }
 
-    // Auditoria (não-bloqueante)
-    admin.from('audit_log').insert({
+    // Auditoria não-bloqueante, mas AGUARDADA (Etapa 197 / ER-14): promessa solta
+    // podia ser cortada no encerramento do isolate e o cálculo não deixava rastro.
+    const auditoria = await tryWrite('audit_log:FERIAS_CALC', admin.from('audit_log').insert({
       tabela: 'ferias',
       registro_id: colaborador_id ?? crypto.randomUUID(),
       acao: 'FERIAS_CALC',
@@ -196,7 +198,10 @@ Deno.serve(async (req) => {
         dias_ferias, dias_abono, dependentes_irrf,
         bruto, inss, irrf, liquido,
       },
-    }).then(() => {}, () => {});
+    }));
+    if (!auditoria.ok) {
+      try { captureException(new Error(auditoria.error ?? 'auditoria FERIAS_CALC falhou'), { fn: 'calcular-ferias', colaborador_id }); } catch { /* noop */ }
+    }
 
     return new Response(
       JSON.stringify({
@@ -214,6 +219,7 @@ Deno.serve(async (req) => {
         dias_direito: diasDireito,
         faltas_periodo: faltasPeriodo,
         persistido: Boolean(ferias_id),
+        auditoria_registrada: auditoria.ok,
       }),
       { status: 200, headers: noStore },
     );

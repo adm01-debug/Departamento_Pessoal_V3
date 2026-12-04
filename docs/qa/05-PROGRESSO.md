@@ -735,7 +735,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **196** — Verificar o resultado das compensações manuais antes de afirmar que a operação foi revertida — onda 5 — média — merge direto — depende de: 189
   - evidência: `fechar-folha`, `reabrir-folha`, `pix-lote` e `cnab-remessa` usam `tryWrite(…)` + `.select('id')` e só relatam desfazer concluído com 1 linha afetada; caso contrário respondem 500 `ROLLBACK_FAILED` explicando que a operação continua aplicada. `deno check` limpo; `fechar-folha/compensacao.test.ts` 11/11.
   - evidência:
-- [ ] **197** — Aguardar e checar a auditoria de calcular-ferias e calcular-rescisao — onda 5 — média — merge direto — depende de: 189
+- [x] **197** — Aguardar e checar a auditoria de calcular-ferias e calcular-rescisao — onda 5 — média — merge direto — depende de: 189
+  - evidência: `calcular-ferias` e `calcular-rescisao` trocam a promessa solta (`.then(() => {}, () => {})`) por `await tryWrite('audit_log:FERIAS_CALC'|'RESCISAO_CALC', …)`, reportam falha ao Sentry sem derrubar o cálculo e devolvem `auditoria_registrada` na resposta. `deno check` limpo; `calcular-ferias/auditoria.test.ts` 5/5.
   - evidência:
 - [ ] **198** — Gravar cabeçalho e itens da folha numa única RPC transacional — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
