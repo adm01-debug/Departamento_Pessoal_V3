@@ -11,7 +11,7 @@ import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
-import { mustWrite } from '../_shared/db-write.ts';
+import { mustWrite, tryWrite } from '../_shared/db-write.ts';
 import { requireAal2 } from '../_shared/aal2.ts';
 import { captureException } from '../_shared/sentry.ts';
 import {
@@ -173,8 +173,20 @@ Deno.serve(async (req) => {
     }));
     const { error: itErr } = await service.from('cnab_itens').insert(linhas);
     if (itErr) {
-      await service.from('cnab_remessas').delete().eq('id', remessa.id);
+      // Etapa 196 do QA (ER-16): conferir o desfazer — remessa sem itens é
+      // um registro órfão que alguém pode tentar enviar.
+      const limpeza = await tryWrite('cnab-remessa:desfazer-remessa', service
+        .from('cnab_remessas').delete().eq('id', remessa.id).select('id'));
+      const desfeito = limpeza.ok && Array.isArray(limpeza.data) && limpeza.data.length >= 1;
       await failIdempotency(service, idem.id);
+      if (!desfeito) {
+        captureException(new Error(`Itens da remessa não gravaram e a remessa ${remessa.id} não foi removida: ${limpeza.error ?? 'nenhuma linha afetada'}`),
+          { fn: 'cnab-remessa', remessa_id: remessa.id });
+        return createErrorResponse(
+          'Os itens da remessa não foram gravados e NÃO foi possível desfazer a remessa. A remessa pode aparecer vazia — acione o suporte com o id informado.',
+          500, 'ROLLBACK_FAILED',
+        );
+      }
       throw itErr;
     }
 

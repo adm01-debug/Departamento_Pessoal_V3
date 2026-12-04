@@ -732,7 +732,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência: `processar-ponto/banco-horas.ts` (decisão pura insert/update/delete) + `mustWrite` nas três escritas; recusa vira `ErroBancoHoras` → HTTP 500 `BANCO_HORAS_WRITE_FAILED` dizendo que o espelho foi gravado e o banco de horas não. `banco-horas.test.ts` 6/6; `deno check` do index limpo.
 - [x] **195** — Fazer a rotina de limpeza reportar falha em vez de "0 limpos" — onda 5 — média — merge direto — depende de: 189
   - evidência: os cinco DELETE de `limpeza/index.ts` leem `error` e chamam `registrarFalha` (`limpeza/triagem.ts`); qualquer `*_erro` faz a resposta sair 500 com `success:false`, como já fazia o bloco LGPD. `triagem.test.ts` 4/4.
-- [ ] **196** — Verificar o resultado das compensações manuais antes de afirmar que a operação foi revertida — onda 5 — média — merge direto — depende de: 189
+- [x] **196** — Verificar o resultado das compensações manuais antes de afirmar que a operação foi revertida — onda 5 — média — merge direto — depende de: 189
+  - evidência: `fechar-folha`, `reabrir-folha`, `pix-lote` e `cnab-remessa` usam `tryWrite(…)` + `.select('id')` e só relatam desfazer concluído com 1 linha afetada; caso contrário respondem 500 `ROLLBACK_FAILED` explicando que a operação continua aplicada. `deno check` limpo; `fechar-folha/compensacao.test.ts` 11/11.
   - evidência:
 - [ ] **197** — Aguardar e checar a auditoria de calcular-ferias e calcular-rescisao — onda 5 — média — merge direto — depende de: 189
   - evidência:
@@ -740,7 +741,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **199** — Fechar o log de execução de calcular-provisoes no erro, em vez de deixá-lo em PROCESSANDO — onda 5 — média — merge direto — depende de: 189
   - evidência: `calcular-provisoes/fecharLog.ts` grava `status: 'ERRO'` + `erro_mensagem` saneada (500 chars) no catch; insert do log via `tryWrite` e id guardado em `logId`; `provisao_logs.status` é `text` sem CHECK e a tela (`ProvisoesPage.tsx:481-489`) já renderiza `ERRO` em vermelho. `logErro.test.ts` 5/5.
-- [ ] **200** — Liberar a chave de idempotência no catch externo de fechar-folha — onda 5 — baixa — merge direto — depende de: 196
+- [x] **200** — Liberar a chave de idempotência no catch externo de fechar-folha — onda 5 — baixa — merge direto — depende de: 196
+  - evidência: `fechar-folha`, `reabrir-folha` e `distribuir-holerites` guardam `idemId`/`clienteAdmin` no escopo do módulo, resetam a cada requisição e chamam `failIdempotency` no catch externo — a tentativa deixa de ficar presa em `in_progress`. `deno check` limpo; teste em `fechar-folha/compensacao.test.ts` (11/11).
   - evidência:
 - [ ] **201** — Dar idempotência ao upload de certificado digital — onda 5 — baixa — merge direto — depende de: —
   - evidência:

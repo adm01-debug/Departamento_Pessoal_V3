@@ -1,5 +1,6 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
+import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { corsHeaders, createErrorResponse, parseJsonBody, enforceOrigin, handlePreflight } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
@@ -21,7 +22,13 @@ import {
  * - Autorização: usuário deve pertencer à empresa da folha (via user_empresas).
  * - Idempotente: reprocessa apenas canais/holerites ainda não distribuídos.
  */
+// Etapa 200 do QA (ER-29): id da reserva acessível ao catch externo.
+let idemId: string | null = null;
+let clienteAdmin: SupabaseClient | null = null;
+
 serve(async (req: Request): Promise<Response> => {
+  idemId = null;
+  clienteAdmin = null;
   const __pf = handlePreflight(req); if (__pf) return __pf;
   const __og = enforceOrigin(req); if (__og) return __og;try {
   const csrf = await verifyCsrf(req.clone());
@@ -67,6 +74,7 @@ serve(async (req: Request): Promise<Response> => {
   const admin = createClient(supabaseUrl, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },
   });
+  clienteAdmin = admin;
 
   // Autoriza acesso à folha pela empresa
   const { data: folha, error: folhaErr } = await admin
@@ -101,6 +109,7 @@ serve(async (req: Request): Promise<Response> => {
     empresaId: folha.empresa_id,
     userId,
   });
+  idemId = idem.id ?? null;
   if (idem.replay) return idem.replay;
   if (idem.conflict) return idem.conflict;
 
@@ -207,7 +216,10 @@ serve(async (req: Request): Promise<Response> => {
   );
   } catch (e) {
     captureException(e);
-    return createErrorResponse('Erro interno', 500, 'INTERNAL_SERVER_ERROR');
+    if (idemId && clienteAdmin) {
+      try { await failIdempotency(clienteAdmin, idemId); } catch { /* preserva o erro original */ }
+    }
+    return createErrorResponse('Erro interno. Nenhuma nova distribuição ficou bloqueada — verifique os holerites antes de repetir.', 500, 'INTERNAL_SERVER_ERROR');
   }
 });
 
