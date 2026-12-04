@@ -51,6 +51,17 @@ function calcularIRRFCents(brutoCents: bigint, dependentes: number, competencia:
   return reaisToCents(calcIRRF(centsToReais(brutoCents), dependentes, competencia));
 }
 
+// Etapa 110 do QA: avos do 13º proporcional do ano de admissão. A fração conta
+// com 15 dias ou mais TRABALHADOS no mês (Lei 4.090/62, art. 1º §2º) — não
+// "admitido até o dia 15": admissão em 16/01 tem 16 dias em janeiro e conta o
+// mês inteiro, enquanto 17/02 (fevereiro, 28 dias) tem 12 dias e não conta.
+// Fonte da regra: supabase/functions/calcular-rescisao/motor.ts:calcularAvos.
+export function avos13Proporcional(ano: number, mes: number, dia: number): number {
+  const ultimoDiaMes = new Date(Date.UTC(ano, mes, 0)).getUTCDate();
+  const diasTrabalhados = ultimoDiaMes - dia + 1;
+  return 12 - mes + (diasTrabalhados >= 15 ? 1 : 0);
+}
+
 async function sha256Hex(s: string): Promise<string> {
   const buf = new TextEncoder().encode(s);
   const hash = await crypto.subtle.digest('SHA-256', buf);
@@ -141,9 +152,7 @@ serve(async (req: Request): Promise<Response> => {
       return json({ success: false, error: 'Admissão posterior ao ano de referência', code: 'INVALID_PERIOD' }, 422);
     }
     if (anoAdm === anoRef) {
-      // Meses trabalhados a partir da admissão (mês conta se admitido até dia 15)
-      const contaMesAdm = diaAdm <= 15 ? 1 : 0;
-      avos = 12 - mesAdm + contaMesAdm;
+      avos = avos13Proporcional(anoAdm, mesAdm, diaAdm);
     }
     // Descontar meses de afastamento sem remuneração (> 15 dias no mês perde avos)
     const mesesAfastamento = Math.floor(d.dias_afastamento_ano / 15);

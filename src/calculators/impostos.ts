@@ -13,21 +13,25 @@ import {
   IRRF_2026_REDUCAO_B,
 } from './tabelas';
 
+// Etapa 111 do QA: a mesma mensagem e o mesmo comportamento de
+// `supabase/functions/_shared/inss.ts` — tabela de outro exercício nunca é usada.
+function tabelaPorAno<T>(tabelas: Record<number, T>, ano: number, imposto: 'INSS' | 'IRRF'): T {
+  const tabela = tabelas[ano];
+  if (!tabela) throw new Error(`Tabela ${imposto} não homologada para ${ano}`);
+  return tabela;
+}
+
 // INSS progressivo em centavos: soma as contribuições das faixas em
 // milésimos de centavo e trunca o total uma vez — acumular em float perdia
 // 1 centavo em bases com centavos na fronteira da faixa (ex.: 1.700,50).
 // Mesma convenção das edge functions (_shared/inss.ts). `ano` seleciona a
-// tabela por ano-calendário (default: mais recente); ano sem tabela cai na
-// mais próxima (a mais antiga quando abaixo do intervalo, a mais recente
-// quando acima — simulador; a edge falha fechado em ambos os casos).
+// tabela por ano-calendário. Ano sem tabela homologada FALHA (etapa 111 do QA):
+// antes caía na tabela mais próxima e inventava o imposto, enquanto a edge
+// recusava o mesmo caso — front e edge agora erram juntos e para o mesmo lado.
 export function calcularINSS(salarioBruto: number, ano = 2026): number {
   if (!(salarioBruto > 0)) return 0; // captura também NaN/negativos
 
-  const anos = Object.keys(INSS_POR_ANO)
-    .map(Number)
-    .sort((a, b) => a - b);
-  const anoTabela = anos.filter((a) => a <= ano).pop() ?? anos[0];
-  const { faixas, teto } = INSS_POR_ANO[anoTabela];
+  const { faixas, teto } = tabelaPorAno(INSS_POR_ANO, ano, 'INSS');
 
   const baseCents = BigInt(Math.round(salarioBruto * 100));
   const tetoCents = BigInt(Math.round(teto * 100));
@@ -62,12 +66,8 @@ export function calcularIRRF(
 
   const descontoINSS = calcularINSS(salarioBruto, ano);
 
-  // Tabela por ano-calendário (mesma convenção do INSS: mais próxima)
-  const anos = Object.keys(IRRF_POR_ANO)
-    .map(Number)
-    .sort((a, b) => a - b);
-  const anoTabela = anos.filter((a) => a <= ano).pop() ?? anos[0];
-  const { faixas, simplificado } = IRRF_POR_ANO[anoTabela];
+  // Tabela por ano-calendário, exata (sem cair no ano vizinho — etapa 111).
+  const { faixas, simplificado } = tabelaPorAno(IRRF_POR_ANO, ano, 'IRRF');
 
   // Opção 1: Deduções Legais
   const baseCalculoLegal = salarioBruto - descontoINSS - dependentes * DEDUCAO_DEPENDENTE_IRRF - outrasDeducoes;

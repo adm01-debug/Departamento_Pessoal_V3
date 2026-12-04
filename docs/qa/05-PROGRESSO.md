@@ -528,14 +528,14 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
     avisada; folha com IRRF zero é base válida e não "sem folha"; valores iguais não geram campo de diferença).
     `deno check --no-lock` → 0 erros. **Não verificado daqui:** o comparativo em produção
     (`sum(irrf)` de `folha_itens` × `valores.irrf` do `curl`), que exige ambiente com competência fechada. — PR #965
-- [ ] **108** — Fazer `calcular-ferias` importar o IRRF compartilhado em vez da tabela de 2025 local — onda 3 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **109** — Fazer `calcular-13-salario` importar o IRRF compartilhado e parar de aplicar o desconto simplificado sobre base líquida — onda 3 — alta — merge direto — depende de: —
-  - evidência:
-- [ ] **110** — Corrigir os avos do 13º na edge: fração de 15 dias ou mais conta o mês inteiro — onda 3 — média — merge direto — depende de: 109
-  - evidência:
-- [ ] **111** — Fazer o motor do front falhar fechado quando o ano não tem tabela de INSS/IRRF homologada — onda 3 — alta — merge direto — depende de: —
-  - evidência:
+- [x] **108** — Fazer `calcular-ferias` importar o IRRF compartilhado em vez da tabela de 2025 local — onda 3 — média — merge direto — depende de: —
+  - evidência: `calcular-ferias/index.ts:16` importa `calcIRRF` de `_shared/irrf.ts` e `:161` passa `competencia ?? mes corrente`; a tabela local de 2025 saiu do arquivo (grep por faixas: sem resultado). Leitura do arquivo na HEAD desta branch.
+- [x] **109** — Fazer `calcular-13-salario` importar o IRRF compartilhado e parar de aplicar o desconto simplificado sobre base líquida — onda 3 — alta — merge direto — depende de: —
+  - evidência: `calcular-13-salario/index.ts:17` importa `calcIRRF` de `_shared/irrf.ts`; `calcularIRRFCents` (`:50-51`) é wrapper fino; parcelas passam `brutoIntegralCents` (`:176`, `:182`), não o líquido.
+- [x] **110** — Corrigir os avos do 13º na edge: fração de 15 dias ou mais conta o mês inteiro — onda 3 — média — merge direto — depende de: 109
+  - evidência: Extraído `avos13Proporcional(ano, mes, dia)` em `calcular-13-salario/index.ts` (dias TRABALHADOS >= 15, Lei 4.090/62 art. 1º §2º) no lugar de `diaAdm <= 15`. `deno test supabase/functions/calcular-13-salario/avos_110_test.ts` → 7/7. Prova de regressão: a regra antiga devolve 11 para admissão em 16/01 (esperado 12).
+- [x] **111** — Fazer o motor do front falhar fechado quando o ano não tem tabela de INSS/IRRF homologada — onda 3 — alta — merge direto — depende de: —
+  - evidência: `src/calculators/impostos.ts` — helper `tabelaPorAno` lança `Tabela INSS/IRRF não homologada para <ano>` (mesma mensagem de `_shared/inss.ts`); removeu o fallback de tabela vizinha em INSS e IRRF. `CalculadoraRescisaoPage.tsx` mostra toast de bloqueio em vez de quebrar. Testes: `impostos-falha-fechada-111.test.ts` 4/4 (com o arquivo da HEAD: 3/4 falham); `rescisao.test.ts` 11/11 (fixture de 2024 → 2025).
 - [ ] **112** — Dar ano às constantes fiscais: salário mínimo da rescisão e a tabela `parametros_fiscais` de 2024 — onda 3 — baixa — APROVAÇÃO DO DONO — depende de: 111
   - evidência:
 - [ ] **113** — Criar o teste que proíbe qualquer tabela de imposto fora dos módulos canônicos — onda 3 — baixa — merge direto — depende de: 106, 108, 109, 111
