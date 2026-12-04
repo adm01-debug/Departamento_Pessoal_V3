@@ -8,6 +8,8 @@ import { requireRh } from '../_shared/authz.ts';
 import { logRpcError } from '../_shared/rpc-error-logging.ts';
 import { avaliarDistribuicao } from './distribuicao.ts';
 import { emLotes, lerTodasAsPaginas, TAMANHO_PAGINA } from './lote.ts';
+import { sendEmailResend, sendWhatsappEvolution } from '../_shared/outboundDelivery.ts';
+import { limiteLease, podeReivindicar, type LinhaClaimavel } from './claim.ts';
 import {
   beginIdempotency,
   completeIdempotency,
@@ -26,6 +28,47 @@ import {
 // Etapa 200 do QA (ER-29): id da reserva acessível ao catch externo.
 let idemId: string | null = null;
 let clienteAdmin: SupabaseClient | null = null;
+
+/**
+ * QA 193: reserva a linha antes de falar com o provedor. O UPDATE condicional
+ * devolve a linha so para uma invocacao; qualquer outra (ou o reprocessamento
+ * concorrente) recebe conjunto vazio e nao envia. Le as colunas primeiro para
+ * respeitar `podeReivindicar` e so entao grava — o lease e `updated_at` porque
+ * o CHECK do banco nao tem o estado `enviando`.
+ */
+async function reivindicarDistribuicao(
+  admin: SupabaseClient,
+  id: string,
+): Promise<boolean> {
+  const { data: linha, error } = await admin
+    .from('holerite_distribuicoes')
+    .select('id, status, updated_at')
+    .eq('id', id)
+    .maybeSingle();
+  if (error) {
+    captureException(error, { fn: 'distribuir-holerites:claim', id });
+    return false;
+  }
+  if (!linha) return false;
+  const agora = new Date();
+  if (!podeReivindicar(linha as LinhaClaimavel, agora)) return false;
+
+  // `lt(updated_at, limite)` fecha a corrida entre a leitura e a escrita: se
+  // outra invocacao reivindicou no meio do caminho, o lease dela e recente e o
+  // filtro nao casa — so um UPDATE devolve linha.
+  const { data: tomada, error: upErr } = await admin
+    .from('holerite_distribuicoes')
+    .update({ updated_at: agora.toISOString() })
+    .eq('id', id)
+    .eq('status', 'enfileirado')
+    .lt('updated_at', limiteLease(agora))
+    .select('id');
+  if (upErr) {
+    captureException(upErr, { fn: 'distribuir-holerites:claim-update', id });
+    return false;
+  }
+  return (tomada ?? []).length === 1;
+}
 
 serve(async (req: Request): Promise<Response> => {
   idemId = null;
@@ -60,10 +103,9 @@ serve(async (req: Request): Promise<Response> => {
   const rl = await checkRateLimit(rlClient, { key: `distribuir-holerites:${userId}`, limit: 5, windowSec: 60 });
   if (!rl.allowed) return rateLimitResponse(rl);
 
-  let body: { folha_id?: string; canais?: string[] };
   const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);
   if (_pe) return _pe;
-  body = _pb as typeof body;
+  const body = _pb as { folha_id?: string; canais?: string[] };
 
   const folhaId = String(body.folha_id ?? '').trim();
   const canais = Array.isArray(body.canais) && body.canais.length
@@ -142,7 +184,7 @@ serve(async (req: Request): Promise<Response> => {
   // Já distribuídos (idempotência)
   const { data: jaDist } = await admin
     .from('holerite_distribuicoes')
-    .select('holerite_id, canal, status')
+    .select('id, holerite_id, colaborador_id, canal, status')
     .eq('folha_id', folhaId)
     .in('canal', canais);
 
@@ -193,7 +235,7 @@ serve(async (req: Request): Promise<Response> => {
   const { data: distIns, error: distErr } = await admin
     .from('holerite_distribuicoes')
     .insert(inserts)
-    .select('id, canal');
+    .select('id, canal, colaborador_id, holerite_id');
   if (distErr) {
     await failIdempotency(admin, idem.id);
     logRpcError(distErr, { rpcName: 'distribuir-holerites:distribuicoes', userId, empresaId: folha.empresa_id, statusCode: 500 });
@@ -213,6 +255,100 @@ serve(async (req: Request): Promise<Response> => {
     await admin.from('notificacoes').insert(notifs);
   }
 
+  // Dreno real dos canais assincronos: e-mail (Resend) e WhatsApp (Evolution)
+  // saem na mesma invocacao; cada linha sai de 'enfileirado' para
+  // 'enviado'/'falhou' com o motivo persistido. Tambem reprocessa linhas
+  // 'enfileirado' de invocacoes antigas.
+  //
+  // QA 193 (ER-11): o e-mail tem `idempotencyKey` propria, mas a Evolution API
+  // nao tem chave de idempotencia — reprocessar 'enfileirado' sem trava
+  // reenviaria a mesma mensagem. Por isso o claim e atomico no banco ANTES de
+  // chamar o provedor: o `update` casa por `id` + status/idade e so quem tiver
+  // devolvido a linha pode enviar. O CHECK da tabela so aceita
+  // enviado/falhou/enfileirado (nao existe 'enviando'), entao o lease e
+  // `updated_at`: o claim toca `updated_at` (trigger `...updated_at_column`)
+  // e tira a linha da janela de quem chegar depois.
+  const pendentes: Array<{ id: string; canal: string; colaborador_id: string; holerite_id: string }> = [
+    ...(distIns ?? []).filter((d) => d.canal !== 'portal'),
+    ...(jaDist ?? []).filter((d) => d.status === 'enfileirado' && d.canal !== 'portal'),
+  ];
+
+  const entregas: Record<string, { enviados: number; falhas: number }> = {};
+  if (pendentes.length) {
+    const colabIds = [...new Set(pendentes.map((p) => p.colaborador_id))];
+    const { data: contatos } = await admin
+      .from('colaboradores')
+      .select('id, nome_completo, email, email_corporativo, email_pessoal, whatsapp, celular, telefone')
+      .in('id', colabIds);
+    const contatoPorId = new Map((contatos ?? []).map((c) => [c.id, c]));
+    const nomePorHolerite = new Map(holerites.map((h) => [h.id, h.colaborador_nome]));
+
+    const primeiroValido = (...vals: Array<string | null | undefined>): string | null => {
+      for (const v of vals) {
+        const t = (v ?? '').trim();
+        if (t) return t;
+      }
+      return null;
+    };
+
+    await emLotes(pendentes, async (p) => {
+      // Claim atomico: so segue quem conseguiu reivindicar a linha.
+      if (!(await reivindicarDistribuicao(admin, p.id))) return;
+
+      const contato = contatoPorId.get(p.colaborador_id);
+      const nome = nomePorHolerite.get(p.holerite_id) ?? contato?.nome_completo ?? 'colaborador(a)';
+      const mensagem = `Olá ${nome}, seu holerite da competência ${folha.competencia} está disponível no portal do colaborador.`;
+      let status = 'enviado';
+      let erro: string | null = null;
+
+      if (p.canal === 'email') {
+        const destinatario = primeiroValido(contato?.email, contato?.email_corporativo, contato?.email_pessoal);
+        if (!destinatario) {
+          status = 'falhou';
+          erro = 'sem_email';
+        } else {
+          const envio = await sendEmailResend({
+            to: destinatario,
+            subject: `Holerite ${folha.competencia} disponível`,
+            text: mensagem,
+            idempotencyKey: `holerite-dist/${p.id}`,
+          });
+          if (!envio.ok) {
+            status = 'falhou';
+            erro = envio.error;
+          }
+        }
+      } else {
+        const telefone = primeiroValido(contato?.whatsapp, contato?.celular, contato?.telefone);
+        if (!telefone) {
+          status = 'falhou';
+          erro = 'sem_telefone';
+        } else {
+          const envio = await sendWhatsappEvolution(admin, {
+            empresaId: folha.empresa_id,
+            telefone,
+            mensagem,
+          });
+          if (envio.status !== 'sent') {
+            status = 'falhou';
+            erro = envio.errorMessage ?? null;
+          }
+        }
+      }
+
+      const bucket = (entregas[p.canal] ??= { enviados: 0, falhas: 0 });
+      if (status === 'enviado') bucket.enviados++; else bucket.falhas++;
+
+      const { error: upErr } = await admin
+        .from('holerite_distribuicoes')
+        .update({ status, erro })
+        .eq('id', p.id);
+      if (upErr) {
+        captureException(upErr, { fn: 'distribuir-holerites:update', canal: p.canal });
+      }
+    });
+  }
+
   const successBody = {
     ok: true,
     total: holerites.length,
@@ -220,6 +356,7 @@ serve(async (req: Request): Promise<Response> => {
     ja_distribuidos: existentes.size,
     canais,
     folha_id: folhaId,
+    entregas,
   };
   await completeIdempotency(admin, idem.id, 200, successBody);
   return new Response(
