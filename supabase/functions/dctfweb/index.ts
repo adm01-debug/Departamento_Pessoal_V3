@@ -12,8 +12,12 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { mustWrite } from '../_shared/db-write.ts';
 import { captureException } from '../_shared/sentry.ts';
+import { ehViolacaoDeUnicidade } from '../_shared/duplicidade.ts';
 
 const noStore = { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
+
+/** Status que bloqueiam nova declaração da mesma competência (índice da QA 141). */
+const STATUS_ATIVOS = ['pendente', 'gerada', 'transmitida'] as const;
 
 const debitoSchema = z.object({
   codigo_receita: z.string().min(3).max(10),
@@ -107,7 +111,7 @@ Deno.serve(async (req) => {
       .select('id, status')
       .eq('empresa_id', p.empresa_id)
       .eq('competencia', p.competencia)
-      .in('status', ['pendente', 'gerada', 'transmitida'])
+      .in('status', STATUS_ATIVOS)
       .limit(1)
       .maybeSingle();
     if (existente) {
@@ -142,6 +146,32 @@ Deno.serve(async (req) => {
       })
       .select('id')
       .single();
+
+    // QA 142: o SELECT acima é só atalho — a garantia é o índice único parcial
+    // (empresa_id, competencia) dos status ativos (migration 20261204102000).
+    // Retry concorrente cai aqui com 23505; devolvemos a declaração existente
+    // em vez de erro cru, no mesmo HTTP 409 com o status real na mensagem.
+    if (ehViolacaoDeUnicidade(insErr)) {
+      const { data: vencedora } = await service
+        .from('dctfweb_declaracoes')
+        .select('id, status')
+        .eq('empresa_id', p.empresa_id)
+        .eq('competencia', p.competencia)
+        .in('status', STATUS_ATIVOS)
+        .limit(1)
+        .maybeSingle();
+      if (vencedora) {
+        return new Response(
+          JSON.stringify({
+            success: true,
+            id: vencedora.id,
+            status: vencedora.status,
+            duplicada: true,
+          }),
+          { status: 200, headers: noStore },
+        );
+      }
+    }
     if (insErr || !decl) throw insErr ?? new Error('Falha ao gerar DCTFWeb');
 
     await mustWrite('auditoria:DCTFWEB_GERADA', service.from('auditoria').insert({
