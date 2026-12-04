@@ -20,6 +20,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Spinner } from '@/components/ui/spinner';
 import { FormField, FormSwitch } from '@/components/forms';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { PreferenciasNotificacao } from '@/components/settings/PreferenciasNotificacao';
 import { useAuth } from '@/contexts/AuthContext';
 import { validateTablePayload } from '@/schemas/validate';
 
@@ -103,14 +104,13 @@ export function NotificacoesTab() {
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader>
-          <CardTitle className="font-display">Central de Notificações</CardTitle>
-          <CardDescription>Alertas via E-mail, WhatsApp e Push</CardDescription>
+          <CardTitle className="font-display">Notificações</CardTitle>
+          {/* Só os canais que o sistema entrega: prometer WhatsApp sem canal de
+              envio é o mesmo defeito que a aba tinha antes, só mais bonito. */}
+          <CardDescription>Escolha o que você quer receber por e-mail e push</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6 pt-2 font-body">
-          <div className="p-5 rounded-2xl bg-muted/20 border border-border/30 text-sm text-muted-foreground">
-            A escolha de quais alertas receber por canal ainda não está disponível. Os avisos do sistema continuam
-            aparecendo no sino de notificações e na página Notificações.
-          </div>
+          <PreferenciasNotificacao />
         </CardContent>
       </Card>
     </motion.div>
