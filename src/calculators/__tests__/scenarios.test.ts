@@ -3,9 +3,6 @@ import { calcularINSS, calcularIRRF, calcularFGTS } from '../impostos';
 import {
   calcularRescisao,
   calcularSeguroDesemprego,
-  calcularMultaFGTS,
-  calcularProvisaoFerias,
-  calcularProvisao13,
   calcularEncargos,
   calcularPLR,
   type TipoRescisao,
@@ -383,23 +380,13 @@ describe('Simulação — Banco de horas (saldo positivo/negativo/zerado)', () =
   });
 });
 
-describe('Simulação — Seguro-desemprego, multa FGTS, provisões, encargos, PLR', () => {
+describe('Simulação — Seguro-desemprego, encargos, PLR', () => {
   it('seguro-desemprego respeita piso (salário mínimo) e número de parcelas', () => {
     const baixo = calcularSeguroDesemprego([1200, 1200, 1200]);
     expect(baixo.valorParcela).toBeGreaterThanOrEqual(1518);
     expect(baixo.parcelas).toBe(3);
     const longo = calcularSeguroDesemprego(new Array(24).fill(3000));
     expect(longo.parcelas).toBe(5);
-  });
-  it('multa FGTS 40% e 20%', () => {
-    expect(calcularMultaFGTS(10000, 'sem_justa_causa')).toBeCloseTo(4000, 2);
-    expect(calcularMultaFGTS(10000, 'acordo_mutuo')).toBeCloseTo(2000, 2);
-  });
-  it('provisões de férias e 13º finitas e positivas', () => {
-    const pf = calcularProvisaoFerias(3000, 6);
-    const p13 = calcularProvisao13(3000, 6);
-    expect(pf.total).toBeGreaterThan(0);
-    expect(p13.total).toBeGreaterThan(0);
   });
   it('encargos patronais: custo total > salário base', () => {
     const e = calcularEncargos(3000);

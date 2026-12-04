@@ -296,3 +296,95 @@ consumidor direto (`sidebar.tsx`, `form.tsx`, `data-table.tsx`, `masked-input.ts
 regra de negócio dentro, e voltam a aparecer a cada `shadcn add`; removê-los gera churn recorrente
 sem benefício para o usuário. A regra de limpeza por órfão se aplica a código de produto
 (`components/layout/`, `src/i18n/`), não a primitivos vendorizados.
+
+### QA-183 — `warmup` sai do ar; aquecimento medido, não função solta (03/12/2026)
+
+`supabase/functions/warmup/index.ts` era um endpoint publicado, com autenticação e rate limit,
+**sem nenhum chamador**: o grep de `warmup` em `src/`, `supabase/`, `.github/`, `e2e/` e `scripts/`
+(excluindo `.md`) só encontrava o próprio arquivo, `scripts/healthcheck.sh` não a cita (chama
+`healthcheck`, `metrics` e `external-db-bridge`) e não há `net.http_post`/cron que a acione. O
+diretório foi removido; `supabase/config.toml` não tinha entrada.
+
+**Decisão:** remover, não ligar. Aquecimento de instância só faz sentido com um cron chamando a
+função a cada poucos minutos; criar esse cron agora seria custo recorrente de execução para resolver
+uma latência que ninguém reportou. Se a latência de primeira chamada virar problema real, o caminho
+é um agendamento medido com baseline, não ressuscitar esta função.
+
+**Pendência do dono (regra 8):** remover do repositório não apaga a função publicada. É preciso
+rodar, no projeto Supabase:
+
+```bash
+supabase functions delete warmup
+```
+
+Reversão: revert do commit traz o código de volta e o `canonical-edge-functions.yml` republica.
+Diferente de `cnab-remessa`/`pix-lote` (etapa 184), que têm regra de negócio dentro e por isso não
+seguem a mesma lógica.
+
+### QA-184 — `cnab-remessa` e `pix-lote`: zero chamador no código, zero uso real no banco (03/12/2026)
+
+**Levantamento feito em 03/12/2026**, contra o projeto canônico `frjbfeamybqsejlvmqbl` (Management API,
+somente leitura), não contra a suposição do plano:
+
+1. **Chamador no repositório — nenhum.** `git grep "cnab-remessa\|pix-lote"` em `src/`, `supabase/`,
+   `.github/`, `e2e/` e `scripts/`, excluindo `.md`, só encontra: o próprio código das duas funções,
+   `scripts/audit-edge-authz.mjs` (lista de auditoria), `scripts/inventario/validar-funcionalidades.mjs`
+   (catálogo), `scripts/tests/audit-edge-authz.test.mjs` (fixture), `src/mocks/gestaoMock/dados.ts`
+   (mock) e `supabase/functions/fechar-folha/compensacao.test.ts` (teste de contrato). Nenhum
+   `functions.invoke`, nenhuma URL `/functions/v1/...`, nenhum `net.http_post`.
+2. **Agendamento no banco — nenhum.** `SELECT jobname, schedule, command FROM cron.job` devolve **42
+   jobs** ativos; nenhum cita `cnab` ou `pix`. Evidência: a listagem completa foi conferida job a job.
+3. **Uso real das tabelas — só resíduo de seed.** Em 03/12/2026:
+   `cnab_remessas` = 3 linhas, `pix_lotes` = 2 linhas, `cnab_itens` = **0**, `pix_itens` = **0**,
+   `cnab_configuracoes` = 1. As 5 linhas de remessa/lote têm `created_at` **idêntico ao microssegundo**
+   (`2026-07-27 14:17:43.268514+00`), banco `001`, `total_pagamentos` = 12 e valores redondos
+   (57220/56070/59910) — assinatura de script de seed, não de geração pelo fluxo da tela. Nenhuma
+   movimentação em ~4 meses.
+4. **Logs de 30 dias — não foi possível ler.** O endpoint `analytics/endpoints/logs.all` devolveu
+   **HTTP 410** até para `select 1`, ou seja, fora do ar para este projeto; portanto a contagem de
+   invocações **não foi verificada** por log. As duas funções estão `ACTIVE` (versão 22) no projeto.
+   Isso **não** enfraquece a conclusão: as tabelas de negócio são a fonte de verdade do efeito, e o
+   efeito é zero.
+
+**Recomendação em uma linha:** **manter as duas funções** (não remover) e **adotar** — fazer a tela de
+pagamento/remessa passar por elas —, porque os controles que justificam a existência delas (dupla
+aprovação no `pix-lote`, idempotência e `hash_integridade` no `cnab-remessa`) não existem no caminho
+antigo. Remover seria abrir mão do controle; deixar como está é o mesmo que não ter controle.
+
+**Não executado nesta etapa, por decisão de escopo:** nenhuma alteração em
+`supabase/functions/pix-lote/`, `supabase/functions/cnab-remessa/` ou no caminho de pagamento atual. A
+adoção é o achado **TR-27** de outra onda e é decisão do dono (regra 8: altera fluxo de pagamento).
+Pré-requisito levantado: o caminho atual gera remessa sem `hash_integridade` e sem os itens
+(`cnab_itens`/`pix_itens` vazios), o que precisa ser conferido antes de ligar a tela às funções.
+
+### QA-185 — `src/calculators/rescisao.ts`: 6 cópias removidas, `calcularPLR` mantida por falta de par vivo (03/12/2026)
+
+Grep por função fora de `src/calculators/` e de `__tests__` retornou **zero** para as 7 do achado.
+Par vivo conferido, uma por uma, antes de apagar:
+
+| Função removida | Onde a regra roda de verdade |
+| --- | --- |
+| `calcularMultaFGTS` (40%/20%) | `src/utils/rescisaoCalc.ts:342-350` (campos `multaFGTS`) |
+| `calcularAvisoPrevioIndenizado` | `src/utils/rescisaoCalc.ts:269` (`avisoIndenizado`) |
+| `calcularMulta477` (art. 477 §8º) | `src/utils/rescisaoCalc.ts:118` (`multa477`) |
+| `calcularProvisaoFerias` | edge `calcular-provisoes` → RPC `replace_monthly_provisions` (`index.ts:305`) |
+| `calcularProvisao13` | idem |
+| `calcularMargemConsignado` (35%) | `MARGEM_CONSIGNAVEL_TELA`/`_BANCO` em `NewLoanDialog.tsx:20,32` + trigger `trg_consignado_valida_margem` |
+
+**`calcularPLR` NÃO foi removida** — e isso é uma divergência consciente do plano. O plano manda
+parar se não houver par vivo (a função passa a ser caso de *ligar*, não de apagar), e não há: PLR não é
+calculada em nenhuma tela, `src/utils/folhaCalc.ts`, `_shared` das edges ou no banco (`LIMITE_ISENCAO_PLR`
+e `FAIXAS_PLR_2026` só existem em `calculators/`). Removê-la apagaria a única implementação da tabela
+de IRRF de PLR do sistema. Fica registrada como **lacuna**: PLR está implementada e não está ligada a
+nenhum fluxo — decisão de negócio (o produto tem PLR?) pendente com o dono.
+
+**Preservados no mesmo pacote**, por serem par canônico: `tabelas.ts` (`SALARIO_MINIMO_2026`,
+`FAIXAS_INSS/IRRF_2026`, `aliquotaEncargosProvisao` — espelho da edge `calcular-provisoes`),
+`impostos.ts` (usado por `folhaCalc.ts` e `rescisaoCalc.ts`), `auditHelper.ts`, `calcularRescisao`
+(shim que delega ao motor único), `calcularSeguroDesemprego`, `calcularEncargos` e `calcularProRata`.
+
+**Testes:** `provisao-encargos-135.test.ts` removido (só testava as removidas); `scenarios.test.ts` e
+`calculatorExtra.test.ts` podados só nos casos das funções que saíram. Prova:
+`npx vitest run src/calculators src/utils/__tests__/{rescisaoCalc,folhaCalc}.test.ts` = **604/604**,
+`tsc` nos 70 herdados, `eslint src/calculators/` limpo, `npm run build` verde. Nenhum número do caminho
+vivo tocado.

@@ -1,62 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import {
-  calcularAvisoPrevioIndenizado,
-  calcularMulta477,
-  calcularProRata,
-  calcularMargemConsignado,
-} from '../rescisao';
+import { calcularProRata } from '../rescisao';
 import { calcular13Salario, calcularHorasExtras, calcularDSR } from '../trabalhista-base';
-
-// ─── calcularAvisoPrevioIndenizado ───────────────────────────────────────────
-
-describe('calcularAvisoPrevioIndenizado', () => {
-  it('30 dias para menos de 1 ano de serviço', () => {
-    const { dias, valor } = calcularAvisoPrevioIndenizado(3000, 0);
-    expect(dias).toBe(30);
-    expect(valor).toBeCloseTo(3000, 2);
-  });
-
-  it('incrementa 3 dias por ano de serviço (1 ano → 33 dias)', () => {
-    const { dias } = calcularAvisoPrevioIndenizado(3000, 1);
-    expect(dias).toBe(33);
-  });
-
-  it('incrementa 3 dias por ano de serviço (5 anos → 45 dias)', () => {
-    const { dias } = calcularAvisoPrevioIndenizado(3000, 5);
-    expect(dias).toBe(45);
-  });
-
-  it('limita a 90 dias (20 anos → 90 dias, não 90+)', () => {
-    const { dias } = calcularAvisoPrevioIndenizado(3000, 20);
-    expect(dias).toBe(90);
-  });
-
-  it('valor = salarioBase / 30 * dias', () => {
-    const salario = 6000;
-    const { dias, valor } = calcularAvisoPrevioIndenizado(salario, 10);
-    expect(valor).toBeCloseTo((salario / 30) * dias, 2);
-  });
-});
-
-// ─── calcularMulta477 ────────────────────────────────────────────────────────
-
-describe('calcularMulta477', () => {
-  // CLT Art. 477 §8: a multa (1 salário) só é devida quando o empregador dá
-  // causa ao atraso no pagamento das verbas rescisórias. Sem culpa → 0.
-  it('equals salarioBase quando o empregador deu causa ao atraso', () => {
-    expect(calcularMulta477(3000, true)).toBe(3000);
-    expect(calcularMulta477(1518, true)).toBe(1518);
-  });
-
-  it('returns 0 quando não há culpa do empregador (default)', () => {
-    expect(calcularMulta477(3000)).toBe(0);
-    expect(calcularMulta477(3000, false)).toBe(0);
-  });
-
-  it('returns 0 for 0 salary', () => {
-    expect(calcularMulta477(0, true)).toBe(0);
-  });
-});
 
 // ─── calcularProRata ─────────────────────────────────────────────────────────
 
@@ -81,31 +25,6 @@ describe('calcularProRata', () => {
     const result = calcularProRata(1000, 7);
     // 1000/30 * 7 = 233.333... → 233.33
     expect(result).toBe(233.33);
-  });
-});
-
-// ─── calcularMargemConsignado ─────────────────────────────────────────────────
-
-describe('calcularMargemConsignado', () => {
-  it('margem total = 35% do salário líquido', () => {
-    const { margemTotal } = calcularMargemConsignado(5000);
-    expect(margemTotal).toBeCloseTo(1750, 2);
-  });
-
-  it('margem cartão = 5% do salário líquido', () => {
-    const { margemCartao } = calcularMargemConsignado(5000);
-    expect(margemCartao).toBeCloseTo(250, 2);
-  });
-
-  it('returns zero margins for zero salary', () => {
-    const { margemTotal, margemCartao } = calcularMargemConsignado(0);
-    expect(margemTotal).toBe(0);
-    expect(margemCartao).toBe(0);
-  });
-
-  it('rounds to 2 decimal places', () => {
-    const { margemTotal } = calcularMargemConsignado(1000);
-    expect(margemTotal).toBe(350);
   });
 });
 
