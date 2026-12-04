@@ -496,10 +496,28 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **117** — Aplicar a política de arredondamento no motor de rescisão e nas funções de benefícios — onda 3 — média — APROVAÇÃO DO DONO — depende de: 114
   - evidência:
-- [ ] **118** — Bloquear a reabertura de folha quando existir item já pago — onda 3 — crítica — merge direto — depende de: —
-  - evidência:
-- [ ] **119** — Fazer o recálculo em lote recusar folha com item pago e travar o status antes de gravar os itens — onda 3 — alta — merge direto — depende de: 118
-  - evidência:
+- [x] **118** — Bloquear a reabertura de folha quando existir item já pago — onda 3 — crítica — merge direto — depende de: —
+  - evidência: `supabase/functions/reabrir-folha/index.ts` (bloco novo após o `VERSION_CONFLICT`, antes do
+    eSocial). **Causa:** a reabertura só exigia `status === 'fechada'`. Nada olhava `folha_itens.status_pagamento`,
+    então uma folha com item já pago voltava para `aberta`, o recálculo sobrescrevia o valor e o RH pagava de
+    novo — e o holerite que era prova do pagamento deixava de existir. **Feito:** leitura de `folha_itens` com
+    `status_pagamento = 'pago'` e recusa **409 `PAYROLL_ITEM_PAID`**, mesmo código que o recálculo já usa, para
+    o front tratar os dois casos igual (`mensagensFechamento`, etapa 304). A trava fica **antes** do eSocial de
+    propósito: nenhum `override_esocial` libera reabrir dinheiro já pago. `deno check --no-lock` → 0 erros.
+    **Não verificado daqui:** o 409 com folha real (exige ambiente com item pago). — PR #965
+- [x] **119** — Fazer o recálculo em lote recusar folha com item pago e travar o status antes de gravar os itens — onda 3 — alta — merge direto — depende de: 118
+  - evidência: `src/services/folha/calculoLoteService.ts` (:114-:145 e a releitura antes do laço). **Causa:**
+    a checagem inicial barrava só `status === 'fechada'`; uma folha **`paga`** passava, o laço gravava item por
+    item (o upsert do PostgREST não tem transação) e a checagem forte só aparecia **depois** do laço — cabeçalho
+    e itens ficavam inconsistentes quando o fim abortava. **Feito:** (1) teste trocado para **lista**: só `aberta`
+    e `calculada` passam (deixa de existir estado que passa no início e falha no fim); (2) recusa de competência
+    com item `pago`, com mensagem que manda para o fluxo de reabertura; (3) **releitura** do status imediatamente
+    antes do laço, abortando com "alterada durante o cálculo" se outro operador (ou o `calcular-folha`) mexeu no
+    meio; o `UPDATE ... .eq('status', statusFolha)` de antes continua como rede final. **Prova:** 3 casos novos
+    em `calculoLoteService.test.ts` — `paga` recusa **sem gravar item** (`mockItemUpsert` e `mockFolhaUpdate`
+    não são chamados), item pago recusa sem gravar, e status que muda entre a checagem e o laço aborta. Arquivo:
+    **13 passam / 4 falham**, e as 4 falhas já existem na `main` com as mudanças em stash (herdadas, em
+    'critical alerts', 'no colaboradores', erro de query e pensões). `tsc --noEmit` → 0. — PR #965
 - [ ] **120** — Criar no banco o gatilho que impede alterar item de folha fechada ou já pago — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 118, 119
   - evidência:
 - [ ] **121** — Escrever os testes que provam as três travas de folha paga — onda 3 — média — merge direto — depende de: 118, 119, 120

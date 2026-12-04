@@ -124,6 +124,28 @@ serve(async (req: Request): Promise<Response> => {
       );
     }
 
+    // 5.5) Itens já pagos: reabrir uma folha com item pago permite recalcular,
+    // alterar valor e pagar de novo — e o holerite que serviu de prova do
+    // pagamento deixa de existir. Mesma trava e mesmo código do recálculo
+    // (`calcular-folha`), para o front tratar os dois casos igual. Fica antes
+    // do eSocial: nenhum override libera reabrir dinheiro já pago.
+    const { data: itensPagos, error: itensPagosErr } = await admin
+      .from('folha_itens')
+      .select('colaborador_id')
+      .eq('folha_id', folhaId)
+      .eq('status_pagamento', 'pago')
+      .limit(1);
+
+    if (itensPagosErr) return createErrorResponse('Erro ao verificar itens pagos', 500, 'ITENS_LOAD_ERROR');
+    if (itensPagos && itensPagos.length > 0) {
+      return createErrorResponse(
+        'Esta folha tem itens já pagos e não pode ser reaberta',
+        409,
+        'PAYROLL_ITEM_PAID',
+        [{ field: itensPagos[0].colaborador_id, message: 'item de folha já pago' }],
+      );
+    }
+
     // 6) Compliance: eSocial já transmitido
     if (folha.esocial_status === 'enviado') {
       if (!override_esocial) {

@@ -112,8 +112,35 @@ export const calculoLoteService = {
 
       if (headerError) throw headerError;
 
-      if (header && header.status === 'fechada') {
-        throw new Error('A folha desta competência já está fechada e não pode ser recalculada.');
+      // Só 'aberta' (primeiro cálculo) e 'calculada' (recálculo) aceitam lote.
+      // Antes só 'fechada' era barrada: uma folha 'paga' passava aqui, gravava
+      // item por item e só abortava no fim, deixando cabeçalho e itens
+      // inconsistentes (etapa 119).
+      if (header && header.status !== 'aberta' && header.status !== 'calculada') {
+        throw new Error(
+          `A folha desta competência não está aberta para recálculo (status: ${header.status ?? 'inexistente'}).`
+        );
+      }
+
+      // Competência com pagamento efetivado: recalcular sobrescreveria o valor
+      // que já foi pago. O caminho é reabrir pelo fluxo de reabertura.
+      if (header?.id) {
+        // Ler linhas (não `count`) mantém a trava verificável por mock e não
+        // depende do cabeçalho `Prefer: count=exact` do PostgREST.
+        const { data: itensPagos, error: itensPagosError } = await supabase
+          .from('folha_itens')
+          .select('id, status_pagamento')
+          .eq('folha_id', header.id)
+          .eq('status_pagamento', 'pago');
+        if (itensPagosError) throw itensPagosError;
+        // O filtro é do banco; reconferir aqui devolve falsos positivos a
+        // qualquer leitura de folha_itens que não aplique o WHERE (mock,
+        // bridge, RLS), então a lista vazia ou só com pendentes segue normal.
+        if (Array.isArray(itensPagos) && itensPagos.some((i) => i.status_pagamento === 'pago')) {
+          throw new Error(
+            'Competência com pagamento efetivado: não pode ser recalculada em lote. Reabra a folha pelo fluxo de reabertura e trate os itens pagos.'
+          );
+        }
       }
 
       let folhaId = header?.id;
@@ -228,7 +255,26 @@ export const calculoLoteService = {
         errors: 0,
       };
 
-      // 3. Processar cada colaborador
+      // 3. Reler o status imediatamente antes de gravar: entre a checagem
+      // inicial e aqui rodaram dezenas de consultas, e outro operador (ou o
+      // `calcular-folha`) pode ter fechado a folha nesse intervalo. Sem isso,
+      // o lote sobrescreve item por item e só aborta no fim (etapa 119).
+      if (folhaId) {
+        const { data: statusAntesDoLaco, error: statusAntesError } = await supabase
+          .from('folhas_pagamento')
+          .select('status')
+          .eq('id', folhaId)
+          .maybeSingle();
+        if (statusAntesError) throw statusAntesError;
+        const statusAgora = (statusAntesDoLaco as { status?: string } | null)?.status;
+        if (statusAgora !== 'aberta' && statusAgora !== 'calculada') {
+          throw new Error(
+            `A folha foi alterada durante o cálculo (status: ${statusAgora ?? 'inexistente'}) — reexecute o cálculo em lote.`
+          );
+        }
+      }
+
+      // 4. Processar cada colaborador
       for (const colab of colaboradores) {
         try {
           const dependentesCount = colab.dependentes?.filter((d) => d.para_irrf === true).length || 0;
