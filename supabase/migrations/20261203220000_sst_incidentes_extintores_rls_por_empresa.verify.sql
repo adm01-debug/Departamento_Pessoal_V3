@@ -44,7 +44,7 @@ FROM (VALUES ('sst_incidentes'), ('sst_extintores'), ('sst_extintores_inspecoes'
 ) x;
 
 -- policies antigas que nao podem ter sobrevivido (0 linhas = ok)
-SELECT 'sst_incidentes' AS tabela, policyname FROM pg_policies WHERE schemaname = 'public' AND tablename = 'sst_incidentes' AND policyname IN ('Gestores e RH gerenciam incidentes', 'Admins gerenciam incidentes')
+SELECT 'sst_incidentes' AS tabela, policyname FROM pg_policies WHERE schemaname = 'public' AND tablename = 'sst_incidentes' AND policyname IN ('Gestores e RH gerenciam incidentes')
 UNION ALL
 SELECT 'sst_extintores' AS tabela, policyname FROM pg_policies WHERE schemaname = 'public' AND tablename = 'sst_extintores' AND policyname IN ('Users manage extintores from their empresa')
 UNION ALL

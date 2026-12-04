@@ -39,7 +39,6 @@ DO $migration$
 DECLARE
   policies text[] := ARRAY[
     'Gestores e RH gerenciam incidentes',
-    'Admins gerenciam incidentes',
     'sst_incidentes_select',
     'sst_incidentes_insert',
     'sst_incidentes_update',
