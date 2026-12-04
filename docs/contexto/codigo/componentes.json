@@ -6145,7 +6145,7 @@
     "PontoClockRegister"
    ],
    "export_default": null,
-   "linhas": 470,
+   "linhas": 481,
    "dominio": "components/ponto",
    "hooks_locais": [
     "useAuth",
@@ -11281,7 +11281,7 @@
     "PontoKioskPage"
    ],
    "export_default": "PontoKioskPage",
-   "linhas": 509,
+   "linhas": 517,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",

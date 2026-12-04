@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 906,
+ "total": 907,
  "por_tipo": {
   "contrato": 4,
   "e2e": 36,
   "pytest": 3,
-  "unit": 861
+  "unit": 862
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 83
+   "arquivos": 84
   },
   {
    "padrao": "e2e/",
@@ -3378,7 +3378,7 @@
   {
    "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
    "tipo": "unit",
-   "linhas": 274,
+   "linhas": 280,
    "testa": [
     "src/components/ponto/PontoClockRegister.tsx",
     "src/integrations/supabase/types.ts",
@@ -5677,7 +5677,7 @@
   {
    "arquivo": "src/hooks/__tests__/usePontoOffline.test.ts",
    "tipo": "unit",
-   "linhas": 148,
+   "linhas": 154,
    "testa": [
     "src/hooks/usePontoOffline.ts"
    ],
@@ -7122,7 +7122,7 @@
   {
    "arquivo": "src/services/__tests__/pontoOfflineService.corrompida.test.ts",
    "tipo": "unit",
-   "linhas": 110,
+   "linhas": 117,
    "testa": [
     "src/services/loggerService.ts",
     "src/services/pontoOfflineService.ts"
@@ -7152,12 +7152,12 @@
   {
    "arquivo": "src/services/__tests__/pontoOfflineService.test.ts",
    "tipo": "unit",
-   "linhas": 236,
+   "linhas": 305,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/pontoOfflineService.ts"
    ],
-   "casos": 15
+   "casos": 18
   },
   {
    "arquivo": "src/services/__tests__/pontoService.test.ts",
@@ -8336,6 +8336,15 @@
    "casos": 3
   },
   {
+   "arquivo": "supabase/functions/processar-ponto-offline/janelaRetroativa.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "supabase/functions/processar-ponto-offline/janelaRetroativa.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/processar-ponto/e2e_idempotencia.test.ts",
    "tipo": "unit",
    "linhas": 96,
@@ -9246,6 +9255,7 @@
   "supabase/functions/pagar-desligamento/rpcErrors.ts": 1,
   "supabase/functions/processar-agendamentos/folhaAutomatica.ts": 1,
   "supabase/functions/processar-agendamentos/scheduleContract.ts": 1,
+  "supabase/functions/processar-ponto-offline/janelaRetroativa.ts": 1,
   "supabase/functions/processar-ponto/logica.ts": 1,
   "supabase/functions/upload-certificado/certRow.ts": 1
  },

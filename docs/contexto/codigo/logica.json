@@ -4112,12 +4112,14 @@
    "camada": "services",
    "exports": [
     "OfflineRegistro",
+    "avisoBatidaForaDaJanela",
+    "avisoBatidaRetroativa",
     "avisoRecusaRelogio",
     "avisoRecusaRelogioQuiosque",
     "pontoOfflineService"
    ],
    "export_default": null,
-   "linhas": 395,
+   "linhas": 435,
    "tabelas": [],
    "rpcs": [],
    "edges": [

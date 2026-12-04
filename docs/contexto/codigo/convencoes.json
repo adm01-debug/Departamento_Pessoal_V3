@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (764)",
-   "co-localizado (*.test) (83)",
+   "co-localizado (*.test) (84)",
    "e2e/ (33)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(ponto): janela de retroatividade da batida offline (etapa 313) (#963)",
    "chore(ci): sincroniza action-pins.json com os bumps do Dependabot do grupo actions (#956)",
    "fix: etapas 015, 041, 049 e 079 resgatadas de worktree local (#962)",
    "fix: resgata a protecao da fila de ponto offline de outra sessao (#961)",
-   "fix: homologacao da rescisao deriva a etapa do estado gravado (etapa 309) (#958)",
-   "chore(deps): bump nginx (#952)"
+   "fix: homologacao da rescisao deriva a etapa do estado gravado (etapa 309) (#958)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

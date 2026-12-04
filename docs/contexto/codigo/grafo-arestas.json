@@ -9444,7 +9444,8 @@
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/integrityHash.ts",
    "supabase/functions/_shared/rateLimit.ts",
-   "supabase/functions/_shared/sentry.ts"
+   "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/processar-ponto-offline/janelaRetroativa.ts"
   ],
   "supabase/functions/processar-ponto/index.ts": [
    "supabase/functions/_shared/authz.ts",

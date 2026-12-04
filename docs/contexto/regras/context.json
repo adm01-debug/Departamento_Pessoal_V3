@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1433a6b3540f43a77dcf4da9b70db6df5cafe7d4",
+  "sha": "e54469dab3b1913c75f70ca4b8fe3e4a2a1821da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-04 11:31 UTC",
-  "files_total": 4381,
-  "code_files": 3746,
-  "code_lines": 560386
+  "generated_at": "2026-12-04 22:59 UTC",
+  "files_total": 4383,
+  "code_files": 3748,
+  "code_lines": 560799
  },
  "version": "1.3.2",
- "facts_hash": "da01df5c5ec9217f",
+ "facts_hash": "0d11f9fc93c6e991",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -390,7 +390,7 @@
   "languages": {
    ".sql": 1363,
    ".tsx": 1157,
-   ".ts": 1084,
+   ".ts": 1086,
    ".mjs": 111,
    ".js": 15,
    ".cjs": 11,
@@ -105277,7 +105277,7 @@
   {
    "module": "src/components",
    "files": 1174,
-   "lines": 224844,
+   "lines": 224861,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -105612,7 +105612,7 @@
   {
    "module": "src/hooks",
    "files": 216,
-   "lines": 25434,
+   "lines": 25440,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -106018,7 +106018,7 @@
   {
    "module": "src/pages",
    "files": 149,
-   "lines": 53302,
+   "lines": 53310,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -106393,7 +106393,7 @@
   {
    "module": "src/services",
    "files": 212,
-   "lines": 44525,
+   "lines": 44641,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -107059,8 +107059,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 202,
-   "lines": 30241,
+   "files": 204,
+   "lines": 30507,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -120137,6 +120137,10 @@
    },
    {
     "file": "src/pages/PontoKioskPage.tsx",
+    "msg": "${result.foraDaJanela} batida(s) offline foram descartadas: data/hora do aparelho fora do prazo aceito."
+   },
+   {
+    "file": "src/pages/PontoKioskPage.tsx",
     "msg": "Matrícula inválida para a empresa ativa"
    },
    {
@@ -128082,6 +128086,10 @@
    {
     "file": "supabase/functions/processar-ponto-offline/index.ts",
     "text": "cliente é obrigatório apenas como vínculo de integridade e deve casar."
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/janelaRetroativa.ts",
+    "text": "horário. Os números são decisão de negócio do dono — trocar só as constantes,"
    },
    {
     "file": "supabase/functions/rateLimit/index.ts",
@@ -155028,6 +155036,21 @@
     "value": "5"
    },
    {
+    "file": "supabase/functions/processar-ponto-offline/janelaRetroativa.ts",
+    "name": "TOLERANCIA_FUTURO_MIN",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/janelaRetroativa.ts",
+    "name": "JANELA_RETROATIVA_HORAS",
+    "value": "72"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/janelaRetroativa.ts",
+    "name": "LIMITE_ABSOLUTO_DIAS",
+    "value": "30"
+   },
+   {
     "file": "supabase/functions/reabrir-folha/index.ts",
     "name": "AUDIT_WINDOW_DAYS",
     "value": "90"
@@ -171878,7 +171901,7 @@
     "file": "supabase/functions/processar-ponto-offline/index.ts",
     "name": "computeExpectedHash",
     "params": "payload: { colaborador_id: string; empresa_id: string; timestamp: string; tipo: string; dispositivoId: string; }",
-    "body": "const secret = Deno.env.get('PONTO_HASH_SECRET') ?? ''; const canonical = `${payload.empresa_id}|${payload.colaborador_id}|${payload.timestamp}|${payload.tipo}|${payload.dispositivoId}`; if (!secret) return sha256Hex(canonical); const key = await crypto.subtle.importKey( 'raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'], ); const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(canonical)); return Array.from(new Uint8Array(sig)).map(( …"
+    "body": "const secret = Deno.env.get(\"PONTO_HASH_SECRET\") ?? \"\"; const canonical = `${payload.empresa_id}|${payload.colaborador_id}|${payload.timestamp}|${payload.tipo}|${payload.dispositivoId}`; if (!secret) return sha256Hex(canonical); const key = await crypto.subtle.importKey( \"raw\", new TextEncoder().encode(secret), { name: \"HMAC\", hash: \"SHA-256\" }, false, [\"sign\"], ); const sig = await crypto.subtle.sign( \"HMAC\", key, new TextEncoder().encode(canonical), ); return Array.from(new Uint8Array(sig)).ma …"
    },
    {
     "file": "supabase/functions/relatorio/index.ts",
@@ -210821,6 +210844,18 @@
     "name": "recusa do relógio: conta à parte, não vira erro e não volta à fila"
    },
    {
+    "file": "src/services/__tests__/pontoOfflineService.test.ts",
+    "name": "batida fora da janela do servidor: recusa definitiva sai da fila e avisa"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.test.ts",
+    "name": "batida retroativa marcada para conferência: conta o aviso sem virar erro"
+   },
+   {
+    "file": "src/services/__tests__/pontoOfflineService.test.ts",
+    "name": "recusa definitiva preserva a batida que outra aba enfileirou durante o envio"
+   },
+   {
     "file": "src/services/__tests__/pontoService.test.ts",
     "name": "pontoService.getSettings"
    },
@@ -217815,6 +217850,26 @@
    {
     "file": "supabase/functions/processar-ponto/logica.test.ts",
     "name": "etapa 70 — dia corrente com zero batidas nao vira falta pelo calculo"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/janelaRetroativa.test.ts",
+    "name": "partirTimestamp aceita ISO e formato com espaço"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/janelaRetroativa.test.ts",
+    "name": "partirTimestamp devolve null em formato torto (ER-18)"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/janelaRetroativa.test.ts",
+    "name": "atrasoEmHoras mede contra o relógio informado"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/janelaRetroativa.test.ts",
+    "name": "limites da janela batem com a decisão de negócio"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/janelaRetroativa.test.ts",
+    "name": "precisaConferencia marca só o atraso acima da janela retroativa"
    },
    {
     "file": "supabase/functions/upload-certificado/certRow.test.ts",
@@ -289151,7 +289206,7 @@
   },
   "src/components/__tests__/PontoClockRegister.test.tsx": {
    "path": "src/components/__tests__/PontoClockRegister.test.tsx",
-   "lines": 274,
+   "lines": 280,
    "is_test": true,
    "errors": [
     ", async () => {\n    state.onLine = false;\n    state.colabChain = { data: null, error: null };\n    renderClock();\n    fireEvent.click(screen.getByRole("
@@ -302983,7 +303038,7 @@
   },
   "src/components/ponto/PontoClockRegister.tsx": {
    "path": "src/components/ponto/PontoClockRegister.tsx",
-   "lines": 470,
+   "lines": 481,
    "exports": [
     "function PontoClockRegister"
    ],
@@ -316308,7 +316363,7 @@
   },
   "src/hooks/__tests__/usePontoOffline.test.ts": {
    "path": "src/hooks/__tests__/usePontoOffline.test.ts",
-   "lines": 148,
+   "lines": 154,
    "is_test": true,
    "tests": [
     "usePontoOffline",
@@ -325200,7 +325255,7 @@
   },
   "src/pages/PontoKioskPage.tsx": {
    "path": "src/pages/PontoKioskPage.tsx",
-   "lines": 509,
+   "lines": 517,
    "exports": [
     "function PontoKioskPage"
    ],
@@ -325223,6 +325278,7 @@
     "verificar_pin_quiosque"
    ],
    "errors": [
+    "${result.foraDaJanela} batida(s) offline foram descartadas: data/hora do aparelho fora do prazo aceito.",
     "Matrícula inválida para a empresa ativa",
     "Muitas tentativas erradas. Aguarde 5 minutos e tente novamente.",
     "PIN incorreto. Se você ainda não tem um PIN, procure o RH.",
@@ -332867,11 +332923,13 @@
   },
   "src/services/pontoOfflineService.ts": {
    "path": "src/services/pontoOfflineService.ts",
-   "lines": 395,
+   "lines": 435,
    "exports": [
     "interface OfflineRegistro",
     "function avisoRecusaRelogio",
     "function avisoRecusaRelogioQuiosque",
+    "function avisoBatidaForaDaJanela",
+    "function avisoBatidaRetroativa",
     "const pontoOfflineService"
    ],
    "invokes": [
@@ -336368,7 +336426,7 @@
   },
   "src/services/__tests__/pontoOfflineService.corrompida.test.ts": {
    "path": "src/services/__tests__/pontoOfflineService.corrompida.test.ts",
-   "lines": 110,
+   "lines": 117,
    "is_test": true,
    "params": [
     {
@@ -336413,7 +336471,7 @@
   },
   "src/services/__tests__/pontoOfflineService.test.ts": {
    "path": "src/services/__tests__/pontoOfflineService.test.ts",
-   "lines": 236,
+   "lines": 305,
    "is_test": true,
    "tests": [
     "pontoOfflineService.generateIntegrityHash",
@@ -336435,7 +336493,10 @@
     "sucesso total: sincroniza e esvazia a fila",
     "falha de comunicação: errors = tamanho da fila e fila preservada",
     "details: mantém na fila apenas os registros que falharam",
-    "recusa do relógio: conta à parte, não vira erro e não volta à fila"
+    "recusa do relógio: conta à parte, não vira erro e não volta à fila",
+    "batida fora da janela do servidor: recusa definitiva sai da fila e avisa",
+    "batida retroativa marcada para conferência: conta o aviso sem virar erro",
+    "recusa definitiva preserva a batida que outra aba enfileirou durante o envio"
    ]
   },
   "src/services/__tests__/pontoService.test.ts": {
@@ -350340,7 +350401,7 @@
   },
   "supabase/functions/processar-ponto-offline/index.ts": {
    "path": "supabase/functions/processar-ponto-offline/index.ts",
-   "lines": 341,
+   "lines": 522,
    "tables": [
     {
      "table": "colaboradores",
@@ -350416,10 +350477,56 @@
     {
      "name": "computeExpectedHash",
      "params": "payload: { colaborador_id: string; empresa_id: string; timestamp: string; tipo: string; dispositivoId: string; }",
-     "body": "const secret = Deno.env.get('PONTO_HASH_SECRET') ?? ''; const canonical = `${payload.empresa_id}|${payload.colaborador_id}|${payload.timestamp}|${payload.tipo}|${payload.dispositivoId}`; if (!secret) return sha256Hex(canonical); const key = await crypto.subtle.importKey( 'raw', new TextEncoder().encode(secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign'], ); const sig = await crypto.subtle.sign('HMAC', key, new TextEncoder().encode(canonical)); return Array.from(new Uint8Array(sig)).map(( …"
+     "body": "const secret = Deno.env.get(\"PONTO_HASH_SECRET\") ?? \"\"; const canonical = `${payload.empresa_id}|${payload.colaborador_id}|${payload.timestamp}|${payload.tipo}|${payload.dispositivoId}`; if (!secret) return sha256Hex(canonical); const key = await crypto.subtle.importKey( \"raw\", new TextEncoder().encode(secret), { name: \"HMAC\", hash: \"SHA-256\" }, false, [\"sign\"], ); const sig = await crypto.subtle.sign( \"HMAC\", key, new TextEncoder().encode(canonical), ); return Array.from(new Uint8Array(sig)).ma …"
     }
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/processar-ponto-offline/janelaRetroativa.test.ts": {
+   "path": "supabase/functions/processar-ponto-offline/janelaRetroativa.test.ts",
+   "lines": 52,
+   "is_test": true,
+   "rule_comments": [
+    "O limite absoluto é a faixa externa: tem mais dias que a janela de conferência."
+   ],
+   "doc": "Janela de retroatividade da batida offline (etapa 313). Testa o módulo puro `janelaRetroativa.ts`. Importar `index.ts` subiria o `serve()` do Deno e o runner da CI recusa abrir o listener.",
+   "tests": [
+    "partirTimestamp aceita ISO e formato com espaço",
+    "partirTimestamp devolve null em formato torto (ER-18)",
+    "atrasoEmHoras mede contra o relógio informado",
+    "limites da janela batem com a decisão de negócio",
+    "precisaConferencia marca só o atraso acima da janela retroativa"
+   ]
+  },
+  "supabase/functions/processar-ponto-offline/janelaRetroativa.ts": {
+   "path": "supabase/functions/processar-ponto-offline/janelaRetroativa.ts",
+   "lines": 33,
+   "exports": [
+    "const TOLERANCIA_FUTURO_MIN",
+    "const JANELA_RETROATIVA_HORAS",
+    "const LIMITE_ABSOLUTO_DIAS",
+    "function partirTimestamp",
+    "function atrasoEmHoras",
+    "function precisaConferencia"
+   ],
+   "params": [
+    {
+     "name": "TOLERANCIA_FUTURO_MIN",
+     "value": "5"
+    },
+    {
+     "name": "JANELA_RETROATIVA_HORAS",
+     "value": "72"
+    },
+    {
+     "name": "LIMITE_ABSOLUTO_DIAS",
+     "value": "30"
+    }
+   ],
+   "rule_comments": [
+    "horário. Os números são decisão de negócio do dono — trocar só as constantes,"
+   ],
+   "doc": "Janela de retroatividade da batida offline (etapa 313). Módulo puro de propósito: `index.ts` sobe o `serve()` do Deno ao ser importado, o que o `deno test` da CI recusa (NotCapable: net access) e faria o teste precisar de listener aberto. Aqui a lógica de faixas pode ser testada sem tocar na rede. O …"
   },
   "supabase/functions/rateLimit/index.ts": {
    "path": "supabase/functions/rateLimit/index.ts",
@@ -357459,10 +357566,33 @@
   }
  },
  "git": {
-  "sha": "1433a6b3540f43a77dcf4da9b70db6df5cafe7d4",
+  "sha": "e54469dab3b1913c75f70ca4b8fe3e4a2a1821da",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "e54469d",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat(ponto): janela de retroatividade da batida offline (etapa 313) (#963)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "package-lock.json",
+     "package.json",
+     "src/components/__tests__/PontoClockRegister.test.tsx",
+     "src/components/ponto/PontoClockRegister.tsx",
+     "src/hooks/__tests__/usePontoOffline.test.ts",
+     "src/pages/PontoKioskPage.tsx",
+     "src/services/__tests__/pontoOfflineService.corrompida.test.ts",
+     "src/services/__tests__/pontoOfflineService.lock.test.ts",
+     "src/services/__tests__/pontoOfflineService.merge.test.ts",
+     "src/services/__tests__/pontoOfflineService.test.ts",
+     "src/services/pontoOfflineService.ts",
+     "supabase/functions/processar-ponto-offline/index.ts",
+     "supabase/functions/processar-ponto-offline/janelaRetroativa.test.ts",
+     "supabase/functions/processar-ponto-offline/janelaRetroativa.ts"
+    ]
+   },
    {
     "sha": "1433a6b",
     "date": "2026-12-03",
@@ -357885,24 +358015,24 @@
      "src/pages/CalculadoraRescisaoPage.tsx",
      "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx"
     ]
-   },
-   {
-    "sha": "52bf51f",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "fix: logout limpa o cache das telas e erros de tela voltam a ser gravados (#919)",
-    "files": [
-     "src/providers/QueryProvider.tsx",
-     "src/providers/__tests__/QueryProvider.test.tsx",
-     "src/services/__tests__/loggerService.sessionThis.test.ts",
-     "src/services/loggerService.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "scripts/.bundle-budget.json",
     5
+   ],
+   [
+    "package-lock.json",
+    4
+   ],
+   [
+    "docs/qa/05-PROGRESSO.md",
+    3
+   ],
+   [
+    "package.json",
+    3
    ],
    [
     ".github/workflows/canonical-migrations.yml",
@@ -357913,8 +358043,28 @@
     3
    ],
    [
-    "package-lock.json",
-    3
+    "src/components/__tests__/PontoClockRegister.test.tsx",
+    2
+   ],
+   [
+    "src/services/__tests__/pontoOfflineService.corrompida.test.ts",
+    2
+   ],
+   [
+    "src/services/__tests__/pontoOfflineService.lock.test.ts",
+    2
+   ],
+   [
+    "src/services/__tests__/pontoOfflineService.merge.test.ts",
+    2
+   ],
+   [
+    "src/services/__tests__/pontoOfflineService.test.ts",
+    2
+   ],
+   [
+    "src/services/pontoOfflineService.ts",
+    2
    ],
    [
     "src/components/integracoes/ConfigPanels.tsx",
@@ -357929,19 +358079,11 @@
     2
    ],
    [
-    "package.json",
-    2
-   ],
-   [
     "docs/qa/00-RESUMO.md",
     2
    ],
    [
     "docs/qa/04-PLANO.md",
-    2
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
     2
    ],
    [
@@ -357955,30 +358097,6 @@
    [
     "src/components/__tests__/FeriasRelatorioDialog.test.tsx",
     2
-   ],
-   [
-    "infra/github/action-pins.json",
-    1
-   ],
-   [
-    ".impeccable/hook.cache.json",
-    1
-   ],
-   [
-    "src/components/__tests__/DesempenhoBarrasProgresso.test.tsx",
-    1
-   ],
-   [
-    "src/components/__tests__/PortalDocumentosTab.test.tsx",
-    1
-   ],
-   [
-    "src/components/avaliacao/CicloAtivoPanel.tsx",
-    1
-   ],
-   [
-    "src/components/documents/DocumentoPreview.tsx",
-    1
    ]
   ]
  }
