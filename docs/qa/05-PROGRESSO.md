@@ -613,9 +613,9 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência: `src/lib/documentos.ts` (novo) — `validarCPF`, `validarPIS` (peso 3..2, módulo 11), `normalizarCPF`, `somenteDigitos`. Apontam para ele: `src/utils/importacao/validators.ts` (reexporta), `src/schemas/esocial/helpers.ts` (`cpfValido`), `src/services/cnabService.ts` (`validarCpfFavorecido`) e os schemas `colaborador.ts`/`admissao.ts` via `.refine()`. **Causa:** quatro implementações de dígito e o PIS sem validação nenhuma; documento inválido só era recusado no CNAB/eSocial meses depois. `src/hooks/validators.ts` **não removido**: tem re-export vivo em `useActionStateHelper.ts:44` (o plano supunha morto). Testes `documentos.test.ts` 38/38 (com os herdados) e `documentos-139.test.ts` 5/5.
 - [x] **140** — Bloquear no cadastro salário abaixo do mínimo e idade inferior à permitida — onda 3 — baixa — merge direto — depende de: 111, 139
   - evidência: `src/schemas/colaborador.ts` ganhou três `.refine()`: piso salarial (mínimo nacional de `SALARIO_MINIMO_2026`, aceito abaixo só com `jornada_reduzida` ou contrato com piso próprio — aprendiz/intermitente/estagiário) e faixa de idade (menor de 14 recusado; 14–16 só como aprendiz). A regra de idade foi extraída para `src/lib/regrasTrabalhistas.ts` e o validador do eSocial passou a importá-la, sem terceira versão. Testes `piso-idade-140.test.ts` 7/7; `npx vitest run src/schemas` 229/229. Piso por categoria (tabela nova com RLS) fica em Próximos passos.
-- [ ] **141** — Criar os índices únicos que impedem guia FGTS e DCTFWeb duplicadas — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
+- [x] **141** — Criar os índices únicos que impedem guia FGTS e DCTFWeb duplicadas — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **142** — Dar idempotência a `fgts-digital` e `dctfweb` e tratar a violação de unicidade como duplicata — onda 3 — alta — merge direto — depende de: 141
+- [x] **142** — Dar idempotência a `fgts-digital` e `dctfweb` e tratar a violação de unicidade como duplicata — onda 3 — alta — merge direto — depende de: 141
   - evidência:
 - [ ] **143** — Fazer `gerar-holerite` ler o resultado persistido da folha em vez de recalcular — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:

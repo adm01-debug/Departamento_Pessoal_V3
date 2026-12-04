@@ -595,6 +595,39 @@ preservada (colaborador sem empresa — não foi adivinhada); `verify` ok; repla
 **Consequência de não preencher as rubricas:** elas continuam invisíveis na RLS. Se o motor de folha as usa
 por código, a folha pode estar ignorando 7 rubricas padrão. Isso precisa de decisão antes da 149 (NOT NULL).
 
+## QA-141 — Índice único parcial de guia por competência
+
+- **Achado:** `guias_fgts_digital` e `dctfweb_declaracoes` não tinham nenhuma constraint
+  de unicidade (só `_pkey` e índices por `empresa_id`); a deduplicação era só `SELECT` antes do
+  `INSERT`, que perde a corrida para dois pedidos simultâneos.
+- **Migration:** `20261204102000_guias_unique_competencia.sql`
+  - `guias_fgts_digital_competencia_tipo_uidx (empresa_id, competencia, tipo) WHERE status IS DISTINCT FROM 'cancelada'`
+  - `dctfweb_declaracoes_competencia_uidx (empresa_id, competencia) WHERE status IN ('pendente','gerada','transmitida')`
+  - Parciais de propósito: guia **cancelada** não pode impedir a reemissão.
+- **Provado em Postgres local descartável (`qa141`):** `apply` ok; `verify` = `ok`; replay da
+  migration ok (`already exists, skipping`); duplicata ativa → `duplicate key`; guia `cancelada`
+  **não** bloqueia reemissão; DCTF com `gerada` e com `transmitida` → `duplicate key`.
+  Bases `guias_fgts_digital` e `dctfweb_declaracoes` tinham **0 linhas** em produção no momento,
+  portanto não houve dado a limpar.
+- **Regra 8:** é DDL — roda pelo `canonical-migrations.yml` na `main`; a PR fica aberta ao dono.
+
+## QA-142 — Idempotência real nas edges de obrigação fiscal
+
+- **Achado:** `fgts-digital` e `dctfweb` faziam `SELECT` → `INSERT` sem ler a `Idempotency-Key`
+  no servidor. O front já mandava a chave (`edgeFunctionsService.ts`), mas só para o retry do
+  cliente — a corrida no servidor continuava aberta.
+- **Correção:** a garantia passou a ser o índice da QA-141. No `23505` a edge busca a linha que
+  venceu a corrida e devolve **HTTP 200** com `duplicada: true` (e `replayed: true` no FGTS), em
+  vez de 500/409 de constraint. O `SELECT` prévio continua como atalho de resposta rápida.
+- **Não afrouxado:** JWT, CSRF e rate limit intocados — só o tratamento do erro de insert mudou.
+- **Prova:** `_shared/duplicidade.test.ts` 4/4 (23505 sim, 23503/23514/42P01 não, erro sem código
+  não, número `23505` não); `deno check` limpo nas duas edges; 35/35 testes de front
+  (`edgeFunctionsService`, `DeclaracoesTable`, `ObrigacoesFiscaisPage.fgtsDigital`).
+- **Decisão:** o claim de idempotência (`beginIdempotency`) **não** foi duplicado aqui — a chave
+  do front é estável por (empresa, competência, tipo), e semear o mesmo id de chave na edge faria
+  um novo pedido deliberado (após cancelamento) herdar a resposta antiga, impedindo a reemissão
+  que o índice parcial justamente permite.
+
 ## QA-203 — Botões que criam registro em duplicidade no clique duplo
 
 **O que o plano supunha:** 3 pontos com dano real — aprovação/rejeição em lote
