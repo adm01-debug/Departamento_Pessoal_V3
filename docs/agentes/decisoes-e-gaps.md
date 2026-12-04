@@ -1085,3 +1085,26 @@ DEFINER, sem `search_path`, sem `is_admin`, sem `auth.uid()`, sem contagem de
 admins, sem auditoria, auditoria sem DELETE, `anon` com EXECUTE, `authenticated`
 sem EXECUTE) · `actionlint` no workflow: mesmo resultado do `main` (1 erro
 SC1073 herdado na linha 122, fora do trecho alterado).
+
+### QA-165 — Remover perfil de acesso pela tela de Perfis de Usuário
+
+**Problema.** A tela só concedia: "Tornar Admin" e o seletor de adicionar
+perfil. Desfazer exigia SQL.
+
+**Decisão.** `removerPerfil` (`useMutation`) chamando `admin_remove_user_role`
+(etapa 164), com o mesmo `onSuccess`/`onError` do `atribuirPerfil` já existente:
+invalida `['user-roles-list']`, `toast.success`, `auditLogger.log` com
+`acao: 'DELETE'` e `safeErrorMessage` no erro. Botão de lixeira por linha com
+`aria-label` "Remover perfil `<role>` de `<id>`" e `disabled` durante a mutação.
+
+**Confirmação.** Usei o `ConfirmDialog` único (`@/components/ui/confirm-dialog`,
+o mesmo da Onda 1), aberto por `abertoExterno`, com o texto nomeando o perfil
+que sai e o aviso de que pode ser concedido de novo. Nenhum diálogo novo.
+
+**Erro 42501.** A mensagem do banco (auto-remoção, último admin) chega sem
+filtro ao usuário pelo `safeErrorMessage` — não é engolida.
+
+**Provas.** `UserRolesTab.test.tsx` = **6/6** (um botão por linha com o rótulo
+certo; confirmação nomeia o perfil e nada é chamado antes do clique; a RPC
+recebe `_target_user_id`/`_role` corretos; cancelar não remove; erro do banco
+aparece; "Tornar Admin" continua lá) · `tsc` e `eslint` limpos no arquivo.

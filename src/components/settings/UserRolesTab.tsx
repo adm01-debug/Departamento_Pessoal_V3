@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -5,8 +6,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Badge } from '@/components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Spinner } from '@/components/ui/spinner';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { supabase } from '@/integrations/supabase/client';
-import { Shield, ShieldAlert, ShieldCheck, Users, Info } from 'lucide-react';
+import { Shield, ShieldAlert, ShieldCheck, Users, Info, Trash2 } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
 import { auditLogger } from '@/utils/auditLogger';
@@ -62,6 +64,34 @@ export function UserRolesTab() {
       });
     },
     onError: (err: unknown) => toast.error(safeErrorMessage(err, 'Erro ao atualizar perfil do usuário.')),
+  });
+
+  // Remoção por linha: espelha o onSuccess/onError do atribuirPerfil, porque o
+  // resultado contábil é o mesmo (o conjunto de perfis do usuário mudou).
+  const [removendo, setRemovendo] = useState<{ userId: string; role: Enums<'app_role'> } | null>(null);
+
+  const removerPerfil = useMutation({
+    mutationFn: async ({ userId, role }: { userId: string; role: Enums<'app_role'> }) => {
+      // A RPC recusa (42501) remover o próprio admin e o último admin do
+      // sistema; a mensagem do banco chega ao usuário pelo safeErrorMessage.
+      const { error } = await supabase.rpc('admin_remove_user_role', {
+        _target_user_id: userId,
+        _role: role,
+      });
+      if (error) throw error;
+    },
+    onSuccess: (_, { userId, role }) => {
+      qc.invalidateQueries({ queryKey: ['user-roles-list'] });
+      toast.success(`Perfil ${role} removido`);
+      void auditLogger.log({
+        tabela: 'user_roles',
+        registro_id: userId,
+        acao: 'DELETE',
+        dados_novos: { role, user_id: userId },
+      });
+    },
+    onError: (err: unknown) => toast.error(safeErrorMessage(err, 'Erro ao remover perfil do usuário.')),
+    onSettled: () => setRemovendo(null),
   });
 
   // Um usuário pode ter várias linhas (uma por perfil); o seletor só oferece
@@ -148,6 +178,17 @@ export function UserRolesTab() {
                             Tornar Admin
                           </Button>
                         )}
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          onClick={() => setRemovendo({ userId: r.user_id, role: r.role })}
+                          disabled={removerPerfil.isPending}
+                          aria-label={`Remover perfil ${r.role} de ${r.user_id}`}
+                          title={`Remover perfil ${r.role}`}
+                          className="rounded-lg h-8 w-8 text-muted-foreground hover:text-destructive hover:bg-destructive/5"
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
                       </div>
                     </TableCell>
                   </TableRow>
@@ -168,6 +209,24 @@ export function UserRolesTab() {
           )}
         </CardContent>
       </Card>
+
+      <ConfirmDialog
+        abertoExterno={!!removendo}
+        onAbertoExternoChange={(aberto) => {
+          if (!aberto) setRemovendo(null);
+        }}
+        titulo="Remover perfil de acesso?"
+        descricao={
+          removendo
+            ? `O usuário ${removendo.userId} perde o perfil "${removendo.role}". As permissões desse perfil deixam de valer imediatamente; o perfil pode ser concedido de novo depois.`
+            : ''
+        }
+        textoConfirmar="Remover perfil"
+        onConfirm={() => {
+          if (removendo) removerPerfil.mutate(removendo);
+        }}
+        pendente={removerPerfil.isPending}
+      />
 
       <Card className="border border-border/30 bg-muted/20">
         <CardContent className="p-4 flex gap-3">
