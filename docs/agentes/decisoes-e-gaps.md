@@ -1053,3 +1053,35 @@ obrigatoriedade, seguindo `TEXTO_PROGRESSO_AUSENTE` de `avaliacao/pdiComum.ts`.
 
 **Provas.** `SSTNRsTab.test.tsx` **11/11** · regressão SST **57/59** (2 herdadas
 de `SSTResumoTab.test.tsx`) · `tsc` sem erro nos arquivos · `eslint` 0.
+
+### QA-164 — RPC `admin_remove_user_role` para retirar perfil de usuário
+
+**Problema.** `public.user_roles` está na TABLE_DENYLIST do bridge: nenhum
+DELETE direto chega ao banco. Só existia `admin_set_user_role` (concede), então
+tirar o acesso de alguém que saiu exigia deploy de banco.
+
+**Decisão.** Migration `20261204090000_admin_remove_user_role.sql` + sidecar, no
+formato da irmã `20260718230000`: `SECURITY DEFINER`, `search_path` fixo,
+`is_admin(auth.uid())` no banco (nunca confiando no cliente), auditoria em
+`audit_log` com `acao='DELETE'`, `REVOKE ALL FROM PUBLIC` e
+`GRANT EXECUTE TO authenticated`.
+
+**Guardas novas (a irmã não precisava, porque ali só se acrescentava papel).**
+(1) admin não remove o próprio papel `admin` → `42501`; (2) ninguém remove o
+último admin do sistema → `42501`; (3) remover perfil que o usuário não tem →
+`P0002` (evita "removi" falso-positivo).
+
+**Gateway.** `admin_remove_user_role` entrou na `RPC_ALLOWLIST` de
+`external-db-bridge/validation.ts` e no teste da allowlist. Nenhum outro
+controle do gateway foi afrouxado.
+
+**Publicação.** Adicionada ao lote final do `canonical-migrations.yml`
+(`validate` → `apply` → `verify`). **Pendente de aplicação em produção —
+regra 8 (DDL), a PR fica aberta.**
+
+**Provas.** `deno test supabase/functions/external-db-bridge/validation.test.ts`
+= **30/30** · sidecar reprova por 10 condições (ausência, sobrecarga dupla, não
+DEFINER, sem `search_path`, sem `is_admin`, sem `auth.uid()`, sem contagem de
+admins, sem auditoria, auditoria sem DELETE, `anon` com EXECUTE, `authenticated`
+sem EXECUTE) · `actionlint` no workflow: mesmo resultado do `main` (1 erro
+SC1073 herdado na linha 122, fora do trecho alterado).

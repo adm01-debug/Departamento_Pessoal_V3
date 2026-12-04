@@ -208,7 +208,8 @@ Deno.test("operadores: allowlist", () => {
 // ---------------------------------------------------------------------------
 Deno.test("rpc allowlist", () => {
   for (const r of [
-    "has_role", "is_admin", "admin_set_user_role", "admin_associar_usuario_empresa",
+    "has_role", "is_admin", "admin_set_user_role", "admin_remove_user_role",
+    "admin_associar_usuario_empresa",
     "get_my_user_empresas", "set_own_default_empresa", "assinar_desligamento",
     "get_admissao_por_token", "registrar_batida_ponto", "log_frontend_error",
     "get_security_alerts_summary", "pcs_gerar_grades", "sst_dashboard_sla",

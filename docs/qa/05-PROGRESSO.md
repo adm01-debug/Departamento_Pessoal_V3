@@ -667,8 +667,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência: `sstProgramaService` + `useSstProgramas`; aba Programas ganha "Registrar programa" com upload no bucket `sst-programas` e editar/excluir so para `gerado_por` nulo; `SSTProgramasTab.test.tsx` 7/7; regressao SST 54/56 (2 herdadas); tsc/eslint limpos. Escrita depende da migration da 161 aplicada. Ver QA-162.
 - [x] **163** — Parar de afirmar quais NRs são obrigatórias para a empresa sem olhar o dado da empresa — onda 4 — média — merge direto — depende de: 160
   - evidência: Aba NRs deixa de afirmar obrigatoriedade: catalogo em `sstNrAvaliacao.ts` e selo derivado de colaborador ativo (NR-7/NR-9) e das categorias de risco em `sst_riscos_ambientais` (NR-15/NR-16), com `nao avaliado` + motivo quando falta dado; estado de carregando e de erro. `SSTNRsTab.test.tsx` 11/11; regressao SST 57/59 (2 herdadas); tsc/eslint limpos. Ver QA-163.
-- [ ] **164** — Criar a RPC que remove perfil de usuário e liberá-la no gateway — onda 4 — alta — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **164** — Criar a RPC que remove perfil de usuário e liberá-la no gateway — onda 4 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência: Migration `20261204090000_admin_remove_user_role.sql` + sidecar (SECURITY DEFINER, search_path fixo, is_admin no banco, guardas de auto-remocao e ultimo admin, auditoria DELETE); `admin_remove_user_role` na RPC_ALLOWLIST do bridge e no teste; lote final do canonical-migrations.yml ampliado. `validation.test.ts` 30/30; actionlint sem regressao. APLICACAO EM PRODUCAO PENDENTE (regra 8). Ver QA-164.
 - [ ] **165** — Colocar o botão de remover perfil na tela de Perfis de Usuário — onda 4 — alta — merge direto — depende de: 164
   - evidência:
 - [ ] **166** — Criar a edge function que convida usuário e desativa acesso — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
