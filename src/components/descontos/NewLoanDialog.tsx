@@ -9,6 +9,8 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { todayLocalISO } from '@/utils/dateLocal';
 import type { ColaboradorResumoBasico, NovoEmprestimoInput } from '@/types/descontos';
+import { useMargemConsignavel, type ParcelaAtivaEmprestimo } from './emprestimoEdicao';
+import { MargemConsignavelPainel } from './MargemConsignavelPainel';
 
 /**
  * Teto que esta tela aplica sobre o salário base: a faixa de empréstimo da Lei
@@ -36,7 +38,7 @@ export function NewLoanDialog({
 }: {
   colaboradores: ColaboradorResumoBasico[];
   /** Empréstimos já carregados da empresa: as parcelas ativas consomem a mesma margem. */
-  emprestimos?: Array<{ colaborador_id: string; valor_parcela: number; status: string | null }>;
+  emprestimos?: Array<Omit<ParcelaAtivaEmprestimo, 'id'> & { id?: string }>;
   onSave: (v: NovoEmprestimoInput) => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -48,55 +50,12 @@ export function NewLoanDialog({
     data_inicio: todayLocalISO(),
   });
 
-  // Compliance Engine: Calculate Margin
-  const {
-    data: colaboradorData,
-    isSuccess: colaboradorCarregado,
-    isError: erroColaborador,
-  } = useQuery({
-    queryKey: ['colaborador-margin', form.colaborador_id],
-    queryFn: async () => {
-      if (!form.colaborador_id) return null;
-      const { data, error } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('salario_proj')
-        .eq('id', form.colaborador_id)
-        .single();
-      if (error) throw error;
-      return data;
-    },
-    enabled: !!form.colaborador_id,
-  });
-
-  const parcelasAtivas = useMemo(
-    () =>
-      emprestimos
-        .filter((e) => e.colaborador_id === form.colaborador_id && e.status === 'ativo')
-        .reduce((acc, e) => acc + Number(e.valor_parcela || 0), 0),
-    [emprestimos, form.colaborador_id]
+  const margem = useMargemConsignavel(
+    form,
+    (emprestimos as ParcelaAtivaEmprestimo[]).map((e, i) => ({ id: e.id ?? String(i), ...e })),
+    MARGEM_CONSIGNAVEL_TELA
   );
-
-  const semSalario = colaboradorCarregado && !colaboradorData?.salario_proj;
-
-  const marginData = useMemo(() => {
-    // Sem salário base não há como calcular a margem: bloqueia em vez de liberar.
-    if (!colaboradorData?.salario_proj) return { margin: 0, percent: 0, isValid: false };
-    const valor_parcela = Number(form.valor_total) / (Number(form.numero_parcelas) || 1);
-    const margin = colaboradorData.salario_proj * MARGEM_CONSIGNAVEL_TELA;
-    const comprometido = parcelasAtivas + valor_parcela;
-    const currentPercent = (comprometido / colaboradorData.salario_proj) * 100;
-
-    return {
-      margin,
-      percent: currentPercent,
-      isValid: comprometido <= margin,
-    };
-  }, [colaboradorData, form.valor_total, form.numero_parcelas, parcelasAtivas]);
-
-  const parcelas = Number(form.numero_parcelas);
-  const total = Number(form.valor_total);
-  // numeric(12,2) no banco: parcela abaixo de 1 centavo arredonda para 0 e viola a CHECK
-  const valoresValidos = total >= 0.01 && Number.isInteger(parcelas) && parcelas >= 1 && total / parcelas >= 0.01;
+  const { marginData, parcelasAtivas, colaboradorCarregado, erroColaborador, semSalario, valoresValidos } = margem;
 
   const handleSubmit = () => {
     if (!marginData.isValid || !valoresValidos) return;
@@ -179,42 +138,14 @@ export function NewLoanDialog({
             <div
               className={`p-3 rounded-lg border flex flex-col gap-2 ${marginData.isValid ? 'bg-success/5 border-success/20' : 'bg-destructive/5 border-destructive/20'}`}
             >
-              <div className="flex items-center justify-between text-xs font-semibold">
-                <span className="flex items-center gap-1">
-                  <Info className="h-3 w-3" /> Margem Consignável ({MARGEM_CONSIGNAVEL_TELA * 100}%)
-                </span>
-                <span>Max: R$ {marginData.margin.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}</span>
-              </div>
-              <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
-                <div
-                  className={`h-full transition-all duration-500 ${marginData.isValid ? 'bg-success' : 'bg-destructive'}`}
-                  style={{ width: `${Math.min(marginData.percent, 100)}%` }}
-                />
-              </div>
-              {parcelasAtivas > 0 && (
-                <p className="text-[10px] text-muted-foreground">
-                  Parcelas de empréstimos ativos: R${' '}
-                  {parcelasAtivas.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}
-                </p>
-              )}
-              {erroColaborador ? (
-                <p className="text-[10px] text-destructive flex items-center gap-1 font-bold">
-                  <AlertCircle className="h-3 w-3" /> Não foi possível carregar o salário do colaborador para calcular a
-                  margem. Tente novamente.
-                </p>
-              ) : semSalario ? (
-                <p className="text-[10px] text-destructive flex items-center gap-1 font-bold">
-                  <AlertCircle className="h-3 w-3" /> Colaborador sem salário base cadastrado: não é possível calcular a
-                  margem.
-                </p>
-              ) : (
-                colaboradorCarregado &&
-                !marginData.isValid && (
-                  <p className="text-[10px] text-destructive flex items-center gap-1 font-bold">
-                    <AlertCircle className="h-3 w-3" /> Alerta: Parcela excede a margem permitida por lei.
-                  </p>
-                )
-              )}
+              <MargemConsignavelPainel
+                margemTela={MARGEM_CONSIGNAVEL_TELA}
+                marginData={marginData}
+                parcelasAtivas={parcelasAtivas}
+                colaboradorCarregado={colaboradorCarregado}
+                erroColaborador={erroColaborador}
+                semSalario={semSalario}
+              />
             </div>
           )}
 
@@ -231,7 +162,7 @@ export function NewLoanDialog({
           <Button variant="outline" onClick={() => setOpen(false)}>
             Cancelar
           </Button>
-          <Button onClick={handleSubmit} disabled={!marginData.isValid || !valoresValidos || !form.colaborador_id}>
+          <Button onClick={handleSubmit} disabled={!margem.podeSalvar}>
             Confirmar Registro
           </Button>
         </DialogFooter>

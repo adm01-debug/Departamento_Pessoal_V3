@@ -8,6 +8,8 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import type {
   EmprestimoComColaborador,
+  EmprestimoItem,
+  EmprestimoPatch,
   AdiantamentoComColaborador,
   NovoEmprestimoInput,
   NovoAdiantamentoInput,
@@ -19,7 +21,8 @@ import { Spinner } from '@/components/ui/spinner';
 import { FinancialSummaryCards } from '@/components/descontos/FinancialSummaryCards';
 import { EmprestimosTable } from '@/components/descontos/EmprestimosTable';
 import { AdiantamentosTable } from '@/components/descontos/AdiantamentosTable';
-import { NewLoanDialog } from '@/components/descontos/NewLoanDialog';
+import { NewLoanDialog, podeEditarEmprestimo } from '@/components/descontos/NewLoanDialog';
+import { EditarEmprestimoDialog } from '@/components/descontos/EditarEmprestimoDialog';
 import { NewAdvanceDialog } from '@/components/descontos/NewAdvanceDialog';
 import { validateTablePayload } from '@/schemas/validate';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
@@ -28,6 +31,7 @@ export default function DescontosPage() {
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [activeTab, setActiveTab] = useState('emprestimos');
+  const [emprestimoEmEdicao, setEmprestimoEmEdicao] = useState<EmprestimoItem | null>(null);
 
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores-descontos', empresaAtual?.id],
@@ -129,7 +133,7 @@ export default function DescontosPage() {
       patch,
     }: {
       id: string;
-      patch: { status?: 'quitado' | 'cancelado'; parcelas_pagas?: number };
+      patch: EmprestimoPatch;
     }) => {
       const { data, error } = await supabase
         .from('emprestimos_consignados')
@@ -211,6 +215,7 @@ export default function DescontosPage() {
                     fmt={fmt}
                     onUpdate={(v) => atualizarEmprestimo.mutate(v)}
                     updating={atualizarEmprestimo.isPending}
+                    onEditar={setEmprestimoEmEdicao}
                   />
                 )}
               </CardContent>
@@ -236,6 +241,30 @@ export default function DescontosPage() {
             </Card>
           </TabsContent>
         </Tabs>
+
+        <EditarEmprestimoDialog
+          emprestimo={emprestimoEmEdicao}
+          colaboradores={colaboradores}
+          parcelas={emprestimos.map((e) => ({
+            id: e.id,
+            colaborador_id: e.colaborador_id,
+            valor_parcela: Number(e.valor_parcela ?? 0),
+            status: e.status,
+          }))}
+          open={!!emprestimoEmEdicao}
+          onOpenChange={(v) => !v && setEmprestimoEmEdicao(null)}
+          saving={atualizarEmprestimo.isPending}
+          onSave={(id, patch) => {
+            // O botão só abre com a trava satisfeita; conferir de novo evita corrida entre abas.
+            const corrente = emprestimos.find((e) => e.id === id);
+            if (!corrente || !podeEditarEmprestimo(corrente)) {
+              toast.error('Empréstimo já tem parcela descontada: cancele e lance de novo.');
+              setEmprestimoEmEdicao(null);
+              return;
+            }
+            atualizarEmprestimo.mutate({ id, patch }, { onSuccess: () => setEmprestimoEmEdicao(null) });
+          }}
+        />
       </PageLayout>
     </>
   );

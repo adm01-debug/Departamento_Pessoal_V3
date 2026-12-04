@@ -13,12 +13,13 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { CheckCircle2, PlusCircle, XCircle } from 'lucide-react';
-import type { EmprestimoItem } from '@/types/descontos';
+import { CheckCircle2, Pencil, PlusCircle, XCircle } from 'lucide-react';
+import type { EmprestimoItem, EmprestimoPatch } from '@/types/descontos';
+import { motivoBloqueioEdicaoEmprestimo, podeEditarEmprestimo } from './emprestimoEdicao';
 
 export type EmprestimoUpdate = {
   id: string;
-  patch: { status?: 'quitado' | 'cancelado'; parcelas_pagas?: number };
+  patch: EmprestimoPatch;
 };
 
 export function EmprestimosTable({
@@ -26,11 +27,14 @@ export function EmprestimosTable({
   fmt,
   onUpdate,
   updating = false,
+  onEditar,
 }: {
   emprestimos: EmprestimoItem[];
   fmt: (v: number | null) => string;
   onUpdate?: (v: EmprestimoUpdate) => void;
   updating?: boolean;
+  /** Corrigir empréstimo ainda sem parcela paga (QA 173). */
+  onEditar?: (e: EmprestimoItem) => void;
 }) {
   // Quitar/Cancelar são finais (a coluna de ações só aparece para 'ativo'): exige confirmação.
   const [confirmacao, setConfirmacao] = useState<{
@@ -78,6 +82,23 @@ export function EmprestimosTable({
                 <TableCell className="text-right">
                   {e.status === 'ativo' && (
                     <div className="flex justify-end gap-2">
+                      {onEditar && (
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          aria-label="Corrigir empréstimo"
+                          title={
+                            podeEditarEmprestimo(e)
+                              ? 'Corrigir empréstimo'
+                              : motivoBloqueioEdicaoEmprestimo(e)
+                          }
+                          className="h-8 w-8"
+                          disabled={updating || !podeEditarEmprestimo(e)}
+                          onClick={() => onEditar(e)}
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </Button>
+                      )}
                       <Button
                         size="icon"
                         variant="ghost"

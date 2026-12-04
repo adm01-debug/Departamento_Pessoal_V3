@@ -42,7 +42,19 @@ export type EmprestimoItem = Pick<
   | 'numero_parcelas'
   | 'parcelas_pagas'
   | 'status'
+  | 'data_inicio'
 >;
+
+/** Campos corrigíveis de um empréstimo ainda sem parcela paga (QA 173). */
+export interface EmprestimoPatch {
+  status?: 'quitado' | 'cancelado';
+  parcelas_pagas?: number;
+  instituicao_financeira?: string;
+  valor_total?: number;
+  valor_parcela?: number;
+  numero_parcelas?: number;
+  data_inicio?: string;
+}
 
 export type AdiantamentoItem = Pick<
   AdiantamentoComColaborador,
