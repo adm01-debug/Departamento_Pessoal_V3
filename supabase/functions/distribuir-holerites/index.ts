@@ -1,7 +1,8 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.112.4';
-import { corsHeaders, createErrorResponse, parseJsonBody, enforceOrigin, handlePreflight } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody, enforceOrigin, handlePreflight } from '../_shared/contract.ts';
+import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
@@ -26,6 +27,16 @@ import {
  * - Idempotente: reprocessa apenas canais/holerites ainda não distribuídos.
  */
 // Etapa 200 do QA (ER-29): id da reserva acessível ao catch externo.
+/** Canais aceitos pela distribuição (os demais são descartados, não recusados). */
+const CANAIS_PERMITIDOS = ['portal', 'email', 'whatsapp'] as const;
+
+const DistribuirBody = z
+  .object({
+    folha_id: z.string().uuid('folha_id deve ser um UUID'),
+    canais: z.array(z.string()).optional(),
+  })
+  .passthrough();
+
 let idemId: string | null = null;
 let clienteAdmin: SupabaseClient | null = null;
 
@@ -105,14 +116,20 @@ serve(async (req: Request): Promise<Response> => {
 
   const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);
   if (_pe) return _pe;
-  const body = _pb as { folha_id?: string; canais?: string[] };
 
-  const folhaId = String(body.folha_id ?? '').trim();
-  const canais = Array.isArray(body.canais) && body.canais.length
-    ? body.canais.filter((c) => ['portal', 'email', 'whatsapp'].includes(c))
+  // QA 206: `folha_id` ia como string livre para uma consulta por id — um valor
+  // malformado virava "folha não encontrada" em vez de dizer qual campo está
+  // errado. `.passthrough()` mantém `idempotency_key`, que o helper de
+  // idempotência ainda precisa ler do corpo.
+  const parsed = DistribuirBody.safeParse(_pb);
+  if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
+  const body = parsed.data;
+
+  const folhaId = body.folha_id.trim();
+  const canais = body.canais?.length
+    ? body.canais.filter((c): c is (typeof CANAIS_PERMITIDOS)[number] =>
+        (CANAIS_PERMITIDOS as readonly string[]).includes(c))
     : ['portal'];
-
-  if (!folhaId) return createErrorResponse('folha_id obrigatório', 400, 'BAD_REQUEST');
 
   const admin = createClient(supabaseUrl, serviceKey, {
     auth: { persistSession: false, autoRefreshToken: false },

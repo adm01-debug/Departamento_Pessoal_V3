@@ -11,6 +11,15 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireDonoDoColaboradorOuRh, type AdminClient } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
+import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
+
+const BiometriaBody = z
+  .object({
+    batidaId: z.string().uuid('batidaId deve ser um UUID'),
+    colaboradorId: z.string().uuid('colaboradorId deve ser um UUID'),
+    fotoBase64: z.string().min(1, 'fotoBase64 e obrigatorio'),
+  })
+  .passthrough();
 
 serve(async (req: Request): Promise<Response> => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders });
@@ -57,15 +66,19 @@ serve(async (req: Request): Promise<Response> => {
 
     const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);
     if (_pe) return _pe;
-    const raw = _pb;
-    const { batidaId, fotoBase64, colaboradorId } = raw as Record<string, unknown>;
-
-    if (!batidaId || !fotoBase64 || !colaboradorId ||
-        typeof batidaId !== 'string' || typeof fotoBase64 !== 'string' || typeof colaboradorId !== 'string') {
-      return new Response(JSON.stringify({ error: 'Parametros batidaId, fotoBase64 e colaboradorId sao obrigatorios' }), {
-        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+    const _parsed = BiometriaBody.safeParse(_pb);
+    if (!_parsed.success) {
+      // Preserva o 400 histórico (o cliente trata 400 como recusa definitiva).
+      return new Response(
+        JSON.stringify({
+          error: 'Parametros batidaId, fotoBase64 e colaboradorId sao obrigatorios',
+          code: 'VALIDATION_ERROR',
+          fields: Object.keys(_parsed.error.flatten().fieldErrors),
+        }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
+    const { batidaId, fotoBase64, colaboradorId } = _parsed.data;
 
     // Cap base64 payload at 2MB
     if (fotoBase64.length > 2 * 1024 * 1024) {

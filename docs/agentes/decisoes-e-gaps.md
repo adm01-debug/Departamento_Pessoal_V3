@@ -733,3 +733,43 @@ com `useBancoHorasConfig`) · `tsc` = 70 (baseline) · `eslint` limpo · build v
 **Lacuna aberta (decisão de negócio):** o saldo vencido **não** entra na folha
 como evento de pagamento — hoje aparece na tela e não vira lançamento. Ligar isso
 exige definir rubrica (ex.: 1001 em 50% e 1002 em 100%) e o momento do pagamento.
+
+### QA-206 — Zod no corpo das funções que gravam dado (ER-24)
+
+**O que o plano pedia × o que o código real tem:**
+
+1. **`processar-ponto`** — o buraco era a **data**, não o corpo inteiro. `body` é
+   `_pb as any` e `data`/`dataInicio`/`dataFim` iam crus para
+   `new Date(`<valor>T00:00:00`)` e para `.eq('data', …)`: `31/12/2026` virava
+   `Invalid Date` e o lote respondia **500** em vez de 400. Agora os três campos
+   passam por `ehDataISO` (novo, em `_shared/timestamp.ts`) e o inválido devolve
+   **400 `BAD_REQUEST`** com o nome do campo na mensagem. Sem schema `.strict()`
+   porque o corpo carrega `idempotency_key` (enviada pelo front em
+   `edgeFunctionsService.ts:210`) e o modo unitário (`colaboradorId` + `data`)
+   convive com o de lote — `.strict()` derrubaria um dos dois.
+2. **`distribuir-holerites`** — `folha_id` deixou de ser `String(...)` e virou
+   UUID; `canais` continua filtrado por `CANAIS_PERMITIDOS`. Corpo extra é
+   aceito (`.passthrough()`), porque o front manda `{ folha_id, canais }` e a
+   edge ainda lê `idempotency_key` de `extractIdempotencyKey(req, body)`.
+3. **`validar-biometria`** — `batidaId`/`colaboradorId` agora exigem UUID e
+   `fotoBase64` exige string não vazia. **O status permaneceu 400**, não 422:
+   `PontoPage:407-415` já trata qualquer erro desta chamada como "registre a foto
+   depois" e o ponto **não** deixa de ser registrado. O teto de 2MB (413)
+   continua como estava.
+4. **`backup` — alvo obsoleto.** O plano cita `backup/index.ts:72`, mas o arquivo
+   tem **19 linhas**: desde a etapa 099 é a rota descontinuada que responde
+   **410 Gone** e não lê corpo nenhum. O dono real do backup é
+   `backup-automatico/index.ts`, que **já** valida com `BodySchema.safeParse` +
+   `createValidationErrorResponse` (`:93-96`). Nada a fazer.
+
+**Provas:** `deno test --no-lock --allow-env --allow-read` em
+`processar-ponto`, `distribuir-holerites`, `backup` = **29/29** ·
+`_shared` = **131/131** (inclui o caso novo `ehDataISO`) ·
+`backup-automatico` = 8/8 · `deno check` limpo nos 3 arquivos tocados ·
+`deno lint` = 18 problemas, **idênticos** à baseline de HEAD (6 `any`, 3 unused,
+9 `no-import-prefix`) · vitest `pontoService` + `pontosService` = 31/31 ·
+`DistribuirHoleritesButton` = 8/8.
+
+**Armadilha registrada:** `deno test` nesses diretórios precisa de `--allow-read`
+(usam `Deno.readTextFile` para inspecionar o fonte) e **`--no-lock`**, senão o
+verificador de inventário do CI quebra.

@@ -12,6 +12,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { mustWrite } from '../_shared/db-write.ts';
 import { acaoBancoHoras, ErroBancoHoras } from './banco-horas.ts';
 import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
+import { ehDataISO } from '../_shared/timestamp.ts';
 import { apurarDia, fmt, minutosNoturnos, timeToMin } from './logica.ts';
 import type { BatidaDia, JornadaDia, ResultadoDia } from './logica.ts';
 
@@ -232,6 +233,19 @@ serve(async (req) => {
     // {empresaId, dataInicio, dataFim} (botão "Processar Servidor").
     const { colaboradorId, empresaId, data: dataRegistro, dataInicio, dataFim } = body ?? {};
     const lote = !colaboradorId && dataInicio && dataFim;
+    // QA-206: data solta chegava ao `new Date(`<valor>T00:00:00`)` e ao filtro de
+    // dias — valor não-ISO virava `Invalid Date` e o lote respondia 500 em vez de
+    // 400. Validar o formato aqui devolve recusa clara.
+    const erroData = (campo: string, valor: unknown): string | null =>
+      valor == null || valor === '' ? null : ehDataISO(valor) ? null : `${campo} deve estar no formato AAAA-MM-DD`;
+    for (const [campo, valor] of [
+      ['data', dataRegistro],
+      ['dataInicio', dataInicio],
+      ['dataFim', dataFim],
+    ] as const) {
+      const msg = erroData(campo, valor);
+      if (msg) return createErrorResponse(msg, 400, 'BAD_REQUEST', undefined, req);
+    }
     if (!empresaId || (!colaboradorId && !lote)) {
       return createErrorResponse(
         'empresaId + (colaboradorId e data) ou (dataInicio e dataFim) obrigatórios',

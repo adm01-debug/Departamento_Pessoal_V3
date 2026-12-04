@@ -28,3 +28,25 @@ export function separarTimestampDataHora(timestamp: unknown): TimestampSeparado 
   }
   return { data: `${ano}-${mes}-${dia}`, hora: `${hora}:${m[5]}` };
 }
+
+const SOMENTE_DATA = /^(\d{4})-(\d{2})-(\d{2})$/;
+
+/**
+ * QA 206 — aceita estritamente `AAAA-MM-DD` (data real do calendário).
+ *
+ * Usado nas edges que montam `new Date(`<valor>T00:00:00`)`: valor fora do
+ * formato virava `Invalid Date` e a função respondia 500 em vez de 400.
+ */
+export function ehDataISO(valor: unknown): boolean {
+  if (typeof valor !== 'string') return false;
+  const m = SOMENTE_DATA.exec(valor);
+  if (!m) return false;
+  const [, ano, mes, dia] = m;
+  const d = new Date(`${valor}T00:00:00Z`);
+  return (
+    Number.isFinite(d.getTime()) &&
+    d.getUTCFullYear() === Number(ano) &&
+    d.getUTCMonth() + 1 === Number(mes) &&
+    d.getUTCDate() === Number(dia)
+  );
+}
