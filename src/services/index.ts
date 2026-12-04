@@ -45,6 +45,7 @@ export { feriasService } from './feriasService';
 export { folhaService } from './folhaService';
 export { documentoService } from './documentoService';
 export { admissaoService } from './admissaoService';
+export { sstRiscoService } from './sstRiscoService';
 
 // Utilities
 export const fgtsService = { calcular: (salario: number) => salario * 0.08 };

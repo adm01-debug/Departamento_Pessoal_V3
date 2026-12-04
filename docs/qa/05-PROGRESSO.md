@@ -659,8 +659,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 
 - [ ] **159** — Criar as policies de escrita por empresa na tabela de riscos ambientais da SST — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **160** — Ligar cadastro, edição e exclusão de riscos ambientais na aba Riscos da SST — onda 4 — média — merge direto — depende de: 159
-  - evidência:
+- [x] **160** — Ligar cadastro, edição e exclusão de riscos ambientais na aba Riscos da SST — onda 4 — média — merge direto — depende de: 159
+  - evidência: `sstRiscoService` + `useSstRiscos` (useGenericCrud) e CRUD completo em `SSTRiscosTab` (novo/editar/excluir + dialogo + estado de erro); `SSTRiscosTab.test.tsx` 6/6; regressao SST 55/57 (2 falhas herdadas de arquivo nao rastreado); tsc/eslint limpos. Insert depende da migration da 159 aplicada. Ver QA-160.
 - [ ] **161** — Criar as policies de escrita por empresa na tabela de programas de SST — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **162** — Permitir cadastrar e editar programa de SST emitido fora do sistema na aba Programas — onda 4 — média — merge direto — depende de: 161

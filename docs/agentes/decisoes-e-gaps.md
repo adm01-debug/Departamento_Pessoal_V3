@@ -968,3 +968,30 @@ devolve `null` antes da aprovação e monta o CSV depois) · regressão
 
 **Risco.** Ligar a flag em produção é a etapa 071 — decisão do dono, regra 8,
 porque muda quem pode pagar e exige segundo aprovador.
+
+### QA-160 — Cadastro, edição e exclusão de riscos ambientais na aba Riscos da SST
+
+**Decisão.** A aba era só leitura (`SSTRiscosTab.tsx` fazia um `select` e
+desenhava badges), e é exatamente esse inventário que alimenta o PGR
+(`gerar-pgr/index.ts`). Criados `sstRiscoService` (BaseService sobre
+`sst_riscos_ambientais`, que injeta e exige `empresa_id`) e `useSstRiscos`
+(`useGenericCrud` com `queryKey sst_riscos:<empresa>`, filtro por empresa, toast,
+invalidação de cache e trilha de auditoria no delete). A aba ganhou "Novo risco",
+editar/excluir em cada badge e diálogo com categoria, agente, local de trabalho
+(alimentado por `useLocaisTrabalho({pageSize:100})`), intensidade, limite e
+técnica. O local do badge continua vindo do join, agora por consulta de nomes.
+
+**Armadilha.** `useGenericCrud.atualizar` recebe `{ id, data }`, não
+`(id, data)` — o `empresaId` sai de `options`.
+
+**Provas.** `SSTRiscosTab.test.tsx` = **6/6** (botão presente; cadastro manda
+categoria/agente/local; agente vazio não chama o service; edição abre preenchida
+e salva pelo id; exclusão só após confirmação; erro da consulta renderiza o
+painel com "tentar novamente") · regressão das demais abas SST **55/57** — as 2
+falhas são de `SSTResumoTab.test.tsx`, arquivo **não rastreado de outro agente**,
+sem relação com esta mudança · `tsc` 53 herdados, nenhum nos arquivos ·
+`eslint` = 0 problemas.
+
+**Dependência.** O insert/update/delete passam pelas policies da etapa 159
+(`sst_riscos_ambientais_*`, commit `2ecae4ded3`), que **ainda não foram
+aplicadas** em produção — enquanto isso, a tela mostra erro de RLS ao salvar.
