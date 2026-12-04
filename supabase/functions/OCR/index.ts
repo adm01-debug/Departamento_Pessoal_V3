@@ -13,6 +13,7 @@ import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 import { safeFetchWithRetry } from '../_shared/safe-fetch.ts';
 import { AI_CHAT_URL, AI_NO_THINKING, aiApiKey, aiModel } from '../_shared/aiProvider.ts';
 import { autorizarLeituraDeDocumento, type AdminLike } from './authz.ts';
+import { registrarEnvioIa } from '../_shared/registroIa.ts';
 
 // Só buckets de documentos de identidade/admissão fazem sentido para OCR;
 // nunca aceitar um bucket arbitrário informado pelo cliente.
@@ -133,6 +134,14 @@ serve(async (req: Request): Promise<Response> => {
       generic: 'Extraia todo o texto visível desta imagem de documento.',
     };
     const prompt = prompts[documentType] || prompts.generic;
+
+    // QA-044: trilha do envio ao provedor. A URL assinada e o documento em si
+    // nao entram — so o tipo declarado, o provedor e quem pediu.
+    await registrarEnvioIa(supabase, {
+      finalidade: 'ocr_documento',
+      tipoDocumento: documentType,
+      usuarioId: userId,
+    });
 
     const aiResponse = await safeFetchWithRetry(
       AI_CHAT_URL,

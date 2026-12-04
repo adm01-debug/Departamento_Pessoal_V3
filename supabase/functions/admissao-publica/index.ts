@@ -170,7 +170,12 @@ serve(async (req: Request): Promise<Response> => {
           });
           ocr = { valid: false, confidence: 0, error: OCR_FALLBACK_ERROR };
         } else {
-          const run = await runDocumentOcr(signed.signedUrl, ocrDocType);
+          // QA-044: portal anonimo — a trilha grava o envio sem usuario, mas
+          // nunca o conteudo (nome, CPF, base64 ou URL assinada).
+          const run = await runDocumentOcr(signed.signedUrl, ocrDocType, {
+            admin: supabase,
+            envio: {},
+          });
           ocr = run.ok ? run.result : { valid: false, confidence: 0, error: run.error };
         }
       } catch (ocrErr) {

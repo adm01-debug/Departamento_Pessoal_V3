@@ -174,6 +174,28 @@ ganho; (b) *contratar* api de verificacao facial real — custo novo e contrato,
 Se o dono quiser (b) no futuro, e feature propria: troca o corpo de `validar-biometria` e volta a existir
 veredito automatico, agora legitimo.
 
+
+### QA-044 — Base legal do envio de documento ao provedor de IA: aberto com o dono (03/12/2026)
+
+**Parte de engenharia: feita.** As rotinas de OCR (`_shared/ocr.ts`, usado por `process-document-ocr` e
+`admissao-publica`, e `OCR/index.ts`) gravam uma linha de `audit_log` com `tabela='envio_ia'`,
+`acao='ENVIO_IA'` **antes** de chamar o provedor. A linha guarda finalidade, tipo de documento declarado,
+provedor (host + modelo) e quem pediu — **nunca** o conteudo: sem nome, CPF, base64 ou URL assinada.
+Depois da QA-043 nenhuma foto de rosto sai mais para a IA; restam os documentos de identificacao do
+fluxo de admissao.
+
+**Parte documental: precisa do dono.** Sao tres respostas que nao existem no repositorio:
+
+1. **Existe DPA/contrato com o provedor** (`api.deepseek.com`)? De onde saiu a conta que hoje paga a API?
+2. **Qual a base legal** do envio de RG/CNH/CPF/comprovante para conferencia automatica — consentimento do
+   candidato, obrigacao legal (admissao) ou legitimo interesse? A resposta precisa aparecer no formulario de
+   admissao publica (hoje nao ha aviso de que o documento vai para terceiro).
+3. **Retencao:** o provedor treina com esses documentos? Ha prazo definido de guarda do lado dele?
+
+Sem (1)–(3) o RIPD nao fecha e a exposicao continua em fiscalizacao, mesmo com a trilha funcionando. A
+alternativa tecnica (processar OCR dentro do proprio projeto, sem terceiro) e mudanca de arquitetura e custo
+— so com decisao do dono.
+
 ### QA-030 — Papel por empresa: decisão pendente do dono (03/12/2026)
 
 `public.user_roles` é `(user_id, role)` — não tem dimensão de empresa, e `is_admin()` olha só essa tabela
