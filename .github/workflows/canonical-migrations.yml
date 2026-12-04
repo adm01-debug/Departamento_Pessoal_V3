@@ -417,6 +417,23 @@ jobs:
           #    `avatars`. A leitura do avatar acompanha no mesmo PR: PerfilPage
           #    passa a gravar o PATH e a assinar com useSignedUrl. Bloco final
           #    reprova se sobrar bucket publico ou policy aberta em assinaturas.
+          #
+          # LOTE 8 (03/12/2026): etapas 018 a 025 do QA (docs/qa/04-PLANO.md).
+          #   As oito tabelas abaixo tinham exatamente UMA policy cada, FOR SELECT
+          #   TO public, decidindo por `auth.uid() IN (SELECT user_id FROM
+          #   user_roles WHERE role IN (...))` -- e public.user_roles NAO tem
+          #   empresa_id, ou seja, um admin/gestor/rh de uma empresa lia os logs e
+          #   registros de TODAS. Nomes conferidos no catalogo vivo em 03/12/2026
+          #   pelo canonical-sql-diag.yml (9 linhas, todas cmd=SELECT,
+          #   roles={public}); nenhuma policy de escrita existia nessas tabelas.
+          #   Cada migration: bloco DO fail-closed (derruba a policy velha e
+          #   RAISE EXCEPTION se sobrar), depois 4 policies por verbo -- SELECT com
+          #   get_user_empresas(auth.uid()), escrita com pode_gerir_rh(empresa_id).
+          #   Uma tabela por migration de proposito: o RAISE EXCEPTION de uma nao
+          #   pode abortar as outras sete.
+          #   treinamento_certificados fica com 5 policies: a leitura do proprio
+          #   colaborador ('Colaboradores veem seus proprios certificados') e
+          #   PRESERVADA -- derrubar cegaria o Portal do Colaborador.
           for migration in \
                       20261203150000_storage_drop_policies_sem_escopo.sql \
                       20261203160000_admissao_documento_path_por_empresa.sql \
@@ -425,6 +442,14 @@ jobs:
                       20261203180000_storage_reconciliar_policies_documentos.sql \
                       20261203190000_storage_contratacao_curriculos_escopo.sql \
                       20261203200000_storage_higiene_buckets.sql \
+                      20261203210000_esocial_transmissao_logs_rls_por_empresa.sql \
+                      20261203210100_fgts_digital_logs_rls_por_empresa.sql \
+                      20261203210200_recrutamento_agendamentos_rls_por_empresa.sql \
+                      20261203210300_sst_programas_rls_por_empresa.sql \
+                      20261203210400_sst_riscos_ambientais_rls_por_empresa.sql \
+                      20261203210500_whatsapp_templates_rls_por_empresa.sql \
+                      20261203210600_whatsapp_mensagens_logs_rls_por_empresa.sql \
+                      20261203210700_treinamento_certificados_rls_por_empresa.sql \
                       20261201143000_ferias_status_ciclo_de_vida_coerente.sql \
                       20261128120000_ferias_status_ciclo_de_vida.sql \
                       20261128130000_ponto_compliance_usa_config.sql \
