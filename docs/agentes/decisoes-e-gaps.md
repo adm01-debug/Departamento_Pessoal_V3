@@ -803,3 +803,23 @@ recusado apontando o campo, `2026-02-30` recusado, período invertido, UUID e ca
 extra, contagem inclusiva 31/365/366) · `_shared` = **137/137** · `deno check`
 limpo nas duas edges · `deno lint` = 23 `any` + 4 `no-import-prefix`, **idêntico**
 à baseline de HEAD (os arquivos já não passavam no `deno fmt` antes).
+
+### QA-208 — "Queda do provedor de IA" × "reprovação biométrica": alvo já extinto
+
+**O plano está desatualizado.** Ele descreve `validar-biometria` com
+`let isMatch = false`, chamada HTTP a um provedor de IA com três tentativas e
+gravação de `invalido` quando a resposta falha. **Nada disso existe no arquivo
+hoje**: a QA-043 já removeu a chamada ao provedor (LGPD art. 5, II), e a função
+grava **sempre `pendente`** em todos os caminhos de sucesso
+(`validar-biometria/index.ts:147`), com o motivo em
+`device_metadata.validado_por = 'Fila de conferencia humana (RH)'` (`:157`).
+
+Prova: `grep -rn "invalido\|isMatch\|AI_API_KEY"` no arquivo → **nenhuma
+ocorrência**. Logo, não há caminho que classifique falha técnica como
+reprovação, e a trigger `fn_audit_biometric_failure` (DDL) não recebe mais
+`invalido` por queda de provedor. A única gravação de `invalido` que ainda pode
+ocorrer vem do próprio RH na conferência manual — que é o comportamento correto.
+
+**Decisão:** etapa **concluída por já satisfeita**, sem mudança de código. Não
+reabrir o provedor de IA. O que esta sessão acrescentou foi só a **validação de
+entrada** (QA-206), que não altera o veredito.
