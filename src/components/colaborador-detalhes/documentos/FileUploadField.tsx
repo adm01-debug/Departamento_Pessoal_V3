@@ -44,9 +44,9 @@ export function FileUploadField({
   const [dragActive, setDragActive] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const acceptFile = (candidate: File) => {
+  const acceptFile = async (candidate: File) => {
     try {
-      validateUploadFile(candidate, { maxSizeMB });
+      await validateUploadFile(candidate, { maxSizeMB });
       setError(null);
       onFileChange(candidate);
     } catch (e) {
@@ -56,7 +56,7 @@ export function FileUploadField({
 
   const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
     const picked = e.target.files?.[0];
-    if (picked) acceptFile(picked);
+    if (picked) void acceptFile(picked);
     e.target.value = '';
   };
 
@@ -65,7 +65,7 @@ export function FileUploadField({
     setDragActive(false);
     if (disabled || uploading) return;
     const dropped = e.dataTransfer.files?.[0];
-    if (dropped) acceptFile(dropped);
+    if (dropped) void acceptFile(dropped);
   };
 
   if (file) {

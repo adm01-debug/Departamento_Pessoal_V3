@@ -348,7 +348,7 @@ describe('medidasDisciplinaresService — anexos e histórico', () => {
     mockStorageUpload.mockResolvedValue({ error: null });
     mockGetUser.mockResolvedValue({ data: { user: { id: 'u1' } } });
     const { insertFn } = setupInsertChain({ id: 'anx-1', hash_sha256: 'h' });
-    const file = new File(['pdf'], 'anexo.pdf', { type: 'application/pdf' });
+    const file = new File([new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d])], 'anexo.pdf', { type: 'application/pdf' });
     const r = await medidasDisciplinaresService.uploadAnexoContestacao('m1', EMPRESA_ID, file);
     expect(r).toEqual({ id: 'anx-1', hash_sha256: 'h' });
     expect(mockStorageUpload).toHaveBeenCalledWith(
@@ -375,13 +375,13 @@ describe('medidasDisciplinaresService — anexos e histórico', () => {
   });
 
   it('uploadAnexoContestacao: exige empresaId', async () => {
-    const file = new File(['x'], 'a.pdf', { type: 'application/pdf' });
+    const file = new File([new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d])], 'a.pdf', { type: 'application/pdf' });
     await expect(medidasDisciplinaresService.uploadAnexoContestacao('m1', '', file)).rejects.toThrow('obrigatório');
   });
 
   it('uploadAnexoContestacao: erro de upload aborta antes do insert', async () => {
     mockStorageUpload.mockResolvedValue({ error: { message: 'quota' } });
-    const file = new File(['x'], 'a.pdf', { type: 'application/pdf' });
+    const file = new File([new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d])], 'a.pdf', { type: 'application/pdf' });
     await expect(medidasDisciplinaresService.uploadAnexoContestacao('m1', EMPRESA_ID, file)).rejects.toEqual({
       message: 'quota',
     });

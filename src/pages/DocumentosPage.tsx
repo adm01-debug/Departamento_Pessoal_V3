@@ -134,7 +134,7 @@ export default function DocumentosPage() {
       return;
     }
     try {
-      validateUploadFile(file, { maxSizeMB: 10 });
+      await validateUploadFile(file, { maxSizeMB: 10 });
     } catch (e: unknown) {
       toast.error(safeErrorMessage(e, 'Arquivo inválido.'));
       return;

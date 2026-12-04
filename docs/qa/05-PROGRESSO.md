@@ -77,9 +77,10 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
 - [~] **016** — Fazer o OCR de admissão voltar a funcionar: URL assinada em vez de pública e remoção do arquivo temporário — onda 1 — média — merge direto — depende de: —
   - evidência: o conserto estrutural veio junto da 011 — `supabase/functions/admissao-publica/index.ts:115` grava em `{empresa_id}/admissao/{admissao_id}/...` (não mais `temp/...`) e assina 300 s **dentro da edge** (`:156-166`), sem `getPublicUrl`; o `cleanup_orphan` (`:138`) remove o objeto se o registro no banco falhar. `src/hooks/useDocumentOCR.ts` não tem mais `getPublicUrl`/`storage` e passou a devolver o `path` da edge (`OCRResult.path`); 11 testes verdes, `tsc --noEmit` limpo.
   - evidência:
-- [~] **017** — Unificar a validação de upload: magic bytes, nome de arquivo saneado no caminho e decisão sobre varredura de conteúdo — onda 1 — média — merge direto — depende de: —
-  - em andamento
-  - evidência:
+- [x] **017** — Unificar a validação de upload: magic bytes, nome de arquivo saneado no caminho e decisão sobre varredura de conteúdo — onda 1 — média — merge direto — depende de: —
+  - validado (frontend) em 03/12/2026; a decisão de varredura de conteúdo segue como pendência do dono (ver abaixo)
+  - evidência: `src/utils/fileSignature.ts` passou a expor `matchesDeclaredType` (PDF, JPEG, PNG, WebP, HEIC; OOXML = ZIP `50 4B 03 04`; DOC/XLS = OLE2 `D0 CF 11 E0 A1 B1 1A E1`; RIFF; `ftyp` no offset 4). `src/utils/uploadValidation.ts`: `validateUploadFile` virou assíncrona, lê os primeiros bytes do arquivo e recusa conteúdo que não corresponde ao MIME declarado **e** arquivo sem `file.type` (antes o `if (file.type && ...)` deixava passar). Os 8 chamadores passaram a `await` (`documentUploadService`, `DocumentosPage`, `PortalDocumentosTab`, `PerfilPage`, `canalContabilidadeService`, `afastamentoService`, `despesaService`, `FileUploadField`) e `medidasDisciplinaresService.uploadAnexoContestacao` (que não validava nada) agora valida e aplica `sanitizeFileName` no caminho do objeto. `npx tsc --noEmit` limpo; suíte completa 8806 testes verdes (10 skipped).
+  - pendência do dono: varredura antivírus de conteúdo não existe (o magic bytes só confere o tipo, não se o arquivo é malicioso). Enquanto não houver decisão de fornecedor (ClamAV na edge vs. serviço gerenciado), a defesa em profundidade é extensão + MIME declarado + magic bytes + nome saneado + bucket privado.
 - [ ] **018** — Fechar por empresa a RLS de `esocial_transmissao_logs` (e levantar no catálogo as 8 policies irmãs) — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **019** — Fechar por empresa a RLS de `fgts_digital_logs` — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: 018

@@ -117,7 +117,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
       return;
     }
     try {
-      validateUploadFile(file, { maxSizeMB: 10 });
+      await validateUploadFile(file, { maxSizeMB: 10 });
     } catch (err) {
       toast.error(safeErrorMessage(err, 'Arquivo inválido.'));
       return;

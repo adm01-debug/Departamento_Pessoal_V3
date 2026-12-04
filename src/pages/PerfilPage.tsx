@@ -188,7 +188,7 @@ export default function PerfilPage() {
     if (!file || !user || !profile) return;
 
     try {
-      validateUploadFile(file, { maxSizeMB: 2 });
+      await validateUploadFile(file, { maxSizeMB: 2 });
     } catch (err: unknown) {
       toast.error(safeErrorMessage(err, 'Arquivo inválido.'));
       return;

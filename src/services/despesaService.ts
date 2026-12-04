@@ -133,7 +133,7 @@ export const despesaService = {
 
   async uploadComprovante(empresaId: string, despesaId: string, file: File): Promise<string> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    validateUploadFile(file);
+    await validateUploadFile(file);
     const ext = file.name.split('.').pop() || 'bin';
     const path = `${empresaId}/${despesaId}/${crypto.randomUUID()}.${ext}`;
     const { error: upErr } = await supabase.storage.from('comprovantes-despesas').upload(path, file, { upsert: false });

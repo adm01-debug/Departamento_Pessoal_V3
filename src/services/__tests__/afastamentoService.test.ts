@@ -420,7 +420,7 @@ describe('afastamentoService.listarDocumentos', () => {
 });
 
 describe('afastamentoService.uploadDocumento', () => {
-  const file = new File(['pdf'], 'atestado.pdf', { type: 'application/pdf' });
+  const file = new File([new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d])], 'atestado.pdf', { type: 'application/pdf' });
 
   beforeEach(() => {
     mockFrom.mockReset();
