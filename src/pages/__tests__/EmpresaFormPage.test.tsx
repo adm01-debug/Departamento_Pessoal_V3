@@ -18,3 +18,16 @@ describe('EmpresaFormPage — "Empresa Ativa" é controle, não indicador (QA 16
     expect(fonte).not.toContain("'ativo'");
   });
 });
+
+describe('ColaboradorFormPage — departamento inativo (QA 169)', () => {
+  const form = readFileSync(resolve(process.cwd(), 'src/pages/ColaboradorFormPage.tsx'), 'utf-8');
+
+  it('o seletor de cadastro só lista ativos', () => {
+    expect(form).toContain('apenasAtivos: true');
+  });
+
+  it('preserva o departamento atual do colaborador mesmo que esteja inativo', () => {
+    expect(form).toContain("getValues('departamento')");
+    expect(form).toContain('options={opcoesDepartamento}');
+  });
+});

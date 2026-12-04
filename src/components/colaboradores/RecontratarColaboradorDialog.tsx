@@ -78,7 +78,10 @@ export function RecontratarColaboradorDialog({ colaborador, open, onOpenChange }
   const pii = usePiiMask();
   const recontratar = useRecontratarColaborador();
   const { cargos, isLoading: cargosCarregando } = useCargos({ pageSize: 100 });
-  const { departamentos, isLoading: departamentosCarregando } = useDepartamentos({ pageSize: 100 });
+  const { departamentos, isLoading: departamentosCarregando } = useDepartamentos({
+    pageSize: 100,
+    apenasAtivos: true,
+  });
 
   // O resumo só é consultado com o diálogo aberto — `useVinculosResumo`
   // desabilita a query com lista vazia.

@@ -674,7 +674,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **168** — Tornar "Empresa Ativa" um controle de verdade no cadastro da empresa — onda 4 — média — merge direto — depende de: —
   - evidência: `EmpresaFormPage.tsx` troca o `ShieldCheck` decorativo por `Switch` ligado ao formulário (`checked={watch('ativa')}` + `setValue('ativa', v, { shouldDirty: true })`), sem mexer no nome da coluna (`ativa`, não `ativo`). `EmpresasPage.tsx` marca a inativa com ícone `Ban` e texto em `destructive`. O `EmpresaSwitcher.tsx:31` já filtrava `e.ativa`, então a inativação passa a ter efeito nos seletores. **Decisão registrada:** inativação, não exclusão — apagar empresa derruba em cascata folha, ponto, documentos e eSocial de anos, que são obrigação legal de guarda. `EmpresaFormPage.test.tsx` 3/3 (novo). eslint e `tsc` limpos.
   - evidência:
-- [ ] **169** — Fazer os seletores de cadastro pararem de oferecer departamento inativo — onda 4 — média — merge direto — depende de: —
+- [x] **169** — Fazer os seletores de cadastro pararem de oferecer departamento inativo — onda 4 — média — merge direto — depende de: —
+  - evidência: `useDepartamentos` ganhou `apenasAtivos` (padrão `false` — a tela administrativa continua vendo os inativos) que acrescenta `ativo: true` aos `filters` do `useGenericCrud`; `ColaboradorFormPage` e `RecontratarColaboradorDialog` passam `apenasAtivos: true`. O formulário preserva o departamento atual do colaborador mesmo quando ele está inativado (`opcoesDepartamento`, via `getValues('departamento')`), senão o campo apareceria vazio e o próximo salvamento apagaria a lotação. `useDepartamentos.test.tsx` 2/2 (novo) e `EmpresaFormPage.test.tsx` 7/7. eslint limpo.
   - evidência:
 - [ ] **170** — Trazer ativar/inativar e excluir plano de benefício para a própria tela de Benefícios — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
