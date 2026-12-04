@@ -41,9 +41,13 @@ describe('rescisaoService — vocabulário de etapas (etapa 064)', () => {
     // Percorre todo o fluxo a partir de 'iniciado' e confirma que cada nome
     // aceito pertence a DESLIGAMENTO_ETAPA; 'calculo' e 'finalizado' precisam
     // ser recusados em qualquer ponto.
-    for (let i = 0; i < DESLIGAMENTO_ETAPA.length; i += 1) {
+    // Etapa 123 do QA: com a guarda de retrocesso, `etapa` nula (que resolve
+    // para 'comunicacao') deixou de aceitar 'iniciado'. O primeiro passo
+    // possível a partir do estado nulo é 'comunicacao', então o percurso
+    // começa nele e mantém 'iniciado' como etapa corrente de partida.
+    for (let i = 1; i < DESLIGAMENTO_ETAPA.length; i += 1) {
       const etapa = DESLIGAMENTO_ETAPA[i];
-      const anterior = i === 0 ? null : DESLIGAMENTO_ETAPA[i - 1];
+      const anterior = DESLIGAMENTO_ETAPA[i - 1];
       mockFrom.mockReturnValue(chainAtual(anterior, 'calculado'));
       const aceita = await rescisaoService
         .validarTransicao('d-1', etapa, EMPRESA_ID)

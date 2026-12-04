@@ -147,6 +147,15 @@ export const rescisaoService = {
         );
       }
 
+      // Etapa 123 do QA: so bloqueava pular etapa para frente. Sem esta guarda um
+      // desligamento concluido podia ser arrastado de volta para 'comunicacao',
+      // reabrindo efeitos ja praticados (pagamento, eSocial, revogacao de acesso).
+      if (indexNova < indexAtual) {
+        throw new Error(
+          `Retrocesso bloqueado: o desligamento já está em '${ORDEM_ETAPAS[indexAtual]}' e não pode voltar para '${novaEtapa}'.`
+        );
+      }
+
       if (novaEtapa === 'homologacao' && atual.status !== 'calculado') {
         throw new Error('A rescisão precisa estar com status "calculado" para prosseguir para a homologação.');
       }

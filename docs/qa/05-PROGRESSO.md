@@ -587,8 +587,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
     DDL e continua em PR separada aguardando o dono; esta etapa não a substitui.
 - [ ] **122** — Criar o gatilho de transição de status em `folhas_pagamento` — onda 3 — média — APROVAÇÃO DO DONO — depende de: 120
   - evidência:
-- [ ] **123** — Alinhar o espelho de status do front com os vocabulários reais e corrigir a transição de etapa da rescisão — onda 3 — média — merge direto — depende de: —
-  - evidência:
+- [x] **123** — Alinhar o espelho de status do front com os vocabulários reais e corrigir a transição de etapa da rescisão — onda 3 — média — merge direto — depende de: —
+  - evidência: `DESLIGAMENTO_STATUS` passou de 7 para os 13 valores do CHECK `chk_desligamentos_status` (canonical_schema.sql:6940); `FOLHA_STATUS` criado em `workflow-status.ts:73` e consumido por `z.enum(FOLHA_STATUS)` em `src/schemas/folha.ts:8`. `ORDEM_ETAPAS` já derivava de `DESLIGAMENTO_ETAPA` (commit anterior). Guarda de retrocesso adicionada em `rescisaoService.ts:150-158`. Testes: `rescisaoService.retrocesso-123.test.ts` 7/7 e `rescisaoService.etapas.test.ts` 7/7 (percurso ajustado para começar em `comunicacao`, pois `iniciado` agora é retrocesso a partir do estado nulo). As 12 falhas herdadas de `rescisaoService.test.ts` já existiam no HEAD (confirmado rodando contra `git show HEAD:`).
 - [ ] **124** — Creditar banco de horas com o adicional devido, separando 50% e 100% — onda 3 — crítica — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **125** — Fazer o saldo do banco de horas vencer pelo `prazo_meses` e respeitar o teto configurado — onda 3 — crítica — APROVAÇÃO DO DONO — depende de: 124
@@ -727,8 +727,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 
 - [ ] **314** — Fatiar a fila de ponto offline em lotes de 100 no cliente _(Fase 3 — cenários)_ — onda 5 — alta — merge direto — depende de: 313
   - evidência:
-- [ ] **318** — Sincronizar a troca de empresa ativa entre as abas abertas _(Fase 3 — cenários)_ — onda 5 — alta — merge direto — depende de: —
-  - evidência:
+- [x] **318** — Sincronizar a troca de empresa ativa entre as abas abertas _(Fase 3 — cenários)_ — onda 5 — alta — merge direto — depende de: —
+  - evidência: `src/hooks/useEmpresaTabSync.ts` criado — ouve `storage` só para `empresa-storage`, compara o id antes de `rehydrate()` (evita laço), remove as chaves de tenant com o mesmo predicado de `trocarEmpresa` e avisa com `toast.info`. Montado uma vez em `src/App.tsx:190`. Teste `src/hooks/__tests__/useEmpresaTabSync.test.tsx` 5/5. `eslint` e `tsc` limpos.
 - [ ] **189** — Criar o helper de escrita obrigatória das Edge Functions e aplicá-lo às cinco auditorias "bloqueantes" que ignoram o erro do insert — onda 5 — média — merge direto — depende de: —
   - evidência:
 - [ ] **190** — Dar tratamento de erro padrão às mutations do front criando o `onError` global do MutationCache — onda 5 — média — merge direto — depende de: —

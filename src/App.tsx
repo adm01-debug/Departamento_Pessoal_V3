@@ -9,6 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useSessionTimeout } from '@/hooks/useSessionTimeout';
 import { useSecureVisibility } from '@/hooks/useSecureVisibility';
 import { useSecurityMonitor } from '@/hooks/useSecurityMonitor';
+import { useEmpresaTabSync } from '@/hooks/useEmpresaTabSync';
 import { useStaggerCards } from '@/hooks/use-stagger-cards';
 
 // Core pages with optimized pre-loading
@@ -185,6 +186,8 @@ export default function App() {
   useSessionTimeout();
   useSecureVisibility();
   useSecurityMonitor();
+  // Etapa 318: troca de empresa ativa numa aba se propaga para as outras.
+  useEmpresaTabSync();
   // Cascata de entrada dos Card. O CSS da `.animate-squash` ja usa `backwards`
   // justamente para suportar `animation-delay` (src/index.css:652-667); sem este
   // hook o delay nunca era escrito e todos os cards entravam juntos.

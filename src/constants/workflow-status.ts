@@ -66,16 +66,34 @@ export const CICLO_AVALIACAO_TIPO = [
 export type CicloAvaliacaoTipo = (typeof CICLO_AVALIACAO_TIPO)[number];
 
 // ============================================================================
+// FOLHAS DE PAGAMENTO
+// ============================================================================
+// Etapa 123 do QA: os quatro estados viviam só em src/schemas/folha.ts, apesar
+// deste arquivo se declarar fonte única de status do banco.
+export const FOLHA_STATUS = ['aberta', 'calculada', 'fechada', 'paga'] as const;
+export type FolhaStatus = (typeof FOLHA_STATUS)[number];
+
+// ============================================================================
 // DESLIGAMENTOS
 // ============================================================================
+// Etapa 123 do QA: lista alinhada byte a byte com o CHECK chk_desligamentos_status
+// do banco (canonical_schema.sql:6940). Tinha 7 valores de 13 e faltavam
+// 'pendente', 'aguardando_aprovacao', 'calculado', 'em_homologacao', 'pago' e
+// 'finalizado' — código que confiasse na lista tratava 'pago' como inválido.
 export const DESLIGAMENTO_STATUS = [
   'rascunho',
+  'pendente',
   'em_andamento',
+  'aguardando_aprovacao',
   'aprovado',
   'rejeitado',
-  'concluido',
-  'cancelado',
+  'calculado',
+  'em_homologacao',
   'homologado',
+  'pago',
+  'concluido',
+  'finalizado',
+  'cancelado',
 ] as const;
 export type DesligamentoStatus = (typeof DESLIGAMENTO_STATUS)[number];
 
