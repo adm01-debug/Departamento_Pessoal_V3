@@ -13,6 +13,7 @@ import { CheckCircle2, ShieldCheck, AlertTriangle, Clock, Scale, XCircle } from 
 import { toast } from 'sonner';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { useNoReferrer } from '@/hooks/useNoReferrer';
 
 const tipoLabels: Record<string, string> = {
   advertencia_verbal: 'Advertência Verbal',
@@ -81,6 +82,8 @@ export default function CienciaMedidaPage() {
   const params = useParams<{ token: string }>();
   const [sp] = useSearchParams();
   const token = params.token || sp.get('token') || '';
+  // O token vai no caminho da URL: não pode vazar no Referer nem ser indexado.
+  useNoReferrer();
 
   const [loading, setLoading] = useState(true);
   const [medida, setMedida] = useState<MedidaCiencia | null>(null);

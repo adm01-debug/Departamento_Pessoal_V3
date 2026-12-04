@@ -11,6 +11,7 @@ import { CheckCircle2, ShieldCheck, FileSignature, AlertTriangle, Ban, Clock, Ro
 import { toast } from 'sonner';
 import { QRCodeSVG } from 'qrcode.react';
 import { loggerService } from '@/services/loggerService';
+import { useNoReferrer } from '@/hooks/useNoReferrer';
 
 interface ContratoInfo {
   contrato_id: string;
@@ -34,6 +35,8 @@ export default function AssinarContratoPage() {
   const params = useParams<{ token: string }>();
   const [sp] = useSearchParams();
   const token = params.token || sp.get('token') || '';
+  // O token vai no caminho da URL: não pode vazar no Referer nem ser indexado.
+  useNoReferrer();
 
   const [loading, setLoading] = useState(true);
   const [info, setInfo] = useState<ContratoInfo | null>(null);

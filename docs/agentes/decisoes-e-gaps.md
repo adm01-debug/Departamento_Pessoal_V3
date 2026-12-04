@@ -1237,3 +1237,19 @@ aparece; "Tornar Admin" continua lá) · `tsc` e `eslint` limpos no arquivo.
 - (b) As duas rotinas de limpeza (logout manual e por inatividade) agora fazem a mesma coisa. `limparSessaoLocalComSync()` tenta enviar a fila primeiro; se a rede falhar ou estourar o prazo, apaga assim mesmo — em tablet de quiosque a PII do colaborador anterior não pode ficar.
 - (c) `separarExpirados()` é função pura e roda no início de cada sincronização. Registros antigos sem `criado_em` caem no `timestamp` da batida.
 - (a) **DECISÃO DO DONO PENDENTE:** trocar a chave por WebCrypto não exportável **não aumenta** a proteção real contra quem já tem o aparelho desbloqueado (o código que descriptografa fica no mesmo bundle); o ganho seria só contra cópia do `localStorage` para outra máquina. O trade-off é reduzir o conteúdo guardado (perder prova de geolocalização da batida). Mantive o comportamento atual para não regredir funcionalidade sem autorização. Nada foi perdido.
+
+## QA-056 — Token de assinatura fora do `Referer` (parte b resolvida em parte; parte a pendente)
+
+**Achados FA-15, FA-16.**
+
+**(b) resolvido — o token não sai mais da página:**
+- `index.html` e `vercel.json` já traziam `Referrer-Policy: strict-origin-when-cross-origin` — o que manda a ORIGEM no cruzamento, não o caminho. Faltava travar a própria página do segredo.
+- Novo `src/hooks/useNoReferrer.ts` insere `referrer=no-referrer` e `robots=noindex, nofollow` no `<head>` enquanto a página está aberta (e remove ao sair, para não afetar o resto do app).
+- Aplicado em `AssinarContratoPage` e `CienciaMedidaPage`, as duas rotas com token no caminho (`/assinar-contrato/:token`, `/ciencia-medida/:token`). Nenhuma rota, fluxo ou link já enviado foi alterado — contratos pendentes continuam abrindo.
+
+**(a) NÃO resolvido — depende de DDL, vai para o dono (regra 8):**
+- Mover o `record_pii_access` para dentro da RPC que entrega o CPF exige que a projeção por papel da **etapa 052** exista no banco; hoje o holerite é lido direto da tabela, sem RPC intermediária, então não há onde pendurar o registro no servidor.
+- O que dá para provar agora: o registro continua no cliente e continua sendo melhor-esforço (`catch {}` mantido, senão a tela quebra). **Não é regressão** — é o mesmo comportamento de antes.
+- Ordem: aplicar a 052 (projeção por papel) → dentro dela, registrar o acesso a PII na mesma transação → aí sim remover o `catch {}` do cliente.
+
+**(b) opção (ii) — token em POST em vez de path — também é decisão do dono:** muda o fluxo jurídico de assinatura (link enviado por e-mail deixa de ser clicável direto). A opção (i), feita aqui, reduz o vazamento sem mudar fluxo.
