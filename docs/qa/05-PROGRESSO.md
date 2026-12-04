@@ -74,9 +74,11 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência:
 - [x] **015** — Parar de gravar URL assinada de 1 ano no banco; guardar o caminho e assinar sob demanda — onda 1 — alta — merge direto — depende de: —
   - evidência:
-- [ ] **016** — Fazer o OCR de admissão voltar a funcionar: URL assinada em vez de pública e remoção do arquivo temporário — onda 1 — média — merge direto — depende de: —
+- [~] **016** — Fazer o OCR de admissão voltar a funcionar: URL assinada em vez de pública e remoção do arquivo temporário — onda 1 — média — merge direto — depende de: —
+  - evidência: o conserto estrutural veio junto da 011 — `supabase/functions/admissao-publica/index.ts:115` grava em `{empresa_id}/admissao/{admissao_id}/...` (não mais `temp/...`) e assina 300 s **dentro da edge** (`:156-166`), sem `getPublicUrl`; o `cleanup_orphan` (`:138`) remove o objeto se o registro no banco falhar. `src/hooks/useDocumentOCR.ts` não tem mais `getPublicUrl`/`storage` e passou a devolver o `path` da edge (`OCRResult.path`); 11 testes verdes, `tsc --noEmit` limpo.
   - evidência:
-- [ ] **017** — Unificar a validação de upload: magic bytes, nome de arquivo saneado no caminho e decisão sobre varredura de conteúdo — onda 1 — média — merge direto — depende de: —
+- [~] **017** — Unificar a validação de upload: magic bytes, nome de arquivo saneado no caminho e decisão sobre varredura de conteúdo — onda 1 — média — merge direto — depende de: —
+  - em andamento
   - evidência:
 - [ ] **018** — Fechar por empresa a RLS de `esocial_transmissao_logs` (e levantar no catálogo as 8 policies irmãs) — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: —
   - evidência:
