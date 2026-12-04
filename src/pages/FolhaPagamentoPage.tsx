@@ -29,6 +29,7 @@ import { useEmpresas } from '@/hooks/useEmpresas';
 import { useIdempotencyKey } from '@/hooks/useIdempotencyKey';
 import { useDataAccessLog } from '@/hooks/useDataAccessLog';
 import { safeErrorMessage } from '@/utils/safeError';
+import { mensagemFechamento, codigoDoErro } from '@/utils/folha/mensagensFechamento';
 import { formatCurrency } from '@/utils/format';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -179,7 +180,12 @@ export default function FolhaPagamentoPage() {
       queryClient.invalidateQueries({ queryKey: ['folha-resumo', competencia, empresaAtual?.id] });
       toast.success('Folha de pagamento encerrada com sucesso!');
     },
-    onError: (error: Error) => toast.error(safeErrorMessage(error, 'Erro na operação da folha.')),
+    onError: (error: Error) => {
+      // 422/409 do fechamento trazem `code` estável: a mensagem genérica do
+      // HTTP não diz ao RH o que fazer, e a competência fica travada.
+      const orientacao = mensagemFechamento(codigoDoErro(error));
+      toast.error(orientacao?.mensagem ?? safeErrorMessage(error, 'Erro na operação da folha.'));
+    },
   });
 
   return (

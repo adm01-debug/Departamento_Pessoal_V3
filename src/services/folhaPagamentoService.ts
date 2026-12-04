@@ -22,6 +22,27 @@ type FolhaItemComRelacoes = Tables<'folha_itens'> & {
 // sha256Hex removido: nenhum selo é mais calculado no navegador. Os hashes de
 // integridade (holerite, ponto, folha) são emitidos e verificados pelo banco.
 
+interface CorpoDeErroFuncao {
+  error?: { code?: string; message?: string };
+}
+
+/**
+ * Lê o corpo JSON de uma falha de `functions.invoke`. O Supabase só preenche
+ * `data` em respostas 2xx, então para 4xx/5xx o corpo precisa vir do
+ * `context` (a `Response` crua). Nunca lança: corpo ilegível devolve `null` e
+ * o chamador cai na mensagem genérica.
+ */
+async function lerCorpoDoErro(error: unknown): Promise<CorpoDeErroFuncao | null> {
+  const ctx = (error as { context?: unknown } | null)?.context;
+  if (!ctx || typeof (ctx as Response).json !== 'function') return null;
+  try {
+    const corpo = await (ctx as Response).clone().json();
+    return corpo && typeof corpo === 'object' ? (corpo as CorpoDeErroFuncao) : null;
+  } catch {
+    return null;
+  }
+}
+
 export interface HoleriteData extends CalculoResultado {
   colaboradorNome: string;
   cpf: string;
@@ -217,11 +238,17 @@ export const folhaPagamentoService = {
       });
 
       if (error) {
+        // O Supabase descarta o corpo do 422 (o `data` vem nulo) e deixa só o
+        // texto do HTTP. O `code` estável (`INTEGRITY_MISMATCH_CROSS` etc.)
+        // viaja no JSON, então é preciso ler o corpo via `context` para a tela
+        // conseguir orientar o usuário (CEN-10/CEN-11, etapa 304).
+        const corpo = await lerCorpoDoErro(error);
         const msg =
+          corpo?.error?.message ??
           (error as { message?: string })?.message ??
           (data as { error?: { message?: string } })?.error?.message ??
           'Falha ao fechar folha';
-        throw new Error(msg);
+        throw Object.assign(new Error(msg), { code: corpo?.error?.code });
       }
 
       const payload = data as { ok?: boolean; version?: number; audit_hash?: string; warnings?: string[] };
@@ -235,7 +262,10 @@ export const folhaPagamentoService = {
       };
     } catch (e: unknown) {
       const msg = e instanceof Error ? e.message : 'Erro crítico ao fechar folha';
-      throw new Error(msg, { cause: e });
+      // O `code` (INTEGRITY_MISMATCH_*, PAYROLL_ITEM_PAID…) é o que permite à
+      // tela orientar o RH em vez de mostrar o texto genérico do HTTP.
+      const code = (e as { code?: string } | null)?.code;
+      throw Object.assign(new Error(msg, { cause: e }), code ? { code } : {});
     }
   },
 

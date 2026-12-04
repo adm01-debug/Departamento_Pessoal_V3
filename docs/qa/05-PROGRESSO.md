@@ -354,8 +354,23 @@ total_proventos, total_descontos, total_liquido, inss_mes, irrf_mes, fgts_mes ON
 supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/functions/calcular-folha
 --max-warnings=0` → exit 0. **Verificação fim a fim do campo "Como verificar" NÃO executada**: exige
     calcular, desligar um colaborador e recalcular uma competência em produção.
-- [ ] **304** — Transformar a recusa de integridade do fechamento em mensagem com caminho de saída na tela _(Fase 3 — cenários)_ — onda 2 — crítica — merge direto — depende de: 302, 303
-  - evidência:
+- [x] **304** — Transformar a recusa de integridade do fechamento em mensagem com caminho de saída na tela _(Fase 3 — cenários)_ — onda 2 — crítica — merge direto — depende de: 302, 303
+  - evidência: `src/utils/folha/mensagensFechamento.ts` (novo), `src/services/folhaPagamentoService.ts:230,263`,
+    `src/pages/FolhaPagamentoPage.tsx:163`. **Causa:** o `fechar-folha` devolve 422 com `code` estável
+    (`FOLHA_EMPTY`, `ITENS_MISSING`, `INTEGRITY_MISMATCH_HEADER/_CROSS` em `_shared/folhaIntegrity.ts:38-43`)
+    no envelope `{error:{code,message}}`; no navegador, o Supabase deixa `data` nulo em 4xx e `error.message`
+    só com o texto do HTTP — o `code` mora em `error.context` (a `Response` crua) e nunca era lido. Pior: o
+    `catch` externo do `fecharFolha` reembrulhava o erro **sem** repassar `code`, então mesmo lendo o corpo a
+    informação morreria ali. Resultado: o RH via "Erro na operação da folha" e ficava sem saber que recalcular
+    destrava a competência. **Feito:** `lerCorpoDoErro` lê o corpo via `context.clone().json()` (nunca lança;
+    corpo ilegível cai na mensagem genérica, mantendo o `safeErrorMessage` contra vazamento de erro de
+    Postgres); o `code` é preservado pelo reembrulho; `mensagemFechamento` traduz cada código para linguagem
+    de negócio e diz se recalcular resolve (`true` nos 4 de integridade, `false` em `PAYROLL_ITEM_PAID`, onde o
+    caminho é reabrir). **Prova:** `mensagensFechamento.test.ts` 8/8 (inclui `toString`/`constructor` — chave
+    herdada de `Object.prototype` não vira código) e, em `folhaPagamentoService.test.ts`, o caso com `Response`
+    422 real em `error.context`, que falha na `main` e passa aqui. `npx tsc --noEmit` → 0.
+    **Herdado, não meu:** 3 testes desse arquivo (`critical alerts`, `VERSION_CONFLICT`, `não está fechada`)
+    já falham na `main` com as mudanças em stash — vão para "Próximos passos". Depois do merge: PR #965
 - [ ] **307** — Permitir reassinar o espelho de ponto depois de revogado, trocando o índice único por um índice parcial _(Fase 3 — cenários)_ — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **308** — Revogar o espelho automaticamente quando a batida da competência assinada mudar, e expor a revogação na tela _(Fase 3 — cenários)_ — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 307

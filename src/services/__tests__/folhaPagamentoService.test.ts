@@ -153,6 +153,40 @@ describe('folhaPagamentoService', () => {
 
       await expect(folhaPagamentoService.fecharFolha('folha-1')).rejects.toThrow(/outro processo/);
     });
+
+    // Etapa 304: num 422 o Supabase deixa `data` nulo e `error.message` com o
+    // texto do HTTP ("non-2xx status code"). O `code` só existe no corpo, que
+    // vem em `error.context`. Sem ler o corpo, a tela não pode orientar o RH.
+    it('lê o code do corpo 422 em error.context e mantém a mensagem do servidor', async () => {
+      const { validadorFolha } = await import('@/utils/folha/validadorFolha');
+      (validadorFolha.validarFolha as unknown as ReturnType<typeof vi.fn>).mockResolvedValueOnce([]);
+
+      (supabase.from as unknown as ReturnType<typeof vi.fn>).mockImplementation(() => ({
+        select: vi.fn().mockReturnThis(),
+        eq: vi.fn().mockReturnThis(),
+        maybeSingle: vi.fn().mockResolvedValue({
+          data: { version: 3, empresa_id: 'emp-1', status: 'calculada' },
+          error: null,
+        }),
+      }));
+
+      const context = new Response(
+        JSON.stringify({
+          error: { code: 'INTEGRITY_MISMATCH_CROSS', message: 'Integridade financeira violada' },
+        }),
+        { status: 422, headers: { 'Content-Type': 'application/json' } },
+      );
+
+      (supabase.functions.invoke as unknown as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
+        data: null,
+        error: { message: 'Edge Function returned a non-2xx status code', context },
+      });
+
+      const erro = await folhaPagamentoService.fecharFolha('folha-1').catch((e: unknown) => e);
+      expect(erro).toBeInstanceOf(Error);
+      expect((erro as Error).message).toBe('Integridade financeira violada');
+      expect((erro as { code?: string }).code).toBe('INTEGRITY_MISMATCH_CROSS');
+    });
   });
 
   describe('reabrirFolha', () => {
