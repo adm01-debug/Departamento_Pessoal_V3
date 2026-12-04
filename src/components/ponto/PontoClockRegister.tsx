@@ -202,7 +202,14 @@ export function PontoClockRegister({
         const fileName = `${colab.empresa_id}/${colab.id}/${Date.now()}.jpg`;
         const { error } = await supabase.storage.from('ponto-biometria').upload(fileName, blob);
 
-        if (!error) {
+        if (error) {
+          // Antes a falha era silenciosa: a batida era gravada sem foto e
+          // ninguem sabia. O registro continua (o ponto nunca deixa de ser
+          // marcado por falha de upload), mas o usuario e avisado — as policies
+          // de `ponto-biometria` exigem que o DONO do objeto seja da empresa
+          // (storage_path_empresa_id), e isso so vale apos o proximo deploy.
+          toast.warning('Foto não enviada — o ponto foi registrado sem foto.');
+        } else {
           // Bucket privado: persistimos o path, nunca uma URL pública ou
           // assinada com expiração embutida no registro trabalhista.
           fotoUrl = fileName;
