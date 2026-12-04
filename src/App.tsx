@@ -498,6 +498,9 @@ export default function App() {
         <Route path="turnos" element={<LazyPage Component={TurnosPage} />} />
         <Route path="escalas" element={<LazyPage Component={EscalasPage} />} />
         <Route path="comunicacao-interna" element={<LazyPage Component={ComunicacaoInternaPage} />} />
+        {import.meta.env.DEV && (
+          <Route path="design-system" element={<LazyPage Component={DesignSystemPage} />} />
+        )}
         <Route path="despesas" element={<LazyPage Component={DespesasPage} />} />
         <Route
           path="controle-acesso"
@@ -520,7 +523,6 @@ export default function App() {
         <Route path="holerites" element={<LazyPage Component={HoleritesPage} />} />
         <Route path="portal" element={<LazyPage Component={PortalPage} />} />
         <Route path="workflows" element={<LazyPage Component={WorkflowsPage} />} />
-        <Route path="design-system" element={<LazyPage Component={DesignSystemPage} />} />
         <Route path="integracoes" element={<LazyPage Component={IntegracoesPage} />} />
         <Route path="banco-horas" element={<LazyPage Component={BancoHorasPage} />} />
         <Route path="relatorios" element={<LazyPage Component={RelatoriosPage} />} />
