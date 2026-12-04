@@ -1108,3 +1108,18 @@ filtro ao usuário pelo `safeErrorMessage` — não é engolida.
 certo; confirmação nomeia o perfil e nada é chamado antes do clique; a RPC
 recebe `_target_user_id`/`_role` corretos; cancelar não remove; erro do banco
 aparece; "Tornar Admin" continua lá) · `tsc` e `eslint` limpos no arquivo.
+
+## QA-166 — Edge `admin-usuarios`: convidar e desativar acesso
+
+- **O que foi feito:** nova edge `supabase/functions/admin-usuarios/index.ts`, `verify_jwt = true`. Corpo por `discriminatedUnion` estrito: `{ acao: 'convidar', email, empresa_id, role }` ou `{ acao: 'desativar', user_id }`.
+- **Autorização:** o papel do chamador vem do banco (`is_admin(admin, user.id)`), nunca do corpo; checagem antes de validar o payload, para não revelar o contrato a quem não é admin. As RPCs `admin_associar_usuario_empresa` e `admin_set_user_role` repetem a checagem por dentro (defesa em profundidade).
+- **Por que desativar não apaga:** `auth.users` é a chave de assinatura de documento e de marcação de ponto. Apagar destrói a trilha de auditoria trabalhista. Desativar = `ban_duration='876000h'` + revogação dos papéis por `admin_remove_user_role` (etapa 164, com guarda de último admin no banco). Reversão do bloqueio é pelo painel do Supabase.
+- **Guardas:** convite rejeita e-mail já cadastrado com 409 `USUARIO_EXISTENTE` (sem revelar o perfil da pessoa); desativação do próprio chamador devolve 409 `AUTO_DESATIVACAO`; erro interno devolve 500 genérico sem detalhe.
+- **Risco residual:** o convite cria a conta antes de vincular empresa e papel; se o vínculo falhar, o usuário existe sem empresa (não consegue operar) e a resposta avisa `VINCULO_FALHOU`/`PAPEL_FALHOU` com 500.
+- **Pendente:** publicação da função (regra 8) e teste de ponta a ponta com um e-mail de teste em produção.
+
+## QA-167 — Convite e desativação na tela de Usuários
+
+- Botão "Convidar usuário" no cabeçalho (Dialog com e-mail + perfil inicial) e ação "Desativar acesso" por linha, com o `ConfirmDialog` da Onda 1 nomeando a pessoa.
+- A gestão de papéis continua só em `UserRolesTab` — não foi duplicada.
+- **Não implementado de propósito:** badge "Acesso desativado" na lista. `admin_list_profiles` não devolve `banned_until`, e ler `auth.users` direto exigiria RPC nova com credencial elevada. Quando essa RPC existir, o badge entra sem mudar a tela.

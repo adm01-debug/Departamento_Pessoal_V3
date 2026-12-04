@@ -188,7 +188,29 @@ const GERAR_GUIAS_TIPO = {
   todos: 'TODAS',
 } as const;
 
+/** Perfis que a tela de Usuários pode conceder no convite. */
+export type PerfilConvidavel = 'admin' | 'gestor' | 'rh' | 'supervisor' | 'coordenador';
+
 export const edgeFunctionsService = {
+  /**
+   * Convida uma pessoa nova (e-mail do Supabase Auth) e já cria o vínculo com
+   * a empresa e o perfil inicial. A autorização é do banco: a função confere
+   * `is_admin` com o JWT do chamador antes de qualquer ação.
+   */
+  convidarUsuario: async (params: { email: string; empresaId: string; role: PerfilConvidavel }) =>
+    handleInvoke<{ user_id: string; email: string; empresa_id: string; role: PerfilConvidavel }>('admin-usuarios', {
+      body: { acao: 'convidar', email: params.email, empresa_id: params.empresaId, role: params.role },
+    }),
+
+  /**
+   * Bloqueia o acesso da pessoa. Não apaga o usuário: o histórico de assinatura
+   * e de ponto aponta para o id e precisa sobreviver à saída.
+   */
+  desativarUsuario: async (params: { userId: string }) =>
+    handleInvoke<{ user_id: string; bloqueado: boolean; papeis_removidos: string[] }>('admin-usuarios', {
+      body: { acao: 'desativar', user_id: params.userId },
+    }),
+
   /** Dispara alertas automáticos no tenant selecionado. */
   dispararAlertasDP: async (empresaId: string) =>
     handleInvoke<{
