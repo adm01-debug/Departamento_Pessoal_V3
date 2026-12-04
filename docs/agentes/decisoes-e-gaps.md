@@ -869,3 +869,34 @@ falha técnica e sem `Acesso Restrito`; papéis `success` + admin → conteúdo 
 `PermissionRoute` + `ConfigPanels` = **24/24** (os outros que montam o guard).
 `tsc --noEmit` = 53 erros, **todos herdados** de outros arquivos (baseline 70;
 nenhum em `AdminRoute`) · `eslint src/components/AdminRoute.tsx` = **0 erros**.
+
+## QA-068 — Contrato de pagamento (`cnab-remessa` / `pix-lote`) no front (etapa 068)
+
+**Problema.** As edges endurecidas existiam e ninguém as chamava: o arquivo que
+paga a folha era montado e gravado pelo navegador, sem AAL2, sem teto de itens e
+valor, com sequencial por MAX+1 e sem auditoria bloqueante. Trocar o caminho do
+dinheiro de uma vez, sem adapter testado e sem flag, não teria como ser revertido
+em produção sem redeploy.
+
+**O que foi feito.** `edgeFunctionsService` ganhou `cnabRemessa`, `pixLote` e
+`aprovarPixLote` usando o `handleInvoke` existente (herda circuit breaker e
+tradução de erro em `EdgeFunctionInvokeError` com `code`/`status`), mais
+`mensagemPagamento(error)` que traduz `AAL2_REQUIRED`, `AMOUNT_ABOVE_LIMIT`,
+`LIMIT_EXCEEDED`, `SEGREGATION_OF_DUTIES`, `ALREADY_APPROVED` e `ROLLBACK_FAILED`
+para PT-BR. A flag `VITE_PAGAMENTO_VIA_EDGE=false` entrou no `.env.example`.
+Nenhuma edge foi alterada e **nada na UI mudou** — o ponto de chamada é a 069.
+
+**Contrato conferido nas edges.** `cnab-remessa/index.ts:39-46` valida
+`empresa_id`, `banco_codigo` de 3 dígitos, itens com CPF só dígitos e data
+`YYYY-MM-DD`, e responde `{ id, sequencial_arquivo, total_itens, total_centavos,
+integrity_hash }` (`:212-220`) — sem o arquivo formatado. `pix-lote` é
+`discriminatedUnion('action')`: `criar` devolve `{ lote_id,
+exige_dupla_aprovacao, integrity_hash }` (`:267-272`), `aprovar` devolve `{ status,
+aprovacoes }` (`:342-345`).
+
+**Provas.** `edgeFunctionsService.pagamento.test.ts` = **8/8** (contrato do corpo,
+omissão da `idempotency_key`, 403 de AAL2 virando `code`, tradução das mensagens);
+`edgeFunctionsService.test.ts` regressão = **19/19** · `tsc --noEmit` sem erro no
+arquivo (53 no total, todos herdados; baseline 70) · `eslint` = 0 erros ·
+`grep -c "cnab-remessa\|pix-lote" src/services/edgeFunctionsService.ts` = **4**
+(antes: 0).

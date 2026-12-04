@@ -380,7 +380,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **067** — Marcar como legadas as 46 tabelas declaradas em migrations que não existem no banco — onda 2 — média — merge direto — depende de: —
   - evidência: medido no catálogo (`to_regclass IS NULL`), não pelo inventário: **45** tabelas do baseline não existem (o plano dizia 46). Nenhuma é alvo de `.from()` em `src/` nem em `functions/` — dano só de informação. Marcadas no QA-067. O baseline **não** foi reestruturado: `audit-types-drift.mjs:111` faz `new Set(baseline)` sobre lista plana e o plano proíbe mexer no script.
   - evidência:
-- [ ] **068** — Criar o ponto de chamada das edges de pagamento (cnab-remessa, pix-lote) atrás de flag — onda 2 — alta — merge direto — depende de: —
+- [x] **068** — Criar o ponto de chamada das edges de pagamento (cnab-remessa, pix-lote) atrás de flag — onda 2 — alta — merge direto — depende de: —
   - evidência:
 - [ ] **069** — Passar a geração de remessa CNAB pela edge cnab-remessa (atrás da flag) — onda 2 — alta — merge direto — depende de: 068
   - evidência:
