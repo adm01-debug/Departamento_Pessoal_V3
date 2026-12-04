@@ -629,7 +629,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **147** — Levantar no catálogo do banco o estado real de `empresa_id`, CHECKs de status, FKs e políticas de exclusão — onda 3 — alta — merge direto — depende de: —
   - evidência: medido no catálogo, não em migration. **112** tabelas base com `empresa_id` nullable (achado dizia 105); **10 têm linha órfã real**, e 4 delas são dado de negócio invisível na RLS hoje (`rubricas_folha` 13, `afastamentos` 2, `times` 2, `departamentos` 1). **70** colunas de status sem CHECK (dizia 132) — 8 são views. **172** colunas `_id` sem FK. **303 de 600 FKs com CASCADE**, 76 em `colaboradores` e 73 em `empresas`. Views: 55, todas `security_invoker`, zero expostas ao anon (achado não se confirma). Auditoria/desligamentos já bem protegidos. Tabela completa no QA-147.
   - evidência:
-- [ ] **148** — Preencher os `empresa_id` nulos das tabelas que a RLS filtra por empresa — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 147
+- [x] **148** — Preencher os `empresa_id` nulos das tabelas que a RLS filtra por empresa — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 147
+  - evidência: `20261204101000_empresa_id_backfill.sql` + `.verify.sql` preenchem só o derivável (`afastamentos`, por `colaborador_id`), com log de reversão. **Provado em Postgres descartável:** 2 órfãs → 1 preenchida, 1 preservada (não adivinhada), verify ok, replay sem duplicar. As 16 restantes ficam por decisão do dono: 13 `rubricas_folha` **não são duplicatas** (são as únicas com os códigos 1000-1003/5000/5001/5005) e 3 registros de teste. **PR fica aberta ao dono** (DML em produção, regra 8).
   - evidência:
 - [ ] **149** — Aplicar NOT NULL em `empresa_id` nas tabelas já saneadas — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 147, 148
   - evidência:

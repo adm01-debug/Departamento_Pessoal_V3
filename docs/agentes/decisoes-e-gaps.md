@@ -568,3 +568,29 @@ numero maior que o descrito. Entrada da 152.
 O achado de vazamento por view nao se confirma.
 
 **Nada foi alterado no banco.** E diagnostico: a correcao de cada item mora nas etapas 148-155.
+
+### QA-148 — backfill de `empresa_id`: só o derivavel, o resto e decisao do dono
+
+A etapa 147 reduziu o universo: das 112 tabelas base nullable, só **4** têm linha órfã de negócio, **18
+linhas**. A migration `20261204101000_empresa_id_backfill.sql` trata **as 2 que têm derivação inequívoca**
+(`afastamentos`, por `colaborador_id` → `colaboradores.empresa_id`) e deixa um log de reversão
+(`public.qa148_backfill_log`, RLS on, sem acesso a `anon`/`authenticated`).
+
+**Provado em Postgres descartável:** 2 órfãs → 1 preenchida (a que tinha colaborador com empresa) e 1
+preservada (colaborador sem empresa — não foi adivinhada); `verify` ok; replay não duplica o log.
+
+**As 16 linhas que ficam, e por quê — precisa da sua decisão:**
+
+- **`rubricas_folha` (13):** **não** são duplicatas. Elas são as **únicas** rubricas do produto com os códigos
+  `1000 Salário Base`, `1001 Horas Extras 50%`, `1002 Horas Extras 100%`, `1003 DSR sobre Horas Extras`,
+  `5000 INSS`, `5001 IRRF`, `5005 Faltas e Atrasos` — as 11 rubricas que têm empresa usam **outros** códigos
+  (a junção por código retornou 0 duplicatas). Apagar = apagar rubrica do produto; atribuir a uma empresa =
+  mudar o catálogo de **todas** as empresas. É decisão de negócio, não de engenharia.
+- **`times` (2)** — `'Time Alpha Teste'`, `'Time Beta Teste'` — e **`departamentos` (1)** — `'Teste Devin QA'`:
+  são registros de teste, criados numa única carga em 16/05/2026 e 05/10/2026. Remover é **deleção de dado**
+  (regra 8) e não foi feito.
+- **`audit_log`, `audit_log_unified`, `auditoria_logs`, `query_telemetry`, `logs_sistema`, `backup_logs`:** NULL
+  ali é o correto — são eventos de sistema, sem tenant. Não se toca.
+
+**Consequência de não preencher as rubricas:** elas continuam invisíveis na RLS. Se o motor de folha as usa
+por código, a folha pode estar ignorando 7 rubricas padrão. Isso precisa de decisão antes da 149 (NOT NULL).
