@@ -1,3 +1,25 @@
+## QA-317 — IP da ciencia de medida disciplinar vem do gateway
+
+- **Causa:** `medida_registrar_ciencia_publica` aceitava `p_ip` como argumento e gravava esse valor em
+  `medidas_ciencia_tokens.ip_address` e no hash da assinatura. Quem assina/recusa escolhia o proprio IP —
+  evidencia sem valor probatorio.
+- **Correcao:** a funcao passa a derivar o IP do cabecalho `x-forwarded-for` do gateway, pegando o valor mais
+  a direita (o unico anexado pelo nosso proxy). `p_ip` so e honrado quando quem executa e `service_role`
+  (funcoes de servidor). Com `anon`/`authenticated` e sem cabecalho, grava `NULL`.
+- **Compatibilidade:** assinaturas antigas continuam validas — o hash ja foi gravado e **nao** e recalculavel
+  (inclui `now()`). Nenhuma linha existente e alterada pela migration.
+- **Verificacao (Postgres 15 descartavel, com o corpo real aplicado):**
+
+  | Cenario | `p_ip` enviado | `x-forwarded-for` | Gravado |
+  | --- | --- | --- | --- |
+  | `anon`, sem cabecalho | `1.2.3.4` | ausente | `NULL` |
+  | `authenticated`, com gateway | `9.9.9.9` | `203.0.113.9, 70.41.3.18` | `70.41.3.18` |
+
+  Sidecar `.verify.sql` reprova a funcao se ela voltar a usar `p_ip` fora do `service_role`, se perder
+  `x-forwarded-for` ou se `anon` perder `EXECUTE`. Passou.
+- **Pendente de aplicacao (regra 8):** a migration `20261205091000_medida_ciencia_ip_do_gateway.sql` entra no
+  lote final de `canonical-migrations.yml` e so vai a producao com aprovacao do dono.
+
 # Decisões técnicas e gaps conhecidos
 
 Ler quando for propor mudança de stack, dependência, build ou bridge — e antes de "consertar" algo que pode ser
