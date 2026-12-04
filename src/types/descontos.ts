@@ -56,7 +56,15 @@ export interface EmprestimoPatch {
   data_inicio?: string;
 }
 
+/**
+ * Valores que o CHECK `adiantamentos_salariais_status_check` aceita
+ * (migration 20261203100000). O tipo era `string` e deixava a tela mandar
+ * qualquer coisa; `cancelado` é o único estado que o cálculo da folha ignora,
+ * por isso é ele que desfaz uma aprovação por engano.
+ */
+export type AdiantamentoStatus = 'pendente' | 'aprovado' | 'rejeitado' | 'pago' | 'cancelado';
+
 export type AdiantamentoItem = Pick<
   AdiantamentoComColaborador,
-  'id' | 'colaborador' | 'data_solicitacao' | 'valor_solicitado' | 'competencia_desconto' | 'status'
->;
+  'id' | 'colaborador' | 'data_solicitacao' | 'valor_solicitado' | 'competencia_desconto' | 'status' | 'data_pagamento'
+> & { status: AdiantamentoStatus | null };

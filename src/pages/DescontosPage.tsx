@@ -11,6 +11,7 @@ import type {
   EmprestimoItem,
   EmprestimoPatch,
   AdiantamentoComColaborador,
+  AdiantamentoStatus,
   NovoEmprestimoInput,
   NovoAdiantamentoInput,
 } from '@/types/descontos';
@@ -114,12 +115,17 @@ export default function DescontosPage() {
   });
 
   const atualizarStatusAdiantamento = useMutation({
-    mutationFn: async ({ id, status }: { id: string; status: string }) => {
-      const { error } = await supabase
+    mutationFn: async ({ id, status }: { id: string; status: AdiantamentoStatus }) => {
+      const { data, error } = await supabase
         .from('adiantamentos_salariais')
         .update(validateTablePayload('adiantamentos_salariais', { status }, 'DescontosPage:adiantamentos_salariais'))
-        .eq('id', id);
+        .eq('id', id)
+        .eq('empresa_id', empresaAtual!.id)
+        .select('id');
       if (error) throw error;
+      if (!data || data.length === 0) {
+        throw new Error('Adiantamento não atualizado: você não tem permissão ou o registro não existe mais.');
+      }
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['adiantamentos-salariais'] });
@@ -128,13 +134,7 @@ export default function DescontosPage() {
   });
 
   const atualizarEmprestimo = useMutation({
-    mutationFn: async ({
-      id,
-      patch,
-    }: {
-      id: string;
-      patch: EmprestimoPatch;
-    }) => {
+    mutationFn: async ({ id, patch }: { id: string; patch: EmprestimoPatch }) => {
       const { data, error } = await supabase
         .from('emprestimos_consignados')
         .update(validateTablePayload('emprestimos_consignados', patch, 'DescontosPage:emprestimos_consignados'))

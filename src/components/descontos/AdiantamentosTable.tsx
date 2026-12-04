@@ -1,8 +1,10 @@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { CheckCircle2, XCircle } from 'lucide-react';
-import type { AdiantamentoItem } from '@/types/descontos';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { CheckCircle2, XCircle, Ban } from 'lucide-react';
+import type { AdiantamentoItem, AdiantamentoStatus } from '@/types/descontos';
+import { podeCancelarAdiantamento } from './adiantamentoEdicao';
 
 export function AdiantamentosTable({
   adiantamentos,
@@ -12,7 +14,7 @@ export function AdiantamentosTable({
 }: {
   adiantamentos: AdiantamentoItem[];
   fmt: (v: number | null) => string;
-  onUpdateStatus: (v: { id: string; status: string }) => void;
+  onUpdateStatus: (v: { id: string; status: AdiantamentoStatus }) => void;
   cn: (...inputs: unknown[]) => string;
 }) {
   return (
@@ -41,7 +43,8 @@ export function AdiantamentosTable({
                   a.status === 'pendente' && 'bg-warning/20 text-warning border-warning/30',
                   a.status === 'aprovado' && 'bg-success/20 text-success border-success/30',
                   a.status === 'rejeitado' && 'bg-destructive/20 text-destructive border-destructive/30',
-                  a.status === 'pago' && 'bg-primary/20 text-primary border-primary/30'
+                  a.status === 'pago' && 'bg-primary/20 text-primary border-primary/30',
+                  a.status === 'cancelado' && 'bg-muted text-muted-foreground border-border'
                 )}
               >
                 {a.status}
@@ -69,6 +72,32 @@ export function AdiantamentosTable({
                     <XCircle className="h-4 w-4" />
                   </Button>
                 </div>
+              )}
+              {podeCancelarAdiantamento(a) && (
+                <ConfirmDialog
+                  titulo="Cancelar adiantamento aprovado?"
+                  descricao={
+                    <>
+                      O adiantamento de <strong>{fmt(a.valor_solicitado)}</strong> de{' '}
+                      {a.colaborador?.nome_completo ?? 'colaborador'} deixa de ser descontado na competência{' '}
+                      <strong>{a.competencia_desconto}</strong>. A solicitação e a aprovação continuam no histórico,
+                      marcadas como canceladas.
+                    </>
+                  }
+                  textoConfirmar="Cancelar adiantamento"
+                  textoCancelar="Manter aprovado"
+                  onConfirm={() => onUpdateStatus({ id: a.id, status: 'cancelado' })}
+                  trigger={
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      aria-label="Cancelar adiantamento aprovado"
+                      className="h-8 w-8 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+                    >
+                      <Ban className="h-4 w-4" />
+                    </Button>
+                  }
+                />
               )}
             </TableCell>
           </TableRow>
