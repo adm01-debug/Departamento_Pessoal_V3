@@ -51,15 +51,13 @@ export function usePonto(colaboradorId?: string) {
       if (batida && foto_base64 && navigator.onLine) {
         pontosService.validarBiometria(batida.id, colId, foto_base64)
           .then(resBio => {
-            if (resBio.valid) {
-              toast.success('Biometria validada com sucesso!');
-            } else {
-              toast.error('Atenção: Falha na validação biométrica!');
-            }
+            // QA-043: nao existe mais aprovacao/reprovacao automatica de
+            // identidade — a foto fica na fila de conferencia humana do RH.
+            toast.info(resBio.message ?? 'Foto registrada — identidade pendente de conferencia pelo RH.');
           })
           .catch(err => {
-            loggerService.error('Erro na validação biométrica', { colaboradorId }, err instanceof Error ? err : new Error(String(err)));
-            toast.error('Falha na validação biométrica. O registro de ponto não será validado.');
+            loggerService.error('Erro ao registrar a foto para conferencia', { colaboradorId }, err instanceof Error ? err : new Error(String(err)));
+            toast.warning('Foto nao enviada para conferencia — ponto registrado.');
           });
       }
 

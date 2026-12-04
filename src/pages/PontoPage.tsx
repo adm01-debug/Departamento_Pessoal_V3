@@ -308,7 +308,7 @@ export default function PontoPage() {
   const registrar = async (
     tipo: 'entrada' | 'saida_almoco' | 'retorno_almoco' | 'saida',
     options?: { foto_biometria_url?: string | null; foto_base64?: string | null }
-  ): Promise<{ biometriaValida?: boolean } | undefined> => {
+  ): Promise<{ biometriaPendente?: boolean } | undefined> => {
     setLoading(tipo);
     try {
       const geo = await captureGeo();
@@ -361,29 +361,27 @@ export default function PontoPage() {
       refetchRegistro();
       refetchBatidas();
 
-      // Validação biométrica real (achado da auditoria: o frontend nunca
-      // chamava validar-biometria — a barra de progresso sempre chegava a
-      // 100% e o ponto era registrado independente de qualquer checagem).
-      // O ponto NUNCA é bloqueado por falha de biometria (risco trabalhista
-      // de não registrar jornada efetivamente trabalhada); o resultado real
-      // é apenas reportado honestamente ao usuário e gravado na batida.
+      // QA-043: a foto vai para a fila de conferência humana do RH. Não existe
+      // verificação automática de identidade — o modelo de conversa recebia só
+      // a foto capturada e o "match" era palpite. O ponto NUNCA é bloqueado
+      // por isso (risco trabalhista de não registrar jornada trabalhada) e a
+      // tela não afirma mais identidade confirmada.
       if (options?.foto_base64 && batida?.id) {
         try {
           const bio = await pontoService.validarBiometria(batida.id, colab.id, options.foto_base64);
-          if (bio?.valid) {
-            toast.success('Identidade confirmada por biometria facial.');
-          } else {
-            toast.warning('Biometria não confirmou a identidade — ponto registrado, mas pendente de revisão pelo RH.');
-          }
-          return { biometriaValida: !!bio?.valid };
+          toast.info(
+            bio?.message ?? 'Foto registrada — identidade pendente de conferência pelo RH.',
+            { icon: '🕵️' }
+          );
+          return { biometriaPendente: true };
         } catch (bioErr) {
           void loggerService.error(
-            'Erro na validação biométrica',
+            'Erro ao registrar a foto para conferência',
             { colaboradorId: colab.id, batidaId: batida.id },
             bioErr instanceof Error ? bioErr : new Error(String(bioErr))
           );
-          toast.warning('Não foi possível validar a biometria agora — ponto registrado, revisão pendente.');
-          return { biometriaValida: undefined };
+          toast.warning('Não foi possível registrar a foto agora — ponto registrado, revisão pendente.');
+          return { biometriaPendente: true };
         }
       }
       return {};

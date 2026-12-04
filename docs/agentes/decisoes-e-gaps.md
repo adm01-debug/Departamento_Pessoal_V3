@@ -148,6 +148,32 @@ Não dá para verificar nenhuma das duas neste container: a suíte autenticada p
 `E2E_USER_*` e do Supabase real. Enquanto isso o `Playwright E2E` segue vermelho na `main` e **não é check
 obrigatório** — o merge não trava, mas nenhum teste de ponta a ponta protege o sistema.
 
+
+### QA-043 — Biometria do ponto: foto para conferencia humana (03/12/2026)
+
+**Decisao tomada e aplicada:** a validacao biometrica do ponto **deixou de ser automatica**. O sistema
+grava a foto e marca a batida como *pendente de conferencia humana do RH*. Nao existe mais
+aprovacao/reprovacao de identidade por software.
+
+**Por que:** a rotina `validar-biometria` mandava ao endpoint de chat (`api.deepseek.com`) **uma unica
+imagem** — a foto capturada. A foto de referencia ia apenas como texto, uma URL que o modelo nao busca.
+Logo o `match`/`confidence` era palpite do modelo, nao comparacao de rostos, e estava sendo exibido ao
+colaborador como "Identidade Confirmada!" e gravado como `biometria_status='valido'` em `batidas_ponto`,
+que e prova trabalhista.
+
+**O que mudou:** a rota nao chama mais nenhum provedor de IA e nao devolve campo que o front possa ler como
+autorizacao (`valid`/`confidence` sairam da resposta; restou `requerConferenciaHumana: true`). O nome do
+colaborador tambem deixou de ser lido. O ponto **nunca** foi bloqueado por biometria antes nem depois desta
+mudanca, entao nao existe batida que passou a ser aceita ou barrada — so o rotulo e o texto mudaram.
+
+**Efeito colateral bom:** nenhuma foto de rosto sai mais para o provedor de IA (LGPD art. 5, II). Restam as
+duas rotinas de OCR, tratadas na etapa 044.
+
+**Alternativas descartadas:** (a) *desligar* a foto — perde a conferencia humana que hoje existe e nao ha
+ganho; (b) *contratar* api de verificacao facial real — custo novo e contrato, precisa de orcamento do dono.
+Se o dono quiser (b) no futuro, e feature propria: troca o corpo de `validar-biometria` e volta a existir
+veredito automatico, agora legitimo.
+
 ### QA-030 — Papel por empresa: decisão pendente do dono (03/12/2026)
 
 `public.user_roles` é `(user_id, role)` — não tem dimensão de empresa, e `is_admin()` olha só essa tabela

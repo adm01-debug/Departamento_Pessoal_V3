@@ -38,7 +38,7 @@ interface PontoClockRegisterProps {
   onRegistrar: (
     tipo: 'entrada' | 'saida_almoco' | 'retorno_almoco' | 'saida',
     options?: { foto_biometria_url?: string | null; foto_base64?: string | null }
-  ) => Promise<{ biometriaValida?: boolean } | undefined>;
+  ) => Promise<{ biometriaPendente?: boolean } | undefined>;
   ultimoRegistro?: Tables<'batidas_ponto'>;
   // configuracoes_ponto.exige_reconhecimento_facial — antes o switch da
   // aba de Configurações não era consultado: a câmera abria sempre.
@@ -69,7 +69,7 @@ export function PontoClockRegister({
   const [showFaceScan, setShowFaceScan] = useState(false);
   const [scanProgress, setScanProgress] = useState(0);
   const [scanStage, setScanStage] = useState('');
-  const [scanOutcome, setScanOutcome] = useState<'confirmado' | 'pendente' | null>(null);
+  const [scanOutcome, setScanOutcome] = useState<'pendente' | null>(null);
   const [, setSelectedTipo] = useState<'entrada' | 'saida_almoco' | 'retorno_almoco' | 'saida' | null>(null);
   const [showConfetti, setShowConfetti] = useState(false);
   const [stream, setStream] = useState<MediaStream | null>(null);
@@ -234,13 +234,14 @@ export function PontoClockRegister({
     if (navigator.onLine) {
       setScanStage('Validando identidade...');
       setScanProgress(95);
-      // Ponto é sempre registrado (não bloqueamos a jornada por uma falha de
-      // biometria — risco trabalhista), mas o resultado real da validação
-      // agora é aguardado e refletido honestamente na tela e no toast, em
-      // vez de sempre exibir "Identidade Confirmada!" após um timer falso.
-      const outcome = await onRegistrar(tipo, { foto_biometria_url: fotoUrl, foto_base64: fotoBase64 });
+      // Ponto é sempre registrado (não bloqueamos a jornada por falha de
+      // biometria — risco trabalhista), mas a foto só é gravada e a tela
+      // nunca afirma identidade confirmada (QA-043).
+      await onRegistrar(tipo, { foto_biometria_url: fotoUrl, foto_base64: fotoBase64 });
       setScanProgress(100);
-      setScanOutcome(outcome?.biometriaValida ? 'confirmado' : 'pendente');
+      // QA-043: nao existe mais resultado confirmado — nenhuma comparacao
+      // automatica de rostos acontece; a foto fica para conferencia humana.
+      setScanOutcome('pendente');
       setShowConfetti(true);
       setTimeout(() => setShowConfetti(false), 5000);
       return;
@@ -468,11 +469,9 @@ export function PontoClockRegister({
               <p className="text-sm font-medium animate-pulse text-primary-glow">
                 {scanProgress < 100
                   ? scanStage || 'Analisando biometria...'
-                  : scanOutcome === 'confirmado'
-                    ? '✅ Identidade Confirmada!'
-                    : scanOutcome === 'pendente'
-                      ? '⚠️ Ponto registrado — biometria pendente de revisão'
-                      : '✅ Ponto Registrado!'}
+                  : scanOutcome === 'pendente'
+                    ? '⚠️ Ponto registrado — foto em conferência pelo RH'
+                    : '✅ Ponto Registrado!'}
               </p>
               <div className="flex items-center gap-2 justify-center text-[10px] text-slate-400">
                 <ShieldCheck className="h-3 w-3" />
