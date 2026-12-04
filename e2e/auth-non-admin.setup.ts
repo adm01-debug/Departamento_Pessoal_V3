@@ -4,10 +4,15 @@ import path from 'node:path';
 const AUTH_FILE = path.resolve('e2e/.auth/user-non-admin.json');
 
 const EMAIL = process.env.E2E_NON_ADMIN_EMAIL ?? 'user@teste.local';
-const PASSWORD_ENV = process.env.E2E_NON_ADMIN_PASSWORD;
-if (!PASSWORD_ENV)
-  throw new Error('E2E_NON_ADMIN_PASSWORD não definido — configure o secret (senha não fica no repo).');
-const PASSWORD: string = PASSWORD_ENV;
+// Etapa 100 do QA: validado dentro do setup (ver e2e/auth.setup.ts — o throw no
+// escopo de modulo impedia ate a listagem dos testes).
+const PASSWORD = process.env.E2E_NON_ADMIN_PASSWORD ?? '';
+const requirePassword = () => {
+  expect(
+    PASSWORD,
+    'E2E_NON_ADMIN_PASSWORD não definido — configure o secret (senha não fica no repo).'
+  ).toBeTruthy();
+};
 
 /**
  * Autentica um SEGUNDO usuário SEM privilégios de admin.
@@ -24,6 +29,7 @@ const PASSWORD: string = PASSWORD_ENV;
  * de bloqueio depende dele permanecer com role `user` padrão.
  */
 setup('autentica usuário não-admin', async ({ page }) => {
+  requirePassword();
   const tryLogin = async () => {
     await page.goto('/login');
     const emailInput = page.getByLabel(/e-?mail/i).first();

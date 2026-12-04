@@ -6,9 +6,16 @@ const AUTH_FILE = path.resolve('e2e/.auth/user.json');
 const AUTH_FILE_MOBILE = path.resolve('e2e/.auth/user-mobile.json');
 
 const EMAIL = process.env.E2E_USER_EMAIL ?? 'admin@teste.local';
-const PASSWORD_ENV = process.env.E2E_USER_PASSWORD;
-if (!PASSWORD_ENV) throw new Error('E2E_USER_PASSWORD não definido — configure o secret (senha não fica no repo).');
-const PASSWORD: string = PASSWORD_ENV;
+// Etapa 100 do QA: a senha e validada DENTRO do setup, nao no escopo de modulo.
+// Antes o throw aqui derrubava a importacao e `playwright test --list` respondia
+// "0 tests in 0 files" — indistinguivel de "nada para rodar".
+const PASSWORD = process.env.E2E_USER_PASSWORD ?? '';
+const requirePassword = () => {
+  expect(
+    PASSWORD,
+    'E2E_USER_PASSWORD não definido — configure o secret (senha não fica no repo).'
+  ).toBeTruthy();
+};
 const TOTP_SECRET = process.env.E2E_TOTP_SECRET;
 const SUPABASE_URL = process.env.VITE_SUPABASE_URL;
 const SUPABASE_KEY = process.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -164,6 +171,7 @@ async function waitForEmpresaStorage(page: Page): Promise<void> {
  * de browser SEPARADO por teste, gerando sessões Supabase independentes.
  */
 async function login(page: Page, file: string) {
+  requirePassword();
   await page.goto('/login');
 
   // Marca o GuidedTour como concluído ANTES de salvar o storageState:
