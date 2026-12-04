@@ -9,6 +9,7 @@ import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { mustWrite } from '../_shared/db-write.ts';
 import { captureException } from '../_shared/sentry.ts';
 
 const noStore = { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
@@ -142,7 +143,7 @@ Deno.serve(async (req) => {
       .single();
     if (insErr || !adi) throw insErr ?? new Error('Falha ao criar adiantamento');
 
-    await service.from('auditoria').insert({
+    await mustWrite('auditoria:ADIANTAMENTO_CRIADO', service.from('auditoria').insert({
       acao: 'ADIANTAMENTO_CRIADO',
       entidade: 'adiantamentos_salariais',
       entidade_id: adi.id,
@@ -155,7 +156,7 @@ Deno.serve(async (req) => {
         pct_aplicado: pctMax,
         limite_centavos: Number(limiteCentavos),
       },
-    });
+    }));
 
     return new Response(
       JSON.stringify({ success: true, id: adi.id }),

@@ -11,6 +11,7 @@ import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { mustWrite } from '../_shared/db-write.ts';
 import { requireAal2 } from '../_shared/aal2.ts';
 import { captureException } from '../_shared/sentry.ts';
 import {
@@ -187,14 +188,14 @@ Deno.serve(async (req) => {
     };
     const auditHash = await integrityHash(auditPayload);
 
-    await service.from('auditoria').insert({
+    await mustWrite('auditoria:CNAB_REMESSA_GERADA', service.from('auditoria').insert({
       acao: 'CNAB_REMESSA_GERADA',
       entidade: 'cnab_remessas',
       entidade_id: remessa.id,
       empresa_id,
       usuario_id: userId,
       dados_novos: { ...auditPayload, integrity_hash: auditHash },
-    });
+    }));
 
     const responseBody = {
       success: true,

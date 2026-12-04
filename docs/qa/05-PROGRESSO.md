@@ -729,12 +729,12 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **318** — Sincronizar a troca de empresa ativa entre as abas abertas _(Fase 3 — cenários)_ — onda 5 — alta — merge direto — depende de: —
   - evidência: `src/hooks/useEmpresaTabSync.ts` criado — ouve `storage` só para `empresa-storage`, compara o id antes de `rehydrate()` (evita laço), remove as chaves de tenant com o mesmo predicado de `trocarEmpresa` e avisa com `toast.info`. Montado uma vez em `src/App.tsx:190`. Teste `src/hooks/__tests__/useEmpresaTabSync.test.tsx` 5/5. `eslint` e `tsc` limpos.
-- [ ] **189** — Criar o helper de escrita obrigatória das Edge Functions e aplicá-lo às cinco auditorias "bloqueantes" que ignoram o erro do insert — onda 5 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **190** — Dar tratamento de erro padrão às mutations do front criando o `onError` global do MutationCache — onda 5 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **191** — Fazer as exclusões do dossiê do colaborador avisarem quando falham — onda 5 — alta — merge direto — depende de: 190
-  - evidência:
+- [x] **189** — Criar o helper de escrita obrigatória das Edge Functions e aplicá-lo às cinco auditorias "bloqueantes" que ignoram o erro do insert — onda 5 — média — merge direto — depende de: —
+  - evidência: `supabase/functions/_shared/db-write.ts` criado com `mustWrite` e `tryWrite`; `db-write.test.ts` 4/4 (`deno test --no-lock`). As cinco auditorias passaram a usar `mustWrite('<acao>', service.from('auditoria').insert({...}))`: `cnab-remessa:191`, `fgts-digital:176`, `dctfweb:147`, `adiantamento-salarial:146`, `emprestimo-consignado:171`. `deno check --no-lock` limpo nas cinco. Efeito: insert recusado vira 500 explícito pelo catch existente, em vez de sucesso silencioso.
+- [x] **190** — Dar tratamento de erro padrão às mutations do front criando o `onError` global do MutationCache — onda 5 — média — merge direto — depende de: —
+  - evidência: `MutationCache` instalado em `src/lib/queryClient.ts:21-34` (o plano citava `QueryProvider.tsx:23`, mas os dois clients foram unificados antes — hoje `QueryProvider` só repassa o de `@/lib/queryClient`). A guarda `if (mutation.options.onError) return;` evita toast duplicado; cada erro vira log `MUTATION_UNHANDLED` com `safeErrorMessage`. Teste `src/providers/__tests__/QueryProvider.mutationCache.test.tsx` 2/2 (toast uma vez sem onError local; zero com onError local). `tsc` e `eslint` limpos.
+- [x] **191** — Fazer as exclusões do dossiê do colaborador avisarem quando falham — onda 5 — alta — merge direto — depende de: 190
+  - evidência: as quatro mutations de `src/hooks/useColaboradorDetalhes.ts` ganharam `onError: erroAoExcluir` (`:48, :83, :154, :244`), que emite `toast.error(safeErrorMessage(e, 'Não foi possível excluir o registro.'))`. Os quatro consumidores trocaram `excluir.mutate(id)` por `mutateAsync(id).catch(() => {})` (toast já saiu no hook): `EmergenciaTab.tsx:201`, `DependentesTab.tsx:182`, `AnotacoesTab.tsx:108`, `ContasBancariasTab.tsx:280`. 4 testes novos no bloco "exclusões avisam quando o banco recusa" — `useColaboradorDetalhes.test.ts` 62/62.
 - [ ] **192** — Limitar a concorrência e paginar a leitura de holerites em distribuir-holerites — onda 5 — alta — merge direto — depende de: —
   - evidência:
 - [ ] **193** — Impedir reenvio de holerite por WhatsApp fazendo o claim da linha antes de chamar o provedor — onda 5 — alta — merge direto — depende de: 192

@@ -11,6 +11,7 @@ import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { mustWrite } from '../_shared/db-write.ts';
 import { captureException } from '../_shared/sentry.ts';
 
 const noStore = { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
@@ -172,7 +173,7 @@ Deno.serve(async (req) => {
       },
     });
 
-    await service.from('auditoria').insert({
+    await mustWrite('auditoria:FGTS_DIGITAL_GERADA', service.from('auditoria').insert({
       acao: 'FGTS_DIGITAL_GERADA',
       entidade: 'guias_fgts_digital',
       entidade_id: guia.id,
@@ -186,7 +187,7 @@ Deno.serve(async (req) => {
         protocolo,
         payload_sha256: payloadHash,
       },
-    });
+    }));
 
     return new Response(
       JSON.stringify({

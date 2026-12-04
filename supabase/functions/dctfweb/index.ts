@@ -10,6 +10,7 @@ import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { mustWrite } from '../_shared/db-write.ts';
 import { captureException } from '../_shared/sentry.ts';
 
 const noStore = { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
@@ -143,7 +144,7 @@ Deno.serve(async (req) => {
       .single();
     if (insErr || !decl) throw insErr ?? new Error('Falha ao gerar DCTFWeb');
 
-    await service.from('auditoria').insert({
+    await mustWrite('auditoria:DCTFWEB_GERADA', service.from('auditoria').insert({
       acao: 'DCTFWEB_GERADA',
       entidade: 'dctfweb_declaracoes',
       entidade_id: decl.id,
@@ -156,7 +157,7 @@ Deno.serve(async (req) => {
         total_fgts_centavos: p.total_fgts_centavos,
         payload_sha256: payloadHash,
       },
-    });
+    }));
 
     return new Response(
       JSON.stringify({
