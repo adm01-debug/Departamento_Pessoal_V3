@@ -995,3 +995,37 @@ sem relação com esta mudança · `tsc` 53 herdados, nenhum nos arquivos ·
 **Dependência.** O insert/update/delete passam pelas policies da etapa 159
 (`sst_riscos_ambientais_*`, commit `2ecae4ded3`), que **ainda não foram
 aplicadas** em produção — enquanto isso, a tela mostra erro de RLS ao salvar.
+
+### QA-162 — Registrar laudo de SST emitido fora do sistema na aba Programas
+
+**Decisão.** PCMSO, LTCAT e PPP normalmente vêm de clínica ou engenheiro
+externo, e a aba só sabia abrir `arquivo_url`. Criados `sstProgramaService`
+(BaseService sobre `sst_programas`) e `useSstProgramas` (`useGenericCrud`); a aba
+ganhou "Registrar programa" com tipo (PGR/PCMSO/LTCAT/PPP), título, emissão,
+validade, responsável técnico, registro profissional, versão e arquivo.
+
+**Arquivo.** Reutiliza o bucket `sst-programas` (policies de
+`20260717194148_be3ab915`), com path `<empresa_id>/<tipo>/<ts>-<arquivo>`
+sanitizado, mesmo formato de `gerar-ltcat-os`. Sem arquivo novo na edição, a
+chave anterior é mantida.
+
+**Rastreabilidade.** Editar/excluir só aparece quando `gerado_por` é nulo — no
+laudo do próprio sistema o botão fica desabilitado com o `title` explicando o
+motivo. A policy de DELETE (etapa 161) não filtra por `gerado_por`; a regra vive
+na tela, como o plano desenha.
+
+**Armadilhas.** `Insertable<T>` vem de `@/integrations/supabase/database.types`,
+não de `types.ts`. O `Input type="date"` do app é o `DatePicker` (botão +
+popover), então o teste precisa mockar `@/components/ui/input` — `fireEvent`
+sobre `<input type="date">` não funciona no jsdom.
+
+**Provas.** `SSTProgramasTab.test.tsx` = **7/7** (botão presente; cadastro com
+campos digitados; recusa sem título/validade; upload no path da empresa com nome
+sanitizado e `arquivo_url` gravada; laudo com `gerado_por` sem editar/excluir;
+edição pelo id e exclusão só após confirmação; erro da consulta com "tentar
+novamente") · regressão SST **54/56** (2 falhas de `SSTResumoTab.test.tsx`, não
+rastreado de outro agente) · `tsc` 53 herdados · `eslint` 0 erros.
+
+**Dependência.** Escrita depende das policies da etapa 161
+(`20261203210300_sst_programas_rls_por_empresa.sql`, commit `2ecae4ded3`), que
+**ainda não foram aplicadas** em produção.

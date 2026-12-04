@@ -663,8 +663,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência: `sstRiscoService` + `useSstRiscos` (useGenericCrud) e CRUD completo em `SSTRiscosTab` (novo/editar/excluir + dialogo + estado de erro); `SSTRiscosTab.test.tsx` 6/6; regressao SST 55/57 (2 falhas herdadas de arquivo nao rastreado); tsc/eslint limpos. Insert depende da migration da 159 aplicada. Ver QA-160.
 - [ ] **161** — Criar as policies de escrita por empresa na tabela de programas de SST — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **162** — Permitir cadastrar e editar programa de SST emitido fora do sistema na aba Programas — onda 4 — média — merge direto — depende de: 161
-  - evidência:
+- [x] **162** — Permitir cadastrar e editar programa de SST emitido fora do sistema na aba Programas — onda 4 — média — merge direto — depende de: 161
+  - evidência: `sstProgramaService` + `useSstProgramas`; aba Programas ganha "Registrar programa" com upload no bucket `sst-programas` e editar/excluir so para `gerado_por` nulo; `SSTProgramasTab.test.tsx` 7/7; regressao SST 54/56 (2 herdadas); tsc/eslint limpos. Escrita depende da migration da 161 aplicada. Ver QA-162.
 - [ ] **163** — Parar de afirmar quais NRs são obrigatórias para a empresa sem olhar o dado da empresa — onda 4 — média — merge direto — depende de: 160
   - evidência:
 - [ ] **164** — Criar a RPC que remove perfil de usuário e liberá-la no gateway — onda 4 — alta — APROVAÇÃO DO DONO — depende de: —
