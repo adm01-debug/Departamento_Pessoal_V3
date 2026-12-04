@@ -681,7 +681,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **171** — Permitir apagar cadastro duplicado de colaborador, só para admin e só sem histórico — onda 4 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **172** — Permitir corrigir uma medida disciplinar ainda em rascunho — onda 4 — média — merge direto — depende de: —
+- [x] **172** — Permitir corrigir uma medida disciplinar ainda em rascunho — onda 4 — média — merge direto — depende de: —
+  - evidência: O corpo do diálogo de criação foi extraído para `MedidaFormFields` (+ `medidaFormConstants` com `tipoLabels`/`artigosCLT`/`initialForm`), sem nenhum campo alterado — criação e edição usam o mesmo formulário. `MedidaEditarDialog` liga o hook morto `useAtualizarMedidaDisciplinar` e só libera o botão com `podeEditarMedida` (rascunho ou status nulo **e** sem `colaborador_ciente` **e** sem `assinado_em`); fora disso o lápis fica desabilitado com `motivoBloqueioEdicao` no tooltip. Colaborador fica travado na edição (trocar a pessoa reescreveria a medida de outro) e a sugestão CLT (que consulta a `sugerirProximaMedida`) não é chamada. Lápis na linha da tabela (desktop e mobile). `medidaEdicao.test.ts` 13/13, `MedidasTable.test.tsx` 8/8, eslint e `tsc` limpos.
   - evidência:
 - [ ] **173** — Permitir corrigir o empréstimo consignado enquanto nenhuma parcela foi paga — onda 4 — média — merge direto — depende de: —
   - evidência:
