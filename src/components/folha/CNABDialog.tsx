@@ -147,7 +147,13 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
     const operationVersion = ++operationVersionRef.current;
     setLoading(true);
     try {
-      const content = await cnabService.generateCNAB240(empresaId, folhaId);
+      // QA-069: com a flag ligada, a remessa passa pela edge `cnab-remessa`
+      // (MFA, teto de valor/itens, sequencial atômico, auditoria com hash) e
+      // devolve o mesmo texto CNAB240 para download.
+      const content =
+        import.meta.env.VITE_PAGAMENTO_VIA_EDGE === 'true'
+          ? await cnabService.generateCNAB240ViaEdge(empresaId, folhaId)
+          : await cnabService.generateCNAB240(empresaId, folhaId);
       if (
         !openRef.current ||
         empresaAtualIdRef.current !== empresaId ||

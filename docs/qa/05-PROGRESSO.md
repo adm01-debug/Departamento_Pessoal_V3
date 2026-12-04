@@ -382,7 +382,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **068** — Criar o ponto de chamada das edges de pagamento (cnab-remessa, pix-lote) atrás de flag — onda 2 — alta — merge direto — depende de: —
   - evidência:
-- [ ] **069** — Passar a geração de remessa CNAB pela edge cnab-remessa (atrás da flag) — onda 2 — alta — merge direto — depende de: 068
+- [x] **069** — Passar a geração de remessa CNAB pela edge cnab-remessa (atrás da flag) — onda 2 — alta — merge direto — depende de: 068
   - evidência:
 - [ ] **070** — Passar o lote PIX pela edge pix-lote, com criação e aprovação separadas — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 068
   - evidência:

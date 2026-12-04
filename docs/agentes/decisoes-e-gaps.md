@@ -900,3 +900,37 @@ omissão da `idempotency_key`, 403 de AAL2 virando `code`, tradução das mensag
 arquivo (53 no total, todos herdados; baseline 70) · `eslint` = 0 erros ·
 `grep -c "cnab-remessa\|pix-lote" src/services/edgeFunctionsService.ts` = **4**
 (antes: 0).
+
+## QA-069 — Remessa CNAB pela edge `cnab-remessa`, atrás de flag (etapa 069)
+
+**Problema.** Com a flag desligada, a remessa continuava saindo do navegador sem
+MFA, sem teto de itens/valor, com sequencial por MAX+1 e sem auditoria bloqueante.
+A montagem do arquivo e a decisão de autorizar/limitar/numerar estavam no mesmo
+lugar — o cliente.
+
+**O que foi feito.** Extraí do `generateCNAB240` (sem reescrever a lógica) três
+peças reutilizáveis: `padCnab`, `formatAmountCnab`, `formatarCnab240(...)`, mais
+`montarFavorecidosRemessa(folhaId, dataPagamento)` que produz itens exatamente no
+contrato da edge (centavos inteiros, CPF só dígitos, data `YYYY-MM-DD`). O novo
+`cnabService.generateCNAB240ViaEdge` chama `montarFavorecidosRemessa`, invoca
+`edgeFunctionsService.cnabRemessa` com `Idempotency-Key` derivada de
+`(empresaId, folhaId)` — clique repetido devolve a mesma remessa em vez de
+reservar outro sequencial —, relê a remessa para pegar `sequencial_arquivo` e o
+CNPJ, e formata com o **mesmo** `formatarCnab240`. `CNABDialog.tsx` escolhe o
+caminho por `import.meta.env.VITE_PAGAMENTO_VIA_EDGE === 'true'`.
+
+**O que NÃO mudou.** Layout FEBRABAN (posições e preenchimento), o guard de
+idempotência do cliente (continua, e se soma ao da edge), o CNAB400 e a UI. A
+flag nasce `false` — produção segue pelo caminho antigo até decisão do dono.
+
+**Provas.** `cnabService.edge.test.ts` = **6/6** (todas as linhas com 240
+posições; sequencial reservado no header e no trailer; centavos somados sem
+perda; acento removido; itens gravados com valor em reais e data ISO; 403 de
+AAL2 traduzido para "concluir a verificação em duas etapas" **sem nenhuma
+escrita**) · regressão `cnabService.test.ts` + `cnabLayoutService.test.ts` =
+**52/52** · `tsc --noEmit` sem erro em `cnabService`/`CNABDialog` (53 herdados;
+baseline 70) · `eslint` = 0 erros.
+
+**Risco.** Ligar a flag sem usuário com MFA deixa de gerar remessa — por isso
+ligar em produção é a etapa 071, decisão do dono. Reverter = desligar a flag na
+Vercel.

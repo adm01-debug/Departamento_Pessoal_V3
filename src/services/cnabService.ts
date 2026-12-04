@@ -3,6 +3,7 @@ import { formatDateLocalISO } from '@/utils/dateLocal';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { cnabConfiguracaoSchema } from '@/schemas/workflowsPremiacoesCnab';
 import { validarCPF } from '@/lib/documentos';
+import { edgeFunctionsService, mensagemPagamento, type ItemCnabRemessa } from '@/services/edgeFunctionsService';
 
 export interface CNABConfig {
   banco_codigo: string;
@@ -54,6 +55,12 @@ interface ContaBancariaRecord {
   pix_chave?: string;
   pix_tipo?: string;
   principal?: boolean;
+}
+
+/** Um favorecido da folha apto a pagamento, no contrato da edge `cnab-remessa`. */
+export interface FavorecidoRemessa extends ItemCnabRemessa {
+  tem_pix: boolean;
+  banco_codigo: string;
 }
 
 interface CnabItemRecord {
@@ -157,6 +164,255 @@ async function limparItensRemessa(remessaId: string): Promise<void> {
     .delete()
     .eq('remessa_id', remessaId);
   if (error) throw error;
+}
+
+// ─── Peças puras do CNAB240 (QA-069) ────────────────────────────────────────
+// O caminho por edge formata o arquivo com ESTAS funções — não existe um segundo
+// formatador. Layout FEBRABAN posicional: qualquer mudança aqui muda o arquivo.
+
+const padCnab = (val: unknown, len: number, char = ' ', side: 'left' | 'right' = 'right') => {
+  // CNAB é ASCII posicional: diacríticos viram 2+ bytes em UTF-8 e deslocariam
+  // todos os campos seguintes — remove antes de medir.
+  const s = String(val || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^\x20-\x7E]/g, '')
+    .substring(0, len);
+  return side === 'right' ? s.padEnd(len, char) : s.padStart(len, char);
+};
+
+/** Valor em centavos, 15 dígitos — QA-r4: `Math.trunc` perdia 1 centavo. */
+const formatAmountCnab = (val: number) => padCnab(Math.round(val * 100), 15, '0', 'left');
+
+/**
+ * Documentos de uma remessa já gravada (edge `cnab-remessa` cria a remessa e os
+ * itens; a formatação é do cliente). Devolve a CNPJ da empresa e o sequencial.
+ */
+async function dadosRemessaParaArquivo(remessaId: string): Promise<{ cnpjEmpresa: string; sequencial: number }> {
+  const { data, error } = await (supabase.from('cnab_remessas') as unknown as QueryBuilderType)
+    .select('empresa_id, banco_codigo, sequencial_arquivo')
+    .eq('id', remessaId)
+    .maybeSingle();
+  if (error) throw error;
+  const rec = data as { empresa_id?: string; sequencial_arquivo?: number | string } | null;
+  if (!rec?.empresa_id || rec.sequencial_arquivo == null) {
+    throw new Error('Remessa não encontrada para montar o arquivo.');
+  }
+  const { data: empresaRow, error: empresaError } = await supabase
+    .from('empresas')
+    .select('cnpj')
+    .eq('id', rec.empresa_id)
+    .maybeSingle();
+  if (empresaError) throw empresaError;
+  const cnpjEmpresa = onlyDigits((empresaRow as DataRecord | null)?.cnpj ?? '');
+  if (!/^\d{14}$/.test(cnpjEmpresa) || /^0+$/.test(cnpjEmpresa)) {
+    throw new Error('CNPJ da empresa ausente ou inválido — regularize o cadastro antes de gerar a remessa.');
+  }
+  return { cnpjEmpresa, sequencial: Number(rec.sequencial_arquivo) };
+}
+
+/**
+ * Formata o CNAB240 de uma remessa que a edge `cnab-remessa` já reservou e
+ * gravou. `favorecidos` vem de `montarFavorecidosRemessa` — o mesmo dado que foi
+ * enviado à edge, para que posições e valores batam com o que foi auditado.
+ */
+export function formatarCnab240(params: {
+  config: CNABConfig;
+  sequencial: number;
+  cnpjEmpresa: string;
+  remessaId: string;
+  favorecidos: FavorecidoRemessa[];
+  dataPagamento: string;
+}): { conteudo: string; itens: DataRecord[]; totalCentavos: number } {
+  const { config, sequencial, cnpjEmpresa, remessaId, favorecidos } = params;
+  const pad = padCnab;
+  const formatAmount = formatAmountCnab;
+  const dateStr = params.dataPagamento.split('-').reverse().join(''); // DDMMAAAA — FEBRABAN
+  const timeStr = new Date().toTimeString().slice(0, 8).replace(/:/g, '');
+  const lines: string[] = [];
+  const itens: DataRecord[] = [];
+  let detailSequence = 1;
+  let totalCentavos = 0;
+
+  lines.push(
+    (pad(config.banco_codigo, 3, '0', 'left') +
+      '00000' +
+      pad('', 9) +
+      '2' +
+      pad(cnpjEmpresa, 14, '0', 'left') +
+      pad(config.convenio, 20) +
+      pad(config.agencia, 5, '0', 'left') +
+      pad(config.agencia_digito || '', 1) +
+      pad(config.conta, 12, '0', 'left') +
+      pad(config.conta_digito, 1) +
+      ' ' +
+      pad(config.nome_empresa || 'EMPRESA', 30) +
+      pad('BANCO', 30) +
+      pad('', 10) +
+      '1' +
+      dateStr +
+      timeStr +
+      pad(sequencial, 6, '0', 'left') +
+      '081' +
+      '00000' +
+      pad('', 69)).padEnd(240, ' ')
+  );
+
+  lines.push(
+    (pad(config.banco_codigo, 3, '0', 'left') +
+      '0001' +
+      '1' +
+      'C' +
+      '30' +
+      '01' +
+      '040' +
+      ' ' +
+      '2' + // tipo inscrição: 2 = CNPJ
+      pad(cnpjEmpresa, 14, '0', 'left') +
+      pad(config.convenio, 20) +
+      pad(config.agencia, 5, '0', 'left') +
+      pad(config.agencia_digito || '', 1) +
+      pad(config.conta, 12, '0', 'left') +
+      pad(config.conta_digito, 1) +
+      ' ' +
+      pad(config.nome_empresa || 'EMPRESA', 30) +
+      pad('', 40) +
+      pad('', 30) +
+      pad('', 5) +
+      pad('', 15) +
+      pad('', 20) +
+      pad('', 5) +
+      pad('', 3) +
+      pad('', 2) +
+      dateStr +
+      pad('', 10)).padEnd(240, ' ')
+  );
+
+  for (const f of favorecidos) {
+    const valorCentavos = f.valor_centavos;
+    const valor = valorCentavos / 100;
+    totalCentavos += valorCentavos;
+    const seuNumero = `${remessaId.substring(0, 8)}-${detailSequence}`;
+
+    itens.push({
+      remessa_id: remessaId,
+      colaborador_id: f.colaborador_id ?? null,
+      folha_item_id: f.folha_item_id ?? null,
+      nome_favorecido: f.nome_favorecido,
+      cpf_cnpj_favorecido: f.cpf_cnpj_favorecido,
+      valor_pagamento: valor,
+      data_pagamento: params.dataPagamento,
+      seu_numero: seuNumero,
+      status: 'processando',
+    });
+
+    lines.push(
+      (pad(config.banco_codigo, 3, '0', 'left') +
+        '00013' +
+        pad(detailSequence++, 5, '0', 'left') +
+        'A' +
+        '000' +
+        '000' +
+        pad(f.banco_codigo || '000', 3, '0', 'left') +
+        pad(f.agencia_favorecido || '', 5, '0', 'left') +
+        pad('', 1) +
+        pad(f.conta_favorecido || '', 12, '0', 'left') +
+        pad('', 1) +
+        ' ' +
+        pad(f.nome_favorecido, 30) +
+        pad(seuNumero, 20) +
+        dateStr +
+        'BRL' +
+        pad('', 15, '0') +
+        formatAmount(valor) +
+        pad('', 20) +
+        pad('', 8, '0') +
+        pad('', 15, '0') +
+        pad('', 40) +
+        '00' +
+        pad('', 10)).padEnd(240, ' ')
+    );
+  }
+
+  lines.push(
+    (pad(config.banco_codigo, 3, '0', 'left') +
+      '00015' +
+      pad('', 9) +
+      pad(detailSequence + 1, 6, '0', 'left') +
+      pad(totalCentavos, 18, '0', 'left') +
+      pad('', 18, '0') +
+      pad('', 6) +
+      pad('', 165) +
+      pad('', 10)).padEnd(240, ' ')
+  );
+
+  lines.push(
+    (pad(config.banco_codigo, 3, '0', 'left') +
+      '99999' +
+      pad('', 9) +
+      '000001' +
+      pad(lines.length + 1, 6, '0', 'left') +
+      pad('', 6, '0') +
+      pad('', 205)).padEnd(240, ' ')
+  );
+
+  return { conteudo: lines.join('\r\n'), itens, totalCentavos };
+}
+
+/**
+ * Lê os dados que a remessa precisa e devolve os favorecidos no contrato da edge.
+ * Só entra quem tem conta principal cadastrada — a mesma regra do caminho
+ * antigo, para que o arquivo não perca ninguém.
+ */
+export async function montarFavorecidosRemessa(folhaId: string, dataPagamento: string): Promise<FavorecidoRemessa[]> {
+  const { data: itens, error: hError } = await supabase
+    .from('folha_itens')
+    .select(
+      `
+      *,
+      colaborador:colaboradores(id, nome_completo, cpf)
+    `
+    )
+    .eq('folha_id', folhaId);
+  if (hError) throw hError;
+  if (!itens?.length) throw new Error('Nenhum pagamento encontrado para gerar CNAB.');
+
+  const typedItens = itens as FolhaItemRecord[];
+  const { data: contas, error: cError } = await supabase
+    .from('contas_bancarias')
+    .select('*')
+    .in('colaborador_id', typedItens.map((i) => i.colaborador_id))
+    .eq('principal', true);
+  if (cError) throw cError;
+  const typedContas = (contas as ContaBancariaRecord[]) || [];
+
+  const favorecidos: FavorecidoRemessa[] = [];
+  for (const item of typedItens) {
+    const conta = typedContas.find((c) => c.colaborador_id === item.colaborador_id);
+    if (!conta) continue;
+    const cpf = onlyDigits(item.colaborador?.cpf ?? '');
+    if (!cpf) continue;
+    favorecidos.push({
+      colaborador_id: item.colaborador_id,
+      folha_item_id: item.id,
+      nome_favorecido: item.colaborador?.nome_completo ?? '',
+      cpf_cnpj_favorecido: cpf,
+      banco_favorecido: conta.banco_codigo,
+      agencia_favorecido: conta.agencia,
+      conta_favorecido: conta.conta,
+      valor_centavos: Math.round(Number(item.total_liquido) * 100),
+      data_pagamento: dataPagamento,
+      tem_pix: Boolean(conta.pix_chave),
+      banco_codigo: conta.banco_codigo,
+    });
+  }
+
+  if (favorecidos.length === 0) {
+    throw new Error(
+      'Nenhum colaborador da folha tem conta bancária principal cadastrada — a remessa sairia sem favorecidos.'
+    );
+  }
+  return favorecidos;
 }
 
 export const cnabService = {
@@ -549,6 +805,76 @@ export const cnabService = {
       .eq('status', 'processando');
 
     return fullFile;
+  },
+
+  /**
+   * CNAB240 pelo caminho do servidor (etapa 069, flag `VITE_PAGAMENTO_VIA_EDGE`).
+   *
+   * A edge `cnab-remessa` é quem autoriza (RH + AAL2), aplica o teto de itens e
+   * de valor, reserva o sequencial de forma atômica e audita com hash. Ela não
+   * devolve o arquivo: devolve o `sequencial_arquivo` e o id da remessa, que
+   * este método usa para formatar as linhas com o mesmo formatador de sempre.
+   */
+  async generateCNAB240ViaEdge(empresaId: string, folhaId: string): Promise<string> {
+    const config = await this.getConfig(empresaId);
+    if (!config) throw new Error('Configuração CNAB não encontrada para esta empresa.');
+
+    const dataPagamento = formatDateLocalISO(new Date());
+    const favorecidos = await montarFavorecidosRemessa(folhaId, dataPagamento);
+
+    let reserva;
+    try {
+      reserva = await edgeFunctionsService.cnabRemessa({
+        empresaId,
+        bancoCodigo: config.banco_codigo,
+        itens: favorecidos,
+        // Clique repetido na mesma folha devolve a mesma remessa em vez de
+        // reservar um segundo sequencial.
+        idempotencyKey: `cnab240-${empresaId}-${folhaId}`,
+      });
+    } catch (err) {
+      throw new Error(mensagemPagamento(err), { cause: err });
+    }
+    if (!reserva?.id) throw new Error('A remessa não foi registrada no servidor. Tente novamente.');
+
+    const { cnpjEmpresa, sequencial } = await dadosRemessaParaArquivo(reserva.id);
+    const { conteudo, itens, totalCentavos } = formatarCnab240({
+      config,
+      sequencial,
+      cnpjEmpresa,
+      remessaId: reserva.id,
+      favorecidos,
+      dataPagamento,
+    });
+
+    // A edge já gravou os itens; reescrever evita duplicidade e garante que o
+    // valor gravado é o mesmo que saiu no arquivo.
+    await limparItensRemessa(reserva.id);
+    if (itens.length > 0) {
+      const { error: itensError } = await (supabase.from('cnab_itens') as unknown as QueryBuilderType).insert(
+        validateTablePayload('cnab_itens', itens, 'cnabService:cnab_itens')
+      );
+      if (itensError) throw itensError;
+    }
+
+    const { error: updateError } = await (supabase.from('cnab_remessas') as unknown as QueryBuilderType)
+      .update(
+        validateTablePayload(
+          'cnab_remessas',
+          {
+            arquivo_remessa: conteudo,
+            status: 'enviado',
+            valor_total: totalCentavos / 100,
+            total_pagamentos: itens.length,
+          } as Partial<CnabRemessaRecord>,
+          'cnabService:cnab_remessas'
+        )
+      )
+      .eq('id', reserva.id)
+      .eq('empresa_id', empresaId);
+    if (updateError) throw updateError;
+
+    return conteudo;
   },
 
   async parseRetornoCNAB(empresaId: string, fileContent: string) {
