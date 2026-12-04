@@ -154,8 +154,28 @@ trocar pelo pooler, nenhum dos quatro auditores roda de verdade no CI; `validate
 canônico dependem do merge. — PR #965
   - evidência:
 - [ ] **032** — Fazer o OCR resolver o dono do documento no banco antes de assinar a URL — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: —
+  - evidência: `supabase/functions/OCR/authz.ts` (novo) resolve o dono NO BANCO antes de assinar — `documentos`: empresa = 1º
+segmento do caminho (mesma regra das policies do bucket) e a linha de `documentos` tem de existir com `storage_path` igual e
+a mesma `empresa_id`; `documentos-admissao`: empresa sai de `admissoes.empresa_id`, aceitando `admissao_<id>/…` (legado) e
+`<empresa_id>/admissao/<id>/…` (vigente). Depois `requireRh(admin, userId, empresaId)` (`_shared/authz.ts:100`), com o próprio
+candidato da admissão autorizado. Caminho sem empresa, sem linha, com `..` ou bucket fora da allowlist → 403/400 (fail-closed).
+O `createSignedUrl` com service_role continua DEPOIS da autorização. `deno test --allow-env --frozen --node-modules-dir=false
+supabase/functions/OCR/` → **11 passed, 0 failed** (própria empresa/RH 200; outra empresa 403; sem papel 403; caminho sem empresa
+403; bucket não permitido; admissão legada e vigente; admissão de outra empresa 403; candidato 200; admissão inexistente 403;
+`..` 400; extração de `admissao_id`). `deno check supabase/functions/OCR/index.ts` limpo. `ALLOWED_BUCKETS` (l.18) e o rate limit
+(l.92) intocados; `verify_jwt` segue o padrão (a função exige `Bearer` explicitamente, l.69-72). **Falta:** deploy pelo
+`canonical-edge-functions.yml` depois do merge (mudança de autorização ⇒ regra 8) e o `curl` de dois tenants, que precisa de
+JWT real e não roda daqui. — PR #965
   - evidência:
 - [ ] **033** — Fechar o único caminho que resta no OCR (bucket `documentos-admissao`) e travar a regressão com teste — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 032
+  - evidência: o bucket `documentos-admissao` passou a ser resolvido por `admissao_id` no servidor (`authz.ts`,
+`admissaoIdDoPath` + consulta a `admissoes`), aceitando os dois formatos de caminho — é o padrão de `gerar-holerite/index.ts:49-52`
+(recebe id, busca a linha, autoriza, lê), sem criar policy nenhuma em `documentos-admissao` (a ausência é deliberada, de
+`20261117193000:38-41`). O contrato HTTP do front não mudou: `src/pages/DocumentosPage.tsx:185` só usa `documentos`, e
+`src/hooks/useDocumentOCR.ts:83` fala com `process-document-ocr`, não com o OCR. A regressão está travada por
+`supabase/functions/OCR/authz.test.ts` (dentro de `supabase/functions/`, o diretório que o `deno test` do CI varre): 11 casos,
+3 deles só sobre caminho de outra empresa/sem dono. **Falta:** `deno test` só roda em CI após o merge; e o `curl` com JWT de
+dois tenants para `documentos-admissao` (precisa de dado real). — PR #965
   - evidência:
 - [ ] **034** — Exigir papel de RH, e não só vínculo com a empresa, nas quatro Edge Functions que escrevem com service_role — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
