@@ -27,6 +27,7 @@ import {
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { loggerService } from '@/services/loggerService';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { csvEscapeCell } from '@/utils/csv';
 
@@ -330,6 +331,13 @@ export default function ContratosGeradosPage() {
                 <Skeleton key={i} className="h-12 w-full" />
               ))}
             </div>
+          ) : contratosQuery.isError ? (
+            <EstadoErroConsulta
+              data-testid="contratos-erro"
+              titulo="Não foi possível carregar os contratos gerados"
+              descricao="A lista de contratos não chegou. Isto não significa que nenhum contrato tenha sido gerado."
+              onTentarNovamente={carregar}
+            />
           ) : filtrados.length === 0 ? (
             <p className="text-center text-sm text-muted-foreground py-10">
               Nenhum contrato encontrado com os filtros atuais.

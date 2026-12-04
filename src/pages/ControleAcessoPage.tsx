@@ -14,6 +14,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { controleAcessoService } from '@/services/controleAcessoService';
 import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { toast } from 'sonner';
 import { Plus, MapPin, Fingerprint, LogIn, LogOut } from 'lucide-react';
 
@@ -23,7 +24,7 @@ export default function ControleAcessoPage() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ colaborador_id: '', tipo: 'entrada', metodo: 'manual', local: '', area: '' });
 
-  const { data: registros = [], isLoading } = useQuery({
+  const { data: registros = [], isLoading, isError, refetch } = useQuery({
     queryKey: ['controle_acesso', empresaAtual?.id],
     queryFn: () => controleAcessoService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -183,6 +184,13 @@ export default function ControleAcessoPage() {
 
         {isLoading ? (
           <Spinner />
+        ) : isError ? (
+          <EstadoErroConsulta
+            data-testid="controle-acesso-erro"
+            titulo="Não foi possível carregar os registros de acesso"
+            descricao="A lista de acessos não chegou. Isto não significa que ninguém tenha registrado entrada ou saída."
+            onTentarNovamente={() => void refetch()}
+          />
         ) : (
           <Card>
             <Table>

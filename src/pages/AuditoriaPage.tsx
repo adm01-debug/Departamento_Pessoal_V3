@@ -5,6 +5,7 @@ import { PageLayout } from '@/components/layout';
 import { DataTableToolbar } from '@/components/ui/data-table-toolbar';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { EmptyList } from '@/components/ui/empty-state';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { Spinner } from '@/components/ui/spinner';
 import { Badge } from '@/components/ui/badge';
 import { auditoriaService } from '@/services/auditoriaService';
@@ -54,7 +55,7 @@ export default function AuditoriaPage() {
   const pii = usePiiMask();
   const empresaId = empresaAtual?.id || '';
 
-  const { data: logs, isLoading } = useQuery({
+  const { data: logs, isLoading, isError, refetch } = useQuery({
     queryKey: ['auditoria', empresaId],
     queryFn: () => auditoriaService.listar(empresaId, { limite: 500 }),
     enabled: !!empresaId,
@@ -173,6 +174,13 @@ export default function AuditoriaPage() {
           <div className="flex justify-center p-8">
             <Spinner size="lg" />
           </div>
+        ) : isError ? (
+          <EstadoErroConsulta
+            data-testid="auditoria-erro"
+            titulo="Não foi possível carregar a trilha de auditoria"
+            descricao="Os registros de auditoria não chegaram. Em conformidade, este estado nunca pode ser lido como 'nenhuma alteração registrada'."
+            onTentarNovamente={() => void refetch()}
+          />
         ) : !filtered.length ? (
           <EmptyList entityName="registro de auditoria" />
         ) : (

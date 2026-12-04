@@ -406,12 +406,12 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **075** — Tela de ponto: estado de carregando e de erro nas 8 consultas — onda 2 — alta — merge direto — depende de: 072
   - evidência: PontoPage.tsx agrupa as 8 useQuery em `consultasPonto`; `carregandoPonto`/`falhouPonto` por `.some()` cortam o render antes das abas com Skeleton (`ponto-carregando`) e EstadoErroConsulta (`ponto-erro`, recarrega as oito). Defaults `= []`/`= false` só no caminho de sucesso. PontoPage.erro.test.tsx 1/1; com o arquivo anterior → 1 failed (testid ausente).
-- [ ] **076** — Ramo de erro em Usuários, Auditoria e Holerites — onda 2 — alta — merge direto — depende de: 072
-  - evidência:
-- [ ] **077** — Ramo de erro em Banco de Horas, Controle de Acesso e Contratos Gerados — onda 2 — alta — merge direto — depende de: 072
-  - evidência:
-- [ ] **078** — Fechar a varredura de estado de erro e criar teste que impede recaída — onda 2 — alta — merge direto — depende de: 072, 076, 077
-  - evidência:
+- [x] **076** — Ramo de erro em Usuários, Auditoria e Holerites — onda 2 — alta — merge direto — depende de: 072
+  - evidência: ramo isError antes do ramo vazio nas três páginas, com EstadoErroConsulta + refetch (testids usuarios-erro, auditoria-erro, holerites-erro). estado-erro-telas-rh.test.tsx 3/3; com os 3 arquivos anteriores → 3 failed.
+- [x] **077** — Ramo de erro em Banco de Horas, Controle de Acesso e Contratos Gerados — onda 2 — alta — merge direto — depende de: 072
+  - evidência: mesmo padrão (banco-horas-erro, controle-acesso-erro, contratos-erro). estado-erro-telas-rh-2.test.tsx 3/3; com os 3 arquivos anteriores → 3 failed.
+- [x] **078** — Fechar a varredura de estado de erro e criar teste que impede recaída — onda 2 — alta — merge direto — depende de: 072, 076, 077
+  - evidência: GlobalAuditLogTab e SSTRiscosTab corrigidos (auditoria-global-erro, sst-riscos-erro). src/tests/estado-erro-varredura.test.ts 2/2 com cota explícita (46 páginas ainda sem isError) + lista das 9 telas concluídas. estado-erro-componentes-078.test.tsx 2/2 e os testes antigos dos dois componentes seguem verdes (17/17 no conjunto).
 - [x] **079** — Desligar o mock visual que inventa progresso no ciclo de avaliação — onda 2 — alta — merge direto — depende de: —
   - evidência:
 - [ ] **080** — Parar de perder batidas enfileiradas durante a sincronização do ponto offline — onda 2 — alta — merge direto — depende de: —

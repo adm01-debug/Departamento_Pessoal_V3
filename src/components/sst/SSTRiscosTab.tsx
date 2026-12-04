@@ -7,11 +7,12 @@ import { cn } from '@/lib/utils';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresa } from '@/contexts';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export function SSTRiscosTab() {
   const { empresaAtual } = useEmpresa();
 
-  const { data: riscos = [], isLoading } = useQuery({
+  const { data: riscos = [], isLoading, isError, refetch } = useQuery({
     queryKey: ['sst_riscos', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
@@ -66,6 +67,15 @@ export function SSTRiscosTab() {
       {isLoading ? (
         <div className="col-span-full flex justify-center py-12">
           <Loader2 className="h-8 w-8 animate-spin text-primary" />
+        </div>
+      ) : isError ? (
+        <div className="col-span-full">
+          <EstadoErroConsulta
+            data-testid="sst-riscos-erro"
+            titulo="Não foi possível carregar os riscos ambientais"
+            descricao="Os riscos mapeados não chegaram. Isto não significa que o ambiente não tenha agentes de risco."
+            onTentarNovamente={() => void refetch()}
+          />
         </div>
       ) : (
         riscosPorCategoria.map(({ categoria }, i) => {

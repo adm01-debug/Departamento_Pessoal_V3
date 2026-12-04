@@ -86,6 +86,7 @@ import {
 } from '@/components/banco-horas/bancoHorasComum';
 import { exportarExtratoBancoHoras } from '@/components/banco-horas/exportarBancoHoras';
 import { useEmpresas } from '@/hooks';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { bancoHorasService } from '@/services/bancoHorasService';
 
 /**
@@ -118,7 +119,7 @@ const PILHA_LATERAL = 'flex min-w-0 flex-col gap-[11px]';
 export default function BancoHorasPage() {
   const { empresaAtual } = useEmpresas();
 
-  const { data: registros = [], isLoading } = useQuery<RegistroBancoHoras[]>({
+  const { data: registros = [], isLoading, isError, refetch } = useQuery<RegistroBancoHoras[]>({
     queryKey: ['banco_horas', empresaAtual?.id],
     queryFn: () => bancoHorasService.listarDaEmpresa(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -166,6 +167,15 @@ export default function BancoHorasPage() {
       <PageTitle title="Banco de Horas" description="Controle de banco de horas" />
 
       <PageLayout className="flex w-full flex-col gap-[12px] space-y-0">
+        {isError ? (
+          <EstadoErroConsulta
+            data-testid="banco-horas-erro"
+            titulo="Não foi possível carregar o banco de horas"
+            descricao="Saldos, totais e evolução não chegaram. Saldo zerado na tela não significa que ninguém tenha horas — significa que a consulta falhou."
+            onTentarNovamente={() => void refetch()}
+          />
+        ) : (
+        <>
         <CabecalhoBancoHoras
           periodo={periodo}
           onPeriodoChange={setPeriodo}
@@ -205,6 +215,8 @@ export default function BancoHorasPage() {
             <EvolucaoSaldoCard pontos={pontosEvolucao} index={temNegativos ? 4 : 3} />
           </div>
         </div>
+        </>
+        )}
       </PageLayout>
     </>
   );

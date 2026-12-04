@@ -9,6 +9,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresa } from '@/contexts/EmpresaContext';
 import { UserCog } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function UsuariosPage() {
   // Os vínculos usuário→empresa mudam com a empresa ativa, então o id entra
@@ -16,7 +17,7 @@ export default function UsuariosPage() {
   const { empresaAtualId } = useEmpresa();
   // RLS de profiles só retorna a própria linha — a listagem admin sai por
   // RPC SECURITY DEFINER estreita (verifica is_admin dentro do banco).
-  const { data: profiles, isLoading } = useQuery({
+  const { data: profiles, isLoading, isError, refetch } = useQuery({
     queryKey: ['usuarios-profiles', empresaAtualId],
     queryFn: async () => {
       const { data, error } = await supabase.rpc('admin_list_profiles');
@@ -38,6 +39,13 @@ export default function UsuariosPage() {
           <div className="flex justify-center p-8">
             <Spinner size="lg" />
           </div>
+        ) : isError ? (
+          <EstadoErroConsulta
+            data-testid="usuarios-erro"
+            titulo="Não foi possível carregar os usuários"
+            descricao="A listagem de usuários não chegou. Isto não quer dizer que a empresa não tenha usuários."
+            onTentarNovamente={() => void refetch()}
+          />
         ) : !profiles?.length ? (
           <EmptyList entityName="usuário" />
         ) : (
