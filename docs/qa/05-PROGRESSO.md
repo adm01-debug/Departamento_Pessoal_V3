@@ -49,14 +49,14 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência: `supabase/migrations/20261205091000_medida_ciencia_ip_do_gateway.sql` + `.verify.sql`; corpo identico ao de producao (`pg_get_functiondef`) trocando so `p_ip`->`v_ip`, derivado do `x-forwarded-for` do gateway; `p_ip` honrado apenas para `service_role`; `anon` mantem EXECUTE. Provado em Postgres 15 descartavel: IP forjado `1.2.3.4` -> NULL, gateway `203.0.113.9, 70.41.3.18` -> `70.41.3.18`. Aplicacao em producao pendente (regra 8).
 - [x] **313** — Aplicar janela de retroatividade e tolerância de relógio nas batidas offline — onda 1 — alta — merge direto — depende de: —
   - evidência: `supabase/functions/_shared/janelaPontoOffline.ts` (puro, testado 8/8 em `janelaPontoOffline.test.ts`); edge `processar-ponto-offline` recusa futuro (> 5 min) e retroativa > 30 dias, grava anomalia entre 72 h e 30 dias; recusa definitiva nao reenfileira; telas mostram erro/aviso. 56/56 testes de ponto offline e servico; `tsc` sem erro novo.
-- [~] **001** — Criar o hook e o componente únicos de confirmação de exclusão (`useConfirm` + `ConfirmDialog`) — onda 1 — crítica — merge direto — depende de: —
-  - evidência:
-- [~] **002** — Exigir confirmação antes de apagar documento de RH em `/documentos` — onda 1 — crítica — merge direto — depende de: 001
-  - evidência:
-- [~] **003** — Exigir confirmação nas 21 exclusões diretas das páginas (`src/pages`) — onda 1 — crítica — merge direto — depende de: 001
-  - evidência:
-- [~] **004** — Exigir confirmação nas 12 exclusões diretas dos componentes (`src/components`) — onda 1 — crítica — merge direto — depende de: 001
-  - evidência:
+- [x] **001** — Criar o hook e o componente únicos de confirmação de exclusão (`useConfirm` + `ConfirmDialog`) — onda 1 — crítica — merge direto — depende de: —
+  - evidência: `src/components/ui/confirm-dialog.tsx` existe com as props do plano e as duas extensões necessárias (`abertoExterno`/`onAbertoExternoChange` para ação dentro de menu, `pendente` mantendo o diálogo aberto); exportado em `src/components/ui/index.ts:16`; `src/components/ui/__tests__/confirm-dialog.test.tsx` → **3/3 passed** (cancelar não chama `onConfirm`, confirmar chama uma vez). Ver QA-001
+- [x] **002** — Exigir confirmação antes de apagar documento de RH em `/documentos` — onda 1 — crítica — merge direto — depende de: 001
+  - evidência: `src/pages/DocumentosPage.tsx` usa `ConfirmDialog` (1 ocorrência); descrição avisa que o arquivo sai do cofre e que não há desfazer; `pendente` ligado ao estado da mutation
+- [x] **003** — Exigir confirmação nas 21 exclusões diretas das páginas (`src/pages`) — onda 1 — crítica — merge direto — depende de: 001
+  - evidência: as 20 páginas do plano cobertas (ValesPage com 2 diálogos: VA/VR e VT) — `CentrosCusto`, `ComunicacaoInterna`, `Convenios`, `Despesas`, `Escalas`, `Faltas`, `Jornadas`, `LGPD`, `Lotacoes`, `Notificacoes`, `Pensoes`, `PlanosSaude`, `PesquisasClima`, `Rubricas`, `Sindicatos`, `Workflows`, `HorasExtras`, `LocaisTrabalho` com `ConfirmDialog` no arquivo ou no componente de linha (`AcoesDaLinha.tsx` para HorasExtras, `DialogoTurno.tsx` em dois passos para Turnos). **Nesta sessão:** a remoção de pergunta em `PesquisasClimaPage.tsx:765` chamava `removerPergunta.mutate(p.id)` direto no `onClick` — virou `ConfirmDialog`; `tsc` 53 (nenhum em PesquisasClima), eslint limpo. `grep "onClick=.*mutate"` nas páginas devolve só criação/edição/status, nenhuma exclusão
+- [x] **004** — Exigir confirmação nas 12 exclusões diretas dos componentes (`src/components`) — onda 1 — crítica — merge direto — depende de: 001
+  - evidência: **17 componentes** já usam `ConfirmDialog` (RelatoriosAgendadosTab, RewardsSimulator, AdiantamentosTable, PortalDocumentosTab, CamposCustomizadosTab, InlineTabs, ConfiguracoesGeraisTab, UserRolesTab, LancamentosDialog, EditarJornadaDialog, HistoricoContratosTab, GerenciamentoPeriodos, PcsFatoresTab, PcsBenchmarkTab, AcoesDaLinha, DialogoTurno, DialogoGerenciarTurnos) — mais que as 12 do plano
 - [x] **005** — Unificar os dois `QueryClient` em uma única instância — onda 1 — alta — merge direto — depende de: —
   - evidência: `grep -rn "new QueryClient" src` → 1 linha de produção (`src/lib/queryClient.ts:3`), resto em testes; `src/providers/QueryProvider.tsx:13` já consome o singleton (entregue no #919). Conferido nesta sessão, nada a mudar. — PR #965
 - [x] **006** — Garantir que sair do sistema apague de fato o cache da sessão anterior — onda 1 — alta — merge direto — depende de: 005

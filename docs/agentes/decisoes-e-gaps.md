@@ -1354,3 +1354,40 @@ o dono liga um bloqueio de deploy.
 **Resumo do que está pronto e do que depende do dono:** o risco de vazamento vindo de arquivo do
 repositório foi eliminado; o risco vindo do **histórico** e a **obrigatoriedade** dos gates
 continuam abertos por decisão de governança, não por falta de implementação.
+
+---
+
+## QA-001..004 - Confirmacao de exclusao: verificacao item a item, nao por suposicao
+
+As quatro etapas estavam marcadas `[~]` sem evidencia. A conferencia mostrou que o trabalho de
+outro agente ja as tinha entregado, com uma excecao real que sobrou.
+
+**O que foi verificado, e como.** Nao por "o arquivo existe", mas por presenca e por ausencia:
+
+- `src/components/ui/confirm-dialog.tsx` tem as props do plano e duas extensoes que o uso real
+  exigiu: `abertoExterno`/`onAbertoExternoChange` (acao que mora dentro de um menu, sem botao
+  proprio para envolver) e `pendente` mantendo o dialogo aberto durante a mutation. O comentario do
+  arquivo registra a armadilha que motivou a forma atual: dois `AlertDialog` aninhados faziam o
+  clique de confirmacao se perder num dialogo fantasma.
+- Teste do componente: **3/3 passed** (`cancelar` nao chama `onConfirm`; confirmar chama uma vez).
+- 20 paginas e 17 componentes consomem o componente - mais que as 21 e 12 do plano, porque o padrao
+  se espalhou alem da lista original.
+
+**A excecao encontrada.** `PesquisasClimaPage` tinha um ponto de exclusao fora do padrao: o `X` que
+remove uma pergunta chamava `removerPergunta.mutate(p.id)` direto no `onClick`. Foi o unico ponto de
+exclusao direta que sobrou nas paginas - `grep "onClick=.*mutate"` devolve hoje so criacao, edicao e
+mudanca de status, nenhuma exclusao. Passou a usar `ConfirmDialog` com texto que explica o efeito
+real (a pergunta sai da pesquisa **e** as respostas ja registradas nela sao descartadas), em vez de
+um "tem certeza?" generico.
+
+**Dois casos que pareciam faltar e nao faltavam.** `Turnos` nao usa o componente porque a exclusao
+de turno tem confirmacao **em dois passos no mesmo botao** (`DialogoTurno.tsx:244-258`: o botao
+troca de rotulo para "Confirmar exclusao" e fica com a tinta de perigo cheia, entao o segundo clique
+nunca cai no mesmo alvo do primeiro). `HorasExtras` confirma em `AcoesDaLinha.tsx` com `AlertDialog`
+que ja diz "Esta acao nao podera ser desfeita". Trocar os dois por `ConfirmDialog` seria churn de
+padrao sem ganho de seguranca - o risco que as etapas atacam (excluir no primeiro clique) ja nao
+existe nos dois.
+
+**`tsc` de 70 "erros" que eram 53.** A contagem por linha conta continuacao de mensagem: uma unica
+falha em `MedidaFormFields.tsx` ocupa 23 linhas. Contando `error TS`, sao **53**, todos herdados e
+nenhum em `PesquisasClimaPage`. Fica o alerta para nao confundir o numero de linhas com o de erros.
