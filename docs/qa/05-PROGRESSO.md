@@ -472,10 +472,28 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **316** — Criar trct e grrf com RLS por empresa e passar a gravá-las no pagamento do desligamento _(Fase 3 — cenários)_ — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **106** — Substituir a tabela de IRRF local de `gerar-guias` pelo módulo compartilhado `_shared/irrf.ts` — onda 3 — crítica — merge direto — depende de: —
-  - evidência:
-- [ ] **107** — Calcular a DARF a partir de `folha_itens` da competência, não do salário cadastrado — onda 3 — crítica — merge direto — depende de: 106
-  - evidência:
+- [x] **106** — Substituir a tabela de IRRF local de `gerar-guias` pelo módulo compartilhado `_shared/irrf.ts` — onda 3 — crítica — merge direto — depende de: —
+  - evidência: já estava na `main` antes desta rodada — `supabase/functions/gerar-guias/index.ts:18` importa
+    `calcIRRF` de `../_shared/irrf.ts` e `:56-57` (`calcularIRRFCents`) chama o módulo compartilhado; a tabela
+    local de IRRF não existe mais no arquivo (PR #918, "IRRF de férias, 13º e guias com a tabela de 2026").
+    Verificado por leitura do código nesta rodada; nenhum trabalho a fazer. — main
+- [x] **107** — Calcular a DARF a partir de `folha_itens` da competência, não do salário cadastrado — onda 3 — crítica — merge direto — depende de: 106
+  - evidência: `supabase/functions/gerar-guias/baseDarf.ts` (novo), `index.ts` (busca da folha antes do laço +
+    DARF usando a base) e `baseDarf.test.ts` (5/5). **Causa:** a DARF somava `salario_base` dos ativos
+    (`:153-172`) e nunca lia a folha: horas extras, adicional noturno, DSR, variáveis, faltas, dependentes e
+    pensão ficavam de fora, então o valor não fechava com o IRRF dos holerites e a conciliação divergia todo mês.
+    **Feito:** busca `folhas_pagamento` da competência (`tipo='mensal'`); com status `calculada`/`fechada`/`paga`,
+    soma `irrf_mes` de `folha_itens` **por keyset em `id`** (offset pula linha quando outra transação mexe no
+    meio) e usa esse valor na DARF; sem folha calculada, mantém o cadastro, devolve `base_origem:'cadastro'` e
+    um `aviso` explícito de que a guia é **estimativa**, para o RH não conciliar um número que não é retenção
+    real. A origem também vai para o `audit_log` (`base_origem_darf`) e, quando a folha diverge do cadastro, a
+    resposta traz `irrf_estimado_cadastro`. **Colunas conferidas** no schema canônico
+    (`canonical_schema.sql:13703-13708`: `irrf_mes`, `inss_mes`, `fgts_mes`, `total_proventos`), não presumidas.
+    GPS/FGTS **não** mudaram, e a DARF continua não sendo gravada (`tabelaDaGuia => null`), como o plano pede.
+    **Prova:** `deno test --no-lock` → 5/5 (folha vence cadastro e a diferença fica auditável; sem folha vem
+    avisada; folha com IRRF zero é base válida e não "sem folha"; valores iguais não geram campo de diferença).
+    `deno check --no-lock` → 0 erros. **Não verificado daqui:** o comparativo em produção
+    (`sum(irrf)` de `folha_itens` × `valores.irrf` do `curl`), que exige ambiente com competência fechada. — PR #965
 - [ ] **108** — Fazer `calcular-ferias` importar o IRRF compartilhado em vez da tabela de 2025 local — onda 3 — média — merge direto — depende de: —
   - evidência:
 - [ ] **109** — Fazer `calcular-13-salario` importar o IRRF compartilhado e parar de aplicar o desconto simplificado sobre base líquida — onda 3 — alta — merge direto — depende de: —
