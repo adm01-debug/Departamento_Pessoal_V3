@@ -15,9 +15,11 @@ export function normalizarTelefone(telefone: string): string {
 
 // Erros de fetch carregam a URL configurada (que pode conter credenciais em
 // query params) — nunca persistimos/retornamos URLs em mensagens de erro.
-export function sanitizarErro(msg: string, maxLen = 300): string {
-  return msg.replace(/https?:\/\/\S+/g, '[url]').slice(0, maxLen);
-}
+// QA-040: mora em sanitize.ts para poder ser usado sem puxar a entrega
+// outbound (Resend/WhatsApp) inteira; reexportado aqui para nao quebrar
+// quem ja importa deste modulo.
+import { sanitizarErro } from './sanitize.ts';
+export { sanitizarErro };
 
 // Domínios reservados (RFC 2606/6761) e sintaxe inválida. A Resend rejeita o
 // LOTE INTEIRO quando um destinatário é inválido: uma conta de teste
