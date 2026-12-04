@@ -8,6 +8,7 @@
 // que impede o envio de dados logicamente impossíveis (ex.: término antes do início).
 import type { ValidationResult, ValidationError, ValidationWarning, ESocialData } from './helpers';
 import { required, maxLen, cpfValido, dataValida, enumValido } from './helpers';
+import { faixaIdade, idadeNaAdmissao } from '@/lib/regrasTrabalhistas';
 
 const finish = (errors: ValidationError[], warnings: ValidationWarning[] = []): ValidationResult => ({
   valid: errors.length === 0,
@@ -110,15 +111,15 @@ export function validarS2200(dados: ESocialData): ValidationResult {
           regra: 'REGRA_CRONOLOGIA',
         });
       } else {
-        const idade = (adm - nasc) / (365.25 * 86_400_000);
-        // CF/88 art. 7º, XXXIII: proibido trabalho a menores de 16, salvo aprendiz a partir de 14.
-        if (idade < 14) {
+        // Etapa 140 do QA: faixas de idade vêm de src/lib/regrasTrabalhistas.ts (fonte única).
+        const faixa = faixaIdade(idadeNaAdmissao(dados.dtNascto as string, dados.dtAdm as string));
+        if (faixa === 'proibida') {
           errors.push({
             campo: 'dtNascto',
             mensagem: 'Trabalhador com menos de 14 anos na admissão (CF/88 art. 7º, XXXIII)',
             regra: 'REGRA_IDADE_MINIMA',
           });
-        } else if (idade < 16) {
+        } else if (faixa === 'aprendiz') {
           warnings.push({
             campo: 'dtNascto',
             mensagem: 'Trabalhador entre 14 e 16 anos: admissão permitida somente na condição de aprendiz',
