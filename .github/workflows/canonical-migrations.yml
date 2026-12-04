@@ -468,10 +468,10 @@ jobs:
                       20261203340000_colaboradores_leitura_por_papel.sql \
                       20261203300000_auditoria_logs_mascarar_pii.sql \
                       20261203310000_revoke_execute_purge_old_records.sql \
-                      20261124090000_pagar_desligamento_etapa_concluido.sql
-                      20261204090000_admin_remove_user_role.sql
-              supabase/migrations/20261205090000_pdi_progresso.sql
-              supabase/migrations/20261205091000_medida_ciencia_ip_do_gateway.sql
+                      20261124090000_pagar_desligamento_etapa_concluido.sql \
+                      20261204090000_admin_remove_user_role.sql \
+                      20261205090000_pdi_progresso.sql \
+                      20261205091000_medida_ciencia_ip_do_gateway.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
