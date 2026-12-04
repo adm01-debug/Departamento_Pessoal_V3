@@ -9,6 +9,7 @@ import { normalizarCPF } from '@/utils/importacao/validators';
 import { safeErrorMessage } from '@/utils/safeError';
 import { loggerService } from '@/services/loggerService';
 import { validateTablePayload } from '@/schemas/validate';
+import { resumirImportacao } from '@/utils/importacao/resumo';
 
 export type ImportRow = ParsedImportRow;
 
@@ -74,7 +75,10 @@ export function useImportacaoColaboradores() {
     queryClient.invalidateQueries({ queryKey: ['colaboradores'] });
     // ver ColaboradorFormPage: a chave singular do dossiê é outra família.
     queryClient.invalidateQueries({ queryKey: ['colaborador'] });
-    toast.success(`${successCount} colaboradores importados`);
+    // QA 144 (ER-05): "importados" com falha silenciosa escondia o lote parcial.
+    const resumo = resumirImportacao(validos.length, successCount);
+    if (resumo.status === 'parcial') toast.warning(resumo.mensagem);
+    else toast.success(resumo.mensagem);
   };
 
   return { rows, progress, isImporting, processarArquivo, importar, setRows };

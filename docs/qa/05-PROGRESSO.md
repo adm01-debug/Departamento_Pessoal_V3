@@ -618,7 +618,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **143** — Fazer `gerar-holerite` ler o resultado persistido da folha em vez de recalcular — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **144** — Tornar a importação idempotente e fazer a resposta refletir o lote parcial — onda 3 — média — merge direto — depende de: —
+- [x] **144** — Tornar a importação idempotente e fazer a resposta refletir o lote parcial — onda 3 — média — merge direto — depende de: —
+  - evidência: `importacao/resultado.ts` + `index.ts` passam a responder `success: errors === 0`, `status: completo|parcial|vazio`, os lotes que falharam e a frase "47 de 50 importados"; a edge adota `beginIdempotency` com chave sintética derivada de tabela+empresa+conteúdo (reenvio da mesma planilha devolve o resultado anterior) e `failIdempotency` no catch. A tela usa o hook `useImportacaoColaboradores`, que agora avisa parcial (`utils/importacao/resumo.ts`). `deno check` limpo; Deno 5/5; vitest 4/4. Índice único nas 5 tabelas sem chave natural fica pendente (decisão do dono).
   - evidência:
 - [ ] **145** — Fechar a corrida de adiantamento salarial e de margem do consignado — onda 3 — média — APROVAÇÃO DO DONO — depende de: 141
   - evidência:

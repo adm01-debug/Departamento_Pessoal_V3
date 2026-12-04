@@ -7,6 +7,14 @@ import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJ
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
+import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.112.4';
+import {
+  beginIdempotency,
+  completeIdempotency,
+  extractIdempotencyKey,
+  failIdempotency,
+} from '../_shared/idempotency.ts';
+import { chaveSinteticaImportacao, mensagemImportacao, resumoImportacao, type LoteFalho } from './resultado.ts';
 
 // Whitelist rígida — todas exigem empresa_id (multi-tenant)
 const ALLOWED_TABLES = [
@@ -97,7 +105,13 @@ function parseCSVStrict(text: string): Record<string, string>[] {
   return out;
 }
 
+// Etapa 144 do QA (ER-05): reserva de idempotência precisa chegar ao catch.
+let idemId: string | null = null;
+let clienteAdmin: SupabaseClient | null = null;
+
 serve(async (req: Request): Promise<Response> => {
+  idemId = null;
+  clienteAdmin = null;
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders });
   if (req.method !== 'POST') return createErrorResponse('Método não permitido', 405, 'METHOD_NOT_ALLOWED');
 
@@ -135,6 +149,7 @@ serve(async (req: Request): Promise<Response> => {
     const admin = createClient(supabaseUrl, serviceKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
+    clienteAdmin = admin;
 
     // Rate limit — importações são custosas: 10 execuções / min / usuário
     if (action !== 'template') {
@@ -219,6 +234,23 @@ serve(async (req: Request): Promise<Response> => {
       });
     }
 
+    // Etapa 144 (ER-05): reenviar a MESMA planilha devolve o resultado anterior
+    // em vez de inserir de novo — cargos, benefícios, dependentes, contatos e
+    // documentos não têm unique no banco e duplicavam a cada reenvio.
+    const conteudoParaChave = rows.map((r) => JSON.stringify(r)).join('\n');
+    const idemKey = extractIdempotencyKey(req) ?? await chaveSinteticaImportacao(tabela, empresaId, conteudoParaChave);
+    const idem = await beginIdempotency(admin, {
+      endpoint: 'importacao:importar',
+      key: idemKey,
+      requestBody: { tabela, empresa_id: empresaId ?? null, linhas: rows.length, conteudo: conteudoParaChave },
+      empresaId: empresaId ?? null,
+      userId,
+      request: req,
+    });
+    if (idem.replay) return idem.replay;
+    if (idem.conflict) return idem.conflict;
+    idemId = idem.id ?? null;
+
     // Injeta empresa_id server-side — cliente NUNCA sobrescreve
     if (empresaId) {
       rows = rows.map((r) => {
@@ -230,17 +262,24 @@ serve(async (req: Request): Promise<Response> => {
 
     let inserted = 0, errorsCount = 0;
     const batchErrors: string[] = [];
+    const detalhes: LoteFalho[] = [];
     const BATCH = 50;
     for (let i = 0; i < rows.length; i += BATCH) {
       const batch = rows.slice(i, i + BATCH);
       const { data, error } = await admin.from(tabela).insert(batch).select('id');
       if (error) {
         errorsCount += batch.length;
-        batchErrors.push(`Batch ${Math.floor(i / BATCH) + 1}: ${error.message}`);
+        const lote = Math.floor(i / BATCH) + 1;
+        batchErrors.push(`Batch ${lote}: ${error.message}`);
+        detalhes.push({ lote, primeiraLinha: i + 1, linhas: batch.length, motivo: error.message });
       } else {
         inserted += data?.length ?? 0;
       }
     }
+
+    // Etapa 144 (ER-05): a resposta precisa refletir o lote parcial — antes
+    // `success: true` era devolvido mesmo com metade da planilha sem gravar.
+    const resumo = resumoImportacao(rows.length, inserted, errorsCount, detalhes);
 
     // Audit: registro_id UUID válido, ação IMPORT
     await admin.from('audit_log').insert({
@@ -249,17 +288,24 @@ serve(async (req: Request): Promise<Response> => {
       acao: 'IMPORT',
       user_id: userId,
       dados_novos: {
-        total: rows.length, inserted, errors: errorsCount,
+        total: rows.length, inserted, errors: errorsCount, status: resumo.status,
         empresa_id: empresaId ?? null, batches: batchErrors.slice(0, 20),
       },
     });
 
-    return json({
-      success: true,
-      data: { total: rows.length, inserted, errors: errorsCount, details: batchErrors.slice(0, 20) },
-    });
+    const resposta = {
+      success: resumo.success,
+      status: resumo.status,
+      mensagem: mensagemImportacao(resumo),
+      data: { total: resumo.total, inserted: resumo.inserted, errors: resumo.errors, details: resumo.detalhes },
+    };
+    await completeIdempotency(admin, idemId ?? undefined, resumo.success ? 200 : 207, resposta);
+    return json(resposta, resumo.success ? 200 : 207);
   } catch (error: unknown) {
     try { captureException(error, { fn: 'importacao' }); } catch { /* noop */ }
+    if (idemId && clienteAdmin) {
+      try { await failIdempotency(clienteAdmin, idemId); } catch { /* preserva o erro original */ }
+    }
     return createErrorResponse('Erro interno', 500, 'INTERNAL_SERVER_ERROR');
   }
 });
