@@ -2,7 +2,7 @@
  * @fileoverview Hook para gerenciamento de notificações
  * @module hooks/useNotificacoes
  */
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery, useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { differenceInDays, parseISO, addDays, format } from 'date-fns';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -13,6 +13,17 @@ interface ColaboradorRelation {
   nome_completo: string;
   status: string;
   email?: string;
+}
+
+
+/**
+ * Etapa 103 do QA: o sino (['notificacoes'], por empresa) e a tela de
+ * Notificacoes (['notificacoes-db'], por usuario) usam chaves diferentes.
+ * Invalidar so uma deixava a outra desatualizada ate recarregar a pagina.
+ */
+function invalidarNotificacoes(queryClient: QueryClient) {
+  queryClient.invalidateQueries({ queryKey: ['notificacoes'] });
+  queryClient.invalidateQueries({ queryKey: ['notificacoes-db'] });
 }
 
 export interface Notificacao {
@@ -64,7 +75,7 @@ export function useNotificacoes() {
         .eq('empresa_id', empresaAtualId!);
       if (error) throw error;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notificacoes'] }),
+    onSuccess: () => invalidarNotificacoes(queryClient),
   });
 
   const marcarTodasComoLidas = useMutation({
@@ -76,7 +87,7 @@ export function useNotificacoes() {
         .eq('empresa_id', empresaAtualId!);
       if (error) throw error;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notificacoes'] }),
+    onSuccess: () => invalidarNotificacoes(queryClient),
   });
 
   const excluirNotificacao = useMutation({
@@ -84,7 +95,7 @@ export function useNotificacoes() {
       const { error } = await supabase.from('notificacoes').delete().eq('id', id).eq('empresa_id', empresaAtualId!);
       if (error) throw error;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notificacoes'] }),
+    onSuccess: () => invalidarNotificacoes(queryClient),
   });
 
   const limparAntigas = useMutation({
@@ -98,7 +109,7 @@ export function useNotificacoes() {
         .eq('empresa_id', empresaAtualId!);
       if (error) throw error;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notificacoes'] }),
+    onSuccess: () => invalidarNotificacoes(queryClient),
   });
 
   const criarNotificacao = useMutation({
@@ -125,7 +136,7 @@ export function useNotificacoes() {
         .insert(validateTablePayload('notificacoes', payload, 'useNotificacoes:notificacoes'));
       if (error) throw error;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notificacoes'] }),
+    onSuccess: () => invalidarNotificacoes(queryClient),
   });
 
   const gerarNotificacoesAutomaticas = useMutation({
@@ -307,7 +318,7 @@ export function useNotificacoes() {
 
       return notificacoesParaCriar.length;
     },
-    onSuccess: () => queryClient.invalidateQueries({ queryKey: ['notificacoes'] }),
+    onSuccess: () => invalidarNotificacoes(queryClient),
   });
 
   const naoLidas = notificacoes.filter((n) => !n.lida).length;
