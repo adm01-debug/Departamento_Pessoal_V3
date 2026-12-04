@@ -55,6 +55,7 @@ export {
 /* eslint-enable react-refresh/only-export-components */
 import { PendenciasDetailDialog, type PendenciaListItem } from './analytics/PendenciasDetailDialog';
 import { NotificationsDialog, type Notificacao } from './analytics/NotificationsDialog';
+import { useNotificacoes } from '@/hooks/useNotificacoes';
 import {
   MotionCard,
   donutColors,
@@ -120,32 +121,28 @@ export function AnalyticsSection({
   useRealTimeSubscription('pendencias', ['pendencias', empresaId], empresaId);
 
   // Notifications State & Logic
-  const [notifications, setNotifications] = useState<Notificacao[]>([]);
+  // Etapa 104 do QA: a lista vem do hook (mesma chave do sino e da tela de
+  // Notificacoes) em vez de uma terceira consulta com estado local. Era essa
+  // copia que deixava o contador do sino dessincronizado e o update sem
+  // empresa_id, permitindo marcar como lida a notificacao de outra empresa.
   const [isNotifOpen, setIsNotifOpen] = useState(false);
+  const {
+    notificacoes: notificacoesHook,
+    marcarComoLida,
+    marcarTodasComoLidas,
+  } = useNotificacoes();
+  const notifications: Notificacao[] = notificacoesHook;
 
+  // Toast imediato para notificacao nova (o dado em si vem do hook, que tem
+  // real-time pela chave ['notificacoes', empresaId]).
   useEffect(() => {
     if (!empresaId) return;
-
-    // Initial Load of Notifications
-    const loadNotifs = async () => {
-      const { data } = await supabase
-        .from('notificacoes')
-        .select('*')
-        .eq('empresa_id', empresaId)
-        .order('created_at', { ascending: false })
-        .limit(20);
-      if (data) setNotifications(data as Notificacao[]);
-    };
-    loadNotifs();
-
-    // Subscribe to new notifications (Toast only, data refresh is handled by useRealTimeSubscription)
     const channel = supabase
       .channel(`notif-toast-${empresaId}-${Math.random().toString(36).slice(2)}`)
       .on(
         'postgres_changes',
         { event: 'INSERT', schema: 'public', table: 'notificacoes', filter: `empresa_id=eq.${empresaId}` },
         (payload: { new: Notificacao }) => {
-          setNotifications((prev) => [payload.new, ...prev]);
           toast.info(payload.new.titulo, {
             description: payload.new.mensagem,
             icon: <Bell className="h-4 w-4 text-primary" />,
@@ -159,22 +156,12 @@ export function AnalyticsSection({
     };
   }, [empresaId]);
 
-  const markNotifRead = async (id: string) => {
-    await supabase
-      .from('notificacoes')
-      .update(validateTablePayload('notificacoes', { lida: true }, 'AnalyticsSection:notificacoes'))
-      .eq('id', id);
-    setNotifications((prev) => prev.map((n) => (n.id === id ? { ...n, lida: true } : n)));
+  const markNotifRead = (id: string) => {
+    marcarComoLida(id);
   };
 
-  const markAllRead = async () => {
-    if (!empresaId) return;
-    await supabase
-      .from('notificacoes')
-      .update(validateTablePayload('notificacoes', { lida: true }, 'AnalyticsSection:notificacoes'))
-      .eq('empresa_id', empresaId)
-      .eq('lida', false);
-    setNotifications((prev) => prev.map((n) => ({ ...n, lida: true })));
+  const markAllRead = () => {
+    marcarTodasComoLidas();
   };
 
   // Real-time notifications for Ponto Logic
