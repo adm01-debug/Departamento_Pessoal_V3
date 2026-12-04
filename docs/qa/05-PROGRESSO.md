@@ -30,7 +30,7 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência:
 - [ ] **310** — Exigir sessão com segundo fator em calcular-folha, com caminho de elevação na tela _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **313** — Recusar ou marcar para aprovação a batida offline fora da janela de retroatividade, usando o relógio do servidor _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+- [~] **313** — Recusar ou marcar para aprovação a batida offline fora da janela de retroatividade, usando o relógio do servidor _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **317** — Derivar do gateway o IP da evidência de ciência da medida disciplinar, em vez de aceitá-lo do cliente _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:

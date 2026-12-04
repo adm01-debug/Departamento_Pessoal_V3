@@ -62,7 +62,14 @@ describe('pontoOfflineService — fila ilegível preservada em quarentena', () =
 
     const r = await pontoOfflineService.syncOfflineQueue();
 
-    expect(r).toEqual({ synced: 0, errors: 1, recusadasRelogio: 0, filaIlegivel: true });
+    expect(r).toEqual({
+      synced: 0,
+      errors: 1,
+      recusadasRelogio: 0,
+      foraDaJanela: 0,
+      retroativas: 0,
+      filaIlegivel: true,
+    });
     expect(localStorage.getItem(FILA)).toBeNull();
     const chaves = chavesQuarentena();
     expect(chaves).toHaveLength(1);

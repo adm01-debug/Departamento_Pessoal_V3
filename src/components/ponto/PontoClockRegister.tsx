@@ -18,7 +18,12 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/u
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useEffect, useState, useRef, useCallback } from 'react';
-import { avisoRecusaRelogio, pontoOfflineService } from '@/services/pontoOfflineService';
+import {
+  avisoBatidaForaDaJanela,
+  avisoBatidaRetroativa,
+  avisoRecusaRelogio,
+  pontoOfflineService,
+} from '@/services/pontoOfflineService';
 import { loggerService } from '@/services/loggerService';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
@@ -81,6 +86,12 @@ export function PontoClockRegister({
       }
       if (result.recusadasRelogio) {
         toast.error(avisoRecusaRelogio(result.recusadasRelogio));
+      }
+      if (result.foraDaJanela) {
+        toast.error(avisoBatidaForaDaJanela(result.foraDaJanela));
+      }
+      if (result.retroativas) {
+        toast.warning(avisoBatidaRetroativa(result.retroativas));
       }
     } catch (e) {
       loggerService.error('Erro na sincronização automática', {}, e instanceof Error ? e : new Error(String(e)));
