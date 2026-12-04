@@ -14,6 +14,7 @@ import { requireRh } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
+import { somaCents } from '../_shared/money.ts';
 
 const noStore = { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 const round2 = (n: number): number => Math.round((n + Number.EPSILON) * 100) / 100;
@@ -146,11 +147,13 @@ Deno.serve(async (req) => {
     // ==== Cálculo ====
     const baseRemuneracao = salario_base + mediaVariaveis;
     const vd = baseRemuneracao / 30;
+    // Etapa 115 do QA: mesma ordem do front (src/calculators/beneficios.ts);
+    // cada verba arredonda uma vez em centavos e a soma é feita nos centavos.
     const vf = round2(vd * dias_ferias);
     const tc = round2(vf / 3);
     const va = round2(vd * dias_abono);
     const ta = round2(va / 3);
-    const bruto = round2(vf + tc + va + ta);
+    const bruto = somaCents(vf, tc, va, ta);
 
     // INSS/IRRF incidem sobre férias + 1/3, NÃO sobre abono pecuniário (art. 7º § único Lei 8.212)
     const baseTributavel = round2(vf + tc);

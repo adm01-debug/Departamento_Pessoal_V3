@@ -1,6 +1,7 @@
 // Cálculos de benefícios e adicionais
 import { SALARIO_MINIMO_2026, SALARIO_FAMILIA_TETO, SALARIO_FAMILIA_VALOR, VA_VR_MAX_DESCONTO_PAT } from './tabelas';
 import { calcularINSS, calcularIRRF } from './impostos';
+import { roundCents, somaCents } from '@/lib/money';
 
 export interface ParamsDecimo13 {
   salarioBase: number;
@@ -46,26 +47,31 @@ export function calcularDecimo13(params: ParamsDecimo13): {
   return { bruto: brutoSegunda, inss, irrf, fgts, liquido };
 }
 
+// Etapa 115 do QA: mesma ordem e mesmo arredondamento da edge
+// (supabase/functions/calcular-ferias) — cada verba arredonda UMA vez, em
+// centavos inteiros, e a soma é feita sobre os centavos (ver docs/agentes/arredondamento.md).
+// Antes o front truncava por verba e a edge arredondava: o recibo divergia em centavos.
 export function calcularFerias(salarioBase: number, diasFerias = 30, diasAbono = 0, dependentes = 0) {
   const valorDiario = salarioBase / 30;
-  const valorFerias = valorDiario * diasFerias;
-  const tercoConstitucional = valorFerias / 3;
-  const valorAbono = valorDiario * diasAbono;
-  const tercoAbono = valorAbono / 3;
-  const bruto = valorFerias + tercoConstitucional + valorAbono + tercoAbono;
+  const valorFerias = roundCents(valorDiario * diasFerias);
+  const tercoConstitucional = roundCents(valorFerias / 3);
+  const valorAbono = roundCents(valorDiario * diasAbono);
+  const tercoAbono = roundCents(valorAbono / 3);
+  const bruto = somaCents(valorFerias, tercoConstitucional, valorAbono, tercoAbono);
 
-  // Férias têm tributação separada (exclusiva na fonte)
-  const inss = calcularINSS(valorFerias + tercoConstitucional);
-  const irrf = calcularIRRF(valorFerias + tercoConstitucional, dependentes);
+  // Férias têm tributação separada (exclusiva na fonte); o abono não incide
+  const baseTributavel = somaCents(valorFerias, tercoConstitucional);
+  const inss = calcularINSS(baseTributavel);
+  const irrf = calcularIRRF(baseTributavel, dependentes);
 
-  const liquido = Math.trunc((bruto - inss - irrf) * 100) / 100;
+  const liquido = roundCents(bruto - inss - irrf);
 
   return {
-    valorFerias: Math.trunc(valorFerias * 100) / 100,
-    tercoConstitucional: Math.trunc(tercoConstitucional * 100) / 100,
-    valorAbono: Math.trunc(valorAbono * 100) / 100,
-    tercoAbono: Math.trunc(tercoAbono * 100) / 100,
-    bruto: Math.trunc(bruto * 100) / 100,
+    valorFerias,
+    tercoConstitucional,
+    valorAbono,
+    tercoAbono,
+    bruto,
     inss,
     irrf,
     liquido,
