@@ -15,11 +15,11 @@
  *   id · titulo · colaborador_id · competencia_foco · acao_desenvolvimento ·
  *   prazo · status · comentarios · created_at · updated_at · empresa_id
  *
- * NÃO existe progresso, quantidade de ações, total de ações concluídas nem
- * histórico de evolução. (A coluna `progresso` existe apenas na tabela LEGADA
- * `pdis`, que o serviço não consulta — ler de lá seria inventar dado.) Por isso
- * `PROGRESSO_PDI_DISPONIVEL` é `false` e o card mostra a região de progresso
- * como indisponível, em vez de converter status em percentual.
+ * `progresso` existe desde a etapa 175 do QA: percentual de 0 a 100 informado
+ * pelo gestor, nullable. `NULL` significa "não acompanhado" e é lido como tal —
+ * o card nunca converte status em percentual nem mostra 0% no lugar do vazio.
+ * Quantidade de ações, ações concluídas e histórico de evolução continuam
+ * inexistentes; a coluna da tabela LEGADA `pdis` não é consultada.
  *
  * ── REGRAS REAPROVEITADAS (nada de regra nova) ──────────────────────────────
  *  • atraso → `estaAtrasado` de `desempenhoComum` (prazo vencido E não
@@ -146,11 +146,10 @@ export function descricaoPrazo(dias: number | null, situacao: SituacaoPrazo): st
 /* ─── Progresso: esta aba NÃO inventa percentual ──────────────────────────── */
 
 /**
- * `false` porque a tabela consultada não tem progresso nem ações. É o
- * interruptor único lido por `PdiCard` para decidir entre a barra com número
- * real (quando o dado existir) e a apresentação "não acompanhado".
+ * `true` desde que a coluna `progresso` passou a existir (etapa 175). O card
+ * desenha a barra com o número real e cai em "não acompanhado" quando `NULL`.
  */
-export const PROGRESSO_PDI_DISPONIVEL = false;
+export const PROGRESSO_PDI_DISPONIVEL = true;
 
 /** Texto padrão da região de progresso quando o dado não existe. */
 export const TEXTO_PROGRESSO_AUSENTE = 'Progresso não acompanhado';
@@ -159,7 +158,7 @@ export const TEXTO_PROGRESSO_AUSENTE = 'Progresso não acompanhado';
  * Explicação exibida abaixo da barra quando não há dado — deixa claro que a
  * ausência é de ACOMPANHAMENTO, não um 0% de execução.
  */
-export const DETALHE_PROGRESSO_AUSENTE = 'O plano não registra ações nem percentual de execução.';
+export const DETALHE_PROGRESSO_AUSENTE = 'O plano ainda não teve percentual de execução informado.';
 
 /* ─── Etiquetas (geometria única das badges do card) ──────────────────────── */
 

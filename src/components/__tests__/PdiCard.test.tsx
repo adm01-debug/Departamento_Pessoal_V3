@@ -1,8 +1,7 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { PdiCard } from '@/components/avaliacao/PdiCard';
-import { getMockPdiProgress } from '@/components/avaliacao/pdiProgressoMock';
 import {
   PROGRESSO_PDI_DISPONIVEL,
   derivarPdi,
@@ -12,17 +11,11 @@ import {
 
 /**
  * ============================================================================
- * Prova do CARD de PDI (as seis regiões) — COM O MOCK VISUAL TEMPORÁRIO LIGADO.
+ * Prova do CARD de PDI (as seis regiões).
  *
- * O ponto não-negociável continua sendo: a região B NÃO PODE inventar progresso
- * a partir de dado real. A tabela `pdi_plano_desenvolvimento` não tem percentual
- * nem lista de ações, então o número que aparece na barra vem EXCLUSIVAMENTE de
- * `pdiProgressoMock.ts` (tabela por título) — nunca do `status` nem da coluna
- * legada `progresso`. Título fora da tabela do mock → o card volta a
- * "Progresso não acompanhado".
- *
- * QUANDO O MOCK FOR REMOVIDO: os casos do `describe` de progresso abaixo deixam
- * de valer (a barra volta a ficar vazia, com "—"); os demais continuam.
+ * A região B lê `pdi_plano_desenvolvimento.progresso` (etapa 175 do QA). O ponto
+ * não-negociável: NADA é inventado. `NULL` vira "Progresso não acompanhado" e
+ * "—", nunca 0%; o status jamais é convertido em percentual.
  * ============================================================================
  */
 
@@ -87,31 +80,45 @@ describe('PdiCard — identificação (região A)', () => {
   });
 });
 
-describe('PdiCard — progresso (região B) com o mock de progresso DESLIGADO', () => {
-  // NOTA DO RESGATE (18/11/2026): os 6 casos que exigiam o mock de progresso
-  // LIGADO saíram. Na muri `MOCK_PROGRESSO_PDI_ATIVO` era `true` fixo — o card
-  // mostrava percentual inventado até em produção. A main fechou isso
-  // (`pdiProgressoMock.ts`: DEV + MODE !== "test" + VITE_PDI_MOCK), então em
-  // teste o mock está desligado e aqueles casos afirmavam o contrário do
-  // comportamento correto. O que sobra abaixo prova o estado honesto.
-  it('título fora da tabela do mock volta ao estado honesto (barra vazia + "—")', () => {
-    render(<PdiCard item={item({ titulo: 'Plano sem mock' })} />);
+describe('PdiCard — progresso (região B) lido do banco', () => {
+  it('sem percentual grava estado honesto (barra vazia + "—"), nunca 0%', () => {
+    render(<PdiCard item={item({ titulo: 'Plano sem progresso' })} />);
     expect(screen.getByText('Progresso não acompanhado')).toBeInTheDocument();
     expect(screen.getByText('—')).toBeInTheDocument();
-    expect(screen.queryByText(/concluído$/)).not.toBeInTheDocument();
-  });
-});
-
-describe('pdiProgressoMock — tabela por título e faixas de cor', () => {
-  const mockDe = (titulo: string) => getMockPdiProgress(derivarPdi({ id: 'i', titulo }, [], AGORA));
-
-  it('não inventa valor para título desconhecido nem para PDI ausente', () => {
-    expect(mockDe('Plano fora do mock')).toBeNull();
-    expect(getMockPdiProgress(null)).toBeNull();
+    expect(screen.queryByText('0%')).not.toBeInTheDocument();
   });
 
-  it('a aba continua declarando que NÃO existe progresso real', () => {
-    expect(PROGRESSO_PDI_DISPONIVEL).toBe(false);
+  it('mostra o percentual real quando a coluna tem valor', () => {
+    render(<PdiCard item={item({ progresso: 40 })} />);
+    expect(screen.getByText('40%')).toBeInTheDocument();
+    expect(screen.getByText('40% de execução registrada')).toBeInTheDocument();
+    expect(screen.queryByText('Progresso não acompanhado')).not.toBeInTheDocument();
+  });
+
+  it('não deriva percentual do status concluído', () => {
+    render(<PdiCard item={item({ status: 'concluido' })} />);
+    expect(screen.getByText('—')).toBeInTheDocument();
+    expect(screen.queryByText('100%')).not.toBeInTheDocument();
+  });
+
+  it('o controle de 0 a 100 grava o valor informado', async () => {
+    const onInformarProgresso = vi.fn();
+    render(<PdiCard item={item({ progresso: 30, titulo: 'Plano ajustável' })} onInformarProgresso={onInformarProgresso} />);
+    const slider = screen.getByLabelText('Progresso de Plano ajustável');
+    expect(slider).toHaveValue('30');
+    // jsdom não calcula a geometria do range: o evento é disparado direto,
+    // como o navegador faria ao arrastar até 60.
+    fireEvent.change(slider, { target: { value: '60' } });
+    expect(onInformarProgresso).toHaveBeenCalledWith(expect.objectContaining({ id: expect.anything() }), 60);
+  });
+
+  it('sem permissão de escrita o controle não aparece', () => {
+    render(<PdiCard item={item({ titulo: 'Somente leitura' })} />);
+    expect(screen.queryByLabelText('Progresso de Somente leitura')).not.toBeInTheDocument();
+  });
+
+  it('o interruptor da aba está ligado para o dado real', () => {
+    expect(PROGRESSO_PDI_DISPONIVEL).toBe(true);
   });
 });
 

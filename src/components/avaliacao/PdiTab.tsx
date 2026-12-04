@@ -62,9 +62,11 @@ interface PdiTabProps {
   colaboradores?: ColaboradorPdi[];
   /** Pede a exclusão de um plano (confirmação e mutation vivem na página). */
   onExcluir?: (item: PdiDerivado) => void;
+  /** Grava o percentual informado no card; sem isso o card só lê o progresso. */
+  onInformarProgresso?: (item: PdiDerivado, percentual: number) => void;
 }
 
-export function PdiTab({ pdis, colaboradores = [], onExcluir }: PdiTabProps) {
+export function PdiTab({ pdis, colaboradores = [], onExcluir, onInformarProgresso }: PdiTabProps) {
   const reduzirMovimento = useMovimentoReduzido();
 
   const [busca, setBusca] = useState('');
@@ -254,6 +256,7 @@ export function PdiTab({ pdis, colaboradores = [], onExcluir }: PdiTabProps) {
                 onFiltrarColaborador={filtrarPorColaborador}
                 onFiltrarCompetencia={filtrarPorCompetencia}
                 onExcluir={onExcluir}
+                onInformarProgresso={onInformarProgresso}
               />
             ))}
           </div>

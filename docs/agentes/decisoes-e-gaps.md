@@ -1123,3 +1123,17 @@ aparece; "Tornar Admin" continua lá) · `tsc` e `eslint` limpos no arquivo.
 - Botão "Convidar usuário" no cabeçalho (Dialog com e-mail + perfil inicial) e ação "Desativar acesso" por linha, com o `ConfirmDialog` da Onda 1 nomeando a pessoa.
 - A gestão de papéis continua só em `UserRolesTab` — não foi duplicada.
 - **Não implementado de propósito:** badge "Acesso desativado" na lista. `admin_list_profiles` não devolve `banned_until`, e ler `auth.users` direto exigiria RPC nova com credencial elevada. Quando essa RPC existir, o badge entra sem mudar a tela.
+
+## QA-175 — Coluna `progresso` no PDI
+
+- `pdi_plano_desenvolvimento.progresso smallint` nullable, sem default, com `CHECK (0..100)`.
+- **Por que sem default:** `NULL` = "não acompanhado" (a interface já distingue). Um default `0` afirmaria "nada feito" em todos os planos antigos.
+- Conferido no catálogo real antes de escrever: tabela existe, RLS ligada, coluna ausente.
+- Aplicação em produção pendente de aprovação (regra 8).
+
+## QA-176 — Progresso do PDI ligado na tela
+
+- `pdiProgressoMock.ts` excluído; `PROGRESSO_PDI_DISPONIVEL = true`.
+- O card lê o percentual real e oferece um controle 0–100 (passo 5) quando recebe `onInformarProgresso`.
+- Escrita passa por `avaliacaoService.atualizarProgressoPDI`: valida inteiro 0–100, bloqueia id fictício/demonstração, `validateTablePayload` e filtro por `empresa_id`.
+- **Efeito colateral positivo:** a barra colorida inventada que aparecia em produção não existe mais.

@@ -643,6 +643,22 @@ export default function AvaliacaoPage() {
     },
   });
 
+  const informarProgressoPDI = useMutation({
+    mutationFn: ({ id, progresso }: { id: string; progresso: number }) => {
+      if (mockAtivo) {
+        const { registro } = criarRegistroDemo(
+          'pdis',
+          { id, progresso, updated_at: new Date().toISOString() },
+          { por: user?.email ?? null, descricao: `Progresso do PDI atualizado para ${progresso}% na demonstração` }
+        );
+        return Promise.resolve(registro);
+      }
+      return avaliacaoService.atualizarProgressoPDI(id, progresso, empresaDaEscrita());
+    },
+    onSuccess: () => qc.invalidateQueries({ queryKey: ['pdis'] }),
+    onError: (erro: unknown) => toast.error(`Progresso NÃO salvo: ${mensagemDeErro(erro)}`),
+  });
+
   const excluirCiclo = useMutation({
     mutationFn: async (c: any) => {
       const id = String(c?.id ?? '').trim();
@@ -1538,6 +1554,11 @@ export default function AvaliacaoPage() {
                     nome: String((item.pdi as { titulo?: unknown })?.titulo ?? 'PDI'),
                   })
                 }
+                onInformarProgresso={(item, progresso) => {
+                  const id = String(item.id ?? '').trim();
+                  if (!id) return;
+                  informarProgressoPDI.mutate({ id, progresso });
+                }}
               />
             </TabsContent>
 
