@@ -779,7 +779,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **204** — Validar com Zod a batida offline e devolver erro por campo em vez de "Falha ao processar registro" — onda 5 — média — merge direto — depende de: —
   - evidência:
-- [ ] **205** — Padronizar as respostas de erro de processar-ponto e processar-ponto-offline pelo contrato compartilhado — onda 5 — média — merge direto — depende de: 204
+- [x] **205** — Padronizar as respostas de erro de processar-ponto e processar-ponto-offline pelo contrato compartilhado — onda 5 — média — merge direto — depende de: 204
   - evidência:
 - [ ] **206** — Validar com Zod o corpo das funções de negócio que gravam dado sem schema — onda 5 — média — merge direto — depende de: 205
   - evidência:

@@ -11,7 +11,7 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { mustWrite } from '../_shared/db-write.ts';
 import { acaoBancoHoras, ErroBancoHoras } from './banco-horas.ts';
-import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { apurarDia, fmt, minutosNoturnos, timeToMin } from './logica.ts';
 import type { BatidaDia, JornadaDia, ResultadoDia } from './logica.ts';
 
@@ -192,9 +192,7 @@ const resolverJornada = async (
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'Method not allowed' }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 405,
-    });
+    return createErrorResponse('Method not allowed', 405, 'METHOD_NOT_ALLOWED', undefined, req);
   }
 
   try {
@@ -205,9 +203,7 @@ serve(async (req) => {
     // JWT auth obrigatória
     const authHeader = req.headers.get('Authorization') ?? '';
     if (!authHeader.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ error: 'Autenticação obrigatória', code: 'UNAUTHORIZED' }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 401,
-      });
+      return createErrorResponse('Autenticação obrigatória', 401, 'UNAUTHORIZED', undefined, req);
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
@@ -220,9 +216,7 @@ serve(async (req) => {
     });
     const { data: userData, error: userErr } = await userClient.auth.getUser();
     if (userErr || !userData?.user) {
-      return new Response(JSON.stringify({ error: 'Sessão inválida', code: 'UNAUTHORIZED' }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 401,
-      });
+      return createErrorResponse('Sessão inválida', 401, 'UNAUTHORIZED', undefined, req);
     }
     const userId = userData.user.id;
 
@@ -239,16 +233,18 @@ serve(async (req) => {
     const { colaboradorId, empresaId, data: dataRegistro, dataInicio, dataFim } = body ?? {};
     const lote = !colaboradorId && dataInicio && dataFim;
     if (!empresaId || (!colaboradorId && !lote)) {
-      return new Response(JSON.stringify({ error: 'empresaId + (colaboradorId e data) ou (dataInicio e dataFim) obrigatórios' }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400,
-      });
+      return createErrorResponse(
+        'empresaId + (colaboradorId e data) ou (dataInicio e dataFim) obrigatórios',
+        400,
+        'BAD_REQUEST',
+        undefined,
+        req,
+      );
     }
     // QA-036: `empresaId` entra numa expressão de filtro concatenada (feriados);
     // validar o formato aqui impede que um valor malformado chegue ao PostgREST.
     if (typeof empresaId !== 'string' || !UUID_RE.test(empresaId)) {
-      return new Response(JSON.stringify({ error: 'empresaId inválido' }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400,
-      });
+      return createErrorResponse('empresaId inválido', 400, 'BAD_REQUEST', undefined, req);
     }
 
     // Tenant scope: user must belong to empresa
@@ -269,9 +265,7 @@ serve(async (req) => {
       // Colaborador de OUTRA empresa (ou inexistente) não pode ser processado
       // pelo RH da empresa informada — sem isso o escopo de tenant era burlado.
       if (!dono) {
-        return new Response(JSON.stringify({ error: 'Colaborador não encontrado nesta empresa', code: 'NOT_FOUND' }), {
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 404,
-        });
+        return createErrorResponse('Colaborador não encontrado nesta empresa', 404, 'NOT_FOUND', undefined, req);
       }
       const authz = await requireSelfOrRh(supabase, userId, dono.user_id, empresaId, req);
       if (authz.denied) return authz.denied;
@@ -539,11 +533,8 @@ serve(async (req) => {
         const fim = new Date(`${dataFim}T00:00:00`);
         const dias = Math.round((fim.getTime() - ini.getTime()) / 86400000) + 1;
         if (!Number.isFinite(dias) || dias < 1 || dias > 31) {
-          const bad = { error: 'Período inválido (máx. 31 dias)', code: 'BAD_REQUEST' };
           await failIdempotency(supabase, idem.id);
-          return new Response(JSON.stringify(bad), {
-            status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return createErrorResponse('Período inválido (máx. 31 dias)', 400, 'BAD_REQUEST', undefined, req);
         }
 
         const { data: colabs, error: cErr } = await supabase
@@ -593,12 +584,8 @@ serve(async (req) => {
   } catch (error) {
     try { captureException(error, { fn: 'processar-ponto' }); } catch { /* noop */ }
     if (error instanceof ErroBancoHoras) {
-      return new Response(JSON.stringify({ error: error.message, code: error.codigo }), {
-        status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+      return createErrorResponse(error.message, 500, error.codigo, undefined, req);
     }
-    return new Response(JSON.stringify({ error: 'Erro interno no processamento de ponto', code: 'INTERNAL_SERVER_ERROR' }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 500,
-    });
+    return createErrorResponse('Erro interno no processamento de ponto', 500, 'INTERNAL_SERVER_ERROR', undefined, req);
   }
 });

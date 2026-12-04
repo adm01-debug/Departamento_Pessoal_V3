@@ -595,6 +595,20 @@ preservada (colaborador sem empresa — não foi adivinhada); `verify` ok; repla
 **Consequência de não preencher as rubricas:** elas continuam invisíveis na RLS. Se o motor de folha as usa
 por código, a folha pode estar ignorando 7 rubricas padrão. Isso precisa de decisão antes da 149 (NOT NULL).
 
+## QA-205 — Erros de ponto no contrato `{ error: { code, message } }`
+
+- **Achado:** `processar-ponto` e `processar-ponto-offline` respondiam `{ error: 'texto', code }`
+  (plano), enquanto o contrato do repositório (`_shared/contract.ts:3-12`) é
+  `{ error: { code, message, fields? } }`. Quem lê `error.message` recebia vazio: o usuário via
+  falha sem explicação.
+- **Correção:** 14 respostas trocadas por `createErrorResponse(...)`, **preservando status e code**
+  de cada uma (401 UNAUTHORIZED, 403 TENANT_MISMATCH/FORBIDDEN, 404 NOT_FOUND, 405, 413, 422
+  VALIDATION_ERROR, 400 BAD_REQUEST, 500). `ErroBancoHoras` e o `Período inválido` mantêm o
+  código de negócio; o `failIdempotency` continua sendo chamado antes de responder.
+- **Consumidor conferido:** `handleInvoke` (`edgeFunctionsService.ts:62-71`) já aceita as duas
+  formas — lê `record.error` string **e** `record.error.message`. Nenhum ajuste necessário no front.
+- **Prova:** `deno check` limpo nas duas edges; `src/hooks/__tests__/usePonto*` 27/27.
+
 ## QA-204 — Timestamp sem "T" prendia a batida offline em reenvio infinito
 
 - **Achado:** `processar-ponto-offline/index.ts` fazia `reg.timestamp.split('T')[1].split('.')`.
