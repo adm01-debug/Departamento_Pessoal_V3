@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e54469dab3b1913c75f70ca4b8fe3e4a2a1821da",
+  "commit": "92944591a0f7b8f1a46992a18820813299016670",
   "branch": "main",
-  "data_commit": "2026-12-04T19:57:23-03:00",
+  "data_commit": "2026-12-04T19:57:29-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9294459",
+    "data": "2026-12-04",
+    "assunto": "feat: calcular-folha exige segundo fator com elevacao na tela - etapa 310 (#960)"
+   },
    {
     "sha": "e54469d",
     "data": "2026-12-04",
@@ -126,14 +131,9 @@
     "sha": "b02eb71",
     "data": "2026-11-30",
     "assunto": "fix(design): declara no Tailwind os tokens danger/status/destructive-vivid/glow que as telas já usam (#933)"
-   },
-   {
-    "sha": "03d42b1",
-    "data": "2026-11-30",
-    "assunto": "docs(agentes): worktree só em ~/projetos/_worktrees e regra de onde fica o código (#931)"
    }
   ],
-  "arquivos_mudados_7d": 186,
+  "arquivos_mudados_7d": 190,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 107
+    "mudancas": 108
    },
    {
     "pasta": "src/services/__tests__",
@@ -188,12 +188,12 @@
     "mudancas": 38
    },
    {
-    "pasta": "src/components/layout",
-    "mudancas": 34
-   },
-   {
     "pasta": "src/components/dashboard",
     "mudancas": 33
+   },
+   {
+    "pasta": "src/components/layout",
+    "mudancas": 32
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -234,10 +234,6 @@
     "mudancas": 10
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 8
-   },
-   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 8
    },
@@ -247,6 +243,10 @@
    },
    {
     "arquivo": "docs/auditoria/sql-preservado/README.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 7
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4367,
-  "arquivos_codigo": 2387,
-  "linhas_codigo": 484471,
+  "arquivos_total": 4370,
+  "arquivos_codigo": 2390,
+  "linhas_codigo": 484741,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 98,
   "modulos": 88,
-  "componentes": 718,
-  "hooks": 132,
+  "componentes": 719,
+  "hooks": 133,
   "edge_functions": 69,
   "tabelas": 438,
   "migrations": 1289,
   "cron_jobs": 43,
-  "testes": 907,
+  "testes": 908,
   "workflows": 21,
   "scripts": 138,
   "docs_md": 382
@@ -643,8 +643,8 @@
    "linhas": 2468
   },
   "src/components": {
-   "arquivos": 1174,
-   "linhas": 224861
+   "arquivos": 1175,
+   "linhas": 224950
   },
   "src/constants": {
    "arquivos": 7,
@@ -659,8 +659,8 @@
    "linhas": 176
   },
   "src/hooks": {
-   "arquivos": 216,
-   "linhas": 25440
+   "arquivos": 218,
+   "linhas": 25589
   },
   "src/i18n": {
    "arquivos": 2,
@@ -684,7 +684,7 @@
   },
   "src/pages": {
    "arquivos": 149,
-   "linhas": 53310
+   "linhas": 53336
   },
   "src/providers": {
    "arquivos": 5,
@@ -724,7 +724,7 @@
   },
   "supabase/functions": {
    "arquivos": 204,
-   "linhas": 30507
+   "linhas": 30513
   },
   "supabase/tests": {
    "arquivos": 3,

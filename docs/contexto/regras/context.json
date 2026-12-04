@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e54469dab3b1913c75f70ca4b8fe3e4a2a1821da",
+  "sha": "92944591a0f7b8f1a46992a18820813299016670",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-04 22:59 UTC",
-  "files_total": 4383,
-  "code_files": 3748,
-  "code_lines": 560799
+  "generated_at": "2026-12-04 23:05 UTC",
+  "files_total": 4386,
+  "code_files": 3751,
+  "code_lines": 561069
  },
  "version": "1.3.2",
- "facts_hash": "0d11f9fc93c6e991",
+ "facts_hash": "4b07026022413745",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,8 +389,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1363,
-   ".tsx": 1157,
-   ".ts": 1086,
+   ".tsx": 1159,
+   ".ts": 1087,
    ".mjs": 111,
    ".js": 15,
    ".cjs": 11,
@@ -95674,7 +95674,7 @@
      "registrar_auditoria",
      "set_own_default_empresa"
     ],
-    "deps_count": 174
+    "deps_count": 176
    },
    {
     "path": "",
@@ -103578,7 +103578,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1174,
+  "components_count": 1175,
   "hooks": [
    {
     "name": "useContacts",
@@ -104415,6 +104415,10 @@
    {
     "name": "useSessionTimeout",
     "file": "src/hooks/useSessionTimeout.ts"
+   },
+   {
+    "name": "useStepUpMfa",
+    "file": "src/hooks/useStepUpMfa.ts"
    },
    {
     "name": "useSyncedState",
@@ -105276,8 +105280,8 @@
   },
   {
    "module": "src/components",
-   "files": 1174,
-   "lines": 224861,
+   "files": 1175,
+   "lines": 224950,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -105335,6 +105339,7 @@
    "exports": [
     "AdminRoute.tsx: AdminRoute",
     "MfaGate.tsx: VerificandoPrivilegios, AcessoRestrito, ErroVerificacaoPermissao, MfaGate",
+    "MfaStepUpDialog.tsx: MfaStepUpDialog",
     "PageTitle.tsx: PageTitle",
     "PermissionRoute.tsx: PermissionRouteProps, PermissionRoute",
     "ProtectedRoute.tsx: ProtectedRoute",
@@ -105371,8 +105376,7 @@
     "kanbanComum.ts: AdmissaoKanban, TomEtapa, TomKanban, TOM_KANBAN, ColunaKanban, COLUNAS_KANBAN",
     "onboardingComum.ts: MARCOS_ONBOARDING, PALETA_AVATAR, corAvatar, TOM_PRAZO, TOM_PRAZO_VEU",
     "onboardingDerivacoes.ts: TarefaOnboarding, ColaboradorOnboarding, ProgressoOnboarding, progressoOnboarding, prazoDaTarefa, ordenarTarefas",
-    "AfastamentoDocumentManager.tsx: AfastamentoDocumentManager",
-    "AfastamentoForm.tsx: AfastamentoForm"
+    "AfastamentoDocumentManager.tsx: AfastamentoDocumentManager"
    ],
    "docs": [
     "AdminRoute.tsx: Guarda de rota ADMIN — exige o papel `admin` E o MFA. RESPONSABILIDADES, AGORA SEPARADAS: este componente decide QUEM pode entrar (papel `admin`); o portao de MFA mora no `MfaGate`, compartilhado com o `PermissionRoute`. A maquina de estados e as telas do MFA foram movidas NA INTEGRA para la, entao …",
@@ -105427,6 +105431,7 @@
    "file_list": [
     "src/components/AdminRoute.tsx",
     "src/components/MfaGate.tsx",
+    "src/components/MfaStepUpDialog.tsx",
     "src/components/PageTitle.tsx",
     "src/components/PermissionRoute.tsx",
     "src/components/ProtectedRoute.tsx",
@@ -105503,8 +105508,7 @@
     "src/components/__tests__/Container.test.tsx",
     "src/components/__tests__/ContasBancariasTab.test.tsx",
     "src/components/__tests__/ContratoTokenTimelineDialog.test.tsx",
-    "src/components/__tests__/ContratosAssinaturaKPICard.test.tsx",
-    "src/components/__tests__/ContratosVencendoPanel.test.tsx"
+    "src/components/__tests__/ContratosAssinaturaKPICard.test.tsx"
    ]
   },
   {
@@ -105611,8 +105615,8 @@
   },
   {
    "module": "src/hooks",
-   "files": 216,
-   "lines": 25440,
+   "files": 218,
+   "lines": 25589,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -106018,7 +106022,7 @@
   {
    "module": "src/pages",
    "files": 149,
-   "lines": 53310,
+   "lines": 53336,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -107060,7 +107064,7 @@
   {
    "module": "supabase/functions",
    "files": 204,
-   "lines": 30507,
+   "lines": 30513,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -116420,6 +116424,11 @@
     "rules": "pattern=[0-9 ]{6,7, max"
    },
    {
+    "file": "src/components/MfaStepUpDialog.tsx",
+    "field": "step-up-mfa-code",
+    "rules": "step, max"
+   },
+   {
     "file": "src/components/ProtectedRoute.tsx",
     "field": "pr-totp-code",
     "rules": "pattern=[0-9 ]{6,7, max"
@@ -119966,6 +119975,10 @@
    {
     "file": "src/pages/FolhaPagamentoPage.tsx",
     "msg": "Selecione uma empresa antes de calcular a folha."
+   },
+   {
+    "file": "src/pages/FolhaPagamentoPage.tsx",
+    "msg": "Sua conta não tem segundo fator cadastrado. Cadastre o MFA para calcular a folha."
    },
    {
     "file": "src/pages/GeradorDocumentosPage.tsx",
@@ -127442,6 +127455,10 @@
    {
     "file": "supabase/functions/calcular-ferias/index.ts",
     "text": "era um OU — pertencer à empresa já bastava, e o is_admin apenas somava"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "text": "exige o mesmo step-up AAL2 que fechar/reabrir. Antes do rate limit e da"
    },
    {
     "file": "supabase/functions/calcular-folha/index.ts",
@@ -154091,6 +154108,11 @@
     "value": "3"
    },
    {
+    "file": "src/hooks/useStepUpMfa.ts",
+    "name": "AAL2_REQUIRED_CODE",
+    "value": "'AAL2_REQUIRED'"
+   },
+   {
     "file": "src/hooks/useToast.ts",
     "name": "TOAST_LIMIT",
     "value": "1"
@@ -160872,6 +160894,12 @@
     "field": "type",
     "value": "server",
     "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useStepUpMfa.ts",
+    "field": "status",
+    "value": "verified",
+    "kind": "compara"
    },
    {
     "file": "src/hooks/useSystemHealthHistory.ts",
@@ -200802,6 +200830,26 @@
    {
     "file": "src/hooks/__tests__/useStaggerCards.test.tsx",
     "name": "pega os cards que entram depois (troca de rota, modal, aba)"
+   },
+   {
+    "file": "src/hooks/__tests__/useStepUpMfa.test.tsx",
+    "name": "etapa 310 — useStepUpMfa"
+   },
+   {
+    "file": "src/hooks/__tests__/useStepUpMfa.test.tsx",
+    "name": "abre o desafio quando existe fator TOTP verificado"
+   },
+   {
+    "file": "src/hooks/__tests__/useStepUpMfa.test.tsx",
+    "name": "sinaliza conta sem segundo fator em vez de abrir desafio vazio"
+   },
+   {
+    "file": "src/hooks/__tests__/useStepUpMfa.test.tsx",
+    "name": "verifica o código e fecha o desafio; código inválido mostra erro"
+   },
+   {
+    "file": "src/hooks/__tests__/useStepUpMfa.test.tsx",
+    "name": "reconhece o código AAL2_REQUIRED da edge"
    },
    {
     "file": "src/hooks/__tests__/useSyncedState.test.tsx",
@@ -248221,6 +248269,7 @@
       "compara:src/components/MfaGate.tsx",
       "compara:src/components/ProtectedRoute.tsx",
       "compara:src/components/settings/MFASetup.tsx",
+      "compara:src/hooks/useStepUpMfa.ts",
       "compara:src/pages/PerfilPage.tsx"
      ],
      "success": [
@@ -283552,6 +283601,19 @@
     "Must complete TOTP challenge — do NOT grant access until aal2 is reached."
    ]
   },
+  "src/components/MfaStepUpDialog.tsx": {
+   "path": "src/components/MfaStepUpDialog.tsx",
+   "lines": 89,
+   "exports": [
+    "function MfaStepUpDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "step-up-mfa-code",
+     "rules": "step, max"
+    }
+   ]
+  },
   "src/components/PageTitle.tsx": {
    "path": "src/components/PageTitle.tsx",
    "lines": 18,
@@ -314489,6 +314551,31 @@
     "const INACTIVITY_LIMIT_MS = 30 * 60 * 1000; // 30 minutes"
    ]
   },
+  "src/hooks/useStepUpMfa.ts": {
+   "path": "src/hooks/useStepUpMfa.ts",
+   "lines": 68,
+   "exports": [
+    "const AAL2_REQUIRED_CODE",
+    "function isAal2Required",
+    "function useStepUpMfa"
+   ],
+   "params": [
+    {
+     "name": "AAL2_REQUIRED_CODE",
+     "value": "'AAL2_REQUIRED'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "verified",
+     "kind": "compara"
+    }
+   ],
+   "hooks": [
+    "useStepUpMfa"
+   ]
+  },
   "src/hooks/useSyncedState.ts": {
    "path": "src/hooks/useSyncedState.ts",
    "lines": 41,
@@ -316530,6 +316617,18 @@
     "para de crescer o atraso depois do 9º card",
     "não escreve atraso quando o sistema pede menos animação",
     "pega os cards que entram depois (troca de rota, modal, aba)"
+   ]
+  },
+  "src/hooks/__tests__/useStepUpMfa.test.tsx": {
+   "path": "src/hooks/__tests__/useStepUpMfa.test.tsx",
+   "lines": 81,
+   "is_test": true,
+   "tests": [
+    "etapa 310 — useStepUpMfa",
+    "abre o desafio quando existe fator TOTP verificado",
+    "sinaliza conta sem segundo fator em vez de abrir desafio vazio",
+    "verifica o código e fecha o desafio; código inválido mostra erro",
+    "reconhece o código AAL2_REQUIRED da edge"
    ]
   },
   "src/hooks/__tests__/useSyncedState.test.tsx": {
@@ -323817,7 +323916,7 @@
   },
   "src/pages/FolhaPagamentoPage.tsx": {
    "path": "src/pages/FolhaPagamentoPage.tsx",
-   "lines": 298,
+   "lines": 324,
    "exports": [
     "function FolhaPagamentoPage"
    ],
@@ -323841,7 +323940,8 @@
    ],
    "errors": [
     "Nenhuma folha encontrada para encerramento",
-    "Selecione uma empresa antes de calcular a folha."
+    "Selecione uma empresa antes de calcular a folha.",
+    "Sua conta não tem segundo fator cadastrado. Cadastre o MFA para calcular a folha."
    ],
    "status_values": [
     {
@@ -344939,7 +345039,7 @@
   },
   "supabase/functions/calcular-folha/index.ts": {
    "path": "supabase/functions/calcular-folha/index.ts",
-   "lines": 802,
+   "lines": 808,
    "tables": [
     {
      "table": "audit_log",
@@ -345294,6 +345394,7 @@
     }
    ],
    "rule_comments": [
+    "exige o mesmo step-up AAL2 que fechar/reabrir. Antes do rate limit e da",
     "Rate limit — cálculo de folha é pesado: 20 req / min / usuário",
     "Papel, não apenas vínculo: o padrão anterior (`!belongs && !isAdmin`)",
     "era um OU — pertencer à empresa já bastava, e o is_admin apenas somava",
@@ -357566,10 +357667,24 @@
   }
  },
  "git": {
-  "sha": "e54469dab3b1913c75f70ca4b8fe3e4a2a1821da",
+  "sha": "92944591a0f7b8f1a46992a18820813299016670",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "9294459",
+    "date": "2026-12-04",
+    "author": "adm01-debug",
+    "subject": "feat: calcular-folha exige segundo fator com elevacao na tela - etapa 310 (#960)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/MfaStepUpDialog.tsx",
+     "src/hooks/__tests__/useStepUpMfa.test.tsx",
+     "src/hooks/useStepUpMfa.ts",
+     "src/pages/FolhaPagamentoPage.tsx",
+     "supabase/functions/calcular-folha/index.ts"
+    ]
+   },
    {
     "sha": "e54469d",
     "date": "2026-12-04",
@@ -358005,16 +358120,6 @@
      "src/pages/PesquisasClimaPage.tsx",
      "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx"
     ]
-   },
-   {
-    "sha": "969c5d3",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat(rescisão): cartão de confirmação de quem foi importado e máscara no campo Art. 480 (#921)",
-    "files": [
-     "src/pages/CalculadoraRescisaoPage.tsx",
-     "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -358023,11 +358128,15 @@
     5
    ],
    [
+    "docs/qa/05-PROGRESSO.md",
+    4
+   ],
+   [
     "package-lock.json",
     4
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
+    "supabase/functions/calcular-folha/index.ts",
     3
    ],
    [
@@ -358072,10 +358181,6 @@
    ],
    [
     "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
-    2
-   ],
-   [
-    "supabase/functions/calcular-folha/index.ts",
     2
    ],
    [

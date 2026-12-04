@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e54469dab3` · branch `main` · 2026-12-04 22:59 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `92944591a0` · branch `main` · 2026-12-04 23:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2596,6 +2596,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Campo | Restrições | Arquivo |
 |---|---|---|
 | `totp-code` | pattern=[0-9 ]{6,7, max | `src/components/MfaGate.tsx` |
+| `step-up-mfa-code` | step, max | `src/components/MfaStepUpDialog.tsx` |
 | `pr-totp-code` | pattern=[0-9 ]{6,7, max | `src/components/ProtectedRoute.tsx` |
 | `gestao-salario-min` | min, type=number, min=0 | `src/components/admissoes/GestaoCandidatos.tsx` |
 | `data_prevista` | type=date | `src/components/admissoes/NovaAdmissaoDialog.tsx` |
@@ -5015,7 +5016,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ALTURA_CELULA` | `'h-full min-h-[2.4rem]'` | `src/components/turnos/CalendarioSemanal.tsx` |
 | `BLOCOS_CASCATA` | `3` | `src/components/turnos/DialogoConflitos.tsx` |
 | `BLOCOS_CASCATA` | `4` | `src/components/turnos/DialogoDetalhesEscala.tsx` |
-| … +262 linhas — lista completa em `context.json` | | |
+| … +263 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5674,7 +5675,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Não foi possível copiar o código | `src/components/treinamentos/CertificadoDetalheDialog.tsx` |
 |        className= | `src/components/treinamentos/InscricoesPainel.tsx` |
 | Data/horário inválidos | `src/components/treinamentos/NovaTurmaDialog.tsx` |
-| … +744 linhas — lista completa em `context.json` | |
+| … +745 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5749,7 +5750,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (10822 testes em 862 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (10827 testes em 863 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6053,7 +6054,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/ExameFormDialog.test.tsx` | 11 | ExameFormDialog · renders trigger button with  · renders dialog content with title · renders all colaborador options in select … |
 | `src/components/__tests__/GerarPgrButton.test.tsx` | 11 | GerarPgrButton · renders trigger button with  · renders dialog title · renders Responsável Técnico label … |
 | `src/components/__tests__/GestaoDesligamentos.test.tsx` | 11 | GestaoDesligamentos — paginação, ordenação e etapa · mostra só a primeira página (5 de 7) e avança para a segunda · ordena por nome e troca quem aparece na primeira página · ordena por maior valor … |
-| … +562 linhas — lista completa em `context.json` | | |
+| … +563 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6426,4 +6427,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * HABILITAÇÃO (regra ÚNICA, a MESMA do servidor — `pode_aprovar_colaborador` | `src/components/avaliacao/feedbackCanonico.ts` |
 | ENCAMINHAMENTO (RH/admin) — visível apenas para quem pode encaminhar E na | `src/components/avaliacao/feedbackCanonico.ts` |
 | VALIDAÇÃO DO POTENCIAL (RH) — controle LEGADO. O fluxo atual termina na | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1144 linhas — lista completa em `context.json` | |
+| … +1145 linhas — lista completa em `context.json` | |

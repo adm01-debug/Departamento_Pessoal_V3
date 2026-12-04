@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 907,
+ "total": 908,
  "por_tipo": {
   "contrato": 4,
   "e2e": 36,
   "pytest": 3,
-  "unit": 862
+  "unit": 863
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 764
+   "arquivos": 765
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -5783,6 +5783,16 @@
    "casos": 5
   },
   {
+   "arquivo": "src/hooks/__tests__/useStepUpMfa.test.tsx",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [
+    "src/hooks/useStepUpMfa.ts",
+    "src/services/edgeFunctionsService.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/hooks/__tests__/useSyncedState.test.tsx",
    "tipo": "unit",
    "linhas": 62,
@@ -8994,6 +9004,7 @@
   "src/hooks/useSecurityMonitor.ts": 1,
   "src/hooks/useServerValidation.ts": 1,
   "src/hooks/useSessionTimeout.ts": 1,
+  "src/hooks/useStepUpMfa.ts": 1,
   "src/hooks/useSyncedState.ts": 1,
   "src/hooks/useSystemHealth.ts": 1,
   "src/hooks/useSystemHealthHistory.ts": 2,
@@ -9104,7 +9115,7 @@
   "src/services/despesaService.ts": 1,
   "src/services/documentUploadService.ts": 1,
   "src/services/documentoService.ts": 2,
-  "src/services/edgeFunctionsService.ts": 3,
+  "src/services/edgeFunctionsService.ts": 4,
   "src/services/empresaService.ts": 1,
   "src/services/encryptionService.ts": 1,
   "src/services/episService.ts": 1,

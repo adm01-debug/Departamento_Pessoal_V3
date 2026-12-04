@@ -17641,6 +17641,7 @@
     "useSalvarValorCampoCustomizado",
     "useServerValidation",
     "useState",
+    "useStepUpMfa",
     "useSystemHealth",
     "useTheme",
     "useTimes",
@@ -17804,6 +17805,7 @@
     "useSalvarPeriodoExperiencia",
     "useSalvarValorCampoCustomizado",
     "useServerValidation",
+    "useStepUpMfa",
     "useSystemHealth",
     "useTheme",
     "useTimes",
@@ -18058,7 +18060,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 268
+   "arquivos_puxados": 270
   },
   {
    "protegida": true,

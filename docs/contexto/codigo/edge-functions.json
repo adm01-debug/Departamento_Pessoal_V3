@@ -675,7 +675,7 @@
    "nome": "calcular-folha",
    "entrada": "supabase/functions/calcular-folha/index.ts",
    "arquivos": 2,
-   "linhas": 819,
+   "linhas": 825,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -708,6 +708,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "aal2.ts",
     "authz.ts",
     "common.ts",
     "contract.ts",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 718,
+ "total": 719,
  "orfaos": 24,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -5272,6 +5272,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/MfaStepUpDialog.tsx",
+   "exports": [
+    "MfaStepUpDialog"
+   ],
+   "export_default": null,
+   "linhas": 89,
+   "dominio": "components",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/notifications/NotificationBell.tsx",
    "exports": [
     "NotificationBell"
@@ -8543,7 +8557,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 405,
+   "usado_por": 406,
    "orfao": false
   },
   {
@@ -8812,7 +8826,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 165,
+   "usado_por": 166,
    "orfao": false
   },
   {
@@ -8954,7 +8968,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 186,
+   "usado_por": 187,
    "orfao": false
   },
   {
@@ -8968,7 +8982,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 161,
+   "usado_por": 162,
    "orfao": false
   },
   {
@@ -10784,12 +10798,13 @@
     "FolhaPagamentoPage"
    ],
    "export_default": "FolhaPagamentoPage",
-   "linhas": 298,
+   "linhas": 324,
    "dominio": "pages",
    "hooks_locais": [
     "useDataAccessLog",
     "useEmpresas",
-    "useIdempotencyKey"
+    "useIdempotencyKey",
+    "useStepUpMfa"
    ],
    "tabelas": [
     "folhas_pagamento"
