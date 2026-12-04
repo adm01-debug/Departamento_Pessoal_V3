@@ -143,9 +143,14 @@ export function calcularPensaoAlimenticia(baseCalculo: number, percentual: numbe
   return Math.trunc(baseCalculo * (percentual / 100) * 100) / 100;
 }
 
-export function calcularSalarioFamilia(salarioBruto: number, numeroDependentes: number): number {
-  if (salarioBruto > SALARIO_FAMILIA_TETO) return 0;
-  return Math.trunc(SALARIO_FAMILIA_VALOR * numeroDependentes * 100) / 100;
+// Etapa 132 do QA: critério único nos três motores (aqui, `calcular-folha/index.ts:471`
+// e `calculoLoteService.ts:439`): a comparação com o teto é pelo SALÁRIO-BASE e o
+// valor é arredondado por dependente. Antes este arquivo comparava o bruto e
+// truncava — remuneração variável perto do teto recebia o benefício em um cálculo
+// e não no outro.
+export function calcularSalarioFamilia(salarioBase: number, numeroDependentes: number): number {
+  if (salarioBase > SALARIO_FAMILIA_TETO) return 0;
+  return roundCents(SALARIO_FAMILIA_VALOR * numeroDependentes);
 }
 
 export function calcularSalarioMaternidade(salarioBase: number, diasLicenca = 120): number {

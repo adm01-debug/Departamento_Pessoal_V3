@@ -605,8 +605,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **131** — Tirar o salário-família das bases de INSS, IRRF e FGTS nos dois motores — onda 3 — média — APROVAÇÃO DO DONO — depende de: 129, 130
   - evidência:
-- [ ] **132** — Unificar a base de comparação e o arredondamento do salário-família nas três implementações — onda 3 — baixa — merge direto — depende de: 114, 131
-  - evidência:
+- [x] **132** — Unificar a base de comparação e o arredondamento do salário-família nas três implementações — onda 3 — baixa — merge direto — depende de: 114, 131
+  - evidência: Critério fixado como SALÁRIO-BASE (o que a edge `calcular-folha/index.ts:471` e o `calculoLoteService.ts:439` já usavam). `src/calculators/beneficios.ts:151` deixou de comparar o bruto e de truncar: agora recebe `salarioBase`, compara com `SALARIO_FAMILIA_TETO` e arredonda com `roundCents`. Novo `salario-familia-132.test.ts` 4/4 (inclui o caso discriminante base 1.900 → 67,54 vs bruto 2.050 → 0 e a comparação com o espelho dos dois motores). `npx vitest run src/calculators` → 419/419.
 - [ ] **133** — Unificar os códigos de rubrica dos motores com a tabela canônica — onda 3 — média — APROVAÇÃO DO DONO — depende de: 129
   - evidência:
 - [ ] **134** — Limpar `src/calculators/beneficios.ts`: hora noturna reduzida e função de horas extras duplicada — onda 3 — média — merge direto — depende de: 117
