@@ -1,5 +1,5 @@
 // Cálculos de rescisão, provisões e encargos
-import { SALARIO_MINIMO_2026, FAIXAS_SEGURO_DESEMPREGO_2026, FAIXAS_PLR_2026 } from './tabelas';
+import { SALARIO_MINIMO_2026, FAIXAS_SEGURO_DESEMPREGO_2026, FAIXAS_PLR_2026, aliquotaEncargosProvisao } from './tabelas';
 import { calcularINSS, calcularIRRF, calcularFGTS } from './impostos';
 import { calcularRescisaoCore } from '@/utils/rescisaoCalc';
 
@@ -108,18 +108,35 @@ export function calcularMulta477(salarioBase: number, empregadorCulpado = false)
   return Math.trunc(salarioBase * 100) / 100;
 }
 
-export function calcularProvisaoFerias(salarioBase: number, mesesAquisitivo: number) {
+// Etapa 135 do QA: a alíquota de encargos da provisão vem de `aliquotaEncargosProvisao`
+// (tabelas.ts:110-118), a MESMA que a edge calcular-provisoes usa, e passa a
+// conhecer o regime tributário. Antes era o número mágico 0.3637 (a fonte soma
+// 0,368 = 20% INSS patronal + 3% RAT + 5,8% terceiros + 8% FGTS), subestimando o
+// passivo em R$ 21 a cada R$ 5.000 e cobrando encargo cheio de empresa do Simples.
+export function calcularProvisaoFerias(
+  salarioBase: number,
+  mesesAquisitivo: number,
+  regimeTributario?: string | null,
+  simplesAnexo?: string | null
+) {
   const proporcional = (salarioBase / 12) * mesesAquisitivo;
   const provisaoFerias = Math.trunc(proporcional * 100) / 100;
   const provisaoTerco = Math.trunc((provisaoFerias / 3) * 100) / 100;
-  const provisaoEncargos = Math.trunc((provisaoFerias + provisaoTerco) * 0.3637 * 100) / 100;
+  const aliquotas = aliquotaEncargosProvisao(regimeTributario, simplesAnexo);
+  const provisaoEncargos = Math.trunc((provisaoFerias + provisaoTerco) * aliquotas * 100) / 100;
   const total = Math.trunc((provisaoFerias + provisaoTerco + provisaoEncargos) * 100) / 100;
   return { provisaoFerias, provisaoTerco, provisaoEncargos, total };
 }
 
-export function calcularProvisao13(salarioBase: number, mesesTrabalhados: number) {
+export function calcularProvisao13(
+  salarioBase: number,
+  mesesTrabalhados: number,
+  regimeTributario?: string | null,
+  simplesAnexo?: string | null
+) {
   const provisao13 = Math.trunc((salarioBase / 12) * mesesTrabalhados * 100) / 100;
-  const provisaoEncargos = Math.trunc(provisao13 * 0.3637 * 100) / 100;
+  const aliquotas = aliquotaEncargosProvisao(regimeTributario, simplesAnexo);
+  const provisaoEncargos = Math.trunc(provisao13 * aliquotas * 100) / 100;
   const total = Math.trunc((provisao13 + provisaoEncargos) * 100) / 100;
   return { provisao13, provisaoEncargos, total };
 }

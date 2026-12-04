@@ -611,8 +611,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **134** — Limpar `src/calculators/beneficios.ts`: hora noturna reduzida e função de horas extras duplicada — onda 3 — média — merge direto — depende de: 117
   - evidência: (a) `calcularAdicionalNoturno` (`src/calculators/beneficios.ts:107`) passou a aplicar o fator 60/52,5 da hora reduzida (CLT art. 73 §1º) — `calcularAdicionalNoturno(3000, 50, 220, 20)` = **155,84** (era 136,36). (b) A `calcularHorasExtras` de `beneficios.ts` foi renomeada para `calcularHorasExtrasComDsr` (nome único; `trabalhista-base.ts` fica com o canônico) e `folhaCompleta.ts:49` aponta para ela. Novo `noturno-horas-extras-134.test.ts` 4/4; `beneficios.test.ts` teve a asserção do noturno corrigida para a regra legal. `npx vitest run src/calculators` → 423/423 e `tsc --noEmit` sem erro nos arquivos tocados.
-- [ ] **135** — Usar uma única alíquota de encargos na provisão de férias e 13º, com o regime tributário — onda 3 — média — merge direto — depende de: 117
-  - evidência:
+- [x] **135** — Usar uma única alíquota de encargos na provisão de férias e 13º, com o regime tributário — onda 3 — média — merge direto — depende de: 117
+  - evidência: `calcularProvisaoFerias` e `calcularProvisao13` (`src/calculators/rescisao.ts:111`) trocaram o 0,3637 fixo por `aliquotaEncargosProvisao(regime, anexo)` de `tabelas.ts`, com dois parâmetros opcionais novos que preservam a assinatura antiga. Provisão de férias 5.000 × 12/12 → encargos **2.453,33** (36,8%) contra 2.424,99 antes; Simples Anexo III → 8% (400,00). Novo `provisao-encargos-135.test.ts` 6/6, com paridade da alíquota contra o espelho em bps da edge `calcular-provisoes`. Com o `rescisao.ts` da HEAD: falha. `npx vitest run src/calculators` → 429/429.
 - [ ] **136** — Criar o cadastro de grau de insalubridade e de periculosidade — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **137** — Fazer os dois motores de folha pagarem insalubridade e periculosidade — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 129, 130, 136
