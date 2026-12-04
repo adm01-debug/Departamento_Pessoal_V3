@@ -1205,3 +1205,21 @@ aparece; "Tornar Admin" continua lá) · `tsc` e `eslint` limpos no arquivo.
 - Telas (`PontoClockRegister`, `PontoKioskPage`) mostram erro para fora-da-janela e aviso para marcada-para-conferencia.
 - Sem DDL: `batidas_ponto.anomalia_detectada` e `justificativa_anomalia` ja existiam.
 - **DECISAO DE NEGOCIO DO DONO:** os tres numeros (5 min de tolerancia de futuro, 72 h de janela retroativa, 30 dias de limite absoluto) sao politicas da empresa; se mudarem, e so editar as constantes no modulo.
+
+## QA-032 / QA-033 — OCR resolve o dono do documento antes de assinar a URL
+
+**Problema (IN-01, EA-01):** `OCR/index.ts` recebia `bucket` + `filePath` do cliente e assinava a URL com `service_role` (que atravessa a RLS do Storage) sem nenhuma consulta ligando o caminho a um dono. Qualquer autenticado de qualquer empresa lia o texto extraído de documento de identidade alheio, bastando conhecer o caminho. O bucket `documentos-admissao` não tem policy nenhuma — ali o service_role do OCR era o único caminho de leitura.
+
+**Solução:** `supabase/functions/OCR/authz.ts` (novo) resolve o dono NO BANCO antes de assinar, fail-closed em todos os ramos:
+
+| Bucket | Como resolve a empresa | Quem pode |
+| --- | --- | --- |
+| `documentos` | 1º segmento do caminho (`empresa_id/...`), conferido contra a linha real em `documentos` (`storage_path`) | RH/admin da empresa |
+| `documentos-admissao` | `admissoes.empresa_id` a partir do `admissao_id` do caminho (aceita o legado `admissao_<id>/...` e o vigente `<empresa_id>/admissao/<id>/...`) | RH/admin da empresa **ou** o próprio candidato (`admissoes.user_id`) |
+
+- Caminho inválido/inventado, bucket fora da allowlist, admissão inexistente, empresa divergente → 403 (nunca 200 vazio).
+- **Não** foi criada policy em `documentos-admissao` (a ausência é deliberada). `ALLOWED_BUCKETS` e o rate limit de 10/min não foram afrouxados.
+- **Por que RH e não "pertence à empresa":** documento de identidade de colega é dado pessoal; vínculo é pré-requisito de acesso, nunca permissão.
+- Teste de regressão `supabase/functions/OCR/authz.test.ts`: 11 casos, roda sem banco (client mockado), dentro de `supabase/functions/` que é o diretório que o CI varre.
+- Chamador no front (`DocumentosPage.handleOCR`) manda `storage_path` que já começa por `empresa_id/`, e a linha em `documentos` é criada no upload antes do OCR — nenhum fluxo legítimo quebrou.
+- Publicação da edge `OCR` pelo `canonical-edge-functions.yml` pendente (regra 8).

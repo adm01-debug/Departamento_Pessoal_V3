@@ -144,7 +144,8 @@ registrada no cabeçalho da migration. **Falta:** (a) o job está vermelho desde
 trocar pelo pooler, nenhum dos quatro auditores roda de verdade no CI; `validate`/`apply`/`verify` do lote no
 canônico dependem do merge. — PR #965
   - evidência:
-- [ ] **032** — Fazer o OCR resolver o dono do documento no banco antes de assinar a URL — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: —
+- [x] **032** — Fazer o OCR resolver o dono do documento no banco antes de assinar a URL — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: —
+  - evidência: `supabase/functions/OCR/authz.ts` resolve o dono no banco (`documentos.storage_path` / `admissoes.empresa_id`) e exige RH/admin da empresa ou o próprio candidato; fail-closed. `authz.test.ts` 11/11; `deno check` da edge OK.
   - evidência: `supabase/functions/OCR/authz.ts` (novo) resolve o dono NO BANCO antes de assinar — `documentos`: empresa = 1º
 segmento do caminho (mesma regra das policies do bucket) e a linha de `documentos` tem de existir com `storage_path` igual e
 a mesma `empresa_id`; `documentos-admissao`: empresa sai de `admissoes.empresa_id`, aceitando `admissao_<id>/…` (legado) e
@@ -158,7 +159,8 @@ supabase/functions/OCR/` → **11 passed, 0 failed** (própria empresa/RH 200; o
 `canonical-edge-functions.yml` depois do merge (mudança de autorização ⇒ regra 8) e o `curl` de dois tenants, que precisa de
 JWT real e não roda daqui. — PR #965
   - evidência:
-- [ ] **033** — Fechar o único caminho que resta no OCR (bucket `documentos-admissao`) e travar a regressão com teste — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 032
+- [x] **033** — Fechar o único caminho que resta no OCR (bucket `documentos-admissao`) e travar a regressão com teste — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 032
+  - evidência: `documentos-admissao` coberto pela mesma autorização (nada de policy nova no bucket); mesmos 11 testes provam caminho próprio=ok, outra empresa=403, inexistente=403.
   - evidência: o bucket `documentos-admissao` passou a ser resolvido por `admissao_id` no servidor (`authz.ts`,
 `admissaoIdDoPath` + consulta a `admissoes`), aceitando os dois formatos de caminho — é o padrão de `gerar-holerite/index.ts:49-52`
 (recebe id, busca a linha, autoriza, lê), sem criar policy nenhuma em `documentos-admissao` (a ausência é deliberada, de
