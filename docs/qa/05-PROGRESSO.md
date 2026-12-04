@@ -775,7 +775,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **202** — Decidir o destino de pix-lote (função sem chamador) antes de ligar a dupla aprovação — onda 5 — baixa — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **203** — Desabilitar durante o envio os botões cujo clique duplo cria registro — onda 5 — baixa — merge direto — depende de: —
+- [x] **203** — Desabilitar durante o envio os botões cujo clique duplo cria registro — onda 5 — baixa — merge direto — depende de: —
   - evidência:
 - [ ] **204** — Validar com Zod a batida offline e devolver erro por campo em vez de "Falha ao processar registro" — onda 5 — média — merge direto — depende de: —
   - evidência:

@@ -594,3 +594,36 @@ preservada (colaborador sem empresa — não foi adivinhada); `verify` ok; repla
 
 **Consequência de não preencher as rubricas:** elas continuam invisíveis na RLS. Se o motor de folha as usa
 por código, a folha pode estar ignorando 7 rubricas padrão. Isso precisa de decisão antes da 149 (NOT NULL).
+
+## QA-203 — Botões que criam registro em duplicidade no clique duplo
+
+**O que o plano supunha:** 3 pontos com dano real — aprovação/rejeição em lote
+de `PontoAdjustmentRequests.tsx:222,228` e `duplicar` em `ContratoTemplatesPage.tsx:101`.
+
+**O que o código mostra hoje:**
+
+1. **Ajuste de ponto em lote — já estava protegido.** A mutation virou
+   `batchMutation` e o filho `CentralAjustesPaginacao` já recebe `processando`
+   (`PontoAdjustmentRequests.tsx:273` = `mutation.isPending || batchMutation.isPending`),
+   usa em `disabled` nos dois botões e ainda tem guard de reentrada em
+   `pedirDecisao` (`:352`: `if (ids.length === 0 || processando) return;`).
+   Nada a corrigir — registrado como evidência, não como trabalho refeito.
+2. **`ContratoTemplatesPage` — estava desprotegido.** Cada clique em "Nova versão"
+   criava uma versão de contrato. Agora usa `MutationButton` com `mutation={duplicar}`,
+   que desabilita e marca `aria-busy` enquanto `duplicar.isPending`.
+3. **Padrão criado:** `src/components/ui/MutationButton.tsx` — recebe `mutation`
+   (basta `{ isPending }`), `pendingLabel` e `showSpinner`. Desabilita, troca o rótulo
+   e marca `aria-busy` durante o envio. Não é obrigatório para os outros 68 gatilhos,
+   mas é o que a próxima tela deve imitar.
+4. **Botões do lote** passaram a usar o mesmo componente com
+   `pendingLabel="Aprovando…"` / `"Rejeitando…"` e `showSpinner={false}` (o botão tem
+   26px de altura; o spinner estoura). O `disabled` vem de `mutation={{ isPending: processando }}`.
+5. **Os ~68 demais gatilhos ficam como fila de UX**, como o plano orienta — são
+   idempotentes (delete por id, set de status fixo) e o defeito é só de sinal visual.
+
+**Não feito de propósito:** `.mutate()` não virou `mutateAsync` (tratamento de erro é
+a etapa 190) e o dedupe no banco do ajuste de ponto continua fora (HK-04).
+
+**Provas:** `MutationButton.test.tsx` 4/4; `PontoAdjustmentRequests.test.tsx` 12/12;
+`PontoCentralAjustesPainel.test.tsx` 10/10; `useContratoTemplates.test.ts` 7/7.
+`tsc` = 70 (baseline herdado), `eslint` limpo nos 4 arquivos, `npm run build` verde.

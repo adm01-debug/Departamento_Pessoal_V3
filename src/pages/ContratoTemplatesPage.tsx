@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
+import { Button } from '@/components/ui/button'
+import { MutationButton } from '@/components/ui/MutationButton';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
@@ -98,7 +99,7 @@ export default function ContratoTemplatesPage() {
                   <div className="flex items-center gap-1">
                     <Button size="icon" variant="ghost" onClick={() => setOpenPreview(t)} aria-label="Pré-visualizar"><Eye className="h-4 w-4" /></Button>
                     <Button size="icon" variant="ghost" onClick={() => onEdit(t)} aria-label="Editar"><Pencil className="h-4 w-4" /></Button>
-                    <Button size="icon" variant="ghost" onClick={() => duplicar.mutate(t.id)} aria-label="Nova versão"><Copy className="h-4 w-4" /></Button>
+                    <MutationButton size="icon" variant="ghost" onClick={() => duplicar.mutate(t.id)} mutation={duplicar} aria-label="Nova versão"><Copy className="h-4 w-4" /></MutationButton>
                     <Button size="icon" variant="ghost" onClick={() => confirm('Excluir modelo?') && excluir.mutate(t.id)} aria-label="Excluir"><Trash2 className="h-4 w-4 text-destructive" /></Button>
                   </div>
                 </div>
