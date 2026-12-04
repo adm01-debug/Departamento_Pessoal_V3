@@ -97,7 +97,7 @@ function useDashboardStats(enabled: boolean) {
         supabase.from('v_colaboradores_pii_projetada').select('departamento').eq('status', 'ativo'),
         supabase.from('vw_kpi_turnover').select('taxa_turnover, mes').order('mes', { ascending: false }).limit(1),
         supabase.from('vw_kpi_absenteismo').select('dias_faltados, mes').order('mes', { ascending: false }).limit(1),
-        supabase.from('colaboradores').select('id, salario_base, data_admissao').eq('status', 'ativo'),
+        supabase.from('v_colaboradores_pii_projetada').select('id, salario_proj, data_admissao').eq('status', 'ativo'),
         supabase.from('ferias').select('colaborador_id, data_fim').neq('status', 'cancelada'),
         supabase
           .from('folhas_pagamento')
@@ -135,7 +135,7 @@ function useDashboardStats(enabled: boolean) {
       let passivoTotal = 0;
       if (colabsAll) {
         colabsAll.forEach((c) => {
-          const salario = Number(c.salario_base || 0);
+          const salario = Number(c.salario_proj || 0);
           if (salario === 0) return;
 
           // 13th pro-rata

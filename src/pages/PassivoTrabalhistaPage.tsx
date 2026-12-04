@@ -117,8 +117,8 @@ export default function PassivoTrabalhistaPage() {
     queryFn: async () => {
       const { data: colabs } = await supabase
         // Passivo = salario x tempo: precisa do valor real (tela de RH).
-        .from('colaboradores')
-        .select('id, nome_completo, salario_base, data_admissao')
+        .from('v_colaboradores_pii_projetada')
+        .select('id, nome_completo, salario_proj, data_admissao')
         .eq('empresa_id', empresaAtualId!)
         .eq('status', 'ativo');
       if (!colabs?.length) return null;
@@ -147,7 +147,7 @@ export default function PassivoTrabalhistaPage() {
       const divergencias: { nome: string; tipo: string; diff: number }[] = [];
 
       for (const c of colabs) {
-        const sal = Number(c.salario_base || 0);
+        const sal = Number(c.salario_proj || 0);
         if (!sal) continue;
         const ferC = (fer ?? []).filter((f) => f.colaborador_id === c.id && f.status === 'concluida');
         const ultFim = ferC.length

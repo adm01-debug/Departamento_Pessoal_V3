@@ -465,6 +465,7 @@ jobs:
                       20261128140000_folha_automatica_parametros.sql \
                       20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql \
                       20261203330000_colaboradores_projecao_pii_por_papel.sql \
+                      20261203340000_colaboradores_leitura_por_papel.sql \
                       20261203300000_auditoria_logs_mascarar_pii.sql \
                       20261203310000_revoke_execute_purge_old_records.sql
           do

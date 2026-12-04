@@ -221,10 +221,40 @@ export default function App() {
         <Route path="indicadores-pessoal" element={<LazyPage Component={IndicadoresPessoalPage} />} />
 
         {/* Colaboradores */}
-        <Route path="colaboradores" element={<LazyPage Component={ColaboradoresPage} />} />
-        <Route path="colaboradores/novo" element={<LazyPage Component={ColaboradorFormPage} />} />
-        <Route path="colaboradores/editar/:id" element={<LazyPage Component={ColaboradorFormPage} />} />
-        <Route path="colaboradores/:id" element={<LazyPage Component={ColaboradorDetalhesPage} />} />
+        {/* Etapa 053: a area de pessoal exige papel. Sem esta guarda qualquer
+            usuario autenticado abria a lista de colegas pela URL. */}
+        <Route
+          path="colaboradores"
+          element={
+            <PermissionRoute permission="colaboradores.read">
+              <LazyPage Component={ColaboradoresPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="colaboradores/novo"
+          element={
+            <PermissionRoute permission="colaboradores.create">
+              <LazyPage Component={ColaboradorFormPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="colaboradores/editar/:id"
+          element={
+            <PermissionRoute permission="colaboradores.update">
+              <LazyPage Component={ColaboradorFormPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="colaboradores/:id"
+          element={
+            <PermissionRoute permission="colaboradores.read">
+              <LazyPage Component={ColaboradorDetalhesPage} />
+            </PermissionRoute>
+          }
+        />
 
         {/* Operacional */}
         <Route path="admissoes" element={<LazyPage Component={AdmissoesPage} />} />

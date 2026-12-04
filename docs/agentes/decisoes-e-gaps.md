@@ -188,6 +188,19 @@ veredito automatico, agora legitimo.
 - **o que NÃO mudou:** o cadastro continua guardando o CPF em claro (decisão (ii) da QA-050). Esta etapa fecha o vazamento sem trocar a forma de armazenamento; são problemas diferentes.
 - **próximo passo relacionado:** a etapa 053 restringe a rota e a leitura da tabela-base, porque hoje a tabela ainda é legível por quem sabe consultá-la diretamente.
 
+### QA-053 — Quem enxerga o cadastro de pessoal: só quem cuida de pessoas (03/12/2026)
+
+- **o que estava errado:** a etapa 052 mascarou CPF/PIS/salário, mas nome, cargo, departamento e admissão de **todos os colegas** continuavam legíveis por **qualquer** usuário autenticado da empresa — medido: 4 de 4 colaboradores. A causa é aritmética de policies: `colaboradores` tinha 13, e a leitura se soma por **OR**. Bastava **uma** policy frouxa para anular as cinco que exigiam papel, e havia uma policy em papel `{public}` (`colab_select`) que não pedia papel nenhum.
+- **decisão tomada:** o cadastro é dado de departamento pessoal.
+  - **RH, gestor de pessoas e administrador:** leem o cadastro das empresas que administram.
+  - **O próprio colaborador:** lê o próprio cadastro (continua pela RLS de titularidade).
+  - **Qualquer outro usuário da empresa:** não lê a tabela. Para diretório/organograma continua havendo a view da 052, que devolve os campos não sensíveis com a régua de lá.
+  - **Escrita:** intacta — `colaboradores_rh_manage` (`ALL`) e as policies de tenant continuam valendo para quem tem papel.
+- **onde a régua mora:** no banco. `colaboradores_time_read` chama `pode_gerir_rh(empresa_id) OR pode_gerir_pessoas(empresa_id)` — funções que **escopam o papel pela empresa** (`user_empresas` + `has_role`), então não há vazamento entre tenants.
+- **efeito colateral aceito:** a matriz de permissões fecha `colaboradores.read` para o papel `user`. Quem cai na rota de colaboradores sem papel vê a tela de "sem acesso" em vez de uma lista vazia — mensagem correta em vez de silêncio confuso.
+- **cuidado que fica registrado:** policy de leitura em `public` nessa tabela é o que reabre tudo. O `.verify.sql` reprova se isso voltar a acontecer, e é por isso que ele existe.
+- **fora do escopo:** a **escrita** ainda tem 5 achados de gate (policies `colab_insert/update/delete` em `public`, `colaboradores_tenant_update` sem papel). Não foi tocado aqui para não quebrar tela que grava; é etapa própria.
+
 ### QA-050 — Criptografia de CPF: decisão pendente com o dono (03/12/2026)
 
 - **o que estava errado:** a migration `20260726100000_p1_025_encryption_pgcrypto.sql` descrevia `encrypt_pii`/`decrypt_pii`/`hash_pii` e as colunas `colaboradores.cpf_encrypted`, `rg_encrypted` e `salario_encrypted`, com comentarios afirmando que o CPF era "acessivel apenas via decrypt_pii()". **Nada disso existe no banco**: o dump real nao tem nenhuma dessas funcoes nem colunas. O front havia removido as chamadas (o que era a decisao certa — uma RPC de decriptacao aberta a `authenticated` deixaria qualquer sessao do navegador reverter PII de terceiros), mas a migration continuava afirmando o contrario.

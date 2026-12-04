@@ -91,7 +91,8 @@ const TEMPLATES = [
 function gerarPDF(
   template: string,
   colaborador:
-    Pick<Tables<'colaboradores'>, 'nome_completo' | 'cpf' | 'cargo' | 'salario_base' | 'data_admissao'> | undefined,
+    | Pick<Tables<'v_colaboradores_pii_projetada'>, 'nome_completo' | 'cpf_proj' | 'cargo' | 'salario_proj' | 'data_admissao'>
+    | undefined,
   empresa: Pick<Tables<'empresas'>, 'razao_social' | 'cnpj' | 'cidade'> | null | undefined
 ) {
   const doc = new jsPDF();
@@ -112,10 +113,10 @@ function gerarPDF(
   y += 15;
 
   const nome = colaborador?.nome_completo || '____________________';
-  const cpf = colaborador?.cpf || '____________________';
+  const cpf = colaborador?.cpf_proj || '____________________';
   const cargo = colaborador?.cargo || '____________________';
-  const salario = colaborador?.salario_base
-    ? `R$ ${Number(colaborador.salario_base).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`
+  const salario = colaborador?.salario_proj
+    ? `R$ ${Number(colaborador.salario_proj).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`
     : '____________________';
   const admissao = colaborador?.data_admissao
     ? new Date(colaborador.data_admissao).toLocaleDateString('pt-BR')
@@ -256,8 +257,8 @@ export default function GeradorDocumentosPage() {
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('colaboradores')
-        .select('id, nome_completo, cpf, cargo, departamento, salario_base, data_admissao')
+        .from('v_colaboradores_pii_projetada')
+        .select('id, nome_completo, cpf_proj, cargo, departamento, salario_proj, data_admissao')
         .eq('empresa_id', empresaAtual!.id)
         .eq('status', 'ativo')
         .order('nome_completo');
@@ -412,15 +413,15 @@ export default function GeradorDocumentosPage() {
                     return c ? (
                       <>
                         <p className="text-xs font-body">
-                          <span className="text-muted-foreground">CPF:</span> {pii.cpf(c.cpf) || '—'}
+                          <span className="text-muted-foreground">CPF:</span> {pii.cpf(c.cpf_proj) || '—'}
                         </p>
                         <p className="text-xs font-body">
                           <span className="text-muted-foreground">Cargo:</span> {c.cargo || '—'}
                         </p>
                         <p className="text-xs font-body">
                           <span className="text-muted-foreground">Salário:</span>{' '}
-                          {c.salario_base
-                            ? `R$ ${Number(c.salario_base).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`
+                          {c.salario_proj
+                            ? `R$ ${Number(c.salario_proj).toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`
                             : '—'}
                         </p>
                         <p className="text-xs font-body">

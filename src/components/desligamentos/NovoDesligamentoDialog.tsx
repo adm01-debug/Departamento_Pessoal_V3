@@ -30,7 +30,7 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
     id: string;
     nome_completo: string;
     cargo: string | null;
-    salario_base: number | null;
+    salario_proj: number | null;
   }
   const [colaboradores, setColaboradores] = useState<ColaboradorBasico[]>([]);
   const [loadingColab, setLoadingColab] = useState(false);
@@ -54,8 +54,8 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
     if (!empresaAtual?.id) return;
     setLoadingColab(true);
     const { data } = await supabase
-      .from('colaboradores')
-      .select('id, nome_completo, cargo, salario_base')
+      .from('v_colaboradores_pii_projetada')
+      .select('id, nome_completo, cargo, salario_proj')
 
       .eq('empresa_id', empresaAtual.id)
       .eq('status', 'ativo')
@@ -102,7 +102,7 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
         data_aviso_previo: form.data_aviso_previo || null,
         quebra_contrato: form.quebra_contrato,
         remover_beneficios: form.remover_beneficios,
-        salario_base: colaborador?.salario_base || 0,
+        salario_base: colaborador?.salario_proj || 0,
         status: 'pendente',
         empresa_id: empresaAtual?.id,
       });

@@ -58,8 +58,8 @@ export function NewLoanDialog({
     queryFn: async () => {
       if (!form.colaborador_id) return null;
       const { data, error } = await supabase
-        .from('colaboradores')
-        .select('salario_base')
+        .from('v_colaboradores_pii_projetada')
+        .select('salario_proj')
         .eq('id', form.colaborador_id)
         .single();
       if (error) throw error;
@@ -76,15 +76,15 @@ export function NewLoanDialog({
     [emprestimos, form.colaborador_id]
   );
 
-  const semSalario = colaboradorCarregado && !colaboradorData?.salario_base;
+  const semSalario = colaboradorCarregado && !colaboradorData?.salario_proj;
 
   const marginData = useMemo(() => {
     // Sem salário base não há como calcular a margem: bloqueia em vez de liberar.
-    if (!colaboradorData?.salario_base) return { margin: 0, percent: 0, isValid: false };
+    if (!colaboradorData?.salario_proj) return { margin: 0, percent: 0, isValid: false };
     const valor_parcela = Number(form.valor_total) / (Number(form.numero_parcelas) || 1);
-    const margin = colaboradorData.salario_base * MARGEM_CONSIGNAVEL_TELA;
+    const margin = colaboradorData.salario_proj * MARGEM_CONSIGNAVEL_TELA;
     const comprometido = parcelasAtivas + valor_parcela;
-    const currentPercent = (comprometido / colaboradorData.salario_base) * 100;
+    const currentPercent = (comprometido / colaboradorData.salario_proj) * 100;
 
     return {
       margin,
