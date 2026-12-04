@@ -727,7 +727,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **187** — Levantar o que realmente está agendado no banco canônico — onda 4 — média — merge direto — depende de: —
   - evidência: medido na Management API (não em migration): **42 jobs, 42 ativos, 0 falhas em 24 h**. Só **3 duplicatas** restam (`purge_expired_idempotency_keys`, `cleanup_security_logs`) — as outras 2 do plano já foram limpas. `refresh-passivo-23h` **não** deve voltar: a função não existe e a view é comum, não materializada (0 linhas). `training-image-dispatch` **não** deve voltar: `vault.secrets` sem segredo. Tabela completa no QA-187.
   - evidência:
-- [ ] **188** — Desduplicar os agendamentos e decidir a reativação dos que ficaram comentados — onda 4 — média — APROVAÇÃO DO DONO — depende de: 187
+- [x] **188** — Desduplicar os agendamentos e decidir a reativação dos que ficaram comentados — onda 4 — média — APROVAÇÃO DO DONO — depende de: 187
+  - evidência: `20261204100000_cron_desduplicacao.sql` + `.verify.sql` removem só os 2 nomes duplicados medidos na 187, idempotente no replay. **Provado em Postgres local descartável** (schema `cron` simulado): apply desagendou exatamente os 2, verify ok, replay sem erro, job fora do escopo intacto; os 2 guardas do verify falharam de propósito como deviam. **PR fica aberta ao dono** (DDL em rotina de produção, regra 8).
   - evidência:
 
 ## Onda 5 — Robustez: erros, estados e concorrência · 44 etapas · 0C / 5A / 29M / 10B · 11 com aprovação do dono

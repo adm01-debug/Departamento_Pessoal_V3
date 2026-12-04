@@ -458,3 +458,26 @@ que está fora do achado e não deve ser tocada.
 **Entrada obrigatória da etapa 188:** a única migration autorizada a desagendar é a remoção de
 `purge_expired_idempotency_keys_daily` e `cleanup-rate-limits-daily`, com `schedule` de origem 03:15 e 03:30
 respectivamente (para rollback). Nada mais entra.
+
+### QA-188 — migration de desduplicação dos agendamentos (aguarda o dono)
+
+**Decisão:** a migration `20261204100000_cron_desduplicacao.sql` remove **só** os dois nomes que a medição da
+187 provou duplicados, mantendo o de menor frequência suficiente:
+
+| Função | Mantém | Remove | Schedule de origem (rollback) |
+| --- | --- | --- | --- |
+| `purge_expired_idempotency_keys()` | `purge-idempotency-daily` (03:00) | `purge_expired_idempotency_keys_daily` | `15 3 * * *` |
+| `cleanup_security_logs()` | `cleanup-security-logs-daily` (03:30) | `cleanup-rate-limits-daily` | `30 3 * * *` |
+
+Os dois agendamentos comentados (`refresh-passivo-23h`, `training-image-dispatch`) **não** entram: a 187
+provou que não há função nem segredo para eles.
+
+**Como foi provado, sem tocar produção:** a migration e o `.verify.sql` rodaram num Postgres local
+descartável com um schema `cron` de mentira. Resultado: o `apply` desagendou exatamente os 2 (e nada mais);
+o `verify` passou; um **segundo** `apply` (replay) não fez nada e não deu erro; o job fora do escopo
+(`purge-rate-limits-hourly`) continuou ativo. Os dois guardas do `verify` foram exercitados de propósito e
+**falharam** como deviam: com `cleanup_security_logs` em 2 jobs → `VERIFY_188: ... 2 jobs ativos`; com
+`purge-rate-limits-hourly` desativado → `VERIFY_188: purge-rate-limits-hourly sumiu (fora do escopo)`.
+
+**Por que fica aberta ao dono:** é DDL em rotina agendada de produção (regra 8). Roda pelo
+`canonical-migrations.yml` (`validate` → `apply` → `verify`), a partir da `main`.
