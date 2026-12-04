@@ -1,3 +1,6 @@
+// A consulta de feriados vive AQUI (e não num hook): feriado nacional tem `empresa_id`
+// nulo e vale para toda empresa — a cláusula `.or(...)` abaixo é o que garante isso.
+// Não recrie `useFeriados`: ele existia sem consumidor e foi removido na QA 182.
 import { PageTitle } from '@/components/PageTitle';
 import type { TablesInsert } from '@/integrations/supabase/types';
 import { useState } from 'react';
