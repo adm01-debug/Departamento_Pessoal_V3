@@ -7,7 +7,7 @@
 // com service_role sem filtro de tenant — o RH de um cliente via o volume de
 // fechamentos e de falhas de folha dos demais.
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
-import { corsHeaders, createErrorResponse } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, enforceOrigin } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh, type AdminClient } from '../_shared/authz.ts';
 import { safeFetch } from '../_shared/safe-fetch.ts';
@@ -25,6 +25,11 @@ Deno.serve(async (req: Request) => {
   if (req.method !== 'GET' && req.method !== 'POST') {
     return createErrorResponse('Method not allowed', 405, 'METHOD_NOT_ALLOWED');
   }
+  // QA-039: verifyCsrf deixa GET passar sem checar nada, entao o gate de
+  // origem tem de vir antes — sem isso o dashboard da empresa podia ser lido
+  // de qualquer pagina com a sessao do funcionario.
+  const forbiddenOrigin = enforceOrigin(req);
+  if (forbiddenOrigin) return forbiddenOrigin;
 
   try {
     const csrf = await verifyCsrf(req.clone());

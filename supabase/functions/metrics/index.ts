@@ -227,6 +227,10 @@ serve(async (req: Request): Promise<Response> => {
   if (req.method !== 'GET') {
     return new Response('Method Not Allowed', { status: 405, headers: getCorsHeaders(req) });
   }
+  // QA-039: sem enforceOrigin aqui de proposito. Este endpoint e consumido por
+  // scraper Prometheus (server-to-server, sem Origin) e a unica coisa que ele
+  // devolve sao series agregadas — nada por empresa. Fechar por origem so
+  // bloquearia navegador, que nao e o consumidor.
 
   try {
     // Endpoint público — throttle por IP para impedir abuso das consultas

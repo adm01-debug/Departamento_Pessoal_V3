@@ -19,6 +19,8 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { requireAal2 } from '../_shared/aal2.ts';
 import { captureException } from '../_shared/sentry.ts';
+import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
+import { getClientIp } from '../_shared/clientIp.ts';
 
 const BodySchema = z.object({
   empresaId: z.string().uuid(),
@@ -68,6 +70,16 @@ serve(async (req: Request): Promise<Response> => {
     const body = parsed.data;
 
     const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
+
+    // QA-039: cada chamada cifra um .pfx inteiro (ate 8MB) e grava credencial.
+    // Sem freio, uma sessao AAL2 comprometida vira amplificador de CPU do
+    // AES-256 e de escrita.
+    const rl = await checkRateLimit(admin, {
+      key: `upload-certificado:${user.id}:${getClientIp(req)}`,
+      limit: 10,
+      windowSec: 60,
+    });
+    if (!rl.allowed) return rateLimitResponse(rl, req);
 
     const authz = await requireRh(admin, user.id, body.empresaId, req);
     if (authz.denied) return authz.denied;

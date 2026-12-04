@@ -360,8 +360,11 @@ export function checkSelectColumns(
 // Exceções controladas — o client precisa ESCREVER o valor (a leitura segue
 // bloqueada/removida): token de admissão gerado no onboarding, segredo de
 // webhook e api_key do WhatsApp configurados na tela de integrações.
+// QA-039: admissao_tokens saiu de WRITEABLE_SECRET_COLUMNS. A tabela revoga
+// INSERT/UPDATE de anon e authenticated desde a P0-004 e o token nasce pela
+// RPC do portal; a excecao so servia para, se o GRANT voltasse, deixar cunhar
+// token de admissao pela ponte sem checagem de tenant.
 export const WRITEABLE_SECRET_COLUMNS: Record<string, ReadonlySet<string>> = {
-  admissao_tokens: new Set(["token"]),
   webhooks_config: new Set(["secret"]),
   whatsapp_config: new Set(["api_key"]),
 };
