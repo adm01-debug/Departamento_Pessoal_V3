@@ -1,6 +1,7 @@
 /**
  * Helpers de validação eSocial
  */
+import { validarCPF } from '@/lib/documentos';
 
 export type ESocialData = Record<string, unknown>;
 

@@ -2,6 +2,7 @@ import { supabase, type QueryBuilderType } from '@/integrations/supabase/client'
 import { formatDateLocalISO } from '@/utils/dateLocal';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { cnabConfiguracaoSchema } from '@/schemas/workflowsPremiacoesCnab';
+import { validarCPF } from '@/lib/documentos';
 
 export interface CNABConfig {
   banco_codigo: string;
@@ -996,24 +997,8 @@ export const cnabService = {
       return dv;
     };
 
-    /**
-     * Validação de CPF: módulo 11 com dígitos verificadores.
-     */
-    const validarCPF = (cpf: string): boolean => {
-      const clean = cpf.replace(/\D/g, '');
-      if (clean.length !== 11) return false;
-      if (/^(\d)\1+$/.test(clean)) return false;
-      let s = 0;
-      for (let i = 0; i < 9; i++) s += parseInt(clean[i], 10) * (10 - i);
-      let d = 11 - (s % 11);
-      if (d >= 10) d = 0;
-      if (parseInt(clean[9], 10) !== d) return false;
-      s = 0;
-      for (let i = 0; i < 10; i++) s += parseInt(clean[i], 10) * (11 - i);
-      d = 11 - (s % 11);
-      if (d >= 10) d = 0;
-      return parseInt(clean[10], 10) === d;
-    };
+    // Etapa 139 do QA: validação de CPF vem do módulo único (src/lib/documentos.ts).
+    const validarCpfFavorecido = validarCPF;
 
     const today = new Date();
     const dd = String(today.getDate()).padStart(2, '0');
@@ -1085,7 +1070,7 @@ export const cnabService = {
       if (!conta) continue;
 
       const cpfFav = colab?.cpf?.replace(/\D/g, '') ?? '';
-      if (!validarCPF(cpfFav)) {
+      if (!validarCpfFavorecido(cpfFav)) {
         validationErrors.push(`Item ${idx + 1} (${colab?.nome_completo}): CPF inválido`);
         continue;
       }

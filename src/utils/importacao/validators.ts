@@ -1,28 +1,10 @@
 import { formatDateLocalISO } from '@/utils/dateLocal';
+// Etapa 139 do QA: validação de CPF centralizada em src/lib/documentos.ts.
+export { validarCPF, normalizarCPF } from '@/lib/documentos';
 /**
  * Pure validators/normalizers for colaborador mass import.
  * No I/O, no side effects — safe to unit test.
  */
-
-export function validarCPF(cpf: string): boolean {
-  const clean = String(cpf ?? '').replace(/\D/g, '');
-  if (clean.length !== 11 || /^(\d)\1{10}$/.test(clean)) return false;
-  let sum = 0;
-  for (let i = 0; i < 9; i++) sum += parseInt(clean[i]) * (10 - i);
-  let rest = (sum * 10) % 11;
-  if (rest === 10) rest = 0;
-  if (rest !== parseInt(clean[9])) return false;
-  sum = 0;
-  for (let i = 0; i < 10; i++) sum += parseInt(clean[i]) * (11 - i);
-  rest = (sum * 10) % 11;
-  if (rest === 10) rest = 0;
-  return rest === parseInt(clean[10]);
-}
-
-export function normalizarCPF(cpf: string | number | null | undefined): string {
-  if (cpf === null || cpf === undefined) return '';
-  return String(cpf).replace(/\D/g, '').padStart(11, '0');
-}
 
 export function parseDate(val: unknown): string | null {
   if (val === null || val === undefined || val === '') return null;
