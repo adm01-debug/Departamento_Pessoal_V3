@@ -52,7 +52,7 @@ export function NewLoanDialog({
 
   const margem = useMargemConsignavel(
     form,
-    (emprestimos as ParcelaAtivaEmprestimo[]).map((e, i) => ({ id: e.id ?? String(i), ...e })),
+    (emprestimos as ParcelaAtivaEmprestimo[]).map((e, i) => ({ ...e, id: e.id ?? String(i) })),
     MARGEM_CONSIGNAVEL_TELA
   );
   const { marginData, parcelasAtivas, colaboradorCarregado, erroColaborador, semSalario, valoresValidos } = margem;

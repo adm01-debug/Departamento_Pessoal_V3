@@ -10,7 +10,7 @@ import type {
   EmprestimoComColaborador,
   EmprestimoItem,
   EmprestimoPatch,
-  AdiantamentoComColaborador,
+  AdiantamentoItem,
   AdiantamentoStatus,
   NovoEmprestimoInput,
   NovoAdiantamentoInput,
@@ -22,8 +22,9 @@ import { Spinner } from '@/components/ui/spinner';
 import { FinancialSummaryCards } from '@/components/descontos/FinancialSummaryCards';
 import { EmprestimosTable } from '@/components/descontos/EmprestimosTable';
 import { AdiantamentosTable } from '@/components/descontos/AdiantamentosTable';
-import { NewLoanDialog, podeEditarEmprestimo } from '@/components/descontos/NewLoanDialog';
+import { NewLoanDialog } from '@/components/descontos/NewLoanDialog';
 import { EditarEmprestimoDialog } from '@/components/descontos/EditarEmprestimoDialog';
+import { podeEditarEmprestimo } from '@/components/descontos/emprestimoEdicao';
 import { NewAdvanceDialog } from '@/components/descontos/NewAdvanceDialog';
 import { validateTablePayload } from '@/schemas/validate';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
@@ -69,7 +70,7 @@ export default function DescontosPage() {
         .select('*, colaborador:colaboradores(nome_completo)')
         .eq('empresa_id', empresaAtual?.id as string);
       if (error) throw error;
-      return (data || []) as AdiantamentoComColaborador[];
+      return (data || []) as AdiantamentoItem[];
     },
     enabled: !!empresaAtual?.id,
   });

@@ -2,11 +2,12 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { AdiantamentosTable } from '../descontos/AdiantamentosTable';
+import type { AdiantamentoItem } from '@/types/descontos';
 
 const cn = (...args: unknown[]) => args.filter(Boolean).join(' ');
 const fmt = (v: number | null) => `R$ ${(v ?? 0).toFixed(2)}`;
 
-const SAMPLE = [
+const SAMPLE: AdiantamentoItem[] = [
   {
     id: '1',
     colaborador: { nome_completo: 'João Silva' },
@@ -14,6 +15,7 @@ const SAMPLE = [
     valor_solicitado: 1000,
     competencia_desconto: '2024-07',
     status: 'pendente',
+    data_pagamento: null,
   },
   {
     id: '2',
@@ -22,6 +24,7 @@ const SAMPLE = [
     valor_solicitado: 500,
     competencia_desconto: '2024-06',
     status: 'aprovado',
+    data_pagamento: null,
   },
 ];
 
@@ -70,5 +73,10 @@ describe('AdiantamentosTable', () => {
     render(<AdiantamentosTable adiantamentos={SAMPLE} fmt={fmt} onUpdateStatus={vi.fn()} cn={cn} />);
     expect(screen.getByText('R$ 1000.00')).toBeInTheDocument();
     expect(screen.getByText('R$ 500.00')).toBeInTheDocument();
+  });
+
+  it('oferece cancelar no aprovado que ainda não foi pago (QA 174)', () => {
+    render(<AdiantamentosTable adiantamentos={SAMPLE} fmt={fmt} onUpdateStatus={vi.fn()} cn={cn} />);
+    expect(screen.getByRole('button', { name: 'Cancelar adiantamento aprovado' })).toBeInTheDocument();
   });
 });

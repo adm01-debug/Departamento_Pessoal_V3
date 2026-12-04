@@ -64,6 +64,7 @@ const MOCK_EMPRESTIMOS = [
     valor_parcela: 500,
     parcelas_pagas: 5,
     numero_parcelas: 20,
+    data_inicio: '2026-01-10',
     status: 'ativo',
   },
 ];

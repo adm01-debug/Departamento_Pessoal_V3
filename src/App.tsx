@@ -10,7 +10,6 @@ import { useSessionTimeout } from '@/hooks/useSessionTimeout';
 import { useSecureVisibility } from '@/hooks/useSecureVisibility';
 import { useSecurityMonitor } from '@/hooks/useSecurityMonitor';
 import { useEmpresaTabSync } from '@/hooks/useEmpresaTabSync';
-import { useEmpresaTabSync } from '@/hooks/useEmpresaTabSync';
 import { useStaggerCards } from '@/hooks/use-stagger-cards';
 
 // Core pages with optimized pre-loading

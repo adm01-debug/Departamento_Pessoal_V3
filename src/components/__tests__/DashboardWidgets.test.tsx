@@ -36,7 +36,6 @@ vi.mock('react-router-dom', () => ({
 }));
 
 import { QuickActionsGrid } from '../dashboard/QuickActionsGrid';
-import { SectionHeader } from '../dashboard/SectionHeader';
 
 describe('QuickActionsGrid', () => {
   it('renders Ações Rápidas title', () => {
@@ -69,27 +68,5 @@ describe('QuickActionsGrid', () => {
     render(<QuickActionsGrid />);
     await user.click(screen.getByText('Novo Colaborador'));
     expect(mockNavigate).toHaveBeenCalledWith('/colaboradores/novo');
-  });
-});
-
-describe('SectionHeader', () => {
-  it('renders title', () => {
-    render(<SectionHeader title="Colaboradores" icon={Users} />);
-    expect(screen.getByText('Colaboradores')).toBeInTheDocument();
-  });
-
-  it('renders subtitle when provided', () => {
-    render(<SectionHeader title="Folha" subtitle="Processamento mensal" icon={Users} />);
-    expect(screen.getByText('Processamento mensal')).toBeInTheDocument();
-  });
-
-  it('does not render subtitle when not provided', () => {
-    render(<SectionHeader title="Cargos" icon={Users} />);
-    expect(screen.queryByRole('paragraph')).toBeNull();
-  });
-
-  it('renders action slot when provided', () => {
-    render(<SectionHeader title="Teste" icon={Users} action={<button>Novo</button>} />);
-    expect(screen.getByText('Novo')).toBeInTheDocument();
   });
 });

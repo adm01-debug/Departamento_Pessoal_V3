@@ -2,8 +2,8 @@ import type { ReactNode } from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 
-const useQueryMock = vi.fn();
-const mutateMock = vi.fn();
+const useQueryMock = vi.fn<(opts: unknown) => unknown>();
+const mutateMock = vi.fn<(v: unknown) => void>();
 
 vi.mock('@tanstack/react-query', () => ({
   useQuery: (opts: { queryFn: () => Promise<unknown>; enabled?: boolean }) => useQueryMock(opts),
@@ -21,7 +21,7 @@ vi.mock('@/contexts/AuthContext', () => ({
   useAuth: () => ({ user: { id: 'u-1' } }),
 }));
 
-const upsertMock = vi.fn(() => ({ error: null }));
+const upsertMock = vi.fn((_payload: unknown) => ({ error: null }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: () => ({
