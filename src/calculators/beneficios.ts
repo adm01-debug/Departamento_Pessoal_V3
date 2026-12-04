@@ -78,7 +78,11 @@ export function calcularFerias(salarioBase: number, diasFerias = 30, diasAbono =
   };
 }
 
-export function calcularHorasExtras(
+// Etapa 134 do QA: nome inequívoco. Existia outra `calcularHorasExtras` em
+// `trabalhista-base.ts` com a ordem dos parâmetros invertida (a mesma chamada
+// dava R$ 4.772 ou R$ 204). Esta devolve o objeto por faixa + DSR; a de
+// `trabalhista-base.ts` (reexportada pelo barril) é a que paga.
+export function calcularHorasExtrasComDsr(
   salarioBase: number,
   horasExtras50 = 0,
   horasExtras100 = 0,
@@ -100,6 +104,10 @@ export function calcularDSR(totalVariaveis: number, diasUteis: number, domingosE
   return Math.trunc(valorDsr * 100) / 100;
 }
 
+// Etapa 134 do QA: hora noturna é reduzida — 52min30s (CLT art. 73 §1º) —, logo cada
+// hora civil noturna vale 60/52.5 horas para pagamento. Sem o fator, a tela
+// pagava 12,5% a menos que a folha (R$ 136,36 vs R$ 155,84 em 50h sobre R$ 3.000).
+// Mesma fórmula de `src/utils/folhaCalc.ts:135-141` e `calcular-folha/index.ts:445`.
 export function calcularAdicionalNoturno(
   salarioBase: number,
   horasNoturnas: number,
@@ -107,7 +115,7 @@ export function calcularAdicionalNoturno(
   percentual = 20
 ): number {
   const valorHora = jornadaMensal > 0 ? salarioBase / jornadaMensal : 0;
-  return Math.trunc(valorHora * (percentual / 100) * horasNoturnas * 100) / 100;
+  return roundCents(valorHora * (60 / 52.5) * (percentual / 100) * horasNoturnas);
 }
 
 export function calcularPericulosidade(salarioBase: number): number {

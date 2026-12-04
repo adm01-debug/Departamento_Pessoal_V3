@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import {
   calcularDecimo13,
   calcularFerias,
-  calcularHorasExtras,
+  calcularHorasExtrasComDsr,
   calcularDSR,
   calcularAdicionalNoturno,
   calcularPericulosidade,
@@ -74,14 +74,14 @@ describe('calcularFerias', () => {
   });
 });
 
-describe('calcularHorasExtras', () => {
+describe('calcularHorasExtrasComDsr', () => {
   it('50% adicional adds 50% per hour', () => {
-    const result = calcularHorasExtras(3000, 10);
+    const result = calcularHorasExtrasComDsr(3000, 10);
     expect(result.valor50).toBeGreaterThan(0);
   });
 
   it('total = valor50 + valor100 + dsr', () => {
-    const result = calcularHorasExtras(3000, 10, 0);
+    const result = calcularHorasExtrasComDsr(3000, 10, 0);
     expect(result.totalComDsr).toBeCloseTo(result.total + result.dsr, 1);
   });
 });
@@ -100,7 +100,8 @@ describe('calcularDSR', () => {
 describe('calcularAdicionalNoturno', () => {
   it('computes 20% for default percentual', () => {
     const valorHora = 3000 / 220;
-    const expected = valorHora * 0.2 * 44;
+    // Etapa 134: hora noturna reduzida (52min30s) => fator 60/52,5.
+    const expected = valorHora * (60 / 52.5) * 0.2 * 44;
     expect(calcularAdicionalNoturno(3000, 44)).toBeCloseTo(expected, 1);
   });
 

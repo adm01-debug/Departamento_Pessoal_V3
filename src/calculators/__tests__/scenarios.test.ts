@@ -13,7 +13,7 @@ import {
 import {
   calcularDecimo13,
   calcularFerias,
-  calcularHorasExtras,
+  calcularHorasExtrasComDsr,
   calcularDSR,
   calcularAdicionalNoturno,
   calcularSobreaviso,
@@ -327,13 +327,13 @@ describe('Simulação — 13º salário (parcelas)', () => {
 
 describe('Simulação — Horas extras, DSR e adicionais (robustez de divisor)', () => {
   it('HE 50% e 100% calculadas sobre valor-hora', () => {
-    const r = calcularHorasExtras(2200, 10, 5, 220);
+    const r = calcularHorasExtrasComDsr(2200, 10, 5, 220);
     expect(r.valor50).toBeCloseTo((2200 / 220) * 1.5 * 10, 2);
     expect(r.valor100).toBeCloseTo((2200 / 220) * 2.0 * 5, 2);
     expect(r.totalComDsr).toBeGreaterThanOrEqual(r.total);
   });
   it('jornada mensal zero NÃO produz Infinity (robustez)', () => {
-    const r = calcularHorasExtras(2200, 10, 0, 0);
+    const r = calcularHorasExtrasComDsr(2200, 10, 0, 0);
     expect(isFiniteNum(r.total)).toBe(true);
   });
   it('DSR com dias úteis <= 0 retorna 0', () => {

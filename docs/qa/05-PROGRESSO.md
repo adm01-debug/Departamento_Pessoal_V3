@@ -609,8 +609,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência: Critério fixado como SALÁRIO-BASE (o que a edge `calcular-folha/index.ts:471` e o `calculoLoteService.ts:439` já usavam). `src/calculators/beneficios.ts:151` deixou de comparar o bruto e de truncar: agora recebe `salarioBase`, compara com `SALARIO_FAMILIA_TETO` e arredonda com `roundCents`. Novo `salario-familia-132.test.ts` 4/4 (inclui o caso discriminante base 1.900 → 67,54 vs bruto 2.050 → 0 e a comparação com o espelho dos dois motores). `npx vitest run src/calculators` → 419/419.
 - [ ] **133** — Unificar os códigos de rubrica dos motores com a tabela canônica — onda 3 — média — APROVAÇÃO DO DONO — depende de: 129
   - evidência:
-- [ ] **134** — Limpar `src/calculators/beneficios.ts`: hora noturna reduzida e função de horas extras duplicada — onda 3 — média — merge direto — depende de: 117
-  - evidência:
+- [x] **134** — Limpar `src/calculators/beneficios.ts`: hora noturna reduzida e função de horas extras duplicada — onda 3 — média — merge direto — depende de: 117
+  - evidência: (a) `calcularAdicionalNoturno` (`src/calculators/beneficios.ts:107`) passou a aplicar o fator 60/52,5 da hora reduzida (CLT art. 73 §1º) — `calcularAdicionalNoturno(3000, 50, 220, 20)` = **155,84** (era 136,36). (b) A `calcularHorasExtras` de `beneficios.ts` foi renomeada para `calcularHorasExtrasComDsr` (nome único; `trabalhista-base.ts` fica com o canônico) e `folhaCompleta.ts:49` aponta para ela. Novo `noturno-horas-extras-134.test.ts` 4/4; `beneficios.test.ts` teve a asserção do noturno corrigida para a regra legal. `npx vitest run src/calculators` → 423/423 e `tsc --noEmit` sem erro nos arquivos tocados.
 - [ ] **135** — Usar uma única alíquota de encargos na provisão de férias e 13º, com o regime tributário — onda 3 — média — merge direto — depende de: 117
   - evidência:
 - [ ] **136** — Criar o cadastro de grau de insalubridade e de periculosidade — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —

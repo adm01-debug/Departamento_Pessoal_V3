@@ -1,7 +1,7 @@
 // Cálculo completo de folha e salário líquido
 import { calcularINSS, calcularIRRF, calcularFGTS } from './impostos';
 import {
-  calcularHorasExtras,
+  calcularHorasExtrasComDsr,
   calcularAdicionalNoturno,
   calcularInsalubridade,
   calcularPericulosidade,
@@ -46,7 +46,7 @@ export function calcularFolhaCompleta(params: ParamsFolhaCompleta) {
     domingosEFeriados = 4,
   } = params;
 
-  const he = calcularHorasExtras(salarioBase, horasExtras50, horasExtras100, 220, diasUteis, domingosEFeriados);
+  const he = calcularHorasExtrasComDsr(salarioBase, horasExtras50, horasExtras100, 220, diasUteis, domingosEFeriados);
   const adNoturno =
     horasNoturnas > 0 ? calcularAdicionalNoturno(salarioBase, horasNoturnas, 220, adicionalNoturnoPerc) : 0;
 
