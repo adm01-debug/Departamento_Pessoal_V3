@@ -409,6 +409,14 @@ jobs:
           #    caminho. Nenhum codigo usa esses buckets hoje, entao nao ha
           #    upload a quebrar; o bloco final reprova o lote se sobrar policy
           #    FOR ALL ou sem empresa.
+          #  - 20261203200000_storage_higiene_buckets: etapa 014. Derruba as
+          #    policies PUBLICAS de `assinaturas` (incluiam `anon`), cria os tres
+          #    buckets que so existiam a mao (medidas-disciplinares,
+          #    medidas-contestacoes, contratos-trabalho), poe limite de 10 MB e
+          #    lista de MIME nos oito buckets que nao tinham teto e fecha
+          #    `avatars`. A leitura do avatar acompanha no mesmo PR: PerfilPage
+          #    passa a gravar o PATH e a assinar com useSignedUrl. Bloco final
+          #    reprova se sobrar bucket publico ou policy aberta em assinaturas.
           for migration in \
                       20261203150000_storage_drop_policies_sem_escopo.sql \
                       20261203160000_admissao_documento_path_por_empresa.sql \
@@ -416,6 +424,7 @@ jobs:
                       20261203170000_storage_ponto_biometria_escopo.sql \
                       20261203180000_storage_reconciliar_policies_documentos.sql \
                       20261203190000_storage_contratacao_curriculos_escopo.sql \
+                      20261203200000_storage_higiene_buckets.sql \
                       20261201143000_ferias_status_ciclo_de_vida_coerente.sql \
                       20261128120000_ferias_status_ciclo_de_vida.sql \
                       20261128130000_ponto_compliance_usa_config.sql \

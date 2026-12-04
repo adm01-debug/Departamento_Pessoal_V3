@@ -60,11 +60,13 @@ $migration$;
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES
   ('medidas-disciplinares',   'medidas-disciplinares',   false, 10485760,
-   ARRAY['application/pdf', 'text/html', 'image/jpeg', 'image/png', 'image/webp']),
+   ARRAY['application/pdf', 'text/html', 'text/html; charset=utf-8',
+        'image/jpeg', 'image/png', 'image/webp']),
   ('medidas-contestacoes',    'medidas-contestacoes',    false, 10485760,
-   ARRAY['application/pdf', 'text/html', 'image/jpeg', 'image/png', 'image/webp']),
+   ARRAY['application/pdf', 'text/html', 'text/html; charset=utf-8',
+        'image/jpeg', 'image/png', 'image/webp']),
   ('contratos-trabalho',      'contratos-trabalho',      false, 10485760,
-   ARRAY['application/pdf', 'text/html'])
+   ARRAY['application/pdf', 'text/html', 'text/html; charset=utf-8'])
 ON CONFLICT (id) DO NOTHING;
 
 -- ─── (b) e (d) limite, MIME e visibilidade dos oito sem teto ────────────────
@@ -81,7 +83,7 @@ UPDATE storage.buckets
      ARRAY['application/pdf', 'image/jpeg', 'image/png', 'image/webp',
            'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
-           'text/csv', 'text/plain']::text[]),
+           'text/csv', 'text/plain', 'text/html', 'text/html; charset=utf-8']::text[]),
     ('contratacao',               10485760::bigint,
      ARRAY['application/pdf', 'image/jpeg', 'image/png', 'image/webp',
            'application/vnd.openxmlformats-officedocument.wordprocessingml.document']::text[]),
