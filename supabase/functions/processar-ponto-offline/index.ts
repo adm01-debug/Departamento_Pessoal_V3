@@ -13,6 +13,7 @@ import {
   TOLERANCIA_FUTURO_MIN,
 } from "./janelaRetroativa.ts";
 
+
 async function computeExpectedHash(payload: {
   colaborador_id: string;
   empresa_id: string;

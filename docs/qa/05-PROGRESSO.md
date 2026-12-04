@@ -777,7 +777,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **203** — Desabilitar durante o envio os botões cujo clique duplo cria registro — onda 5 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **204** — Validar com Zod a batida offline e devolver erro por campo em vez de "Falha ao processar registro" — onda 5 — média — merge direto — depende de: —
+- [x] **204** — Validar com Zod a batida offline e devolver erro por campo em vez de "Falha ao processar registro" — onda 5 — média — merge direto — depende de: —
   - evidência:
 - [ ] **205** — Padronizar as respostas de erro de processar-ponto e processar-ponto-offline pelo contrato compartilhado — onda 5 — média — merge direto — depende de: 204
   - evidência:

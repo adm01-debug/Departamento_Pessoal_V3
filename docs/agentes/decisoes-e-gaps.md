@@ -595,6 +595,20 @@ preservada (colaborador sem empresa — não foi adivinhada); `verify` ok; repla
 **Consequência de não preencher as rubricas:** elas continuam invisíveis na RLS. Se o motor de folha as usa
 por código, a folha pode estar ignorando 7 rubricas padrão. Isso precisa de decisão antes da 149 (NOT NULL).
 
+## QA-204 — Timestamp sem "T" prendia a batida offline em reenvio infinito
+
+- **Achado:** `processar-ponto-offline/index.ts` fazia `reg.timestamp.split('T')[1].split('.')`.
+  Com `2026-11-20 08:00` (espaço em vez de `T`), o `[1]` é `undefined` e o `.split` lança
+  TypeError; o catch genérico devolvia `{ error: 'Falha ao processar registro' }`, que **não** é
+  recusa definitiva (só `PT409` é), então o aparelho reenviava a mesma batida para sempre.
+- **Correção:** `_shared/timestamp.ts` → `separarTimestampDataHora` aceita `T` ou espaço, exige
+  hora, valida mês/dia/hora/minuto e devolve `erro` explícito em vez de lançar. O item inválido
+  passa a contar em `rejected_invalid_hash` com `code: 'INVALID_TIMESTAMP'` — recusa definitiva,
+  no mesmo formato das demais recusas.
+- **Prova:** `_shared/timestamp.test.ts` 6/6 (ISO com `T`, espaço, só data, texto livre, null,
+  número, fora de faixa, zero-padded). `deno check` limpo. `e2e_assinatura.test.ts` é ignorado
+  por exigir `E2E_SUPABASE_URL` (herdado).
+
 ## QA-141 — Índice único parcial de guia por competência
 
 - **Achado:** `guias_fgts_digital` e `dctfweb_declaracoes` não tinham nenhuma constraint
