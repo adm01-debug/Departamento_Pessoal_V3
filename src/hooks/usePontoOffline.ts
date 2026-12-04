@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { toast } from 'sonner';
-import { avisoRecusaRelogio, pontoOfflineService } from '@/services/pontoOfflineService';
+import { avisoRecusaRelogio, pontoOfflineService, avisoBatidaForaDaJanela, avisoBatidaRetroativa } from '@/services/pontoOfflineService';
 import { loggerService } from '@/services/loggerService';
 import { useOnMount } from './useMountEffects';
 
@@ -73,6 +73,12 @@ export function usePontoOffline() {
       }
       if (result.recusadasRelogio) {
         toast.error(avisoRecusaRelogio(result.recusadasRelogio));
+      }
+      if (result.recusadasForaDaJanela) {
+        toast.error(avisoBatidaForaDaJanela(result.recusadasForaDaJanela));
+      }
+      if (result.marcadasParaConferencia) {
+        toast.warning(avisoBatidaRetroativa(result.marcadasParaConferencia));
       }
       if (result.filaIlegivel) {
         toast.error(

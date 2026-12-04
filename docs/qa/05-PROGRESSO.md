@@ -47,6 +47,8 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência:
 - [x] **317** — Derivar do gateway o IP da evidência de ciência da medida disciplinar, em vez de aceitá-lo do cliente _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência: `supabase/migrations/20261205091000_medida_ciencia_ip_do_gateway.sql` + `.verify.sql`; corpo identico ao de producao (`pg_get_functiondef`) trocando so `p_ip`->`v_ip`, derivado do `x-forwarded-for` do gateway; `p_ip` honrado apenas para `service_role`; `anon` mantem EXECUTE. Provado em Postgres 15 descartavel: IP forjado `1.2.3.4` -> NULL, gateway `203.0.113.9, 70.41.3.18` -> `70.41.3.18`. Aplicacao em producao pendente (regra 8).
+- [x] **313** — Aplicar janela de retroatividade e tolerância de relógio nas batidas offline — onda 1 — alta — merge direto — depende de: —
+  - evidência: `supabase/functions/_shared/janelaPontoOffline.ts` (puro, testado 8/8 em `janelaPontoOffline.test.ts`); edge `processar-ponto-offline` recusa futuro (> 5 min) e retroativa > 30 dias, grava anomalia entre 72 h e 30 dias; recusa definitiva nao reenfileira; telas mostram erro/aviso. 56/56 testes de ponto offline e servico; `tsc` sem erro novo.
 - [~] **001** — Criar o hook e o componente únicos de confirmação de exclusão (`useConfirm` + `ConfirmDialog`) — onda 1 — crítica — merge direto — depende de: —
   - evidência:
 - [~] **002** — Exigir confirmação antes de apagar documento de RH em `/documentos` — onda 1 — crítica — merge direto — depende de: 001

@@ -1186,3 +1186,22 @@ aparece; "Tornar Admin" continua lá) · `tsc` e `eslint` limpos no arquivo.
 - O card lê o percentual real e oferece um controle 0–100 (passo 5) quando recebe `onInformarProgresso`.
 - Escrita passa por `avaliacaoService.atualizarProgressoPDI`: valida inteiro 0–100, bloqueia id fictício/demonstração, `validateTablePayload` e filtro por `empresa_id`.
 - **Efeito colateral positivo:** a barra colorida inventada que aparecia em produção não existe mais.
+
+## QA-313 — Janela de retroatividade das batidas offline
+
+**Problema:** o quiosque/ponto offline enviava batidas com qualquer data, inclusive no futuro ou de semanas atrás, sem sinalizar nada.
+
+**Solução:** módulo puro `supabase/functions/_shared/janelaPontoOffline.ts`, aplicado na edge `processar-ponto-offline`, em tres faixas medidas contra o relogio do servidor (nunca o do aparelho):
+
+| Faixa | Regra | Efeito |
+| --- | --- | --- |
+| Futuro | atraso < -5 min | recusada (`rejected_fora_da_janela`), **nao volta para a fila** |
+| Retroativa longa | atraso > 30 dias | recusada igual | 
+| Retroativa intermediaria | 72 h < atraso <= 30 dias | **gravada** com `anomalia_detectada` + `justificativa_anomalia` para conferencia do RH |
+| Normal | <= 72 h | gravada |
+
+- `rejected_fora_da_janela` e `marcadas_para_conferencia` entram no `integrityHash` do lote e no `device_metadata` (`atraso_horas`, `janela_aplicada`).
+- Recusa definitiva nao reenfileira: o aparelho nao fica preso mandando a mesma batida invalida.
+- Telas (`PontoClockRegister`, `PontoKioskPage`) mostram erro para fora-da-janela e aviso para marcada-para-conferencia.
+- Sem DDL: `batidas_ponto.anomalia_detectada` e `justificativa_anomalia` ja existiam.
+- **DECISAO DE NEGOCIO DO DONO:** os tres numeros (5 min de tolerancia de futuro, 72 h de janela retroativa, 30 dias de limite absoluto) sao politicas da empresa; se mudarem, e so editar as constantes no modulo.

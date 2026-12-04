@@ -195,6 +195,16 @@ export function avisoBatidaForaDaJanela(qtd: number): string {
   return `${qtd} batida(s) feita(s) sem internet não foram aceitas: a data/hora do aparelho ficou fora do prazo aceito (até 30 dias atrás e sem adiantar o relógio). Fale com o RH.`;
 }
 
+/** Variante para o quiosque: fila compartilhada, quem lê o aviso não é quem bateu. */
+export function avisoBatidaForaDaJanelaQuiosque(qtd: number): string {
+  return `${qtd} batida(s) offline não foram aceitas por estarem fora da janela de horário permitida.`;
+}
+
+/** Variante para o quiosque do aviso de batida retroativa. */
+export function avisoBatidaRetroativaQuiosque(qtd: number): string {
+  return `${qtd} batida(s) offline foram registradas com atraso e ficaram marcadas para conferência do RH.`;
+}
+
 /** Aviso quando batidas antigas foram gravadas, mas marcadas para conferência do RH. */
 export function avisoBatidaRetroativa(qtd: number): string {
   return `${qtd} batida(s) sincronizada(s) com mais de 72 horas de atraso foram registradas e marcadas para conferência do RH.`;
@@ -256,7 +266,7 @@ async function executarSync(): Promise<{
     })
   );
 
-  // 1. Enviar em fatias sequenciais para a Edge Function de processamento.
+  // 1. Enviar lote para a Edge Function de processamento.
   // A edge recusa (>100) com 413 e a fila inteira voltava sempre — QA 314 (CEN-23).
   // Sequencial e nunca Promise.all: a edge tem rate limit de 30 req/min e
   // paralelizar transformaria o 413 em 429.
@@ -297,13 +307,13 @@ async function executarSync(): Promise<{
       continue;
     }
 
-    synced += data.success_count ?? (Number(data.success) || 0);
-    // Recusas definitivas (relógio da unidade ou fora da janela) NÃO voltam à
-    // fila e não contam como erro: o servidor as recusou de propósito.
-    const recusas = (data.rejected_usa_relogio?.length ?? 0) + (data.rejected_fora_da_janela?.length ?? 0);
+    synced += data.success_count ?? Number(data.success);
     recusadasRelogio += data.rejected_usa_relogio?.length ?? 0;
     foraDaJanela += data.rejected_fora_da_janela?.length ?? 0;
     retroativas += data.marcadas_para_conferencia?.length ?? 0;
+    // Recusas definitivas (relógio da unidade ou fora da janela) NÃO voltam à
+    // fila e não contam como erro: o servidor as recusou de propósito.
+    const recusas = (data.rejected_usa_relogio?.length ?? 0) + (data.rejected_fora_da_janela?.length ?? 0);
     errors += Math.max(0, (data.error_count || data.errors || 0) - recusas);
 
     // Mantém na fila apenas os registros desta fatia que falharam de verdade.
