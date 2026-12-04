@@ -84,7 +84,7 @@ describe('useExecutiveKPIs', () => {
 
   it('computes real per-department cost from folha_itens of current payroll', async () => {
     mockFrom.mockImplementation((table: string) => {
-      if (table === 'colaboradores')
+      if (table === 'v_colaboradores_pii_projetada')
         return makeChain({
           data: [
             { id: 'c1', departamento: 'RH' },
@@ -117,7 +117,7 @@ describe('useExecutiveKPIs', () => {
 
   it('includes payroll items of employees terminated in the month in department cost', async () => {
     mockFrom.mockImplementation((table: string) => {
-      if (table === 'colaboradores') {
+      if (table === 'v_colaboradores_pii_projetada') {
         const ativos = makeChain({ data: [{ id: 'c1', departamento: 'RH' }], count: 1, error: null });
         const desligados = makeChain({ data: [{ id: 'c9', departamento: 'TI' }], error: null });
         ativos.in = vi.fn().mockReturnValue(desligados);
@@ -147,7 +147,7 @@ describe('useExecutiveKPIs', () => {
     const pagina1 = Array.from({ length: 1000 }, (_, i) => ({ id: `i${i}`, colaborador_id: 'c1', total_liquido: 1 }));
     const pagina2 = [{ id: 'i1000', colaborador_id: 'c1', total_liquido: 1 }];
     mockFrom.mockImplementation((table: string) => {
-      if (table === 'colaboradores')
+      if (table === 'v_colaboradores_pii_projetada')
         return makeChain({ data: [{ id: 'c1', departamento: 'RH' }], count: 1, error: null });
       if (table === 'folhas_pagamento')
         return makeChain({ data: [{ id: 'f1', total_liquido: 1001 }], count: 1, error: null });

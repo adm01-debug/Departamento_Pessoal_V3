@@ -116,6 +116,7 @@ export default function PassivoTrabalhistaPage() {
     enabled: !!empresaAtualId,
     queryFn: async () => {
       const { data: colabs } = await supabase
+        // Passivo = salario x tempo: precisa do valor real (tela de RH).
         .from('colaboradores')
         .select('id, nome_completo, salario_base, data_admissao')
         .eq('empresa_id', empresaAtualId!)

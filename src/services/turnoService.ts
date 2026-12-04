@@ -159,7 +159,7 @@ export const turnoService = {
     if (!empresaId) throw new Error('empresa_id obrigatorio para isolamento de tenant');
 
     const { data, error } = await supabase
-      .from('colaboradores')
+      .from('v_colaboradores_pii_projetada')
       .select('id, nome_completo, departamento')
       .eq('empresa_id', empresaId)
       .eq('status', 'ativo')

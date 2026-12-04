@@ -567,7 +567,7 @@ export const avaliacaoService = {
   async listarVinculos(empresaId: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     const { data, error } = await (supabase as any)
-      .from('colaboradores')
+      .from('v_colaboradores_pii_projetada')
       .select('id, user_id, supervisor_id')
       .eq('empresa_id', empresaId);
     if (error) throw error;

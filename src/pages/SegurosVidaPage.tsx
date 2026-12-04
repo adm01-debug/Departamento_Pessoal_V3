@@ -291,7 +291,7 @@ export default function SegurosVidaPage() {
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores-seguro', empresaAtual?.id],
     queryFn: async () => {
-      const { data, error } = await supabase.from('colaboradores').select('id, nome_completo').eq('status', 'ativo');
+      const { data, error } = await supabase.from('v_colaboradores_pii_projetada').select('id, nome_completo').eq('status', 'ativo');
       if (error) throw error;
       return data || [];
     },

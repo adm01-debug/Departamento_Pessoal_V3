@@ -104,7 +104,7 @@ export default function PontoKioskPage() {
     try {
       // Matrícula identifica o colaborador dentro do tenant já autenticado.
       const { data: colab, error } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id, nome_completo, empresa_id')
         .eq('matricula', pin)
         .eq('empresa_id', empresaAtual.id)

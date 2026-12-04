@@ -56,7 +56,7 @@ export async function notificarAjustePonto(
 ): Promise<void> {
   try {
     const { data: colab, error: colaboradorError } = await supabase
-      .from('colaboradores')
+      .from('v_colaboradores_pii_projetada')
       .select('id, empresa_id, user_id')
       .eq('id', colaboradorId)
       .maybeSingle();

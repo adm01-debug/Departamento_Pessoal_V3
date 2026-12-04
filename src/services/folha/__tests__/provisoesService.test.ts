@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { deepChain } from '@/test/deepChain';
 
-const { mockFrom } = vi.hoisted(() => ({ mockFrom: vi.fn() }));
+const { mockFrom, mockRpc } = vi.hoisted(() => ({ mockFrom: vi.fn(), mockRpc: vi.fn() }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: (...a: unknown[]) => deepChain(mockFrom(...a)) },
+  supabase: { from: (...a: unknown[]) => deepChain(mockFrom(...a)), rpc: mockRpc },
 }));
 
 import { provisoesService } from '../provisoesService';
@@ -25,19 +25,26 @@ function makeUpsertChain(error: unknown = null) {
 describe('provisoesService.calcularProvisoesMensais', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockRpc.mockResolvedValue({ data: [], error: null });
   });
 
+  /** Colaboradores vem do RPC de RH (salario real); `status` filtra em JS. */
+  function mockColaboradores(data: unknown[] | null, error: unknown = null) {
+    mockRpc.mockResolvedValue({
+      data: data?.map((c) => ({ status: 'ativo', ...(c as object) })) ?? data,
+      error,
+    });
+  }
+
   it('returns undefined when no colaboradores found', async () => {
-    mockFrom.mockReturnValue(makeColabChain(null));
+    mockColaboradores(null);
     const result = await provisoesService.calcularProvisoesMensais('emp-1', '2024-07');
     expect(result).toBeUndefined();
   });
 
   it('returns true when colaboradores is empty array', async () => {
-    mockFrom.mockImplementation((table: string) => {
-      if (table === 'colaboradores') return makeColabChain([]);
-      return makeUpsertChain();
-    });
+    mockColaboradores([]);
+    mockFrom.mockImplementation(() => makeUpsertChain());
     const result = await provisoesService.calcularProvisoesMensais('emp-1', '2024-07');
     expect(result).toBe(true);
   });
@@ -48,8 +55,8 @@ describe('provisoesService.calcularProvisoesMensais', () => {
       { id: 'c2', salario_base: 5000, nome_completo: 'Bob' },
     ];
     let upsertCalled = 0;
+    mockColaboradores(colaboradores);
     mockFrom.mockImplementation((table: string) => {
-      if (table === 'colaboradores') return makeColabChain(colaboradores);
       if (table === 'provisoes_folha') {
         upsertCalled++;
         return makeUpsertChain();
@@ -64,8 +71,8 @@ describe('provisoesService.calcularProvisoesMensais', () => {
   it('upserts correct provisão values for a 3000 salary', async () => {
     const colaboradores = [{ id: 'c1', salario_base: 3000, nome_completo: 'Test' }];
     let capturedUpsert: unknown = null;
+    mockColaboradores(colaboradores);
     mockFrom.mockImplementation((table: string) => {
-      if (table === 'colaboradores') return makeColabChain(colaboradores);
       if (table === 'provisoes_folha') {
         const upsert = vi
           .fn()
@@ -91,18 +98,16 @@ describe('provisoesService.calcularProvisoesMensais', () => {
     expect(upsertPayload.encargos_provisao).toBeGreaterThan(0);
   });
 
-  it('queries colaboradores table with empresa_id and status=ativo', async () => {
-    mockFrom.mockReturnValue(makeColabChain(null));
+  it('queries colaboradores via RPC de RH with empresa_id', async () => {
+    mockColaboradores(null);
     await provisoesService.calcularProvisoesMensais('emp-2', '2024-07');
-    expect(mockFrom).toHaveBeenCalledWith('colaboradores');
+    expect(mockRpc).toHaveBeenCalledWith('rpc_colaboradores_rh', { _empresa_id: 'emp-2' });
   });
 
   it('handles colaborador with no salario_base (defaults to 0)', async () => {
     const colaboradores = [{ id: 'c1', salario_base: null, nome_completo: 'Zero' }];
-    mockFrom.mockImplementation((table: string) => {
-      if (table === 'colaboradores') return makeColabChain(colaboradores);
-      return makeUpsertChain();
-    });
+    mockColaboradores(colaboradores);
+    mockFrom.mockImplementation(() => makeUpsertChain());
     const result = await provisoesService.calcularProvisoesMensais('emp-1', '2024-07');
     expect(result).toBe(true);
   });

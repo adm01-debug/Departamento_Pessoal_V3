@@ -83,13 +83,13 @@ export function useExecutiveKPIs(empresaId?: string, periodo = '6') {
         ...monthResults
       ] = await Promise.all([
         supabase
-          .from('colaboradores')
+          .from('v_colaboradores_pii_projetada')
           .select('*', { count: 'exact', head: true })
           .eq('status', 'ativo')
           .eq('empresa_id', empresaId!),
         fetchAllPages((from, to) =>
           supabase
-            .from('colaboradores')
+            .from('v_colaboradores_pii_projetada')
             .select('id, departamento')
             .eq('status', 'ativo')
             .eq('empresa_id', empresaId!)
@@ -129,7 +129,7 @@ export function useExecutiveKPIs(empresaId?: string, periodo = '6') {
           .eq('empresa_id', empresaId!),
         ...monthRanges.flatMap((m) => [
           supabase
-            .from('colaboradores')
+            .from('v_colaboradores_pii_projetada')
             .select('*', { count: 'exact', head: true })
             .eq('empresa_id', empresaId!)
             .gte('data_admissao', m.inicio)
@@ -188,7 +188,7 @@ export function useExecutiveKPIs(empresaId?: string, periodo = '6') {
       const semDept = [...new Set(itensFolha.map((it) => it.colaborador_id).filter((id) => !deptPorColab[id]))];
       if (semDept.length) {
         const { data: desligados, error } = await supabase
-          .from('colaboradores')
+          .from('v_colaboradores_pii_projetada')
           .select('id, departamento')
           .eq('empresa_id', empresaId!)
           .in('id', semDept);

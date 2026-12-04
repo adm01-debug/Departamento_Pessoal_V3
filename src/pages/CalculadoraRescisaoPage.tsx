@@ -183,7 +183,7 @@ export default function CalculadoraRescisaoPage() {
     queryFn: async () => {
       if (!empresaAtual?.id) return [];
       const { data, error } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         // `cpf_last4` e não `cpf`: a busca precisa desambiguar homônimos, não
         // expor o CPF inteiro de toda a empresa no navegador. O log de acesso a
         // PII desta tela é por colaborador selecionado (useDataAccessLog acima),

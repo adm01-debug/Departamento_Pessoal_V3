@@ -190,7 +190,7 @@ export function PontoClockRegister({
         setScanStage('Enviando foto...');
         setScanProgress(80);
         const { data: colab } = await supabase
-          .from('colaboradores')
+          .from('v_colaboradores_pii_projetada')
           .select('id, empresa_id')
           .eq('user_id', user.id)
           .limit(1)
@@ -250,7 +250,7 @@ export function PontoClockRegister({
     // Modo Offline
     try {
       const { data: colab } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id, empresa_id')
         .eq('email', user.email!)
         .maybeSingle();

@@ -111,11 +111,16 @@ export const folhaPagamentoService = {
    */
   assinarHolerite: async (folhaId: string, colaboradorId: string): Promise<string> => {
     try {
-      const { data: colab } = await supabase
-        .from('colaboradores')
-        .select('nome_completo, cpf, cargo, departamento, salario_base')
+      // O holerite carrega o CPF real do colaborador: le pelo RPC de RH.
+      const { data: empresaColab } = await supabase
+        .from('v_colaboradores_pii_projetada')
+        .select('empresa_id')
         .eq('id', colaboradorId)
         .single();
+      const { data: rh } = await supabase.rpc('rpc_colaboradores_rh', {
+        _empresa_id: empresaColab?.empresa_id || '',
+      });
+      const colab = rh?.find((c) => c.id === colaboradorId) ?? null;
 
       // BUG corrigido (E51-026, parcial): faltavam `colaborador_departamento`
       // e `salario_base` (NOT NULL em `holerites`) e o `onConflict` da

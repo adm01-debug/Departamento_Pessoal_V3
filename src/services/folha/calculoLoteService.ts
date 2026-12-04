@@ -89,7 +89,7 @@ export const calculoLoteService = {
 
       // 1. Buscar colaboradores ativos da empresa
       const { data: colaboradoresData, error: colabError } = await (
-        supabase.from('colaboradores') as unknown as QueryBuilderType
+        supabase.from('v_colaboradores_pii_projetada') as unknown as QueryBuilderType
       )
         .select(COLABORADOR_FOLHA_SELECT)
         .eq('empresa_id', empresaId)

@@ -219,7 +219,7 @@ describe('useNotificacoes', () => {
       let colabCalls = 0;
       mockFrom.mockImplementation((table: string) => {
         if (table === 'periodos_aquisitivos') return periodoList;
-        if (table === 'colaboradores') {
+        if (table === 'v_colaboradores_pii_projetada') {
           colabCalls += 1;
           return colabCalls === 1 ? contratoList : cnhList;
         }

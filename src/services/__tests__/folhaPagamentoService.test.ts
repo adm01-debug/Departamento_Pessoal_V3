@@ -5,6 +5,7 @@ import { supabase } from '@/integrations/supabase/client';
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: vi.fn(),
+    rpc: vi.fn(),
     functions: { invoke: vi.fn() },
   },
 }));
@@ -39,8 +40,23 @@ describe('folhaPagamentoService', () => {
       const mockUpsertSelect = vi.fn(() => ({ single: mockUpsertSingle }));
       const mockUpsert = vi.fn(() => ({ select: mockUpsertSelect }));
 
+      // O servico resolve a empresa pela view e le os dados reais pelo RPC de RH.
+      (supabase.rpc as unknown as ReturnType<typeof vi.fn>).mockResolvedValue({
+        data: [
+          {
+            id: 'colab-1',
+            nome_completo: 'João Silva',
+            cpf: '12345678901',
+            cargo: 'Dev',
+            departamento: 'TI',
+            salario_base: 5000,
+            status: 'ativo',
+          },
+        ],
+        error: null,
+      });
       (supabase.from as unknown as ReturnType<typeof vi.fn>).mockImplementation((table: string) => {
-        if (table === 'colaboradores') {
+        if (table === 'v_colaboradores_pii_projetada' || table === 'colaboradores') {
           return { select: mockSelect, eq: mockEq, single: mockSingle };
         }
         if (table === 'holerites') {

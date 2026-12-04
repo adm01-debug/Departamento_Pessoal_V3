@@ -304,7 +304,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           queryKey: ['colaboradores', { status: 'ativo', limit: 50 }],
           queryFn: async () => {
             const { data, error } = await supabase
-              .from('colaboradores')
+              .from('v_colaboradores_pii_projetada')
               .select('id, nome_completo, empresa_id, cargo, status, data_admissao')
               .eq('status', 'ativo')
               .limit(50);

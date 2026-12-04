@@ -39,7 +39,7 @@ export function useMorningBriefing(empresaId?: string) {
       // Fire ALL queries in parallel
       const responses = await Promise.all([
         supabase
-          .from('colaboradores')
+          .from('v_colaboradores_pii_projetada')
           .select('nome_completo, data_nascimento')
           .eq('empresa_id', empresaId)
           .eq('status', 'ativo')
@@ -66,7 +66,7 @@ export function useMorningBriefing(empresaId?: string) {
           .gte('data_validade', hojeStr)
           .lte('data_validade', em7Dias),
         supabase
-          .from('colaboradores')
+          .from('v_colaboradores_pii_projetada')
           .select('id', { count: 'exact', head: true })
           .eq('empresa_id', empresaId)
           .eq('status', 'ativo'),

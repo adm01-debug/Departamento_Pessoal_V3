@@ -139,7 +139,7 @@ async function fetchReportData(id: string, empresaId?: string) {
     case 'aniversariantes': {
       const mes = new Date().getMonth() + 1;
       const { data, error } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('nome_completo, data_nascimento, departamento, cargo')
         .eq('empresa_id', empresaId)
         .eq('status', 'ativo');
@@ -167,12 +167,12 @@ async function fetchReportData(id: string, empresaId?: string) {
           .eq('empresa_id', empresaId)
           .gte('data_desligamento', inicioISO),
         supabase
-          .from('colaboradores')
+          .from('v_colaboradores_pii_projetada')
           .select('id', { count: 'exact', head: true })
           .eq('empresa_id', empresaId)
           .eq('status', 'ativo'),
         supabase
-          .from('colaboradores')
+          .from('v_colaboradores_pii_projetada')
           .select('data_admissao')
           .eq('empresa_id', empresaId)
           .gte('data_admissao', inicioISO),

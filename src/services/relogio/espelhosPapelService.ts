@@ -23,7 +23,7 @@ export function competenciaDoMes(mes: string): string {
 
 export async function listarColaboradoresAtivos(empresaId: string): Promise<ColaboradorEspelho[]> {
   const { data, error } = await supabase
-    .from('colaboradores')
+    .from('v_colaboradores_pii_projetada')
     .select('id, nome_completo')
     .eq('empresa_id', empresaId)
     .neq('status', 'desligado')

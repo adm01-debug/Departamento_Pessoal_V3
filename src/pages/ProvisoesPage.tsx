@@ -68,7 +68,7 @@ export default function ProvisoesPage() {
     queryKey: ['provisao-inconsistencias', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id, nome_completo')
         .eq('empresa_id', empresaAtual?.id as string)
         .eq('status', 'ativo')

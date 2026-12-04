@@ -43,7 +43,7 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
     queryKey: ['colaboradores-lancamentos', empId],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id, nome_completo')
         .eq('empresa_id', empId!)
         .eq('status', 'ativo')

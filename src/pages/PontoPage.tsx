@@ -115,7 +115,7 @@ export default function PontoPage() {
     queryFn: async () => {
       if (!user?.email) return null;
       const { data } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id, nome_completo')
         .eq('email', user.email)
         .maybeSingle();
@@ -141,7 +141,7 @@ export default function PontoPage() {
     queryFn: async () => {
       if (!user?.id) return null;
       const { data: colab } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id')
         .eq('email', user.email || '')
         .maybeSingle();
@@ -171,7 +171,7 @@ export default function PontoPage() {
     queryFn: async () => {
       if (!user?.id) return [];
       const { data: colab } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id')
         .eq('email', user.email || '')
         .maybeSingle();
@@ -221,7 +221,7 @@ export default function PontoPage() {
     queryFn: async () => {
       if (!user?.id) return null;
       const { data: colab } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id')
         .eq('email', user.email || '')
         .maybeSingle();
@@ -329,7 +329,7 @@ export default function PontoPage() {
       }
 
       const { data: colab } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id')
         .eq('email', user.email || '')
         .maybeSingle();

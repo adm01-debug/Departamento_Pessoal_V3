@@ -23,10 +23,10 @@ export function useImportacaoColaboradores() {
     async (file: File) => {
       try {
         const buffer = await file.arrayBuffer();
-        const { data: existingCols } = await supabase
-          .from('colaboradores')
-          .select('cpf')
-          .eq('empresa_id', empresaAtual?.id || '');
+        // Comparar CPF exige o valor real; a RPC recusa quem nao pode gerir RH.
+        const { data: existingCols } = await supabase.rpc('rpc_colaboradores_rh', {
+          _empresa_id: empresaAtual?.id || '',
+        });
         const existingCPFs = new Set((existingCols || []).map((c) => normalizarCPF(c.cpf)));
         const parsed = await parseWorkbookBuffer(buffer, { existingCPFs });
         setRows(parsed);

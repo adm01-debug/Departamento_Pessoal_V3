@@ -56,6 +56,7 @@ const colaboradoresMock = [
 function buildSupabaseChain(overrides: Record<string, unknown> = {}) {
   const defaults: Record<string, unknown> = {
     colaboradores: { data: colaboradoresMock, error: null },
+    v_colaboradores_pii_projetada: { data: colaboradoresMock, error: null },
     folhas_pagamento: { data: { id: 'folha-1', status: 'aberta' }, error: null },
     registros_ponto: { data: [], error: null },
     beneficios_colaborador: { data: [], error: null },
@@ -135,7 +136,7 @@ describe('calculoLoteService.processarLote', () => {
     const { folhaCalc } = await import('@/utils/folhaCalc');
     mockFrom.mockImplementation(
       buildSupabaseChain({
-        colaboradores: {
+        v_colaboradores_pii_projetada: {
           data: [
             {
               ...colaboradoresMock[0],
@@ -206,7 +207,7 @@ describe('calculoLoteService.processarLote', () => {
   it('throws when no colaboradores found', async () => {
     mockFrom.mockImplementation(
       buildSupabaseChain({
-        colaboradores: { data: [], error: null },
+        v_colaboradores_pii_projetada: { data: [], error: null },
       })
     );
     await expect(calculoLoteService.processarLote('emp-1', '2024-07')).rejects.toThrow(
@@ -218,7 +219,7 @@ describe('calculoLoteService.processarLote', () => {
   it('throws when colaboradores query returns error', async () => {
     mockFrom.mockImplementation(
       buildSupabaseChain({
-        colaboradores: { data: null, error: new Error('DB error') },
+        v_colaboradores_pii_projetada: { data: null, error: new Error('DB error') },
       })
     );
     await expect(calculoLoteService.processarLote('emp-1', '2024-07')).rejects.toThrow('DB error');
@@ -280,7 +281,7 @@ describe('calculoLoteService.processarLote', () => {
   it('queries colaboradores from correct empresa', async () => {
     mockFrom.mockImplementation(buildSupabaseChain());
     await calculoLoteService.processarLote('emp-42', '2024-07');
-    expect(mockFrom).toHaveBeenCalledWith('colaboradores');
+    expect(mockFrom).toHaveBeenCalledWith('v_colaboradores_pii_projetada');
   });
 
   it('increments errors when colaborador processing fails', async () => {

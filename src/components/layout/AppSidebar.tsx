@@ -473,7 +473,7 @@ const ColaboradoresCount = memo(function ColaboradoresCount() {
     queryKey: ['sidebar-colaboradores-count'],
     queryFn: async () => {
       const { count } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('*', { count: 'exact', head: true })
         .eq('status', 'ativo');
       return count || 0;

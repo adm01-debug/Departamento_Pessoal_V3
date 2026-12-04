@@ -79,7 +79,7 @@ function useDashboardStats(enabled: boolean) {
         { data: feriasAll },
         { data: folhaAnteriorData },
       ] = await Promise.all([
-        supabase.from('colaboradores').select('id', { count: 'exact', head: true }).eq('status', 'ativo'),
+        supabase.from('v_colaboradores_pii_projetada').select('id', { count: 'exact', head: true }).eq('status', 'ativo'),
         supabase
           .from('folhas_pagamento')
           .select('total_liquido')
@@ -94,7 +94,7 @@ function useDashboardStats(enabled: boolean) {
         supabase.from('banco_horas').select('horas, tipo'),
         supabase.from('admissoes').select('id', { count: 'exact', head: true }).gte('data_prevista', inicioMes),
         supabase.from('desligamentos').select('id', { count: 'exact', head: true }).gte('data_desligamento', inicioMes),
-        supabase.from('colaboradores').select('departamento').eq('status', 'ativo'),
+        supabase.from('v_colaboradores_pii_projetada').select('departamento').eq('status', 'ativo'),
         supabase.from('vw_kpi_turnover').select('taxa_turnover, mes').order('mes', { ascending: false }).limit(1),
         supabase.from('vw_kpi_absenteismo').select('dias_faltados, mes').order('mes', { ascending: false }).limit(1),
         supabase.from('colaboradores').select('id, salario_base, data_admissao').eq('status', 'ativo'),

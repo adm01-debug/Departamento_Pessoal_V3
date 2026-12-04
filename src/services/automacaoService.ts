@@ -23,7 +23,7 @@ export const automacaoService = {
     const diaMes = `${String(hoje.getDate()).padStart(2, '0')}-${String(hoje.getMonth() + 1).padStart(2, '0')}`;
 
     const { data: aniversariantes } = await supabase
-      .from('colaboradores')
+      .from('v_colaboradores_pii_projetada')
       .select('id, nome_completo, telefone, empresa_id')
       .eq('empresa_id', empresaId)
       .eq('status', 'ativo')

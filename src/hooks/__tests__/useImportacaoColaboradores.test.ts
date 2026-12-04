@@ -3,8 +3,10 @@ import { renderHook, act } from '@testing-library/react';
 import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
-const { mockFrom, mockParseWorkbook, mockNormalizarCPF, mockToastSuccess, mockToastError } = vi.hoisted(() => ({
+const { mockFrom, mockRpc, mockParseWorkbook, mockNormalizarCPF, mockToastSuccess, mockToastError } = vi.hoisted(
+  () => ({
   mockFrom: vi.fn(),
+  mockRpc: vi.fn(),
   mockParseWorkbook: vi.fn(),
   mockNormalizarCPF: vi.fn((cpf: string) => cpf),
   mockToastSuccess: vi.fn(),
@@ -12,7 +14,7 @@ const { mockFrom, mockParseWorkbook, mockNormalizarCPF, mockToastSuccess, mockTo
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { from: mockFrom },
+  supabase: { from: mockFrom, rpc: mockRpc },
 }));
 
 vi.mock('@/contexts', () => ({
@@ -53,6 +55,7 @@ describe('useImportacaoColaboradores', () => {
     mockFrom.mockImplementation(() => buildSelectChain([]));
     mockParseWorkbook.mockResolvedValue([]);
   });
+    mockRpc.mockResolvedValue({ data: [], error: null });
 
   it('initial state: empty rows, progress 0, not importing', () => {
     const { result } = renderHook(() => useImportacaoColaboradores(), { wrapper });
@@ -85,10 +88,9 @@ describe('useImportacaoColaboradores', () => {
     expect(result.current.rows).toEqual(parsedRows);
   });
 
-  it('processarArquivo queries colaboradores to build existingCPFs set', async () => {
+  it('processarArquivo reads existing CPFs via RH RPC', async () => {
     const existingCols = [{ cpf: '111' }, { cpf: '222' }];
-    const chain = buildSelectChain(existingCols);
-    mockFrom.mockReturnValue(chain);
+    mockRpc.mockResolvedValue({ data: existingCols, error: null });
     mockParseWorkbook.mockResolvedValue([]);
     const mockFile = { arrayBuffer: vi.fn().mockResolvedValue(new ArrayBuffer(8)) } as never;
 
@@ -98,8 +100,7 @@ describe('useImportacaoColaboradores', () => {
       await result.current.processarArquivo(mockFile);
     });
 
-    expect(mockFrom).toHaveBeenCalledWith('colaboradores');
-    expect(chain.eq).toHaveBeenCalledWith('empresa_id', 'emp-1');
+    expect(mockRpc).toHaveBeenCalledWith('rpc_colaboradores_rh', { _empresa_id: 'emp-1' });
   });
 
   it('importar inserts valid rows and shows success toast', async () => {

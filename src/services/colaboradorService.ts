@@ -146,7 +146,7 @@ class ColaboradorService extends BaseService<Colaborador> {
     const statuses = ['ativo', 'desligado', 'afastado', 'ferias'] as const;
 
     const countPromises = statuses.map(async (status) => {
-      let query = supabase.from('colaboradores').select('id', { count: 'exact', head: true }).eq('status', status);
+      let query = supabase.from('v_colaboradores_pii_projetada').select('id', { count: 'exact', head: true }).eq('status', status);
 
       query = query.eq('empresa_id', empresaId);
       if (departamento && departamento !== 'all') query = query.eq('departamento', departamento);

@@ -83,7 +83,7 @@ export function useColaboradoresEquipePonto() {
     queryFn: async (): Promise<ColaboradorEquipe[]> => {
       if (!empresaId) return [];
       const { data, error } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id, nome_completo')
         .eq('empresa_id', empresaId)
         .eq('status', 'ativo')

@@ -188,7 +188,7 @@ export function useNotificacoes() {
 
       // 2. Contratos temporários vencendo
       const { data: colaboradores } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id, nome_completo, tipo_contrato, data_admissao')
         .in('tipo_contrato', ['temporario', 'estagiario', 'aprendiz'])
         .eq('status', 'ativo')
@@ -226,7 +226,7 @@ export function useNotificacoes() {
 
       // 3. CNH vencendo
       const { data: colaboradoresDoc } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id, nome_completo, cnh_validade')
         .not('cnh_validade', 'is', null)
         .eq('status', 'ativo')

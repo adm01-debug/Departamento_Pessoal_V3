@@ -175,6 +175,19 @@ Se o dono quiser (b) no futuro, e feature propria: troca o corpo de `validar-bio
 veredito automatico, agora legitimo.
 
 
+### QA-052 — O que cada papel vê de CPF, PIS e salário: decidido no servidor (03/12/2026)
+
+- **o que estava errado:** qualquer usuário autenticado da empresa lia `cpf`, `pis_pasep` e `salario_base` de **todos os colegas**. A policy `colaboradores_tenant_read` libera o tenant inteiro, e o mascaramento do front (`usePiiMask`) só formata o que o servidor já entregou — quem abria o DevTools via o número inteiro. Não era falha de tela, era falha de acesso.
+- **decisão tomada (a mesma régua em todos os lugares):**
+  - **RH (`pode_gerir_rh` da empresa) e administrador:** CPF, PIS e salário completos. É operação real de folha, rescisão, relatórios e passivo.
+  - **O próprio colaborador:** vê os seus dados completos (direito de acesso da LGPD).
+  - **Qualquer outro usuário da empresa:** CPF `***.***.**-<4 últimos>`, PIS `******<4 últimos>`, salário vazio. Nome, cargo, departamento, admissão e situação continuam visíveis — é o mínimo para organograma, ponto e diretório.
+  - **Rotinas de serviço (sem sessão de usuário):** valor real, como antes.
+- **onde a régua mora:** no banco, não no navegador. A view `v_colaboradores_pii_projetada` faz a projeção e a RPC `rpc_colaboradores_rh` entrega o valor real só para RH, recusando o resto com `SEM_ACESSO_AO_RH`.
+- **efeito colateral aceito:** busca de colaborador por CPF passou a exigir papel de RH. Quem não é RH busca por nome. É coerente — quem não pode ver o CPF não deve conseguir descobrir "de quem é este CPF" pela busca.
+- **o que NÃO mudou:** o cadastro continua guardando o CPF em claro (decisão (ii) da QA-050). Esta etapa fecha o vazamento sem trocar a forma de armazenamento; são problemas diferentes.
+- **próximo passo relacionado:** a etapa 053 restringe a rota e a leitura da tabela-base, porque hoje a tabela ainda é legível por quem sabe consultá-la diretamente.
+
 ### QA-050 — Criptografia de CPF: decisão pendente com o dono (03/12/2026)
 
 - **o que estava errado:** a migration `20260726100000_p1_025_encryption_pgcrypto.sql` descrevia `encrypt_pii`/`decrypt_pii`/`hash_pii` e as colunas `colaboradores.cpf_encrypted`, `rg_encrypted` e `salario_encrypted`, com comentarios afirmando que o CPF era "acessivel apenas via decrypt_pii()". **Nada disso existe no banco**: o dump real nao tem nenhuma dessas funcoes nem colunas. O front havia removido as chamadas (o que era a decisao certa — uma RPC de decriptacao aberta a `authenticated` deixaria qualquer sessao do navegador reverter PII de terceiros), mas a migration continuava afirmando o contrario.

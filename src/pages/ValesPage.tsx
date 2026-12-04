@@ -65,7 +65,7 @@ export default function ValesPage() {
     queryKey: ['colaboradores-vale', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id, nome_completo')
         .eq('empresa_id', empresaAtual!.id)
         .eq('status', 'ativo');

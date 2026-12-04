@@ -379,21 +379,39 @@ export function CommandPalette({
     enabled: open && debouncedQuery.length >= 2 && !!empresaAtual?.id,
     queryFn: async () => {
       const q = debouncedQuery.trim();
-      let queryBuilder = supabase
-        .from('colaboradores')
-        .select('id, nome_completo, cpf, cargo, status')
+      // A view devolve o CPF mascarado para quem nao gere o RH, entao buscar
+      // por CPF so faz sentido para o RH -- que le pelo RPC com o valor real.
+      const { data: rh } = await supabase.rpc('rpc_colaboradores_rh', {
+        _empresa_id: empresaAtual!.id,
+      });
+      if (rh) {
+        const termo = q.replace(/\D/g, '');
+        const filtrados = /^\d+$/.test(q)
+          ? rh.filter((c) => (c.cpf || '').replace(/\D/g, '').includes(termo))
+          : rh.filter((c) => (c.nome_completo || '').toLowerCase().includes(q.toLowerCase()));
+        return filtrados.slice(0, 5).map((c) => ({
+          id: c.id,
+          nome_completo: c.nome_completo,
+          cpf: c.cpf,
+          cargo: c.cargo,
+          status: c.status,
+        }));
+      }
+      const queryBuilder = supabase
+        .from('v_colaboradores_pii_projetada')
+        .select('id, nome_completo, cpf_proj, cargo, status')
         .eq('empresa_id', empresaAtual!.id)
+        .ilike('nome_completo', `%${q}%`)
         .limit(5);
 
-      // Search by CPF if query looks like numbers
-      if (/^\d+$/.test(q)) {
-        queryBuilder = queryBuilder.ilike('cpf', `%${q}%`);
-      } else {
-        queryBuilder = queryBuilder.ilike('nome_completo', `%${q}%`);
-      }
-
       const { data } = await queryBuilder;
-      return data || [];
+      return (data || []).map((c) => ({
+        id: c.id,
+        nome_completo: c.nome_completo,
+        cpf: c.cpf_proj,
+        cargo: c.cargo,
+        status: c.status,
+      }));
     },
     staleTime: 10_000,
   });

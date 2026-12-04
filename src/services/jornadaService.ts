@@ -21,7 +21,7 @@ export const jornadaService = {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
 
     const { data: colaborador, error: colaboradorError } = await supabase
-      .from('colaboradores')
+      .from('v_colaboradores_pii_projetada')
       .select('jornada_semanal')
       .eq('id', colaboradorId)
       .eq('empresa_id', empresaId)

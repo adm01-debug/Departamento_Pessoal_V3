@@ -17,7 +17,7 @@ export function PontoStreakCard() {
     queryFn: async () => {
       if (!user?.id) return [];
       const { data: colab } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id')
         .eq('email', user.email || '')
         .maybeSingle();
