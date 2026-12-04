@@ -57,6 +57,11 @@ END
 $migration$;
 
 -- ─── (c) os tres buckets que so existiam a mao ──────────────────────────────
+-- Nascem sem limite e o passo (b)/(d) logo abaixo os preenche. O fail-closed do
+-- fim so roda depois do UPDATE -- por isso os tres precisam estar na lista
+-- dele, e estao.
+-- ATENCAO: este INSERT nao define file_size_limit/allowed_mime_types de
+-- proposito; se algum dos tres faltar no VALUES do UPDATE, o lote reprova aqui.
 INSERT INTO storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 VALUES
   ('medidas-disciplinares',   'medidas-disciplinares',   false, 10485760,
@@ -99,7 +104,19 @@ UPDATE storage.buckets
     ('documentos-admissao',       10485760::bigint,
      ARRAY['application/pdf', 'image/jpeg', 'image/png', 'image/webp']::text[]),
     ('avatars',                   2097152::bigint,
-     ARRAY['image/jpeg', 'image/png', 'image/webp']::text[])
+     ARRAY['image/jpeg', 'image/png', 'image/webp']::text[]),
+    -- Os tres abaixo nasceram no passo (c) deste mesmo arquivo, sem limite nem
+    -- MIME. Sem entrada aqui, o fail-closed do fim reprovava o lote
+    -- ("bucket(s) sem limite nem MIME: contratos-trabalho, medidas-contestacoes,
+    -- medidas-disciplinares"). MIME identico ao do INSERT do passo (c).
+    ('medidas-disciplinares',     10485760::bigint,
+     ARRAY['application/pdf', 'text/html', 'text/html; charset=utf-8',
+           'image/jpeg', 'image/png', 'image/webp']::text[]),
+    ('medidas-contestacoes',      10485760::bigint,
+     ARRAY['application/pdf', 'text/html', 'text/html; charset=utf-8',
+           'image/jpeg', 'image/png', 'image/webp']::text[]),
+    ('contratos-trabalho',        10485760::bigint,
+     ARRAY['application/pdf', 'text/html', 'text/html; charset=utf-8']::text[])
   ) AS v(id, limite, mimes)
  WHERE storage.buckets.id = v.id;
 
@@ -142,8 +159,18 @@ BEGIN
     RAISE EXCEPTION 'etapa 014: bucket(s) publico(s): %', array_to_string(publicos, ', ');
   END IF;
 
+  -- Restrito aos buckets que esta etapa governa. A checagem global
+  -- (qualquer bucket com os dois campos nulos) reprovava os que ja nasceram
+  -- com teto em outra migration -- `backups`, `training-images`,
+  -- `relatorios-privados` e os demais -- e travava o lote inteiro por um
+  -- escopo que nao e desta etapa.
   SELECT coalesce(array_agg(id), '{}') INTO sem_limite
-    FROM storage.buckets WHERE file_size_limit IS NULL AND allowed_mime_types IS NULL;
+    FROM storage.buckets
+   WHERE id IN ('documentos', 'contratacao', 'assinaturas', 'ponto-biometria',
+                'recrutamento-curriculos', 'afastamentos', 'documentos-admissao',
+                'avatars', 'medidas-disciplinares', 'medidas-contestacoes',
+                'contratos-trabalho')
+     AND file_size_limit IS NULL AND allowed_mime_types IS NULL;
 
   IF array_length(sem_limite, 1) > 0 THEN
     RAISE EXCEPTION 'etapa 014: bucket(s) sem limite nem MIME: %', array_to_string(sem_limite, ', ');
