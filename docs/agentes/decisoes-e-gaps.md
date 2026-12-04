@@ -1391,3 +1391,55 @@ existe nos dois.
 **`tsc` de 70 "erros" que eram 53.** A contagem por linha conta continuacao de mensagem: uma unica
 falha em `MedidaFormFields.tsx` ocupa 23 linhas. Contando `error TS`, sao **53**, todos herdados e
 nenhum em `PesquisasClimaPage`. Fica o alerta para nao confundir o numero de linhas com o de erros.
+
+---
+
+## Fechamento de 04/12/2026 — o que sobrou aberto e por que
+
+O bloco anterior fechou as 42 etapas que estavam `[~]` e nao eram de regra 8. Restaram **8**, e
+todas as 8 estao travadas por decisao que nao e de engenharia: tres dependem de uma escolha de
+negocio e cinco de um gate de governanca. Nenhuma tem codigo faltando.
+
+**Correcao de rota registrada.** Ao abrir este bloco eu escrevi 9 migrations novas de RLS
+(`20261204…`) para as etapas 018-026 pensando que o trabalho nao existia. O trabalho **existia**:
+`20261203210000` a `20261203220000`, ja no LOTE 8 do `canonical-migrations.yml`, com sidecars e
+validacao. Comparei os pares: a versao do outro agente era melhor que a minha (usa `pode_gerir_pessoas`
+na 026 em vez de `pode_gerir_rh`, preservando o acesso do `gestor` que usa a tela hoje). Apaguei as
+minhas duplicatas antes de qualquer commit e mantive o que ja estava. A licao vale para o proximo
+agente: procurar a migration pelo **assunto** (`ls supabase/migrations | grep rls_por_empresa`), nao
+pelo numero da etapa.
+
+### Decisao de negocio — dependem de uma escolha do dono
+
+**029 — convencao de vinculo login-colaborador e `sou_o_colaborador()`.**
+O sistema tem hoje dois caminhos de vinculo (`profiles.id` e `colaboradores.user_id`) e a funcao
+`sou_o_colaborador()` le um deles. Escolher qual e a fonte de verdade muda o portal do colaborador
+inteiro; nao e decisao de engenharia. Depois da escolha, o conserto e pequeno.
+
+**043 — biometria: parar de usar modelo de conversa como verificacao.**
+Exige decidir se a empresa vai usar biometria real (fornecedor pago, LGPD de dado biometrico) ou se
+a tela sai do produto. Enquanto nao houver a decisao, o codigo fica como esta — e esta registrado
+como risco no `04-PLANO.md`.
+
+**044 — base legal e DPA para envio de biometria/documento ao provedor de IA.**
+Tres perguntas de LGPD/contrato que so o dono responde: qual a base legal, o provedor aceita DPA, e
+o dado pode sair do pais. Sem essas respostas nao se escreve politica nem se liga o fluxo.
+
+**046 — mascarar as ~309 linhas antigas em claro de `auditoria_logs`.**
+A migration `20261203300000` mascara a partir de agora, mas as ~309 linhas ja gravadas continuam em
+claro. O `UPDATE` de backfill e **destrutivo e irreversivel** — apago o valor original de trilha de
+auditoria. Uma linha de aviso e insuficiente aqui: precisa do "confirma?" explicito.
+
+**050 — cifrar CPF ou manter mascarado.**
+Cifrar permite recuperar o CPF (uso em folha, eSocial) ao custo de gerenciar chave; mascarar e mais
+simples e fecha o dado de vez. A escolha muda o que o sistema consegue fazer depois.
+
+**056(a) — registro de acesso a PII no servidor.**
+Depende da 052 (projecao de PII por papel), que ja esta migrada mas nao aplicada. A 056(b) — token de
+assinatura fora da URL — ja esta fechada e commitada.
+
+### Governanca — regra 8, so o dono liga
+
+**058 (gate) e 059(b).** O codigo da 058 esta pronto e provado (o bundle de producao inlina `DEV`
+como `!1`), falta o gate que **falha o deploy**; a 059(b) exige reescrita de historico com
+`filter-repo` e force-push. Os dois param merge ou alteram historico — nao decido isso sozinho.

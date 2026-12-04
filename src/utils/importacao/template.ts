@@ -1,4 +1,4 @@
-import ExcelJS from 'exceljs';
+import type ExcelJS from 'exceljs';
 import { TEMPLATE_HEADERS, TEMPLATE_SAMPLE_ROW } from './columnMap';
 import { downloadWorkbook, XLSX_MIME } from './excelDownload';
 
@@ -7,6 +7,8 @@ export const TEMPLATE_FILENAME = 'modelo_importacao_colaboradores.xlsx';
 
 /** Build the ExcelJS workbook for the import template (in-memory, no DOM). */
 export async function buildTemplateWorkbook(): Promise<ExcelJS.Workbook> {
+  // ExcelJS sob demanda: import estático aqui puxaria ~930 KB para ImportacaoPage.
+  const { default: ExcelJS } = await import('exceljs');
   const wb = new ExcelJS.Workbook();
   const ws = wb.addWorksheet('Modelo');
   ws.addRow([...TEMPLATE_HEADERS]);

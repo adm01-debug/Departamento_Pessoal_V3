@@ -76,14 +76,14 @@ describe('buildTabularWorkbook', () => {
     });
   });
 
-  it('creates a Workbook and adds a worksheet', () => {
-    buildTabularWorkbook('Sheet1', ['Col A', 'Col B'], []);
+  it('creates a Workbook and adds a worksheet', async () => {
+    await buildTabularWorkbook('Sheet1', ['Col A', 'Col B'], []);
     expect(MockWorkbook).toHaveBeenCalled();
     expect(mockAddWorksheet).toHaveBeenCalledWith('Sheet1');
   });
 
-  it('adds rows for each data row', () => {
-    buildTabularWorkbook(
+  it('adds rows for each data row', async () => {
+    await buildTabularWorkbook(
       'Data',
       ['Name', 'Age'],
       [
@@ -96,20 +96,20 @@ describe('buildTabularWorkbook', () => {
     expect(mockAddRow).toHaveBeenCalledWith(['Bob', 25]);
   });
 
-  it('truncates sheet name at 31 characters', () => {
-    buildTabularWorkbook('A'.repeat(40), ['Col'], []);
+  it('truncates sheet name at 31 characters', async () => {
+    await buildTabularWorkbook('A'.repeat(40), ['Col'], []);
     expect(mockAddWorksheet).toHaveBeenCalledWith('A'.repeat(31));
   });
 
-  it('uses Sheet1 when name is empty', () => {
-    buildTabularWorkbook('', ['Col'], []);
+  it('uses Sheet1 when name is empty', async () => {
+    await buildTabularWorkbook('', ['Col'], []);
     expect(mockAddWorksheet).toHaveBeenCalledWith('Sheet1');
   });
 
-  it('sets columns with correct headers', () => {
+  it('sets columns with correct headers', async () => {
     const ws = { columns: [] as never[], addRow: mockAddRow };
     mockAddWorksheet.mockReturnValue(ws);
-    buildTabularWorkbook('S', ['Name', 'Age'], []);
+    await buildTabularWorkbook('S', ['Name', 'Age'], []);
     expect(ws.columns[0]).toMatchObject({ header: 'Name', key: 'Name' });
     expect(ws.columns[1]).toMatchObject({ header: 'Age', key: 'Age' });
   });

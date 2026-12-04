@@ -12,7 +12,7 @@ export function useExcelExport() {
   const exportarExcel = useCallback(async (titulo: string, dados: Record<string, unknown>[], colunas: string[]) => {
     try {
       const rows = dados.map((item) => colunas.map((c) => item?.[c] ?? ''));
-      const wb = buildTabularWorkbook(titulo, colunas, rows);
+      const wb = await buildTabularWorkbook(titulo, colunas, rows);
       const filename = `${titulo.toLowerCase().replace(/\s+/g, '-')}.xlsx`;
       await downloadWorkbook(wb, filename);
       toast.success('Excel exportado com sucesso!');

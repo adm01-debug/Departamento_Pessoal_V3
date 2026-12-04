@@ -69,7 +69,7 @@ export function PcsEquidadeTab({ planoId }: { planoId: string | null }) {
       return;
     }
     try {
-      const wb = buildTabularWorkbook('Enquadramento', [...COLUNAS_EXPORT], linhasExport(linhas));
+      const wb = await buildTabularWorkbook('Enquadramento', [...COLUNAS_EXPORT], linhasExport(linhas));
       const data = todayLocalISO();
       await downloadWorkbook(wb, `enquadramento-pcs-${data}.xlsx`);
       toast.success('Enquadramento exportado');

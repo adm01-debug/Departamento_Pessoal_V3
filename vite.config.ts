@@ -150,6 +150,11 @@ export default defineConfig(({ mode }) => {
             if (/[\\/]node_modules[\\/]framer-motion[\\/]/.test(id)) return 'vendor-motion';
             if (/[\\/]node_modules[\\/](react-hook-form|@hookform[\\/]resolvers|zod)[\\/]/.test(id))
               return 'vendor-forms';
+            // exceljs fica em chunk PRÓPRIO (só carrega no export/template). Deixá-lo
+            // no default o cola no chunk `index` (entry) e o Vite ainda duplica um
+            // chunk `excelDownload` para quebrar o ciclo index ↔ exceljs (medido
+            // 04/12: index 986 KB + excelDownload 929 KB).
+            if (/[\\/]node_modules[\\/]exceljs[\\/]/.test(id)) return 'vendor-excel';
             // jspdf, jspdf-autotable, xlsx são carregados sob demanda via import dinâmico
             return undefined;
           },
