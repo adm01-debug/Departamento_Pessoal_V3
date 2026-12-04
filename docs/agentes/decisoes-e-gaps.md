@@ -1264,3 +1264,93 @@ aparece; "Tornar Admin" continua lá) · `tsc` e `eslint` limpos no arquivo.
 - Configuração inválida (variável definida fora de dev) agora **grita**: `console.error` na carga do módulo, que vai para o Sentry. Não muda comportamento, só torna o erro visível.
 - `VITE_E2E_BYPASS_MFA` documentada no `.env.example` com aviso explícito.
 - **Pendente do dono (regra 8):** o gate em `scripts/audit-security-config.mjs`/`deploy.yml` (falhar o build se a variável existir) é arquivo de CI; e conferir `vercel env ls production | grep VITE_E2E_BYPASS_MFA` no painel.
+
+---
+
+## QA-059 — Chave vazada no relatório de auditoria e exceções que envelhecem
+
+**O que estava errado.** `SECURITY_AUDIT_REPORT.md:373` versionava a chave `anon` **real**
+(`eyJ…`, `ref` `hncgwjbzdajfdztqgefe`, `exp` 2036) como exemplo do fallback hardcoded que a
+P0-008 removeu. O segredo estava no próprio documento que denunciava o segredo.
+
+**Não é rotacionável daqui.** O `ref` do JWT é `hncgwjbzdajfdztqgefe` — projeto **de terceiros**,
+não o `frjbfeamybqsejlvmqbl`. A Management API responde
+`Invalid project ref: hncgwjbzdajfdtqgefe` com esse `ref` e, com o `ref` correto,
+`Your account does not have the necessary privileges to access this endpoint`. Não há chave
+de projeto de terceiro para rotacionar; a decisão é do dono do projeto de origem.
+
+**Risco atual = documental, não operacional.** O fallback saiu do código:
+`src/integrations/supabase/client.ts:12-13` lê só `import.meta.env.VITE_SUPABASE_URL` /
+`VITE_SUPABASE_PUBLISHABLE_KEY` e lança erro no `:20` se faltar. Nenhum arquivo do repo usa a
+chave vazada como credencial. Ainda assim ela é uma chave `anon` válida de 2036 sobre outro
+projeto — sai do arquivo por higiene, conforme o item (c) da etapa.
+
+**`.gitignore` — glob, não literal.** Era `.env` + `.env.local`; `.env.production` e
+`.env.development` (que o Vite carrega e são versionáveis) ficavam de fora. Agora `.env.*` com
+`!.env.example`. Confirmado: `git check-ignore` casa `.env.production`, `.env.development.local`
+e `.env.local`, e **não** casa `.env.example`.
+
+**`.gitleaksignore` — fingerprint trocado por caminho.** O formato antigo
+(`commit:pasta/arquivo:regra:linha`) envelhece por dois lados: qualquer edição muda o offset da
+linha, qualquer rebase ou squash muda o commit. O efeito observado é o inverso do pretendido — a
+exceção morre em silêncio e o fixture sintético volta a aparecer como vazamento real. As três
+entradas foram substituídas por duas exceções **por caminho** (`supabase_snapshot/test_snapshot.py`
+e `inventario/ia/grafo-graphify.json`), que valem para todo o histórico do arquivo e não dependem
+de offset nem de commit.
+
+**Conferência de que não sobrou segredo real.** `git ls-files | xargs grep` pelo padrão de JWT
+sobre todo o repositório devolve três ocorrências, todas sintéticas:
+- `e2e/public/api-auth-errors.spec.ts:56` — JWT **expirado** montado no teste;
+- `scripts/ai-context/cenarios.mjs:120` — string de fixture do próprio detector de segredos;
+- `scripts/supabase_snapshot/test_snapshot.py:431` — header `Bearer …abcdefghijklmnop`.
+
+**Falta (regra 8).** A rodada do gitleaks sobre o histórico (`fetch-depth: 0` no
+`gitleaks.yml`) continua vendo a chave nos commits anteriores a este. A remoção do arquivo não
+reescreve histórico, e reescrever (`filter-repo` + force-push) é `infra/segredos` — fica para o
+dono. O workflow em si não foi tocado.
+
+---
+
+## Etapas de CI/infra/segredo não implementadas por esta sessão (regra 8)
+
+Estas etapas do `04-PLANO.md` **não são código de aplicação** — mexem em workflow, gate
+obrigatório de CI, segredo ou arquitetura de infraestrutura. A regra 8 do Fluxo Git reserva essas
+mudanças para o dono, então elas ficam abertas, com o diagnóstico pronto, em vez de aplicadas.
+Nenhuma foi marcada como concluída no progresso.
+
+### 031 — Auditores de RLS no CI
+Não implementada: exige job novo em `.github/workflows/` que roda os auditores de policy contra
+um Postgres com as migrations aplicadas. É pipeline + possível custo de runner. O conteúdo dos
+auditores já existe; o que falta é o gatilho bloqueante na esteira.
+
+### 057 — Contrato HTTP compartilhado pelas 68 edges
+`_shared/contract.ts` já existe e é usado (`createErrorResponse`, `createValidationErrorResponse`
+em `:131` e `:153`), e `edgeFunctionsService.ts:45-95` já lê `error.code` string e aninhado. O que
+a etapa pede é **tornar obrigatório** por gate de CI que toda edge responda no contrato. Gate
+obrigatório + CORS por `EXTRA_ALLOWED_*` = infra e segredo → não aplicado. Uma edge publicada fora
+do contrato continua passando despercebida até rodar o auditor manualmente.
+
+### 059(b) — Rodada do gitleaks sobre o histórico
+A chave foi removida do HEAD (ver QA-059), mas a rodada com `fetch-depth: 0` continua vendo os
+commits anteriores. Resolver exige reescrita de histórico (`filter-repo`) e force-push — proibido
+sem o dono. O `.gitleaksignore` agora tem exceção por caminho, o que estabiliza os dois fixtures
+sintéticos, mas **não** cobre a chave real do histórico.
+
+### 060 — Ampliar o regex de `audit-security-config.mjs` e o `canonical-sql-diag.yml`
+O regex atual não pega todas as formas de segredo embutido, e o `canonical-sql-diag.yml` tolera
+falha (`|| true`). Corrigir os dois transforma o job em bloqueante — é o mesmo caso da 057: a
+mudança vale, mas o efeito é parar merges. Fica para o dono decidir quando ligar o bloqueio.
+
+### 061 — Job `rls-pre-merge` + branch protection
+Job novo em `ci.yml`, configuração de branch protection e a possibilidade de **projeto Supabase de
+teste com custo recorrente**. Custo + infra + branch protection: nenhum dos três é decisão minha.
+
+### 058 (gate pendente) — Barrar o bypass de MFA no build
+O código já está pronto e provado (ver QA-058): `bypassMfaAtivo()` exige `import.meta.env.DEV`, e o
+bundle de produção inlina `DEV` como `!1`. Falta o gate em `scripts/audit-security-config.mjs` e
+`deploy.yml` que **falha o deploy** se `VITE_E2E_BYPASS_MFA` existir em produção — mesmo caso: só
+o dono liga um bloqueio de deploy.
+
+**Resumo do que está pronto e do que depende do dono:** o risco de vazamento vindo de arquivo do
+repositório foi eliminado; o risco vindo do **histórico** e a **obrigatoriedade** dos gates
+continuam abertos por decisão de governança, não por falta de implementação.

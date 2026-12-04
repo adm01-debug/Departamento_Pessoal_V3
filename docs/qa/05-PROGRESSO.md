@@ -291,6 +291,9 @@ limpos no front; `node scripts/audit-migration-style.mjs` ✅ 277; `actionlint` 
   - evidência:
 - [ ] **057** — Impedir que `EXTRA_ALLOWED_ORIGINS` e `EXTRA_ALLOWED_LOCAL_PORTS` afrouxem o CORS de produção — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
+- [~] **059** — Segredo em `SECURITY_AUDIT_REPORT.md`, `.gitignore` de `.env.*` e `.gitleaksignore` — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência: chave `anon` real removida de `SECURITY_AUDIT_REPORT.md:373` (QA-059); `.gitignore` passou a `.env.*` + `!.env.example` e `git check-ignore` confirma `.env.production`/`.env.development.local`/`.env.local` ignorados e `.env.example` preservado; `.gitleaksignore` trocado de fingerprint `commit:arquivo:regra:linha` (envelhece a cada edição/rebase) por exceção por caminho; `git ls-files | grep` JWT devolve só 3 fixtures sintéticos; commit `fbd8b1080e`
+  - parte (b) pendente (regra 8): reescrita de histórico para limpar a chave dos commits antigos — decisão do dono
 - [~] **058** — Travar o bypass de MFA do E2E a builds de desenvolvimento e barrá-lo no CI — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência parcial: `src/lib/e2eBypassMfa.ts` exige `import.meta.env.DEV`; as 4 ocorrências usam o helper; bundle de produção provado com `CH(!1,`true`)` → `false`; `.env.example` documentado; 10/10 testes (`decidirBypass`/`decidirInvalido`). Gate em `audit-security-config.mjs`/`deploy.yml` pendente (regra 8 — CI).
   - evidência:
