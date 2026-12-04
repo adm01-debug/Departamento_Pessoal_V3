@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a5561dcb1f4884e0be442a3e95d725c9a32afaf1",
+  "commit": "1433a6b3540f43a77dcf4da9b70db6df5cafe7d4",
   "branch": "main",
-  "data_commit": "2026-12-03T15:32:39-03:00",
+  "data_commit": "2026-12-03T20:10:26-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "1433a6b",
+    "data": "2026-12-03",
+    "assunto": "chore(ci): sincroniza action-pins.json com os bumps do Dependabot do grupo actions (#956)"
+   },
    {
     "sha": "a5561dc",
     "data": "2026-12-03",
@@ -126,14 +131,9 @@
     "sha": "82a8817",
     "data": "2026-11-29",
     "assunto": "fix: fecha escalada por profiles.role_display e DoS de lockout (#920)"
-   },
-   {
-    "sha": "7cf384b",
-    "data": "2026-11-29",
-    "assunto": "docs(auditoria): resgata o levantamento exaustivo planejado-x-implementado de 29/11 (#924)"
    }
   ],
-  "arquivos_mudados_7d": 197,
+  "arquivos_mudados_7d": 180,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -176,10 +176,6 @@
     "mudancas": 59
    },
    {
-    "pasta": "src/components/layout",
-    "mudancas": 44
-   },
-   {
     "pasta": ".github/workflows/canonical-migrations.yml",
     "mudancas": 43
    },
@@ -190,6 +186,10 @@
    {
     "pasta": "src/pages/__tests__",
     "mudancas": 38
+   },
+   {
+    "pasta": "src/components/layout",
+    "mudancas": 34
    },
    {
     "pasta": "src/components/dashboard",
@@ -230,12 +230,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
+    "arquivo": "package-lock.json",
     "mudancas": 9
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 9
+    "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 8
    },
    {
     "arquivo": "scripts/automation.config.json",

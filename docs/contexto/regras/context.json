@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "a5561dcb1f4884e0be442a3e95d725c9a32afaf1",
+  "sha": "1433a6b3540f43a77dcf4da9b70db6df5cafe7d4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-03 18:37 UTC",
+  "generated_at": "2026-12-04 11:31 UTC",
   "files_total": 4381,
   "code_files": 3746,
   "code_lines": 560386
@@ -357459,10 +357459,19 @@
   }
  },
  "git": {
-  "sha": "a5561dcb1f4884e0be442a3e95d725c9a32afaf1",
+  "sha": "1433a6b3540f43a77dcf4da9b70db6df5cafe7d4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "1433a6b",
+    "date": "2026-12-03",
+    "author": "adm01-debug",
+    "subject": "chore(ci): sincroniza action-pins.json com os bumps do Dependabot do grupo actions (#956)",
+    "files": [
+     "infra/github/action-pins.json"
+    ]
+   },
    {
     "sha": "a5561dc",
     "date": "2026-12-03",
@@ -357888,18 +357897,6 @@
      "src/services/__tests__/loggerService.sessionThis.test.ts",
      "src/services/loggerService.ts"
     ]
-   },
-   {
-    "sha": "40826cb",
-    "date": "2026-11-28",
-    "author": "adm01-debug",
-    "subject": "fix: IRRF de férias, 13º e guias com a tabela de 2026 (#918)",
-    "files": [
-     "supabase/functions/_shared/irrf.test.ts",
-     "supabase/functions/calcular-13-salario/index.ts",
-     "supabase/functions/calcular-ferias/index.ts",
-     "supabase/functions/gerar-guias/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -357960,6 +357957,10 @@
     2
    ],
    [
+    "infra/github/action-pins.json",
+    1
+   ],
+   [
     ".impeccable/hook.cache.json",
     1
    ],
@@ -357977,10 +357978,6 @@
    ],
    [
     "src/components/documents/DocumentoPreview.tsx",
-    1
-   ],
-   [
-    "src/components/portal/PortalDocumentosTab.tsx",
     1
    ]
   ]
