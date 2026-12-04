@@ -220,6 +220,21 @@ class FeriasService extends BaseService<Ferias> {
 
   async aprovarRH(id: string, empresaId: string, userId?: string): Promise<void> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    // Etapa 315: a cadeia é gestor → RH. Sem esta leitura, o RH conclui a
+    // solicitação pulando o gestor, e o registro fica aprovado sem rastro de
+    // quem deveria ter aprovado antes.
+    const { data: atual, error: erroLeitura } = await this.getQuery()
+      .select('aprovado_gestor, status')
+      .eq('id', id)
+      .eq('empresa_id', empresaId)
+      .maybeSingle();
+    if (erroLeitura) throw erroLeitura;
+    if (!atual) throw new Error('Solicitação de férias não encontrada.');
+    if (!atual.aprovado_gestor) {
+      throw new Error(
+        'Falta a aprovação do gestor: as férias precisam ser aprovadas pelo gestor antes da aprovação final do RH.'
+      );
+    }
     const { error } = await this.getQuery()
       .update({
         status_aprovacao_rh: 'aprovado',

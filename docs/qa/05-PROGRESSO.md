@@ -487,8 +487,18 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
     e paga liberam; aberta e calculada recusam com orientação; nulo/vazio não passam por omissão; status inesperado
     aparece na mensagem). `deno check` → 0 erros e `tsc --noEmit` → 0. **Não verificado daqui:** o `curl` de 409 em
     produção, que exige deploy da função. — PR #965
-- [ ] **315** — Exigir a aprovação do gestor antes de o RH aprovar as férias _(Fase 3 — cenários)_ — onda 3 — alta — merge direto — depende de: —
-  - evidência:
+- [x] **315** — Exigir a aprovação do gestor antes de o RH aprovar as férias _(Fase 3 — cenários)_ — onda 3 — alta — merge direto — depende de: —
+  - evidência: `src/services/feriasService.ts` (`aprovarRH`) e `src/services/__tests__/feriasService.test.ts` (37/37,
+    4 casos novos nesse bloco). **Causa:** `aprovarRH:221-233` gravava `status_aprovacao_rh`, `aprovado_rh` e
+    `status:'aprovada'` no mesmo `update`, **sem ler `aprovado_gestor`**: a cadeia gestor → RH era representada por
+    colunas independentes e nenhum ponto validava a ordem, então o RH concluía sozinho. **Feito:** leitura do
+    registro por `id` **e** `empresa_id` antes de gravar; sem `aprovado_gestor` lança a orientação e **não** chama o
+    `update`; registro inexistente (ou de outro tenant) recusa em vez de aprovar no escuro; erro de leitura é
+    propagado. Nenhum dos oito gatilhos de `ferias` foi tocado. **Prova:** 4 casos novos — recusa sem gravar, recusa
+    para inexistente, propaga erro de leitura, e o sucesso com gestor aprovado continua gravando
+    `aprovado_rh`/`status:'aprovada'`. Com o service revertido, os 3 casos de recusa **falham** (3 failed | 34
+    passed), provando que travam a regressão. **Passivo:** a contagem de solicitações antigas `aprovada` sem gestor
+    não foi medida aqui — exige consulta no banco (regra 8); o diagnóstico fica como pendência do dono. — PR #965
 - [ ] **316** — Criar trct e grrf com RLS por empresa e passar a gravá-las no pagamento do desligamento _(Fase 3 — cenários)_ — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [x] **106** — Substituir a tabela de IRRF local de `gerar-guias` pelo módulo compartilhado `_shared/irrf.ts` — onda 3 — crítica — merge direto — depende de: —

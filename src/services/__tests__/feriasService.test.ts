@@ -228,8 +228,28 @@ describe('feriasService.aprovarRH', () => {
     vi.clearAllMocks();
   });
 
+  // aprovarRH agora lê o registro antes de gravar (etapa 315): a chain precisa
+  // responder o select e depois o update.
+  function setupLeituraEUpdate(atual: unknown, erroLeitura: unknown = null) {
+    const maybeSingle = vi.fn().mockResolvedValue({ data: atual, error: erroLeitura });
+    const selectEq = vi.fn();
+    const selectChain = { eq: selectEq, maybeSingle };
+    selectEq.mockReturnValue(selectChain);
+    const updateEq = vi.fn();
+    const updateChain = {
+      then: (r: (v?: unknown) => unknown) => Promise.resolve({ error: null }).then(r),
+      catch: (r: (v?: unknown) => unknown) => Promise.resolve({ error: null }).catch(r),
+      finally: (r: (v?: unknown) => unknown) => Promise.resolve({ error: null }).finally(r),
+      eq: updateEq,
+    };
+    updateEq.mockReturnValue(updateChain);
+    const updateFn = vi.fn().mockReturnValue({ eq: updateEq });
+    mockFrom.mockReturnValue({ select: vi.fn().mockReturnValue(selectChain), update: updateFn });
+    return { updateFn, maybeSingle };
+  }
+
   it('calls update with aprovado_rh=true and status aprovada', async () => {
-    const { updateFn } = setupUpdateChain();
+    const { updateFn } = setupLeituraEUpdate({ aprovado_gestor: true, status: 'pendente' });
     await feriasService.aprovarRH('ferias-1', EMPRESA_ID, 'rh-1');
     const updateArgs = vi.mocked(updateFn).mock.calls[0][0];
     expect(updateArgs.aprovado_rh).toBe(true);
@@ -237,8 +257,41 @@ describe('feriasService.aprovarRH', () => {
     expect(updateArgs.aprovado_rh_por).toBe('rh-1');
   });
 
+  // Etapa 315 — o caso que falha na main: RH concluía sem o gestor.
+  it('recusa quando o gestor ainda não aprovou, sem gravar nada', async () => {
+    const { updateFn } = setupLeituraEUpdate({ aprovado_gestor: false, status: 'pendente' });
+    const erro = await feriasService.aprovarRH('ferias-1', EMPRESA_ID, 'rh-1').catch((e) => e);
+    expect((erro as Error).message).toContain('aprovação do gestor');
+    expect(updateFn).not.toHaveBeenCalled();
+  });
+
+  it('recusa quando o registro não existe (nem para outro tenant)', async () => {
+    const { updateFn } = setupLeituraEUpdate(null);
+    const erro = await feriasService.aprovarRH('ferias-x', EMPRESA_ID, 'rh-1').catch((e) => e);
+    expect((erro as Error).message).toContain('não encontrada');
+    expect(updateFn).not.toHaveBeenCalled();
+  });
+
+  it('propaga erro de leitura em vez de aprovar no escuro', async () => {
+    const { updateFn } = setupLeituraEUpdate(null, { message: 'boom' });
+    const erro = await feriasService.aprovarRH('ferias-1', EMPRESA_ID, 'rh-1').catch((e) => e);
+    expect((erro as { message: string }).message).toBe('boom');
+    expect(updateFn).not.toHaveBeenCalled();
+  });
+
   it('throws on DB error', async () => {
-    setupUpdateChain({ message: 'fail' });
+    /* Etapa 315 — o update só roda depois da leitura; erro de gravação
+       continua propagado. */
+    const { updateFn } = setupLeituraEUpdate({ aprovado_gestor: true, status: 'pendente' });
+    const eqFn = vi.fn();
+    const chain = {
+      then: (r: (v?: unknown) => unknown) => Promise.resolve({ error: { message: 'fail' } }).then(r),
+      catch: (r: (v?: unknown) => unknown) => Promise.resolve({ error: { message: 'fail' } }).catch(r),
+      finally: (r: (v?: unknown) => unknown) => Promise.resolve({ error: { message: 'fail' } }).finally(r),
+      eq: eqFn,
+    };
+    eqFn.mockReturnValue(chain);
+    updateFn.mockReturnValue({ eq: eqFn });
     await expect(feriasService.aprovarRH('ferias-1', EMPRESA_ID, 'rh-1')).rejects.toBeDefined();
   });
 });
