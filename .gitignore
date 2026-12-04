@@ -6,8 +6,12 @@ bun.lock
 bun.lockb
 yarn.lock
 pnpm-lock.yaml
+# QA-059: glob, não literal. O Vite carrega `.env.production`, `.env.development`
+# e os `.local` de cada modo — todos versionáveis antes, todos ignorados agora.
+# O exemplo é a única exceção e fica no repositório de propósito.
 .env
-.env.local
+.env.*
+!.env.example
 *.log
 .DS_Store
 coverage
