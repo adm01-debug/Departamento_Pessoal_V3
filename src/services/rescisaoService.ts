@@ -7,6 +7,7 @@ import { loggerService } from './loggerService';
 import { vinculoService } from './vinculoService';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { validateTablePayload } from '@/schemas/validate';
+import { DESLIGAMENTO_ETAPA, type DesligamentoEtapa } from '@/constants/workflow-status';
 
 async function sha256Hex(data: string): Promise<string> {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(data));
@@ -15,8 +16,10 @@ async function sha256Hex(data: string): Promise<string> {
     .join('');
 }
 
-// Ordem lógica das etapas para validação
-const ORDEM_ETAPAS = ['comunicacao', 'documentacao', 'calculo', 'homologacao', 'pagamento', 'finalizado'];
+// Ordem lógica das etapas para validação. Derivada de DESLIGAMENTO_ETAPA — a
+// constante que espelha o CHECK chk_desligamentos_etapa — para não existir um
+// terceiro vocabulário (era 'calculo'/'finalizado', que o banco recusa).
+const ORDEM_ETAPAS: readonly DesligamentoEtapa[] = DESLIGAMENTO_ETAPA;
 
 // Ordem das conferências da homologação — a máquina de estados vive aqui, não no chamador.
 export const SEQUENCIA_HOMOLOGACAO = ['rh', 'financeiro', 'juridico', 'colaborador'] as const;
@@ -126,8 +129,17 @@ export const rescisaoService = {
 
       if (error) throw new Error('Erro ao buscar dados do desligamento');
 
-      const indexAtual = ORDEM_ETAPAS.indexOf(atual.etapa || 'comunicacao');
-      const indexNova = ORDEM_ETAPAS.indexOf(novaEtapa);
+      const indexAtual = ORDEM_ETAPAS.indexOf((atual.etapa || 'comunicacao') as DesligamentoEtapa);
+      const indexNova = ORDEM_ETAPAS.indexOf(novaEtapa as DesligamentoEtapa);
+
+      // Etapa fora do vocabulário é recusada aqui: indexOf devolve -1 e a
+      // comparação abaixo deixaria passar qualquer valor (era o que acontecia
+      // com 'calculo'/'finalizado', que o CHECK do banco recusa).
+      if (indexNova === -1) {
+        throw new Error(
+          `Etapa '${novaEtapa}' não existe no fluxo de desligamento. Valores aceitos: ${ORDEM_ETAPAS.join(', ')}.`
+        );
+      }
 
       if (indexNova > indexAtual + 1) {
         throw new Error(
@@ -141,7 +153,9 @@ export const rescisaoService = {
 
       return true;
     } catch (e) {
-      throw new Error(e instanceof Error ? e.message : 'Erro inesperado na validação de transição', { cause: e });
+      // Preserva a mensagem: `e instanceof Error ? e.message : ...` devolvia ''
+      // no caso normal (Error) e apagava a orientação ao usuário.
+      throw e instanceof Error ? e : new Error('Erro inesperado na validação de transição', { cause: e });
     }
   },
 
@@ -169,7 +183,7 @@ export const rescisaoService = {
 
       if (fetchError) throw fetchError;
 
-      await this.validarTransicao(id, 'calculo', empresaId);
+      await this.validarTransicao(id, 'calculo_rescisao', empresaId);
 
       const { data: depsRows, error: depsError } = await supabase
         .from('dependentes')
@@ -228,7 +242,7 @@ export const rescisaoService = {
         total_descontos: resultado.totalDescontos,
         valor_liquido: resultado.totalLiquido,
         status: 'calculado',
-        etapa: 'homologacao',
+        etapa: 'calculo_rescisao',
         checklist_calculo_rescisao: true,
       };
 
@@ -338,8 +352,8 @@ export const rescisaoService = {
       // pagamento) quando as quatro conferências tiverem linha aprovada.
       aprovadas.add(etapaAprovada);
       const etapaPendente = calcularEtapaDevida(aprovadas);
-      const proximaEtapa = etapaPendente ?? 'finalizado';
-      const novoStatus = proximaEtapa === 'finalizado' ? 'homologado' : 'em_homologacao';
+      const proximaEtapa = etapaPendente ?? 'concluido';
+      const novoStatus = proximaEtapa === 'concluido' ? 'homologado' : 'em_homologacao';
 
       const { data, error } = await supabase
         .from('desligamentos')
@@ -348,8 +362,8 @@ export const rescisaoService = {
             'desligamentos',
             {
               status: novoStatus,
-              etapa: proximaEtapa === 'finalizado' ? 'pagamento' : 'homologacao',
-              checklist_homologacao: proximaEtapa === 'finalizado',
+              etapa: proximaEtapa === 'concluido' ? 'pagamento' : 'homologacao',
+              checklist_homologacao: proximaEtapa === 'concluido',
             },
             'rescisaoService:desligamentos'
           )
@@ -482,7 +496,7 @@ export const rescisaoService = {
         registro_id: id,
         acao: 'UPDATE',
         empresa_id: empresaId,
-        dados_novos: { status: 'pago', etapa: 'finalizado', colaborador_desativado: true },
+        dados_novos: { status: 'pago', etapa: 'concluido', colaborador_desativado: true },
       });
 
       return pago;
