@@ -1029,3 +1029,27 @@ rastreado de outro agente) · `tsc` 53 herdados · `eslint` 0 erros.
 **Dependência.** Escrita depende das policies da etapa 161
 (`20261203210300_sst_programas_rls_por_empresa.sql`, commit `2ecae4ded3`), que
 **ainda não foram aplicadas** em produção.
+
+### QA-163 — Selo das NRs derivado do dado da empresa
+
+**Problema.** A aba NRs era um array fixo com "obrigatória"/"condicional" no
+código: afirmava o compliance de qualquer empresa sem ler nada dela.
+
+**Decisão.** O catálogo (texto da norma) ficou em `sstNrAvaliacao.ts`, separado
+da tela. O selo agora é `aplicável` / `não aplicável` / `não avaliado`, sempre
+com o motivo em uma linha:
+- **NR-7 e NR-9** — aplicável quando a empresa tem colaborador `ativo`; não
+  aplicável quando o count é zero; não avaliado quando a leitura falha.
+- **NR-15** — aplicável se o inventário de riscos tem categoria Físico, Químico
+  ou Biológico; **NR-16** se tem Acidente (lidos de `sst_riscos_ambientais`,
+  etapa 160). Sem risco do tipo → não avaliado, com o texto explicando que nada
+  está cadastrado (não é "não se aplica").
+- **NR-6, NR-17 e NR-35** — não avaliado: o sistema não registra o dado que
+  decide essas normas. EPI cadastrado **não** serve de critério para a NR-6,
+  porque ter EPI em estoque não diz que há risco que exija EPI.
+
+**Decisão de produto.** Preferi "não avaliado" honesto a chute de
+obrigatoriedade, seguindo `TEXTO_PROGRESSO_AUSENTE` de `avaliacao/pdiComum.ts`.
+
+**Provas.** `SSTNRsTab.test.tsx` **11/11** · regressão SST **57/59** (2 herdadas
+de `SSTResumoTab.test.tsx`) · `tsc` sem erro nos arquivos · `eslint` 0.
