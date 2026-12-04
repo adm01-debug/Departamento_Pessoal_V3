@@ -1223,3 +1223,17 @@ aparece; "Tornar Admin" continua lá) · `tsc` e `eslint` limpos no arquivo.
 - Teste de regressão `supabase/functions/OCR/authz.test.ts`: 11 casos, roda sem banco (client mockado), dentro de `supabase/functions/` que é o diretório que o CI varre.
 - Chamador no front (`DocumentosPage.handleOCR`) manda `storage_path` que já começa por `empresa_id/`, e a linha em `documentos` é criada no upload antes do OCR — nenhum fluxo legítimo quebrou.
 - Publicação da edge `OCR` pelo `canonical-edge-functions.yml` pendente (regra 8).
+
+## QA-054 — Fila offline do ponto: validade máxima, limpeza em todo logout e o que sobrou da chave
+
+**Achados FA-05, FA-06, FA-07.**
+
+| Item | Antes | Agora |
+| --- | --- | --- |
+| (a) "criptografia" | chave derivada de `sb-session-id` (nunca escrito) + userAgent = obfuscação | **mantida como está** (ver decisão abaixo) |
+| (b) logout por inatividade / anomalia | preservava a fila do ponto no aparelho | `limparSessaoLocal()` apaga `ponto_offline_queue` e o banco `ponto-offline-db`; **sincroniza antes, com prazo de 3 s** |
+| (c) retenção | fila crescia sem limite, com foto de rosto | registro descartado após **7 dias** ou **20 tentativas**, com descarte logado (sem CPF/foto) e foto do IndexedDB apagada junto |
+
+- (b) As duas rotinas de limpeza (logout manual e por inatividade) agora fazem a mesma coisa. `limparSessaoLocalComSync()` tenta enviar a fila primeiro; se a rede falhar ou estourar o prazo, apaga assim mesmo — em tablet de quiosque a PII do colaborador anterior não pode ficar.
+- (c) `separarExpirados()` é função pura e roda no início de cada sincronização. Registros antigos sem `criado_em` caem no `timestamp` da batida.
+- (a) **DECISÃO DO DONO PENDENTE:** trocar a chave por WebCrypto não exportável **não aumenta** a proteção real contra quem já tem o aparelho desbloqueado (o código que descriptografa fica no mesmo bundle); o ganho seria só contra cópia do `localStorage` para outra máquina. O trade-off é reduzir o conteúdo guardado (perder prova de geolocalização da batida). Mantive o comportamento atual para não regredir funcionalidade sem autorização. Nada foi perdido.

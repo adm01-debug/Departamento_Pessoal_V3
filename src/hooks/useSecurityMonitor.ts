@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { queryClient } from '@/lib/queryClient';
-import { SESSION_FP_KEY, limparSessaoLocal } from '@/lib/sessaoLocal';
+import { SESSION_FP_KEY, limparSessaoLocalComSync } from '@/lib/sessaoLocal';
 
 function computeSessionFingerprint(): string {
   const components = [
@@ -22,9 +22,9 @@ function computeSessionFingerprint(): string {
 function forceLogout(reason: string) {
   queryClient.removeQueries();
   queryClient.clear();
-  // Remove somente token/verifier do Supabase e o fingerprint de sessao: nunca
-  // localStorage.clear(), que apagaria a fila offline do ponto e rascunhos.
-  limparSessaoLocal();
+  // Remove token/verifier do Supabase, fingerprint e a fila offline do ponto
+  // (GPS e foto de rosto): em aparelho compartilhado o dado nao pode ficar.
+  void limparSessaoLocalComSync();
   supabase.auth.signOut().catch(() => {});
   window.location.href = `/login?reason=${encodeURIComponent(reason)}`;
 }

@@ -36,6 +36,38 @@ function encryptQueue(queue: OfflineRegistro[]): string {
   return CryptoJS.AES.encrypt(JSON.stringify(queue), getCryptoKey()).toString();
 }
 
+/**
+ * Validade máxima de um registro na fila local (QA-054/FA-07). O aparelho que
+ * nunca sincroniza não pode acumular foto de rosto e GPS para sempre.
+ * Depois disto o registro é descartado e o descarte é logado (sem CPF/foto).
+ */
+export const RETENCAO_MAX_DIAS = 7;
+export const RETENCAO_MAX_TENTATIVAS = 20;
+
+/**
+ * Decide o que sai da fila por validade. Função pura: o descarte é decidido aqui
+ * e executado por quem chama, para que o teste não dependa de storage.
+ * A data de referência é `criado_em`; registros gravados antes deste campo
+ * existir caem no `timestamp` da batida, que nunca é posterior à entrada na
+ * fila — o limite continua conservador.
+ */
+export function separarExpirados(
+  fila: OfflineRegistro[],
+  agoraMs: number = Date.now()
+): { validos: OfflineRegistro[]; expirados: OfflineRegistro[] } {
+  const limiteMs = RETENCAO_MAX_DIAS * 24 * 60 * 60 * 1000;
+  const validos: OfflineRegistro[] = [];
+  const expirados: OfflineRegistro[] = [];
+  for (const r of fila) {
+    const referencia = Date.parse(r.criado_em || r.timestamp);
+    const velho = Number.isFinite(referencia) && agoraMs - referencia > limiteMs;
+    const tentativasDemais = (r.tentativas ?? 0) >= RETENCAO_MAX_TENTATIVAS;
+    if (velho || tentativasDemais) expirados.push(r);
+    else validos.push(r);
+  }
+  return { validos, expirados };
+}
+
 const PONTO_OFFLINE_QUARENTENA_PREFIX = 'ponto_offline_queue_corrompida_';
 const QUARENTENA_MAX = 3;
 
@@ -156,6 +188,10 @@ export interface OfflineRegistro {
   hash?: string;
   foto_base64?: string | null;
   has_photo_in_idb?: boolean;
+  /** ISO do momento em que entrou na fila (base da validade máxima). */
+  criado_em?: string;
+  /** Quantas sincronizações já tentaram enviar este registro. */
+  tentativas?: number;
 }
 
 interface OfflineSyncResponse {
@@ -224,6 +260,31 @@ async function executarSync(): Promise<{
 }> {
   const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
   if (!stored) return { synced: 0, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 };
+
+  // Validade máxima: o que passou de 7 dias (ou 20 tentativas) sai antes do
+  // envio. O descarte é logado sem CPF/foto; a foto correspondente vai junto.
+  {
+    const lida = stored ? decryptQueue(stored) : [];
+    const { validos, expirados } = separarExpirados(lida);
+    if (expirados.length > 0) {
+      loggerService.error(
+        '[OfflineSync] Registros descartados por validade maxima',
+        { quantidade: expirados.length, dias: RETENCAO_MAX_DIAS, tentativas: RETENCAO_MAX_TENTATIVAS },
+        new Error('ponto_offline_queue: registros fora da validade')
+      );
+      if (validos.length === 0) localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
+      else localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, encryptQueue(validos));
+      try {
+        const db = await pontoOfflineService.openDB();
+        for (const r of expirados) await db.delete('photos', r.id);
+      } catch {
+        /* IndexedDB indisponível: o metadado já saiu, a foto órfã não é usada */
+      }
+    }
+    if (expirados.length > 0 && validos.length === 0) {
+      return { synced: 0, errors: 0, recusadasRelogio: 0, recusadasForaDaJanela: 0, marcadasParaConferencia: 0 };
+    }
+  }
 
   let queue: OfflineRegistro[];
   try {
@@ -386,7 +447,7 @@ export const pontoOfflineService = {
     const db = await pontoOfflineService.openDB();
     const id = crypto.randomUUID();
     const hash = registro.hash || pontoOfflineService.generateIntegrityHash(registro);
-    const entryWithId: OfflineRegistro = { ...registro, id, hash };
+    const entryWithId: OfflineRegistro = { ...registro, id, hash, criado_em: registro.criado_em || new Date().toISOString(), tentativas: registro.tentativas ?? 0 };
 
     // Armazenar foto no IndexedDB se existir (sem limite prático de tamanho)
     if (registro.foto_base64) {
