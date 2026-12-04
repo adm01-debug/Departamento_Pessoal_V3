@@ -773,3 +773,33 @@ exige definir rubrica (ex.: 1001 em 50% e 1002 em 100%) e o momento do pagamento
 **Armadilha registrada:** `deno test` nesses diretórios precisa de `--allow-read`
 (usam `Deno.readTextFile` para inspecionar o fonte) e **`--no-lock`**, senão o
 verificador de inventário do CI quebra.
+
+### QA-207 — Período dos arquivos legais (AFD/AEJ) validado na borda (ER-08)
+
+**O que mudou:** `gerar-afd` e `gerar-aej` liam `empresa_id`/`periodo_inicio`/
+`periodo_fim` com `as string` e só checavam presença. O valor cru entra em campo
+de largura fixa dos registros 1 e 5 — `2026/01/01` produzia arquivo com campo
+deslocado, e data que o Postgres recusa devolvia **500**. Agora o corpo passa por
+`ArquivoBody` (novo `_shared/arquivoPeriodo.ts`, compartilhado pelas duas) e:
+
+- `empresa_id` exige UUID; datas exigem `AAAA-MM-DD` **e** existir no calendário
+  (`2026-02-30` é recusado);
+- `periodo_inicio <= periodo_fim` (refinamento, 422 `VALIDATION_ERROR` com `fields`);
+- janela > **366 dias** → 400 `PERIODO_MUITO_LONGO`. O teto existia para evitar
+  montar em memória um arquivo de anos num endpoint de 5 req/min; 366 cobre o ano
+  civil do uso fiscal e o front (`GerarAFDDialog`/`GerarAEJDialog`) pede períodos
+  de competência.
+- Campos ausentes continuam com a **mensagem histórica** (`empresa_id,
+  periodo_inicio, periodo_fim são obrigatórios`) e 400, para não mudar o texto que
+  aparecia na tela.
+- `.strict()` é seguro aqui: as duas funções só consomem esses três campos — ao
+  contrário de `distribuir-holerites`, que também lê `idempotency_key`.
+
+**Não tocado:** layout e `pad()` dos registros (arquivo legal), rate limit (5/min),
+autorização `requireRh` e o log de LGPD.
+
+**Provas:** `arquivoPeriodo.test.ts` **6/6** (payload atual aceito, `2026/01/01`
+recusado apontando o campo, `2026-02-30` recusado, período invertido, UUID e campo
+extra, contagem inclusiva 31/365/366) · `_shared` = **137/137** · `deno check`
+limpo nas duas edges · `deno lint` = 23 `any` + 4 `no-import-prefix`, **idêntico**
+à baseline de HEAD (os arquivos já não passavam no `deno fmt` antes).

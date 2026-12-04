@@ -783,7 +783,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **206** — Validar com Zod o corpo das funções de negócio que gravam dado sem schema — onda 5 — média — merge direto — depende de: 205
   - evidência:
-- [ ] **207** — Validar formato e tamanho do período em gerar-afd e gerar-aej — onda 5 — média — merge direto — depende de: 206
+- [x] **207** — Validar formato e tamanho do período em gerar-afd e gerar-aej — onda 5 — média — merge direto — depende de: 206
   - evidência:
 - [ ] **208** — Distinguir queda do provedor de IA de reprovação na validação biométrica — onda 5 — média — merge direto — depende de: 206
   - evidência:
