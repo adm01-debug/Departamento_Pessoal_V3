@@ -5,6 +5,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 import { safeFetchWithRetry } from '../_shared/safe-fetch.ts';
 import { AI_CHAT_URL, AI_NO_THINKING, aiApiKey, aiModel } from '../_shared/aiProvider.ts';
+import { BodySchema, MAX_HISTORY } from './schema.ts';
 
 const SYSTEM_PROMPT = `Voce e um assistente especialista em Departamento Pessoal brasileiro. Seu nome e "Assistente DP".
 
@@ -82,22 +83,18 @@ serve(async (req: Request): Promise<Response> => {
 
     const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);
     if (_pe) return _pe;
-    const raw = _pb;
-    const { message, history = [] } = raw as { message?: string; history?: unknown[] };
-
-    if (!message || typeof message !== 'string' || message.length > 4000) {
+    const parsed = BodySchema.safeParse(_pb);
+    if (!parsed.success) {
       return new Response(
-        JSON.stringify({ error: 'Mensagem inválida (máx 4000 caracteres)' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+        JSON.stringify({
+          error: 'Payload inválido',
+          code: 'INVALID_PAYLOAD',
+          detalhes: parsed.error.issues.map((i) => ({ campo: i.path.join('.'), motivo: i.message })),
+        }),
+        { status: 422, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
       );
     }
-
-    if (!Array.isArray(history) || history.length > 20) {
-      return new Response(
-        JSON.stringify({ error: 'Histórico inválido (máx 20 mensagens)' }),
-        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
-      );
-    }
+    const { message, history } = parsed.data;
 
     const AI_API_KEY = aiApiKey();
     if (!AI_API_KEY) {
@@ -106,7 +103,7 @@ serve(async (req: Request): Promise<Response> => {
 
     const messages = [
       { role: 'system', content: SYSTEM_PROMPT },
-      ...history.slice(-10),
+      ...history.slice(-MAX_HISTORY),
       { role: 'user', content: message },
     ];
 

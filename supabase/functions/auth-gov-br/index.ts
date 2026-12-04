@@ -6,12 +6,16 @@ import { captureException } from '../_shared/sentry.ts';
 import { enforceOrigin, getCorsHeaders, handlePreflight, parseJsonBody } from '../_shared/contract.ts';
 import { safeFetch, safeGet } from '../_shared/safe-fetch.ts';
 import { cpfDoSub, type GovbrLookups, resolverLogin, validarVinculo } from './govbrIdentity.ts';
+import { validarIdTokenGovBr, type JwkRsa } from './idToken.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 
 const GOVBR_BASE_URL = Deno.env.get('GOVBR_BASE_URL') ?? 'https://sso.acesso.gov.br';
 const GOVBR_AUTH_URL = `${GOVBR_BASE_URL}/authorize`;
 const GOVBR_TOKEN_URL = `${GOVBR_BASE_URL}/token`;
 const GOVBR_USERINFO_URL = `${GOVBR_BASE_URL}/userinfo`;
+const GOVBR_JWKS_URL = `${GOVBR_BASE_URL}/jwk`;
+// Issuer publicado em /.well-known/openid-configuration (o gov.br publica com barra final).
+const GOVBR_ISSUER = Deno.env.get('GOVBR_ISSUER') ?? `${GOVBR_BASE_URL.replace(/\/+$/, '')}/`;
 
 const DEFAULT_ALLOWED_REDIRECT_ORIGINS = [
   'https://departamento-pessoal-v3.vercel.app',
@@ -208,6 +212,34 @@ serve(async (req: Request): Promise<Response> => {
         return json(req, { success: false, error: 'Falha na troca de token com Gov.br' }, 502);
       }
       const tokens = await tokenResponse.json();
+
+      // QA-045(b): o `nonce` gravado junto ao `state` nunca era conferido e o
+      // `id_token` era ignorado — a ligacao entre a requisicao de autorizacao e
+      // o token recebido ficava so no `state`. Agora o `id_token` precisa ter
+      // assinatura valida do gov.br e trazer o nonce, antes de qualquer sessao.
+      // O `/userinfo` segue como fonte do perfil (logo abaixo).
+      const jwksResponse = await safeGet(GOVBR_JWKS_URL, { timeoutMs: 10_000, tag: 'govbr' });
+      if (!jwksResponse.ok) {
+        return json(req, { success: false, error: 'Falha ao obter chaves do Gov.br' }, 502);
+      }
+      const jwksBody = await jwksResponse.json();
+      const jwks: JwkRsa[] = Array.isArray(jwksBody?.keys) ? jwksBody.keys : [];
+
+      const validacao = await validarIdTokenGovBr(tokens?.id_token, {
+        jwks,
+        audiencia: clientId,
+        emissor: GOVBR_ISSUER,
+        nonceEsperado: authState.nonce,
+      });
+      if (!validacao.ok) {
+        try {
+          captureException(new Error(`id_token recusado: ${validacao.erro}`), {
+            function: 'auth-gov-br',
+            motivo: validacao.erro,
+          });
+        } catch { /* noop */ }
+        return json(req, { success: false, error: 'Token de identidade do Gov.br inválido' }, 401);
+      }
 
       const userResponse = await safeGet(GOVBR_USERINFO_URL, {
         headers: { 'Authorization': `Bearer ${tokens.access_token}` },
