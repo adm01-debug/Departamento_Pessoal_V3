@@ -746,7 +746,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **200** — Liberar a chave de idempotência no catch externo de fechar-folha — onda 5 — baixa — merge direto — depende de: 196
   - evidência: `fechar-folha`, `reabrir-folha` e `distribuir-holerites` guardam `idemId`/`clienteAdmin` no escopo do módulo, resetam a cada requisição e chamam `failIdempotency` no catch externo — a tentativa deixa de ficar presa em `in_progress`. `deno check` limpo; teste em `fechar-folha/compensacao.test.ts` (11/11).
   - evidência:
-- [ ] **201** — Dar idempotência ao upload de certificado digital — onda 5 — baixa — merge direto — depende de: —
+- [x] **201** — Dar idempotência ao upload de certificado digital — onda 5 — baixa — merge direto — depende de: —
+  - evidência: `upload-certificado/duplicata.ts` recusa (409 `CERTIFICADO_DUPLICADO`) certificado com mesma empresa+titular+validade ativo antes de cifrar o .pfx, e o `index.ts` adota `beginIdempotency`/`completeIdempotency`/`failIdempotency`; `esocialService.adicionarCertificado` envia `Idempotency-Key`. `deno check` limpo; `duplicata.test.ts` 7/7; `esocialService.test.ts` mantém as 15 falhas herdadas do HEAD (a do upload passou).
   - evidência:
 - [ ] **202** — Decidir o destino de pix-lote (função sem chamador) antes de ligar a dupla aprovação — onda 5 — baixa — APROVAÇÃO DO DONO — depende de: —
   - evidência:

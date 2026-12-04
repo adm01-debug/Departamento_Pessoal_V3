@@ -443,7 +443,10 @@ export async function adicionarCertificado(cert: {
   senha: string;
   cnpj: string;
 }): Promise<Tables<'certificados_digitais'>> {
+  // QA 201: a chave de idempotência pertence à operação lógica — uma por
+  // tentativa, para que um duplo clique (ou retry) não grave dois certificados.
   const { data, error } = await supabase.functions.invoke('upload-certificado', {
+    headers: { 'Idempotency-Key': crypto.randomUUID() },
     body: {
       empresaId: cert.empresa_id,
       nome: cert.subject,

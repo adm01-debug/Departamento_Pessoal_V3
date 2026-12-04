@@ -588,6 +588,7 @@ describe('configurações, certificados e logs', () => {
     const r = await adicionarCertificado(cert);
     expect(r).toMatchObject({ id: 'cert-1' });
     expect(mockInvoke).toHaveBeenCalledWith('upload-certificado', {
+      headers: { 'Idempotency-Key': expect.stringMatching(/^[0-9a-f-]{36}$/) },
       body: expect.objectContaining({ empresaId: EMPRESA_ID, senha: 'segredo' }),
     });
   });

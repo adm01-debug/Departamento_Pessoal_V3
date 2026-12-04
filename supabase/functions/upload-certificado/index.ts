@@ -21,6 +21,14 @@ import { requireAal2 } from '../_shared/aal2.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
+import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.112.4';
+import {
+  beginIdempotency,
+  completeIdempotency,
+  extractIdempotencyKey,
+  failIdempotency,
+} from '../_shared/idempotency.ts';
+import { buscarCertificadoDuplicado, CODIGO_DUPLICADO, mensagemDuplicado } from './duplicata.ts';
 
 const BodySchema = z.object({
   empresaId: z.string().uuid(),
@@ -33,7 +41,13 @@ const BodySchema = z.object({
   senha: z.string().min(1).max(200),
 });
 
+// Etapa 201 do QA (ER-30): o id da reserva precisa chegar ao catch externo.
+let idemId: string | null = null;
+let clienteAdmin: SupabaseClient | null = null;
+
 serve(async (req: Request): Promise<Response> => {
+  idemId = null;
+  clienteAdmin = null;
   const preflight = handlePreflight(req);
   if (preflight) return preflight;
   const forbiddenOrigin = enforceOrigin(req);
@@ -70,6 +84,7 @@ serve(async (req: Request): Promise<Response> => {
     const body = parsed.data;
 
     const admin = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false } });
+    clienteAdmin = admin;
 
     // QA-039: cada chamada cifra um .pfx inteiro (ate 8MB) e grava credencial.
     // Sem freio, uma sessao AAL2 comprometida vira amplificador de CPU do
@@ -83,6 +98,34 @@ serve(async (req: Request): Promise<Response> => {
 
     const authz = await requireRh(admin, user.id, body.empresaId, req);
     if (authz.denied) return authz.denied;
+
+    // Etapa 201 (ER-30): duplo clique gravava dois certificados para a mesma
+    // empresa. Duplicata lógica e chave de idempotência são checadas antes de
+    // cifrar o .pfx — recusa não deve queimar a chave nem gastar CPU.
+    const duplicado = await buscarCertificadoDuplicado(admin, {
+      empresaId: body.empresaId,
+      subject: body.nome,
+      validTo: body.validTo,
+    });
+    if (duplicado) {
+      return createErrorResponse(mensagemDuplicado(duplicado), 409, CODIGO_DUPLICADO, undefined, req);
+    }
+
+    const idemKey = extractIdempotencyKey(req, body);
+    const idem = await beginIdempotency(admin, {
+      endpoint: 'upload-certificado',
+      key: idemKey,
+      requestBody: {
+        empresaId: body.empresaId, nome: body.nome, issuer: body.issuer,
+        validFrom: body.validFrom, validTo: body.validTo,
+      },
+      empresaId: body.empresaId,
+      userId: user.id,
+      request: req,
+    });
+    if (idem.replay) return idem.replay;
+    if (idem.conflict) return idem.conflict;
+    idemId = idem.id ?? null;
 
     const { data: senhaEnc, error: encErr1 } = await admin.rpc('encrypt_dados_bancarios', { plaintext: body.senha });
     if (encErr1 || !senhaEnc) {
@@ -105,12 +148,17 @@ serve(async (req: Request): Promise<Response> => {
       return createErrorResponse('Falha ao registrar certificado', 500, 'INSERT_FAILED', undefined, req);
     }
 
-    return new Response(JSON.stringify({ ok: true, certificado: cert }), {
+    const sucesso = { ok: true, certificado: cert };
+    await completeIdempotency(admin, idem.id, 200, sucesso);
+    return new Response(JSON.stringify(sucesso), {
       status: 200,
       headers: { ...getCorsHeaders(req), 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
     });
   } catch (err) {
     captureException(err, { fn: 'upload-certificado' });
-    return createErrorResponse('Erro interno', 500, 'INTERNAL_ERROR', undefined, req);
+    if (idemId && clienteAdmin) {
+      try { await failIdempotency(clienteAdmin, idemId); } catch { /* preserva o erro original */ }
+    }
+    return createErrorResponse('Erro interno. Nenhum novo upload ficou bloqueado — verifique os certificados antes de repetir.', 500, 'INTERNAL_ERROR', undefined, req);
   }
 });
