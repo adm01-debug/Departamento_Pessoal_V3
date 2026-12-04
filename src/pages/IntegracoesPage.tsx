@@ -211,9 +211,9 @@ export default function IntegracoesPage() {
                     <span className="text-2xl">🔔</span>
                     <CardTitle className="font-display text-base">Webhooks</CardTitle>
                   </div>
-                  <Badge variant="outline" className="text-[10px] gap-1 bg-primary/10 text-primary">
+                  <Badge variant="outline" className="text-[10px] gap-1" data-testid="webhooks-selo">
                     <Zap className="h-3 w-3" />
-                    Em tempo real
+                    Sob demanda
                   </Badge>
                 </div>
               </CardHeader>

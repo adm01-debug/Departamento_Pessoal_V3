@@ -660,8 +660,24 @@ export function WebhookConfigPanel() {
                         </div>
                       </div>
                       <div className="flex items-center gap-3">
-                        <Badge variant="outline" className="bg-success/10 text-success border-0">
-                          Ativo
+                        {/* O selo lê o registro: entrega só é "Ativa" quando há
+                            `ultimo_status` de sucesso; sem entrega registrada, diz isso. */}
+                        <Badge
+                          variant="outline"
+                          data-testid="webhook-selo"
+                          className={
+                            w.ativo && w.ultimo_envio && w.ultimo_status && w.ultimo_status < 400
+                              ? 'bg-success/10 text-success border-0'
+                              : 'text-muted-foreground'
+                          }
+                        >
+                          {!w.ativo
+                            ? 'Inativa'
+                            : !w.ultimo_envio
+                              ? 'Sem entrega'
+                              : w.ultimo_status && w.ultimo_status < 400
+                                ? 'Ativa'
+                                : `Falha ${w.ultimo_status ?? ''}`.trim()}
                         </Badge>
                         <AlertDialog>
                           <AlertDialogTrigger asChild>

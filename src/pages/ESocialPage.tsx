@@ -292,6 +292,7 @@ export default function ESocialPage() {
                   className="rounded-xl gap-2 data-[state=active]:bg-background data-[state=active]:shadow-xs"
                 >
                   <BarChart3 className="h-4 w-4" /> Conciliação
+                  <span className="text-[10px] font-normal text-muted-foreground">(indisponível)</span>
                 </TabsTrigger>
                 <TabsTrigger
                   value="logs"

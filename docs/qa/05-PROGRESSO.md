@@ -426,8 +426,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência: desfecho gravado em `auditoria` (`acao` WEBHOOK_*_, `entidade='webhook_logs'`, `entidade_id` = id do log, `dados_novos` só com event_id/evento/version/motivo — sem payload). `auditoria` tem `GRANT ALL` para service_role e gatilhos apenas de UPDATE/DELETE.
 - [x] **085** — Webhook de entrada: parar de responder 'processado' quando nada é processado — onda 2 — alta — merge direto — depende de: 083
   - evidência: V1/V2 retornam `status='recebido_nao_processado'`, `processed:false` e o HTTP passa a ser 202; o cabeçalho da função lista o que falta para processar eventos de RH.
-- [ ] **086** — Tirar das telas os selos que prometem o que o sistema não faz (webhooks e conciliação eSocial) — onda 2 — média — merge direto — depende de: —
-  - evidência:
+- [x] **086** — Tirar das telas os selos que prometem o que o sistema não faz (webhooks e conciliação eSocial) — onda 2 — média — merge direto — depende de: —
+  - evidência: selo do webhook passou a ler o registro (`ativo`/`ultimo_envio`/`ultimo_status`) em `ConfigPanels.tsx` — sem entrega diz "Sem entrega", falha mostra o código; badge da página de Integrações virou "Sob demanda" e a aba do eSocial diz "(indisponível)". Teste `webhook-selo-086.test.tsx` 4/4 e `ConfigPanels.test.tsx` 16/16 (os 4 novos falham na versão anterior). O despachante `disparo-webhooks` já existe (#916) e o botão "Novo Webhook" já está habilitado.
 - [ ] **087** — Implementar o despachante de webhooks de saída e reabilitar o cadastro — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 086
   - evidência:
 - [ ] **088** — Parar de chamar 'protocolo' o identificador interno das guias na tela — onda 2 — alta — merge direto — depende de: —
