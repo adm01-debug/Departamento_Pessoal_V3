@@ -175,6 +175,16 @@ Se o dono quiser (b) no futuro, e feature propria: troca o corpo de `validar-bio
 veredito automatico, agora legitimo.
 
 
+### QA-050 — Criptografia de CPF: decisão pendente com o dono (03/12/2026)
+
+- **o que estava errado:** a migration `20260726100000_p1_025_encryption_pgcrypto.sql` descrevia `encrypt_pii`/`decrypt_pii`/`hash_pii` e as colunas `colaboradores.cpf_encrypted`, `rg_encrypted` e `salario_encrypted`, com comentarios afirmando que o CPF era "acessivel apenas via decrypt_pii()". **Nada disso existe no banco**: o dump real nao tem nenhuma dessas funcoes nem colunas. O front havia removido as chamadas (o que era a decisao certa — uma RPC de decriptacao aberta a `authenticated` deixaria qualquer sessao do navegador reverter PII de terceiros), mas a migration continuava afirmando o contrario.
+- **o que ja foi feito (nao dependia de decisao):** o arquivo passou a `20260726100000_p1_025_encryption_pgcrypto.NAO_APLICADA.sql` — fora da glob de migrations, conteudo integralmente preservado (zero perda) — com cabecalho explicando o estado real, e os quatro `COMMENT ON COLUMN` enganosos foram substituidos por um aviso. O sistema parou de afirmar uma criptografia que nao existe.
+- **a decisao que continua aberta — duas respostas defensaveis:**
+  - **(i) Criptografar `colaboradores.cpf` de verdade.** Custo alto e em cadeia: criar `cpf_encrypted`, migrar os dados, trocar **toda** leitura de CPF (front, Edge Functions, policies, relatorios) por `decrypt_pii` no servidor, e aceitar perda de busca por CPF em SQL direto (a busca passaria a ser so por `cpf_hash`, que ja existe). **Nao cabe numa etapa** — seria um plano proprio com backfill e troca de leitores um a um.
+  - **(ii) Manter o CPF em claro, com acesso controlado por RLS e mascaramento no servidor** — que e o desenho atual e ja melhora na etapa 052. Custo baixo, ganho igual de protecao contra acesso indevido, sem o risco de quebra em massa.
+- **recomendacao tecnica:** (ii). O `cpf_hash`+`cpf_last4` ja entregam busca e exibicao sem expor o numero; a criptografia de coluna so compensa contra vazamento do arquivo do banco, e nesse cenario a chave tende a vazar junto se morar no mesmo servidor. Se o dono quiser (i), a implementacao nasce como plano separado.
+- **nao tocado:** `cpf_hash` e `cpf_last4` (existem e sao usados), `encrypt_dados_bancarios` (funciona e esta aplicada — criptografa dados bancarios, nao CPF).
+
 ### QA-047 — Session Replay do Sentry: tratamento de PII por fornecedor externo (03/12/2026)
 
 - **contexto:** `src/main.tsx` ligava `Sentry.replayIntegration()` **sem argumento** — a mascara ficava por conta do padrao do SDK (`@sentry/react` 11.13.0). As telas do produto exibem CPF, salario e dados bancarios, e a gravacao de sessao e um tratamento de dado pessoal por operador externo. Taxas vigentes: `replaysSessionSampleRate: 0.1` (10% das sessoes) e `replaysOnErrorSampleRate: 1.0` (100% das sessoes com erro).

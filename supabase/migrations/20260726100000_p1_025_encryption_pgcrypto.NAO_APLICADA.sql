@@ -1,6 +1,22 @@
--- P1-025: Criptografia pgcrypto para dados sensíveis (LGPD compliance)
--- Data: 2026-07-26
--- CORRIGIDO: Treatmento de erros adequado
+-- ⛔ NAO APLICADA — NAO ESTA EM NENHUM LOTE DE `.github/workflows/canonical-migrations.yml`.
+--
+-- QA-050 (DB-03): este arquivo DESCREVE uma criptografia de CPF/RG/salario que
+-- NUNCA chegou ao banco. O dump real
+-- (`supabase/baseline/20260831_canonical/canonical_schema.sql`) tem ZERO
+-- ocorrencias de `encrypt_pii`, `decrypt_pii`, `hash_pii` e `cpf_encrypted`; a
+-- coluna viva e `colaboradores.cpf` em texto puro, com `cpf_hash`/`cpf_last4`,
+-- exatamente como `src/integrations/supabase/types.ts` descreve.
+--
+-- O sufixo `.NAO_APLICADA.sql` tira o arquivo da glob de migrations e mantem o
+-- conteudo (nada e apagado — politica de zero perda). Os `COMMENT ON COLUMN`
+-- abaixo afirmavam que `cpf_encrypted` era "acessivel apenas via decrypt_pii()",
+-- o que era falso e enganoso; foram corrigidos no lugar.
+--
+-- Aplicar este arquivo isoladamente NAO resolve: criaria funcoes e colunas que
+-- nenhum leitor usa, deixando o CPF em claro em `cpf` e a confusao maior. A
+-- decisao de negocio esta registrada em `docs/agentes/decisoes-e-gaps.md`
+-- como **QA-050**.
+--
 
 -- =============================================================================
 -- 1. HABILITAR EXTENSÃO PGPGCYPTO
@@ -203,7 +219,8 @@ COMMENT ON FUNCTION public.encrypt_pii IS 'Criptografa dados PII sensíveis para
 COMMENT ON FUNCTION public.decrypt_pii IS 'Descriptografa dados PII. Falha em campos hasheados irreversivelmente.';
 COMMENT ON FUNCTION public.hash_pii IS 'Gera hash HMAC-SHA256 para comparação. Remove formatação antes de hashear.';
 
-COMMENT ON COLUMN public.colaboradores.cpf_encrypted IS 'CPF criptografado com AES-256-CBC. Acessível apenas via decrypt_pii().';
+-- QA-050: estes comentarios foram corrigidos. As colunas `cpf_encrypted`,
+-- `rg_encrypted` e `salario_encrypted` NAO existem no banco canonico — os
+-- comentarios antigos afirmavam o contrario e por isso sao removidos em vez
+-- de reescritos. `cpf_hash` existe e e mantido por trigger (`fn_colab_cpf_hash`).
 COMMENT ON COLUMN public.colaboradores.cpf_hash IS 'Hash HMAC-SHA256 do CPF para buscas WHERE. Não é reversível.';
-COMMENT ON COLUMN public.colaboradores.rg_encrypted IS 'RG criptografado. LGPD: documento de identificação.';
-COMMENT ON COLUMN public.colaboradores.salario_encrypted IS 'Salário base criptografado. LGPD: dados financeiros sensíveis.';
