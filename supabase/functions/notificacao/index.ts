@@ -147,15 +147,14 @@ serve(async (req: Request): Promise<Response> => {
         }
         const enviadas = inserted?.length ?? 0;
 
-        // Fila push+email
+        // Fila de email. Etapa 098 do QA: o push deixou de ser enfileirado porque
+        // nao existe sender VAPID no sistema — o dreno so o marcava como falha fixa
+        // (empurrava ruido sobre as falhas reais de email). Para voltar a enfileirar
+        // push faltam: chaves VAPID, sender no dreno e registro de subscription do
+        // navegador. Basta acrescentar o objeto de novo dentro do flatMap.
         const filaRows = (inserted ?? []).flatMap((n: { id: string; user_id: string }) => ([
           {
             user_id: n.user_id, tipo: 'email',
-            titulo: safeAssunto, conteudo: safeConteudo,
-            metadados: { notification_id: n.id, empresa_id: empresaId },
-          },
-          {
-            user_id: n.user_id, tipo: 'push',
             titulo: safeAssunto, conteudo: safeConteudo,
             metadados: { notification_id: n.id, empresa_id: empresaId },
           },
