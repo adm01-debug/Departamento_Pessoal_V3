@@ -481,3 +481,33 @@ o `verify` passou; um **segundo** `apply` (replay) não fez nada e não deu erro
 
 **Por que fica aberta ao dono:** é DDL em rotina agendada de produção (regra 8). Roda pelo
 `canonical-migrations.yml` (`validate` → `apply` → `verify`), a partir da `main`.
+
+### QA-067 — tabelas declaradas em migration que nao existem no canônico
+
+**NAO ESCREVA CODIGO CONTRA ESTAS TABELAS.** Medido em **04/12/2026** direto no catálogo do banco
+(`to_regclass('public.'||t) IS NULL`), não pelo inventário de 21/11.
+
+São **45** tabelas do `scripts/.types-drift-baseline.json` (72 entradas) que não existem em produção — o
+plano dizia 46, o número real é 45:
+
+adicionais, atrasos, avaliacoes, beneficios_elegibilidade, beneficios_movimentacoes,
+cache_tabelas, cas, colaboradores_historico, comissoes, config_retencao, darfs,
+documentos_assinaturas, documentos_versoes, entity_versions, esocial_retornos, eventos_rh,
+exames_medicos, feriados_brasileiros, ferias_abono, folha_calculos, folha_competencias,
+folha_pagamento, folha_rubricas, folhas, gratificacoes, grrf, homologacoes, lgpd_purge_log,
+migration_naming_audit, mv_refresh_log, notificacoes_templates, ponto_banco_horas,
+ponto_compensacoes, ponto_escalas, ponto_registros, pontos, recibos_rescisao,
+rescisao_homologacoes, rescisao_simulacoes, rubricas, sst_epis, sst_exames, trct,
+treinamentos_avaliacoes, treinamentos_certificados
+
+**Impacto medido:** nenhuma delas é alvo de `.from()` em `src/` nem em `supabase/functions/` (`grep` pelas 45,
+zero ocorrências). Não há quebra de runtime — o dano é o mapa do repositório mentir para quem lê.
+
+**Por que não se mexe no baseline:** `scripts/.types-drift-baseline.json` é uma **lista plana** e
+`scripts/audit-types-drift.mjs:111` faz `new Set(baseline)` sobre ela. Mover entradas para uma chave
+`legado_nao_aplicado` quebraria o script — e o próprio plano proíbe mexer nele (só lista o `.json` como
+arquivo a tocar). A marcação fica aqui, onde o agente lê antes de codar, e o baseline continua com as 72
+entradas que o ratchet espera.
+
+**Por que não se aplica nem se dropa:** aplicar as migrations legadas criaria 45 tabelas mortas em produção;
+dropar o que não existe é ruído; e apagar as migrations muda hashes do ledger (proibido no plano).
