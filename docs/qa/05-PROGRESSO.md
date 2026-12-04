@@ -540,8 +540,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **113** — Criar o teste que proíbe qualquer tabela de imposto fora dos módulos canônicos — onda 3 — baixa — merge direto — depende de: 106, 108, 109, 111
   - evidência: Novo `src/calculators/__tests__/paridade-fiscal.test.ts`: 60 asserções front × edge (25 bases × 2 exercícios de INSS, IRRF com 0-3 dependentes e todas as fronteiras de faixa) + varredura estática dos literais da tabela em `supabase/functions/**`. `npx vitest run` → 60/60. Teste do teste: acrescentar `2259.2` em `calcular-ferias/index.ts` faz a varredura falhar nomeando o arquivo (revertido).
-- [ ] **114** — Definir a política única de arredondamento de dinheiro e criar o helper que a implementa — onda 3 — média — merge direto — depende de: —
-  - evidência:
+- [x] **114** — Definir a política única de arredondamento de dinheiro e criar o helper que a implementa — onda 3 — média — merge direto — depende de: —
+  - evidência: Criados `docs/agentes/arredondamento.md` (regra: soma em centavos inteiros, truncar tributos, arredondar verbas, arredondar uma vez), `src/lib/money.ts` e o espelho `supabase/functions/_shared/money.ts` (`centavos`, `reais`, `truncCents`, `roundCents`, `somaCents`, tipo `Centavos`). `npx vitest run src/lib/__tests__/money.test.ts` → 9/9, incluindo paridade valor por valor front × edge. Nenhum motor alterado e `decimal.js` preservado.
 - [ ] **115** — Aplicar a política de arredondamento nas verbas de férias (front e edge) — onda 3 — média — merge direto — depende de: 108, 114
   - evidência:
 - [ ] **116** — Aplicar a política de arredondamento no motor de folha (edge e lote do front) — onda 3 — média — APROVAÇÃO DO DONO — depende de: 114
