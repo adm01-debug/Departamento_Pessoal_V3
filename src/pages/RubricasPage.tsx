@@ -63,13 +63,20 @@ export default function RubricasPage() {
   const [form, setForm] = useState(emptyForm);
   const [filtroTipo, setFiltroTipo] = useState<string>('todos');
 
+  // QA 158 (HK-08/HK-18): chave global para dado por tenant deixava usuário
+  // multiempresa vendo (e escolhendo em lançamento) rubrica de outra empresa.
   const { data: rubricas = [], isLoading } = useQuery({
-    queryKey: ['rubricas_folha'],
+    queryKey: ['rubricas_folha', empresaAtual?.id],
     queryFn: async () => {
-      const { data, error } = await supabase.from('rubricas_folha').select('*').order('codigo');
+      const { data, error } = await supabase
+        .from('rubricas_folha')
+        .select('*')
+        .eq('empresa_id', empresaAtual!.id)
+        .order('codigo');
       if (error) throw error;
       return (data || []) as Rubrica[];
     },
+    enabled: !!empresaAtual?.id,
   });
 
   const salvar = useMutation({

@@ -34,16 +34,22 @@ export function BeneficiosSettingsTab() {
   const [openNew, setOpenNew] = useState(false);
   const [form, setForm] = useState({ nome: '', tipo: '', valor: '' });
 
+  // QA 158 (HK-08): sem filtro de empresa a RLS devolvia os planos das duas empresas.
   const { data: regras = [], isLoading } = useQuery({
-    queryKey: ['configuracoes-beneficios'],
+    queryKey: ['configuracoes-beneficios', empresaAtual?.id],
     queryFn: async () => {
-      const { data, error } = await supabase.from('beneficios').select('*').order('nome');
+      const { data, error } = await supabase
+        .from('beneficios')
+        .select('*')
+        .eq('empresa_id', empresaAtual!.id)
+        .order('nome');
       if (error) {
         if (error.code === '42P01') return [];
         throw error;
       }
       return data || [];
     },
+    enabled: !!empresaAtual?.id,
   });
 
   const criar = useMutation({

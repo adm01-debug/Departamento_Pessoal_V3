@@ -464,15 +464,19 @@ const SidebarMenuGroup = memo(function SidebarMenuGroup({
 });
 
 const ColaboradoresCount = memo(function ColaboradoresCount() {
+  const { empresaAtual } = useEmpresas();
+  // QA 158 (HK-18): o badge somava ativos de todas as empresas do usuário.
   const { data: count, isLoading } = useQuery({
-    queryKey: ['sidebar-colaboradores-count'],
+    queryKey: ['sidebar-colaboradores-count', empresaAtual?.id],
     queryFn: async () => {
       const { count } = await supabase
         .from('v_colaboradores_pii_projetada')
         .select('*', { count: 'exact', head: true })
-        .eq('status', 'ativo');
+        .eq('status', 'ativo')
+        .eq('empresa_id', empresaAtual!.id);
       return count || 0;
     },
+    enabled: !!empresaAtual?.id,
     staleTime: 60000,
   });
 

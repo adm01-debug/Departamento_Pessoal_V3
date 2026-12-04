@@ -647,7 +647,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **157** — Exigir estado aprovado para marcar despesa como paga — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **158** — Escopar por empresa as consultas e as chaves de cache das telas multiempresa — onda 3 — alta — merge direto — depende de: —
+- [x] **158** — Escopar por empresa as consultas e as chaves de cache das telas multiempresa — onda 3 — alta — merge direto — depende de: —
+  - evidência: `RubricasPage` (`['rubricas_folha', empresaAtual?.id]` + `.eq('empresa_id')` + `enabled`), `BeneficiosSettingsTab` (`['configuracoes-beneficios', empresaAtual?.id]` + filtro) e o contador da sidebar (`['sidebar-colaboradores-count', empresaAtual?.id]` + filtro) deixam de somar empresas do usuário. `CalculadoraRescisaoPage` ganhou `empresaAtual` e `queryClient` nas deps do `salvarHistorico` (o `eslint-disable` de `:412` saiu), fechando a janela em que o save gravava no CNPJ anterior. Conferido em `types.ts` que `exames`, `configuracoes`, `promo_brindes`, `times_brindes`, `lgpd_politicas_retencao` e `vinculos` **não têm** `empresa_id` — chave global ali é intencional, filtro não se aplica. eslint limpo nos 4 arquivos; `tsc` sem erro neles; testes de `src/pages`/`src/components/settings` 256/271, com as 15 falhas em testes **não rastreados** de outro agente (Dashboard/Passivo/Recrutamento) que dependem de telas ainda não commitadas.
   - evidência:
 
 ## Onda 4 — Funcionalidades incompletas · 30 etapas · 0C / 4A / 23M / 3B · 11 com aprovação do dono

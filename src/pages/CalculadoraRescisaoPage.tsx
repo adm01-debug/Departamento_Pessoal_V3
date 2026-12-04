@@ -409,8 +409,11 @@ export default function CalculadoraRescisaoPage() {
     } finally {
       setSaving(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [result, form, user, colaboradorSelecionado, colaboradores]);
+    // QA 158 (HK-18): sem `empresaAtual` e `queryClient` aqui, o callback do
+    // render antigo gravava a rescisão na empresa anterior se o save caísse na
+    // janela de troca de empresa. `useEmpresas` devolve `empresaAtual` do store
+    // (referência estável enquanto a empresa não muda).
+  }, [result, form, user, colaboradorSelecionado, colaboradores, empresaAtual, queryClient]);
   const set = (k: keyof typeof form, v: string | boolean) => {
     // Qualquer edição nos inputs invalida o resultado exibido — mostrar o
     // cálculo velho ao lado dos dados novos já causou homologação errada.
