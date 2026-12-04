@@ -567,8 +567,19 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
     'critical alerts', 'no colaboradores', erro de query e pensões). `tsc --noEmit` → 0. — PR #965
 - [ ] **120** — Criar no banco o gatilho que impede alterar item de folha fechada ou já pago — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 118, 119
   - evidência:
-- [ ] **121** — Escrever os testes que provam as três travas de folha paga — onda 3 — média — merge direto — depende de: 118, 119, 120
-  - evidência:
+- [x] **121** — Escrever os testes que provam as três travas de folha paga — onda 3 — média — merge direto — depende de: 118, 119, 120
+  - evidência: `supabase/functions/reabrir-folha/guardaReabertura.ts` (novo), `guardas.test.ts` (novo, 10/10),
+    `src/services/folha/__tests__/calculoLoteService.pagamento.test.ts` (novo, 2/2) e o handler passando a chamar a
+    guarda. **Por que extrair:** a guarda de `reabrir-folha` estava inline no `serve(...)` — intestável sem subir a
+    edge inteira, e por isso removível numa refatoração sem nada ficar vermelho, que é exatamente como a lacuna
+    original sobreviveu. Agora a decisão é uma função pura (sem cliente, sem rede) e o teste a cobre. **Coberto:**
+    item pago trava com 409 `PAYROLL_ITEM_PAID` e aponta o colaborador; item pago vence eSocial e janela (nem admin
+    nem override liberam — a ordem é o que garante isso); eSocial sem override 403 `ESOCIAL_LOCK`; override sem
+    admin `ESOCIAL_OVERRIDE_DENIED`; override com admin passa; janela de 90 dias bloqueia não-admin e libera admin;
+    data de fechamento corrompida **não** vira passe livre; folha limpa passa. **Prova:** `deno test --no-lock` →
+    10/10, `npx vitest run calculoLoteService.pagamento.test.ts` → 2/2 exigindo **zero** `upsert` em `folha_itens`
+    e **zero** `update` no header; `deno check --no-lock` → 0 erros. **Sobre a 120:** a dependência declarada é
+    DDL e continua em PR separada aguardando o dono; esta etapa não a substitui.
 - [ ] **122** — Criar o gatilho de transição de status em `folhas_pagamento` — onda 3 — média — APROVAÇÃO DO DONO — depende de: 120
   - evidência:
 - [ ] **123** — Alinhar o espelho de status do front com os vocabulários reais e corrigir a transição de etapa da rescisão — onda 3 — média — merge direto — depende de: —

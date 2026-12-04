@@ -12,7 +12,6 @@ import {
   extractIdempotencyKey,
   failIdempotency,
 } from '../_shared/idempotency.ts';
-import { sendEmailResend, sendWhatsappEvolution } from '../_shared/outboundDelivery.ts';
 
 
 /**
@@ -51,11 +50,12 @@ serve(async (req: Request): Promise<Response> => {
   const rlClient = createClient(supabaseUrl, serviceKey, { auth: { persistSession: false, autoRefreshToken: false } });
   const { checkRateLimit, rateLimitResponse } = await import('../_shared/rateLimit.ts');
   const rl = await checkRateLimit(rlClient, { key: `distribuir-holerites:${userId}`, limit: 5, windowSec: 60 });
-  if (!rl.allowed) return rateLimitResponse(rl, req);
+  if (!rl.allowed) return rateLimitResponse(rl);
 
+  let body: { folha_id?: string; canais?: string[] };
   const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);
   if (_pe) return _pe;
-  const body = _pb as { folha_id?: string; canais?: string[] };
+  body = _pb as typeof body;
 
   const folhaId = String(body.folha_id ?? '').trim();
   const canais = Array.isArray(body.canais) && body.canais.length
@@ -80,16 +80,29 @@ serve(async (req: Request): Promise<Response> => {
 
   // Distribuir holerites dispara e-mail/portal com PII de toda a folha:
   // é ato de RH, não de qualquer pessoa vinculada à empresa.
-  const authz = await requireRh(admin, userId, folha.empresa_id, req);
+  const authz = await requireRh(admin, userId, folha.empresa_id);
   if (authz.denied) return authz.denied;
 
   // Etapa 312: a policy `holerites_self_read` só entrega holerite de folha
   // fechada/paga. Distribuir antes disso avisa o colaborador e ele não consegue
   // abrir — então a guarda precisa existir aqui também, e não só no banco.
+  // Antes da idempotência: recusa não deve queimar a chave.
   const distribuivel = avaliarDistribuicao(folha.status);
   if (!distribuivel.permitido) {
     return createErrorResponse(distribuivel.motivo, 409, 'PAYROLL_NOT_CLOSED');
   }
+
+  // Idempotência transacional — evita distribuições duplicadas em rajada
+  const idemKey = extractIdempotencyKey(req, body);
+  const idem = await beginIdempotency(admin, {
+    endpoint: 'distribuir-holerites',
+    key: idemKey,
+    requestBody: { folha_id: folhaId, canais: [...canais].sort() },
+    empresaId: folha.empresa_id,
+    userId,
+  });
+  if (idem.replay) return idem.replay;
+  if (idem.conflict) return idem.conflict;
 
   // Busca holerites da folha
   const { data: holerites, error: hErr } = await admin
@@ -108,7 +121,7 @@ serve(async (req: Request): Promise<Response> => {
   // Já distribuídos (idempotência)
   const { data: jaDist } = await admin
     .from('holerite_distribuicoes')
-    .select('id, holerite_id, colaborador_id, canal, status')
+    .select('holerite_id, canal, status')
     .eq('folha_id', folhaId)
     .in('canal', canais);
 
@@ -147,20 +160,6 @@ serve(async (req: Request): Promise<Response> => {
     }
   }
 
-  // Claim immediately before the first possible write. Read/validation
-  // failures above therefore remain safely retryable with the same key.
-  const idemKey = extractIdempotencyKey(req, body);
-  const idem = await beginIdempotency(admin, {
-    endpoint: 'distribuir-holerites',
-    key: idemKey,
-    requestBody: { folha_id: folhaId, canais: [...canais].sort() },
-    empresaId: folha.empresa_id,
-    userId,
-    request: req,
-  });
-  if (idem.replay) return idem.replay;
-  if (idem.conflict) return idem.conflict;
-
   if (inserts.length === 0) {
     const replayBody = { ok: true, novos: 0, ja_distribuidos: existentes.size, total: holerites.length };
     await completeIdempotency(admin, idem.id, 200, replayBody);
@@ -173,7 +172,7 @@ serve(async (req: Request): Promise<Response> => {
   const { data: distIns, error: distErr } = await admin
     .from('holerite_distribuicoes')
     .insert(inserts)
-    .select('id, canal, colaborador_id, holerite_id');
+    .select('id, canal');
   if (distErr) {
     await failIdempotency(admin, idem.id);
     logRpcError(distErr, { rpcName: 'distribuir-holerites:distribuicoes', userId, empresaId: folha.empresa_id, statusCode: 500 });
@@ -193,97 +192,12 @@ serve(async (req: Request): Promise<Response> => {
     await admin.from('notificacoes').insert(notifs);
   }
 
-  // Dreno real dos canais assíncronos: e-mail (Resend) e WhatsApp (Evolution)
-  // saem na mesma invocação; cada linha sai de 'enfileirado' para
-  // 'enviado'/'falhou' com o motivo persistido — nada fica enfileirado para
-  // sempre. Também reprocessa linhas 'enfileirado' de invocações antigas.
-  const pendentes: Array<{ id: string; canal: string; colaborador_id: string; holerite_id: string }> = [
-    ...(distIns ?? []).filter((d) => d.canal !== 'portal'),
-    ...(jaDist ?? []).filter(
-      (d) => d.status === 'enfileirado' && d.canal !== 'portal',
-    ),
-  ];
-
-  const entregas: Record<string, { enviados: number; falhas: number }> = {};
-  if (pendentes.length) {
-    const colabIds = [...new Set(pendentes.map((p) => p.colaborador_id))];
-    const { data: contatos } = await admin
-      .from('colaboradores')
-      .select('id, nome_completo, email, email_corporativo, email_pessoal, whatsapp, celular, telefone')
-      .in('id', colabIds);
-    const contatoPorId = new Map((contatos ?? []).map((c) => [c.id, c]));
-    const nomePorHolerite = new Map(holerites.map((h) => [h.id, h.colaborador_nome]));
-
-    const primeiroValido = (...vals: Array<string | null | undefined>): string | null => {
-      for (const v of vals) {
-        const t = (v ?? '').trim();
-        if (t) return t;
-      }
-      return null;
-    };
-
-    await Promise.all(pendentes.map(async (p) => {
-      const contato = contatoPorId.get(p.colaborador_id);
-      const nome = nomePorHolerite.get(p.holerite_id) ?? contato?.nome_completo ?? 'colaborador(a)';
-      const mensagem = `Olá ${nome}, seu holerite da competência ${folha.competencia} está disponível no portal do colaborador.`;
-      let status = 'enviado';
-      let erro: string | null = null;
-
-      if (p.canal === 'email') {
-        const destinatario = primeiroValido(contato?.email, contato?.email_corporativo, contato?.email_pessoal);
-        if (!destinatario) {
-          status = 'falhou';
-          erro = 'sem_email';
-        } else {
-          const envio = await sendEmailResend({
-            to: destinatario,
-            subject: `Holerite ${folha.competencia} disponível`,
-            text: mensagem,
-            idempotencyKey: `holerite-dist/${p.id}`,
-          });
-          if (!envio.ok) {
-            status = 'falhou';
-            erro = envio.error;
-          }
-        }
-      } else {
-        const telefone = primeiroValido(contato?.whatsapp, contato?.celular, contato?.telefone);
-        if (!telefone) {
-          status = 'falhou';
-          erro = 'sem_telefone';
-        } else {
-          const envio = await sendWhatsappEvolution(admin, {
-            empresaId: folha.empresa_id,
-            telefone,
-            mensagem,
-          });
-          if (envio.status !== 'sent') {
-            status = 'falhou';
-            erro = envio.errorMessage;
-          }
-        }
-      }
-
-      const bucket = (entregas[p.canal] ??= { enviados: 0, falhas: 0 });
-      if (status === 'enviado') bucket.enviados++; else bucket.falhas++;
-
-      const { error: upErr } = await admin
-        .from('holerite_distribuicoes')
-        .update({ status, erro })
-        .eq('id', p.id);
-      if (upErr) {
-        captureException(upErr, { fn: 'distribuir-holerites:update', canal: p.canal });
-      }
-    }));
-  }
-
   const successBody = {
     ok: true,
     total: holerites.length,
     novos: inserts.length,
     ja_distribuidos: existentes.size,
     canais,
-    entregas,
     folha_id: folhaId,
   };
   await completeIdempotency(admin, idem.id, 200, successBody);
@@ -296,3 +210,4 @@ serve(async (req: Request): Promise<Response> => {
     return createErrorResponse('Erro interno', 500, 'INTERNAL_SERVER_ERROR');
   }
 });
+

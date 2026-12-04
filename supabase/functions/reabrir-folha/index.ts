@@ -14,6 +14,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { corsHeaders, createErrorResponse, validateRequest, enforceOrigin, handlePreflight } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
+import { avaliarReabertura } from './guardaReabertura.ts';
 import { verifyFolhaIntegrity } from '../_shared/folhaIntegrity.ts';
 import { integrityHash } from '../_shared/integrityHash.ts';
 import { requireRh } from '../_shared/authz.ts';
@@ -137,41 +138,25 @@ serve(async (req: Request): Promise<Response> => {
       .limit(1);
 
     if (itensPagosErr) return createErrorResponse('Erro ao verificar itens pagos', 500, 'ITENS_LOAD_ERROR');
-    if (itensPagos && itensPagos.length > 0) {
+
+    // Etapa 118: a decisão mora em `guardaReabertura.ts`, provada por teste —
+    // é a única forma de uma refatoração futura não remover a trava em silêncio.
+    const guarda = avaliarReabertura({
+      itensPagos: (itensPagos ?? []).map((i: { colaborador_id: string }) => i.colaborador_id),
+      esocialStatus: folha.esocial_status,
+      overrideEsocial: Boolean(override_esocial),
+      isAdmin: isAdmin === true,
+      dataFechamento: folha.data_fechamento,
+      agoraMs: Date.now(),
+      janelaAuditoriaDias: AUDIT_WINDOW_DAYS,
+    });
+    if (!guarda.permitido) {
       return createErrorResponse(
-        'Esta folha tem itens já pagos e não pode ser reaberta',
-        409,
-        'PAYROLL_ITEM_PAID',
-        [{ field: itensPagos[0].colaborador_id, message: 'item de folha já pago' }],
+        guarda.mensagem,
+        guarda.status,
+        guarda.code,
+        guarda.fields.length ? guarda.fields : undefined,
       );
-    }
-
-    // 6) Compliance: eSocial já transmitido
-    if (folha.esocial_status === 'enviado') {
-      if (!override_esocial) {
-        return createErrorResponse(
-          'Folha já transmitida ao eSocial — reabertura requer override explícito',
-          403, 'ESOCIAL_LOCK',
-        );
-      }
-      if (isAdmin !== true) {
-        return createErrorResponse(
-          'Override do eSocial requer role admin',
-          403, 'ESOCIAL_OVERRIDE_DENIED',
-        );
-      }
-    }
-
-    // 7) Compliance: janela de auditoria contábil (90 dias)
-    if (folha.data_fechamento) {
-      const closedAtMs = new Date(folha.data_fechamento).getTime();
-      const ageDays = (Date.now() - closedAtMs) / 86_400_000;
-      if (ageDays > AUDIT_WINDOW_DAYS && isAdmin !== true) {
-        return createErrorResponse(
-          `Folha fechada há mais de ${AUDIT_WINDOW_DAYS} dias — reabertura requer role admin`,
-          403, 'AUDIT_WINDOW_LOCK',
-        );
-      }
     }
 
     // 7.5) Pré-check de integridade financeira (não bloqueante: reabrir pode
