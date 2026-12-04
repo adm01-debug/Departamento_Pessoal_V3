@@ -7,6 +7,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { logRpcError } from '../_shared/rpc-error-logging.ts';
 import { avaliarDistribuicao } from './distribuicao.ts';
+import { emLotes, lerTodasAsPaginas, TAMANHO_PAGINA } from './lote.ts';
 import {
   beginIdempotency,
   completeIdempotency,
@@ -113,11 +114,22 @@ serve(async (req: Request): Promise<Response> => {
   if (idem.replay) return idem.replay;
   if (idem.conflict) return idem.conflict;
 
-  // Busca holerites da folha
-  const { data: holerites, error: hErr } = await admin
-    .from('holerites')
-    .select('id, colaborador_id, colaborador_nome')
-    .eq('folha_id', folhaId);
+  // Busca holerites da folha — paginada (Etapa 192 / ER-11): sem `range` a
+  // folha inteira vinha numa consulta só.
+  let hErr: unknown = null;
+  const holerites = await lerTodasAsPaginas<{ id: string; colaborador_id: string; colaborador_nome: string }>(
+    async (de, ate) => {
+      const { data, error } = await admin
+        .from('holerites')
+        .select('id, colaborador_id, colaborador_nome')
+        .eq('folha_id', folhaId)
+        .order('id', { ascending: true })
+        .range(de, ate);
+      if (error) { hErr = error; return []; }
+      return (data ?? []) as Array<{ id: string; colaborador_id: string; colaborador_nome: string }>;
+    },
+    TAMANHO_PAGINA,
+  ).catch((e) => { hErr = e; return []; });
   if (hErr) {
     // QA-036: a mensagem do Postgres cita constraint/coluna — vai para o log.
     logRpcError(hErr, { rpcName: 'distribuir-holerites:holerites', userId, empresaId: folha.empresa_id, statusCode: 500 });
