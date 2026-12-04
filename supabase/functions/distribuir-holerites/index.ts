@@ -5,6 +5,7 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { logRpcError } from '../_shared/rpc-error-logging.ts';
+import { avaliarDistribuicao } from './distribuicao.ts';
 import {
   beginIdempotency,
   completeIdempotency,
@@ -81,6 +82,14 @@ serve(async (req: Request): Promise<Response> => {
   // é ato de RH, não de qualquer pessoa vinculada à empresa.
   const authz = await requireRh(admin, userId, folha.empresa_id, req);
   if (authz.denied) return authz.denied;
+
+  // Etapa 312: a policy `holerites_self_read` só entrega holerite de folha
+  // fechada/paga. Distribuir antes disso avisa o colaborador e ele não consegue
+  // abrir — então a guarda precisa existir aqui também, e não só no banco.
+  const distribuivel = avaliarDistribuicao(folha.status);
+  if (!distribuivel.permitido) {
+    return createErrorResponse(distribuivel.motivo, 409, 'PAYROLL_NOT_CLOSED');
+  }
 
   // Busca holerites da folha
   const { data: holerites, error: hErr } = await admin

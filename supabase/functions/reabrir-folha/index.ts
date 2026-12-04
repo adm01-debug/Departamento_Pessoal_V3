@@ -214,6 +214,13 @@ serve(async (req: Request): Promise<Response> => {
         reaberta_em: reopenedAt,
         reaberta_por: userId,
         motivo_reabertura: motivo,
+        // Etapa 311: reabrir DESFAZ o fechamento. Sem limpar os dois campos,
+        // qualquer relatório que olhe a data de fechamento (ou quem fechou)
+        // continua vendo a competência como fechada depois de reaberta.
+        // `reaberta_em`/`reaberta_por`/`motivo_reabertura` são o registro da
+        // reabertura e ficam; `fechar-folha` regrava os dois no próximo fechamento.
+        data_fechamento: null,
+        fechada_por: null,
         version: folha.version + 1,
         updated_at: reopenedAt,
       })

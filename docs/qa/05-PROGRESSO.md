@@ -464,10 +464,29 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 
 ## Onda 3 — Integridade de dados e regras de negócio · 57 etapas · 6C / 23A / 23M / 5B · 31 com aprovação do dono
 
-- [ ] **311** — Limpar data_fechamento e fechada_por quando a folha é reaberta _(Fase 3 — cenários)_ — onda 3 — alta — merge direto — depende de: —
-  - evidência:
-- [ ] **312** — Bloquear a distribuição de holerites de folha que não esteja fechada ou paga _(Fase 3 — cenários)_ — onda 3 — alta — merge direto — depende de: —
-  - evidência:
+- [x] **311** — Limpar data_fechamento e fechada_por quando a folha é reaberta _(Fase 3 — cenários)_ — onda 3 — alta — merge direto — depende de: —
+  - evidência: `supabase/functions/reabrir-folha/index.ts` — `.update(...)` do desfecho ganhou `data_fechamento: null`
+    e `fechada_por: null`. **Causa:** a reabertura foi escrita como "acrescenta os campos de reabertura" em vez de
+    "desfaz o fechamento": o `UPDATE` só adicionava, então toda competência reaberta seguia aparecendo como fechada
+    em qualquer relatório que leia a data (ou quem fechou). `reaberta_em`/`reaberta_por`/`motivo_reabertura`
+    **não** foram tocados (são o registro da reabertura), o `WHERE` com `version` + `status='fechada'` e o locking
+    otimista continuam idênticos, e `fechar-folha` regrava os dois no próximo fechamento. **Prova:** `deno check
+    --no-lock` → 0 erros. **Não verificado daqui:** a pré-checagem de nulidade no banco e o ciclo reabrir→fechar em
+    ambiente com folha fechada (exige apply/deploy, regra 8). — PR #965
+- [x] **312** — Bloquear a distribuição de holerites de folha que não esteja fechada ou paga _(Fase 3 — cenários)_ — onda 3 — alta — merge direto — depende de: —
+  - evidência: `supabase/functions/distribuir-holerites/distribuicao.ts` (novo),
+    `distribuir-holerites/index.ts` e `src/components/folha/DistribuirHoleritesButton.tsx`; teste
+    `distribuicao.test.ts` 4/4. **Causa:** o `select` de `:70-74` já trazia `status` para servir de guarda, a guarda
+    nunca foi escrita, e a regra de visibilidade mora só na policy `holerites_self_read`. Resultado: o sistema
+    avisava o colaborador e ele não conseguia abrir o holerite. **Feito:** `avaliarDistribuicao` recusa com **409
+    `PAYROLL_NOT_CLOSED`** e mensagem que diz o que fazer; a chamada fica **depois** do `requireRh` (autorização
+    antes de regra de negócio, como em `fechar-folha`), antes de qualquer leitura de `holerites`/envio. No botão, a
+    guarda roda antes do `invoke` (não queima rate limit nem dispara função), o `title` e a descrição do diálogo
+    explicam o motivo, e a policy **não** foi relaxada: ela é a regra correta. Idempotência por
+    `holerite_distribuicoes` e o filtro de canais ficaram intactos. **Prova:** `deno test --no-lock` → 4/4 (fechada
+    e paga liberam; aberta e calculada recusam com orientação; nulo/vazio não passam por omissão; status inesperado
+    aparece na mensagem). `deno check` → 0 erros e `tsc --noEmit` → 0. **Não verificado daqui:** o `curl` de 409 em
+    produção, que exige deploy da função. — PR #965
 - [ ] **315** — Exigir a aprovação do gestor antes de o RH aprovar as férias _(Fase 3 — cenários)_ — onda 3 — alta — merge direto — depende de: —
   - evidência:
 - [ ] **316** — Criar trct e grrf com RLS por empresa e passar a gravá-las no pagamento do desligamento _(Fase 3 — cenários)_ — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
