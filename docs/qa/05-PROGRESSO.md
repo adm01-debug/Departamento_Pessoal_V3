@@ -72,24 +72,18 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência: levantamento da 008 mostra que `Auth users view documentos-colaboradores` e `Autenticados podem ver arquivos de afastamento` **já não existem** no canônico (run `47229304961`); as leituras vigentes usam `user_belongs_to_empresa`. Implementado `supabase/migrations/20261203150000_storage_drop_policies_sem_escopo.sql` (DROP por nome + bloco `DO` fail-closed que reprova se o nome sobreviver ou se sobrar predicado sem escopo) e o sidecar `.verify.sql`; par incluído no LOTE 7 do `canonical-migrations.yml`. `node scripts/audit-migration-style.mjs` → `✅ 237 migration(s) ... sem DROP POLICY solto`. Texto exato das duas policies antigas guardado no cabeçalho da migration (rollback). **Falta:** `validate`/`apply`/`verify` do lote no canônico, que só rodam de `main` — aguarda o dono mergear. — PR #965
 - [~] **010** — Reconciliar as migrations de storage fora do ledger e fechar o estado dos três buckets de documento — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 008, 009
   - evidência: `supabase/migrations/20261203180000_storage_reconciliar_policies_documentos.sql` + `.verify.sql` (LOTE 7) fixam o conjunto final de 11 policies dos três buckets, na composição lida ao vivo nas runs `47225205995`/`47226008867`/`47226764947`/`47229304961`, e reprovam o lote se faltar policy, se alguma ficar sem `storage_path_empresa_id`/`user_belongs_to_empresa` ou se sobrar policy fora do conjunto. Não há contradição entre produção e o declarado nos três buckets: as duas leituras do repositório divergiam sobre as policies ANTIGAS (tratadas na 009), não sobre o conjunto vigente. `audit-migration-style` ✅. **Falta:** `validate`/`apply`/`verify` do lote no canônico (só de `main`). — PR #965
-  - evidência:
 - [~] **011** — Fazer o documento enviado pelo candidato cair num caminho que o RH consegue ler — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 008
   - evidência: `supabase/functions/admissao-publica/index.ts:96-120` passou a resolver `admissoes(empresa_id)` e gravar em `<empresa_id>/admissao/<admissao_id>/...` (antes `admissao_<id>/...`, que devolve NULL em `storage_path_empresa_id`). Duas migrations no LOTE 7 do `canonical-migrations.yml`: `20261203160000_admissao_documento_path_por_empresa.sql` (reafirma `admissao_registrar_documento` com o path novo + checagem de empresa, copia os objetos antigos com `storage.copy_object`, reescreve `documentos_admissao.url`, estende `storage_path_admissao_id` para os dois formatos e recria `documentos_select_admissao_tenant`) e `20261203160000_admissao_documento_upload_rh.sql` (RPC `admissao_anexar_documento_rh` para o RH anexar documento recebido por fora — antes não havia por onde). Leitura ligada: `ArquivosAdmissaoLista` lista e assina os arquivos, e com `empresaId` mostra o botão **Anexar do RH** (desfaz o objeto se a RPC falhar). `npx tsc --noEmit` limpo, `npx deno check admissao-publica` limpo, `audit-migration-style` ✅, 24 testes em `ArquivosAdmissaoLista`/`DetalhesAdmissaoDialog` verdes (3 novos cobrindo path por empresa, rollback do objeto e ausência do botão sem empresa). **Falta:** `apply`+`verify` do lote no canônico (só de `main`) e deploy da edge pelo `canonical-edge-functions.yml` após o merge. — PR #965
-  - evidência:
 - [~] **012** — Corrigir o caminho da foto de ponto, deixar de engolir a falha de upload e escopar a policy de gestor por empresa — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 008
   - evidência: `PontoClockRegister.tsx:194-204` deixa de engolir a falha do upload — o ponto continua sendo registrado, mas o colaborador recebe `toast.warning('Foto não enviada — o ponto foi registrado sem foto.')`. `supabase/migrations/20261203170000_storage_ponto_biometria_escopo.sql` + `.verify.sql` (LOTE 7) derruba `Colab upload fotos ponto`, `Colab ver próprias fotos ponto` e `Gestores ver fotos ponto empresa` e cria `ponto_biometria_insert_empresa` e `ponto_biometria_select_proprio_ou_empresa`, ambas com `storage_path_empresa_id` + `user_belongs_to_empresa`, e o gestor exige `pode_gerir_rh`. Não apaga objeto; o path que o app e a edge `processar-ponto-offline` já gravam (`{empresa_id}/{colaborador_id}/…`) passa a casar com a policy. `npx tsc --noEmit` limpo, `audit-migration-style` ✅, testes de `src/components/ponto` verdes. **Falta:** `apply`+`verify` do lote no canônico (só de `main`) e confirmar no preview a batida com a câmera bloqueada. — PR #965
-  - evidência:
 - [~] **013** — Pôr escopo de empresa nos buckets `contratacao` e `recrutamento-curriculos` — onda 1 — alta — APROVAÇÃO DO DONO — depende de: 008
   - evidência: `supabase/migrations/20261203190000_storage_contratacao_curriculos_escopo.sql` + `.verify.sql` (LOTE 7) derrubam `Auth users upload contratacao` (FOR ALL), `RH e gestores podem ver curriculos` e `Auth users upload recrutamento-curriculos`, e criam por verbo `contratacao_{select,insert,update}_empresa` (com `user_belongs_to_empresa` sobre `storage_path_empresa_id(name)`) + `contratacao_delete_gestor` e `curriculos_{select,insert,update,delete}_empresa` (com `user_can_manage_tenant_storage`). Bloco final reprova o lote se sobrar policy `cmd='ALL'` ou sem `storage_path_empresa_id`. Confirmado na etapa 008 (runs `47225205995`/`47226008867`/`47226764947`/`47229304961`): os dois buckets **não existem** no canônico e não há `storage.from('contratacao')`/`('recrutamento-curriculos')` em `src/` nem em `supabase/functions/`, então não há upload a quebrar. `audit-migration-style` ✅. **Falta:** `validate`/`apply`/`verify` do lote no canônico (só de `main`). — PR #965
-  - evidência:
 - [~] **014** — Higiene dos buckets: derrubar a policy pública de `assinaturas`, criar os três buckets que só existem à mão, pôr limite de tamanho/MIME e fechar `avatars` — onda 1 — média — APROVAÇÃO DO DONO — depende de: 008
   - evidência: `supabase/migrations/20261203200000_storage_higiene_buckets.sql` + `.verify.sql` (LOTE 7) derrubam as policies públicas de `assinaturas` (`Public can upload signatures via token` / `Public can view signatures via token`, de `20251220180636:14-21`) e criam `assinaturas_{insert,select,delete}_*` com escopo de empresa; criam `medidas-disciplinares`, `medidas-contestacoes` e `contratos-trabalho` (só existiam à mão, embora `20261126090000` já lhes desse policies); põem `file_size_limit` 10 MB (2 MB em `avatars`) e `allowed_mime_types` nos oito buckets sem teto; fecham `avatars`. A leitura acompanha no mesmo commit: `src/pages/PerfilPage.tsx` grava o **path** em `profiles.avatar_url` e assina na exibição por `src/hooks/useSignedUrl.ts` (2 testes novos, verdes). Bloco fail-closed reprova se sobrar bucket público ou policy de `assinaturas` com `anon`/`ALL`. `audit-migration-style` ✅. **Falta:** `validate`/`apply`/`verify` do lote no canônico (só de `main`). — PR #965
-  - evidência:
 - [x] **015** — Parar de gravar URL assinada de 1 ano no banco; guardar o caminho e assinar sob demanda — onda 1 — alta — merge direto — depende de: —
   - evidência:
 - [~] **016** — Fazer o OCR de admissão voltar a funcionar: URL assinada em vez de pública e remoção do arquivo temporário — onda 1 — média — merge direto — depende de: —
   - evidência: o conserto estrutural veio junto da 011 — `supabase/functions/admissao-publica/index.ts:115` grava em `{empresa_id}/admissao/{admissao_id}/...` (não mais `temp/...`) e assina 300 s **dentro da edge** (`:156-166`), sem `getPublicUrl`; o `cleanup_orphan` (`:138`) remove o objeto se o registro no banco falhar. `src/hooks/useDocumentOCR.ts` não tem mais `getPublicUrl`/`storage` e passou a devolver o `path` da edge (`OCRResult.path`); 11 testes verdes, `tsc --noEmit` limpo.
-  - evidência:
 - [x] **017** — Unificar a validação de upload: magic bytes, nome de arquivo saneado no caminho e decisão sobre varredura de conteúdo — onda 1 — média — merge direto — depende de: —
   - validado (frontend) em 03/12/2026; a decisão de varredura de conteúdo segue como pendência do dono (ver abaixo)
   - evidência: `src/utils/fileSignature.ts` passou a expor `matchesDeclaredType` (PDF, JPEG, PNG, WebP, HEIC; OOXML = ZIP `50 4B 03 04`; DOC/XLS = OLE2 `D0 CF 11 E0 A1 B1 1A E1`; RIFF; `ftyp` no offset 4). `src/utils/uploadValidation.ts`: `validateUploadFile` virou assíncrona, lê os primeiros bytes do arquivo e recusa conteúdo que não corresponde ao MIME declarado **e** arquivo sem `file.type` (antes o `if (file.type && ...)` deixava passar). Os 8 chamadores passaram a `await` (`documentUploadService`, `DocumentosPage`, `PortalDocumentosTab`, `PerfilPage`, `canalContabilidadeService`, `afastamentoService`, `despesaService`, `FileUploadField`) e `medidasDisciplinaresService.uploadAnexoContestacao` (que não validava nada) agora valida e aplica `sanitizeFileName` no caminho do objeto. `npx tsc --noEmit` limpo; suíte completa 8806 testes verdes (10 skipped).
@@ -377,10 +371,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **063** — Trocar etapa='finalizado' por 'concluido' na RPC pagar_desligamento — onda 2 — crítica — APROVAÇÃO DO DONO — depende de: —
   - evidência: migration 20261124090000_pagar_desligamento_etapa_concluido.sql troca etapa='finalizado' por 'concluido' no corpo literal da RPC; sidecar .verify.sql e entrada no lote 8 de canonical-migrations.yml (actionlint limpo). PR aberta aguardando o dono: DDL em producao (regra 8).
-  - evidência:
 - [x] **064** — Alinhar ORDEM_ETAPAS do serviço de rescisão ao vocabulário do banco — onda 2 — alta — merge direto — depende de: 063
   - evidência: ORDEM_ETAPAS passa a ser DESLIGAMENTO_ETAPA (src/services/rescisaoService.ts:19-22); etapa fora do vocabulario e recusada (antes indexOf -1 deixava passar); calcularESalvar grava calculo_rescisao; catch preserva a mensagem. rescisaoService.etapas.test.ts 7/7; rescisaoService.test.ts 12 falhas antes/depois 10.
-  - evidência:
 - [ ] **065** — Aplicar o lote pendente de migrations para criar recibos_ferias no banco canônico — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **066** — Confirmar as funções de conversão do ponto REP no catálogo e destravar ingest-ponto-rep — onda 2 — média — APROVAÇÃO DO DONO — depende de: 065
@@ -397,13 +389,10 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **072** — Criar o helper que faz uma consulta falha falhar de verdade e o estado de erro padrão — onda 2 — alta — merge direto — depende de: —
   - evidência: src/lib/supabaseResult.ts (unwrap, unwrapNullable, unwrapCount, ErroConsultaSupabase com code/message) e src/components/ui/estado-erro-consulta.tsx. supabaseResult.test.ts 6/6, estado-erro-consulta.test.tsx 4/4.
-  - evidência:
 - [x] **073** — Dashboard: fazer as 12 consultas falharem de verdade e mostrar erro em vez de zeros — onda 2 — alta — merge direto — depende de: 072
   - evidência: 12 consultas do Promise.all do DashboardPage passam por unwrap/unwrapCount e o render trata isError antes de qualquer KPI. DashboardPage.erro.test.tsx: falha 1 failed com o codigo anterior, 1 passed com a correcao.
-  - evidência:
 - [x] **074** — Portal do colaborador: carregando e erro em vez de tela vazia — onda 2 — alta — merge direto — depende de: 072
   - evidência: usePortalCompleto usa unwrap/unwrapNullable; PortalSkeleton + EstadoErroConsulta antes das abas. PortalPage.erro.test.tsx 2/2 — com a PortalPage anterior os 2 falham. Nenhuma mensagem crua do banco na tela.
-  - evidência:
 - [x] **075** — Tela de ponto: estado de carregando e de erro nas 8 consultas — onda 2 — alta — merge direto — depende de: 072
   - evidência: PontoPage.tsx agrupa as 8 useQuery em `consultasPonto`; `carregandoPonto`/`falhouPonto` por `.some()` cortam o render antes das abas com Skeleton (`ponto-carregando`) e EstadoErroConsulta (`ponto-erro`, recarrega as oito). Defaults `= []`/`= false` só no caminho de sucesso. PontoPage.erro.test.tsx 1/1; com o arquivo anterior → 1 failed (testid ausente).
 - [x] **076** — Ramo de erro em Usuários, Auditoria e Holerites — onda 2 — alta — merge direto — depende de: 072
@@ -739,18 +728,18 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **193** — Impedir reenvio de holerite por WhatsApp fazendo o claim da linha antes de chamar o provedor — onda 5 — alta — merge direto — depende de: 192
   - evidência:
-- [ ] **194** — Verificar o erro das três escritas de banco de horas em processar-ponto — onda 5 — média — merge direto — depende de: 189
-  - evidência:
-- [ ] **195** — Fazer a rotina de limpeza reportar falha em vez de "0 limpos" — onda 5 — média — merge direto — depende de: 189
-  - evidência:
+- [x] **194** — Verificar o erro das três escritas de banco de horas em processar-ponto — onda 5 — média — merge direto — depende de: 189
+  - evidência: `processar-ponto/banco-horas.ts` (decisão pura insert/update/delete) + `mustWrite` nas três escritas; recusa vira `ErroBancoHoras` → HTTP 500 `BANCO_HORAS_WRITE_FAILED` dizendo que o espelho foi gravado e o banco de horas não. `banco-horas.test.ts` 6/6; `deno check` do index limpo.
+- [x] **195** — Fazer a rotina de limpeza reportar falha em vez de "0 limpos" — onda 5 — média — merge direto — depende de: 189
+  - evidência: os cinco DELETE de `limpeza/index.ts` leem `error` e chamam `registrarFalha` (`limpeza/triagem.ts`); qualquer `*_erro` faz a resposta sair 500 com `success:false`, como já fazia o bloco LGPD. `triagem.test.ts` 4/4.
 - [ ] **196** — Verificar o resultado das compensações manuais antes de afirmar que a operação foi revertida — onda 5 — média — merge direto — depende de: 189
   - evidência:
 - [ ] **197** — Aguardar e checar a auditoria de calcular-ferias e calcular-rescisao — onda 5 — média — merge direto — depende de: 189
   - evidência:
 - [ ] **198** — Gravar cabeçalho e itens da folha numa única RPC transacional — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **199** — Fechar o log de execução de calcular-provisoes no erro, em vez de deixá-lo em PROCESSANDO — onda 5 — média — merge direto — depende de: 189
-  - evidência:
+- [x] **199** — Fechar o log de execução de calcular-provisoes no erro, em vez de deixá-lo em PROCESSANDO — onda 5 — média — merge direto — depende de: 189
+  - evidência: `calcular-provisoes/fecharLog.ts` grava `status: 'ERRO'` + `erro_mensagem` saneada (500 chars) no catch; insert do log via `tryWrite` e id guardado em `logId`; `provisao_logs.status` é `text` sem CHECK e a tela (`ProvisoesPage.tsx:481-489`) já renderiza `ERRO` em vermelho. `logErro.test.ts` 5/5.
 - [ ] **200** — Liberar a chave de idempotência no catch externo de fechar-folha — onda 5 — baixa — merge direto — depende de: 196
   - evidência:
 - [ ] **201** — Dar idempotência ao upload de certificado digital — onda 5 — baixa — merge direto — depende de: —

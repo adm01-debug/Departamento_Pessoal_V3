@@ -9,6 +9,8 @@ import {
 import { integrityHash } from '../_shared/integrityHash.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
+import { mustWrite } from '../_shared/db-write.ts';
+import { acaoBancoHoras, ErroBancoHoras } from './banco-horas.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 import { apurarDia, fmt, minutosNoturnos, timeToMin } from './logica.ts';
 import type { BatidaDia, JornadaDia, ResultadoDia } from './logica.ts';
@@ -479,11 +481,18 @@ serve(async (req) => {
         .eq('motivo', MOTIVO_AUTO)
         .limit(1)
         .maybeSingle();
-      if (heBancoMin > 0) {
-        if (existente) {
-          await supabase.from('banco_horas').update({ horas: fmt(heBancoMin) }).eq('id', existente.id);
-        } else {
-          await supabase.from('banco_horas').insert({
+      // Etapa 194 do QA (ER-17): o espelho do dia acima já checava o erro, mas
+      // estas três escritas não — o crédito no banco de horas falhava em
+      // silêncio e a resposta devolvia `he_banco_horas` preenchido. O erro
+      // sobe com um código próprio para o RH saber o que reprocessar (o
+      // reprocesso deste dia é idempotente, ver `existente` acima).
+      try {
+        const acao = acaoBancoHoras(heBancoMin, !!existente);
+        if (acao === 'update' && existente) {
+          await mustWrite('banco_horas:update',
+            supabase.from('banco_horas').update({ horas: fmt(heBancoMin) }).eq('id', existente.id));
+        } else if (acao === 'insert') {
+          await mustWrite('banco_horas:insert', supabase.from('banco_horas').insert({
             colaborador_id: colabId,
             empresa_id: empresaId,
             data: dataRef,
@@ -491,11 +500,17 @@ serve(async (req) => {
             horas: fmt(heBancoMin),
             motivo: MOTIVO_AUTO,
             registro_ponto_id: regRow?.id ?? null,
-          });
+          }));
+        } else if (acao === 'delete' && existente) {
+          // Reprocesso que zerou o extra remove o crédito automático anterior.
+          await mustWrite('banco_horas:delete',
+            supabase.from('banco_horas').delete().eq('id', existente.id));
         }
-      } else if (existente) {
-        // Reprocesso que zerou o extra remove o crédito automático anterior.
-        await supabase.from('banco_horas').delete().eq('id', existente.id);
+      } catch (erroBancoHoras) {
+        throw new ErroBancoHoras(
+          `O espelho do dia ${dataRef} foi gravado, mas o crédito no banco de horas NÃO. ` +
+          `Reprocesse este dia após corrigir a causa. Detalhe: ${erroBancoHoras instanceof Error ? erroBancoHoras.message : String(erroBancoHoras)}`,
+        );
       }
 
       return {
@@ -577,6 +592,11 @@ serve(async (req) => {
     }
   } catch (error) {
     try { captureException(error, { fn: 'processar-ponto' }); } catch { /* noop */ }
+    if (error instanceof ErroBancoHoras) {
+      return new Response(JSON.stringify({ error: error.message, code: error.codigo }), {
+        status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      });
+    }
     return new Response(JSON.stringify({ error: 'Erro interno no processamento de ponto', code: 'INTERNAL_SERVER_ERROR' }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 500,
     });
