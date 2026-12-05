@@ -18,11 +18,11 @@
   ],
   "servicos_logica": [
    "src/services (108)",
-   "src/utils (45)",
+   "src/utils (47)",
    "src/schemas (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (834)",
+   "co-localizado (__tests__) (835)",
    "co-localizado (*.test) (108)",
    "e2e/ (37)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(test): await no getQueueSize pos-WebCrypto (#975) (#981)",
    "feat(ponto): auditoria central e integridade via WebCrypto (resgate da PR 972) (#976)",
    "fix(ui): ConfirmDialog unico cobre os tres modos de uso (resgate da etapa 001) (#979)",
    "feat(ui): confirmacao de exclusao em 33 pontos e progresso do QA (etapas 001-004, 015, 041, 049, 079, 309) (#965)",
-   "docs: reconferência das pendências dos docs contra main e banco (2026-12-05) (#970)",
-   "chore(ci): abre folga no orçamento de bundle (+1 KB) após etapas 309/310/313 e demais (#971)"
+   "docs: reconferência das pendências dos docs contra main e banco (2026-12-05) (#970)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

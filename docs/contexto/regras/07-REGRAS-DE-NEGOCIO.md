@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3d24b211a3` · branch `main` · 2026-12-05 18:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0755abff98` · branch `main` · 2026-12-05 18:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5111,7 +5111,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ATRASO_PRIMEIRO_MINI_S` | `0.95` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `PASSO_MINI_S` | `0.1` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `FRACAO_VISIVEL_PARA_INICIAR` | `0.2` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +345 linhas — lista completa em `context.json` | | |
+| … +346 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5779,7 +5779,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Erro ao baixar arquivo | `src/components/portal/PortalDocumentosTab.tsx` |
 | Selecione um arquivo e tipo | `src/components/portal/PortalDocumentosTab.tsx` |
 | Erro ao atualizar dados | `src/components/portal/PortalMeusDadosTab.tsx` |
-| … +807 linhas — lista completa em `context.json` | |
+| … +808 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5856,7 +5856,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11385 testes em 960 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11391 testes em 961 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6160,7 +6160,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `scripts/tests/contexto-publicacao.test.mjs` | 11 | cada upload fornece um ID e cada download usa destino explícito sem ocultar falhas · produtores independentes falham de verdade e o publisher ainda aceita as fontes disponíveis · falha fatal de ${failed} mantém sua versão anterior e publica as duas fontes saudáveis · publisher ${previousBranch ?  … |
 | `src/components/__tests__/AnimatedNumber.test.tsx` | 11 | AnimatedNumber · renders 0 initially when not in view · renders initial 0 even when format prop is provided · applies custom className to span … |
 | `src/components/__tests__/AuditoriaComum.test.ts` | 11 | auditoriaComum — normalização fiel aos dados · resolve valor anterior/posterior, entidade, colaborador e responsável · lida com data/entidade/valor ausentes sem inventar informação · não inventa valor quando não há campo nem citação monetária … |
-| … +660 linhas — lista completa em `context.json` | | |
+| … +661 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6535,4 +6535,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ─── Ações: UMA regra para lista, fila e modal ───────────────────────────── */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | * Por que não pode (texto exibido no `title` do controle). */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | * Cancelado é SOMENTE LEITURA até reabertura administrativa. */ | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1297 linhas — lista completa em `context.json` | |
+| … +1298 linhas — lista completa em `context.json` | |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3d24b211a3223db28b2dbd138c3eff9eb064a750",
+  "commit": "0755abff985770c4566e28fce37bdf0e5e88b9c6",
   "branch": "main",
-  "data_commit": "2026-12-05T15:01:33-03:00",
+  "data_commit": "2026-12-05T15:51:13-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "0755abf",
+    "data": "2026-12-05",
+    "assunto": "fix(test): await no getQueueSize pos-WebCrypto (#975) (#981)"
+   },
    {
     "sha": "3d24b21",
     "data": "2026-12-05",
@@ -126,26 +131,21 @@
     "sha": "25cec79",
     "data": "2026-12-01",
     "assunto": "fix: ferias com um vocabulario de status coerente com o mapa de transicoes (#946)"
-   },
-   {
-    "sha": "874f899",
-    "data": "2026-12-01",
-    "assunto": "fix: app de ferias para de filtrar por status que o banco nunca aceita (#948)"
    }
   ],
-  "arquivos_mudados_7d": 1105,
+  "arquivos_mudados_7d": 1109,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 456
+    "mudancas": 457
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 124
+    "mudancas": 127
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 123
+    "mudancas": 124
    },
    {
     "pasta": "src/components/ui",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 83
+    "mudancas": 84
    },
    {
     "pasta": "src/components/recrutamento",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "pasta": "src/components/layout",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 42
+    "mudancas": 43
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -258,7 +258,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/ColaboradorDetalhesPage.tsx",
+    "arquivo": "src/pages/PontoKioskPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/services/pontoOfflineService.ts",
     "mudancas": 7
    },
    {
@@ -282,19 +286,15 @@
     "mudancas": 6
    },
    {
+    "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/ponto/PontoClockRegister.tsx",
+    "mudancas": 6
+   },
+   {
     "arquivo": "src/index.css",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/AvaliacaoPage.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/DashboardPage.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/pages/PontoKioskPage.tsx",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4851,
-  "arquivos_codigo": 2719,
-  "linhas_codigo": 533469,
+  "arquivos_total": 4854,
+  "arquivos_codigo": 2722,
+  "linhas_codigo": 533701,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1007,
+  "testes": 1008,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1304,7 +1304,7 @@
   },
   "src/hooks": {
    "arquivos": 228,
-   "linhas": 26115
+   "linhas": 26118
   },
   "src/integrations": {
    "arquivos": 11,
@@ -1336,7 +1336,7 @@
   },
   "src/services": {
    "arquivos": 221,
-   "linhas": 46960
+   "linhas": 46959
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1355,8 +1355,8 @@
    "linhas": 994
   },
   "src/utils": {
-   "arquivos": 89,
-   "linhas": 10927
+   "arquivos": 92,
+   "linhas": 11157
   },
   "stylelint.config.js": {
    "arquivos": 1,

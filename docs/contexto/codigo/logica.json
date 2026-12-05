@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 214,
+ "total": 216,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -10,7 +10,7 @@
   "python": 5,
   "schemas": 26,
   "services": 108,
-  "utils": 45
+  "utils": 47
  },
  "arquivos": [
   {
@@ -4302,7 +4302,7 @@
     "separarExpirados"
    ],
    "export_default": null,
-   "linhas": 543,
+   "linhas": 542,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -4310,7 +4310,6 @@
    ],
    "env": [],
    "externos": [
-    "crypto-js",
     "idb"
    ],
    "zod_schemas": 0,
@@ -5758,6 +5757,32 @@
    "orfao": false
   },
   {
+   "arquivo": "src/utils/cofreLocal.ts",
+   "camada": "utils",
+   "exports": [
+    "TAMANHO_DO_BLOCO",
+    "cifrarCompativel",
+    "decifrarCompativel",
+    "sha256Hex"
+   ],
+   "export_default": null,
+   "linhas": 106,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/utils/comunicadoFeriasColetivasPDF.ts",
    "camada": "utils",
    "exports": [
@@ -6251,12 +6276,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 6,
    "usado_por_modulos": [
     "components/ponto",
     "hooks",
     "mocks",
-    "services"
+    "services",
+    "utils"
    ],
    "coberto_por_testes": 0,
    "orfao": false
@@ -6451,6 +6477,29 @@
     "utils/importacao"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/md5Legado.ts",
+   "camada": "utils",
+   "exports": [
+    "md5"
+   ],
+   "export_default": null,
+   "linhas": 79,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "utils"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {

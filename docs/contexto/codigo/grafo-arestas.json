@@ -9025,7 +9025,9 @@
   "src/services/pontoOfflineService.ts": [
    "src/integrations/supabase/client.ts",
    "src/services/loggerService.ts",
-   "src/services/pontoMonitorService.ts"
+   "src/services/pontoMonitorService.ts",
+   "src/utils/cofreLocal.ts",
+   "src/utils/hashSeguro.ts"
   ],
   "src/services/pontoService.ts": [
    "src/integrations/supabase/client.ts",
@@ -9263,6 +9265,10 @@
   ],
   "src/utils/calculoFerias.ts": [
    "src/calculators/beneficios.ts"
+  ],
+  "src/utils/cofreLocal.ts": [
+   "src/utils/hashSeguro.ts",
+   "src/utils/md5Legado.ts"
   ],
   "src/utils/desligamentoExcel.ts": [
    "src/services/desligamentoService.ts",

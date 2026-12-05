@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1007,
+ "total": 1008,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 959
+  "unit": 960
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 834
+   "arquivos": 835
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -6091,7 +6091,7 @@
   {
    "arquivo": "src/hooks/__tests__/usePontoOffline.test.ts",
    "tipo": "unit",
-   "linhas": 154,
+   "linhas": 157,
    "testa": [
     "src/hooks/usePontoOffline.ts"
    ],
@@ -8296,6 +8296,16 @@
    "casos": 9
   },
   {
+   "arquivo": "src/utils/__tests__/cofreLocal.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "src/utils/cofreLocal.ts",
+    "src/utils/md5Legado.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/utils/__tests__/comunicadoFeriasColetivasPDF.test.ts",
    "tipo": "unit",
    "linhas": 152,
@@ -10144,6 +10154,7 @@
   "src/utils/auditLogger.ts": 2,
   "src/utils/avisoFeriasPDF.ts": 1,
   "src/utils/calculoFerias.ts": 1,
+  "src/utils/cofreLocal.ts": 1,
   "src/utils/comunicadoFeriasColetivasPDF.ts": 1,
   "src/utils/csv.ts": 1,
   "src/utils/cursorPagination.ts": 1,
@@ -10166,6 +10177,7 @@
   "src/utils/importacao/resumo.ts": 1,
   "src/utils/importacao/template.ts": 1,
   "src/utils/importacao/validators.ts": 2,
+  "src/utils/md5Legado.ts": 1,
   "src/utils/passwordPolicy.ts": 1,
   "src/utils/pgInterval.ts": 1,
   "src/utils/piiMask.ts": 5,

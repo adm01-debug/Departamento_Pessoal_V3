@@ -10693,7 +10693,7 @@
    "modulo": "services",
    "arquivos": 85,
    "testes": 0,
-   "linhas": 17091,
+   "linhas": 17090,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11325,7 +11325,6 @@
    ],
    "pacotes_externos": [
     "@supabase/supabase-js",
-    "crypto-js",
     "date-fns",
     "idb",
     "jspdf",
@@ -11806,9 +11805,9 @@
   },
   {
    "modulo": "utils",
-   "arquivos": 36,
+   "arquivos": 38,
    "testes": 0,
-   "linhas": 4775,
+   "linhas": 4960,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11917,7 +11916,7 @@
   {
    "modulo": "utils/__tests__",
    "arquivos": 0,
-   "testes": 36,
+   "testes": 37,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
