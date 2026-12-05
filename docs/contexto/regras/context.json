@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7a7cb54ce2d167b3bb8fc547972c06bac483ecea",
+  "sha": "182922c821848f26cf6eac8a4ccf2daf5f26e2b7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-05 20:59 UTC",
+  "generated_at": "2026-12-05 21:41 UTC",
   "files_total": 4878,
   "code_files": 4184,
-  "code_lines": 617717
+  "code_lines": 617733
  },
  "version": "1.3.2",
- "facts_hash": "c08e36757909d707",
+ "facts_hash": "b4640cd1587f8290",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -107172,7 +107172,7 @@
   {
    "module": "scripts",
    "files": 315,
-   "lines": 55324,
+   "lines": 55340,
    "tables": [
     "a",
     "anexos",
@@ -291823,7 +291823,7 @@
   },
   "scripts/validate-canonical-db-url.mjs": {
    "path": "scripts/validate-canonical-db-url.mjs",
-   "lines": 91,
+   "lines": 107,
    "exports": [
     "const CANONICAL_PROJECT_REF",
     "function validateCanonicalDbUrl"
@@ -376823,10 +376823,20 @@
   }
  },
  "git": {
-  "sha": "7a7cb54ce2d167b3bb8fc547972c06bac483ecea",
+  "sha": "182922c821848f26cf6eac8a4ccf2daf5f26e2b7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "182922c",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix: aceita senha com @ na SUPABASE_DB_URL sem reescrever o secret (#991)",
+    "files": [
+     ".github/workflows/canonical-migrations.yml",
+     "scripts/validate-canonical-db-url.mjs"
+    ]
+   },
    {
     "sha": "7a7cb54",
     "date": "2026-12-05",
@@ -378216,17 +378226,6 @@
      "src/utils/esocialEventosPeriodicos.ts",
      "src/utils/esocialEventosSST.ts"
     ]
-   },
-   {
-    "sha": "02a8e65",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "chore: registra o resultado da etapa 301 e encerra a 302 no plano de QA (#950)",
-    "files": [
-     "docs/qa/00-RESUMO.md",
-     "docs/qa/04-PLANO.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
@@ -378251,8 +378250,8 @@
     4
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
-    4
+    ".github/workflows/canonical-migrations.yml",
+    3
    ],
    [
     "supabase/config.toml",
@@ -378283,6 +378282,10 @@
     3
    ],
    [
+    "docs/qa/05-PROGRESSO.md",
+    3
+   ],
+   [
     "scripts/.bundle-budget.json",
     3
    ],
@@ -378304,10 +378307,6 @@
    ],
    [
     "src/components/avaliacao/pdiComum.ts",
-    2
-   ],
-   [
-    "src/components/avaliacao/pdiProgressoMock.ts",
     2
    ]
   ]

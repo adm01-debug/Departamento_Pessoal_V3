@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7a7cb54ce2d167b3bb8fc547972c06bac483ecea",
+  "commit": "182922c821848f26cf6eac8a4ccf2daf5f26e2b7",
   "branch": "main",
-  "data_commit": "2026-12-05T17:44:03-03:00",
+  "data_commit": "2026-12-05T18:38:28-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "182922c",
+    "data": "2026-12-05",
+    "assunto": "fix: aceita senha com @ na SUPABASE_DB_URL sem reescrever o secret (#991)"
+   },
    {
     "sha": "7a7cb54",
     "data": "2026-12-05",
@@ -126,11 +131,6 @@
     "sha": "55389e1",
     "data": "2026-12-03",
     "assunto": "chore(ci): abre folga no orcamento de bundle para absorver a variacao do runner (#955)"
-   },
-   {
-    "sha": "4691f24",
-    "data": "2026-12-03",
-    "assunto": "chore(deps-dev): bump the testing group across 1 directory with 2 updates (#928)"
    }
   ],
   "arquivos_mudados_7d": 1139,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 114
+    "mudancas": 113
    },
    {
     "pasta": "src/components/avaliacao",
@@ -188,18 +188,18 @@
     "mudancas": 48
    },
    {
-    "pasta": "src/utils/__tests__",
+    "pasta": ".github/workflows/canonical-migrations.yml",
     "mudancas": 43
    },
    {
-    "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 42
+    "pasta": "src/utils/__tests__",
+    "mudancas": 43
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4864,
   "arquivos_codigo": 2732,
-  "linhas_codigo": 534720,
+  "linhas_codigo": 534736,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -1256,7 +1256,7 @@
   },
   "scripts/validate-canonical-db-url.mjs": {
    "arquivos": 1,
-   "linhas": 91
+   "linhas": 107
   },
   "scripts/validate-plan-50.mjs": {
    "arquivos": 1,

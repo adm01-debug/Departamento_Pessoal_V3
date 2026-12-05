@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7a7cb54ce2d167b3bb8fc547972c06bac483ecea` (2026-12-05T17:44:03-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `182922c821848f26cf6eac8a4ccf2daf5f26e2b7` (2026-12-05T18:38:28-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4864 |
 | arquivos_codigo | 2732 |
-| linhas_codigo | 534720 |
+| linhas_codigo | 534736 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
@@ -406,13 +406,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34125 nós · 76431 arestas · 3222 comunidades · grafo do commit `7a7cb54c`
+- 34125 nós · 76431 arestas · 3222 comunidades · grafo do commit `182922c8`
 - comunidades maiores: lucide-react (561), useEmpresas (551), ref_node_fs (501), 20260831_corrected_public.sql (493), canonical_schema.sql (481), button.tsx (470), client.ts (418), cn (399), vitest (364), contract.ts (295), AvaliacaoPage.tsx (271), MetricCard.tsx (210)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/canonical-migrations.yml (42)
+- .github/workflows/canonical-migrations.yml (43)
 - scripts/canonical-invariants.sql (23)
 - src/integrations/supabase/types.ts (15)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
@@ -679,6 +679,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-05 `182922c` fix: aceita senha com @ na SUPABASE_DB_URL sem reescrever o secret (#991)
 - 2026-12-05 `7a7cb54` chore(deps): bump do grupo minor/patch reaplicado sobre a main atual (#988)
 - 2026-12-05 `b3467ce` feat(tracing): resgata o hook useTracing e o tracedService da branch muri (#986)
 - 2026-12-05 `f5a3ce8` perf(ponto): SHA-256 e AES nativos no lugar do crypto-js (resgate da perf-webcrypto-ponto) (#975)
@@ -693,7 +694,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `cf26d8d` docs: reconferência das pendências dos docs contra main e banco (2026-12-05) (#970)
 - 2026-12-05 `87a9ebb` chore(ci): abre folga no orçamento de bundle (+1 KB) após etapas 309/310/313 e demais (#971)
 - 2026-12-05 `dbc06fb` chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#942)
-- 2026-12-05 `bc4a54b` chore(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (#967)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

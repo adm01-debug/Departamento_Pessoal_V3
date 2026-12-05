@@ -2933,7 +2933,7 @@
   {
    "arquivo": "scripts/validate-canonical-db-url.mjs",
    "descricao": null,
-   "linhas": 91,
+   "linhas": 107,
    "env": [
     "CANONICAL_SUPABASE_REF",
     "SUPABASE_DB_URL"

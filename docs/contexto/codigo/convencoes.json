@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: aceita senha com @ na SUPABASE_DB_URL sem reescrever o secret (#991)",
    "chore(deps): bump do grupo minor/patch reaplicado sobre a main atual (#988)",
    "feat(tracing): resgata o hook useTracing e o tracedService da branch muri (#986)",
    "perf(ponto): SHA-256 e AES nativos no lugar do crypto-js (resgate da perf-webcrypto-ponto) (#975)",
-   "test(colaborador): resgata os testes de DadosPessoaisTab e SSTResumoTab da branch muri (#985)",
-   "feat(desempenho): mock visual de progresso do PDI + progresso real lido (#983)"
+   "test(colaborador): resgata os testes de DadosPessoaisTab e SSTResumoTab da branch muri (#985)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
