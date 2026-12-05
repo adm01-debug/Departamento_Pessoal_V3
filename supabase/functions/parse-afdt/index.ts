@@ -6,6 +6,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh, type AdminClient } from '../_shared/authz.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
+import { offsetHorarioBrasilia } from './offsetHorario.ts';
 
 function err(msg: string, status = 400, code = 'BAD_REQUEST') {
   return new Response(JSON.stringify({ error: msg, code }), {
@@ -77,7 +78,9 @@ function parseAFDT(text: string): { rows: ParsedRow[]; cnpj: string | null; dtIn
       const pis = line.slice(22, 34).replace(/\D/g, '');
       const d = parseData(dataStr);
       const h = parseHora(horaStr);
-      const isoTs = d && h ? `${d}T${h}-03:00` : null;
+      // Offset vem da hora legal vigente na data (horário de verão 2008-2019
+      // era -02:00), não de um "-03:00" fixo.
+      const isoTs = d && h ? `${d}T${h}${offsetHorarioBrasilia(`${d}T${h}`)}` : null;
       rows.push({
         nsr,
         tipo_registro: '3',
