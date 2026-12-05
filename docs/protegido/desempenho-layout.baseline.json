@@ -366,16 +366,6 @@
       ]
     },
     {
-      "caminho": "src/components/avaliacao/pdiProgressoMock.ts",
-      "rotulo": "Mocks de PDI",
-      "ancoras": [
-        {
-          "id": "arquivo-exporta",
-          "trecho": "export "
-        }
-      ]
-    },
-    {
       "caminho": "src/components/avaliacao/NineBoxTab.tsx",
       "rotulo": "Nine-Box (layout aprovado)",
       "ancoras": [
@@ -391,7 +381,11 @@
       "ancoras": [
         {
           "id": "componente",
-          "trecho": "export function PdiTab({ pdis, colaboradores = [], onExcluir }: PdiTabProps) {"
+          "trecho": "export function PdiTab({ pdis, colaboradores = [], onExcluir, onInformarProgresso }: PdiTabProps) {"
+        },
+        {
+          "id": "informar-progresso-handler",
+          "trecho": "onInformarProgresso"
         }
       ]
     },

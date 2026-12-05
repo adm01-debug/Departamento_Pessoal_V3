@@ -1064,6 +1064,30 @@ export type Database = {
         }
         Relationships: []
       }
+      audit_log_unified_falhas: {
+        Row: {
+          dia: string
+    falhas: number
+    source_table: string
+    ultima_falha: string
+    ultimo_erro: string | null
+        }
+        Insert: {
+          dia?: string
+          falhas: number
+          source_table: string
+          ultima_falha?: string
+          ultimo_erro?: string | null
+        }
+        Update: {
+          dia?: string
+          falhas: number
+          source_table: string
+          ultima_falha?: string
+          ultimo_erro?: string | null
+        }
+        Relationships: []
+      }
       audit_log_unified_archive: {
         Row: {
           action: string | null
@@ -4417,6 +4441,38 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      colaboradores_pin_origem: {
+        Row: {
+          colaborador_id: string
+          failed_attempts: number
+          locked_until: string | null
+          origem: string
+          updated_at: string
+        }
+        Insert: {
+          colaborador_id: string
+          failed_attempts?: number
+          locked_until?: string | null
+          origem: string
+          updated_at?: string
+        }
+        Update: {
+          colaborador_id: string
+          failed_attempts?: number
+          locked_until?: string | null
+          origem: string
+          updated_at?: string
+        }
+        Relationships: [
+        {
+          foreignKeyName: "colaboradores_pin_origem_colaborador_id_fkey"
+          columns: ["colaborador_id"]
+          isOneToOne: false
+          referencedRelation: "colaboradores"
+          referencedColumns: ["id"]
+        },
+      ]
       }
       comunicados: {
         Row: {
@@ -15353,6 +15409,30 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      qa148_backfill_log: {
+        Row: {
+          aplicado_em: string
+          empresa_id_novo: string
+          id: string
+          registro_id: string
+          tabela: string
+        }
+        Insert: {
+          aplicado_em?: string
+          empresa_id_novo: string
+          id?: string
+          registro_id: string
+          tabela: string
+        }
+        Update: {
+          aplicado_em?: string
+          empresa_id_novo: string
+          id?: string
+          registro_id: string
+          tabela: string
+        }
+        Relationships: []
       }
       ponto_ajustes: {
         Row: {
