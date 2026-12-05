@@ -29,7 +29,7 @@ export function ComplianceTab({ colaboradorId }: { colaboradorId: string }) {
     <div className="space-y-6">
       <Secao titulo="Medidas Disciplinares" isLoading={isLoadingMedidas} vazio={!medidas?.length}>
         <div className="space-y-2">
-          {(medidas as any[] || []).map(m => (
+          {(medidas ?? []).map(m => (
             <div key={m.id} className="flex items-center justify-between text-sm p-2 rounded-lg bg-muted/20">
               <span>{m.tipo} — {m.data_ocorrencia}</span>
               <Badge variant={m.gravidade === 'grave' ? 'destructive' : 'secondary'}>{m.gravidade}</Badge>
@@ -40,7 +40,7 @@ export function ComplianceTab({ colaboradorId }: { colaboradorId: string }) {
 
       <Secao titulo="Consentimentos LGPD" isLoading={isLoadingConsentimentos} vazio={!consentimentos?.length}>
         <div className="space-y-2">
-          {(consentimentos as any[] || []).map(c => (
+          {(consentimentos ?? []).map(c => (
             <div key={c.id} className="flex items-center justify-between text-sm p-2 rounded-lg bg-muted/20">
               <span>{c.tipo} (v{c.versao})</span>
               <Badge variant={c.aceito ? 'default' : 'secondary'}>{c.aceito ? 'Aceito' : 'Revogado/pendente'}</Badge>

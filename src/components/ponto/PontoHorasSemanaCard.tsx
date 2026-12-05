@@ -145,7 +145,11 @@ function capitalizar(texto: string): string {
  * em `rem` para acompanharem a escala global do Design System (base 20px):
  * `0.5rem` = 10px de raio, `0.625rem` = 12,5px de padding.
  */
-function TooltipHorasTrabalhadas({ active, payload }: any) {
+interface PayloadHorasSemana {
+  payload?: { dataLonga: string; rotulo: string };
+}
+
+function TooltipHorasTrabalhadas({ active, payload }: { active?: boolean; payload?: PayloadHorasSemana[] }) {
   if (!active || !payload?.length) return null;
   const ponto = payload[0]?.payload;
   if (!ponto) return null;

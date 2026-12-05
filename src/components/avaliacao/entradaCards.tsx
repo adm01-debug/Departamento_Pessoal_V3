@@ -26,7 +26,6 @@ import {
 } from '@/components/ui/entrada-cards';
 
 /** `MotionCard` do módulo: mesma peça global, com o `.animate-squash` desligado. */
-// eslint-disable-next-line react-refresh/only-export-components
 export const MotionCard = MotionCardBase;
 
 // eslint-disable-next-line react-refresh/only-export-components

@@ -240,7 +240,7 @@ export default function PontoPage() {
     enabled: !!user?.id,
   });
   const bancoResumo = qBancoResumo.data;
-  const registrosSemana = qRegistrosSemana.data ?? [];
+  const registrosSemana = useMemo(() => qRegistrosSemana.data ?? [], [qRegistrosSemana.data]);
 
   const kpisGestao = useMemo(() => {
     const total = registrosSemana.length;
@@ -278,7 +278,7 @@ export default function PontoPage() {
   const usaRelogio = qUsaRelogio.data ?? false;
   const registroHoje = qRegistroHoje.data;
   const refetchRegistro = qRegistroHoje.refetch;
-  const batidasHoje = qBatidasHoje.data ?? [];
+  const batidasHoje = useMemo(() => qBatidasHoje.data ?? [], [qBatidasHoje.data]);
   const refetchBatidas = qBatidasHoje.refetch;
 
   const consultasPonto = [

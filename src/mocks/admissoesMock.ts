@@ -1073,7 +1073,7 @@ function aplicarEtapa(admissao: MockAdmissao, etapa: EtapaAdmissao): void {
  * recém-criado (que passa a aparecer na lista) sem tocar no Supabase.
  * Retorna `undefined` quando o mock está desligado.
  */
-export function mockAdmissaoCriada(payload: Record<string, any>): MockAdmissao | undefined {
+export function mockAdmissaoCriada(payload: Record<string, unknown>): MockAdmissao | undefined {
   if (!isAdmissoesMockEnabled()) return undefined;
 
   const state = garantirEstado();
@@ -1101,7 +1101,7 @@ export function mockAdmissaoCriada(payload: Record<string, any>): MockAdmissao |
     etapa: 'solicitacao',
     created_at: agora,
     updated_at: agora,
-    metadata: { ...base.metadata, ...(payload.metadata ?? {}) },
+    metadata: { ...base.metadata, ...((payload.metadata ?? {}) as Record<string, unknown>) },
   };
 
   state.admissoes.push(nova);
@@ -1115,7 +1115,7 @@ export function mockAdmissaoCriada(payload: Record<string, any>): MockAdmissao |
  * etapa) para ids fictícios, mantendo o demo interativo.
  * Retorna `undefined` quando não é um registro mock.
  */
-export function mockAdmissaoAtualizada(id: string, payload: Record<string, any>): MockAdmissao | undefined {
+export function mockAdmissaoAtualizada(id: string, payload: Record<string, unknown>): MockAdmissao | undefined {
   if (!isAdmissoesMockEnabled() || !isMockId(id)) return undefined;
 
   const state = garantirEstado();

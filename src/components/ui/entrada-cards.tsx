@@ -73,6 +73,7 @@ export const MotionCard = motion.create(Card);
 export const ATTR_ENTRADA_CASCATA = 'data-entrada';
 
 /** Props do opt-out, prontas para espalhar em qualquer `motion.*` animado. */
+// eslint-disable-next-line react-refresh/only-export-components -- helper do mesmo módulo; mover criaria ciclo com entradaCards.tsx
 export function propsEntradaCascata() {
   return { [ATTR_ENTRADA_CASCATA]: 'cascata' } as const;
 }
