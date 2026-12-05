@@ -1,4 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
+import { sanitizeFileName, validateUploadFile } from '@/utils/uploadValidation';
 import type {
   MedidaContestacaoAnexoRow,
   MedidaDisciplinarComColaborador,
@@ -169,7 +170,10 @@ export const medidasDisciplinaresService = {
   },
   async uploadAnexoContestacao(medidaId: string, empresaId: string, file: File): Promise<MedidaContestacaoAnexoRow> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    const path = `${empresaId}/${medidaId}/${crypto.randomUUID()}-${file.name}`;
+    await validateUploadFile(file);
+    // `file.name` cru pode carregar `../`, acento e espaco: o nome entra no
+    // caminho do objeto, entao passa pelo saneamento (etapa 017 do QA).
+    const path = `${empresaId}/${medidaId}/${crypto.randomUUID()}-${sanitizeFileName(file.name)}`;
     const { error: upErr } = await supabase.storage
       .from('medidas-contestacoes')
       .upload(path, file, { upsert: false, contentType: file.type });

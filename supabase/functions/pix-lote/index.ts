@@ -15,6 +15,7 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { requireAal2 } from '../_shared/aal2.ts';
 import { captureException } from '../_shared/sentry.ts';
+import { tryWrite } from '../_shared/db-write.ts';
 import {
   beginIdempotency,
   completeIdempotency,
@@ -198,8 +199,21 @@ Deno.serve(async (req) => {
       }));
       const { error: itensErr } = await service.from('pix_itens').insert(itensInsert);
       if (itensErr) {
-        await service.from('pix_lotes').delete().eq('id', lote.id);
+        // Etapa 196 do QA (ER-16): a compensação também pode falhar. Lote sem
+        // itens fica órfão e aprovável — o erro precisa dizer que o desfazer
+        // não aconteceu, com o id para o suporte agir.
+        const limpeza = await tryWrite('pix-lote:desfazer-lote', service
+          .from('pix_lotes').delete().eq('id', lote.id).select('id'));
+        const desfeito = limpeza.ok && Array.isArray(limpeza.data) && limpeza.data.length >= 1;
         await failIdempotency(service, idem.id);
+        if (!desfeito) {
+          captureException(new Error(`Itens do lote não gravaram e o lote ${lote.id} não foi removido: ${limpeza.error ?? 'nenhuma linha afetada'}`),
+            { fn: 'pix-lote', lote_id: lote.id });
+          return createErrorResponse(
+            'Os itens do lote não foram gravados e NÃO foi possível desfazer o lote. O lote pode aparecer sem itens — acione o suporte com o id informado.',
+            500, 'ROLLBACK_FAILED',
+          );
+        }
         throw itensErr;
       }
 
@@ -230,9 +244,22 @@ Deno.serve(async (req) => {
         },
       });
       if (auditErr) {
-        await service.from('pix_lotes').delete().eq('id', lote.id);
-        await service.from('pix_itens').delete().eq('lote_id', lote.id);
+        // Mesma correção da etapa 196: sem auditoria o lote não pode existir;
+        // se nem a exclusão gravar, dizer que o desfazer falhou.
+        const desfazerLote = await tryWrite('pix-lote:desfazer-lote', service
+          .from('pix_lotes').delete().eq('id', lote.id).select('id'));
+        const desfazerItens = await tryWrite('pix-lote:desfazer-itens', service
+          .from('pix_itens').delete().eq('lote_id', lote.id).select('id'));
+        const desfeito = desfazerLote.ok && desfazerItens.ok;
         await failIdempotency(service, idem.id);
+        if (!desfeito) {
+          captureException(new Error(`Auditoria do lote ${lote.id} falhou e o desfazer também: ${desfazerLote.error ?? desfazerItens.error ?? 'nenhuma linha afetada'}`),
+            { fn: 'pix-lote', lote_id: lote.id });
+          return createErrorResponse(
+            'A auditoria falhou e NÃO foi possível desfazer o lote. O lote pode existir sem registro de auditoria — acione o suporte com o id informado.',
+            500, 'ROLLBACK_FAILED',
+          );
+        }
         throw auditErr;
       }
 

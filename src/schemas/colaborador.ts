@@ -1,33 +1,84 @@
 import { z } from 'zod';
 import { uuidPg } from './common';
+import { validarCPF, validarPIS } from '@/lib/documentos';
+import { SALARIO_MINIMO_2026 } from '@/calculators/tabelas';
+import { faixaIdade, idadeNaAdmissao } from '@/lib/regrasTrabalhistas';
+
+/**
+ * Etapa 140 do QA: contrato parcial (CLT art. 58-A) e aprendiz (CLT art. 428)
+ * podem ficar abaixo do minimo por hora/mes. Para os demais, o piso e o
+ * salario minimo nacional.
+ */
+const TIPOS_COM_PISO_PROPRIO = new Set(['aprendiz', 'intermitente', 'estagiario']);
+
+function pisoAceito(salario: number, tipoContrato: string, jornadaReduzida?: boolean): boolean {
+  if (tiposDePisoProprio(tipoContrato)) return true;
+  if (jornadaReduzida) return true;
+  return salario >= SALARIO_MINIMO_2026;
+}
+
+function tiposDePisoProprio(tipoContrato: string): boolean {
+  return TIPOS_COM_PISO_PROPRIO.has(tipoContrato);
+}
 
 // For local development, we keep the schema here but it matches the shared version
-export const colaboradorSchema = z.object({
-  nome_completo: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres'),
-  cpf: z.string().min(11, 'CPF inválido'),
-  data_nascimento: z.string().min(1, 'Data de nascimento obrigatória'),
-  sexo: z.enum(['masculino', 'feminino']),
-  estado_civil: z.enum(['solteiro', 'casado', 'divorciado', 'viuvo', 'separado', 'uniao_estavel']),
-  nome_mae: z.string().min(3, 'Nome da mãe obrigatório'),
-  nome_pai: z.string().optional(),
-  rg: z.string().optional(),
-  pis_pasep: z.string().optional(),
-  email: z.string().email('Email inválido').optional().or(z.literal('')),
-  telefone: z.string().optional(),
-  celular: z.string().optional(),
-  cep: z.string().optional(),
-  logradouro: z.string().optional(),
-  numero: z.string().optional(),
-  complemento: z.string().optional(),
-  bairro: z.string().optional(),
-  cidade: z.string().optional(),
-  uf: z.string().max(2).optional(),
-  cargo: z.string().min(1, 'Cargo obrigatório'),
-  departamento: z.string().min(1, 'Departamento obrigatório'),
-  data_admissao: z.string().min(1, 'Data de admissão obrigatória'),
-  salario_base: z.number().min(0, 'Salário deve ser positivo'),
-  tipo_contrato: z.enum(['clt', 'pj', 'estagiario', 'temporario', 'intermitente', 'aprendiz']),
-  empresa_id: uuidPg().optional(),
-});
+export const colaboradorSchema = z
+  .object({
+    nome_completo: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres'),
+    // Etapa 139 do QA: valida os dois dígitos verificadores (antes só contava 11 caracteres).
+    cpf: z
+      .string()
+      .min(11, 'CPF inválido')
+      .refine((v) => validarCPF(v), 'CPF inválido'),
+    data_nascimento: z.string().min(1, 'Data de nascimento obrigatória'),
+    sexo: z.enum(['masculino', 'feminino']),
+    estado_civil: z.enum(['solteiro', 'casado', 'divorciado', 'viuvo', 'separado', 'uniao_estavel']),
+    nome_mae: z.string().min(3, 'Nome da mãe obrigatório'),
+    nome_pai: z.string().optional(),
+    rg: z.string().optional(),
+    // PIS é opcional, mas quando preenchido precisa ser válido.
+    pis_pasep: z
+      .string()
+      .optional()
+      .refine((v) => !v || validarPIS(v), 'PIS/PASEP inválido'),
+    email: z.string().email('Email inválido').optional().or(z.literal('')),
+    telefone: z.string().optional(),
+    celular: z.string().optional(),
+    cep: z.string().optional(),
+    logradouro: z.string().optional(),
+    numero: z.string().optional(),
+    complemento: z.string().optional(),
+    bairro: z.string().optional(),
+    cidade: z.string().optional(),
+    uf: z.string().max(2).optional(),
+    cargo: z.string().min(1, 'Cargo obrigatório'),
+    departamento: z.string().min(1, 'Departamento obrigatório'),
+    data_admissao: z.string().min(1, 'Data de admissão obrigatória'),
+    salario_base: z.number().min(0, 'Salário deve ser positivo'),
+    tipo_contrato: z.enum(['clt', 'pj', 'estagiario', 'temporario', 'intermitente', 'aprendiz']),
+    /** Contrato com jornada reduzida (CLT art. 58-A) aceita piso proporcional. */
+    jornada_reduzida: z.boolean().optional(),
+    empresa_id: uuidPg().optional(),
+  })
+  // Etapa 140 do QA: bloqueia salario abaixo do piso ja na ficha. Antes o
+  // cadastro aceitava R$ 0,01 e o alerta so aparecia na folha, meses depois.
+  .refine((d) => pisoAceito(d.salario_base, d.tipo_contrato, d.jornada_reduzida), {
+    path: ['salario_base'],
+    message: `Salário abaixo do mínimo nacional (R$ ${SALARIO_MINIMO_2026.toFixed(2)}); use jornada reduzida ou tipo de contrato com piso próprio`,
+  })
+  .refine(
+    (d) => {
+      const faixa = faixaIdade(idadeNaAdmissao(d.data_nascimento, d.data_admissao));
+      return faixa !== 'proibida';
+    },
+    { path: ['data_nascimento'], message: 'Trabalhador com menos de 14 anos na admissão' }
+  )
+  .refine(
+    (d) => {
+      const faixa = faixaIdade(idadeNaAdmissao(d.data_nascimento, d.data_admissao));
+      return faixa !== 'aprendiz' || d.tipo_contrato === 'aprendiz';
+    },
+    { path: ['data_nascimento'], message: 'Entre 14 e 16 anos a admissão só é permitida como aprendiz' }
+  );
 
 export type ColaboradorSchema = z.infer<typeof colaboradorSchema>;

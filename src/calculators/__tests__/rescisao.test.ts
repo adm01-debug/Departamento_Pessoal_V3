@@ -4,7 +4,9 @@ import { calcularRescisao } from '../rescisao';
 const BASE_PARAMS = {
   salarioBase: 3000,
   dataAdmissao: '2022-01-01',
-  dataDesligamento: '2024-07-15',
+  // 2025 em vez de 2024: o motor agora falha fechado sem tabela de INSS/IRRF
+  // homologada para o exercício (etapa 111 do QA) — 2024 não tem tabela.
+  dataDesligamento: '2025-07-15',
   tipoRescisao: 'sem_justa_causa' as const,
 };
 

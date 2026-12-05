@@ -98,6 +98,88 @@ const handleInvoke = async <T>(name: string, options: InvokeOptions, breaker = g
   }
 };
 
+// ─── Pagamento em lote (CNAB / PIX) ─────────────────────────────────────────
+// As edges `cnab-remessa` e `pix-lote` são as detentoras das travas de dinheiro:
+// AAL2, teto de itens/valor, sequencial atômico, segregação de funções, dupla
+// aprovação e auditoria bloqueante com hash. Elas NÃO devolvem o arquivo
+// formatado — reservam o sequencial, persistem e auditam; a formatação continua
+// no cliente (`cnabService`). QA-068 entrega só o contrato; o ponto de chamada do
+// diálogo passa a usar isto na etapa 069, atrás de `VITE_PAGAMENTO_VIA_EDGE`.
+
+export interface ItemCnabRemessa {
+  colaborador_id?: string | null;
+  folha_item_id?: string | null;
+  nome_favorecido: string;
+  /** Somente dígitos (11 = CPF, 14 = CNPJ) — a edge recusa máscara. */
+  cpf_cnpj_favorecido: string;
+  banco_favorecido?: string | null;
+  agencia_favorecido?: string | null;
+  conta_favorecido?: string | null;
+  valor_centavos: number;
+  /** `YYYY-MM-DD` — a edge recusa outro formato. */
+  data_pagamento: string;
+  tipo_pagamento?: string | null;
+  seu_numero?: string | null;
+}
+
+export interface CnabRemessaResult {
+  success: boolean;
+  id: string;
+  sequencial_arquivo: number;
+  total_itens: number;
+  total_centavos: number;
+  integrity_hash: string;
+}
+
+export type TipoChavePix = 'cpf' | 'cnpj' | 'email' | 'telefone' | 'evp' | 'aleatoria';
+
+export interface ItemPixLote {
+  colaborador_id?: string | null;
+  tipo_chave: TipoChavePix;
+  chave_pix: string;
+  valor_centavos: number;
+  descricao?: string;
+}
+
+export interface PixLoteCriado {
+  success: boolean;
+  lote_id: string;
+  exige_dupla_aprovacao: boolean;
+  integrity_hash: string;
+}
+
+export interface PixLoteAprovacao {
+  success: boolean;
+  status: 'aprovado' | 'aprovado_parcial';
+  aprovacoes: number;
+}
+
+/**
+ * Códigos das duas edges traduzidos para o que o RH precisa ler. A mensagem da
+ * edge é técnica; o usuário não pode ver "SEGREGATION_OF_DUTIES" na tela.
+ */
+const MENSAGENS_PAGAMENTO: Record<string, string> = {
+  AAL2_REQUIRED: 'É necessário concluir a verificação em duas etapas (MFA) antes de gerar o pagamento.',
+  AMOUNT_ABOVE_LIMIT: 'O valor total do lote passa do limite permitido. Divida o pagamento em lotes menores.',
+  LIMIT_EXCEEDED: 'O lote tem itens demais. Divida o pagamento em lotes menores.',
+  SEGREGATION_OF_DUTIES: 'Quem criou o lote não pode aprová-lo. Peça a aprovação a outro responsável.',
+  ALREADY_APPROVED: 'Você já aprovou este lote.',
+  ROLLBACK_FAILED:
+    'O pagamento não foi concluído e o lote ficou em estado inconsistente. Acione o suporte com o código do erro.',
+};
+
+export function mensagemPagamento(error: unknown): string {
+  if (error instanceof EdgeFunctionInvokeError) {
+    if (error.code && MENSAGENS_PAGAMENTO[error.code]) return MENSAGENS_PAGAMENTO[error.code];
+    if (error.status === 401) return 'Sua sessão expirou. Entre novamente para autorizar o pagamento.';
+    if (error.status === 403) {
+      return 'Sua conta não tem permissão para autorizar este pagamento.';
+    }
+    if (error.message) return error.message;
+  }
+  return error instanceof Error ? error.message : 'Não foi possível concluir o pagamento.';
+}
+
 const GERAR_GUIAS_TIPO = {
   darf: 'DARF',
   gps: 'GPS',
@@ -106,7 +188,29 @@ const GERAR_GUIAS_TIPO = {
   todos: 'TODAS',
 } as const;
 
+/** Perfis que a tela de Usuários pode conceder no convite. */
+export type PerfilConvidavel = 'admin' | 'gestor' | 'rh' | 'supervisor' | 'coordenador';
+
 export const edgeFunctionsService = {
+  /**
+   * Convida uma pessoa nova (e-mail do Supabase Auth) e já cria o vínculo com
+   * a empresa e o perfil inicial. A autorização é do banco: a função confere
+   * `is_admin` com o JWT do chamador antes de qualquer ação.
+   */
+  convidarUsuario: async (params: { email: string; empresaId: string; role: PerfilConvidavel }) =>
+    handleInvoke<{ user_id: string; email: string; empresa_id: string; role: PerfilConvidavel }>('admin-usuarios', {
+      body: { acao: 'convidar', email: params.email, empresa_id: params.empresaId, role: params.role },
+    }),
+
+  /**
+   * Bloqueia o acesso da pessoa. Não apaga o usuário: o histórico de assinatura
+   * e de ponto aponta para o id e precisa sobreviver à saída.
+   */
+  desativarUsuario: async (params: { userId: string }) =>
+    handleInvoke<{ user_id: string; bloqueado: boolean; papeis_removidos: string[] }>('admin-usuarios', {
+      body: { acao: 'desativar', user_id: params.userId },
+    }),
+
   /** Dispara alertas automáticos no tenant selecionado. */
   dispararAlertasDP: async (empresaId: string) =>
     handleInvoke<{
@@ -374,6 +478,48 @@ export const edgeFunctionsService = {
     competencia: string;
     motivo?: string;
   }) => handleInvoke<{ success: boolean; id: string }>('adiantamento-salarial', { body: params }),
+
+  /**
+   * Reserva e audita uma remessa CNAB. Não devolve o arquivo: devolve o
+   * `sequencial_arquivo` que o cliente usa para numerar o header/trailer.
+   * `idempotencyKey` deve ser estável por (empresa, folha) para que um clique
+   * repetido não gere duas remessas.
+   */
+  cnabRemessa: async (params: {
+    empresaId: string;
+    bancoCodigo: string;
+    itens: ItemCnabRemessa[];
+    idempotencyKey?: string;
+  }) =>
+    handleInvoke<CnabRemessaResult>('cnab-remessa', {
+      body: {
+        empresa_id: params.empresaId,
+        banco_codigo: params.bancoCodigo,
+        itens: params.itens,
+        ...(params.idempotencyKey ? { idempotency_key: params.idempotencyKey } : {}),
+      },
+    }),
+
+  /** Cria o lote PIX. A aprovação é sempre de outra pessoa (segregação de funções). */
+  pixLote: async (params: {
+    empresaId: string;
+    itens: ItemPixLote[];
+    valorTotalCentavos: number;
+    idempotencyKey?: string;
+  }) =>
+    handleInvoke<PixLoteCriado>('pix-lote', {
+      body: {
+        action: 'criar',
+        empresa_id: params.empresaId,
+        itens: params.itens,
+        valor_total_centavos: params.valorTotalCentavos,
+        ...(params.idempotencyKey ? { idempotency_key: params.idempotencyKey } : {}),
+      },
+    }),
+
+  /** Aprova um lote PIX já criado. Acima do limite, são necessárias duas aprovações. */
+  aprovarPixLote: async (params: { loteId: string }) =>
+    handleInvoke<PixLoteAprovacao>('pix-lote', { body: { action: 'aprovar', lote_id: params.loteId } }),
 
   /** Verifica conexão com banco externo */
   checkExternalDb: async () =>

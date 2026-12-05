@@ -88,6 +88,8 @@ describe('VinculosRelogioTab', () => {
     vi.clearAllMocks();
     tabelas.ponto_rep_funcionarios = { data: funcionarios, error: null };
     tabelas.colaboradores = { data: colaboradores, error: null };
+    // A lista de colaboradores vem da view com a PII projetada.
+    tabelas.v_colaboradores_pii_projetada = { data: colaboradores, error: null };
   });
 
   it('mostra carregando antes dos dados', () => {

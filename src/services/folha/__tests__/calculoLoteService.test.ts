@@ -56,6 +56,7 @@ const colaboradoresMock = [
 function buildSupabaseChain(overrides: Record<string, unknown> = {}) {
   const defaults: Record<string, unknown> = {
     colaboradores: { data: colaboradoresMock, error: null },
+    v_colaboradores_pii_projetada: { data: colaboradoresMock, error: null },
     folhas_pagamento: { data: { id: 'folha-1', status: 'aberta' }, error: null },
     registros_ponto: { data: [], error: null },
     beneficios_colaborador: { data: [], error: null },
@@ -117,6 +118,13 @@ function buildSupabaseChain(overrides: Record<string, unknown> = {}) {
   };
 }
 
+// `rejects.toThrow` mede a string vazia quando o mock devolve Promise em vez do
+// erro real; capturar o valor garante que a mensagem de negócio é a assertada.
+const EMPRESA_UUID = '11111111-1111-4111-8111-111111111111';
+
+const erroDoLote = async (): Promise<unknown> =>
+  calculoLoteService.processarLote('emp-1', '2024-07').catch((e: unknown) => e);
+
 describe('calculoLoteService.processarLote', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -135,7 +143,7 @@ describe('calculoLoteService.processarLote', () => {
     const { folhaCalc } = await import('@/utils/folhaCalc');
     mockFrom.mockImplementation(
       buildSupabaseChain({
-        colaboradores: {
+        v_colaboradores_pii_projetada: {
           data: [
             {
               ...colaboradoresMock[0],
@@ -206,7 +214,7 @@ describe('calculoLoteService.processarLote', () => {
   it('throws when no colaboradores found', async () => {
     mockFrom.mockImplementation(
       buildSupabaseChain({
-        colaboradores: { data: [], error: null },
+        v_colaboradores_pii_projetada: { data: [], error: null },
       })
     );
     await expect(calculoLoteService.processarLote('emp-1', '2024-07')).rejects.toThrow(
@@ -218,7 +226,7 @@ describe('calculoLoteService.processarLote', () => {
   it('throws when colaboradores query returns error', async () => {
     mockFrom.mockImplementation(
       buildSupabaseChain({
-        colaboradores: { data: null, error: new Error('DB error') },
+        v_colaboradores_pii_projetada: { data: null, error: new Error('DB error') },
       })
     );
     await expect(calculoLoteService.processarLote('emp-1', '2024-07')).rejects.toThrow('DB error');
@@ -256,7 +264,60 @@ describe('calculoLoteService.processarLote', () => {
         folhas_pagamento: { data: { id: 'f1', status: 'fechada' }, error: null },
       })
     );
-    await expect(calculoLoteService.processarLote('emp-1', '2024-07')).rejects.toThrow('já está fechada');
+    const erro = await erroDoLote();
+    expect(erro).toBeInstanceOf(Error);
+    expect((erro as Error).message).toContain('não está aberta para recálculo');
+  });
+
+  // Etapa 119: antes só 'fechada' era barrada. Uma folha 'paga' passava na
+  // checagem inicial, gravava item por item e só abortava no fim.
+  it('recusa a folha paga antes de gravar qualquer item', async () => {
+    mockFrom.mockImplementation(
+      buildSupabaseChain({
+        folhas_pagamento: { data: { id: 'f1', status: 'paga' }, error: null },
+      })
+    );
+    const erro = await erroDoLote();
+    expect(erro).toBeInstanceOf(Error);
+    expect((erro as Error).message).toContain('não está aberta para recálculo');
+    expect(mockItemUpsert).not.toHaveBeenCalled();
+    expect(mockFolhaUpdate).not.toHaveBeenCalled();
+  });
+
+  // Etapa 119: competência com pagamento efetivado não é recalculável — o
+  // item pago é a prova do valor que foi pago.
+  it('recusa a competência que já tem item pago, sem gravar item', async () => {
+    // folha_itens_select é o resultado das leituras de folha_itens; uma linha
+    // com status pago já basta para a trava disparar.
+    mockFrom.mockImplementation(
+      buildSupabaseChain({
+        folha_itens_select: { data: [{ id: 'item-1', status_pagamento: 'pago' }], error: null },
+      })
+    );
+    const erro = await erroDoLote();
+    expect((erro as Error).message).toContain('pagamento efetivado');
+    expect(mockItemUpsert).not.toHaveBeenCalled();
+  });
+
+  it('aborta quando o status muda entre a checagem inicial e o laço de itens', async () => {
+    // Primeira leitura do cabeçalho: 'aberta' (e já existe, então não cria
+    // folha nova). A releitura antes do laço devolve 'fechada': outro operador
+    // fechou a folha no meio do cálculo.
+    let leituras = 0;
+    const chainAberta = buildSupabaseChain();
+    const chainFechada = buildSupabaseChain({
+      folhas_pagamento: { data: { id: 'f1', status: 'fechada' }, error: null },
+    });
+    mockFrom.mockImplementation((table: string) => {
+      if (table === 'folhas_pagamento') {
+        leituras += 1;
+        return leituras === 1 ? chainAberta(table) : chainFechada(table);
+      }
+      return chainAberta(table);
+    });
+    const erro = await calculoLoteService.processarLote(EMPRESA_UUID, '2024-07').catch((e: unknown) => e);
+    expect((erro as Error).message).toContain('alterada durante o cálculo');
+    expect(mockItemUpsert).not.toHaveBeenCalled();
   });
 
   it('returns progress with success count', async () => {
@@ -280,7 +341,7 @@ describe('calculoLoteService.processarLote', () => {
   it('queries colaboradores from correct empresa', async () => {
     mockFrom.mockImplementation(buildSupabaseChain());
     await calculoLoteService.processarLote('emp-42', '2024-07');
-    expect(mockFrom).toHaveBeenCalledWith('colaboradores');
+    expect(mockFrom).toHaveBeenCalledWith('v_colaboradores_pii_projetada');
   });
 
   it('increments errors when colaborador processing fails', async () => {

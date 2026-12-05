@@ -17,13 +17,21 @@ export type FgtsDigitalLinha = {
   gfd_data_geracao: string | null;
 };
 
+// `transmitida` saiu: nenhum código grava esse status (não há transmissão ao
+// FGTS Digital). `gerada` é o vocabulário antigo e continua sendo lido para não
+// sumir com guia já existente; novas guias nascem `calculada`.
 const statusColors: Record<string, string> = {
   pendente: 'bg-warning/15 text-warning border-0',
+  calculada: 'bg-info/15 text-info border-0',
   gerada: 'bg-info/15 text-info border-0',
-  transmitida: 'bg-info/15 text-info border-0',
   paga: 'bg-success/15 text-success border-0',
   vencida: 'bg-destructive/15 text-destructive border-0',
   cancelada: 'bg-muted text-muted-foreground border-0',
+};
+
+const statusLabels: Record<string, string> = {
+  calculada: 'Calculada (não transmitida)',
+  gerada: 'Calculada (não transmitida)',
 };
 
 /** Iniciais/bitmap de PIX: só as 8 primeiras para não estourar a célula. */
@@ -59,7 +67,7 @@ export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigi
             <TableHead className="font-display">Tipo</TableHead>
             <TableHead className="font-display">Valor</TableHead>
             <TableHead className="font-display">Vencimento</TableHead>
-            <TableHead className="font-display">Protocolo GFD</TableHead>
+            <TableHead className="font-display">Identificador interno</TableHead>
             <TableHead className="font-display">Status</TableHead>
             <TableHead className="font-display">Ações</TableHead>
           </TableRow>
@@ -90,11 +98,11 @@ export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigi
                     <button
                       type="button"
                       className="inline-flex items-center gap-1 hover:text-primary"
-                      title={g.gfd_protocolo ?? 'Sem protocolo'}
+                      title={g.gfd_protocolo ?? 'Sem identificador interno'}
                       onClick={() => {
                         if (!g.gfd_protocolo) return;
                         void navigator.clipboard?.writeText(g.gfd_protocolo);
-                        toast.success('Protocolo copiado');
+                        toast.success('Identificador interno copiado');
                       }}
                     >
                       {resumoProtocolo(g.gfd_protocolo)}
@@ -108,7 +116,11 @@ export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigi
                         (vencida ? statusColors.vencida : g.status && statusColors[g.status]) || statusColors.pendente
                       )}
                     >
-                      {vencida ? 'Vencida' : g.status ? g.status.charAt(0).toUpperCase() + g.status.slice(1) : '—'}
+                      {vencida
+                        ? 'Vencida'
+                        : g.status
+                          ? (statusLabels[g.status] ?? g.status.charAt(0).toUpperCase() + g.status.slice(1))
+                          : '—'}
                     </Badge>
                   </TableCell>
                   <TableCell>

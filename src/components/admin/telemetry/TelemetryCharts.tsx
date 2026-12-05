@@ -8,7 +8,6 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
-  Tooltip,
   ResponsiveContainer,
   PieChart,
   Pie,
@@ -16,6 +15,7 @@ import {
   Legend,
 } from 'recharts';
 import { BarChart3, PieChart as PieChartIcon, TrendingUp, Layers } from 'lucide-react';
+import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 
 interface TelemetryRow {
   id: string;
@@ -143,7 +143,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border/30" />
                 <XAxis dataKey="time" tick={{ fontSize: 10 }} className="text-muted-foreground" />
                 <YAxis tick={{ fontSize: 10 }} className="text-muted-foreground" allowDecimals={false} />
-                <Tooltip
+                <TooltipGrafico
                   contentStyle={{
                     backgroundColor: 'hsl(var(--popover))',
                     border: '1px solid hsl(var(--border))',
@@ -184,7 +184,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
                     <Cell key={entry.name} fill={SEVERITY_COLORS[entry.name] || 'hsl(var(--muted))'} />
                   ))}
                 </Pie>
-                <Tooltip />
+                <TooltipGrafico />
               </PieChart>
             </ResponsiveContainer>
           </CardContent>
@@ -209,7 +209,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
                   tick={{ fontSize: 10 }}
                   tickFormatter={(v) => (v >= 1000 ? `${(v / 1000).toFixed(0)}s` : `${v}ms`)}
                 />
-                <Tooltip
+                <TooltipGrafico
                   formatter={(value) =>
                     Number(value) >= 1000 ? `${(Number(value) / 1000).toFixed(1)}s` : `${value}ms`
                   }
@@ -255,7 +255,7 @@ export function TelemetryCharts({ rows, timeFilter }: TelemetryChartsProps) {
                 <CartesianGrid strokeDasharray="3 3" className="stroke-border/30" />
                 <XAxis type="number" tick={{ fontSize: 10 }} allowDecimals={false} />
                 <YAxis type="category" dataKey="name" tick={{ fontSize: 10 }} width={55} />
-                <Tooltip
+                <TooltipGrafico
                   contentStyle={{
                     backgroundColor: 'hsl(var(--popover))',
                     border: '1px solid hsl(var(--border))',

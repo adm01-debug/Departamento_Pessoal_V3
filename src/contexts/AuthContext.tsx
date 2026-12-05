@@ -304,7 +304,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           queryKey: ['colaboradores', { status: 'ativo', limit: 50 }],
           queryFn: async () => {
             const { data, error } = await supabase
-              .from('colaboradores')
+              .from('v_colaboradores_pii_projetada')
               .select('id, nome_completo, empresa_id, cargo, status, data_admissao')
               .eq('status', 'ativo')
               .limit(50);
@@ -337,6 +337,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (e) {
       loggerService.error('Sign out error', {}, e as Error);
     } finally {
+      // removeQueries antes de clear(): clear() só descarta as entradas, os
+      // observers ainda montados voltam a buscar e repovoam o cache com o JWT
+      // anterior. Remover cancela as buscas e deixa o cache realmente vazio.
+      await queryClient.removeQueries();
       queryClient.clear();
       try {
         localStorage.clear();

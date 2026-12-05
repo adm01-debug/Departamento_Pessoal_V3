@@ -12,6 +12,8 @@ import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 import { safeFetchWithRetry } from '../_shared/safe-fetch.ts';
 import { AI_CHAT_URL, AI_NO_THINKING, aiApiKey, aiModel } from '../_shared/aiProvider.ts';
+import { autorizarLeituraDeDocumento, type AdminLike } from './authz.ts';
+import { registrarEnvioIa } from '../_shared/registroIa.ts';
 
 // Só buckets de documentos de identidade/admissão fazem sentido para OCR;
 // nunca aceitar um bucket arbitrário informado pelo cliente.
@@ -104,6 +106,13 @@ serve(async (req: Request): Promise<Response> => {
 
     let imageUrl = fileUrl;
     if (bucket && filePath) {
+      // O caminho vem do cliente e a assinatura usa service_role, que atravessa
+      // a RLS do Storage: resolver o DONO no banco ANTES de assinar. Sem isto,
+      // qualquer autenticado lia documento de identidade de outra empresa pelo
+      // texto extraído. Fail-closed: caminho que não resolve dono é 403.
+      const authz = await autorizarLeituraDeDocumento(supabase as unknown as AdminLike, userId, bucket, filePath, req);
+      if (authz.denied) return authz.denied;
+
       const { data: signedUrl } = await supabase.storage.from(bucket).createSignedUrl(filePath, 300);
       imageUrl = signedUrl?.signedUrl;
     }
@@ -125,6 +134,14 @@ serve(async (req: Request): Promise<Response> => {
       generic: 'Extraia todo o texto visível desta imagem de documento.',
     };
     const prompt = prompts[documentType] || prompts.generic;
+
+    // QA-044: trilha do envio ao provedor. A URL assinada e o documento em si
+    // nao entram — so o tipo declarado, o provedor e quem pediu.
+    await registrarEnvioIa(supabase, {
+      finalidade: 'ocr_documento',
+      tipoDocumento: documentType,
+      usuarioId: userId,
+    });
 
     const aiResponse = await safeFetchWithRetry(
       AI_CHAT_URL,

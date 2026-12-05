@@ -69,3 +69,9 @@ verify_jwt = false
 # — sem a variável, a função responde 503 e não entrega nada.
 [functions.disparo-webhooks]
 verify_jwt = false
+
+# admin-usuarios: convidar pessoa nova e desativar acesso (etapa 166 do QA).
+# Exige JWT de usuário e confere `is_admin` no banco antes de qualquer ação;
+# a chave de serviço só existe no ambiente da função.
+[functions.admin-usuarios]
+verify_jwt = true

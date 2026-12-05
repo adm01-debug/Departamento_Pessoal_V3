@@ -88,8 +88,8 @@ async function fetchReportData(id: string, empresaId?: string) {
   switch (id) {
     case 'colaboradores': {
       const { data, error } = await supabase
-        .from('colaboradores')
-        .select('nome_completo, cpf, cargo, departamento, status, data_admissao, salario_base')
+        .from('v_colaboradores_pii_projetada')
+        .select('nome_completo, cpf_proj, cargo, departamento, status, data_admissao, salario_proj')
         .eq('empresa_id', empresaId)
         .eq('status', 'ativo')
         .order('nome_completo');
@@ -97,7 +97,7 @@ async function fetchReportData(id: string, empresaId?: string) {
       return {
         title: 'Colaboradores Ativos',
         rows: data || [],
-        columns: ['nome_completo', 'cpf', 'cargo', 'departamento', 'salario_base', 'data_admissao'],
+        columns: ['nome_completo', 'cpf_proj', 'cargo', 'departamento', 'salario_proj', 'data_admissao'],
       };
     }
     case 'folha': {
@@ -139,7 +139,7 @@ async function fetchReportData(id: string, empresaId?: string) {
     case 'aniversariantes': {
       const mes = new Date().getMonth() + 1;
       const { data, error } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('nome_completo, data_nascimento, departamento, cargo')
         .eq('empresa_id', empresaId)
         .eq('status', 'ativo');
@@ -167,12 +167,12 @@ async function fetchReportData(id: string, empresaId?: string) {
           .eq('empresa_id', empresaId)
           .gte('data_desligamento', inicioISO),
         supabase
-          .from('colaboradores')
+          .from('v_colaboradores_pii_projetada')
           .select('id', { count: 'exact', head: true })
           .eq('empresa_id', empresaId)
           .eq('status', 'ativo'),
         supabase
-          .from('colaboradores')
+          .from('v_colaboradores_pii_projetada')
           .select('data_admissao')
           .eq('empresa_id', empresaId)
           .gte('data_admissao', inicioISO),
@@ -261,8 +261,8 @@ export default function RelatoriosPage() {
     queryFn: async () => {
       const [{ data: cols }, { data: deslig }, { data: admissoes }] = await Promise.all([
         supabase
-          .from('colaboradores')
-          .select('departamento, status, data_admissao, salario_base')
+          .from('v_colaboradores_pii_projetada')
+          .select('departamento, status, data_admissao, salario_proj')
           .eq('empresa_id', empresaAtual!.id),
         supabase.from('desligamentos').select('data_desligamento, motivo').eq('empresa_id', empresaAtual!.id),
         supabase.from('admissoes').select('data_prevista, departamento').eq('empresa_id', empresaAtual!.id),
@@ -279,9 +279,9 @@ export default function RelatoriosPage() {
         .sort((a, b) => b.value - a.value);
       const faixas: Record<string, number> = { 'Até 2k': 0, '2k-4k': 0, '4k-6k': 0, '6k-10k': 0, '10k+': 0 };
       (cols || [])
-        .filter((c) => c.status === 'ativo' && c.salario_base)
+        .filter((c) => c.status === 'ativo' && c.salario_proj)
         .forEach((c) => {
-          const s = Number(c.salario_base);
+          const s = Number(c.salario_proj);
           if (s <= 2000) faixas['Até 2k']++;
           else if (s <= 4000) faixas['2k-4k']++;
           else if (s <= 6000) faixas['4k-6k']++;
@@ -306,7 +306,7 @@ export default function RelatoriosPage() {
       const tendencia = Object.entries(months).map(([mes, v]) => ({ mes: mes.slice(5), ...v }));
       const custoTotal = (cols || [])
         .filter((c) => c.status === 'ativo')
-        .reduce((acc, c) => acc + Number(c.salario_base || 0), 0);
+        .reduce((acc, c) => acc + Number(c.salario_proj || 0), 0);
       return {
         porDepartamento,
         salarioDistribuicao,

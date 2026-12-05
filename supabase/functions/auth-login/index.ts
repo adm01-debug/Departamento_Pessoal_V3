@@ -15,7 +15,8 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { getCorsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
-import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
+import { safeFetch } from '../_shared/safe-fetch.ts';
+import { checkRateLimit, rateLimitResponse, exigirBancoDePie } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { parseLockoutState } from './lockoutContract.ts';
@@ -60,6 +61,9 @@ serve(async (req: Request): Promise<Response> => {
     // 1. IP-level rate limit — anonymous, no auth required.
     const ipKey = `login:ip:${ip}`;
     const ipRL = await checkRateLimit(admin, { key: ipKey, limit: IP_RATE_LIMIT, windowSec: IP_WINDOW_SEC });
+    // Fail-closed: sem banco nao ha freio compartilhado entre isolates.
+    const bancoIndisponivel = exigirBancoDePie(ipRL, req);
+    if (bancoIndisponivel) return bancoIndisponivel;
     if (!ipRL.allowed) return rateLimitResponse(ipRL, req);
 
     // 2. Parse and validate request body.
@@ -78,12 +82,23 @@ serve(async (req: Request): Promise<Response> => {
       if (!turnstileToken) {
         return createErrorResponse('Verificação de segurança necessária', 403, 'CAPTCHA_REQUIRED', undefined, req);
       }
-      const verify = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams({ secret: turnstileSecret, response: turnstileToken, remoteip: ip }),
-      });
-      const outcome = await verify.json().catch(() => null) as { success?: boolean } | null;
+      // QA-214: a chamada rodava sem AbortController — com a Cloudflare lenta,
+      // a função de LOGIN segurava a conexão até o limite da plataforma. Timeout
+      // de 5s; estourou → mesmo 403 de Turnstile recusado (fail-closed, o login
+      // não é liberado).
+      let outcome: { success?: boolean } | null = null;
+      try {
+        const verify = await safeFetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams({ secret: turnstileSecret, response: turnstileToken, remoteip: ip }),
+          timeoutMs: 5_000,
+          tag: 'turnstile',
+        });
+        outcome = await verify.json().catch(() => null) as { success?: boolean } | null;
+      } catch (e) {
+        console.warn('[auth-login] Turnstile indisponível:', e instanceof Error ? e.message : String(e));
+      }
       if (!outcome?.success) {
         return createErrorResponse('Falha na verificação de segurança', 403, 'CAPTCHA_FAILED', undefined, req);
       }
@@ -92,6 +107,8 @@ serve(async (req: Request): Promise<Response> => {
     // 3. Per-email rate limit — more granular than IP (catches credential stuffing).
     const emailKey = `login:email:${email}`;
     const emailRL = await checkRateLimit(admin, { key: emailKey, limit: 10, windowSec: IP_WINDOW_SEC });
+    const bancoIndisponivelEmail = exigirBancoDePie(emailRL, req);
+    if (bancoIndisponivelEmail) return bancoIndisponivelEmail;
     if (!emailRL.allowed) return rateLimitResponse(emailRL, req);
 
     // 4. Account lockout check (5 failures in 15 min → lockout escalonado).

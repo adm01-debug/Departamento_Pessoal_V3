@@ -3,6 +3,13 @@ import { useEmpresas } from './useEmpresas';
 import * as service from '@/services/colaboradorDetalhesService';
 import { mockOr, getMockFerias } from '@/mocks/colaboradoresMock';
 import type { Updatable, Insertable } from '@/integrations/supabase/database.types';
+import { toast } from 'sonner';
+import { safeErrorMessage } from '@/utils/safeError';
+
+// Etapa 191 do QA (HK-07): as quatro exclusões abaixo tinham só `onSuccess`.
+// O banco recusando (RLS, FK), o usuário não via mensagem e concluía que o
+// sistema travou — o item continuava na tela sem explicação.
+const erroAoExcluir = (e: unknown) => toast.error(safeErrorMessage(e, 'Não foi possível excluir o registro.'));
 
 // Dependentes
 export function useDependentes(colaboradorId: string) {
@@ -37,6 +44,7 @@ export function useExcluirDependente(colaboradorId: string) {
   const { empresaAtual } = useEmpresas();
   return useMutation({
     mutationFn: (id: string) => service.excluirDependente(id, empresaAtual!.id),
+    onError: erroAoExcluir,
     onSuccess: () => qc.invalidateQueries({ queryKey: ['dependentes', colaboradorId] }),
   });
 }
@@ -71,6 +79,7 @@ export function useExcluirContatoEmergencia(colaboradorId: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => service.excluirContatoEmergencia(colaboradorId, id),
+    onError: erroAoExcluir,
     onSuccess: () => qc.invalidateQueries({ queryKey: ['contatos-emergencia', colaboradorId] }),
   });
 }
@@ -141,6 +150,7 @@ export function useExcluirFormacao(colaboradorId: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => service.excluirFormacao(colaboradorId, id),
+    onError: erroAoExcluir,
     onSuccess: () => qc.invalidateQueries({ queryKey: ['formacoes', colaboradorId] }),
   });
 }
@@ -230,6 +240,7 @@ export function useExcluirAnotacao(colaboradorId: string) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: (id: string) => service.excluirAnotacao(colaboradorId, id),
+    onError: erroAoExcluir,
     onSuccess: () => qc.invalidateQueries({ queryKey: ['anotacoes', colaboradorId] }),
   });
 }

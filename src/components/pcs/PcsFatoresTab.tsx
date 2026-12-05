@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Spinner } from '@/components/ui/spinner';
 import { Trash2, Scale } from 'lucide-react';
 import { usePcsFatores } from '@/hooks/usePcs';
@@ -11,7 +12,12 @@ export function PcsFatoresTab({ planoId }: { planoId: string | null }) {
   const { fatores, isLoading, excluir } = usePcsFatores(planoId);
 
   if (!planoId) return <p className="p-6 text-sm text-muted-foreground">Selecione um plano para ver os fatores.</p>;
-  if (isLoading) return <div className="flex justify-center p-8"><Spinner size="lg" /></div>;
+  if (isLoading)
+    return (
+      <div className="flex justify-center p-8">
+        <Spinner size="lg" />
+      </div>
+    );
 
   const pontosMax = fatores.reduce((acc, f) => {
     const graus = parseGraus(f.graus);
@@ -23,7 +29,8 @@ export function PcsFatoresTab({ planoId }: { planoId: string | null }) {
     <div className="space-y-4">
       <div className="flex items-center gap-2 text-sm text-muted-foreground">
         <Scale className="h-4 w-4" />
-        Pontuação máxima possível: <strong className="text-foreground">{pontosMax.toLocaleString('pt-BR')}</strong> pontos
+        Pontuação máxima possível: <strong className="text-foreground">{pontosMax.toLocaleString('pt-BR')}</strong>{' '}
+        pontos
       </div>
 
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
@@ -37,16 +44,26 @@ export function PcsFatoresTab({ planoId }: { planoId: string | null }) {
                   {fator.descricao && <p className="mt-1 text-xs text-muted-foreground">{fator.descricao}</p>}
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
-                  <Badge variant="outline" className="text-[10px]">Peso {Number(fator.peso)}</Badge>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={`Remover fator ${fator.nome}`}
-                    className="h-8 w-8"
-                    onClick={() => excluir.mutate(fator.id)}
-                  >
-                    <Trash2 className="h-4 w-4 text-destructive" />
-                  </Button>
+                  <Badge variant="outline" className="text-[10px]">
+                    Peso {Number(fator.peso)}
+                  </Badge>
+                  <ConfirmDialog
+                    trigger={
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Remover fator ${fator.nome}`}
+                        className="h-8 w-8"
+                      >
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                      </Button>
+                    }
+                    titulo={`Remover o fator ${fator.nome}?`}
+                    descricao="Sai da pontuação dos cargos. Sem volta."
+                    textoConfirmar="Remover"
+                    onConfirm={() => excluir.mutateAsync(fator.id)}
+                    pendente={excluir.isPending}
+                  />
                 </div>
               </CardHeader>
               <CardContent className="flex flex-wrap gap-2">

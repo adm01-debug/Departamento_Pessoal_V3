@@ -171,6 +171,7 @@ describe('RewardsSimulator', () => {
 
     fireEvent.click(screen.getByRole('button', { name: `Ações de ${CENARIO.nome}` }));
     fireEvent.click(screen.getByRole('button', { name: /Excluir cenário/ }));
+    fireEvent.click(document.querySelector('[data-confirmacao-destrutiva]') as HTMLElement);
 
     expect(premiacoesService.excluirCenariosROI).toHaveBeenCalledWith(['cen-001']);
   });

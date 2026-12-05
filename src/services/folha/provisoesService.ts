@@ -57,11 +57,11 @@ export const provisoesService = {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     if (!competencia) throw new Error('competência obrigatória');
 
-    const { data: colaboradores, error } = await supabase
-      .from('colaboradores')
-      .select('id, salario_base, nome_completo')
-      .eq('empresa_id', empresaId)
-      .eq('status', 'ativo');
+    // Provisao e salario x 1/12 + terco: precisa do valor real.
+    const { data: rh, error } = await supabase.rpc('rpc_colaboradores_rh', {
+      _empresa_id: empresaId,
+    });
+    const colaboradores = rh?.filter((c) => c.status === 'ativo');
 
     if (error) throw error;
     if (!colaboradores) return undefined;

@@ -2,7 +2,6 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import { HelmetProvider } from 'react-helmet-async';
-import * as Sentry from '@sentry/react';
 import { QueryProvider, ThemeProvider, ToastProvider } from '@/providers';
 import { AuthProvider, NotificationProvider, EmpresaProvider } from '@/contexts';
 import { ErrorBoundary } from '@/errors';
@@ -10,56 +9,82 @@ import { loggerService } from '@/services/loggerService';
 import App from './App';
 import './index.css';
 
+// Sentry entra por `import()`: o SDK (core + browser + replay + feedback +
+// conventions) é ~1,7 MB de fonte e estava no caminho crítico do primeiro
+// paint — sozinho era 85 KB do chunk de entrada acima do teto do orçamento.
+// O erro de boot continua coberto: quem executa ANTES deste import falha
+// dentro do `main.tsx`, que o relatório do GitHub Actions/vite já registra.
 if (import.meta.env.PROD && import.meta.env.VITE_SENTRY_DSN) {
-  Sentry.init({
-    dsn: import.meta.env.VITE_SENTRY_DSN,
-    // P3-053: release tracking + source maps upload
-    release: import.meta.env.VITE_SENTRY_RELEASE ?? 'dp-v2@unknown',
-    environment: import.meta.env.MODE,
-    integrations: [Sentry.browserTracingIntegration(), Sentry.replayIntegration()],
-    tracesSampleRate: 0.1,
-    replaysSessionSampleRate: 0.1,
-    replaysOnErrorSampleRate: 1.0,
-    // P3-053: beforeSend — filtra erros de bots e browsers de teste antes do capture
-    beforeSend(event) {
-      // Erros de bots, scrapers e browsers headless que enviam eventos falsos
-      if (typeof navigator !== 'undefined' && navigator.userAgent === '') return null;
-      // Erros conhecidos de extensões/chrome-devtools (ruído)
-      const chromeExtPatterns = ['chrome-extension://', 'moz-extension://', 'safari-extension://', 'webkit-masked-url'];
-      const reqUrl = event.request?.url ?? '';
-      if (chromeExtPatterns.some((p: string) => reqUrl.includes(p))) return null;
-      // Eventos sem exception values (podem ser eventos de rede ou custom)
-      if (!event.exception?.values?.length) return event;
-      // Erros de extensões Chrome/Firefox/Safari: filtra via frames
-      // Exception.stack não existe no tipo — o caminho correto é stacktrace.frames
-      const firstExc = event.exception.values[0];
-      const extFrames = firstExc?.stacktrace?.frames?.filter(
-        (f) =>
-          f?.filename?.includes('extensions/') ||
-          f?.filename?.includes('chrome-extension') ||
-          f?.filename?.includes('moz-extension')
-      );
-      if (extFrames?.length) return null;
-      return event;
-    },
-    // Tags globais para filtragem no dashboard Sentry
-    initialScope: {
-      tags: {
-        component: 'frontend',
-        app: 'departamento-pessoal-v2',
-        tenant_isolation: 'enforced',
-      },
-    },
-    // Filtra erros esperados de bots/scanners
-    ignoreErrors: [
-      'ResizeObserver loop limit exceeded',
-      'NetworkError when attempting to fetch resource',
-      'Failed to fetch',
-      'No unique DOM nodes matched',
-      'net::ERR_NAME_NOT_RESOLVED',
-      'net::ERR_INTERNET_DISCONNECTED',
-    ],
-  });
+  void import('@sentry/react')
+    .then((Sentry) => {
+      Sentry.init({
+        dsn: import.meta.env.VITE_SENTRY_DSN,
+        // P3-053: release tracking + source maps upload
+        release: import.meta.env.VITE_SENTRY_RELEASE ?? 'dp-v2@unknown',
+        environment: import.meta.env.MODE,
+        // QA-047: mascara explicita. O padrao do SDK depende da versao instalada
+        // (@sentry/react 11.13.0); explicito e verificavel, herdado nao. As telas
+        // deste produto mostram CPF, salario e dados bancarios.
+        integrations: [
+          Sentry.browserTracingIntegration(),
+          Sentry.replayIntegration({
+            maskAllText: true,
+            maskAllInputs: true,
+            blockAllMedia: true,
+          }),
+        ],
+        tracesSampleRate: 0.1,
+        replaysSessionSampleRate: 0.1,
+        replaysOnErrorSampleRate: 1.0,
+        // P3-053: beforeSend — filtra erros de bots e browsers de teste antes do capture
+        beforeSend(event) {
+          // Erros de bots, scrapers e browsers headless que enviam eventos falsos
+          if (typeof navigator !== 'undefined' && navigator.userAgent === '') return null;
+          // Erros conhecidos de extensões/chrome-devtools (ruído)
+          const chromeExtPatterns = [
+            'chrome-extension://',
+            'moz-extension://',
+            'safari-extension://',
+            'webkit-masked-url',
+          ];
+          const reqUrl = event.request?.url ?? '';
+          if (chromeExtPatterns.some((p: string) => reqUrl.includes(p))) return null;
+          // Eventos sem exception values (podem ser eventos de rede ou custom)
+          if (!event.exception?.values?.length) return event;
+          // Erros de extensões Chrome/Firefox/Safari: filtra via frames
+          // Exception.stack não existe no tipo — o caminho correto é stacktrace.frames
+          const firstExc = event.exception.values[0];
+          const extFrames = firstExc?.stacktrace?.frames?.filter(
+            (f) =>
+              f?.filename?.includes('extensions/') ||
+              f?.filename?.includes('chrome-extension') ||
+              f?.filename?.includes('moz-extension')
+          );
+          if (extFrames?.length) return null;
+          return event;
+        },
+        // Tags globais para filtragem no dashboard Sentry
+        initialScope: {
+          tags: {
+            component: 'frontend',
+            app: 'departamento-pessoal-v2',
+            tenant_isolation: 'enforced',
+          },
+        },
+        // Filtra erros esperados de bots/scanners
+        ignoreErrors: [
+          'ResizeObserver loop limit exceeded',
+          'NetworkError when attempting to fetch resource',
+          'Failed to fetch',
+          'No unique DOM nodes matched',
+          'net::ERR_NAME_NOT_RESOLVED',
+          'net::ERR_INTERNET_DISCONNECTED',
+        ],
+      });
+    })
+    .catch(() => {
+      // Observabilidade indisponível não pode impedir o app de abrir.
+    });
 }
 
 // console.error e console.warn ficam em produção (P3-053): o loggerService grava avisos/erros
@@ -133,9 +158,13 @@ if (import.meta.env.PROD) {
       blocked: e.blockedURI,
       source: e.sourceFile ? `${e.sourceFile}:${e.lineNumber}` : undefined,
     };
-    if (typeof Sentry !== 'undefined' && Sentry.captureMessage) {
-      Sentry.captureMessage(`CSP violation: ${e.violatedDirective}`, { level: 'warning', extra: payload });
-    }
+    // O SDK é carregado sob demanda: se ainda não chegou, a violação vai para
+    // o console (capturado pelo loggerService) em vez de sumir.
+    void import('@sentry/react')
+      .then((Sentry) =>
+        Sentry.captureMessage(`CSP violation: ${e.violatedDirective}`, { level: 'warning', extra: payload })
+      )
+      .catch(() => {});
   });
 }
 

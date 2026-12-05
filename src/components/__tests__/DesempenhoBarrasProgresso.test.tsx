@@ -72,12 +72,13 @@ import {
 } from '../avaliacao/barraProgressoAnim';
 import { BarraProgresso } from '../avaliacao/barraProgresso';
 import { CicloAtivoPanel } from '../avaliacao/CicloAtivoPanel';
+import { BARRA_PROGRESSO_DURACAO_S } from '../ui/progressMotion';
 
 describe('barra de progresso — paridade com "Amplitude de Liderança"', () => {
   it('a régua do módulo é, número por número, a do card de referência', () => {
-    // O card "Amplitude de Liderança" (Dashboard Executivo, onda posterior)
-    // anima: duration 0.6s, delay 0.15 + índice × 0.1, ease 'easeOut'.
-    expect(BARRA_DURACAO_S).toBe(0.6);
+    // O card "Amplitude de Liderança" (Dashboard Executivo) anima a régua
+    // global: `BARRA_PROGRESSO_DURACAO_S`, delay 0.15 + índice × 0.1, 'easeOut'.
+    expect(BARRA_DURACAO_S).toBe(BARRA_PROGRESSO_DURACAO_S);
     expect(BARRA_ATRASO_S).toBe(0.15);
     expect(BARRA_ATRASO_POR_INDICE_S).toBe(0.1);
     expect(BARRA_EASE).toBe('easeOut');
@@ -94,7 +95,7 @@ describe('barra de progresso — paridade com "Amplitude de Liderança"', () => 
     expect(propsBarraProgresso(75, 0)).toEqual({
       initial: { width: 0 },
       animate: { width: '75%' },
-      transition: { duration: 0.6, delay: 0.15, ease: 'easeOut' },
+      transition: { duration: BARRA_PROGRESSO_DURACAO_S, delay: 0.15, ease: 'easeOut' },
     });
     expect((propsBarraProgresso(30, 3).transition as { delay: number }).delay).toBeCloseTo(0.45, 5);
   });
@@ -124,7 +125,9 @@ describe('barra de progresso — paridade com "Amplitude de Liderança"', () => 
 
     const preenchimento = container.querySelector('[data-animate]') as HTMLElement;
     expect(preenchimento.getAttribute('data-animate')).toBe('{"width":"63%"}');
-    expect(preenchimento.getAttribute('data-transition')).toBe('{"duration":0.6,"delay":0.35,"ease":"easeOut"}');
+    expect(preenchimento.getAttribute('data-transition')).toBe(
+      JSON.stringify({ duration: BARRA_PROGRESSO_DURACAO_S, delay: 0.35, ease: 'easeOut' })
+    );
     expect(preenchimento.className).toContain('from-primary/70');
   });
 });
@@ -172,7 +175,9 @@ describe('trilha do ciclo — sem progresso inventado', () => {
       (el) => el.getAttribute('data-animate') === '{"width":"63%"}'
     ) as HTMLElement;
     expect(barra).toBeTruthy();
-    expect(barra.getAttribute('data-transition')).toBe('{"duration":0.6,"delay":0.15,"ease":"easeOut"}');
+    expect(barra.getAttribute('data-transition')).toBe(
+      JSON.stringify({ duration: BARRA_PROGRESSO_DURACAO_S, delay: 0.15, ease: 'easeOut' })
+    );
     // 63% cai na faixa média da escala do módulo (lime profundo → lime).
     expect(barra.className).toContain('from-primary/70');
     expect(barra.className).toContain('rounded-full');

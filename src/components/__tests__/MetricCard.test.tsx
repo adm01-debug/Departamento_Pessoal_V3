@@ -132,13 +132,10 @@ describe('MetricCard', () => {
     expect(container.querySelector('[class*="bg-destructive/10"]')).not.toBeNull();
   });
 
-  it('vividRed usa a forma com valor arbitrario (o token curto nao existe no tema)', () => {
-    // `--destructive-vivid` esta em src/index.css mas NAO em
-    // tailwind.config.js: `text-destructive-vivid` nao geraria CSS nenhum.
+  it('vividRed usa o token nomeado (registrado no @theme do index.css)', () => {
+    // `--color-destructive-vivid` esta no `@theme`: a classe nomeada gera CSS.
     const { container } = render(<MetricCard title="Canceladas" value="2" icon={Users} tone="destructive" vividRed />);
-    const html = container.innerHTML;
-    expect(html).toContain('hsl(var(--destructive-vivid))');
-    expect(html).not.toContain('text-destructive-vivid');
+    expect(container.innerHTML).toContain('text-destructive-vivid');
   });
 
   it('repassa decimals ao AnimatedNumber (KPI monetario com centavos)', () => {

@@ -1,22 +1,11 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
-  Legend,
-} from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, PieChart, Pie, Cell, Legend } from 'recharts';
 import { format, eachMonthOfInterval, subMonths } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { User, Calendar, AlertCircle } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import type { Ferias } from '@/types/entities';
+import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 
 interface FeriasDashboardProps {
   data: Ferias[];
@@ -83,7 +72,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
                 tick={{ fill: 'currentColor', opacity: 0.6 }}
               />
               <YAxis fontSize={11} tickLine={false} axisLine={false} tick={{ fill: 'currentColor', opacity: 0.6 }} />
-              <Tooltip
+              <TooltipGrafico
                 contentStyle={{
                   borderRadius: '16px',
                   border: '1px solid rgba(0,0,0,0.05)',
@@ -112,7 +101,7 @@ export function FeriasDashboard({ data }: FeriasDashboardProps) {
                   <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                 ))}
               </Pie>
-              <Tooltip
+              <TooltipGrafico
                 contentStyle={{ borderRadius: '12px', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.1)' }}
               />
               <Legend verticalAlign="bottom" height={36} />

@@ -1,4 +1,12 @@
 // Cálculos de rescisão, provisões e encargos
+//
+// QA 185: as cópias de regra de rescisão saíram daqui — quem roda de verdade:
+// multa FGTS 40%/20%, aviso indenizado e multa do art. 477 -> `calcularRescisao`
+// em `@/utils/rescisaoCalc` (motor único, campos `multaFGTS`/`avisoIndenizado`/
+// `multa477`); provisões de férias e 13º -> edge `calcular-provisoes`
+// (`replace_monthly_provisions`); margem consignável -> `MARGEM_CONSIGNAVEL_TELA`
+// em `NewLoanDialog.tsx` + trigger `trg_consignado_valida_margem`.
+// `calcularPLR` FICA: não há par vivo (nenhuma tela, folha ou edge calcula PLR).
 import { SALARIO_MINIMO_2026, FAIXAS_SEGURO_DESEMPREGO_2026, FAIXAS_PLR_2026 } from './tabelas';
 import { calcularINSS, calcularIRRF, calcularFGTS } from './impostos';
 import { calcularRescisaoCore } from '@/utils/rescisaoCalc';
@@ -72,12 +80,6 @@ export function calcularRescisao(params: {
   };
 }
 
-export function calcularAvisoPrevioIndenizado(salarioBase: number, anosServico: number) {
-  const dias = Math.min(90, 30 + anosServico * 3);
-  const valor = Math.trunc((salarioBase / 30) * dias * 100) / 100;
-  return { dias, valor };
-}
-
 export function calcularSeguroDesemprego(ultimosSalarios: number[], mesesVinculo = 0) {
   if (!ultimosSalarios.length) return { valorParcela: SALARIO_MINIMO_2026, parcelas: 3 };
   const media = ultimosSalarios.reduce((a, b) => a + b, 0) / ultimosSalarios.length;
@@ -89,39 +91,6 @@ export function calcularSeguroDesemprego(ultimosSalarios: number[], mesesVinculo
   valorParcela = Math.max(SALARIO_MINIMO_2026, Math.trunc(valorParcela * 100) / 100);
   const ref = mesesVinculo > 0 ? mesesVinculo : ultimosSalarios.length;
   return { valorParcela, parcelas: ref >= 24 ? 5 : ref >= 12 ? 4 : 3 };
-}
-
-export function calcularMultaFGTS(
-  saldoFGTS: number,
-  tipo: 'sem_justa_causa' | 'acordo_mutuo',
-  fgtsRescisao = 0
-): number {
-  const percentual = tipo === 'sem_justa_causa' ? 0.4 : 0.2;
-  return Math.trunc((saldoFGTS + fgtsRescisao) * percentual * 100) / 100;
-}
-
-// CLT Art. 477 §8°: multa de um salário mensal quando o empregador não quita as verbas rescisórias
-// no prazo legal (10 dias corridos para aviso prévio trabalhado; 1° dia útil para demissão imediata).
-// Retorna 0 quando o empregador não é o culpado pelo atraso (e.g., força maior, culpa do empregado).
-export function calcularMulta477(salarioBase: number, empregadorCulpado = false): number {
-  if (!empregadorCulpado) return 0;
-  return Math.trunc(salarioBase * 100) / 100;
-}
-
-export function calcularProvisaoFerias(salarioBase: number, mesesAquisitivo: number) {
-  const proporcional = (salarioBase / 12) * mesesAquisitivo;
-  const provisaoFerias = Math.trunc(proporcional * 100) / 100;
-  const provisaoTerco = Math.trunc((provisaoFerias / 3) * 100) / 100;
-  const provisaoEncargos = Math.trunc((provisaoFerias + provisaoTerco) * 0.3637 * 100) / 100;
-  const total = Math.trunc((provisaoFerias + provisaoTerco + provisaoEncargos) * 100) / 100;
-  return { provisaoFerias, provisaoTerco, provisaoEncargos, total };
-}
-
-export function calcularProvisao13(salarioBase: number, mesesTrabalhados: number) {
-  const provisao13 = Math.trunc((salarioBase / 12) * mesesTrabalhados * 100) / 100;
-  const provisaoEncargos = Math.trunc(provisao13 * 0.3637 * 100) / 100;
-  const total = Math.trunc((provisao13 + provisaoEncargos) * 100) / 100;
-  return { provisao13, provisaoEncargos, total };
 }
 
 export function calcularEncargos(salarioBase: number, percentualRAT = 0.03, percentualTerceiros = 0.058) {
@@ -150,13 +119,6 @@ export function calcularEncargos(salarioBase: number, percentualRAT = 0.03, perc
 
 export function calcularProRata(salarioBase: number, diasTrabalhados: number): number {
   return Math.trunc((salarioBase / 30) * diasTrabalhados * 100) / 100;
-}
-
-export function calcularMargemConsignado(salarioLiquido: number) {
-  return {
-    margemTotal: Math.trunc(salarioLiquido * 0.35 * 100) / 100,
-    margemCartao: Math.trunc(salarioLiquido * 0.05 * 100) / 100,
-  };
 }
 
 export function calcularPLR(valor: number) {

@@ -10,6 +10,7 @@
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
+import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { corsHeaders, createErrorResponse, validateRequest, enforceOrigin, handlePreflight } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
@@ -18,6 +19,8 @@ import { integrityHash } from '../_shared/integrityHash.ts';
 import { beginIdempotency, completeIdempotency, failIdempotency, extractIdempotencyKey } from '../_shared/idempotency.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { requireAal2 } from '../_shared/aal2.ts';
+import { captureException } from '../_shared/sentry.ts';
+import { tryWrite } from '../_shared/db-write.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
@@ -44,7 +47,15 @@ const BodySchema = z.object({
 
 
 
+// Contexto da reserva de idempotência desta requisição. Fica fora do try para
+// o catch externo poder liberar a chave (etapa 200 do QA).
+let idemId: string | null = null;
+let clienteAdmin: SupabaseClient | null = null;
+
 serve(async (req: Request): Promise<Response> => {
+  // reinício por requisição: o isolate é reaproveitado entre chamadas
+  idemId = null;
+  clienteAdmin = null;
   const __pf = handlePreflight(req); if (__pf) return __pf;
   const __og = enforceOrigin(req); if (__og) return __og;if (req.method !== 'POST') {
     return createErrorResponse('Method not allowed', 405, 'METHOD_NOT_ALLOWED');
@@ -80,6 +91,7 @@ serve(async (req: Request): Promise<Response> => {
     const admin = createClient(SUPABASE_URL, SERVICE_KEY, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
+    clienteAdmin = admin;
 
     // Rate limit — fechamento de folha é ação crítica: 5 req / min / usuário
     const { checkRateLimit, rateLimitResponse } = await import('../_shared/rateLimit.ts');
@@ -140,6 +152,10 @@ serve(async (req: Request): Promise<Response> => {
     // Claim only after every deterministic authorization/precondition check,
     // immediately before the optimistic business mutation.
     const idemKey = extractIdempotencyKey(req, body);
+    // Etapa 200 do QA (ER-29): guarda o id da reserva. Sem isto o catch
+    // externo devolvia 500 deixando a chave em 'in_progress', que o módulo
+    // trata como terminal — a mesma tentativa ficava bloqueada por 5 minutos
+    // e depois virava IDEMPOTENCY_STATE_INDETERMINATE, exigindo suporte.
     const idem = await beginIdempotency(admin, {
       endpoint: 'fechar-folha',
       key: idemKey,
@@ -150,6 +166,7 @@ serve(async (req: Request): Promise<Response> => {
     });
     if (idem.replay) return idem.replay;
     if (idem.conflict) return idem.conflict;
+    idemId = idem.id ?? null;
 
     // 7) Optimistic lock update
     const closedAt = new Date().toISOString();
@@ -221,16 +238,41 @@ serve(async (req: Request): Promise<Response> => {
       user_email: userEmail || null,
     });
     if (auditErr) {
-      // Reverter fechamento para preservar consistência da trilha
-      await admin.from('folhas_pagamento').update({
-        status: folha.status,
-        data_fechamento: null,
-        fechada_por: null,
-        version: folha.version,
-        updated_at: new Date().toISOString(),
-      }).eq('id', folhaId).eq('version', updated.version);
+      // Etapa 196 do QA (ER-16): a compensação era um `update` sem checagem e
+      // a resposta afirmava "fechamento revertido" mesmo se ele falhasse — a
+      // folha continuava fechada e o RH lia que não estava. O `.eq('version')`
+      // também precisa ser conferido: zero linhas afetadas (outra requisição
+      // já mudou a versão) é falha de reversão, não sucesso.
+      const reversao = await tryWrite('fechar-folha:reverter-fechamento', admin
+        .from('folhas_pagamento')
+        .update({
+          status: folha.status,
+          data_fechamento: null,
+          fechada_por: null,
+          version: folha.version,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', folhaId)
+        .eq('version', updated.version)
+        .select('id'));
+      const revertido = reversao.ok && Array.isArray(reversao.data) && reversao.data.length === 1;
       await failIdempotency(admin, idem.id);
-      return createErrorResponse('Auditoria falhou — fechamento revertido', 500, 'AUDIT_FAILED');
+      if (!revertido) {
+        captureException(
+          new Error(`Reversão do fechamento falhou: ${reversao.error ?? 'nenhuma linha afetada'}`),
+          { fn: 'fechar-folha', folha_id: folhaId, version: updated.version },
+        );
+        return createErrorResponse(
+          'A auditoria falhou e NÃO foi possível desfazer o fechamento. A folha pode estar fechada sem registro de auditoria — acione o suporte com o id da folha.',
+          500,
+          'ROLLBACK_FAILED',
+        );
+      }
+      return createErrorResponse(
+        'Auditoria falhou — o fechamento foi desfeito e a folha voltou ao estado anterior',
+        500,
+        'AUDIT_FAILED',
+      );
     }
 
     const okBody = {
@@ -244,6 +286,10 @@ serve(async (req: Request): Promise<Response> => {
     return jsonOk(okBody, 200, { 'X-Audit-Hash': auditHash });
   } catch (e) {
     console.error('[fechar-folha] erro inesperado:', (e as Error)?.message);
-    return createErrorResponse('Erro interno', 500, 'INTERNAL_ERROR');
+    // Liberar a chave: o erro inesperado acontece depois da reserva, e a
+    // reserva não pode sobreviver a ele. Vem depois das compensações da
+    // etapa 196, que já disseram na resposta se houve reversão.
+    if (idemId && clienteAdmin) await failIdempotency(clienteAdmin, idemId);
+    return createErrorResponse('Erro interno. Nenhuma nova tentativa de fechamento ficou bloqueada — verifique o estado da folha antes de repetir.', 500, 'INTERNAL_ERROR');
   }
 });

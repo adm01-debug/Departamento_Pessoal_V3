@@ -7,6 +7,8 @@ vi.mock('framer-motion', () => ({
     div: ({ children, ...props }: { children?: ReactNode; [key: string]: unknown }) => <div {...props}>{children}</div>,
   },
   AnimatePresence: ({ children }: { children?: ReactNode }) => <>{children}</>,
+  useInView: () => true,
+  useReducedMotion: () => true,
 }));
 
 vi.mock('sonner', () => ({

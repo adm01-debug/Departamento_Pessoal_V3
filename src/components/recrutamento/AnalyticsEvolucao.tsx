@@ -1,10 +1,12 @@
 import { useMemo, useState } from 'react';
-import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Area, CartesianGrid, ComposedChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { ChartNoAxesCombined } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { CandidaturaComRelacoes } from '@/types/recrutamento';
 import { construirEvolucao, type PontoEvolucao } from './analyticsComum';
 import { AnalyticsPainel } from './AnalyticsPainel';
+import { CLASSE_ENTRADA_TOOLTIP, TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { ClipRevelacaoGrafico } from '@/components/ui/revelacaoGrafico';
 
 /**
  * EVOLUÇÃO DE CANDIDATURAS — área (candidaturas) + linha (contratações).
@@ -26,7 +28,9 @@ type ItemTooltip = { name?: string; value?: number | string; color?: string };
 function TooltipEvolucao({ active, label, payload }: { active?: boolean; label?: string; payload?: ItemTooltip[] }) {
   if (!active || !payload || payload.length === 0) return null;
   return (
-    <div className="rounded-xl border border-border/60 bg-popover px-3 py-2 text-popover-foreground shadow-xl">
+    <div
+      className={`rounded-xl border border-border/60 bg-popover px-3 py-2 text-popover-foreground shadow-xl ${CLASSE_ENTRADA_TOOLTIP}`}
+    >
       <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">{label}</p>
       {payload.map((item) => (
         <p key={item.name} className="flex items-center gap-1.5 text-[11px] leading-relaxed">
@@ -111,6 +115,7 @@ export function AnalyticsEvolucao({
                   <stop offset="0%" stopColor="hsl(var(--info))" stopOpacity={0.28} />
                   <stop offset="100%" stopColor="hsl(var(--info))" stopOpacity={0} />
                 </linearGradient>
+                <ClipRevelacaoGrafico id="recrutamento-evolucao-reveal-clip" chave={serie.length} />
               </defs>
               <CartesianGrid strokeDasharray="4 4" vertical={false} stroke="hsl(var(--border))" />
               <XAxis
@@ -127,7 +132,7 @@ export function AnalyticsEvolucao({
                 allowDecimals={false}
                 tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
               />
-              <Tooltip
+              <TooltipGrafico
                 cursor={{ stroke: 'hsl(var(--info))', strokeDasharray: '4 4', strokeOpacity: 0.6 }}
                 content={<TooltipEvolucao />}
               />
@@ -141,16 +146,19 @@ export function AnalyticsEvolucao({
                 dot={{ r: 2, fill: 'hsl(var(--info))', strokeWidth: 0 }}
                 activeDot={{ r: 4, stroke: 'hsl(var(--card))', strokeWidth: 2 }}
                 isAnimationActive={false}
+                clipPath="url(#recrutamento-evolucao-reveal-clip)"
               />
-              <Line
+              <Area
                 type="monotone"
                 dataKey="contratacoes"
                 name="Contratações"
                 stroke="hsl(var(--success))"
                 strokeWidth={2}
+                fill="none"
                 dot={{ r: 2, fill: 'hsl(var(--success))', strokeWidth: 0 }}
                 activeDot={{ r: 4, stroke: 'hsl(var(--card))', strokeWidth: 2 }}
                 isAnimationActive={false}
+                clipPath="url(#recrutamento-evolucao-reveal-clip)"
               />
             </ComposedChart>
           </ResponsiveContainer>

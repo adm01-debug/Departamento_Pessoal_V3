@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
@@ -44,8 +45,14 @@ export default function ContratoTemplatesPage() {
 
   const previewHtml = useMemo(() => sanitizeContractHtml(openPreview?.corpo_html ?? ''), [openPreview]);
 
-  const onEdit = (t: ContratoTemplate) => { setForm(t); setOpenEditor(true); };
-  const onNew  = () => { setForm(EMPTY); setOpenEditor(true); };
+  const onEdit = (t: ContratoTemplate) => {
+    setForm(t);
+    setOpenEditor(true);
+  };
+  const onNew = () => {
+    setForm(EMPTY);
+    setOpenEditor(true);
+  };
 
   const insertPlaceholder = (k: string) => {
     setForm((f) => ({ ...f, corpo_html: (f.corpo_html ?? '') + ` {{${k}}}` }));
@@ -69,14 +76,18 @@ export default function ContratoTemplatesPage() {
             Templates parametrizáveis por tipo de contrato e cargo. Usados na geração automática no fluxo de admissão.
           </p>
         </div>
-        <Button onClick={onNew}><Plus className="h-4 w-4 mr-2" /> Novo modelo</Button>
+        <Button onClick={onNew}>
+          <Plus className="h-4 w-4 mr-2" /> Novo modelo
+        </Button>
       </div>
 
       <ContratosVencendoPanel />
       <ContratosAssinaturaKPICard />
 
       <Card>
-        <CardHeader><CardTitle>Biblioteca ({templates.length})</CardTitle></CardHeader>
+        <CardHeader>
+          <CardTitle>Biblioteca ({templates.length})</CardTitle>
+        </CardHeader>
         <CardContent>
           {isLoading ? (
             <p className="text-muted-foreground">Carregando…</p>
@@ -96,10 +107,29 @@ export default function ContratoTemplatesPage() {
                     {t.descricao && <p className="text-xs text-muted-foreground mt-1">{t.descricao}</p>}
                   </div>
                   <div className="flex items-center gap-1">
-                    <Button size="icon" variant="ghost" onClick={() => setOpenPreview(t)} aria-label="Pré-visualizar"><Eye className="h-4 w-4" /></Button>
-                    <Button size="icon" variant="ghost" onClick={() => onEdit(t)} aria-label="Editar"><Pencil className="h-4 w-4" /></Button>
-                    <Button size="icon" variant="ghost" onClick={() => duplicar.mutate(t.id)} aria-label="Nova versão"><Copy className="h-4 w-4" /></Button>
-                    <Button size="icon" variant="ghost" onClick={() => confirm('Excluir modelo?') && excluir.mutate(t.id)} aria-label="Excluir"><Trash2 className="h-4 w-4 text-destructive" /></Button>
+                    <Button size="icon" variant="ghost" onClick={() => setOpenPreview(t)} aria-label="Pré-visualizar">
+                      <Eye className="h-4 w-4" />
+                    </Button>
+                    <Button size="icon" variant="ghost" onClick={() => onEdit(t)} aria-label="Editar">
+                      <Pencil className="h-4 w-4" />
+                    </Button>
+                    <MutationButton
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => duplicar.mutate(t.id)}
+                      mutation={duplicar}
+                      aria-label="Nova versão"
+                    >
+                      <Copy className="h-4 w-4" />
+                    </MutationButton>
+                    <Button
+                      size="icon"
+                      variant="ghost"
+                      onClick={() => confirm('Excluir modelo?') && excluir.mutate(t.id)}
+                      aria-label="Excluir"
+                    >
+                      <Trash2 className="h-4 w-4 text-destructive" />
+                    </Button>
                   </div>
                 </div>
               ))}
@@ -111,7 +141,9 @@ export default function ContratoTemplatesPage() {
       {/* Editor */}
       <Dialog open={openEditor} onOpenChange={setOpenEditor}>
         <DialogContent className="max-w-4xl">
-          <DialogHeader><DialogTitle>{form.id ? 'Editar modelo' : 'Novo modelo'}</DialogTitle></DialogHeader>
+          <DialogHeader>
+            <DialogTitle>{form.id ? 'Editar modelo' : 'Novo modelo'}</DialogTitle>
+          </DialogHeader>
           <div className="grid md:grid-cols-2 gap-4">
             <div className="space-y-3">
               <div>
@@ -120,11 +152,18 @@ export default function ContratoTemplatesPage() {
               </div>
               <div>
                 <Label>Tipo</Label>
-                <Select value={form.tipo_contrato} onValueChange={(v) => setForm({ ...form, tipo_contrato: v as TipoContrato })}>
-                  <SelectTrigger><SelectValue /></SelectTrigger>
+                <Select
+                  value={form.tipo_contrato}
+                  onValueChange={(v) => setForm({ ...form, tipo_contrato: v as TipoContrato })}
+                >
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
                   <SelectContent>
                     {Object.entries(TIPO_CONTRATO_LABELS).map(([k, v]) => (
-                      <SelectItem key={k} value={k}>{v}</SelectItem>
+                      <SelectItem key={k} value={k}>
+                        {v}
+                      </SelectItem>
                     ))}
                   </SelectContent>
                 </Select>
@@ -137,7 +176,13 @@ export default function ContratoTemplatesPage() {
                 <Label>Variáveis disponíveis</Label>
                 <div className="flex flex-wrap gap-1 mt-1">
                   {PLACEHOLDERS.map((p) => (
-                    <Button key={p.key} size="sm" variant="outline" type="button" onClick={() => insertPlaceholder(p.key)}>
+                    <Button
+                      key={p.key}
+                      size="sm"
+                      variant="outline"
+                      type="button"
+                      onClick={() => insertPlaceholder(p.key)}
+                    >
                       {`{{${p.key}}}`}
                     </Button>
                   ))}
@@ -158,8 +203,12 @@ export default function ContratoTemplatesPage() {
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setOpenEditor(false)}>Cancelar</Button>
-            <Button onClick={handleSave} disabled={salvar.isPending}>{salvar.isPending ? 'Salvando…' : 'Salvar'}</Button>
+            <Button variant="outline" onClick={() => setOpenEditor(false)}>
+              Cancelar
+            </Button>
+            <Button onClick={handleSave} disabled={salvar.isPending}>
+              {salvar.isPending ? 'Salvando…' : 'Salvar'}
+            </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
@@ -167,8 +216,13 @@ export default function ContratoTemplatesPage() {
       {/* Preview */}
       <Dialog open={!!openPreview} onOpenChange={(o) => !o && setOpenPreview(null)}>
         <DialogContent className="max-w-3xl">
-          <DialogHeader><DialogTitle>Pré-visualização — {openPreview?.nome}</DialogTitle></DialogHeader>
-          <div className="border rounded p-4 bg-white text-black max-h-[70vh] overflow-auto" dangerouslySetInnerHTML={{ __html: previewHtml }} />
+          <DialogHeader>
+            <DialogTitle>Pré-visualização — {openPreview?.nome}</DialogTitle>
+          </DialogHeader>
+          <div
+            className="border rounded p-4 bg-white text-black max-h-[70vh] overflow-auto"
+            dangerouslySetInnerHTML={{ __html: previewHtml }}
+          />
         </DialogContent>
       </Dialog>
     </div>

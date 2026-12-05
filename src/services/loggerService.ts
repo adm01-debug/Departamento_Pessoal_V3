@@ -26,8 +26,13 @@ const IMMEDIATE_LEVELS = new Set<LogLevel>(['error', 'fatal']);
 
 const REDACTED = '[REDACTED]';
 const MAX_LOG_TEXT_LENGTH = 2_048;
+// QA-047: a lista nasceu de credenciais e identificadores, nao do inventario de
+// PII trabalhista. Salario, conta, agencia, PIS, CTPS, RG e biometria passam por
+// `context` rumo ao console, ao Sentry e a RPC `log_frontend_error` (que grava
+// no banco) -- nenhum deles tem formato distinguivel, entao so a CHAVE protege.
+// Termos amplos demais (`nome` sozinho) ficam de fora: redigir tudo inutiliza o log.
 const SENSITIVE_CONTEXT_KEY =
-  /(?:email|e_mail|password|senha|token|secret|authorization|cookie|api_?key|cpf|cnpj|phone|telefone|celular|endereco|address|user_?id|userid|refresh)/i;
+  /(?:email|e_mail|password|senha|token|secret|authorization|cookie|api_?key|cpf|cnpj|phone|telefone|celular|endereco|address|user_?id|userid|refresh|salario|remunerac|\bpis\b|\bctps|\brg\b|\bconta\b|conta_|\bagencia\b|\bbanco\b|banco_|\bpix\b|pix_|biometri|nome_completo|dependente)/i;
 const URL_CONTEXT_KEY = /(?:url|uri|href|link)$/i;
 const EMAIL_PATTERN = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
 const CPF_PATTERN = /\b\d{3}\.?\d{3}\.?\d{3}-?\d{2}\b/g;

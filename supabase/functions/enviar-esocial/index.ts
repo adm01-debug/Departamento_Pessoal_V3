@@ -55,6 +55,8 @@ function xmlEscape(v: unknown): string {
     .replace(/'/g, '&apos;');
 }
 const xe = xmlEscape;
+// QA-036: nome de tag eSocial só admite S-NNNN — o resto é descartado, nunca escapado.
+const NOME_TAG_INVALIDO = /[^A-Za-z0-9-]/g;
 
 serve(async (req: Request): Promise<Response> => {
   const preflight = handlePreflight(req);
@@ -300,6 +302,7 @@ function montarXMLEvento(
   const id = `ID1${cnpjRaw}${timestamp}`;
   const d = (dados ?? {}) as Record<string, unknown>;
 
+  // Conteúdo do evento — `tipo` só entra nos nomes de tag.
   let conteudoEvento: string;
   switch (tipo) {
     case 'S-1000':
@@ -330,11 +333,15 @@ function montarXMLEvento(
       conteudoEvento = `<dados><![CDATA[${JSON.stringify(dados ?? {}).replace(/]]>/g, ']]]]><![CDATA[>')}]]></dados>`;
   }
 
+  // QA-036: o identificador estrutural da tag é nome de elemento, não texto —
+  // qualquer valor fora de S-NNNN é descartado antes de entrar no XML.
+  const tagEvento = tipo.replace(NOME_TAG_INVALIDO, "");
+
   return `<?xml version="1.0" encoding="UTF-8"?>` +
     `<eSocial xmlns="http://www.esocial.gov.br/schema/evt/${xe(tipo)}/v_S_01_01_00">` +
-    `<evt${tipo.replace('-', '')} Id="${xe(id)}">` +
+    `<evt${tagEvento} Id="${xe(id)}">` +
     `<ideEvento><tpAmb>${xe(ambiente)}</tpAmb><procEmi>1</procEmi><verProc>LovableRealV28</verProc></ideEvento>` +
     `<ideEmpregador><tpInsc>1</tpInsc><nrInsc>${xe(cnpjRaw)}</nrInsc></ideEmpregador>` +
     conteudoEvento +
-    `</evt${tipo.replace('-', '')}></eSocial>`;
+    `</evt${tagEvento}></eSocial>`;
 }

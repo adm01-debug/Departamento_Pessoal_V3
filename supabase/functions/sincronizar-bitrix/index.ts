@@ -6,11 +6,20 @@ import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 import { safeFetch } from '../_shared/safe-fetch.ts';
 import { assertPublicHttpsUrl, UnsafeUrlError } from '../_shared/ssrf-guard.ts';
+import { sanitizarErro } from '../_shared/sanitize.ts';
 
 const BodySchema = z.object({
   action: z.enum(['sync_departamentos', 'sync_colaboradores', 'sync_cargos', 'sync_all', 'status']),
   empresaId: z.string().uuid().optional(),
 });
+
+// QA-040: o webhook do Bitrix24 carrega o token na propria URL
+// (`.../rest/<id>/<TOKEN>/`), e safeFetch poe a URL na mensagem de erro. Toda
+// mensagem de erro daqui passa por sanitizarErro antes de ir para o log
+// (`bitrix24_sync_logs.detalhes`) ou para a resposta HTTP.
+function mensagemErro(e: unknown): string {
+  return sanitizarErro(e instanceof Error ? e.message : 'unknown');
+}
 
 function jsonResponse(body: unknown, status = 200): Response {
   return new Response(JSON.stringify(body), {
@@ -135,7 +144,7 @@ serve(async (req: Request): Promise<Response> => {
         }
         results.departamentos = { processed: departments.length };
       } catch (e: unknown) {
-        results.departamentos = { error: e instanceof Error ? e.message : 'unknown' };
+        results.departamentos = { error: mensagemErro(e) };
         // Conta como processado-e-falho: sem isso, uma falha antes do loop de
         // itens (ex. webhook fora do ar) deixava totalProcessed em 0 e o
         // status final saía 207 (falha parcial) para um caso de falha total.
@@ -167,7 +176,7 @@ serve(async (req: Request): Promise<Response> => {
         }
         results.colaboradores = { processed: users.length };
       } catch (e: unknown) {
-        results.colaboradores = { error: e instanceof Error ? e.message : 'unknown' };
+        results.colaboradores = { error: mensagemErro(e) };
         totalErrors++;
         totalProcessed++;
       }
@@ -212,7 +221,7 @@ serve(async (req: Request): Promise<Response> => {
         }
         results.cargos = { processed: nomes.size };
       } catch (e: unknown) {
-        results.cargos = { error: e instanceof Error ? e.message : 'unknown' };
+        results.cargos = { error: mensagemErro(e) };
         totalErrors++;
         totalProcessed++;
       }
@@ -252,8 +261,10 @@ serve(async (req: Request): Promise<Response> => {
       allFailed ? 502 : partialFailure ? 207 : 200,
     );
   } catch (error: unknown) {
-    captureException(error, { fn: 'sincronizar-bitrix' });
-    const message = error instanceof Error ? error.message : 'Unknown error';
+    // A excecao crua carrega a URL do webhook (com o token) na mensagem e no
+    // stack: o Sentry/console recebe uma versao ja saneada pelo mesmo motivo.
+    const message = error instanceof Error ? sanitizarErro(error.message) : 'Unknown error';
+    captureException(new Error(message), { fn: 'sincronizar-bitrix' });
     return jsonResponse({ success: false, error: message }, 500);
   }
 });

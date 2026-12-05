@@ -7,7 +7,7 @@
     "itens_de_menu": 92,
     "urls_admin": 22,
     "urls_publicas": 7,
-    "hooks_distintos": 161,
+    "hooks_distintos": 171,
     "problemas": 0
   },
   "urls": [
@@ -1629,9 +1629,9 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
         "exames_agendamentos",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -1706,9 +1706,9 @@
         "sst_cat_dashboard"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
-        "sst_cat"
+        "sst_cat",
+        "v_colaboradores_pii_projetada"
       ],
       "imports_quebrados": []
     },
@@ -1792,8 +1792,8 @@
       ],
       "tabelas": [
         "clinicas_partners",
-        "colaboradores",
         "empresas",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -1882,8 +1882,8 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -1921,13 +1921,13 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
         "epis",
         "epis_entregas",
         "epis_fichas",
         "epis_fichas_assinaturas",
-        "epis_fichas_itens"
+        "epis_fichas_itens",
+        "v_colaboradores_pii_projetada"
       ],
       "imports_quebrados": []
     },
@@ -2004,11 +2004,12 @@
           "rotulo": "Operação (Painel)"
         }
       ],
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 5,
       "hooks": [],
       "buckets": [],
       "edges": [],
       "rpcs": [
+        "alert_stale_backup",
         "folha_conflict_stats",
         "get_cron_jobs_health",
         "get_dlq_stats",
@@ -2018,7 +2019,9 @@
         "resolve_security_alert",
         "search_audit_unified"
       ],
-      "tabelas": [],
+      "tabelas": [
+        "backup_logs"
+      ],
       "imports_quebrados": []
     },
     {
@@ -2061,8 +2064,8 @@
       ],
       "tabelas": [
         "afdt_divergencias",
-        "colaboradores",
-        "empresas"
+        "empresas",
+        "v_colaboradores_pii_projetada"
       ],
       "imports_quebrados": []
     },
@@ -2078,7 +2081,7 @@
           "rotulo": "Regimento Interno"
         }
       ],
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2185,7 +2188,7 @@
           "rotulo": "Telemetria"
         }
       ],
-      "arquivos_lidos": 7,
+      "arquivos_lidos": 8,
       "hooks": [],
       "buckets": [],
       "edges": [],
@@ -2207,7 +2210,7 @@
           "rotulo": "Admissões"
         }
       ],
-      "arquivos_lidos": 184,
+      "arquivos_lidos": 187,
       "hooks": [
         {
           "nome": "useAdmissaoWorkflow",
@@ -2274,6 +2277,7 @@
         "afastamentos",
         "comprovantes-despesas",
         "contratos-trabalho",
+        "documentos",
         "medidas-contestacoes",
         "medidas-disciplinares"
       ],
@@ -2311,10 +2315,12 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "admissao_anexar_documento_rh",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
@@ -2329,6 +2335,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -2347,9 +2354,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -2493,6 +2502,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_alertas_compensacao",
@@ -2536,7 +2546,7 @@
           "rotulo": "Afastamentos"
         }
       ],
-      "arquivos_lidos": 46,
+      "arquivos_lidos": 47,
       "hooks": [
         {
           "nome": "useAfastamentos",
@@ -2629,11 +2639,11 @@
       "tabelas": [
         "afastamentos",
         "cid10",
-        "colaboradores",
         "config_afastamentos",
         "documentos_afastamento",
         "empresas",
         "prorrogacoes_afastamento",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -2670,7 +2680,7 @@
           "rotulo": "Assinaturas"
         }
       ],
-      "arquivos_lidos": 95,
+      "arquivos_lidos": 110,
       "hooks": [
         {
           "nome": "useAdmissaoWorkflow",
@@ -2701,21 +2711,49 @@
         "afastamentos",
         "comprovantes-despesas",
         "contratos-trabalho",
+        "documentos",
         "medidas-contestacoes",
         "medidas-disciplinares"
       ],
       "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "alertas-dp",
+        "assinaturaDigital",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
         "calcular-provisoes",
+        "calcular-rescisao",
+        "criptografia",
         "enviar-email-admissao",
         "enviar-esocial",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
         "gerar-contrato-pdf",
+        "gerar-guias",
+        "gerar-holerite",
         "gerar-medida-disciplinar-pdf",
+        "healthcheck",
+        "importacao",
+        "limpeza",
+        "metricas",
+        "notificacao",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit",
+        "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "admissao_anexar_documento_rh",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
@@ -2730,6 +2768,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "listar_auditoria",
         "listar_historico_feedback",
@@ -2747,20 +2786,26 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
         "admissoes",
         "afastamentos",
+        "ajustes_ponto",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
         "beneficiarios_plano",
+        "beneficiarios_seguro",
         "beneficios",
         "beneficios_colaborador",
+        "bitrix24_config",
+        "bitrix24_sync_logs",
         "canal_etica",
         "catalogo_cursos",
         "certificados_digitais",
@@ -2769,6 +2814,7 @@
         "cnab_configuracoes",
         "cnab_itens",
         "cnab_remessas",
+        "colaborador_beneficios",
         "colaboradores",
         "competencias_config",
         "comunicados",
@@ -2786,13 +2832,19 @@
         "dependentes",
         "despesas",
         "despesas_aprovacoes_log",
+        "documento_templates",
+        "documentos_admissao",
         "documentos_afastamento",
+        "documentos_assinatura",
+        "documentos_colaborador",
         "empresas",
         "epis",
         "epis_entregas",
         "escalas_trabalho",
         "esocial_eventos",
+        "esocial_lotes",
         "esocial_transmissao_logs",
+        "eventos_variaveis",
         "faltas",
         "feedbacks_360",
         "feedbacks_360_aprovacoes_gestor",
@@ -2800,15 +2852,21 @@
         "feedbacks_360_validacoes_potencial",
         "ferias",
         "ferias_aprovacoes_log",
+        "ferias_solicitacoes",
         "folha_itens",
         "folhas_pagamento",
+        "historico_cargo",
         "historico_contratos",
+        "historico_ferias",
         "inscricoes_cursos",
         "jornadas",
         "jornadas_horarios",
         "lancamentos_contabeis",
+        "lancamentos_folha",
         "lgpd_consentimentos",
         "lgpd_solicitacoes",
+        "linhas_transporte",
+        "log_envio_relatorios",
         "medidas_disciplinares",
         "medidas_disciplinares_contestacao_anexos",
         "medidas_disciplinares_integracao",
@@ -2816,6 +2874,10 @@
         "metas_okrs",
         "notificacoes",
         "notificacoes_admissao",
+        "onboarding_colaborador",
+        "onboarding_tarefas",
+        "onboarding_template_tarefas",
+        "onboarding_templates",
         "pdi_plano_desenvolvimento",
         "periodos_aquisitivos",
         "periodos_ponto",
@@ -2830,14 +2892,36 @@
         "provisoes_mensais",
         "recargas_vale",
         "registros_ponto",
+        "relatorios_agendados",
+        "rubricas_folha",
+        "saved_filters",
+        "seguros_colaboradores",
         "solicitacoes_hora_extra",
         "treinamento_certificados",
         "treinamento_feedback",
         "treinamento_instancias",
+        "treinamento_participantes",
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
+        "vw_alertas_compensacao",
+        "vw_alertas_rh",
+        "vw_banco_horas_saldo",
+        "vw_batidas_dia",
+        "vw_batidas_resumo",
+        "vw_cadastro_incompleto",
+        "vw_colaboradores_completo",
+        "vw_dashboard_time",
+        "vw_faltas_mensal",
         "vw_feedbacks_360_versao",
+        "vw_ferias_resumo",
+        "vw_folha_ponto_mensal",
+        "vw_kpi_absenteismo",
+        "vw_kpi_beneficios_custo",
+        "vw_kpi_ponto_resumo",
+        "vw_kpi_turnover",
+        "vw_saldo_compensacao_mensal",
         "webhook_logs",
         "whatsapp_config",
         "whatsapp_mensagens_logs",
@@ -2928,8 +3012,8 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -3025,9 +3109,9 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
         "notificacoes",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -3061,7 +3145,7 @@
           "rotulo": "Avaliação & Performance"
         }
       ],
-      "arquivos_lidos": 221,
+      "arquivos_lidos": 224,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3147,6 +3231,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -3162,6 +3247,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -3180,9 +3266,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -3306,6 +3394,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -3328,7 +3417,7 @@
         "/backup"
       ],
       "menu": [],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3400,8 +3489,8 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -3418,7 +3507,7 @@
           "rotulo": "Banco de Horas"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 181,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3437,12 +3526,20 @@
           "arquivo": "src/hooks/index.ts"
         },
         {
+          "nome": "useEntradaCardConcluida",
+          "arquivo": "src/hooks/useEntradaCardConcluida.ts"
+        },
+        {
           "nome": "useGenericCrud",
           "arquivo": "src/hooks/useGenericCrud.ts"
         },
         {
           "nome": "useGrupo",
           "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useMovimentoReduzido",
+          "arquivo": "src/lib/motionMode.ts"
         },
         {
           "nome": "useOnMount",
@@ -3500,6 +3597,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -3515,6 +3613,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -3533,9 +3632,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -3659,6 +3760,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -3759,8 +3861,8 @@
       ],
       "tabelas": [
         "beneficios_colaborador",
-        "colaboradores",
         "empresas",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -3777,7 +3879,7 @@
           "rotulo": "Benefícios"
         }
       ],
-      "arquivos_lidos": 89,
+      "arquivos_lidos": 91,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3854,6 +3956,7 @@
         "enviar_avaliacao_ao_gestor",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -3872,6 +3975,7 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
         "validar_potencial_avaliacao"
@@ -3953,6 +4057,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "versao_banco",
         "vw_feedbacks_360_versao",
         "webhook_logs",
@@ -4055,6 +4160,7 @@
         "empresas",
         "historico_rescisoes",
         "notificacoes",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -4071,7 +4177,7 @@
           "rotulo": "Canal Contabilidade"
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 161,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4154,6 +4260,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -4169,6 +4276,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -4187,9 +4295,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -4316,6 +4426,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -4343,7 +4454,7 @@
           "rotulo": "Canal Ética"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 159,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4425,6 +4536,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -4440,6 +4552,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -4458,9 +4571,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -4584,6 +4699,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -4656,7 +4772,7 @@
           "rotulo": "Centros de Custo"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 159,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4738,6 +4854,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -4753,6 +4870,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -4771,9 +4889,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -4897,6 +5017,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -4937,7 +5058,7 @@
         "/colaboradores/:id"
       ],
       "menu": [],
-      "arquivos_lidos": 210,
+      "arquivos_lidos": 212,
       "hooks": [
         {
           "nome": "useAfastamentosRecentes",
@@ -5311,6 +5432,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -5326,6 +5448,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -5344,9 +5467,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -5478,6 +5603,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -5505,7 +5631,7 @@
           "rotulo": "Colaboradores"
         }
       ],
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 33,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5526,6 +5652,10 @@
         {
           "nome": "useGenericCrud",
           "arquivo": "src/hooks/useGenericCrud.ts"
+        },
+        {
+          "nome": "useMovimentoReduzido",
+          "arquivo": "src/lib/motionMode.ts"
         },
         {
           "nome": "usePDFExport",
@@ -5551,8 +5681,8 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
-        "empresas"
+        "empresas",
+        "v_colaboradores_pii_projetada"
       ],
       "imports_quebrados": []
     },
@@ -5564,7 +5694,7 @@
         "/colaboradores/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 166,
+      "arquivos_lidos": 168,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5662,6 +5792,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -5678,6 +5809,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -5696,9 +5828,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -5822,6 +5956,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -5849,7 +5984,7 @@
           "rotulo": "Comunicação"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 159,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5931,6 +6066,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -5946,6 +6082,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -5964,9 +6101,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -6090,6 +6229,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -6117,7 +6257,7 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 182,
+      "arquivos_lidos": 184,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6215,6 +6355,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -6232,6 +6373,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -6250,9 +6392,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -6400,6 +6544,7 @@
         "trilhas_cursos",
         "turnos",
         "user_mfa",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_alertas_compensacao",
@@ -6444,7 +6589,7 @@
           "rotulo": "Contabilidade"
         }
       ],
-      "arquivos_lidos": 88,
+      "arquivos_lidos": 90,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6521,6 +6666,7 @@
         "enviar_avaliacao_ao_gestor",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -6539,6 +6685,7 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
         "validar_potencial_avaliacao"
@@ -6619,6 +6766,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "versao_banco",
         "vw_feedbacks_360_versao",
         "webhook_logs",
@@ -6643,15 +6791,13 @@
           "arquivo": "src/hooks/useDocumentOCR.ts"
         }
       ],
-      "buckets": [
-        "documentos-admissao"
-      ],
+      "buckets": [],
       "edges": [
         "admissao-publica",
         "enviar-email-admissao",
         "enviar-esocial",
-        "process-document-ocr",
         "upload-certificado",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -6663,7 +6809,8 @@
         "fail_admission_esocial_event",
         "get_admissao_por_token",
         "log_frontend_error",
-        "registrar_auditoria"
+        "registrar_auditoria",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -6693,7 +6840,7 @@
           "rotulo": "Contratos Gerados"
         }
       ],
-      "arquivos_lidos": 9,
+      "arquivos_lidos": 10,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6725,11 +6872,11 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "contrato_templates",
         "contrato_token_eventos",
         "contratos_gerados",
-        "empresas"
+        "empresas",
+        "v_colaboradores_pii_projetada"
       ],
       "imports_quebrados": []
     },
@@ -6811,7 +6958,7 @@
           "rotulo": "Controle Acesso"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 159,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6893,6 +7040,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -6908,6 +7056,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -6926,9 +7075,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -7052,6 +7203,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -7079,7 +7231,7 @@
           "rotulo": "Convênios"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 159,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7161,6 +7313,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -7176,6 +7329,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -7194,9 +7348,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -7322,6 +7478,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -7349,7 +7506,7 @@
           "rotulo": "Dashboard Executivo"
         }
       ],
-      "arquivos_lidos": 41,
+      "arquivos_lidos": 43,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7449,7 +7606,6 @@
       ],
       "tabelas": [
         "afastamentos",
-        "colaboradores",
         "conformidade_ponto_logs",
         "desligamentos",
         "empresas",
@@ -7460,6 +7616,7 @@
         "pendencias",
         "personnel_budget",
         "solicitacoes_ajuste_ponto",
+        "v_colaboradores_pii_projetada",
         "versao_banco",
         "vw_kpi_absenteismo"
       ],
@@ -7477,7 +7634,7 @@
           "rotulo": "Dashboard"
         }
       ],
-      "arquivos_lidos": 55,
+      "arquivos_lidos": 59,
       "hooks": [
         {
           "nome": "useAlertasPreditivos",
@@ -7494,6 +7651,10 @@
         {
           "nome": "useEmpresaStore",
           "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useExecutiveKPIs",
+          "arquivo": "src/hooks/useExecutiveDashboard.ts"
         },
         {
           "nome": "useMorningBriefing",
@@ -7564,6 +7725,7 @@
       "rpcs": [
         "admin_associar_usuario_empresa",
         "get_my_user_empresas",
+        "get_personnel_cost_projection",
         "log_frontend_error",
         "record_pii_access",
         "set_own_default_empresa"
@@ -7579,7 +7741,6 @@
         "bitrix24_config",
         "bitrix24_sync_logs",
         "colaborador_beneficios",
-        "colaboradores",
         "config_afastamentos",
         "desligamentos",
         "documento_templates",
@@ -7594,6 +7755,7 @@
         "exames",
         "ferias",
         "ferias_solicitacoes",
+        "folha_itens",
         "folhas_pagamento",
         "historico_cargo",
         "historico_ferias",
@@ -7608,12 +7770,14 @@
         "onboarding_templates",
         "pendencias",
         "periodos_ponto",
+        "personnel_budget",
         "relatorios_agendados",
         "rubricas_folha",
         "saved_filters",
         "seguros_colaboradores",
         "solicitacoes_ajuste_ponto",
         "treinamento_participantes",
+        "v_colaboradores_pii_projetada",
         "versao_banco",
         "vw_alertas_compensacao",
         "vw_alertas_rh",
@@ -7679,8 +7843,8 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
-        "empresas"
+        "empresas",
+        "v_colaboradores_pii_projetada"
       ],
       "imports_quebrados": []
     },
@@ -7696,7 +7860,7 @@
           "rotulo": "Descontos & Consignados"
         }
       ],
-      "arquivos_lidos": 162,
+      "arquivos_lidos": 164,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7778,6 +7942,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -7793,6 +7958,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -7811,9 +7977,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "adiantamentos_salariais",
@@ -7939,6 +8107,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -8070,12 +8239,12 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "dependentes",
         "desligamentos",
         "empresas",
         "homologacoes_rescisao",
         "notificacoes",
+        "v_colaboradores_pii_projetada",
         "verbas_rescisorias",
         "versao_banco"
       ],
@@ -8093,7 +8262,7 @@
           "rotulo": "Despesas"
         }
       ],
-      "arquivos_lidos": 158,
+      "arquivos_lidos": 160,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8175,6 +8344,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -8190,6 +8360,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -8208,9 +8379,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -8334,6 +8507,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -8361,7 +8535,7 @@
           "rotulo": "Documentos"
         }
       ],
-      "arquivos_lidos": 93,
+      "arquivos_lidos": 95,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8447,6 +8621,7 @@
         "enviar_avaliacao_ao_gestor",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -8465,6 +8640,7 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
         "validar_potencial_avaliacao"
@@ -8546,6 +8722,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "versao_banco",
         "vw_feedbacks_360_versao",
         "webhook_logs",
@@ -8564,7 +8741,7 @@
         "/empresas/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 102,
+      "arquivos_lidos": 104,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8653,6 +8830,7 @@
         "enviar_avaliacao_ao_gestor",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -8671,6 +8849,7 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
         "validar_potencial_avaliacao"
@@ -8751,6 +8930,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "versao_banco",
         "vw_feedbacks_360_versao",
         "webhook_logs",
@@ -8805,7 +8985,7 @@
           "rotulo": "EPIs"
         }
       ],
-      "arquivos_lidos": 162,
+      "arquivos_lidos": 164,
       "hooks": [
         {
           "nome": "useAtualizarEpi",
@@ -8891,6 +9071,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -8906,6 +9087,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -8924,9 +9106,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -9050,6 +9234,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -9077,7 +9262,7 @@
           "rotulo": "Escalas"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 159,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9159,6 +9344,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -9174,6 +9360,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -9192,9 +9379,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -9319,6 +9508,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -9428,12 +9618,12 @@
       ],
       "tabelas": [
         "certificados_digitais",
-        "colaboradores",
         "configuracoes_esocial",
         "empresas",
         "esocial_eventos",
         "esocial_transmissao_logs",
         "folha_itens",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -9450,7 +9640,7 @@
           "rotulo": "Exames"
         }
       ],
-      "arquivos_lidos": 162,
+      "arquivos_lidos": 164,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9532,6 +9722,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -9547,6 +9738,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -9565,9 +9757,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -9692,6 +9886,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -9719,7 +9914,7 @@
           "rotulo": "Faltas"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 159,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9801,6 +9996,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -9816,6 +10012,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -9834,9 +10031,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -9960,6 +10159,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -10058,9 +10258,9 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
         "feriados",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -10077,7 +10277,7 @@
           "rotulo": "Férias"
         }
       ],
-      "arquivos_lidos": 187,
+      "arquivos_lidos": 189,
       "hooks": [
         {
           "nome": "useAlertasPagamentoD2",
@@ -10213,6 +10413,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -10229,6 +10430,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -10249,10 +10451,12 @@
         "registrar_comunicado_ferias_coletivas",
         "registrar_pagamento_ferias",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "solicitar_adiantamento_13_ferias",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -10378,6 +10582,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "v_ferias_alerta_pagamento_d2",
         "v_ferias_folha_reconciliacao",
         "valores_campos_customizados",
@@ -10449,10 +10654,10 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
         "ferias_programacao",
-        "periodos_aquisitivos"
+        "periodos_aquisitivos",
+        "v_colaboradores_pii_projetada"
       ],
       "imports_quebrados": []
     },
@@ -10468,7 +10673,7 @@
           "rotulo": "Bancário (CNAB/Pix)"
         }
       ],
-      "arquivos_lidos": 88,
+      "arquivos_lidos": 90,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10545,6 +10750,7 @@
         "enviar_avaliacao_ao_gestor",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -10563,6 +10769,7 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
         "validar_potencial_avaliacao"
@@ -10643,6 +10850,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "versao_banco",
         "vw_feedbacks_360_versao",
         "webhook_logs",
@@ -10665,7 +10873,7 @@
           "rotulo": "Compliance Folha"
         }
       ],
-      "arquivos_lidos": 28,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10716,7 +10924,6 @@
         "exportacao",
         "external-db-bridge",
         "fgts-digital",
-        "folha-metrics",
         "gerar-guias",
         "gerar-holerite",
         "healthcheck",
@@ -10738,8 +10945,8 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
+        "v_colaboradores_pii_projetada",
         "versao_banco",
         "vw_folha_compliance"
       ],
@@ -10752,7 +10959,7 @@
         "/folha/calcular"
       ],
       "menu": [],
-      "arquivos_lidos": 194,
+      "arquivos_lidos": 196,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10857,6 +11064,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -10872,6 +11080,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -10890,9 +11099,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "adiantamentos_salariais",
@@ -11025,6 +11236,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "vales_alimentacao",
         "vales_transporte",
         "valores_campos_customizados",
@@ -11146,6 +11358,7 @@
         "log_frontend_error",
         "next_cnab_sequencial",
         "registrar_auditoria",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa"
       ],
       "tabelas": [
@@ -11154,7 +11367,6 @@
         "cnab_configuracoes",
         "cnab_itens",
         "cnab_remessas",
-        "colaboradores",
         "contas_bancarias",
         "empresas",
         "emprestimos_consignados",
@@ -11170,6 +11382,7 @@
         "pix_lotes",
         "registros_ponto",
         "rubricas_folha",
+        "v_colaboradores_pii_projetada",
         "vales_alimentacao",
         "vales_transporte",
         "versao_banco"
@@ -11264,8 +11477,8 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -11355,11 +11568,11 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
         "folha_itens",
         "folhas_pagamento",
         "holerite_distribuicoes",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -11376,7 +11589,7 @@
           "rotulo": "Horas Extras"
         }
       ],
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 45,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11405,6 +11618,10 @@
         {
           "nome": "useHorasExtras",
           "arquivo": "src/hooks/useHorasExtras.ts"
+        },
+        {
+          "nome": "useMovimentoReduzido",
+          "arquivo": "src/lib/motionMode.ts"
         },
         {
           "nome": "useOnMount",
@@ -11457,9 +11674,9 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
         "solicitacoes_hora_extra",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -11552,105 +11769,107 @@
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa"
       ],
       "tabelas": [
         "colaboradores",
         "empresas",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
     },
-  {
-    "arquivo": "src/pages/IndicadoresPessoalPage.tsx",
-    "componente": "IndicadoresPessoalPage",
-    "urls": [
-      "/indicadores-pessoal"
-    ],
-    "menu": [
-      {
-        "grupo": "Principal",
-        "rotulo": "Indicadores de Pessoal"
-      }
-    ],
-    "arquivos_lidos": 24,
-    "hooks": [
-      {
-        "nome": "useAuth",
-        "arquivo": "src/contexts/AuthContext.tsx"
-      },
-      {
-        "nome": "useBackGesture",
-        "arquivo": "src/hooks/useBackGesture.ts"
-      },
-      {
-        "nome": "useEmpresas",
-        "arquivo": "src/hooks/useEmpresas.ts"
-      },
-      {
-        "nome": "useGrupo",
-        "arquivo": "src/hooks/useGrupo.ts"
-      },
-      {
-        "nome": "useIndicadoresPessoal",
-        "arquivo": "src/hooks/useIndicadoresPessoal.ts"
-      },
-      {
-        "nome": "useOnMount",
-        "arquivo": "src/hooks/useMountEffects.ts"
-      },
-      {
-        "nome": "usePWA",
-        "arquivo": "src/hooks/usePWA.ts"
-      },
-      {
-        "nome": "useSystemHealth",
-        "arquivo": "src/hooks/useSystemHealth.ts"
-      }
-    ],
-    "buckets": [],
-    "edges": [
-      "OCR",
-      "adiantamento-salarial",
-      "alertas-dp",
-      "assinaturaDigital",
-      "backup-automatico",
-      "cache",
-      "calcular-ferias",
-      "calcular-folha",
-      "calcular-rescisao",
-      "criptografia",
-      "enviar-relatorio",
-      "exportacao",
-      "external-db-bridge",
-      "fgts-digital",
-      "gerar-guias",
-      "gerar-holerite",
-      "healthcheck",
-      "importacao",
-      "limpeza",
-      "metricas",
-      "notificacao",
-      "processar-agendamentos",
-      "processar-ponto",
-      "rateLimit",
-      "sincronizar-bitrix"
-    ],
-    "rpcs": [
-      "admin_associar_usuario_empresa",
-      "get_indicadores_pessoal",
-      "get_my_user_empresas",
-      "get_security_alerts_summary",
-      "log_frontend_error",
-      "set_own_default_empresa"
-    ],
-    "tabelas": [
-      "colaboradores",
-      "empresas",
-      "versao_banco"
-    ],
-    "imports_quebrados": []
-  },
+    {
+      "arquivo": "src/pages/IndicadoresPessoalPage.tsx",
+      "componente": "IndicadoresPessoalPage",
+      "urls": [
+        "/indicadores-pessoal"
+      ],
+      "menu": [
+        {
+          "grupo": "Principal",
+          "rotulo": "Indicadores de Pessoal"
+        }
+      ],
+      "arquivos_lidos": 24,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/contexts/AuthContext.tsx"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useIndicadoresPessoal",
+          "arquivo": "src/hooks/useIndicadoresPessoal.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "alertas-dp",
+        "assinaturaDigital",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "criptografia",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "healthcheck",
+        "importacao",
+        "limpeza",
+        "metricas",
+        "notificacao",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit",
+        "sincronizar-bitrix"
+      ],
+      "rpcs": [
+        "admin_associar_usuario_empresa",
+        "get_indicadores_pessoal",
+        "get_my_user_empresas",
+        "get_security_alerts_summary",
+        "log_frontend_error",
+        "set_own_default_empresa"
+      ],
+      "tabelas": [
+        "empresas",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
+      ],
+      "imports_quebrados": []
+    },
     {
       "arquivo": "src/pages/IntegracoesPage.tsx",
       "componente": "IntegracoesPage",
@@ -11737,6 +11956,7 @@
         "processar-ponto",
         "rateLimit",
         "sincronizar-bitrix",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -11749,7 +11969,8 @@
         "log_frontend_error",
         "revogar_coletor_ponto",
         "set_own_default_empresa",
-        "vincular_funcionario_relogio"
+        "vincular_funcionario_relogio",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "ajustes_ponto",
@@ -11760,7 +11981,6 @@
         "cnab_configuracoes",
         "cnab_remessas",
         "colaborador_beneficios",
-        "colaboradores",
         "config_afastamentos",
         "documento_templates",
         "documentos_admissao",
@@ -11791,6 +12011,7 @@
         "saved_filters",
         "seguros_colaboradores",
         "treinamento_participantes",
+        "v_colaboradores_pii_projetada",
         "versao_banco",
         "vw_alertas_compensacao",
         "vw_alertas_rh",
@@ -11828,7 +12049,7 @@
           "rotulo": "Jornadas"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 159,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11918,6 +12139,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -11933,6 +12155,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -11951,9 +12174,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -12077,6 +12302,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -12104,7 +12330,7 @@
           "rotulo": "LGPD"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 159,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12190,6 +12416,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -12205,6 +12432,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -12223,9 +12451,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -12350,6 +12580,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -12452,7 +12683,7 @@
           "rotulo": "Lotações"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 159,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12534,6 +12765,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -12549,6 +12781,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -12567,9 +12800,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -12694,6 +12929,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -12721,7 +12957,7 @@
           "rotulo": "Medidas Disciplinares"
         }
       ],
-      "arquivos_lidos": 167,
+      "arquivos_lidos": 169,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12807,6 +13043,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -12822,6 +13059,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "get_user_roles",
@@ -12842,9 +13080,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -12968,6 +13208,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -12995,7 +13236,7 @@
           "rotulo": "Movimentações"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 159,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13077,6 +13318,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -13092,6 +13334,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -13110,9 +13353,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -13240,6 +13485,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -13284,7 +13530,6 @@
       ],
       "tabelas": [
         "ciclos_avaliacao",
-        "colaboradores",
         "competencias_config",
         "feedbacks_360",
         "feedbacks_360_aprovacoes_gestor",
@@ -13292,6 +13537,7 @@
         "feedbacks_360_validacoes_potencial",
         "metas_okrs",
         "pdi_plano_desenvolvimento",
+        "v_colaboradores_pii_projetada",
         "vw_feedbacks_360_versao"
       ],
       "imports_quebrados": []
@@ -13389,12 +13635,12 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
         "ferias",
         "historico_alertas",
         "notificacoes",
         "periodos_aquisitivos",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -13411,7 +13657,7 @@
           "rotulo": "Obrigações Fiscais"
         }
       ],
-      "arquivos_lidos": 165,
+      "arquivos_lidos": 167,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13493,6 +13739,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -13508,6 +13755,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -13526,9 +13774,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -13658,6 +13908,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -13773,11 +14024,11 @@
       ],
       "tabelas": [
         "admissoes",
-        "colaboradores",
         "empresas",
         "onboarding_kits",
         "profiles",
         "tarefas_onboarding",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -13865,9 +14116,9 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "departamentos",
         "empresas",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -13952,11 +14203,11 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
         "ferias",
         "folhas_pagamento",
         "provisoes_mensais",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -13973,7 +14224,7 @@
           "rotulo": "Pensões"
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 161,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14059,6 +14310,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -14074,6 +14326,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -14092,9 +14345,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -14219,6 +14474,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -14241,7 +14497,7 @@
         "/perfil"
       ],
       "menu": [],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 29,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14266,6 +14522,10 @@
         {
           "nome": "usePWA",
           "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSignedUrl",
+          "arquivo": "src/hooks/useSignedUrl.ts"
         },
         {
           "nome": "useSystemHealth",
@@ -14310,10 +14570,10 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
         "profiles",
         "push_subscriptions",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -14330,7 +14590,7 @@
           "rotulo": "Pesquisas Clima"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 167,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14355,6 +14615,10 @@
         {
           "nome": "useGrupo",
           "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useMovimentoReduzido",
+          "arquivo": "src/lib/motionMode.ts"
         },
         {
           "nome": "useOnMount",
@@ -14412,6 +14676,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -14427,6 +14692,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -14445,9 +14711,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -14571,6 +14839,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -14694,13 +14963,13 @@
       ],
       "tabelas": [
         "cargos",
-        "colaboradores",
         "empresas",
         "pcs_avaliacoes_cargo",
         "pcs_fatores",
         "pcs_grades",
         "pcs_pesquisa_salarial",
         "pcs_planos",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -14717,7 +14986,7 @@
           "rotulo": "Planos de Saúde"
         }
       ],
-      "arquivos_lidos": 167,
+      "arquivos_lidos": 169,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14803,6 +15072,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -14818,6 +15088,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -14836,9 +15107,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -14981,6 +15254,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_alertas_compensacao",
@@ -15054,7 +15328,8 @@
         "configuracoes_ponto",
         "empresas",
         "ponto_auditoria",
-        "registros_ponto"
+        "registros_ponto",
+        "v_colaboradores_pii_projetada"
       ],
       "imports_quebrados": []
     },
@@ -15070,7 +15345,7 @@
           "rotulo": "Ponto"
         }
       ],
-      "arquivos_lidos": 178,
+      "arquivos_lidos": 217,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15081,12 +15356,24 @@
           "arquivo": "src/hooks/useBackGesture.ts"
         },
         {
+          "nome": "useColaboradoresEquipePonto",
+          "arquivo": "src/hooks/usePontoDashboard.ts"
+        },
+        {
+          "nome": "useCrescimentoBarras",
+          "arquivo": "src/components/ui/crescimentoBarras.ts"
+        },
+        {
           "nome": "useEmpresa",
           "arquivo": "src/contexts/EmpresaContext.tsx"
         },
         {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/index.ts"
+        },
+        {
+          "nome": "useEntradaCardConcluida",
+          "arquivo": "src/hooks/useEntradaCardConcluida.ts"
         },
         {
           "nome": "useGenericCrud",
@@ -15097,8 +15384,24 @@
           "arquivo": "src/hooks/useGrupo.ts"
         },
         {
+          "nome": "useMediaQuery",
+          "arquivo": "src/hooks/useMediaQuery.ts"
+        },
+        {
+          "nome": "useMovimentoReduzido",
+          "arquivo": "src/lib/motionMode.ts"
+        },
+        {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePodeGerirPonto",
+          "arquivo": "src/hooks/usePontoDashboard.ts"
+        },
+        {
+          "nome": "usePontoGeofencing",
+          "arquivo": "src/hooks/usePontoGeofencing.ts"
         },
         {
           "nome": "usePontoOffline",
@@ -15109,8 +15412,16 @@
           "arquivo": "src/hooks/usePWA.ts"
         },
         {
+          "nome": "useRegistrosPontoEmpresa",
+          "arquivo": "src/hooks/usePontoDashboard.ts"
+        },
+        {
           "nome": "useServerValidation",
           "arquivo": "src/hooks/useServerValidation.ts"
+        },
+        {
+          "nome": "useSolicitacoesAjustePontoPendentes",
+          "arquivo": "src/hooks/usePontoDashboard.ts"
         },
         {
           "nome": "useSystemHealth",
@@ -15160,6 +15471,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -15177,6 +15489,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -15198,10 +15511,12 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
         "validar_potencial_avaliacao",
-        "verificar_espelho_ponto"
+        "verificar_espelho_ponto",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -15325,10 +15640,10 @@
         "treinamento_feedback",
         "treinamento_instancias",
         "treinamento_participantes",
-        "trilha_auditoria_ponto",
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -15356,7 +15671,7 @@
           "rotulo": "Meu Portal"
         }
       ],
-      "arquivos_lidos": 94,
+      "arquivos_lidos": 96,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15438,6 +15753,7 @@
         "enviar_avaliacao_ao_gestor",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -15456,6 +15772,7 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sst_regimento_assinar",
         "sugerir_proxima_medida",
@@ -15544,6 +15861,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "versao_banco",
         "vw_feedbacks_360_versao",
         "webhook_logs",
@@ -15566,7 +15884,7 @@
           "rotulo": "Premiações 10/10"
         }
       ],
-      "arquivos_lidos": 188,
+      "arquivos_lidos": 190,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15652,6 +15970,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -15686,9 +16005,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -15817,6 +16138,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -15911,9 +16233,9 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
         "promo_brindes",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -15930,7 +16252,7 @@
           "rotulo": "Provisões"
         }
       ],
-      "arquivos_lidos": 90,
+      "arquivos_lidos": 92,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16007,6 +16329,7 @@
         "enviar_avaliacao_ao_gestor",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -16025,6 +16348,7 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
         "validar_potencial_avaliacao"
@@ -16106,6 +16430,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "versao_banco",
         "vw_feedbacks_360_versao",
         "webhook_logs",
@@ -16128,7 +16453,7 @@
           "rotulo": "Recrutamento"
         }
       ],
-      "arquivos_lidos": 188,
+      "arquivos_lidos": 193,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16222,6 +16547,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -16237,6 +16563,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -16255,9 +16582,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -16386,6 +16715,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "vagas",
         "valores_campos_customizados",
         "versao_banco",
@@ -16414,7 +16744,7 @@
           "rotulo": "Relatórios"
         }
       ],
-      "arquivos_lidos": 35,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16498,7 +16828,6 @@
       ],
       "tabelas": [
         "admissoes",
-        "colaboradores",
         "desligamentos",
         "empresas",
         "ferias",
@@ -16506,6 +16835,7 @@
         "log_envio_relatorios",
         "notificacoes",
         "relatorios_agendados",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -16522,7 +16852,7 @@
           "rotulo": "Rubricas"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 159,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16604,6 +16934,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -16619,6 +16950,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -16637,9 +16969,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -16764,6 +17098,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -16795,6 +17130,10 @@
         {
           "nome": "useBackGesture",
           "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useEmpresa",
+          "arquivo": "src/contexts/EmpresaContext.tsx"
         },
         {
           "nome": "useEmpresas",
@@ -16856,12 +17195,12 @@
       ],
       "tabelas": [
         "blocked_ips",
-        "colaboradores",
         "empresas",
         "geo_blocked_attempts",
         "login_attempts",
         "rate_limit_logs",
         "security_alerts",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -16878,7 +17217,7 @@
           "rotulo": "Seguros de Vida"
         }
       ],
-      "arquivos_lidos": 167,
+      "arquivos_lidos": 169,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16964,6 +17303,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -16979,6 +17319,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -16997,9 +17338,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -17142,6 +17485,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_alertas_compensacao",
@@ -17185,7 +17529,7 @@
           "rotulo": "Sindicatos"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 159,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17267,6 +17611,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -17282,6 +17627,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -17300,9 +17646,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -17427,6 +17775,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -17462,7 +17811,7 @@
       "hooks": [
         {
           "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
+          "arquivo": "src/contexts/index.ts"
         },
         {
           "nome": "useBackGesture",
@@ -17535,13 +17884,13 @@
       ],
       "tabelas": [
         "asos",
-        "colaboradores",
         "empresas",
         "epis",
         "epis_entregas",
         "sst_incidentes",
         "sst_programas",
         "sst_riscos_ambientais",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -17558,7 +17907,7 @@
           "rotulo": "Times"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 159,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17640,6 +17989,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -17655,6 +18005,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -17673,9 +18024,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -17799,6 +18152,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -17826,7 +18180,7 @@
           "rotulo": "Treinamentos"
         }
       ],
-      "arquivos_lidos": 215,
+      "arquivos_lidos": 217,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17916,6 +18270,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -17931,6 +18286,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -17949,9 +18305,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -18077,6 +18435,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -18104,7 +18463,7 @@
           "rotulo": "Turnos & Escalas"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 179,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18123,6 +18482,10 @@
           "arquivo": "src/hooks/index.ts"
         },
         {
+          "nome": "useEntradaCardConcluida",
+          "arquivo": "src/hooks/useEntradaCardConcluida.ts"
+        },
+        {
           "nome": "useGenericCrud",
           "arquivo": "src/hooks/useGenericCrud.ts"
         },
@@ -18131,8 +18494,20 @@
           "arquivo": "src/hooks/useGrupo.ts"
         },
         {
+          "nome": "useMovimentoReduzido",
+          "arquivo": "src/lib/motionMode.ts"
+        },
+        {
+          "nome": "useNow",
+          "arquivo": "src/hooks/index.ts"
+        },
+        {
           "nome": "useOnMount",
           "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePermissions",
+          "arquivo": "src/hooks/usePermissions.ts"
         },
         {
           "nome": "usePWA",
@@ -18145,6 +18520,10 @@
         {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useTurnosEscalas",
+          "arquivo": "src/components/turnos/useTurnosEscalas.ts"
         }
       ],
       "buckets": [
@@ -18186,6 +18565,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -18201,6 +18581,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -18219,9 +18600,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -18318,6 +18701,7 @@
         "periodos_aquisitivos",
         "periodos_experiencia",
         "periodos_ponto",
+        "permissions",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
@@ -18345,6 +18729,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -18381,6 +18766,10 @@
         {
           "nome": "useBackGesture",
           "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useEmpresa",
+          "arquivo": "src/contexts/EmpresaContext.tsx"
         },
         {
           "nome": "useEmpresas",
@@ -18440,8 +18829,8 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -18458,7 +18847,7 @@
           "rotulo": "Vales"
         }
       ],
-      "arquivos_lidos": 157,
+      "arquivos_lidos": 159,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18540,6 +18929,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -18555,6 +18945,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -18573,9 +18964,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -18699,6 +19092,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "vales_alimentacao",
         "vales_transporte",
         "valores_campos_customizados",
@@ -18813,11 +19207,11 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
-        "colaboradores",
         "empresas",
         "promo_brindes",
         "times",
         "times_brindes",
+        "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
       "imports_quebrados": []
@@ -18834,7 +19228,7 @@
           "rotulo": "Workflows"
         }
       ],
-      "arquivos_lidos": 161,
+      "arquivos_lidos": 163,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18920,6 +19314,7 @@
         "sincronizar-bitrix",
         "upload-certificado",
         "validar-biometria",
+        "whatsapp-config",
         "whatsapp-send"
       ],
       "rpcs": [
@@ -18935,6 +19330,7 @@
         "fail_admission_esocial_event",
         "finalizar_feedback",
         "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "listar_auditoria",
@@ -18953,9 +19349,11 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
-        "validar_potencial_avaliacao"
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
         "admissao_tokens",
@@ -19079,6 +19477,7 @@
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
+        "v_colaboradores_pii_projetada",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -19250,6 +19649,7 @@
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
         "src/pages/ImportacaoPage.tsx",
+        "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
         "src/pages/LGPDPage.tsx",
@@ -19338,6 +19738,7 @@
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
         "src/pages/ImportacaoPage.tsx",
+        "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
         "src/pages/LGPDPage.tsx",
@@ -19448,6 +19849,12 @@
         "src/pages/HorasExtrasPage.tsx"
       ]
     },
+    "useColaboradoresEquipePonto": {
+      "arquivo": "src/hooks/usePontoDashboard.ts",
+      "telas": [
+        "src/pages/PontoPage.tsx"
+      ]
+    },
     "useColetoresPonto": {
       "arquivo": "src/hooks/useColetoresPonto.ts",
       "telas": [
@@ -19513,6 +19920,12 @@
       "arquivo": "src/hooks/useContratosVencendo.ts",
       "telas": [
         "src/pages/ContratoTemplatesPage.tsx"
+      ]
+    },
+    "useCrescimentoBarras": {
+      "arquivo": "src/components/ui/crescimentoBarras.ts",
+      "telas": [
+        "src/pages/PontoPage.tsx"
       ]
     },
     "useCriarASO": {
@@ -19694,11 +20107,13 @@
         "src/pages/RecrutamentoPage.tsx",
         "src/pages/RubricasPage.tsx",
         "src/pages/SSTPage.tsx",
+        "src/pages/SegurancaPage.tsx",
         "src/pages/SegurosVidaPage.tsx",
         "src/pages/SindicatosPage.tsx",
         "src/pages/TimesPage.tsx",
         "src/pages/TreinamentosPage.tsx",
         "src/pages/TurnosPage.tsx",
+        "src/pages/UsuariosPage.tsx",
         "src/pages/ValesPage.tsx",
         "src/pages/WorkflowsPage.tsx"
       ]
@@ -19772,6 +20187,7 @@
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
         "src/pages/ImportacaoPage.tsx",
+        "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
         "src/pages/LGPDPage.tsx",
@@ -19809,6 +20225,14 @@
         "src/pages/ValesPage.tsx",
         "src/pages/VinculosPromoPage.tsx",
         "src/pages/WorkflowsPage.tsx"
+      ]
+    },
+    "useEntradaCardConcluida": {
+      "arquivo": "src/hooks/useEntradaCardConcluida.ts",
+      "telas": [
+        "src/pages/BancoHorasPage.tsx",
+        "src/pages/PontoPage.tsx",
+        "src/pages/TurnosPage.tsx"
       ]
     },
     "useEntradaKanbanColuna": {
@@ -19866,7 +20290,8 @@
     "useExecutiveKPIs": {
       "arquivo": "src/hooks/useExecutiveDashboard.ts",
       "telas": [
-        "src/pages/DashboardExecutivoPage.tsx"
+        "src/pages/DashboardExecutivoPage.tsx",
+        "src/pages/DashboardPage.tsx"
       ]
     },
     "useFaltasColaborador": {
@@ -20039,6 +20464,7 @@
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
         "src/pages/ImportacaoPage.tsx",
+        "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
         "src/pages/LGPDPage.tsx",
@@ -20124,6 +20550,12 @@
         "src/pages/ColaboradorDetalhesPage.tsx"
       ]
     },
+    "useIndicadoresPessoal": {
+      "arquivo": "src/hooks/useIndicadoresPessoal.ts",
+      "telas": [
+        "src/pages/IndicadoresPessoalPage.tsx"
+      ]
+    },
     "useJornadaHorarios": {
       "arquivo": "src/hooks/useNovasTabelas.ts",
       "telas": [
@@ -20166,6 +20598,12 @@
         "src/pages/IntegracoesPage.tsx"
       ]
     },
+    "useMediaQuery": {
+      "arquivo": "src/hooks/useMediaQuery.ts",
+      "telas": [
+        "src/pages/PontoPage.tsx"
+      ]
+    },
     "useMedidasDisciplinaresColaborador": {
       "arquivo": "src/hooks/index.ts",
       "telas": [
@@ -20183,12 +20621,18 @@
       "telas": [
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
+        "src/pages/BancoHorasPage.tsx",
+        "src/pages/ColaboradoresPage.tsx",
         "src/pages/DashboardExecutivoPage.tsx",
         "src/pages/DashboardPage.tsx",
         "src/pages/DesligamentosPage.tsx",
+        "src/pages/HorasExtrasPage.tsx",
+        "src/pages/PesquisasClimaPage.tsx",
+        "src/pages/PontoPage.tsx",
         "src/pages/PremiacoesPage.tsx",
         "src/pages/RecrutamentoPage.tsx",
-        "src/pages/TreinamentosPage.tsx"
+        "src/pages/TreinamentosPage.tsx",
+        "src/pages/TurnosPage.tsx"
       ]
     },
     "useNotificacoes": {
@@ -20210,6 +20654,7 @@
       "telas": [
         "src/pages/LGPDPage.tsx",
         "src/pages/MedidasDisciplinaresPage.tsx",
+        "src/pages/TurnosPage.tsx",
         "src/pages/WorkflowsPage.tsx"
       ]
     },
@@ -20260,6 +20705,7 @@
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
         "src/pages/ImportacaoPage.tsx",
+        "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
         "src/pages/LGPDPage.tsx",
@@ -20366,6 +20812,7 @@
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
         "src/pages/ImportacaoPage.tsx",
+        "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
         "src/pages/LGPDPage.tsx",
@@ -20469,7 +20916,8 @@
     "usePermissions": {
       "arquivo": "src/hooks/usePermissions.ts",
       "telas": [
-        "src/pages/ColaboradorDetalhesPage.tsx"
+        "src/pages/ColaboradorDetalhesPage.tsx",
+        "src/pages/TurnosPage.tsx"
       ]
     },
     "usePiiMask": {
@@ -20492,6 +20940,18 @@
         "src/pages/RecrutamentoPage.tsx",
         "src/pages/RelatoriosPage.tsx",
         "src/pages/SegurosVidaPage.tsx"
+      ]
+    },
+    "usePodeGerirPonto": {
+      "arquivo": "src/hooks/usePontoDashboard.ts",
+      "telas": [
+        "src/pages/PontoPage.tsx"
+      ]
+    },
+    "usePontoGeofencing": {
+      "arquivo": "src/hooks/usePontoGeofencing.ts",
+      "telas": [
+        "src/pages/PontoPage.tsx"
       ]
     },
     "usePontoMelhorado": {
@@ -20561,6 +21021,12 @@
       "arquivo": "src/hooks/useVinculos.ts",
       "telas": [
         "src/pages/ColaboradorDetalhesPage.tsx"
+      ]
+    },
+    "useRegistrosPontoEmpresa": {
+      "arquivo": "src/hooks/usePontoDashboard.ts",
+      "telas": [
+        "src/pages/PontoPage.tsx"
       ]
     },
     "useRegistrosPontoSemana": {
@@ -20670,6 +21136,18 @@
         "src/pages/WorkflowsPage.tsx"
       ]
     },
+    "useSignedUrl": {
+      "arquivo": "src/hooks/useSignedUrl.ts",
+      "telas": [
+        "src/pages/PerfilPage.tsx"
+      ]
+    },
+    "useSolicitacoesAjustePontoPendentes": {
+      "arquivo": "src/hooks/usePontoDashboard.ts",
+      "telas": [
+        "src/pages/PontoPage.tsx"
+      ]
+    },
     "useSolicitarAdiantamento13": {
       "arquivo": "src/hooks/ferias/useAdiantamento13.ts",
       "telas": [
@@ -20741,6 +21219,7 @@
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
         "src/pages/ImportacaoPage.tsx",
+        "src/pages/IndicadoresPessoalPage.tsx",
         "src/pages/IntegracoesPage.tsx",
         "src/pages/JornadasPage.tsx",
         "src/pages/LGPDPage.tsx",
@@ -20820,6 +21299,12 @@
       "arquivo": "src/hooks/useDesenvolvimentoColaborador.ts",
       "telas": [
         "src/pages/ColaboradorDetalhesPage.tsx"
+      ]
+    },
+    "useTurnosEscalas": {
+      "arquivo": "src/components/turnos/useTurnosEscalas.ts",
+      "telas": [
+        "src/pages/TurnosPage.tsx"
       ]
     },
     "useValoresCamposCustomizados": {

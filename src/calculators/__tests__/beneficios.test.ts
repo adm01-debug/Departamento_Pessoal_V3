@@ -2,26 +2,23 @@ import { describe, it, expect } from 'vitest';
 import {
   calcularDecimo13,
   calcularFerias,
-  calcularHorasExtras,
+  calcularHorasExtrasComDsr,
   calcularDSR,
   calcularAdicionalNoturno,
   calcularPericulosidade,
   calcularInsalubridade,
   calcularDescontoVT,
   calcularPensaoAlimenticia,
-  calcularSalarioFamilia,
   calcularSalarioMaternidade,
   calcularAuxilioDoenca,
   calcularSobreaviso,
   calcularProntidao,
   calcularGratificacao,
   calcularComissao,
-  calcularBancoHoras,
   calcularMedias,
   calcularLiquido,
   calcularDiarias,
   calcularQuilometragem,
-  calcularEmprestimoConsignado,
   calcularAdicionalTransferencia,
 } from '../beneficios';
 
@@ -74,14 +71,14 @@ describe('calcularFerias', () => {
   });
 });
 
-describe('calcularHorasExtras', () => {
+describe('calcularHorasExtrasComDsr', () => {
   it('50% adicional adds 50% per hour', () => {
-    const result = calcularHorasExtras(3000, 10);
+    const result = calcularHorasExtrasComDsr(3000, 10);
     expect(result.valor50).toBeGreaterThan(0);
   });
 
   it('total = valor50 + valor100 + dsr', () => {
-    const result = calcularHorasExtras(3000, 10, 0);
+    const result = calcularHorasExtrasComDsr(3000, 10, 0);
     expect(result.totalComDsr).toBeCloseTo(result.total + result.dsr, 1);
   });
 });
@@ -100,7 +97,8 @@ describe('calcularDSR', () => {
 describe('calcularAdicionalNoturno', () => {
   it('computes 20% for default percentual', () => {
     const valorHora = 3000 / 220;
-    const expected = valorHora * 0.2 * 44;
+    // Etapa 134: hora noturna reduzida (52min30s) => fator 60/52,5.
+    const expected = valorHora * (60 / 52.5) * 0.2 * 44;
     expect(calcularAdicionalNoturno(3000, 44)).toBeCloseTo(expected, 1);
   });
 
@@ -146,16 +144,6 @@ describe('calcularPensaoAlimenticia', () => {
   it('calculates percentage of base', () => {
     expect(calcularPensaoAlimenticia(3000, 30)).toBeCloseTo(900, 1);
     expect(calcularPensaoAlimenticia(3000, 15)).toBeCloseTo(450, 1);
-  });
-});
-
-describe('calcularSalarioFamilia', () => {
-  it('returns 0 for high salary', () => {
-    expect(calcularSalarioFamilia(10000, 2)).toBe(0);
-  });
-
-  it('returns benefit for eligible salary', () => {
-    expect(calcularSalarioFamilia(1500, 1)).toBeGreaterThan(0);
   });
 });
 
@@ -205,18 +193,6 @@ describe('calcularComissao', () => {
   });
 });
 
-describe('calcularBancoHoras', () => {
-  it('calculates saldo correctly', () => {
-    const result = calcularBancoHoras(['10:00', '5:30'], ['2:00']);
-    expect(result.saldo).toBeGreaterThan(0);
-  });
-
-  it('formats saldo as hh:mm', () => {
-    const result = calcularBancoHoras(['08:00'], ['06:00']);
-    expect(result.saldoFormatado).toBe('2:00');
-  });
-});
-
 describe('calcularMedias', () => {
   it('returns correct average', () => {
     expect(calcularMedias([100, 200, 300])).toBeCloseTo(200, 1);
@@ -254,18 +230,6 @@ describe('calcularQuilometragem', () => {
 
   it('uses custom rate', () => {
     expect(calcularQuilometragem(100, 2.0)).toBeCloseTo(200, 1);
-  });
-});
-
-describe('calcularEmprestimoConsignado', () => {
-  it('margem is 35% of liquido', () => {
-    const result = calcularEmprestimoConsignado(3000, 500);
-    expect(result.margemDisponivel).toBeCloseTo(3000 * 0.35 - 500, 1);
-  });
-
-  it('margem never goes negative', () => {
-    const result = calcularEmprestimoConsignado(1000, 5000);
-    expect(result.margemDisponivel).toBe(0);
   });
 });
 

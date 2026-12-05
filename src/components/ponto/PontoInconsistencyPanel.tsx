@@ -177,7 +177,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
     runAction(inc, async () => {
       if (!inc.registro_id || !inc.empresa_id) throw new Error('Registro de ponto sem empresa vinculada.');
       const { data: colab, error } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('user_id')
         .eq('id', inc.colaborador_id)
         .eq('empresa_id', inc.empresa_id)

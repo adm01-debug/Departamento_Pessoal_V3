@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   FileText,
   DollarSign,
@@ -116,7 +117,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
       return;
     }
     try {
-      validateUploadFile(file, { maxSizeMB: 10 });
+      await validateUploadFile(file, { maxSizeMB: 10 });
     } catch (err) {
       toast.error(safeErrorMessage(err, 'Arquivo inválido.'));
       return;
@@ -371,16 +372,23 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
                     >
                       <Download className="h-4 w-4 text-muted-foreground hover:text-success" />
                     </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label="Excluir"
-                      className="h-8 w-8 rounded-lg"
-                      onClick={() => deleteMutation.mutate(doc)}
-                      title="Excluir"
-                    >
-                      <Trash2 className="h-4 w-4 text-muted-foreground hover:text-destructive" />
-                    </Button>
+                    <ConfirmDialog
+                      trigger={
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          aria-label="Excluir"
+                          className="h-8 w-8 rounded-lg"
+                          title="Excluir"
+                        >
+                          <Trash2 className="h-4 w-4 text-muted-foreground hover:text-destructive" />
+                        </Button>
+                      }
+                      titulo={`Excluir o documento ${doc.nome || doc.nome_arquivo || ''}?`}
+                      descricao="O arquivo sai do cofre de documentos e o RH não terá mais acesso a ele. Não há como desfazer."
+                      onConfirm={() => deleteMutation.mutate(doc)}
+                      pendente={deleteMutation.isPending}
+                    />
                   </div>
                 </div>
               ))}

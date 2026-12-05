@@ -1,17 +1,15 @@
-import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
-import { createClient } from "npm:@supabase/supabase-js@2.49.1";
-import { integrityHash, sha256Hex } from "../_shared/integrityHash.ts";
-import { verifyCsrf } from "../_shared/csrf.ts";
-import { captureException } from "../_shared/sentry.ts";
-import { corsHeaders, parseJsonBody } from "../_shared/contract.ts";
+import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
+import { createClient } from 'npm:@supabase/supabase-js@2.49.1';
+import { integrityHash, sha256Hex } from '../_shared/integrityHash.ts';
+import { verifyCsrf } from '../_shared/csrf.ts';
+import { captureException } from '../_shared/sentry.ts';
+import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
+import { separarTimestampDataHora } from '../_shared/timestamp.ts';
 import {
-  atrasoEmHoras,
-  JANELA_RETROATIVA_HORAS,
+  classificarTimestampOffline,
+  arredondarAtrasoHoras,
   LIMITE_ABSOLUTO_DIAS,
-  partirTimestamp,
-  precisaConferencia,
-  TOLERANCIA_FUTURO_MIN,
-} from "./janelaRetroativa.ts";
+} from '../_shared/janelaPontoOffline.ts';
 
 async function computeExpectedHash(payload: {
   colaborador_id: string;
@@ -49,14 +47,9 @@ function safeEqual(a: string, b: string): boolean {
 }
 
 serve(async (req: Request): Promise<Response> => {
-  if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
-  }
-  if (req.method !== "POST") {
-    return new Response(JSON.stringify({ error: "Method not allowed" }), {
-      headers: { ...corsHeaders, "Content-Type": "application/json" },
-      status: 405,
-    });
+  if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
+  if (req.method !== 'POST') {
+    return createErrorResponse('Method not allowed', 405, 'METHOD_NOT_ALLOWED', undefined, req);
   }
 
   try {
@@ -65,18 +58,9 @@ serve(async (req: Request): Promise<Response> => {
     if (!csrf.ok) return csrf.response!;
 
     // JWT auth obrigatória
-    const authHeader = req.headers.get("Authorization") ?? "";
-    if (!authHeader.startsWith("Bearer ")) {
-      return new Response(
-        JSON.stringify({
-          error: "Autenticação obrigatória",
-          code: "UNAUTHORIZED",
-        }),
-        {
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-          status: 401,
-        },
-      );
+    const authHeader = req.headers.get('Authorization') ?? '';
+    if (!authHeader.startsWith('Bearer ')) {
+      return createErrorResponse('Autenticação obrigatória', 401, 'UNAUTHORIZED', undefined, req);
     }
 
     const supabaseUrl = Deno.env.get("SUPABASE_URL") ?? "";
@@ -89,13 +73,7 @@ serve(async (req: Request): Promise<Response> => {
     });
     const { data: userData, error: userErr } = await userClient.auth.getUser();
     if (userErr || !userData?.user) {
-      return new Response(
-        JSON.stringify({ error: "Sessão inválida", code: "UNAUTHORIZED" }),
-        {
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-          status: 401,
-        },
-      );
+      return createErrorResponse('Sessão inválida', 401, 'UNAUTHORIZED', undefined, req);
     }
     const userId = userData.user.id;
 
@@ -109,30 +87,12 @@ serve(async (req: Request): Promise<Response> => {
 
     const { registros } = rawBody ?? {};
     if (!registros || !Array.isArray(registros) || registros.length === 0) {
-      return new Response(
-        JSON.stringify({
-          error: "Nenhum registro fornecido",
-          code: "VALIDATION_ERROR",
-        }),
-        {
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-          status: 422,
-        },
-      );
+      return createErrorResponse('Nenhum registro fornecido', 422, 'VALIDATION_ERROR', undefined, req);
     }
 
     // Cap batch size to prevent abuse
     if (registros.length > 100) {
-      return new Response(
-        JSON.stringify({
-          error: "Máximo 100 registros por lote",
-          code: "PAYLOAD_TOO_LARGE",
-        }),
-        {
-          headers: { ...corsHeaders, "Content-Type": "application/json" },
-          status: 413,
-        },
-      );
+      return createErrorResponse('Máximo 100 registros por lote', 413, 'PAYLOAD_TOO_LARGE', undefined, req);
     }
 
     const { checkRateLimit, rateLimitResponse } = await import(
@@ -211,28 +171,10 @@ serve(async (req: Request): Promise<Response> => {
     for (const reg of registros) {
       const derivedEmpresa = empresaPorColaborador.get(reg?.colaborador_id);
       if (!derivedEmpresa || reg?.empresa_id !== derivedEmpresa) {
-        return new Response(
-          JSON.stringify({
-            error: "Tenant do registro divergente",
-            code: "TENANT_MISMATCH",
-          }),
-          {
-            headers: { ...corsHeaders, "Content-Type": "application/json" },
-            status: 403,
-          },
-        );
+        return createErrorResponse('Tenant do registro divergente', 403, 'TENANT_MISMATCH', undefined, req);
       }
       if (!allowedEmpresas.has(derivedEmpresa) && !isGlobalAdmin) {
-        return new Response(
-          JSON.stringify({
-            error: "Sem acesso a esta empresa",
-            code: "FORBIDDEN",
-          }),
-          {
-            headers: { ...corsHeaders, "Content-Type": "application/json" },
-            status: 403,
-          },
-        );
+        return createErrorResponse('Sem acesso a esta empresa', 403, 'FORBIDDEN', undefined, req);
       }
     }
 
@@ -259,12 +201,10 @@ serve(async (req: Request): Promise<Response> => {
       error_count: number;
       rejected_invalid_hash: number;
       details: Array<{ id?: string; error: string; code?: string }>;
-      rejected_usa_relogio: Array<
-        { id?: string; error: string; code: string; status: number }
-      >;
-      rejected_fora_da_janela: Array<
-        { id?: string; error: string; code: string; atraso_horas?: number }
-      >;
+      rejected_usa_relogio: Array<{ id?: string; error: string; code: string; status: number }>;
+      // Recusas definitivas por janela temporal: fora de `details` para o app
+      // tirar o item da fila em vez de reenfileirar para sempre (achado CEN-21).
+      rejected_fora_da_janela: Array<{ id?: string; error: string; code: string }>;
       marcadas_para_conferencia: Array<{ id?: string; atraso_horas: number }>;
       batch_integrity_hash?: string;
     } = {
@@ -290,54 +230,6 @@ serve(async (req: Request): Promise<Response> => {
             "Campos obrigatórios ausentes (empresa_id, colaborador_id, timestamp, tipo, dispositivoId)",
           );
         }
-
-        // Janela de retroatividade (relógio do servidor). Recusas aqui são
-        // definitivas e por isso ficam FORA de `details`: o cliente reenfileira
-        // tudo o que volta em `details`, e uma recusa definitiva nunca passaria.
-        const partes = partirTimestamp(String(reg.timestamp));
-        const atrasoHoras = Number.isFinite(Date.parse(reg.timestamp))
-          ? atrasoEmHoras(reg.timestamp, agoraMs)
-          : NaN;
-        if (!partes || !Number.isFinite(atrasoHoras)) {
-          results.rejected_fora_da_janela.push({
-            id: reg.id,
-            error: "Data e hora da batida em formato inválido",
-            code: "TIMESTAMP_INVALIDO",
-          });
-          results.error_count++;
-          continue;
-        }
-        if (atrasoHoras < -TOLERANCIA_FUTURO_MIN / 60) {
-          results.rejected_fora_da_janela.push({
-            id: reg.id,
-            error:
-              "O relógio do aparelho está adiantado — ajuste a data e a hora e registre novamente.",
-            code: "TIMESTAMP_FUTURO",
-            atraso_horas: Math.round(atrasoHoras * 10) / 10,
-          });
-          results.error_count++;
-          continue;
-        }
-        if (atrasoHoras > LIMITE_ABSOLUTO_DIAS * 24) {
-          results.rejected_fora_da_janela.push({
-            id: reg.id,
-            error: `Batida de ${
-              Math.round(atrasoHoras / 24)
-            } dia(s) atrás fora do limite de ${LIMITE_ABSOLUTO_DIAS} dias.`,
-            code: "TIMESTAMP_FORA_DA_JANELA",
-            atraso_horas: Math.round(atrasoHoras * 10) / 10,
-          });
-          results.error_count++;
-          continue;
-        }
-        // Faixa intermediária: grava, mas marcada para o RH conferir.
-        const marcarAnomalia = precisaConferencia(atrasoHoras);
-        const justificativaAnomalia = marcarAnomalia
-          ? `Batida offline retroativa (${
-            Math.round(atrasoHoras)
-          }h) sincronizada em ${new Date(agoraMs).toISOString()}`
-          : null;
-
         const expected = await computeExpectedHash({
           colaborador_id: reg.colaborador_id,
           empresa_id: reg.empresa_id,
@@ -359,12 +251,51 @@ serve(async (req: Request): Promise<Response> => {
           }
         }
 
-        const timestampDate = partes.data;
-        const timestampTime = partes.hora;
-        const tipoMapped =
-          reg.tipo === "entrada" || reg.tipo === "retorno_almoco"
-            ? "entrada"
-            : "saida";
+        // QA 204: fatiar na mão quebra com timestamp sem "T" ("2026-11-20 08:00"),
+        // o TypeError virava "Falha ao processar registro" e a batida era
+        // reenviada para sempre. Formato inválido agora é recusa definitiva.
+        const { data: timestampDate, hora: timestampTime, erro: erroTimestamp } = separarTimestampDataHora(reg.timestamp);
+        if (erroTimestamp || !timestampDate || !timestampTime) {
+          results.error_count++;
+          results.rejected_invalid_hash++;
+          results.details.push({
+            id: reg.id,
+            error: erroTimestamp ?? 'Timestamp inválido',
+            code: 'INVALID_TIMESTAMP',
+          });
+          continue;
+        }
+
+        // Janela temporal medida pelo relógio do SERVIDOR, nunca pelo do aparelho.
+        const janela = classificarTimestampOffline(reg.timestamp);
+        if (janela.tipo === 'futuro') {
+          results.error_count++;
+          results.rejected_fora_da_janela.push({
+            id: reg.id,
+            error: `Horário do aparelho está ${Math.round(
+              janela.minutosFuturo
+            )} min adiantado. Ajuste o relógio e registre novamente.`,
+            code: 'TIMESTAMP_FUTURO',
+          });
+          continue;
+        }
+        if (janela.tipo === 'fora_da_janela') {
+          results.error_count++;
+          results.rejected_fora_da_janela.push({
+            id: reg.id,
+            error: `Batida de ${Math.round(
+              janela.atrasoHoras / 24
+            )} dias atrás está fora do limite de ${LIMITE_ABSOLUTO_DIAS} dias. Fale com o RH.`,
+            code: 'TIMESTAMP_FORA_DA_JANELA',
+          });
+          continue;
+        }
+        const atrasoHoras = janela.atrasoHoras;
+        const marcarAnomalia = janela.marcarAnomalia;
+        const justificativaAnomalia = janela.marcarAnomalia ? janela.justificativaAnomalia : null;
+        const janelaAplicada = janela.janelaAplicada;
+
+        const tipoMapped = reg.tipo === 'entrada' || reg.tipo === 'retorno_almoco' ? 'entrada' : 'saida';
 
         // Deduplicação
         const { data: duplicate } = await supabase
@@ -444,12 +375,12 @@ serve(async (req: Request): Promise<Response> => {
             device_metadata: {
               offline_original_type: reg.tipo,
               offline_timestamp: reg.timestamp,
-              atraso_horas: Math.round(atrasoHoras * 10) / 10,
-              janela_aplicada: marcarAnomalia ? "conferencia" : "normal",
               client_hash: reg.hash ?? null,
               device_hash: expected,
               hash_enforced: enforceHash,
               synced_by: userId,
+              atraso_horas: arredondarAtrasoHoras(atrasoHoras),
+              janela_aplicada: janelaAplicada,
             },
           })
           .select("id")
@@ -461,7 +392,7 @@ serve(async (req: Request): Promise<Response> => {
         if (marcarAnomalia) {
           results.marcadas_para_conferencia.push({
             id: reg.id,
-            atraso_horas: Math.round(atrasoHoras * 10) / 10,
+            atraso_horas: arredondarAtrasoHoras(atrasoHoras),
           });
         }
       } catch (err) {
@@ -497,25 +428,15 @@ serve(async (req: Request): Promise<Response> => {
       processed_ids: processedIds.sort(),
       enforce_hash: enforceHash,
       user_id: userId,
+      rejected_fora_da_janela: results.rejected_fora_da_janela.length,
+      marcadas_para_conferencia: results.marcadas_para_conferencia.length,
     });
 
     return new Response(JSON.stringify({ success: true, ...results }), {
       headers: { ...corsHeaders, "Content-Type": "application/json" },
     });
   } catch (error) {
-    try {
-      captureException(error, { function: "processar-ponto-offline" });
-    } catch { /* noop */ }
-    return new Response(
-      JSON.stringify({
-        success: false,
-        error: "Erro interno no processamento offline",
-        code: "INTERNAL_SERVER_ERROR",
-      }),
-      {
-        headers: { ...corsHeaders, "Content-Type": "application/json" },
-        status: 500,
-      },
-    );
+    try { captureException(error, { function: 'processar-ponto-offline' }); } catch { /* noop */ }
+    return createErrorResponse('Erro interno no processamento offline', 500, 'INTERNAL_SERVER_ERROR', undefined, req);
   }
 });

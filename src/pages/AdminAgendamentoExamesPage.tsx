@@ -96,7 +96,7 @@ export default function AdminAgendamentoExamesPage() {
     staleTime: 5 * 60_000,
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id, nome_completo, matricula, cep, cidade, uf')
         .limit(500);
       if (error) throw error;

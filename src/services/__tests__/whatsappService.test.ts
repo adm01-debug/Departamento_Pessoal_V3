@@ -3,13 +3,26 @@ import { deepChain } from '@/test/deepChain';
 
 const mockFrom = vi.hoisted(() => vi.fn());
 const mockInvoke = vi.hoisted(() => vi.fn());
+const mockRpc = vi.hoisted(() => vi.fn());
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (...a: unknown[]) => deepChain(mockFrom(...a)),
     functions: { invoke: mockInvoke },
+    rpc: mockRpc,
   },
 }));
+
+/** Resposta da RPC whatsapp_config_publica para uma empresa. */
+function mockPublica(empresaId: string, chaveConfigurada: boolean) {
+  mockRpc.mockImplementation((fn: string) =>
+    Promise.resolve(
+      fn === 'whatsapp_config_publica'
+        ? { data: [{ empresa_id: empresaId, chave_configurada: chaveConfigurada }], error: null }
+        : { data: null, error: null }
+    )
+  );
+}
 
 import { whatsappService } from '../whatsappService';
 
@@ -54,14 +67,30 @@ describe('whatsappService', () => {
   });
 
   describe('getConfig', () => {
-    it('returns config data when found', async () => {
-      const configData = { id: '1', empresa_id: 'emp-1', habilitado: true };
-      setupSelectEqMaybeSingle(configData);
+    it('returns config data when found, sem a api_key', async () => {
+      const configData = { id: '1', empresa_id: 'emp-1', instancia_url: 'https://evo', status: 'desconectado' };
+      const { selectFn } = setupSelectEqMaybeSingle(configData);
+      mockPublica('emp-1', true);
 
       const result = await whatsappService.getConfig('emp-1');
 
       expect(mockFrom).toHaveBeenCalledWith('whatsapp_config');
-      expect(result).toEqual(configData);
+      // QA-042: a chave não pode ser pedida ao PostgREST — a coluna é
+      // revogada e uma SELECT com ela derruba a consulta inteira.
+      const colunas = String(selectFn.mock.calls[0][0]);
+      expect(colunas).not.toContain('api_key');
+      expect(colunas).not.toContain('*');
+      expect(result).toMatchObject({ ...configData, chave_configurada: true });
+      expect(result).not.toHaveProperty('api_key');
+    });
+
+    it('chave_configurada e false quando a empresa ainda nao tem chave', async () => {
+      setupSelectEqMaybeSingle({ id: '1', empresa_id: 'emp-1' });
+      mockPublica('emp-1', false);
+
+      const result = await whatsappService.getConfig('emp-1');
+
+      expect(result?.chave_configurada).toBe(false);
     });
 
     it('returns null when no config found', async () => {
@@ -81,30 +110,47 @@ describe('whatsappService', () => {
 
     it('calls eq with the correct empresa_id', async () => {
       const { eqFn } = setupSelectEqMaybeSingle({ empresa_id: 'emp-42' });
+      mockPublica('emp-42', true);
 
       await whatsappService.getConfig('emp-42');
 
       expect(eqFn).toHaveBeenCalledWith('empresa_id', 'emp-42');
     });
+
+    it('propaga erro da RPC de status', async () => {
+      setupSelectEqMaybeSingle({ empresa_id: 'emp-1' });
+      mockRpc.mockResolvedValue({ data: null, error: new Error('rpc falhou') });
+
+      await expect(whatsappService.getConfig('emp-1')).rejects.toThrow('rpc falhou');
+    });
   });
 
   describe('saveConfig', () => {
-    it('saves config without throwing on success', async () => {
-      const { upsertFn } = setupUpsert(null);
+    it('salva pela edge whatsapp-config e nao escreve direto na tabela', async () => {
+      mockInvoke.mockResolvedValue({ data: { success: true }, error: null });
 
       await expect(
         whatsappService.saveConfig({ empresa_id: 'emp-1', status: 'active' } as never)
       ).resolves.toBeUndefined();
 
-      expect(mockFrom).toHaveBeenCalledWith('whatsapp_config');
-      expect(upsertFn).toHaveBeenCalledWith(expect.objectContaining({ empresa_id: 'emp-1', status: 'active' }), {
-        onConflict: 'empresa_id',
+      // QA-042: a escrita passa pelo servidor, que cifra a chave.
+      expect(mockInvoke).toHaveBeenCalledWith('whatsapp-config', {
+        body: expect.objectContaining({ action: 'salvar', empresa_id: 'emp-1' }),
       });
+      expect(mockFrom).not.toHaveBeenCalled();
+    });
+
+    it('nao envia api_key quando o campo veio vazio', async () => {
+      mockInvoke.mockResolvedValue({ data: { success: true }, error: null });
+
+      await whatsappService.saveConfig({ empresa_id: 'emp-1', api_key: '', status: 'active' } as never);
+
+      const corpo = mockInvoke.mock.calls[0][1].body as Record<string, unknown>;
+      expect(corpo).not.toHaveProperty('api_key');
     });
 
     it('throws when supabase returns an error', async () => {
-      const dbError = new Error('Upsert failed');
-      setupUpsert(dbError);
+      mockInvoke.mockResolvedValue({ data: null, error: new Error('Upsert failed') });
 
       await expect(whatsappService.saveConfig({ empresa_id: 'emp-1', status: 'active' } as never)).rejects.toThrow(
         'Upsert failed'

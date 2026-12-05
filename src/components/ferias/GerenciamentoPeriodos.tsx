@@ -7,6 +7,7 @@ import { Calendar, AlertTriangle, CheckCircle2, Clock, Plus, Trash2, Edit2, Load
 import { format, differenceInDays } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { useState, useMemo } from 'react';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import type { Tables, Insertable, Updatable } from '@/integrations/supabase/database.types';
@@ -274,15 +275,22 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
                         >
                           <Edit2 className="h-3.5 w-3.5" />
                         </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label="Excluir"
-                          onClick={() => deleteMutation.mutate(p.id)}
-                          className="h-8 w-8 text-destructive"
-                        >
-                          <Trash2 className="h-3.5 w-3.5" />
-                        </Button>
+                        <ConfirmDialog
+                          trigger={
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              aria-label="Excluir"
+                              className="h-8 w-8 text-destructive"
+                            >
+                              <Trash2 className="h-3.5 w-3.5" />
+                            </Button>
+                          }
+                          titulo="Excluir este período?"
+                          descricao="Apagar o período derruba o saldo de férias dele. Sem volta."
+                          onConfirm={() => deleteMutation.mutateAsync(p.id)}
+                          pendente={deleteMutation.isPending}
+                        />
                       </div>
                     </TableCell>
                   </TableRow>

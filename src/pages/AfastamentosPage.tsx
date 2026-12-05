@@ -45,7 +45,8 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
-import { BarChart, Bar, XAxis, CartesianGrid, Tooltip as RechartsTooltip, ResponsiveContainer, Cell } from 'recharts';
+import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { BarChart, Bar, XAxis, CartesianGrid, ResponsiveContainer, Cell } from 'recharts';
 
 const tipoLabels: Partial<Record<TipoAfastamento, string>> = {
   doenca: 'Doença',
@@ -449,7 +450,7 @@ export default function AfastamentosPage() {
                         tick={{ fontSize: 9, fill: '#888' }}
                         interval={1}
                       />
-                      <RechartsTooltip
+                      <TooltipGrafico
                         contentStyle={{
                           fontSize: '10px',
                           borderRadius: '8px',

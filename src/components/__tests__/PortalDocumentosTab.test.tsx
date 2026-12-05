@@ -153,6 +153,10 @@ function renderTab(colaboradorId = 'col-1', empresaId = 'emp-1') {
   return render(<PortalDocumentosTab navigate={vi.fn()} colaboradorId={colaboradorId} empresaId={empresaId} />);
 }
 
+/** Conteudo com assinatura real: validateUploadFile confere magic bytes (etapa 017). */
+const PDF_BYTES = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34, 0x0a]);
+const PNG_BYTES = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00]);
+
 describe('PortalDocumentosTab', () => {
   beforeEach(() => {
     vi.clearAllMocks();
@@ -233,7 +237,7 @@ describe('PortalDocumentosTab', () => {
     fireEvent.click(screen.getByRole('button', { name: 'RG' }));
     const fileInput = dialog.querySelector('input[type="file"]')!;
     fireEvent.change(fileInput, {
-      target: { files: [new File(['conteudo'], 'identidade.pdf', { type: 'application/pdf' })] },
+      target: { files: [new File([PDF_BYTES], 'identidade.pdf', { type: 'application/pdf' })] },
     });
     expect(enviarBtn).toBeEnabled();
     fireEvent.click(enviarBtn);
@@ -265,7 +269,7 @@ describe('PortalDocumentosTab', () => {
     const dialog = await screen.findByRole('dialog');
     fireEvent.click(screen.getByRole('button', { name: 'Outro' }));
     fireEvent.change(dialog.querySelector('input[type="file"]')!, {
-      target: { files: [new File(['x'], 'script.exe', { type: 'application/pdf' })] },
+      target: { files: [new File([PDF_BYTES], 'script.exe', { type: 'application/pdf' })] },
     });
     fireEvent.click(screen.getByRole('button', { name: /Enviar Documento/i }));
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Arquivo inválido.'));
@@ -279,7 +283,7 @@ describe('PortalDocumentosTab', () => {
     const dialog = await screen.findByRole('dialog');
     fireEvent.click(screen.getByRole('button', { name: 'CPF' }));
     fireEvent.change(dialog.querySelector('input[type="file"]')!, {
-      target: { files: [new File(['x'], 'cpf.png', { type: 'image/png' })] },
+      target: { files: [new File([PNG_BYTES], 'cpf.png', { type: 'image/png' })] },
     });
     fireEvent.click(screen.getByRole('button', { name: /Enviar Documento/i }));
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Erro ao enviar documento.'));
@@ -290,6 +294,7 @@ describe('PortalDocumentosTab', () => {
     state.docs = [MOCK_DOCS[1]];
     renderTab();
     fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
+    fireEvent.click(document.querySelector('[data-confirmacao-destrutiva]') as HTMLElement);
     await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Documento removido'));
     expect(state.storage.remove).toHaveBeenCalledWith(['emp-1/rg.pdf']);
     expect(documentoService.excluir).toHaveBeenCalledWith('d2', 'emp-1');
@@ -305,6 +310,7 @@ describe('PortalDocumentosTab', () => {
     state.storage.remove = vi.fn(async () => ({ error: { message: 'new row violates row-level security policy' } }));
     renderTab();
     fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
+    fireEvent.click(document.querySelector('[data-confirmacao-destrutiva]') as HTMLElement);
     await waitFor(() => expect(toast.error).toHaveBeenCalled());
     expect(state.storage.remove).toHaveBeenCalledWith(['emp-1/rg.pdf']);
     // o ponto do teste: a linha do banco NAO foi apagada
@@ -326,6 +332,7 @@ describe('PortalDocumentosTab', () => {
     );
     renderTab();
     fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
+    fireEvent.click(document.querySelector('[data-confirmacao-destrutiva]') as HTMLElement);
     await waitFor(() => expect(toast.error).toHaveBeenCalled());
     expect(state.storage.remove).toHaveBeenCalledWith(['emp-1/rg.pdf']);
     expect(toast.error).toHaveBeenCalledWith(
@@ -343,6 +350,7 @@ describe('PortalDocumentosTab', () => {
     vi.mocked(documentoService.excluir).mockRejectedValueOnce(new Error('relation "documentos" does not exist'));
     renderTab();
     fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
+    fireEvent.click(document.querySelector('[data-confirmacao-destrutiva]') as HTMLElement);
     await waitFor(() => expect(toast.error).toHaveBeenCalled());
     expect(state.storage.remove).not.toHaveBeenCalled();
     expect(toast.error).toHaveBeenCalledWith('Nao foi possivel excluir o registro do documento.');

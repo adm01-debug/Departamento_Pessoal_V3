@@ -3,7 +3,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 
 /**
  * Integrações externas — Edge Function endurecida.
@@ -119,12 +119,17 @@ serve(async (req: Request): Promise<Response> => {
     }
 
     // action === 'sync'
+    // Etapa 093 do QA: nada consome integracao_logs e nao existe fila nem
+    // provedor implementado. Antes a rota respondia queued:true e o chamador
+    // acreditava que havia sincronizado. Agora ela diz a verdade (501).
+    // Falta, para virar funcionalidade: consumidor da fila, provedor
+    // (Bitrix24 etc.) e contrato de payload do sincronismo.
     const { error: logErr } = await admin.from('integracao_logs').insert({
       empresa_id: body.empresaId,
       tipo: body.provider,
       payload: body.payload ?? {},
       user_id: userId,
-      status: 'received',
+      status: 'nao_implementado',
     });
     if (logErr) {
       // Fallback: não bloqueia a resposta se a tabela auxiliar estiver indisponível
@@ -139,10 +144,13 @@ serve(async (req: Request): Promise<Response> => {
       dados_novos: { evento: 'SYNC_INTEGRATION', provider: body.provider, hasPayload: !!body.payload },
     });
 
-    return json({
-      success: true,
-      data: { queued: true, provider: body.provider, timestamp: new Date().toISOString() },
-    });
+    return createErrorResponse(
+      'Sincronizacao automatica de integracoes nao implementada',
+      501,
+      'NOT_IMPLEMENTED',
+      undefined,
+      req,
+    );
   } catch (error: unknown) {
     captureException(error, { fn: 'integracao' });
     const message = error instanceof Error ? error.message : 'Erro desconhecido';

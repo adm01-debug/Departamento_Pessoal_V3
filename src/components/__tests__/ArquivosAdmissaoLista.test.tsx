@@ -4,10 +4,13 @@ import { render as rtlRender, screen, waitFor } from '@testing-library/react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import userEvent from '@testing-library/user-event';
 
-const { listar, from, createSignedUrl } = vi.hoisted(() => ({
+const { listar, from, createSignedUrl, upload, remove, rpc } = vi.hoisted(() => ({
   listar: vi.fn(),
   from: vi.fn(),
   createSignedUrl: vi.fn(),
+  upload: vi.fn(),
+  remove: vi.fn(),
+  rpc: vi.fn(),
 }));
 
 vi.mock('@/services/tabelas', () => ({
@@ -15,8 +18,10 @@ vi.mock('@/services/tabelas', () => ({
 }));
 
 vi.mock('@/integrations/supabase/client', () => ({
-  supabase: { storage: { from } },
+  supabase: { storage: { from }, rpc },
 }));
+
+vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn(), warning: vi.fn() } }));
 
 import { ArquivosAdmissaoLista } from '../admissoes/ArquivosAdmissaoLista';
 
@@ -49,7 +54,10 @@ describe('ArquivosAdmissaoLista', () => {
     vi.clearAllMocks();
     listar.mockResolvedValue([]);
     createSignedUrl.mockResolvedValue({ data: { signedUrl: 'https://exemplo/signed' }, error: null });
-    from.mockReturnValue({ createSignedUrl });
+    from.mockReturnValue({ createSignedUrl, upload, remove });
+    upload.mockResolvedValue({ error: null });
+    remove.mockResolvedValue({ error: null });
+    rpc.mockResolvedValue({ error: null });
   });
 
   it('avisa quando o candidato ainda não enviou nada', async () => {
@@ -156,5 +164,40 @@ describe('ArquivosAdmissaoLista', () => {
     await screen.findByText('substituído');
     const nomes = screen.getAllByText(/cpf-(antigo|novo)\.pdf/).map((n) => n.textContent?.split(' · ')[0]);
     expect(nomes).toEqual(['cpf-novo.pdf', 'cpf-antigo.pdf']);
+  });
+  it('RH anexa documento no caminho por empresa e registra pela RPC', async () => {
+    const { container } = render(<ArquivosAdmissaoLista admissaoId="adm-1" empresaId="emp-1" />);
+    await screen.findByText(/Nenhum arquivo enviado/i);
+
+    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
+    const arquivoEnviado = new File(['x'], 'rg.pdf', { type: 'application/pdf' });
+    await userEvent.upload(input, arquivoEnviado);
+
+    await waitFor(() => expect(rpc).toHaveBeenCalled());
+    const [path, file] = upload.mock.calls[0];
+    expect(path).toMatch(/^emp-1\/admissao\/adm-1\/rg_\d+\.pdf$/);
+    expect(file).toBe(arquivoEnviado);
+    expect(rpc).toHaveBeenCalledWith(
+      'admissao_anexar_documento_rh',
+      expect.objectContaining({ _admissao_id: 'adm-1', _tipo: 'rg', _url: path })
+    );
+  });
+
+  it('desfaz o objeto quando o registro pela RPC falha', async () => {
+    rpc.mockResolvedValue({ error: new Error('sem acesso') });
+    const { container } = render(<ArquivosAdmissaoLista admissaoId="adm-1" empresaId="emp-1" />);
+    await screen.findByText(/Nenhum arquivo enviado/i);
+
+    const input = container.querySelector('input[type="file"]') as HTMLInputElement;
+    await userEvent.upload(input, new File(['x'], 'rg.pdf', { type: 'application/pdf' }));
+
+    await waitFor(() => expect(remove).toHaveBeenCalled());
+    expect((remove.mock.calls[0][0] as string[])[0]).toMatch(/^emp-1\/admissao\/adm-1\//);
+  });
+
+  it('sem empresa da admissao o RH nao ve o envio', async () => {
+    const { container } = render(<ArquivosAdmissaoLista admissaoId="adm-1" />);
+    await screen.findByText(/Nenhum arquivo enviado/i);
+    expect(container.querySelector('input[type="file"]')).toBeNull();
   });
 });

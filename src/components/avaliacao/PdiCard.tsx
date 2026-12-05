@@ -11,14 +11,10 @@ import { cn } from '@/lib/utils';
 import { iniciais } from './desempenhoComum';
 import { BarraProgresso } from './barraProgresso';
 import { MotionCard, entradaCard } from './entradaCards';
-// ⚠️ TEMPORÁRIO — mock visual de progresso. Remover esta linha junto com o
-// bloco marcado no corpo do componente e com `pdiProgressoMock.ts`.
-import { getMockPdiProgress } from './pdiProgressoMock';
 import {
   CLASSE_STATUS,
   COR_PONTO_PRAZO,
   ETIQUETA_BASE,
-  PROGRESSO_PDI_DISPONIVEL,
   ROTULO_PRAZO,
   TEXTO_PROGRESSO_AUSENTE,
   TINTA_PRAZO,
@@ -42,12 +38,11 @@ import {
  *   F · ações          — "Ver PDI" + menu com as navegações reais.
  *
  * ── PROGRESSO HONESTO ───────────────────────────────────────────────────────
- * `pdi_plano_desenvolvimento` não tem percentual nem lista de ações, então NÃO
- * existe barra preenchida: o trilho aparece vazio e a leitura diz "Progresso
- * não acompanhado". O status jamais é convertido em percentual — a região é
- * preservada visualmente sem falsificar informação (`PROGRESSO_PDI_DISPONIVEL`
- * em `pdiComum` é o interruptor único: no dia em que o dado existir, o card
- * passa a desenhar a barra com o número real lendo o mesmo lugar).
+ * O percentual sai de `pdi_plano_desenvolvimento.progresso` (etapa 175 do QA).
+ * Quando a coluna está `NULL` — plano nunca acompanhado — o trilho fica vazio e
+ * a leitura diz "Progresso não acompanhado", nunca 0%. O status jamais é
+ * convertido em percentual. Quem pode escrever vê o controle de 0 a 100 no
+ * próprio card (`onInformarProgresso`); quem só lê vê o número.
  *
  * ── AÇÃO DE DESENVOLVIMENTO ≠ "PRÓXIMA AÇÃO" ────────────────────────────────
  * O plano tem UMA descrição textual (`acao_desenvolvimento`), não uma sequência
@@ -85,6 +80,8 @@ interface PdiCardProps {
   onFiltrarCompetencia?: (item: PdiDerivado) => void;
   /** Pede a exclusão do plano (a confirmação vive na página). */
   onExcluir?: (item: PdiDerivado) => void;
+  /** Grava o percentual informado no card (0–100). Sem isso, o card só lê. */
+  onInformarProgresso?: (item: PdiDerivado, percentual: number) => void;
 }
 
 /** Avatar por categoria de status — a MESMA família do badge da região E. */
@@ -110,6 +107,7 @@ export function PdiCard({
   onFiltrarColaborador,
   onFiltrarCompetencia,
   onExcluir,
+  onInformarProgresso,
 }: PdiCardProps) {
   const local = [item.cargo, item.departamento].filter(Boolean).join(' · ');
   const podeExcluir = Boolean(onExcluir && item.id);
@@ -119,18 +117,10 @@ export function PdiCard({
    * o trilho fica vazio e a leitura é textual. Nada é derivado do status.
    */
   const bruto = item.pdi?.progresso;
-  const percentualNumerico = Number(bruto);
-  const percentual = PROGRESSO_PDI_DISPONIVEL && Number.isFinite(percentualNumerico) ? percentualNumerico : null;
-
-  /* ⚠️ TEMPORÁRIO — MOCK VISUAL DE PROGRESSO (ver `pdiProgressoMock.ts`) ⚠️
-     Só existe para avaliar a aparência das barras coloridas; não lê nem grava
-     nada no banco. PARA REMOVER: apague este bloco (3 linhas), o import de
-     `getMockPdiProgress` no topo e o arquivo do mock — o card volta sozinho ao
-     estado honesto ("Progresso não acompanhado"). */
-  const mock = getMockPdiProgress(item);
-  const exibido = mock ? mock.percent : percentual;
-  const corBarra = mock ? mock.tone : percentual === null ? 'bg-muted-foreground/40' : 'bg-primary';
-  /* ⚠️ FIM DO BLOCO TEMPORÁRIO ⚠️ */
+  const percentualNumerico = bruto === null || bruto === undefined || bruto === '' ? NaN : Number(bruto);
+  const percentual = Number.isFinite(percentualNumerico) ? percentualNumerico : null;
+  const exibido = percentual;
+  const corBarra = percentual === null ? 'bg-muted-foreground/40' : 'bg-primary';
 
   return (
     <MotionCard
@@ -188,22 +178,26 @@ export function PdiCard({
                 reduzirMovimento={reduzirMovimento}
                 trilhoClassName="h-1.5 min-w-[56px] flex-1 bg-muted/60"
               />
-              <span
-                className={cn(
-                  'shrink-0 text-[11px] font-semibold tabular-nums',
-                  mock ? mock.tinta : 'text-muted-foreground'
-                )}
-              >
+              <span className="shrink-0 text-[11px] font-semibold tabular-nums text-muted-foreground">
                 {exibido === null ? '—' : `${exibido}%`}
               </span>
             </div>
-            {mock ? (
-              /* ⚠️ TEMPORÁRIO — textos do mock (o "simulado" evita confusão com dado real). */
-              <>
-                <p className="text-[10px] font-medium leading-snug text-foreground/90">{mock.label}</p>
-                <p className="text-[10px] leading-snug text-muted-foreground/70">{mock.hint}</p>
-              </>
-            ) : percentual === null ? (
+            {onInformarProgresso && item.id ? (
+              <label className="flex items-center gap-1.5">
+                <span className="sr-only">Informar progresso de {item.titulo}</span>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  step={5}
+                  value={percentual ?? 0}
+                  aria-label={`Progresso de ${item.titulo}`}
+                  onChange={(e) => onInformarProgresso(item, Number(e.target.value))}
+                  className="h-1.5 w-full cursor-pointer accent-primary"
+                />
+              </label>
+            ) : null}
+            {percentual === null ? (
               <p className="text-[10px] leading-snug text-muted-foreground">{TEXTO_PROGRESSO_AUSENTE}</p>
             ) : (
               <p className="text-[10px] leading-snug text-muted-foreground">{percentual}% de execução registrada</p>

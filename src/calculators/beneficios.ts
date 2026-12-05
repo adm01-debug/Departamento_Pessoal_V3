@@ -1,6 +1,14 @@
 // Cálculos de benefícios e adicionais
+//
+// QA 186: saíram daqui as cópias de regra sem consumidor. Onde cada uma roda:
+// salário-família -> `calculoLoteService.ts:437` (dependente com
+// `para_salario_familia`); banco de horas -> `bancoHorasService.ts`; consignado ->
+// `useMargemConsignavel` + `MARGEM_CONSIGNAVEL_TELA` (NewLoanDialog).
+// Ficam `calcularAdicionalNoturno` e `calcularDescontoVT`: `folhaCompleta.ts` os
+// importa. A fórmula da hora noturna reduzida é a mesma de `folhaCalc.ts:132-141`.
 import { SALARIO_MINIMO_2026, SALARIO_FAMILIA_TETO, SALARIO_FAMILIA_VALOR, VA_VR_MAX_DESCONTO_PAT } from './tabelas';
 import { calcularINSS, calcularIRRF } from './impostos';
+import { roundCents, somaCents } from '@/lib/money';
 
 export interface ParamsDecimo13 {
   salarioBase: number;
@@ -46,33 +54,42 @@ export function calcularDecimo13(params: ParamsDecimo13): {
   return { bruto: brutoSegunda, inss, irrf, fgts, liquido };
 }
 
+// Etapa 115 do QA: mesma ordem e mesmo arredondamento da edge
+// (supabase/functions/calcular-ferias) — cada verba arredonda UMA vez, em
+// centavos inteiros, e a soma é feita sobre os centavos (ver docs/agentes/arredondamento.md).
+// Antes o front truncava por verba e a edge arredondava: o recibo divergia em centavos.
 export function calcularFerias(salarioBase: number, diasFerias = 30, diasAbono = 0, dependentes = 0) {
   const valorDiario = salarioBase / 30;
-  const valorFerias = valorDiario * diasFerias;
-  const tercoConstitucional = valorFerias / 3;
-  const valorAbono = valorDiario * diasAbono;
-  const tercoAbono = valorAbono / 3;
-  const bruto = valorFerias + tercoConstitucional + valorAbono + tercoAbono;
+  const valorFerias = roundCents(valorDiario * diasFerias);
+  const tercoConstitucional = roundCents(valorFerias / 3);
+  const valorAbono = roundCents(valorDiario * diasAbono);
+  const tercoAbono = roundCents(valorAbono / 3);
+  const bruto = somaCents(valorFerias, tercoConstitucional, valorAbono, tercoAbono);
 
-  // Férias têm tributação separada (exclusiva na fonte)
-  const inss = calcularINSS(valorFerias + tercoConstitucional);
-  const irrf = calcularIRRF(valorFerias + tercoConstitucional, dependentes);
+  // Férias têm tributação separada (exclusiva na fonte); o abono não incide
+  const baseTributavel = somaCents(valorFerias, tercoConstitucional);
+  const inss = calcularINSS(baseTributavel);
+  const irrf = calcularIRRF(baseTributavel, dependentes);
 
-  const liquido = Math.trunc((bruto - inss - irrf) * 100) / 100;
+  const liquido = roundCents(bruto - inss - irrf);
 
   return {
-    valorFerias: Math.trunc(valorFerias * 100) / 100,
-    tercoConstitucional: Math.trunc(tercoConstitucional * 100) / 100,
-    valorAbono: Math.trunc(valorAbono * 100) / 100,
-    tercoAbono: Math.trunc(tercoAbono * 100) / 100,
-    bruto: Math.trunc(bruto * 100) / 100,
+    valorFerias,
+    tercoConstitucional,
+    valorAbono,
+    tercoAbono,
+    bruto,
     inss,
     irrf,
     liquido,
   };
 }
 
-export function calcularHorasExtras(
+// Etapa 134 do QA: nome inequívoco. Existia outra `calcularHorasExtras` em
+// `trabalhista-base.ts` com a ordem dos parâmetros invertida (a mesma chamada
+// dava R$ 4.772 ou R$ 204). Esta devolve o objeto por faixa + DSR; a de
+// `trabalhista-base.ts` (reexportada pelo barril) é a que paga.
+export function calcularHorasExtrasComDsr(
   salarioBase: number,
   horasExtras50 = 0,
   horasExtras100 = 0,
@@ -101,7 +118,12 @@ export function calcularAdicionalNoturno(
   percentual = 20
 ): number {
   const valorHora = jornadaMensal > 0 ? salarioBase / jornadaMensal : 0;
-  return Math.trunc(valorHora * (percentual / 100) * horasNoturnas * 100) / 100;
+  return roundCents(valorHora * (60 / 52.5) * (percentual / 100) * horasNoturnas);
+}
+
+export function calcularDescontoVT(salarioBase: number, valorVTMensal: number): number {
+  const limiteDesconto = salarioBase * 0.06;
+  return Math.trunc(Math.min(valorVTMensal, limiteDesconto) * 100) / 100;
 }
 
 export function calcularPericulosidade(salarioBase: number): number {
@@ -112,11 +134,6 @@ export type GrauInsalubridade = 'minimo' | 'medio' | 'maximo';
 export function calcularInsalubridade(grau: GrauInsalubridade): number {
   const percentuais = { minimo: 0.1, medio: 0.2, maximo: 0.4 };
   return Math.trunc(SALARIO_MINIMO_2026 * percentuais[grau] * 100) / 100;
-}
-
-export function calcularDescontoVT(salarioBase: number, valorVTMensal: number): number {
-  const limiteDesconto = salarioBase * 0.06;
-  return Math.trunc(Math.min(valorVTMensal, limiteDesconto) * 100) / 100;
 }
 
 export function calcularValeAlimentacao(
@@ -137,11 +154,11 @@ export function calcularPensaoAlimenticia(baseCalculo: number, percentual: numbe
   return Math.trunc(baseCalculo * (percentual / 100) * 100) / 100;
 }
 
-export function calcularSalarioFamilia(salarioBruto: number, numeroDependentes: number): number {
-  if (salarioBruto > SALARIO_FAMILIA_TETO) return 0;
-  return Math.trunc(SALARIO_FAMILIA_VALOR * numeroDependentes * 100) / 100;
-}
-
+// Etapa 132 do QA: critério único nos três motores (aqui, `calcular-folha/index.ts:471`
+// e `calculoLoteService.ts:439`): a comparação com o teto é pelo SALÁRIO-BASE e o
+// valor é arredondado por dependente. Antes este arquivo comparava o bruto e
+// truncava — remuneração variável perto do teto recebia o benefício em um cálculo
+// e não no outro.
 export function calcularSalarioMaternidade(salarioBase: number, diasLicenca = 120): number {
   return Math.trunc((salarioBase / 30) * diasLicenca * 100) / 100;
 }
@@ -181,20 +198,6 @@ export function calcularQuilometragem(km: number, valorPorKm = 1.2): number {
   return Math.trunc(km * valorPorKm * 100) / 100;
 }
 
-export function calcularBancoHoras(creditos: string[], debitos: string[]) {
-  const parseMinutos = (h: string) => {
-    const [hh, mm] = h.split(':').map(Number);
-    return (hh || 0) * 60 + (mm || 0);
-  };
-  const totalCreditos = creditos.reduce((a, c) => a + parseMinutos(c), 0);
-  const totalDebitos = debitos.reduce((a, d) => a + parseMinutos(d), 0);
-  const saldo = totalCreditos - totalDebitos;
-  const horas = Math.floor(Math.abs(saldo) / 60);
-  const minutos = Math.abs(saldo) % 60;
-  const saldoFormatado = `${saldo < 0 ? '-' : ''}${horas}:${minutos.toString().padStart(2, '0')}`;
-  return { totalCreditos, totalDebitos, saldo, saldoFormatado };
-}
-
 export function calcularMedias(valores: number[]): number {
   if (valores.length === 0) return 0;
   const soma = valores.reduce((acc, val) => acc + val, 0);
@@ -207,15 +210,4 @@ export function calcularLiquido(bruto: number, descontos: number): number {
 
 export function calcularAdicionalTransferencia(salarioBase: number, percentual = 25): number {
   return Math.trunc(salarioBase * (percentual / 100) * 100) / 100;
-}
-
-export function calcularEmprestimoConsignado(
-  salarioLiquido: number,
-  parcela: number
-): { parcela: number; margemDisponivel: number } {
-  const margemTotal = Math.trunc(salarioLiquido * 0.35 * 100) / 100;
-  return {
-    parcela,
-    margemDisponivel: Math.max(0, Math.trunc((margemTotal - parcela) * 100) / 100),
-  };
 }

@@ -11,6 +11,7 @@ import { z } from 'npm:zod@3.23.8';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
+import { tryWrite } from '../_shared/db-write.ts';
 import { corsHeaders, parseJsonBody, enforceOrigin, handlePreflight } from '../_shared/contract.ts';
 import { calcularRescisaoMotor, calcularAvos, normalizarTipoRescisao } from './motor.ts';
 
@@ -159,8 +160,9 @@ Deno.serve(async (req) => {
     const tipo = normalizarTipoRescisao(tipo_rescisao);
     const avosServico = calcularAvos(adm, desl);
 
-    // Auditoria (não bloqueante)
-    admin.from('audit_log').insert({
+    // Auditoria não-bloqueante, mas AGUARDADA (Etapa 197 / ER-14): promessa solta
+    // podia ser cortada no encerramento do isolate e o cálculo não deixava rastro.
+    const auditoria = await tryWrite('audit_log:RESCISAO_CALC', admin.from('audit_log').insert({
       tabela: 'rescisoes',
       registro_id: colaborador_id ?? crypto.randomUUID(),
       acao: 'RESCISAO_CALC',
@@ -170,7 +172,10 @@ Deno.serve(async (req) => {
         tipo_rescisao: tipo, total_bruto: totalProventos, total_liquido: totalLiquido,
         tempo_servico_meses: avosServico,
       },
-    }).then(() => {}, () => {});
+    }));
+    if (!auditoria.ok) {
+      try { captureException(new Error(auditoria.error ?? 'auditoria RESCISAO_CALC falhou'), { fn: 'calcular-rescisao', colaborador_id }); } catch { /* noop */ }
+    }
 
     return json({
       success: true,
@@ -178,6 +183,7 @@ Deno.serve(async (req) => {
       tempo_servico_meses: avosServico,
       tempo_servico_anos: Math.floor(avosServico / 12),
       resultado,
+      auditoria_registrada: auditoria.ok,
     });
   } catch (error) {
     try { captureException(error, { fn: 'calcular-rescisao' }); } catch { /* noop */ }

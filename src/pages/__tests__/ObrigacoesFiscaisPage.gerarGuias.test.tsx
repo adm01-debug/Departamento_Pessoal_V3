@@ -42,7 +42,7 @@ describe('ObrigacoesFiscaisPage — gerar guias via servidor', () => {
     } as never);
     renderPage();
     await userEvent.setup().click(screen.getByRole('button', { name: /Auto/i }));
-    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('2 guia(s) gerada(s)'));
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith(expect.stringContaining('2 guia(s) calculada(s)')));
     expect(gerarGuias).toHaveBeenCalledWith(expect.objectContaining({ empresaId: 'emp-1', tipo: 'todos' }));
   });
 
@@ -53,7 +53,7 @@ describe('ObrigacoesFiscaisPage — gerar guias via servidor', () => {
     } as never);
     renderPage();
     await userEvent.setup().click(screen.getByRole('button', { name: /Auto/i }));
-    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('2 guia(s) gerada(s)'));
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith(expect.stringContaining('2 guia(s) calculada(s)')));
     expect(toast.warning).toHaveBeenCalledWith('DARF calculado, mas não salvo: sem tabela de DARF no banco.');
   });
 

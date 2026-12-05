@@ -1,3 +1,4 @@
+import { houveFalhaNaLimpeza, registrarFalhaDeTabela } from './triagem.ts';
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { verifyCsrf } from '../_shared/csrf.ts';
@@ -56,50 +57,66 @@ serve(async (req: Request): Promise<Response> => {
 
     const results: Record<string, number> = {};
 
+    // Etapa 195 do QA (ER-15): os cinco DELETE abaixo liam só `data`. Delete
+    // recusado devolve `error` com `data` nulo, que o código traduzia como
+    // "nada havia para limpar" — a rotina podia estar falhando há meses
+    // relatando sucesso. A limpeza tenta TODAS as tabelas mesmo com falha em
+    // uma, então acumula o erro (não lança) e o resumo decide o HTTP.
+    const registrarFalha = (
+      acc: Record<string, number>,
+      tabela: string,
+      error: { message: string } | null,
+    ) => registrarFalhaDeTabela(acc, tabela, error, (e, fn) => captureException(e, { fn }));
+
     // Cleanup expired blocked IPs
-    const { data: ips } = await adminClient
+    const { data: ips, error: ipsError } = await adminClient
       .from('blocked_ips')
       .delete()
       .eq('permanent', false)
       .lt('expires_at', new Date().toISOString())
       .select('id');
     results.blocked_ips_cleaned = ips?.length || 0;
+    if (ipsError) registrarFalha(results, 'blocked_ips', ipsError);
 
     // Cleanup old rate limit logs (>7 days)
     const weekAgo = new Date();
     weekAgo.setDate(weekAgo.getDate() - 7);
-    const { data: rateLogs } = await adminClient
+    const { data: rateLogs, error: rateLogsError } = await adminClient
       .from('rate_limit_logs')
       .delete()
       .lt('created_at', weekAgo.toISOString())
       .select('id');
     results.rate_limit_logs_cleaned = rateLogs?.length || 0;
+    if (rateLogsError) registrarFalha(results, 'rate_limit_logs', rateLogsError);
 
     // Cleanup old login attempts (>30 days)
     const monthAgo = new Date();
     monthAgo.setDate(monthAgo.getDate() - 30);
-    const { data: loginAttempts } = await adminClient
+    const { data: loginAttempts, error: loginAttemptsError } = await adminClient
       .from('login_attempts')
       .delete()
       .lt('created_at', monthAgo.toISOString())
       .select('id');
     results.login_attempts_cleaned = loginAttempts?.length || 0;
+    if (loginAttemptsError) registrarFalha(results, 'login_attempts', loginAttemptsError);
 
     // Cleanup expired verification tokens
-    const { data: tokens } = await adminClient
+    const { data: tokens, error: tokensError } = await adminClient
       .from('verification_tokens')
       .delete()
       .lt('expires_at', new Date().toISOString())
       .select('id');
     results.expired_tokens_cleaned = tokens?.length || 0;
+    if (tokensError) registrarFalha(results, 'verification_tokens', tokensError);
 
     // Cleanup expired sessions
-    const { data: sessions } = await adminClient
+    const { data: sessions, error: sessionsError } = await adminClient
       .from('user_sessions')
       .delete()
       .lt('expires_at', new Date().toISOString())
       .select('id');
     results.expired_sessions_cleaned = sessions?.length || 0;
+    if (sessionsError) registrarFalha(results, 'user_sessions', sessionsError);
 
     // Achado N22 da auditoria: lgpd_fila_limpeza nunca era drenada — itens
     // se acumulavam para sempre com executado=false. drenar_fila_limpeza_lgpd
@@ -155,13 +172,18 @@ serve(async (req: Request): Promise<Response> => {
       dados_novos: results,
     });
 
+    // 500 quando qualquer tabela falhou: o 200 fazia o agendador registrar
+    // sucesso em cima de uma limpeza que não aconteceu.
+    const houveFalha = houveFalhaNaLimpeza(results);
+
     return new Response(JSON.stringify({
-      success: true,
+      success: !houveFalha,
       timestamp: new Date().toISOString(),
       results,
       total_cleaned: totalCleaned,
     }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
+      status: houveFalha ? 500 : 200,
     });
   } catch (error: unknown) {
     captureException(error, { fn: 'limpeza' });

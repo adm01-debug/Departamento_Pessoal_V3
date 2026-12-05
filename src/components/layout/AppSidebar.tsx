@@ -62,6 +62,7 @@ import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { useAuth } from '@/hooks/useAuth';
 import { usePWA } from '@/hooks/usePWA';
+import { useEmpresas } from '@/hooks/useEmpresas';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { EmpresaSelector } from '@/components/empresa/EmpresaSelector';
@@ -335,22 +336,16 @@ const SidebarMenuItem = memo(function SidebarMenuItem({
   isActive: boolean;
   collapsed: boolean;
 }) {
-  const queryClient = useQueryClient();
-
-  const handleMouseEnter = useCallback(() => {
-    // Prefetching logic based on path
-    const key = item.path.split('/')[1];
-    if (key === 'dashboard') {
-      queryClient.prefetchQuery({ queryKey: ['dashboard-stats'] });
-    } else if (key === 'colaboradores' && !item.path.includes('novo')) {
-      queryClient.prefetchQuery({ queryKey: ['colaboradores'] });
-    }
-  }, [item.path, queryClient]);
+  // Etapa 105 do QA: o prefetch daqui nunca buscou nada. Os dois QueryClient do
+  // app nao definem queryFn padrao e as chaves ['dashboard-stats'] e
+  // ['colaboradores'] nao existem como query real (o dashboard usa chave
+  // propria), entao a chamada ficava pendurada sem emitir requisicao.
+  // Removido em vez de inventar consulta nova; para voltar, passar o queryFn
+  // real da tela que consome a chave.
 
   const content = (
     <NavLink
       to={item.path}
-      onMouseEnter={handleMouseEnter}
       className={cn(
         'flex items-center gap-3 px-3 py-1.5 rounded-lg transition-all duration-200 group',
         isActive
@@ -469,15 +464,19 @@ const SidebarMenuGroup = memo(function SidebarMenuGroup({
 });
 
 const ColaboradoresCount = memo(function ColaboradoresCount() {
+  const { empresaAtual } = useEmpresas();
+  // QA 158 (HK-18): o badge somava ativos de todas as empresas do usuário.
   const { data: count, isLoading } = useQuery({
-    queryKey: ['sidebar-colaboradores-count'],
+    queryKey: ['sidebar-colaboradores-count', empresaAtual?.id],
     queryFn: async () => {
       const { count } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('*', { count: 'exact', head: true })
-        .eq('status', 'ativo');
+        .eq('status', 'ativo')
+        .eq('empresa_id', empresaAtual!.id);
       return count || 0;
     },
+    enabled: !!empresaAtual?.id,
     staleTime: 60000,
   });
 

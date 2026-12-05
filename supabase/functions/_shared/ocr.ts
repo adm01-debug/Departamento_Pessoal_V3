@@ -11,6 +11,9 @@
 import { safeFetchWithRetry } from './safe-fetch.ts';
 import { CircuitBreaker } from './circuitBreaker.ts';
 import { AI_CHAT_URL, AI_NO_THINKING, aiApiKey, aiModel } from './aiProvider.ts';
+import { registrarEnvioIa, type EnvioIa } from './registroIa.ts';
+
+type AdminLike = { from: (tabela: string) => any };
 
 // `identidade` aceita RG **ou** CNH: o campo da UI é único ("RG ou CNH") e o
 // candidato não informa qual dos dois anexou. Mandar `rg` fazia o provedor
@@ -97,7 +100,18 @@ export type OcrRun =
   | { ok: true; result: unknown }
   | { ok: false; status: number; error: string };
 
-export async function runDocumentOcr(fileUrl: string, docType: OcrDocType): Promise<OcrRun> {
+/**
+ * `trilha` carrega o cliente admin que grava o envio em `audit_log`. As duas
+ * rotas que chamam (process-document-ocr e admissao-publica) sempre informam —
+ * enviar documento de identidade ao provedor sem registro e o defeito QA-044.
+ */
+export type TrilhaOcr = { admin: AdminLike; envio?: Omit<EnvioIa, 'finalidade' | 'tipoDocumento'> };
+
+export async function runDocumentOcr(
+  fileUrl: string,
+  docType: OcrDocType,
+  trilha?: TrilhaOcr | null,
+): Promise<OcrRun> {
   if (!isAllowedFileUrl(fileUrl)) {
     return { ok: false, status: 422, error: 'URL de arquivo nao permitida' };
   }
@@ -142,6 +156,16 @@ export async function runDocumentOcr(fileUrl: string, docType: OcrDocType): Prom
     - error?: string (se valid for false)`;
 
   const userPrompt = `Analise este documento do tipo: ${OCR_DOC_TYPE_LABEL[docType]}.`;
+
+  // Registrado ANTES do envio: se o provedor cair no meio, o dado ja saiu do
+  // controle e a trilha precisa existir mesmo assim.
+  if (trilha) {
+    await registrarEnvioIa(trilha.admin, {
+      ...trilha.envio,
+      finalidade: 'ocr_documento',
+      tipoDocumento: docType,
+    });
+  }
 
   // Fora de hora: com o circuito aberto o envio responde na hora com o fallback
   // em vez de esperar o timeout inteiro para descobrir que o provedor caiu.

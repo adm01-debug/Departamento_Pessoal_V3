@@ -4,6 +4,13 @@ import { loggerService } from './loggerService';
 
 const PONTO_OFFLINE_STORAGE_KEY = 'ponto_offline_queue';
 
+/**
+ * Mesmo limite de `processar-ponto-offline/index.ts` (413 PAYLOAD_TOO_LARGE
+ * acima de 100 registros). Os dois números andam juntos: subir aqui sem subir
+ * lá troca o envio por 413.
+ */
+export const TAMANHO_LOTE = 100;
+
 function getCryptoKey(): string {
   const sessionData = sessionStorage.getItem('sb-session-id') || '';
   const userAgent = navigator.userAgent || '';
@@ -27,6 +34,38 @@ function decryptQueue(stored: string): OfflineRegistro[] {
 
 function encryptQueue(queue: OfflineRegistro[]): string {
   return CryptoJS.AES.encrypt(JSON.stringify(queue), getCryptoKey()).toString();
+}
+
+/**
+ * Validade máxima de um registro na fila local (QA-054/FA-07). O aparelho que
+ * nunca sincroniza não pode acumular foto de rosto e GPS para sempre.
+ * Depois disto o registro é descartado e o descarte é logado (sem CPF/foto).
+ */
+export const RETENCAO_MAX_DIAS = 7;
+export const RETENCAO_MAX_TENTATIVAS = 20;
+
+/**
+ * Decide o que sai da fila por validade. Função pura: o descarte é decidido aqui
+ * e executado por quem chama, para que o teste não dependa de storage.
+ * A data de referência é `criado_em`; registros gravados antes deste campo
+ * existir caem no `timestamp` da batida, que nunca é posterior à entrada na
+ * fila — o limite continua conservador.
+ */
+export function separarExpirados(
+  fila: OfflineRegistro[],
+  agoraMs: number = Date.now()
+): { validos: OfflineRegistro[]; expirados: OfflineRegistro[] } {
+  const limiteMs = RETENCAO_MAX_DIAS * 24 * 60 * 60 * 1000;
+  const validos: OfflineRegistro[] = [];
+  const expirados: OfflineRegistro[] = [];
+  for (const r of fila) {
+    const referencia = Date.parse(r.criado_em || r.timestamp);
+    const velho = Number.isFinite(referencia) && agoraMs - referencia > limiteMs;
+    const tentativasDemais = (r.tentativas ?? 0) >= RETENCAO_MAX_TENTATIVAS;
+    if (velho || tentativasDemais) expirados.push(r);
+    else validos.push(r);
+  }
+  return { validos, expirados };
 }
 
 const PONTO_OFFLINE_QUARENTENA_PREFIX = 'ponto_offline_queue_corrompida_';
@@ -149,6 +188,10 @@ export interface OfflineRegistro {
   hash?: string;
   foto_base64?: string | null;
   has_photo_in_idb?: boolean;
+  /** ISO do momento em que entrou na fila (base da validade máxima). */
+  criado_em?: string;
+  /** Quantas sincronizações já tentaram enviar este registro. */
+  tentativas?: number;
 }
 
 interface OfflineSyncResponse {
@@ -188,6 +231,16 @@ export function avisoBatidaForaDaJanela(qtd: number): string {
   return `${qtd} batida(s) feita(s) sem internet não foram aceitas: a data/hora do aparelho ficou fora do prazo aceito (até 30 dias atrás e sem adiantar o relógio). Fale com o RH.`;
 }
 
+/** Variante para o quiosque: fila compartilhada, quem lê o aviso não é quem bateu. */
+export function avisoBatidaForaDaJanelaQuiosque(qtd: number): string {
+  return `${qtd} batida(s) offline não foram aceitas por estarem fora da janela de horário permitida.`;
+}
+
+/** Variante para o quiosque do aviso de batida retroativa. */
+export function avisoBatidaRetroativaQuiosque(qtd: number): string {
+  return `${qtd} batida(s) offline foram registradas com atraso e ficaram marcadas para conferência do RH.`;
+}
+
 /** Aviso quando batidas antigas foram gravadas, mas marcadas para conferência do RH. */
 export function avisoBatidaRetroativa(qtd: number): string {
   return `${qtd} batida(s) sincronizada(s) com mais de 72 horas de atraso foram registradas e marcadas para conferência do RH.`;
@@ -207,6 +260,31 @@ async function executarSync(): Promise<{
 }> {
   const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
   if (!stored) return { synced: 0, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 };
+
+  // Validade máxima: o que passou de 7 dias (ou 20 tentativas) sai antes do
+  // envio. O descarte é logado sem CPF/foto; a foto correspondente vai junto.
+  {
+    const lida = stored ? decryptQueue(stored) : [];
+    const { validos, expirados } = separarExpirados(lida);
+    if (expirados.length > 0) {
+      loggerService.error(
+        '[OfflineSync] Registros descartados por validade maxima',
+        { quantidade: expirados.length, dias: RETENCAO_MAX_DIAS, tentativas: RETENCAO_MAX_TENTATIVAS },
+        new Error('ponto_offline_queue: registros fora da validade')
+      );
+      if (validos.length === 0) localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
+      else localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, encryptQueue(validos));
+      try {
+        const db = await pontoOfflineService.openDB();
+        for (const r of expirados) await db.delete('photos', r.id);
+      } catch {
+        /* IndexedDB indisponível: o metadado já saiu, a foto órfã não é usada */
+      }
+    }
+    if (expirados.length > 0 && validos.length === 0) {
+      return { synced: 0, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 };
+    }
+  }
 
   let queue: OfflineRegistro[];
   try {
@@ -249,48 +327,72 @@ async function executarSync(): Promise<{
     })
   );
 
-  // 1. Enviar lote para a Edge Function de processamento
-  try {
-    const { data, error } = (await supabase.functions.invoke('processar-ponto-offline', {
-      body: { registros: queueWithPhotos },
-    })) as { data: OfflineSyncResponse; error: { message: string } | null };
+  // 1. Enviar lote para a Edge Function de processamento.
+  // A edge recusa (>100) com 413 e a fila inteira voltava sempre — QA 314 (CEN-23).
+  // Sequencial e nunca Promise.all: a edge tem rate limit de 30 req/min e
+  // paralelizar transformaria o 413 em 429.
+  const fatias: OfflineRegistro[][] = [];
+  for (let i = 0; i < queueWithPhotos.length; i += TAMANHO_LOTE) {
+    fatias.push(queueWithPhotos.slice(i, i + TAMANHO_LOTE));
+  }
 
-    if (error) throw error;
-
-    if (data.success) {
-      synced = data.success_count ?? Number(data.success);
-      recusadasRelogio = data.rejected_usa_relogio?.length ?? 0;
-      foraDaJanela = data.rejected_fora_da_janela?.length ?? 0;
-      retroativas = data.marcadas_para_conferencia?.length ?? 0;
-      errors = Math.max(0, (data.error_count || data.errors || 0) - recusadasRelogio - foraDaJanela);
-
-      // Recusas definitivas por relógio: saem da fila agora, preservando o que outra
-      // aba enfileirou enquanto o lote estava no ar (antes só `details` virava `remaining`).
-      if (recusadasRelogio > 0 || foraDaJanela > 0) {
-        const definitivas = new Set(
-          [...(data.rejected_usa_relogio ?? []), ...(data.rejected_fora_da_janela ?? [])]
-            .map((r) => r.id)
-            .filter((id): id is string => !!id)
-        );
-        const { restante } = removerEnviados(idsEnviados);
-        for (const item of restante) if (!definitivas.has(item.id)) remaining.push(item);
-      }
-
-      // Se houver erros específicos de registros, mantemos apenas os que falharam na fila
-      if (data.details && data.details.length > 0) {
-        const failedIds = data.details.map((d) => d.id);
-        queue.forEach((item) => {
-          if (failedIds.includes(item.id) && !remaining.some((r) => r.id === item.id)) remaining.push(item);
-        });
-      }
-    }
-  } catch (err: unknown) {
+  // Lote que falhou no transporte volta inteiro para a fila, junto com todas as
+  // fatias que ainda não foram enviadas -- nunca perder batida por erro de rede.
+  const falhaDeTransporte = (err: unknown, naoEnviados: OfflineRegistro[]) => {
     loggerService.error(
       '[OfflineSync] Falha na comunicação com o servidor',
-      { queueLength: queue.length },
+      { queueLength: queue.length, naoEnviados: naoEnviados.length },
       err instanceof Error ? err : new Error(String(err))
     );
-    return { synced: 0, errors: queue.length, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 };
+    remaining.push(...naoEnviados);
+    errors += naoEnviados.length;
+  };
+
+  for (let f = 0; f < fatias.length; f++) {
+    const fatia = fatias[f];
+    let data: OfflineSyncResponse;
+    try {
+      const resposta = (await supabase.functions.invoke('processar-ponto-offline', {
+        body: { registros: fatia },
+      })) as { data: OfflineSyncResponse; error: { message: string } | null };
+      if (resposta.error) throw resposta.error;
+      data = resposta.data;
+    } catch (err: unknown) {
+      falhaDeTransporte(err, fatias.slice(f).flat());
+      break;
+    }
+
+    if (!data?.success) {
+      errors += fatia.length;
+      remaining.push(...fatia);
+      continue;
+    }
+
+    synced += data.success_count ?? Number(data.success);
+    recusadasRelogio += data.rejected_usa_relogio?.length ?? 0;
+    foraDaJanela += data.rejected_fora_da_janela?.length ?? 0;
+    retroativas += data.marcadas_para_conferencia?.length ?? 0;
+    // Recusas definitivas (relógio da unidade ou fora da janela) NÃO voltam à
+    // fila e não contam como erro: o servidor as recusou de propósito.
+    const recusas = (data.rejected_usa_relogio?.length ?? 0) + (data.rejected_fora_da_janela?.length ?? 0);
+    errors += Math.max(0, (data.error_count || data.errors || 0) - recusas);
+
+    // Mantém na fila apenas os registros desta fatia que falharam de verdade.
+    const definitivas = new Set(
+      [...(data.rejected_usa_relogio ?? []), ...(data.rejected_fora_da_janela ?? [])]
+        .map((r) => r.id)
+        .filter((id): id is string => !!id)
+    );
+    const failedIds = new Set((data.details ?? []).map((d) => d.id));
+    for (const item of fatia) {
+      if (failedIds.has(item.id) && !definitivas.has(item.id)) remaining.push(item);
+    }
+  }
+
+  if (synced === 0 && errors > 0 && remaining.length === fatias.flat().length) {
+    // Nada entrou: não regravar fila, só reportar (comportamento anterior).
+    await (await import('./pontoMonitorService')).pontoMonitorService.trackOfflineSync(synced, errors);
+    return { synced, errors, recusadasRelogio, foraDaJanela, retroativas };
   }
   // Notificar monitoramento sobre conclusão
   await (await import('./pontoMonitorService')).pontoMonitorService.trackOfflineSync(synced, errors);
@@ -345,7 +447,13 @@ export const pontoOfflineService = {
     const db = await pontoOfflineService.openDB();
     const id = crypto.randomUUID();
     const hash = registro.hash || pontoOfflineService.generateIntegrityHash(registro);
-    const entryWithId: OfflineRegistro = { ...registro, id, hash };
+    const entryWithId: OfflineRegistro = {
+      ...registro,
+      id,
+      hash,
+      criado_em: registro.criado_em || new Date().toISOString(),
+      tentativas: registro.tentativas ?? 0,
+    };
 
     // Armazenar foto no IndexedDB se existir (sem limite prático de tamanho)
     if (registro.foto_base64) {

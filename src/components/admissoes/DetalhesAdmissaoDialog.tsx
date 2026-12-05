@@ -920,7 +920,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                           {/* Sobre a track: o trecho CONCLUÍDO em `success`, do centro do 1º
                     nó até o centro do último nó concluído. */}
                           <div
-                            className="pointer-events-none absolute left-[6.25%] top-[11px] h-0.5 -translate-y-1/2 rounded-full bg-success"
+                            className="pointer-events-none absolute left-[6.25%] top-[11px] h-0.5 -translate-y-1/2 rounded-full bg-success barra-progresso-preenchimento"
                             style={{ width: `${(transicoesVerdes / (nosStepper.length - 1)) * 87.5}%` }}
                           />
                           <div className="grid grid-cols-8 justify-items-center">
@@ -1195,7 +1195,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
                             <h4 className="mb-1 px-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
                               Arquivos enviados pelo candidato
                             </h4>
-                            <ArquivosAdmissaoLista admissaoId={a.id} />
+                            <ArquivosAdmissaoLista admissaoId={a.id} empresaId={a.empresa_id} />
                           </div>
                         </section>
                       </div>

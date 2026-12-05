@@ -5,19 +5,9 @@ import { TrendingUp, Clock } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts';
 import { motion } from 'framer-motion';
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  Cell,
-} from 'recharts';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer, BarChart, Bar, Cell } from 'recharts';
 import { formatDateLocalISO } from '@/utils/dateLocal';
+import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 
 export function PontoCharts() {
   const { user } = useAuth();
@@ -27,7 +17,7 @@ export function PontoCharts() {
     queryFn: async () => {
       if (!user?.id) return [];
       const { data: colab } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id')
         .eq('email', user.email || '')
         .maybeSingle();
@@ -107,7 +97,7 @@ export function PontoCharts() {
                   <CartesianGrid strokeDasharray="3 3" className="stroke-muted" />
                   <XAxis dataKey="week" tick={{ fontSize: 12 }} />
                   <YAxis domain={[0, 100]} tick={{ fontSize: 12 }} />
-                  <Tooltip
+                  <TooltipGrafico
                     formatter={(value) => [`${value}%`, 'Taxa']}
                     contentStyle={{
                       backgroundColor: 'hsl(var(--popover))',
@@ -147,7 +137,7 @@ export function PontoCharts() {
                     tickFormatter={(v) => `${Math.floor(v / 60)}:${String(v % 60).padStart(2, '0')}`}
                     tick={{ fontSize: 10 }}
                   />
-                  <Tooltip
+                  <TooltipGrafico
                     formatter={(_, __, props) => [(props.payload as { displayTime?: string }).displayTime, 'Horário']}
                     contentStyle={{
                       backgroundColor: 'hsl(var(--popover))',

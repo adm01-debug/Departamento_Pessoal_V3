@@ -64,7 +64,13 @@ serve(async (req: Request): Promise<Response> => {
 
     // O provedor de IA baixa a URL assinada/publica do proprio projeto
     // (isAllowedFileUrl restringe a isso).
-    const ocr = await runDocumentOcr(fileUrl, docType);
+    // QA-044: o envio ao provedor precisa deixar trilha (quem, que tipo de
+    // documento, quando, para qual provedor) — sem isso nao ha como responder
+    // ao titular nem a autoridade. A URL assinada nao vai para a trilha.
+    const ocr = await runDocumentOcr(fileUrl, docType, {
+      admin: supabase,
+      envio: { usuarioId: userId },
+    });
     if (!ocr.ok) {
       return json({ valid: false, confidence: 0, error: ocr.error }, ocr.status);
     }

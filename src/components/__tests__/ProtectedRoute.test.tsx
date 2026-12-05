@@ -99,8 +99,34 @@ describe('ProtectedRoute', () => {
     expect(screen.queryByText('protected content')).toBeNull();
   });
 
-  it('fail-open: libera acesso se a consulta de AAL falhar', async () => {
+  it('fail-open: libera acesso se a consulta de AAL falhar e nao ha fator inscrito', async () => {
     mockGetAAL.mockRejectedValue(new Error('network'));
+    mockListFactors.mockResolvedValue({ data: { totp: [] }, error: null });
+    mockUseAuth.mockReturnValue({ user: { id: '1', email: 'a@b.com' }, isReady: true, loading: false });
+    renderRoute(
+      <ProtectedRoute>
+        <div>protected content</div>
+      </ProtectedRoute>
+    );
+    expect(await screen.findByText('protected content')).toBeInTheDocument();
+  });
+
+  it('fail-closed: falha do AAL com fator inscrito exige TOTP (etapa 055)', async () => {
+    mockGetAAL.mockRejectedValue(new Error('network'));
+    mockListFactors.mockResolvedValue({ data: { totp: [{ id: 'f1', status: 'verified' }] }, error: null });
+    mockUseAuth.mockReturnValue({ user: { id: '1', email: 'a@b.com' }, isReady: true, loading: false });
+    renderRoute(
+      <ProtectedRoute>
+        <div>protected content</div>
+      </ProtectedRoute>
+    );
+    expect(await screen.findByText('Verificação em Dois Fatores')).toBeInTheDocument();
+    expect(screen.queryByText('protected content')).toBeNull();
+  });
+
+  it('falha do AAL e da lista de fatores nao trava quem nao tem prova de 2FA', async () => {
+    mockGetAAL.mockRejectedValue(new Error('network'));
+    mockListFactors.mockRejectedValue(new Error('network'));
     mockUseAuth.mockReturnValue({ user: { id: '1', email: 'a@b.com' }, isReady: true, loading: false });
     renderRoute(
       <ProtectedRoute>

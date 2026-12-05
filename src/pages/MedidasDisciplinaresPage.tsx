@@ -12,6 +12,10 @@ import {
   MedidasKanban,
   MedidaContestacaoDialog,
   GerarLinkCienciaDialog,
+  MedidaEditarDialog,
+  MedidaFormFields,
+  initialForm,
+  tipoLabels,
 } from '@/components/medidas-disciplinares';
 import type { MedidaDisciplinarComColaborador } from '@/types/medidasDisciplinares';
 import { supabase } from '@/integrations/supabase/client';
@@ -19,70 +23,22 @@ import { useAuth } from '@/hooks';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Label } from '@/components/ui/label';
-import { Checkbox } from '@/components/ui/checkbox';
 import { medidasDisciplinaresService } from '@/services';
 import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
+import type { MedidaFormState } from '@/components/medidas-disciplinares/medidaFormConstants';
 import { safeErrorMessage } from '@/utils/safeError';
-import { Plus, AlertTriangle, Scale, Users, Sparkles } from 'lucide-react';
-import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Badge } from '@/components/ui/badge';
-
-const tipoLabels: Record<string, string> = {
-  advertencia_verbal: 'Advertência Verbal',
-  advertencia_escrita: 'Advertência Escrita',
-  suspensao: 'Suspensão',
-  justa_causa: 'Justa Causa',
-};
+import { Plus, AlertTriangle } from 'lucide-react';
 
 const tipoOptions = Object.entries(tipoLabels).map(([value, label]) => ({ value, label }));
-
-const artigosCLT = [
-  { value: 'art_482_a', label: 'Art. 482, a - Ato de improbidade' },
-  { value: 'art_482_b', label: 'Art. 482, b - Incontinência de conduta' },
-  { value: 'art_482_c', label: 'Art. 482, c - Negociação habitual' },
-  { value: 'art_482_d', label: 'Art. 482, d - Condenação criminal' },
-  { value: 'art_482_e', label: 'Art. 482, e - Desídia' },
-  { value: 'art_482_f', label: 'Art. 482, f - Embriaguez habitual' },
-  { value: 'art_482_g', label: 'Art. 482, g - Violação de segredo' },
-  { value: 'art_482_h', label: 'Art. 482, h - Indisciplina' },
-  { value: 'art_482_i', label: 'Art. 482, i - Insubordinação' },
-  { value: 'art_482_j', label: 'Art. 482, j - Abandono de emprego' },
-  { value: 'art_482_k', label: 'Art. 482, k - Ato lesivo à honra' },
-  { value: 'outro', label: 'Outro' },
-];
-
-const initialForm = {
-  colaborador_id: '',
-  tipo: 'advertencia_verbal',
-  data_ocorrencia: '',
-  data_conhecimento_fato: '',
-  gravidade: '',
-  descricao: '',
-  dias_suspensao: '',
-  artigo_clt: '',
-  testemunha_1_nome: '',
-  testemunha_1_cpf: '',
-  testemunha_2_nome: '',
-  testemunha_2_cpf: '',
-  documento_url: '',
-  recusa_assinatura: false,
-  motivo_recusa: '',
-};
-
-/** Estado do formulário de criação de medida disciplinar. */
-type MedidaFormState = typeof initialForm;
 
 export default function MedidasDisciplinaresPage() {
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState(initialForm);
+  const [editarMedida, setEditarMedida] = useState<MedidaDisciplinarComColaborador | null>(null);
   const [search, setSearch] = useState('');
   const [tipoFilter, setTipoFilter] = useState('');
   const [contestMedida, setContestMedida] = useState<MedidaDisciplinarComColaborador | null>(null);
@@ -262,212 +218,7 @@ export default function MedidasDisciplinaresPage() {
                 <DialogTitle className="font-display">Registrar Medida Disciplinar</DialogTitle>
               </DialogHeader>
               <div className="space-y-3">
-                <div>
-                  <Label>Colaborador *</Label>
-                  <Select
-                    value={form.colaborador_id}
-                    onValueChange={(v) => setForm((p) => ({ ...p, colaborador_id: v }))}
-                  >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Selecione o colaborador" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {colaboradores.map((c) => (
-                        <SelectItem key={c.id} value={c.id}>
-                          {c.nome_completo}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                {sugestao && form.colaborador_id && (
-                  <Alert className="border-primary/40 bg-primary/5">
-                    <Sparkles className="h-4 w-4 text-primary" />
-                    <AlertDescription className="text-xs">
-                      <div className="font-medium mb-1">
-                        Sugestão CLT:{' '}
-                        <Badge variant="outline" className="ml-1">
-                          {tipoLabels[sugestao.tipo_sugerido] ?? sugestao.tipo_sugerido}
-                        </Badge>
-                      </div>
-                      <div className="text-muted-foreground">{sugestao.justificativa}</div>
-                      {form.tipo !== sugestao.tipo_sugerido && (
-                        <button
-                          type="button"
-                          className="mt-2 text-primary underline text-xs"
-                          onClick={() => setForm((p) => ({ ...p, tipo: sugestao.tipo_sugerido }))}
-                        >
-                          Aplicar sugestão
-                        </button>
-                      )}
-                    </AlertDescription>
-                  </Alert>
-                )}
-
-                <div>
-                  <Label>Tipo *</Label>
-                  <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v }))}>
-                    <SelectTrigger>
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {Object.entries(tipoLabels).map(([k, v]) => (
-                        <SelectItem key={k} value={k}>
-                          {v}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div>
-                  <Label>Gravidade</Label>
-                  <Select value={form.gravidade} onValueChange={(v) => setForm((p) => ({ ...p, gravidade: v }))}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Selecione a gravidade" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="leve">Leve</SelectItem>
-                      <SelectItem value="media">Média</SelectItem>
-                      <SelectItem value="grave">Grave</SelectItem>
-                      <SelectItem value="gravissima">Gravíssima</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <Label>Data Ocorrência *</Label>
-                    <Input
-                      type="date"
-                      value={form.data_ocorrencia}
-                      onChange={(e) => setForm((p) => ({ ...p, data_ocorrencia: e.target.value }))}
-                    />
-                  </div>
-                  <div>
-                    <Label>Data Conhecimento</Label>
-                    <Input
-                      type="date"
-                      value={form.data_conhecimento_fato}
-                      onChange={(e) => setForm((p) => ({ ...p, data_conhecimento_fato: e.target.value }))}
-                    />
-                  </div>
-                </div>
-                <p className="text-[10px] text-muted-foreground -mt-2">
-                  CLT: prescrição em 60 dias após ocorrência • imediatidade em 30 dias após conhecimento.
-                </p>
-
-                {form.tipo === 'suspensao' && (
-                  <div>
-                    <Label>Dias de Suspensão (máx. 30 dias — CLT Art. 474)</Label>
-                    <Input
-                      type="number"
-                      min={1}
-                      max={30}
-                      value={form.dias_suspensao}
-                      onChange={(e) => setForm((p) => ({ ...p, dias_suspensao: e.target.value }))}
-                    />
-                  </div>
-                )}
-
-                <div className="space-y-3 p-3 rounded-xl bg-muted/50 border border-border/30">
-                  <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-                    <Scale className="h-4 w-4" /> Embasamento Legal
-                  </div>
-                  <div>
-                    <Label>Artigo CLT</Label>
-                    <Select value={form.artigo_clt} onValueChange={(v) => setForm((p) => ({ ...p, artigo_clt: v }))}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Selecione o artigo" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        {artigosCLT.map((a) => (
-                          <SelectItem key={a.value} value={a.value}>
-                            {a.label}
-                          </SelectItem>
-                        ))}
-                      </SelectContent>
-                    </Select>
-                  </div>
-                </div>
-
-                <div className="space-y-3 p-3 rounded-xl bg-muted/50 border border-border/30">
-                  <div className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
-                    <Users className="h-4 w-4" /> Testemunhas
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <Label>Nome 1</Label>
-                      <Input
-                        value={form.testemunha_1_nome}
-                        onChange={(e) => setForm((p) => ({ ...p, testemunha_1_nome: e.target.value }))}
-                      />
-                    </div>
-                    <div>
-                      <Label>CPF 1</Label>
-                      <Input
-                        value={form.testemunha_1_cpf}
-                        onChange={(e) => setForm((p) => ({ ...p, testemunha_1_cpf: e.target.value }))}
-                        placeholder="000.000.000-00"
-                      />
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-3">
-                    <div>
-                      <Label>Nome 2</Label>
-                      <Input
-                        value={form.testemunha_2_nome}
-                        onChange={(e) => setForm((p) => ({ ...p, testemunha_2_nome: e.target.value }))}
-                      />
-                    </div>
-                    <div>
-                      <Label>CPF 2</Label>
-                      <Input
-                        value={form.testemunha_2_cpf}
-                        onChange={(e) => setForm((p) => ({ ...p, testemunha_2_cpf: e.target.value }))}
-                        placeholder="000.000.000-00"
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                <div>
-                  <Label>URL Documento Assinado</Label>
-                  <Input
-                    value={form.documento_url}
-                    onChange={(e) => setForm((p) => ({ ...p, documento_url: e.target.value }))}
-                    placeholder="https://..."
-                  />
-                </div>
-
-                <div className="flex items-center gap-2">
-                  <Checkbox
-                    checked={form.recusa_assinatura}
-                    onCheckedChange={(c) => setForm((p) => ({ ...p, recusa_assinatura: !!c }))}
-                  />
-                  <Label className="cursor-pointer">Colaborador recusou assinar</Label>
-                </div>
-                {form.recusa_assinatura && (
-                  <div>
-                    <Label>Motivo da Recusa *</Label>
-                    <Textarea
-                      value={form.motivo_recusa}
-                      onChange={(e) => setForm((p) => ({ ...p, motivo_recusa: e.target.value }))}
-                      placeholder="Descreva o motivo da recusa para segurança jurídica"
-                    />
-                  </div>
-                )}
-
-                <div>
-                  <Label>Descrição da Ocorrência *</Label>
-                  <Textarea
-                    value={form.descricao}
-                    onChange={(e) => setForm((p) => ({ ...p, descricao: e.target.value }))}
-                    placeholder="Descreva detalhadamente a ocorrência..."
-                    rows={4}
-                  />
-                </div>
+                <MedidaFormFields form={form} setForm={setForm} colaboradores={colaboradores} sugestao={sugestao} />
 
                 <Button
                   className="w-full rounded-xl"
@@ -497,6 +248,7 @@ export default function MedidasDisciplinaresPage() {
                 onGerarPDF={(id) => gerarPDF.mutate(id)}
                 onAbrirContestacao={(m) => setContestMedida(m)}
                 onGerarLinkCiencia={isRHOrAdmin ? (m) => setLinkMedida(m) : undefined}
+                onEditar={(m) => setEditarMedida(m)}
                 gerandoPDFId={gerarPDF.isPending ? (gerarPDF.variables as string) : null}
               />
             )}
@@ -505,6 +257,13 @@ export default function MedidasDisciplinaresPage() {
             <MedidasKanban />
           </TabsContent>
         </Tabs>
+
+        <MedidaEditarDialog
+          medida={editarMedida}
+          colaboradores={colaboradores}
+          open={!!editarMedida}
+          onOpenChange={(v) => !v && setEditarMedida(null)}
+        />
 
         <GerarLinkCienciaDialog
           medidaId={(linkMedida?.id as string) ?? null}

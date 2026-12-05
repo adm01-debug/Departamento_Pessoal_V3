@@ -55,7 +55,10 @@ vi.mock('@/integrations/supabase/client', () => ({
         buildersDesligamentos.push(builder);
         return builder;
       }
-      if (tabela !== 'colaboradores') return createQueryBuilder({ data: [], error: null });
+      // A lista do seletor vem da view com a PII projetada; o `.single()`
+      // do import le a tabela-base (valor real, tela de RH).
+      if (tabela !== 'colaboradores' && tabela !== 'v_colaboradores_pii_projetada')
+        return createQueryBuilder({ data: [], error: null });
       // `.single()` do import precisa de UMA linha; a lista do seletor, do array.
       const builder = createQueryBuilder<unknown>(
         erroNoImport

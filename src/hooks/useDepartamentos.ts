@@ -11,6 +11,13 @@ interface UseDepartamentosOptions {
    * BaseService) sem afetar a paginação padrão das demais telas.
    */
   pageSize?: number;
+  /**
+   * QA 169 (UI-14): a inativação existia na escrita e nunca chegava à leitura,
+   * então o departamento inativado continuava aceitando gente nova. Os
+   * seletores de cadastro passam `true`; a tela administrativa continua vendo
+   * os inativos (padrão `false`).
+   */
+  apenasAtivos?: boolean;
 }
 
 export function useDepartamentos(options: UseDepartamentosOptions = {}) {
@@ -22,7 +29,7 @@ export function useDepartamentos(options: UseDepartamentosOptions = {}) {
     service: departamentoService,
     initialPageSize: options.pageSize ?? 10,
     enabled: !!empresaId,
-    filters: empresaId ? { empresa_id: empresaId } : {},
+    filters: empresaId ? { empresa_id: empresaId, ...(options.apenasAtivos ? { ativo: true } : {}) } : {},
     empresaId: empresaId ?? undefined,
     successMessages: {
       create: 'Departamento criado com sucesso',

@@ -5,6 +5,11 @@ import { supabase } from '@/integrations/supabase/client';
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: vi.fn(),
+    // Salario real vem do RPC de RH (a view mascara PII).
+    rpc: vi.fn().mockResolvedValue({
+      data: [{ id: 'colab-1', salario_base: 3000, status: 'ativo' }],
+      error: null,
+    }),
   },
 }));
 
@@ -33,7 +38,7 @@ describe('calculoBeneficiosService', () => {
       });
 
       (supabase.from as unknown as ReturnType<typeof vi.fn>).mockImplementation((table: string) => {
-        if (table === 'colaboradores') {
+        if (table === 'v_colaboradores_pii_projetada') {
           return { select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(), single: mockSingle };
         }
         if (table === 'beneficios_colaborador') {
@@ -64,7 +69,7 @@ describe('calculoBeneficiosService', () => {
           single: vi.fn(),
         };
 
-        if (table === 'colaboradores') {
+        if (table === 'v_colaboradores_pii_projetada') {
           chain.single.mockResolvedValue({ data: { salario_base: 3000 }, error: null });
         } else if (table === 'beneficios_colaborador') {
           chain.eq.mockReturnThis();

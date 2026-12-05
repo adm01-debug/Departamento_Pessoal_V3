@@ -19,6 +19,7 @@ import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { BARRA_PROGRESSO_DURACAO_S, BARRA_PROGRESSO_EASE } from '@/components/ui/progressMotion';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,7 +32,7 @@ import { donutColors } from '@/components/dashboard/analytics/widgets';
 import { cn } from '@/lib/utils';
 import { formatDate } from '@/utils/format';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import {
   AlertCircle,
   AlertTriangle,
@@ -71,6 +72,7 @@ import type { Tables } from '@/integrations/supabase/types';
 // Modais dos quatro widgets (mesma base/coreografia do popup de Pendências da
 // área de Colaboradores). Eles recebem os dados JÁ derivados daqui — a
 // matemática do card e a lista do modal saem sempre da mesma fonte.
+import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import {
   AcoesPrioritariasDialog,
   DistribuicaoAreaDialog,
@@ -1143,7 +1145,7 @@ export function AdmissoesDashboard({
                         allowDecimals={false}
                         tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
                       />
-                      <Tooltip
+                      <TooltipGrafico
                         cursor={{ stroke: 'hsl(var(--primary))', strokeDasharray: '4 4' }}
                         contentStyle={{
                           background: 'hsl(var(--popover))',
@@ -1212,7 +1214,11 @@ export function AdmissoesDashboard({
                         className="h-full rounded-full bg-gradient-to-r from-success to-primary"
                         initial={{ width: 0 }}
                         animate={{ width: `${percentual(item.total, maiorFunil)}%` }}
-                        transition={{ duration: 0.6, delay: index * 0.05, ease: [0.25, 0.46, 0.45, 0.94] }}
+                        transition={{
+                          duration: BARRA_PROGRESSO_DURACAO_S,
+                          delay: index * 0.05,
+                          ease: BARRA_PROGRESSO_EASE,
+                        }}
                       />
                     </div>
                     <span className="text-right font-display text-caption font-medium tabular-nums text-foreground">

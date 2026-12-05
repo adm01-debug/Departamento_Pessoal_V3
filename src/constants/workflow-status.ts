@@ -66,16 +66,34 @@ export const CICLO_AVALIACAO_TIPO = [
 export type CicloAvaliacaoTipo = (typeof CICLO_AVALIACAO_TIPO)[number];
 
 // ============================================================================
+// FOLHAS DE PAGAMENTO
+// ============================================================================
+// Etapa 123 do QA: os quatro estados viviam só em src/schemas/folha.ts, apesar
+// deste arquivo se declarar fonte única de status do banco.
+export const FOLHA_STATUS = ['aberta', 'calculada', 'fechada', 'paga'] as const;
+export type FolhaStatus = (typeof FOLHA_STATUS)[number];
+
+// ============================================================================
 // DESLIGAMENTOS
 // ============================================================================
+// Etapa 123 do QA: lista alinhada byte a byte com o CHECK chk_desligamentos_status
+// do banco (canonical_schema.sql:6940). Tinha 7 valores de 13 e faltavam
+// 'pendente', 'aguardando_aprovacao', 'calculado', 'em_homologacao', 'pago' e
+// 'finalizado' — código que confiasse na lista tratava 'pago' como inválido.
 export const DESLIGAMENTO_STATUS = [
   'rascunho',
+  'pendente',
   'em_andamento',
+  'aguardando_aprovacao',
   'aprovado',
   'rejeitado',
-  'concluido',
-  'cancelado',
+  'calculado',
+  'em_homologacao',
   'homologado',
+  'pago',
+  'concluido',
+  'finalizado',
+  'cancelado',
 ] as const;
 export type DesligamentoStatus = (typeof DESLIGAMENTO_STATUS)[number];
 
@@ -96,14 +114,7 @@ export type DesligamentoEtapa = (typeof DESLIGAMENTO_ETAPA)[number];
 // ============================================================================
 // FALTAS
 // ============================================================================
-export const FALTA_STATUS = [
-  'pendente',
-  'justificada',
-  'abonada',
-  'injustificada',
-  'em_analise',
-  'rejeitada',
-] as const;
+export const FALTA_STATUS = ['pendente', 'justificada', 'abonada', 'injustificada', 'em_analise', 'rejeitada'] as const;
 export type FaltaStatus = (typeof FALTA_STATUS)[number];
 
 export const FALTA_TIPO = [
@@ -178,25 +189,10 @@ export type PdiStatus = (typeof PDI_STATUS)[number];
 // ============================================================================
 // PESQUISAS (Clima, Engajamento, eNPS, etc.)
 // ============================================================================
-export const PESQUISA_STATUS = [
-  'rascunho',
-  'ativa',
-  'encerrada',
-  'arquivada',
-  'cancelada',
-] as const;
+export const PESQUISA_STATUS = ['rascunho', 'ativa', 'encerrada', 'arquivada', 'cancelada'] as const;
 export type PesquisaStatus = (typeof PESQUISA_STATUS)[number];
 
-export const PESQUISA_TIPO = [
-  'clima',
-  'engajamento',
-  'enps',
-  'pulse',
-  'saida',
-  'onboarding',
-  '360',
-  'ad_hoc',
-] as const;
+export const PESQUISA_TIPO = ['clima', 'engajamento', 'enps', 'pulse', 'saida', 'onboarding', '360', 'ad_hoc'] as const;
 export type PesquisaTipo = (typeof PESQUISA_TIPO)[number];
 
 // ============================================================================
@@ -239,10 +235,7 @@ export type VagaStatus = (typeof VAGA_STATUS)[number];
  *   // row.status agora é FeriasStatus
  * }
  */
-export function isValidStatus<T extends readonly string[]>(
-  value: unknown,
-  allowedValues: T
-): value is T[number] {
+export function isValidStatus<T extends readonly string[]>(value: unknown, allowedValues: T): value is T[number] {
   return typeof value === 'string' && (allowedValues as readonly string[]).includes(value);
 }
 
@@ -250,9 +243,6 @@ export function isValidStatus<T extends readonly string[]>(
  * Retorna o label formatado para exibição na UI, com fallback para o valor bruto
  * caso não haja tradução mapeada (mantém observabilidade em vez de retornar vazio).
  */
-export function getStatusLabel<K extends string>(
-  status: K,
-  labels: Partial<Record<K, string>>
-): string {
+export function getStatusLabel<K extends string>(status: K, labels: Partial<Record<K, string>>): string {
   return labels[status] ?? status;
 }

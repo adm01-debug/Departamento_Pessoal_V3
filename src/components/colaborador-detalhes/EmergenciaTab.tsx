@@ -199,7 +199,9 @@ export function EmergenciaTab({ colaboradorId }: { colaboradorId: string }) {
                         size="sm"
                         aria-label="Excluir contato"
                         onClick={() => {
-                          if (confirm('Excluir contato?')) excluir.mutate(c.id);
+                          if (confirm('Excluir contato?')) {
+                            void excluir.mutateAsync(c.id).catch(() => {});
+                          }
                         }}
                       >
                         <Trash2 className="h-4 w-4 text-destructive" />

@@ -27,6 +27,7 @@ import {
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { loggerService } from '@/services/loggerService';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { csvEscapeCell } from '@/utils/csv';
 
@@ -65,7 +66,8 @@ const STATUS_META: Record<
 interface ColaboradorLite {
   id: string;
   nome_completo: string | null;
-  cpf: string | null;
+  /** Etapa 053: a listagem le a view, que devolve o CPF ja mascarado na coluna cpf_proj. */
+  cpf_proj: string | null;
 }
 
 export default function ContratosGeradosPage() {
@@ -111,8 +113,8 @@ export default function ContratosGeradosPage() {
       const map: Record<string, ColaboradorLite> = {};
       if (ids.length) {
         const { data, error } = await supabase
-          .from('colaboradores')
-          .select('id, nome_completo, cpf')
+          .from('v_colaboradores_pii_projetada')
+          .select('id, nome_completo, cpf_proj')
           .in('id', ids)
           .limit(500);
         if (error) throw error;
@@ -155,7 +157,7 @@ export default function ContratosGeradosPage() {
       if (cutoff && new Date(c.created_at).getTime() < cutoff) return false;
       if (term) {
         const col = c.colaborador_id ? colaboradores[c.colaborador_id] : undefined;
-        const alvo = `${col?.nome_completo ?? ''} ${col?.cpf ?? ''} ${c.sha256 ?? ''}`.toLowerCase();
+        const alvo = `${col?.nome_completo ?? ''} ${col?.cpf_proj ?? ''} ${c.sha256 ?? ''}`.toLowerCase();
         if (!alvo.includes(term)) return false;
       }
       return true;
@@ -220,7 +222,7 @@ export default function ContratosGeradosPage() {
         c.sha256 && c.status === 'assinado' ? `${window.location.origin}/verificar-contrato/${c.sha256}` : '';
       return [
         col?.nome_completo ?? '',
-        col?.cpf ?? '',
+        col?.cpf_proj ?? '',
         STATUS_META[c.status].label,
         format(new Date(c.created_at), 'dd/MM/yyyy HH:mm', { locale: ptBR }),
         c.assinado_em ? format(new Date(c.assinado_em), 'dd/MM/yyyy HH:mm', { locale: ptBR }) : '',
@@ -329,6 +331,13 @@ export default function ContratosGeradosPage() {
                 <Skeleton key={i} className="h-12 w-full" />
               ))}
             </div>
+          ) : contratosQuery.isError ? (
+            <EstadoErroConsulta
+              data-testid="contratos-erro"
+              titulo="Não foi possível carregar os contratos gerados"
+              descricao="A lista de contratos não chegou. Isto não significa que nenhum contrato tenha sido gerado."
+              onTentarNovamente={carregar}
+            />
           ) : filtrados.length === 0 ? (
             <p className="text-center text-sm text-muted-foreground py-10">
               Nenhum contrato encontrado com os filtros atuais.
@@ -353,7 +362,7 @@ export default function ContratosGeradosPage() {
                       <TableRow key={c.id}>
                         <TableCell>
                           <div className="font-medium">{col?.nome_completo ?? '—'}</div>
-                          <div className="text-[11px] text-muted-foreground font-mono">{col?.cpf ?? ''}</div>
+                          <div className="text-[11px] text-muted-foreground font-mono">{col?.cpf_proj ?? ''}</div>
                         </TableCell>
                         <TableCell>
                           <Badge variant={STATUS_META[c.status].variant}>{STATUS_META[c.status].label}</Badge>

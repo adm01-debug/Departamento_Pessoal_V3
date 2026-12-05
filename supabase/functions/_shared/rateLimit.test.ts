@@ -5,7 +5,7 @@
 // bloqueio quando count >= limit, fallback fail-closed em erro de DB e
 // isolamento por chave. Mockamos a RPC atômica usada pelo helper.
 import { assertEquals } from 'https://deno.land/std@0.208.0/assert/mod.ts';
-import { checkRateLimit, rateLimitResponse } from './rateLimit.ts';
+import { checkRateLimit, exigirBancoDePie, rateLimitResponse } from './rateLimit.ts';
 
 type Row = { key: string; timestamp: number };
 
@@ -188,4 +188,29 @@ Deno.test('rateLimitResponse gera 429 com headers RFC-compliant', async () => {
   const body = await res.json();
   assertEquals(body.code, 'RATE_LIMIT_EXCEEDED');
   assertEquals(body.limit, 10);
+});
+
+Deno.test('degradado: RPC fora marca degradado=true (permite fail-closed no chamador)', async () => {
+  const { client } = makeMockClient({ countError: { message: 'DB offline' } });
+  const r = await checkRateLimit(client, { key: 'u:1:deg-1', limit: 5, windowSec: 60 });
+  assertEquals(r.degradado, true);
+});
+
+Deno.test('degradado: RPC saudavel não marca degradado', async () => {
+  const { client } = makeMockClient({ initialRows: [] });
+  const r = await checkRateLimit(client, { key: 'u:1:deg-2', limit: 5, windowSec: 60 });
+  assertEquals(r.degradado, undefined);
+  assertEquals(r.allowed, true);
+});
+
+Deno.test('exigirBancoDePie: 503 quando degradado, null quando saudável', async () => {
+  const saudavel = exigirBancoDePie({ degradado: undefined });
+  assertEquals(saudavel, null);
+
+  const resposta = exigirBancoDePie({ degradado: true }, new Request('https://x.test/'));
+  if (!resposta) throw new Error('exigirBancoDePie deve recusar quando degradado');
+  assertEquals(resposta.status, 503);
+  const corpo = await resposta.json() as { code?: string; success?: boolean };
+  assertEquals(corpo.code, 'RATE_LIMIT_UNAVAILABLE');
+  assertEquals(corpo.success, false);
 });

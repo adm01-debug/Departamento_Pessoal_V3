@@ -203,7 +203,10 @@ export function KanbanCard({ item, dragging, acoes }: KanbanCardProps) {
         {ctx.progresso && (
           <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-muted/70">
             <div
-              className={cn('h-full rounded-full transition-[width] duration-300', tom.barra)}
+              className={cn(
+                'h-full rounded-full barra-progresso-preenchimento transition-[width] duration-progresso ease-out',
+                tom.barra
+              )}
               style={{ width: `${pct}%` }}
               role="progressbar"
               aria-valuenow={pct}

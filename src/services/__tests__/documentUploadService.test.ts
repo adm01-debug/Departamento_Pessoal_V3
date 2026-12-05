@@ -13,8 +13,18 @@ import {
 type BucketApi = ReturnType<typeof supabase.storage.from>;
 const bucket = (parcial: Record<string, unknown>) => parcial as unknown as BucketApi;
 
+/** Cabeçalho real do MIME: validateUploadFile confere magic bytes (etapa 017). */
+const HEADERS: Record<string, number[]> = {
+  'application/pdf': [0x25, 0x50, 0x44, 0x46, 0x2d],
+  'image/png': [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
+};
+
 function makeFile(name: string, type: string, sizeBytes = 1024): File {
-  return new File([new Uint8Array(sizeBytes)], name, { type });
+  // magic bytes reais: validateUploadFile confere a assinatura (etapa 017)
+  const conteudo = new Uint8Array(sizeBytes);
+  const header = HEADERS[type];
+  if (header && sizeBytes > 0) conteudo.set(header, 0);
+  return new File([conteudo], name, { type });
 }
 
 describe('documentUploadService', () => {

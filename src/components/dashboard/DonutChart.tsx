@@ -1,6 +1,7 @@
-import { motion, useInView, type Transition } from 'framer-motion';
+import { useInView, type Transition } from 'framer-motion';
 import { useRef, useMemo } from 'react';
 import { useMovimentoReduzido } from '@/lib/motionMode';
+import { AnelDonut } from './anelDonut';
 
 interface Segment {
   label: string;
@@ -89,47 +90,23 @@ export function DonutChart({
           strokeWidth={strokeWidth}
           opacity={0.3}
         />
-        {segmentsWithOffsets.map((seg, i) => {
-          const gap = segments.length > 1 ? 3 : 0;
-          const dashArray = `${Math.max(seg.segLength - gap, 0)} ${circumference - seg.segLength + gap}`;
-          const strokeOffset = -seg.offset + circumference * 0.25; // start from top
-
-          return (
-            <motion.circle
-              key={i}
-              cx={center}
-              cy={center}
-              r={radius}
-              fill="none"
-              stroke={seg.color}
-              strokeWidth={strokeWidth}
-              strokeDashoffset={strokeOffset}
-              strokeLinecap="round"
-              // Traçado progressivo por segmento: anima o próprio `strokeDasharray`
-              // de "nada desenhado" (`0 circunferência`) até o valor final que já
-              // era estático (`dashArray`) — o `strokeDashoffset` (posição/rotação
-              // do segmento no anel) não muda, só o quanto dele já foi "desenhado".
-              // Framer Motion interpola os dois números do valor complexo
-              // (mesmo mecanismo usado por `boxShadow`/`clipPath`), sem precisar
-              // de useMotionValue/useTransform.
-              //
-              // `animate` sempre inclui `strokeDasharray` (nunca um objeto vazio
-              // `{}`): deixamos a chave "sem gerenciar" enquanto `!isInView`
-              // (primeiro render, antes do IntersectionObserver disparar) fazia
-              // o Framer Motion pular a aplicação síncrona do `initial` para esse
-              // atributo — o círculo ficava um instante sem `stroke-dasharray`
-              // nenhum, e o navegador desenha isso como traço sólido ao redor do
-              // círculo inteiro (um "flash" visível antes do traçado começar).
-              initial={{ strokeDasharray: `0 ${circumference}` }}
-              animate={{ strokeDasharray: isInView ? dashArray : `0 ${circumference}` }}
-              transition={{
-                duration: reduzirMovimento ? 0 : animationDuration,
-                delay: reduzirMovimento ? 0 : animationDelay + i * segmentStagger,
-                ease: animationEase,
-              }}
-            />
-          );
-        })}
+        {/* Traçado progressivo por segmento: o desenho vive no `AnelDonut`
+            (`anelDonut.tsx`), a mecânica única em `arcoDonutMotion.ts` — o
+            mesmo anel que a rosca "Distribuição de Status" do Controle de
+            Ponto usa. Aqui só se informa a régua (duração/atraso/passo/curva). */}
+        <AnelDonut
+          segments={segments}
+          center={center}
+          radius={radius}
+          strokeWidth={strokeWidth}
+          duracao={animationDuration}
+          atraso={animationDelay}
+          passo={segmentStagger}
+          curva={animationEase}
+          emVista={isInView}
+          reduzido={reduzirMovimento}
+          strokeLinecap="round"
+        />
         {/* Center text — `dominantBaseline="central"` centraliza cada linha
             verticalmente no seu próprio `y` (texto SVG por padrão usa a
             baseline alfabética, não o centro do glifo, o que deixava o bloco

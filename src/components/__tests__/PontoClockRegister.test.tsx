@@ -82,7 +82,7 @@ import { pontoOfflineService } from '@/services/pontoOfflineService';
 import { PontoClockRegister } from '../ponto/PontoClockRegister';
 
 const MOCK_TIME = new Date('2026-07-24T08:00:00');
-const onRegistrar = vi.fn().mockResolvedValue({ biometriaValida: true });
+const onRegistrar = vi.fn().mockResolvedValue({ biometriaPendente: true });
 
 function renderClock(props: Partial<Parameters<typeof PontoClockRegister>[0]> = {}) {
   return render(
@@ -205,17 +205,21 @@ describe('PontoClockRegister', () => {
       })
     );
     expect(state.storageUpload).toHaveBeenCalledWith(expect.stringMatching(/^emp-1\/col-1\//), expect.any(Blob));
-    await waitFor(() => expect(screen.getByText(/Identidade Confirmada/)).toBeInTheDocument());
+    // QA-043: a tela nao pode afirmar identidade confirmada — a foto vai
+    // para conferencia humana do RH.
+    await waitFor(() => expect(screen.getByText(/foto em conferência pelo RH/)).toBeInTheDocument());
+    expect(screen.queryByText(/Identidade Confirmada/)).not.toBeInTheDocument();
     expect(screen.getByText('Ponto Confirmado!')).toBeInTheDocument();
   }, 10000);
 
-  it('biometria pendente: outcome sem biometriaValida mostra aviso de revisão', async () => {
-    onRegistrar.mockResolvedValueOnce({ biometriaValida: false });
+  it('QA-043: mesmo com sucesso no registro, mostra pendência de conferência e nunca confirma identidade', async () => {
+    onRegistrar.mockResolvedValueOnce({ biometriaPendente: true });
     renderClock();
     fireEvent.click(screen.getByRole('button', { name: /^Sa.*da$/i }));
-    await waitFor(() => expect(screen.getByText(/biometria pendente de revisão/)).toBeInTheDocument(), {
+    await waitFor(() => expect(screen.getByText(/foto em conferência pelo RH/)).toBeInTheDocument(), {
       timeout: 5000,
     });
+    expect(screen.queryByText(/Identidade Confirmada/)).not.toBeInTheDocument();
   }, 10000);
 
   it('câmera negada mostra toast.error e não registra', async () => {

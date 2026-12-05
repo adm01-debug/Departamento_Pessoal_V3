@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -130,15 +131,18 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
                 <Badge variant="outline" className="text-xs">
                   {b.tipo || b.parentesco || '—'}
                 </Badge>
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  aria-label="Excluir"
-                  className="h-6 w-6"
-                  onClick={() => excluir.mutate(b.id)}
-                >
-                  <Trash2 className="h-3 w-3 text-destructive" />
-                </Button>
+                <ConfirmDialog
+                  trigger={
+                    <Button variant="ghost" size="icon" aria-label="Excluir" className="h-6 w-6">
+                      <Trash2 className="h-3 w-3 text-destructive" />
+                    </Button>
+                  }
+                  titulo="Remover este beneficiário do plano?"
+                  descricao="Sai do plano de saúde e do desconto em folha. Sem volta."
+                  textoConfirmar="Remover"
+                  onConfirm={() => excluir.mutateAsync(b.id)}
+                  pendente={excluir.isPending}
+                />
               </div>
             ))}
           </div>
@@ -470,8 +474,15 @@ export default function PlanosSaudePage() {
                           {p.valor_mensal ? `R$ ${Number(p.valor_mensal).toLocaleString('pt-BR')}` : '—'}
                         </TableCell>
                         <TableCell>
-                          <Button variant="ghost" size="sm">
-                            <Users className="h-4 w-4 mr-1" /> Ver
+                          <Button
+                            variant="ghost"
+                            size="sm"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setExpandedPlano(expandedPlano === p.id ? null : p.id);
+                            }}
+                          >
+                            <Users className="h-4 w-4 mr-1" /> {expandedPlano === p.id ? 'Ocultar' : 'Ver'}
                           </Button>
                         </TableCell>
                         <TableCell className="text-right">

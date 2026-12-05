@@ -851,7 +851,7 @@ describe('prévia local (DEV) — flag desligada e ZERO RPC', () => {
   });
 });
 
-describe('página de prévia local (/dev/ninebox-preview)', () => {
+describe('página de prévia local (/avaliacao/ninebox-preview)', () => {
   function renderizarPagina() {
     return render(
       <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>

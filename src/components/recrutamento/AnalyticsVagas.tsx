@@ -3,7 +3,10 @@ import { Briefcase, ChevronDown } from 'lucide-react';
 import { formatarPercentual, type DesempenhoVaga, type DetalheVaga } from './analyticsComum';
 import { AnalyticsPainel, ChipContagem } from './AnalyticsPainel';
 import { DesempenhoVagasDialog } from './DesempenhoVagasDialog';
-import { BOTAO_VER_TODOS_PRIMARIO } from './analyticsVisual';
+import { BOTAO_VER_TODOS_PRIMARIO, GRADIENTE_VAGA, TRILHA_BARRA_VAGA } from './analyticsVisual';
+import { PreenchimentoBarraAnalytics } from './barraProgressoAnalytics';
+import { useEntradaCardConcluida } from '@/hooks/useEntradaCardConcluida';
+import { useMovimentoReduzido } from '@/lib/motionMode';
 import { cn } from '@/lib/utils';
 
 /**
@@ -35,6 +38,9 @@ export function AnalyticsVagas({
   index: number;
 }) {
   const [janelaAberta, setJanelaAberta] = useState(false);
+  // A barra só começa a crescer quando a entrada do card terminou (régua global).
+  const { entradaConcluida } = useEntradaCardConcluida(index);
+  const reduzirMovimento = useMovimentoReduzido();
   const botaoVerTodas = useRef<HTMLButtonElement>(null);
   // O resumo fica curto; a base completa (todas as vagas) vive na janela. Sem
   // `detalhes` a lista inteira continua no card, para nada ficar escondido.
@@ -82,7 +88,7 @@ export function AnalyticsVagas({
           </div>
         ) : (
           <ul className="space-y-2.5" aria-label="Desempenho por vaga">
-            {visiveis.map((vaga) => {
+            {visiveis.map((vaga, indice) => {
               const token = tokenDaConversao(vaga.conversao);
               const aberta = vaga.status === 'aberta';
               const indefinida = vaga.status === null;
@@ -109,13 +115,15 @@ export function AnalyticsVagas({
                     </span>
                   </div>
                   <div className="ml-3.5 mt-1 flex items-center gap-2">
-                    <span aria-hidden className="block h-1 flex-1 overflow-hidden rounded-full bg-border/30">
-                      <span
-                        className="block h-full rounded-full transition-all duration-500"
-                        style={{
-                          width: vaga.conversao > 0 ? `${Math.max(3, Math.min(100, vaga.conversao))}%` : '0%',
-                          background: `hsl(var(--${token}) / 0.85)`,
-                        }}
+                    <span aria-hidden className={`flex-1 ${TRILHA_BARRA_VAGA}`} data-trilho-vaga>
+                      {/* Cresce com a cascata da referência ("Amplitude de Liderança"). */}
+                      <PreenchimentoBarraAnalytics
+                        percentual={vaga.conversao > 0 ? Math.max(3, Math.min(100, vaga.conversao)) : 0}
+                        indice={indice}
+                        gradiente={GRADIENTE_VAGA}
+                        animar={entradaConcluida}
+                        reduzirMovimento={reduzirMovimento}
+                        className="rounded-full"
                       />
                     </span>
                     <span className="shrink-0 text-[9.5px] tabular-nums text-muted-foreground">

@@ -173,7 +173,13 @@ function BarraValor({ percentual, cor }: { percentual: number | null; cor: strin
   const largura = percentual === null ? 0 : Math.max(0, Math.min(100, percentual));
   return (
     <span className="flex h-1.5 w-full overflow-hidden rounded-full bg-muted/60">
-      <span className={cn('block h-full rounded-full transition-[width]', cor)} style={{ width: `${largura}%` }} />
+      <span
+        className={cn(
+          'block h-full rounded-full barra-progresso-preenchimento transition-[width] duration-progresso ease-out',
+          cor
+        )}
+        style={{ width: `${largura}%` }}
+      />
     </span>
   );
 }

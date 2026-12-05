@@ -224,7 +224,7 @@ describe('avaliação — leituras do fluxo escopadas por empresa', () => {
 
     await avaliacaoService.listarVinculos('emp-1');
 
-    expect(mockFrom).toHaveBeenCalledWith('colaboradores');
+    expect(mockFrom).toHaveBeenCalledWith('v_colaboradores_pii_projetada');
     expect(chain.select).toHaveBeenCalledWith('id, user_id, supervisor_id');
     expect(chain.eq).toHaveBeenCalledWith('empresa_id', 'emp-1');
   });

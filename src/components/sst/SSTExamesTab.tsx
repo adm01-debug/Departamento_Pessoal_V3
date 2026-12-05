@@ -2,20 +2,10 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Spinner } from '@/components/ui/spinner';
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
-  PieChart,
-  Pie,
-  Cell,
-} from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 import { cn } from '@/lib/utils';
 import type { AsoResumo } from '@/types/entities';
+import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 
 const CHART_COLORS = [
   'hsl(var(--success))',
@@ -61,7 +51,7 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
                     <Cell key={entry.name} fill={CHART_COLORS[i % CHART_COLORS.length]} />
                   ))}
                 </Pie>
-                <Tooltip />
+                <TooltipGrafico />
               </PieChart>
             </ResponsiveContainer>
           </CardContent>
@@ -76,7 +66,7 @@ export function SSTExamesTab({ asos, porTipo, porDepartamento, isLoading }: SSTE
                 <CartesianGrid strokeDasharray="3 3" opacity={0.1} />
                 <XAxis type="number" tick={{ fontSize: 11 }} />
                 <YAxis dataKey="name" type="category" width={100} tick={{ fontSize: 10 }} />
-                <Tooltip />
+                <TooltipGrafico />
                 <Bar dataKey="value" fill="hsl(var(--info))" radius={[0, 4, 4, 0]} />
               </BarChart>
             </ResponsiveContainer>

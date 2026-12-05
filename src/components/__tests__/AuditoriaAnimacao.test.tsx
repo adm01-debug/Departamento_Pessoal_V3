@@ -71,6 +71,7 @@ vi.mock('@/contexts/AuthContext', () => ({
 }));
 
 import { AuditoriaTab } from '../premiacoes/AuditoriaTab';
+import { CONFIG_ENTRADA_CARD_GLOBAL, atrasoEntradaCardGlobal } from '@/components/ui/entradaGlobal';
 import { cardVariants } from '@/components/dashboard/MetricCard';
 import {
   AUDITORIA_ENTRADA_ATRASO,
@@ -181,11 +182,11 @@ describe('Auditoria — entrada padrão do sistema', () => {
       expect(el.getAttribute('data-hidden')).toBe(JSON.stringify(cardVariants.hidden));
       const visivel = JSON.parse(el.getAttribute('data-visible') ?? '{}');
       expect(visivel).toEqual((cardVariants.visible as (n: number) => unknown)(i));
-      // Mesmo movimento/easing do Dashboard; intervalo de 0,08s por controle.
+      // Mesmo movimento/easing do Dashboard — consumido da régua, nunca redigitado.
       expect(visivel.transition).toEqual({
-        delay: i * 0.08,
-        duration: 0.4,
-        ease: [0.25, 0.46, 0.45, 0.94],
+        delay: atrasoEntradaCardGlobal(i),
+        duration: CONFIG_ENTRADA_CARD_GLOBAL.duracaoMs / 1000,
+        ease: CONFIG_ENTRADA_CARD_GLOBAL.curva,
       });
     });
 

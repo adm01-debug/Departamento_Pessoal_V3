@@ -44,7 +44,7 @@ export function useColaboradorVinculo() {
       }
 
       const { data, error } = await db
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id')
         .eq('user_id', user!.id)
         .eq('empresa_id', empresaId!)

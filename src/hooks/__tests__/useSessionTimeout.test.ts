@@ -12,8 +12,20 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
+// O hook delega a limpeza para `sessaoLocal`; o comportamento real dela está
+// coberto em `src/lib/__tests__/sessaoLocal.test.ts` (4/4). Aqui basta provar
+// que o logout CHAMA a limpeza.
+const { mockLimparSessaoLocalComSync } = vi.hoisted(() => ({
+  mockLimparSessaoLocalComSync: vi.fn().mockResolvedValue(undefined),
+}));
+
+vi.mock('@/lib/sessaoLocal', () => ({
+  IDLE_ACTIVITY_KEY: 'dp_last_activity_at',
+  limparSessaoLocalComSync: mockLimparSessaoLocalComSync,
+}));
+
 vi.mock('@/lib/queryClient', () => ({
-  queryClient: { clear: vi.fn() },
+  queryClient: { clear: vi.fn(), removeQueries: vi.fn().mockResolvedValue(undefined) },
 }));
 
 import { useSessionTimeout } from '../useSessionTimeout';
@@ -59,7 +71,7 @@ describe('useSessionTimeout', () => {
     expect(mockSignOut).not.toHaveBeenCalled();
   });
 
-  it('expira a sessão sem apagar dados locais e limpa só o token do Supabase', async () => {
+  it('expira a sessão preservando dados de trabalho e limpando o que é da autenticação', async () => {
     mockGetSession.mockResolvedValue({ data: { session: { access_token: 'token' } } });
     localStorage.setItem('sb-frjbfeamybqsejlvmqbl-auth-token', 'token');
     localStorage.setItem('dp-desempenho-demo-registros', 'dados-demo');
@@ -71,11 +83,13 @@ describe('useSessionTimeout', () => {
     await vi.advanceTimersByTimeAsync(31 * 60 * 1000);
 
     expect(mockSignOut).toHaveBeenCalled();
-    expect(localStorage.getItem('sb-frjbfeamybqsejlvmqbl-auth-token')).toBeNull();
+    // Etapa 054: a limpeza da sessão (token, fingerprint e fila do ponto) é da
+    // `sessaoLocal`, que sincroniza a fila antes de apagar.
+    expect(mockLimparSessaoLocalComSync).toHaveBeenCalled();
     expect(localStorage.getItem('dp-desempenho-demo-registros')).toBe('dados-demo');
+    // A fila do ponto é apagada pela `sessaoLocal` (mockada acima), não pelo hook.
     expect(localStorage.getItem('ponto_offline_queue')).toBe('fila-offline');
     expect(localStorage.getItem('ui-theme')).toBe('dark');
-    expect(localStorage.getItem('cmd-recent')).toBeNull();
   });
 
   it('não expira a sessão quando outra aba registra atividade recente', async () => {

@@ -13,6 +13,7 @@ import { gerarPDFHolerite } from '@/utils/holeritePDF';
 import { motion, AnimatePresence } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { toast } from 'sonner';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import { DistribuirHoleritesButton } from '@/components/folha/DistribuirHoleritesButton';
@@ -32,12 +33,19 @@ function formatCurrency(value: number): string {
 
 export default function HoleritesPage() {
   const pii = usePiiMask();
-  const { empresaAtual } = useEmpresas();
+  const { empresaAtual, empresaAtualId } = useEmpresas();
   const [busca, setBusca] = useState('');
   const [mesFiltro, setMesFiltro] = useState(currentCompetenciaLocal());
 
-  const { data: holerites, isLoading } = useQuery({
-    queryKey: ['holerites', mesFiltro],
+  // O recorte por empresa é da RLS; o id na chave evita que o cache entregue
+  // holerites da empresa anterior na primeira pintura após a troca.
+  const {
+    data: holerites,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
+    queryKey: ['holerites', empresaAtualId, mesFiltro],
     queryFn: async () => {
       const { data, error } = await supabase
         .from('folha_itens')
@@ -183,6 +191,15 @@ export default function HoleritesPage() {
                   <div className="flex flex-col items-center justify-center py-20 gap-4">
                     <Spinner size="lg" className="text-primary" />
                     <p className="text-sm text-muted-foreground animate-pulse">Carregando demonstrativos...</p>
+                  </div>
+                ) : isError ? (
+                  <div className="py-10">
+                    <EstadoErroConsulta
+                      data-testid="holerites-erro"
+                      titulo="Não foi possível carregar os holerites"
+                      descricao="Os demonstrativos desta competência não chegaram. Isto não significa que o colaborador não tenha holerite gerado."
+                      onTentarNovamente={() => void refetch()}
+                    />
                   </div>
                 ) : filtered.length === 0 ? (
                   <div className="flex flex-col items-center justify-center py-20 text-center px-6">

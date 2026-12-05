@@ -172,6 +172,9 @@ describe('PesquisasClimaPage — perguntas do rascunho', () => {
     await abrirRascunho();
 
     await userEvent.click(await screen.findByRole('button', { name: /remover pergunta 1/i }));
+    // QA-003: a remoção passa por confirmação — nada é excluído no primeiro clique.
+    expect(svc.excluirPergunta).not.toHaveBeenCalled();
+    await userEvent.click(await screen.findByRole('button', { name: /^Remover$/i }));
     await waitFor(() => expect(svc.excluirPergunta).toHaveBeenCalledWith('q1', 'emp-1'));
   });
 });

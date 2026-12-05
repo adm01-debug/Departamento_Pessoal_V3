@@ -22,20 +22,8 @@ export {
   calcularAuxilioDoenca,
   calcularDiarias,
   calcularQuilometragem,
-  calcularBancoHoras,
   calcularMedias,
 } from './beneficios';
 export type { ParamsDecimo13, GrauInsalubridade } from './beneficios';
-export {
-  calcularRescisao,
-  calcularAvisoPrevioIndenizado,
-  calcularSeguroDesemprego,
-  calcularMultaFGTS,
-  calcularProvisaoFerias,
-  calcularProvisao13,
-  calcularEncargos,
-  calcularProRata,
-  calcularMargemConsignado,
-  calcularPLR,
-} from './rescisao';
+export { calcularRescisao, calcularSeguroDesemprego, calcularEncargos, calcularProRata, calcularPLR } from './rescisao';
 export type { TipoRescisao } from './rescisao';

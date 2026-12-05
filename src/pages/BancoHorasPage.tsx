@@ -73,6 +73,7 @@ import { TotaisHorasCard } from '@/components/banco-horas/TotaisHorasCard';
 import {
   FILTROS_EXTRATO_PADRAO,
   PERIODO_EXTRATO_PADRAO,
+  apuracoesComVencimento,
   compararPeriodos,
   evolucaoSaldo,
   recortarPorPeriodo,
@@ -85,8 +86,10 @@ import {
   type RegistroBancoHoras,
 } from '@/components/banco-horas/bancoHorasComum';
 import { exportarExtratoBancoHoras } from '@/components/banco-horas/exportarBancoHoras';
-import { useEmpresas } from '@/hooks';
+import { useBancoHorasConfig, useEmpresas } from '@/hooks';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { bancoHorasService } from '@/services/bancoHorasService';
+import { todayLocalISO } from '@/utils/dateLocal';
 
 /**
  * Colunas da área de trabalho: extrato largo + coluna de leitura estreita.
@@ -117,8 +120,16 @@ const PILHA_LATERAL = 'flex min-w-0 flex-col gap-[11px]';
 
 export default function BancoHorasPage() {
   const { empresaAtual } = useEmpresas();
+  // Acordo da empresa: `prazo_meses` e `saldo_maximo_horas` (CLT art. 59 §3º).
+  // Até a etapa 127 esses campos eram gravados e NUNCA lidos.
+  const { data: configBancoHoras } = useBancoHorasConfig();
 
-  const { data: registros = [], isLoading } = useQuery<RegistroBancoHoras[]>({
+  const {
+    data: registros = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery<RegistroBancoHoras[]>({
     queryKey: ['banco_horas', empresaAtual?.id],
     queryFn: () => bancoHorasService.listarDaEmpresa(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -141,6 +152,13 @@ export default function BancoHorasPage() {
 
   // SÉRIE do recorte (último ponto = "Saldo do período" dos KPI Cards).
   const pontosEvolucao = useMemo(() => evolucaoSaldo(recorte), [recorte]);
+
+  // VENCIMENTO E TETO — crédito que passou do prazo do acordo ou excedeu o
+  // teto não pode mais ser compensado: é devido como hora extra.
+  const apuracoes = useMemo(
+    () => apuracoesComVencimento(registros, configBancoHoras, todayLocalISO()),
+    [registros, configBancoHoras]
+  );
 
   const temNegativos = situacao.negativos > 0;
 
@@ -166,45 +184,56 @@ export default function BancoHorasPage() {
       <PageTitle title="Banco de Horas" description="Controle de banco de horas" />
 
       <PageLayout className="flex w-full flex-col gap-[12px] space-y-0">
-        <CabecalhoBancoHoras
-          periodo={periodo}
-          onPeriodoChange={setPeriodo}
-          filtros={filtros}
-          onFiltrosChange={setFiltros}
-          onLimparFiltros={limparFiltros}
-          onExportar={() => exportarExtratoBancoHoras(recorte, periodo)}
-          podeExportar={recorte.length > 0}
-          index={0}
-        />
-
-        <BancoHorasKpis
-          resumo={resumo}
-          situacao={situacao}
-          periodoAtivo={periodoAtivo}
-          comparativo={comparativo}
-          onVerSaldosNegativos={temNegativos ? irParaSaldosNegativos : undefined}
-          index={0}
-        />
-
-        <div className={GRADE_COLUNAS}>
-          <ExtratoBancoHoras
-            registros={recorte}
-            totalBase={registros.length}
-            filtros={filtros}
-            onFiltrosChange={setFiltros}
-            isLoading={isLoading}
-            index={0}
+        {isError ? (
+          <EstadoErroConsulta
+            data-testid="banco-horas-erro"
+            titulo="Não foi possível carregar o banco de horas"
+            descricao="Saldos, totais e evolução não chegaram. Saldo zerado na tela não significa que ninguém tenha horas — significa que a consulta falhou."
+            onTentarNovamente={() => void refetch()}
           />
+        ) : (
+          <>
+            <CabecalhoBancoHoras
+              periodo={periodo}
+              onPeriodoChange={setPeriodo}
+              filtros={filtros}
+              onFiltrosChange={setFiltros}
+              onLimparFiltros={limparFiltros}
+              onExportar={() => exportarExtratoBancoHoras(recorte, periodo)}
+              podeExportar={recorte.length > 0}
+              index={0}
+            />
 
-          <div className={PILHA_LATERAL}>
-            <SituacaoSaldosCard situacao={situacao} isLoading={isLoading} index={1} />
-            <TotaisHorasCard resumo={resumo} periodoAtivo={periodoAtivo} index={2} />
-            {/* O alerta devolve `null` quando ninguém está no vermelho — por isso
+            <BancoHorasKpis
+              resumo={resumo}
+              situacao={situacao}
+              periodoAtivo={periodoAtivo}
+              comparativo={comparativo}
+              onVerSaldosNegativos={temNegativos ? irParaSaldosNegativos : undefined}
+              index={0}
+            />
+
+            <div className={GRADE_COLUNAS}>
+              <ExtratoBancoHoras
+                registros={recorte}
+                totalBase={registros.length}
+                filtros={filtros}
+                onFiltrosChange={setFiltros}
+                isLoading={isLoading}
+                index={0}
+              />
+
+              <div className={PILHA_LATERAL}>
+                <SituacaoSaldosCard situacao={situacao} isLoading={isLoading} index={1} />
+                <TotaisHorasCard resumo={resumo} periodoAtivo={periodoAtivo} index={2} />
+                {/* O alerta devolve `null` quando ninguém está no vermelho — por isso
                 a evolução recua um slot da fila nesse caso. */}
-            <AlertaSaldoNegativoCard saldos={saldos} index={3} />
-            <EvolucaoSaldoCard pontos={pontosEvolucao} index={temNegativos ? 4 : 3} />
-          </div>
-        </div>
+                <AlertaSaldoNegativoCard saldos={saldos} apuracoes={apuracoes} index={3} />
+                <EvolucaoSaldoCard pontos={pontosEvolucao} index={temNegativos ? 4 : 3} />
+              </div>
+            </div>
+          </>
+        )}
       </PageLayout>
     </>
   );

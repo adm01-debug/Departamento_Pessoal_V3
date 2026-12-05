@@ -201,9 +201,9 @@ function Previa() {
           </div>
           <h1 className="font-display text-xl font-semibold">Prévia · Controles do feedback (Nine-Box)</h1>
           <p className="max-w-3xl text-[12px] leading-relaxed text-muted-foreground">
-            Rota registrada apenas em desenvolvimento (<code>/dev/ninebox-preview</code>). Usa os componentes REAIS (o
-            modal aprovado e o rodapé operacional) com um serviço simulado em memória: nenhuma RPC, nenhuma escrita,
-            nenhum dado real. A flag do modo real continua desligada.
+            Rota registrada apenas em desenvolvimento (<code>/avaliacao/ninebox-preview</code>). Usa os componentes
+            REAIS (o modal aprovado e o rodapé operacional) com um serviço simulado em memória: nenhuma RPC, nenhuma
+            escrita, nenhum dado real. A flag do modo real continua desligada.
           </p>
         </header>
 

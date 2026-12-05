@@ -9,9 +9,14 @@ import {
 import { integrityHash } from '../_shared/integrityHash.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
+import { mustWrite } from '../_shared/db-write.ts';
+import { acaoBancoHoras, ErroBancoHoras } from './banco-horas.ts';
+import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
+import { ehDataISO } from '../_shared/timestamp.ts';
 import { apurarDia, fmt, minutosNoturnos, timeToMin } from './logica.ts';
 import type { BatidaDia, JornadaDia, ResultadoDia } from './logica.ts';
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // Resolve a jornada do colaborador para o dia (em ordem de precedência — os
 // horários próprios do colaborador vencem qualquer grade da empresa):
@@ -188,9 +193,7 @@ const resolverJornada = async (
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: corsHeaders });
   if (req.method !== 'POST') {
-    return new Response(JSON.stringify({ error: 'Method not allowed' }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 405,
-    });
+    return createErrorResponse('Method not allowed', 405, 'METHOD_NOT_ALLOWED', undefined, req);
   }
 
   try {
@@ -201,9 +204,7 @@ serve(async (req) => {
     // JWT auth obrigatória
     const authHeader = req.headers.get('Authorization') ?? '';
     if (!authHeader.startsWith('Bearer ')) {
-      return new Response(JSON.stringify({ error: 'Autenticação obrigatória', code: 'UNAUTHORIZED' }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 401,
-      });
+      return createErrorResponse('Autenticação obrigatória', 401, 'UNAUTHORIZED', undefined, req);
     }
 
     const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
@@ -216,9 +217,7 @@ serve(async (req) => {
     });
     const { data: userData, error: userErr } = await userClient.auth.getUser();
     if (userErr || !userData?.user) {
-      return new Response(JSON.stringify({ error: 'Sessão inválida', code: 'UNAUTHORIZED' }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 401,
-      });
+      return createErrorResponse('Sessão inválida', 401, 'UNAUTHORIZED', undefined, req);
     }
     const userId = userData.user.id;
 
@@ -234,10 +233,32 @@ serve(async (req) => {
     // {empresaId, dataInicio, dataFim} (botão "Processar Servidor").
     const { colaboradorId, empresaId, data: dataRegistro, dataInicio, dataFim } = body ?? {};
     const lote = !colaboradorId && dataInicio && dataFim;
+    // QA-206: data solta chegava ao `new Date(`<valor>T00:00:00`)` e ao filtro de
+    // dias — valor não-ISO virava `Invalid Date` e o lote respondia 500 em vez de
+    // 400. Validar o formato aqui devolve recusa clara.
+    const erroData = (campo: string, valor: unknown): string | null =>
+      valor == null || valor === '' ? null : ehDataISO(valor) ? null : `${campo} deve estar no formato AAAA-MM-DD`;
+    for (const [campo, valor] of [
+      ['data', dataRegistro],
+      ['dataInicio', dataInicio],
+      ['dataFim', dataFim],
+    ] as const) {
+      const msg = erroData(campo, valor);
+      if (msg) return createErrorResponse(msg, 400, 'BAD_REQUEST', undefined, req);
+    }
     if (!empresaId || (!colaboradorId && !lote)) {
-      return new Response(JSON.stringify({ error: 'empresaId + (colaboradorId e data) ou (dataInicio e dataFim) obrigatórios' }), {
-        headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 400,
-      });
+      return createErrorResponse(
+        'empresaId + (colaboradorId e data) ou (dataInicio e dataFim) obrigatórios',
+        400,
+        'BAD_REQUEST',
+        undefined,
+        req,
+      );
+    }
+    // QA-036: `empresaId` entra numa expressão de filtro concatenada (feriados);
+    // validar o formato aqui impede que um valor malformado chegue ao PostgREST.
+    if (typeof empresaId !== 'string' || !UUID_RE.test(empresaId)) {
+      return createErrorResponse('empresaId inválido', 400, 'BAD_REQUEST', undefined, req);
     }
 
     // Tenant scope: user must belong to empresa
@@ -258,9 +279,7 @@ serve(async (req) => {
       // Colaborador de OUTRA empresa (ou inexistente) não pode ser processado
       // pelo RH da empresa informada — sem isso o escopo de tenant era burlado.
       if (!dono) {
-        return new Response(JSON.stringify({ error: 'Colaborador não encontrado nesta empresa', code: 'NOT_FOUND' }), {
-          headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 404,
-        });
+        return createErrorResponse('Colaborador não encontrado nesta empresa', 404, 'NOT_FOUND', undefined, req);
       }
       const authz = await requireSelfOrRh(supabase, userId, dono.user_id, empresaId, req);
       if (authz.denied) return authz.denied;
@@ -470,11 +489,18 @@ serve(async (req) => {
         .eq('motivo', MOTIVO_AUTO)
         .limit(1)
         .maybeSingle();
-      if (heBancoMin > 0) {
-        if (existente) {
-          await supabase.from('banco_horas').update({ horas: fmt(heBancoMin) }).eq('id', existente.id);
-        } else {
-          await supabase.from('banco_horas').insert({
+      // Etapa 194 do QA (ER-17): o espelho do dia acima já checava o erro, mas
+      // estas três escritas não — o crédito no banco de horas falhava em
+      // silêncio e a resposta devolvia `he_banco_horas` preenchido. O erro
+      // sobe com um código próprio para o RH saber o que reprocessar (o
+      // reprocesso deste dia é idempotente, ver `existente` acima).
+      try {
+        const acao = acaoBancoHoras(heBancoMin, !!existente);
+        if (acao === 'update' && existente) {
+          await mustWrite('banco_horas:update',
+            supabase.from('banco_horas').update({ horas: fmt(heBancoMin) }).eq('id', existente.id));
+        } else if (acao === 'insert') {
+          await mustWrite('banco_horas:insert', supabase.from('banco_horas').insert({
             colaborador_id: colabId,
             empresa_id: empresaId,
             data: dataRef,
@@ -482,11 +508,17 @@ serve(async (req) => {
             horas: fmt(heBancoMin),
             motivo: MOTIVO_AUTO,
             registro_ponto_id: regRow?.id ?? null,
-          });
+          }));
+        } else if (acao === 'delete' && existente) {
+          // Reprocesso que zerou o extra remove o crédito automático anterior.
+          await mustWrite('banco_horas:delete',
+            supabase.from('banco_horas').delete().eq('id', existente.id));
         }
-      } else if (existente) {
-        // Reprocesso que zerou o extra remove o crédito automático anterior.
-        await supabase.from('banco_horas').delete().eq('id', existente.id);
+      } catch (erroBancoHoras) {
+        throw new ErroBancoHoras(
+          `O espelho do dia ${dataRef} foi gravado, mas o crédito no banco de horas NÃO. ` +
+          `Reprocesse este dia após corrigir a causa. Detalhe: ${erroBancoHoras instanceof Error ? erroBancoHoras.message : String(erroBancoHoras)}`,
+        );
       }
 
       return {
@@ -515,11 +547,8 @@ serve(async (req) => {
         const fim = new Date(`${dataFim}T00:00:00`);
         const dias = Math.round((fim.getTime() - ini.getTime()) / 86400000) + 1;
         if (!Number.isFinite(dias) || dias < 1 || dias > 31) {
-          const bad = { error: 'Período inválido (máx. 31 dias)', code: 'BAD_REQUEST' };
           await failIdempotency(supabase, idem.id);
-          return new Response(JSON.stringify(bad), {
-            status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-          });
+          return createErrorResponse('Período inválido (máx. 31 dias)', 400, 'BAD_REQUEST', undefined, req);
         }
 
         const { data: colabs, error: cErr } = await supabase
@@ -568,8 +597,9 @@ serve(async (req) => {
     }
   } catch (error) {
     try { captureException(error, { fn: 'processar-ponto' }); } catch { /* noop */ }
-    return new Response(JSON.stringify({ error: 'Erro interno no processamento de ponto', code: 'INTERNAL_SERVER_ERROR' }), {
-      headers: { ...corsHeaders, 'Content-Type': 'application/json' }, status: 500,
-    });
+    if (error instanceof ErroBancoHoras) {
+      return createErrorResponse(error.message, 500, error.codigo, undefined, req);
+    }
+    return createErrorResponse('Erro interno no processamento de ponto', 500, 'INTERNAL_SERVER_ERROR', undefined, req);
   }
 });

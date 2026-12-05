@@ -59,7 +59,12 @@ jobs:
       # (20261015160000_ci_auditor_readonly_role.sql:65).
       SUPABASE_DB_URL: ${{ inputs.allow_pii == true && secrets.SUPABASE_DB_URL || secrets.SUPABASE_DB_URL_READONLY }}
       # O registro em audit_log é escrita: sempre pela credencial admin.
-      AUDIT_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+      # QA 147: SUPABASE_DB_URL só existe no environment Production, que tem
+      # revisor obrigatório — no escopo do repositório ele resolve vazio e o
+      # job morria em "SUPABASE_DB_URL ausente" antes de rodar a consulta. O
+      # registro em audit_log é gravado com `|| true` (linha ~137), logo vazio
+      # aqui só dispensa a trilha de auditoria, não o diagnóstico.
+      AUDIT_DB_URL: ${{ secrets.SUPABASE_DB_URL || secrets.SUPABASE_DB_URL_READONLY }}
       CANONICAL_REF: frjbfeamybqsejlvmqbl
       CONFIRM_PROJECT_REF: ${{ inputs.confirm_project_ref }}
       DIAG_QUERY: ${{ inputs.query }}

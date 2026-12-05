@@ -3,7 +3,7 @@
 // - Zod strict: dias_ferias 1-30, dias_abono 0-10 (art. 143 CLT), salario > 0
 // - Tenant scope quando colaborador_id informado
 // - round2 com Number.EPSILON para eliminar drift
-// - Auditoria não-bloqueante
+// - Auditoria não-bloqueante, aguardada e reportada (auditoria_registrada)
 // - Erros genéricos, sem vazar stack
 
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
@@ -12,8 +12,10 @@ import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJ
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
+import { tryWrite } from '../_shared/db-write.ts';
 import { calcularINSS } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
+import { somaCents } from '../_shared/money.ts';
 
 const noStore = { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 const round2 = (n: number): number => Math.round((n + Number.EPSILON) * 100) / 100;
@@ -146,11 +148,13 @@ Deno.serve(async (req) => {
     // ==== Cálculo ====
     const baseRemuneracao = salario_base + mediaVariaveis;
     const vd = baseRemuneracao / 30;
+    // Etapa 115 do QA: mesma ordem do front (src/calculators/beneficios.ts);
+    // cada verba arredonda uma vez em centavos e a soma é feita nos centavos.
     const vf = round2(vd * dias_ferias);
     const tc = round2(vf / 3);
     const va = round2(vd * dias_abono);
     const ta = round2(va / 3);
-    const bruto = round2(vf + tc + va + ta);
+    const bruto = somaCents(vf, tc, va, ta);
 
     // INSS/IRRF incidem sobre férias + 1/3, NÃO sobre abono pecuniário (art. 7º § único Lei 8.212)
     const baseTributavel = round2(vf + tc);
@@ -182,8 +186,9 @@ Deno.serve(async (req) => {
       if (upErr) throw upErr;
     }
 
-    // Auditoria (não-bloqueante)
-    admin.from('audit_log').insert({
+    // Auditoria não-bloqueante, mas AGUARDADA (Etapa 197 / ER-14): promessa solta
+    // podia ser cortada no encerramento do isolate e o cálculo não deixava rastro.
+    const auditoria = await tryWrite('audit_log:FERIAS_CALC', admin.from('audit_log').insert({
       tabela: 'ferias',
       registro_id: colaborador_id ?? crypto.randomUUID(),
       acao: 'FERIAS_CALC',
@@ -193,7 +198,10 @@ Deno.serve(async (req) => {
         dias_ferias, dias_abono, dependentes_irrf,
         bruto, inss, irrf, liquido,
       },
-    }).then(() => {}, () => {});
+    }));
+    if (!auditoria.ok) {
+      try { captureException(new Error(auditoria.error ?? 'auditoria FERIAS_CALC falhou'), { fn: 'calcular-ferias', colaborador_id }); } catch { /* noop */ }
+    }
 
     return new Response(
       JSON.stringify({
@@ -211,6 +219,7 @@ Deno.serve(async (req) => {
         dias_direito: diasDireito,
         faltas_periodo: faltasPeriodo,
         persistido: Boolean(ferias_id),
+        auditoria_registrada: auditoria.ok,
       }),
       { status: 200, headers: noStore },
     );

@@ -19,6 +19,7 @@ import {
   Download,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { BARRA_PROGRESSO_DURACAO_S } from '@/components/ui/progressMotion';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
@@ -349,6 +350,7 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                         animate={{
                           width: `${progressoLote ? (progressoLote.current / progressoLote.total) * 100 : 5}%`,
                         }}
+                        transition={{ duration: BARRA_PROGRESSO_DURACAO_S, ease: 'easeOut' }}
                       />
                     </div>
                     <p className="text-xs text-muted-foreground mt-4">

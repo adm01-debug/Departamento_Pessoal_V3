@@ -13,6 +13,7 @@ import { CheckCircle2, ShieldCheck, AlertTriangle, Clock, Scale, XCircle } from 
 import { toast } from 'sonner';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
+import { useNoReferrer } from '@/hooks/useNoReferrer';
 
 const tipoLabels: Record<string, string> = {
   advertencia_verbal: 'Advertência Verbal',
@@ -81,6 +82,8 @@ export default function CienciaMedidaPage() {
   const params = useParams<{ token: string }>();
   const [sp] = useSearchParams();
   const token = params.token || sp.get('token') || '';
+  // O token vai no caminho da URL: não pode vazar no Referer nem ser indexado.
+  useNoReferrer();
 
   const [loading, setLoading] = useState(true);
   const [medida, setMedida] = useState<MedidaCiencia | null>(null);
@@ -162,7 +165,7 @@ export default function CienciaMedidaPage() {
       toast.error(
         msg.toLowerCase().includes('rate_limit')
           ? 'Muitas tentativas. Aguarde 10 minutos.'
-          : 'Falha ao registrar. Tente novamente.',
+          : 'Falha ao registrar. Tente novamente.'
       );
     } finally {
       setSubmitting(false);
@@ -255,9 +258,8 @@ export default function CienciaMedidaPage() {
                 <ShieldCheck className="h-4 w-4" />
                 <AlertTitle>Dar ciência não é concordar</AlertTitle>
                 <AlertDescription>
-                  Registrar ciência significa apenas que você foi informado da medida. Você pode
-                  recusar a assinatura e justificar — a recusa também é registrada e não gera
-                  prejuízo ao seu direito de contestar.
+                  Registrar ciência significa apenas que você foi informado da medida. Você pode recusar a assinatura e
+                  justificar — a recusa também é registrada e não gera prejuízo ao seu direito de contestar.
                 </AlertDescription>
               </Alert>
 
@@ -302,14 +304,10 @@ export default function CienciaMedidaPage() {
               )}
 
               <div className="flex items-start gap-2">
-                <Checkbox
-                  id="confirmo"
-                  checked={confirmado}
-                  onCheckedChange={(v) => setConfirmado(v === true)}
-                />
+                <Checkbox id="confirmo" checked={confirmado} onCheckedChange={(v) => setConfirmado(v === true)} />
                 <Label htmlFor="confirmo" className="text-xs font-normal leading-relaxed">
-                  Confirmo que sou {medida.colaborador_nome} e que li o conteúdo acima. Autorizo o
-                  registro de data, hora e endereço IP como evidência deste ato.
+                  Confirmo que sou {medida.colaborador_nome} e que li o conteúdo acima. Autorizo o registro de data,
+                  hora e endereço IP como evidência deste ato.
                 </Label>
               </div>
 

@@ -8,6 +8,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { motion } from 'framer-motion';
 import { loggerService } from '@/services/loggerService';
+import { bypassMfaAtivo } from '@/lib/e2eBypassMfa';
 
 interface ProtectedRouteProps {
   children: React.ReactNode;
@@ -16,11 +17,11 @@ interface ProtectedRouteProps {
 // H19: MFA gate for users who have enrolled TOTP.
 // 'ok'               = no TOTP enrolled OR session already at aal2 — access granted
 // 'pending-challenge' = enrolled TOTP but session still at aal1 — TOTP required
-type MfaGate = 'checking' | 'ok' | 'pending-challenge';
+type MfaGate = 'checking' | 'ok' | 'pending-challenge' | 'indisponivel';
 
 export function ProtectedRoute({ children }: ProtectedRouteProps) {
   const { user, isReady, loading } = useAuth();
-  const [mfaGate, setMfaGate] = useState<MfaGate>(import.meta.env.VITE_E2E_BYPASS_MFA === 'true' ? 'ok' : 'checking');
+  const [mfaGate, setMfaGate] = useState<MfaGate>(bypassMfaAtivo() ? 'ok' : 'checking');
   const [factorId, setFactorId] = useState('');
   const [totpCode, setTotpCode] = useState('');
   const [challengeLoading, setChallengeLoading] = useState(false);
@@ -29,33 +30,57 @@ export function ProtectedRoute({ children }: ProtectedRouteProps) {
 
   useEffect(() => {
     if (!isReady || !user) return;
-    if (import.meta.env.VITE_E2E_BYPASS_MFA === 'true') return;
+    if (bypassMfaAtivo()) return;
 
     let cancelled = false;
     supabase.auth.mfa
       .getAuthenticatorAssuranceLevel()
       .then(async ({ data }) => {
         if (cancelled) return;
-        // Already at aal2 or no MFA enrolled → grant access
-        if (!data || data.currentLevel === 'aal2' || data.nextLevel !== 'aal2') {
+        // Already at aal2 → grant access
+        if (!data || data.currentLevel === 'aal2') {
           setMfaGate('ok');
           return;
         }
-        // Enrolled TOTP but session is still at aal1 — must complete challenge.
+        // Sessão em aal1: só libera se sabidamente não há TOTP inscrito.
         const { data: factors } = await supabase.auth.mfa.listFactors();
         const totp = factors?.totp?.find((f) => f.status === 'verified');
-        if (totp && !cancelled) {
+        if (cancelled) return;
+        if (totp) {
           setFactorId(totp.id);
           setMfaGate('pending-challenge');
           loggerService.warn('H19: aal1 session with enrolled MFA — requiring TOTP challenge', { userId: user.id });
-        } else if (!cancelled) {
-          // Inconsistent state: nextLevel=aal2 but no verified factor found → allow through
+        } else {
+          // MFA é opcional para usuário comum: sem fator inscrito, segue sem desafio.
           setMfaGate('ok');
         }
       })
-      .catch(() => {
-        // Fail-open: MFA is optional for regular users — a check failure shouldn't lock them out
-        if (!cancelled) setMfaGate('ok');
+      .catch(async (err) => {
+        // Não sei o nível da sessão. Decido pelo que dá para saber: se há TOTP
+        // inscrito, exige o código (fail-closed); se não há, mantém a política de
+        // MFA opcional (fail-open). Antes, qualquer erro liberava — inclusive para
+        // quem TEM fator, que é exatamente o cenário de token roubado.
+        if (cancelled) return;
+        loggerService.warn('H19: falha ao consultar AAL — decidindo por fator inscrito', { userId: user.id, err });
+        try {
+          const { data: factors } = await supabase.auth.mfa.listFactors();
+          const totp = factors?.totp?.find((f) => f.status === 'verified');
+          if (cancelled) return;
+          if (totp) {
+            setFactorId(totp.id);
+            setMfaGate('pending-challenge');
+            loggerService.warn('H19: AAL indisponível e fator inscrito — exigindo TOTP', { userId: user.id });
+            return;
+          }
+          setMfaGate('ok');
+        } catch {
+          // Nem o AAL nem a lista de fatores responderam: não há como saber se a
+          // pessoa tem 2FA. Libera (MFA opcional), mas registra a sessão sem prova.
+          if (!cancelled) {
+            setMfaGate('ok');
+            loggerService.warn('H19: AAL e fatores indisponíveis — seguindo sem prova de MFA', { userId: user.id });
+          }
+        }
       });
 
     return () => {

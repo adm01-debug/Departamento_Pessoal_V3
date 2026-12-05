@@ -53,6 +53,7 @@ const allowedActions = new Set([
   'EXECUTE_CALC',
   'SIGN',
   'STATUS_CHANGE',
+  'ENVIO_IA',
 ]);
 // Present in audit_log_acao_check for historical rows read by
 // v_payroll_audit and similar reports, but no Edge Function may write them —
@@ -65,13 +66,25 @@ let checked = 0;
 // Prevent the static Edge gate from drifting away from PostgreSQL. The
 // allowlist stays explicitly reviewed here, while the comparison below makes
 // either side fail if a migration or writer changes independently.
-const actionContractPath = join(root, 'supabase/migrations/20260912206000_p1_audit_action_contract.sql');
-const actionContractSql = readFileSync(actionContractPath, 'utf8');
-const actionConstraint = actionContractSql.match(
+// A definicao VIGENTE e a ultima migration que recria a constraint (cada uma
+// parte da lista anterior e acrescenta); comparar so a base acusaria toda
+// revisao aprovada depois dela como ausente do banco.
+const actionContractPath = 'supabase/migrations/20260912206000_p1_audit_action_contract.sql';
+const constraintSource = readdirSync(join(root, 'supabase/migrations'))
+  .filter((name) => name.endsWith('.sql') && !name.endsWith('.verify.sql'))
+  .sort()
+  .reduce(
+    (found, name) =>
+      readFileSync(join(root, 'supabase/migrations', name), 'utf8').includes('CONSTRAINT audit_log_acao_check CHECK')
+        ? name
+        : found,
+    actionContractPath
+  );
+const actionConstraint = readFileSync(join(root, 'supabase/migrations', constraintSource), 'utf8').match(
   /ADD CONSTRAINT\s+audit_log_acao_check\s+CHECK\s*\(\s*acao\s+IN\s*\(([\s\S]*?)\)\s*\)/i
 );
 if (!actionConstraint) {
-  failures.push(`${relative(root, actionContractPath)}: definição audit_log_acao_check não encontrada`);
+  failures.push(`supabase/migrations/${constraintSource}: definicao audit_log_acao_check nao encontrada`);
 } else {
   const physicalActions = new Set([...actionConstraint[1].matchAll(/'([A-Z][A-Z0-9_]*)'/g)].map((match) => match[1]));
   for (const action of allowedActions) {

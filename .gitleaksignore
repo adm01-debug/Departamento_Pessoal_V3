@@ -1,3 +1,14 @@
-1c8187064704046d03a7e6792ff503e502799258:inventario/ia/grafo-graphify.json:generic-api-key:4457
-62384ad70a300418eb01f7939735624a23d7fabe:scripts/supabase_snapshot/test_snapshot.py:generic-api-key:361
-695d1cba1476c4a42d6d6e15739bf80c2fd82faf:scripts/supabase_snapshot/test_snapshot.py:jwt:380
+# QA-059: exceções POR CAMINHO, sem commit e sem número de linha.
+#
+# Antes havia fingerprint `commit:pasta/arquivo:regra:linha`. Ele envelhece: qualquer
+# edição no arquivo muda o offset e a exceção deixa de casar; qualquer rebase ou squash
+# muda o commit. O resultado observado em auditoria foi o oposto do pretendido — a
+# exceção morria em silêncio e a ocorrência voltava a aparecer como vazamento real.
+#
+# Os dois casos abaixo são fixtures sintéticos de teste, não credenciais:
+#   - supabase_snapshot: strings montadas para exercitar o parser de headers (:361 e :380)
+#   - grafo-graphify.json: saída gerada de ferramenta de inventário, não versionada por código
+#
+# Escopo por caminho vale para todo o histórico do arquivo e não muda com o offset.
+supabase_snapshot/test_snapshot.py
+inventario/ia/grafo-graphify.json

@@ -357,12 +357,121 @@ jobs:
           #    Cria a RPC public.empresas_folha_automatica(text) que devolve a
           #    configuração por empresa; o cron processar-agendamentos passa a
           #    abrir e marcar a folha. Objeto NOVO, aditivo, sem tocar dados.
+          # LOTE 7 (03/12/2026): etapa 009 do QA (docs/qa/04-PLANO.md).
+          #  - 20261203150000: derruba as policies SEM escopo de empresa dos
+          #    buckets `documentos-colaboradores` e `afastamentos`. Policies
+          #    PERMISSIVE somam por OU, e as escopadas da 20261117193000
+          #    nasceram com NOME NOVO: se as antigas sobrevivem em algum
+          #    ambiente, o isolamento por empresa fica inerte. Conferido no
+          #    canonico em 03/12/2026 (runs 47225205995, 47226008867,
+          #    47226764947, 47229304961): os dois nomes antigos ja NAO existem
+          #    em producao; a migration e idempotente e existe para descrever
+          #    o estado e para cobrir preview/restore. Block fail-closed:
+          #    reprova se o nome sobreviver ou se sobrar predicado sem
+          #    storage_path_empresa_id/user_belongs_to_empresa. Nao toca no
+          #    bucket `documentos` nem nas policies `TO service_role`.
+          #  - 20261203160000_admissao_documento_path_por_empresa: o path do
+          #    arquivo enviado pelo candidato passa de `admissao_<id>/...` para
+          #    `<empresa_id>/admissao/<admissao_id>/...`. As policies do bucket
+          #    `documentos` exigem uuid de empresa no primeiro segmento, e com o
+          #    prefixo antigo o RH nao abria nada do que o candidato enviava (o
+          #    upload passava so porque a edge usa service_role). Copia os
+          #    objetos antigos para o prefixo novo (storage.copy_object; NAO
+          #    apaga os antigos), reescreve documentos_admissao.url, estende
+          #    storage_path_admissao_id para os dois formatos e recria a policy
+          #    documentos_select_admissao_tenant. Reafirma
+          #    admissao_registrar_documento com o path novo + empresa.
+          #  - 20261203160000_admissao_documento_upload_rh: RPC
+          #    admissao_anexar_documento_rh para o RH anexar documento que
+          #    chegou por fora do portal (SECURITY DEFINER, search_path fixo,
+          #    exige user_belongs_to_empresa e valida o path).
+          #  - 20261203170000_storage_ponto_biometria_escopo: a foto do ponto
+          #    era gravada em `{empresa_id}/{colaborador_id}/...` mas a policy de
+          #    leitura exigia o `auth.uid()` no primeiro segmento (o colaborador
+          #    nunca via a propria foto); o INSERT aceitava qualquer path para
+          #    qualquer logado; e "Gestores ver fotos ponto empresa" olhava so o
+          #    PAPEL, que aqui e global -- gestor de uma empresa abria foto de
+          #    outra. As tres passam a usar storage_path_empresa_id +
+          #    user_belongs_to_empresa, e o gestor exige pode_gerir_rh. Nao
+          #    apaga objeto nenhum.
+          #  - 20261203180000_storage_reconciliar_policies_documentos: etapa 010.
+          #    NAO cria policy: confere que as 11 policies declaradas dos tres
+          #    buckets de documento (documentos, documentos-colaboradores,
+          #    afastamentos) existem, todas com escopo de empresa, e reprova se
+          #    faltar alguma ou se sobrar policy fora do conjunto. Criar policy
+          #    sem conhecer o predicado exato de cada uma arriscaria reabrir
+          #    acesso; as lacunas que dependem so de nome sao fechadas pelas
+          #    etapas 009/011/012/014 deste mesmo lote.
+          #  - 20261203190000_storage_contratacao_curriculos_escopo: etapa 013.
+          #    Derruba as tres policies abertas de `contratacao` e
+          #    `recrutamento-curriculos` (uma delas FOR ALL, DELETE incluso) e
+          #    recria 4 policies por verbo, todas exigindo `{empresa_id}/...` no
+          #    caminho. Nenhum codigo usa esses buckets hoje, entao nao ha
+          #    upload a quebrar; o bloco final reprova o lote se sobrar policy
+          #    FOR ALL ou sem empresa.
+          #  - 20261203200000_storage_higiene_buckets: etapa 014. Derruba as
+          #    policies PUBLICAS de `assinaturas` (incluiam `anon`), cria os tres
+          #    buckets que so existiam a mao (medidas-disciplinares,
+          #    medidas-contestacoes, contratos-trabalho), poe limite de 10 MB e
+          #    lista de MIME nos oito buckets que nao tinham teto e fecha
+          #    `avatars`. A leitura do avatar acompanha no mesmo PR: PerfilPage
+          #    passa a gravar o PATH e a assinar com useSignedUrl. Bloco final
+          #    reprova se sobrar bucket publico ou policy aberta em assinaturas.
+          #
+          # LOTE 8 (03/12/2026): etapas 018 a 025 do QA (docs/qa/04-PLANO.md).
+          #   As oito tabelas abaixo tinham exatamente UMA policy cada, FOR SELECT
+          #   TO public, decidindo por `auth.uid() IN (SELECT user_id FROM
+          #   user_roles WHERE role IN (...))` -- e public.user_roles NAO tem
+          #   empresa_id, ou seja, um admin/gestor/rh de uma empresa lia os logs e
+          #   registros de TODAS. Nomes conferidos no catalogo vivo em 03/12/2026
+          #   pelo canonical-sql-diag.yml (9 linhas, todas cmd=SELECT,
+          #   roles={public}); nenhuma policy de escrita existia nessas tabelas.
+          #   Cada migration: bloco DO fail-closed (derruba a policy velha e
+          #   RAISE EXCEPTION se sobrar), depois 4 policies por verbo -- SELECT com
+          #   get_user_empresas(auth.uid()), escrita com pode_gerir_rh(empresa_id).
+          #   Uma tabela por migration de proposito: o RAISE EXCEPTION de uma nao
+          #   pode abortar as outras sete.
+          #   treinamento_certificados fica com 5 policies: a leitura do proprio
+          #   colaborador ('Colaboradores veem seus proprios certificados') e
+          #   PRESERVADA -- derrubar cegaria o Portal do Colaborador.
           for migration in \
-                      20261129140000_fecha_escalada_role_display_lockout.sql \
+                      20261203150000_storage_drop_policies_sem_escopo.sql \
+                      20261203160000_admissao_documento_path_por_empresa.sql \
+                      20261203160000_admissao_documento_upload_rh.sql \
+                      20261203170000_storage_ponto_biometria_escopo.sql \
+                      20261203180000_storage_reconciliar_policies_documentos.sql \
+                      20261203190000_storage_contratacao_curriculos_escopo.sql \
+                      20261203200000_storage_higiene_buckets.sql \
+                      20261203210000_esocial_transmissao_logs_rls_por_empresa.sql \
+                      20261203210100_fgts_digital_logs_rls_por_empresa.sql \
+                      20261203210200_recrutamento_agendamentos_rls_por_empresa.sql \
+                      20261203210300_sst_programas_rls_por_empresa.sql \
+                      20261203210400_sst_riscos_ambientais_rls_por_empresa.sql \
+                      20261203210500_whatsapp_templates_rls_por_empresa.sql \
+                      20261203210600_whatsapp_mensagens_logs_rls_por_empresa.sql \
+                      20261203210700_treinamento_certificados_rls_por_empresa.sql \
+                      20261203220000_sst_incidentes_extintores_rls_por_empresa.sql \
+                      20261203230000_drop_policy_logs_sistema_user_metadata.sql \
+                      20261203231000_revoke_insert_telemetria_antifraude.sql \
+                      20261203240000_sou_o_colaborador_e_espelhos_assinados.sql \
+                      20261203250000_revoke_explicito_tabelas_sem_policy.sql \
+                      20261203260000_ponto_rep_processar_dias_por_empresa.sql \
+                      20261203270000_esocial_eventos_check_tipo.sql \
+                      20261203280000_admissao_tokens_hash_uso_unico.sql \
+                      20261203290000_whatsapp_config_api_key_cifrada.sql \
                       20261201143000_ferias_status_ciclo_de_vida_coerente.sql \
                       20261128120000_ferias_status_ciclo_de_vida.sql \
                       20261128130000_ponto_compliance_usa_config.sql \
-                      20261128140000_folha_automatica_parametros.sql
+                      20261128140000_folha_automatica_parametros.sql \
+                      20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql \
+                      20261203330000_colaboradores_projecao_pii_por_papel.sql \
+                      20261203340000_colaboradores_leitura_por_papel.sql \
+                      20261203300000_auditoria_logs_mascarar_pii.sql \
+                      20261203310000_revoke_execute_purge_old_records.sql \
+                      20261124090000_pagar_desligamento_etapa_concluido.sql \
+                      20261204090000_admin_remove_user_role.sql \
+                      20261205090000_pdi_progresso.sql \
+                      20261205091000_medida_ciencia_ip_do_gateway.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then

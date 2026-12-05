@@ -233,16 +233,18 @@ export default function AdminOperacaoPage() {
         </Card>
       </div>
 
-      {/* DLQ */}
+      {/* DLQ — Etapa 096 do QA: a fila está vazia porque nada a alimenta nem a
+          consome. Antes o painel dizia "Fila saudável", o que dava ao operador a
+          falsa impressão de que não havia processamento travado. */}
       <SectionCard
         title="Dead-Letter Queue (fila_processamento)"
         icon={ShieldAlert}
-        badge={`${dlq.data?.length ?? 0} tipos`}
+        badge={dlq.data?.length ? `${dlq.data.length} tipos com falha` : 'sem worker'}
       >
         {dlq.isLoading ? (
           <Skeleton className="h-24" />
         ) : !dlq.data?.length ? (
-          <EmptyState msg="Nenhuma tarefa em DLQ. Fila saudável ✓" />
+          <EmptyState msg="Sem worker de fila: fila_processamento não é alimentada nem consumida por nenhum processo — este painel não indica saúde" />
         ) : (
           <div className="space-y-2">
             {dlq.data.map((r) => (

@@ -2,6 +2,7 @@ import { supabase } from '@/integrations/supabase/client';
 // Guarda de escrita: bloqueia id fictício (`mock-*`) e o ambiente de
 // demonstração em TODA escrita operacional — a flag da matriz não basta.
 import { exigirEscritaOperacional } from '@/components/avaliacao/escritaOperacional';
+import { validateTablePayload } from '@/schemas/validate';
 
 /**
  * Confirmação de operação de escrita: uma resposta sem `ok:true` NÃO é sucesso.
@@ -133,6 +134,22 @@ export const avaliacaoService = {
   },
   async criarPDI(d: any) {
     const { data, error } = await supabase.from('pdi_plano_desenvolvimento').insert(d).select().maybeSingle();
+    if (error) throw error;
+    return data;
+  },
+  async atualizarProgressoPDI(id: string, progresso: number, empresaId: string) {
+    if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    if (!Number.isInteger(progresso) || progresso < 0 || progresso > 100) {
+      throw new Error('Progresso deve ser um inteiro entre 0 e 100.');
+    }
+    exigirEscritaOperacional('pdi.atualizarProgresso', { id, empresaId });
+    const { data, error } = await supabase
+      .from('pdi_plano_desenvolvimento')
+      .update(validateTablePayload('pdi_plano_desenvolvimento', { progresso }, 'pdi.progresso'))
+      .eq('id', id)
+      .eq('empresa_id', empresaId)
+      .select()
+      .maybeSingle();
     if (error) throw error;
     return data;
   },
@@ -567,7 +584,7 @@ export const avaliacaoService = {
   async listarVinculos(empresaId: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     const { data, error } = await (supabase as any)
-      .from('colaboradores')
+      .from('v_colaboradores_pii_projetada')
       .select('id, user_id, supervisor_id')
       .eq('empresa_id', empresaId);
     if (error) throw error;

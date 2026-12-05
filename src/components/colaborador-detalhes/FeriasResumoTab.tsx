@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import type { ComponentType, ReactNode } from 'react';
 import { motion, useInView } from 'framer-motion';
+import { BARRA_PROGRESSO_DURACAO_S, BARRA_PROGRESSO_EASE } from '@/components/ui/progressMotion';
 import {
   Umbrella,
   Calendar,
@@ -691,7 +692,7 @@ export function FeriasResumoTab({
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${percentualPeriodo}%` }}
-                        transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
+                        transition={{ duration: BARRA_PROGRESSO_DURACAO_S, delay: 0.2, ease: BARRA_PROGRESSO_EASE }}
                         className="h-full rounded-full bg-gradient-to-r from-success to-primary"
                       />
                     </div>

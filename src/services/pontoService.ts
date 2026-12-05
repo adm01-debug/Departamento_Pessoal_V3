@@ -18,6 +18,18 @@ function getDistance(lat1: number, lon1: number, lat2: number, lon2: number): nu
   return R * c;
 }
 
+/**
+ * QA-043: a resposta NAO tem `valid`/`confidence` — o modelo de conversa nao
+ * compara rostos, entao nada aqui pode ser lido como autorizacao de presenca.
+ * A foto fica gravada e a batida aguarda conferencia humana do RH.
+ */
+export type ValidacaoBiometria = {
+  status: string;
+  verificadoAutomaticamente: false;
+  requerConferenciaHumana: boolean;
+  message?: string;
+};
+
 export const pontoService = {
   async getSettings(empresaId: string): Promise<Tables<'configuracoes_ponto'> | null> {
     const { data, error } = await supabase
@@ -152,17 +164,8 @@ export const pontoService = {
     return data || [];
   },
 
-  async validarBiometria(
-    batidaId: string,
-    colaboradorId: string,
-    fotoBase64: string
-  ): Promise<{ valid: boolean; confidence: number; status: string; message?: string }> {
-    const { data, error } = await supabase.functions.invoke<{
-      valid: boolean;
-      confidence: number;
-      status: string;
-      message?: string;
-    }>('validar-biometria', {
+  async validarBiometria(batidaId: string, colaboradorId: string, fotoBase64: string): Promise<ValidacaoBiometria> {
+    const { data, error } = await supabase.functions.invoke<ValidacaoBiometria>('validar-biometria', {
       body: { batidaId, colaboradorId, fotoBase64 },
     });
     if (error) throw error;

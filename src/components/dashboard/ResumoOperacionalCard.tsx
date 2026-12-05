@@ -39,7 +39,7 @@ function Stat({
         {percent !== undefined && (
           <div className="mt-1 h-1 max-w-[72px] rounded-full bg-primary/10 overflow-hidden">
             <div
-              className="h-full rounded-full bg-primary"
+              className="h-full rounded-full bg-primary barra-progresso-preenchimento"
               style={{ width: `${Math.min(Math.max(percent, 0), 100)}%` }}
             />
           </div>

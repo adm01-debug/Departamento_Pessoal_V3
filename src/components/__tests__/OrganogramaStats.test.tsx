@@ -71,11 +71,11 @@ describe('OrganogramaStats', () => {
     const { container } = renderStats();
     const reveal = cards(container);
 
-    // Keyframe `hidden` do `cardVariants` (dashboard/MetricCard.tsx): fade + 20px
+    // Keyframe `hidden` do `cardVariants` (dashboard/MetricCard.tsx): fade + 14px
     // abaixo. Os três cards saem juntos, cada um no seu slot de delay (0, 1 e 2
     // em organogramaHeaderReveal.ts).
     for (const card of reveal) {
-      expect(card.getAttribute('style')).toBe('opacity: 0; transform: translateY(20px);');
+      expect(card.getAttribute('style')).toBe('opacity: 0; transform: translateY(14px);');
     }
 
     await waitFor(

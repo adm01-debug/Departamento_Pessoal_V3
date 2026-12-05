@@ -3,7 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { PageLayout } from '@/components/layout';
 import { FormField, FormSelect } from '@/components/forms';
 import { CPFInput } from '@/components/ui/cpf-input';
@@ -42,7 +42,8 @@ export default function ColaboradorFormPage() {
 
   // pageSize 100 (teto do BaseService): os selects do formulario precisam da
   // lista inteira da empresa, nao da primeira pagina da tela administrativa.
-  const { departamentos } = useDepartamentos({ pageSize: 100 });
+  // QA 169: inativo não aparece em cadastro novo.
+  const { departamentos } = useDepartamentos({ pageSize: 100, apenasAtivos: true });
   const { cargos } = useCargos({ pageSize: 100 });
   const { empresaAtual } = useEmpresas();
 
@@ -59,6 +60,7 @@ export default function ColaboradorFormPage() {
     setValue,
     reset,
     watch,
+    getValues,
     setError,
   } = useForm<FormInput, unknown, FormData>({
     resolver: zodResolver(colaboradorFormSchema),
@@ -69,6 +71,15 @@ export default function ColaboradorFormPage() {
       sexo: 'masculino',
     },
   });
+
+  // QA 169: o atual pode estar em departamento já inativado. Escondê-lo deixaria o
+  // campo vazio e o próximo salvamento apagaria a lotação.
+  const opcoesDepartamento = useMemo(() => {
+    const nomes = departamentos.map((d) => d.nome);
+    const atual = getValues('departamento');
+    const lista = atual && !nomes.includes(atual) ? [...nomes, atual] : nomes;
+    return lista.map((nome) => ({ value: nome, label: nome }));
+  }, [departamentos, getValues]);
 
   // Proteção contra perda de dados
   useFormGuard(isDirty);
@@ -342,7 +353,7 @@ export default function ColaboradorFormPage() {
                     <FormSelect
                       label="Departamento"
                       value={watch('departamento')}
-                      options={departamentos.map((d) => ({ value: d.nome, label: d.nome }))}
+                      options={opcoesDepartamento}
                       onChange={(v) => setValue('departamento', v)}
                       error={errors.departamento?.message}
                     />

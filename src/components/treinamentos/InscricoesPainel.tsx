@@ -8,6 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { LINHA_HUB_INICIO, linhaEntradaHubVariants } from '@/components/premiacoes/premiacoesEntrada';
 import { cn } from '@/lib/utils';
 import { useMovimentoReduzido } from '@/lib/motionMode';
+import { BARRA_PROGRESSO_DURACAO_S, BARRA_PROGRESSO_EASE } from '@/components/ui/progressMotion';
 import { AvatarParticipante } from './TreinamentoParticipantes';
 import { TreinamentoIcone } from './TreinamentoBadges';
 import { InscricaoStatusBadge } from './InscricaoStatusBadge';
@@ -83,8 +84,6 @@ function tomBarra(percentual: number): TomBarra {
 }
 
 /** Parâmetros copiados do Funil de Onboarding por Etapa. */
-const DURACAO_PREENCHIMENTO = 0.6;
-const EASE_PREENCHIMENTO = [0.25, 0.46, 0.45, 0.94] as const;
 const PASSO_CASCATA_BARRA = 0.05;
 
 /**
@@ -167,7 +166,7 @@ function ProgressoInscricao({
           transition={
             movimentoReduzido
               ? { duration: 0 }
-              : { duration: DURACAO_PREENCHIMENTO, delay: atraso, ease: EASE_PREENCHIMENTO }
+              : { duration: BARRA_PROGRESSO_DURACAO_S, delay: atraso, ease: BARRA_PROGRESSO_EASE }
           }
         />
       </span>

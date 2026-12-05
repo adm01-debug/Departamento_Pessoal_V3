@@ -183,7 +183,7 @@ export default function CalculadoraRescisaoPage() {
     queryFn: async () => {
       if (!empresaAtual?.id) return [];
       const { data, error } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         // `cpf_last4` e não `cpf`: a busca precisa desambiguar homônimos, não
         // expor o CPF inteiro de toda a empresa no navegador. O log de acesso a
         // PII desta tela é por colaborador selecionado (useDataAccessLog acima),
@@ -283,20 +283,34 @@ export default function CalculadoraRescisaoPage() {
   const handleCalc = useCallback(async () => {
     if (!validarForm()) return;
 
-    const result = await calcularRescisao({
-      salario: Number(form.salario),
-      dataAdmissao: form.dataAdmissao,
-      dataDesligamento: form.dataDesligamento,
-      tipo: form.tipo,
-      avisoTrabalhado: form.avisoTrabalhado,
-      feriasVencidas: form.feriasVencidas,
-      saldoFGTS: Number(form.saldoFGTS || 0),
-      diasAvisoNaoCumpridos: form.diasAvisoNaoCumpridos ? Number(form.diasAvisoNaoCumpridos) : undefined,
-      dataFimContrato: form.dataFimContrato || undefined,
-      terminoIniciativa: form.tipo === 'termino_contrato' ? form.terminoIniciativa : undefined,
-      dataPagamento: form.dataPagamento || undefined,
-      indenizacaoArt480Prejuizo: form.indenizacaoArt480Prejuizo ? Number(form.indenizacaoArt480Prejuizo) : undefined,
-    });
+    // Etapa 111 do QA: sem tabela de INSS/IRRF homologada para o exercício do
+    // desligamento o cálculo é bloqueado — antes o front usava a tabela do ano
+    // vizinho e gravava imposto inventado. A tela avisa em vez de quebrar.
+    let result: RescisaoResult;
+    try {
+      result = await calcularRescisao({
+        salario: Number(form.salario),
+        dataAdmissao: form.dataAdmissao,
+        dataDesligamento: form.dataDesligamento,
+        tipo: form.tipo,
+        avisoTrabalhado: form.avisoTrabalhado,
+        feriasVencidas: form.feriasVencidas,
+        saldoFGTS: Number(form.saldoFGTS || 0),
+        diasAvisoNaoCumpridos: form.diasAvisoNaoCumpridos ? Number(form.diasAvisoNaoCumpridos) : undefined,
+        dataFimContrato: form.dataFimContrato || undefined,
+        terminoIniciativa: form.tipo === 'termino_contrato' ? form.terminoIniciativa : undefined,
+        dataPagamento: form.dataPagamento || undefined,
+        indenizacaoArt480Prejuizo: form.indenizacaoArt480Prejuizo ? Number(form.indenizacaoArt480Prejuizo) : undefined,
+      });
+    } catch (err) {
+      toast.error(
+        safeErrorMessage(
+          err,
+          'Não foi possível calcular: falta a tabela de INSS/IRRF homologada para o ano do desligamento.'
+        )
+      );
+      return;
+    }
 
     setResult(result);
     setOrigemCalculo('local');
@@ -395,8 +409,11 @@ export default function CalculadoraRescisaoPage() {
     } finally {
       setSaving(false);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [result, form, user, colaboradorSelecionado, colaboradores]);
+    // QA 158 (HK-18): sem `empresaAtual` e `queryClient` aqui, o callback do
+    // render antigo gravava a rescisão na empresa anterior se o save caísse na
+    // janela de troca de empresa. `useEmpresas` devolve `empresaAtual` do store
+    // (referência estável enquanto a empresa não muda).
+  }, [result, form, user, colaboradorSelecionado, colaboradores, empresaAtual, queryClient]);
   const set = (k: keyof typeof form, v: string | boolean) => {
     // Qualquer edição nos inputs invalida o resultado exibido — mostrar o
     // cálculo velho ao lado dos dados novos já causou homologação errada.

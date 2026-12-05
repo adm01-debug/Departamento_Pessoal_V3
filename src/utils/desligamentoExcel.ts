@@ -61,7 +61,7 @@ export async function exportarDesligamentosExcel(desligamentos: DesligamentoComC
     return;
   }
   const rows = desligamentos.map(rowFor);
-  const wb = buildTabularWorkbook('Desligamentos', HEADERS, rows);
+  const wb = await buildTabularWorkbook('Desligamentos', HEADERS, rows);
   const filename = `Desligamentos_${todayLocalISO()}.xlsx`;
   await downloadWorkbook(wb, filename);
   toast.success('Planilha exportada com sucesso!');

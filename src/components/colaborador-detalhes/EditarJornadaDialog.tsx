@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -375,14 +376,20 @@ function EscalaDoDiaFields({
               {safeErrorMessage(remover.error, 'Não foi possível remover a escala do dia.')}
             </p>
           )}
-          <Button
-            variant="outline"
-            className="w-full"
-            onClick={() => remover.mutate()}
-            disabled={remover.isPending || salvar.isPending}
-          >
-            {remover.isPending ? 'Removendo…' : 'Remover escala do dia'}
-          </Button>
+          <ConfirmDialog
+            trigger={
+              <Button variant="outline" className="w-full" disabled={remover.isPending || salvar.isPending}>
+                {remover.isPending ? 'Removendo…' : 'Remover escala do dia'}
+              </Button>
+            }
+            titulo="Remover a escala deste dia?"
+            descricao="O colaborador fica sem escala registrada nesse dia e a alteração é gravada ao remover. Dá para definir a escala de novo depois."
+            textoConfirmar="Remover"
+            onConfirm={async () => {
+              await remover.mutateAsync();
+            }}
+            pendente={remover.isPending}
+          />
         </>
       )}
     </div>

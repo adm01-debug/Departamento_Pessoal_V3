@@ -116,7 +116,7 @@ function headerRevealNodes(container: HTMLElement): HTMLElement[] {
 }
 
 /** Keyframe `hidden` do `cardVariants` dos KPIs do Dashboard (MetricCard.tsx). */
-const HIDDEN_STYLE = 'opacity: 0; transform: translateY(20px);';
+const HIDDEN_STYLE = 'opacity: 0; transform: translateY(14px);';
 
 describe('OrganogramaPage', () => {
   beforeEach(() => {

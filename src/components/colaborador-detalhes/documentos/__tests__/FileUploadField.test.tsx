@@ -1,9 +1,18 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { FileUploadField } from '../FileUploadField';
 
+/** Cabeçalho real do MIME: validateUploadFile confere magic bytes (etapa 017). */
+const HEADERS: Record<string, number[]> = {
+  'application/pdf': [0x25, 0x50, 0x44, 0x46, 0x2d],
+  'image/png': [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a],
+};
+
 function makeFile(name: string, type: string, sizeBytes = 1024): File {
-  return new File([new Uint8Array(sizeBytes)], name, { type });
+  const conteudo = new Uint8Array(sizeBytes);
+  const header = HEADERS[type];
+  if (header && sizeBytes > 0) conteudo.set(header, 0);
+  return new File([conteudo], name, { type });
 }
 
 describe('FileUploadField', () => {
@@ -14,7 +23,7 @@ describe('FileUploadField', () => {
     expect(screen.getByText(/até 10MB/)).toBeInTheDocument();
   });
 
-  it('aceita um arquivo válido selecionado pelo input e chama onFileChange', () => {
+  it('aceita um arquivo válido selecionado pelo input e chama onFileChange', async () => {
     const onFileChange = vi.fn();
     const { container } = render(<FileUploadField file={null} onFileChange={onFileChange} />);
     const input = container.querySelector('input[type=file]') as HTMLInputElement;
@@ -22,10 +31,10 @@ describe('FileUploadField', () => {
 
     fireEvent.change(input, { target: { files: [file] } });
 
-    expect(onFileChange).toHaveBeenCalledWith(file);
+    await waitFor(() => expect(onFileChange).toHaveBeenCalledWith(file));
   });
 
-  it('rejeita arquivo maior que o limite e não chama onFileChange', () => {
+  it('rejeita arquivo maior que o limite e não chama onFileChange', async () => {
     const onFileChange = vi.fn();
     const { container } = render(<FileUploadField file={null} onFileChange={onFileChange} maxSizeMB={1} />);
     const input = container.querySelector('input[type=file]') as HTMLInputElement;
@@ -33,11 +42,11 @@ describe('FileUploadField', () => {
 
     fireEvent.change(input, { target: { files: [file] } });
 
+    expect(await screen.findByText(/excede o limite de 1MB/)).toBeInTheDocument();
     expect(onFileChange).not.toHaveBeenCalled();
-    expect(screen.getByText(/excede o limite de 1MB/)).toBeInTheDocument();
   });
 
-  it('rejeita extensão perigosa com mensagem amigável', () => {
+  it('rejeita extensão perigosa com mensagem amigável', async () => {
     const onFileChange = vi.fn();
     const { container } = render(<FileUploadField file={null} onFileChange={onFileChange} />);
     const input = container.querySelector('input[type=file]') as HTMLInputElement;
@@ -45,8 +54,8 @@ describe('FileUploadField', () => {
 
     fireEvent.change(input, { target: { files: [file] } });
 
+    expect(await screen.findByText(/não permitido: \.exe/)).toBeInTheDocument();
     expect(onFileChange).not.toHaveBeenCalled();
-    expect(screen.getByText(/não permitido: \.exe/)).toBeInTheDocument();
   });
 
   it('mostra o arquivo selecionado com nome, tamanho e botão Remover', () => {

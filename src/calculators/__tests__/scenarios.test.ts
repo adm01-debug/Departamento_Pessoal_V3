@@ -3,9 +3,6 @@ import { calcularINSS, calcularIRRF, calcularFGTS } from '../impostos';
 import {
   calcularRescisao,
   calcularSeguroDesemprego,
-  calcularMultaFGTS,
-  calcularProvisaoFerias,
-  calcularProvisao13,
   calcularEncargos,
   calcularPLR,
   type TipoRescisao,
@@ -13,15 +10,13 @@ import {
 import {
   calcularDecimo13,
   calcularFerias,
-  calcularHorasExtras,
+  calcularHorasExtrasComDsr,
   calcularDSR,
   calcularAdicionalNoturno,
   calcularSobreaviso,
   calcularProntidao,
-  calcularSalarioFamilia,
   calcularDescontoVT,
   calcularValeAlimentacao,
-  calcularBancoHoras,
   calcularInsalubridade,
   calcularPericulosidade,
 } from '../beneficios';
@@ -327,13 +322,13 @@ describe('Simulação — 13º salário (parcelas)', () => {
 
 describe('Simulação — Horas extras, DSR e adicionais (robustez de divisor)', () => {
   it('HE 50% e 100% calculadas sobre valor-hora', () => {
-    const r = calcularHorasExtras(2200, 10, 5, 220);
+    const r = calcularHorasExtrasComDsr(2200, 10, 5, 220);
     expect(r.valor50).toBeCloseTo((2200 / 220) * 1.5 * 10, 2);
     expect(r.valor100).toBeCloseTo((2200 / 220) * 2.0 * 5, 2);
     expect(r.totalComDsr).toBeGreaterThanOrEqual(r.total);
   });
   it('jornada mensal zero NÃO produz Infinity (robustez)', () => {
-    const r = calcularHorasExtras(2200, 10, 0, 0);
+    const r = calcularHorasExtrasComDsr(2200, 10, 0, 0);
     expect(isFiniteNum(r.total)).toBe(true);
   });
   it('DSR com dias úteis <= 0 retorna 0', () => {
@@ -348,10 +343,6 @@ describe('Simulação — Horas extras, DSR e adicionais (robustez de divisor)',
 });
 
 describe('Simulação — Benefícios e descontos', () => {
-  it('salário-família zera acima do teto', () => {
-    expect(calcularSalarioFamilia(5000, 2)).toBe(0);
-    expect(calcularSalarioFamilia(1500, 2)).toBeGreaterThan(0);
-  });
   it('desconto de VT limitado a 6% do salário', () => {
     expect(calcularDescontoVT(2000, 500)).toBeCloseTo(120, 2); // 6% de 2000
     expect(calcularDescontoVT(2000, 50)).toBeCloseTo(50, 2); // valor real menor
@@ -366,40 +357,13 @@ describe('Simulação — Benefícios e descontos', () => {
   });
 });
 
-describe('Simulação — Banco de horas (saldo positivo/negativo/zerado)', () => {
-  it('saldo positivo formatado corretamente', () => {
-    const r = calcularBancoHoras(['08:00', '02:30'], ['01:00']);
-    expect(r.saldo).toBe(8 * 60 + (2 * 60 + 30) - 60); // 630 - 60 = 570
-    expect(r.saldoFormatado).toBe('9:30');
-  });
-  it('saldo negativo recebe sinal', () => {
-    const r = calcularBancoHoras(['01:00'], ['03:30']);
-    expect(r.saldo).toBeLessThan(0);
-    expect(r.saldoFormatado.startsWith('-')).toBe(true);
-  });
-  it('listas vazias => saldo 0', () => {
-    const r = calcularBancoHoras([], []);
-    expect(r.saldo).toBe(0);
-  });
-});
-
-describe('Simulação — Seguro-desemprego, multa FGTS, provisões, encargos, PLR', () => {
+describe('Simulação — Seguro-desemprego, encargos, PLR', () => {
   it('seguro-desemprego respeita piso (salário mínimo) e número de parcelas', () => {
     const baixo = calcularSeguroDesemprego([1200, 1200, 1200]);
     expect(baixo.valorParcela).toBeGreaterThanOrEqual(1518);
     expect(baixo.parcelas).toBe(3);
     const longo = calcularSeguroDesemprego(new Array(24).fill(3000));
     expect(longo.parcelas).toBe(5);
-  });
-  it('multa FGTS 40% e 20%', () => {
-    expect(calcularMultaFGTS(10000, 'sem_justa_causa')).toBeCloseTo(4000, 2);
-    expect(calcularMultaFGTS(10000, 'acordo_mutuo')).toBeCloseTo(2000, 2);
-  });
-  it('provisões de férias e 13º finitas e positivas', () => {
-    const pf = calcularProvisaoFerias(3000, 6);
-    const p13 = calcularProvisao13(3000, 6);
-    expect(pf.total).toBeGreaterThan(0);
-    expect(p13.total).toBeGreaterThan(0);
   });
   it('encargos patronais: custo total > salário base', () => {
     const e = calcularEncargos(3000);

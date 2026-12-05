@@ -11,6 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Spinner } from '@/components/ui/spinner';
 import { securityService } from '@/services/securityService';
 import { PolicyAuditPanel } from '@/components/seguranca/PolicyAuditPanel';
+import { useEmpresa } from '@/contexts/EmpresaContext';
 
 import { ShieldAlert, Lock, Unlock, Globe, AlertTriangle, CheckCircle, History, ShieldCheck } from 'lucide-react';
 import {
@@ -30,22 +31,25 @@ import { ptBR } from 'date-fns/locale';
 
 export default function SegurancaPage() {
   const qc = useQueryClient();
+  const { empresaAtualId } = useEmpresa();
   const [activeTab, setActiveTab] = useState('overview');
 
+  // Chaves com o id da empresa: sem o discriminador o cache servia a tela de
+  // uma empresa com os alertas/IPs tentativas da anterior.
   const { data: alerts, isLoading: loadAlerts } = useQuery({
-    queryKey: ['security_alerts'],
+    queryKey: ['security_alerts', empresaAtualId],
     queryFn: securityService.getSecurityAlerts,
   });
   const { data: blockedIps, isLoading: loadBlocked } = useQuery({
-    queryKey: ['blocked_ips'],
+    queryKey: ['blocked_ips', empresaAtualId],
     queryFn: securityService.getBlockedIps,
   });
   const { data: loginAttempts, isLoading: loadLogins } = useQuery({
-    queryKey: ['login_attempts'],
+    queryKey: ['login_attempts', empresaAtualId],
     queryFn: securityService.getLoginAttempts,
   });
   const { data: geoBlocked, isLoading: loadGeo } = useQuery({
-    queryKey: ['geo_blocked'],
+    queryKey: ['geo_blocked', empresaAtualId],
     queryFn: securityService.getGeoBlockedAttempts,
   });
 

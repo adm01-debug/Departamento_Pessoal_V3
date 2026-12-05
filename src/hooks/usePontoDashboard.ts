@@ -14,6 +14,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from './useEmpresas';
+import { useAuth } from '@/contexts';
 import { formatDateLocalISO } from '@/utils/dateLocal';
 
 /** Janela de apuração (primeiro e último dia, em `YYYY-MM-DD`). */
@@ -82,7 +83,7 @@ export function useColaboradoresEquipePonto() {
     queryFn: async (): Promise<ColaboradorEquipe[]> => {
       if (!empresaId) return [];
       const { data, error } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id, nome_completo')
         .eq('empresa_id', empresaId)
         .eq('status', 'ativo')
@@ -96,6 +97,20 @@ export function useColaboradoresEquipePonto() {
   });
 }
 
+/**
+ * Quem opera o ponto dos outros — RH ou admin. As três funções de exportação
+ * de relógio (AFDT, ACJEF/AEJ, AFD) gravam com service_role e agora exigem
+ * papel de RH no servidor (_shared/authz.ts); esta consulta é só para não
+ * oferecer na tela um botão que vai levar 403.
+ *
+ * Papel global, como em ConfigPanels.tsx:290: o papel 
+h aqui não é por
+ * empresa, e a autorização de verdade continua no servidor.
+ */
+export function usePodeGerirPonto() {
+  const { isAdmin, hasRole } = useAuth();
+  return isAdmin || hasRole('rh') || hasRole('gestor');
+}
 /**
  * Registros de ponto da empresa na janela informada (mês corrente por padrão).
  *

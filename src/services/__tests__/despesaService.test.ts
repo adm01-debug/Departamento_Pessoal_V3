@@ -128,7 +128,7 @@ describe('despesaService — escritas e storage', () => {
   it('uploadComprovante: envia para o bucket e grava comprovante_url', async () => {
     mockUpload.mockResolvedValue({ error: null });
     from().mockReturnValue(makeChain({ data: null, error: null }));
-    const file = new File(['x'], 'nota.pdf', { type: 'application/pdf' });
+    const file = new File([new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d])], 'nota.pdf', { type: 'application/pdf' });
     const path = await despesaService.uploadComprovante('e1', 'd1', file);
     expect(path).toMatch(/^e1\/d1\/.+\.pdf$/);
     expect(mockUpload).toHaveBeenCalledWith(path, file, { upsert: false });
@@ -136,7 +136,7 @@ describe('despesaService — escritas e storage', () => {
 
   it('uploadComprovante: propaga erro do upload sem gravar no banco', async () => {
     mockUpload.mockResolvedValue({ error: { message: 'quota' } });
-    const file = new File(['x'], 'nota.pdf', { type: 'application/pdf' });
+    const file = new File([new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d])], 'nota.pdf', { type: 'application/pdf' });
     await expect(despesaService.uploadComprovante('e1', 'd1', file)).rejects.toEqual({
       message: 'quota',
     });

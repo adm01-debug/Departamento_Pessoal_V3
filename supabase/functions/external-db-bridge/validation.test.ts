@@ -9,6 +9,8 @@ import {
   isSafeOrderColumn,
   isSafeOrExpression,
   isSafeFilterColumn,
+  checkSelectColumns,
+  stripSecretColumns,
   TABLE_DENYLIST,
   TENANT_SCOPED_TABLES,
   ADMIN_ONLY_WRITE_TABLES,
@@ -97,6 +99,51 @@ Deno.test("colunas: PostgREST legítimo aceito", () => {
   for (const c of valid) ok(isSafeColumnsExpr(c), `colunas legítimas deveriam passar: ${c}`);
 });
 
+// QA-036: um embed com alias PostgREST não pode escapar da denylist, do
+// catálogo nem da lista de colunas secretas.
+Deno.test("colunas: embed com alias passa pelas mesmas regras", () => {
+  const allowAll = () => true;
+  const denyNone = () => false;
+  const denyAuditLog = (t: string) => t === "audit_log";
+
+  ok(
+    checkSelectColumns("idempotency_keys", "x:audit_log(dados_novos)", allowAll, denyAuditLog).code ===
+      "TABLE_DENIED",
+    "tabela da denylist embutida com alias deveria ser barrada",
+  );
+  ok(
+    checkSelectColumns("idempotency_keys", "id, segredo:user_mfa(mfa_secret)", allowAll, denyNone).code ===
+      "SECRET_COLUMN",
+    "coluna secreta pedida por embed com alias deveria ser barrada",
+  );
+  ok(
+    checkSelectColumns("idempotency_keys", "x:colaboradores(cpf)", allowAll, (t) => t === "colaboradores").code ===
+      "TABLE_DENIED",
+    "tabela da denylist embutida com alias deveria ser barrada",
+  );
+  ok(
+    checkSelectColumns("idempotency_keys", "id, empresa:empresas(id, razao_social)", allowAll, denyNone).ok,
+    "embed legítimo com alias deveria passar",
+  );
+  ok(
+    checkSelectColumns("idempotency_keys", "id, empresas!inner(id)", allowAll, denyNone).ok,
+    "embed com hint deveria continuar passando",
+  );
+});
+
+// QA-036: o embed aninhado também perde as colunas secretas antes de sair.
+Deno.test("colunas: segredo em embed aninhado é removido da resposta", () => {
+  const rows = [{
+    id: "1",
+    user_mfa: [{ user_id: "u1", mfa_secret: "SEGREDO", backup_codes: ["a"] }],
+    empresas: { id: "e1", razao_social: "X" },
+  }];
+  const out = stripSecretColumns("idempotency_keys", rows) as typeof rows;
+  ok(!("mfa_secret" in out[0].user_mfa[0]), "mfa_secret aninhado deveria sair");
+  ok(!("backup_codes" in out[0].user_mfa[0]), "backup_codes aninhado deveria sair");
+  ok(out[0].empresas.razao_social === "X", "coluna comum do embed deveria permanecer");
+});
+
 // ---------------------------------------------------------------------------
 // 4. ORDER BY — injeção rejeitada, coluna simples aceita
 // ---------------------------------------------------------------------------
@@ -161,7 +208,8 @@ Deno.test("operadores: allowlist", () => {
 // ---------------------------------------------------------------------------
 Deno.test("rpc allowlist", () => {
   for (const r of [
-    "has_role", "is_admin", "admin_set_user_role", "admin_associar_usuario_empresa",
+    "has_role", "is_admin", "admin_set_user_role", "admin_remove_user_role",
+    "admin_associar_usuario_empresa",
     "get_my_user_empresas", "set_own_default_empresa", "assinar_desligamento",
     "get_admissao_por_token", "registrar_batida_ponto", "log_frontend_error",
     "get_security_alerts_summary", "pcs_gerar_grades", "sst_dashboard_sla",
@@ -283,9 +331,11 @@ Deno.test("listas: sanidade e disjunção", () => {
   // A lista cobre o contrato de produção do frontend, mas continua fechada:
   // rotinas de lockout, IP, rate-limit e manutenção não atravessam o bridge.
   // Teto = alarme de crescimento da lista aberta, não orçamento a gastar:
-  // 121 entradas desde a inclusão de alert_stale_backup (painel de backup
-  // do Admin Operação) — subir este número exige justificar a RPC nova.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 125, "rpc allowlist com tamanho esperado");
+  // 126 entradas: 121 desde alert_stale_backup (painel de backup do Admin
+  // Operação) + as 3 RPCs de triagem de PII do QA (RH anexa documento à
+  // admissão, whatsapp_config_publica sem o segredo, rpc_colaboradores_rh com
+  // CPF/PIS/salário reais) — subir este número exige justificar a RPC nova.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 130, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });

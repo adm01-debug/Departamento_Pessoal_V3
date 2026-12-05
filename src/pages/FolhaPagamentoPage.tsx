@@ -24,11 +24,15 @@ import { PageLayout } from '@/components/layout';
 import { LancamentosDialog } from '@/components/folha/LancamentosDialog';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { useIdempotencyKey } from '@/hooks/useIdempotencyKey';
 import { useDataAccessLog } from '@/hooks/useDataAccessLog';
 import { safeErrorMessage } from '@/utils/safeError';
+import { EdgeFunctionInvokeError } from '@/services/edgeFunctionsService';
+import { mensagemFechamento, codigoDoErro } from '@/utils/folha/mensagensFechamento';
 import { formatCurrency } from '@/utils/format';
 import { Card, CardContent } from '@/components/ui/card';
 import {
@@ -124,6 +128,7 @@ export default function FolhaPagamentoPage() {
   const stepUp = useStepUpMfa();
   const [mesComp, anoComp] = competencia.split('/');
   const competenciaDB = `${anoComp}-${mesComp}`;
+
   const calcularFolhaServidor = async () => {
     const empresaId = empresaAtual?.id;
     if (!empresaId) {
@@ -163,13 +168,6 @@ export default function FolhaPagamentoPage() {
     }
   };
 
-  const confirmarStepUp = async (codigo: string) => {
-    const elevado = await stepUp.verify(codigo);
-    if (!elevado) return;
-    toast.success('Verificação concluída. Calculando a folha...');
-    await calcularFolhaServidor();
-  };
-
   const encerrarFolha = useMutation({
     mutationFn: async () => {
       if (!resumo?.id) throw new Error('Nenhuma folha encontrada para encerramento');
@@ -179,7 +177,12 @@ export default function FolhaPagamentoPage() {
       queryClient.invalidateQueries({ queryKey: ['folha-resumo', competencia, empresaAtual?.id] });
       toast.success('Folha de pagamento encerrada com sucesso!');
     },
-    onError: (error: Error) => toast.error(safeErrorMessage(error, 'Erro na operação da folha.')),
+    onError: (error: Error) => {
+      // 422/409 do fechamento trazem `code` estável: a mensagem genérica do
+      // HTTP não diz ao RH o que fazer, e a competência fica travada.
+      const orientacao = mensagemFechamento(codigoDoErro(error));
+      toast.error(orientacao?.mensagem ?? safeErrorMessage(error, 'Erro na operação da folha.'));
+    },
   });
 
   return (
@@ -235,13 +238,6 @@ export default function FolhaPagamentoPage() {
             </Button>
             <RubricasDialog />
             <LancamentosDialog empresaId={empresaAtual?.id} competencia={competenciaDB} />
-            <MfaStepUpDialog
-              open={stepUp.pending}
-              loading={stepUp.loading}
-              error={stepUp.error}
-              onCancel={stepUp.cancel}
-              onConfirm={confirmarStepUp}
-            />
             <Simulador13Dialog />
             <SimuladorWhatIf />
             <AlertDialog>

@@ -1,16 +1,25 @@
 // Remediação de auditoria (achado E1 / CRÍTICO):
 // • JWT + CSRF obrigatórios (antes: sem autenticação alguma, service_role exposto)
 // • Tenant scope: caller precisa pertencer à empresa do colaborador ou ser admin
-// • Comparação facial real via Lovable AI Gateway (antes: Math.random())
+// • QA-043: NAO compara rostos por IA. Grava a foto e marca a batida como
+//   pendente de conferencia humana (antes: palpite de modelo de chat como prova)
 // • Sem foto de referência => falha fechada (antes: valid:true, fail-open)
 // • Erros genéricos ao cliente (antes: error.message vazado)
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { verifyCsrf } from '../_shared/csrf.ts';
+import { requireDonoDoColaboradorOuRh, type AdminClient } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
-import { safeFetchWithRetry } from '../_shared/safe-fetch.ts';
-import { AI_CHAT_URL, AI_NO_THINKING, aiApiKey, aiModel } from '../_shared/aiProvider.ts';
+import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
+
+const BiometriaBody = z
+  .object({
+    batidaId: z.string().uuid('batidaId deve ser um UUID'),
+    colaboradorId: z.string().uuid('colaboradorId deve ser um UUID'),
+    fotoBase64: z.string().min(1, 'fotoBase64 e obrigatorio'),
+  })
+  .passthrough();
 
 serve(async (req: Request): Promise<Response> => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders });
@@ -57,15 +66,19 @@ serve(async (req: Request): Promise<Response> => {
 
     const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);
     if (_pe) return _pe;
-    const raw = _pb;
-    const { batidaId, fotoBase64, colaboradorId } = raw as Record<string, unknown>;
-
-    if (!batidaId || !fotoBase64 || !colaboradorId ||
-        typeof batidaId !== 'string' || typeof fotoBase64 !== 'string' || typeof colaboradorId !== 'string') {
-      return new Response(JSON.stringify({ error: 'Parametros batidaId, fotoBase64 e colaboradorId sao obrigatorios' }), {
-        status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
+    const _parsed = BiometriaBody.safeParse(_pb);
+    if (!_parsed.success) {
+      // Preserva o 400 histórico (o cliente trata 400 como recusa definitiva).
+      return new Response(
+        JSON.stringify({
+          error: 'Parametros batidaId, fotoBase64 e colaboradorId sao obrigatorios',
+          code: 'VALIDATION_ERROR',
+          fields: Object.keys(_parsed.error.flatten().fieldErrors),
+        }),
+        { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } }
+      );
     }
+    const { batidaId, fotoBase64, colaboradorId } = _parsed.data;
 
     // Cap base64 payload at 2MB
     if (fotoBase64.length > 2 * 1024 * 1024) {
@@ -76,7 +89,7 @@ serve(async (req: Request): Promise<Response> => {
 
     const { data: colaborador, error: cError } = await supabase
       .from('colaboradores')
-      .select('foto_referencia_url, nome_completo, empresa_id')
+      .select('foto_referencia_url, empresa_id')
       .eq('id', colaboradorId)
       .single();
 
@@ -86,16 +99,22 @@ serve(async (req: Request): Promise<Response> => {
       });
     }
 
-    // Tenant scope: verify user has access to the colaborador's empresa
-    const { data: belongs } = await supabase.rpc('user_belongs_to_empresa', {
-      _user_id: userId,
-      _empresa_id: colaborador.empresa_id,
-    });
-    if (!belongs) {
-      return new Response(JSON.stringify({ error: 'Sem acesso a este colaborador' }), {
-        status: 403, headers: { ...corsHeaders, 'Content-Type': 'application/json' },
-      });
-    }
+    // Quem manda aqui e o proprio colaborador (dono do vinculo) ou o RH da
+    // empresa. Pertencer a empresa nao basta: o colega alteraria a batida do
+    // outro. Ver _shared/authz.ts.
+    const { data: dono } = await supabase
+      .from('colaboradores')
+      .select('user_id')
+      .eq('id', colaboradorId)
+      .maybeSingle();
+    const authz = await requireDonoDoColaboradorOuRh(
+      supabase as unknown as AdminClient,
+      userId,
+      (dono?.user_id as string | null | undefined) ?? null,
+      colaborador.empresa_id,
+      req,
+    );
+    if (authz.denied) return authz.denied;
 
     if (!colaborador.foto_referencia_url) {
       await supabase
@@ -112,86 +131,42 @@ serve(async (req: Request): Promise<Response> => {
         .eq('colaborador_id', colaboradorId);
 
       return new Response(JSON.stringify({
-        valid: false,
-        confidence: 0,
+        status: 'pendente',
+        verificadoAutomaticamente: false,
+        requerConferenciaHumana: true,
         message: 'Foto de referencia nao cadastrada. Batida requer validacao manual.'
       }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
 
-    // Attempt real AI comparison via Lovable AI Gateway
-    const AI_API_KEY = aiApiKey();
-    let isMatch = false;
-    let confidence = 0;
-    let analysis = 'Servico de biometria indisponivel. Validacao manual necessaria.';
-
-    if (AI_API_KEY) {
-      try {
-        const promptIA = `Compare estas duas imagens de rostos. A primeira URL e a foto de referencia do colaborador "${colaborador.nome_completo}": ${colaborador.foto_referencia_url}. A segunda e a foto capturada em base64. Responda APENAS um JSON: {"match": boolean, "confidence": number (0-1), "analysis": "string"}. match=true se confianca >= 0.85.`;
-
-        const response = await safeFetchWithRetry(
-          AI_CHAT_URL,
-          {
-            method: 'POST',
-            headers: {
-              'Authorization': `Bearer ${AI_API_KEY}`,
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              model: aiModel(),
-              ...AI_NO_THINKING,
-              messages: [
-                { role: 'user', content: [
-                  { type: 'text', text: promptIA },
-                  { type: 'image_url', image_url: { url: fotoBase64.startsWith('data:') ? fotoBase64 : `data:image/jpeg;base64,${fotoBase64}` } },
-                ]},
-              ],
-              max_tokens: 256,
-              temperature: 0,
-            }),
-            timeoutMs: 30_000,
-            tag: 'openai',
-          },
-          { maxAttempts: 3, baseDelayMs: 2_000, tag: 'openai' }
-        );
-
-        if (response.ok) {
-          const data = await response.json();
-          const content = data.choices?.[0]?.message?.content ?? '';
-          const jsonMatch = content.match(/\{[\s\S]*?\}/);
-          if (jsonMatch) {
-            const parsed = JSON.parse(jsonMatch[0]);
-            isMatch = parsed.match === true && parsed.confidence >= 0.85;
-            confidence = typeof parsed.confidence === 'number' ? parsed.confidence : 0;
-            analysis = parsed.analysis || analysis;
-          }
-        }
-      } catch (aiErr) {
-        console.error('AI biometry error:', aiErr);
-      }
-    }
-
-    // Fail-closed: if AI unavailable, mark as pending manual review
-    const status = AI_API_KEY ? (isMatch ? 'valido' : 'invalido') : 'pendente';
+    // QA-043: o modelo de conversa nao verifica identidade. Ele recebia SO a
+    // foto capturada (a referencia ia como texto, uma URL que ele nao busca),
+    // entao o "match" era palpite — e era tratado como prova de presenca.
+    // A foto continua sendo gravada e a batida registrada; o resultado agora
+    // e explicitamente NAO decisorio: fica pendente de conferencia humana do
+    // RH. Nada e enviado a provedor de IA por este caminho (LGPD art. 5, II).
+    const status = 'pendente';
+    const analysis = 'Foto registrada para conferencia humana. Nao ha verificacao automatica de identidade.';
 
     const { error: updError } = await supabase
       .from('batidas_ponto')
       .update({
         biometria_status: status,
-        biometria_score: confidence,
+        biometria_score: 0,
         device_metadata: {
           biometria_analise: analysis,
-          validado_por: AI_API_KEY ? 'AI Biometry Engine' : 'Pendente - servico indisponivel',
+          validado_por: 'Fila de conferencia humana (RH)',
         }
       })
       .eq('id', batidaId)
       .eq('colaborador_id', colaboradorId);
-
     if (updError) throw updError;
 
+    // Sem `valid`/`confidence`: nao existe campo que o front possa ler como
+    // autorizacao. `requerConferenciaHumana` e um aviso, nao um veredito.
     return new Response(JSON.stringify({
-      valid: isMatch,
-      confidence,
       status,
+      verificadoAutomaticamente: false,
+      requerConferenciaHumana: true,
       message: analysis,
     }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
 

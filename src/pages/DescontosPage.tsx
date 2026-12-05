@@ -8,7 +8,10 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import type {
   EmprestimoComColaborador,
-  AdiantamentoComColaborador,
+  EmprestimoItem,
+  EmprestimoPatch,
+  AdiantamentoItem,
+  AdiantamentoStatus,
   NovoEmprestimoInput,
   NovoAdiantamentoInput,
 } from '@/types/descontos';
@@ -20,6 +23,8 @@ import { FinancialSummaryCards } from '@/components/descontos/FinancialSummaryCa
 import { EmprestimosTable } from '@/components/descontos/EmprestimosTable';
 import { AdiantamentosTable } from '@/components/descontos/AdiantamentosTable';
 import { NewLoanDialog } from '@/components/descontos/NewLoanDialog';
+import { EditarEmprestimoDialog } from '@/components/descontos/EditarEmprestimoDialog';
+import { podeEditarEmprestimo } from '@/components/descontos/emprestimoEdicao';
 import { NewAdvanceDialog } from '@/components/descontos/NewAdvanceDialog';
 import { validateTablePayload } from '@/schemas/validate';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
@@ -28,12 +33,13 @@ export default function DescontosPage() {
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [activeTab, setActiveTab] = useState('emprestimos');
+  const [emprestimoEmEdicao, setEmprestimoEmEdicao] = useState<EmprestimoItem | null>(null);
 
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores-descontos', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id, nome_completo')
         .eq('empresa_id', empresaAtual?.id as string)
         .eq('status', 'ativo');
@@ -64,7 +70,7 @@ export default function DescontosPage() {
         .select('*, colaborador:colaboradores(nome_completo)')
         .eq('empresa_id', empresaAtual?.id as string);
       if (error) throw error;
-      return (data || []) as AdiantamentoComColaborador[];
+      return (data || []) as AdiantamentoItem[];
     },
     enabled: !!empresaAtual?.id,
   });
@@ -110,12 +116,17 @@ export default function DescontosPage() {
   });
 
   const atualizarStatusAdiantamento = useMutation({
-    mutationFn: async ({ id, status }: { id: string; status: string }) => {
-      const { error } = await supabase
+    mutationFn: async ({ id, status }: { id: string; status: AdiantamentoStatus }) => {
+      const { data, error } = await supabase
         .from('adiantamentos_salariais')
         .update(validateTablePayload('adiantamentos_salariais', { status }, 'DescontosPage:adiantamentos_salariais'))
-        .eq('id', id);
+        .eq('id', id)
+        .eq('empresa_id', empresaAtual!.id)
+        .select('id');
       if (error) throw error;
+      if (!data || data.length === 0) {
+        throw new Error('Adiantamento não atualizado: você não tem permissão ou o registro não existe mais.');
+      }
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['adiantamentos-salariais'] });
@@ -124,13 +135,7 @@ export default function DescontosPage() {
   });
 
   const atualizarEmprestimo = useMutation({
-    mutationFn: async ({
-      id,
-      patch,
-    }: {
-      id: string;
-      patch: { status?: 'quitado' | 'cancelado'; parcelas_pagas?: number };
-    }) => {
+    mutationFn: async ({ id, patch }: { id: string; patch: EmprestimoPatch }) => {
       const { data, error } = await supabase
         .from('emprestimos_consignados')
         .update(validateTablePayload('emprestimos_consignados', patch, 'DescontosPage:emprestimos_consignados'))
@@ -211,6 +216,7 @@ export default function DescontosPage() {
                     fmt={fmt}
                     onUpdate={(v) => atualizarEmprestimo.mutate(v)}
                     updating={atualizarEmprestimo.isPending}
+                    onEditar={setEmprestimoEmEdicao}
                   />
                 )}
               </CardContent>
@@ -236,6 +242,30 @@ export default function DescontosPage() {
             </Card>
           </TabsContent>
         </Tabs>
+
+        <EditarEmprestimoDialog
+          emprestimo={emprestimoEmEdicao}
+          colaboradores={colaboradores}
+          parcelas={emprestimos.map((e) => ({
+            id: e.id,
+            colaborador_id: e.colaborador_id,
+            valor_parcela: Number(e.valor_parcela ?? 0),
+            status: e.status,
+          }))}
+          open={!!emprestimoEmEdicao}
+          onOpenChange={(v) => !v && setEmprestimoEmEdicao(null)}
+          saving={atualizarEmprestimo.isPending}
+          onSave={(id, patch) => {
+            // O botão só abre com a trava satisfeita; conferir de novo evita corrida entre abas.
+            const corrente = emprestimos.find((e) => e.id === id);
+            if (!corrente || !podeEditarEmprestimo(corrente)) {
+              toast.error('Empréstimo já tem parcela descontada: cancele e lance de novo.');
+              setEmprestimoEmEdicao(null);
+              return;
+            }
+            atualizarEmprestimo.mutate({ id, patch }, { onSuccess: () => setEmprestimoEmEdicao(null) });
+          }}
+        />
       </PageLayout>
     </>
   );

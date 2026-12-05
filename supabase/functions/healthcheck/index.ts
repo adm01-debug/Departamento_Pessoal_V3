@@ -1,12 +1,23 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
-import { corsHeaders, createErrorResponse } from '../_shared/contract.ts';
+import { createErrorResponse, enforceOrigin, getCorsHeaders, handlePreflight } from '../_shared/contract.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 
 serve(async (req: Request): Promise<Response> => {
-  if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders });
+  const preflight = handlePreflight(req);
+  if (preflight) return preflight;
+  if (req.method !== 'GET') {
+    return createErrorResponse('Method not allowed', 405, 'METHOD_NOT_ALLOWED', undefined, req);
+  }
+  // QA-039: healthcheck e publico (E-029) e cada chamada dispara tres consultas
+  // com service_role; o gate de origem fecha a leitura a partir de pagina
+  // alheia. Requisicao sem Origin (cron, curl do scripts/healthcheck.sh)
+  // continua passando.
+  const forbiddenOrigin = enforceOrigin(req);
+  if (forbiddenOrigin) return forbiddenOrigin;
+  const headers = getCorsHeaders(req);
 
   try {
     const supabase = createClient(
@@ -62,10 +73,10 @@ serve(async (req: Request): Promise<Response> => {
       total_latency_ms: totalLatency,
     }), {
       status: allOk ? 200 : 503,
-      headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+      headers: { ...headers, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
     });
   } catch (error: unknown) {
     await captureException(error, { fn: 'healthcheck' });
-    return createErrorResponse('Erro interno', 500, 'INTERNAL_SERVER_ERROR');
+    return createErrorResponse('Erro interno', 500, 'INTERNAL_SERVER_ERROR', undefined, req);
   }
 });

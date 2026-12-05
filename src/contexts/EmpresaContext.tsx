@@ -6,6 +6,8 @@ import { useEmpresas, type Empresa } from '@/hooks/useEmpresas';
 interface EmpresaContextType {
   empresas: Empresa[];
   empresaAtual: Empresa | null;
+  /** Id da empresa ativa — discriminador das chaves de cache por empresa. */
+  empresaAtualId: string | null;
   loading: boolean;
   setEmpresaAtual: (empresa: Empresa | null) => void;
   refresh: () => Promise<void>;
@@ -44,6 +46,7 @@ export function EmpresaProvider({ children }: { children: ReactNode }) {
       value={{
         empresas,
         empresaAtual: empresaAtual ?? null,
+        empresaAtualId: empresaAtual?.id ?? null,
         loading: loadingEmpresas,
         setEmpresaAtual,
         refresh,

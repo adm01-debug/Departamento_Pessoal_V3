@@ -101,6 +101,7 @@ export type Database = {
           assinado_em: string | null
           assinatura_base64: string | null
           assinatura_url: string | null
+          consumido_em: string | null
           contrato_assinado: boolean | null
           contrato_gerado: boolean | null
           created_at: string
@@ -112,6 +113,7 @@ export type Database = {
           ip_assinatura: string | null
           telefone_candidato: string | null
           token: string
+          token_hash: string | null
           updated_at: string
         }
         Insert: {
@@ -119,6 +121,7 @@ export type Database = {
           assinado_em?: string | null
           assinatura_base64?: string | null
           assinatura_url?: string | null
+          consumido_em?: string | null
           contrato_assinado?: boolean | null
           contrato_gerado?: boolean | null
           created_at?: string
@@ -130,6 +133,7 @@ export type Database = {
           ip_assinatura?: string | null
           telefone_candidato?: string | null
           token?: string
+          token_hash?: string | null
           updated_at?: string
         }
         Update: {
@@ -1057,6 +1061,30 @@ export type Database = {
           source_table?: string
           user_agent?: string | null
           user_id?: string | null
+        }
+        Relationships: []
+      }
+      audit_log_unified_falhas: {
+        Row: {
+          dia: string
+    falhas: number
+    source_table: string
+    ultima_falha: string
+    ultimo_erro: string | null
+        }
+        Insert: {
+          dia?: string
+          falhas: number
+          source_table: string
+          ultima_falha?: string
+          ultimo_erro?: string | null
+        }
+        Update: {
+          dia?: string
+          falhas: number
+          source_table: string
+          ultima_falha?: string
+          ultimo_erro?: string | null
         }
         Relationships: []
       }
@@ -4413,6 +4441,38 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      colaboradores_pin_origem: {
+        Row: {
+          colaborador_id: string
+          failed_attempts: number
+          locked_until: string | null
+          origem: string
+          updated_at: string
+        }
+        Insert: {
+          colaborador_id: string
+          failed_attempts?: number
+          locked_until?: string | null
+          origem: string
+          updated_at?: string
+        }
+        Update: {
+          colaborador_id: string
+          failed_attempts?: number
+          locked_until?: string | null
+          origem: string
+          updated_at?: string
+        }
+        Relationships: [
+        {
+          foreignKeyName: "colaboradores_pin_origem_colaborador_id_fkey"
+          columns: ["colaborador_id"]
+          isOneToOne: false
+          referencedRelation: "colaboradores"
+          referencedColumns: ["id"]
+        },
+      ]
       }
       comunicados: {
         Row: {
@@ -15350,6 +15410,30 @@ export type Database = {
           },
         ]
       }
+      qa148_backfill_log: {
+        Row: {
+          aplicado_em: string
+          empresa_id_novo: string
+          id: string
+          registro_id: string
+          tabela: string
+        }
+        Insert: {
+          aplicado_em?: string
+          empresa_id_novo: string
+          id?: string
+          registro_id: string
+          tabela: string
+        }
+        Update: {
+          aplicado_em?: string
+          empresa_id_novo: string
+          id?: string
+          registro_id: string
+          tabela: string
+        }
+        Relationships: []
+      }
       ponto_ajustes: {
         Row: {
           anexo_url: string | null
@@ -21765,6 +21849,7 @@ export type Database = {
       whatsapp_config: {
         Row: {
           api_key: string | null
+          api_key_encrypted: string | null
           created_at: string
           empresa_id: string
           id: string
@@ -21778,6 +21863,7 @@ export type Database = {
         }
         Insert: {
           api_key?: string | null
+          api_key_encrypted?: string | null
           created_at?: string
           empresa_id: string
           id?: string
@@ -21791,6 +21877,7 @@ export type Database = {
         }
         Update: {
           api_key?: string | null
+          api_key_encrypted?: string | null
           created_at?: string
           empresa_id?: string
           id?: string
@@ -22169,6 +22256,160 @@ export type Database = {
       }
     }
     Views: {
+      v_colaboradores_pii_projetada: {
+        Row: {
+          agencia: string | null
+          aposentado: boolean | null
+          bairro: string | null
+          banco_codigo: string | null
+          banco_nome: string | null
+          bitrix_id: string | null
+          bitrix_sync_status: string | null
+          bitrix_ultima_sync: string | null
+          cargo: string
+          cargo_confianca: boolean | null
+          cargo_id: string | null
+          categoria_trabalhador: string | null
+          categoria_trabalhador_id: number | null
+          cbo: string | null
+          celular: string | null
+          centro_custo: string | null
+          centro_custo_id: string | null
+          cep: string | null
+          certificado_reservista: string | null
+          cidade: string | null
+          cipa: boolean | null
+          cnh_categoria: string | null
+          cnh_data_emissao: string | null
+          cnh_numero: string | null
+          cnh_validade: string | null
+          codigo_firebird: number | null
+          complemento: string | null
+          conjuge_cpf: string | null
+          conjuge_data_nascimento: string | null
+          conjuge_nome: string | null
+          conjuge_telefone: string | null
+          conselho_profissional: string | null
+          conta: string | null
+          cpf_hash: string | null
+          cpf_last4: string | null
+          cpf_proj: string | null
+          created_at: string
+          created_by: string | null
+          ctps_data_emissao: string | null
+          ctps_numero: string | null
+          ctps_serie: string | null
+          ctps_uf: string | null
+          cursos_certificacoes: string | null
+          data_admissao: string
+          data_chegada_pais: string | null
+          data_desligamento: string | null
+          data_exame_admissional: string | null
+          data_nascimento: string
+          data_saida_pais: string | null
+          data_senioridade: string | null
+          departamento: string
+          email: string | null
+          email_corporativo: string | null
+          email_pessoal: string | null
+          empresa_id: string | null
+          escolaridade: Database["public"]["Enums"]["escolaridade"] | null
+          estado_civil: Database["public"]["Enums"]["estado_civil"]
+          etnia: string | null
+          expatriado: boolean | null
+          experiencia_fim_1: string | null
+          experiencia_fim_2: string | null
+          experiencia_tipo: string | null
+          face_id: string | null
+          facebook: string | null
+          formacao: string | null
+          foto_referencia_url: string | null
+          foto_url: string | null
+          genero_documento_id: number | null
+          gestor_ferias_id: string | null
+          horario_entrada: string | null
+          horario_saida: string | null
+          id: string
+          identidade_genero: string | null
+          identificador_tipo: string | null
+          identificador_validade: string | null
+          inscricao_orgao_classe: string | null
+          instagram: string | null
+          intervalo_minutos: number | null
+          jornada_horas_mensais: string | null
+          jornada_semanal: number | null
+          linkedin: string | null
+          local_trabalho: string | null
+          local_trabalho_id: string | null
+          logradouro: string | null
+          matricula: string | null
+          moeda: string | null
+          moeda_base: string | null
+          nacionalidade: string | null
+          nacionalidade_id: number | null
+          naturalidade_cidade: string | null
+          naturalidade_uf: string | null
+          nome_completo: string
+          nome_mae: string
+          nome_nascimento: string | null
+          nome_pai: string | null
+          nome_social: string | null
+          numero: string | null
+          observacoes: string | null
+          pais_nascimento: string | null
+          pais_origem: string | null
+          pais_residencia_fiscal: string | null
+          pis_proj: string | null
+          pix_chave: string | null
+          pix_tipo: string | null
+          primeiro_emprego: boolean | null
+          pronomes: string | null
+          regime_fiscal_especial: boolean | null
+          reservista: string | null
+          reservista_ra: string | null
+          reservista_serie: string | null
+          rg: string | null
+          rg_data_emissao: string | null
+          rg_data_validade: string | null
+          rg_orgao_emissor: string | null
+          rg_uf: string | null
+          salario_proj: number | null
+          seguro_desemprego: boolean | null
+          sexo: Database["public"]["Enums"]["sexo"]
+          status: Database["public"]["Enums"]["status_colaborador"]
+          supervisor_id: string | null
+          telefone: string | null
+          telefone_residencial: string | null
+          tiktok: string | null
+          time_id: string | null
+          timeman_ultima_sync: string | null
+          timeman_ultimo_status: string | null
+          tipo_admissao: string | null
+          tipo_conta: Database["public"]["Enums"]["tipo_conta"] | null
+          tipo_contrato: Database["public"]["Enums"]["tipo_contrato"]
+          tipo_estabilidade: string | null
+          tipo_pagamento: string | null
+          tipo_pagamento_id: number | null
+          tipo_salario: string | null
+          tipo_salario_descricao: string | null
+          tipo_salario_id: number | null
+          tipo_sanguineo: string | null
+          titulo_eleitor: string | null
+          titulo_eleitor_uf: string | null
+          titulo_secao: string | null
+          titulo_zona: string | null
+          uf: string | null
+          unidade: string | null
+          uniforme_calca: string | null
+          uniforme_calcado: string | null
+          uniforme_camiseta: string | null
+          updated_at: string
+          user_id: string | null
+          version: number | null
+          whatsapp: string | null
+        }
+        Relationships: []
+      }
       excecoes_ponto: {
         Row: {
           colaborador_id: string | null
@@ -23622,7 +23863,191 @@ export type Database = {
       }
     }
     Functions: {
+      rpc_colaboradores_rh: {
+        Args: { _empresa_id: string }
+        Returns: {
+            agencia: string | null
+            aposentado: boolean | null
+            bairro: string | null
+            banco_codigo: string | null
+            banco_nome: string | null
+            bitrix_id: string | null
+            bitrix_sync_status: string | null
+            bitrix_ultima_sync: string | null
+            cargo: string
+            cargo_confianca: boolean | null
+            cargo_id: string | null
+            categoria_trabalhador: string | null
+            categoria_trabalhador_id: number | null
+            cbo: string | null
+            celular: string | null
+            centro_custo: string | null
+            centro_custo_id: string | null
+            cep: string | null
+            certificado_reservista: string | null
+            cidade: string | null
+            cipa: boolean | null
+            cnh_categoria: string | null
+            cnh_data_emissao: string | null
+            cnh_numero: string | null
+            cnh_validade: string | null
+            codigo_firebird: number | null
+            complemento: string | null
+            conjuge_cpf: string | null
+            conjuge_data_nascimento: string | null
+            conjuge_nome: string | null
+            conjuge_telefone: string | null
+            conselho_profissional: string | null
+            conta: string | null
+            cpf: string
+            cpf_hash: string | null
+            cpf_last4: string | null
+            created_at: string
+            created_by: string | null
+            ctps_data_emissao: string | null
+            ctps_numero: string | null
+            ctps_serie: string | null
+            ctps_uf: string | null
+            cursos_certificacoes: string | null
+            data_admissao: string
+            data_chegada_pais: string | null
+            data_desligamento: string | null
+            data_exame_admissional: string | null
+            data_nascimento: string
+            data_saida_pais: string | null
+            data_senioridade: string | null
+            departamento: string
+            email: string | null
+            email_corporativo: string | null
+            email_pessoal: string | null
+            empresa_id: string | null
+            escolaridade: Database["public"]["Enums"]["escolaridade"] | null
+            estado_civil: Database["public"]["Enums"]["estado_civil"]
+            etnia: string | null
+            expatriado: boolean | null
+            experiencia_fim_1: string | null
+            experiencia_fim_2: string | null
+            experiencia_tipo: string | null
+            face_id: string | null
+            facebook: string | null
+            formacao: string | null
+            foto_referencia_url: string | null
+            foto_url: string | null
+            genero_documento_id: number | null
+            gestor_ferias_id: string | null
+            horario_entrada: string | null
+            horario_saida: string | null
+            id: string
+            identidade_genero: string | null
+            identificador_tipo: string | null
+            identificador_validade: string | null
+            inscricao_orgao_classe: string | null
+            instagram: string | null
+            intervalo_minutos: number | null
+            jornada_horas_mensais: string | null
+            jornada_semanal: number | null
+            linkedin: string | null
+            local_trabalho: string | null
+            local_trabalho_id: string | null
+            logradouro: string | null
+            matricula: string | null
+            moeda: string | null
+            moeda_base: string | null
+            nacionalidade: string | null
+            nacionalidade_id: number | null
+            naturalidade_cidade: string | null
+            naturalidade_uf: string | null
+            nome_completo: string
+            nome_mae: string
+            nome_nascimento: string | null
+            nome_pai: string | null
+            nome_social: string | null
+            numero: string | null
+            observacoes: string | null
+            pais_nascimento: string | null
+            pais_origem: string | null
+            pais_residencia_fiscal: string | null
+            pis_pasep: string | null
+            pix_chave: string | null
+            pix_tipo: string | null
+            primeiro_emprego: boolean | null
+            pronomes: string | null
+            regime_fiscal_especial: boolean | null
+            reservista: string | null
+            reservista_ra: string | null
+            reservista_serie: string | null
+            rg: string | null
+            rg_data_emissao: string | null
+            rg_data_validade: string | null
+            rg_orgao_emissor: string | null
+            rg_uf: string | null
+            salario_base: number
+            seguro_desemprego: boolean | null
+            sexo: Database["public"]["Enums"]["sexo"]
+            status: Database["public"]["Enums"]["status_colaborador"]
+            supervisor_id: string | null
+            telefone: string | null
+            telefone_residencial: string | null
+            tiktok: string | null
+            time_id: string | null
+            timeman_ultima_sync: string | null
+            timeman_ultimo_status: string | null
+            tipo_admissao: string | null
+            tipo_conta: Database["public"]["Enums"]["tipo_conta"] | null
+            tipo_contrato: Database["public"]["Enums"]["tipo_contrato"]
+            tipo_estabilidade: string | null
+            tipo_pagamento: string | null
+            tipo_pagamento_id: number | null
+            tipo_salario: string | null
+            tipo_salario_descricao: string | null
+            tipo_salario_id: number | null
+            tipo_sanguineo: string | null
+            titulo_eleitor: string | null
+            titulo_eleitor_uf: string | null
+            titulo_secao: string | null
+            titulo_zona: string | null
+            uf: string | null
+            unidade: string | null
+            uniforme_calca: string | null
+            uniforme_calcado: string | null
+            uniforme_camiseta: string | null
+            updated_at: string
+            user_id: string | null
+            version: number | null
+            whatsapp: string | null
+        }[]
+      }
       _is_admin_bypass: { Args: never; Returns: boolean }
+      salvar_whatsapp_config: {
+        Args: {
+          _api_key?: string | null
+          _empresa_id: string
+          _habilitado?: boolean
+          _instancia_nome: string | null
+          _instancia_url: string | null
+          _notificar_ferias?: boolean
+          _notificar_holerite?: boolean
+          _notificar_ponto?: boolean
+        }
+        Returns: boolean
+      }
+      whatsapp_config_chave: { Args: { _empresa_id: string }; Returns: string | null }
+      whatsapp_config_publica: {
+        Args: never
+        Returns: {
+          chave_configurada: boolean
+          created_at: string
+          empresa_id: string
+          id: string
+          instancia_nome: string | null
+          instancia_url: string | null
+          notificar_ferias: boolean | null
+          notificar_holerite: boolean | null
+          notificar_ponto: boolean | null
+          status: string | null
+          updated_at: string
+        }[]
+      }
       _purge_audit_log_internal: { Args: { _dias?: number }; Returns: number }
       _scan_status_anomalies_global: { Args: never; Returns: number }
       admin_list_profiles: {

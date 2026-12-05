@@ -16,6 +16,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 import { calcularINSSCents } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
+import { baseDaDarf, competenciaTemFolha } from './baseDarf.ts';
 
 const CHUNK = 500;
 const MAX_COLABS = 50_000;
@@ -145,6 +146,47 @@ serve(async (req: Request): Promise<Response> => {
     let totINSSEmpCents = 0n, totINSSPatCents = 0n, totRATCents = 0n;
     let totIRRFCents = 0n, totFGTSCents = 0n, totSalariosCents = 0n;
 
+    // Etapa 107 (RN-03): a DARF precisa ser o IRRF efetivamente retido na
+    // competência. Somar `salario_base` do cadastro ignorava horas extras,
+    // adicional noturno, DSR, variavéis, faltas, dependentes e pensão, então o
+    // valor nunca fechava com a soma dos holerites e a conciliação divergia
+    // todo mês. Base: `folha_itens` da folha mensal calculada/fechada.
+    // Colunas conferidas em `supabase/baseline/20260831_canonical/canonical_schema.sql:13703-13708`.
+    let totIRRFFolhaCents: bigint | null = null;
+    {
+      const { data: folhaComp, error: folhaCompErr } = await supabase
+        .from('folhas_pagamento')
+        .select('id, status')
+        .eq('empresa_id', empresa_id)
+        .eq('competencia', competencia)
+        .eq('tipo', 'mensal')
+        .maybeSingle();
+      if (folhaCompErr) throw folhaCompErr;
+      if (folhaComp && competenciaTemFolha((folhaComp as { status?: string }).status)) {
+        // Keyset por `id`: `range` por offset no PostgREST pula linha quando
+        // outra transação mexe na tabela entre as páginas.
+        let ultimoId: string | null = null;
+        let somaIRRF = 0n;
+        for (;;) {
+          let q = supabase
+            .from('folha_itens')
+            .select('id, irrf_mes')
+            .eq('folha_id', (folhaComp as { id: string }).id)
+            .order('id', { ascending: true })
+            .limit(CHUNK);
+          if (ultimoId) q = q.gt('id', ultimoId);
+          const { data: pagina, error: itensErr } = await q;
+          if (itensErr) throw itensErr;
+          if (!pagina || pagina.length === 0) break;
+          const lote = pagina as unknown as Array<{ id: string; irrf_mes: number | null }>;
+          for (const it of lote) somaIRRF += reaisToCents(Number(it.irrf_mes) || 0);
+          ultimoId = lote[lote.length - 1].id;
+          if (lote.length < CHUNK) break;
+        }
+        totIRRFFolhaCents = somaIRRF;
+      }
+    }
+
     for (let offset = 0; offset < totalColabs; offset += CHUNK) {
       const { data: colabs, error: fErr } = await supabase
         .from('colaboradores')
@@ -215,9 +257,17 @@ serve(async (req: Request): Promise<Response> => {
         valores.rat = centsToReais(totRATCents);
         valores.terceiros = centsToReais(terceirosCents);
       } else if (t === 'DARF') {
-        valorTotalCents = totIRRFCents;
+        // Preferir o IRRF retido na folha; cair no cálculo do cadastro só quando
+        // não há folha calculada (aí a resposta avisa que é estimativa).
+        const base = baseDaDarf(totIRRFFolhaCents, totIRRFCents);
+        valorTotalCents = base.valorCents;
         codReceita = codReceita || '0561';
-        valores.irrf = centsToReais(totIRRFCents);
+        valores.irrf = centsToReais(base.valorCents);
+        if (base.estimativaCadastroCents !== null) {
+          // Diferença é o que o cadastro nunca soube (extras, faltas, pensão):
+          // guardar na resposta permite conferência sem abrir o holerite.
+          valores.irrf_estimado_cadastro = centsToReais(base.estimativaCadastroCents);
+        }
       } else if (t === 'FGTS') {
         valorTotalCents = totFGTSCents;
         codReceita = codReceita || 'FGTS-MENSAL';
@@ -234,7 +284,8 @@ serve(async (req: Request): Promise<Response> => {
 
       const dia = t === 'FGTS' ? 7 : 20;
       const venc = calcularVencimento(competencia, dia);
-      const protocolo = `GUIA-${t}-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
+      // Etapa 089 do QA: identificador interno, sem cara de recibo do órgão.
+      const protocolo = `LOCAL-GUIA-${t}-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
       const payload = {
         tipo: t,
         competencia,
@@ -296,6 +347,7 @@ serve(async (req: Request): Promise<Response> => {
           tipo: g.tipo, codigo_receita: g.codigo_receita, protocolo: g.protocolo, hash_sha256: g.hash_sha256,
         })),
         nao_persistidas: naoPersistidas.map((g) => g.tipo),
+        base_origem_darf: baseDaDarf(totIRRFFolhaCents, totIRRFCents).origem,
       },
     });
     if (auditErr) throw auditErr;
@@ -316,6 +368,11 @@ serve(async (req: Request): Promise<Response> => {
       guias,
       duplicatas_bloqueadas: duplicatas,
       nao_persistidas: naoPersistidas,
+      // Etapa 107: de onde veio a base da DARF. `cadastro` = estimativa.
+      base_origem: baseDaDarf(totIRRFFolhaCents, totIRRFCents).origem,
+      ...(baseDaDarf(totIRRFFolhaCents, totIRRFCents).aviso
+        ? { aviso: baseDaDarf(totIRRFFolhaCents, totIRRFCents).aviso }
+        : {}),
       gerado_em: new Date().toISOString(),
     });
   } catch (error: unknown) {

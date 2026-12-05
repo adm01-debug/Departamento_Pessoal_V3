@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useHistoricoContratos } from '@/hooks/useHistoricoContratos';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -13,7 +14,7 @@ interface Props {
 }
 
 export function HistoricoContratosTab({ colaboradorId }: Props) {
-  const { historico, isLoading, criar, excluir } = useHistoricoContratos(colaboradorId);
+  const { historico, isLoading, criar, excluir, isDeleting } = useHistoricoContratos(colaboradorId);
   const [showForm, setShowForm] = useState(false);
   const [form, setForm] = useState({
     data_inicio: '',
@@ -148,9 +149,17 @@ export function HistoricoContratosTab({ colaboradorId }: Props) {
                 <TableCell>{h.carga_horaria_semanal ? `${h.carga_horaria_semanal}h` : '—'}</TableCell>
                 <TableCell>{h.motivo_alteracao || '—'}</TableCell>
                 <TableCell>
-                  <Button variant="ghost" size="icon" aria-label="Excluir" onClick={() => excluir(h.id)}>
-                    <Trash2 className="h-4 w-4 text-destructive" />
-                  </Button>
+                  <ConfirmDialog
+                    trigger={
+                      <Button variant="ghost" size="icon" aria-label="Excluir">
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                      </Button>
+                    }
+                    titulo="Excluir este contrato?"
+                    descricao="Sai da linha do tempo do colaborador. Sem volta."
+                    onConfirm={() => excluir(h.id)}
+                    pendente={isDeleting}
+                  />
                 </TableCell>
               </TableRow>
             ))}

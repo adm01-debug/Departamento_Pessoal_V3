@@ -11,7 +11,9 @@ import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { mustWrite } from '../_shared/db-write.ts';
 import { captureException } from '../_shared/sentry.ts';
+import { ehViolacaoDeUnicidade } from '../_shared/duplicidade.ts';
 
 const noStore = { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 
@@ -139,7 +141,10 @@ Deno.serve(async (req) => {
       valor_centavos: p.valor_total_centavos,
     }));
 
-    const protocolo = `FGD-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
+    // Etapa 089 do QA: nada é transmitido ao FGTS Digital (não há cliente do
+    // órgão), então o identificador é explicitamente LOCAL- e o status é
+    // `calculada`. Antes o prefixo FGD- e o status `gerada` imitavam um recibo.
+    const protocolo = `LOCAL-FGD-${Date.now()}-${crypto.randomUUID().slice(0, 8)}`;
 
     const { data: guia, error: insErr } = await service
       .from('guias_fgts_digital')
@@ -149,18 +154,46 @@ Deno.serve(async (req) => {
         tipo: p.tipo,
         valor_total: p.valor_total_centavos / 100,
         vencimento: p.vencimento,
-        status: 'gerada',
+        status: 'calculada',
         gfd_protocolo: protocolo,
         gfd_data_geracao: new Date().toISOString(),
       })
       .select('id')
       .single();
+
+    // QA 142: o SELECT acima é só atalho — a garantia é o índice único
+    // (empresa_id, competencia, tipo) da migration 20261204102000. Duplo clique
+    // ou retry concorrente cai aqui com 23505; em vez de erro cru devolvemos a
+    // guia que venceu a corrida, para a tela tratar como "já existe".
+    if (ehViolacaoDeUnicidade(insErr)) {
+      const { data: vencedora } = await service
+        .from('guias_fgts_digital')
+        .select('id, status, gfd_protocolo')
+        .eq('empresa_id', p.empresa_id)
+        .eq('competencia', p.competencia)
+        .eq('tipo', p.tipo)
+        .limit(1)
+        .maybeSingle();
+      if (vencedora) {
+        return new Response(
+          JSON.stringify({
+            success: true,
+            id: vencedora.id,
+            protocolo: vencedora.gfd_protocolo,
+            status: vencedora.status,
+            replayed: true,
+            duplicada: true,
+          }),
+          { status: 200, headers: noStore },
+        );
+      }
+    }
     if (insErr || !guia) throw insErr ?? new Error('Falha ao gerar guia FGTS');
 
     // Log específico
     await service.from('fgts_digital_logs').insert({
       guia_id: guia.id,
-      acao: 'GERACAO',
+      acao: 'GERACAO_LOCAL',
       detalhes: {
         protocolo,
         valor_centavos: p.valor_total_centavos,
@@ -169,7 +202,7 @@ Deno.serve(async (req) => {
       },
     });
 
-    await service.from('auditoria').insert({
+    await mustWrite('auditoria:FGTS_DIGITAL_GERADA', service.from('auditoria').insert({
       acao: 'FGTS_DIGITAL_GERADA',
       entidade: 'guias_fgts_digital',
       entidade_id: guia.id,
@@ -183,7 +216,7 @@ Deno.serve(async (req) => {
         protocolo,
         payload_sha256: payloadHash,
       },
-    });
+    }));
 
     return new Response(
       JSON.stringify({

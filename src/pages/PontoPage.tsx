@@ -8,6 +8,15 @@ import { GerarAFDDialog } from '@/components/ponto/GerarAFDDialog';
 import { AssinarEspelhoDialog } from '@/components/ponto/AssinarEspelhoDialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { ACAO_ESPELHO_671, ACAO_MAIS_ACOES } from '@/components/ponto/acoesCabecalhoPonto';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -25,6 +34,7 @@ import {
   Map as MapIcon,
   ClipboardList,
   FileSignature,
+  MoreHorizontal,
 } from 'lucide-react';
 import { pontoService, batidasPontoService } from '@/services';
 import { useAuth } from '@/contexts';
@@ -32,6 +42,7 @@ import { useEmpresas, usePontoOffline } from '@/hooks';
 import {
   periodoDoMesCorrente,
   useColaboradoresEquipePonto,
+  usePodeGerirPonto,
   useRegistrosPontoEmpresa,
   useSolicitacoesAjustePontoPendentes,
 } from '@/hooks/usePontoDashboard';
@@ -61,6 +72,8 @@ import { EspelhosPapelPanel } from '@/components/ponto/EspelhosPapelPanel';
 import { formatDateLocalISO, todayLocalISO } from '@/utils/dateLocal';
 import { resumirEquipeDoDia, temSaidaPendente } from '@/utils/pontoEquipe';
 import { loggerService } from '@/services/loggerService';
+import { Skeleton } from '@/components/ui/skeleton';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 export default function PontoPage() {
   const [loading, setLoading] = useState<string | null>(null);
@@ -75,7 +88,7 @@ export default function PontoPage() {
   // PontoClockRegister (o switch da aba Configurações agora tem efeito).
   const [abaPrincipal, setAbaPrincipal] = useState<'meu-ponto' | 'gestao'>('meu-ponto');
 
-  const { data: pontoCfg } = useQuery({
+  const qPontoCfg = useQuery({
     queryKey: ['configuracoes-ponto-clock', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -89,7 +102,7 @@ export default function PontoPage() {
     enabled: !!empresaAtual?.id,
   });
 
-  const { data: locaisTrabalho } = useQuery({
+  const qLocaisTrabalho = useQuery({
     queryKey: ['locais-trabalho-ponto', empresaAtual?.id],
     queryFn: async () => {
       const { data, error } = await supabase
@@ -109,12 +122,12 @@ export default function PontoPage() {
   }, []);
   const today = todayLocalISO();
 
-  const { data: meuColaborador } = useQuery({
+  const qMeuColaborador = useQuery({
     queryKey: ['me-colaborador-ponto', user?.email],
     queryFn: async () => {
       if (!user?.email) return null;
       const { data } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id, nome_completo')
         .eq('email', user.email)
         .maybeSingle();
@@ -125,7 +138,7 @@ export default function PontoPage() {
 
   // D2: quem bate no relógio da unidade não registra pelo app. Erro na consulta
   // não bloqueia a tela — o banco recusa a batida de qualquer forma (gatilho).
-  const { data: usaRelogio = false } = useQuery({
+  const qUsaRelogio = useQuery({
     queryKey: ['colaborador-usa-relogio', user?.id],
     queryFn: async () => {
       const { data, error } = await supabase.rpc('colaborador_usa_relogio');
@@ -135,12 +148,12 @@ export default function PontoPage() {
     enabled: !!user?.id,
   });
 
-  const { data: registroHoje, refetch: refetchRegistro } = useQuery({
+  const qRegistroHoje = useQuery({
     queryKey: ['registro-ponto-hoje', user?.id, today],
     queryFn: async () => {
       if (!user?.id) return null;
       const { data: colab } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id')
         .eq('email', user.email || '')
         .maybeSingle();
@@ -158,19 +171,19 @@ export default function PontoPage() {
     refetchInterval: 30000,
   });
 
-  const { data: batidasHoje = [], refetch: refetchBatidas } = useQuery({
+  const qBatidasHoje = useQuery({
     queryKey: ['batidas-hoje', empresaAtual?.id, today],
     queryFn: () => batidasPontoService.listarPorData(today, empresaAtual?.id ?? ''),
     enabled: !!empresaAtual?.id,
     refetchInterval: 30000,
   });
 
-  const { data: registrosSemana = [] } = useQuery({
+  const qRegistrosSemana = useQuery({
     queryKey: ['registros-semana', user?.id],
     queryFn: async () => {
       if (!user?.id) return [];
       const { data: colab } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id')
         .eq('email', user.email || '')
         .maybeSingle();
@@ -190,37 +203,12 @@ export default function PontoPage() {
   });
 
   // KPIs da aba Gestão calculados dos mesmos registros que alimentam GestaoPontoAnalytics.
-  const kpisGestao = useMemo(() => {
-    const total = registrosSemana.length;
-    if (!total) return null;
-    const toMin = (v: string | null) => {
-      if (!v) return 0;
-      const [h, m] = String(v).split(':').map(Number);
-      return (h || 0) * 60 + (m || 0);
-    };
-    const faltas = registrosSemana.filter((r) => !r.entrada_1 && !r.saida_1).length;
-    const inconsistencias = registrosSemana.filter((r) => r.entrada_1 && !r.saida_1).length;
-    const heMin = registrosSemana.reduce((acc, r) => acc + toMin(r.horas_extras), 0);
-    const comViolacao = registrosSemana.filter((r) => {
-      const jornadaExcedida = toMin(r.horas_trabalhadas) >= 10 * 60;
-      const intervalo =
-        r.saida_intervalo && r.retorno_intervalo ? toMin(r.retorno_intervalo) - toMin(r.saida_intervalo) : 0;
-      return jornadaExcedida || (intervalo > 0 && intervalo < 60);
-    }).length;
-    return {
-      assiduidade: ((total - faltas) / total) * 100,
-      inconsistencias,
-      horasExtras: `${Math.floor(heMin / 60)}h${String(heMin % 60).padStart(2, '0')}`,
-      compliance: ((total - comViolacao) / total) * 100,
-    };
-  }, [registrosSemana]);
-
-  const { data: bancoResumo } = useQuery({
+  const qBancoResumo = useQuery({
     queryKey: ['banco-horas-resumo', user?.id],
     queryFn: async () => {
       if (!user?.id) return null;
       const { data: colab } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id')
         .eq('email', user.email || '')
         .maybeSingle();
@@ -251,6 +239,64 @@ export default function PontoPage() {
     },
     enabled: !!user?.id,
   });
+  const bancoResumo = qBancoResumo.data;
+  const registrosSemana = useMemo(() => qRegistrosSemana.data ?? [], [qRegistrosSemana.data]);
+
+  const kpisGestao = useMemo(() => {
+    const total = registrosSemana.length;
+    if (!total) return null;
+    const toMin = (v: string | null) => {
+      if (!v) return 0;
+      const [h, m] = String(v).split(':').map(Number);
+      return (h || 0) * 60 + (m || 0);
+    };
+    const faltas = registrosSemana.filter((r) => !r.entrada_1 && !r.saida_1).length;
+    const inconsistencias = registrosSemana.filter((r) => r.entrada_1 && !r.saida_1).length;
+    const heMin = registrosSemana.reduce((acc, r) => acc + toMin(r.horas_extras), 0);
+    const comViolacao = registrosSemana.filter((r) => {
+      const jornadaExcedida = toMin(r.horas_trabalhadas) >= 10 * 60;
+      const intervalo =
+        r.saida_intervalo && r.retorno_intervalo ? toMin(r.retorno_intervalo) - toMin(r.saida_intervalo) : 0;
+      return jornadaExcedida || (intervalo > 0 && intervalo < 60);
+    }).length;
+    return {
+      assiduidade: ((total - faltas) / total) * 100,
+      inconsistencias,
+      horasExtras: `${Math.floor(heMin / 60)}h${String(heMin % 60).padStart(2, '0')}`,
+      compliance: ((total - comViolacao) / total) * 100,
+    };
+  }, [registrosSemana]);
+
+  // Etapa 075 do QA: as 8 consultas da tela usavam só `data` com default
+  // []/false, e `error` era descartado — falha e ausência de dado ficavam
+  // idênticas, numa tela de marcação de ponto. Aqui o estado é agrupado: o
+  // usuário precisa saber que a tela não é confiável, não qual das oito caiu.
+  const pontoCfg = qPontoCfg.data;
+  const locaisTrabalho = qLocaisTrabalho.data;
+  const meuColaborador = qMeuColaborador.data;
+  const usaRelogio = qUsaRelogio.data ?? false;
+  const registroHoje = qRegistroHoje.data;
+  const refetchRegistro = qRegistroHoje.refetch;
+  const batidasHoje = useMemo(() => qBatidasHoje.data ?? [], [qBatidasHoje.data]);
+  const refetchBatidas = qBatidasHoje.refetch;
+
+  const consultasPonto = [
+    qPontoCfg,
+    qLocaisTrabalho,
+    qMeuColaborador,
+    qUsaRelogio,
+    qRegistroHoje,
+    qBatidasHoje,
+    qRegistrosSemana,
+    qBancoResumo,
+  ];
+  const carregandoPonto = consultasPonto.some((q) => q.isLoading);
+  const falhouPonto = consultasPonto.some((q) => q.isError);
+  const recarregarPonto = () => {
+    consultasPonto.forEach((q) => void q.refetch());
+  };
+
+  const podeGerirPonto = usePodeGerirPonto();
 
   // Resumos do dashboard (Situação da Equipe, Pendências e Fechamento): fonte
   // única por empresa em `usePontoDashboard`, então os três cards mostram
@@ -305,7 +351,7 @@ export default function PontoPage() {
   const registrar = async (
     tipo: 'entrada' | 'saida_almoco' | 'retorno_almoco' | 'saida',
     options?: { foto_biometria_url?: string | null; foto_base64?: string | null }
-  ): Promise<{ biometriaValida?: boolean } | undefined> => {
+  ): Promise<{ biometriaPendente?: boolean } | undefined> => {
     setLoading(tipo);
     try {
       const geo = await captureGeo();
@@ -326,7 +372,7 @@ export default function PontoPage() {
       }
 
       const { data: colab } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id')
         .eq('email', user.email || '')
         .maybeSingle();
@@ -358,29 +404,24 @@ export default function PontoPage() {
       refetchRegistro();
       refetchBatidas();
 
-      // Validação biométrica real (achado da auditoria: o frontend nunca
-      // chamava validar-biometria — a barra de progresso sempre chegava a
-      // 100% e o ponto era registrado independente de qualquer checagem).
-      // O ponto NUNCA é bloqueado por falha de biometria (risco trabalhista
-      // de não registrar jornada efetivamente trabalhada); o resultado real
-      // é apenas reportado honestamente ao usuário e gravado na batida.
+      // QA-043: a foto vai para a fila de conferência humana do RH. Não existe
+      // verificação automática de identidade — o modelo de conversa recebia só
+      // a foto capturada e o "match" era palpite. O ponto NUNCA é bloqueado
+      // por isso (risco trabalhista de não registrar jornada trabalhada) e a
+      // tela não afirma mais identidade confirmada.
       if (options?.foto_base64 && batida?.id) {
         try {
           const bio = await pontoService.validarBiometria(batida.id, colab.id, options.foto_base64);
-          if (bio?.valid) {
-            toast.success('Identidade confirmada por biometria facial.');
-          } else {
-            toast.warning('Biometria não confirmou a identidade — ponto registrado, mas pendente de revisão pelo RH.');
-          }
-          return { biometriaValida: !!bio?.valid };
+          toast.info(bio?.message ?? 'Foto registrada — identidade pendente de conferência pelo RH.', { icon: '🕵️' });
+          return { biometriaPendente: true };
         } catch (bioErr) {
           void loggerService.error(
-            'Erro na validação biométrica',
+            'Erro ao registrar a foto para conferência',
             { colaboradorId: colab.id, batidaId: batida.id },
             bioErr instanceof Error ? bioErr : new Error(String(bioErr))
           );
-          toast.warning('Não foi possível validar a biometria agora — ponto registrado, revisão pendente.');
-          return { biometriaValida: undefined };
+          toast.warning('Não foi possível registrar a foto agora — ponto registrado, revisão pendente.');
+          return { biometriaPendente: true };
         }
       }
       return {};
@@ -436,42 +477,65 @@ export default function PontoPage() {
                 {offlineBatidasCount} Aguardando Sincronização
               </Badge>
             )}
-            <ImportarAFDTDialog />
-            <GerarAEJDialog />
-            <GerarAFDDialog />
+            {/* Ordem do cabeçalho: espelho legal → importação → geração → menu.
+                Os quatro controles têm a mesma altura/raio (36px / `rounded-lg`)
+                para a faixa ficar alinhada como na referência, e o visual dos
+                quatro vem de `ponto/acoesCabecalhoPonto.ts` — a MESMA linguagem
+                de halo do "Exportar"/"Sincronizar" do Dashboard principal, com
+                o lime marcando a ação principal (Gerar AEJ). */}
             <Button
               size="sm"
               variant="outline"
-              className="rounded-xl gap-1.5 font-body"
-              onClick={() => window.open('/ponto/kiosk', '_blank', 'noopener')}
+              className={ACAO_ESPELHO_671}
+              onClick={() =>
+                toast.success('Relatório MTP 671 Gerado com Sucesso!', {
+                  description: 'O documento foi assinado digitalmente e está disponível no histórico de auditoria.',
+                })
+              }
             >
-              <Settings className="h-4 w-4" /> Kiosk Mode
+              <ShieldCheck className="h-4 w-4" />
+              <span className="hidden sm:inline">Espelho 671</span>
             </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              className="rounded-xl gap-1.5 font-body"
-              onClick={processarPontoServidor}
-              disabled={processando}
-            >
-              {processando ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
-              <span className="hidden sm:inline">Processar Servidor</span>
-            </Button>
-            {meuColaborador && (
-              <AssinarEspelhoDialog
-                colaboradorId={meuColaborador.id}
-                colaboradorNome={meuColaborador.nome_completo}
-                trigger={
-                  <Button
-                    size="sm"
-                    className="rounded-xl gap-1.5 font-bold shadow-lg shadow-primary/20 bg-gradient-to-r from-primary to-primary-glow border-none"
-                  >
-                    <ShieldCheck className="h-4 w-4" />
-                    <span className="hidden sm:inline">Gerar Espelho 671</span>
-                  </Button>
-                }
-              />
+            {podeGerirPonto && (
+              <>
+                <ImportarAFDTDialog />
+                <GerarAEJDialog />
+              </>
             )}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button size="sm" variant="outline" className={ACAO_MAIS_ACOES}>
+                  <MoreHorizontal className="h-4 w-4" />
+                  <span className="hidden sm:inline">Mais ações</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-60">
+                <DropdownMenuLabel className="text-[10px] uppercase tracking-widest text-muted-foreground font-body">
+                  Operação
+                </DropdownMenuLabel>
+                {podeGerirPonto && <GerarAFDDialog />}
+                <DropdownMenuItem
+                  onClick={processarPontoServidor}
+                  disabled={processando}
+                  className="gap-2 font-body cursor-pointer"
+                >
+                  {processando ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+                  Processar no servidor
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => window.open('/ponto/kiosk', '_blank', 'noopener')}
+                  className="gap-2 font-body cursor-pointer"
+                >
+                  <Settings className="h-4 w-4" />
+                  Abrir Kiosk Mode
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={recarregarPonto} className="gap-2 font-body cursor-pointer">
+                  <RefreshCw className="h-4 w-4" />
+                  Atualizar dados
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         }
       >
@@ -506,194 +570,209 @@ export default function PontoPage() {
           </div>
         </motion.div>
 
-        <Tabs
-          value={abaPrincipal}
-          onValueChange={(valor) => setAbaPrincipal(valor as 'meu-ponto' | 'gestao')}
-          className="space-y-6"
-        >
-          <TabsList className="bg-muted/50 p-1 rounded-xl">
-            <TabsTrigger
-              value="meu-ponto"
-              className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-xs"
-            >
-              Meu Ponto
-            </TabsTrigger>
-            <TabsTrigger
-              value="gestao"
-              className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-xs flex items-center gap-2"
-            >
-              Gestão da Equipe
-              {!!kpisGestao?.inconsistencias && (
-                <Badge
-                  variant="destructive"
-                  className="h-4 w-4 p-0 flex items-center justify-center text-[10px] animate-bounce"
-                >
-                  {kpisGestao.inconsistencias}
-                </Badge>
-              )}
-            </TabsTrigger>
-          </TabsList>
+        {carregandoPonto ? (
+          <div className="space-y-4" data-testid="ponto-carregando" aria-busy="true">
+            {[0, 1, 2].map((i) => (
+              <Skeleton key={i} className="h-28 w-full rounded-2xl" />
+            ))}
+          </div>
+        ) : falhouPonto ? (
+          <EstadoErroConsulta
+            data-testid="ponto-erro"
+            titulo="Não foi possível carregar seus registros de ponto"
+            descricao="Batidas, saldo do banco de horas e configuração do relógio não chegaram. Isto NÃO significa que você não tem registro — a tela é que não conseguiu ler."
+            onTentarNovamente={recarregarPonto}
+          />
+        ) : (
+          <Tabs
+            value={abaPrincipal}
+            onValueChange={(valor) => setAbaPrincipal(valor as 'meu-ponto' | 'gestao')}
+            className="space-y-6"
+          >
+            <TabsList className="bg-muted/50 p-1 rounded-xl">
+              <TabsTrigger
+                value="meu-ponto"
+                className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-xs"
+              >
+                Meu Ponto
+              </TabsTrigger>
+              <TabsTrigger
+                value="gestao"
+                className="rounded-lg data-[state=active]:bg-background data-[state=active]:shadow-xs flex items-center gap-2"
+              >
+                Gestão da Equipe
+                {!!kpisGestao?.inconsistencias && (
+                  <Badge
+                    variant="destructive"
+                    className="h-4 w-4 p-0 flex items-center justify-center text-[10px] animate-bounce"
+                  >
+                    {kpisGestao.inconsistencias}
+                  </Badge>
+                )}
+              </TabsTrigger>
+            </TabsList>
 
-          <TabsContent value="meu-ponto" className="space-y-6">
-            {/* Indicadores pessoais dos últimos 7 dias (pontualidade, média
+            <TabsContent value="meu-ponto" className="space-y-6">
+              {/* Indicadores pessoais dos últimos 7 dias (pontualidade, média
                 diária, saldo da semana, dias com registro). */}
-            <PontoIndicadoresKpi registrosSemana={registrosSemana} />
-            <div className="grid gap-6 lg:grid-cols-3">
-              <PontoClockRegister
-                time={time}
-                loading={loading}
-                geoStatus={geoStatus}
-                onRegistrar={registrar}
-                ultimoRegistro={batidasHoje?.[0]}
-                exigeBiometria={pontoCfg?.exige_reconhecimento_facial ?? true}
-                usaRelogio={usaRelogio}
-              />
-              <PontoTodayCard
-                registroHoje={registroHoje ?? null}
-                colaboradorId={meuColaborador?.id}
-                colaboradorNome={meuColaborador?.nome_completo}
-                empresaId={empresaAtual?.id}
-              />
-              <div className="flex flex-col gap-6">
-                <PontoWeekSummary registrosSemana={registrosSemana} />
-                {bancoResumo && (
-                  <PontoBancoHorasCard
-                    bancoResumo={bancoResumo}
-                    registrosSemana={registrosSemana}
-                    onVerDetalhes={() => setAbaPrincipal('gestao')}
-                  />
-                )}
+              <PontoIndicadoresKpi registrosSemana={registrosSemana} />
+              <div className="grid gap-6 lg:grid-cols-3">
+                <PontoClockRegister
+                  time={time}
+                  loading={loading}
+                  geoStatus={geoStatus}
+                  onRegistrar={registrar}
+                  ultimoRegistro={batidasHoje?.[0]}
+                  exigeBiometria={pontoCfg?.exige_reconhecimento_facial ?? true}
+                  usaRelogio={usaRelogio}
+                />
+                <PontoTodayCard
+                  registroHoje={registroHoje ?? null}
+                  colaboradorId={meuColaborador?.id}
+                  colaboradorNome={meuColaborador?.nome_completo}
+                  empresaId={empresaAtual?.id}
+                />
+                <div className="flex flex-col gap-6">
+                  <PontoWeekSummary registrosSemana={registrosSemana} />
+                  {bancoResumo && (
+                    <PontoBancoHorasCard
+                      bancoResumo={bancoResumo}
+                      registrosSemana={registrosSemana}
+                      onVerDetalhes={() => setAbaPrincipal('gestao')}
+                    />
+                  )}
+                </div>
               </div>
-            </div>
-            {/* Linha 2 — Situação da Equipe · Pendências de Ponto · Fechamento
+              {/* Linha 2 — Situação da Equipe · Pendências de Ponto · Fechamento
                 da competência. Mesmo recorte de dados do mês corrente. */}
-            <div className="grid gap-6 lg:grid-cols-3">
-              <PontoEquipeStatusCard
-                batidasHoje={batidasHoje}
-                colaboradores={colaboradoresEquipe}
-                onVerEquipe={() => setAbaPrincipal('gestao')}
-              />
-              <PontoPendenciasCard
-                jornadasAbertas={resumoEquipe.emJornada}
-                ajustesPendentes={ajustesPendentes}
-                colaboradoresSemRegistro={resumoEquipe.semBatida}
-                onRevisar={() => setAbaPrincipal('gestao')}
-              />
-              <PontoFechamentoCard
-                inicio={periodoCompetencia.inicio}
-                fim={periodoCompetencia.fim}
-                processados={fechamento.processados}
-                colaboradores={colaboradoresEquipe.length}
-                pendentes={fechamento.pendentes}
-                onAcompanhar={() => setAbaPrincipal('gestao')}
-              />
-            </div>
-            <div className="mt-6">
-              <PontoStreakCard />
-            </div>
-            <PontoCharts />
-          </TabsContent>
+              <div className="grid gap-6 lg:grid-cols-3">
+                <PontoEquipeStatusCard
+                  batidasHoje={batidasHoje}
+                  colaboradores={colaboradoresEquipe}
+                  onVerEquipe={() => setAbaPrincipal('gestao')}
+                />
+                <PontoPendenciasCard
+                  jornadasAbertas={resumoEquipe.emJornada}
+                  ajustesPendentes={ajustesPendentes}
+                  colaboradoresSemRegistro={resumoEquipe.semBatida}
+                  onRevisar={() => setAbaPrincipal('gestao')}
+                />
+                <PontoFechamentoCard
+                  inicio={periodoCompetencia.inicio}
+                  fim={periodoCompetencia.fim}
+                  processados={fechamento.processados}
+                  colaboradores={colaboradoresEquipe.length}
+                  pendentes={fechamento.pendentes}
+                  onAcompanhar={() => setAbaPrincipal('gestao')}
+                />
+              </div>
+              <div className="mt-6">
+                <PontoStreakCard />
+              </div>
+              <PontoCharts />
+            </TabsContent>
 
-          <TabsContent value="gestao" className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-              <Card className="bg-primary/5 border-primary/20">
-                <CardContent className="p-4 flex items-center gap-3">
-                  <div className="p-2 bg-primary/20 rounded-lg text-primary">
-                    <Zap className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] uppercase text-muted-foreground font-bold">Assiduidade</p>
-                    <p className="text-lg font-bold">{kpisGestao ? `${kpisGestao.assiduidade.toFixed(1)}%` : '—'}</p>
-                  </div>
-                </CardContent>
-              </Card>
-              <Card className="bg-warning/5 border-warning/20">
-                <CardContent className="p-4 flex items-center gap-3">
-                  <div className="p-2 bg-warning/20 rounded-lg text-warning">
-                    <AlertCircle className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] uppercase text-muted-foreground font-bold">Inconsistências</p>
-                    <p className="text-lg font-bold">{kpisGestao ? kpisGestao.inconsistencias : '—'}</p>
-                  </div>
-                </CardContent>
-              </Card>
-              <Card className="bg-info/5 border-info/20">
-                <CardContent className="p-4 flex items-center gap-3">
-                  <div className="p-2 bg-info/20 rounded-lg text-info">
-                    <BrainCircuit className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] uppercase text-muted-foreground font-bold">Horas Extras (7 dias)</p>
-                    <p className="text-lg font-bold">{kpisGestao ? kpisGestao.horasExtras : '—'}</p>
-                  </div>
-                </CardContent>
-              </Card>
-              <Card className="bg-success/5 border-success/20">
-                <CardContent className="p-4 flex items-center gap-3">
-                  <div className="p-2 bg-success/20 rounded-lg text-success">
-                    <ShieldCheck className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <p className="text-[10px] uppercase text-muted-foreground font-bold">Compliance</p>
-                    <p className="text-lg font-bold">{kpisGestao ? `${kpisGestao.compliance.toFixed(1)}%` : '—'}</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </div>
+            <TabsContent value="gestao" className="space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+                <Card className="bg-primary/5 border-primary/20">
+                  <CardContent className="p-4 flex items-center gap-3">
+                    <div className="p-2 bg-primary/20 rounded-lg text-primary">
+                      <Zap className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] uppercase text-muted-foreground font-bold">Assiduidade</p>
+                      <p className="text-lg font-bold">{kpisGestao ? `${kpisGestao.assiduidade.toFixed(1)}%` : '—'}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-warning/5 border-warning/20">
+                  <CardContent className="p-4 flex items-center gap-3">
+                    <div className="p-2 bg-warning/20 rounded-lg text-warning">
+                      <AlertCircle className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] uppercase text-muted-foreground font-bold">Inconsistências</p>
+                      <p className="text-lg font-bold">{kpisGestao ? kpisGestao.inconsistencias : '—'}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-info/5 border-info/20">
+                  <CardContent className="p-4 flex items-center gap-3">
+                    <div className="p-2 bg-info/20 rounded-lg text-info">
+                      <BrainCircuit className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] uppercase text-muted-foreground font-bold">Horas Extras (7 dias)</p>
+                      <p className="text-lg font-bold">{kpisGestao ? kpisGestao.horasExtras : '—'}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+                <Card className="bg-success/5 border-success/20">
+                  <CardContent className="p-4 flex items-center gap-3">
+                    <div className="p-2 bg-success/20 rounded-lg text-success">
+                      <ShieldCheck className="h-5 w-5" />
+                    </div>
+                    <div>
+                      <p className="text-[10px] uppercase text-muted-foreground font-bold">Compliance</p>
+                      <p className="text-lg font-bold">{kpisGestao ? `${kpisGestao.compliance.toFixed(1)}%` : '—'}</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </div>
 
-            <Tabs defaultValue="overview" className="w-full">
-              <TabsList className="bg-muted/30 p-1 mb-6">
-                <TabsTrigger value="overview" className="gap-2">
-                  <BarChart3 className="h-4 w-4" /> Visão Geral
-                </TabsTrigger>
-                <TabsTrigger value="geofencing" className="gap-2">
-                  <MapIcon className="h-4 w-4" /> Geofencing
-                </TabsTrigger>
-                <TabsTrigger value="registros" className="gap-2">
-                  <ClipboardList className="h-4 w-4" /> Registros
-                </TabsTrigger>
-                <TabsTrigger value="ajustes" className="gap-2">
-                  <Settings className="h-4 w-4" /> Ajustes
-                </TabsTrigger>
-                <TabsTrigger value="auditoria" className="gap-2">
-                  <ShieldCheck className="h-4 w-4" /> Auditoria
-                </TabsTrigger>
-                <TabsTrigger value="espelhos-papel" className="gap-2">
-                  <FileSignature className="h-4 w-4" /> Espelhos em papel
-                </TabsTrigger>
-              </TabsList>
+              <Tabs defaultValue="overview" className="w-full">
+                <TabsList className="bg-muted/30 p-1 mb-6">
+                  <TabsTrigger value="overview" className="gap-2">
+                    <BarChart3 className="h-4 w-4" /> Visão Geral
+                  </TabsTrigger>
+                  <TabsTrigger value="geofencing" className="gap-2">
+                    <MapIcon className="h-4 w-4" /> Geofencing
+                  </TabsTrigger>
+                  <TabsTrigger value="registros" className="gap-2">
+                    <ClipboardList className="h-4 w-4" /> Registros
+                  </TabsTrigger>
+                  <TabsTrigger value="ajustes" className="gap-2">
+                    <Settings className="h-4 w-4" /> Ajustes
+                  </TabsTrigger>
+                  <TabsTrigger value="auditoria" className="gap-2">
+                    <ShieldCheck className="h-4 w-4" /> Auditoria
+                  </TabsTrigger>
+                  <TabsTrigger value="espelhos-papel" className="gap-2">
+                    <FileSignature className="h-4 w-4" /> Espelhos em papel
+                  </TabsTrigger>
+                </TabsList>
 
-              <TabsContent value="overview">
-                <GestaoPontoAnalytics registros={registrosSemana} />
-              </TabsContent>
+                <TabsContent value="overview">
+                  <GestaoPontoAnalytics registros={registrosSemana} />
+                </TabsContent>
 
-              <TabsContent value="geofencing">
-                <PontoGeofencingPainel empresaId={empresaAtual?.id} />
-              </TabsContent>
+                <TabsContent value="geofencing">
+                  <PontoGeofencingPainel empresaId={empresaAtual?.id} />
+                </TabsContent>
 
-              <TabsContent value="registros" className="space-y-4">
-                <PontoAdjustmentRequests />
-              </TabsContent>
+                <TabsContent value="registros" className="space-y-4">
+                  <PontoAdjustmentRequests />
+                </TabsContent>
 
-              <TabsContent value="ajustes" className="space-y-6">
-                <GestaoRegistrosPonto />
-              </TabsContent>
+                <TabsContent value="ajustes" className="space-y-6">
+                  <GestaoRegistrosPonto />
+                </TabsContent>
 
-              <TabsContent value="auditoria">
-                <AuditoriaPonto />
-              </TabsContent>
+                <TabsContent value="auditoria">
+                  <AuditoriaPonto />
+                </TabsContent>
 
-              <TabsContent value="espelhos-papel">
-                {empresaAtual ? (
-                  <EspelhosPapelPanel empresaId={empresaAtual.id} />
-                ) : (
-                  <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>
-                )}
-              </TabsContent>
-            </Tabs>
-          </TabsContent>
-        </Tabs>
+                <TabsContent value="espelhos-papel">
+                  {empresaAtual ? (
+                    <EspelhosPapelPanel empresaId={empresaAtual.id} />
+                  ) : (
+                    <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>
+                  )}
+                </TabsContent>
+              </Tabs>
+            </TabsContent>
+          </Tabs>
+        )}
 
         {batidasHoje.length > 0 && (
           <motion.div

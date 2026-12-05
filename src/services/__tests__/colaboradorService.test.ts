@@ -336,7 +336,7 @@ describe('colaboradorService.criar — mensagens de duplicidade por empresa', ()
       code: '23505',
       message: 'duplicate key value violates unique constraint "colaboradores_empresa_cpf_key"',
     });
-    await expect(colaboradorService.criar({ cpf: '11111111111' })).rejects.toThrow(
+    await expect(colaboradorService.criar({ cpf: '12345678909' })).rejects.toThrow(
       'Já existe um colaborador com este CPF nesta empresa.'
     );
   });
@@ -356,12 +356,12 @@ describe('colaboradorService.criar — mensagens de duplicidade por empresa', ()
       code: '23505',
       message: 'duplicate key value violates unique constraint "colaboradores_cpf_key"',
     });
-    await expect(colaboradorService.criar({ cpf: '22222222222' })).rejects.toThrow(/outra empresa do grupo/);
+    await expect(colaboradorService.criar({ cpf: '98765432100' })).rejects.toThrow(/outra empresa do grupo/);
   });
 
   it('erro não relacionado a duplicidade passa direto (sem reescrever mensagem)', async () => {
     setupCriarChain({ code: '42501', message: 'permission denied for table colaboradores' });
-    await expect(colaboradorService.criar({ cpf: '33333333333' })).rejects.toThrow(
+    await expect(colaboradorService.criar({ cpf: '45678912364' })).rejects.toThrow(
       'permission denied for table colaboradores'
     );
   });

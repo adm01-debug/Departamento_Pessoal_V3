@@ -98,7 +98,7 @@ export const vinculosRelogioService = {
 
   async listarColaboradoresElegiveis(empresaId: string): Promise<ColaboradorOpcao[]> {
     const { data, error } = await supabase
-      .from('colaboradores')
+      .from('v_colaboradores_pii_projetada')
       .select('id, nome_completo, cpf_last4, matricula, status')
       .eq('empresa_id', empresaId)
       .in('status', [...STATUS_ELEGIVEIS])

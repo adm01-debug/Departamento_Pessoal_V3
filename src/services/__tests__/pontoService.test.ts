@@ -245,17 +245,32 @@ describe('pontoService.validarBiometria', () => {
   });
 
   it('calls functions.invoke with correct payload', async () => {
-    mockFunctionsInvoke.mockResolvedValue({ data: { valid: true }, error: null });
+    mockFunctionsInvoke.mockResolvedValue({ data: { status: 'pendente' }, error: null });
     await pontoService.validarBiometria('b1', 'c1', 'base64string==');
     expect(mockFunctionsInvoke).toHaveBeenCalledWith('validar-biometria', {
       body: { batidaId: 'b1', colaboradorId: 'c1', fotoBase64: 'base64string==' },
     });
   });
 
-  it('returns validation result', async () => {
-    mockFunctionsInvoke.mockResolvedValue({ data: { valid: true, score: 0.95 }, error: null });
+  it('QA-043: devolve a marca de pendencia sem veredito de identidade', async () => {
+    mockFunctionsInvoke.mockResolvedValue({
+      data: {
+        status: 'pendente',
+        verificadoAutomaticamente: false,
+        requerConferenciaHumana: true,
+        message: 'Foto registrada',
+      },
+      error: null,
+    });
     const result = await pontoService.validarBiometria('b1', 'c1', 'img');
-    expect(result).toEqual({ valid: true, score: 0.95 });
+    expect(result).toEqual({
+      status: 'pendente',
+      verificadoAutomaticamente: false,
+      requerConferenciaHumana: true,
+      message: 'Foto registrada',
+    });
+    expect(result).not.toHaveProperty('valid');
+    expect(result).not.toHaveProperty('confidence');
   });
 
   it('throws when function invocation returns an error', async () => {

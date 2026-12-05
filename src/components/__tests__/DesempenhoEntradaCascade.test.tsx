@@ -88,8 +88,8 @@ const CICLOS = [{ id: 'c1', nome: 'Ciclo 2026', status: 'ativo' }];
 const REF_HIDDEN = JSON.stringify(cardVariants.hidden);
 
 describe('entrada de cards da Gestão de Desempenho', () => {
-  it('reutiliza exatamente o keyframe `hidden` do Dashboard Executivo (fade + y:20)', () => {
-    expect(REF_HIDDEN).toBe('{"opacity":0,"y":20}');
+  it('reutiliza exatamente o keyframe `hidden` do Dashboard Executivo (fade + y:14)', () => {
+    expect(REF_HIDDEN).toBe(JSON.stringify({ opacity: 0, y: 14 }));
   });
 
   it('os três cards analíticos entram em cascata a partir de `indiceBase` (2 na aba Ciclos)', () => {

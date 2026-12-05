@@ -5,15 +5,20 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
-  Tooltip,
   ResponsiveContainer,
-  Cell,
   PieChart,
   Pie,
   Legend,
   AreaChart,
   Area,
+  BarChart,
+  Bar,
 } from 'recharts';
+import { useInView } from 'framer-motion';
+import { useRef } from 'react';
+import { AnelDonut } from '@/components/dashboard/anelDonut';
+import { estiloCrescimentoBarra, useCrescimentoBarras } from '@/components/ui/crescimentoBarras';
+import { useMovimentoReduzido } from '@/lib/motionMode';
 import {
   Activity,
   Users,
@@ -28,6 +33,11 @@ import {
 import { motion } from 'framer-motion';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
+import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
+
+// Os gráficos de barras e de área mantêm o tooltip padrão do Recharts (mesmo visual da referência).
+const TooltipBarras = TooltipGrafico;
+const TooltipArea = TooltipGrafico;
 
 export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registros_ponto'>[] }) {
   // 1. Process attendance status distribution
@@ -143,6 +153,26 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
   }, [registros]);
 
   const COLORS = ['#10b981', '#f59e0b', '#ef4444', '#6366f1'];
+
+  const segmentosRosca = statusDistribution.map((entrada, indice) => ({
+    label: entrada.name,
+    value: entrada.value,
+    color: COLORS[indice % COLORS.length],
+  }));
+
+  const refRosca = useRef<HTMLDivElement>(null);
+  const roscaEmVista = useInView(refRosca, { once: true });
+  const reduzirMovimento = useMovimentoReduzido();
+
+  // Barras verticais do mesmo card, com a coreografia do card "2. Visualize
+  // o impacto" (900 ms por barra, 100 ms de intervalo, ease-in-out senoidal),
+  // via variáveis CSS do contêiner — um `<rect>` recriado pelo Recharts herda
+  // o progresso atual em vez de recomeçar.
+  const refBarras = useCrescimentoBarras({
+    total: statusDistribution.length,
+    ativo: roscaEmVista,
+    reduzir: reduzirMovimento,
+  });
 
   return (
     <div className="space-y-6 mt-6">
@@ -264,24 +294,60 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
           <CardContent className="pt-6">
             <div className="h-64">
               <ResponsiveContainer width="100%" height="100%">
+                {/* Rosca desenhada pelo `AnelDonut` (mesma mecânica do "Tipo de
+                    Vínculo"): o Recharts animava ÂNGULOS (todas as fatias
+                    crescendo juntas). O `<Pie>` fica só como sensor invisível
+                    para o tooltip/hover e a legenda. */}
                 <PieChart>
                   <Pie
                     data={statusDistribution}
                     cx="50%"
                     cy="50%"
-                    innerRadius={60}
-                    outerRadius={80}
-                    paddingAngle={5}
+                    innerRadius={0}
+                    outerRadius={90}
                     dataKey="value"
-                  >
-                    {statusDistribution.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                    ))}
-                  </Pie>
-                  <Tooltip />
+                    fillOpacity={0}
+                    stroke="none"
+                    isAnimationActive={false}
+                  />
+                  <AnelDonut
+                    segments={segmentosRosca}
+                    center={50}
+                    radius={38}
+                    strokeWidth={14}
+                    gap={2}
+                    emVista={roscaEmVista}
+                    reduzido={reduzirMovimento}
+                    strokeLinecap="butt"
+                  />
+                  <TooltipGrafico content={<ConteudoTooltipRosca />} />
                   <Legend />
                 </PieChart>
               </ResponsiveContainer>
+              <div ref={refBarras} className="mt-2 h-28">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={segmentosRosca} barCategoryGap="28%">
+                    <XAxis dataKey="label" fontSize={10} tickLine={false} axisLine={false} />
+                    <TooltipBarras
+                      contentStyle={{
+                        backgroundColor: 'hsl(var(--background))',
+                        borderRadius: '8px',
+                        border: '1px solid hsl(var(--border))',
+                      }}
+                    />
+                    <Bar dataKey="value" radius={[4, 4, 0, 0]} isAnimationActive={false}>
+                      {segmentosRosca.map((segmento, indice) => (
+                        <rect
+                          key={`barra-${segmento.label}`}
+                          fill={segmento.color}
+                          style={estiloCrescimentoBarra(indice)}
+                          data-testid="barra-status"
+                        />
+                      ))}
+                    </Bar>
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             </div>
           </CardContent>
         </Card>
@@ -305,7 +371,7 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
                   <XAxis dataKey="hour" fontSize={10} />
                   <YAxis fontSize={10} />
-                  <Tooltip
+                  <TooltipArea
                     contentStyle={{
                       backgroundColor: 'hsl(var(--background))',
                       borderRadius: '8px',

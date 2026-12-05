@@ -25,6 +25,7 @@
  */
 import { Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { MutationButton } from '@/components/ui/MutationButton';
 import { Card } from '@/components/ui/card';
 import { AppPagination } from '@/components/ui/app-pagination';
 import { OPCOES_TAMANHO_AJUSTES, faixaExibida } from './centralAjustes';
@@ -72,22 +73,26 @@ export function CentralAjustesPaginacao({
               {quantidade} solicitaç{quantidade > 1 ? 'ões' : 'ão'} selecionada
               {quantidade > 1 ? 's' : ''}
             </span>
-            <Button
+            <MutationButton
               size="sm"
               className="h-[26px] gap-1 rounded-md px-2 text-[10.5px] font-semibold hover:bg-primary-glow"
               onClick={onAprovarLote}
-              disabled={processando}
+              mutation={{ isPending: processando }}
+              pendingLabel="Aprovando…"
+              showSpinner={false}
             >
               Aprovar em lote
-            </Button>
-            <Button
+            </MutationButton>
+            <MutationButton
               size="sm"
               className="h-[26px] gap-1 rounded-md border-transparent bg-danger px-2 text-[10.5px] font-semibold text-destructive-foreground hover:bg-danger-hover"
               onClick={onRejeitarLote}
-              disabled={processando}
+              mutation={{ isPending: processando }}
+              pendingLabel="Rejeitando…"
+              showSpinner={false}
             >
               Rejeitar em lote
-            </Button>
+            </MutationButton>
             <Button size="sm" variant="ghost" className="h-[26px] px-2 text-[10.5px]" onClick={onLimparSelecao}>
               Limpar
             </Button>

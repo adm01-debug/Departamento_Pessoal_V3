@@ -1,6 +1,11 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { renderHook, act, waitFor } from '@testing-library/react';
 
+const { mockToastError } = vi.hoisted(() => ({ mockToastError: vi.fn() }));
+vi.mock('sonner', () => ({
+  toast: { error: mockToastError, success: vi.fn(), info: vi.fn(), warning: vi.fn() },
+}));
+
 const {
   mockListarDependentes,
   mockCriarDependente,
@@ -890,5 +895,64 @@ describe('useSalvarValorCampoCustomizado', () => {
     });
 
     expect(mockSalvarValorCampoCustomizado).toHaveBeenCalledWith('cc1', 'col-1', 'ABC-123');
+  });
+});
+
+// Etapa 191 do QA (HK-07): as quatro exclusões do dossiê tinham só `onSuccess`.
+// Quando o banco recusava (RLS, FK), o item continuava na tela sem nenhuma
+// mensagem e o usuário concluía que o sistema travou.
+describe('exclusões avisam quando o banco recusa (etapa 191)', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mockToastError.mockReset();
+  });
+
+  it('useExcluirDependente emite toast de erro', async () => {
+    mockExcluirDependente.mockRejectedValue(new Error('permission denied for table dependentes'));
+    const { wrapper: w } = createWrapper();
+    const { result } = renderHook(() => useExcluirDependente('col-1'), { wrapper: w });
+
+    await act(async () => {
+      await result.current.mutateAsync('d1').catch(() => {});
+    });
+
+    expect(mockToastError).toHaveBeenCalledTimes(1);
+    expect(mockToastError.mock.calls[0][0]).toBeTruthy();
+  });
+
+  it('useExcluirContatoEmergencia emite toast de erro', async () => {
+    mockExcluirContatoEmergencia.mockRejectedValue(new Error('violates foreign key constraint'));
+    const { wrapper: w } = createWrapper();
+    const { result } = renderHook(() => useExcluirContatoEmergencia('col-1'), { wrapper: w });
+
+    await act(async () => {
+      await result.current.mutateAsync('c1').catch(() => {});
+    });
+
+    expect(mockToastError).toHaveBeenCalledTimes(1);
+  });
+
+  it('useExcluirFormacao emite toast de erro', async () => {
+    mockExcluirFormacao.mockRejectedValue(new Error('row-level security'));
+    const { wrapper: w } = createWrapper();
+    const { result } = renderHook(() => useExcluirFormacao('col-1'), { wrapper: w });
+
+    await act(async () => {
+      await result.current.mutateAsync('f1').catch(() => {});
+    });
+
+    expect(mockToastError).toHaveBeenCalledTimes(1);
+  });
+
+  it('useExcluirAnotacao emite toast de erro', async () => {
+    mockExcluirAnotacao.mockRejectedValue(new Error('permission denied'));
+    const { wrapper: w } = createWrapper();
+    const { result } = renderHook(() => useExcluirAnotacao('col-1'), { wrapper: w });
+
+    await act(async () => {
+      await result.current.mutateAsync('a1').catch(() => {});
+    });
+
+    expect(mockToastError).toHaveBeenCalledTimes(1);
   });
 });

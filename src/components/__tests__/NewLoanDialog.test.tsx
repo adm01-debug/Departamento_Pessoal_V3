@@ -43,8 +43,8 @@ vi.mock('@/components/ui/select', () => ({
   SelectValue: ({ placeholder }: { children?: ReactNode; placeholder?: string }) => <span>{placeholder}</span>,
 }));
 
-const useQueryMock = vi.fn((): { data: { salario_base: number } | null; isSuccess: boolean; isError?: boolean } => ({
-  data: { salario_base: 5000 },
+const useQueryMock = vi.fn((): { data: { salario_proj: number } | null; isSuccess: boolean; isError?: boolean } => ({
+  data: { salario_proj: 5000 },
   isSuccess: true,
 }));
 vi.mock('@tanstack/react-query', () => ({
@@ -151,7 +151,7 @@ describe('NewLoanDialog', () => {
     fireEvent.change(parcelas, { target: { value: '10' } });
     expect(screen.getByText('Confirmar Registro')).toBeDisabled();
     expect(screen.getByText(/sem salário base cadastrado/)).toBeInTheDocument();
-    useQueryMock.mockReturnValue({ data: { salario_base: 5000 }, isSuccess: true });
+    useQueryMock.mockReturnValue({ data: { salario_proj: 5000 }, isSuccess: true });
   });
 
   it('explica o bloqueio quando a consulta do salário falha', () => {
@@ -163,7 +163,7 @@ describe('NewLoanDialog', () => {
     fireEvent.change(parcelas, { target: { value: '10' } });
     expect(screen.getByText('Confirmar Registro')).toBeDisabled();
     expect(screen.getByText(/Não foi possível carregar o salário do colaborador/)).toBeInTheDocument();
-    useQueryMock.mockReturnValue({ data: { salario_base: 5000 }, isSuccess: true });
+    useQueryMock.mockReturnValue({ data: { salario_proj: 5000 }, isSuccess: true });
   });
 
   it('soma as parcelas de empréstimos ativos do colaborador na margem de 30%', () => {

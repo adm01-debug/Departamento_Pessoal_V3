@@ -294,7 +294,7 @@ export default function ObrigacoesFiscaisPage() {
       });
       qc.invalidateQueries({ queryKey: ['guias-fgts-digital'] });
       toast.success(
-        `Guia FGTS Digital registrada — protocolo ${r?.protocolo ?? 'registrado'}. Este é o lançamento interno de RH; a guia pagável é emitida por você no portal FGTS Digital.`
+        `Guia FGTS Digital registrada — identificador interno ${r?.protocolo ?? 'registrado'}. Este é o lançamento interno de RH; a guia pagável é emitida por você no portal FGTS Digital.`
       );
       setOpenFgtsDigital(false);
     } catch (err) {
@@ -327,7 +327,8 @@ export default function ObrigacoesFiscaisPage() {
       const duplicadas = r?.duplicatas_bloqueadas ?? [];
       if (geradas > 0) {
         toast.success(
-          `${geradas} guia(s) gerada(s)` + (duplicadas.length ? `. Já existiam: ${duplicadas.join(', ')}` : '')
+          `${geradas} guia(s) calculada(s) — lançamento interno de RH, sem código de barras; a guia pagável é emitida por você no portal do órgão.` +
+            (duplicadas.length ? ` Já existiam: ${duplicadas.join(', ')}` : '')
         );
       } else {
         toast.info(

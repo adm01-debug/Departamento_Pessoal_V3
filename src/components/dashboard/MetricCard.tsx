@@ -5,16 +5,27 @@ import { ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { AnimatedNumber } from './AnimatedNumber';
 import { MiniSparkline } from './MiniSparkline';
 import { InfoTooltip } from '@/components/ui/info-tooltip';
+import { CONFIG_ENTRADA_CARD_GLOBAL, atrasoEntradaCardGlobal, entradaCardGlobal } from '@/components/ui/entradaGlobal';
 
 const MotionCard = motion.create(Card);
 
+/**
+ * Entrada do KPI Card — a régua ÚNICA do sistema (`ui/entradaGlobal.ts`):
+ * 14 px, 520 ms, 120 ms de intervalo, ease-out. `animarEntrada` opta pela
+ * variants global (a mesma do Dashboard Executivo); sem o opt-in o card segue
+ * nesta régua legada, que mantém a assinatura pública.
+ */
 // eslint-disable-next-line react-refresh/only-export-components
 export const cardVariants = {
-  hidden: { opacity: 0, y: 20 },
+  hidden: { opacity: 0, y: 14 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.08, duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] as const },
+    transition: {
+      delay: atrasoEntradaCardGlobal(i),
+      duration: CONFIG_ENTRADA_CARD_GLOBAL.duracaoMs / 1000,
+      ease: CONFIG_ENTRADA_CARD_GLOBAL.curva,
+    },
   }),
 };
 
@@ -105,6 +116,14 @@ interface MetricCardProps {
    * Default `false`: nenhum call site existente muda de aparência.
    */
   compact?: boolean;
+  /**
+   * Opt-in à variants GLOBAL (`entradaCardGlobal`, de `ui/entradaGlobal.ts`) em
+   * vez da legada `cardVariants`. O Dashboard Executivo usa quando o card vive
+   * numa fila intercalada de KPI × conteúdo (slots em `indexForCascata`).
+   */
+  animarEntrada?: boolean;
+  /** Slot na fila global; sem valor cai no `index`. Só vale com `animarEntrada`. */
+  indexForCascata?: number;
 }
 
 const defaultRoutes: Record<string, string> = {
@@ -132,19 +151,20 @@ export function MetricCard({
   dense = false,
   decimals = 0,
   compact = false,
+  animarEntrada = false,
+  indexForCascata,
 }: MetricCardProps) {
+  const variantesEntrada = animarEntrada ? entradaCardGlobal : cardVariants;
+  const posicaoCascata = indexForCascata ?? index;
   const isPositive = trend && trend.value >= 0;
   const target = route ?? defaultRoutes[title];
   /** Tinta vermelha do card (chip + tendência) — variante vibrante em Admissões. */
-  // `--destructive-vivid` existe em src/index.css mas NAO esta registrado em
-  // tailwind.config.js, entao `text-destructive-vivid` nao gera CSS nenhum (a
-  // classe sai no HTML e nao pinta nada). Enquanto o token nao for registrado no
-  // tema, a forma com valor arbitrario e a unica que funciona.
-  const red = vividRed ? 'text-[hsl(var(--destructive-vivid))]' : 'text-destructive';
+  // `--color-destructive-vivid` esta no `@theme` de src/index.css (Tailwind v4),
+  // entao a classe nomeada gera CSS. Conferido no bundle: `.text-destructive-vivid`
+  // e `.bg-destructive-vivid/10` existem em dist/assets/index-*.css.
+  const red = vividRed ? 'text-destructive-vivid' : 'text-destructive';
   const chipTone =
-    tone === 'destructive' && vividRed
-      ? 'bg-[hsl(var(--destructive-vivid)/0.1)] text-[hsl(var(--destructive-vivid))]'
-      : toneStyles[tone];
+    tone === 'destructive' && vividRed ? 'bg-destructive-vivid/10 text-destructive-vivid' : toneStyles[tone];
 
   /**
    * VARIANTE COMPACTA — ver `compact` nas props. Retorno antecipado de
@@ -155,8 +175,8 @@ export function MetricCard({
   if (compact) {
     return (
       <MotionCard
-        custom={index}
-        variants={cardVariants}
+        custom={posicaoCascata}
+        variants={variantesEntrada}
         initial="hidden"
         animate="visible"
         whileHover={{ y: -2, transition: { duration: 0.2 } }}
@@ -236,8 +256,8 @@ export function MetricCard({
 
   return (
     <MotionCard
-      custom={index}
-      variants={cardVariants}
+      custom={posicaoCascata}
+      variants={variantesEntrada}
       initial="hidden"
       animate="visible"
       whileHover={{ y: -2, transition: { duration: 0.2 } }}

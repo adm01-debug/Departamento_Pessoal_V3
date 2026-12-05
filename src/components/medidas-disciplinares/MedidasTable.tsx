@@ -15,11 +15,13 @@ import {
   Loader2,
   MessageSquareWarning,
   Link2,
+  Pencil,
 } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { safeHref } from '@/utils/safeUrl';
 import type { MedidaDisciplinarComColaborador } from '@/types/medidasDisciplinares';
+import { motivoBloqueioEdicao, podeEditarMedida } from './medidaEdicao';
 
 const tipoLabels: Record<string, string> = {
   advertencia_verbal: 'Adv. Verbal',
@@ -57,6 +59,8 @@ interface MedidasTableProps {
   onGerarPDF?: (id: string) => void;
   onAbrirContestacao?: (m: MedidaDisciplinarComColaborador) => void;
   onGerarLinkCiencia?: (m: MedidaDisciplinarComColaborador) => void;
+  /** Corrigir medida ainda em rascunho (QA 172). */
+  onEditar?: (m: MedidaDisciplinarComColaborador) => void;
   gerandoPDFId?: string | null;
 }
 
@@ -67,6 +71,7 @@ export function MedidasTable({
   onGerarPDF,
   onAbrirContestacao,
   onGerarLinkCiencia,
+  onEditar,
   gerandoPDFId,
 }: MedidasTableProps) {
   const formatDate = (d: string) => {
@@ -275,6 +280,24 @@ export function MedidasTable({
                           </Tooltip>
                         )}
 
+                        {onEditar && (
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button
+                                size="icon"
+                                variant="ghost"
+                                className="h-7 w-7 rounded-lg"
+                                onClick={() => onEditar(m)}
+                                disabled={!podeEditarMedida(m)}
+                                aria-label="Corrigir"
+                              >
+                                <Pencil className="h-3.5 w-3.5" />
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>{motivoBloqueioEdicao(m)}</TooltipContent>
+                          </Tooltip>
+                        )}
+
                         <Tooltip>
                           <TooltipTrigger asChild>
                             <Button
@@ -344,6 +367,18 @@ export function MedidasTable({
                         onClick={() => onMarcarCiencia(m.id)}
                       >
                         Ciência
+                      </Button>
+                    )}
+                    {onEditar && (
+                      <Button
+                        size="icon"
+                        variant="ghost"
+                        className="h-7 w-7 rounded-lg"
+                        onClick={() => onEditar(m)}
+                        disabled={!podeEditarMedida(m)}
+                        aria-label="Corrigir"
+                      >
+                        <Pencil className="h-3.5 w-3.5" />
                       </Button>
                     )}
                     <Button

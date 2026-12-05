@@ -1,11 +1,15 @@
 // folha-metrics — Fase 6
-// Retorna métricas agregadas de compliance da folha (últimas 24h).
-// Consumido por dashboards internos / alertas.
+// Retorna métricas agregadas de compliance da folha (últimas 24h) DA EMPRESA
+// informada. Consumido por dashboards internos / alertas.
 //
-// Segurança: JWT obrigatório, role admin/rh, CSRF fail-closed, no-store.
+// Segurança: JWT obrigatório, RH/admin NESTA empresa (authz.ts), CSRF
+// fail-closed, no-store. QA-035: antes o papel era global e as consultas iam
+// com service_role sem filtro de tenant — o RH de um cliente via o volume de
+// fechamentos e de falhas de folha dos demais.
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
-import { corsHeaders, createErrorResponse } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, enforceOrigin } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
+import { requireRh, type AdminClient } from '../_shared/authz.ts';
 import { safeFetch } from '../_shared/safe-fetch.ts';
 import { normalizePayrollAuditAction, PAYROLL_AUDIT_READ_ACTIONS } from './auditActions.ts';
 
@@ -21,6 +25,11 @@ Deno.serve(async (req: Request) => {
   if (req.method !== 'GET' && req.method !== 'POST') {
     return createErrorResponse('Method not allowed', 405, 'METHOD_NOT_ALLOWED');
   }
+  // QA-039: verifyCsrf deixa GET passar sem checar nada, entao o gate de
+  // origem tem de vir antes — sem isso o dashboard da empresa podia ser lido
+  // de qualquer pagina com a sessao do funcionario.
+  const forbiddenOrigin = enforceOrigin(req);
+  if (forbiddenOrigin) return forbiddenOrigin;
 
   try {
     const csrf = await verifyCsrf(req.clone());
@@ -41,10 +50,15 @@ Deno.serve(async (req: Request) => {
       auth: { persistSession: false, autoRefreshToken: false },
     });
 
-    // Restringe a admin/rh
-    const { data: roles } = await admin.rpc('get_user_roles', { _user_id: userId });
-    const allowed = Array.isArray(roles) && roles.some((r: string) => r === 'admin' || r === 'rh');
-    if (!allowed) return createErrorResponse('Sem permissão', 403, 'FORBIDDEN');
+    // Empresa obrigatória: sem ela a resposta voltaria a ser global.
+    const url = new URL(req.url);
+    const empresaId = (url.searchParams.get('empresa_id') ?? '').trim();
+    if (!/^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$/.test(empresaId)) {
+      return createErrorResponse('empresa_id inválido', 400, 'EMPRESA_REQUIRED');
+    }
+
+    const authz = await requireRh(admin as unknown as AdminClient, userId, empresaId, req);
+    if (authz.denied) return authz.denied;
 
     const { checkRateLimit, rateLimitResponse } = await import('../_shared/rateLimit.ts');
     const rl = await checkRateLimit(admin, { key: `folha-metrics:${userId}`, limit: 30, windowSec: 60 });
@@ -56,6 +70,7 @@ Deno.serve(async (req: Request) => {
     const { data: idemp, error: idempErr } = await admin
       .from('idempotency_keys')
       .select('status, endpoint')
+      .eq('empresa_id', empresaId)
       .gte('created_at', since);
     if (idempErr) return createErrorResponse('Falha ao ler idempotency', 500, 'IDEMP_ERROR');
 
@@ -70,6 +85,7 @@ Deno.serve(async (req: Request) => {
     const { data: audit, error: auditErr } = await admin
       .from('audit_log')
       .select('acao')
+      .eq('empresa_id', empresaId)
       .eq('tabela', 'folhas_pagamento')
       .in('acao', [...PAYROLL_AUDIT_READ_ACTIONS])
       .gte('created_at', since);
@@ -111,6 +127,7 @@ Deno.serve(async (req: Request) => {
     }
 
     return jsonOk({
+      empresa_id: empresaId,
       window_hours: 24,
       generated_at: new Date().toISOString(),
       idempotency: {

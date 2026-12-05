@@ -15,9 +15,11 @@ export function normalizarTelefone(telefone: string): string {
 
 // Erros de fetch carregam a URL configurada (que pode conter credenciais em
 // query params) — nunca persistimos/retornamos URLs em mensagens de erro.
-export function sanitizarErro(msg: string, maxLen = 300): string {
-  return msg.replace(/https?:\/\/\S+/g, '[url]').slice(0, maxLen);
-}
+// QA-040: mora em sanitize.ts para poder ser usado sem puxar a entrega
+// outbound (Resend/WhatsApp) inteira; reexportado aqui para nao quebrar
+// quem ja importa deste modulo.
+import { sanitizarErro } from './sanitize.ts';
+export { sanitizarErro };
 
 // Domínios reservados (RFC 2606/6761) e sintaxe inválida. A Resend rejeita o
 // LOTE INTEIRO quando um destinatário é inválido: uma conta de teste
@@ -115,12 +117,21 @@ export async function sendWhatsappEvolution(
 ): Promise<EvolutionResult> {
   const { data: config, error: cfgErr } = await admin
     .from('whatsapp_config')
-    .select('instancia_url, api_key, instancia_nome')
+    .select('instancia_url, instancia_nome')
     .eq('empresa_id', opts.empresaId)
     .maybeSingle();
   if (cfgErr) throw cfgErr;
 
-  if (!config?.instancia_url || !config.api_key || !config.instancia_nome) {
+  // QA-042: a chave mora cifrada (`api_key_encrypted`) e só é decifrada por
+  // `whatsapp_config_chave`, executável apenas por service_role. A coluna
+  // legada `api_key` continua como reserva até a parte 2 da migração.
+  const { data: apiKey, error: keyErr } = config?.instancia_url
+    ? await admin.rpc('whatsapp_config_chave', { _empresa_id: opts.empresaId })
+    : { data: null, error: null };
+  if (keyErr) throw keyErr;
+  const chave = typeof apiKey === 'string' && apiKey ? apiKey : null;
+
+  if (!config?.instancia_url || !chave || !config.instancia_nome) {
     return {
       configured: false,
       status: 'failed',
@@ -134,7 +145,7 @@ export async function sendWhatsappEvolution(
     const res = await safePost(
       url,
       { number: normalizarTelefone(opts.telefone), text: opts.mensagem },
-      { tag: 'whatsapp', headers: { apikey: config.api_key } },
+      { tag: 'whatsapp', headers: { apikey: chave } },
     );
     if (res.ok) {
       const raw = await res.text().catch(() => '');

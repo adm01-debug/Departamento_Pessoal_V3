@@ -15,6 +15,62 @@
    ========================================================================== */
 @theme {
   --transition-duration-slower: 500ms;
+  /* RÉGUA DO PREENCHIMENTO DAS BARRAS DE PROGRESSO (fonte única).
+     As barras existiam em três tempos diferentes (0,35 s / 0,6 s / 1,5 s) e o
+     preenchimento passava rápido demais para ser percebido. 1200ms é o ritmo
+     único — consumido pela classe `duration-progresso` aqui, pelo componente
+     compartilhado (`ui/progress.tsx`) e, no JS, por
+     `BARRA_PROGRESSO_DURACAO_S` (`ui/progressMotion.ts`). O teste
+     `components/__tests__/BarrasProgressoRegua.test.ts` derruba quem sair. */
+  --transition-duration-progresso: 1200ms;
+  /* Curva padrão do sistema (atalho de `cubic-bezier(0, 0, 0.2, 1)`). */
+  --ease-standard: cubic-bezier(0, 0, 0.2, 1);
+  /* RÉGUA DA ENTRADA DOS TOOLTIPS DE GRÁFICO (fonte única).
+     O tooltip do recharts "desliza" do cursor até o ponto; 150ms de fade, sem
+     translate/scale, é a régua única. Consumida por `.tooltip-grafico-entrada`
+     (aqui) e por `CLASSE_ENTRADA_TOOLTIP` (`ui/tooltipGrafico.tsx`). O teste
+     `components/__tests__/TooltipGraficoRegua.test.tsx` derruba quem sair. */
+  --transition-duration-tooltip: 150ms;
+  /* TOKEN DO VERMELHO VIBRANTE (fonte única das classes `text-`/`bg-`).
+     A variável CSS `--destructive-vivid` existe em `:root`/`.dark`, mas sem este
+     registro o Tailwind v4 não gera `text-destructive-vivid` nem
+     `bg-destructive-vivid/10` -- a classe saía no HTML sem pintar nada. */
+  --color-destructive-vivid: hsl(var(--destructive-vivid));
+}
+
+/* Marcador das barras que preenchem por CSS: o `prefers-reduced-motion`
+   abaixo o encontra sem precisar de seletor específico por tela. */
+@layer utilities {
+  .barra-progresso-preenchimento {
+    transition-property: width, transform;
+    transition-duration: var(--transition-duration-progresso);
+    transition-timing-function: ease-out;
+  }
+}
+
+@keyframes tooltipGraficoFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.tooltip-grafico-entrada {
+  animation: tooltipGraficoFade var(--transition-duration-tooltip) ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:not(.dp-force-motion) .progress-indicator,
+  .barra-progresso-preenchimento {
+    transition-duration: 0.01ms;
+  }
+
+  html:not(.dp-force-motion) .tooltip-grafico-entrada,
+  .tooltip-grafico-entrada {
+    animation: none;
+  }
 }
 
 @layer base {
@@ -674,6 +730,35 @@
   }
 }
 
+/* Cascata de entrada dos cards das páginas com driver (`useEntradaCascataDashboard`).
+   Os números são os MESMOS do TS (`ENTRADA_DASHBOARD` em
+   `components/dashboard/entradaDashboard.ts`: 14px, 520ms, ease-out
+   `cubic-bezier(0, 0, 0.58, 1)`). O driver escreve esta animação inline com
+   `!important` para vencer o squash; aqui ela é a definição — sem ela, o
+   `animation-name` inline não teria efeito nenhum. */
+@keyframes entradaCascataDashboard {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Card animado pelo Framer Motion (`{...entradaCard(i)}`): o squash do CSS fica
+   desligado nesse nó — uma peça, uma animação. */
+[data-entrada='cascata'].animate-squash {
+  animation: none;
+}
+
+/* No escopo do dashboard o squash NÃO toca: cada card entra pela cascata acima,
+   uma vez, na vez dele. (Fora do escopo, `.animate-squash` continua como está.) */
+[data-entrada-escopo='dashboard-principal'] .animate-squash {
+  animation: entradaCascataDashboard 520ms cubic-bezier(0, 0, 0.58, 1) both;
+}
+
 .animate-squash {
   /* `backwards`, não `both`: com `both`, o `transform` do último keyframe
      (`scale(1,1) translateY(0)`) fica preso em prioridade de cascata de
@@ -1182,4 +1267,16 @@
 .campo-login:-webkit-autofill {
   -webkit-text-fill-color: hsl(var(--foreground));
   box-shadow: 0 0 0 1000px hsl(var(--background)) inset;
+}
+
+/* Ações do cabeçalho do Controle de Ponto (`ponto/acoesCabecalhoPonto.ts`):
+   o botão sobe -2px e afunda 2% no clique; sob movimento reduzido o
+   deslocamento e a escala somem, mas o halo e a cor do hover continuam
+   (nenhum dos dois é movimento). */
+@media (prefers-reduced-motion: reduce) {
+  .ponto-acao-cabecalho:hover,
+  .ponto-acao-cabecalho:active {
+    translate: none;
+    scale: none;
+  }
 }

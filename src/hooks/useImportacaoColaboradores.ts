@@ -9,6 +9,7 @@ import { normalizarCPF } from '@/utils/importacao/validators';
 import { safeErrorMessage } from '@/utils/safeError';
 import { loggerService } from '@/services/loggerService';
 import { validateTablePayload } from '@/schemas/validate';
+import { resumirImportacao } from '@/utils/importacao/resumo';
 
 export type ImportRow = ParsedImportRow;
 
@@ -23,10 +24,10 @@ export function useImportacaoColaboradores() {
     async (file: File) => {
       try {
         const buffer = await file.arrayBuffer();
-        const { data: existingCols } = await supabase
-          .from('colaboradores')
-          .select('cpf')
-          .eq('empresa_id', empresaAtual?.id || '');
+        // Comparar CPF exige o valor real; a RPC recusa quem nao pode gerir RH.
+        const { data: existingCols } = await supabase.rpc('rpc_colaboradores_rh', {
+          _empresa_id: empresaAtual?.id || '',
+        });
         const existingCPFs = new Set((existingCols || []).map((c) => normalizarCPF(c.cpf)));
         const parsed = await parseWorkbookBuffer(buffer, { existingCPFs });
         setRows(parsed);
@@ -74,7 +75,10 @@ export function useImportacaoColaboradores() {
     queryClient.invalidateQueries({ queryKey: ['colaboradores'] });
     // ver ColaboradorFormPage: a chave singular do dossiê é outra família.
     queryClient.invalidateQueries({ queryKey: ['colaborador'] });
-    toast.success(`${successCount} colaboradores importados`);
+    // QA 144 (ER-05): "importados" com falha silenciosa escondia o lote parcial.
+    const resumo = resumirImportacao(validos.length, successCount);
+    if (resumo.status === 'parcial') toast.warning(resumo.mensagem);
+    else toast.success(resumo.mensagem);
   };
 
   return { rows, progress, isImporting, processarArquivo, importar, setRows };

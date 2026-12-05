@@ -43,7 +43,7 @@ describe('useColaboradorVinculo', () => {
     const { result } = renderHook(() => useColaboradorVinculo(), { wrapper });
     await waitFor(() => expect(result.current.colaboradorId).toBe('colab-7'));
     expect(mockRpc).toHaveBeenCalledWith('vincular_colaborador_ao_usuario');
-    expect(mockFrom).toHaveBeenCalledWith('colaboradores');
+    expect(mockFrom).toHaveBeenCalledWith('v_colaboradores_pii_projetada');
     expect(mockEqUser).toHaveBeenCalledWith('user_id', 'user-1');
     expect(mockEqEmpresa).toHaveBeenCalledWith('empresa_id', 'emp-1');
   });

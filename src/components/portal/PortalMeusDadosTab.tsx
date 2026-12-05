@@ -13,6 +13,7 @@ import { toast } from 'sonner';
 import { Switch } from '@/components/ui/switch';
 import { Separator } from '@/components/ui/separator';
 import { validateTablePayload } from '@/schemas/validate';
+import { usePreferenciasNotificacao } from '@/hooks/usePreferenciasNotificacao';
 
 interface PortalMeusDadosTabProps {
   nome: string;
@@ -27,39 +28,11 @@ export function PortalMeusDadosTab({ nome, email, profile, userId, navigate }: P
   const [editForm, setEditForm] = useState({ telefone: '', endereco: '' });
   const queryClient = useQueryClient();
 
-  const { data: settings } = useQuery({
-    queryKey: ['portal-settings', userId],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('portal_notificacoes_settings')
-        .select('*')
-        .eq('user_id', userId)
-        .maybeSingle();
-      if (error) throw error;
-      return data || { email_alertas: true, push_alertas: true, alertar_ferias: true, alertar_holerite: true };
-    },
-    enabled: !!userId,
-  });
-
-  const updateSettings = useMutation({
-    mutationFn: async (newSettings: Omit<TablesInsert<'portal_notificacoes_settings'>, 'user_id'>) => {
-      const { error } = await supabase.from('portal_notificacoes_settings').upsert(
-        validateTablePayload(
-          'portal_notificacoes_settings',
-          {
-            user_id: userId,
-            ...newSettings,
-          },
-          'PortalMeusDadosTab:portal_notificacoes_settings'
-        )
-      );
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['portal-settings'] });
-      toast.success('Preferências de notificação atualizadas!');
-    },
-  });
+  const {
+    preferencias,
+    salvar: salvarPreferencias,
+    salvando: salvandoPreferencias,
+  } = usePreferenciasNotificacao(userId);
 
   const salvarDados = useMutation({
     mutationFn: async () => {
@@ -187,8 +160,8 @@ export function PortalMeusDadosTab({ nome, email, profile, userId, navigate }: P
               </div>
             </div>
             <Switch
-              checked={settings?.email_alertas ?? false}
-              onCheckedChange={(v) => updateSettings.mutate({ ...settings, email_alertas: v })}
+              checked={!!preferencias.email_alertas}
+              onCheckedChange={(v) => salvarPreferencias({ email_alertas: v })}
             />
           </div>
 
@@ -201,8 +174,8 @@ export function PortalMeusDadosTab({ nome, email, profile, userId, navigate }: P
               </div>
             </div>
             <Switch
-              checked={settings?.push_alertas ?? false}
-              onCheckedChange={(v) => updateSettings.mutate({ ...settings, push_alertas: v })}
+              checked={!!preferencias.push_alertas}
+              onCheckedChange={(v) => salvarPreferencias({ push_alertas: v })}
             />
           </div>
 
@@ -213,15 +186,15 @@ export function PortalMeusDadosTab({ nome, email, profile, userId, navigate }: P
             <div className="flex items-center justify-between">
               <span className="text-xs font-body">Vencimento de Férias</span>
               <Switch
-                checked={settings?.alertar_ferias ?? false}
-                onCheckedChange={(v) => updateSettings.mutate({ ...settings, alertar_ferias: v })}
+                checked={!!preferencias.alertar_ferias}
+                onCheckedChange={(v) => salvarPreferencias({ alertar_ferias: v })}
               />
             </div>
             <div className="flex items-center justify-between">
               <span className="text-xs font-body">Novos Holerites</span>
               <Switch
-                checked={settings?.alertar_holerite ?? false}
-                onCheckedChange={(v) => updateSettings.mutate({ ...settings, alertar_holerite: v })}
+                checked={!!preferencias.alertar_holerite}
+                onCheckedChange={(v) => salvarPreferencias({ alertar_holerite: v })}
               />
             </div>
           </div>

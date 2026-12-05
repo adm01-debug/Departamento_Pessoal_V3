@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Spinner } from '@/components/ui/spinner';
 import { EmptyList } from '@/components/ui/empty-state';
@@ -374,15 +375,22 @@ export default function NotificacoesPage() {
                                   <Check className="h-4 w-4" />
                                 </Button>
                               )}
-                              <Button
-                                variant="ghost"
-                                size="icon"
-                                className="rounded-lg h-8 w-8 text-destructive"
-                                onClick={() => excluirNotificacao.mutate(n.id)}
-                                title="Excluir"
-                              >
-                                <Trash2 className="h-3.5 w-3.5" />
-                              </Button>
+                              <ConfirmDialog
+                                trigger={
+                                  <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    className="rounded-lg h-8 w-8 text-destructive"
+                                    title="Excluir"
+                                  >
+                                    <Trash2 className="h-3.5 w-3.5" />
+                                  </Button>
+                                }
+                                titulo="Excluir esta notificação?"
+                                descricao="Sai da lista e não pode ser recuperada. Sem volta."
+                                onConfirm={() => excluirNotificacao.mutateAsync(n.id)}
+                                pendente={excluirNotificacao.isPending}
+                              />
                             </div>
                           </CardContent>
                         </Card>

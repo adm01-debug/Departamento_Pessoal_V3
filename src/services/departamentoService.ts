@@ -18,7 +18,7 @@ class DepartamentoService extends BaseService<Departamento> {
    */
   async contarColaboradoresVinculados(nome: string, empresaId: string): Promise<number> {
     const { count, error } = await supabase
-      .from('colaboradores')
+      .from('v_colaboradores_pii_projetada')
       .select('id', { count: 'exact', head: true })
       .eq('empresa_id', empresaId)
       .eq('departamento', nome)

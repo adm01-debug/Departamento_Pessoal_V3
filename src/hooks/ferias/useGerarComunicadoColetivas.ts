@@ -39,7 +39,7 @@ export function useGerarComunicadoColetivas() {
       if (!coletiva || !empresa) throw new Error('Dados da coletiva ou empresa não encontrados');
 
       let colabQuery = supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id', { count: 'exact', head: true })
         .eq('empresa_id', empresaId)
         .eq('status', 'ativo');

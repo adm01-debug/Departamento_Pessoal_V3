@@ -29,7 +29,7 @@ export function useOrganograma() {
 
       // Buscar todos os colaboradores ativos para distribuir nos departamentos
       const { data: cols, error: colsError } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id, nome_completo, departamento, email, foto_url, cargo')
         .eq('status', 'ativo');
 

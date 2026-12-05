@@ -122,7 +122,7 @@ class AfastamentoService extends BaseService<AfastamentoRow> {
 
   async uploadDocumento(afastamentoId: string, file: File, tipo: string): Promise<DocumentoAfastamentoRow | null> {
     try {
-      validateUploadFile(file);
+      await validateUploadFile(file);
 
       // O primeiro segmento do objeto é sempre o tenant. Além de impedir
       // colisões entre empresas, esse formato é o contrato das policies de

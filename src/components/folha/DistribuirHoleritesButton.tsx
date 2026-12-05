@@ -27,6 +27,9 @@ const CANAIS = [
   { key: 'whatsapp', label: 'WhatsApp', description: 'Requer integração ativa' },
 ] as const;
 
+/** Só folha fechada/paga gera holerite visível ao colaborador. */
+const STATUS_DISTRIBUIVEL = new Set(['fechada', 'paga']);
+
 export function DistribuirHoleritesButton({ competencia }: Props) {
   const { empresaAtual } = useEmpresas();
   const empresaId = empresaAtual?.id;
@@ -82,6 +85,13 @@ export function DistribuirHoleritesButton({ competencia }: Props) {
     mutationFn: async () => {
       if (!folha?.id) throw new Error('Folha não encontrada para essa competência');
       if (!canaisSelecionados.length) throw new Error('Selecione ao menos um canal');
+      // Etapa 312: a policy só entrega holerite de folha fechada/paga. Avisar
+      // agora evita disparar e-mail para quem não conseguirá abrir o documento.
+      if (!STATUS_DISTRIBUIVEL.has(folha.status)) {
+        throw new Error(
+          'Feche a folha antes de distribuir: o colaborador só consegue abrir o holerite depois do fechamento.'
+        );
+      }
       const { data, error } = await supabase.functions.invoke('distribuir-holerites', {
         body: { folha_id: folha.id, canais: canaisSelecionados },
       });
@@ -102,7 +112,15 @@ export function DistribuirHoleritesButton({ competencia }: Props) {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="default" size="sm" className="gap-2" disabled={!folha}>
+        <Button
+          variant="default"
+          size="sm"
+          className="gap-2"
+          disabled={!folha}
+          title={
+            folha && !STATUS_DISTRIBUIVEL.has(folha.status) ? 'Feche a folha para distribuir os holerites' : undefined
+          }
+        >
           <Send className="h-4 w-4" />
           Distribuir em massa
         </Button>
@@ -111,9 +129,11 @@ export function DistribuirHoleritesButton({ competencia }: Props) {
         <DialogHeader>
           <DialogTitle>Distribuir holerites — {competencia}</DialogTitle>
           <DialogDescription>
-            {folha
-              ? 'Selecione os canais para envio a todos os colaboradores desta folha.'
-              : 'Nenhuma folha encontrada para essa competência.'}
+            {!folha
+              ? 'Nenhuma folha encontrada para essa competência.'
+              : !STATUS_DISTRIBUIVEL.has(folha.status)
+                ? 'A folha ainda não está fechada — o colaborador não consegue abrir o holerite. Feche a folha primeiro.'
+                : 'Selecione os canais para envio a todos os colaboradores desta folha.'}
           </DialogDescription>
         </DialogHeader>
 

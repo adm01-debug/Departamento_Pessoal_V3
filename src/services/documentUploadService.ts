@@ -22,7 +22,7 @@ export async function uploadDocumentFile(
   file: File,
   opts: { bucket: string; empresaId: string; colaboradorId: string; categoria: string; maxSizeMB?: number }
 ): Promise<UploadedFileMeta> {
-  validateUploadFile(file, { maxSizeMB: opts.maxSizeMB ?? 10 });
+  await validateUploadFile(file, { maxSizeMB: opts.maxSizeMB ?? 10 });
 
   const ext = extensionOf(file.name);
   const storagePath = `${opts.empresaId}/${opts.colaboradorId}/${opts.categoria}/${crypto.randomUUID()}.${ext}`;

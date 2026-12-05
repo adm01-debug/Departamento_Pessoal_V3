@@ -182,7 +182,7 @@ describe('PontoInconsistencyPanel', () => {
     render(<PontoInconsistencyPanel registros={FORGOTTEN_OUT_REGISTROS} />);
     fireEvent.click(screen.getByText('Cobrar Justificativa'));
     await waitFor(() => expect(mocks.toastSuccess).toHaveBeenCalledWith('Justificativa solicitada a João Lima.'));
-    expect(mocks.from).toHaveBeenCalledWith('colaboradores');
+    expect(mocks.from).toHaveBeenCalledWith('v_colaboradores_pii_projetada');
     expect(b.eq).toHaveBeenCalledWith('id', 'c9');
     expect(mocks.criarNotificacao).toHaveBeenCalledWith(
       expect.objectContaining({

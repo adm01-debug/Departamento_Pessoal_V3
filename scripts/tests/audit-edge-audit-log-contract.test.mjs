@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import { copyFileSync, mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -11,6 +11,15 @@ const fixtureRoot = mkdtempSync(join(tmpdir(), 'edge-audit-contract-'));
 const fixtureActionContract = join(fixtureRoot, 'supabase/migrations/20260912206000_p1_audit_action_contract.sql');
 mkdirSync(dirname(fixtureActionContract), { recursive: true });
 copyFileSync(actionContract, fixtureActionContract);
+// O auditor resolve a definicao VIGENTE (a ultima migration que recria a
+// constraint), nao so a base: sem replicar as revisoes aprovadas, qualquer
+// acao adicionada depois da 20260912206000 (AUTO_PURGE, ENVIO_IA...) faz o
+// fixture parecer regressao. Sincroniza todas as migrations reais.
+copyFileSync(resolve('package.json'), join(fixtureRoot, 'package.json'));
+for (const name of readdirSync(resolve('supabase/migrations'))) {
+  if (!name.endsWith('.sql')) continue;
+  copyFileSync(resolve('supabase/migrations', name), join(fixtureRoot, 'supabase/migrations', name));
+}
 
 function runFixture(source) {
   const target = join(fixtureRoot, 'supabase/functions/example/index.ts');
@@ -52,10 +61,7 @@ try {
       tabela: 'folhas_pagamento', registro_id: 'f1', acao
     });
   `);
-  if (
-    shorthand.status === 0 ||
-    !shorthand.stderr.includes('acao de audit_log deve ser uma constante auditável')
-  ) {
+  if (shorthand.status === 0 || !shorthand.stderr.includes('acao de audit_log deve ser uma constante auditável')) {
     throw new Error(`shorthand action escaped the checker:\n${shorthand.stdout}${shorthand.stderr}`);
   }
 

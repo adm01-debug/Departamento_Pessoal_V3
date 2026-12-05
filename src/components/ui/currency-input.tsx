@@ -9,6 +9,12 @@ interface CurrencyInputProps {
   placeholder?: string;
   className?: string;
   disabled?: boolean;
+  /**
+   * O prefixo "R$" já vem de `formatCurrency`; aceito por compatibilidade com
+   * o formulário de rescisão. Não duplica o símbolo.
+   */
+  showPrefix?: boolean;
+  inputMode?: 'numeric' | 'decimal';
 }
 
 const formatCurrency = (value: number): string => {
@@ -26,6 +32,7 @@ export function CurrencyInput({
   placeholder = 'R$ 0,00',
   className,
   disabled,
+  inputMode = 'numeric',
 }: CurrencyInputProps) {
   const [displayValue, setDisplayValue] = useState(
     controlledValue !== undefined ? formatCurrency(controlledValue) : ''
@@ -50,7 +57,7 @@ export function CurrencyInput({
       value={displayValue}
       onChange={handleChange}
       placeholder={placeholder}
-      inputMode="numeric"
+      inputMode={inputMode}
       className={cn('text-right', className)}
       disabled={disabled}
     />

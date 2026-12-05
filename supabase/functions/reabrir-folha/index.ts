@@ -11,13 +11,17 @@
 
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
+import type { SupabaseClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { corsHeaders, createErrorResponse, validateRequest, enforceOrigin, handlePreflight } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
+import { avaliarReabertura } from './guardaReabertura.ts';
 import { verifyFolhaIntegrity } from '../_shared/folhaIntegrity.ts';
 import { integrityHash } from '../_shared/integrityHash.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { requireAal2 } from '../_shared/aal2.ts';
+import { captureException } from '../_shared/sentry.ts';
+import { tryWrite } from '../_shared/db-write.ts';
 import {
   beginIdempotency,
   completeIdempotency,
@@ -52,7 +56,14 @@ const BodySchema = z.object({
 
 
 
+// Etapa 200 do QA (ER-29): o catch externo precisa liberar a reserva de
+// idempotência; sem id acessível a chave ficava em 'in_progress'.
+let idemId: string | null = null;
+let clienteAdmin: SupabaseClient | null = null;
+
 serve(async (req: Request): Promise<Response> => {
+  idemId = null;
+  clienteAdmin = null;
   const __pf = handlePreflight(req); if (__pf) return __pf;
   const __og = enforceOrigin(req); if (__og) return __og;if (req.method !== 'POST') {
     return createErrorResponse('Method not allowed', 405, 'METHOD_NOT_ALLOWED');
@@ -88,6 +99,7 @@ serve(async (req: Request): Promise<Response> => {
     const admin = createClient(SUPABASE_URL, SERVICE_KEY, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
+    clienteAdmin = admin;
 
     // 4) Papel — reabrir folha fechada é ato de RH/admin. O gate anterior era
     // um OU com o vínculo, então qualquer colaborador reabria a folha.
@@ -124,32 +136,38 @@ serve(async (req: Request): Promise<Response> => {
       );
     }
 
-    // 6) Compliance: eSocial já transmitido
-    if (folha.esocial_status === 'enviado') {
-      if (!override_esocial) {
-        return createErrorResponse(
-          'Folha já transmitida ao eSocial — reabertura requer override explícito',
-          403, 'ESOCIAL_LOCK',
-        );
-      }
-      if (isAdmin !== true) {
-        return createErrorResponse(
-          'Override do eSocial requer role admin',
-          403, 'ESOCIAL_OVERRIDE_DENIED',
-        );
-      }
-    }
+    // 5.5) Itens já pagos: reabrir uma folha com item pago permite recalcular,
+    // alterar valor e pagar de novo — e o holerite que serviu de prova do
+    // pagamento deixa de existir. Mesma trava e mesmo código do recálculo
+    // (`calcular-folha`), para o front tratar os dois casos igual. Fica antes
+    // do eSocial: nenhum override libera reabrir dinheiro já pago.
+    const { data: itensPagos, error: itensPagosErr } = await admin
+      .from('folha_itens')
+      .select('colaborador_id')
+      .eq('folha_id', folhaId)
+      .eq('status_pagamento', 'pago')
+      .limit(1);
 
-    // 7) Compliance: janela de auditoria contábil (90 dias)
-    if (folha.data_fechamento) {
-      const closedAtMs = new Date(folha.data_fechamento).getTime();
-      const ageDays = (Date.now() - closedAtMs) / 86_400_000;
-      if (ageDays > AUDIT_WINDOW_DAYS && isAdmin !== true) {
-        return createErrorResponse(
-          `Folha fechada há mais de ${AUDIT_WINDOW_DAYS} dias — reabertura requer role admin`,
-          403, 'AUDIT_WINDOW_LOCK',
-        );
-      }
+    if (itensPagosErr) return createErrorResponse('Erro ao verificar itens pagos', 500, 'ITENS_LOAD_ERROR');
+
+    // Etapa 118: a decisão mora em `guardaReabertura.ts`, provada por teste —
+    // é a única forma de uma refatoração futura não remover a trava em silêncio.
+    const guarda = avaliarReabertura({
+      itensPagos: (itensPagos ?? []).map((i: { colaborador_id: string }) => i.colaborador_id),
+      esocialStatus: folha.esocial_status,
+      overrideEsocial: Boolean(override_esocial),
+      isAdmin: isAdmin === true,
+      dataFechamento: folha.data_fechamento,
+      agoraMs: Date.now(),
+      janelaAuditoriaDias: AUDIT_WINDOW_DAYS,
+    });
+    if (!guarda.permitido) {
+      return createErrorResponse(
+        guarda.mensagem,
+        guarda.status,
+        guarda.code,
+        guarda.fields.length ? guarda.fields : undefined,
+      );
     }
 
     // 7.5) Pré-check de integridade financeira (não bloqueante: reabrir pode
@@ -182,6 +200,7 @@ serve(async (req: Request): Promise<Response> => {
     });
     if (idem.replay) return idem.replay;
     if (idem.conflict) return idem.conflict;
+    idemId = idem.id ?? null;
 
     // 8) Optimistic lock update
     const reopenedAt = new Date().toISOString();
@@ -192,6 +211,13 @@ serve(async (req: Request): Promise<Response> => {
         reaberta_em: reopenedAt,
         reaberta_por: userId,
         motivo_reabertura: motivo,
+        // Etapa 311: reabrir DESFAZ o fechamento. Sem limpar os dois campos,
+        // qualquer relatório que olhe a data de fechamento (ou quem fechou)
+        // continua vendo a competência como fechada depois de reaberta.
+        // `reaberta_em`/`reaberta_por`/`motivo_reabertura` são o registro da
+        // reabertura e ficam; `fechar-folha` regrava os dois no próximo fechamento.
+        data_fechamento: null,
+        fechada_por: null,
         version: folha.version + 1,
         updated_at: reopenedAt,
       })
@@ -246,17 +272,39 @@ serve(async (req: Request): Promise<Response> => {
       user_email: userEmail || null,
     });
     if (auditErr) {
-      // Reverter para preservar trilha
-      await admin.from('folhas_pagamento').update({
-        status: 'fechada',
-        reaberta_em: null,
-        reaberta_por: null,
-        motivo_reabertura: null,
-        version: folha.version,
-        updated_at: new Date().toISOString(),
-      }).eq('id', folhaId).eq('version', updated.version);
+      // Etapa 196 do QA (ER-16): mesma correção do fechar-folha — a reabertura
+      // não pode ser dada como desfeita sem conferir a compensação.
+      const reversao = await tryWrite('reabrir-folha:reverter-reabertura', admin
+        .from('folhas_pagamento')
+        .update({
+          status: 'fechada',
+          reaberta_em: null,
+          reaberta_por: null,
+          motivo_reabertura: null,
+          version: folha.version,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', folhaId)
+        .eq('version', updated.version)
+        .select('id'));
+      const revertido = reversao.ok && Array.isArray(reversao.data) && reversao.data.length === 1;
       await failIdempotency(admin, idem.id);
-      return createErrorResponse('Auditoria falhou — reabertura revertida', 500, 'AUDIT_FAILED');
+      if (!revertido) {
+        captureException(
+          new Error(`Reversão da reabertura falhou: ${reversao.error ?? 'nenhuma linha afetada'}`),
+          { fn: 'reabrir-folha', folha_id: folhaId, version: updated.version },
+        );
+        return createErrorResponse(
+          'A auditoria falhou e NÃO foi possível desfazer a reabertura. A folha pode estar reaberta sem registro de auditoria — acione o suporte com o id da folha.',
+          500,
+          'ROLLBACK_FAILED',
+        );
+      }
+      return createErrorResponse(
+        'Auditoria falhou — a reabertura foi desfeita e a folha voltou a fechada',
+        500,
+        'AUDIT_FAILED',
+      );
     }
 
     const successBody = {
@@ -272,6 +320,7 @@ serve(async (req: Request): Promise<Response> => {
 
   } catch (e) {
     console.error('[reabrir-folha] erro inesperado:', (e as Error)?.message);
-    return createErrorResponse('Erro interno', 500, 'INTERNAL_ERROR');
+    if (idemId && clienteAdmin) await failIdempotency(clienteAdmin, idemId);
+    return createErrorResponse('Erro interno. Nenhuma nova tentativa de reabertura ficou bloqueada — verifique o estado da folha antes de repetir.', 500, 'INTERNAL_ERROR');
   }
 });

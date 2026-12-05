@@ -111,7 +111,6 @@ import { toast } from 'sonner';
 import { edgeFunctionsService } from '@/services/edgeFunctionsService';
 import {
   PreferenciasTab,
-  NotificacoesTab,
   FolhaConfigTab,
   PontoConfigTab,
   AlertasKpiTab,
@@ -202,21 +201,6 @@ describe('PreferenciasTab', () => {
     render(<PreferenciasTab user={null} />);
     expect(screen.queryByText('Idioma do Sistema')).not.toBeInTheDocument();
     expect(screen.queryByText('Animações Reduzidas')).not.toBeInTheDocument();
-  });
-});
-
-describe('NotificacoesTab', () => {
-  it('renders Central de Notificações title', () => {
-    render(<NotificacoesTab />);
-    expect(screen.getByText('Central de Notificações')).toBeInTheDocument();
-  });
-
-  it('informa que preferências por canal ainda não existem, sem switches nem botão de salvar', () => {
-    render(<NotificacoesTab />);
-    expect(screen.getByText(/ainda não está disponível/)).toBeInTheDocument();
-    expect(screen.queryByText('Novas Admissões')).not.toBeInTheDocument();
-    expect(screen.queryByRole('switch')).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Salvar Preferências' })).not.toBeInTheDocument();
   });
 });
 
@@ -419,6 +403,7 @@ describe('AlertasKpiTab', () => {
     captured.queryData.set('config-alertas-indicadores', { data: ALERTAS, isLoading: false });
     render(<AlertasKpiTab />);
     fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
+    fireEvent.click(document.querySelector('[data-confirmacao-destrutiva]') as HTMLElement);
     await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Configuração removida'));
     expect(chain.delete).toHaveBeenCalled();
     expect(chain.eq).toHaveBeenCalledWith('id', 'a1');

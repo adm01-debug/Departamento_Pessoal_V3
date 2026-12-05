@@ -2,7 +2,9 @@ import { describe, it, expect } from 'vitest';
 import {
   CHIPS_PDI,
   CLASSE_STATUS,
+  DETALHE_PROGRESSO_AUSENTE,
   PROGRESSO_PDI_DISPONIVEL,
+  TEXTO_PROGRESSO_AUSENTE,
   TEMA_CHIP_PDI,
   categoriaPdi,
   colaboradoresDosPdis,
@@ -26,7 +28,7 @@ import {
  * O que precisa ficar travado aqui:
  *   • a regra de ATRASO é a existente (`estaAtrasado`): prazo passado E plano
  *     não concluído — concluído com prazo passado NÃO é atraso;
- *   • progresso NÃO existe nesta tabela (`PROGRESSO_PDI_DISPONIVEL === false`),
+ *   • progresso existe desde a etapa 175 (`PROGRESSO_PDI_DISPONIVEL === true`),
  *     e nada aqui converte status em percentual;
  *   • os contadores das pílulas e o conjunto "em atenção" não repetem registro
  *     (um PDI vencido E pendente conta uma vez só);
@@ -169,9 +171,14 @@ describe('pdiComum — prazo (regra existente de atraso)', () => {
   });
 });
 
-describe('pdiComum — progresso indisponível (nada de percentual falso)', () => {
-  it('declara que a tabela consultada não tem progresso', () => {
-    expect(PROGRESSO_PDI_DISPONIVEL).toBe(false);
+describe('pdiComum — progresso real desde a etapa 175 (nada de percentual falso)', () => {
+  it('declara que a tabela consultada agora tem progresso', () => {
+    expect(PROGRESSO_PDI_DISPONIVEL).toBe(true);
+  });
+
+  it('a ausência continua sendo lida como ausência, não como 0%', () => {
+    expect(TEXTO_PROGRESSO_AUSENTE).toBe('Progresso não acompanhado');
+    expect(DETALHE_PROGRESSO_AUSENTE).not.toMatch(/0%/);
   });
 
   it('ignora a coluna `progresso` da tabela legada mesmo quando ela aparece', () => {

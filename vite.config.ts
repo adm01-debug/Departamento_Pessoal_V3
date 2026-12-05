@@ -148,8 +148,22 @@ export default defineConfig(({ mode }) => {
             if (/[\\/]node_modules[\\/]recharts[\\/]/.test(id)) return 'vendor-charts';
             if (/[\\/]node_modules[\\/]@supabase[\\/]/.test(id)) return 'vendor-supabase';
             if (/[\\/]node_modules[\\/]framer-motion[\\/]/.test(id)) return 'vendor-motion';
+            // Sentry (core + browser + replay + feedback + conventions) é ~1,7 MB
+            // de fonte e cai inteiro no chunk de entrada quando fica no default.
+            // Ele não precisa estar no caminho crítico do primeiro paint: entra
+            // em chunk próprio, carregado por `import()` em `main.tsx`.
+            if (/[\\/]node_modules[\\/]@sentry[\\/]/.test(id)) return 'vendor-sentry';
             if (/[\\/]node_modules[\\/](react-hook-form|@hookform[\\/]resolvers|zod)[\\/]/.test(id))
               return 'vendor-forms';
+            // exceljs fica em chunk PRÓPRIO (só carrega no export/template). Deixá-lo
+            // no default o cola no chunk `index` (entry) e o Vite ainda duplica um
+            // chunk `excelDownload` para quebrar o ciclo index ↔ exceljs (medido
+            // 04/12: index 986 KB + excelDownload 929 KB).
+            // O chunk manual precisa ter o MESMO nome do chunk que o import()
+            // dinâmico já gera (`excelDownload`): com nomes diferentes o
+            // rolldown emite os dois (905 KB + 908 KB, medido 05/12) e o
+            // exceljs inteiro pesa duas vezes no total do bundle.
+            if (/[\\/]node_modules[\\/]exceljs[\\/]/.test(id)) return 'excelDownload';
             // jspdf, jspdf-autotable, xlsx são carregados sob demanda via import dinâmico
             return undefined;
           },

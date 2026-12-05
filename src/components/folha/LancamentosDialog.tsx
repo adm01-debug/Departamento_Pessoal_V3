@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -42,7 +43,7 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
     queryKey: ['colaboradores-lancamentos', empId],
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id, nome_completo')
         .eq('empresa_id', empId!)
         .eq('status', 'ativo')
@@ -224,15 +225,22 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
                       </TableCell>
                       <TableCell className="text-right font-mono">{fmt(ev.valor)}</TableCell>
                       <TableCell>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label="Excluir lançamento"
-                          onClick={() => excluirMutation.mutate(ev.id)}
-                          disabled={excluirMutation.isPending}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
+                        <ConfirmDialog
+                          trigger={
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              aria-label="Excluir lançamento"
+                              disabled={excluirMutation.isPending}
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          }
+                          titulo="Excluir este lançamento?"
+                          descricao="O lançamento sai do cálculo da competência aberta e o valor deixa de ser pago. Não há como desfazer."
+                          onConfirm={() => excluirMutation.mutateAsync(ev.id)}
+                          pendente={excluirMutation.isPending}
+                        />
                       </TableCell>
                     </TableRow>
                   );

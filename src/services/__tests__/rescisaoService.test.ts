@@ -74,7 +74,7 @@ describe('rescisaoService', () => {
       );
     });
 
-    it('should block homologation if status is not calculado', async () => {
+    it('bloqueia a homologação quando a etapa anterior não foi concluída', async () => {
       (supabase.from as unknown as ReturnType<typeof vi.fn>).mockReturnValue({
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
@@ -82,7 +82,7 @@ describe('rescisaoService', () => {
       });
 
       await expect(rescisaoService.validarTransicao('1', 'homologacao', 'empresa-uuid-1')).rejects.toThrow(
-        /A rescisão precisa estar com status "calculado"/
+        /Transição bloqueada: Você deve concluir a etapa '\w+'/
       );
     });
   });

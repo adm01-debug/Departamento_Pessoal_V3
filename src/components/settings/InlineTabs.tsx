@@ -11,6 +11,7 @@ import { useTheme } from '@/providers/ThemeProvider';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
@@ -19,6 +20,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Spinner } from '@/components/ui/spinner';
 import { FormField, FormSwitch } from '@/components/forms';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { PreferenciasNotificacao } from '@/components/settings/PreferenciasNotificacao';
 import { useAuth } from '@/contexts/AuthContext';
 import { validateTablePayload } from '@/schemas/validate';
 
@@ -102,14 +104,13 @@ export function NotificacoesTab() {
       <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-card">
         <div className="h-[2px] bg-gradient-to-r from-primary to-primary-glow" />
         <CardHeader>
-          <CardTitle className="font-display">Central de Notificações</CardTitle>
-          <CardDescription>Alertas via E-mail, WhatsApp e Push</CardDescription>
+          <CardTitle className="font-display">Notificações</CardTitle>
+          {/* Só os canais que o sistema entrega: prometer WhatsApp sem canal de
+              envio é o mesmo defeito que a aba tinha antes, só mais bonito. */}
+          <CardDescription>Escolha o que você quer receber por e-mail e push</CardDescription>
         </CardHeader>
         <CardContent className="space-y-6 pt-2 font-body">
-          <div className="p-5 rounded-2xl bg-muted/20 border border-border/30 text-sm text-muted-foreground">
-            A escolha de quais alertas receber por canal ainda não está disponível. Os avisos do sistema continuam
-            aparecendo no sino de notificações e na página Notificações.
-          </div>
+          <PreferenciasNotificacao />
         </CardContent>
       </Card>
     </motion.div>
@@ -528,15 +529,22 @@ export function AlertasKpiTab() {
                         {new Date(a.updated_at).toLocaleDateString('pt-BR')}
                       </TableCell>
                       <TableCell className="text-right pr-6">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label="Excluir"
-                          onClick={() => excluir.mutate(a.id)}
-                          className="h-8 w-8 rounded-lg text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
+                        <ConfirmDialog
+                          trigger={
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              aria-label="Excluir"
+                              className="h-8 w-8 rounded-lg text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          }
+                          titulo="Excluir este alerta?"
+                          descricao="O alerta desta chave deixa de ser disparado. Sem volta."
+                          onConfirm={() => excluir.mutate(a.id)}
+                          pendente={excluir.isPending}
+                        />
                       </TableCell>
                     </TableRow>
                   ))}

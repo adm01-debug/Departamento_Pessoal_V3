@@ -6,3 +6,7 @@ export { MedidasKanban } from './MedidasKanban';
 export { MedidaWorkflowTimeline } from './MedidaWorkflowTimeline';
 export { MedidaContestacaoDialog } from './MedidaContestacaoDialog';
 export { GerarLinkCienciaDialog } from './GerarLinkCienciaDialog';
+export { MedidaEditarDialog } from './MedidaEditarDialog';
+export { MedidaFormFields } from './MedidaFormFields';
+export { initialForm, tipoLabels, type MedidaFormState } from './medidaFormConstants';
+export { podeEditarMedida, motivoBloqueioEdicao, inicializarForm, formParaAtualizacao } from './medidaEdicao';

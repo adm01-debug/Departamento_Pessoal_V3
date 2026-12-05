@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { BARRA_PROGRESSO_DURACAO_S, BARRA_PROGRESSO_EASE } from '@/components/ui/progressMotion';
 import {
   Activity,
   AlertCircle,
@@ -75,7 +76,7 @@ export function IndicatorRow({
         <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${percentage}%` }}
-          transition={{ duration: 1, ease: [0.25, 0.46, 0.45, 0.94] as const, delay: 0.3 }}
+          transition={{ duration: BARRA_PROGRESSO_DURACAO_S, ease: BARRA_PROGRESSO_EASE, delay: 0.3 }}
           className={cn('h-full rounded-full bg-gradient-to-r shadow-xs', getColor())}
         />
       </div>

@@ -9,6 +9,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { useSessionTimeout } from '@/hooks/useSessionTimeout';
 import { useSecureVisibility } from '@/hooks/useSecureVisibility';
 import { useSecurityMonitor } from '@/hooks/useSecurityMonitor';
+import { useEmpresaTabSync } from '@/hooks/useEmpresaTabSync';
 import { useStaggerCards } from '@/hooks/use-stagger-cards';
 
 // Core pages with optimized pre-loading
@@ -185,6 +186,9 @@ export default function App() {
   useSessionTimeout();
   useSecureVisibility();
   useSecurityMonitor();
+  useEmpresaTabSync();
+  // Etapa 318: troca de empresa ativa numa aba se propaga para as outras.
+  useEmpresaTabSync();
   // Cascata de entrada dos Card. O CSS da `.animate-squash` ja usa `backwards`
   // justamente para suportar `animation-delay` (src/index.css:652-667); sem este
   // hook o delay nunca era escrito e todos os cards entravam juntos.
@@ -221,10 +225,40 @@ export default function App() {
         <Route path="indicadores-pessoal" element={<LazyPage Component={IndicadoresPessoalPage} />} />
 
         {/* Colaboradores */}
-        <Route path="colaboradores" element={<LazyPage Component={ColaboradoresPage} />} />
-        <Route path="colaboradores/novo" element={<LazyPage Component={ColaboradorFormPage} />} />
-        <Route path="colaboradores/editar/:id" element={<LazyPage Component={ColaboradorFormPage} />} />
-        <Route path="colaboradores/:id" element={<LazyPage Component={ColaboradorDetalhesPage} />} />
+        {/* Etapa 053: a area de pessoal exige papel. Sem esta guarda qualquer
+            usuario autenticado abria a lista de colegas pela URL. */}
+        <Route
+          path="colaboradores"
+          element={
+            <PermissionRoute permission="colaboradores.read">
+              <LazyPage Component={ColaboradoresPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="colaboradores/novo"
+          element={
+            <PermissionRoute permission="colaboradores.create">
+              <LazyPage Component={ColaboradorFormPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="colaboradores/editar/:id"
+          element={
+            <PermissionRoute permission="colaboradores.update">
+              <LazyPage Component={ColaboradorFormPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="colaboradores/:id"
+          element={
+            <PermissionRoute permission="colaboradores.read">
+              <LazyPage Component={ColaboradorDetalhesPage} />
+            </PermissionRoute>
+          }
+        />
 
         {/* Operacional */}
         <Route path="admissoes" element={<LazyPage Component={AdmissoesPage} />} />
@@ -468,6 +502,7 @@ export default function App() {
         <Route path="turnos" element={<LazyPage Component={TurnosPage} />} />
         <Route path="escalas" element={<LazyPage Component={EscalasPage} />} />
         <Route path="comunicacao-interna" element={<LazyPage Component={ComunicacaoInternaPage} />} />
+        {import.meta.env.DEV && <Route path="design-system" element={<LazyPage Component={DesignSystemPage} />} />}
         <Route path="despesas" element={<LazyPage Component={DespesasPage} />} />
         <Route
           path="controle-acesso"
@@ -490,7 +525,6 @@ export default function App() {
         <Route path="holerites" element={<LazyPage Component={HoleritesPage} />} />
         <Route path="portal" element={<LazyPage Component={PortalPage} />} />
         <Route path="workflows" element={<LazyPage Component={WorkflowsPage} />} />
-        <Route path="design-system" element={<LazyPage Component={DesignSystemPage} />} />
         <Route path="integracoes" element={<LazyPage Component={IntegracoesPage} />} />
         <Route path="banco-horas" element={<LazyPage Component={BancoHorasPage} />} />
         <Route path="relatorios" element={<LazyPage Component={RelatoriosPage} />} />

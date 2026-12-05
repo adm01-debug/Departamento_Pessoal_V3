@@ -118,6 +118,36 @@ describe('loggerService', () => {
     expect(callArg.p_contexto).toMatchObject({ email: '[REDACTED]', self: '[CIRCULAR]' });
   });
 
+  it('QA-047: redige a PII trabalhista do contexto (salario, conta, banco, PIS, RG)', async () => {
+    await loggerService.error('Falha ao salvar colaborador', {
+      salario_base: 1234,
+      conta: '98765-4',
+      agencia: '1234',
+      banco_nome: 'Banco X',
+      pis_pasep: '12345678901',
+      rg: 'MG-12.345.678',
+      ctps_numero: '123456',
+      pix_chave: 'fulano@example.com',
+      nome_completo: 'Fulano de Tal',
+    });
+
+    const bruto = JSON.stringify(mockRpc.mock.calls[0][1]);
+    for (const valor of ['1234', '98765-4', 'Banco X', '12345678901', 'MG-12.345.678', '123456', 'Fulano de Tal']) {
+      expect(bruto).not.toContain(valor);
+    }
+    expect(bruto).toContain('[REDACTED]');
+  });
+
+  it('QA-047: nao redige contexto tecnico legitimo (contador, banco de horas, conta de teste)', async () => {
+    await loggerService.error('Falha no banco de horas', {
+      contador: 3,
+      bancoDeHoras: 'pendente',
+    });
+
+    const ctx = mockRpc.mock.calls[0][1] as { p_contexto: Record<string, unknown> };
+    expect(ctx.p_contexto).toMatchObject({ contador: 3, bancoDeHoras: 'pendente' });
+  });
+
   it('keeps pre-auth logs local instead of calling a protected RPC', async () => {
     mockGetSession.mockResolvedValueOnce({ data: { session: null } });
 

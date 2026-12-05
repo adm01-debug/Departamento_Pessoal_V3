@@ -1,0 +1,136 @@
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { MemoryRouter } from 'react-router-dom';
+import UsuariosPage from '@/pages/UsuariosPage';
+
+const mocks = vi.hoisted(() => ({
+  rpc: vi.fn(),
+  convidar: vi.fn(),
+  desativar: vi.fn(),
+  toastSuccess: vi.fn(),
+  toastError: vi.fn(),
+}));
+
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: { rpc: mocks.rpc },
+}));
+
+vi.mock('@/contexts/EmpresaContext', () => ({
+  useEmpresa: () => ({ empresaAtualId: '11111111-1111-1111-1111-111111111111' }),
+}));
+
+vi.mock('@/services/edgeFunctionsService', () => ({
+  edgeFunctionsService: {
+    convidarUsuario: mocks.convidar,
+    desativarUsuario: mocks.desativar,
+  },
+}));
+
+vi.mock('sonner', () => ({
+  toast: { success: mocks.toastSuccess, error: mocks.toastError },
+}));
+
+vi.mock('@/components/PageTitle', () => ({
+  PageTitle: ({ title, actions }: { title: string; actions?: React.ReactNode }) => (
+    <header>
+      <h1>{title}</h1>
+      {actions}
+    </header>
+  ),
+}));
+
+const renderPage = () => {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false }, mutations: { retry: false } } });
+  return render(
+    <MemoryRouter>
+      <QueryClientProvider client={qc}>
+        <UsuariosPage />
+      </QueryClientProvider>
+    </MemoryRouter>
+  );
+};
+
+const PERFIS = [
+  { id: 'u1', nome: 'Ana Souza', telefone: '11999990000', role_display: 'RH' },
+  { id: 'u2', nome: 'Bruno Lima', telefone: null, role_display: 'Gestor' },
+];
+
+describe('UsuariosPage — convite e desativação', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.rpc.mockResolvedValue({ data: PERFIS, error: null });
+    mocks.convidar.mockResolvedValue({ user_id: 'u3' });
+    mocks.desativar.mockResolvedValue({ user_id: 'u2', bloqueado: true, papeis_removidos: ['gestor'] });
+  });
+
+  it('lista os usuários vindos de admin_list_profiles', async () => {
+    renderPage();
+    expect(await screen.findByText('Ana Souza')).toBeInTheDocument();
+    expect(screen.getByText('Bruno Lima')).toBeInTheDocument();
+    expect(mocks.rpc).toHaveBeenCalledWith('admin_list_profiles');
+  });
+
+  it('só deixa enviar o convite com e-mail válido', async () => {
+    renderPage();
+    await userEvent.click(screen.getByRole('button', { name: /Convidar usuário/i }));
+
+    const enviar = screen.getByRole('button', { name: /Enviar convite/i });
+    expect(enviar).toBeDisabled();
+
+    await userEvent.type(screen.getByLabelText('E-mail'), 'sem-arroba');
+    expect(enviar).toBeDisabled();
+
+    await userEvent.clear(screen.getByLabelText('E-mail'));
+    await userEvent.type(screen.getByLabelText('E-mail'), 'novo@empresa.com.br');
+    expect(enviar).toBeEnabled();
+  });
+
+  it('convida com a empresa atual e o perfil escolhido', async () => {
+    renderPage();
+    await userEvent.click(screen.getByRole('button', { name: /Convidar usuário/i }));
+    await userEvent.type(screen.getByLabelText('E-mail'), 'novo@empresa.com.br');
+
+    await userEvent.click(screen.getByRole('button', { name: /Enviar convite/i }));
+
+    await waitFor(() =>
+      expect(mocks.convidar).toHaveBeenCalledWith({
+        email: 'novo@empresa.com.br',
+        empresaId: '11111111-1111-1111-1111-111111111111',
+        role: 'gestor',
+      })
+    );
+    await waitFor(() => expect(mocks.toastSuccess).toHaveBeenCalledWith('Convite enviado'));
+  });
+
+  it('mostra o erro do servidor quando o convite falha', async () => {
+    mocks.convidar.mockRejectedValueOnce(new Error('Este e-mail já tem conta'));
+    renderPage();
+    await userEvent.click(screen.getByRole('button', { name: /Convidar usuário/i }));
+    await userEvent.type(screen.getByLabelText('E-mail'), 'existe@empresa.com.br');
+    await userEvent.click(screen.getByRole('button', { name: /Enviar convite/i }));
+
+    await waitFor(() => expect(mocks.toastError).toHaveBeenCalled());
+    expect(mocks.toastError.mock.calls[0][0]).toContain('já tem conta');
+  });
+
+  it('nada é desativado antes da confirmação', async () => {
+    renderPage();
+    await screen.findByText('Bruno Lima');
+    await userEvent.click(screen.getByRole('button', { name: /Desativar acesso de Bruno Lima/i }));
+
+    expect(await screen.findByText(/não conseguirá mais entrar no sistema/i)).toBeInTheDocument();
+    expect(mocks.desativar).not.toHaveBeenCalled();
+  });
+
+  it('desativa o acesso depois da confirmação', async () => {
+    renderPage();
+    await screen.findByText('Bruno Lima');
+    await userEvent.click(screen.getByRole('button', { name: /Desativar acesso de Bruno Lima/i }));
+    await userEvent.click(screen.getByRole('button', { name: /^Desativar acesso$/i }));
+
+    await waitFor(() => expect(mocks.desativar).toHaveBeenCalledWith({ userId: 'u2' }));
+    await waitFor(() => expect(mocks.toastSuccess).toHaveBeenCalledWith('Acesso desativado'));
+  });
+});

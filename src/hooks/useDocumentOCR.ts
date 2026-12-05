@@ -4,6 +4,12 @@ import { loggerService } from '@/services/loggerService';
 
 export type OCRResult = {
   valid: boolean;
+  /**
+   * Path do objeto no bucket `documentos-admissao` (`{empresa_id}/admissao/...`).
+   * A edge responde com ele desde a etapa 011; quem exibe o documento assina
+   * sob demanda -- nenhuma URL publica/salva em banco.
+   */
+  path?: string;
   confidence: number;
   /**
    * O arquivo chegou ao servidor? Sem separar isto de `valid`, um OCR que falha
@@ -56,6 +62,13 @@ export function useDocumentOCR() {
    * O envio passa pela edge function `admissao-publica` porque o candidato não
    * tem sessão: o Storage nega INSERT a `anon`, e desde o P0-004 o único
    * caminho sancionado é `service_role` depois de a função validar o token.
+   *
+   * Etapa 016 do QA: a leitura do arquivo (antes `getPublicUrl` num bucket
+   * privado, URL morta) e a assinatura de 300 s agora acontecem DENTRO da edge,
+   * em caminho `{empresa_id}/admissao/{admissao_id}/...`. O navegador nunca
+   * recebe URL publica nem URL assinada. O temporario `temp/...` deixou de
+   * existir: o objeto nasce no caminho definitivo e e removido pela propria edge
+   * se o registro no banco falhar (`cleanup_orphan`).
    */
   const processDocument = async (file: File, docType: string, token: string): Promise<OCRResult> => {
     setIsProcessing(true);
@@ -75,8 +88,10 @@ export function useDocumentOCR() {
 
       if (error) throw error;
 
+      const path = (data as { path?: string } | null)?.path;
+
       if (!ocrDocType) {
-        return { uploaded: true, valid: true, confidence: 0 };
+        return { uploaded: true, valid: true, confidence: 0, ...(path ? { path } : {}) };
       }
 
       const ocr = (data as { ocr?: Partial<OCRResult> | null } | null)?.ocr ?? null;
@@ -86,6 +101,7 @@ export function useDocumentOCR() {
         valid: ocr?.valid ?? false,
         confidence: ocr?.confidence ?? 0,
         extractedData: ocr?.extractedData,
+        ...(path ? { path } : {}),
         error: ocr?.valid ? undefined : (ocr?.error ?? 'Não foi possível validar o documento automaticamente.'),
       };
     } catch (err: unknown) {

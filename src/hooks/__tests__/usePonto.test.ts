@@ -4,8 +4,14 @@ import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const {
-  mockListar, mockBuscarRegistroHoje, mockRegistrar, mockValidarBiometria,
-  mockToastSuccess, mockToastError,
+  mockListar,
+  mockBuscarRegistroHoje,
+  mockRegistrar,
+  mockValidarBiometria,
+  mockToastSuccess,
+  mockToastError,
+  mockToastInfo,
+  mockToastWarning,
 } = vi.hoisted(() => ({
   mockListar: vi.fn(),
   mockBuscarRegistroHoje: vi.fn(),
@@ -13,6 +19,8 @@ const {
   mockValidarBiometria: vi.fn(),
   mockToastSuccess: vi.fn(),
   mockToastError: vi.fn(),
+  mockToastInfo: vi.fn(),
+  mockToastWarning: vi.fn(),
 }));
 
 vi.mock('@/services/pontosService', () => ({
@@ -29,7 +37,7 @@ vi.mock('@/contexts/EmpresaContext', () => ({
 }));
 
 vi.mock('sonner', () => ({
-  toast: { success: mockToastSuccess, error: mockToastError },
+  toast: { success: mockToastSuccess, error: mockToastError, info: mockToastInfo, warning: mockToastWarning },
 }));
 
 import { usePonto } from '../usePonto';
@@ -84,6 +92,26 @@ describe('usePonto', () => {
     await waitFor(() => expect(mockToastSuccess).toHaveBeenCalledWith('Ponto registrado com sucesso!'));
   });
 
+  it('QA-043: com foto, avisa pendencia de conferencia e nunca afirma validacao', async () => {
+    mockRegistrar.mockResolvedValue({ id: 'p1', tipo: 'entrada' });
+    mockValidarBiometria.mockResolvedValue({
+      status: 'pendente',
+      verificadoAutomaticamente: false,
+      requerConferenciaHumana: true,
+      message: 'Foto registrada para conferencia humana.',
+    });
+    const { result } = renderHook(() => usePonto('col-1'), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    await act(async () => {
+      await result.current.registrarPonto({ tipo: 'entrada', colaboradorId: 'col-1', foto_base64: 'img' });
+    });
+
+    await waitFor(() => expect(mockToastInfo).toHaveBeenCalledWith('Foto registrada para conferencia humana.'));
+    expect(mockToastSuccess).not.toHaveBeenCalledWith(expect.stringMatching(/biometria/i));
+    expect(mockToastError).not.toHaveBeenCalledWith(expect.stringMatching(/biom/i));
+  });
+
   it('registrarPonto shows error toast on failure', async () => {
     mockRegistrar.mockRejectedValue(new Error('GPS error'));
     const { result } = renderHook(() => usePonto('col-1'), { wrapper });
@@ -93,9 +121,7 @@ describe('usePonto', () => {
       await result.current.registrarPonto({ tipo: 'entrada', colaboradorId: 'col-1' }).catch(() => {});
     });
 
-    await waitFor(() =>
-      expect(mockToastError).toHaveBeenCalledWith(expect.stringContaining('GPS error'))
-    );
+    await waitFor(() => expect(mockToastError).toHaveBeenCalledWith(expect.stringContaining('GPS error')));
   });
 
   it('exposes isRegistering state', () => {

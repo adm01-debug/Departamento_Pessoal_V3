@@ -15,6 +15,8 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { enforceOrigin, getCorsHeaders, handlePreflight, parseJsonBody } from '../_shared/contract.ts';
+import { tryWrite } from '../_shared/db-write.ts';
+import { fecharLogComErro } from './fecharLog.ts';
 
 const CHUNK = 500;
 const MAX_COLABS = 10_000;
@@ -94,6 +96,11 @@ serve(async (req: Request): Promise<Response> => {
   if (forbiddenOrigin) return forbiddenOrigin;
   if (req.method !== 'POST') return json(req, { success: false, error: 'Method not allowed' }, 405);
 
+  // Id do log de execução; o catch usa para nenhum caminho terminar em
+  // 'PROCESSANDO' (etapa 199 do QA). Fica fora do try de propósito: precisa
+  // existir também no catch.
+  let logId: string | null = null;
+
   try {
     const csrf = await verifyCsrf(req.clone());
     if (!csrf.ok) return csrf.response!;
@@ -144,7 +151,6 @@ serve(async (req: Request): Promise<Response> => {
 
     const dataLimite = ultimoDiaCompetencia(competencia);
     const startTime = Date.now();
-
     // Regime tributário da empresa define a alíquota de encargos da provisão.
     const { data: empresa, error: empresaErr } = await supabase
       .from('empresas')
@@ -198,7 +204,7 @@ serve(async (req: Request): Promise<Response> => {
     }
 
     // Iniciar log
-    const { data: logEntry } = await supabase
+    const logInicio = await tryWrite('provisao_logs:insert', supabase
       .from('provisao_logs')
       .insert({
         empresa_id,
@@ -208,7 +214,11 @@ serve(async (req: Request): Promise<Response> => {
         metadados: { start_time: new Date().toISOString(), user_id: userId },
       })
       .select()
-      .single();
+      .single());
+    // Etapa 199 do QA (ER-23): o log é opcional (sem ele o cálculo segue),
+    // mas nunca em silêncio — a tela deixaria de registrar a execução.
+    const logEntry = logInicio.data;
+    logId = logEntry?.id ?? null;
 
     // Chunked fetch + agregação em BigInt
     type Prov = {
@@ -333,6 +343,9 @@ serve(async (req: Request): Promise<Response> => {
     return json(req, { success: true, ...consolidado, hash_sha256: hash, registros: provisoes.length });
   } catch (error: unknown) {
     try { captureException(error, { fn: 'calcular-provisoes' }); } catch { /* noop */ }
+    // Fechar o log: sem isto a linha ficava em 'PROCESSANDO' para sempre e a
+    // tela não distinguia cálculo travado de cálculo que falhou.
+    await fecharLogComErro(logId, error);
     return json(req, { success: false, error: 'Erro interno ao calcular provisões', code: 'INTERNAL_SERVER_ERROR' }, 500);
   }
 });

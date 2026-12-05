@@ -7,6 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { EmptyList } from '@/components/ui/empty-state';
 import { Spinner } from '@/components/ui/spinner';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import {
   Dialog,
@@ -133,7 +134,7 @@ export default function DocumentosPage() {
       return;
     }
     try {
-      validateUploadFile(file, { maxSizeMB: 10 });
+      await validateUploadFile(file, { maxSizeMB: 10 });
     } catch (e: unknown) {
       toast.error(safeErrorMessage(e, 'Arquivo inválido.'));
       return;
@@ -437,15 +438,22 @@ export default function DocumentosPage() {
                         >
                           <Download className="h-4 w-4" />
                         </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="rounded-xl hover:bg-destructive/10"
-                          onClick={() => deleteMutation.mutate(doc)}
-                          title="Excluir"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
+                        <ConfirmDialog
+                          trigger={
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="rounded-xl hover:bg-destructive/10"
+                              title="Excluir"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          }
+                          titulo={`Excluir o documento ${doc.nome || doc.nome_arquivo || ''}?`}
+                          descricao="O arquivo também é apagado do cofre de documentos e não há como desfazer."
+                          onConfirm={() => deleteMutation.mutateAsync(doc)}
+                          pendente={deleteMutation.isPending}
+                        />
                       </div>
                     </TableCell>
                   </TableRow>

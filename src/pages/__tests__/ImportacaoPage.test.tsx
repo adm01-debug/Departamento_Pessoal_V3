@@ -29,6 +29,9 @@ const { supabaseSelectResult, insertMock } = vi.hoisted(() => ({
 }));
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
+    // A deteccao de CPF duplicado passou a ler pelo RPC de RH (a view
+    // mascara o CPF). O mock devolve o mesmo resultado das duas formas.
+    rpc: async () => supabaseSelectResult,
     from: () => ({
       select: () => ({ eq: async () => supabaseSelectResult }),
       insert: (payload: unknown) => insertMock(payload),

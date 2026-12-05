@@ -364,7 +364,7 @@ export async function buscarJornadaDoColaborador(
   // gerados — mesmo motivo pelo qual `admissaoService.concluir` grava nela com
   // `as never`. O cast é só para a leitura desta coluna.
   const { data: colaborador, error: erroColaborador } = await (supabase as unknown as SupabaseClient)
-    .from('colaboradores')
+    .from('v_colaboradores_pii_projetada')
     .select('cpf, metadata')
     .eq('id', colaboradorId)
     .eq('empresa_id', empresaId)

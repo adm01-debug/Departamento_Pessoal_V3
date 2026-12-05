@@ -20,11 +20,24 @@ vi.mock('recharts', () => ({
   Area: () => null,
 }));
 
-vi.mock('framer-motion', () => ({
-  motion: {
-    div: ({ children, ...props }: { children?: ReactNode; [key: string]: unknown }) => <div {...props}>{children}</div>,
-  },
-}));
+vi.mock('framer-motion', () => {
+  const MotionStub = ({ children, ...props }: { children?: ReactNode; [key: string]: unknown }) => (
+    <div {...props}>{children}</div>
+  );
+  return {
+    motion: {
+      div: MotionStub,
+      circle: ({ children, ...props }: { children?: ReactNode; [key: string]: unknown }) => (
+        <div {...props}>{children}</div>
+      ),
+      svg: ({ children, ...props }: { children?: ReactNode; [key: string]: unknown }) => (
+        <div {...props}>{children}</div>
+      ),
+    },
+    useInView: () => true,
+    useReducedMotion: () => true,
+  };
+});
 
 import { GestaoPontoAnalytics } from '../ponto/GestaoPontoAnalytics';
 import type { Tables } from '@/integrations/supabase/types';

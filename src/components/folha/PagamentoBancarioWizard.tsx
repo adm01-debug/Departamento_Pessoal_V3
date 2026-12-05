@@ -17,17 +17,31 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
   const [method, setMethod] = useState<'cnab' | 'pix' | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const { empresaAtual } = useEmpresas();
+  const pagamentoViaEdge = import.meta.env.VITE_PAGAMENTO_VIA_EDGE === 'true';
 
   const handleProcess = async () => {
     if (!method || !folhaId || !empresaAtual?.id) return;
     setIsProcessing(true);
 
     try {
+      // QA-070: com a flag ligada o PIX não baixa arquivo — cria o lote e fica
+      // aguardando a aprovação de outro responsável (a tela de aprovação é o
+      // CNABDialog, que libera o CSV depois de aprovado).
+      if (method === 'pix' && pagamentoViaEdge) {
+        await cnabService.criarLotePixViaEdge(empresaAtual.id, folhaId);
+        setCurrentStep(4);
+        toast.success('Lote PIX criado e enviado para aprovação de outro responsável.');
+        return;
+      }
+
       let content = '';
       if (method === 'pix') {
         content = await cnabService.generatePIXBatch(empresaAtual.id, folhaId);
       } else {
-        content = await cnabService.generateCNAB240(empresaAtual.id, folhaId);
+        content =
+          import.meta.env.VITE_PAGAMENTO_VIA_EDGE === 'true'
+            ? await cnabService.generateCNAB240ViaEdge(empresaAtual.id, folhaId)
+            : await cnabService.generateCNAB240(empresaAtual.id, folhaId);
       }
 
       // O lote contém dados bancários de TODOS os colaboradores da folha
@@ -198,6 +212,28 @@ export function PagamentoBancarioWizard({ folhaId }: { folhaId?: string }) {
                     </div>
                   </>
                 )}
+              </motion.div>
+            )}
+
+            {currentStep === 4 && (
+              <motion.div
+                key="step4"
+                initial={{ opacity: 0, scale: 0.95 }}
+                animate={{ opacity: 1, scale: 1 }}
+                className="flex flex-col items-center justify-center py-6 text-center"
+              >
+                <div className="p-5 rounded-full bg-amber-500/10 text-amber-600 mb-4 border-2 border-amber-500/20">
+                  <ShieldCheck className="h-12 w-12" />
+                </div>
+                <h3 className="text-xl font-display font-bold">Lote aguardando aprovação</h3>
+                <p className="text-sm text-muted-foreground mt-2 mb-8">
+                  O lote PIX foi registrado, mas o arquivo só é liberado depois que outro responsável de RH com
+                  verificação em duas etapas aprovar. Você encontra a aprovação em "Exportar Bancário".
+                </p>
+
+                <Button className="w-full rounded-xl" onClick={() => setIsOpen(false)}>
+                  Finalizar
+                </Button>
               </motion.div>
             )}
 

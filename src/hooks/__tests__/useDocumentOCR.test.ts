@@ -104,7 +104,9 @@ describe('useDocumentOCR', () => {
     });
 
     expect(lastFormData().get('ocr')).toBeNull();
-    expect(ocr).toEqual({ uploaded: true, valid: true, confidence: 0 });
+    // O path do objeto volta para a tela (etapa 011/016): e com ele que quem
+    // exibe o documento assina sob demanda, sem URL publica.
+    expect(ocr).toEqual({ uploaded: true, valid: true, confidence: 0, path: 'admissao_1/rg_1.pdf' });
   });
 
   it('traduz o tipo da UI para o tipo aceito pelo OCR', async () => {
@@ -127,7 +129,7 @@ describe('useDocumentOCR', () => {
     });
 
     expect(lastFormData().get('ocr')).toBeNull();
-    expect(ocr).toEqual({ uploaded: true, valid: true, confidence: 0 });
+    expect(ocr).toEqual({ uploaded: true, valid: true, confidence: 0, path: 'admissao_1/foto_1.jpg' });
   });
 
   it('returns OCR data on success', async () => {

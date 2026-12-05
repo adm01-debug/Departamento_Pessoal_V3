@@ -114,7 +114,7 @@ export async function criarContaBancaria(
   // Confirma que o colaborador realmente pertence à empresa informada antes
   // de inserir — nunca confia apenas no que a UI enviou.
   const { data: colaborador, error: colaboradorError } = await supabase
-    .from('colaboradores')
+    .from('v_colaboradores_pii_projetada')
     .select('id, empresa_id')
     .eq('id', colaboradorId)
     .maybeSingle();

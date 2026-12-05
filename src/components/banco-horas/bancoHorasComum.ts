@@ -42,6 +42,215 @@ import { formatarHoras } from '@/components/horas-extras/horasExtrasComum';
 import { parsePgIntervalToHours } from '@/utils/pgInterval';
 
 /* ──────────────────────────────────────────────────────────────────────────
+ * CLT art. 59 §3º — CRÉDITO POR NATUREZA, VENCIMENTO E TETO
+ *
+ * O acordo de banco de horas (`banco_horas_config`) tem `prazo_meses` e
+ * `saldo_maximo_horas` gravados pela tela de configuração, mas NADA os aplicava:
+ * não existe trigger, RPC nem cálculo que leia esses campos — o crédito ficava
+ * eterno e o teto nunca era respeitado. As funções abaixo são a regra, em código
+ * puro, para que a tela e os testes usem a MESMA leitura.
+ *
+ * Regra (CLT art. 59 §2º e §3º):
+ *   • o acordo escrito é de no máximo 6 meses para compensação; até 12 meses
+ *     exige convenção/acordo coletivo. `prazo_meses` ausente = 6.
+ *   • o que NÃO foi compensado dentro do prazo vence e é devido como hora extra
+ *     — o crédito não pode virar depósito passivo perpétuo na empresa.
+ *   • `saldo_maximo_horas` é o teto do crédito acumulado; o excedente não pode
+ *     continuar acumulando e é marcado para pagamento.
+ *
+ * Compensação é FIFO: o débito consome primeiro o crédito MAIS ANTIGO (o que
+ * vence antes), nunca o mais recente — é o que evita "vencer" crédito que já
+ * poderia ter sido compensado.
+ * ────────────────────────────────────────────────────────────────────────── */
+
+/** Prazo legal do acordo quando a empresa não configura: 6 meses (art. 59 §2º). */
+export const PRAZO_PADRAO_MESES = 6;
+
+/** Parâmetros do acordo de banco de horas da empresa (`banco_horas_config`). */
+export interface ConfigBancoHoras {
+  prazo_meses?: number | null;
+  saldo_maximo_horas?: number | null;
+}
+
+/** Um crédito com o quanto dele já foi compensado e quando vence. */
+export interface CreditoEmAberto {
+  data: string;
+  /** Horas do crédito ainda não compensadas. */
+  horas: number;
+  /** `YYYY-MM-DD` do vencimento (data do crédito + `prazo_meses`). */
+  venceEm: string;
+  /** Já passou do vencimento na data de referência. */
+  vencido: boolean;
+}
+
+export interface ApuracaoBancoHoras {
+  /** Crédito ainda vivo (não vencido) que pode ser compensado. */
+  saldoDisponivel: number;
+  /** Crédito vencido — é devido como hora extra, não pode mais ser compensado. */
+  saldoVencido: number;
+  /** Excedente do teto — devido como hora extra. */
+  saldoAcimaDoTeto: number;
+  /** Horas a pagar = vencido + acima do teto (nunca contadas duas vezes). */
+  horasAPagar: number;
+  /** Créditos em aberto, do mais antigo para o mais novo. */
+  creditos: CreditoEmAberto[];
+  /** Config efetivamente aplicada. */
+  prazoMeses: number;
+  teto: number | null;
+}
+
+/** `YYYY-MM-DD` + N meses, no último dia do mês quando o dia não existe (31/01 + 1 = 28/02). */
+export function somarMeses(iso: string, meses: number): string {
+  const data = (iso ?? '').slice(0, 10);
+  if (!data) return '';
+  const [ano, mes, dia] = data.split('-').map(Number);
+  if (!ano || !mes || !dia) return '';
+  const alvoMes = mes - 1 + Math.trunc(meses);
+  const alvoAno = ano + Math.floor(alvoMes / 12);
+  const mesFinal = ((alvoMes % 12) + 12) % 12;
+  const ultimoDia = new Date(Date.UTC(alvoAno, mesFinal + 1, 0)).getUTCDate();
+  const diaFinal = Math.min(dia, ultimoDia);
+  const dois = (n: number) => String(n).padStart(2, '0');
+  return `${alvoAno}-${dois(mesFinal + 1)}-${dois(diaFinal)}`;
+}
+
+/**
+ * Apura o crédito de um colaborador na data de referência, aplicando FIFO,
+ * vencimento por `prazo_meses` e teto por `saldo_maximo_horas`.
+ *
+ * `registros` deve conter só os lançamentos DESSE colaborador. Os registros são
+ * ordenados por `data` (desempate por `created_at`) antes da compensação.
+ * `hoje` é `YYYY-MM-DD` — parâmetro explícito para o teste não apodrecer.
+ */
+export function apurarBancoHoras(
+  registros: readonly RegistroBancoHoras[],
+  config: ConfigBancoHoras | null | undefined,
+  hoje: string
+): ApuracaoBancoHoras {
+  const prazoInformado = Number(config?.prazo_meses);
+  const prazoMeses =
+    Number.isFinite(prazoInformado) && prazoInformado > 0 ? Math.trunc(prazoInformado) : PRAZO_PADRAO_MESES;
+  const tetoInformado = Number(config?.saldo_maximo_horas);
+  const teto = Number.isFinite(tetoInformado) && tetoInformado > 0 ? tetoInformado : null;
+  const referencia = (hoje ?? '').slice(0, 10);
+
+  // `dataDoRegistro` devolve dd/mm/aaaa (rótulo); aqui a ordem é cronológica,
+  // então a chave é o ISO cru da coluna `date`.
+  const isoDe = (r: RegistroBancoHoras) => String(r.data ?? '').slice(0, 10);
+  const ordenados = [...registros].sort((a, b) => {
+    const data = isoDe(a).localeCompare(isoDe(b));
+    if (data !== 0) return data;
+    return String(a.created_at ?? '').localeCompare(String(b.created_at ?? ''));
+  });
+
+  const creditos: CreditoEmAberto[] = [];
+  const debitos: number[] = [];
+  for (const registro of ordenados) {
+    const horas = horasDoRegistro(registro);
+    if (!horas) continue;
+    if (tipoDoRegistro(registro) === 'credito') {
+      const data = isoDe(registro);
+      creditos.push({ data, horas, venceEm: somarMeses(data, prazoMeses), vencido: false });
+    } else {
+      debitos.push(horas);
+    }
+  }
+
+  // FIFO: cada débito consome o crédito mais antigo com saldo.
+  for (const debito of debitos) {
+    let restante = debito;
+    for (const credito of creditos) {
+      if (restante <= 0) break;
+      if (credito.horas <= 0) continue;
+      const consumido = Math.min(credito.horas, restante);
+      credito.horas = Number((credito.horas - consumido).toFixed(4));
+      restante = Number((restante - consumido).toFixed(4));
+    }
+    // Débito sem crédito (saldo negativo) não gera lançamento aqui: a dívida do
+    // colaborador é lida pelo `saldo_atual`, não pela apuração de crédito.
+  }
+
+  for (const credito of creditos) {
+    credito.vencido = Boolean(referencia) && Boolean(credito.venceEm) && credito.venceEm < referencia;
+  }
+
+  const vivos = creditos.filter((c) => !c.vencido && c.horas > 0);
+  const saldoDisponivelBruto = Number(vivos.reduce((t, c) => t + c.horas, 0).toFixed(4));
+  const saldoVencido = Number(
+    creditos
+      .filter((c) => c.vencido)
+      .reduce((t, c) => t + c.horas, 0)
+      .toFixed(4)
+  );
+
+  // Teto só morde o crédito vivo; vencido já é devido e não é contado de novo.
+  const excedente = teto === null ? 0 : Math.max(saldoDisponivelBruto - teto, 0);
+  const saldoDisponivel = Number((saldoDisponivelBruto - excedente).toFixed(4));
+  const saldoAcimaDoTeto = Number(excedente.toFixed(4));
+
+  return {
+    saldoDisponivel,
+    saldoVencido,
+    saldoAcimaDoTeto,
+    horasAPagar: Number((saldoVencido + saldoAcimaDoTeto).toFixed(4)),
+    creditos: creditos.filter((c) => c.horas > 0),
+    prazoMeses,
+    teto,
+  };
+}
+
+/** Apuração de um colaborador, já com quem ele é — é o que a tela lista. */
+export interface ApuracaoDoColaborador extends ApuracaoBancoHoras {
+  id: string;
+  nome: string;
+  departamento: string;
+}
+
+/**
+ * Apura CADA colaborador presente na base carregada, na data de referência.
+ * Mesma chave de agrupamento de `saldosPorColaborador`. Devolve só quem tem
+ * algo a pagar (vencido ou acima do teto), do maior valor para o menor.
+ */
+export function apuracoesComVencimento(
+  registros: readonly RegistroBancoHoras[],
+  config: ConfigBancoHoras | null | undefined,
+  hoje: string
+): ApuracaoDoColaborador[] {
+  const grupos = new Map<string, RegistroBancoHoras[]>();
+  for (const registro of registros) {
+    const chave = chaveDoColaborador(registro);
+    const lista = grupos.get(chave);
+    if (lista) lista.push(registro);
+    else grupos.set(chave, [registro]);
+  }
+
+  const resultado: ApuracaoDoColaborador[] = [];
+  for (const [id, doColaborador] of grupos) {
+    const apuracao = apurarBancoHoras(doColaborador, config, hoje);
+    if (apuracao.horasAPagar <= 0) continue;
+    const referenciaRegistro = doColaborador[doColaborador.length - 1];
+    resultado.push({
+      ...apuracao,
+      id,
+      nome: nomeDoColaborador(referenciaRegistro),
+      departamento: departamentoDoColaborador(referenciaRegistro),
+    });
+  }
+
+  return resultado.sort((a, b) => b.horasAPagar - a.horasAPagar || a.nome.localeCompare(b.nome, 'pt-BR'));
+}
+
+/** Total vencido da empresa — alimenta o resumo do card. */
+export function totalHorasAPagar(apuracoes: readonly ApuracaoBancoHoras[]): number {
+  return Number(apuracoes.reduce((total, a) => total + a.horasAPagar, 0).toFixed(4));
+}
+
+/** Rótulo curto do que a configuração aplicou, para a tela explicar a conta. */
+export function rotuloPrazoBancoHoras(prazoMeses: number): string {
+  return prazoMeses === 1 ? '1 mês' : `${prazoMeses} meses`;
+}
+
+/* ──────────────────────────────────────────────────────────────────────────
  * TIPOS
  * ────────────────────────────────────────────────────────────────────────── */
 

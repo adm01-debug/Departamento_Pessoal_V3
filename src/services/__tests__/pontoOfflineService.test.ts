@@ -302,3 +302,53 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
     expect(pontoOfflineService.getQueueSize()).toBe(1);
   });
 });
+
+describe('QA 314 (CEN-23) — fila offline é fatidada em lotes de 100', () => {
+  it('250 registros: 3 chamadas (100, 100, 50) na ordem e synced somado', async () => {
+    for (let i = 0; i < 250; i++) {
+      await pontoOfflineService.queueRegistro({
+        ...baseReg,
+        timestamp: new Date(Date.UTC(2026, 0, 1, 8, 0, i)).toISOString(),
+      });
+    }
+    const invoke = await mockInvoke();
+    invoke.mockReset();
+    invoke.mockImplementation(async (_fn: string, opts: { body: { registros: unknown[] } }) => ({
+      data: { success: true, success_count: opts.body.registros.length, error_count: 0 },
+      error: null,
+    }));
+
+    const r = await pontoOfflineService.syncOfflineQueue();
+
+    expect(invoke).toHaveBeenCalledTimes(3);
+    const tamanhos = invoke.mock.calls.map((c) => (c[1] as { body: { registros: unknown[] } }).body.registros.length);
+    expect(tamanhos).toEqual([100, 100, 50]);
+    expect(r.synced).toBe(250);
+    expect(r.errors).toBe(0);
+    expect(pontoOfflineService.getQueueSize()).toBe(0);
+  });
+
+  it('falha de transporte na 2ª fatia preserva as fatias não enviadas', async () => {
+    for (let i = 0; i < 250; i++) {
+      await pontoOfflineService.queueRegistro({
+        ...baseReg,
+        timestamp: new Date(Date.UTC(2026, 0, 2, 8, 0, i)).toISOString(),
+      });
+    }
+    const invoke = await mockInvoke();
+    invoke.mockReset();
+    invoke
+      .mockImplementationOnce(async (_fn: string, opts: { body: { registros: unknown[] } }) => ({
+        data: { success: true, success_count: opts.body.registros.length, error_count: 0 },
+        error: null,
+      }))
+      .mockResolvedValueOnce({ data: null, error: { message: 'offline' } });
+
+    const r = await pontoOfflineService.syncOfflineQueue();
+
+    expect(invoke).toHaveBeenCalledTimes(2);
+    expect(r.synced).toBe(100);
+    expect(r.errors).toBe(150);
+    expect(pontoOfflineService.getQueueSize()).toBe(150);
+  });
+});

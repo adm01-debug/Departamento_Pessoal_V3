@@ -19,10 +19,11 @@
  * ============================================================================
  */
 import type { MotionProps } from 'framer-motion';
+import { BARRA_PROGRESSO_DURACAO_S } from '@/components/ui/progressMotion';
 import { limitarPercentual } from './desempenhoComum';
 
 /** Duração do preenchimento — mesmo valor de "Amplitude de Liderança". */
-export const BARRA_DURACAO_S = 0.6;
+export const BARRA_DURACAO_S = BARRA_PROGRESSO_DURACAO_S;
 /** Atraso da PRIMEIRA barra da lista (as seguintes entram em cascata). */
 export const BARRA_ATRASO_S = 0.15;
 /** Passo da cascata entre uma barra e a seguinte — o stagger da referência. */

@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Spinner } from '@/components/ui/spinner';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { ScrollText, Search, Download, Calendar, User, Tag, Filter } from 'lucide-react';
 import { auditoriaService } from '@/services/auditoriaService';
 import { format } from 'date-fns';
@@ -18,7 +19,12 @@ export function GlobalAuditLogTab() {
   const [search, setSearch] = useState('');
   const [tabelaFilter, setTabelaFilter] = useState('todas');
 
-  const { data: logs = [], isLoading } = useQuery({
+  const {
+    data: logs = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['global-audit-logs', tabelaFilter],
     queryFn: () =>
       auditoriaService.listarTrilha({
@@ -110,6 +116,15 @@ export function GlobalAuditLogTab() {
             {isLoading ? (
               <div className="p-12 flex justify-center">
                 <Spinner size="lg" />
+              </div>
+            ) : isError ? (
+              <div className="p-8">
+                <EstadoErroConsulta
+                  data-testid="auditoria-global-erro"
+                  titulo="Não foi possível carregar o log global de auditoria"
+                  descricao="A trilha não chegou. 'Nenhum registro' aqui seria uma afirmação falsa sobre o que aconteceu no sistema."
+                  onTentarNovamente={() => void refetch()}
+                />
               </div>
             ) : (
               <Table>

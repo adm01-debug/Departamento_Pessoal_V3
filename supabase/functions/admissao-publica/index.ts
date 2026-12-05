@@ -3,9 +3,10 @@ import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { createErrorResponse, getCorsHeaders, handlePreflight, enforceOrigin } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
+import { checkRateLimit, rateLimitResponse, exigirBancoDePie } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import { isOcrDocType, OCR_FALLBACK_ERROR, runDocumentOcr, type OcrDocType } from '../_shared/ocr.ts';
+import { sha256Hex } from '../_shared/integrityHash.ts';
 
 /**
  * admissao-publica — upload de documentos do portal público /contratacao.
@@ -47,6 +48,9 @@ serve(async (req: Request): Promise<Response> => {
 
     const ip = getClientIp(req);
     const rl = await checkRateLimit(supabase, { key: `admissao-publica:${ip}`, limit: 30, windowSec: 60 });
+    // Fail-closed: rota anonima, sem banco nao ha freio compartilhado.
+    const indisponivel = exigirBancoDePie(rl, req);
+    if (indisponivel) return indisponivel;
     if (!rl.allowed) return rateLimitResponse(rl, req);
 
     const form = await req.formData().catch(() => null);
@@ -87,22 +91,35 @@ serve(async (req: Request): Promise<Response> => {
       ocrDocType = docType;
     }
 
-    // Valida o token exatamente como public._admissao_token_row:
-    // match exato + não expirado (NULL = legado sem expiração).
+    // Valida o token pelo hash (QA-038): a coluna em claro só existe nas linhas
+    // legadas, que o backfill da migration 20261203280000 já cobriu. Consultar
+    // por token_hash usa o índice único e mantém o valor fora dos planos/logs.
+    // `admissoes(empresa_id)` entra aqui porque o path do objeto precisa
+    // começar pelo empresa_id: as policies do bucket `documentos` só liberam
+    // leitura quando o primeiro segmento é o uuid da empresa
+    // (public.storage_path_empresa_id em 20261117193000). Com o prefixo
+    // `admissao_<uuid>`, o RH não conseguia abrir nada do que o candidato
+    // enviava — o upload passava só porque esta função usa service_role.
     const { data: tokenRow, error: tokenErr } = await supabase
       .from('admissao_tokens')
-      .select('id, admissao_id, data_expiracao')
-      .eq('token', token)
+      .select('id, admissao_id, data_expiracao, token_hash, admissoes(empresa_id)')
+      .eq('token_hash', await sha256Hex(token))
       .maybeSingle();
 
-    if (tokenErr || !tokenRow) {
+    // Sem token_hash o índice único não casa nada: trata como token inválido em
+    // vez de cair numa varredura em claro.
+    if (tokenErr || !tokenRow || !tokenRow.token_hash) {
       return createErrorResponse('Token inválido ou expirado', 401, 'INVALID_TOKEN', undefined, req);
     }
     if (tokenRow.data_expiracao && new Date(tokenRow.data_expiracao).getTime() <= Date.now()) {
       return createErrorResponse('Token inválido ou expirado', 401, 'INVALID_TOKEN', undefined, req);
     }
 
-    const storagePath = `admissao_${tokenRow.admissao_id}/${tipo}_${Date.now()}.${ext}`;
+    const empresaId = (tokenRow.admissoes as { empresa_id: string }[] | null)?.[0]?.empresa_id;
+    if (!empresaId) {
+      return createErrorResponse('Admissão sem empresa vinculada', 409, 'ADMISSAO_SEM_EMPRESA', undefined, req);
+    }
+    const storagePath = `${empresaId}/admissao/${tokenRow.admissao_id}/${tipo}_${Date.now()}.${ext}`;
     const { error: uploadErr } = await supabase.storage
       .from(BUCKET)
       .upload(storagePath, file, { contentType: file.type || 'application/octet-stream', upsert: false });
@@ -153,7 +170,12 @@ serve(async (req: Request): Promise<Response> => {
           });
           ocr = { valid: false, confidence: 0, error: OCR_FALLBACK_ERROR };
         } else {
-          const run = await runDocumentOcr(signed.signedUrl, ocrDocType);
+          // QA-044: portal anonimo — a trilha grava o envio sem usuario, mas
+          // nunca o conteudo (nome, CPF, base64 ou URL assinada).
+          const run = await runDocumentOcr(signed.signedUrl, ocrDocType, {
+            admin: supabase,
+            envio: {},
+          });
           ocr = run.ok ? run.result : { valid: false, confidence: 0, error: run.error };
         }
       } catch (ocrErr) {

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { queryClient } from '@/lib/queryClient';
-import { IDLE_ACTIVITY_KEY, limparSessaoLocal } from '@/lib/sessaoLocal';
+import { IDLE_ACTIVITY_KEY, limparSessaoLocalComSync } from '@/lib/sessaoLocal';
 
 const INACTIVITY_LIMIT_MS = 30 * 60 * 1000; // 30 minutes
 const CHECK_INTERVAL_MS = 60 * 1000; // check every minute
@@ -78,6 +78,7 @@ export function useSessionTimeout() {
       if (!session) return;
 
       logoutInProgressRef.current = true;
+      await queryClient.removeQueries();
       queryClient.clear();
 
       // Tenta revogar a sessão no servidor, mas não deixa uma falha de rede
@@ -87,9 +88,10 @@ export function useSessionTimeout() {
         new Promise<void>((resolve) => window.setTimeout(resolve, SIGN_OUT_TIMEOUT_MS)),
       ]);
 
-      // Remove somente token/verifier do Supabase e fingerprint — nunca
-      // localStorage.clear(), que apagaria rascunhos e a fila offline do ponto.
-      limparSessaoLocal();
+      // Remove token/verifier do Supabase, fingerprint e a fila offline do
+      // ponto (GPS e foto de rosto do colaborador anterior no quiosque).
+      // Sincroniza antes, com prazo curto, para não perder batida pendente.
+      await limparSessaoLocalComSync();
       window.location.replace('/login?reason=idle_timeout');
     }, CHECK_INTERVAL_MS);
 

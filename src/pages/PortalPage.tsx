@@ -17,6 +17,9 @@ import { PortalDocumentosTab } from '@/components/portal/PortalDocumentosTab';
 import { PortalMeusDadosTab } from '@/components/portal/PortalMeusDadosTab';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { useColaboradorVinculo } from '@/hooks/useColaboradorVinculo';
+import { unwrap, unwrapNullable, type SupabaseErro } from '@/lib/supabaseResult';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
+import { PortalSkeleton } from '@/components/portal/PortalSkeleton';
 
 /**
  * Carrega o painel do colaborador SEMPRE ancorado em três eixos:
@@ -94,7 +97,7 @@ function usePortalCompleto(userId: string | undefined, colaboradorId: string | n
             .eq('ativo', true)
             .order('created_at', { ascending: false })
             .limit(5)
-        : Promise.resolve({ data: [] });
+        : Promise.resolve({ data: [], error: null });
 
       const [base, colab, comunicadosRes] = await Promise.all([
         Promise.all(basePromises),
@@ -102,7 +105,12 @@ function usePortalCompleto(userId: string | undefined, colaboradorId: string | n
         comunicadosPromise,
       ]);
 
-      const [{ data: profile }, { data: notificacoes }] = base;
+      // Etapa 074: erro do PostgREST não pode virar "você não tem holerite".
+      // unwrap/unwrapNullable lança, a query rejeita e a tela mostra que não
+      // carregou — em vez de uma tela montada e vazia.
+      const [profileRes, notificacoesRes] = base;
+      const profile = unwrapNullable(profileRes, 'portal:perfil');
+      const notificacoes = unwrap(notificacoesRes, 'portal:notificacoes');
       type PontoHoje = Pick<
         Tables<'registros_ponto'>,
         'entrada_1' | 'saida_1' | 'entrada_2' | 'saida_2' | 'horas_trabalhadas' | 'horas_extras' | 'atraso_minutos'
@@ -112,12 +120,23 @@ function usePortalCompleto(userId: string | undefined, colaboradorId: string | n
         folha: { competencia: string } | null;
       };
       type BeneficioResumo = Pick<Tables<'beneficios'>, 'nome' | 'tipo' | 'valor' | 'status'>;
-      const [pontoRes, feriasRes, holeritesRes, beneficiosRes] = colab as unknown as [
-        { data: PontoHoje | null },
-        { data: FeriasResumo[] | null },
-        { data: HoleriteJoin[] | null },
-        { data: BeneficioResumo[] | null },
+      const [pontoBruto, feriasBruto, holeritesBruto, beneficiosBruto] = colab as unknown as [
+        { data: PontoHoje | null; error: SupabaseErro | null },
+        { data: FeriasResumo[] | null; error: SupabaseErro | null },
+        { data: HoleriteJoin[] | null; error: SupabaseErro | null },
+        { data: BeneficioResumo[] | null; error: SupabaseErro | null },
       ];
+      const pontoRes = { data: unwrapNullable(pontoBruto, 'portal:pontoHoje') };
+      const feriasRes = { data: colaboradorId ? unwrap(feriasBruto, 'portal:ferias') : [] };
+      const holeritesRes = { data: colaboradorId ? unwrap(holeritesBruto, 'portal:holerites') : [] };
+      const beneficiosRes = { data: colaboradorId ? unwrap(beneficiosBruto, 'portal:beneficios') : [] };
+      // `unwrapNullable` devolve o dado do PostgREST sem tipo; a aba do portal
+      // consome id/titulo/tipo e tolera lista vazia, então o cast é restrito
+      // ao formato que a query já seleciona.
+      const comunicados = unwrapNullable(
+        comunicadosRes as unknown as { data: unknown[] | null; error: SupabaseErro | null },
+        'portal:comunicados'
+      ) as { id: string; titulo: string; tipo: string | null; created_at: string | null }[] | null;
 
       // E-036 (LGPD art.37): trilha de leitura do próprio holerite
       if (Array.isArray(holeritesRes?.data) && holeritesRes.data.length > 0) {
@@ -143,7 +162,7 @@ function usePortalCompleto(userId: string | undefined, colaboradorId: string | n
         feriasPendentes: feriasRes?.data || [],
         holerites,
         beneficios: beneficiosRes?.data || [],
-        comunicados: comunicadosRes?.data || [],
+        comunicados: comunicados || [],
       };
     },
   });
@@ -155,7 +174,12 @@ export default function PortalPage() {
   const { empresaAtual } = useEmpresas();
   // id do CADASTRO trabalhista — não confundir com profiles.id (FK aponta para colaboradores).
   const { colaboradorId } = useColaboradorVinculo();
-  const { data } = usePortalCompleto(user?.id, colaboradorId, empresaAtual?.id);
+  const {
+    data,
+    isLoading: carregandoPortal,
+    isError: erroPortal,
+    refetch: recarregarPortal,
+  } = usePortalCompleto(user?.id, colaboradorId, empresaAtual?.id);
   const [tab, setTab] = useState('visao-geral');
 
   const nome = data?.profile?.nome || user?.name || user?.email?.split('@')[0] || 'Colaborador';
@@ -177,55 +201,66 @@ export default function PortalPage() {
         icon={<UserCircle className="h-5 w-5 text-primary-foreground" />}
         gradient="from-success to-primary"
       >
-        <Tabs value={tab} onValueChange={setTab}>
-          <TabsList className="mb-6">
-            <TabsTrigger value="visao-geral">
-              <UserCircle className="mr-1 h-4 w-4" />
-              Visão Geral
-            </TabsTrigger>
-            <TabsTrigger value="financeiro">
-              <DollarSign className="mr-1 h-4 w-4" />
-              Financeiro
-            </TabsTrigger>
-            <TabsTrigger value="documentos">
-              <FileText className="mr-1 h-4 w-4" />
-              Documentos
-            </TabsTrigger>
-            <TabsTrigger value="meus-dados">
-              <Edit className="mr-1 h-4 w-4" />
-              Meus Dados
-            </TabsTrigger>
-            <TabsTrigger value="regimento">
-              <ShieldCheck className="mr-1 h-4 w-4" />
-              Regimento SST
-            </TabsTrigger>
-          </TabsList>
-          <TabsContent value="visao-geral">
-            <PortalOverviewTab nome={nome} data={data} completude={completude} navigate={navigate} />
-          </TabsContent>
-          <TabsContent value="financeiro">
-            <PortalFinanceiroTab holerites={data?.holerites || []} beneficios={data?.beneficios || []} />
-          </TabsContent>
-          <TabsContent value="documentos">
-            <PortalDocumentosTab
-              navigate={navigate}
-              colaboradorId={colaboradorId ?? undefined}
-              empresaId={empresaAtual?.id}
-            />
-          </TabsContent>
-          <TabsContent value="meus-dados">
-            <PortalMeusDadosTab
-              nome={nome}
-              email={user?.email || ''}
-              profile={data?.profile ?? null}
-              userId={user?.id || ''}
-              navigate={navigate}
-            />
-          </TabsContent>
-          <TabsContent value="regimento">
-            <PortalRegimentoCard />
-          </TabsContent>
-        </Tabs>
+        {carregandoPortal ? (
+          <PortalSkeleton />
+        ) : erroPortal ? (
+          <EstadoErroConsulta
+            data-testid="portal-erro"
+            titulo="Não foi possível carregar o seu portal"
+            descricao="Seus holerites, férias, ponto e benefícios não chegaram agora. Nada foi alterado — tente novamente em instantes."
+            onTentarNovamente={() => recarregarPortal()}
+          />
+        ) : (
+          <Tabs value={tab} onValueChange={setTab}>
+            <TabsList className="mb-6">
+              <TabsTrigger value="visao-geral">
+                <UserCircle className="mr-1 h-4 w-4" />
+                Visão Geral
+              </TabsTrigger>
+              <TabsTrigger value="financeiro">
+                <DollarSign className="mr-1 h-4 w-4" />
+                Financeiro
+              </TabsTrigger>
+              <TabsTrigger value="documentos">
+                <FileText className="mr-1 h-4 w-4" />
+                Documentos
+              </TabsTrigger>
+              <TabsTrigger value="meus-dados">
+                <Edit className="mr-1 h-4 w-4" />
+                Meus Dados
+              </TabsTrigger>
+              <TabsTrigger value="regimento">
+                <ShieldCheck className="mr-1 h-4 w-4" />
+                Regimento SST
+              </TabsTrigger>
+            </TabsList>
+            <TabsContent value="visao-geral">
+              <PortalOverviewTab nome={nome} data={data} completude={completude} navigate={navigate} />
+            </TabsContent>
+            <TabsContent value="financeiro">
+              <PortalFinanceiroTab holerites={data?.holerites || []} beneficios={data?.beneficios || []} />
+            </TabsContent>
+            <TabsContent value="documentos">
+              <PortalDocumentosTab
+                navigate={navigate}
+                colaboradorId={colaboradorId ?? undefined}
+                empresaId={empresaAtual?.id}
+              />
+            </TabsContent>
+            <TabsContent value="meus-dados">
+              <PortalMeusDadosTab
+                nome={nome}
+                email={user?.email || ''}
+                profile={data?.profile ?? null}
+                userId={user?.id || ''}
+                navigate={navigate}
+              />
+            </TabsContent>
+            <TabsContent value="regimento">
+              <PortalRegimentoCard />
+            </TabsContent>
+          </Tabs>
+        )}
       </PageLayout>
     </>
   );

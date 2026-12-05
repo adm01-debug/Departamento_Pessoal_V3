@@ -1,7 +1,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
-vi.mock('@tanstack/react-query', () => ({
+vi.mock('@tanstack/react-query', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@tanstack/react-query')>()),
   useQuery: vi.fn(),
 }));
 
@@ -9,6 +10,11 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     functions: { invoke: vi.fn() },
   },
+}));
+
+// O componente resolve a empresa pelo contexto; o teste nao precisa de auth.
+vi.mock('@/hooks/useEmpresas', () => ({
+  useEmpresas: () => ({ empresaAtual: { id: 'emp-1', nome: 'Empresa 1' } }),
 }));
 
 import { useQuery } from '@tanstack/react-query';

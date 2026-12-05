@@ -38,11 +38,19 @@ export const EmpresaSelector = memo(function EmpresaSelector() {
   const empresasVisiveis = Array.from(map.values());
 
   if (empresasVisiveis.length === 0) {
+    // Etapa 105 do QA: antes era um botao cinza "Nenhuma Empresa" sem saida. O
+    // usuario novo sem vinculo nao entendia por que tudo estava bloqueado.
     return (
-      <Button variant="outline" size="sm" disabled className="bg-destructive/10 text-destructive border-destructive/20">
-        <Building2 className="h-4 w-4 mr-2" />
-        Nenhuma Empresa
-      </Button>
+      <div
+        role="status"
+        className="flex items-start gap-2 max-w-[280px] rounded-lg border border-destructive/20 bg-destructive/10 px-3 py-2"
+      >
+        <Building2 className="h-4 w-4 mt-0.5 shrink-0 text-destructive" />
+        <p className="text-xs text-destructive leading-snug">
+          Sua conta ainda n&atilde;o est&aacute; vinculada a nenhuma empresa &mdash; pe&ccedil;a ao administrador do RH
+          para liberar o acesso.
+        </p>
+      </div>
     );
   }
 

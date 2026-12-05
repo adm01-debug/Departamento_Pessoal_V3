@@ -7,8 +7,15 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
 import { cn } from '@/lib/utils';
+import { unwrap, unwrapCount } from '@/lib/supabaseResult';
+import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 // Modular dashboard components
+import {
+  propsEscopoEntradaDashboard,
+  propsGrupoEntradaDashboard,
+  useEntradaCascataDashboard,
+} from '@/components/dashboard/entradaDashboard';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { MetricCard } from '@/components/dashboard/MetricCard';
 import { MorningBriefing } from '@/components/dashboard/MorningBriefing';
@@ -64,46 +71,91 @@ function useDashboardStats(enabled: boolean) {
       const em30Dias = new Date(now.getTime() + 30 * 24 * 60 * 60 * 1000).toISOString();
       const inicioMes = `${mesAtual}-01`;
 
-      // Executing queries in parallel but with optimized selection
+      // Executing queries in parallel but with optimized selection.
+      // Cada resposta passa por unwrap/unwrapCount (etapa 072/073 do QA): o
+      // cliente Supabase não lança, então sem isso uma consulta que falha
+      // (RLS, 400, timeout) resolvia com sucesso e `|| 0` publicava a falha
+      // como "0 colaboradores / R$ 0,00". Agora a query rejeita e a tela cai
+      // no ramo de erro, sem afirmar nenhum número.
       const [
-        { count: colaboradoresAtivos },
-        { data: folhaData },
-        { count: feriasPendentes },
-        { data: bancoData },
-        { count: admissoesMes },
-        { count: demissoesMes },
-        { data: deptData },
-        { data: turnoverData },
-        { data: absenteismoData },
-        { data: colabsAll },
-        { data: feriasAll },
-        { data: folhaAnteriorData },
+        colaboradoresAtivos,
+        folhaData,
+        feriasPendentes,
+        bancoData,
+        admissoesMes,
+        demissoesMes,
+        deptData,
+        turnoverData,
+        absenteismoData,
+        colabsAll,
+        feriasAll,
+        folhaAnteriorData,
       ] = await Promise.all([
-        supabase.from('colaboradores').select('id', { count: 'exact', head: true }).eq('status', 'ativo'),
+        supabase
+          .from('v_colaboradores_pii_projetada')
+          .select('id', { count: 'exact', head: true })
+          .eq('status', 'ativo')
+          .then((r) => unwrapCount(r, 'dashboard:colaboradoresAtivos')),
         supabase
           .from('folhas_pagamento')
           .select('total_liquido')
           .eq('competencia', mesAtual)
-          .eq('empresa_id', empresaAtualId),
+          .eq('empresa_id', empresaAtualId)
+          .then((r) => unwrap(r, 'dashboard:folhaMensal')),
         supabase
           .from('ferias')
           .select('id', { count: 'exact', head: true })
           .eq('status', 'aprovada')
           .gte('data_inicio', now.toISOString())
-          .lte('data_inicio', em30Dias),
-        supabase.from('banco_horas').select('horas, tipo'),
-        supabase.from('admissoes').select('id', { count: 'exact', head: true }).gte('data_prevista', inicioMes),
-        supabase.from('desligamentos').select('id', { count: 'exact', head: true }).gte('data_desligamento', inicioMes),
-        supabase.from('colaboradores').select('departamento').eq('status', 'ativo'),
-        supabase.from('vw_kpi_turnover').select('taxa_turnover, mes').order('mes', { ascending: false }).limit(1),
-        supabase.from('vw_kpi_absenteismo').select('dias_faltados, mes').order('mes', { ascending: false }).limit(1),
-        supabase.from('colaboradores').select('id, salario_base, data_admissao').eq('status', 'ativo'),
-        supabase.from('ferias').select('colaborador_id, data_fim').neq('status', 'cancelada'),
+          .lte('data_inicio', em30Dias)
+          .then((r) => unwrapCount(r, 'dashboard:feriasPendentes')),
+        supabase
+          .from('banco_horas')
+          .select('horas, tipo')
+          .then((r) => unwrap(r, 'dashboard:bancoHoras')),
+        supabase
+          .from('admissoes')
+          .select('id', { count: 'exact', head: true })
+          .gte('data_prevista', inicioMes)
+          .then((r) => unwrapCount(r, 'dashboard:admissoesMes')),
+        supabase
+          .from('desligamentos')
+          .select('id', { count: 'exact', head: true })
+          .gte('data_desligamento', inicioMes)
+          .then((r) => unwrapCount(r, 'dashboard:demissoesMes')),
+        supabase
+          .from('v_colaboradores_pii_projetada')
+          .select('departamento')
+          .eq('status', 'ativo')
+          .then((r) => unwrap(r, 'dashboard:departamentos')),
+        supabase
+          .from('vw_kpi_turnover')
+          .select('taxa_turnover, mes')
+          .order('mes', { ascending: false })
+          .limit(1)
+          .then((r) => unwrap(r, 'dashboard:turnover')),
+        supabase
+          .from('vw_kpi_absenteismo')
+          .select('dias_faltados, mes')
+          .order('mes', { ascending: false })
+          .limit(1)
+          .then((r) => unwrap(r, 'dashboard:absenteismo')),
+        supabase
+          .from('v_colaboradores_pii_projetada')
+          .select('id, salario_proj, data_admissao')
+          .eq('status', 'ativo')
+          .then((r) => unwrap(r, 'dashboard:passivo')),
+        supabase
+          .from('ferias')
+          .select('colaborador_id, data_fim')
+          .neq('status', 'cancelada')
+          .then((r) => unwrap(r, 'dashboard:feriasColaboradores')),
         supabase
           .from('folhas_pagamento')
           .select('total_liquido')
           .eq('competencia', mesAnterior)
-          .eq('empresa_id', empresaAtualId),
+          .eq('empresa_id', empresaAtualId)
+          .then((r) => unwrap(r, 'dashboard:folhaAnterior')),
       ]);
 
       const folhaMensal = folhaData?.reduce((acc, f) => acc + (f.total_liquido || 0), 0) || 0;
@@ -135,7 +187,7 @@ function useDashboardStats(enabled: boolean) {
       let passivoTotal = 0;
       if (colabsAll) {
         colabsAll.forEach((c) => {
-          const salario = Number(c.salario_base || 0);
+          const salario = Number(c.salario_proj || 0);
           if (salario === 0) return;
 
           // 13th pro-rata
@@ -358,7 +410,12 @@ export default function DashboardPage() {
   const { user, isAdmin } = useAuth();
   const { empresaAtualId } = useRealtimeDashboard();
   const isAuthenticated = !!user;
-  const { data: stats, isLoading: loadingStats, refetch: refetchStats } = useDashboardStats(isAuthenticated);
+  const {
+    data: stats,
+    isLoading: loadingStats,
+    isError: erroStats,
+    refetch: refetchStats,
+  } = useDashboardStats(isAuthenticated);
   const { data: pendencias, isLoading: loadingPendencias } = usePendencias(isAuthenticated);
   // Mesma queryKey ['morning-briefing', empresaId] que o MorningBriefing ja usa:
   // o react-query deduplica, entao nao ha requisicao nova.
@@ -371,16 +428,39 @@ export default function DashboardPage() {
   // cards que os exibem, e os dois ficaram portados sem nunca serem ligados.
   const { data: kpis, isLoading: loadingKpis } = useExecutiveKPIs(empresaAtualId || undefined, '6');
 
+  // Toda a entrada do dashboard (escopo + cascata) fica ACIMA dos ramos de
+  // retorno: com o erro de leitura o componente retorna cedo, e um hook depois
+  // do `if` quebra a ordem das chamadas quando a query passa de sucesso a erro
+  // (React: "Rendered fewer hooks than expected"). Aqui ela é estável nos dois.
+  useEntradaCascataDashboard();
+
   const hoje = new Date();
   const greeting = hoje.getHours() < 12 ? 'Bom dia' : hoje.getHours() < 18 ? 'Boa tarde' : 'Boa noite';
-  const isEmptySystem = !loadingStats && stats?.colaboradoresAtivos === 0 && stats?.folhaMensal === 0;
+  const isEmptySystem = !loadingStats && !erroStats && stats?.colaboradoresAtivos === 0 && stats?.folhaMensal === 0;
+
+  // Etapa 073: antes, uma consulta que falhava resolvia com sucesso e os KPIs
+  // mostravam "0 colaboradores" e "R$ 0,00" como se fossem números reais.
+  // Falha agora é falha — e nenhum KPI é exibido.
+  if (erroStats) {
+    return (
+      <div className="space-y-6 max-w-[1400px] mx-auto pb-10">
+        <DashboardHeader greeting={greeting} isLoading={false} onRefresh={() => refetchStats()} />
+        <EstadoErroConsulta
+          data-testid="dashboard-erro"
+          titulo="Não foi possível carregar os indicadores do dashboard"
+          descricao="Headcount, folha, férias e absenteísmo não chegaram — os números desta tela não podem ser lidos como situação real. Nada foi alterado."
+          onTentarNovamente={() => refetchStats()}
+        />
+      </div>
+    );
+  }
 
   return (
-    <div className="space-y-6 max-w-[1400px] mx-auto pb-10">
+    <div {...propsEscopoEntradaDashboard} className="space-y-6 max-w-[1400px] mx-auto pb-10">
       <DashboardHeader greeting={greeting} isLoading={loadingStats} onRefresh={() => refetchStats()} />
 
       {/* 2. KPIs Primários — métricas críticas no topo */}
-      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <div {...propsGrupoEntradaDashboard('kpi')} className="grid shrink-0 gap-3 grid-cols-1 sm:grid-cols-5">
         {loadingStats ? (
           Array(4)
             .fill(0)

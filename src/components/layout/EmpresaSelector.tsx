@@ -25,6 +25,13 @@ interface EmpresaSelectorProps {
     | undefined;
   temMultiplasEmpresas: boolean;
   trocarEmpresa: (id: string) => void;
+  /**
+   * `sidebar` (padrão) é o disclosure INLINE que empurra o conteúdo.
+   * `header` é o chip compacto do topo em telas < lg: sem o padding externo
+   * da sidebar e com a lista em OVERLAY (`absolute`), para abrir a lista não
+   * empurrar nem aumentar a altura do header.
+   */
+  variant?: 'sidebar' | 'header';
 }
 
 export function EmpresaSelector({
@@ -33,9 +40,11 @@ export function EmpresaSelector({
   userEmpresas,
   temMultiplasEmpresas,
   trocarEmpresa,
+  variant = 'sidebar',
 }: EmpresaSelectorProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const empresaNome = empresaAtual?.nome_fantasia || empresaAtual?.razao_social || 'Sem empresa';
+  const noHeader = variant === 'header';
 
   if (collapsed) {
     return (
@@ -56,7 +65,7 @@ export function EmpresaSelector({
 
   if (!empresaAtual) {
     return (
-      <div className="px-3 pt-3 pb-1">
+      <div className={noHeader ? 'relative' : 'px-3 pt-3 pb-1'}>
         <Link
           to="/empresas/novo"
           className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-all duration-200 bg-primary/10 hover:bg-primary/20 border border-dashed border-primary/40 hover:border-primary/60 group"
@@ -74,23 +83,31 @@ export function EmpresaSelector({
   }
 
   return (
-    <div className="px-3 pt-3 pb-1">
+    <div className={noHeader ? 'relative' : 'px-3 pt-3 pb-1'}>
       <button
         onClick={() => temMultiplasEmpresas && setMenuOpen(!menuOpen)}
         aria-expanded={menuOpen}
         aria-label={`Empresa: ${empresaNome}`}
         className={cn(
-          'w-full flex items-center gap-2.5 px-3 py-2.5 rounded-xl transition-all duration-200',
-          'bg-sidebar-accent/60 hover:bg-sidebar-accent border border-border/20',
+          'flex items-center rounded-xl transition-all duration-200 bg-sidebar-accent/60 hover:bg-sidebar-accent border border-border/20',
+          noHeader ? 'gap-2 px-2 py-1 max-w-[10rem]' : 'w-full gap-2.5 px-3 py-2.5',
           temMultiplasEmpresas && 'cursor-pointer'
         )}
       >
-        <div className="h-8 w-8 rounded-lg bg-primary/15 flex items-center justify-center shrink-0">
-          <Building2 className="h-4 w-4 text-primary" />
+        <div
+          className={cn(
+            'rounded-lg bg-primary/15 flex items-center justify-center shrink-0',
+            noHeader ? 'h-6 w-6' : 'h-8 w-8'
+          )}
+        >
+          <Building2 className={noHeader ? 'h-3.5 w-3.5 text-primary' : 'h-4 w-4 text-primary'} />
         </div>
         <div className="flex-1 min-w-0 text-left">
           <p className="text-xs font-body font-medium text-foreground truncate">{empresaNome}</p>
-          <p className="text-[10px] text-muted-foreground font-body">{empresaAtual?.cnpj || 'Empresa ativa'}</p>
+          {/* No header o chip é de uma linha só: o CNPJ é o que estourava a altura. */}
+          {!noHeader && (
+            <p className="text-[10px] text-muted-foreground font-body">{empresaAtual?.cnpj || 'Empresa ativa'}</p>
+          )}
         </div>
         {temMultiplasEmpresas && (
           <ChevronDown
@@ -112,9 +129,19 @@ export function EmpresaSelector({
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: DROPDOWN_MOTION.openDurationMs / 1000, ease: 'easeOut' }}
-            className="overflow-hidden"
+            className={cn(
+              'overflow-hidden',
+              noHeader && 'absolute top-full left-0 z-50 w-56 rounded-xl border border-border/20 bg-popover shadow-lg'
+            )}
           >
-            <div className="mt-1 rounded-xl border border-border/20 bg-sidebar-accent/40 p-1">
+            {/* Overlay já tem a moldura do container: o miolo traz só o padding. */}
+            <div
+              className={cn(
+                'p-1',
+                !noHeader && 'mt-1 rounded-xl border border-border/20 bg-sidebar-accent/40',
+                noHeader && 'mt-1'
+              )}
+            >
               {userEmpresas?.map((ue) => (
                 <button
                   key={ue.empresa_id}

@@ -40,7 +40,7 @@ describe('useOrganograma', () => {
     vi.clearAllMocks();
     mockFrom.mockImplementation((table: string) => {
       if (table === 'departamentos') return buildChain([]);
-      if (table === 'colaboradores') return buildChain([]);
+      if (table === 'v_colaboradores_pii_projetada') return buildChain([]);
       return buildChain([]);
     });
   });
@@ -60,7 +60,7 @@ describe('useOrganograma', () => {
   it('queries colaboradores table', async () => {
     const { result } = renderHook(() => useOrganograma(), { wrapper });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
-    expect(mockFrom).toHaveBeenCalledWith('colaboradores');
+    expect(mockFrom).toHaveBeenCalledWith('v_colaboradores_pii_projetada');
   });
 
   it('builds hierarchical structure from departamentos', async () => {
@@ -72,7 +72,7 @@ describe('useOrganograma', () => {
 
     mockFrom.mockImplementation((table: string) => {
       if (table === 'departamentos') return buildChain(deps);
-      if (table === 'colaboradores') return buildChain(cols);
+      if (table === 'v_colaboradores_pii_projetada') return buildChain(cols);
       return buildChain([]);
     });
 

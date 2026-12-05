@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -144,7 +145,10 @@ export default function ConveniosPage() {
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores-conv', empresaAtual?.id],
     queryFn: async () => {
-      const { data, error } = await supabase.from('colaboradores').select('id, nome_completo').eq('status', 'ativo');
+      const { data, error } = await supabase
+        .from('v_colaboradores_pii_projetada')
+        .select('id, nome_completo')
+        .eq('status', 'ativo');
       if (error) throw error;
       return data || [];
     },
@@ -453,14 +457,18 @@ export default function ConveniosPage() {
                             <Badge variant={v.ativo ? 'default' : 'secondary'}>{v.ativo ? 'Ativo' : 'Inativo'}</Badge>
                           </TableCell>
                           <TableCell>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              aria-label="Excluir"
-                              onClick={() => excluirVinculo.mutate(v.id)}
-                            >
-                              <Trash2 className="h-4 w-4 text-destructive" />
-                            </Button>
+                            <ConfirmDialog
+                              trigger={
+                                <Button variant="ghost" size="icon" aria-label="Excluir">
+                                  <Trash2 className="h-4 w-4 text-destructive" />
+                                </Button>
+                              }
+                              titulo="Remover o colaborador deste convênio?"
+                              descricao="Desfaz o vínculo com o convênio; o cadastro do colaborador fica."
+                              textoConfirmar="Remover"
+                              onConfirm={() => excluirVinculo.mutateAsync(v.id)}
+                              pendente={excluirVinculo.isPending}
+                            />
                           </TableCell>
                         </TableRow>
                       ))}

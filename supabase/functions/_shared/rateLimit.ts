@@ -31,6 +31,8 @@ export interface RateLimitResult {
   windowSec: number;
   /** Motivo do bloqueio quando allowed=false (main|burst) */
   reason?: 'main' | 'burst';
+  /** true quando a decisao veio do balde em memoria (RPC indisponivel) */
+  degradado?: boolean;
 }
 
 // Fallback em memória (H21): ativado quando o RPC está indisponível.
@@ -65,9 +67,10 @@ function memoryFallback(
   now: number,
   reason: string,
 ): RateLimitResult {
-  // It is not shared between Edge isolates, but this prevents an RPC outage
-  // from silently removing rate limiting altogether.
-  console.error(`[rateLimit] RPC indisponível (${reason}) — fallback em memória (fail-closed)`);
+  // NAO e compartilhado entre isolates: quando o banco engasga, o teto real se
+  // multiplica pelo numero de instancias. Por isso quem decide bloquear em
+  // modo degradado precisa olhar degradado (ver exigirBancoDePie).
+  console.error(`[rateLimit] RPC indisponível (${reason}) — fallback em memória (por isolate, NÃO fail-closed entre instâncias)`);
 
   const fallbackLimit = Math.max(1, Math.floor(opts.limit * MEM_LIMIT_FRACTION));
   const windowStart = now - opts.windowSec;
@@ -162,15 +165,15 @@ export async function checkRateLimit(
     });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : 'RPC rejected without an Error';
-    return memoryFallback(opts, now, message);
+    return { ...memoryFallback(opts, now, message), degradado: true };
   }
 
   if (result.error) {
-    return memoryFallback(opts, now, result.error.message);
+    return { ...memoryFallback(opts, now, result.error.message), degradado: true };
   }
 
   if (!isValidRpcResult(result.data, opts.limit)) {
-    return memoryFallback(opts, now, 'invalid RPC response shape');
+    return { ...memoryFallback(opts, now, 'invalid RPC response shape'), degradado: true };
   }
 
   const rpc = result.data;
@@ -183,6 +186,36 @@ export async function checkRateLimit(
     windowSec: opts.windowSec,
     reason: rpc.allowed ? undefined : 'main',
   };
+}
+
+/**
+ * Fail-closed de verdade nos caminhos sensiveis (login, endpoints publicos).
+ *
+ * O balde em memoria do fallback vive so dentro do isolate: com N instancias o
+ * teto real vira N x teto reduzido — nao e freio. Onde negar custa menos que
+ * permitir, recusar a requisicao (503) enquanto o banco estiver fora.
+ *
+ * ONDE USAR: login/autenticacao, admissao publica e demais rotas anonimas.
+ * ONDE NAO USAR: leitura/relatorio autenticado — ali negar durante instabilidade
+ * de banco e pior para o usuario do que aceitar o teto degradado por isolate.
+ */
+export function exigirBancoDePie(result: { degradado?: boolean }, req?: Request): Response | null {
+  if (!result.degradado) return null;
+  return new Response(
+    JSON.stringify({
+      success: false,
+      error: 'Servico temporariamente indisponivel. Tente novamente em instantes.',
+      code: 'RATE_LIMIT_UNAVAILABLE',
+    }),
+    {
+      status: 503,
+      headers: {
+        ...getCorsHeaders(req),
+        'Content-Type': 'application/json',
+        'Retry-After': '10',
+      },
+    },
+  );
 }
 
 export function rateLimitResponse(result: RateLimitResult, req?: Request): Response {
@@ -249,6 +282,8 @@ export interface RateLimitDuploOptions {
 export interface RateLimitDuploResult {
   allowed: boolean;
   reason?: 'empresa' | 'usuario';
+  /** true quando a decisao veio do balde em memoria (RPC indisponivel) */
+  degradado?: boolean;
   empresa: { current: number; limit: number; remaining: number };
   usuario: { current: number; limit: number; remaining: number };
   reset: number;
@@ -307,7 +342,7 @@ function memoryFallbackDuplo(
   now: number,
   motivo: string,
 ): RateLimitDuploResult {
-  console.error(`[rateLimit] RPC dual indisponível (${motivo}) — fallback em memória (fail-closed)`);
+  console.error(`[rateLimit] RPC dual indisponível (${motivo}) — fallback em memória (por isolate, NÃO fail-closed entre instâncias)`);
 
   const empresaFallbackLimit = Math.max(1, Math.floor(opts.empresaLimit * MEM_LIMIT_FRACTION));
   const empresaSlot = slotDeMemoria(opts.empresaKey, now, opts.windowSec);
@@ -377,12 +412,12 @@ export async function checkRateLimitDuplo(
     });
   } catch (error: unknown) {
     const message = error instanceof Error ? error.message : 'RPC rejected without an Error';
-    return memoryFallbackDuplo(opts, now, message);
+    return { ...memoryFallbackDuplo(opts, now, message), degradado: true };
   }
 
-  if (result.error) return memoryFallbackDuplo(opts, now, result.error.message);
+  if (result.error) return { ...memoryFallbackDuplo(opts, now, result.error.message), degradado: true };
   if (!isValidRpcDuploResult(result.data)) {
-    return memoryFallbackDuplo(opts, now, 'invalid RPC response shape');
+    return { ...memoryFallbackDuplo(opts, now, 'invalid RPC response shape'), degradado: true };
   }
 
   const rpc = result.data;

@@ -126,7 +126,7 @@ export const RPC_ALLOWLIST = new Set<string>([
   // tabela está na TABLE_DENYLIST); as funções verificam is_admin(auth.uid())
   // por dentro. Ver 20260718230000_admin_role_management_rpc.sql (achado R1).
   "admin_set_user_role", "admin_list_user_roles", "admin_associar_usuario_empresa",
-  "admin_list_profiles",
+  "admin_remove_user_role", "admin_list_profiles",
   // membership privilegiado da empresa para notificações críticas (user_empresas
   // e user_roles são denylisted; autorização fina dentro da SECURITY DEFINER)
   "get_empresa_admin_ids",
@@ -210,6 +210,13 @@ export const RPC_ALLOWLIST = new Set<string>([
   // não são legíveis direto pelo cliente: a RPC é SECURITY DEFINER com guarda
   // user_belongs_to_empresa. Ver 20261126163000_indicadores_pessoal_rpc.sql.
   "get_indicadores_pessoal",
+  // triagem de PII do QA: RH anexa documento à admissão, colunas de
+  // whatsapp_config não-secretas e colaboradores com CPF/PIS/salário reais só
+  // para quem gere o RH. Todas fazem a autorização fina no banco. Ver
+  // 20261203160000_admissao_documento_upload_rh.sql,
+  // 20261203290000_whatsapp_config_api_key_cifrada.sql e
+  // 20261203330000_colaboradores_projecao_pii_por_papel.sql.
+  "admissao_anexar_documento_rh", "whatsapp_config_publica", "rpc_colaboradores_rh",
 ]);
 
 // -------------------- Allowlist de operadores --------------------
@@ -284,7 +291,7 @@ export const SECRET_COLUMNS: Record<string, ReadonlySet<string>> = {
   configuracoes: new Set(["vapid_private_key"]),
   webhooks: new Set(["secret"]),
   webhooks_config: new Set(["secret"]),
-  whatsapp_config: new Set(["api_key"]),
+  whatsapp_config: new Set(["api_key"]),  // QA-042: escrita legada; a cifrada só pela RPC
   esocial_eventos: new Set(["transmission_claim_token"]),
   relatorios_agendados: new Set(["dispatch_claim_token"]),
   report_dispatch_attempts: new Set(["dispatch_key_hash", "request_hash", "response_body"]),
@@ -330,7 +337,10 @@ export function checkSelectColumns(
   const secrets = SECRET_COLUMNS[table];
   const expr = columns ?? "*";
   for (const token of topLevelSelectTokens(expr)) {
-    const embedMatch = token.match(/^([a-zA-Z_][a-zA-Z0-9_]*)(?:!hint|![a-z_]+)?\((.*)\)$/s);
+    // QA-036: o alias PostgREST (`apelido:relacao(...)`) tem de entrar no mesmo
+    // caminho do embed — antes `x:audit_log(...)` não casava aqui e caía na
+    // checagem de coluna simples, escapando de denylist, catálogo e segredos.
+    const embedMatch = token.match(/^(?:[a-zA-Z_][a-zA-Z0-9_]*:)?([a-zA-Z_][a-zA-Z0-9_]*)(?:!hint|![a-z_]+)?\((.*)\)$/s);
     if (embedMatch) {
       const embedTable = embedMatch[1].toLowerCase();
       const embedCols = embedMatch[2];
@@ -355,12 +365,18 @@ export function checkSelectColumns(
 }
 
 // Exceções controladas — o client precisa ESCREVER o valor (a leitura segue
-// bloqueada/removida): token de admissão gerado no onboarding, segredo de
-// webhook e api_key do WhatsApp configurados na tela de integrações.
+// bloqueada/removida): segredo de webhook e api_key do WhatsApp.
+// QA-042: a api_key do WhatsApp saiu da tela — quem cifra e grava é a RPC
+// `salvar_whatsapp_config` (SECURITY DEFINER, com pode_gerir_rh). O nome
+// fica aqui só enquanto a coluna legada existir; a parte 2 da migração
+// (api_key = NULL) remove as duas entradas.
+// QA-039: admissao_tokens saiu de WRITEABLE_SECRET_COLUMNS. A tabela revoga
+// INSERT/UPDATE de anon e authenticated desde a P0-004 e o token nasce pela
+// RPC do portal; a excecao so servia para, se o GRANT voltasse, deixar cunhar
+// token de admissao pela ponte sem checagem de tenant.
 export const WRITEABLE_SECRET_COLUMNS: Record<string, ReadonlySet<string>> = {
-  admissao_tokens: new Set(["token"]),
   webhooks_config: new Set(["secret"]),
-  whatsapp_config: new Set(["api_key"]),
+  whatsapp_config: new Set(["api_key"]),  // QA-042: escrita legada; a cifrada só pela RPC
 };
 
 // Bloqueia writes genéricos que carreguem coluna secreta com valor real.
@@ -380,6 +396,8 @@ export function findSecretWriteColumn(table: string, row: Record<string, unknown
 // Remove colunas secretas das linhas devolvidas por select e por writes
 // (o `.select()` pós-write do PostgREST retorna a linha inteira por default).
 // Colunas write-allowed permanecem — o chamador as acabou de enviar.
+// QA-036: embeds aninhados (`apelido:empresas(nome, segredo)`) também passam —
+// antes só a tabela de primeiro nível era limpa e o embed devolvia o segredo.
 export function stripSecretColumns<T>(table: string, rows: T): T {
   const secrets = SECRET_COLUMNS[table];
   if (!secrets || !Array.isArray(rows)) return rows;
@@ -388,9 +406,23 @@ export function stripSecretColumns<T>(table: string, rows: T): T {
     if (row && typeof row === "object") {
       for (const key of Object.keys(row as Record<string, unknown>)) {
         const k = key.toLowerCase();
-        if (secrets.has(k) && !writable?.has(k)) delete (row as Record<string, unknown>)[key];
+        if (secrets.has(k) && !writable?.has(k)) { delete (row as Record<string, unknown>)[key]; continue; }
+        const nested = (row as Record<string, unknown>)[key];
+        if (nested && typeof nested === "object") stripNestedSecretColumns(key, nested);
       }
     }
   }
   return rows;
+}
+
+function stripNestedSecretColumns(relation: string, value: unknown): void {
+  const secrets = SECRET_COLUMNS[relation];
+  if (!secrets) return;
+  const rows = Array.isArray(value) ? value : [value];
+  for (const row of rows) {
+    if (!row || typeof row !== "object") continue;
+    for (const key of Object.keys(row as Record<string, unknown>)) {
+      if (secrets.has(key.toLowerCase())) delete (row as Record<string, unknown>)[key];
+    }
+  }
 }

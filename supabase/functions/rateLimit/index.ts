@@ -13,12 +13,20 @@ import { checkRateLimit } from '../_shared/rateLimit.ts';
 //  - `key` sem namespacing — colisão trivial entre usuários
 // Fix: JWT obrigatória, namespacing forçado por user.id, limites com hard-cap
 // server-side (limit ≤ 1000/janela, window ≤ 3600s), min = 1.
+// QA-037: teto e janela vêm de constantes do servidor. Os campos `limit` e
+// `window_seconds` do corpo NÃO são mais aplicados — quem chamava escolhia o
+// próprio freio (1.000.000/req). Continuam no schema só por compatibilidade.
 
 const BodySchema = z.object({
   key: z.string().min(1).max(128).regex(/^[a-zA-Z0-9:_.-]+$/, 'chave inválida'),
-  limit: z.number().int().min(1).max(1000).optional(),
-  window_seconds: z.number().int().min(1).max(3600).optional(),
+  // Depreciados: aceitos para não quebrar chamadores antigos, ignorados abaixo.
+  limit: z.number().int().min(1).max(1_000_000).optional(),
+  window_seconds: z.number().int().min(1).max(86_400).optional(),
 });
+
+// Teto do endpoint: decisão do servidor, nunca do chamador (QA-037b).
+const LIMITE_PADRAO = 100;
+const JANELA_PADRAO_SEC = 60;
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
@@ -73,8 +81,15 @@ serve(async (req: Request): Promise<Response> => {
     const parsed = BodySchema.safeParse(_pb ?? {});
     if (!parsed.success) return createValidationErrorResponse(parsed.error, req);
 
-    const limit = parsed.data.limit ?? 100;
-    const windowSec = parsed.data.window_seconds ?? 60;
+    if (parsed.data.limit !== undefined || parsed.data.window_seconds !== undefined) {
+      console.warn('[rateLimit] limit/window_seconds ignorados: teto definido pelo servidor', {
+        userId,
+        limitPedido: parsed.data.limit,
+        janelaPedida: parsed.data.window_seconds,
+      });
+    }
+    const limit = LIMITE_PADRAO;
+    const windowSec = JANELA_PADRAO_SEC;
     // Namespacing forçado: quota é sempre por usuário
     const key = `u:${userId}:${parsed.data.key}`;
 

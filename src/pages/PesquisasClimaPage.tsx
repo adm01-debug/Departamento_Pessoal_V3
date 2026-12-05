@@ -34,6 +34,7 @@ import { toast } from 'sonner';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -370,7 +371,9 @@ export default function PesquisasClimaPage() {
 
   function excluirPesquisa(pesquisa: PesquisaListada) {
     if (bloquearEscritaPesquisas('Excluir pesquisa')) return;
-    excluir.mutate(pesquisa.id);
+    void excluir.mutateAsync(pesquisa.id).catch(() => {
+      /* toast no onError da mutation */
+    });
   }
 
   function limparFiltros() {
@@ -759,16 +762,24 @@ export default function PesquisasClimaPage() {
                             {p.tipo ?? '—'}
                             {p.obrigatoria ? ' · obrigatória' : ''}
                           </span>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-7 w-7 shrink-0"
-                            aria-label={`Remover pergunta ${indice + 1}`}
-                            disabled={removerPergunta.isPending}
-                            onClick={() => removerPergunta.mutate(p.id)}
-                          >
-                            <X className="h-3.5 w-3.5" />
-                          </Button>
+                          <ConfirmDialog
+                            titulo="Remover pergunta?"
+                            descricao={`A pergunta ${indice + 1} sai desta pesquisa e não volta — as respostas já registradas nela também são descartadas. Se a pesquisa está publicada, quem ainda não respondeu deixa de ver esta pergunta.`}
+                            textoConfirmar="Remover"
+                            pendente={removerPergunta.isPending}
+                            onConfirm={() => removerPergunta.mutateAsync(p.id)}
+                            trigger={
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="h-7 w-7 shrink-0"
+                                aria-label={`Remover pergunta ${indice + 1}`}
+                                disabled={removerPergunta.isPending}
+                              >
+                                <X className="h-3.5 w-3.5" />
+                              </Button>
+                            }
+                          />
                         </li>
                       ))}
                     </ul>

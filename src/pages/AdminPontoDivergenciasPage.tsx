@@ -97,7 +97,7 @@ export default function AdminPontoDivergenciasPage() {
     enabled: !!empresaId,
     queryFn: async () => {
       const { data, error } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id,nome:nome_completo,matricula')
         .eq('empresa_id', empresaId!)
         .eq('status', 'ativo')

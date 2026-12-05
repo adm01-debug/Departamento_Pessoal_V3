@@ -1,21 +1,10 @@
 import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import {
-  PieChart,
-  Pie,
-  Cell,
-  ResponsiveContainer,
-  Tooltip,
-  Legend,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-} from 'recharts';
+import { PieChart, Pie, Cell, ResponsiveContainer, Legend, BarChart, Bar, XAxis, YAxis, CartesianGrid } from 'recharts';
 import { Gift, Users, Wallet, TrendingUp, Info } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { Tables } from '@/integrations/supabase/types';
+import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 
 export type BeneficioComAdesao = Tables<'beneficios'> & { beneficios_colaborador?: { count: number }[] | null };
 
@@ -113,7 +102,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
                       <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
                     ))}
                   </Pie>
-                  <Tooltip formatter={(v) => [`${v} adisões`, 'Total']} />
+                  <TooltipGrafico formatter={(v) => [`${v} adisões`, 'Total']} />
                   <Legend />
                 </PieChart>
               </ResponsiveContainer>
@@ -134,7 +123,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
                   <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="hsl(var(--muted))" />
                   <XAxis type="number" hide />
                   <YAxis dataKey="name" type="category" fontSize={10} width={100} />
-                  <Tooltip formatter={(v) => formatCurrency(Number(v))} />
+                  <TooltipGrafico formatter={(v) => formatCurrency(Number(v))} />
                   <Bar dataKey="custo" fill="hsl(var(--primary))" radius={[0, 4, 4, 0]} />
                 </BarChart>
               </ResponsiveContainer>

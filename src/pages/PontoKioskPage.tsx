@@ -6,7 +6,12 @@ import { Clock, User, Fingerprint, WifiOff, RefreshCw, Smartphone } from 'lucide
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { pontoService } from '@/services/pontoService';
-import { avisoRecusaRelogioQuiosque, avisoBatidaRetroativa, pontoOfflineService } from '@/services/pontoOfflineService';
+import {
+  avisoRecusaRelogioQuiosque,
+  avisoBatidaForaDaJanelaQuiosque,
+  avisoBatidaRetroativaQuiosque,
+  pontoOfflineService,
+} from '@/services/pontoOfflineService';
 import { supabase } from '@/integrations/supabase/client';
 import { Badge } from '@/components/ui/badge';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -63,12 +68,10 @@ export default function PontoKioskPage() {
         toast.error(avisoRecusaRelogioQuiosque(result.recusadasRelogio));
       }
       if (result.foraDaJanela) {
-        toast.error(
-          `${result.foraDaJanela} batida(s) offline foram descartadas: data/hora do aparelho fora do prazo aceito.`
-        );
+        toast.error(avisoBatidaForaDaJanelaQuiosque(result.foraDaJanela));
       }
       if (result.retroativas) {
-        toast.warning(avisoBatidaRetroativa(result.retroativas));
+        toast.warning(avisoBatidaRetroativaQuiosque(result.retroativas));
       }
     } catch (e) {
       loggerService.error('Erro na sincronização do quiosque', {}, e instanceof Error ? e : new Error(String(e)));
@@ -104,7 +107,7 @@ export default function PontoKioskPage() {
     try {
       // Matrícula identifica o colaborador dentro do tenant já autenticado.
       const { data: colab, error } = await supabase
-        .from('colaboradores')
+        .from('v_colaboradores_pii_projetada')
         .select('id, nome_completo, empresa_id')
         .eq('matricula', pin)
         .eq('empresa_id', empresaAtual.id)
