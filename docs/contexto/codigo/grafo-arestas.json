@@ -3423,6 +3423,16 @@
    "src/components/medidas-disciplinares/medidaFormConstants.ts",
    "src/types/medidasDisciplinares.ts"
   ],
+  "src/components/metabase/MetabaseEmbed.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/components/ui/tooltipGrafico.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/lib/utils.ts",
+   "src/services/loggerService.ts"
+  ],
   "src/components/notifications/NotificationBell.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/popover.tsx",
@@ -7234,6 +7244,7 @@
    "src/components/dashboard/WorkforceHealthScore.tsx",
    "src/components/dashboard/entradaDashboard.ts",
    "src/components/dashboard/useMorningBriefing.ts",
+   "src/components/metabase/MetabaseEmbed.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/module-skeleton.tsx",
@@ -9896,6 +9907,12 @@
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts",
    "supabase/functions/limpeza/triagem.ts"
+  ],
+  "supabase/functions/metabase-embed/contract_test.ts": [
+   "supabase/functions/metabase-embed/index.ts"
+  ],
+  "supabase/functions/metabase-embed/index.ts": [
+   "supabase/functions/_shared/contract.ts"
   ],
   "supabase/functions/metricas/index.ts": [
    "supabase/functions/_shared/contract.ts",

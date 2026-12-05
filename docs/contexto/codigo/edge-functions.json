@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 70,
+ "total": 71,
  "verify_jwt_false": [
   "admissao-publica",
   "auth-gov-br",
@@ -2046,6 +2046,42 @@
    "testes": 1
   },
   {
+   "nome": "metabase-embed",
+   "entrada": "supabase/functions/metabase-embed/index.ts",
+   "arquivos": 2,
+   "linhas": 176,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "is_admin",
+    "user_belongs_to_empresa"
+   ],
+   "env": [
+    "METABASE_SECRET_KEY",
+    "METABASE_SITE_URL",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [
+    "mb.exemplo.com"
+   ],
+   "usa_shared": [
+    "contract.ts"
+   ],
+   "chamada_pelo_front": [],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": true,
+   "testes": 0
+  },
+  {
    "nome": "metricas",
    "entrada": "supabase/functions/metricas/index.ts",
    "arquivos": 2,
@@ -2422,7 +2458,7 @@
    "nome": "processar-ponto-offline",
    "entrada": "supabase/functions/processar-ponto-offline/index.ts",
    "arquivos": 2,
-   "linhas": 476,
+   "linhas": 483,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2437,6 +2473,7 @@
     "has_role"
    ],
    "env": [
+    "POINT_COLLECTOR_SECRET",
     "PONTO_HASH_SECRET",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",

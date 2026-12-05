@@ -1,28 +1,28 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1722,
- "arestas": 7640,
+ "nos": 1725,
+ "arestas": 7651,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 424
+   "importado_por": 425
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 342
+   "importado_por": 343
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 308
+   "importado_por": 309
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 294
+   "importado_por": 295
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 250
+   "importado_por": 251
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -82,7 +82,7 @@
   },
   {
    "arquivo": "supabase/functions/_shared/contract.ts",
-   "importado_por": 78
+   "importado_por": 79
   },
   {
    "arquivo": "supabase/functions/_shared/rateLimit.ts",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/services/loggerService.ts",
-   "importado_por": 63
+   "importado_por": 64
   },
   {
    "arquivo": "supabase/functions/_shared/csrf.ts",
@@ -162,7 +162,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 35
+   "importado_por": 36
   }
  ],
  "ciclos": {
@@ -279,6 +279,7 @@
   "supabase/functions/gerar-guias/config.ts",
   "supabase/functions/gerar-holerite/config.ts",
   "supabase/functions/integracao/sync_093_test.ts",
+  "supabase/functions/metabase-embed/contract_test.ts",
   "supabase/functions/metricas/contract_test.ts",
   "supabase/functions/notificacao/fila_098_test.ts",
   "supabase/functions/processar-ponto-offline/janelaRetroativa.ts",
@@ -293,13 +294,13 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "pages",
-   "depende_de": 59,
+   "depende_de": 60,
    "importado_por": 1
   },
   {
    "modulo": "components/ui",
    "depende_de": 7,
-   "importado_por": 51
+   "importado_por": 52
   },
   {
    "modulo": "hooks",
@@ -309,22 +310,22 @@
   {
    "modulo": "lib",
    "depende_de": 2,
-   "importado_por": 46
+   "importado_por": 47
   },
   {
    "modulo": "services",
    "depende_de": 12,
-   "importado_por": 36
+   "importado_por": 37
+  },
+  {
+   "modulo": "integrations/supabase",
+   "depende_de": 3,
+   "importado_por": 43
   },
   {
    "modulo": "utils",
    "depende_de": 5,
    "importado_por": 41
-  },
-  {
-   "modulo": "integrations/supabase",
-   "depende_de": 3,
-   "importado_por": 42
   },
   {
    "modulo": "components/dashboard",

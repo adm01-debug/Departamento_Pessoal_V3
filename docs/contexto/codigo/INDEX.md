@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dbbe061fc3365a9f676717a71eb78f18d8fdc4e4` (2026-12-05T18:49:45-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1b7f2c48b06694497430d1c7ee4c5f3aeb2b3853` (2026-12-05T18:49:58-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2430), SQL (1454), Markdown (439), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
+- linguagens: TypeScript (2434), SQL (1454), Markdown (439), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,36 +34,36 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4865 |
-| arquivos_codigo | 2733 |
-| linhas_codigo | 534835 |
+| arquivos_total | 4869 |
+| arquivos_codigo | 2737 |
+| linhas_codigo | 535667 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
 | itens_menu | 105 |
-| modulos | 88 |
-| componentes | 732 |
+| modulos | 89 |
+| componentes | 733 |
 | hooks | 141 |
-| edge_functions | 70 |
+| edge_functions | 71 |
 | tabelas | 441 |
 | migrations | 1377 |
 | cron_jobs | 43 |
-| testes | 1013 |
+| testes | 1014 |
 | workflows | 21 |
 | scripts | 296 |
 | docs_md | 439 |
 
 ## Onde ficam as coisas
 - telas: src/pages (111), src/components (1)
-- componentes: src/components (612), src/pages (112), src/contexts (3)
+- componentes: src/components (613), src/pages (112), src/contexts (3)
 - hooks: src/hooks (116), src/components (13), src/contexts (4)
 - servicos_logica: src/services (108), src/utils (47), src/schemas (26)
-- testes: co-localizado (__tests__) (840), co-localizado (*.test) (108), e2e/ (37)
+- testes: co-localizado (__tests__) (841), co-localizado (*.test) (108), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
 - docs: docs (110), (raiz) (32), .github (1)
-- nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (98%)","edge_functions":"kebab-case (71%)","tabelas":"snake_case (85%)"}
+- nomenclatura: {"componentes":"PascalCase (89%)","hooks":"use + PascalCase","servicos":"camelCase (98%)","edge_functions":"kebab-case (72%)","tabelas":"snake_case (85%)"}
 - instruções para agentes no repo: .claude/CLAUDE.md, AGENTS.md, CLAUDE.md
 
 ## Módulos (menu → domínio)
@@ -308,6 +308,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `ingest-ponto-rep` (verify_jwt=false) — tabelas: audit_log, colaboradores, ponto_rep_dias, ponto_rep_dispositivos, ponto_rep_feriados, ponto_rep_funcionarios, ponto_rep_horarios, ponto_rep_justificativas, ponto_rep_lotes; chamada por 0 arquivo(s) do front
 - `integracao` — tabelas: audit_log, integracao_logs, integracoes; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `limpeza` — tabelas: auditoria, blocked_ips, login_attempts, rate_limit_logs, user_roles, user_sessions, verification_tokens; chamada por 1 arquivo(s) do front
+- `metabase-embed` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
 - `metricas` — tabelas: colaboradores, esocial_eventos, metricas_processamento, mv_folha_summary, mv_telemetry_dashboard, query_telemetry; chamada por 2 arquivo(s) do front
 - `metrics` (verify_jwt=false) — tabelas: colaboradores, health_checks, mv_telemetry_dashboard, query_telemetry; chamada por 0 arquivo(s) do front
 - `notificacao` — tabelas: audit_log, fila_notificacoes, notificacoes, user_empresas; chamada por 1 arquivo(s) do front
@@ -380,7 +381,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - SDKs: Sentry, Supabase, react-query, zod
 - hosts mais citados: departamento-pessoal-v3.vercel.app, example.test, lovable.app, test.supabase.co, api.resend.com, unified-harmony-hub.lovable.app, api.openai.com, example.invalid, hooks.test, randomuser.me, tile.openstreetmap.org, api.deepseek.com, brasilapi.com.br, fcm.googleapis.com, frjbfeamybqsejlvmqbl.supabase.co
 - webhooks recebidos: admissao-publica, auth-gov-br, auth-login, disparo-webhooks, healthcheck, ingest-ponto-rep, metrics, webhook
-- env de integração (só nomes): AI_GATEWAY_API_KEY, CRON_SECRET, DEEPSEEK_API_KEY, E2E_PONTO_HASH_SECRET, GOVBR_CLIENT_ID, GOVBR_CLIENT_SECRET, OPENAI_API_KEY, PONTO_HASH_SECRET, REPORT_SCHEDULER_SECRET, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE, SLACK_WEBHOOK_URL, TRAINING_IMAGE_DISPATCH_SECRET, TURNSTILE_SECRET_KEY, VITE_AUTH_GOOGLE_ENABLED, VITE_METABASE_SECRET_KEY, VITE_SENTRY_DSN, VITE_SENTRY_ORG, VITE_SENTRY_PROJECT, VITE_SENTRY_RELEASE, WEBHOOK_DISPATCH_KEY, WEBHOOK_REQUIRE_TIMESTAMP, WEBHOOK_SECRET
+- env de integração (só nomes): AI_GATEWAY_API_KEY, CRON_SECRET, DEEPSEEK_API_KEY, E2E_PONTO_HASH_SECRET, GOVBR_CLIENT_ID, GOVBR_CLIENT_SECRET, METABASE_SECRET_KEY, OPENAI_API_KEY, POINT_COLLECTOR_SECRET, PONTO_HASH_SECRET, REPORT_SCHEDULER_SECRET, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE, SLACK_WEBHOOK_URL, TRAINING_IMAGE_DISPATCH_SECRET, TURNSTILE_SECRET_KEY, VITE_AUTH_GOOGLE_ENABLED, VITE_METABASE_SECRET_KEY, VITE_SENTRY_DSN, VITE_SENTRY_ORG, VITE_SENTRY_PROJECT, VITE_SENTRY_RELEASE, WEBHOOK_DISPATCH_KEY, WEBHOOK_REQUIRE_TIMESTAMP, WEBHOOK_SECRET
 
 ## Permissões / papéis
 - papéis no código: dialog (63), tablist (36), rh (31), alert (29), status (29), admin (23), user (22), gestor (17), combobox (16), group (15), progressbar (10), tab (10), row (9), rowgroup (7), menuitem (6), option (6), alertdialog (5), switch (5), table (5), list (4), service_role (4), tooltip (4), cell (3), columnheader (3), img (3), system (3), tabpanel (3), assistant (2), checkbox (2), grid (2), listitem (2), agent (1), anon (1), authenticated (1), banner (1), button (1), ci_auditor (1), colaborador (1), coordenador (1), heading (1), main (1), radio (1), radiogroup (1), search (1), slider (1), sup (1), supabase_admin (1), super_admin (1), supervisor (1)
@@ -392,7 +393,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - rotas_sem_arquivo: 0
 - componentes_ambiguos: 0
 - menu_sem_destino: 1 — ex.: Ações -> /quick-actions
-- edges_orfas: 11 — ex.: assistente-ia, auditoria, backup
+- edges_orfas: 12 — ex.: assistente-ia, auditoria, backup
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 15 — ex.: cbo, cnae, config_retencao
 - tabelas_usadas_sem_definicao: 0
@@ -406,8 +407,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34129 nós · 76438 arestas · 3152 comunidades · grafo do commit `dbbe061f`
-- comunidades maiores: useEmpresas (747), cn (670), card.tsx (592), 20260831_corrected_public.sql (493), canonical_schema.sql (481), vitest (400), ref_node_fs (365), useColaboradorDetalhes.ts (321), react (298), supabase/types.ts (285), contract.ts (257), ref_node_path (202)
+- 34155 nós · 76517 arestas · 3100 comunidades · grafo do commit `1b7f2c48`
+- comunidades maiores: button.tsx (500), ref_node_fs (496), 20260831_corrected_public.sql (493), canonical_schema.sql (481), cn (472), useEmpresas (456), lucide-react (447), vitest (399), @tanstack/react-query (328), client.ts (290), contract.ts (287), ColaboradorDetalhesPage.tsx (166)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -679,6 +680,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-05 `1b7f2c4` feat(seguranca): coletor de ponto entra por segredo de servico (etapa 306) (#987)
+- 2026-12-05 `ef302a3` feat(dashboard): resgata MetabaseEmbed e cria a Edge Function metabase-embed (#1001)
 - 2026-12-05 `dbbe061` test(metricas): resgata contrato de entrada de /functions/v1/metricas (#1000)
 - 2026-12-05 `bc69507` fix(e2e): smoke distingue sondas do diagnóstico de falhas reais + flakes TOTP/recover (#990)
 - 2026-12-05 `182922c` fix: aceita senha com @ na SUPABASE_DB_URL sem reescrever o secret (#991)
@@ -692,8 +695,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `0755abf` fix(test): await no getQueueSize pos-WebCrypto (#975) (#981)
 - 2026-12-05 `3d24b21` feat(ponto): auditoria central e integridade via WebCrypto (resgate da PR 972) (#976)
 - 2026-12-05 `6830812` fix(ui): ConfirmDialog unico cobre os tres modos de uso (resgate da etapa 001) (#979)
-- 2026-12-05 `9209aea` feat(ui): confirmacao de exclusao em 33 pontos e progresso do QA (etapas 001-004, 015, 041, 049, 079, 309) (#965)
-- 2026-12-05 `cf26d8d` docs: reconferência das pendências dos docs contra main e banco (2026-12-05) (#970)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

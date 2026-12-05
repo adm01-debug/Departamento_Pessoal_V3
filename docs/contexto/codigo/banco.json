@@ -65609,7 +65609,7 @@
   {
    "nome": "is_admin",
    "definida": true,
-   "usada_em": 11
+   "usada_em": 12
   },
   {
    "nome": "listar_auditoria",
@@ -65904,7 +65904,7 @@
   {
    "nome": "user_belongs_to_empresa",
    "definida": true,
-   "usada_em": 8
+   "usada_em": 9
   },
   {
    "nome": "validar_potencial_avaliacao",

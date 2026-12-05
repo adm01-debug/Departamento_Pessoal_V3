@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 732,
+ "total": 733,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -5299,6 +5299,21 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/metabase/MetabaseEmbed.tsx",
+   "exports": [
+    "DadosFallback",
+    "MetabaseEmbed"
+   ],
+   "export_default": null,
+   "linhas": 465,
+   "dominio": "components/metabase",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/MfaGate.tsx",
    "exports": [
     "AcessoRestrito",
@@ -8718,7 +8733,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 250,
+   "usado_por": 251,
    "orfao": false
   },
   {
@@ -8733,7 +8748,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 423,
+   "usado_por": 424,
    "orfao": false
   },
   {
@@ -8768,7 +8783,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 308,
+   "usado_por": 309,
    "orfao": false
   },
   {
@@ -9501,7 +9516,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 35,
+   "usado_por": 36,
    "orfao": false
   },
   {
@@ -9759,7 +9774,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "orfao": false
   },
   {
@@ -10699,7 +10714,7 @@
     "Pendencia"
    ],
    "export_default": "DashboardPage",
-   "linhas": 606,
+   "linhas": 695,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

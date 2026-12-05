@@ -209,7 +209,7 @@
   {
    "modulo": "components/__tests__",
    "arquivos": 0,
-   "testes": 360,
+   "testes": 361,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -4415,6 +4415,52 @@
    ]
   },
   {
+   "modulo": "components/metabase",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 465,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [
+    "log_frontend_error"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "integrations/supabase",
+    "lib",
+    "services"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react",
+    "recharts"
+   ]
+  },
+  {
    "modulo": "components/notifications",
    "arquivos": 4,
    "testes": 0,
@@ -7455,6 +7501,7 @@
     "components/integracoes",
     "components/layout",
     "components/medidas-disciplinares",
+    "components/metabase",
     "components/notifications",
     "components/obrigacoes",
     "components/onboarding",
@@ -9036,6 +9083,7 @@
     "components/integracoes",
     "components/layout",
     "components/medidas-disciplinares",
+    "components/metabase",
     "components/obrigacoes",
     "components/pcs",
     "components/ponto",
@@ -9138,6 +9186,7 @@
     "components/i18n",
     "components/layout",
     "components/medidas-disciplinares",
+    "components/metabase",
     "components/notifications",
     "components/obrigacoes",
     "components/onboarding",
@@ -9273,7 +9322,7 @@
    "modulo": "pages",
    "arquivos": 117,
    "testes": 0,
-   "linhas": 48778,
+   "linhas": 48867,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -10423,6 +10472,7 @@
     "components/layout",
     "components/login",
     "components/medidas-disciplinares",
+    "components/metabase",
     "components/obrigacoes",
     "components/organograma",
     "components/pcs",
@@ -11299,6 +11349,7 @@
     "components/integracoes",
     "components/layout",
     "components/medidas-disciplinares",
+    "components/metabase",
     "components/ponto",
     "components/portal",
     "components/premiacoes",

@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dbbe061fc3` · branch `main` · 2026-12-05 21:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1b7f2c48b0` · branch `main` · 2026-12-05 22:03 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -378,6 +378,9 @@
 | status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/AdminPontoDivergenciasPage.tsx`<br>`compara:supabase/functions/_shared/ssrf-guard.ts`<br>`compara:supabase/functions/healthcheck/index.ts`<br>`compara:supabase/functions/metricas/index.ts` |
 | status | valor `aguardando_inss` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/AfastamentosPage.tsx`<br>`compara:src/services/afastamentoService.ts`<br>`escreve:src/pages/AfastamentosPage.tsx` |
 | status | valor `uploading` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ContratacaoPage.tsx`<br>`escreve:src/pages/ContratacaoPage.tsx` |
+| status | valor `Enviados` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/DashboardPage.tsx` |
+| status | valor `Pendentes` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/DashboardPage.tsx` |
+| status | valor `Rejeitados` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/DashboardPage.tsx` |
 | status | valor `descontada` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/FaltasPage.tsx` |
 | status | valor `registrada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/FaltasPage.tsx` |
 | status | valor `duplicado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ImportacaoPage.tsx` |
@@ -644,10 +647,7 @@
 | segurança | função `solicitar_adiantamento_13_ferias` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sst_cat_dashboard` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sst_dashboard_sla` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `sst_extintores_dashboard` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `sst_regimento_dashboard` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `sst_regimento_notificar_pendentes` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +54 linhas — lista completa em `context.json` | | |
+| … +57 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

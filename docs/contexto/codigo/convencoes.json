@@ -7,7 +7,7 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (612)",
+   "src/components (613)",
    "src/pages (112)",
    "src/contexts (3)"
   ],
@@ -22,7 +22,7 @@
    "src/schemas (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (840)",
+   "co-localizado (__tests__) (841)",
    "co-localizado (*.test) (108)",
    "e2e/ (37)"
   ],
@@ -43,12 +43,12 @@
   "componentes": "PascalCase (89%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (98%)",
-  "edge_functions": "kebab-case (71%)",
+  "edge_functions": "kebab-case (72%)",
   "tabelas": "snake_case (85%)"
  },
  "barrels_index": 25,
  "extensao_componentes": [
-  ".tsx (732)"
+  ".tsx (733)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(seguranca): coletor de ponto entra por segredo de servico (etapa 306) (#987)",
+   "feat(dashboard): resgata MetabaseEmbed e cria a Edge Function metabase-embed (#1001)",
    "test(metricas): resgata contrato de entrada de /functions/v1/metricas (#1000)",
    "fix(e2e): smoke distingue sondas do diagnóstico de falhas reais + flakes TOTP/recover (#990)",
-   "fix: aceita senha com @ na SUPABASE_DB_URL sem reescrever o secret (#991)",
-   "chore(deps): bump do grupo minor/patch reaplicado sobre a main atual (#988)",
-   "feat(tracing): resgata o hook useTracing e o tracedService da branch muri (#986)"
+   "fix: aceita senha com @ na SUPABASE_DB_URL sem reescrever o secret (#991)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

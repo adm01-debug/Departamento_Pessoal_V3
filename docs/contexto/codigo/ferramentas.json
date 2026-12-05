@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2430)",
+   "TypeScript (2434)",
    "SQL (1454)",
    "Markdown (439)",
    "JavaScript (296)",
@@ -1787,8 +1787,11 @@
    "GOVBR_CLIENT_ID",
    "GOVBR_CLIENT_SECRET",
    "GOVBR_ISSUER",
+   "METABASE_SECRET_KEY",
+   "METABASE_SITE_URL",
    "OPENAI_API_KEY",
    "PIX_APROVACAO_DUPLA_CENTAVOS",
+   "POINT_COLLECTOR_SECRET",
    "PONTO_HASH_SECRET",
    "REPORT_SCHEDULER_SECRET",
    "RESEND_API_KEY",
@@ -2200,6 +2203,10 @@
     "arquivos": 1
    },
    {
+    "host": "mb.exemplo.com",
+    "arquivos": 1
+   },
+   {
     "host": "myapp.lovable.app",
     "arquivos": 1
    },
@@ -2279,7 +2286,9 @@
    "E2E_PONTO_HASH_SECRET",
    "GOVBR_CLIENT_ID",
    "GOVBR_CLIENT_SECRET",
+   "METABASE_SECRET_KEY",
    "OPENAI_API_KEY",
+   "POINT_COLLECTOR_SECRET",
    "PONTO_HASH_SECRET",
    "REPORT_SCHEDULER_SECRET",
    "RESEND_API_KEY",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "dbbe061fc3365a9f676717a71eb78f18d8fdc4e4",
+  "sha": "1b7f2c48b06694497430d1c7ee4c5f3aeb2b3853",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-05 21:54 UTC",
-  "files_total": 4879,
-  "code_files": 4185,
-  "code_lines": 617832
+  "generated_at": "2026-12-05 22:03 UTC",
+  "files_total": 4883,
+  "code_files": 4189,
+  "code_lines": 618664
  },
  "version": "1.3.2",
- "facts_hash": "daf9d344bc1965dc",
+ "facts_hash": "ea9ff0513c538210",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,8 +389,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1216,
-   ".ts": 1214,
+   ".tsx": 1218,
+   ".ts": 1216,
    ".mjs": 269,
    ".js": 15,
    ".cjs": 12,
@@ -102580,7 +102580,7 @@
      "record_pii_access",
      "set_own_default_empresa"
     ],
-    "deps_count": 95
+    "deps_count": 96
    }
   ],
   "edge_functions": [
@@ -103878,6 +103878,29 @@
     "idempotency": false
    },
    {
+    "name": "metabase-embed",
+    "file": "supabase/functions/metabase-embed/index.ts",
+    "methods": [
+     "OPTIONS"
+    ],
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "tables": [],
+    "env": [
+     "METABASE_SECRET_KEY",
+     "METABASE_SITE_URL",
+     "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "metricas",
     "file": "supabase/functions/metricas/index.ts",
     "methods": [
@@ -104104,6 +104127,7 @@
      "user_empresas"
     ],
     "env": [
+     "POINT_COLLECTOR_SECRET",
      "PONTO_HASH_SECRET",
      "SUPABASE_ANON_KEY",
      "SUPABASE_SERVICE_ROLE_KEY",
@@ -105715,7 +105739,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1230,
+  "components_count": 1232,
   "hooks": [
    {
     "name": "useContacts",
@@ -107500,8 +107524,8 @@
   },
   {
    "module": "src/components",
-   "files": 1230,
-   "lines": 238067,
+   "files": 1232,
+   "lines": 238606,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108267,7 +108291,7 @@
   {
    "module": "src/pages",
    "files": 163,
-   "lines": 55767,
+   "lines": 55856,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -109353,8 +109377,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 257,
-   "lines": 34687,
+   "files": 259,
+   "lines": 34891,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -115392,6 +115416,12 @@
    "MAINTENANCE_TEST_SECRET": [
     "scripts/maintenance/maintenance.unit.mjs"
    ],
+   "METABASE_SECRET_KEY": [
+    "supabase/functions/metabase-embed/index.ts"
+   ],
+   "METABASE_SITE_URL": [
+    "supabase/functions/metabase-embed/index.ts"
+   ],
    "MODE": [
     "src/components/avaliacao/nineBoxMock.ts",
     "src/components/avaliacao/nineBoxModo.ts",
@@ -115464,6 +115494,9 @@
    ],
    "PIX_APROVACAO_DUPLA_CENTAVOS": [
     "supabase/functions/pix-lote/index.ts"
+   ],
+   "POINT_COLLECTOR_SECRET": [
+    "supabase/functions/processar-ponto-offline/index.ts"
    ],
    "PONTO_HASH_SECRET": [
     "supabase/functions/processar-ponto-offline/index.ts"
@@ -115605,6 +115638,7 @@
     "supabase/functions/importacao/index.ts",
     "supabase/functions/integracao/index.ts",
     "supabase/functions/limpeza/index.ts",
+    "supabase/functions/metabase-embed/index.ts",
     "supabase/functions/metricas/index.ts",
     "supabase/functions/notificacao/index.ts",
     "supabase/functions/pagar-desligamento/index.ts",
@@ -115708,6 +115742,7 @@
     "supabase/functions/ingest-ponto-rep/index.ts",
     "supabase/functions/integracao/index.ts",
     "supabase/functions/limpeza/index.ts",
+    "supabase/functions/metabase-embed/index.ts",
     "supabase/functions/metricas/index.ts",
     "supabase/functions/metrics/index.ts",
     "supabase/functions/notificacao/index.ts",
@@ -115795,6 +115830,7 @@
     "supabase/functions/ingest-ponto-rep/index.ts",
     "supabase/functions/integracao/index.ts",
     "supabase/functions/limpeza/index.ts",
+    "supabase/functions/metabase-embed/index.ts",
     "supabase/functions/metricas/index.ts",
     "supabase/functions/metrics/index.ts",
     "supabase/functions/notificacao/index.ts",
@@ -115999,9 +116035,11 @@
     "scripts/simulacao/verify_bridge_contract.cjs"
    ],
    "VITE_SUPABASE_FUNCTIONS_BASE": [
+    "src/components/metabase/MetabaseEmbed.tsx",
     "src/contexts/AuthContext.tsx",
     "src/integrations/supabase/client.ts",
     "src/lib/functionsUrl.ts",
+    "src/pages/DashboardPage.tsx",
     "src/services/assistenteIAService.ts"
    ],
    "VITE_SUPABASE_PROJECT_ID": [
@@ -116016,9 +116054,11 @@
     "scripts/maintenance/maintenance.unit.mjs",
     "scripts/simulacao/run-exhaustive-v3.mjs",
     "scripts/simulacao/run-exhaustive.mjs",
+    "src/components/metabase/MetabaseEmbed.tsx",
     "src/contexts/AuthContext.tsx",
     "src/integrations/supabase/client.ts",
     "src/main.tsx",
+    "src/pages/DashboardPage.tsx",
     "src/services/assistenteIAService.ts",
     "src/tests/rpc-permissions.test.ts"
    ],
@@ -116033,11 +116073,13 @@
     "scripts/simulacao/run-exhaustive-v3.mjs",
     "scripts/simulacao/run-exhaustive.mjs",
     "scripts/simulacao/verify_bridge_contract.cjs",
+    "src/components/metabase/MetabaseEmbed.tsx",
     "src/contexts/AuthContext.tsx",
     "src/integrations/supabase/client.ts",
     "src/lib/functionsUrl.ts",
     "src/main.tsx",
     "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+    "src/pages/DashboardPage.tsx",
     "src/services/assistenteIAService.ts",
     "src/tests/rpc-permissions.test.ts"
    ],
@@ -116343,6 +116385,7 @@
     "supabase/functions/exportacao/index.ts",
     "supabase/functions/external-db-bridge/index.ts",
     "supabase/functions/integracao/index.ts",
+    "supabase/functions/metabase-embed/index.ts",
     "supabase/functions/metricas/index.ts",
     "supabase/functions/notificacao/index.ts",
     "supabase/functions/processar-agendamentos/index.ts",
@@ -116559,6 +116602,7 @@
     "supabase/functions/cache/index.ts",
     "supabase/functions/external-db-bridge/index.ts",
     "supabase/functions/integracao/index.ts",
+    "supabase/functions/metabase-embed/index.ts",
     "supabase/functions/metricas/index.ts",
     "supabase/functions/notificacao/index.ts",
     "supabase/functions/relatorio/index.ts",
@@ -121781,6 +121825,10 @@
     "msg": "Transição inválida: ${origem} → ${alvo}"
    },
    {
+    "file": "src/components/metabase/MetabaseEmbed.tsx",
+    "msg": "HTTP ${res.status}: ${body}"
+   },
+   {
     "file": "src/components/pcs/PcsEquidadeTab.tsx",
     "msg": "Nada a exportar — gere a matriz salarial primeiro."
    },
@@ -122771,6 +122819,10 @@
    {
     "file": "src/pages/DashboardPage.tsx",
     "msg": "Empresa não selecionada"
+   },
+   {
+    "file": "src/pages/DashboardPage.tsx",
+    "msg": "metricas: HTTP ${res.status}"
    },
    {
     "file": "src/pages/DescontosPage.tsx",
@@ -127745,6 +127797,10 @@
     "text": "apenas o hash, portanto não há como recuperá-lo depois. Ao fechar o diálogo o"
    },
    {
+    "file": "src/components/metabase/MetabaseEmbed.tsx",
+    "text": "Retry apenas 2x, apenas se for erro de rede"
+   },
+   {
     "file": "src/components/obrigacoes/FgtsDigitalTable.tsx",
     "text": "edge `fgts-digital`). Diferente de `GuiasTable`: aqui a coluna de vencimento é"
    },
@@ -131515,6 +131571,14 @@
    {
     "file": "supabase/functions/limpeza/index.ts",
     "text": "Cleanup old rate limit logs (>7 days)"
+   },
+   {
+    "file": "supabase/functions/metabase-embed/index.ts",
+    "text": "* Por que existe: o secret de assinatura do Metabase NÃO pode ir para o"
+   },
+   {
+    "file": "supabase/functions/metabase-embed/index.ts",
+    "text": "Rate limit: 60 assinaturas/min por usuário."
    },
    {
     "file": "supabase/functions/metricas/contract_test.ts",
@@ -159055,6 +159119,16 @@
     "value": "'_erro'"
    },
    {
+    "file": "supabase/functions/metabase-embed/index.ts",
+    "name": "TTL_SEGUNDOS",
+    "value": "600"
+   },
+   {
+    "file": "supabase/functions/metabase-embed/index.ts",
+    "name": "ID_MAXIMO",
+    "value": "10"
+   },
+   {
     "file": "supabase/functions/metrics/index.ts",
     "name": "METRICS_VERSION",
     "value": "'1.0.0'"
@@ -162545,6 +162619,60 @@
     "field": "tipo",
     "value": "advertencia_verbal",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/metabase/MetabaseEmbed.tsx",
+    "field": "type",
+    "value": "bar",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/metabase/MetabaseEmbed.tsx",
+    "field": "type",
+    "value": "bar",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/metabase/MetabaseEmbed.tsx",
+    "field": "type",
+    "value": "line",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/metabase/MetabaseEmbed.tsx",
+    "field": "type",
+    "value": "bar",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/metabase/MetabaseEmbed.tsx",
+    "field": "type",
+    "value": "area",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/metabase/MetabaseEmbed.tsx",
+    "field": "type",
+    "value": "bar",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/metabase/MetabaseEmbed.tsx",
+    "field": "type",
+    "value": "line",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/metabase/MetabaseEmbed.tsx",
+    "field": "type",
+    "value": "area",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/metabase/MetabaseEmbed.tsx",
+    "field": "type",
+    "value": "pie",
+    "kind": "compara"
    },
    {
     "file": "src/components/obrigacoes/FgtsDigitalTable.tsx",
@@ -170734,6 +170862,24 @@
     "file": "src/pages/DashboardPage.tsx",
     "field": "type",
     "value": "spring",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/DashboardPage.tsx",
+    "field": "status",
+    "value": "Enviados",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/DashboardPage.tsx",
+    "field": "status",
+    "value": "Pendentes",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/DashboardPage.tsx",
+    "field": "status",
+    "value": "Rejeitados",
     "kind": "escreve"
    },
    {
@@ -192725,6 +192871,22 @@
    {
     "file": "src/components/__tests__/MedidasTimeline.test.tsx",
     "name": "shows "
+   },
+   {
+    "file": "src/components/__tests__/MetabaseEmbedFallback.test.tsx",
+    "name": "MetabaseEmbed — fallback sem dados fictícios"
+   },
+   {
+    "file": "src/components/__tests__/MetabaseEmbedFallback.test.tsx",
+    "name": "mostra o agregado real recebido por props"
+   },
+   {
+    "file": "src/components/__tests__/MetabaseEmbedFallback.test.tsx",
+    "name": "sem Metabase e sem agregado real, não inventa gráfico"
+   },
+   {
+    "file": "src/components/__tests__/MetabaseEmbedFallback.test.tsx",
+    "name": "repassa o empresaId para a Edge Function (escopo de tenant)"
    },
    {
     "file": "src/components/__tests__/MetasEtiquetas.test.tsx",
@@ -225496,6 +225658,14 @@
    },
    {
     "file": "supabase/functions/_shared/originSecurity.test.ts",
+    "name": "etapa 306: coletor autenticado por segredo dispensa CSRF"
+   },
+   {
+    "file": "supabase/functions/_shared/originSecurity.test.ts",
+    "name": "etapa 306: sem POINT_COLLECTOR_SECRET o ramo de servico nao existe"
+   },
+   {
+    "file": "supabase/functions/_shared/originSecurity.test.ts",
     "name": "CSRF_DOUBLE_SUBMIT=off mantém duplo envio opcional"
    },
    {
@@ -256745,6 +256915,21 @@
      "tween": [
       "escreve:src/components/layout/PageTransition.tsx"
      ],
+     "bar": [
+      "compara:src/components/metabase/MetabaseEmbed.tsx",
+      "escreve:src/components/metabase/MetabaseEmbed.tsx"
+     ],
+     "line": [
+      "compara:src/components/metabase/MetabaseEmbed.tsx",
+      "escreve:src/components/metabase/MetabaseEmbed.tsx"
+     ],
+     "area": [
+      "compara:src/components/metabase/MetabaseEmbed.tsx",
+      "escreve:src/components/metabase/MetabaseEmbed.tsx"
+     ],
+     "pie": [
+      "compara:src/components/metabase/MetabaseEmbed.tsx"
+     ],
      "entrevista": [
       "compara:src/components/recrutamento/CandidatoTimeline.tsx",
       "escreve:src/components/recrutamento/CandidatoTimeline.tsx",
@@ -258954,6 +259139,15 @@
       "escreve:supabase/functions/gerar-aej/index.ts",
       "escreve:supabase/functions/gerar-afd/index.ts",
       "escreve:supabase/functions/gerar-contrato-pdf/index.ts"
+     ],
+     "Enviados": [
+      "escreve:src/pages/DashboardPage.tsx"
+     ],
+     "Pendentes": [
+      "escreve:src/pages/DashboardPage.tsx"
+     ],
+     "Rejeitados": [
+      "escreve:src/pages/DashboardPage.tsx"
      ],
      "descontada": [
       "escreve:src/pages/FaltasPage.tsx"
@@ -267200,6 +267394,7 @@
    "supabase/functions/ingest-ponto-rep/index.ts",
    "supabase/functions/integracao/index.ts",
    "supabase/functions/limpeza/index.ts",
+   "supabase/functions/metabase-embed/index.ts",
    "supabase/functions/metricas/index.ts",
    "supabase/functions/metrics/index.ts",
    "supabase/functions/notificacao/index.ts",
@@ -285230,6 +285425,27 @@
    },
    {
     "kind": "status",
+    "msg": "valor `Enviados` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:src/pages/DashboardPage.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `Pendentes` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:src/pages/DashboardPage.tsx"
+    ]
+   },
+   {
+    "kind": "status",
+    "msg": "valor `Rejeitados` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "escreve:src/pages/DashboardPage.tsx"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `descontada` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "escreve:src/pages/FaltasPage.tsx"
@@ -301132,6 +301348,17 @@
     "shows "
    ]
   },
+  "src/components/__tests__/MetabaseEmbedFallback.test.tsx": {
+   "path": "src/components/__tests__/MetabaseEmbedFallback.test.tsx",
+   "lines": 74,
+   "is_test": true,
+   "tests": [
+    "MetabaseEmbed — fallback sem dados fictícios",
+    "mostra o agregado real recebido por props",
+    "sem Metabase e sem agregado real, não inventa gráfico",
+    "repassa o empresaId para a Edge Function (escopo de tenant)"
+   ]
+  },
   "src/components/__tests__/MetasEtiquetas.test.tsx": {
    "path": "src/components/__tests__/MetasEtiquetas.test.tsx",
    "lines": 132,
@@ -315677,6 +315904,72 @@
     "preenche o formulário preservando os campos já digitados",
     "devolve o payload de update com nulos no lugar de vazios",
     "sem dias de suspensão não envia zero"
+   ]
+  },
+  "src/components/metabase/MetabaseEmbed.tsx": {
+   "path": "src/components/metabase/MetabaseEmbed.tsx",
+   "lines": 465,
+   "exports": [
+    "interface DadosFallback",
+    "function MetabaseEmbed"
+   ],
+   "env": [
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "errors": [
+    "HTTP ${res.status}: ${body}"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "bar",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "bar",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "line",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "bar",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "area",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "bar",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "line",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "area",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "pie",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "Retry apenas 2x, apenas se for erro de rede"
    ]
   },
   "src/components/notifications/NotificationBell.tsx": {
@@ -339910,7 +340203,7 @@
   },
   "src/pages/DashboardPage.tsx": {
    "path": "src/pages/DashboardPage.tsx",
-   "lines": 606,
+   "lines": 695,
    "exports": [
     "interface Pendencia",
     "function DashboardPage"
@@ -340035,8 +340328,14 @@
      "status"
     ]
    },
+   "env": [
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
    "errors": [
-    "Empresa não selecionada"
+    "Empresa não selecionada",
+    "metricas: HTTP ${res.status}"
    ],
    "status_values": [
     {
@@ -340067,6 +340366,21 @@
     {
      "field": "type",
      "value": "spring",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "Enviados",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "Pendentes",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "Rejeitados",
      "kind": "escreve"
     },
     {
@@ -360613,7 +360927,7 @@
   },
   "supabase/functions/_shared/originSecurity.test.ts": {
    "path": "supabase/functions/_shared/originSecurity.test.ts",
-   "lines": 111,
+   "lines": 132,
    "is_test": true,
    "params": [
     {
@@ -360625,6 +360939,9 @@
      "value": "'https://sistema-dp.lovable.app'"
     }
    ],
+   "rule_comments": [
+    "dedicado substitui o CSRF apenas nesse ramo; sem ele, o caminho de navegador"
+   ],
    "tests": [
     "origin gate permite somente a origem canônica explícita",
     "origin gate bloqueia prefixo/sufixo malicioso e aceita server-to-server",
@@ -360633,6 +360950,8 @@
     "CSRF usa igualdade de origin, não comparação por prefixo",
     "CSRF exige origem em mutação e valida double-submit token",
     "rota de serviço (etapa 306) só abre com o segredo dedicado",
+    "etapa 306: coletor autenticado por segredo dispensa CSRF",
+    "etapa 306: sem POINT_COLLECTOR_SECRET o ramo de servico nao existe",
     "CSRF_DOUBLE_SUBMIT=off mantém duplo envio opcional",
     "CSRF_DOUBLE_SUBMIT=enforce exige token em mutação de navegador"
    ]
@@ -367659,6 +367978,44 @@
    ],
    "doc": "Etapa 195 do QA (ER-15): a rotina de limpeza lia só `data` nos cinco DELETE. Delete recusado devolve `error` com `data` nulo, que o código traduzia como \"nada havia para limpar\" — a rotina podia falhar há meses relatando sucesso. A limpeza precisa tentar TODAS as tabelas mesmo quando uma falha, entã …"
   },
+  "supabase/functions/metabase-embed/contract_test.ts": {
+   "path": "supabase/functions/metabase-embed/contract_test.ts",
+   "lines": 35
+  },
+  "supabase/functions/metabase-embed/index.ts": {
+   "path": "supabase/functions/metabase-embed/index.ts",
+   "lines": 141,
+   "exports": [
+    "function assinarDashboard",
+    "function handler"
+   ],
+   "rpc": [
+    "is_admin",
+    "user_belongs_to_empresa"
+   ],
+   "env": [
+    "METABASE_SECRET_KEY",
+    "METABASE_SITE_URL",
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "params": [
+    {
+     "name": "TTL_SEGUNDOS",
+     "value": "600"
+    },
+    {
+     "name": "ID_MAXIMO",
+     "value": "10"
+    }
+   ],
+   "rule_comments": [
+    "* Por que existe: o secret de assinatura do Metabase NÃO pode ir para o",
+    "Rate limit: 60 assinaturas/min por usuário."
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/metricas/contract_test.ts": {
    "path": "supabase/functions/metricas/contract_test.ts",
    "lines": 73,
@@ -369126,7 +369483,7 @@
   },
   "supabase/functions/processar-ponto-offline/index.ts": {
    "path": "supabase/functions/processar-ponto-offline/index.ts",
-   "lines": 443,
+   "lines": 450,
    "tables": [
     {
      "table": "colaboradores",
@@ -369174,6 +369531,7 @@
     "ponto-biometria"
    ],
    "env": [
+    "POINT_COLLECTOR_SECRET",
     "PONTO_HASH_SECRET",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -376837,10 +377195,34 @@
   }
  },
  "git": {
-  "sha": "dbbe061fc3365a9f676717a71eb78f18d8fdc4e4",
+  "sha": "1b7f2c48b06694497430d1c7ee4c5f3aeb2b3853",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "1b7f2c4",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(seguranca): coletor de ponto entra por segredo de servico (etapa 306) (#987)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/_shared/originSecurity.test.ts",
+     "supabase/functions/processar-ponto-offline/index.ts"
+    ]
+   },
+   {
+    "sha": "ef302a3",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(dashboard): resgata MetabaseEmbed e cria a Edge Function metabase-embed (#1001)",
+    "files": [
+     "src/components/__tests__/MetabaseEmbedFallback.test.tsx",
+     "src/components/metabase/MetabaseEmbed.tsx",
+     "src/pages/DashboardPage.tsx",
+     "supabase/functions/metabase-embed/contract_test.ts",
+     "supabase/functions/metabase-embed/index.ts"
+    ]
+   },
    {
     "sha": "dbbe061",
     "date": "2026-12-05",
@@ -378179,35 +378561,20 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "e55c9b5",
-    "date": "2026-12-03",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump @testing-library/jest-dom from 7.0.1 to 8.0.0 (#930)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "19fb550",
-    "date": "2026-12-03",
-    "author": "github-actions[bot]",
-    "subject": "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#951)",
-    "files": [
-     "docs/auditoria/estado/WORKFLOWS_STATUS.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    6
+    5
+   ],
+   [
+    "docs/qa/05-PROGRESSO.md",
+    4
    ],
    [
     "package.json",
-    5
+    4
    ],
    [
     "src/components/__tests__/PontoClockRegister.test.tsx",
@@ -378220,6 +378587,14 @@
    [
     "src/services/pontoOfflineService.ts",
     4
+   ],
+   [
+    "supabase/functions/processar-ponto-offline/index.ts",
+    3
+   ],
+   [
+    "src/pages/DashboardPage.tsx",
+    3
    ],
    [
     ".github/workflows/canonical-migrations.yml",
@@ -378254,10 +378629,6 @@
     3
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
-    3
-   ],
-   [
     "scripts/.bundle-budget.json",
     3
    ],
@@ -378270,15 +378641,7 @@
     3
    ],
    [
-    "e2e/auth.setup.ts",
-    2
-   ],
-   [
-    "src/components/__tests__/PdiDerivacoes.test.tsx",
-    2
-   ],
-   [
-    "src/components/avaliacao/PdiCard.tsx",
+    "supabase/functions/_shared/originSecurity.test.ts",
     2
    ]
   ]

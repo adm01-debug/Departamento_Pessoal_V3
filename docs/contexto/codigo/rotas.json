@@ -11423,6 +11423,7 @@
     "useAuth",
     "useCallback",
     "useContext",
+    "useDadosFallbackMetabase",
     "useDashboardStats",
     "useEffect",
     "useEmpresaStore",
@@ -11589,7 +11590,7 @@
     "rh",
     "user"
    ],
-   "arquivos_puxados": 108
+   "arquivos_puxados": 109
   },
   {
    "protegida": true,

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dbbe061fc3365a9f676717a71eb78f18d8fdc4e4",
+  "commit": "1b7f2c48b06694497430d1c7ee4c5f3aeb2b3853",
   "branch": "main",
-  "data_commit": "2026-12-05T18:49:45-03:00",
+  "data_commit": "2026-12-05T18:49:58-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "1b7f2c4",
+    "data": "2026-12-05",
+    "assunto": "feat(seguranca): coletor de ponto entra por segredo de servico (etapa 306) (#987)"
+   },
+   {
+    "sha": "ef302a3",
+    "data": "2026-12-05",
+    "assunto": "feat(dashboard): resgata MetabaseEmbed e cria a Edge Function metabase-embed (#1001)"
+   },
    {
     "sha": "dbbe061",
     "data": "2026-12-05",
@@ -121,23 +131,13 @@
     "sha": "de12a7a",
     "data": "2026-12-03",
     "assunto": "fix: resgata a protecao da fila de ponto offline de outra sessao (#961)"
-   },
-   {
-    "sha": "24de31d",
-    "data": "2026-12-03",
-    "assunto": "fix: homologacao da rescisao deriva a etapa do estado gravado (etapa 309) (#958)"
-   },
-   {
-    "sha": "d2c1234",
-    "data": "2026-12-03",
-    "assunto": "chore(deps): bump nginx (#952)"
    }
   ],
-  "arquivos_mudados_7d": 1140,
+  "arquivos_mudados_7d": 1144,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 461
+    "mudancas": 462
    },
    {
     "pasta": "src/services/__tests__",
@@ -145,7 +145,7 @@
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 124
+    "mudancas": 123
    },
    {
     "pasta": "src/components/ui",
@@ -164,11 +164,11 @@
     "mudancas": 84
    },
    {
-    "pasta": "src/components/recrutamento",
-    "mudancas": 83
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 84
    },
    {
-    "pasta": "supabase/functions/_shared",
+    "pasta": "src/components/recrutamento",
     "mudancas": 83
    },
    {
@@ -258,6 +258,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/DashboardPage.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/PontoKioskPage.tsx",
     "mudancas": 7
    },
@@ -278,11 +282,11 @@
     "mudancas": 6
    },
    {
-    "arquivo": "scripts/e2e/ensure-fixtures.mjs",
+    "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 6
    },
    {
-    "arquivo": "src/App.tsx",
+    "arquivo": "scripts/e2e/ensure-fixtures.mjs",
     "mudancas": 6
    },
    {
@@ -291,10 +295,6 @@
    },
    {
     "arquivo": "src/components/ponto/PontoClockRegister.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/index.css",
     "mudancas": 6
    }
   ],
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4865,
-  "arquivos_codigo": 2733,
-  "linhas_codigo": 534835,
+  "arquivos_total": 4869,
+  "arquivos_codigo": 2737,
+  "linhas_codigo": 535667,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 105,
-  "modulos": 88,
-  "componentes": 732,
+  "modulos": 89,
+  "componentes": 733,
   "hooks": 141,
-  "edge_functions": 70,
+  "edge_functions": 71,
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1013,
+  "testes": 1014,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1230,
-   "linhas": 238067
+   "arquivos": 1232,
+   "linhas": 238606
   },
   "src/constants": {
    "arquivos": 7,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 55767
+   "linhas": 55856
   },
   "src/providers": {
    "arquivos": 6,
@@ -1367,8 +1367,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 257,
-   "linhas": 34687
+   "arquivos": 259,
+   "linhas": 34891
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1723,6 +1723,7 @@
    "emprestimo-consignado",
    "folha-metrics",
    "integracao",
+   "metabase-embed",
    "process-document-ocr",
    "relatorio",
    "training-image-dispatch",
