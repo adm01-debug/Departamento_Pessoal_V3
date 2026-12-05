@@ -60,13 +60,7 @@ vi.mock('@/components/ui/button', () => ({
 // O teste roda jsdom com o Radix mockado fora: o ConfirmDialog é substituído por
 // um botão que dispara `onConfirm` de cara, como se o usuário confirmasse.
 vi.mock('@/components/ui/confirm-dialog', () => ({
-  ConfirmDialog: ({
-    trigger,
-    onConfirm,
-  }: {
-    trigger?: ReactNode;
-    onConfirm: () => void | Promise<void>;
-  }) => (
+  ConfirmDialog: ({ trigger, onConfirm }: { trigger?: ReactNode; onConfirm: () => void | Promise<void> }) => (
     <div>
       {trigger}
       <button type="button" data-confirmacao-destrutiva="" onClick={() => void onConfirm()}>

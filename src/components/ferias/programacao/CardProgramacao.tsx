@@ -65,9 +65,7 @@ export function CardProgramacao({
 
   // Art. 137 CLT (dobra) — período estourado
   const limite = p.periodo_aquisitivo?.data_limite_concessao;
-  const emDobra =
-    limite &&
-    new Date(`${p.ano}-${String(p.mes_previsto).padStart(2, '0')}-01`) > new Date(limite);
+  const emDobra = limite && new Date(`${p.ano}-${String(p.mes_previsto).padStart(2, '0')}-01`) > new Date(limite);
 
   const iniciais =
     p.colaborador?.nome_completo
@@ -103,7 +101,9 @@ export function CardProgramacao({
             </p>
             <p className="text-xs text-muted-foreground">
               {p.dias_previstos} dias
-              {p.data_inicio_prevista ? ` • início ${p.data_inicio_prevista.slice(8, 10)}/${p.data_inicio_prevista.slice(5, 7)}` : ''}
+              {p.data_inicio_prevista
+                ? ` • início ${p.data_inicio_prevista.slice(8, 10)}/${p.data_inicio_prevista.slice(5, 7)}`
+                : ''}
             </p>
           </div>
           {canManage && (
@@ -168,8 +168,7 @@ export function CardProgramacao({
                 </Badge>
               </TooltipTrigger>
               <TooltipContent>
-                Art. 137 CLT — férias após a data limite de concessão ({limite}) geram pagamento em
-                dobra.
+                Art. 137 CLT — férias após a data limite de concessão ({limite}) geram pagamento em dobra.
               </TooltipContent>
             </Tooltip>
           )}

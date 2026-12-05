@@ -393,7 +393,7 @@ export function RubricasDialog() {
                               titulo="Aplicar as correções do eSocial nesta rubrica?"
                               descricao="Os campos divergentes passam a valer o valor oficial do eSocial. Dá para editar de novo depois."
                               textoConfirmar="Aplicar"
-                                            onConfirm={() => {
+                              onConfirm={() => {
                                 const corrigida = sugerirCorrecaoRubrica(rubrica);
                                 if (corrigida) corrigirMutation.mutate({ id: rubrica.id, correcao: corrigida });
                               }}
