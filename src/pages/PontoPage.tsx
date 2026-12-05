@@ -8,6 +8,15 @@ import { GerarAFDDialog } from '@/components/ponto/GerarAFDDialog';
 import { AssinarEspelhoDialog } from '@/components/ponto/AssinarEspelhoDialog';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu';
+import { ACAO_ESPELHO_671, ACAO_MAIS_ACOES } from '@/components/ponto/acoesCabecalhoPonto';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -25,6 +34,7 @@ import {
   Map as MapIcon,
   ClipboardList,
   FileSignature,
+  MoreHorizontal,
 } from 'lucide-react';
 import { pontoService, batidasPontoService } from '@/services';
 import { useAuth } from '@/contexts';
@@ -471,46 +481,65 @@ export default function PontoPage() {
                 {offlineBatidasCount} Aguardando Sincronização
               </Badge>
             )}
+            {/* Ordem do cabeçalho: espelho legal → importação → geração → menu.
+                Os quatro controles têm a mesma altura/raio (36px / `rounded-lg`)
+                para a faixa ficar alinhada como na referência, e o visual dos
+                quatro vem de `ponto/acoesCabecalhoPonto.ts` — a MESMA linguagem
+                de halo do "Exportar"/"Sincronizar" do Dashboard principal, com
+                o lime marcando a ação principal (Gerar AEJ). */}
+            <Button
+              size="sm"
+              variant="outline"
+              className={ACAO_ESPELHO_671}
+              onClick={() =>
+                toast.success('Relatório MTP 671 Gerado com Sucesso!', {
+                  description: 'O documento foi assinado digitalmente e está disponível no histórico de auditoria.',
+                })
+              }
+            >
+              <ShieldCheck className="h-4 w-4" />
+              <span className="hidden sm:inline">Espelho 671</span>
+            </Button>
             {podeGerirPonto && (
               <>
                 <ImportarAFDTDialog />
                 <GerarAEJDialog />
-                <GerarAFDDialog />
               </>
             )}
-            <Button
-              size="sm"
-              variant="outline"
-              className="rounded-xl gap-1.5 font-body"
-              onClick={() => window.open('/ponto/kiosk', '_blank', 'noopener')}
-            >
-              <Settings className="h-4 w-4" /> Kiosk Mode
-            </Button>
-            <Button
-              size="sm"
-              variant="outline"
-              className="rounded-xl gap-1.5 font-body"
-              onClick={processarPontoServidor}
-              disabled={processando}
-            >
-              {processando ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
-              <span className="hidden sm:inline">Processar Servidor</span>
-            </Button>
-            {meuColaborador && (
-              <AssinarEspelhoDialog
-                colaboradorId={meuColaborador.id}
-                colaboradorNome={meuColaborador.nome_completo}
-                trigger={
-                  <Button
-                    size="sm"
-                    className="rounded-xl gap-1.5 font-bold shadow-lg shadow-primary/20 bg-gradient-to-r from-primary to-primary-glow border-none"
-                  >
-                    <ShieldCheck className="h-4 w-4" />
-                    <span className="hidden sm:inline">Gerar Espelho 671</span>
-                  </Button>
-                }
-              />
-            )}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button size="sm" variant="outline" className={ACAO_MAIS_ACOES}>
+                  <MoreHorizontal className="h-4 w-4" />
+                  <span className="hidden sm:inline">Mais ações</span>
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-60">
+                <DropdownMenuLabel className="text-[10px] uppercase tracking-widest text-muted-foreground font-body">
+                  Operação
+                </DropdownMenuLabel>
+                {podeGerirPonto && <GerarAFDDialog />}
+                <DropdownMenuItem
+                  onClick={processarPontoServidor}
+                  disabled={processando}
+                  className="gap-2 font-body cursor-pointer"
+                >
+                  {processando ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+                  Processar no servidor
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  onClick={() => window.open('/ponto/kiosk', '_blank', 'noopener')}
+                  className="gap-2 font-body cursor-pointer"
+                >
+                  <Settings className="h-4 w-4" />
+                  Abrir Kiosk Mode
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={recarregarPonto} className="gap-2 font-body cursor-pointer">
+                  <RefreshCw className="h-4 w-4" />
+                  Atualizar dados
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         }
       >

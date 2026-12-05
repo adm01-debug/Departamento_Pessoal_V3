@@ -1,6 +1,10 @@
 import { Briefcase, Globe, Layers, Search, Tag, UserCheck, type LucideIcon } from 'lucide-react';
 import type { OrigemRanking } from './analyticsComum';
 import { AnalyticsPainel } from './AnalyticsPainel';
+import { PreenchimentoBarraAnalytics } from './barraProgressoAnalytics';
+import { GRADIENTES_ORIGEM, TRILHA_BARRA_INLINE } from './analyticsVisual';
+import { useEntradaCardConcluida } from '@/hooks/useEntradaCardConcluida';
+import { useMovimentoReduzido } from '@/lib/motionMode';
 
 /**
  * PRINCIPAIS ORIGENS — ranking de captação derivado de `candidatos.origem`.
@@ -11,6 +15,37 @@ import { AnalyticsPainel } from './AnalyticsPainel';
  * não carrega semântica de desempenho.
  */
 const PALETA_ORIGENS = ['info', 'chart-4', 'warning', 'chart-5', 'success', 'aqua', 'primary'] as const;
+
+/**
+ * Gradiente da barra por PLATAFORMA (não por posição no ranking): quando o
+ * ranking reordena, a cor do LinkedIn continua azul. Origem sem marca conhecida
+ * (inclusive "Não informada") herda o gradiente do token da linha, para a barra
+ * nunca ficar sem cor.
+ */
+const GRADIENTE_DA_ORIGEM: { chave: string; gradiente: string }[] = [
+  { chave: 'linkedin', gradiente: GRADIENTES_ORIGEM.azul },
+  { chave: 'indeed', gradiente: GRADIENTES_ORIGEM.roxo },
+  { chave: 'gupy', gradiente: GRADIENTES_ORIGEM.ambar },
+  { chave: 'indicacao', gradiente: GRADIENTES_ORIGEM.rosa },
+  { chave: 'site', gradiente: GRADIENTES_ORIGEM.verde },
+];
+
+const GRADIENTE_POR_TOKEN: Record<string, string> = {
+  info: GRADIENTES_ORIGEM.azul,
+  'chart-4': GRADIENTES_ORIGEM.roxo,
+  warning: GRADIENTES_ORIGEM.ambar,
+  'chart-5': GRADIENTES_ORIGEM.rosa,
+  success: GRADIENTES_ORIGEM.verde,
+};
+
+function gradienteDaOrigem(origem: string, token: string): string {
+  const chave = normalizar(origem);
+  return (
+    GRADIENTE_DA_ORIGEM.find((item) => chave.includes(item.chave))?.gradiente ??
+    GRADIENTE_POR_TOKEN[token] ??
+    GRADIENTES_ORIGEM.azul
+  );
+}
 
 const ICONES_ORIGEM: { chave: string; icone: LucideIcon }[] = [
   { chave: 'linkedin', icone: Briefcase },
@@ -34,6 +69,9 @@ function iconeDaOrigem(origem: string): LucideIcon {
 }
 
 export function AnalyticsOrigens({ origens, index }: { origens: OrigemRanking[]; index: number }) {
+  // A barra só começa a crescer quando a entrada do card terminou (régua global).
+  const { entradaConcluida } = useEntradaCardConcluida(index);
+  const reduzirMovimento = useMovimentoReduzido();
   // Somar percentuais JÁ arredondados fechava 100,1%: o top-3 sai dos totais.
   const totalBase = origens.reduce((soma, origem) => soma + origem.total, 0);
   const quantidadeTop = Math.min(3, origens.length);
@@ -84,13 +122,19 @@ export function AnalyticsOrigens({ origens, index }: { origens: OrigemRanking[];
                     {origem.percentual.toFixed(1).replace('.', ',')}%
                   </span>
                 </div>
-                <span aria-hidden className="ml-8 mt-1 block h-1 overflow-hidden rounded-full bg-border/30">
-                  <span
-                    className="block h-full rounded-full transition-all duration-500"
-                    style={{
-                      width: `${Math.min(100, Math.max(2, origem.percentual))}%`,
-                      background: `hsl(var(--${token}) / 0.85)`,
-                    }}
+                <span
+                  aria-hidden
+                  className={`ml-8 mt-1 flex-[1.15] ${TRILHA_BARRA_INLINE}`}
+                  data-trilho-origem
+                >
+                  {/* Cresce com a cascata da referência ("Amplitude de Liderança"). */}
+                  <PreenchimentoBarraAnalytics
+                    percentual={Math.min(100, Math.max(2, origem.percentual))}
+                    indice={indice}
+                    gradiente={gradienteDaOrigem(origem.origem, token)}
+                    animar={entradaConcluida}
+                    reduzirMovimento={reduzirMovimento}
+                    className="rounded-full"
                   />
                 </span>
               </li>

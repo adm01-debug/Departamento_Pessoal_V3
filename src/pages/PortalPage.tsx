@@ -130,10 +130,13 @@ function usePortalCompleto(userId: string | undefined, colaboradorId: string | n
       const feriasRes = { data: colaboradorId ? unwrap(feriasBruto, 'portal:ferias') : [] };
       const holeritesRes = { data: colaboradorId ? unwrap(holeritesBruto, 'portal:holerites') : [] };
       const beneficiosRes = { data: colaboradorId ? unwrap(beneficiosBruto, 'portal:beneficios') : [] };
+      // `unwrapNullable` devolve o dado do PostgREST sem tipo; a aba do portal
+      // consome id/titulo/tipo e tolera lista vazia, então o cast é restrito
+      // ao formato que a query já seleciona.
       const comunicados = unwrapNullable(
         comunicadosRes as unknown as { data: unknown[] | null; error: SupabaseErro | null },
         'portal:comunicados'
-      );
+      ) as { id: string; titulo: string; tipo: string | null; created_at: string | null }[] | null;
 
       // E-036 (LGPD art.37): trilha de leitura do próprio holerite
       if (Array.isArray(holeritesRes?.data) && holeritesRes.data.length > 0) {

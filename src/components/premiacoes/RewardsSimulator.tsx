@@ -50,7 +50,8 @@
  * ============================================================================
  */
 import React from 'react';
-import { motion } from 'framer-motion';
+import {
+  motion } from 'framer-motion';
 import {
   BarChart3,
   Check,
@@ -70,9 +71,11 @@ import {
   Users,
   Wallet,
   type LucideIcon,
-} from 'lucide-react';
+  } from 'lucide-react';
 import { toast } from 'sonner';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { useMutation,
+  useQuery,
+  useQueryClient } from '@tanstack/react-query';
 import {
   Area,
   Bar,
@@ -82,7 +85,6 @@ import {
   ComposedChart,
   LabelList,
   ResponsiveContainer,
-  Tooltip as RechartsTooltip,
   XAxis,
   YAxis,
 } from 'recharts';
@@ -108,6 +110,19 @@ import { premiacoesService, type CenarioROI, type CenarioROIInput } from '@/serv
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { EntradaPresenca, entradaSimulador } from './simuladorEntrada';
 import { calcularMetricas, montarSerieTemporal, variacaoPercentual, type CenarioTemporal } from './simuladorRoiComum';
+import { CLASSE_ENTRADA_TOOLTIP, TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import {
+  CRESCIMENTO_BARRA_DURACAO_MS,
+  CRESCIMENTO_BARRA_INTERVALO_MS,
+  easeInOutSine,
+  estiloCrescimentoBarra,
+  useCrescimentoBarras,
+} from '@/components/ui/crescimentoBarras';
+import { useMovimentoReduzido } from '@/lib/motionMode';
+
+// Régua do crescimento das barras deste card (fonte única: `ui/crescimentoBarras`).
+const BARRA_CRESCIMENTO_MS = CRESCIMENTO_BARRA_DURACAO_MS;
+const BARRA_INTERVALO_MS = CRESCIMENTO_BARRA_INTERVALO_MS;
 
 /* ─── Parâmetros ──────────────────────────────────────────────────────────── */
 
@@ -331,7 +346,7 @@ function TickCategoria({ x = 0, y = 0, payload }: { x?: number; y?: number; payl
   );
 }
 
-function TooltipGrafico({
+function TooltipPayout({
   active,
   payload,
   label,
@@ -364,7 +379,7 @@ function TooltipSerie({
 }) {
   if (!active || !payload?.length) return null;
   return (
-    <div className="rounded-lg border border-border/60 bg-popover px-3 py-2 shadow-lg">
+    <div className={`rounded-lg border border-border/60 bg-popover px-3 py-2 shadow-lg ${CLASSE_ENTRADA_TOOLTIP}`}>
       <p className="text-[10px] uppercase tracking-wide text-muted-foreground">{label}</p>
       {payload.map((p) => (
         <p key={String(p.dataKey)} className="text-numeric text-[11px] font-medium" style={{ color: p.color }}>
@@ -644,6 +659,9 @@ export function RewardsSimulator() {
   ];
   const dadosBarras =
     visao === 'retencao' ? dadosRetencao : visao === 'colaborador' ? dadosColaborador : dadosFinanceiros;
+
+  const reduzirMovimento = useMovimentoReduzido();
+  const refCrescimento = useCrescimentoBarras({ total: dadosBarras.length, reduzir: reduzirMovimento });
 
   const formatarNaVisao = visao === 'retencao' ? (v: number) => numero(v, Number.isInteger(v) ? 0 : 1) : moeda;
   const formatarEixoNaVisao = visao === 'retencao' ? (v: number) => numero(v) : moedaEixo;
@@ -965,7 +983,11 @@ export function RewardsSimulator() {
                 {...entradaSimulador(2)}
                 className="flex min-w-0 flex-col rounded-xl border border-border/30 bg-background/30 p-2.5"
               >
-                <div key={visao} className="relative min-h-[250px] w-full min-w-0 flex-1">
+                <div
+                  key={visao}
+                  ref={refCrescimento}
+                  className="relative min-h-[250px] w-full min-w-0 flex-1"
+                >
                   {visao === 'temporal' && !temHistorico ? (
                     <div className="flex h-full min-h-[250px] flex-col items-center justify-center gap-1.5 px-6 text-center">
                       <History className="h-4 w-4 text-muted-foreground" />
@@ -1007,7 +1029,7 @@ export function RewardsSimulator() {
                             width={64}
                             tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
                           />
-                          <RechartsTooltip content={<TooltipSerie />} cursor={{ stroke: 'hsl(var(--border))' }} />
+                          <TooltipGrafico content={<TooltipSerie />} cursor={{ stroke: 'hsl(var(--border))' }} />
                           <Area
                             type="monotone"
                             dataKey="payout"
@@ -1057,12 +1079,12 @@ export function RewardsSimulator() {
                             width={visao === 'retencao' ? 46 : 64}
                             tick={{ fontSize: 10, fill: 'hsl(var(--muted-foreground))' }}
                           />
-                          <RechartsTooltip
+                          <TooltipGrafico
                             cursor={{ fill: 'hsl(var(--muted) / 0.35)' }}
-                            content={<TooltipGrafico formato={formatarNaVisao} />}
+                            content={<TooltipPayout formato={formatarNaVisao} />}
                           />
-                          <Bar dataKey="valor" radius={[6, 6, 0, 0]} maxBarSize={120}>
-                            {dadosBarras.map((d) => (
+                          <Bar dataKey="valor" radius={[6, 6, 0, 0]} maxBarSize={120} isAnimationActive={false}>
+                            {dadosBarras.map((d, indice) => (
                               <Cell
                                 key={d.nome}
                                 fill={d.contorno}
@@ -1070,6 +1092,7 @@ export function RewardsSimulator() {
                                 stroke={d.contorno}
                                 strokeOpacity={1}
                                 strokeWidth={1.5}
+                                style={estiloCrescimentoBarra(indice)}
                               />
                             ))}
                             <LabelList

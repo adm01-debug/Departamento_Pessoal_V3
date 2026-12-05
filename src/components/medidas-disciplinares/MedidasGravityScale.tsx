@@ -1,3 +1,4 @@
+import { BARRA_PROGRESSO_DURACAO_S, BARRA_PROGRESSO_EASE } from '@/components/ui/progressMotion';
 import type { MedidaDisciplinarComColaborador } from '@/types/medidasDisciplinares';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -47,7 +48,7 @@ export function MedidasGravityScale({ medidas }: GravityScaleProps) {
                           className={`h-full rounded-full ${level.color}`}
                           initial={{ width: 0 }}
                           animate={{ width: `${pct}%` }}
-                          transition={{ delay: 0.2 + i * 0.1, duration: 0.5, ease: 'easeOut' }}
+                          transition={{ delay: 0.2 + i * 0.1, duration: BARRA_PROGRESSO_DURACAO_S, ease: BARRA_PROGRESSO_EASE }}
                         />
                       </div>
                     </div>

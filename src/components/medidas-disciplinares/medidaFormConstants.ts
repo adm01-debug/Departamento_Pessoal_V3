@@ -1,3 +1,5 @@
+import type { Dispatch, SetStateAction } from 'react';
+
 export const tipoLabels: Record<string, string> = {
   advertencia_verbal: 'Advertência Verbal',
   advertencia_escrita: 'Advertência Escrita',
@@ -61,7 +63,7 @@ export const initialForm: MedidaFormState = {
   motivo_recusa: '',
 };
 
-interface MedidaFormFieldsProps {
+export interface MedidaFormFieldsProps {
   form: MedidaFormState;
   setForm: Dispatch<SetStateAction<MedidaFormState>>;
   colaboradores: Array<{ id: string; nome_completo: string }>;

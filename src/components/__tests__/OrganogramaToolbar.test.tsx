@@ -136,7 +136,7 @@ describe('OrganogramaToolbar', () => {
     // Keyframe `hidden` do `cardVariants` (dashboard/MetricCard.tsx) em cada um
     // dos três itens — slots 3, 4 e 5 da fila (organogramaHeaderReveal.ts).
     for (const node of reveal) {
-      expect(node.getAttribute('style')).toBe('opacity: 0; transform: translateY(20px);');
+      expect(node.getAttribute('style')).toBe('opacity: 0; transform: translateY(14px);');
     }
 
     await waitFor(

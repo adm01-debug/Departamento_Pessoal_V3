@@ -2,6 +2,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Briefcase, Clock, Globe, Link2, MoreVertical, Search, Star, Tag, UserPlus } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { CascadeTableBody, CascadeTableRow } from '@/components/ui/cascade-table';
+import { CLASSE_LINHA_HOVER } from '@/components/ui/linha-tabela-hover';
 import { Checkbox } from '@/components/ui/checkbox';
 import { linhaTabelaVariants, linhaTabelaVariantsReduzido } from '@/components/ui/table-row-reveal';
 import { useMovimentoReduzido } from '@/lib/motionMode';
@@ -126,8 +127,12 @@ export function TabelaCandidatos({
                 index={indice}
                 variants={variantesLinha}
                 className={cn(
-                  'border-b border-border/25 transition-colors last:border-0 hover:bg-primary/[0.025]',
-                  selecionados.has(cand.id) && 'bg-primary/[0.035]'
+                  'border-b border-border/25 last:border-0',
+                  // Regua UNICA de hover das tabelas (Historico de solicitacoes, Banco de
+                  // Horas, ...). A linha marcada troca o fundo escuro pelo proprio Lime.
+                  selecionados.has(cand.id)
+                    ? 'transition-colors duration-200 hover:bg-primary/[0.06] bg-primary/[0.035]'
+                    : CLASSE_LINHA_HOVER
                 )}
               >
                 <td className="px-3 py-1.5 align-middle">

@@ -3,12 +3,29 @@ import { PageLayout } from '@/components/layout';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { recrutamentoService } from '@/services/recrutamentoService';
 import { useEmpresas } from '@/hooks';
 import { usePiiMask } from '@/hooks/usePiiMask';
-import { UserSearch, Plus, Filter, Mail, Phone, Search, X } from 'lucide-react';
+import {
+  UserSearch,
+  Plus,
+  Filter,
+  Mail,
+  Phone,
+  Search,
+  X,
+  Briefcase,
+  Users,
+  BarChart3,
+  LayoutGrid,
+  ListChecks,
+} from 'lucide-react';
+import {
+  AnimatedDossieTabsList as AnimatedTabsList,
+  AnimatedDossieTabsTrigger as AnimatedTabsTrigger,
+} from '@/components/colaboradores/AnimatedDossieTabs';
 import { MotionConfig } from 'framer-motion';
 import { MOTION_REDUCED_MODE } from '@/lib/motionMode';
 import { Spinner } from '@/components/ui/spinner';
@@ -74,6 +91,15 @@ function tipoContratoSalvo(valor: string | null | undefined): string {
   if (!texto) return '';
   return OPCOES_TIPO_CONTRATO.find((opcao) => opcao.valor === texto.toLowerCase())?.valor ?? texto;
 }
+
+/** Abas do módulo, na ordem fixa da navegação (uma por ícone). */
+const TABS_PIPELINE = [
+  { value: 'pipeline', label: 'Pipeline', icone: LayoutGrid },
+  { value: 'vagas', label: 'Vagas', icone: Briefcase },
+  { value: 'candidatos', label: 'Candidatos', icone: Users },
+  { value: 'processos', label: 'Processos', icone: ListChecks },
+  { value: 'analytics', label: 'Analytics', icone: BarChart3 },
+] as const;
 
 export default function RecrutamentoPage() {
   const { empresaAtual } = useEmpresas();
@@ -506,23 +532,33 @@ export default function RecrutamentoPage() {
       >
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4">
-            <TabsList className="bg-muted/50 p-1 rounded-xl">
-              <TabsTrigger value="pipeline" className="rounded-lg">
-                Pipeline
-              </TabsTrigger>
-              <TabsTrigger value="vagas" className="rounded-lg">
-                Vagas
-              </TabsTrigger>
-              <TabsTrigger value="candidatos" className="rounded-lg">
-                Candidatos
-              </TabsTrigger>
-              <TabsTrigger value="processos" className="rounded-lg">
-                Processos
-              </TabsTrigger>
-              <TabsTrigger value="analytics" className="rounded-lg">
-                Analytics
-              </TabsTrigger>
-            </TabsList>
+            {/* Tablist PADRONIZADA com a de Admissões — é o mesmo par de
+                componentes, portanto a mesma altura, o mesmo raio, o mesmo fundo
+                de container (`bg-muted/50 rounded-xl p-1 border border-border/30`),
+                o mesmo trigger transparente com `text-primary` no estado ativo e
+                o MESMO indicador deslizante (`rounded-lg bg-background
+                shadow-xs`). Quem pinta a aba ativa é o indicador, nunca o botão.
+
+                O que NÃO existe mais aqui (era só desta área): a linha Lime de
+                2px no topo do trigger ativo, o fundo esverdeado
+                `data-[state=active]:bg-primary/10`, a sombra interna Lime, o
+                container `bg-card/35 p-1.5` e o `grid-cols-2 sm:grid-cols-4`.
+
+                Mesma leitura responsiva da referência: `flex-1` mantém o
+                `min-width: auto`, então em telas estreitas a aba para no tamanho
+                natural do conteúdo em vez de cortar o rótulo, e o
+                `overflow-x-auto` do container assume com scroll. */}
+            <AnimatedTabsList value={activeTab} onValueChange={setActiveTab} listClassName="flex w-full items-stretch">
+              {TABS_PIPELINE.map((tab) => {
+                const Icone = tab.icone;
+                return (
+                  <AnimatedTabsTrigger key={tab.value} value={tab.value} className="flex-1">
+                    <Icone className="h-3.5 w-3.5" aria-hidden />
+                    {tab.label}
+                  </AnimatedTabsTrigger>
+                );
+              })}
+            </AnimatedTabsList>
 
             {activeTab === 'pipeline' && (
               <div data-pipeline-toolbar className="flex w-full flex-col gap-2 md:w-auto md:flex-row md:items-center">

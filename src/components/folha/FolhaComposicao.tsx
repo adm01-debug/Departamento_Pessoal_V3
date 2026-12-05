@@ -1,3 +1,4 @@
+import { BARRA_PROGRESSO_DURACAO_S } from '@/components/ui/progressMotion';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { FileText, Info } from 'lucide-react';
@@ -135,7 +136,7 @@ export function FolhaComposicao({
                 <motion.div
                   initial={{ width: 0 }}
                   animate={{ width: `${Math.min(item.pct, 100)}%` }}
-                  transition={{ duration: 0.8, delay: 0.3 + i * 0.08 }}
+                  transition={{ duration: BARRA_PROGRESSO_DURACAO_S, delay: 0.3 + i * 0.08 }}
                   className={cn('h-full rounded-full', item.color)}
                 />
               </div>

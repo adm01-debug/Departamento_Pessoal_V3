@@ -91,7 +91,7 @@ interface TodosCiclosTableProps {
 const ESTILO_STATUS: Record<string, { ponto: string; badge: string; barra: string; tinta: string }> = {
   ativo: {
     ponto: 'bg-primary',
-    badge: 'border-transparent bg-primary text-primary-foreground',
+    badge: 'border-primary/40 bg-primary/10 text-primary',
     barra: 'bg-gradient-to-r from-success to-primary',
     tinta: 'text-primary',
   },
@@ -319,7 +319,10 @@ export function TodosCiclosTable({
                       </span>
                     </TableCell>
                     <TableCell className="py-2.5">
-                      <Badge variant="outline" className={cn('text-[10px] font-medium capitalize', est.badge)}>
+                      <Badge
+                        variant="outline"
+                        className={cn('text-[10px] font-medium capitalize whitespace-nowrap', est.badge)}
+                      >
                         {String(c.status ?? '').replace('_', ' ')}
                       </Badge>
                     </TableCell>

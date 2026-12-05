@@ -282,7 +282,7 @@ async function executarSync(): Promise<{
       }
     }
     if (expirados.length > 0 && validos.length === 0) {
-      return { synced: 0, errors: 0, recusadasRelogio: 0, recusadasForaDaJanela: 0, marcadasParaConferencia: 0 };
+      return { synced: 0, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 };
     }
   }
 

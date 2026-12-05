@@ -1,11 +1,14 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle } from '@/components/ui/card';
 import {
   LineChart,
   Line,
   XAxis,
   YAxis,
   CartesianGrid,
-  Tooltip,
   ResponsiveContainer,
   AreaChart,
   Area,
@@ -18,6 +21,7 @@ import { TrendingUp, Users, PieChart as PieIcon } from 'lucide-react';
 import { motion } from 'framer-motion';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
+import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 import {
   competenciaAnterior,
   competenciaParaBanco,
@@ -80,7 +84,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                   <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e2e8f0" />
                   <XAxis dataKey="month" fontSize={10} tickLine={false} axisLine={false} />
                   <YAxis fontSize={10} tickLine={false} axisLine={false} tickFormatter={(v) => `R$${v / 1000}k`} />
-                  <Tooltip
+                  <TooltipGrafico
                     contentStyle={{
                       borderRadius: '12px',
                       border: 'none',
@@ -133,7 +137,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                     axisLine={false}
                     tickFormatter={(v) => `${v / 1000}k`}
                   />
-                  <Tooltip
+                  <TooltipGrafico
                     contentStyle={{
                       borderRadius: '12px',
                       border: 'none',
@@ -193,7 +197,7 @@ export function FolhaDashboard({ competencia, empresaId, resumo }: FolhaDashboar
                       <Cell key={`cell-${index}`} fill={entry.color} />
                     ))}
                   </Pie>
-                  <Tooltip contentStyle={{ borderRadius: '12px', border: 'none', fontSize: '11px' }} />
+                  <TooltipGrafico contentStyle={{ borderRadius: '12px', border: 'none', fontSize: '11px' }} />
                   <Legend iconType="circle" wrapperStyle={{ fontSize: '10px' }} />
                 </PieChart>
               </ResponsiveContainer>

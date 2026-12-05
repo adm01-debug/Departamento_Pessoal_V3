@@ -10,6 +10,7 @@ import { format } from 'date-fns';
 import { Button } from '@/components/ui/button';
 import { turnoService } from '@/services/turnoService';
 import { EditarEscalaDialog } from '@/components/ponto/EditarEscalaDialog';
+import { BARRA_PROGRESSO_DURACAO_S } from '@/components/ui/progressMotion';
 
 interface PontoTodayCardProps {
   registroHoje: Tables<'registros_ponto'> | null;
@@ -173,6 +174,7 @@ export function PontoTodayCard({ registroHoje, colaboradorId, colaboradorNome, e
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{ width: `${progress}%` }}
+                    transition={{ duration: BARRA_PROGRESSO_DURACAO_S, ease: 'easeOut' }}
                     className={cn(
                       'h-full rounded-full transition-all',
                       progress > 100 ? 'bg-destructive' : 'bg-primary'

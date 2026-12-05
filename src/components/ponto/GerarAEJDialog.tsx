@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { Button } from '@/components/ui/button';
+import { ACAO_GERAR_AEJ } from './acoesCabecalhoPonto';
 import {
   Dialog, DialogContent, DialogDescription, DialogFooter,
   DialogHeader, DialogTitle, DialogTrigger,
@@ -66,7 +67,7 @@ export function GerarAEJDialog() {
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button variant="outline" className="gap-2">
+        <Button variant="outline" className={ACAO_GERAR_AEJ}>
           <FileDown className="h-4 w-4" /> Gerar AEJ
         </Button>
       </DialogTrigger>

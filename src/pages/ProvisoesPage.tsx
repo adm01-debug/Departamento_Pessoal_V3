@@ -1,9 +1,20 @@
-import { PageTitle } from '@/components/PageTitle';
+import {
+  PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useQuery,
+  useMutation,
+  useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow } from '@/components/ui/table';
+import { Card,
+  CardContent,
+  CardHeader,
+  CardTitle } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Spinner } from '@/components/ui/spinner';
 import { Button } from '@/components/ui/button';
@@ -23,7 +34,7 @@ import {
   Activity,
   AlertCircle,
   X,
-} from 'lucide-react';
+  } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import {
   BarChart,
@@ -31,7 +42,6 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
-  Tooltip as RechartsTooltip,
   ResponsiveContainer,
   Cell,
 } from 'recharts';
@@ -41,13 +51,19 @@ import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
+import {
+  Tooltip as TooltipUI,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip';
 import { exportPontoCSV, exportPontoPDF } from '@/services/exportService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
 import type { Tables } from '@/integrations/supabase/database.types';
+import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 function formatCurrency(value: number): string {
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value);
 }
@@ -315,7 +331,7 @@ export default function ProvisoesPage() {
                   <FileText className="h-4 w-4" /> PDF
                 </Button>
                 <TooltipProvider>
-                  <Tooltip>
+                  <TooltipUI>
                     <TooltipTrigger asChild>
                       <div className="flex items-center gap-2 text-xs text-muted-foreground bg-muted/30 px-3 py-1.5 rounded-full border border-border/30">
                         <Info className="h-3.5 w-3.5" />
@@ -325,7 +341,7 @@ export default function ProvisoesPage() {
                     <TooltipContent className="max-w-xs">
                       <p>O provisionamento inclui 1/3 de férias. Encargos: INSS (27,8%) e FGTS (8%).</p>
                     </TooltipContent>
-                  </Tooltip>
+                  </TooltipUI>
                 </TooltipProvider>
               </div>
             </div>
@@ -348,7 +364,7 @@ export default function ProvisoesPage() {
                           tick={{ fill: 'hsl(var(--muted-foreground))' }}
                           tickFormatter={(v) => `R$${v / 1000}k`}
                         />
-                        <RechartsTooltip
+                        <TooltipGrafico
                           formatter={(v) => formatCurrency(Number(v))}
                           contentStyle={{
                             backgroundColor: 'hsl(var(--background))',

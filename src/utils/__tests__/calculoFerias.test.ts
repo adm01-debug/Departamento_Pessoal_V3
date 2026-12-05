@@ -43,8 +43,8 @@ describe('calculoFerias', () => {
     // Valor dia: 100
     // 20 dias férias: 2000
     expect(result.valorFerias).toBe(2000);
-    // 1/3 de 2000 truncado a centavos: 666.66 (Math.trunc, não Math.round)
-    expect(result.tercoConstitucional).toBe(666.66);
+    // 1/3 de 2000 arredondado ao centavo (roundCents, o mesmo da edge): 666.67
+    expect(result.tercoConstitucional).toBe(666.67);
     // 10 dias abono: 1000
     expect(result.valorAbono).toBe(1000);
     // 1/3 abono: 333.33

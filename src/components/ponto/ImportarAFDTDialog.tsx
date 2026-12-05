@@ -1,5 +1,6 @@
 import { useState, useRef } from 'react';
 import { Button } from '@/components/ui/button';
+import { ACAO_IMPORTAR_AFDT } from './acoesCabecalhoPonto';
 import {
   Dialog,
   DialogContent,
@@ -135,7 +136,7 @@ export function ImportarAFDTDialog() {
       }}
     >
       <DialogTrigger asChild>
-        <Button variant="outline" size="sm" className="gap-2">
+        <Button variant="outline" size="sm" className={ACAO_IMPORTAR_AFDT}>
           <FileUp className="h-4 w-4" />
           Importar AFDT/ACJEF
         </Button>

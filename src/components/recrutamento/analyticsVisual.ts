@@ -57,7 +57,12 @@ export const TRILHA_BARRA_VAGA = 'block h-[8px] overflow-hidden rounded-full bg-
  */
 export const TRILHA_BARRA_INLINE = 'block h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-border/40';
 
-/** Preenchimento das barras — MESMA animação usada no resto do sistema. */
+/**
+ * Preenchimento das barras — MESMA régua do resto do sistema: token
+ * `duration-progresso` (1200ms do `--transition-duration-progresso`), curva
+ * `ease-out` e o marcador `barra-progresso-preenchimento`, que é o gancho do
+ * `prefers-reduced-motion` em `index.css`.
+ */
 export const PREENCHIMENTO_BARRA =
   'barra-progresso-preenchimento block h-full rounded-full transition-all duration-progresso ease-out';
 

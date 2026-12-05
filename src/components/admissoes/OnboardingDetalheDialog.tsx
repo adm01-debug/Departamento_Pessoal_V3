@@ -203,7 +203,7 @@ export function OnboardingDetalheDialog({
                     </div>
 
                     <div className="mt-3 h-1.5 w-full overflow-hidden rounded-full bg-muted/60">
-                      <div className={cn('h-full rounded-full', corBarra)} style={{ width: `${progresso.valor}%` }} />
+                      <div className={cn('h-full rounded-full barra-progresso-preenchimento', corBarra)} style={{ width: `${progresso.valor}%` }} />
                     </div>
 
                     <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px]">

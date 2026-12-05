@@ -43,7 +43,7 @@ export function AdmissaoChecklist({ documentos, onValidate, isAdmin = false }: A
             </div>
             <div className="w-20 h-1.5 bg-muted rounded-full overflow-hidden">
               <div 
-                className="h-full bg-primary transition-all duration-500" 
+                className="h-full bg-primary barra-progresso-preenchimento transition-[width] duration-progresso ease-out" 
                 style={{ width: `${progresso}%` }} 
               />
             </div>

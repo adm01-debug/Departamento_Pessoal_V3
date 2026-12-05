@@ -23,12 +23,12 @@ import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { motion } from 'framer-motion';
+import { BARRA_PROGRESSO_DURACAO_S } from '@/components/ui/progressMotion';
 import { cn } from '@/lib/utils';
 import {
   XAxis,
   YAxis,
   CartesianGrid,
-  Tooltip as RechartsTooltip,
   ResponsiveContainer,
   Cell,
   Legend,
@@ -43,6 +43,8 @@ import { toast } from 'sonner';
 import { ChartSkeleton, KPICardSkeleton } from '@/components/ui/module-skeleton';
 import { exportPontoPDF } from '@/services/exportService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
+// `CLASSE_ENTRADA_TOOLTIP` é aplicada no conteúdo por padrão (`ConteudoTooltipGrafico`).
+import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
 
 const COLORS = ['#8884d8', '#82ca9d', '#ffc658', '#ff8042', '#0088FE', '#00C49F'];
 
@@ -51,6 +53,11 @@ const TERCO = 1 / 3;
 const ALIQ_FGTS = 0.08;
 const MULTA_FGTS = 0.4;
 const ALIQ_INSS = 0.2;
+
+/** Raio externo do anel "Composição do Passivo" (px). O lado da caixa é 2× isto. */
+const PASSIVO_DONUT_OUTER_RADIUS = 94;
+const PASSIVO_DONUT_INNER_RADIUS = 66;
+const PASSIVO_DONUT_LADO_PX = `${PASSIVO_DONUT_OUTER_RADIUS * 2}px`;
 
 interface RiskEmp {
   id: string;
@@ -462,7 +469,7 @@ export default function PassivoTrabalhistaPage() {
                       tickLine={false}
                       tickFormatter={(v) => `R$${(v / 1000).toFixed(0)}k`}
                     />
-                    <RechartsTooltip
+                    <TooltipGrafico
                       formatter={(v: unknown) => formatCurrency(Number(v))}
                       contentStyle={{
                         backgroundColor: 'hsl(var(--card))',
@@ -499,37 +506,49 @@ export default function PassivoTrabalhistaPage() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="h-[250px] w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <RePieChart>
-                  <Pie
-                    data={data?.distribution || []}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={60}
-                    outerRadius={80}
-                    paddingAngle={5}
-                    dataKey="value"
-                  >
-                    {data?.distribution.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
-                    ))}
-                  </Pie>
-                  <RechartsTooltip formatter={(v: unknown) => formatCurrency(Number(v))} />
-                  <Legend verticalAlign="bottom" height={36} />
-                </RePieChart>
-              </ResponsiveContainer>
-            </div>
-            <div className="space-y-3 mt-4">
-              {data?.distribution.map((item, i) => (
-                <div key={item.name} className="flex items-center justify-between text-sm">
-                  <div className="flex items-center gap-2">
-                    <div className="w-2 h-2 rounded-full" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
-                    <span className="text-muted-foreground">{item.name}</span>
+            {/* Rosca + legendas centralizados como um só bloco na largura útil do
+                card. A caixa do gráfico usa o DIÂMETRO DO ANEL em px inline (2 ×
+                PASSIVO_DONUT_OUTER_RADIUS): a classe em rem mede mais que o anel quando
+                a base do <html> não é 16px e abre vão morto de um lado só. */}
+            <div className="flex w-full items-center justify-center gap-12">
+              <div
+                className="shrink-0"
+                style={{
+                  width: PASSIVO_DONUT_LADO_PX,
+                  height: PASSIVO_DONUT_LADO_PX,
+                }}
+              >
+                <ResponsiveContainer width="100%" height="100%">
+                  <RePieChart>
+                    <Pie
+                      data={data?.distribution || []}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={PASSIVO_DONUT_INNER_RADIUS}
+                      outerRadius={PASSIVO_DONUT_OUTER_RADIUS}
+                      paddingAngle={5}
+                      dataKey="value"
+                    >
+                      {data?.distribution.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
+                      ))}
+                    </Pie>
+                    <TooltipGrafico content={<ConteudoTooltipRosca formatarValor={formatCurrency} />} />
+                    <Legend verticalAlign="bottom" height={36} />
+                  </RePieChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="flex-1 min-w-0 space-y-3">
+                {data?.distribution.map((item, i) => (
+                  <div key={item.name} className="flex items-center justify-between text-sm">
+                    <div className="flex items-center gap-2">
+                      <div className="w-2 h-2 rounded-full" style={{ backgroundColor: COLORS[i % COLORS.length] }} />
+                      <span className="text-muted-foreground">{item.name}</span>
+                    </div>
+                    <span className="font-bold">{formatCurrency(item.value)}</span>
                   </div>
-                  <span className="font-bold">{formatCurrency(item.value)}</span>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </CardContent>
         </Card>

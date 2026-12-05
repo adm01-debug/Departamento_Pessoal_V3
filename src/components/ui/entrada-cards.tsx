@@ -4,13 +4,12 @@
  * formato reutilizável por QUALQUER módulo. Este arquivo NÃO inventa animação
  * nenhuma: ele só empacota o variant que já é a referência aprovada.
  *
- * FONTE DE VERDADE: `cardVariants`, exportado por
- * `src/components/dashboard/MetricCard.tsx` (fade + subida de 20px, stagger de
- * 0.08s por índice, 0.4s, ease `[0.25, 0.46, 0.45, 0.94]`) — o MESMO objeto que
- * o próprio `DashboardExecutivoPage` importa. Importar daqui é importar do
- * Dashboard: nenhum número é recalculado nem duplicado. Calibrar a cascata é
- * mudar UM valor lá, e Dashboard Executivo, Admissões, Desligamentos e
- * Recrutamento se movem juntos.
+ * FONTE DE VERDADE: `ui/entradaGlobal.ts` (`CONFIG_ENTRADA_CARD_GLOBAL`:
+ * fade + subida de 14px, 520ms por card, 120ms entre inícios, ease-out). O
+ * `entradaCard()` daqui é só `propsEntradaGlobal(...)`: nenhum número é
+ * recalculado nem duplicado. Calibrar a cascata é mudar UM valor lá, e
+ * Dashboard Executivo, Dashboard Principal, Admissões, Desligamentos,
+ * Recrutamento e Desempenho se movem juntos.
  *
  * POR QUE ESTE ARQUIVO MORA EM `ui/` (e não dentro de um módulo): ele nasceu em
  * `components/desligamentos/entradaCards.tsx` (que hoje só reexporta daqui, para
@@ -60,11 +59,23 @@
 import type { ReactNode } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Card } from '@/components/ui/card';
-import { cardVariants } from '@/components/dashboard/MetricCard';
+import { propsEntradaGlobal } from '@/components/ui/entradaGlobal';
 
 /** O `Card` do design system animado com a entrada de referência (substitui `<Card>` 1:1). */
 // eslint-disable-next-line react-refresh/only-export-components
 export const MotionCard = motion.create(Card);
+
+/**
+ * Atributo que desliga o `.animate-squash` (CSS) num card animado pelo Motion.
+ * Um card, uma animação: sem isso o CSS e o Framer escreveriam `transform` no
+ * MESMO nó. O valor é lido por `[data-entrada='cascata']` no `src/index.css`.
+ */
+export const ATTR_ENTRADA_CASCATA = 'data-entrada';
+
+/** Props do opt-out, prontas para espalhar em qualquer `motion.*` animado. */
+export function propsEntradaCascata() {
+  return { [ATTR_ENTRADA_CASCATA]: 'cascata' } as const;
+}
 
 /**
  * Acima do 9º item de um grupo o atraso para de crescer (para em 0.64s) — mesma
@@ -77,11 +88,11 @@ export const MAX_ENTRADA_INDEX = 8;
 /** Props da entrada de referência, prontas para espalhar em qualquer `motion.*`. */
 // eslint-disable-next-line react-refresh/only-export-components
 export function entradaCard(index = 0) {
+  // A entrada é a régua ÚNICA do sistema (`ui/entradaGlobal.ts`): 14 px, 520 ms,
+  // 120 ms por slot e teto de `MAX_ENTRADA_INDEX` slots — o mesmo teto do drive.
   return {
-    custom: Math.min(Math.max(index, 0), MAX_ENTRADA_INDEX),
-    variants: cardVariants,
-    initial: 'hidden',
-    animate: 'visible',
+    ...propsEntradaGlobal(Math.min(Math.max(index, 0), MAX_ENTRADA_INDEX)),
+    ...propsEntradaCascata(),
   };
 }
 

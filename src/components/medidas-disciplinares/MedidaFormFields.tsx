@@ -5,8 +5,7 @@ import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
-import type { Dispatch, SetStateAction } from 'react';
-import type { MedidaFormState } from './medidaFormConstants';
+import { artigosCLT, tipoLabels, type MedidaFormFieldsProps, type MedidaFormState } from './medidaFormConstants';
 import { Scale, Users, Sparkles } from 'lucide-react';
 
 /** Campos da medida disciplinar, compartilhados entre registrar e corrigir rascunho (QA 172). */

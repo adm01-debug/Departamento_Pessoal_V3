@@ -4,6 +4,13 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router-dom';
 import DashboardPage from '@/pages/DashboardPage';
 
+// O Dashboard assina realtime (Pendências/Atividades). O efeito do hook cria o
+// canal logo na montagem; sem o duble, `supabase.channel` estoura antes de o
+// ramo de erro renderizar — e o alvo aqui (etapa 073) é a leitura que falha.
+vi.mock('@/hooks/useRealTimeSubscription', () => ({
+  useRealTimeSubscription: vi.fn(),
+}));
+
 const { fromMock } = vi.hoisted(() => ({ fromMock: vi.fn() }));
 
 vi.mock('@/integrations/supabase/client', () => ({

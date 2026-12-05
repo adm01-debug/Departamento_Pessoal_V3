@@ -11,6 +11,10 @@ import { todayLocalISO } from '@/utils/dateLocal';
 import type { ColaboradorResumoBasico, NovoEmprestimoInput } from '@/types/descontos';
 import { useMargemConsignavel, type ParcelaAtivaEmprestimo } from './emprestimoEdicao';
 import { MargemConsignavelPainel } from './MargemConsignavelPainel';
+// A barra de margem mora no painel acima, mas está na régua global do sistema:
+// `duration-progresso` (1200ms) + `ease-out` + o marcador
+// `barra-progresso-preenchimento`, o gancho do `prefers-reduced-motion`.
+
 
 /**
  * Teto que esta tela aplica sobre o salário base: a faixa de empréstimo da Lei

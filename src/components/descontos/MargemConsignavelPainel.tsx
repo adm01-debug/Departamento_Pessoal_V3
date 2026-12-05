@@ -26,7 +26,7 @@ export function MargemConsignavelPainel({
       </div>
       <div className="h-2 w-full bg-muted rounded-full overflow-hidden">
         <div
-          className={`h-full transition-all duration-500 ${marginData.isValid ? 'bg-success' : 'bg-destructive'}`}
+          className={`h-full barra-progresso-preenchimento transition-[width] duration-progresso ease-out ${marginData.isValid ? 'bg-success' : 'bg-destructive'}`}
           style={{ width: `${Math.min(marginData.percent, 100)}%` }}
         />
       </div>

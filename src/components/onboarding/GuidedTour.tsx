@@ -1,3 +1,4 @@
+import { BARRA_PROGRESSO_DURACAO_S } from '@/components/ui/progressMotion';
 import { useState, useEffect, useCallback, memo } from 'react';
 import { cn } from '@/lib/utils';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -141,7 +142,7 @@ export const GuidedTour = memo(function GuidedTour() {
                     className="h-full bg-gradient-to-r from-primary to-primary-glow"
                     initial={{ width: '0%' }}
                     animate={{ width: `${((currentStep + 1) / tourSteps.length) * 100}%` }}
-                    transition={{ duration: 0.3 }}
+                    transition={{ duration: BARRA_PROGRESSO_DURACAO_S }}
                   />
                 </div>
 

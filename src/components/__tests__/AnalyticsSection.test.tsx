@@ -7,6 +7,7 @@ vi.mock('framer-motion', () => ({
     div: ({ children, ...props }: { children?: ReactNode; [key: string]: unknown }) => <div {...props}>{children}</div>,
   },
   AnimatePresence: ({ children }: { children?: ReactNode }) => <>{children}</>,
+  useInView: () => true,
 }));
 
 vi.mock('sonner', () => ({
@@ -38,6 +39,14 @@ vi.mock('@/integrations/supabase/client', () => ({
     })),
     removeChannel: vi.fn(),
   },
+}));
+
+vi.mock('@/hooks/useNotificacoes', () => ({
+  useNotificacoes: vi.fn(() => ({
+    notificacoes: [],
+    marcarComoLida: vi.fn(),
+    marcarTodasComoLidas: vi.fn(),
+  })),
 }));
 
 vi.mock('@/hooks/usePendencias', () => ({

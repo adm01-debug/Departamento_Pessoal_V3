@@ -11,6 +11,11 @@ import { unwrap, unwrapCount } from '@/lib/supabaseResult';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 
 // Modular dashboard components
+import {
+  propsEscopoEntradaDashboard,
+  propsGrupoEntradaDashboard,
+  useEntradaCascataDashboard,
+} from '@/components/dashboard/entradaDashboard';
 import { DashboardHeader } from '@/components/dashboard/DashboardHeader';
 import { MetricCard } from '@/components/dashboard/MetricCard';
 import { MorningBriefing } from '@/components/dashboard/MorningBriefing';
@@ -415,6 +420,12 @@ export default function DashboardPage() {
   // cards que os exibem, e os dois ficaram portados sem nunca serem ligados.
   const { data: kpis, isLoading: loadingKpis } = useExecutiveKPIs(empresaAtualId || undefined, '6');
 
+  // Toda a entrada do dashboard (escopo + cascata) fica ACIMA dos ramos de
+  // retorno: com o erro de leitura o componente retorna cedo, e um hook depois
+  // do `if` quebra a ordem das chamadas quando a query passa de sucesso a erro
+  // (React: "Rendered fewer hooks than expected"). Aqui ela é estável nos dois.
+  useEntradaCascataDashboard();
+
   const hoje = new Date();
   const greeting = hoje.getHours() < 12 ? 'Bom dia' : hoje.getHours() < 18 ? 'Boa tarde' : 'Boa noite';
   const isEmptySystem = !loadingStats && !erroStats && stats?.colaboradoresAtivos === 0 && stats?.folhaMensal === 0;
@@ -437,11 +448,11 @@ export default function DashboardPage() {
   }
 
   return (
-    <div className="space-y-6 max-w-[1400px] mx-auto pb-10">
+    <div {...propsEscopoEntradaDashboard} className="space-y-6 max-w-[1400px] mx-auto pb-10">
       <DashboardHeader greeting={greeting} isLoading={loadingStats} onRefresh={() => refetchStats()} />
 
       {/* 2. KPIs Primários — métricas críticas no topo */}
-      <div className="grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+      <div {...propsGrupoEntradaDashboard("kpi")} className="grid shrink-0 gap-3 grid-cols-1 sm:grid-cols-5">
         {loadingStats ? (
           Array(4)
             .fill(0)

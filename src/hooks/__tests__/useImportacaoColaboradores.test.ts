@@ -130,7 +130,7 @@ describe('useImportacaoColaboradores', () => {
       })
     );
     expect(chain.insert).toHaveBeenCalledTimes(1);
-    expect(mockToastSuccess).toHaveBeenCalledWith('1 colaboradores importados');
+    expect(mockToastSuccess).toHaveBeenCalledWith('1 de 1 colaboradores importados.');
   });
 
   it('processarArquivo shows error toast and rethrows on failure', async () => {

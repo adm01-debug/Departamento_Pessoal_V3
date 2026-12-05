@@ -1,3 +1,4 @@
+import { BARRA_PROGRESSO_DURACAO_S, BARRA_PROGRESSO_EASE } from '@/components/ui/progressMotion';
 import { motion } from 'framer-motion';
 import { TrendingUp, Users, ClipboardList, Target, Star } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -19,7 +20,7 @@ function AnimatedProgressBar({ value, index = 0 }: { value: number; index?: numb
       <motion.div
         initial={{ width: 0 }}
         animate={{ width: `${value}%` }}
-        transition={{ duration: 0.6, delay: 0.15 + index * 0.1, ease: 'easeOut' }}
+        transition={{ duration: BARRA_PROGRESSO_DURACAO_S, delay: 0.15 + index * 0.1, ease: BARRA_PROGRESSO_EASE }}
         className="h-full rounded-full bg-gradient-to-r from-primary to-success"
       />
     </div>

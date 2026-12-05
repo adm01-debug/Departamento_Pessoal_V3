@@ -27,6 +27,7 @@ import { medidasDisciplinaresService } from '@/services';
 import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
+import type { MedidaFormState } from '@/components/medidas-disciplinares/medidaFormConstants';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, AlertTriangle } from 'lucide-react';
 

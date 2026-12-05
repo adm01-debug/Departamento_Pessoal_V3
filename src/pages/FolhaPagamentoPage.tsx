@@ -24,21 +24,12 @@ import { PageLayout } from '@/components/layout';
 import { LancamentosDialog } from '@/components/folha/LancamentosDialog';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { useIdempotencyKey } from '@/hooks/useIdempotencyKey';
 import { useDataAccessLog } from '@/hooks/useDataAccessLog';
-import { useStepUpMfa, AAL2_REQUIRED_CODE } from '@/hooks/useStepUpMfa';
 import { safeErrorMessage } from '@/utils/safeError';
 import { EdgeFunctionInvokeError } from '@/services/edgeFunctionsService';
 import { mensagemFechamento, codigoDoErro } from '@/utils/folha/mensagensFechamento';
@@ -137,7 +128,6 @@ export default function FolhaPagamentoPage() {
   const stepUp = useStepUpMfa();
   const [mesComp, anoComp] = competencia.split('/');
   const competenciaDB = `${anoComp}-${mesComp}`;
-  const stepUp = useStepUpMfa();
 
   const calcularFolhaServidor = async () => {
     const empresaId = empresaAtual?.id;
@@ -176,13 +166,6 @@ export default function FolhaPagamentoPage() {
     } finally {
       setCalcServidor(false);
     }
-  };
-
-  const confirmarStepUp = async (codigo: string) => {
-    const elevado = await stepUp.verify(codigo);
-    if (!elevado) return;
-    toast.success('Verificação concluída. Calculando a folha...');
-    await calcularFolhaServidor();
   };
 
   const encerrarFolha = useMutation({
@@ -255,13 +238,6 @@ export default function FolhaPagamentoPage() {
             </Button>
             <RubricasDialog />
             <LancamentosDialog empresaId={empresaAtual?.id} competencia={competenciaDB} />
-            <MfaStepUpDialog
-              open={stepUp.pending}
-              loading={stepUp.loading}
-              error={stepUp.error}
-              onCancel={stepUp.cancel}
-              onConfirm={confirmarStepUp}
-            />
             <Simulador13Dialog />
             <SimuladorWhatIf />
             <AlertDialog>
@@ -339,48 +315,6 @@ export default function FolhaPagamentoPage() {
         </div>
       </PageLayout>
 
-      <Dialog open={stepUp.state.aberto} onOpenChange={(aberto) => !aberto && stepUp.fechar()}>
-        <DialogContent className="sm:max-w-md">
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              void stepUp.confirmar();
-            }}
-          >
-            <DialogHeader>
-              <DialogTitle className="flex items-center gap-2">
-                <Lock className="h-4 w-4" /> Verificação em duas etapas
-              </DialogTitle>
-              <DialogDescription>
-                Calcular a folha altera o valor de todos os holerites. Informe o código do aplicativo autenticador
-                para continuar.
-              </DialogDescription>
-            </DialogHeader>
-            <div className="space-y-2 py-4">
-              <Label htmlFor="stepup-codigo">Código de 6 dígitos</Label>
-              <Input
-                id="stepup-codigo"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                maxLength={6}
-                value={stepUp.state.codigo}
-                onChange={(e) => stepUp.alterarCodigo(e.target.value)}
-                aria-invalid={!!stepUp.state.erro}
-              />
-              {stepUp.state.erro && <p className="text-xs text-destructive">{stepUp.state.erro}</p>}
-            </div>
-            <DialogFooter>
-              <Button type="button" variant="outline" onClick={stepUp.fechar}>
-                Cancelar
-              </Button>
-              <Button type="submit" disabled={stepUp.state.enviando || stepUp.state.codigo.replace(/\s/g, '').length < 6}>
-                {stepUp.state.enviando && <Loader2 className="h-4 w-4 mr-2 animate-spin" />}
-                Confirmar
-              </Button>
-            </DialogFooter>
-          </form>
-        </DialogContent>
-      </Dialog>
     </>
   );
 }

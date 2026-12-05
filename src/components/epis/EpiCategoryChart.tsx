@@ -1,3 +1,4 @@
+import { BARRA_PROGRESSO_DURACAO_S, BARRA_PROGRESSO_EASE } from '@/components/ui/progressMotion';
 import type { Tables } from '@/integrations/supabase/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
@@ -68,7 +69,7 @@ export function EpiCategoryChart({ epis }: CategoryChartProps) {
                           className={`h-full rounded-full ${cat.color}`}
                           initial={{ width: 0 }}
                           animate={{ width: `${pct}%` }}
-                          transition={{ delay: 0.2 + i * 0.08, duration: 0.5, ease: 'easeOut' }}
+                          transition={{ delay: 0.2 + i * 0.08, duration: BARRA_PROGRESSO_DURACAO_S, ease: BARRA_PROGRESSO_EASE }}
                         />
                       </div>
                     </div>

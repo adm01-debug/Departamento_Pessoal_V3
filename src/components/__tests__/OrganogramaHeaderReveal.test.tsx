@@ -3,6 +3,10 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { cardVariants } from '@/components/dashboard/MetricCard';
+import {
+  CONFIG_ENTRADA_CARD_GLOBAL,
+  atrasoEntradaCardGlobal,
+} from '@/components/ui/entradaGlobal';
 import { HEADER_REVEAL } from '../organograma/organogramaHeaderReveal';
 
 /**
@@ -22,22 +26,29 @@ describe('organogramaHeaderReveal', () => {
 
   it('não recria a animação: os slots valem o exato `cardVariants` dos KPIs do Dashboard', () => {
     // Referência: `cardVariants` de `dashboard/MetricCard.tsx` — o MESMO objeto
-    // usado pelos KPI Cards do Dashboard Executivo (fade + subida de 20px).
-    expect(cardVariants.hidden).toEqual({ opacity: 0, y: 20 });
+    // usado pelos KPI Cards do Dashboard Executivo (fade + subida de 14px).
+    expect(cardVariants.hidden).toEqual({ opacity: 0, y: 14 });
+    // A régua é única e vem do TS (`ui/entradaGlobal.ts`), não do teste.
 
     for (const slot of Object.values(HEADER_REVEAL)) {
       expect(cardVariants.visible(slot)).toEqual({
         opacity: 1,
         y: 0,
-        transition: { delay: slot * 0.08, duration: 0.4, ease: [0.25, 0.46, 0.45, 0.94] },
+        transition: {
+          delay: atrasoEntradaCardGlobal(slot),
+          duration: CONFIG_ENTRADA_CARD_GLOBAL.duracaoMs / 1000,
+          ease: CONFIG_ENTRADA_CARD_GLOBAL.curva,
+        },
       });
     }
   });
 
-  it('fecha a cascata do cabeçalho em 0.8s, no mesmo compasso dos KPIs', () => {
-    // "Recolher tudo" é o último item: entra em 0.40s e dura 0.4s.
+  it('fecha a cascata do cabeçalho no compasso dos KPIs (último slot + 520ms)', () => {
+    // "Recolher tudo" é o último item: o fim dele É o fim da cascata.
     const ultimo = cardVariants.visible(HEADER_REVEAL.recolherTudo);
-    expect(ultimo.transition.delay + ultimo.transition.duration).toBeCloseTo(0.8, 5);
+    const fim = atrasoEntradaCardGlobal(HEADER_REVEAL.recolherTudo) +
+      CONFIG_ENTRADA_CARD_GLOBAL.duracaoMs / 1000;
+    expect(ultimo.transition.delay + ultimo.transition.duration).toBeCloseTo(fim, 5);
   });
 
   it('os dois componentes do cabeçalho leem os slots daqui, na ordem visual (sem índice solto)', () => {

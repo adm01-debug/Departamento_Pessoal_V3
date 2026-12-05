@@ -74,11 +74,11 @@ export function usePontoOffline() {
       if (result.recusadasRelogio) {
         toast.error(avisoRecusaRelogio(result.recusadasRelogio));
       }
-      if (result.recusadasForaDaJanela) {
-        toast.error(avisoBatidaForaDaJanela(result.recusadasForaDaJanela));
+      if (result.foraDaJanela) {
+        toast.error(avisoBatidaForaDaJanela(result.foraDaJanela));
       }
-      if (result.marcadasParaConferencia) {
-        toast.warning(avisoBatidaRetroativa(result.marcadasParaConferencia));
+      if (result.retroativas) {
+        toast.warning(avisoBatidaRetroativa(result.retroativas));
       }
       if (result.filaIlegivel) {
         toast.error(

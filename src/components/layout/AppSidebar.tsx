@@ -62,6 +62,7 @@ import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 import { useAuth } from '@/hooks/useAuth';
 import { usePWA } from '@/hooks/usePWA';
+import { useEmpresas } from '@/hooks/useEmpresas';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { EmpresaSelector } from '@/components/empresa/EmpresaSelector';
@@ -345,7 +346,6 @@ const SidebarMenuItem = memo(function SidebarMenuItem({
   const content = (
     <NavLink
       to={item.path}
-      onMouseEnter={handleMouseEnter}
       className={cn(
         'flex items-center gap-3 px-3 py-1.5 rounded-lg transition-all duration-200 group',
         isActive

@@ -101,6 +101,7 @@ export function Header({ onMenuClick, user, className }: HeaderProps) {
               userEmpresas={userEmpresas}
               temMultiplasEmpresas={temMultiplasEmpresas}
               trocarEmpresa={trocarEmpresa}
+              variant="header"
             />
           </div>
           <ThemeToggle />

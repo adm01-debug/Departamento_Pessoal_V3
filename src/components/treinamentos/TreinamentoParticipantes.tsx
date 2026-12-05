@@ -127,7 +127,7 @@ export function TreinamentoParticipantes({
           )}
         >
           <div
-            className="h-full rounded-full bg-gradient-to-r from-primary/80 to-success/80 transition-[width] duration-300"
+            className="h-full rounded-full bg-gradient-to-r from-primary/80 to-success/80 barra-progresso-preenchimento transition-[width] duration-progresso ease-out"
             style={{ width: `${resumo.percentual}%` }}
           />
         </div>

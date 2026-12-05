@@ -1,15 +1,34 @@
-import { PageTitle } from '@/components/PageTitle';
+import {
+  PageTitle } from '@/components/PageTitle';
 import { useRealTimeSubscription } from '@/hooks/useRealTimeSubscription';
 import { PageLayout } from '@/components/layout';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { entradaConteudoGlobal, entradaKpiGlobal } from '@/components/ui/entradaGlobal';
+import { propsGrupoEntradaDashboard } from '@/components/dashboard/entradaDashboard';
+import { MotionCard } from '@/components/ui/entrada-cards';
+import { Card,
+  CardContent,
+  CardHeader,
+  CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { KPICardSkeleton, ChartSkeleton } from '@/components/ui/module-skeleton';
+import { Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue } from '@/components/ui/select';
+import { Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger } from '@/components/ui/tabs';
+import { KPICardSkeleton,
+  ChartSkeleton } from '@/components/ui/module-skeleton';
 
 import { useEmpresas } from '@/hooks/useEmpresas';
-import { useExecutiveKPIs, useStrategicFinancials } from '@/hooks/useExecutiveDashboard';
+import { useColaboradores } from '@/hooks/useColaboradores';
+import { useDepartamentos } from '@/hooks/useDepartamentos';
+import { useCargos } from '@/hooks/useCargos';
+import { useExecutiveKPIs,
+  useStrategicFinancials } from '@/hooks/useExecutiveDashboard';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import {
@@ -30,7 +49,7 @@ import {
   Landmark,
   Activity,
   UserPlus,
-} from 'lucide-react';
+  } from 'lucide-react';
 import {
   AreaChart,
   Area,
@@ -42,17 +61,27 @@ import {
   XAxis,
   YAxis,
   CartesianGrid,
-  Tooltip,
   ResponsiveContainer,
   Legend,
   ComposedChart,
   Line,
 } from 'recharts';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { AnalyticsSection, EventTimeline } from '@/components/dashboard';
 import { useNavigate } from 'react-router-dom';
+import { BARRA_PROGRESSO_DURACAO_S } from '@/components/ui/progressMotion';
+import { useQuery } from '@tanstack/react-query';
+import { ComplianceESocialCard } from '@/components/dashboard/analytics/ComplianceESocialCard';
+import { useResumoComplianceESocial } from '@/hooks/useResumoComplianceESocial';
+import { MapaEstruturaCard } from '@/components/dashboard/MapaEstruturaCard';
+import { TipoVinculoCard } from '@/components/dashboard/TipoVinculoCard';
+import { supabase } from '@/integrations/supabase/client';
+// Entrada da tooltip: `CLASSE_ENTRADA_TOOLTIP` — aplicada pelo próprio `TooltipGrafico`.
+import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
+// Tooltip dos gráficos sem `content` próprio (default do Recharts) — mesma régua.
+const TooltipUI = TooltipGrafico;
 
 const COLORS = [
   'hsl(var(--primary))',
@@ -69,6 +98,13 @@ export default function DashboardExecutivoPage() {
   const [periodo, setPeriodo] = useState('6');
   const { data, isLoading, refetch } = useExecutiveKPIs(empresaAtualId ?? undefined, periodo);
   const { data: strategic } = useStrategicFinancials(empresaAtualId ?? undefined);
+  const {
+    colaboradores,
+    isLoading: carregandoColaboradores,
+    isLoadingSummary: carregandoResumoColaboradores,
+  } = useColaboradores();
+  const { departamentos, isLoading: carregandoDepartamentos } = useDepartamentos();
+  const { cargos, isLoading: carregandoCargos } = useCargos();
 
   // Subscribe to real-time updates for KPIs
   useRealTimeSubscription('colaboradores', ['executive-kpis', empresaAtualId, periodo], empresaAtualId ?? undefined);
@@ -133,6 +169,119 @@ export default function DashboardExecutivoPage() {
     return v.toString();
   };
 
+  /**
+   * Times da empresa com seus liderados — fonte das faixas do card
+   * "Amplitude de Liderança". `times.lider_id` aponta para o colaborador que
+   * lidera, e `colaboradores.time_id` diz quem está naquele time; os dois já
+   * vêm de listagens enxutas (`id`, `nome`, `time_id`), nada de consulta nova.
+   */
+  const { data: resumoESocial } = useResumoComplianceESocial(empresaAtualId ?? undefined);
+  const { data: times } = useQuery({
+    queryKey: ['executivo-times', empresaAtualId],
+    queryFn: async () => {
+      const { data: linhas, error } = await supabase
+        .from('times')
+        .select('id, nome, lider_id')
+        .eq('empresa_id', empresaAtualId!)
+        .order('nome');
+      if (error) throw error;
+      return linhas ?? [];
+    },
+    enabled: !!empresaAtualId,
+  });
+
+  /**
+   * Cada time vira uma faixa: nome do time, número de membros e o percentual
+   * do maior time (o menor nunca zera). Ordenado do maior para o menor, seis
+   * faixas no máximo — o card mostra a amplitude, não um organograma.
+   */
+  const amplitudeLideranca = useMemo(() => {
+    const membrosPorTime = new Map<string, number>();
+    for (const colaborador of colaboradores ?? []) {
+      if (!colaborador.time_id) continue;
+      membrosPorTime.set(colaborador.time_id, (membrosPorTime.get(colaborador.time_id) ?? 0) + 1);
+    }
+    const linhas = (times ?? [])
+      .map((time) => ({ nome: time.nome, liderados: membrosPorTime.get(time.id) ?? 0 }))
+      .filter((linha) => linha.liderados > 0);
+    if (linhas.length === 0) return [] as Array<{ nome: string; liderados: number; pct: number }>;
+    const maior = Math.max(...linhas.map((linha) => linha.liderados));
+    return linhas
+      .sort((a, b) => b.liderados - a.liderados)
+      .slice(0, 6)
+      .map((linha) => ({ ...linha, pct: Math.round((linha.liderados / maior) * 1000) / 10 }));
+  }, [times, colaboradores]);
+
+  /**
+   * Números do card "Mapa da Estrutura" (aba Estrutura). `null` enquanto as
+   * fontes carregam — o card fica na casca com placeholders.
+   */
+  const mapaEstrutura = useMemo(() => {
+    const carregando =
+      carregandoDepartamentos || carregandoCargos || carregandoColaboradores || carregandoResumoColaboradores;
+    if (carregando) return null;
+    const quadro = colaboradores ?? [];
+    const lideres = new Set(
+      quadro.map((c) => (c as { gestor_id?: string | null }).gestor_id).filter((id): id is string => Boolean(id)),
+    );
+    const niveis = new Set(
+      (cargos ?? [])
+        .map((c) => c.nivel_hierarquico)
+        .filter((n): n is number => typeof n === 'number' && Number.isFinite(n)),
+    );
+    return {
+      departamentos: departamentos?.length ?? 0,
+      times: times?.length ?? 0,
+      cargos: cargos?.length ?? 0,
+      liderancas: lideres.size,
+      niveis: niveis.size,
+    };
+  }, [
+    carregandoDepartamentos,
+    carregandoCargos,
+    carregandoColaboradores,
+    carregandoResumoColaboradores,
+    departamentos,
+    cargos,
+    colaboradores,
+    times,
+  ]);
+
+  /**
+   * Fatias do card "Tipo de Vínculo": quantos colaboradores ativos há em cada
+   * um dos 5 regimes. A ORDEM é fixa (CLT, PJ, Estágio, Aprendiz, Temporário)
+   * — é ela que casa com `CORES_TIPO_VINCULO`/`VINCULO_LEGENDA` — e o regime
+   * zerado continua na legenda, senão a distribuição parece incompleta.
+   * `null` enquanto o quadro carrega.
+   */
+  const tipoVinculo = useMemo(() => {
+    if (carregandoColaboradores || carregandoResumoColaboradores) return null;
+    // Chave normalizada do `tipo_contrato` → rótulo canônico.
+    const regimePorChave: Record<string, string> = {
+      clt: 'CLT',
+      pj: 'PJ',
+      estagio: 'Estágio',
+      aprendiz: 'Aprendiz',
+      temporario: 'Temporário',
+    };
+    const regimes = ['CLT', 'PJ', 'Estágio', 'Aprendiz', 'Temporário'];
+    const contagem = new Map<string, number>(regimes.map((nome) => [nome, 0]));
+    for (const colaborador of colaboradores ?? []) {
+      if (colaborador.status === 'desligado') continue;
+      const chave = (colaborador.tipo_contrato ?? '')
+        .toString()
+        .trim()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '');
+      const nome = regimePorChave[chave];
+      // Regime fora dos 5 conhecidos não vira fatia extra: a legenda é fechada.
+      if (!nome) continue;
+      contagem.set(nome, (contagem.get(nome) ?? 0) + 1);
+    }
+    return regimes.map((nome) => ({ nome, value: contagem.get(nome) ?? 0 }));
+  }, [colaboradores, carregandoColaboradores, carregandoResumoColaboradores]);
+
   return (
     <>
       <PageTitle title="Dashboard Executivo" description="Painel executivo de indicadores" />
@@ -160,17 +309,11 @@ export default function DashboardExecutivoPage() {
         }
       >
         {/* KPI Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-6">
+        <div {...propsGrupoEntradaDashboard('kpi')} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 mb-6">
           {isLoading
             ? Array.from({ length: 6 }).map((_, i) => <KPICardSkeleton key={i} />)
-            : kpis.map((kpi, i) => (
-                <motion.div
-                  key={kpi.label}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: i * 0.05 }}
-                >
-                  <Card className="border border-border/30 rounded-2xl overflow-hidden h-full">
+            : kpis.map((kpi, posicaoKpi) => (
+                <MotionCard key={kpi.label} custom={posicaoKpi} variants={entradaKpiGlobal} initial="hidden" animate="visible" className="border border-border/30 rounded-2xl overflow-hidden h-full">
                     <div className={cn('h-[2px] bg-gradient-to-r', kpi.gradient)} />
                     <CardContent className="p-4">
                       <div className="flex items-center gap-2 mb-2">
@@ -194,11 +337,19 @@ export default function DashboardExecutivoPage() {
                         )}
                       </div>
                     </CardContent>
-                  </Card>
-                </motion.div>
+                </MotionCard>
               ))}
         </div>
 
+        {/* CONTEÚDO — mesmo relógio dos KPIs, fila própria: o 1º card de cada aba
+            parte no slot 0 (junto do 1º KPI), não depois da faixa de KPIs. */}
+        <motion.div
+          custom={0}
+          variants={entradaConteudoGlobal}
+          initial="hidden"
+          animate="visible"
+          className="space-y-4"
+        >
         <Tabs defaultValue="evolucao">
           <TabsList className="mb-4">
             <TabsTrigger value="evolucao">
@@ -238,7 +389,7 @@ export default function DashboardExecutivoPage() {
                         <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                         <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
                         <YAxis tick={{ fontSize: 11 }} />
-                        <Tooltip
+                        <TooltipUI
                           contentStyle={{
                             backgroundColor: 'hsl(var(--card))',
                             border: '1px solid hsl(var(--border))',
@@ -283,7 +434,7 @@ export default function DashboardExecutivoPage() {
                       <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                       <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
                       <YAxis tick={{ fontSize: 11 }} />
-                      <Tooltip
+                      <TooltipUI
                         contentStyle={{
                           backgroundColor: 'hsl(var(--card))',
                           border: '1px solid hsl(var(--border))',
@@ -316,13 +467,13 @@ export default function DashboardExecutivoPage() {
                     <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                     <XAxis dataKey="mes" tick={{ fontSize: 11 }} />
                     <YAxis tick={{ fontSize: 11 }} tickFormatter={(v) => `R$ ${(v / 1000).toFixed(0)}k`} />
-                    <Tooltip
+                    <TooltipUI
                       contentStyle={{
                         backgroundColor: 'hsl(var(--card))',
                         border: '1px solid hsl(var(--border))',
                         borderRadius: '12px',
                       }}
-                      formatter={(v) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                      formatter={(v: unknown) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
                     />
                     <Legend />
                     <Area
@@ -347,7 +498,24 @@ export default function DashboardExecutivoPage() {
             </Card>
           </TabsContent>
 
-          <TabsContent value="estrutura">
+          <TabsContent value="estrutura" className="space-y-4">
+            {/* Os dois cards animados da aba. Cada um é montado do zero só
+                depois da entrada do próprio card e com os dados na mão
+                (ver o cabeçalho de cada componente). */}
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <MapaEstruturaCard
+                dados={mapaEstrutura}
+                isLoading={
+                  carregandoDepartamentos || carregandoCargos || carregandoColaboradores || carregandoResumoColaboradores
+                }
+                slotCascata={0}
+              />
+              <TipoVinculoCard
+                dados={tipoVinculo}
+                isLoading={carregandoColaboradores || carregandoResumoColaboradores}
+                slotCascata={3}
+              />
+            </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <Card className="border border-border/30 rounded-2xl">
                 <CardHeader>
@@ -369,7 +537,7 @@ export default function DashboardExecutivoPage() {
                           <Cell key={i} fill={COLORS[i % COLORS.length]} />
                         ))}
                       </Pie>
-                      <Tooltip />
+                      <TooltipGrafico />
                     </RechartsPie>
                   </ResponsiveContainer>
                 </CardContent>
@@ -385,7 +553,7 @@ export default function DashboardExecutivoPage() {
                       <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
                       <XAxis type="number" tick={{ fontSize: 11 }} />
                       <YAxis dataKey="nome" type="category" tick={{ fontSize: 11 }} width={120} />
-                      <Tooltip
+                      <TooltipGrafico
                         contentStyle={{
                           backgroundColor: 'hsl(var(--card))',
                           border: '1px solid hsl(var(--border))',
@@ -426,8 +594,8 @@ export default function DashboardExecutivoPage() {
                           fontSize={10}
                         />
                         <YAxis fontSize={10} tickFormatter={(v) => `R$${v / 1000}k`} />
-                        <Tooltip
-                          formatter={(v) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                        <TooltipGrafico
+                          formatter={(v: unknown) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
                           contentStyle={{ backgroundColor: 'hsl(var(--background))', borderRadius: '12px' }}
                         />
                         <Area
@@ -474,8 +642,8 @@ export default function DashboardExecutivoPage() {
                         <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="hsl(var(--muted))" />
                         <XAxis dataKey="nome" fontSize={10} />
                         <YAxis fontSize={10} tickFormatter={(v) => `R$${v / 1000}k`} />
-                        <Tooltip
-                          formatter={(v) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
+                        <TooltipGrafico
+                          formatter={(v: unknown) => Number(v).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}
                           contentStyle={{ backgroundColor: 'hsl(var(--background))', borderRadius: '12px' }}
                         />
                         <Legend verticalAlign="top" height={36} />
@@ -505,6 +673,37 @@ export default function DashboardExecutivoPage() {
                       Sem orçamento cadastrado para {new Date().getFullYear()}.
                     </p>
                   )}
+                  {/* "Amplitude de Liderança" — a barra de referência do sistema.
+                      Uma faixa por pessoa da liderança, com a quantidade de
+                      liderados diretos e o percentual que ela representa do
+                      maior time. É a coreografia que TODAS as outras barras
+                      copiam: `width: 0 → pct%` em `BARRA_PROGRESSO_DURACAO_S`
+                      (1,2 s), curva `easeOut` e cascata de
+                      `0,15 s + índice × 0,1 s` (`ui/progressMotion.ts`). */}
+                  <div className="mt-4 space-y-2">
+                    {amplitudeLideranca.length === 0 ? (
+                      <p className="text-[10px] text-muted-foreground">Sem liderança cadastrada na estrutura.</p>
+                    ) : (
+                      amplitudeLideranca.map((faixa, i) => (
+                        <div key={faixa.nome} className="space-y-1">
+                          <div className="flex items-center justify-between text-[10px] text-muted-foreground">
+                            <span className="truncate">{faixa.nome}</span>
+                            <span className="tabular-nums">
+                              {faixa.liderados} liderado{faixa.liderados === 1 ? '' : 's'}
+                            </span>
+                          </div>
+                          <div className="h-2 w-full overflow-hidden rounded-full bg-muted/60">
+                            <motion.div
+                              className="h-full rounded-full bg-gradient-to-r from-primary to-success"
+                              initial={{ width: 0 }}
+                              animate={{ width: `${faixa.pct}%` }}
+                              transition={{ duration: BARRA_PROGRESSO_DURACAO_S, delay: 0.15 + i * 0.1, ease: 'easeOut' }}
+                            />
+                          </div>
+                        </div>
+                      ))
+                    )}
+                  </div>
                   <div className="mt-4 flex items-center justify-between">
                     <div className="flex gap-4">
                       <div className="flex items-center gap-1.5">
@@ -599,8 +798,10 @@ export default function DashboardExecutivoPage() {
                 </CardContent>
               </Card>
             </div>
+            <ComplianceESocialCard dados={resumoESocial} />
           </TabsContent>
         </Tabs>
+        </motion.div>
       </PageLayout>
     </>
   );

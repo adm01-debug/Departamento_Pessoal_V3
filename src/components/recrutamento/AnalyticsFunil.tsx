@@ -188,7 +188,7 @@ export function AnalyticsFunil({
                     </p>
                     <span aria-hidden className="mt-1 block h-1 overflow-hidden rounded-full bg-border/30">
                       <span
-                        className="block h-full rounded-full transition-all duration-500"
+                        className="block h-full rounded-full transition-[width] duration-progresso ease-out barra-progresso-preenchimento"
                         style={{
                           width:
                             comBase && conversao.percentual > 0

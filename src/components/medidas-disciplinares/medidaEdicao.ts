@@ -1,8 +1,8 @@
-import type { MedidaDisciplinarComColaborador } from '@/types/medidasDisciplinares';
+import type { MedidaDisciplinarRow } from '@/types/medidasDisciplinares';
 import { initialForm, type MedidaFormState } from './medidaFormConstants';
 
-type MedidaEditavel = Pick<
-  MedidaDisciplinarComColaborador,
+type MedidaFormOrigem = Pick<
+  MedidaDisciplinarRow,
   | 'colaborador_id'
   | 'tipo'
   | 'data_ocorrencia'
@@ -28,7 +28,7 @@ type MedidaEditavel = Pick<
  * bloqueiam a edição mesmo em rascunho: o colaborador já viu o documento.
  */
 export function podeEditarMedida(
-  m: Pick<MedidaEditavel, 'status_workflow' | 'colaborador_ciente' | 'assinado_em'>
+  m: Pick<MedidaDisciplinarRow, 'status_workflow' | 'colaborador_ciente' | 'assinado_em'>
 ): boolean {
   const status = m.status_workflow ?? 'rascunho';
   if (status !== 'rascunho') return false;
@@ -39,7 +39,7 @@ export function podeEditarMedida(
 
 /** Motivo exibido no tooltip quando o lápis está desabilitado. */
 export function motivoBloqueioEdicao(
-  m: Pick<MedidaEditavel, 'status_workflow' | 'colaborador_ciente' | 'assinado_em'>
+  m: Pick<MedidaDisciplinarRow, 'status_workflow' | 'colaborador_ciente' | 'assinado_em'>
 ): string {
   if (m.colaborador_ciente) return 'Colaborador já deu ciência: rejeite e registre outra medida';
   if (m.assinado_em) return 'Documento já assinado: rejeite e registre outra medida';
@@ -51,7 +51,7 @@ export function motivoBloqueioEdicao(
 const texto = (v: string | null | undefined) => v ?? '';
 
 /** Preenche o formulário a partir da medida existente. */
-export function inicializarForm(m: MedidaEditavel | null | undefined): MedidaFormState {
+export function inicializarForm(m: MedidaFormOrigem | null | undefined): MedidaFormState {
   if (!m) return { ...initialForm };
   return {
     colaborador_id: texto(m.colaborador_id),

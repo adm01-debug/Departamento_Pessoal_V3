@@ -68,6 +68,7 @@ import {
   type PendenciaSummary,
 } from './analytics/widgets';
 import { AlertasPreditivosWidget } from './analytics/AlertasPreditivosWidget';
+import { BARRA_PROGRESSO_DURACAO_S } from '@/components/ui/progressMotion';
 import { validateTablePayload } from '@/schemas/validate';
 export type { PendenciaSummary } from './analytics/widgets';
 

@@ -263,7 +263,7 @@ describe('AuditoriaAdmissoesContent', () => {
     render(<AuditoriaAdmissoesContent />);
 
     // O tom vive no chip do ícone (o mesmo mapa do `MetricCard`)
-    ['bg-info/10', 'bg-success/10', 'bg-warning/10', 'bg-[hsl(var(--destructive-vivid)/0.1)]'].forEach((classe) => {
+    ['bg-info/10', 'bg-success/10', 'bg-warning/10', 'bg-destructive-vivid/10'].forEach((classe) => {
       expect(document.querySelector(`[class*="${classe}"]`)).toBeTruthy();
     });
 

@@ -1,5 +1,8 @@
 import { useState, useCallback, useEffect } from 'react';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { CascadeDialogFrame } from '@/components/ui/cascade-dialog';
+import { cascadeItemVariants } from '@/components/ui/cascade-motion';
+import { motion } from 'framer-motion';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -128,8 +131,14 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
   };
 
   return (
-    <Dialog open={open} onOpenChange={handleOpenChange}>
-      <DialogContent className="sm:max-w-lg rounded-2xl">
+    <CascadeDialogFrame
+      open={open}
+      onOpenChange={handleOpenChange}
+      blocks={3}
+      className="max-w-lg rounded-2xl"
+      contentClassName="p-5 space-y-3"
+    >
+      <motion.div variants={cascadeItemVariants}>
         <DialogHeader>
           <DialogTitle className="font-display flex items-center gap-2">
             <UserMinus className="h-5 w-5 text-destructive" />
@@ -139,7 +148,9 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
             Registre um novo desligamento de colaborador
           </DialogDescription>
         </DialogHeader>
+      </motion.div>
 
+      <motion.div variants={cascadeItemVariants}>
         <div className="space-y-4 mt-2">
           <div>
             <Label htmlFor="desl-colaborador" className="font-body text-xs">
@@ -268,16 +279,19 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
             />
           </div>
 
-          <Button
-            onClick={handleSubmit}
-            disabled={loading}
-            className="w-full rounded-xl bg-gradient-to-r from-destructive to-destructive/70 font-body"
-          >
-            {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <UserMinus className="h-4 w-4 mr-2" />}
-            Registrar Desligamento
-          </Button>
         </div>
-      </DialogContent>
-    </Dialog>
+      </motion.div>
+
+      <motion.div variants={cascadeItemVariants}>
+        <Button
+          onClick={handleSubmit}
+          disabled={loading}
+          className="w-full rounded-xl bg-gradient-to-r from-destructive to-destructive/70 font-body"
+        >
+          {loading ? <Loader2 className="h-4 w-4 mr-2 animate-spin" /> : <UserMinus className="h-4 w-4 mr-2" />}
+          Registrar Desligamento
+        </Button>
+      </motion.div>
+    </CascadeDialogFrame>
   );
 }
