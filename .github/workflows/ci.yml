@@ -333,7 +333,11 @@ jobs:
         # `*.test.ts` recursivamente; a lista de 15 globs hardcoded deixava
         # fora do CI 8 arquivos (calcular-folha, fechar-folha, processar-ponto*,
         # reabrir-folha, external-db-bridge/timeout, webhook).
-        run: deno test --allow-env --frozen --node-modules-dir=false supabase/functions/
+        # `--allow-read` (avos_110 lê o próprio index) e `--allow-net` (o
+        # `serve()` de topo das funções abre a porta e os contract_test do
+        # webhook falam com localhost). Sem eles esses arquivos morriam com
+        # NotCapable e derrubavam o job por motivo de permissão, não de código.
+        run: deno test --allow-env --allow-read --allow-net --frozen --node-modules-dir=false supabase/functions/
       - name: Sem mudanças em supabase/functions/** — sucesso explícito
         if: github.event_name == 'pull_request' && needs.changes.outputs.edge != 'true'
         run: echo "Nenhum arquivo em supabase/functions/**, deno.lock ou scripts/typecheck-edge.sh mudou neste PR — pulado com sucesso explícito (W45)."
