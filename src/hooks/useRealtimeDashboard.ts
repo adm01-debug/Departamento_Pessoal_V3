@@ -41,15 +41,19 @@ export function useRealtimeDashboard() {
   useEffect(() => {
     // Captura a referência atual para uso seguro no cleanup (evita ref defasada)
     const pendingTimeouts = timeouts.current;
+    // Item relatorios-0292: sem empresa selecionada o canal era assinado sem
+    // filtro e o dashboard reagia a mudanças de qualquer empresa. Enquanto não
+    // houver empresa, não assina.
+    if (!empresaAtualId) return;
     // Escuta mudanças em tabelas críticas para o Dashboard
     const tables = ['admissoes', 'desligamentos', 'ferias', 'folhas_pagamento', 'registros_ponto'];
-    const channelName = `dashboard-updates-${empresaAtualId ?? 'global'}-${crypto.randomUUID()}`;
+    const channelName = `dashboard-updates-${empresaAtualId}-${crypto.randomUUID()}`;
     
     const channel = supabase.channel(channelName)
       .on('postgres_changes', { 
         event: '*', 
         schema: 'public',
-        filter: empresaAtualId ? `empresa_id=eq.${empresaAtualId}` : undefined
+        filter: `empresa_id=eq.${empresaAtualId}`
       }, (payload) => {
         if (payload.table && tables.includes(payload.table)) {
           debounceInvalidate([['dashboard-stats'], ['dashboard-pendencias']]);
