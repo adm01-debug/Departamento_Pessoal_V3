@@ -331,9 +331,11 @@ Deno.test("listas: sanidade e disjunção", () => {
   // A lista cobre o contrato de produção do frontend, mas continua fechada:
   // rotinas de lockout, IP, rate-limit e manutenção não atravessam o bridge.
   // Teto = alarme de crescimento da lista aberta, não orçamento a gastar:
-  // 121 entradas desde a inclusão de alert_stale_backup (painel de backup
-  // do Admin Operação) — subir este número exige justificar a RPC nova.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 125, "rpc allowlist com tamanho esperado");
+  // 126 entradas: 121 desde alert_stale_backup (painel de backup do Admin
+  // Operação) + as 3 RPCs de triagem de PII do QA (RH anexa documento à
+  // admissão, whatsapp_config_publica sem o segredo, rpc_colaboradores_rh com
+  // CPF/PIS/salário reais) — subir este número exige justificar a RPC nova.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 130, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });

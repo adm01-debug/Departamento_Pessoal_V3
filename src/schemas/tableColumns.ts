@@ -22,9 +22,9 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'assinado_em',
     'assinatura_base64',
     'assinatura_url',
+    'consumido_em',
     'contrato_assinado',
     'contrato_gerado',
-    'consumido_em',
     'created_at',
     'dados_preenchidos',
     'data_expiracao',
@@ -273,6 +273,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'user_agent',
     'user_id',
   ],
+  audit_log_unified_falhas: ['dia'],
   audit_logs: [
     'action',
     'created_at',
@@ -971,6 +972,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'version',
     'whatsapp',
   ],
+  colaboradores_pin_origem: ['colaborador_id', 'failed_attempts', 'locked_until', 'origem', 'updated_at'],
   competencias_config: ['ativo', 'categoria', 'created_at', 'descricao', 'empresa_id', 'id', 'nivel_esperado', 'nome'],
   competencias_matriz: [
     'ativo',
@@ -3417,6 +3419,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'valor_principal',
   ],
   push_subscriptions: ['active', 'created_at', 'device_info', 'id', 'subscription', 'updated_at', 'user_id'],
+  qa148_backfill_log: ['aplicado_em', 'empresa_id_novo', 'id', 'registro_id', 'tabela'],
   query_telemetry: [
     'count_mode',
     'created_at',
@@ -4246,6 +4249,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
   webhooks_logs: ['created_at', 'evento', 'id', 'payload', 'resposta', 'status_code', 'webhook_id'],
   whatsapp_config: [
     'api_key',
+    'api_key_encrypted',
     'created_at',
     'empresa_id',
     'id',
