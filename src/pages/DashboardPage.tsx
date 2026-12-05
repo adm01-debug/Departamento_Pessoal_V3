@@ -1,5 +1,7 @@
 // DashboardPage — Modular Executive Dashboard (V26)
+import { useMemo } from 'react';
 import { Card, CardContent } from '@/components/ui/card';
+import { MetabaseEmbed, type DadosFallback } from '@/components/metabase/MetabaseEmbed';
 import { Users, DollarSign, Calendar, Clock, Sparkles, Building2, UserPlus } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
@@ -406,6 +408,69 @@ function OnboardingWizard() {
 }
 
 /* ─── Main Dashboard ─── */
+/**
+ * Agregados para o fallback do `MetabaseEmbed` (P5-086).
+ *
+ * Enquanto o Metabase não está contratado, o embed exibe gráficos nativos em
+ * vez de um painel vazio. Headcount e folha vêm dos mesmos hooks que já
+ * alimentam o dashboard; eSocial vem da Edge Function `metricas`, que é o
+ * único lugar que agrega `esocial_eventos` por status.
+ */
+function useDadosFallbackMetabase(
+  empresaId: string | undefined,
+  stats: DashboardStats | undefined,
+  kpis: { custosMensal?: { mes: string; bruto: number; liquido: number }[] } | undefined
+) {
+  const esocial = useQuery<{ status: string; count: number }[]>({
+    queryKey: ['metabase-fallback-esocial', empresaId],
+    enabled: !!empresaId,
+    staleTime: 5 * 60 * 1000,
+    queryFn: async () => {
+      const functionsBase =
+        import.meta.env.VITE_SUPABASE_FUNCTIONS_BASE?.trim() ||
+        `${import.meta.env.VITE_SUPABASE_URL ?? ''}/functions/v1`;
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      const res = await fetch(`${functionsBase}/metricas`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session?.access_token ?? ''}`,
+          apikey: import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? '',
+        },
+        body: JSON.stringify({ empresaId }),
+      });
+      if (!res.ok) throw new Error(`metricas: HTTP ${res.status}`);
+      const body = await res.json();
+      const e = body?.dados?.esocial ?? body?.esocial;
+      return [
+        { status: 'Enviados', count: e?.enviados ?? 0 },
+        { status: 'Pendentes', count: e?.pendentes ?? 0 },
+        { status: 'Rejeitados', count: e?.erros ?? 0 },
+      ];
+    },
+  });
+
+  return useMemo<DadosFallback | null>(() => {
+    if (!stats) return null;
+    return {
+      headcountPorDepartamento: (stats.departamentos ?? []).map((d) => ({
+        departamento: d.nome,
+        value: d.count,
+      })),
+      // R$ mil, mesma unidade que o iframe do Metabase usaria.
+      folha: (kpis?.custosMensal ?? []).map((m) => ({
+        mes: m.mes,
+        bruto: Number((m.bruto / 1000).toFixed(1)),
+        liquido: Number((m.liquido / 1000).toFixed(1)),
+      })),
+      esocial: esocial.data ?? [],
+      provisoes: [],
+    };
+  }, [stats, kpis, esocial.data]);
+}
+
 export default function DashboardPage() {
   const { user, isAdmin } = useAuth();
   const { empresaAtualId } = useRealtimeDashboard();
@@ -427,6 +492,7 @@ export default function DashboardPage() {
   // consumidor na tela principal do Dashboard — PR #546 (muri) trazia os dois
   // cards que os exibem, e os dois ficaram portados sem nunca serem ligados.
   const { data: kpis, isLoading: loadingKpis } = useExecutiveKPIs(empresaAtualId || undefined, '6');
+  const dadosFallback = useDadosFallbackMetabase(empresaAtualId || undefined, stats, kpis);
 
   // Toda a entrada do dashboard (escopo + cascata) fica ACIMA dos ramos de
   // retorno: com o erro de leitura o componente retorna cedo, e um hook depois
@@ -589,6 +655,29 @@ export default function DashboardPage() {
       <SystemStatusCard />
 
       {/* 6. Analytics — Seções temáticas */}
+      {/* 6b. Painéis analíticos (P5-086, resgatado da branch `muri`). Com o
+             Metabase contratado, renderiza o iframe assinado; sem contratação,
+             o componente cai no fallback nativo alimentado pelos agregados
+             reais acima — nenhum dado fictício. */}
+      {!isEmptySystem && empresaAtualId && (
+        <div className="grid gap-4 grid-cols-1 xl:grid-cols-2">
+          <MetabaseEmbed
+            empresaId={empresaAtualId}
+            dados={dadosFallback}
+            dashboardId={1}
+            title="Headcount e Folha"
+            height="420px"
+          />
+          <MetabaseEmbed
+            empresaId={empresaAtualId}
+            dados={dadosFallback}
+            dashboardId={2}
+            title="Custo de Folha (6 meses)"
+            height="420px"
+          />
+        </div>
+      )}
+
       <AnalyticsSection
         stats={stats}
         pendencias={pendencias}
