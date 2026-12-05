@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b3467ce12266fdd40ca67e4db49440535bb61e3b` (2026-12-05T16:51:10-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7a7cb54ce2d167b3bb8fc547972c06bac483ecea` (2026-12-05T17:44:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -406,7 +406,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34125 nós · 76431 arestas · 3222 comunidades · grafo do commit `b3467ce1`
+- 34125 nós · 76431 arestas · 3222 comunidades · grafo do commit `7a7cb54c`
 - comunidades maiores: lucide-react (561), useEmpresas (551), ref_node_fs (501), 20260831_corrected_public.sql (493), canonical_schema.sql (481), button.tsx (470), client.ts (418), cn (399), vitest (364), contract.ts (295), AvaliacaoPage.tsx (271), MetricCard.tsx (210)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -416,17 +416,17 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/canonical-invariants.sql (23)
 - src/integrations/supabase/types.ts (15)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
-- package-lock.json (12)
-- package.json (12)
+- package-lock.json (13)
+- package.json (13)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
 - src/schemas/tableColumns.ts (11)
 - docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md (10)
 - scripts/automation.config.json (9)
 - src/pages/CalculadoraRescisaoPage.tsx (9)
-- inventario/estado/rotas.json (8)
 - src/pages/PontoPage.tsx (8)
 - .github/workflows/ci.yml (7)
 - docs/auditoria/sql-preservado/README.md (7)
+- inventario/estado/rotas.json (7)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -679,6 +679,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-05 `7a7cb54` chore(deps): bump do grupo minor/patch reaplicado sobre a main atual (#988)
 - 2026-12-05 `b3467ce` feat(tracing): resgata o hook useTracing e o tracedService da branch muri (#986)
 - 2026-12-05 `f5a3ce8` perf(ponto): SHA-256 e AES nativos no lugar do crypto-js (resgate da perf-webcrypto-ponto) (#975)
 - 2026-12-05 `84fc79f` test(colaborador): resgata os testes de DadosPessoaisTab e SSTResumoTab da branch muri (#985)
@@ -693,7 +694,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `87a9ebb` chore(ci): abre folga no orçamento de bundle (+1 KB) após etapas 309/310/313 e demais (#971)
 - 2026-12-05 `dbc06fb` chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#942)
 - 2026-12-05 `bc4a54b` chore(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (#967)
-- 2026-12-04 `9294459` feat: calcular-folha exige segundo fator com elevacao na tela - etapa 310 (#960)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

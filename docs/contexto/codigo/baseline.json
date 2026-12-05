@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b3467ce12266fdd40ca67e4db49440535bb61e3b",
+  "commit": "7a7cb54ce2d167b3bb8fc547972c06bac483ecea",
   "branch": "main",
-  "data_commit": "2026-12-05T16:51:10-03:00",
+  "data_commit": "2026-12-05T17:44:03-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "7a7cb54",
+    "data": "2026-12-05",
+    "assunto": "chore(deps): bump do grupo minor/patch reaplicado sobre a main atual (#988)"
+   },
    {
     "sha": "b3467ce",
     "data": "2026-12-05",
@@ -126,11 +131,6 @@
     "sha": "4691f24",
     "data": "2026-12-03",
     "assunto": "chore(deps-dev): bump the testing group across 1 directory with 2 updates (#928)"
-   },
-   {
-    "sha": "e55c9b5",
-    "data": "2026-12-03",
-    "assunto": "chore(deps-dev): bump @testing-library/jest-dom from 7.0.1 to 8.0.0 (#930)"
    }
   ],
   "arquivos_mudados_7d": 1139,
@@ -215,11 +215,11 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "package.json",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
@@ -242,10 +242,6 @@
     "mudancas": 9
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/PontoPage.tsx",
     "mudancas": 8
    },
@@ -255,6 +251,10 @@
    },
    {
     "arquivo": "docs/auditoria/sql-preservado/README.md",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 7
    },
    {

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(deps): bump do grupo minor/patch reaplicado sobre a main atual (#988)",
    "feat(tracing): resgata o hook useTracing e o tracedService da branch muri (#986)",
    "perf(ponto): SHA-256 e AES nativos no lugar do crypto-js (resgate da perf-webcrypto-ponto) (#975)",
    "test(colaborador): resgata os testes de DadosPessoaisTab e SSTResumoTab da branch muri (#985)",
-   "feat(desempenho): mock visual de progresso do PDI + progresso real lido (#983)",
-   "fix(seguranca): reaplica a etapa 305 (CSRF de duplo envio) sobre a main atual (#984)"
+   "feat(desempenho): mock visual de progresso do PDI + progresso real lido (#983)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

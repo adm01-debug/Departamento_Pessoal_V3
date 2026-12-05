@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b3467ce12266fdd40ca67e4db49440535bb61e3b",
+  "sha": "7a7cb54ce2d167b3bb8fc547972c06bac483ecea",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-05 20:10 UTC",
+  "generated_at": "2026-12-05 20:59 UTC",
   "files_total": 4878,
   "code_files": 4184,
   "code_lines": 617717
  },
  "version": "1.3.2",
- "facts_hash": "59244a2860ba5e9a",
+ "facts_hash": "c08e36757909d707",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -22,12 +22,12 @@
     "in": "package.json"
    },
    "@supabase/supabase-js": {
-    "version": "^2.119.0",
+    "version": "2.120.0",
     "role": "Supabase (DB/Auth/Storage/Functions)",
     "in": "package.json"
    },
    "@tanstack/react-query": {
-    "version": "^5.105.3",
+    "version": "5.108.4",
     "role": "Cache/fetch de dados (TanStack Query)",
     "in": "package.json"
    },
@@ -47,7 +47,7 @@
     "in": "package.json"
    },
    "lucide-react": {
-    "version": "^1.73.0",
+    "version": "1.88.0",
     "role": "Ícones Lucide",
     "in": "package.json"
    },
@@ -67,7 +67,7 @@
     "in": "package.json"
    },
    "recharts": {
-    "version": "^3.10.1",
+    "version": "3.11.3",
     "role": "Gráficos Recharts",
     "in": "package.json"
    },
@@ -376823,10 +376823,20 @@
   }
  },
  "git": {
-  "sha": "b3467ce12266fdd40ca67e4db49440535bb61e3b",
+  "sha": "7a7cb54ce2d167b3bb8fc547972c06bac483ecea",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "7a7cb54",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "chore(deps): bump do grupo minor/patch reaplicado sobre a main atual (#988)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "b3467ce",
     "date": "2026-12-05",
@@ -378217,22 +378227,15 @@
      "docs/qa/04-PLANO.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "c1a16eb",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "infra: diagnostico de catalogo conecta como ci_auditor, nao como admin (#945)",
-    "files": [
-     ".github/workflows/canonical-sql-diag.yml",
-     "scripts/tests/validate-canonical-db-url.test.mjs",
-     "scripts/validate-canonical-db-url.mjs"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
+    6
+   ],
+   [
+    "package.json",
     5
    ],
    [
@@ -378249,10 +378252,6 @@
    ],
    [
     "docs/qa/05-PROGRESSO.md",
-    4
-   ],
-   [
-    "package.json",
     4
    ],
    [
