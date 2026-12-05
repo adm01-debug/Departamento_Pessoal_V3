@@ -107,7 +107,7 @@ export async function validarIdTokenGovBr(
   const chave = await chaveDoJwks(opcoes.jwks, header);
   if (!chave) return { ok: false, erro: 'chave de assinatura nao encontrada no JWKS' };
 
-  let assinaturaOk = false;
+  let assinaturaOk: boolean;
   try {
     assinaturaOk = await crypto.subtle.verify(
       { name: 'RSASSA-PKCS1-v1_5' },
