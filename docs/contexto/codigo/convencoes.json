@@ -22,7 +22,7 @@
    "src/schemas (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (835)",
+   "co-localizado (__tests__) (836)",
    "co-localizado (*.test) (108)",
    "e2e/ (37)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(seguranca): reaplica a etapa 305 (CSRF de duplo envio) sobre a main atual (#984)",
    "feat(ui): troca os window.confirm restantes pelo ConfirmDialog (#980)",
    "fix(test): await no getQueueSize pos-WebCrypto (#975) (#981)",
    "feat(ponto): auditoria central e integridade via WebCrypto (resgate da PR 972) (#976)",
-   "fix(ui): ConfirmDialog unico cobre os tres modos de uso (resgate da etapa 001) (#979)",
-   "feat(ui): confirmacao de exclusao em 33 pontos e progresso do QA (etapas 001-004, 015, 041, 049, 079, 309) (#965)"
+   "fix(ui): ConfirmDialog unico cobre os tres modos de uso (resgate da etapa 001) (#979)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,11 +1,11 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 216,
+ "total": 217,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
-  "lib": 21,
+  "lib": 22,
   "providers": 1,
   "python": 5,
   "schemas": 26,
@@ -334,7 +334,7 @@
     "supabaseBase"
    ],
    "export_default": null,
-   "linhas": 450,
+   "linhas": 455,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -614,6 +614,33 @@
     "services"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/csrf.ts",
+   "camada": "lib",
+   "exports": [
+    "CSRF_COOKIE_NAME",
+    "CSRF_HEADER_NAME",
+    "csrfHeaders",
+    "getCsrfToken"
+   ],
+   "export_default": null,
+   "linhas": 47,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "integrations/supabase",
+    "services"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -3194,7 +3221,7 @@
     "mensagemPagamento"
    ],
    "export_default": null,
-   "linhas": 528,
+   "linhas": 538,
    "tabelas": [],
    "rpcs": [],
    "edges": [

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4582a8648d1bf944137d314490b16df3a5bb3531` (2026-12-05T16:28:50-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `38eb2a28bb0f776d2c4953ebd9f2f2223e2d7ea6` (2026-12-05T16:28:55-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2419), SQL (1454), Markdown (439), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
+- linguagens: TypeScript (2421), SQL (1454), Markdown (439), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4854 |
-| arquivos_codigo | 2722 |
-| linhas_codigo | 533799 |
+| arquivos_total | 4856 |
+| arquivos_codigo | 2724 |
+| linhas_codigo | 534012 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 441 |
 | migrations | 1377 |
 | cron_jobs | 43 |
-| testes | 1008 |
+| testes | 1009 |
 | workflows | 21 |
 | scripts | 296 |
 | docs_md | 439 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (612), src/pages (112), src/contexts (3)
 - hooks: src/hooks (116), src/components (13), src/contexts (4)
 - servicos_logica: src/services (108), src/utils (47), src/schemas (26)
-- testes: co-localizado (__tests__) (835), co-localizado (*.test) (108), e2e/ (37)
+- testes: co-localizado (__tests__) (836), co-localizado (*.test) (108), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
@@ -106,7 +106,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | hooks | 0 | 0 | 111 | 226 | 41 | 172 |
 | hooks/ferias | 0 | 0 | 6 | 11 | 0 | 8 |
 | integrations/supabase | 0 | 0 | 6 | 0 | 0 | 0 |
-| lib | 0 | 0 | 21 | 1 | 1 | 1 |
+| lib | 0 | 0 | 22 | 1 | 1 | 1 |
 | mocks | 0 | 0 | 23 | 0 | 0 | 0 |
 | pages | 104 | 115 | 117 | 241 | 53 | 281 |
 | schemas | 0 | 0 | 20 | 0 | 0 | 0 |
@@ -406,14 +406,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34084 nós · 76320 arestas · 3157 comunidades · grafo do commit `4582a864`
-- comunidades maiores: lucide-react (614), button.tsx (575), cn (524), 20260831_corrected_public.sql (493), useEmpresas (482), canonical_schema.sql (481), ref_node_fs (417), client.ts (409), vitest (326), contract.ts (278), Onda 1 — Segurança e risco de perda de dado (182), "public"."empresas" (164)
+- 34099 nós · 76356 arestas · 3174 comunidades · grafo do commit `38eb2a28`
+- comunidades maiores: 20260831_corrected_public.sql (493), canonical_schema.sql (481), react (418), card.tsx (416), ref_node_fs (378), cn (350), vitest (350), useEmpresas (322), App.tsx (312), services/index.ts (280), contract.ts (279), deepChain.ts (226)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/canonical-migrations.yml (44)
-- scripts/canonical-invariants.sql (24)
+- .github/workflows/canonical-migrations.yml (43)
+- scripts/canonical-invariants.sql (23)
 - src/integrations/supabase/types.ts (15)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
 - package-lock.json (12)
@@ -679,6 +679,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-05 `38eb2a2` fix(seguranca): reaplica a etapa 305 (CSRF de duplo envio) sobre a main atual (#984)
 - 2026-12-05 `4582a86` feat(ui): troca os window.confirm restantes pelo ConfirmDialog (#980)
 - 2026-12-05 `0755abf` fix(test): await no getQueueSize pos-WebCrypto (#975) (#981)
 - 2026-12-05 `3d24b21` feat(ponto): auditoria central e integridade via WebCrypto (resgate da PR 972) (#976)
@@ -693,7 +694,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `1433a6b` chore(ci): sincroniza action-pins.json com os bumps do Dependabot do grupo actions (#956)
 - 2026-12-03 `a5561dc` fix: etapas 015, 041, 049 e 079 resgatadas de worktree local (#962)
 - 2026-12-03 `de12a7a` fix: resgata a protecao da fila de ponto offline de outra sessao (#961)
-- 2026-12-03 `24de31d` fix: homologacao da rescisao deriva a etapa do estado gravado (etapa 309) (#958)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

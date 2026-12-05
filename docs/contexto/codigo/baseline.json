@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4582a8648d1bf944137d314490b16df3a5bb3531",
+  "commit": "38eb2a28bb0f776d2c4953ebd9f2f2223e2d7ea6",
   "branch": "main",
-  "data_commit": "2026-12-05T16:28:50-03:00",
+  "data_commit": "2026-12-05T16:28:55-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "38eb2a2",
+    "data": "2026-12-05",
+    "assunto": "fix(seguranca): reaplica a etapa 305 (CSRF de duplo envio) sobre a main atual (#984)"
+   },
    {
     "sha": "4582a86",
     "data": "2026-12-05",
@@ -126,14 +131,9 @@
     "sha": "02a8e65",
     "data": "2026-12-01",
     "assunto": "chore: registra o resultado da etapa 301 e encerra a 302 no plano de QA (#950)"
-   },
-   {
-    "sha": "c1a16eb",
-    "data": "2026-12-01",
-    "assunto": "infra: diagnostico de catalogo conecta como ci_auditor, nao como admin (#945)"
    }
   ],
-  "arquivos_mudados_7d": 1126,
+  "arquivos_mudados_7d": 1132,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 127
+    "mudancas": 129
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 81
+    "mudancas": 83
    },
    {
     "pasta": "src/components/treinamentos",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "pasta": "src/utils/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 44
+    "mudancas": 43
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
-    "mudancas": 24
+    "mudancas": 23
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4854,
-  "arquivos_codigo": 2722,
-  "linhas_codigo": 533799,
+  "arquivos_total": 4856,
+  "arquivos_codigo": 2724,
+  "linhas_codigo": 534012,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1008,
+  "testes": 1009,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1308,11 +1308,11 @@
   },
   "src/integrations": {
    "arquivos": 11,
-   "linhas": 27164
+   "linhas": 27169
   },
   "src/lib": {
-   "arquivos": 35,
-   "linhas": 3872
+   "arquivos": 37,
+   "linhas": 3957
   },
   "src/main.tsx": {
    "arquivos": 1,
@@ -1336,7 +1336,7 @@
   },
   "src/services": {
    "arquivos": 221,
-   "linhas": 46959
+   "linhas": 46988
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1364,7 +1364,7 @@
   },
   "supabase/functions": {
    "arquivos": 256,
-   "linhas": 34520
+   "linhas": 34614
   },
   "supabase/tests": {
    "arquivos": 3,

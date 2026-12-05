@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1008,
+ "total": 1009,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 960
+  "unit": 961
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 835
+   "arquivos": 836
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -6406,6 +6406,15 @@
    "casos": 13
   },
   {
+   "arquivo": "src/lib/__tests__/csrf.test.ts",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [
+    "src/lib/csrf.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/lib/__tests__/documentos.test.ts",
    "tipo": "unit",
    "linhas": 49,
@@ -7493,7 +7502,7 @@
   {
    "arquivo": "src/services/__tests__/edgeFunctionsService.pagamento.test.ts",
    "tipo": "unit",
-   "linhas": 148,
+   "linhas": 153,
    "testa": [
     "src/services/edgeFunctionsService.ts"
    ],
@@ -7502,7 +7511,7 @@
   {
    "arquivo": "src/services/__tests__/edgeFunctionsService.test.ts",
    "tipo": "unit",
-   "linhas": 329,
+   "linhas": 343,
    "testa": [
     "src/lib/circuitBreaker.ts",
     "src/services/edgeFunctionsService.ts"
@@ -8803,12 +8812,12 @@
   {
    "arquivo": "supabase/functions/_shared/originSecurity.test.ts",
    "tipo": "unit",
-   "linhas": 64,
+   "linhas": 111,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/csrf.ts"
    ],
-   "casos": 6
+   "casos": 9
   },
   {
    "arquivo": "supabase/functions/_shared/outboundDelivery.test.ts",
@@ -9977,6 +9986,7 @@
   "src/integrations/supabase/types.ts": 13,
   "src/lib/avatarTons.ts": 1,
   "src/lib/circuitBreaker.ts": 2,
+  "src/lib/csrf.ts": 1,
   "src/lib/cursor.ts": 1,
   "src/lib/detectorReactDuplicado.ts": 1,
   "src/lib/documentos.ts": 1,

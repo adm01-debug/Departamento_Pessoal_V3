@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4582a8648d` · branch `main` · 2026-12-05 19:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `38eb2a28bb` · branch `main` · 2026-12-05 19:34 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3626,6 +3626,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   qc.invalidateQueries({ queryKey: ['ferias-programacao', empresaId, ano] });
   ```
+- **generateToken()** — `src/lib/csrf.ts`
+  ```
+  const bytes = new Uint8Array(32); crypto.getRandomValues(bytes); return btoa(String.fromCharCode(...bytes)) .replace(/\+/g, '-') .replace(/\//g, '_') .replace(/=+$/, '');
+  ```
 - **validarCPF(cpf: string | null | undefined)** — `src/lib/documentos.ts`
   ```
   const limpo = somenteDigitos(cpf); if (limpo.length !== 11 || /^(\d)\1{10}$/.test(limpo)) return false; let soma = 0; for (let i = 0; i < 9; i++) soma += parseInt(limpo[i], 10) * (10 - i); let resto = (soma * 10) % 11; if (resto === 10) resto = 0; if (resto !== parseInt(limpo[9], 10)) return false; soma = 0; for (let i = 0; i < 10; i++) soma += parseInt(limpo[i], 10) * (11 - i); resto = (soma * 10) % 11; if (resto === 10) resto = 0; return resto === parseInt(limpo[10], 10);
@@ -4309,6 +4313,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **createValidationErrorResponse(zodError: z.ZodError, req?: Request)** — `supabase/functions/_shared/contract.ts`
   ```
   const fields = zodError.errors.map((err) => ({ field: err.path.join('.'), message: err.message, })); return createErrorResponse( 'Erro de validação nos dados fornecidos', 422, 'VALIDATION_ERROR', fields, req, );
+  ```
+- **hasValidServiceSecret(received: string, expected: string)** — `supabase/functions/_shared/csrf.ts`
+  ```
+  const secret = expected.trim(); if (!secret || !received) return false; return constantTimeEqual(received, secret);
   ```
 - **generateCsrfToken()** — `supabase/functions/_shared/csrf.ts`
   ```
@@ -5111,7 +5119,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ATRASO_PRIMEIRO_MINI_S` | `0.95` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `PASSO_MINI_S` | `0.1` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `FRACAO_VISIVEL_PARA_INICIAR` | `0.2` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +346 linhas — lista completa em `context.json` | | |
+| … +347 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5856,7 +5864,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11391 testes em 961 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11398 testes em 962 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6160,7 +6168,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `scripts/tests/contexto-publicacao.test.mjs` | 11 | cada upload fornece um ID e cada download usa destino explícito sem ocultar falhas · produtores independentes falham de verdade e o publisher ainda aceita as fontes disponíveis · falha fatal de ${failed} mantém sua versão anterior e publica as duas fontes saudáveis · publisher ${previousBranch ?  … |
 | `src/components/__tests__/AnimatedNumber.test.tsx` | 11 | AnimatedNumber · renders 0 initially when not in view · renders initial 0 even when format prop is provided · applies custom className to span … |
 | `src/components/__tests__/AuditoriaComum.test.ts` | 11 | auditoriaComum — normalização fiel aos dados · resolve valor anterior/posterior, entidade, colaborador e responsável · lida com data/entidade/valor ausentes sem inventar informação · não inventa valor quando não há campo nem citação monetária … |
-| … +661 linhas — lista completa em `context.json` | | |
+| … +662 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

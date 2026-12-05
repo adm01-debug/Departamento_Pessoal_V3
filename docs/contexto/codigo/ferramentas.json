@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2419)",
+   "TypeScript (2421)",
    "SQL (1454)",
    "Markdown (439)",
    "JavaScript (296)",
@@ -1757,6 +1757,7 @@
    "BRIDGE_QUERY_TIMEOUT_MS",
    "BRIDGE_URL",
    "CRON_SECRET",
+   "CSRF_DOUBLE_SUBMIT",
    "DEEPSEEK_API_KEY",
    "DEEPSEEK_MODEL",
    "E2E_ANON_KEY",
