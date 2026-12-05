@@ -10,6 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { EmptyList } from '@/components/ui/empty-state';
 import { Spinner } from '@/components/ui/spinner';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { supabase } from '@/integrations/supabase/client';
 import { CalendarDays, Pencil, Plus, Trash2 } from 'lucide-react';
@@ -211,17 +212,22 @@ export default function FeriadosPage() {
                           <Button size="icon" variant="ghost" onClick={() => abrirEdicao(f)} aria-label="Editar">
                             <Pencil className="h-4 w-4" />
                           </Button>
-                          <Button
-                            size="icon"
-                            variant="ghost"
-                            disabled={excluirFeriado.isPending}
-                            onClick={() =>
-                              confirm(`Excluir o feriado "${f.descricao}"?`) && excluirFeriado.mutate(f.id)
+                          <ConfirmDialog
+                            trigger={
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                disabled={excluirFeriado.isPending}
+                                aria-label="Excluir"
+                              >
+                                <Trash2 className="h-4 w-4 text-destructive" />
+                              </Button>
                             }
-                            aria-label="Excluir"
-                          >
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                          </Button>
+                            titulo={`Excluir o feriado "${f.descricao}"?`}
+                            descricao="Ele sai do calendário desta empresa e deixa de ser considerado na contagem de dias úteis."
+                            onConfirm={() => excluirFeriado.mutate(f.id)}
+                            pendente={excluirFeriado.isPending}
+                          />
                         </div>
                       )}
                     </TableCell>

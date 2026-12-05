@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -273,18 +274,17 @@ export function ContasBancariasTab({ colaboradorId }: { colaboradorId: string })
                     >
                       <Pencil className="h-4 w-4" />
                     </Button>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      aria-label="Excluir conta"
-                      onClick={() => {
-                        if (confirm('Excluir conta?')) {
-                          void excluir.mutateAsync(c.id).catch(() => {});
-                        }
-                      }}
-                    >
-                      <Trash2 className="h-4 w-4 text-destructive" />
-                    </Button>
+                    <ConfirmDialog
+                      trigger={
+                        <Button variant="ghost" size="sm" aria-label="Excluir conta">
+                          <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                      }
+                      titulo="Excluir conta bancária?"
+                      descricao={`A conta ${c.banco_nome || ''} ${c.agencia || ''}/${c.conta || ''} sai da ficha do colaborador e deixa de ser usada em pagamentos. Não há como desfazer.`}
+                      onConfirm={() => excluir.mutateAsync(c.id).then(() => undefined)}
+                      pendente={excluir.isPending}
+                    />
                   </TableCell>
                 </TableRow>
               ))}

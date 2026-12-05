@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { FileText, Plus, Trash2, ExternalLink } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -150,7 +151,6 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
   };
 
   const handleExcluir = async (doc: { id: string; storage_path?: string | null }) => {
-    if (!confirm('Excluir documento?')) return;
     try {
       // Arquivo primeiro: se o Storage recusar, a linha continua no banco e o
       // documento segue visível, em vez de virar um objeto órfão com PII.
@@ -313,15 +313,17 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
                             <ExternalLink className="h-3.5 w-3.5 text-info" />
                           </Button>
                         )}
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="h-6 w-6"
-                          aria-label="Excluir"
-                          onClick={() => handleExcluir(d)}
-                        >
-                          <Trash2 className="h-3.5 w-3.5 text-destructive" />
-                        </Button>
+                        <ConfirmDialog
+                          trigger={
+                            <Button variant="ghost" size="icon" className="h-6 w-6" aria-label="Excluir">
+                              <Trash2 className="h-3.5 w-3.5 text-destructive" />
+                            </Button>
+                          }
+                          titulo="Excluir documento?"
+                          descricao="O arquivo é apagado do armazenamento e some da ficha do colaborador. Não há como desfazer."
+                          onConfirm={() => handleExcluir(d)}
+                          pendente={excluir.isPending}
+                        />
                       </div>
                     </TableCell>
                   </TableRow>

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -102,17 +103,17 @@ export function AnotacoesTab({ colaboradorId }: { colaboradorId: string }) {
                       {a.tipo}
                     </Badge>
                     <span className="text-xs text-muted-foreground">{a.data}</span>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => {
-                        if (confirm('Excluir anotação?')) {
-                          void excluir.mutateAsync(a.id).catch(() => {});
-                        }
-                      }}
-                    >
-                      <Trash2 className="h-3 w-3 text-destructive" />
-                    </Button>
+                    <ConfirmDialog
+                      trigger={
+                        <Button variant="ghost" size="sm" aria-label="Excluir anotação">
+                          <Trash2 className="h-3 w-3 text-destructive" />
+                        </Button>
+                      }
+                      titulo={`Excluir a anotação "${a.titulo}"?`}
+                      descricao="A anotação some da ficha do colaborador. Não há como desfazer."
+                      onConfirm={() => excluir.mutateAsync(a.id).then(() => undefined)}
+                      pendente={excluir.isPending}
+                    />
                   </div>
                 </div>
                 {a.conteudo && <p className="text-sm text-muted-foreground">{a.conteudo}</p>}

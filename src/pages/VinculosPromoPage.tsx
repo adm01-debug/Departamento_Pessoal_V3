@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -218,16 +219,18 @@ export default function VinculosPromoPage() {
                       </TableCell>
                       <TableCell className="text-center font-mono">{v.quantidade_alocada}</TableCell>
                       <TableCell className="text-right">
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          aria-label="Excluir"
-                          onClick={() => {
-                            if (confirm('Remover este vínculo?')) removerVinculo.mutate(v.id);
-                          }}
-                        >
-                          <Trash2 className="h-4 w-4 text-destructive" />
-                        </Button>
+                        <ConfirmDialog
+                          trigger={
+                            <Button size="icon" variant="ghost" aria-label="Excluir">
+                              <Trash2 className="h-4 w-4 text-destructive" />
+                            </Button>
+                          }
+                          titulo={`Remover o vínculo com ${v.promo_brindes?.nome || 'o brinde'}?`}
+                          descricao="A quantidade alocada deste brinde deixa de aparecer na lista de vínculos."
+                          textoConfirmar="Remover"
+                          onConfirm={() => removerVinculo.mutate(v.id)}
+                          pendente={removerVinculo.isPending}
+                        />
                       </TableCell>
                     </TableRow>
                   ))}

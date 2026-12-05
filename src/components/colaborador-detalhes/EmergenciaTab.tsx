@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -194,18 +195,17 @@ export function EmergenciaTab({ colaboradorId }: { colaboradorId: string }) {
                       <Button variant="ghost" size="sm" aria-label="Editar contato" onClick={() => abrirEdicao(c)}>
                         <Edit2 className="h-4 w-4" />
                       </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        aria-label="Excluir contato"
-                        onClick={() => {
-                          if (confirm('Excluir contato?')) {
-                            void excluir.mutateAsync(c.id).catch(() => {});
-                          }
-                        }}
-                      >
-                        <Trash2 className="h-4 w-4 text-destructive" />
-                      </Button>
+                      <ConfirmDialog
+                        trigger={
+                          <Button variant="ghost" size="sm" aria-label="Excluir contato">
+                            <Trash2 className="h-4 w-4 text-destructive" />
+                          </Button>
+                        }
+                        titulo="Excluir contato de emergência?"
+                        descricao={`${c.nome || 'O contato'} sai da ficha do colaborador. Não há como desfazer.`}
+                        onConfirm={() => excluir.mutateAsync(c.id).then(() => undefined)}
+                        pendente={excluir.isPending}
+                      />
                     </div>
                   </TableCell>
                 </TableRow>

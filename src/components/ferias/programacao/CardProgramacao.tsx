@@ -4,6 +4,7 @@ import { AlertTriangle, Check, MoreVertical, Shield, UserCheck, X, ArrowRight } 
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -130,9 +131,17 @@ export function CardProgramacao({
                   </DropdownMenuItem>
                 )}
                 {p.status === 'aprovado_rh' && isRH && (
-                  <DropdownMenuItem onClick={() => onConverter(p)}>
-                    <ArrowRight className="mr-2 h-4 w-4" /> Converter em férias
-                  </DropdownMenuItem>
+                  <ConfirmDialog
+                    trigger={
+                      <DropdownMenuItem onSelect={(e) => e.preventDefault()}>
+                        <ArrowRight className="mr-2 h-4 w-4" /> Converter em férias
+                      </DropdownMenuItem>
+                    }
+                    titulo={`Converter em solicitação de férias formal para ${p.colaborador?.nome_completo || 'o colaborador'}?`}
+                    descricao="É criada uma solicitação de férias de verdade, que segue o fluxo normal de aprovação. A programação fica marcada como convertida."
+                    textoConfirmar="Converter"
+                    onConfirm={() => onConverter(p)}
+                  />
                 )}
                 <DropdownMenuSeparator />
                 {!['convertido', 'cancelado', 'rejeitado'].includes(p.status) && (

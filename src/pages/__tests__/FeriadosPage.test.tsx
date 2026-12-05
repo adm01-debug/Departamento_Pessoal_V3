@@ -115,8 +115,9 @@ describe('FeriadosPage (QA 182)', () => {
   it('exclui feriado da empresa filtrando por empresa_id', async () => {
     setup([FERIADO_DA_EMPRESA]);
     const btn = await screen.findByRole('button', { name: 'Excluir' });
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
     fireEvent.click(btn);
+    // A confirmação é o ConfirmDialog (etapa 001), não mais o window.confirm.
+    fireEvent.click(document.querySelector('[data-confirmacao-destrutiva]') as HTMLElement);
     await waitFor(() => expect(mockToastSuccess).toHaveBeenCalledWith('Feriado excluído'));
   });
 });

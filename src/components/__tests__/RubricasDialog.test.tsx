@@ -44,10 +44,35 @@ vi.mock('@/components/ui/dialog', () => ({
 }));
 
 vi.mock('@/components/ui/button', () => ({
-  Button: ({ children, onClick, disabled }: { children?: ReactNode; onClick?: () => void; disabled?: boolean }) => (
-    <button onClick={onClick} disabled={disabled}>
+  Button: ({
+    children,
+    onClick,
+    disabled,
+    ...props
+  }: { children?: ReactNode; onClick?: () => void; disabled?: boolean } & Record<string, unknown>) => (
+    <button onClick={onClick} disabled={disabled} {...props}>
       {children}
     </button>
+  ),
+  buttonVariants: () => '',
+}));
+
+// O teste roda jsdom com o Radix mockado fora: o ConfirmDialog é substituído por
+// um botão que dispara `onConfirm` de cara, como se o usuário confirmasse.
+vi.mock('@/components/ui/confirm-dialog', () => ({
+  ConfirmDialog: ({
+    trigger,
+    onConfirm,
+  }: {
+    trigger?: ReactNode;
+    onConfirm: () => void | Promise<void>;
+  }) => (
+    <div>
+      {trigger}
+      <button type="button" data-confirmacao-destrutiva="" onClick={() => void onConfirm()}>
+        Confirmar
+      </button>
+    </div>
   ),
 }));
 
@@ -134,9 +159,10 @@ describe('RubricasDialog', () => {
   it('Importar Padrão dispara a mutation de importação após confirmação', () => {
     const mutate = vi.fn();
     vi.mocked(useMutation).mockImplementation(() => ({ mutate, isPending: false }) as never);
-    vi.spyOn(window, 'confirm').mockReturnValue(true);
     render(<RubricasDialog />);
     fireEvent.click(screen.getByText('Importar Padrão'));
+    // A confirmação é o ConfirmDialog (etapa 001), não mais o window.confirm.
+    fireEvent.click(document.querySelector('[data-confirmacao-destrutiva]') as HTMLElement);
     expect(mutate).toHaveBeenCalledTimes(1);
     vi.mocked(useMutation).mockImplementation(() => ({ mutate: vi.fn(), isPending: false }) as never);
   });
