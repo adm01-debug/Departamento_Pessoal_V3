@@ -28,6 +28,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import type { EncargosEmpresa } from '@/lib/encargosPatronais';
 import { useIdempotencyKey } from '@/hooks/useIdempotencyKey';
 import { useDataAccessLog } from '@/hooks/useDataAccessLog';
 import { safeErrorMessage } from '@/utils/safeError';
@@ -71,7 +72,7 @@ function getCompetenciaAtual(): string {
 }
 
 /* ─── Data Hook ─── */
-function useFolhaResumo(competencia: string, empresaId?: string) {
+function useFolhaResumo(competencia: string, empresaId?: string, encargos?: EncargosEmpresa | null) {
   return useQuery<FolhaResumo>({
     queryKey: ['folha-resumo', competencia, empresaId],
     queryFn: async () => {
@@ -105,7 +106,7 @@ function useFolhaResumo(competencia: string, empresaId?: string) {
 
       if (error) throw error;
 
-      return buildFolhaResumo(data as FolhaCabecalhoResumo | null);
+      return buildFolhaResumo(data as FolhaCabecalhoResumo | null, encargos);
     },
     enabled: !!empresaId,
     staleTime: 2 * 60 * 1000,
@@ -118,7 +119,7 @@ export default function FolhaPagamentoPage() {
   const navigate = useNavigate();
   const competencias = useMemo(() => gerarCompetencias(), []);
   const [competencia, setCompetencia] = useState(getCompetenciaAtual());
-  const { data: resumo, isLoading, refetch } = useFolhaResumo(competencia, empresaAtual?.id);
+  const { data: resumo, isLoading, refetch } = useFolhaResumo(competencia, empresaAtual?.id, empresaAtual);
   const queryClient = useQueryClient();
   const [calcServidor, setCalcServidor] = useState(false);
 
