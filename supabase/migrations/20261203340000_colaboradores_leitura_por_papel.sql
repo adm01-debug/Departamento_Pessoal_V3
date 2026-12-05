@@ -82,3 +82,22 @@ BEGIN
      AND allowed = true;
 END
 $mig$;
+
+-- 3) A leitura do proprio cadastro. A 053 documenta `colaboradores_self_read`
+-- como o caminho do titular, mas nenhuma migration do repositorio a cria --
+-- suposicao herdada do `01_baseline`. Sem ela o colaborador comum perde
+-- acesso ao proprio cadastro (regressao), e o sidecar abaixo reprova.
+DO $mig53$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+     WHERE schemaname = 'public' AND tablename = 'colaboradores'
+       AND policyname = 'colaboradores_self_read'
+  ) THEN
+    CREATE POLICY "colaboradores_self_read" ON public.colaboradores
+      FOR SELECT TO authenticated
+      USING (user_id = auth.uid());
+    RAISE NOTICE 'colaboradores: colaboradores_self_read criada (ausente no canonico)';
+  END IF;
+END
+$mig53$;

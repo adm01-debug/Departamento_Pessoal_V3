@@ -79,9 +79,28 @@ GRANT SELECT ON public.v_colaboradores_pii_projetada TO authenticated, service_r
 -- detalhe) passam por esta view.
 GRANT SELECT ON TABLE public.colaboradores TO authenticated;
 
-COMMENT ON POLICY "colaboradores_tenant_read" ON public.colaboradores IS
-  'Leitura de todo o tenant (dashboard, sidebar, busca). CPF/PIS/salário são '
-  'projetados por papel pela view v_colaboradores_pii_projetada (QA-052).';
+-- No canonico a policy de leitura por tenant tem outro nome
+-- (`colaboradores_time_read`) e NAO existe `colaboradores_tenant_read`. Este
+-- arquivo nao pode recriar a leitura por tenant: a etapa 053 (migration 2026
+-- 1203340000, logo depois desta) derruba exatamente `colaboradores_tenant_read`
+-- e fecha o cadastro para quem nao e RH, gestor ou o proprio colaborador. O
+-- COMMENT abaixo e o unico ponto que exige o nome, entao ele e aplicado so
+-- quando a policy existir.
+DO $qa052$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_policies
+     WHERE schemaname = 'public' AND tablename = 'colaboradores'
+       AND policyname = 'colaboradores_tenant_read'
+  ) THEN
+    COMMENT ON POLICY "colaboradores_tenant_read" ON public.colaboradores IS
+      'Leitura de todo o tenant (dashboard, sidebar, busca). CPF/PIS/salário são '
+      'projetados por papel pela view v_colaboradores_pii_projetada (QA-052).';
+  ELSE
+    RAISE NOTICE 'colaboradores: colaboradores_tenant_read ausente no canonico — comment pulado';
+  END IF;
+END;
+$qa052$;
 
 -- ---------------------------------------------------------------------------
 -- Telas de RH (folha, rescisao, relatorios, passivo, emprestimos) precisam do
