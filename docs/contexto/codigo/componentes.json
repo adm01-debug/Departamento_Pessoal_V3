@@ -5778,7 +5778,7 @@
     "AuditoriaPonto"
    ],
    "export_default": null,
-   "linhas": 374,
+   "linhas": 409,
    "dominio": "components/ponto",
    "hooks_locais": [
     "useEmpresas"
@@ -5922,7 +5922,7 @@
     "CentralAuditoriaDetalhes"
    ],
    "export_default": null,
-   "linhas": 312,
+   "linhas": 327,
    "dominio": "components/ponto",
    "hooks_locais": [],
    "tabelas": [],
@@ -5964,7 +5964,7 @@
     "CentralAuditoriaTimeline"
    ],
    "export_default": null,
-   "linhas": 387,
+   "linhas": 392,
    "dominio": "components/ponto",
    "hooks_locais": [],
    "tabelas": [],

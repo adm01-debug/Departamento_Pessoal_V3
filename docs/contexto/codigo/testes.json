@@ -1107,7 +1107,7 @@
   {
    "arquivo": "src/components/__tests__/AuditoriaPonto.test.tsx",
    "tipo": "unit",
-   "linhas": 408,
+   "linhas": 409,
    "testa": [
     "src/components/ponto/AuditoriaPonto.tsx",
     "src/components/ponto/centralAuditoria.ts",
@@ -1341,7 +1341,7 @@
   {
    "arquivo": "src/components/__tests__/centralAuditoria.test.ts",
    "tipo": "unit",
-   "linhas": 309,
+   "linhas": 312,
    "testa": [
     "src/components/ponto/centralAuditoria.ts"
    ],
@@ -3511,7 +3511,7 @@
   {
    "arquivo": "src/components/__tests__/pontoAuditoriaMock.test.ts",
    "tipo": "unit",
-   "linhas": 74,
+   "linhas": 76,
    "testa": [
     "src/components/ponto/centralAuditoria.ts",
     "src/mocks/pontoAuditoriaMock.ts"

@@ -4741,7 +4741,7 @@
    "modulo": "components/ponto",
    "arquivos": 57,
    "testes": 1,
-   "linhas": 14246,
+   "linhas": 14319,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -5219,7 +5219,6 @@
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
-    "crypto-js",
     "date-fns",
     "framer-motion",
     "leaflet",
@@ -8801,7 +8800,6 @@
    "pacotes_externos": [
     "@supabase/supabase-js",
     "@tanstack/react-query",
-    "crypto-js",
     "date-fns",
     "jspdf",
     "jspdf-autotable",
@@ -9206,7 +9204,7 @@
    "modulo": "mocks",
    "arquivos": 23,
    "testes": 4,
-   "linhas": 14943,
+   "linhas": 14945,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9262,7 +9260,6 @@
     "utils"
    ],
    "pacotes_externos": [
-    "crypto-js",
     "sonner"
    ]
   },
@@ -11809,9 +11806,9 @@
   },
   {
    "modulo": "utils",
-   "arquivos": 35,
+   "arquivos": 36,
    "testes": 0,
-   "linhas": 4739,
+   "linhas": 4775,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

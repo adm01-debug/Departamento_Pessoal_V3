@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 213,
+ "total": 214,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -10,7 +10,7 @@
   "python": 5,
   "schemas": 26,
   "services": 108,
-  "utils": 44
+  "utils": 45
  },
  "arquivos": [
   {
@@ -4350,7 +4350,6 @@
    ],
    "env": [],
    "externos": [
-    "crypto-js",
     "date-fns"
    ],
    "zod_schemas": 0,
@@ -6232,6 +6231,34 @@
     "pages"
    ],
    "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/utils/hashSeguro.ts",
+   "camada": "utils",
+   "exports": [
+    "base64EmBytes",
+    "bytesEmBase64",
+    "sha256Hex"
+   ],
+   "export_default": null,
+   "linhas": 36,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 4,
+   "usado_por_modulos": [
+    "components/ponto",
+    "hooks",
+    "mocks",
+    "services"
+   ],
+   "coberto_por_testes": 0,
    "orfao": false
   },
   {

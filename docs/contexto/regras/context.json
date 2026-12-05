@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6830812b58a5e6d02ab0e3483a4880216122dc7b",
+  "sha": "3d24b211a3223db28b2dbd138c3eff9eb064a750",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-05 17:23 UTC",
-  "files_total": 4864,
-  "code_files": 4170,
-  "code_lines": 616349
+  "generated_at": "2026-12-05 18:07 UTC",
+  "files_total": 4865,
+  "code_files": 4171,
+  "code_lines": 616466
  },
  "version": "1.3.2",
- "facts_hash": "efc6e17ba70f361a",
+ "facts_hash": "377702c0d4df3f68",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -390,7 +390,7 @@
   "languages": {
    ".sql": 1454,
    ".tsx": 1213,
-   ".ts": 1202,
+   ".ts": 1203,
    ".mjs": 269,
    ".js": 15,
    ".cjs": 12,
@@ -92632,7 +92632,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 264
+    "deps_count": 265
    },
    {
     "path": "",
@@ -92870,7 +92870,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 136
+    "deps_count": 137
    },
    {
     "path": "",
@@ -93117,7 +93117,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 315
+    "deps_count": 316
    },
    {
     "path": "",
@@ -93333,7 +93333,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 239
+    "deps_count": 240
    },
    {
     "path": "",
@@ -93497,7 +93497,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 158
+    "deps_count": 159
    },
    {
     "path": "",
@@ -93718,7 +93718,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 208
+    "deps_count": 209
    },
    {
     "path": "",
@@ -93904,7 +93904,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 201
+    "deps_count": 202
    },
    {
     "path": "",
@@ -94115,7 +94115,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 204
+    "deps_count": 205
    },
    {
     "path": "",
@@ -94310,7 +94310,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 325
+    "deps_count": 326
    },
    {
     "path": "",
@@ -94499,7 +94499,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 229
+    "deps_count": 230
    },
    {
     "path": "",
@@ -94711,7 +94711,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 207
+    "deps_count": 208
    },
    {
     "path": "",
@@ -95044,7 +95044,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 150
+    "deps_count": 151
    },
    {
     "path": "",
@@ -95321,7 +95321,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 215
+    "deps_count": 216
    },
    {
     "path": "",
@@ -95507,7 +95507,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 207
+    "deps_count": 208
    },
    {
     "path": "",
@@ -95550,7 +95550,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 141
+    "deps_count": 142
    },
    {
     "path": "",
@@ -95764,7 +95764,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 219
+    "deps_count": 220
    },
    {
     "path": "",
@@ -95998,7 +95998,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 218
+    "deps_count": 219
    },
    {
     "path": "",
@@ -96132,7 +96132,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 162
+    "deps_count": 163
    },
    {
     "path": "",
@@ -96319,7 +96319,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 223
+    "deps_count": 224
    },
    {
     "path": "",
@@ -96493,7 +96493,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 183
+    "deps_count": 184
    },
    {
     "path": "",
@@ -96704,7 +96704,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 204
+    "deps_count": 205
    },
    {
     "path": "",
@@ -96891,7 +96891,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 222
+    "deps_count": 223
    },
    {
     "path": "",
@@ -97078,7 +97078,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 217
+    "deps_count": 218
    },
    {
     "path": "",
@@ -97254,7 +97254,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 242
+    "deps_count": 243
    },
    {
     "path": "",
@@ -97415,7 +97415,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 154
+    "deps_count": 155
    },
    {
     "path": "",
@@ -98006,7 +98006,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 205
+    "deps_count": 206
    },
    {
     "path": "",
@@ -98192,7 +98192,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 214
+    "deps_count": 215
    },
    {
     "path": "",
@@ -98404,7 +98404,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 203
+    "deps_count": 204
    },
    {
     "path": "",
@@ -98592,7 +98592,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 236
+    "deps_count": 237
    },
    {
     "path": "",
@@ -98777,7 +98777,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 216
+    "deps_count": 217
    },
    {
     "path": "",
@@ -99032,7 +99032,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 217
+    "deps_count": 218
    },
    {
     "path": "",
@@ -99307,7 +99307,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 217
+    "deps_count": 218
    },
    {
     "path": "",
@@ -99522,7 +99522,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 218
+    "deps_count": 219
    },
    {
     "path": "",
@@ -99780,7 +99780,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 214
+    "deps_count": 215
    },
    {
     "path": "",
@@ -99806,7 +99806,7 @@
      "registrar_batida_ponto",
      "set_own_default_empresa"
     ],
-    "deps_count": 31
+    "deps_count": 32
    },
    {
     "path": "",
@@ -99999,7 +99999,7 @@
      "validar_potencial_avaliacao",
      "verificar_espelho_ponto"
     ],
-    "deps_count": 306
+    "deps_count": 307
    },
    {
     "path": "",
@@ -100133,7 +100133,7 @@
      "validar_potencial_avaliacao",
      "vincular_colaborador_ao_usuario"
     ],
-    "deps_count": 167
+    "deps_count": 168
    },
    {
     "path": "",
@@ -100325,7 +100325,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 260
+    "deps_count": 261
    },
    {
     "path": "",
@@ -100485,7 +100485,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 153
+    "deps_count": 154
    },
    {
     "path": "",
@@ -100678,7 +100678,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 269
+    "deps_count": 270
    },
    {
     "path": "",
@@ -100897,7 +100897,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 205
+    "deps_count": 206
    },
    {
     "path": "",
@@ -101186,7 +101186,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 215
+    "deps_count": 216
    },
    {
     "path": "",
@@ -101373,7 +101373,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 203
+    "deps_count": 204
    },
    {
     "path": "",
@@ -101559,7 +101559,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 204
+    "deps_count": 205
    },
    {
     "path": "",
@@ -101746,7 +101746,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 289
+    "deps_count": 290
    },
    {
     "path": "",
@@ -102116,7 +102116,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 205
+    "deps_count": 206
    },
    {
     "path": "",
@@ -102342,7 +102342,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 217
+    "deps_count": 218
    },
    {
     "path": "",
@@ -102510,7 +102510,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 232
+    "deps_count": 233
    },
    {
     "path": "/auth/callback",
@@ -102580,7 +102580,7 @@
      "record_pii_access",
      "set_own_default_empresa"
     ],
-    "deps_count": 93
+    "deps_count": 94
    }
   ],
   "edge_functions": [
@@ -107493,7 +107493,7 @@
   {
    "module": "src/components",
    "files": 1226,
-   "lines": 237541,
+   "lines": 237620,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -107928,7 +107928,6 @@
     "@supabase/supabase-js",
     "@tanstack/react-query",
     "@testing-library/react",
-    "crypto-js",
     "date-fns",
     "node:fs",
     "node:path",
@@ -108175,7 +108174,7 @@
   {
    "module": "src/mocks",
    "files": 27,
-   "lines": 15240,
+   "lines": 15242,
    "tables": [],
    "exports": [
     "admissoesMock.ts: EtapaAdmissao, StatusAdmissao, StatusESocial, StatusAuditoria, MockAdmissao, MockTarefaOnboarding",
@@ -108210,7 +108209,6 @@
     "postgrest.ts: MOCK VISUAL (layout) — mini-emulador de leitura do PostgREST. Responde, em memória, às consultas `GET /rest/v1/<tabela>` que o `supabase-js` monta (`select` com joins embutidos, filtros, `order`, `limit`/`offset`, `count`, `.single()`). NÃO implementa escrita: toda escrita é bloqueada em `index.ts` …"
    ],
    "deps": [
-    "crypto-js",
     "sonner",
     "vitest"
    ],
@@ -109126,8 +109124,8 @@
   },
   {
    "module": "src/utils",
-   "files": 88,
-   "lines": 10891,
+   "files": 89,
+   "lines": 10927,
    "tables": [
     "folha_itens",
     "rubricas_folha"
@@ -109151,6 +109149,7 @@
     "fileSignature.ts: SignedFileType, hasValidSignature, matchesDeclaredType",
     "folhaCalc.ts: CalculoResultado, CalculoParams, folhaCalc",
     "format.ts: parseDateSafe, formatDate, formatDateTime, formatDateLong, formatCompetencia, formatCurrency",
+    "hashSeguro.ts: sha256Hex, base64EmBytes, bytesEmBase64",
     "holeritePDF.ts: gerarPDFHolerite",
     "passwordPolicy.ts: PasswordValidation, validatePassword, checkPasswordBreach, validatePasswordFull",
     "pgInterval.ts: parsePgIntervalToHours",
@@ -109171,16 +109170,15 @@
     "mensagensFechamento.ts: CodigoFechamento, mensagemFechamento, codigoDoErro",
     "pontoIntegracaoUtils.ts: pontoIntegracaoUtils",
     "validadorFolha.ts: AlertaConsistencia, validadorFolha",
-    "columnMap.ts: COLUMN_MAP, TEMPLATE_HEADERS, TEMPLATE_SAMPLE_ROW, normalizeHeader, mapColumns",
-    "excelDownload.ts: XLSX_MIME, downloadWorkbook, buildTabularWorkbook"
+    "columnMap.ts: COLUMN_MAP, TEMPLATE_HEADERS, TEMPLATE_SAMPLE_ROW, normalizeHeader, mapColumns"
    ],
    "docs": [
     "csv.ts: Neutralização de CSV para exportações do navegador. Uma célula iniciada por `= + - @` (ou tab/CR antes deles) é interpretada como fórmula por Excel/LibreOffice/Sheets. Como o texto exportado carrega dados digitados pelo usuário (nome, observação etc.), isso é injeção de fórmula. Prefixar com `'` for …",
     "cursorPagination.ts: Cursor-based pagination helpers (consumidor do P1-020 parseCursor). Tabelas com >100K linhas degradam severamente com OFFSET — keyset pagination (WHERE id > last_id ORDER BY id LIMIT N) mantém performance constante. Estes helpers são re-exportados para que hooks de listagem possam converter page/pag …",
     "esocialXmlGenerator.ts: Gerador de XML para o eSocial Gera a estrutura básica seguindo os esquemas XSD do governo",
     "fileSignature.ts: Verificação de magic bytes (assinatura real do arquivo) — §6.14. O MIME type declarado pelo navegador é auto-referido: um .exe renomeado para .pdf passa na checagem de extensão. Aqui comparamos os primeiros bytes com as assinaturas conhecidas. Qualquer upload do app deve passar por esta validação an …",
-    "toError.ts: Helper para converter `unknown` (de catch) em Error tipado. Substitui o pattern `catch (err) sem tipo` que era onipresente no código. Use sempre que precisar de uma stack trace ou mensagem segura. @example try { ... } catch (err) { const e = toError(err); loggerService.error('Falhou', {}, e); }",
-    "cursorPagination.test.ts: Bateria adversarial do cursorPagination helper. Cobre: encode/decode round-trip, malformed inputs, injection attempts."
+    "hashSeguro.ts: Hash SHA-256 hex lowercase via WebCrypto (`crypto.subtle`). Substitui o `crypto-js` no caminho crítico da marcação de ponto: a lib tinha ~230 KB no chunk de entrada só para produzir SHA-256. WebCrypto é nativo e entrega exatamente o mesmo digest — `sha256Hex` reproduz byte a byte o valor de `CryptoJ …",
+    "toError.ts: Helper para converter `unknown` (de catch) em Error tipado. Substitui o pattern `catch (err) sem tipo` que era onipresente no código. Use sempre que precisar de uma stack trace ou mensagem segura. @example try { ... } catch (err) { const e = toError(err); loggerService.error('Falhou', {}, e); }"
    ],
    "deps": [
     "date-fns",
@@ -109220,6 +109218,7 @@
     "src/utils/fileSignature.ts",
     "src/utils/folhaCalc.ts",
     "src/utils/format.ts",
+    "src/utils/hashSeguro.ts",
     "src/utils/holeritePDF.ts",
     "src/utils/passwordPolicy.ts",
     "src/utils/pgInterval.ts",
@@ -109280,8 +109279,7 @@
     "src/utils/folha/__tests__/validadorFolha.test.ts",
     "src/utils/importacao/columnMap.ts",
     "src/utils/importacao/excelDownload.ts",
-    "src/utils/importacao/parser.ts",
-    "src/utils/importacao/resumo.ts"
+    "src/utils/importacao/parser.ts"
    ]
   },
   {
@@ -162579,6 +162577,12 @@
     "field": "estado",
     "value": "aprovado",
     "kind": "compara"
+   },
+   {
+    "file": "src/components/ponto/CentralAuditoriaDetalhes.tsx",
+    "field": "estado",
+    "value": "sem_comprovacao",
+    "kind": "escreve"
    },
    {
     "file": "src/components/ponto/EditarEscalaDialog.tsx",
@@ -258897,6 +258901,10 @@
       "compara:src/components/ponto/CentralAjustesPainel.tsx",
       "compara:src/components/ponto/centralAjustes.ts"
      ],
+     "sem_comprovacao": [
+      "escreve:src/components/ponto/CentralAuditoriaDetalhes.tsx",
+      "escreve:src/components/ponto/centralAuditoria.ts"
+     ],
      "verificada": [
       "escreve:src/components/ponto/centralAuditoria.ts"
      ],
@@ -258906,9 +258914,6 @@
      ],
      "revisao": [
       "compara:src/components/ponto/centralAuditoria.ts",
-      "escreve:src/components/ponto/centralAuditoria.ts"
-     ],
-     "sem_comprovacao": [
       "escreve:src/components/ponto/centralAuditoria.ts"
      ]
     },
@@ -297419,7 +297424,7 @@
   },
   "src/components/__tests__/AuditoriaPonto.test.tsx": {
    "path": "src/components/__tests__/AuditoriaPonto.test.tsx",
-   "lines": 408,
+   "lines": 409,
    "is_test": true,
    "doc": "Central de Auditoria (aba \"Auditoria\" de Controle de Ponto). O teste exercita a TELA, não o banco: a consulta é substituída por um cenário controlável (as linhas de `audit_log` que o componente receberia) e a exportação por um espião. O que se confere aqui é a fiação — KPIs derivados das linhas, tim …",
    "tests": [
@@ -303588,7 +303593,7 @@
   },
   "src/components/__tests__/centralAuditoria.test.ts": {
    "path": "src/components/__tests__/centralAuditoria.test.ts",
-   "lines": 309,
+   "lines": 312,
    "is_test": true,
    "errors": [
     "linha deveria normalizar"
@@ -303771,7 +303776,7 @@
   },
   "src/components/__tests__/pontoAuditoriaMock.test.ts": {
    "path": "src/components/__tests__/pontoAuditoriaMock.test.ts",
-   "lines": 74,
+   "lines": 76,
    "is_test": true,
    "errors": [
     "a trilha demonstrativa precisa manter uma exclusão de batida",
@@ -316131,7 +316136,7 @@
   },
   "src/components/ponto/AuditoriaPonto.tsx": {
    "path": "src/components/ponto/AuditoriaPonto.tsx",
-   "lines": 374,
+   "lines": 409,
    "exports": [
     "function AuditoriaPonto"
    ],
@@ -316299,12 +316304,19 @@
   },
   "src/components/ponto/CentralAuditoriaDetalhes.tsx": {
    "path": "src/components/ponto/CentralAuditoriaDetalhes.tsx",
-   "lines": 312,
+   "lines": 327,
    "exports": [
     "function CentralAuditoriaDetalhes"
    ],
    "errors": [
     "O navegador bloqueou a cópia. Selecione o texto manualmente."
+   ],
+   "status_values": [
+    {
+     "field": "estado",
+     "value": "sem_comprovacao",
+     "kind": "escreve"
+    }
    ],
    "rule_comments": [
     "escolhe o tom do cartão: verde apenas no veredito"
@@ -316339,7 +316351,7 @@
   },
   "src/components/ponto/CentralAuditoriaTimeline.tsx": {
    "path": "src/components/ponto/CentralAuditoriaTimeline.tsx",
-   "lines": 387,
+   "lines": 392,
    "exports": [
     "function CentralAuditoriaTimeline"
    ],
@@ -317288,7 +317300,7 @@
   },
   "src/components/ponto/centralAuditoria.ts": {
    "path": "src/components/ponto/centralAuditoria.ts",
-   "lines": 711,
+   "lines": 729,
    "exports": [
     "type PeriodoAuditoria",
     "interface RecortePersonalizado",
@@ -317312,6 +317324,7 @@
     "type EstadoEvidencia",
     "interface EvidenciaAuditoria",
     "function digestDaBatida",
+    "function evidenciasDosEventos",
     "function evidenciaDoEvento",
     "type FiltroOperacao",
     "interface FiltrosAuditoria",
@@ -334655,7 +334668,7 @@
   },
   "src/mocks/pontoAuditoriaMock.ts": {
    "path": "src/mocks/pontoAuditoriaMock.ts",
-   "lines": 313,
+   "lines": 315,
    "exports": [
     "function isPontoAuditoriaMockEnabled",
     "function trilhaAuditoriaDemonstrativa"
@@ -357075,6 +357088,16 @@
     }
    ]
   },
+  "src/utils/hashSeguro.ts": {
+   "path": "src/utils/hashSeguro.ts",
+   "lines": 36,
+   "exports": [
+    "function sha256Hex",
+    "function base64EmBytes",
+    "function bytesEmBase64"
+   ],
+   "doc": "Hash SHA-256 hex lowercase via WebCrypto (`crypto.subtle`). Substitui o `crypto-js` no caminho crítico da marcação de ponto: a lib tinha ~230 KB no chunk de entrada só para produzir SHA-256. WebCrypto é nativo e entrega exatamente o mesmo digest — `sha256Hex` reproduz byte a byte o valor de `CryptoJ …"
+  },
   "src/utils/holeritePDF.ts": {
    "path": "src/utils/holeritePDF.ts",
    "lines": 162,
@@ -376342,10 +376365,29 @@
   }
  },
  "git": {
-  "sha": "6830812b58a5e6d02ab0e3483a4880216122dc7b",
+  "sha": "3d24b211a3223db28b2dbd138c3eff9eb064a750",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "3d24b21",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(ponto): auditoria central e integridade via WebCrypto (resgate da PR 972) (#976)",
+    "files": [
+     "src/components/__tests__/AuditoriaPonto.test.tsx",
+     "src/components/__tests__/centralAuditoria.test.ts",
+     "src/components/__tests__/pontoAuditoriaMock.test.ts",
+     "src/components/ponto/AuditoriaPonto.tsx",
+     "src/components/ponto/CentralAuditoriaDetalhes.tsx",
+     "src/components/ponto/CentralAuditoriaTimeline.tsx",
+     "src/components/ponto/centralAuditoria.ts",
+     "src/hooks/usePontoMelhorado.ts",
+     "src/mocks/pontoAuditoriaMock.ts",
+     "src/services/pontoService.ts",
+     "src/utils/hashSeguro.ts"
+    ]
+   },
    {
     "sha": "6830812",
     "date": "2026-12-05",
@@ -377697,19 +377739,6 @@
     "files": [
      "src/components/__tests__/FeriasRelatorioDialog.test.tsx"
     ]
-   },
-   {
-    "sha": "2e16d32",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "fix(avaliacao): formulário de feedback só fecha depois da gravação confirmada (#934)",
-    "files": [
-     "scripts/.bundle-budget.json",
-     "src/components/__tests__/FeedbackEdicao.test.tsx",
-     "src/components/avaliacao/FeedbacksTab.tsx",
-     "src/components/avaliacao/NovoFeedbackDialog.tsx",
-     "src/pages/AvaliacaoPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -377722,10 +377751,6 @@
     5
    ],
    [
-    "scripts/.bundle-budget.json",
-    4
-   ],
-   [
     "package.json",
     4
    ],
@@ -377735,6 +377760,10 @@
    ],
    [
     ".github/workflows/canonical-migrations.yml",
+    3
+   ],
+   [
+    "scripts/.bundle-budget.json",
     3
    ],
    [
@@ -377766,6 +377795,10 @@
     3
    ],
    [
+    "src/services/pontoService.ts",
+    2
+   ],
+   [
     "src/components/ui/__tests__/confirm-dialog.test.tsx",
     2
    ],
@@ -377787,10 +377820,6 @@
    ],
    [
     "src/components/__tests__/PortalDocumentosTab.test.tsx",
-    2
-   ],
-   [
-    "src/components/ponto/PontoClockRegister.tsx",
     2
    ]
   ]

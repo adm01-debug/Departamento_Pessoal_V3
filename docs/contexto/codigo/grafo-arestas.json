@@ -4018,6 +4018,7 @@
   ],
   "src/components/ponto/centralAuditoria.ts": [
    "src/utils/dateLocal.ts",
+   "src/utils/hashSeguro.ts",
    "src/utils/pontoGeofencing.ts"
   ],
   "src/components/ponto/indicadoresPonto.ts": [
@@ -6210,6 +6211,7 @@
    "src/integrations/supabase/client.ts",
    "src/schemas/validate.ts",
    "src/services/notificacoesService.ts",
+   "src/utils/hashSeguro.ts",
    "src/utils/safeError.ts"
   ],
   "src/hooks/usePontoOffline.ts": [
@@ -6406,7 +6408,8 @@
   ],
   "src/mocks/pontoAuditoriaMock.ts": [
    "src/components/ponto/centralAuditoria.ts",
-   "src/utils/dateLocal.ts"
+   "src/utils/dateLocal.ts",
+   "src/utils/hashSeguro.ts"
   ],
   "src/mocks/pontoGeoMock.ts": [
    "src/utils/dateLocal.ts",
@@ -9028,7 +9031,8 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
    "src/services/pontoMonitorService.ts",
-   "src/utils/dateLocal.ts"
+   "src/utils/dateLocal.ts",
+   "src/utils/hashSeguro.ts"
   ],
   "src/services/pontosService.ts": [
    "src/services/batidasPontoService.ts",
