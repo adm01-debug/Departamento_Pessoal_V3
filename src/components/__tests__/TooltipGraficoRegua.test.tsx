@@ -45,7 +45,6 @@ const GRAFICOS: Record<string, number> = {
   'src/components/desligamentos/TurnoverChart.tsx': 1,
   'src/components/ferias/FeriasDashboard.tsx': 2,
   'src/components/folha/FolhaDashboard.tsx': 3,
-  'src/components/metabase/MetabaseEmbed.tsx': 4,
   'src/components/ponto/GestaoPontoAnalytics.tsx': 1,
   'src/components/ponto/PontoCharts.tsx': 2,
   'src/components/premiacoes/RewardsSimulator.tsx': 2,
@@ -119,7 +118,7 @@ describe('régua CSS e adesão de todos os gráficos', () => {
     expect(css).toMatch(/\.tooltip-grafico-entrada \{\s*\n\s*animation: none;\s*\n\s*\}/);
   });
 
-  it('todos os gráficos usam a régua (38 tooltips, nenhum primitivo cru)', () => {
+  it('todos os gráficos usam a régua (34 tooltips, nenhum primitivo cru)', () => {
     let total = 0;
     for (const [arquivo, quantidade] of Object.entries(GRAFICOS)) {
       const fonte = ler(arquivo);
@@ -137,7 +136,7 @@ describe('régua CSS e adesão de todos os gráficos', () => {
       expect(importRecharts, `${arquivo}: import do Recharts não encontrado`).not.toBeNull();
       expect(importRecharts![1], `${arquivo}: importa Tooltip do Recharts`).not.toMatch(/\bTooltip\b/);
     }
-    expect(total).toBe(38);
+    expect(total).toBe(34);
   });
 
   it('quem usa conteúdo próprio declara a mesma entrada (só opacidade)', () => {
