@@ -57,6 +57,17 @@ describe('TEMPLATE_HEADERS', () => {
   it('has 11 columns', () => {
     expect(TEMPLATE_HEADERS).toHaveLength(11);
   });
+
+  // Item outros-0433: 'Data Admissão' do próprio template ficava sem mapeamento.
+  it('todas as colunas do template têm mapeamento', () => {
+    const semMapa = TEMPLATE_HEADERS.filter((h) => !COLUMN_MAP[normalizeHeader(h)]);
+    expect(semMapa).toEqual([]);
+  });
+
+  it('nenhuma chave do mapa tem acento (consultada sempre normalizada)', () => {
+    const acentuadas = Object.keys(COLUMN_MAP).filter((k) => k !== normalizeHeader(k));
+    expect(acentuadas).toEqual([]);
+  });
 });
 
 describe('mapColumns', () => {

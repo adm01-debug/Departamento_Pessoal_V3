@@ -7,10 +7,13 @@ export const COLUMN_MAP: Record<string, string> = {
   'cpf': 'cpf', 'cpf_cnpj': 'cpf',
   'email': 'email', 'e-mail': 'email', 'e_mail': 'email',
   'telefone': 'telefone', 'celular': 'telefone', 'fone': 'telefone', 'tel': 'telefone',
-  'cargo': 'cargo', 'funcao': 'cargo', 'função': 'cargo',
+  'cargo': 'cargo', 'funcao': 'cargo',
   'departamento': 'departamento', 'depto': 'departamento', 'setor': 'departamento',
-  'salario': 'salario_base', 'salário': 'salario_base', 'salario_base': 'salario_base', 'remuneracao': 'salario_base',
-  'admissao': 'data_admissao', 'data_admissao': 'data_admissao', 'data admissão': 'data_admissao', 'data de admissão': 'data_admissao',
+  'salario': 'salario_base', 'salario_base': 'salario_base', 'remuneracao': 'salario_base',
+  // Item outros-0433: as chaves com acento nunca casavam, porque `mapColumns`
+  // consulta o cabeçalho já normalizado. Sem as formas sem acento, o próprio
+  // template ('Data Admissão') não era importado.
+  'admissao': 'data_admissao', 'data_admissao': 'data_admissao', 'data admissao': 'data_admissao', 'data de admissao': 'data_admissao',
   'nascimento': 'data_nascimento', 'data_nascimento': 'data_nascimento', 'data nascimento': 'data_nascimento',
   'pis': 'pis', 'pis_pasep': 'pis', 'nit': 'pis',
   'rg': 'rg', 'identidade': 'rg',
