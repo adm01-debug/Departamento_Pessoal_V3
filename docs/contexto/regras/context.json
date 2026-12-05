@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0755abff985770c4566e28fce37bdf0e5e88b9c6",
+  "sha": "4582a8648d1bf944137d314490b16df3a5bb3531",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-05 18:55 UTC",
+  "generated_at": "2026-12-05 19:32 UTC",
   "files_total": 4868,
   "code_files": 4174,
-  "code_lines": 616698
+  "code_lines": 616796
  },
  "version": "1.3.2",
- "facts_hash": "ee9ae2712df1f53e",
+ "facts_hash": "ab02b19b12e9842d",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -92230,7 +92230,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 77
+    "deps_count": 79
    },
    {
     "path": "",
@@ -92667,7 +92667,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 112
+    "deps_count": 114
    },
    {
     "path": "",
@@ -95107,7 +95107,7 @@
      "log_frontend_error",
      "set_own_default_empresa"
     ],
-    "deps_count": 40
+    "deps_count": 42
    },
    {
     "path": "",
@@ -95811,7 +95811,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 146
+    "deps_count": 148
    },
    {
     "path": "",
@@ -97106,7 +97106,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 78
+    "deps_count": 80
    },
    {
     "path": "",
@@ -97282,7 +97282,7 @@
      "registrar_auditoria",
      "set_own_default_empresa"
     ],
-    "deps_count": 56
+    "deps_count": 58
    },
    {
     "path": "",
@@ -100353,7 +100353,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 75
+    "deps_count": 77
    },
    {
     "path": "",
@@ -101559,7 +101559,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 206
+    "deps_count": 207
    },
    {
     "path": "",
@@ -102155,7 +102155,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 75
+    "deps_count": 77
    },
    {
     "path": "",
@@ -107493,7 +107493,7 @@
   {
    "module": "src/components",
    "files": 1226,
-   "lines": 237620,
+   "lines": 237698,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108250,7 +108250,7 @@
   {
    "module": "src/pages",
    "files": 163,
-   "lines": 55747,
+   "lines": 55767,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -303003,7 +303003,7 @@
   },
   "src/components/__tests__/RubricasDialog.test.tsx": {
    "path": "src/components/__tests__/RubricasDialog.test.tsx",
-   "lines": 245,
+   "lines": 265,
    "is_test": true,
    "tests": [
     "RubricasDialog",
@@ -305457,7 +305457,7 @@
   },
   "src/components/afastamentos/AfastamentoDocumentManager.tsx": {
    "path": "src/components/afastamentos/AfastamentoDocumentManager.tsx",
-   "lines": 224,
+   "lines": 230,
    "exports": [
     "function AfastamentoDocumentManager"
    ],
@@ -305524,7 +305524,7 @@
   },
   "src/components/afastamentos/AfastamentoTable.tsx": {
    "path": "src/components/afastamentos/AfastamentoTable.tsx",
-   "lines": 253,
+   "lines": 259,
    "exports": [
     "function AfastamentoTable"
    ],
@@ -309118,7 +309118,7 @@
   },
   "src/components/colaborador-detalhes/AnotacoesTab.tsx": {
    "path": "src/components/colaborador-detalhes/AnotacoesTab.tsx",
-   "lines": 127,
+   "lines": 128,
    "exports": [
     "function AnotacoesTab"
    ],
@@ -309249,7 +309249,7 @@
   },
   "src/components/colaborador-detalhes/ColaboradorDocuments.tsx": {
    "path": "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
-   "lines": 291,
+   "lines": 298,
    "exports": [
     "function ColaboradorDocuments"
    ],
@@ -309318,7 +309318,7 @@
   },
   "src/components/colaborador-detalhes/DependentesTab.tsx": {
    "path": "src/components/colaborador-detalhes/DependentesTab.tsx",
-   "lines": 200,
+   "lines": 201,
    "exports": [
     "function DependentesTab"
    ],
@@ -309358,7 +309358,7 @@
   },
   "src/components/colaborador-detalhes/DocumentosPessoaisTab.tsx": {
    "path": "src/components/colaborador-detalhes/DocumentosPessoaisTab.tsx",
-   "lines": 283,
+   "lines": 291,
    "exports": [
     "function DocumentosPessoaisTab"
    ],
@@ -309530,7 +309530,7 @@
   },
   "src/components/colaborador-detalhes/FormacaoTab.tsx": {
    "path": "src/components/colaborador-detalhes/FormacaoTab.tsx",
-   "lines": 218,
+   "lines": 220,
    "exports": [
     "function FormacaoTab"
    ],
@@ -309949,7 +309949,7 @@
   },
   "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx": {
    "path": "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
-   "lines": 316,
+   "lines": 318,
    "exports": [
     "function DocumentosDigitaisCard"
    ],
@@ -309979,7 +309979,7 @@
   },
   "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx": {
    "path": "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx",
-   "lines": 337,
+   "lines": 339,
    "exports": [
     "function DocumentosPessoaisCard"
    ],
@@ -311857,7 +311857,7 @@
   },
   "src/components/desligamentos/GestaoDesligamentos.tsx": {
    "path": "src/components/desligamentos/GestaoDesligamentos.tsx",
-   "lines": 885,
+   "lines": 890,
    "exports": [
     "type GestaoVisualizacao",
     "function GestaoDesligamentos"
@@ -313441,7 +313441,7 @@
   },
   "src/components/ferias/programacao/CardProgramacao.tsx": {
    "path": "src/components/ferias/programacao/CardProgramacao.tsx",
-   "lines": 172,
+   "lines": 180,
    "exports": [
     "function CardProgramacao"
    ],
@@ -314070,7 +314070,7 @@
   },
   "src/components/folha/RubricasDialog.tsx": {
    "path": "src/components/folha/RubricasDialog.tsx",
-   "lines": 422,
+   "lines": 432,
    "exports": [
     "function RubricasDialog"
    ],
@@ -337608,7 +337608,7 @@
   },
   "src/pages/AdminClinicasPartnersPage.tsx": {
    "path": "src/pages/AdminClinicasPartnersPage.tsx",
-   "lines": 489,
+   "lines": 492,
    "exports": [
     "function AdminClinicasPartnersPage"
    ],
@@ -339307,7 +339307,7 @@
   },
   "src/pages/ContratoTemplatesPage.tsx": {
    "path": "src/pages/ContratoTemplatesPage.tsx",
-   "lines": 231,
+   "lines": 235,
    "exports": [
     "function ContratoTemplatesPage"
    ]
@@ -339879,7 +339879,7 @@
   },
   "src/pages/DesligamentosPage.tsx": {
    "path": "src/pages/DesligamentosPage.tsx",
-   "lines": 241,
+   "lines": 240,
    "exports": [
     "function DesligamentosPage"
    ],
@@ -340169,7 +340169,7 @@
   },
   "src/pages/FeriadosPage.tsx": {
    "path": "src/pages/FeriadosPage.tsx",
-   "lines": 238,
+   "lines": 244,
    "exports": [
     "function FeriadosPage"
    ],
@@ -340256,7 +340256,7 @@
   },
   "src/pages/FeriasProgramacaoPage.tsx": {
    "path": "src/pages/FeriasProgramacaoPage.tsx",
-   "lines": 158,
+   "lines": 154,
    "exports": [
     "function FeriasProgramacaoPage"
    ],
@@ -341734,7 +341734,7 @@
   },
   "src/pages/PlanosSaudePage.tsx": {
    "path": "src/pages/PlanosSaudePage.tsx",
-   "lines": 647,
+   "lines": 651,
    "exports": [
     "function PlanosSaudePage"
    ],
@@ -342137,7 +342137,7 @@
   },
   "src/pages/PromoBrindesPage.tsx": {
    "path": "src/pages/PromoBrindesPage.tsx",
-   "lines": 284,
+   "lines": 286,
    "exports": [
     "function PromoBrindesPage"
    ],
@@ -342686,7 +342686,7 @@
   },
   "src/pages/TimesPage.tsx": {
    "path": "src/pages/TimesPage.tsx",
-   "lines": 195,
+   "lines": 197,
    "exports": [
     "function TimesPage"
    ],
@@ -342940,7 +342940,7 @@
   },
   "src/pages/VinculosPromoPage.tsx": {
    "path": "src/pages/VinculosPromoPage.tsx",
-   "lines": 251,
+   "lines": 254,
    "exports": [
     "function VinculosPromoPage"
    ],
@@ -343477,7 +343477,7 @@
   },
   "src/pages/__tests__/FeriadosPage.test.tsx": {
    "path": "src/pages/__tests__/FeriadosPage.test.tsx",
-   "lines": 123,
+   "lines": 124,
    "is_test": true,
    "tests": [
     "FeriadosPage (QA 182)",
@@ -376445,10 +376445,43 @@
   }
  },
  "git": {
-  "sha": "0755abff985770c4566e28fce37bdf0e5e88b9c6",
+  "sha": "4582a8648d1bf944137d314490b16df3a5bb3531",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "4582a86",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(ui): troca os window.confirm restantes pelo ConfirmDialog (#980)",
+    "files": [
+     "src/components/__tests__/RubricasDialog.test.tsx",
+     "src/components/afastamentos/AfastamentoDocumentManager.tsx",
+     "src/components/afastamentos/AfastamentoTable.tsx",
+     "src/components/colaborador-detalhes/AnotacoesTab.tsx",
+     "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
+     "src/components/colaborador-detalhes/ContasBancariasTab.tsx",
+     "src/components/colaborador-detalhes/DependentesTab.tsx",
+     "src/components/colaborador-detalhes/DocumentosPessoaisTab.tsx",
+     "src/components/colaborador-detalhes/EmergenciaTab.tsx",
+     "src/components/colaborador-detalhes/FormacaoTab.tsx",
+     "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
+     "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx",
+     "src/components/desligamentos/GestaoDesligamentos.tsx",
+     "src/components/ferias/programacao/CardProgramacao.tsx",
+     "src/components/folha/RubricasDialog.tsx",
+     "src/pages/AdminClinicasPartnersPage.tsx",
+     "src/pages/ContratoTemplatesPage.tsx",
+     "src/pages/DesligamentosPage.tsx",
+     "src/pages/FeriadosPage.tsx",
+     "src/pages/FeriasProgramacaoPage.tsx",
+     "src/pages/PlanosSaudePage.tsx",
+     "src/pages/PromoBrindesPage.tsx",
+     "src/pages/TimesPage.tsx",
+     "src/pages/VinculosPromoPage.tsx",
+     "src/pages/__tests__/FeriadosPage.test.tsx"
+    ]
+   },
    {
     "sha": "0755abf",
     "date": "2026-12-05",
@@ -377817,30 +377850,12 @@
     "files": [
      "supabase/functions/calcular-folha/index.ts"
     ]
-   },
-   {
-    "sha": "767a9df",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "chore: auditoria de QA completa + plano de correcao em 318 etapas (#938)",
-    "files": [
-     "docs/qa/00-RESUMO.md",
-     "docs/qa/01-INVENTARIO.md",
-     "docs/qa/02-CENARIOS.md",
-     "docs/qa/03-ACHADOS.md",
-     "docs/qa/04-PLANO.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
     6
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
-    5
    ],
    [
     "src/components/__tests__/PontoClockRegister.test.tsx",
@@ -377852,6 +377867,10 @@
    ],
    [
     "src/services/pontoOfflineService.ts",
+    4
+   ],
+   [
+    "docs/qa/05-PROGRESSO.md",
     4
    ],
    [
@@ -377907,11 +377926,11 @@
     3
    ],
    [
-    "src/hooks/__tests__/usePontoOffline.test.ts",
+    "src/components/colaborador-detalhes/AnotacoesTab.tsx",
     2
    ],
    [
-    "src/services/pontoService.ts",
+    "src/components/colaborador-detalhes/ContasBancariasTab.tsx",
     2
    ]
   ]

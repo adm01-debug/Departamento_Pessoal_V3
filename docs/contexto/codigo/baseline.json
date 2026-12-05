@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0755abff985770c4566e28fce37bdf0e5e88b9c6",
+  "commit": "4582a8648d1bf944137d314490b16df3a5bb3531",
   "branch": "main",
-  "data_commit": "2026-12-05T15:51:13-03:00",
+  "data_commit": "2026-12-05T16:28:50-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "4582a86",
+    "data": "2026-12-05",
+    "assunto": "feat(ui): troca os window.confirm restantes pelo ConfirmDialog (#980)"
+   },
    {
     "sha": "0755abf",
     "data": "2026-12-05",
@@ -126,18 +131,13 @@
     "sha": "c1a16eb",
     "data": "2026-12-01",
     "assunto": "infra: diagnostico de catalogo conecta como ci_auditor, nao como admin (#945)"
-   },
-   {
-    "sha": "25cec79",
-    "data": "2026-12-01",
-    "assunto": "fix: ferias com um vocabulario de status coerente com o mapa de transicoes (#946)"
    }
   ],
-  "arquivos_mudados_7d": 1109,
+  "arquivos_mudados_7d": 1126,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 457
+    "mudancas": 458
    },
    {
     "pasta": "src/services/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 94
+    "mudancas": 103
    },
    {
     "pasta": "src/components/ponto",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 59
+    "mudancas": 60
    },
    {
     "pasta": "src/components/layout",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4854,
   "arquivos_codigo": 2722,
-  "linhas_codigo": 533701,
+  "linhas_codigo": 533799,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -1288,7 +1288,7 @@
   },
   "src/components": {
    "arquivos": 1226,
-   "linhas": 237620
+   "linhas": 237698
   },
   "src/constants": {
    "arquivos": 7,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 55747
+   "linhas": 55767
   },
   "src/providers": {
    "arquivos": 6,

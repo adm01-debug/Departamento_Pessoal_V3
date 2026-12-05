@@ -537,7 +537,7 @@
     "AfastamentoDocumentManager"
    ],
    "export_default": null,
-   "linhas": 224,
+   "linhas": 230,
    "dominio": "components/afastamentos",
    "hooks_locais": [
     "useDocumentosAfastamento"
@@ -585,7 +585,7 @@
     "AfastamentoTable"
    ],
    "export_default": null,
-   "linhas": 253,
+   "linhas": 259,
    "dominio": "components/afastamentos",
    "hooks_locais": [
     "useAfastamentos"
@@ -1700,7 +1700,7 @@
     "AnotacoesTab"
    ],
    "export_default": null,
-   "linhas": 127,
+   "linhas": 128,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useAnotacoes",
@@ -1802,7 +1802,7 @@
     "ColaboradorDocuments"
    ],
    "export_default": null,
-   "linhas": 291,
+   "linhas": 298,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useDocumentos",
@@ -1872,7 +1872,7 @@
     "DependentesTab"
    ],
    "export_default": null,
-   "linhas": 200,
+   "linhas": 201,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useCriarDependente",
@@ -2008,7 +2008,7 @@
     "DocumentosDigitaisCard"
    ],
    "export_default": null,
-   "linhas": 316,
+   "linhas": 318,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useDocumentos",
@@ -2025,7 +2025,7 @@
     "DocumentosPessoaisCard"
    ],
    "export_default": null,
-   "linhas": 337,
+   "linhas": 339,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useCriarDocumentoPessoal",
@@ -2158,7 +2158,7 @@
     "DocumentosPessoaisTab"
    ],
    "export_default": null,
-   "linhas": 283,
+   "linhas": 291,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useCriarDocumentoPessoal",
@@ -2321,7 +2321,7 @@
     "FormacaoTab"
    ],
    "export_default": null,
-   "linhas": 218,
+   "linhas": 220,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useAtualizarFormacao",
@@ -3530,7 +3530,7 @@
     "GestaoVisualizacao"
    ],
    "export_default": null,
-   "linhas": 885,
+   "linhas": 890,
    "dominio": "components/desligamentos",
    "hooks_locais": [],
    "tabelas": [],
@@ -4312,7 +4312,7 @@
     "CardProgramacao"
    ],
    "export_default": null,
-   "linhas": 172,
+   "linhas": 180,
    "dominio": "components/ferias",
    "hooks_locais": [],
    "tabelas": [],
@@ -4651,7 +4651,7 @@
     "RubricasDialog"
    ],
    "export_default": null,
-   "linhas": 422,
+   "linhas": 432,
    "dominio": "components/folha",
    "hooks_locais": [
     "useEmpresas"
@@ -8909,7 +8909,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 35,
+   "usado_por": 55,
    "orfao": false
   },
   {
@@ -9973,7 +9973,7 @@
     "AdminClinicasPartnersPage"
    ],
    "export_default": "AdminClinicasPartnersPage",
-   "linhas": 489,
+   "linhas": 492,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -10620,7 +10620,7 @@
     "ContratoTemplatesPage"
    ],
    "export_default": "ContratoTemplatesPage",
-   "linhas": 231,
+   "linhas": 235,
    "dominio": "pages",
    "hooks_locais": [
     "useContratoTemplates"
@@ -10783,7 +10783,7 @@
     "DesligamentosPage"
    ],
    "export_default": "DesligamentosPage",
-   "linhas": 241,
+   "linhas": 240,
    "dominio": "pages",
    "hooks_locais": [
     "useDataAccessLog",
@@ -10954,7 +10954,7 @@
     "FeriadosPage"
    ],
    "export_default": "FeriadosPage",
-   "linhas": 238,
+   "linhas": 244,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresa"
@@ -10992,7 +10992,7 @@
     "FeriasProgramacaoPage"
    ],
    "export_default": "FeriasProgramacaoPage",
-   "linhas": 158,
+   "linhas": 154,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -11525,7 +11525,7 @@
     "PlanosSaudePage"
    ],
    "export_default": "PlanosSaudePage",
-   "linhas": 647,
+   "linhas": 651,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",
@@ -11635,7 +11635,7 @@
     "PromoBrindesPage"
    ],
    "export_default": "PromoBrindesPage",
-   "linhas": 284,
+   "linhas": 286,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [
@@ -11808,7 +11808,7 @@
     "TimesPage"
    ],
    "export_default": "TimesPage",
-   "linhas": 195,
+   "linhas": 197,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -11911,7 +11911,7 @@
     "VinculosPromoPage"
    ],
    "export_default": "VinculosPromoPage",
-   "linhas": 251,
+   "linhas": 254,
    "dominio": "pages",
    "hooks_locais": [],
    "tabelas": [

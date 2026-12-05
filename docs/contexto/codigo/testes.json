@@ -3876,7 +3876,7 @@
   {
    "arquivo": "src/components/__tests__/RubricasDialog.test.tsx",
    "tipo": "unit",
-   "linhas": 245,
+   "linhas": 265,
    "testa": [
     "src/components/folha/RubricasDialog.tsx",
     "src/constants/rubricas.ts",
@@ -6777,7 +6777,7 @@
   {
    "arquivo": "src/pages/__tests__/FeriadosPage.test.tsx",
    "tipo": "unit",
-   "linhas": 123,
+   "linhas": 124,
    "testa": [
     "src/pages/FeriadosPage.tsx"
    ],

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1716,
- "arestas": 7609,
+ "arestas": 7629,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -105,6 +105,10 @@
    "importado_por": 59
   },
   {
+   "arquivo": "src/components/ui/confirm-dialog.tsx",
+   "importado_por": 56
+  },
+  {
    "arquivo": "src/components/ui/textarea.tsx",
    "importado_por": 55
   },
@@ -155,10 +159,6 @@
   {
    "arquivo": "src/types/entities.ts",
    "importado_por": 40
-  },
-  {
-   "arquivo": "src/components/ui/confirm-dialog.tsx",
-   "importado_por": 36
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
