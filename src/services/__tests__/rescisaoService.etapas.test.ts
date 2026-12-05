@@ -68,9 +68,7 @@ describe('rescisaoService — vocabulário de etapas (etapa 064)', () => {
   it('avança de documentacao para calculo_rescisao, o nome que o banco aceita', async () => {
     mockFrom.mockReturnValue(chainAtual('documentacao'));
 
-    await expect(
-      rescisaoService.validarTransicao('d-1', 'calculo_rescisao', EMPRESA_ID)
-    ).resolves.toBe(true);
+    await expect(rescisaoService.validarTransicao('d-1', 'calculo_rescisao', EMPRESA_ID)).resolves.toBe(true);
   });
 
   it('recusa etapa que não existe no CHECK (antes era aceita: indexOf -1)', async () => {

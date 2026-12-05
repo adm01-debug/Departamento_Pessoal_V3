@@ -67,7 +67,7 @@ function renderizarPagina() {
       <MemoryRouter>
         <PassivoTrabalhistaPage />
       </MemoryRouter>
-    </QueryClientProvider>,
+    </QueryClientProvider>
   );
 }
 
@@ -130,14 +130,14 @@ describe('Passivo Trabalhista — card Composição do Passivo (geometria)', () 
     renderizarPagina();
     const { legendas } = await localizarBloco();
 
-    ['Férias + 1/3', '13º Salário', 'FGTS (8%)', 'Multa FGTS (40%)', 'INSS Patronal (20%)'].forEach(
-      (fatia) => expect(within(legendas).getByText(fatia)).toBeInTheDocument(),
+    ['Férias + 1/3', '13º Salário', 'FGTS (8%)', 'Multa FGTS (40%)', 'INSS Patronal (20%)'].forEach((fatia) =>
+      expect(within(legendas).getByText(fatia)).toBeInTheDocument()
     );
     // Valores do cenário fixo do mock: férias 18.500 + 1/3 = 24.666,67, 13º 18.500,
     // FGTS 8% de férias+13º = 3.453,33, multa 40% sobre 12 meses = 16.576,00 e
     // INSS patronal 20% = 8.633,33.
     [/24\.666,67/, /18\.500,00/, /3\.453,33/, /16\.576,00/, /8\.633,33/].forEach((valor) =>
-      expect(within(legendas).getByText(valor)).toBeInTheDocument(),
+      expect(within(legendas).getByText(valor)).toBeInTheDocument()
     );
     expect(screen.getByText('Composição do Passivo')).toBeInTheDocument();
   });

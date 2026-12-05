@@ -223,10 +223,12 @@ class FeriasService extends BaseService<Ferias> {
     // Etapa 315: a cadeia é gestor → RH. Sem esta leitura, o RH conclui a
     // solicitação pulando o gestor, e o registro fica aprovado sem rastro de
     // quem deveria ter aprovado antes.
-    const { data: atual, error: erroLeitura } = await (this.getQuery().select('aprovado_gestor, status') as unknown as QueryBuilderType)
+    const { data: atual, error: erroLeitura } = (await (
+      this.getQuery().select('aprovado_gestor, status') as unknown as QueryBuilderType
+    )
       .eq('id', id)
       .eq('empresa_id', empresaId)
-      .maybeSingle() as { data: { aprovado_gestor: boolean | null } | null; error: unknown };
+      .maybeSingle()) as { data: { aprovado_gestor: boolean | null } | null; error: unknown };
     if (erroLeitura) throw erroLeitura;
     if (!atual) throw new Error('Solicitação de férias não encontrada.');
     if (!atual.aprovado_gestor) {

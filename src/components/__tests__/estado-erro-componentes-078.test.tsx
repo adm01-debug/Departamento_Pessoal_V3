@@ -10,7 +10,11 @@ const { estado } = vi.hoisted(() => ({ estado: { erro: true } }));
 // `useGenericCrud` usa `useMutation` REAL (só a leitura foi mockada acima), então
 // o provider é obrigatório. `retry: false` para o erro aparecer na 1ª tentativa.
 const render = (ui: ReactNode) =>
-  rtlRender(<QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>{ui}</QueryClientProvider>);
+  rtlRender(
+    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+      {ui}
+    </QueryClientProvider>
+  );
 
 vi.mock('framer-motion', () => ({
   motion: {

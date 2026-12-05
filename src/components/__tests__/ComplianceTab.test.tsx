@@ -22,7 +22,15 @@ describe('ComplianceTab', () => {
 
   it('shows tipo/gravidade/data for a medida disciplinar without the free-text descricao', () => {
     vi.mocked(useMedidasDisciplinaresColaborador).mockReturnValue({
-      data: [{ id: 'm1', tipo: 'advertencia', gravidade: 'leve', data_ocorrencia: '2026-01-01', descricao: 'Texto sigiloso do caso' }],
+      data: [
+        {
+          id: 'm1',
+          tipo: 'advertencia',
+          gravidade: 'leve',
+          data_ocorrencia: '2026-01-01',
+          descricao: 'Texto sigiloso do caso',
+        },
+      ],
       isLoading: false,
     } as any);
     render(<ComplianceTab colaboradorId="col-1" />);

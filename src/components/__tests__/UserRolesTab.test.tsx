@@ -29,8 +29,7 @@ vi.mock('sonner', () => ({
 
 vi.mock('@/utils/auditLogger', () => ({ auditLogger: { log: vi.fn().mockResolvedValue(undefined) } }));
 vi.mock('@/utils/safeError', () => ({
-  safeErrorMessage: (err: unknown, padrao: string) =>
-    (err as { message?: string })?.message || padrao,
+  safeErrorMessage: (err: unknown, padrao: string) => (err as { message?: string })?.message || padrao,
 }));
 
 const LINHAS = [
@@ -111,9 +110,7 @@ describe('UserRolesTab', () => {
     fireEvent.click(await screen.findByRole('button', { name: 'Remover perfil' }));
 
     await waitFor(() =>
-      expect(mockToastError).toHaveBeenCalledWith(
-        'Um administrador não pode remover o próprio perfil de administrador'
-      )
+      expect(mockToastError).toHaveBeenCalledWith('Um administrador não pode remover o próprio perfil de administrador')
     );
   });
 

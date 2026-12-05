@@ -13,8 +13,12 @@ export function CampoInfo({ label, valor, compact = false }: { label: string; va
   const vazio = valor === undefined || valor === null || valor === '';
   return (
     <div className="min-w-0 space-y-0.5">
-      <p className={compact ? 'text-[10px] leading-tight text-muted-foreground' : 'text-xs text-muted-foreground'}>{label}</p>
-      <p className={`${compact ? 'text-xs leading-snug break-words' : 'text-sm truncate'} ${vazio ? 'text-muted-foreground font-normal' : 'font-semibold'}`}>
+      <p className={compact ? 'text-[10px] leading-tight text-muted-foreground' : 'text-xs text-muted-foreground'}>
+        {label}
+      </p>
+      <p
+        className={`${compact ? 'text-xs leading-snug break-words' : 'text-sm truncate'} ${vazio ? 'text-muted-foreground font-normal' : 'font-semibold'}`}
+      >
         {vazio ? 'Não informado' : valor}
       </p>
     </div>

@@ -278,7 +278,6 @@ export function NovoDesligamentoDialog({ open, onClose }: Props) {
               onCheckedChange={(v) => set('remover_beneficios', v)}
             />
           </div>
-
         </div>
       </motion.div>
 

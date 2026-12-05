@@ -39,7 +39,6 @@ import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGra
 const TooltipBarras = TooltipGrafico;
 const TooltipArea = TooltipGrafico;
 
-
 export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registros_ponto'>[] }) {
   // 1. Process attendance status distribution
   const statusDistribution = useMemo(() => {

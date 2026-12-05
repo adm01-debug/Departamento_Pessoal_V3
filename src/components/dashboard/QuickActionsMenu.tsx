@@ -9,9 +9,17 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { useNavigate } from 'react-router-dom';
 import {
-  Zap, UserPlus, DollarSign, Clock,
-  Calendar, BarChart3, Scale,
-  Layers, Target, Database, ChevronDown,
+  Zap,
+  UserPlus,
+  DollarSign,
+  Clock,
+  Calendar,
+  BarChart3,
+  Scale,
+  Layers,
+  Target,
+  Database,
+  ChevronDown,
 } from 'lucide-react';
 
 /**
@@ -45,7 +53,11 @@ export function QuickActionsMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className="h-8 rounded-xl gap-2 shadow-xs hover:bg-background hover:text-foreground hover:shadow-glow">
+        <Button
+          variant="outline"
+          size="sm"
+          className="h-8 rounded-xl gap-2 shadow-xs hover:bg-background hover:text-foreground hover:shadow-glow"
+        >
           <Zap className="h-4 w-4 text-primary" />
           <span className="hidden sm:inline">Ações Rápidas</span>
           <ChevronDown className="dp-dropdown-anim-chevron h-3.5 w-3.5 opacity-60 transition-transform duration-[220ms] ease-out group-data-[state=open]:rotate-180" />

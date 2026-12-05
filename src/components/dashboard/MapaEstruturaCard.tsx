@@ -155,9 +155,7 @@ export function MapaEstruturaCard({ dados, isLoading, slotCascata }: MapaEstrutu
             key={item.label}
             // `initial` fixo: a montagem já é o gatilho, então o alvo é sempre
             // o estado final. Movimento reduzido nasce pronto.
-            initial={
-              movimentoReduzido ? false : { opacity: 0, y: ESTRUTURA_MAPA_CARD.deslocamentoY }
-            }
+            initial={movimentoReduzido ? false : { opacity: 0, y: ESTRUTURA_MAPA_CARD.deslocamentoY }}
             animate={{ opacity: 1, y: 0 }}
             transition={{
               duration: movimentoReduzido ? 0 : ESTRUTURA_MAPA_CARD.duracaoS,

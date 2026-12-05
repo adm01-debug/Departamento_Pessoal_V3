@@ -73,4 +73,3 @@ export interface MedidaFormFieldsProps {
   /** Sugestão de próxima medida só faz sentido ao registrar. */
   mostrarSugestao?: boolean;
 }
-

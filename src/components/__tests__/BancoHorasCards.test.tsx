@@ -121,14 +121,7 @@ const COMPARATIVO = compararPeriodos(REGISTROS, { de: '', ate: '' });
 
 describe('BancoHorasKpis', () => {
   it('mostra o protagonista e os quatro secundários com número e leitura auxiliar', () => {
-    render(
-      <BancoHorasKpis
-        resumo={RESUMO}
-        situacao={SITUACAO}
-        periodoAtivo
-        comparativo={COMPARATIVO}
-      />
-    );
+    render(<BancoHorasKpis resumo={RESUMO} situacao={SITUACAO} periodoAtivo comparativo={COMPARATIVO} />);
 
     // Protagonista: saldo do recorte com sinal + a decomposição créditos/débitos.
     expect(screen.getByText('Saldo total da equipe')).toBeInTheDocument();
@@ -172,9 +165,7 @@ describe('BancoHorasKpis', () => {
   });
 
   it('avisa quando não existe base no período anterior', () => {
-    render(
-      <BancoHorasKpis resumo={RESUMO} situacao={SITUACAO} periodoAtivo comparativo={COMPARATIVO} />
-    );
+    render(<BancoHorasKpis resumo={RESUMO} situacao={SITUACAO} periodoAtivo comparativo={COMPARATIVO} />);
 
     expect(screen.getByText('sem base no período anterior')).toBeInTheDocument();
     expect(screen.getAllByText('sem base anterior').length).toBeGreaterThan(0);
@@ -240,9 +231,7 @@ describe('AlertaSaldoNegativoCard', () => {
   });
 
   it('não existe quando ninguém está no vermelho', () => {
-    const soPositivos = saldosPorColaborador([
-      lancamento('c1', 'Maria Silva', 'credito', '20:00:00', '20:00:00'),
-    ]);
+    const soPositivos = saldosPorColaborador([lancamento('c1', 'Maria Silva', 'credito', '20:00:00', '20:00:00')]);
     const { container } = render(<AlertaSaldoNegativoCard saldos={soPositivos} />);
 
     expect(container).toBeEmptyDOMElement();
@@ -264,9 +253,7 @@ describe('SituacaoSaldosCard', () => {
   });
 
   it('troca o esqueleto por um anel estático quando a base está vazia', () => {
-    const { container } = render(
-      <SituacaoSaldosCard situacao={resumirSituacaoSaldos([])} isLoading={false} />
-    );
+    const { container } = render(<SituacaoSaldosCard situacao={resumirSituacaoSaldos([])} isLoading={false} />);
 
     expect(screen.getByText('sem saldos')).toBeInTheDocument();
     expect(screen.getByText('Saldo atual de 0 colaboradores')).toBeInTheDocument();

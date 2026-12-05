@@ -123,12 +123,42 @@ function horasAtras(h: number): string {
 }
 
 export const mockTimelineEvents = [
-  { id: 'mock-1', title: 'Colaboradores: INSERT', description: 'Novo colaborador cadastrado: Pedro Lima', raw_time: horasAtras(1), type: 'admissao' as const },
-  { id: 'mock-2', title: 'Ferias: UPDATE', description: 'Férias aprovadas para Camila Rocha', raw_time: horasAtras(3), type: 'ferias' as const },
-  { id: 'mock-3', title: 'Alerta Portaria 671: GEOFENCING', description: 'Batida fora do perímetro autorizado', raw_time: horasAtras(19), type: 'geofencing' as const },
-  { id: 'mock-4', title: 'Batidas_ponto: INSERT', description: 'Ponto registrado por Bruno Alves', raw_time: horasAtras(24), type: 'ponto' as const },
-  { id: 'mock-5', title: 'Desligamentos: INSERT', description: 'Desligamento processado: Marcos Vieira', raw_time: horasAtras(46), type: 'demissao' as const },
-].map(e => ({ ...e, time: formatRelativeLabel(e.raw_time) }));
+  {
+    id: 'mock-1',
+    title: 'Colaboradores: INSERT',
+    description: 'Novo colaborador cadastrado: Pedro Lima',
+    raw_time: horasAtras(1),
+    type: 'admissao' as const,
+  },
+  {
+    id: 'mock-2',
+    title: 'Ferias: UPDATE',
+    description: 'Férias aprovadas para Camila Rocha',
+    raw_time: horasAtras(3),
+    type: 'ferias' as const,
+  },
+  {
+    id: 'mock-3',
+    title: 'Alerta Portaria 671: GEOFENCING',
+    description: 'Batida fora do perímetro autorizado',
+    raw_time: horasAtras(19),
+    type: 'geofencing' as const,
+  },
+  {
+    id: 'mock-4',
+    title: 'Batidas_ponto: INSERT',
+    description: 'Ponto registrado por Bruno Alves',
+    raw_time: horasAtras(24),
+    type: 'ponto' as const,
+  },
+  {
+    id: 'mock-5',
+    title: 'Desligamentos: INSERT',
+    description: 'Desligamento processado: Marcos Vieira',
+    raw_time: horasAtras(46),
+    type: 'demissao' as const,
+  },
+].map((e) => ({ ...e, time: formatRelativeLabel(e.raw_time) }));
 
 function formatRelativeLabel(iso: string): string {
   const d = new Date(iso);

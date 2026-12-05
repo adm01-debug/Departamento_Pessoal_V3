@@ -109,10 +109,10 @@ describe('cnabService.generateCNAB240ViaEdge (QA-069)', () => {
     mockInvoke.mockResolvedValue({
       data: null,
       error: new Error('invoke'),
-      response: new Response(
-        JSON.stringify({ error: { code: 'AAL2_REQUIRED', message: 'MFA obrigatório' } }),
-        { status: 403, headers: { 'Content-Type': 'application/json' } },
-      ),
+      response: new Response(JSON.stringify({ error: { code: 'AAL2_REQUIRED', message: 'MFA obrigatório' } }), {
+        status: 403,
+        headers: { 'Content-Type': 'application/json' },
+      }),
     });
     mockFrom.mockImplementation((tabela: string) => {
       if (tabela === 'cnab_configuracoes') return builder({ data: config, error: null });
@@ -130,7 +130,10 @@ describe('cnabService.generateCNAB240ViaEdge (QA-069)', () => {
         });
       }
       if (tabela === 'contas_bancarias') {
-        return builder({ data: [{ colaborador_id: 'c1', banco_codigo: '001', agencia: '1', conta: '2' }], error: null });
+        return builder({
+          data: [{ colaborador_id: 'c1', banco_codigo: '001', agencia: '1', conta: '2' }],
+          error: null,
+        });
       }
       return builder({ data: null, error: null });
     });

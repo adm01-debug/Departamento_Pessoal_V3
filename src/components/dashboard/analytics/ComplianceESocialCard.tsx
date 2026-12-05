@@ -76,14 +76,7 @@ export function ComplianceESocialCard({ dados, className }: ComplianceESocialCar
                 role="img"
                 aria-label={`Aceitação eSocial: ${aceitacao}%`}
               >
-                <circle
-                  cx="48"
-                  cy="48"
-                  r={RAIO}
-                  fill="none"
-                  stroke="hsl(var(--muted))"
-                  strokeWidth="8"
-                />
+                <circle cx="48" cy="48" r={RAIO} fill="none" stroke="hsl(var(--muted))" strokeWidth="8" />
                 <circle
                   cx="48"
                   cy="48"

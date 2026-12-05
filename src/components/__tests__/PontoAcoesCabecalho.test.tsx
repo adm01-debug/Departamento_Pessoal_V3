@@ -100,9 +100,7 @@ function renderizarBotoesDoPonto() {
 }
 
 function renderizarReferenciaDoDashboard() {
-  const { container } = render(
-    <DashboardHeader greeting="Boa tarde" isLoading={false} onRefresh={() => {}} />
-  );
+  const { container } = render(<DashboardHeader greeting="Boa tarde" isLoading={false} onRefresh={() => {}} />);
   const botoes = Array.from(container.querySelectorAll('button'));
   const exportar = botoes.find((b) => b.textContent?.includes('Exportar'))!;
   const sincronizar = botoes.find((b) => b.textContent?.includes('Sincronizar'))!;
@@ -146,7 +144,7 @@ describe('Cabeçalho do Controle de Ponto — linguagem de ação única', () =>
     // de par saiu do cabeçalho do Dashboard; o degrau continua vivo nos CTAs
     // `variant="premium"` (ex.: "Configurações" ao lado do "Sincronizar").
     const configuracoes = Array.from(document.querySelectorAll('button')).find((b) =>
-      b.textContent?.includes('Configurações'),
+      b.textContent?.includes('Configurações')
     )!;
     expect(classes(configuracoes.className)).toContain('shadow-glow');
     expect(classes(aej.className)).toContain('hover:shadow-glow');

@@ -74,9 +74,7 @@ function buildSupabaseChain(overrides: Record<string, unknown> = {}) {
     const maybeSingle = vi.fn().mockResolvedValue(result);
     const single = vi.fn().mockResolvedValue(result);
     const upsert =
-      table === 'folha_itens'
-        ? mockItemUpsert.mockResolvedValue(writeResult)
-        : vi.fn().mockResolvedValue(writeResult);
+      table === 'folha_itens' ? mockItemUpsert.mockResolvedValue(writeResult) : vi.fn().mockResolvedValue(writeResult);
     const insert = vi.fn().mockReturnValue({
       select: vi.fn().mockReturnValue({ single }),
       then: (fn: (v?: unknown) => unknown) => Promise.resolve(writeResult).then(fn),
@@ -129,7 +127,7 @@ describe('calculoLoteService — trava de folha paga', () => {
 
   it('recusa folha paga sem gravar item nem tocar o header', async () => {
     mockFrom.mockImplementation(
-      buildSupabaseChain({ folhas_pagamento: { data: { id: 'folha-1', status: 'paga' }, error: null } }),
+      buildSupabaseChain({ folhas_pagamento: { data: { id: 'folha-1', status: 'paga' }, error: null } })
     );
     const erro = await erroDoLote();
     expect((erro as Error).message).toContain('paga');
@@ -139,7 +137,7 @@ describe('calculoLoteService — trava de folha paga', () => {
 
   it('recusa folha fechada sem gravar item', async () => {
     mockFrom.mockImplementation(
-      buildSupabaseChain({ folhas_pagamento: { data: { id: 'folha-1', status: 'fechada' }, error: null } }),
+      buildSupabaseChain({ folhas_pagamento: { data: { id: 'folha-1', status: 'fechada' }, error: null } })
     );
     const erro = await erroDoLote();
     expect((erro as Error).message.length).toBeGreaterThan(0);

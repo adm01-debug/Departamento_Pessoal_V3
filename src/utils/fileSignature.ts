@@ -5,12 +5,7 @@
 // por esta validação antes de ir ao storage — desde a etapa 017 do QA ela é
 // chamada de dentro de `validateUploadFile`, não por cada tela.
 export type SignedFileType =
-  | 'application/pdf'
-  | 'image/jpeg'
-  | 'image/png'
-  | 'image/webp'
-  | 'image/heic'
-  | 'application/x-pkcs12';
+  'application/pdf' | 'image/jpeg' | 'image/png' | 'image/webp' | 'image/heic' | 'application/x-pkcs12';
 
 interface Signature {
   bytes: number[];

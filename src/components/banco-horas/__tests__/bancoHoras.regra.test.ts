@@ -89,7 +89,11 @@ describe('apurarBancoHoras — vencimento por prazo_meses (CLT art. 59 §3º)', 
 describe('apurarBancoHoras — compensação FIFO', () => {
   it('o débito consome o crédito MAIS ANTIGO primeiro', () => {
     const r = apurarBancoHoras(
-      [credito('2026-05-01', '10:00:00', 'novo'), credito('2026-01-10', '10:00:00', 'antigo'), debito('2026-05-20', '04:00:00')],
+      [
+        credito('2026-05-01', '10:00:00', 'novo'),
+        credito('2026-01-10', '10:00:00', 'antigo'),
+        debito('2026-05-20', '04:00:00'),
+      ],
       { prazo_meses: 12 },
       HOJE
     );

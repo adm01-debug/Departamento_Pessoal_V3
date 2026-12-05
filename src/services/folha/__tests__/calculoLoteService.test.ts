@@ -315,9 +315,7 @@ describe('calculoLoteService.processarLote', () => {
       }
       return chainAberta(table);
     });
-    const erro = await calculoLoteService
-      .processarLote(EMPRESA_UUID, '2024-07')
-      .catch((e: unknown) => e);
+    const erro = await calculoLoteService.processarLote(EMPRESA_UUID, '2024-07').catch((e: unknown) => e);
     expect((erro as Error).message).toContain('alterada durante o cálculo');
     expect(mockItemUpsert).not.toHaveBeenCalled();
   });

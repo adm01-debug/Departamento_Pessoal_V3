@@ -128,7 +128,8 @@ export function apurarBancoHoras(
   hoje: string
 ): ApuracaoBancoHoras {
   const prazoInformado = Number(config?.prazo_meses);
-  const prazoMeses = Number.isFinite(prazoInformado) && prazoInformado > 0 ? Math.trunc(prazoInformado) : PRAZO_PADRAO_MESES;
+  const prazoMeses =
+    Number.isFinite(prazoInformado) && prazoInformado > 0 ? Math.trunc(prazoInformado) : PRAZO_PADRAO_MESES;
   const tetoInformado = Number(config?.saldo_maximo_horas);
   const teto = Number.isFinite(tetoInformado) && tetoInformado > 0 ? tetoInformado : null;
   const referencia = (hoje ?? '').slice(0, 10);
@@ -175,7 +176,12 @@ export function apurarBancoHoras(
 
   const vivos = creditos.filter((c) => !c.vencido && c.horas > 0);
   const saldoDisponivelBruto = Number(vivos.reduce((t, c) => t + c.horas, 0).toFixed(4));
-  const saldoVencido = Number(creditos.filter((c) => c.vencido).reduce((t, c) => t + c.horas, 0).toFixed(4));
+  const saldoVencido = Number(
+    creditos
+      .filter((c) => c.vencido)
+      .reduce((t, c) => t + c.horas, 0)
+      .toFixed(4)
+  );
 
   // Teto só morde o crédito vivo; vencido já é devido e não é contado de novo.
   const excedente = teto === null ? 0 : Math.max(saldoDisponivelBruto - teto, 0);

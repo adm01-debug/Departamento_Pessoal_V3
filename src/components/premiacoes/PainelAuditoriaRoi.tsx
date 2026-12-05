@@ -58,7 +58,9 @@ export function PainelAuditoriaRoi({
               <FileText className="h-4 w-4 text-primary" />
               Painel Gerencial de Auditoria & ROI v1.2
             </CardTitle>
-            <CardDescription className="text-[10px] uppercase tracking-widest mt-1">Dados consolidados com snapshot de metas e conciliação</CardDescription>
+            <CardDescription className="text-[10px] uppercase tracking-widest mt-1">
+              Dados consolidados com snapshot de metas e conciliação
+            </CardDescription>
           </div>
           <div className="flex flex-wrap gap-2 w-full md:w-auto">
             <div className="flex items-center gap-2 bg-background border border-border/50 rounded-xl px-3 py-1.5">
@@ -98,10 +100,20 @@ export function PainelAuditoriaRoi({
                 <option>Meta {'>'} 120%</option>
               </select>
             </div>
-            <Button variant="outline" size="sm" className="h-9 text-[10px] font-medium uppercase rounded-xl" onClick={() => onExportar('csv')}>
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-9 text-[10px] font-medium uppercase rounded-xl"
+              onClick={() => onExportar('csv')}
+            >
               <Download className="mr-1 h-3 w-3" /> CSV
             </Button>
-            <Button variant="outline" size="sm" className="h-9 text-[10px] font-medium uppercase rounded-xl" onClick={() => onExportar('pdf')}>
+            <Button
+              variant="outline"
+              size="sm"
+              className="h-9 text-[10px] font-medium uppercase rounded-xl"
+              onClick={() => onExportar('pdf')}
+            >
               <FileText className="mr-1 h-3 w-3" /> PDF
             </Button>
           </div>
@@ -112,12 +124,24 @@ export function PainelAuditoriaRoi({
           <table className="w-full text-sm">
             <thead>
               <tr className="bg-muted/10 border-b border-border/5">
-                <th className="text-left p-4 font-medium text-[10px] uppercase text-muted-foreground tracking-widest">Colaborador</th>
-                <th className="text-left p-4 font-medium text-[10px] uppercase text-muted-foreground tracking-widest">Campanha</th>
-                <th className="text-left p-4 font-medium text-[10px] uppercase text-muted-foreground tracking-widest">Valor Aprovado</th>
-                <th className="text-left p-4 font-medium text-[10px] uppercase text-muted-foreground tracking-widest">Folha Real</th>
-                <th className="text-left p-4 font-medium text-[10px] uppercase text-muted-foreground tracking-widest">Status / Justificativa</th>
-                <th className="text-right p-4 font-medium text-[10px] uppercase text-muted-foreground tracking-widest">Auditoria</th>
+                <th className="text-left p-4 font-medium text-[10px] uppercase text-muted-foreground tracking-widest">
+                  Colaborador
+                </th>
+                <th className="text-left p-4 font-medium text-[10px] uppercase text-muted-foreground tracking-widest">
+                  Campanha
+                </th>
+                <th className="text-left p-4 font-medium text-[10px] uppercase text-muted-foreground tracking-widest">
+                  Valor Aprovado
+                </th>
+                <th className="text-left p-4 font-medium text-[10px] uppercase text-muted-foreground tracking-widest">
+                  Folha Real
+                </th>
+                <th className="text-left p-4 font-medium text-[10px] uppercase text-muted-foreground tracking-widest">
+                  Status / Justificativa
+                </th>
+                <th className="text-right p-4 font-medium text-[10px] uppercase text-muted-foreground tracking-widest">
+                  Auditoria
+                </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border/5">
@@ -129,7 +153,9 @@ export function PainelAuditoriaRoi({
                     </div>
                   </td>
                   <td className="p-4">
-                    <Badge variant="outline" className="text-[9px] font-medium border-border/50">{p.campanha?.nome}</Badge>
+                    <Badge variant="outline" className="text-[9px] font-medium border-border/50">
+                      {p.campanha?.nome}
+                    </Badge>
                   </td>
                   <td className="text-numeric p-4 font-medium text-xs">
                     {formatCurrency(Number(p.valor_aprovado || p.valor_calculado || 0))}
@@ -139,22 +165,34 @@ export function PainelAuditoriaRoi({
                   </td>
                   <td className="p-4">
                     <div className="flex flex-col gap-1">
-                      <Badge className={`text-[9px] font-medium uppercase px-2 py-0.5 rounded-full w-fit ${
-                        p.status_conciliacao === 'conciliado' ? 'bg-success/10 text-success' :
-                        p.status_conciliacao === 'divergente' ? 'bg-amber-500/10 text-amber-500' :
-                        'bg-muted text-muted-foreground'
-                      }`}>
+                      <Badge
+                        className={`text-[9px] font-medium uppercase px-2 py-0.5 rounded-full w-fit ${
+                          p.status_conciliacao === 'conciliado'
+                            ? 'bg-success/10 text-success'
+                            : p.status_conciliacao === 'divergente'
+                              ? 'bg-amber-500/10 text-amber-500'
+                              : 'bg-muted text-muted-foreground'
+                        }`}
+                      >
                         {p.status_conciliacao || 'pendente'}
                       </Badge>
                       {p.justificativa_divergencia && (
-                        <span className="text-[9px] text-muted-foreground italic truncate max-w-[150px]" title={p.justificativa_divergencia}>
+                        <span
+                          className="text-[9px] text-muted-foreground italic truncate max-w-[150px]"
+                          title={p.justificativa_divergencia}
+                        >
                           "{p.justificativa_divergencia}"
                         </span>
                       )}
                     </div>
                   </td>
                   <td className="p-4 text-right">
-                    <Button variant="ghost" size="icon" aria-label="Histórico" className="h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label="Histórico"
+                      className="h-7 w-7 opacity-0 group-hover:opacity-100 transition-opacity"
+                    >
                       <History className="h-3 w-3" />
                     </Button>
                   </td>

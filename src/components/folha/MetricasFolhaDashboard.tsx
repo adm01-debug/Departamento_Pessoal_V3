@@ -37,7 +37,7 @@ export function MetricasFolhaDashboard() {
     queryFn: async () => {
       const { data, error } = await supabase.functions.invoke(
         `folha-metrics?empresa_id=${encodeURIComponent(empresaId ?? '')}`,
-        { method: 'GET' },
+        { method: 'GET' }
       );
       if (error) throw error;
       return data as Metrics;
@@ -48,11 +48,7 @@ export function MetricasFolhaDashboard() {
   });
   // Construído antes dos retornos antecipados: um hook não pode vir depois de um `return`.
   const idempotencia = (
-    <Kpi
-      title="Idempotência (24h)"
-      value={data?.idempotency.total ?? 0}
-      icon={<Activity className="h-4 w-4" />}
-    />
+    <Kpi title="Idempotência (24h)" value={data?.idempotency.total ?? 0} icon={<Activity className="h-4 w-4" />} />
   );
   if (!empresaId) {
     return (
@@ -114,7 +110,9 @@ export function MetricasFolhaDashboard() {
             <span className="text-xs text-muted-foreground">Sem chamadas nas últimas 24h.</span>
           )}
           {Object.entries(data.idempotency.by_endpoint).map(([k, v]) => (
-            <Badge key={k} variant="outline">{k}: {v}</Badge>
+            <Badge key={k} variant="outline">
+              {k}: {v}
+            </Badge>
           ))}
         </CardContent>
       </Card>
@@ -128,7 +126,9 @@ export function MetricasFolhaDashboard() {
             <span className="text-xs text-muted-foreground">Sem eventos nas últimas 24h.</span>
           )}
           {Object.entries(data.folha_audit.by_acao).map(([k, v]) => (
-            <Badge key={k} variant="outline">{k}: {v}</Badge>
+            <Badge key={k} variant="outline">
+              {k}: {v}
+            </Badge>
           ))}
         </CardContent>
       </Card>
@@ -137,7 +137,8 @@ export function MetricasFolhaDashboard() {
         <CardContent className="flex items-center justify-between py-4 text-xs text-muted-foreground">
           <div className="flex items-center gap-2">
             <Bell className="h-3 w-3" />
-            Alertas Slack: {data.alerts.slack_configured ? (
+            Alertas Slack:{' '}
+            {data.alerts.slack_configured ? (
               <Badge variant={data.alerts.triggered ? 'destructive' : 'outline'}>
                 {data.alerts.triggered ? 'disparado' : 'armado'}
               </Badge>
@@ -152,17 +153,7 @@ export function MetricasFolhaDashboard() {
   );
 }
 
-function Kpi({
-  title,
-  value,
-  icon,
-  hint,
-}: {
-  title: string;
-  value: number;
-  icon: React.ReactNode;
-  hint?: string;
-}) {
+function Kpi({ title, value, icon, hint }: { title: string; value: number; icon: React.ReactNode; hint?: string }) {
   return (
     <Card>
       <CardHeader className="flex flex-row items-center justify-between pb-2">

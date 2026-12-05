@@ -138,13 +138,13 @@ describe('SSTProgramasTab — laudo externo (QA-162)', () => {
 
     await waitFor(() => expect(mockCriar).toHaveBeenCalled());
     expect(mockCriar).toHaveBeenCalledWith(
-        expect.objectContaining({
-          tipo: 'PCMSO',
-          titulo: 'LTCAT Matriz',
-          data_validade: DATA_SELECIONADA,
-          versao: 1,
-          arquivo_url: null,
-        })
+      expect.objectContaining({
+        tipo: 'PCMSO',
+        titulo: 'LTCAT Matriz',
+        data_validade: DATA_SELECIONADA,
+        versao: 1,
+        arquivo_url: null,
+      })
     );
   });
 
@@ -172,9 +172,7 @@ describe('SSTProgramasTab — laudo externo (QA-162)', () => {
     const [path] = mockUpload.mock.calls[0] as [string, File];
     expect(path.startsWith('emp-1/pcmso/')).toBe(true);
     expect(path).toContain('Laudo_Sao_Jose.pdf');
-    await waitFor(() =>
-      expect(mockCriar).toHaveBeenCalledWith(expect.objectContaining({ arquivo_url: path }))
-    );
+    await waitFor(() => expect(mockCriar).toHaveBeenCalledWith(expect.objectContaining({ arquivo_url: path })));
   });
 
   it('não oferece editar/excluir para laudo gerado pelo sistema', () => {

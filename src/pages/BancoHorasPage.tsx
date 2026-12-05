@@ -124,7 +124,12 @@ export default function BancoHorasPage() {
   // Até a etapa 127 esses campos eram gravados e NUNCA lidos.
   const { data: configBancoHoras } = useBancoHorasConfig();
 
-  const { data: registros = [], isLoading, isError, refetch } = useQuery<RegistroBancoHoras[]>({
+  const {
+    data: registros = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery<RegistroBancoHoras[]>({
     queryKey: ['banco_horas', empresaAtual?.id],
     queryFn: () => bancoHorasService.listarDaEmpresa(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
@@ -187,47 +192,47 @@ export default function BancoHorasPage() {
             onTentarNovamente={() => void refetch()}
           />
         ) : (
-        <>
-        <CabecalhoBancoHoras
-          periodo={periodo}
-          onPeriodoChange={setPeriodo}
-          filtros={filtros}
-          onFiltrosChange={setFiltros}
-          onLimparFiltros={limparFiltros}
-          onExportar={() => exportarExtratoBancoHoras(recorte, periodo)}
-          podeExportar={recorte.length > 0}
-          index={0}
-        />
+          <>
+            <CabecalhoBancoHoras
+              periodo={periodo}
+              onPeriodoChange={setPeriodo}
+              filtros={filtros}
+              onFiltrosChange={setFiltros}
+              onLimparFiltros={limparFiltros}
+              onExportar={() => exportarExtratoBancoHoras(recorte, periodo)}
+              podeExportar={recorte.length > 0}
+              index={0}
+            />
 
-        <BancoHorasKpis
-          resumo={resumo}
-          situacao={situacao}
-          periodoAtivo={periodoAtivo}
-          comparativo={comparativo}
-          onVerSaldosNegativos={temNegativos ? irParaSaldosNegativos : undefined}
-          index={0}
-        />
+            <BancoHorasKpis
+              resumo={resumo}
+              situacao={situacao}
+              periodoAtivo={periodoAtivo}
+              comparativo={comparativo}
+              onVerSaldosNegativos={temNegativos ? irParaSaldosNegativos : undefined}
+              index={0}
+            />
 
-        <div className={GRADE_COLUNAS}>
-          <ExtratoBancoHoras
-            registros={recorte}
-            totalBase={registros.length}
-            filtros={filtros}
-            onFiltrosChange={setFiltros}
-            isLoading={isLoading}
-            index={0}
-          />
+            <div className={GRADE_COLUNAS}>
+              <ExtratoBancoHoras
+                registros={recorte}
+                totalBase={registros.length}
+                filtros={filtros}
+                onFiltrosChange={setFiltros}
+                isLoading={isLoading}
+                index={0}
+              />
 
-          <div className={PILHA_LATERAL}>
-            <SituacaoSaldosCard situacao={situacao} isLoading={isLoading} index={1} />
-            <TotaisHorasCard resumo={resumo} periodoAtivo={periodoAtivo} index={2} />
-            {/* O alerta devolve `null` quando ninguém está no vermelho — por isso
+              <div className={PILHA_LATERAL}>
+                <SituacaoSaldosCard situacao={situacao} isLoading={isLoading} index={1} />
+                <TotaisHorasCard resumo={resumo} periodoAtivo={periodoAtivo} index={2} />
+                {/* O alerta devolve `null` quando ninguém está no vermelho — por isso
                 a evolução recua um slot da fila nesse caso. */}
-            <AlertaSaldoNegativoCard saldos={saldos} apuracoes={apuracoes} index={3} />
-            <EvolucaoSaldoCard pontos={pontosEvolucao} index={temNegativos ? 4 : 3} />
-          </div>
-        </div>
-        </>
+                <AlertaSaldoNegativoCard saldos={saldos} apuracoes={apuracoes} index={3} />
+                <EvolucaoSaldoCard pontos={pontosEvolucao} index={temNegativos ? 4 : 3} />
+              </div>
+            </div>
+          </>
         )}
       </PageLayout>
     </>

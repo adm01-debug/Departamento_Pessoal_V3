@@ -35,10 +35,7 @@ describe('separarExpirados (QA-054)', () => {
   });
 
   it('descarta o que atingiu RETENCAO_MAX_TENTATIVAS mesmo sendo novo', () => {
-    const r = separarExpirados(
-      [registro({ criado_em: diasAtras(0), tentativas: RETENCAO_MAX_TENTATIVAS })],
-      AGORA
-    );
+    const r = separarExpirados([registro({ criado_em: diasAtras(0), tentativas: RETENCAO_MAX_TENTATIVAS })], AGORA);
     expect(r.expirados).toHaveLength(1);
   });
 

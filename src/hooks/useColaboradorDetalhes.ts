@@ -9,8 +9,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 // Etapa 191 do QA (HK-07): as quatro exclusões abaixo tinham só `onSuccess`.
 // O banco recusando (RLS, FK), o usuário não via mensagem e concluía que o
 // sistema travou — o item continuava na tela sem explicação.
-const erroAoExcluir = (e: unknown) =>
-  toast.error(safeErrorMessage(e, 'Não foi possível excluir o registro.'));
+const erroAoExcluir = (e: unknown) => toast.error(safeErrorMessage(e, 'Não foi possível excluir o registro.'));
 
 // Dependentes
 export function useDependentes(colaboradorId: string) {

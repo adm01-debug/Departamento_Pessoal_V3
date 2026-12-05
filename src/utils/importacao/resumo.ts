@@ -11,8 +11,7 @@ export interface ResultadoImportacao {
 
 export function resumirImportacao(total: number, importados: number): ResultadoImportacao {
   const falhas = Math.max(0, total - importados);
-  const status: ResultadoImportacao['status'] =
-    total === 0 ? 'vazio' : falhas === 0 ? 'completo' : 'parcial';
+  const status: ResultadoImportacao['status'] = total === 0 ? 'vazio' : falhas === 0 ? 'completo' : 'parcial';
   const mensagem =
     status === 'vazio'
       ? 'Nada para importar.'

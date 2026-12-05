@@ -32,7 +32,10 @@ function arquivosTs(dir: string): string[] {
 }
 
 describe('paridade fiscal front × edge (INSS e IRRF)', () => {
-  const bases = [0, 1, 1302, 1518, 1621, 2000, 2259.2, 2259.21, 2428.8, 2428.81, 2826.65, 2826.66, 3000, 3500, 3751.05, 3751.06, 4000, 4664.68, 4664.69, 5000, 6000, 7786.02, 8157.41, 10000, 20000];
+  const bases = [
+    0, 1, 1302, 1518, 1621, 2000, 2259.2, 2259.21, 2428.8, 2428.81, 2826.65, 2826.66, 3000, 3500, 3751.05, 3751.06,
+    4000, 4664.68, 4664.69, 5000, 6000, 7786.02, 8157.41, 10000, 20000,
+  ];
   const anos = ['2025', '2026'];
   const dependentes = [0, 1, 2, 3];
 
@@ -44,10 +47,7 @@ describe('paridade fiscal front × edge (INSS e IRRF)', () => {
     }
     for (const dep of dependentes) {
       it(`${ano} · IRRF base 5000 com ${dep} dependentes fecha com a edge`, () => {
-        expect(calcularIRRF(5000, dep, 0, false, Number(ano))).toBeCloseTo(
-          edgeIRRF(5000, dep, `${ano}-06`),
-          2
-        );
+        expect(calcularIRRF(5000, dep, 0, false, Number(ano))).toBeCloseTo(edgeIRRF(5000, dep, `${ano}-06`), 2);
       });
     }
   }

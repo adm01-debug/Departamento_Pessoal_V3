@@ -69,7 +69,7 @@ export const GuidedTour = memo(function GuidedTour() {
 
   const next = useCallback(() => {
     if (currentStep < tourSteps.length - 1) {
-      setCurrentStep(prev => prev + 1);
+      setCurrentStep((prev) => prev + 1);
     } else {
       setCompleted(true);
       setTimeout(() => {
@@ -79,7 +79,7 @@ export const GuidedTour = memo(function GuidedTour() {
   }, [currentStep, close]);
 
   const prev = useCallback(() => {
-    if (currentStep > 0) setCurrentStep(prev => prev - 1);
+    if (currentStep > 0) setCurrentStep((prev) => prev - 1);
   }, [currentStep]);
 
   const step = tourSteps[currentStep];
@@ -131,7 +131,13 @@ export const GuidedTour = memo(function GuidedTour() {
                       Passo {currentStep + 1} de {tourSteps.length}
                     </span>
                   </div>
-                  <Button variant="ghost" size="icon" aria-label="Fechar" onClick={close} className="h-7 w-7 rounded-lg">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    aria-label="Fechar"
+                    onClick={close}
+                    className="h-7 w-7 rounded-lg"
+                  >
                     <X className="h-3.5 w-3.5" />
                   </Button>
                 </div>
@@ -166,9 +172,7 @@ export const GuidedTour = memo(function GuidedTour() {
                         {step.emoji}
                       </motion.span>
                       <h3 className="text-h2 font-display font-bold mb-2">{step.title}</h3>
-                      <p className="text-body text-muted-foreground font-body leading-relaxed">
-                        {step.description}
-                      </p>
+                      <p className="text-body text-muted-foreground font-body leading-relaxed">{step.description}</p>
                     </motion.div>
                   </AnimatePresence>
                 </div>
@@ -197,8 +201,8 @@ export const GuidedTour = memo(function GuidedTour() {
                           i === currentStep
                             ? 'w-6 bg-primary'
                             : i < currentStep
-                            ? 'w-2 bg-success/60'
-                            : 'w-2 bg-muted-foreground/20'
+                              ? 'w-2 bg-success/60'
+                              : 'w-2 bg-muted-foreground/20'
                         )}
                       />
                     ))}

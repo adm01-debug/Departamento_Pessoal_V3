@@ -25,22 +25,14 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-  } from '@/components/ui/dropdown-menu';
-import { MetricCard,
-  cardVariants } from '@/components/dashboard/MetricCard';
+} from '@/components/ui/dropdown-menu';
+import { MetricCard, cardVariants } from '@/components/dashboard/MetricCard';
 import { DonutChart } from '@/components/dashboard/DonutChart';
 import { donutColors } from '@/components/dashboard/analytics/widgets';
 import { cn } from '@/lib/utils';
 import { formatDate } from '@/utils/format';
-import { AnimatePresence,
-  motion } from 'framer-motion';
-import { Area,
-  AreaChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import {
   AlertCircle,
   AlertTriangle,
@@ -1222,7 +1214,11 @@ export function AdmissoesDashboard({
                         className="h-full rounded-full bg-gradient-to-r from-success to-primary"
                         initial={{ width: 0 }}
                         animate={{ width: `${percentual(item.total, maiorFunil)}%` }}
-                        transition={{ duration: BARRA_PROGRESSO_DURACAO_S, delay: index * 0.05, ease: BARRA_PROGRESSO_EASE }}
+                        transition={{
+                          duration: BARRA_PROGRESSO_DURACAO_S,
+                          delay: index * 0.05,
+                          ease: BARRA_PROGRESSO_EASE,
+                        }}
                       />
                     </div>
                     <span className="text-right font-display text-caption font-medium tabular-nums text-foreground">

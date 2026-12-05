@@ -24,7 +24,12 @@ export default function ControleAcessoPage() {
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ colaborador_id: '', tipo: 'entrada', metodo: 'manual', local: '', area: '' });
 
-  const { data: registros = [], isLoading, isError, refetch } = useQuery({
+  const {
+    data: registros = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['controle_acesso', empresaAtual?.id],
     queryFn: () => controleAcessoService.listar(empresaAtual!.id),
     enabled: !!empresaAtual?.id,

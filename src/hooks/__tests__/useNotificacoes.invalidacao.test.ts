@@ -17,7 +17,10 @@ describe('invalidação das duas chaves de notificação (Etapa 103)', () => {
   it('o helper do hook invalida o sino e a tela', () => {
     // Reproduz exatamente o corpo do helper exportado no arquivo: se alguém
     // remover uma das duas invalidações, o teste de contrato abaixo falha.
-    const helper = src.slice(src.indexOf('function invalidarNotificacoes'), src.indexOf('export interface Notificacao'));
+    const helper = src.slice(
+      src.indexOf('function invalidarNotificacoes'),
+      src.indexOf('export interface Notificacao')
+    );
     expect(helper).toContain("queryKey: ['notificacoes']");
     expect(helper).toContain("queryKey: ['notificacoes-db']");
   });

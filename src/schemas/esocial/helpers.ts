@@ -43,11 +43,16 @@ export function cpfValido(cpf: string | null | undefined, campo: string, errors:
   }
   let s = 0;
   for (let i = 0; i < 9; i++) s += parseInt(clean[i], 10) * (10 - i);
-  let d = 11 - (s % 11); if (d >= 10) d = 0;
-  if (parseInt(clean[9], 10) !== d) { errors.push({ campo, mensagem: 'CPF inválido', regra: 'REGRA_CPF' }); return; }
+  let d = 11 - (s % 11);
+  if (d >= 10) d = 0;
+  if (parseInt(clean[9], 10) !== d) {
+    errors.push({ campo, mensagem: 'CPF inválido', regra: 'REGRA_CPF' });
+    return;
+  }
   s = 0;
   for (let i = 0; i < 10; i++) s += parseInt(clean[i], 10) * (11 - i);
-  d = 11 - (s % 11); if (d >= 10) d = 0;
+  d = 11 - (s % 11);
+  if (d >= 10) d = 0;
   if (parseInt(clean[10], 10) !== d) errors.push({ campo, mensagem: 'CPF inválido', regra: 'REGRA_CPF' });
 }
 
@@ -58,12 +63,15 @@ export function cnpjValido(cnpj: string | null | undefined, campo: string, error
     errors.push({ campo, mensagem: 'CNPJ inválido', regra: 'REGRA_CNPJ' });
     return;
   }
-  const pesos1 = [5,4,3,2,9,8,7,6,5,4,3,2];
-  const pesos2 = [6,5,4,3,2,9,8,7,6,5,4,3,2];
+  const pesos1 = [5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
+  const pesos2 = [6, 5, 4, 3, 2, 9, 8, 7, 6, 5, 4, 3, 2];
   let s = 0;
   for (let i = 0; i < 12; i++) s += parseInt(clean[i], 10) * pesos1[i];
   let d = s % 11 < 2 ? 0 : 11 - (s % 11);
-  if (parseInt(clean[12], 10) !== d) { errors.push({ campo, mensagem: 'CNPJ inválido', regra: 'REGRA_CNPJ' }); return; }
+  if (parseInt(clean[12], 10) !== d) {
+    errors.push({ campo, mensagem: 'CNPJ inválido', regra: 'REGRA_CNPJ' });
+    return;
+  }
   s = 0;
   for (let i = 0; i < 13; i++) s += parseInt(clean[i], 10) * pesos2[i];
   d = s % 11 < 2 ? 0 : 11 - (s % 11);

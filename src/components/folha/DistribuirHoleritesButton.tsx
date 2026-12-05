@@ -118,9 +118,7 @@ export function DistribuirHoleritesButton({ competencia }: Props) {
           className="gap-2"
           disabled={!folha}
           title={
-            folha && !STATUS_DISTRIBUIVEL.has(folha.status)
-              ? 'Feche a folha para distribuir os holerites'
-              : undefined
+            folha && !STATUS_DISTRIBUIVEL.has(folha.status) ? 'Feche a folha para distribuir os holerites' : undefined
           }
         >
           <Send className="h-4 w-4" />

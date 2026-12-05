@@ -42,7 +42,14 @@ beforeEach(() => {
 describe('edgeFunctionsService.cnabRemessa (QA-068)', () => {
   it('envia o corpo no contrato da edge e devolve o sequencial reservado', async () => {
     mockInvoke.mockResolvedValue({
-      data: { success: true, id: 'r1', sequencial_arquivo: 7, total_itens: 1, total_centavos: 250_000, integrity_hash: 'abc' },
+      data: {
+        success: true,
+        id: 'r1',
+        sequencial_arquivo: 7,
+        total_itens: 1,
+        total_centavos: 250_000,
+        integrity_hash: 'abc',
+      },
       error: null,
     });
     const r = await edgeFunctionsService.cnabRemessa({
@@ -73,13 +80,13 @@ describe('edgeFunctionsService.cnabRemessa (QA-068)', () => {
     mockInvoke.mockResolvedValue({
       data: null,
       error: new Error('invoke'),
-      response: new Response(
-        JSON.stringify({ error: { code: 'AAL2_REQUIRED', message: 'MFA obrigatório' } }),
-        { status: 403, headers: { 'Content-Type': 'application/json' } },
-      ),
+      response: new Response(JSON.stringify({ error: { code: 'AAL2_REQUIRED', message: 'MFA obrigatório' } }), {
+        status: 403,
+        headers: { 'Content-Type': 'application/json' },
+      }),
     });
     await expect(
-      edgeFunctionsService.cnabRemessa({ empresaId: EMPRESA, bancoCodigo: '001', itens: [item] }),
+      edgeFunctionsService.cnabRemessa({ empresaId: EMPRESA, bancoCodigo: '001', itens: [item] })
     ).rejects.toMatchObject({ code: 'AAL2_REQUIRED', status: 403 });
   });
 });

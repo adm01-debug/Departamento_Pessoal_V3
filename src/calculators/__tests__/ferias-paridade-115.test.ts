@@ -11,11 +11,15 @@ function edgeFerias(salario: number, dias: number, abono: number) {
   const tc = round2(vf / 3);
   const va = round2(vd * abono);
   const ta = round2(va / 3);
-  const bruto = Math.round((Math.round(vf * 100) + Math.round(tc * 100) + Math.round(va * 100) + Math.round(ta * 100))) / 100;
+  const bruto =
+    Math.round(Math.round(vf * 100) + Math.round(tc * 100) + Math.round(va * 100) + Math.round(ta * 100)) / 100;
   return { valorFerias: vf, tercoConstitucional: tc, valorAbono: va, tercoAbono: ta, bruto };
 }
 
-const SALARIOS = [1320, 1518, 1666.67, 1900.33, 2112.45, 2345.67, 2500.99, 2871.13, 3000, 3111.11, 3520.77, 4000.01, 4321.98, 4666.66, 5000.5, 5555.55, 6000.03, 7777.77, 8901.23, 12000.09];
+const SALARIOS = [
+  1320, 1518, 1666.67, 1900.33, 2112.45, 2345.67, 2500.99, 2871.13, 3000, 3111.11, 3520.77, 4000.01, 4321.98, 4666.66,
+  5000.5, 5555.55, 6000.03, 7777.77, 8901.23, 12000.09,
+];
 
 describe('férias — front e edge fecham no centavo', () => {
   for (const salario of SALARIOS) {

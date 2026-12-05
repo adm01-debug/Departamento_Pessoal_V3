@@ -1,6 +1,11 @@
 import { useState, useEffect, useCallback } from 'react';
 import { toast } from 'sonner';
-import { avisoRecusaRelogio, pontoOfflineService, avisoBatidaForaDaJanela, avisoBatidaRetroativa } from '@/services/pontoOfflineService';
+import {
+  avisoRecusaRelogio,
+  pontoOfflineService,
+  avisoBatidaForaDaJanela,
+  avisoBatidaRetroativa,
+} from '@/services/pontoOfflineService';
 import { loggerService } from '@/services/loggerService';
 import { useOnMount } from './useMountEffects';
 

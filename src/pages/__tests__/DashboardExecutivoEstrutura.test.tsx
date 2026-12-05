@@ -80,7 +80,7 @@ function renderizarPagina() {
       <MemoryRouter>
         <DashboardExecutivoPage />
       </MemoryRouter>
-    </QueryClientProvider>,
+    </QueryClientProvider>
   );
 }
 
@@ -112,9 +112,7 @@ describe('Dashboard Executivo — aba Estrutura (ciclo de vida)', () => {
     fireEvent.mouseDown(screen.getByRole('tab', { name: /Estrutura/i }), { button: 0 });
 
     // O conteúdo só é montado depois que a entrada do card termina.
-    expect(
-      await screen.findByText('Departamentos', undefined, { timeout: 6000 }),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('Departamentos', undefined, { timeout: 6000 })).toBeInTheDocument();
     expect(screen.getByText('Mapa da Estrutura')).toBeInTheDocument();
     expect(screen.getByText('Times')).toBeInTheDocument();
     expect(screen.getByText('Cargos')).toBeInTheDocument();
@@ -178,12 +176,10 @@ describe('Dashboard Executivo — aba Estrutura (ciclo de vida)', () => {
         <MemoryRouter>
           <DashboardExecutivoPage />
         </MemoryRouter>
-      </QueryClientProvider>,
+      </QueryClientProvider>
     );
 
-    expect(
-      await screen.findByText('Departamentos', undefined, { timeout: 6000 }),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('Departamentos', undefined, { timeout: 6000 })).toBeInTheDocument();
     expect(await screen.findByText('CLT', undefined, { timeout: 6000 })).toBeInTheDocument();
     expect(container.querySelector('svg[width="104"]')).toBeInTheDocument();
     expect(screen.getByText('Temporário')).toBeInTheDocument();

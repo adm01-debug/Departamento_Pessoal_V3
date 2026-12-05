@@ -103,7 +103,9 @@ describe('PdiCard — progresso (região B) lido do banco', () => {
 
   it('o controle de 0 a 100 grava o valor informado', async () => {
     const onInformarProgresso = vi.fn();
-    render(<PdiCard item={item({ progresso: 30, titulo: 'Plano ajustável' })} onInformarProgresso={onInformarProgresso} />);
+    render(
+      <PdiCard item={item({ progresso: 30, titulo: 'Plano ajustável' })} onInformarProgresso={onInformarProgresso} />
+    );
     const slider = screen.getByLabelText('Progresso de Plano ajustável');
     expect(slider).toHaveValue('30');
     // jsdom não calcula a geometria do range: o evento é disparado direto,

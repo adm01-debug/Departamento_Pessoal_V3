@@ -5,13 +5,14 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const { mockFrom, mockRpc, mockParseWorkbook, mockNormalizarCPF, mockToastSuccess, mockToastError } = vi.hoisted(
   () => ({
-  mockFrom: vi.fn(),
-  mockRpc: vi.fn(),
-  mockParseWorkbook: vi.fn(),
-  mockNormalizarCPF: vi.fn((cpf: string) => cpf),
-  mockToastSuccess: vi.fn(),
-  mockToastError: vi.fn(),
-}));
+    mockFrom: vi.fn(),
+    mockRpc: vi.fn(),
+    mockParseWorkbook: vi.fn(),
+    mockNormalizarCPF: vi.fn((cpf: string) => cpf),
+    mockToastSuccess: vi.fn(),
+    mockToastError: vi.fn(),
+  })
+);
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: mockFrom, rpc: mockRpc },
@@ -55,7 +56,7 @@ describe('useImportacaoColaboradores', () => {
     mockFrom.mockImplementation(() => buildSelectChain([]));
     mockParseWorkbook.mockResolvedValue([]);
   });
-    mockRpc.mockResolvedValue({ data: [], error: null });
+  mockRpc.mockResolvedValue({ data: [], error: null });
 
   it('initial state: empty rows, progress 0, not importing', () => {
     const { result } = renderHook(() => useImportacaoColaboradores(), { wrapper });

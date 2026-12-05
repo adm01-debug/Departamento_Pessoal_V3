@@ -123,4 +123,3 @@ export function useMargemConsignavel(
     podeSalvar: marginData.isValid && valoresValidos && !!form.colaborador_id,
   };
 }
-

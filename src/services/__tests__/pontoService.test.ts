@@ -254,7 +254,12 @@ describe('pontoService.validarBiometria', () => {
 
   it('QA-043: devolve a marca de pendencia sem veredito de identidade', async () => {
     mockFunctionsInvoke.mockResolvedValue({
-      data: { status: 'pendente', verificadoAutomaticamente: false, requerConferenciaHumana: true, message: 'Foto registrada' },
+      data: {
+        status: 'pendente',
+        verificadoAutomaticamente: false,
+        requerConferenciaHumana: true,
+        message: 'Foto registrada',
+      },
       error: null,
     });
     const result = await pontoService.validarBiometria('b1', 'c1', 'img');

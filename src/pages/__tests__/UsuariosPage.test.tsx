@@ -48,7 +48,7 @@ const renderPage = () => {
       <QueryClientProvider client={qc}>
         <UsuariosPage />
       </QueryClientProvider>
-    </MemoryRouter>,
+    </MemoryRouter>
   );
 };
 
@@ -99,7 +99,7 @@ describe('UsuariosPage — convite e desativação', () => {
         email: 'novo@empresa.com.br',
         empresaId: '11111111-1111-1111-1111-111111111111',
         role: 'gestor',
-      }),
+      })
     );
     await waitFor(() => expect(mocks.toastSuccess).toHaveBeenCalledWith('Convite enviado'));
   });

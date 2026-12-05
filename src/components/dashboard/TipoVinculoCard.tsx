@@ -116,7 +116,10 @@ export function TipoVinculoCard({ dados, isLoading, slotCascata }: TipoVinculoCa
     return (
       <TipoVinculoCardShell slotCascata={slotCascata} aoConcluirEntrada={aoConcluirEntrada}>
         <CardContent className="p-3 pt-1 flex items-center gap-3">
-          <div aria-hidden className="h-[104px] w-[104px] shrink-0 rounded-full border-[13px] border-muted/40 animate-pulse" />
+          <div
+            aria-hidden
+            className="h-[104px] w-[104px] shrink-0 rounded-full border-[13px] border-muted/40 animate-pulse"
+          />
           <div aria-hidden className="flex min-w-0 flex-1 flex-col gap-1">
             {Array.from({ length: 5 }).map((_, i) => (
               <div key={i} className="h-6 rounded-full bg-muted/50 animate-pulse" />

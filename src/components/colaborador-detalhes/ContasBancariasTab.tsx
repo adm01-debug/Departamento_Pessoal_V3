@@ -279,8 +279,8 @@ export function ContasBancariasTab({ colaboradorId }: { colaboradorId: string })
                       aria-label="Excluir conta"
                       onClick={() => {
                         if (confirm('Excluir conta?')) {
-                            void excluir.mutateAsync(c.id).catch(() => {});
-                          }
+                          void excluir.mutateAsync(c.id).catch(() => {});
+                        }
                       }}
                     >
                       <Trash2 className="h-4 w-4 text-destructive" />

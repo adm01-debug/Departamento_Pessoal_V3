@@ -91,7 +91,10 @@ const TEMPLATES = [
 function gerarPDF(
   template: string,
   colaborador:
-    | Pick<Tables<'v_colaboradores_pii_projetada'>, 'nome_completo' | 'cpf_proj' | 'cargo' | 'salario_proj' | 'data_admissao'>
+    | Pick<
+        Tables<'v_colaboradores_pii_projetada'>,
+        'nome_completo' | 'cpf_proj' | 'cargo' | 'salario_proj' | 'data_admissao'
+      >
     | undefined,
   empresa: Pick<Tables<'empresas'>, 'razao_social' | 'cnpj' | 'cidade'> | null | undefined
 ) {

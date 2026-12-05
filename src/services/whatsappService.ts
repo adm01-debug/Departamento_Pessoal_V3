@@ -39,7 +39,7 @@ export const whatsappService = {
       .from('whatsapp_config')
       .select(
         'id, empresa_id, instancia_url, instancia_nome, status, ' +
-          'notificar_ponto, notificar_ferias, notificar_holerite, created_at, updated_at',
+          'notificar_ponto, notificar_ferias, notificar_holerite, created_at, updated_at'
       )
       .eq('empresa_id', empresaId)
       .maybeSingle();

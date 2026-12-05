@@ -19,8 +19,8 @@ function mockPublica(empresaId: string, chaveConfigurada: boolean) {
     Promise.resolve(
       fn === 'whatsapp_config_publica'
         ? { data: [{ empresa_id: empresaId, chave_configurada: chaveConfigurada }], error: null }
-        : { data: null, error: null },
-    ),
+        : { data: null, error: null }
+    )
   );
 }
 

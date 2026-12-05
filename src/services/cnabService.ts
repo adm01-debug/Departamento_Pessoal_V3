@@ -241,7 +241,8 @@ export function formatarCnab240(params: {
   let totalCentavos = 0;
 
   lines.push(
-    (pad(config.banco_codigo, 3, '0', 'left') +
+    (
+      pad(config.banco_codigo, 3, '0', 'left') +
       '00000' +
       pad('', 9) +
       '2' +
@@ -261,11 +262,13 @@ export function formatarCnab240(params: {
       pad(sequencial, 6, '0', 'left') +
       '081' +
       '00000' +
-      pad('', 69)).padEnd(240, ' ')
+      pad('', 69)
+    ).padEnd(240, ' ')
   );
 
   lines.push(
-    (pad(config.banco_codigo, 3, '0', 'left') +
+    (
+      pad(config.banco_codigo, 3, '0', 'left') +
       '0001' +
       '1' +
       'C' +
@@ -291,7 +294,8 @@ export function formatarCnab240(params: {
       pad('', 3) +
       pad('', 2) +
       dateStr +
-      pad('', 10)).padEnd(240, ' ')
+      pad('', 10)
+    ).padEnd(240, ' ')
   );
 
   for (const f of favorecidos) {
@@ -313,7 +317,8 @@ export function formatarCnab240(params: {
     });
 
     lines.push(
-      (pad(config.banco_codigo, 3, '0', 'left') +
+      (
+        pad(config.banco_codigo, 3, '0', 'left') +
         '00013' +
         pad(detailSequence++, 5, '0', 'left') +
         'A' +
@@ -336,12 +341,14 @@ export function formatarCnab240(params: {
         pad('', 15, '0') +
         pad('', 40) +
         '00' +
-        pad('', 10)).padEnd(240, ' ')
+        pad('', 10)
+      ).padEnd(240, ' ')
     );
   }
 
   lines.push(
-    (pad(config.banco_codigo, 3, '0', 'left') +
+    (
+      pad(config.banco_codigo, 3, '0', 'left') +
       '00015' +
       pad('', 9) +
       pad(detailSequence + 1, 6, '0', 'left') +
@@ -349,17 +356,20 @@ export function formatarCnab240(params: {
       pad('', 18, '0') +
       pad('', 6) +
       pad('', 165) +
-      pad('', 10)).padEnd(240, ' ')
+      pad('', 10)
+    ).padEnd(240, ' ')
   );
 
   lines.push(
-    (pad(config.banco_codigo, 3, '0', 'left') +
+    (
+      pad(config.banco_codigo, 3, '0', 'left') +
       '99999' +
       pad('', 9) +
       '000001' +
       pad(lines.length + 1, 6, '0', 'left') +
       pad('', 6, '0') +
-      pad('', 205)).padEnd(240, ' ')
+      pad('', 205)
+    ).padEnd(240, ' ')
   );
 
   return { conteudo: lines.join('\r\n'), itens, totalCentavos };
@@ -387,7 +397,10 @@ export async function montarFavorecidosRemessa(folhaId: string, dataPagamento: s
   const { data: contas, error: cError } = await supabase
     .from('contas_bancarias')
     .select('*')
-    .in('colaborador_id', typedItens.map((i) => i.colaborador_id))
+    .in(
+      'colaborador_id',
+      typedItens.map((i) => i.colaborador_id)
+    )
     .eq('principal', true);
   if (cError) throw cError;
   const typedContas = (contas as ContaBancariaRecord[]) || [];
@@ -443,7 +456,9 @@ export interface LotePixPendente {
 const TIPO_CHAVE_PIX_VALIDO: TipoChavePix[] = ['cpf', 'cnpj', 'email', 'telefone', 'evp', 'aleatoria'];
 
 function normalizarTipoChavePix(bruto: unknown, chave: string): TipoChavePix {
-  const t = String(bruto ?? '').trim().toLowerCase();
+  const t = String(bruto ?? '')
+    .trim()
+    .toLowerCase();
   if ((TIPO_CHAVE_PIX_VALIDO as string[]).includes(t)) return t as TipoChavePix;
   const c = chave.trim();
   if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c)) return 'email';
@@ -475,7 +490,10 @@ export async function montarItensPix(folhaId: string): Promise<FavorecidoPix[]> 
   const { data: contas, error: cError } = await supabase
     .from('contas_bancarias')
     .select('*')
-    .in('colaborador_id', typedItens.map((i) => i.colaborador_id))
+    .in(
+      'colaborador_id',
+      typedItens.map((i) => i.colaborador_id)
+    )
     .eq('principal', true);
   if (cError) throw cError;
   const typedContas = (contas as ContaBancariaRecord[]) || [];
@@ -994,7 +1012,10 @@ export const cnabService = {
    * aqui**: o CSV só é liberado em `liberarLotePixViaEdge`, depois da
    * aprovação por outra pessoa (segregação de funções).
    */
-  async criarLotePixViaEdge(empresaId: string, folhaId: string): Promise<{ loteId: string; exigeDuplaAprovacao: boolean }> {
+  async criarLotePixViaEdge(
+    empresaId: string,
+    folhaId: string
+  ): Promise<{ loteId: string; exigeDuplaAprovacao: boolean }> {
     const { data: folhaRow, error: folhaError } = await supabase
       .from('folhas_pagamento')
       .select('empresa_id')
@@ -1105,12 +1126,14 @@ export const cnabService = {
       ((colabs ?? []) as Array<{ id: string; nome_completo: string; cpf: string | null }>).map((c) => [c.id, c])
     );
 
-    const favorecidos: FavorecidoPix[] = ((itensEdge ?? []) as Array<{
-      chave_pix: string;
-      tipo_chave: string;
-      valor: number;
-      colaborador_id: string | null;
-    }>).map((i) => {
+    const favorecidos: FavorecidoPix[] = (
+      (itensEdge ?? []) as Array<{
+        chave_pix: string;
+        tipo_chave: string;
+        valor: number;
+        colaborador_id: string | null;
+      }>
+    ).map((i) => {
       const c = i.colaborador_id ? porId.get(i.colaborador_id) : undefined;
       return {
         colaborador_id: i.colaborador_id,

@@ -50,8 +50,7 @@
  * ============================================================================
  */
 import React from 'react';
-import {
-  motion } from 'framer-motion';
+import { motion } from 'framer-motion';
 import {
   BarChart3,
   Check,
@@ -71,11 +70,9 @@ import {
   Users,
   Wallet,
   type LucideIcon,
-  } from 'lucide-react';
+} from 'lucide-react';
 import { toast } from 'sonner';
-import { useMutation,
-  useQuery,
-  useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   Area,
   Bar,
@@ -983,11 +980,7 @@ export function RewardsSimulator() {
                 {...entradaSimulador(2)}
                 className="flex min-w-0 flex-col rounded-xl border border-border/30 bg-background/30 p-2.5"
               >
-                <div
-                  key={visao}
-                  ref={refCrescimento}
-                  className="relative min-h-[250px] w-full min-w-0 flex-1"
-                >
+                <div key={visao} ref={refCrescimento} className="relative min-h-[250px] w-full min-w-0 flex-1">
                   {visao === 'temporal' && !temHistorico ? (
                     <div className="flex h-full min-h-[250px] flex-col items-center justify-center gap-1.5 px-6 text-center">
                       <History className="h-4 w-4 text-muted-foreground" />

@@ -58,16 +58,25 @@ export function avaliarNRs(dados: DadosEmpresaNr): AvaliacaoNr[] {
           : { nr, situacao: 'nao_aplicavel', motivo: 'A empresa não tem colaborador ativo cadastrado.' };
       case 'NR-15':
       case 'NR-16': {
-        const doTipo = nr === 'NR-15'
-          ? categorias.some((c) => c.includes('físic') || c.includes('fisic') || c.includes('quím') || c.includes('quim') || c.includes('biol'))
-          : categorias.some((c) => c.includes('acidente'));
+        const doTipo =
+          nr === 'NR-15'
+            ? categorias.some(
+                (c) =>
+                  c.includes('físic') ||
+                  c.includes('fisic') ||
+                  c.includes('quím') ||
+                  c.includes('quim') ||
+                  c.includes('biol')
+              )
+            : categorias.some((c) => c.includes('acidente'));
         if (doTipo) {
           return {
             nr,
             situacao: 'aplicavel',
-            motivo: nr === 'NR-15'
-              ? 'Há risco físico, químico ou biológico no inventário de riscos.'
-              : 'Há risco de acidente no inventário de riscos.',
+            motivo:
+              nr === 'NR-15'
+                ? 'Há risco físico, químico ou biológico no inventário de riscos.'
+                : 'Há risco de acidente no inventário de riscos.',
           };
         }
         if (semColaborador) {
@@ -76,9 +85,10 @@ export function avaliarNRs(dados: DadosEmpresaNr): AvaliacaoNr[] {
         return {
           nr,
           situacao: 'nao_avaliado',
-          motivo: nr === 'NR-15'
-            ? 'Nenhum risco físico, químico ou biológico cadastrado na aba Riscos.'
-            : 'Nenhum risco de acidente cadastrado na aba Riscos.',
+          motivo:
+            nr === 'NR-15'
+              ? 'Nenhum risco físico, químico ou biológico cadastrado na aba Riscos.'
+              : 'Nenhum risco de acidente cadastrado na aba Riscos.',
         };
       }
       default:

@@ -103,7 +103,8 @@ export function useColaboradoresEquipePonto() {
  * papel de RH no servidor (_shared/authz.ts); esta consulta é só para não
  * oferecer na tela um botão que vai levar 403.
  *
- * Papel global, como em ConfigPanels.tsx:290: o papel h aqui não é por
+ * Papel global, como em ConfigPanels.tsx:290: o papel 
+h aqui não é por
  * empresa, e a autorização de verdade continua no servidor.
  */
 export function usePodeGerirPonto() {

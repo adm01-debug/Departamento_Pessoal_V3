@@ -4,17 +4,15 @@ import { codigoDoErro, mensagemFechamento } from '../folha/mensagensFechamento';
 // Etapa 304 (CEN-10/CEN-11): o fechamento da folha falhava com a mensagem
 // genérica do HTTP, e o RH não sabia que recalcular destrava a competência.
 describe('mensagensFechamento', () => {
-  it.each([
-    'FOLHA_EMPTY',
-    'ITENS_MISSING',
-    'INTEGRITY_MISMATCH_HEADER',
-    'INTEGRITY_MISMATCH_CROSS',
-  ])('%s orienta recalcular e explica o motivo', (code) => {
-    const orientacao = mensagemFechamento(code);
-    expect(orientacao).not.toBeNull();
-    expect(orientacao?.recalcular).toBe(true);
-    expect(orientacao?.mensagem).toMatch(/recalcul/i);
-  });
+  it.each(['FOLHA_EMPTY', 'ITENS_MISSING', 'INTEGRITY_MISMATCH_HEADER', 'INTEGRITY_MISMATCH_CROSS'])(
+    '%s orienta recalcular e explica o motivo',
+    (code) => {
+      const orientacao = mensagemFechamento(code);
+      expect(orientacao).not.toBeNull();
+      expect(orientacao?.recalcular).toBe(true);
+      expect(orientacao?.mensagem).toMatch(/recalcul/i);
+    }
+  );
 
   it('PAYROLL_ITEM_PAID manda reabrir, não recalcular', () => {
     const orientacao = mensagemFechamento('PAYROLL_ITEM_PAID');

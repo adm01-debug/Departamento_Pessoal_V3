@@ -5,9 +5,7 @@ import { useEmpresaStore, isGlobalQueryKey, type EmpresaModo } from '@/hooks/use
 
 const EMPRESA_STORAGE_KEY = 'empresa-storage';
 
-function lerEstadoEmpresa(
-  newValue: string | null
-): { empresaAtualId: string | null; modo?: EmpresaModo } | undefined {
+function lerEstadoEmpresa(newValue: string | null): { empresaAtualId: string | null; modo?: EmpresaModo } | undefined {
   if (!newValue) return undefined;
   try {
     const parsed = JSON.parse(newValue) as {

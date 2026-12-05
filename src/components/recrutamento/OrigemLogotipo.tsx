@@ -39,13 +39,7 @@ export function LogotipoIndeed({ className }: { className?: string }) {
   return (
     <svg viewBox="0 0 24 24" className={className} aria-hidden focusable="false">
       <circle cx="12" cy="4.9" r="2" fill="currentColor" />
-      <path
-        d="M12 9.4v10.2"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2.9"
-        strokeLinecap="round"
-      />
+      <path d="M12 9.4v10.2" fill="none" stroke="currentColor" strokeWidth="2.9" strokeLinecap="round" />
     </svg>
   );
 }

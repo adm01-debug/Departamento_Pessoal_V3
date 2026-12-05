@@ -36,18 +36,11 @@ export function VariacaoKpi({ tendencia }: { tendencia: TendenciaKpi | null }) {
   const Icone = tendencia.neutra ? Minus : tendencia.positiva ? ArrowUpRight : ArrowDownRight;
 
   return (
-    <div
-      className="ml-auto flex shrink-0 flex-col items-end justify-center gap-0.5 text-right"
-      title={tendencia.label}
-    >
+    <div className="ml-auto flex shrink-0 flex-col items-end justify-center gap-0.5 text-right" title={tendencia.label}>
       <p
         className={cn(
           'inline-flex items-center gap-0.5 whitespace-nowrap text-[10px] font-semibold leading-none',
-          tendencia.neutra
-            ? 'text-muted-foreground'
-            : tendencia.positiva
-              ? 'text-success'
-              : 'text-destructive-vivid'
+          tendencia.neutra ? 'text-muted-foreground' : tendencia.positiva ? 'text-success' : 'text-destructive-vivid'
         )}
       >
         <Icone className="h-3 w-3 shrink-0" aria-hidden />

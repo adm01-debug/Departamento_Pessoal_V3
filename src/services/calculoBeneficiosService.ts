@@ -54,11 +54,9 @@ export const valeTransporteService = {
     // O limite de 6% so fecha com o salario REAL: a view devolveria NULL
     // para quem nao gere o RH. A RPC recusa sem permissao.
     const { data: rh, error: colabError } = await supabase.rpc('rpc_colaboradores_rh', {
-      _empresa_id: (await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('empresa_id')
-        .eq('id', colaboradorId)
-        .single()).data?.empresa_id || '',
+      _empresa_id:
+        (await supabase.from('v_colaboradores_pii_projetada').select('empresa_id').eq('id', colaboradorId).single())
+          .data?.empresa_id || '',
     });
     const colab = rh?.find((c) => c.id === colaboradorId) ?? null;
 

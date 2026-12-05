@@ -9,11 +9,7 @@
 // caminho de saída na própria tela (recalcular a folha).
 
 export type CodigoFechamento =
-  | 'FOLHA_EMPTY'
-  | 'ITENS_MISSING'
-  | 'INTEGRITY_MISMATCH_HEADER'
-  | 'INTEGRITY_MISMATCH_CROSS'
-  | 'PAYROLL_ITEM_PAID';
+  'FOLHA_EMPTY' | 'ITENS_MISSING' | 'INTEGRITY_MISMATCH_HEADER' | 'INTEGRITY_MISMATCH_CROSS' | 'PAYROLL_ITEM_PAID';
 
 interface OrientacaoFechamento {
   mensagem: string;

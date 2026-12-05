@@ -114,14 +114,7 @@ export type DesligamentoEtapa = (typeof DESLIGAMENTO_ETAPA)[number];
 // ============================================================================
 // FALTAS
 // ============================================================================
-export const FALTA_STATUS = [
-  'pendente',
-  'justificada',
-  'abonada',
-  'injustificada',
-  'em_analise',
-  'rejeitada',
-] as const;
+export const FALTA_STATUS = ['pendente', 'justificada', 'abonada', 'injustificada', 'em_analise', 'rejeitada'] as const;
 export type FaltaStatus = (typeof FALTA_STATUS)[number];
 
 export const FALTA_TIPO = [
@@ -196,25 +189,10 @@ export type PdiStatus = (typeof PDI_STATUS)[number];
 // ============================================================================
 // PESQUISAS (Clima, Engajamento, eNPS, etc.)
 // ============================================================================
-export const PESQUISA_STATUS = [
-  'rascunho',
-  'ativa',
-  'encerrada',
-  'arquivada',
-  'cancelada',
-] as const;
+export const PESQUISA_STATUS = ['rascunho', 'ativa', 'encerrada', 'arquivada', 'cancelada'] as const;
 export type PesquisaStatus = (typeof PESQUISA_STATUS)[number];
 
-export const PESQUISA_TIPO = [
-  'clima',
-  'engajamento',
-  'enps',
-  'pulse',
-  'saida',
-  'onboarding',
-  '360',
-  'ad_hoc',
-] as const;
+export const PESQUISA_TIPO = ['clima', 'engajamento', 'enps', 'pulse', 'saida', 'onboarding', '360', 'ad_hoc'] as const;
 export type PesquisaTipo = (typeof PESQUISA_TIPO)[number];
 
 // ============================================================================
@@ -257,10 +235,7 @@ export type VagaStatus = (typeof VAGA_STATUS)[number];
  *   // row.status agora é FeriasStatus
  * }
  */
-export function isValidStatus<T extends readonly string[]>(
-  value: unknown,
-  allowedValues: T
-): value is T[number] {
+export function isValidStatus<T extends readonly string[]>(value: unknown, allowedValues: T): value is T[number] {
   return typeof value === 'string' && (allowedValues as readonly string[]).includes(value);
 }
 
@@ -268,9 +243,6 @@ export function isValidStatus<T extends readonly string[]>(
  * Retorna o label formatado para exibição na UI, com fallback para o valor bruto
  * caso não haja tradução mapeada (mantém observabilidade em vez de retornar vazio).
  */
-export function getStatusLabel<K extends string>(
-  status: K,
-  labels: Partial<Record<K, string>>
-): string {
+export function getStatusLabel<K extends string>(status: K, labels: Partial<Record<K, string>>): string {
   return labels[status] ?? status;
 }

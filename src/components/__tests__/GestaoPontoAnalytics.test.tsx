@@ -25,17 +25,17 @@ vi.mock('framer-motion', () => {
     <div {...props}>{children}</div>
   );
   return {
-  motion: {
-    div: MotionStub,
-    circle: ({ children, ...props }: { children?: ReactNode; [key: string]: unknown }) => (
-      <div {...props}>{children}</div>
-    ),
-    svg: ({ children, ...props }: { children?: ReactNode; [key: string]: unknown }) => (
-      <div {...props}>{children}</div>
-    ),
-  },
-  useInView: () => true,
-  useReducedMotion: () => true,
+    motion: {
+      div: MotionStub,
+      circle: ({ children, ...props }: { children?: ReactNode; [key: string]: unknown }) => (
+        <div {...props}>{children}</div>
+      ),
+      svg: ({ children, ...props }: { children?: ReactNode; [key: string]: unknown }) => (
+        <div {...props}>{children}</div>
+      ),
+    },
+    useInView: () => true,
+    useReducedMotion: () => true,
   };
 });
 

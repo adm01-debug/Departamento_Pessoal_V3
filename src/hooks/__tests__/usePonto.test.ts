@@ -4,8 +4,14 @@ import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const {
-  mockListar, mockBuscarRegistroHoje, mockRegistrar, mockValidarBiometria,
-  mockToastSuccess, mockToastError, mockToastInfo, mockToastWarning,
+  mockListar,
+  mockBuscarRegistroHoje,
+  mockRegistrar,
+  mockValidarBiometria,
+  mockToastSuccess,
+  mockToastError,
+  mockToastInfo,
+  mockToastWarning,
 } = vi.hoisted(() => ({
   mockListar: vi.fn(),
   mockBuscarRegistroHoje: vi.fn(),
@@ -101,9 +107,7 @@ describe('usePonto', () => {
       await result.current.registrarPonto({ tipo: 'entrada', colaboradorId: 'col-1', foto_base64: 'img' });
     });
 
-    await waitFor(() =>
-      expect(mockToastInfo).toHaveBeenCalledWith('Foto registrada para conferencia humana.')
-    );
+    await waitFor(() => expect(mockToastInfo).toHaveBeenCalledWith('Foto registrada para conferencia humana.'));
     expect(mockToastSuccess).not.toHaveBeenCalledWith(expect.stringMatching(/biometria/i));
     expect(mockToastError).not.toHaveBeenCalledWith(expect.stringMatching(/biom/i));
   });
@@ -117,9 +121,7 @@ describe('usePonto', () => {
       await result.current.registrarPonto({ tipo: 'entrada', colaboradorId: 'col-1' }).catch(() => {});
     });
 
-    await waitFor(() =>
-      expect(mockToastError).toHaveBeenCalledWith(expect.stringContaining('GPS error'))
-    );
+    await waitFor(() => expect(mockToastError).toHaveBeenCalledWith(expect.stringContaining('GPS error')));
   });
 
   it('exposes isRegistering state', () => {

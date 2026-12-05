@@ -314,7 +314,6 @@ export default function FolhaPagamentoPage() {
           </div>
         </div>
       </PageLayout>
-
     </>
   );
 }

@@ -15,7 +15,6 @@ import { MargemConsignavelPainel } from './MargemConsignavelPainel';
 // `duration-progresso` (1200ms) + `ease-out` + o marcador
 // `barra-progresso-preenchimento`, o gancho do `prefers-reduced-motion`.
 
-
 /**
  * Teto que esta tela aplica sobre o salário base: a faixa de empréstimo da Lei
  * 10.820. Precisa ficar <= MARGEM_CONSIGNAVEL_BANCO, senão a tela libera um

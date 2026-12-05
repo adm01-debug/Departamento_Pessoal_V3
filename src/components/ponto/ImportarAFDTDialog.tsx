@@ -54,7 +54,10 @@ export function ImportarAFDTDialog() {
       });
       if (error) throw error;
       const row = (Array.isArray(data) ? data[0] : data) as {
-        total?: number; ok?: number; sem_colaborador?: number; sem_batida?: number;
+        total?: number;
+        ok?: number;
+        sem_colaborador?: number;
+        sem_batida?: number;
       } | null;
       setReconc({
         total: row?.total ?? 0,
@@ -68,10 +71,9 @@ export function ImportarAFDTDialog() {
       // Dispara notificações agregadas aos membros da empresa (idempotente).
       const divergenciasTotais = (row?.sem_colaborador ?? 0) + (row?.sem_batida ?? 0);
       if (divergenciasTotais > 0) {
-        const { data: notif, error: notifErr } = await supabase.rpc(
-          'notificar_divergencias_afdt',
-          { _importacao_id: resultado.importacao_id },
-        );
+        const { data: notif, error: notifErr } = await supabase.rpc('notificar_divergencias_afdt', {
+          _importacao_id: resultado.importacao_id,
+        });
         if (!notifErr && notif) {
           const n = (Array.isArray(notif) ? notif[0] : notif) as { notificacoes_criadas?: number } | null;
           if ((n?.notificacoes_criadas ?? 0) > 0) {
@@ -105,7 +107,7 @@ export function ImportarAFDTDialog() {
         },
       });
       if (error) throw error;
-      const res = (data as { importacao?: Resultado; reused?: boolean }).importacao ?? data as unknown as Resultado;
+      const res = (data as { importacao?: Resultado; reused?: boolean }).importacao ?? (data as unknown as Resultado);
       setResultado({
         importacao_id: res.importacao_id ?? (res as { id?: string }).id,
         total_linhas: res.total_linhas ?? 0,

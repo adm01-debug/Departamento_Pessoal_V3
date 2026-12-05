@@ -15,12 +15,12 @@ describe('notificações do dashboard (Etapa 104)', () => {
 
   it('não consulta mais notificacoes direto nem guarda estado local', () => {
     expect(src).not.toContain('useState<Notificacao[]>');
-    expect(src).not.toContain(".limit(20)");
+    expect(src).not.toContain('.limit(20)');
   });
 
   it('não faz update solto de notificacoes', () => {
     expect(src).not.toContain("update(validateTablePayload('notificacoes'");
-    expect(src).not.toContain('.select(\'*\')');
+    expect(src).not.toContain(".select('*')");
   });
 
   it('marcar como lida passa pelo hook', () => {

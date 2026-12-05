@@ -19,7 +19,12 @@ import { describe, expect, it, vi } from 'vitest';
 import { MemoryRouter } from 'react-router-dom';
 import { EmpresaSelector } from '../EmpresaSelector';
 
-const EMPRESA_ATUAL = { id: 'e1', nome_fantasia: 'Promo Brindes (Demo)', razao_social: 'Promo Brindes LTDA', cnpj: null };
+const EMPRESA_ATUAL = {
+  id: 'e1',
+  nome_fantasia: 'Promo Brindes (Demo)',
+  razao_social: 'Promo Brindes LTDA',
+  cnpj: null,
+};
 
 const VINCULOS = [
   { empresa_id: 'e1', empresa: { nome_fantasia: 'Promo Brindes (Demo)', razao_social: 'Promo Brindes LTDA' } },

@@ -181,8 +181,8 @@ export function DependentesTab({ colaboradorId }: { colaboradorId: string }) {
                       size="sm"
                       onClick={() => {
                         if (confirm('Excluir dependente?')) {
-                            void excluir.mutateAsync(d.id).catch(() => {});
-                          }
+                          void excluir.mutateAsync(d.id).catch(() => {});
+                        }
                       }}
                     >
                       <Trash2 className="h-4 w-4 text-destructive" />

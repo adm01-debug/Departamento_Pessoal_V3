@@ -15,7 +15,6 @@ interface ColaboradorRelation {
   email?: string;
 }
 
-
 /**
  * Etapa 103 do QA: o sino (['notificacoes'], por empresa) e a tela de
  * Notificacoes (['notificacoes-db'], por usuario) usam chaves diferentes.

@@ -87,11 +87,7 @@ export function EmprestimosTable({
                           size="icon"
                           variant="ghost"
                           aria-label="Corrigir empréstimo"
-                          title={
-                            podeEditarEmprestimo(e)
-                              ? 'Corrigir empréstimo'
-                              : motivoBloqueioEdicaoEmprestimo(e)
-                          }
+                          title={podeEditarEmprestimo(e) ? 'Corrigir empréstimo' : motivoBloqueioEdicaoEmprestimo(e)}
                           className="h-8 w-8"
                           disabled={updating || !podeEditarEmprestimo(e)}
                           onClick={() => onEditar(e)}

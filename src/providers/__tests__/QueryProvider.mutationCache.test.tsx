@@ -54,10 +54,7 @@ describe('QueryClient — tratamento de erro global de mutation (etapa 190)', ()
     // contrato aqui é: houve toast e ele levou uma mensagem não vazia.
     const mensagem = mockToast.error.mock.calls[0][0] as string;
     expect(mensagem.length).toBeGreaterThan(0);
-    expect(mockLogger.error).toHaveBeenCalledWith(
-      'MUTATION_UNHANDLED',
-      expect.objectContaining({ erro: mensagem })
-    );
+    expect(mockLogger.error).toHaveBeenCalledWith('MUTATION_UNHANDLED', expect.objectContaining({ erro: mensagem }));
   });
 
   it('não duplica o aviso quando a mutation já tem onError local', async () => {

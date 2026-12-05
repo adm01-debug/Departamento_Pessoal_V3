@@ -5,11 +5,7 @@ import { ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { AnimatedNumber } from './AnimatedNumber';
 import { MiniSparkline } from './MiniSparkline';
 import { InfoTooltip } from '@/components/ui/info-tooltip';
-import {
-  CONFIG_ENTRADA_CARD_GLOBAL,
-  atrasoEntradaCardGlobal,
-  entradaCardGlobal,
-} from '@/components/ui/entradaGlobal';
+import { CONFIG_ENTRADA_CARD_GLOBAL, atrasoEntradaCardGlobal, entradaCardGlobal } from '@/components/ui/entradaGlobal';
 
 const MotionCard = motion.create(Card);
 

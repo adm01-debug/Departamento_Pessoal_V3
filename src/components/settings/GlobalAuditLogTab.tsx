@@ -19,7 +19,12 @@ export function GlobalAuditLogTab() {
   const [search, setSearch] = useState('');
   const [tabelaFilter, setTabelaFilter] = useState('todas');
 
-  const { data: logs = [], isLoading, isError, refetch } = useQuery({
+  const {
+    data: logs = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['global-audit-logs', tabelaFilter],
     queryFn: () =>
       auditoriaService.listarTrilha({

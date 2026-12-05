@@ -277,7 +277,10 @@ export function OnboardingCard({ colaborador, acoes }: OnboardingCardProps) {
             aria-label={`Progresso do onboarding: ${progresso.valor}%`}
           >
             <span
-              className={cn('block h-full rounded-full barra-progresso-preenchimento transition-[width] duration-progresso ease-out', corBarra)}
+              className={cn(
+                'block h-full rounded-full barra-progresso-preenchimento transition-[width] duration-progresso ease-out',
+                corBarra
+              )}
               style={{ width: `${progresso.valor}%` }}
             />
           </span>

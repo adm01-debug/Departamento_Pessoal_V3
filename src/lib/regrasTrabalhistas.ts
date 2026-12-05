@@ -12,7 +12,7 @@ export type FaixaIdade = 'proibida' | 'aprendiz' | 'livre';
 /** Idade em anos completos na data de admissão. */
 export function idadeNaAdmissao(
   nascimento: string | Date | null | undefined,
-  admissao: string | Date | null | undefined,
+  admissao: string | Date | null | undefined
 ): number | null {
   if (!nascimento || !admissao) return null;
   const nasc = new Date(nascimento);

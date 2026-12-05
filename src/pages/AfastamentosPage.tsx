@@ -1,29 +1,15 @@
-import {
-  useState,
-  useMemo } from 'react';
-import type { TipoAfastamento,
-  StatusAfastamento,
-  AfastamentoCrudItem } from '@/types/afastamentos';
-import { useAfastamentos,
-  useProrrogacoesAfastamento } from '@/hooks/useAfastamentos';
+import { useState, useMemo } from 'react';
+import type { TipoAfastamento, StatusAfastamento, AfastamentoCrudItem } from '@/types/afastamentos';
+import { useAfastamentos, useProrrogacoesAfastamento } from '@/hooks/useAfastamentos';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { gerarAfastamentosPDF } from '@/utils/afastamentoPDF';
 import { afastamentoService } from '@/services/afastamentoService';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { toast } from 'sonner';
 import { PageLayout } from '@/components/layout';
-import { Card,
-  CardContent,
-  CardHeader,
-  CardTitle } from '@/components/ui/card';
-import { Tabs,
-  TabsList,
-  TabsTrigger,
-  TabsContent } from '@/components/ui/tabs';
-import { Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle } from '@/components/ui/dialog';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import {
   Heart,
@@ -36,7 +22,7 @@ import {
   AlertCircle,
   FileText,
   TrendingUp,
-  } from 'lucide-react';
+} from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { AfastamentoStats } from '@/components/afastamentos/AfastamentoStats';
 import { AfastamentoTable } from '@/components/afastamentos/AfastamentoTable';
@@ -44,12 +30,7 @@ import { AfastamentoForm } from '@/components/afastamentos/AfastamentoForm';
 import { AfastamentoDocumentManager } from '@/components/afastamentos/AfastamentoDocumentManager';
 import { AfastamentoTimeline } from '@/components/afastamentos/AfastamentoTimeline';
 import { ProrrogacaoDialog } from '@/components/afastamentos/ProrrogacaoDialog';
-import { Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow } from '@/components/ui/table';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Spinner } from '@/components/ui/spinner';
 import { EmptyList } from '@/components/ui/empty-state';
@@ -65,14 +46,7 @@ import {
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Separator } from '@/components/ui/separator';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
-import {
-  BarChart,
-  Bar,
-  XAxis,
-  CartesianGrid,
-  ResponsiveContainer,
-  Cell,
-} from 'recharts';
+import { BarChart, Bar, XAxis, CartesianGrid, ResponsiveContainer, Cell } from 'recharts';
 
 const tipoLabels: Partial<Record<TipoAfastamento, string>> = {
   doenca: 'Doença',

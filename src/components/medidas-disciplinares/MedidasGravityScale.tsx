@@ -48,7 +48,11 @@ export function MedidasGravityScale({ medidas }: GravityScaleProps) {
                           className={`h-full rounded-full ${level.color}`}
                           initial={{ width: 0 }}
                           animate={{ width: `${pct}%` }}
-                          transition={{ delay: 0.2 + i * 0.1, duration: BARRA_PROGRESSO_DURACAO_S, ease: BARRA_PROGRESSO_EASE }}
+                          transition={{
+                            delay: 0.2 + i * 0.1,
+                            duration: BARRA_PROGRESSO_DURACAO_S,
+                            ease: BARRA_PROGRESSO_EASE,
+                          }}
                         />
                       </div>
                     </div>

@@ -1,25 +1,7 @@
-import {
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState } from 'react';
-import { Card,
-  CardContent } from '@/components/ui/card';
-import { Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue } from '@/components/ui/select';
-import { Area,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  ResponsiveContainer,
-  Line,
-  ComposedChart,
-} from 'recharts';
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Card, CardContent } from '@/components/ui/card';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Area, XAxis, YAxis, CartesianGrid, ResponsiveContainer, Line, ComposedChart } from 'recharts';
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion';
 import { MOTION_REDUCED_MODE, useMovimentoReduzido } from '@/lib/motionMode';
 import { ChartColumn } from 'lucide-react';
@@ -107,7 +89,9 @@ function TooltipEvolucao({
   if (!active || !payload || payload.length === 0) return null;
   const total = payload[0]?.payload?.total ?? 0;
   return (
-    <div className={`min-w-[176px] rounded-lg border border-border/60 bg-card p-2.5 shadow-elevated ${CLASSE_ENTRADA_TOOLTIP}`}>
+    <div
+      className={`min-w-[176px] rounded-lg border border-border/60 bg-card p-2.5 shadow-elevated ${CLASSE_ENTRADA_TOOLTIP}`}
+    >
       <p className="mb-1.5 font-display text-[11px] font-medium text-foreground">{label}</p>
       <div className="space-y-1">
         {CATEGORIAS.map((c) => {

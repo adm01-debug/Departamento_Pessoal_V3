@@ -178,9 +178,7 @@ export function PdiCard({
                 reduzirMovimento={reduzirMovimento}
                 trilhoClassName="h-1.5 min-w-[56px] flex-1 bg-muted/60"
               />
-              <span
-                className="shrink-0 text-[11px] font-semibold tabular-nums text-muted-foreground"
-              >
+              <span className="shrink-0 text-[11px] font-semibold tabular-nums text-muted-foreground">
                 {exibido === null ? '—' : `${exibido}%`}
               </span>
             </div>

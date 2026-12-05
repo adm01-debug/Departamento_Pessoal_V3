@@ -5,7 +5,12 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { MARGEM_CONSIGNAVEL_TELA } from './NewLoanDialog';
-import { emprestimoParaForm, podeEditarEmprestimo, useMargemConsignavel, type EmprestimoFormState } from './emprestimoEdicao';
+import {
+  emprestimoParaForm,
+  podeEditarEmprestimo,
+  useMargemConsignavel,
+  type EmprestimoFormState,
+} from './emprestimoEdicao';
 import { MargemConsignavelPainel } from './MargemConsignavelPainel';
 import type { ColaboradorResumoBasico, EmprestimoItem, EmprestimoPatch } from '@/types/descontos';
 
@@ -15,7 +20,13 @@ interface EditarEmprestimoDialogProps {
   colaboradores: ColaboradorResumoBasico[];
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  onSave: (id: string, patch: Pick<EmprestimoPatch, 'instituicao_financeira' | 'valor_total' | 'valor_parcela' | 'numero_parcelas' | 'data_inicio'>) => void;
+  onSave: (
+    id: string,
+    patch: Pick<
+      EmprestimoPatch,
+      'instituicao_financeira' | 'valor_total' | 'valor_parcela' | 'numero_parcelas' | 'data_inicio'
+    >
+  ) => void;
   saving?: boolean;
 }
 

@@ -174,7 +174,7 @@ describe('folhaPagamentoService', () => {
         JSON.stringify({
           error: { code: 'INTEGRITY_MISMATCH_CROSS', message: 'Integridade financeira violada' },
         }),
-        { status: 422, headers: { 'Content-Type': 'application/json' } },
+        { status: 422, headers: { 'Content-Type': 'application/json' } }
       );
 
       (supabase.functions.invoke as unknown as ReturnType<typeof vi.fn>).mockResolvedValueOnce({

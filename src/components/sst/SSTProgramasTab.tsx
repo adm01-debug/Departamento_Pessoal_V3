@@ -373,8 +373,8 @@ export function SSTProgramasTab() {
           <DialogHeader>
             <DialogTitle>{editandoId ? 'Editar programa' : 'Registrar programa'}</DialogTitle>
             <DialogDescription>
-              Use para laudos emitidos fora do sistema (PCMSO, LTCAT, PPP, PGR). Os gerados aqui aparecem como
-              "Gerado pelo sistema" e não são editáveis.
+              Use para laudos emitidos fora do sistema (PCMSO, LTCAT, PPP, PGR). Os gerados aqui aparecem como "Gerado
+              pelo sistema" e não são editáveis.
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-3">
@@ -478,9 +478,7 @@ export function SSTProgramasTab() {
               disabled={isCreating || isUpdating || enviandoArquivo}
               data-testid="sst-programa-salvar"
             >
-              {(isCreating || isUpdating || enviandoArquivo) && (
-                <Loader2 className="h-4 w-4 mr-1.5 animate-spin" />
-              )}
+              {(isCreating || isUpdating || enviandoArquivo) && <Loader2 className="h-4 w-4 mr-1.5 animate-spin" />}
               Salvar
             </Button>
           </DialogFooter>

@@ -29,8 +29,7 @@ import { addDaysLocal, formatDateLocalISO, parseDateLocalISO } from '@/utils/dat
 const ATIVAR_MOCK = true;
 
 /** Ligado apenas em dev e fora dos testes. */
-export const USE_MOCK_PERIODOS_AQUISITIVOS =
-  ATIVAR_MOCK && import.meta.env.DEV && import.meta.env.MODE !== 'test';
+export const USE_MOCK_PERIODOS_AQUISITIVOS = ATIVAR_MOCK && import.meta.env.DEV && import.meta.env.MODE !== 'test';
 
 // ---------------------------------------------------------------------------
 // Tipos
@@ -124,12 +123,42 @@ const LISTA: ColaboradorSpec[] = [
     periodos: [
       { status: 'pago', dias_direito: 30, dias_gozados: 30, observacoes: 'Férias de 2017/2018 quitadas em folha.' },
       { status: 'pago', dias_direito: 30, dias_gozados: 30, observacoes: 'Férias de 2018/2019 quitadas em folha.' },
-      { status: 'concluido', dias_direito: 30, dias_gozados: 30, observacoes: 'Gozo integral dentro do período concessivo.' },
-      { status: 'vencido', dias_direito: 30, dias_gozados: 0, observacoes: 'Período não concedido — sujeito a dobra (CLT art. 137).' },
+      {
+        status: 'concluido',
+        dias_direito: 30,
+        dias_gozados: 30,
+        observacoes: 'Gozo integral dentro do período concessivo.',
+      },
+      {
+        status: 'vencido',
+        dias_direito: 30,
+        dias_gozados: 0,
+        observacoes: 'Período não concedido — sujeito a dobra (CLT art. 137).',
+      },
       { status: 'concluido', dias_direito: 30, dias_gozados: 30, observacoes: 'Regularizado após ajuste de escala.' },
-      { status: 'concluido', dias_direito: 24, dias_gozados: 24, faltas: 8, observacoes: 'Direito reduzido por 8 faltas (CLT art. 130).' },
-      { status: 'concluido', dias_direito: 30, dias_gozados: 30, abono: true, observacoes: '10 dias convertidos em abono pecuniário.' },
-      { status: 'aberto', dias_direito: 15, dias_gozados: 0, programado: true, previsaoInicio: 30, previsaoFim: 59, observacoes: 'Em aquisição — férias já programadas com o gestor.' },
+      {
+        status: 'concluido',
+        dias_direito: 24,
+        dias_gozados: 24,
+        faltas: 8,
+        observacoes: 'Direito reduzido por 8 faltas (CLT art. 130).',
+      },
+      {
+        status: 'concluido',
+        dias_direito: 30,
+        dias_gozados: 30,
+        abono: true,
+        observacoes: '10 dias convertidos em abono pecuniário.',
+      },
+      {
+        status: 'aberto',
+        dias_direito: 15,
+        dias_gozados: 0,
+        programado: true,
+        previsaoInicio: 30,
+        previsaoFim: 59,
+        observacoes: 'Em aquisição — férias já programadas com o gestor.',
+      },
     ],
   },
   {
@@ -143,9 +172,28 @@ const LISTA: ColaboradorSpec[] = [
     data_admissao: '2022-02-01',
     periodos: [
       { status: 'concluido', dias_direito: 30, dias_gozados: 30, observacoes: 'Férias concedidas no primeiro ano.' },
-      { status: 'vencido', dias_direito: 30, dias_gozados: 0, observacoes: 'Período vencido — alerta de vencimento emitido.' },
-      { status: 'concluido', dias_direito: 30, dias_gozados: 30, abono: true, observacoes: 'Fracionamento: 20 + 10 dias (abono).' },
-      { status: 'aberto', dias_direito: 24, dias_gozados: 0, programado: true, previsaoInicio: 10, previsaoFim: 39, observacoes: 'Em aquisição — programação aprovada pelo RH.' },
+      {
+        status: 'vencido',
+        dias_direito: 30,
+        dias_gozados: 0,
+        observacoes: 'Período vencido — alerta de vencimento emitido.',
+      },
+      {
+        status: 'concluido',
+        dias_direito: 30,
+        dias_gozados: 30,
+        abono: true,
+        observacoes: 'Fracionamento: 20 + 10 dias (abono).',
+      },
+      {
+        status: 'aberto',
+        dias_direito: 24,
+        dias_gozados: 0,
+        programado: true,
+        previsaoInicio: 10,
+        previsaoFim: 39,
+        observacoes: 'Em aquisição — programação aprovada pelo RH.',
+      },
     ],
   },
   {
@@ -158,8 +206,18 @@ const LISTA: ColaboradorSpec[] = [
     departamento: 'Operações',
     data_admissao: '2024-06-15',
     periodos: [
-      { status: 'concluido', dias_direito: 30, dias_gozados: 20, observacoes: 'Saldo de 10 dias transferido para o próximo período.' },
-      { status: 'aberto', dias_direito: 12, dias_gozados: 0, observacoes: 'Em aquisição — colaborador sem férias programadas.' },
+      {
+        status: 'concluido',
+        dias_direito: 30,
+        dias_gozados: 20,
+        observacoes: 'Saldo de 10 dias transferido para o próximo período.',
+      },
+      {
+        status: 'aberto',
+        dias_direito: 12,
+        dias_gozados: 0,
+        observacoes: 'Em aquisição — colaborador sem férias programadas.',
+      },
     ],
   },
   {
@@ -172,9 +230,27 @@ const LISTA: ColaboradorSpec[] = [
     departamento: 'Logística e Distribuição',
     data_admissao: '2021-09-01',
     periodos: [
-      { status: 'concluido', dias_direito: 30, dias_gozados: 30, observacoes: 'Gozo fracionado em dois períodos (CLT art. 134 §1º).' },
-      { status: 'vencido', dias_direito: 30, dias_gozados: 0, observacoes: 'Período vencido por indisponibilidade de cobertura.' },
-      { status: 'aberto', dias_direito: 18, dias_gozados: 0, programado: true, previsaoInicio: 45, previsaoFim: 74, observacoes: 'Em aquisição — programação em análise.' },
+      {
+        status: 'concluido',
+        dias_direito: 30,
+        dias_gozados: 30,
+        observacoes: 'Gozo fracionado em dois períodos (CLT art. 134 §1º).',
+      },
+      {
+        status: 'vencido',
+        dias_direito: 30,
+        dias_gozados: 0,
+        observacoes: 'Período vencido por indisponibilidade de cobertura.',
+      },
+      {
+        status: 'aberto',
+        dias_direito: 18,
+        dias_gozados: 0,
+        programado: true,
+        previsaoInicio: 45,
+        previsaoFim: 74,
+        observacoes: 'Em aquisição — programação em análise.',
+      },
     ],
   },
   {
@@ -199,9 +275,25 @@ const LISTA: ColaboradorSpec[] = [
     departamento: 'Tecnologia da Informação e Transformação Digital',
     data_admissao: '2023-03-05',
     periodos: [
-      { status: 'vencido', dias_direito: 30, dias_gozados: 0, observacoes: 'Período vencido — pendente de regularização.' },
-      { status: 'concluido', dias_direito: 18, dias_gozados: 18, faltas: 20, observacoes: 'Direito reduzido por 20 faltas (CLT art. 130).' },
-      { status: 'aberto', dias_direito: 9, dias_gozados: 0, observacoes: 'Em aquisição — início do período aquisitivo recente.' },
+      {
+        status: 'vencido',
+        dias_direito: 30,
+        dias_gozados: 0,
+        observacoes: 'Período vencido — pendente de regularização.',
+      },
+      {
+        status: 'concluido',
+        dias_direito: 18,
+        dias_gozados: 18,
+        faltas: 20,
+        observacoes: 'Direito reduzido por 20 faltas (CLT art. 130).',
+      },
+      {
+        status: 'aberto',
+        dias_direito: 9,
+        dias_gozados: 0,
+        observacoes: 'Em aquisição — início do período aquisitivo recente.',
+      },
     ],
   },
 ];
@@ -239,8 +331,7 @@ function montarPeriodos(colab: ColaboradorSpec): PeriodoAquisitivoMock[] {
     const diasRestantes = Math.max(0, p.dias_direito - diasGozados);
 
     const limiteConcessao = parseDateLocalISO(periodoConcessivoFim);
-    const vencido =
-      p.status === 'vencido' || (diasRestantes > 0 && !!limiteConcessao && limiteConcessao < HOJE);
+    const vencido = p.status === 'vencido' || (diasRestantes > 0 && !!limiteConcessao && limiteConcessao < HOJE);
 
     const programado = p.programado ?? false;
 
@@ -298,7 +389,7 @@ export const MOCK_PERIODOS_AQUISITIVOS: PeriodoAquisitivoMock[] = LISTA.flatMap(
  * (`data_inicio` decrescente). Colaborador desconhecido devolve `[]`.
  */
 export function getMockPeriodosAquisitivos(colaboradorId: string): PeriodoAquisitivoMock[] {
-  return MOCK_PERIODOS_AQUISITIVOS
-    .filter((p) => p.colaborador_id === colaboradorId)
-    .sort((a, b) => b.data_inicio.localeCompare(a.data_inicio));
+  return MOCK_PERIODOS_AQUISITIVOS.filter((p) => p.colaborador_id === colaboradorId).sort((a, b) =>
+    b.data_inicio.localeCompare(a.data_inicio)
+  );
 }

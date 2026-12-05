@@ -33,9 +33,15 @@ vi.mock('@/hooks', () => ({
   // Acordo do banco de horas: sem config o prazo cai no padrão de 6 meses.
   useBancoHorasConfig: () => ({ data: null }),
 }));
-vi.mock('@/hooks/useEmpresas', () => ({ useEmpresas: () => ({ empresaAtual: { id: 'emp-1' }, empresaAtualId: 'emp-1' }) }));
-vi.mock('@/services/bancoHorasService', () => ({ bancoHorasService: { listarDaEmpresa: (...a: unknown[]) => listarBancoMock(...a) } }));
-vi.mock('@/services/controleAcessoService', () => ({ controleAcessoService: { listar: (...a: unknown[]) => listarAcessoMock(...a) } }));
+vi.mock('@/hooks/useEmpresas', () => ({
+  useEmpresas: () => ({ empresaAtual: { id: 'emp-1' }, empresaAtualId: 'emp-1' }),
+}));
+vi.mock('@/services/bancoHorasService', () => ({
+  bancoHorasService: { listarDaEmpresa: (...a: unknown[]) => listarBancoMock(...a) },
+}));
+vi.mock('@/services/controleAcessoService', () => ({
+  controleAcessoService: { listar: (...a: unknown[]) => listarAcessoMock(...a) },
+}));
 vi.mock('@/services', () => ({ colaboradorService: { list: (...a: unknown[]) => listarColabMock(...a) } }));
 vi.mock('@/services/contratoTemplateService', () => ({
   contratoTemplateService: { listarGerados: (...a: unknown[]) => listarGeradosMock(...a) },
@@ -68,7 +74,8 @@ beforeEach(() => {
       catch: resposta.catch.bind(resposta),
       finally: resposta.finally.bind(resposta),
     };
-    for (const metodo of ['select', 'eq', 'in', 'order', 'limit', 'maybeSingle']) encadeavel[metodo] = vi.fn(() => encadeavel);
+    for (const metodo of ['select', 'eq', 'in', 'order', 'limit', 'maybeSingle'])
+      encadeavel[metodo] = vi.fn(() => encadeavel);
     return encadeavel;
   });
 });

@@ -55,29 +55,43 @@ describe('rescisaoService — retrocesso de etapa (etapa 123)', () => {
 
   it('continua aceitando o avanço de uma etapa', async () => {
     mockFrom.mockReturnValue(chainAtual('pagamento', 'calculado'));
-    await expect(
-      rescisaoService.validarTransicao('d-1', 'homologacao', EMPRESA_ID)
-    ).resolves.toBe(true);
+    await expect(rescisaoService.validarTransicao('d-1', 'homologacao', EMPRESA_ID)).resolves.toBe(true);
   });
 
   it('continua aceitando regravar a mesma etapa (idempotência)', async () => {
     mockFrom.mockReturnValue(chainAtual('documentacao'));
-    await expect(
-      rescisaoService.validarTransicao('d-1', 'documentacao', EMPRESA_ID)
-    ).resolves.toBe(true);
+    await expect(rescisaoService.validarTransicao('d-1', 'documentacao', EMPRESA_ID)).resolves.toBe(true);
   });
 });
 
 describe('vocabulário espelhado do banco (etapa 123)', () => {
   // Valores lidos de supabase/baseline/20260831_canonical/canonical_schema.sql:6939-6940.
   const CHECK_STATUS_DESLIGAMENTO = [
-    'rascunho', 'pendente', 'em_andamento', 'aguardando_aprovacao', 'aprovado',
-    'rejeitado', 'calculado', 'em_homologacao', 'homologado', 'pago', 'concluido',
-    'finalizado', 'cancelado',
+    'rascunho',
+    'pendente',
+    'em_andamento',
+    'aguardando_aprovacao',
+    'aprovado',
+    'rejeitado',
+    'calculado',
+    'em_homologacao',
+    'homologado',
+    'pago',
+    'concluido',
+    'finalizado',
+    'cancelado',
   ];
   const CHECK_ETAPA_DESLIGAMENTO = [
-    'iniciado', 'comunicacao', 'documentacao', 'calculo_rescisao', 'pagamento',
-    'homologacao', 'esocial', 'devolucao_equipamentos', 'revogacao_acessos', 'concluido',
+    'iniciado',
+    'comunicacao',
+    'documentacao',
+    'calculo_rescisao',
+    'pagamento',
+    'homologacao',
+    'esocial',
+    'devolucao_equipamentos',
+    'revogacao_acessos',
+    'concluido',
   ];
 
   it('DESLIGAMENTO_STATUS tem exatamente os 13 valores do CHECK', () => {

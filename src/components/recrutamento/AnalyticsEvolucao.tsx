@@ -1,13 +1,5 @@
-import {
-  useMemo,
-  useState } from 'react';
-import { Area,
-  CartesianGrid,
-  ComposedChart,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-} from 'recharts';
+import { useMemo, useState } from 'react';
+import { Area, CartesianGrid, ComposedChart, ResponsiveContainer, XAxis, YAxis } from 'recharts';
 import { ChartNoAxesCombined } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import type { CandidaturaComRelacoes } from '@/types/recrutamento';
@@ -36,7 +28,9 @@ type ItemTooltip = { name?: string; value?: number | string; color?: string };
 function TooltipEvolucao({ active, label, payload }: { active?: boolean; label?: string; payload?: ItemTooltip[] }) {
   if (!active || !payload || payload.length === 0) return null;
   return (
-    <div className={`rounded-xl border border-border/60 bg-popover px-3 py-2 text-popover-foreground shadow-xl ${CLASSE_ENTRADA_TOOLTIP}`}>
+    <div
+      className={`rounded-xl border border-border/60 bg-popover px-3 py-2 text-popover-foreground shadow-xl ${CLASSE_ENTRADA_TOOLTIP}`}
+    >
       <p className="mb-1 text-[10px] font-semibold uppercase tracking-widest text-muted-foreground">{label}</p>
       {payload.map((item) => (
         <p key={item.name} className="flex items-center gap-1.5 text-[11px] leading-relaxed">

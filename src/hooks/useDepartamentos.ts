@@ -29,9 +29,7 @@ export function useDepartamentos(options: UseDepartamentosOptions = {}) {
     service: departamentoService,
     initialPageSize: options.pageSize ?? 10,
     enabled: !!empresaId,
-    filters: empresaId
-      ? { empresa_id: empresaId, ...(options.apenasAtivos ? { ativo: true } : {}) }
-      : {},
+    filters: empresaId ? { empresa_id: empresaId, ...(options.apenasAtivos ? { ativo: true } : {}) } : {},
     empresaId: empresaId ?? undefined,
     successMessages: {
       create: 'Departamento criado com sucesso',

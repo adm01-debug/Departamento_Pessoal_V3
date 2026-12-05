@@ -47,7 +47,13 @@ vi.mock('@/components/ui/switch', () => ({
     'aria-label'?: string;
     disabled?: boolean;
   }) => (
-    <button role="switch" aria-label={aria} aria-checked={checked} disabled={disabled} onClick={() => onCheckedChange?.(!checked)} />
+    <button
+      role="switch"
+      aria-label={aria}
+      aria-checked={checked}
+      disabled={disabled}
+      onClick={() => onCheckedChange?.(!checked)}
+    />
   ),
 }));
 vi.mock('@/components/ui/spinner', () => ({ Spinner: () => <span data-testid="spinner" /> }));
@@ -55,7 +61,9 @@ vi.mock('@/components/ui/separator', () => ({
   Separator: () => <hr />,
 }));
 vi.mock('@/components/ui/button', () => ({
-  Button: ({ children, onClick }: { children?: ReactNode; onClick?: () => void }) => <button onClick={onClick}>{children}</button>,
+  Button: ({ children, onClick }: { children?: ReactNode; onClick?: () => void }) => (
+    <button onClick={onClick}>{children}</button>
+  ),
 }));
 vi.mock('@/components/ui/label', () => ({
   Label: ({ children }: { children?: ReactNode }) => <label>{children}</label>,
@@ -104,7 +112,13 @@ describe('PreferenciasNotificacao (QA 177)', () => {
   });
 
   it('erro na consulta oferece tentar de novo em vez de sumir com a tela', () => {
-    useQueryMock.mockReturnValue({ data: undefined, isLoading: false, isError: true, error: new Error('boom'), refetch: vi.fn() });
+    useQueryMock.mockReturnValue({
+      data: undefined,
+      isLoading: false,
+      isError: true,
+      error: new Error('boom'),
+      refetch: vi.fn(),
+    });
     render(<PreferenciasNotificacao />);
     expect(screen.getByText(/Não foi possível carregar/i)).toBeTruthy();
     expect(screen.getByText('Tentar novamente')).toBeTruthy();

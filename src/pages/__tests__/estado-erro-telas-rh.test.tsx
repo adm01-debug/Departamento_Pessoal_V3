@@ -25,7 +25,9 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 
 vi.mock('@/contexts/EmpresaContext', () => ({ useEmpresa: () => ({ empresaAtualId: 'emp-1' }) }));
-vi.mock('@/hooks/useEmpresas', () => ({ useEmpresas: () => ({ empresaAtual: { id: 'emp-1' }, empresaAtualId: 'emp-1' }) }));
+vi.mock('@/hooks/useEmpresas', () => ({
+  useEmpresas: () => ({ empresaAtual: { id: 'emp-1' }, empresaAtualId: 'emp-1' }),
+}));
 vi.mock('@/hooks/usePiiMask', () => ({ usePiiMask: () => ({ maskPii: (v: string) => v, shouldMask: false }) }));
 vi.mock('@/hooks/useExcelExport', () => ({ useExcelExport: () => ({ exportarExcel: vi.fn() }) }));
 vi.mock('@/services/piiAccessLogService', () => ({ registrarAcessoPII: vi.fn() }));
@@ -36,7 +38,10 @@ vi.mock('@/components/layout', () => ({
 vi.mock('@/components/PageTitle', () => ({ PageTitle: () => <div /> }));
 vi.mock('@/components/folha/DistribuirHoleritesButton', () => ({ DistribuirHoleritesButton: () => <div /> }));
 vi.mock('@/utils/holeritePDF', () => ({ gerarPDFHolerite: vi.fn() }));
-vi.mock('@/utils/dateLocal', () => ({ currentCompetenciaLocal: () => '2026-11', formatDateLocalISO: (d: Date) => d.toISOString().slice(0, 10) }));
+vi.mock('@/utils/dateLocal', () => ({
+  currentCompetenciaLocal: () => '2026-11',
+  formatDateLocalISO: (d: Date) => d.toISOString().slice(0, 10),
+}));
 
 function cadeiaComErro() {
   const erro = { message: 'permission denied for table folha_itens', code: '42501' };
@@ -46,7 +51,19 @@ function cadeiaComErro() {
     catch: resposta.catch.bind(resposta),
     finally: resposta.finally.bind(resposta),
   };
-  for (const metodo of ['select', 'eq', 'neq', 'in', 'gte', 'lte', 'order', 'limit', 'maybeSingle', 'filter', 'single']) {
+  for (const metodo of [
+    'select',
+    'eq',
+    'neq',
+    'in',
+    'gte',
+    'lte',
+    'order',
+    'limit',
+    'maybeSingle',
+    'filter',
+    'single',
+  ]) {
     encadeavel[metodo] = vi.fn(() => encadeavel);
   }
   return encadeavel;
@@ -56,7 +73,10 @@ beforeEach(() => {
   fromMock.mockReset();
   fromMock.mockImplementation(() => cadeiaComErro());
   rpcMock.mockReset();
-  rpcMock.mockResolvedValue({ data: null, error: { message: 'permission denied for function admin_list_profiles', code: '42501' } });
+  rpcMock.mockResolvedValue({
+    data: null,
+    error: { message: 'permission denied for function admin_list_profiles', code: '42501' },
+  });
   listarMock.mockReset();
   listarMock.mockRejectedValue(new Error('permission denied for table audit_logs'));
 });

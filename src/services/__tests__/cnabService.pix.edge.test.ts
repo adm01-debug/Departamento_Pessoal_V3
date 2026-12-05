@@ -85,7 +85,11 @@ describe('cnabService — fluxo criar/aprovar/liberar (QA-070)', () => {
   };
 
   it('criarLotePixViaEdge manda valor_total somado dos itens e a idempotency key', async () => {
-    const mod = await carregar({ folhas_pagamento: { data: { empresa_id: 'emp-1' }, error: null }, folha_itens: folhaItens, contas_bancarias: contas });
+    const mod = await carregar({
+      folhas_pagamento: { data: { empresa_id: 'emp-1' }, error: null },
+      folha_itens: folhaItens,
+      contas_bancarias: contas,
+    });
     mockInvoke.mockResolvedValue({
       data: { success: true, lote_id: 'lote-1', exige_dupla_aprovacao: true, integrity_hash: 'h' },
       error: null,
@@ -124,10 +128,10 @@ describe('cnabService — fluxo criar/aprovar/liberar (QA-070)', () => {
     mockInvoke.mockResolvedValue({
       data: null,
       error: new Error('invoke'),
-      response: new Response(
-        JSON.stringify({ error: { code: 'SEGREGATION_OF_DUTIES', message: 'criador' } }),
-        { status: 403, headers: { 'Content-Type': 'application/json' } },
-      ),
+      response: new Response(JSON.stringify({ error: { code: 'SEGREGATION_OF_DUTIES', message: 'criador' } }), {
+        status: 403,
+        headers: { 'Content-Type': 'application/json' },
+      }),
     });
     await expect(mod.cnabService.aprovarLotePixViaEdge('lote-1')).rejects.toThrow(/não pode aprová-lo/);
   });
@@ -140,7 +144,10 @@ describe('cnabService — fluxo criar/aprovar/liberar (QA-070)', () => {
   it('liberarLotePixViaEdge monta o CSV e marca finalizado só quando aprovado', async () => {
     const mod = await carregar({
       pix_lotes: { data: { id: 'lote-1', status: 'aprovado', arquivo_lote: null }, error: null },
-      pix_itens: { data: [{ chave_pix: 'ana@ex.com', tipo_chave: 'email', valor: 1000.5, colaborador_id: 'c1' }], error: null },
+      pix_itens: {
+        data: [{ chave_pix: 'ana@ex.com', tipo_chave: 'email', valor: 1000.5, colaborador_id: 'c1' }],
+        error: null,
+      },
       colaboradores: { data: [{ id: 'c1', nome_completo: 'ANA', cpf: '12345678901' }], error: null },
     });
     const csv = await mod.cnabService.liberarLotePixViaEdge('emp-1', 'lote-1');

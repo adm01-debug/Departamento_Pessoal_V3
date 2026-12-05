@@ -105,7 +105,11 @@ export default function AdminCatPage() {
           .eq('empresa_id', empresaId!)
           .order('data_acidente', { ascending: false })
           .limit(500),
-        supabase.from('v_colaboradores_pii_projetada').select('id,nome_completo').eq('empresa_id', empresaId!).limit(500),
+        supabase
+          .from('v_colaboradores_pii_projetada')
+          .select('id,nome_completo')
+          .eq('empresa_id', empresaId!)
+          .limit(500),
         supabase.rpc('sst_cat_dashboard', { p_empresa_id: empresaId! }),
       ]);
       if (e1 || e2 || e3) throw e1 ?? e2 ?? e3;

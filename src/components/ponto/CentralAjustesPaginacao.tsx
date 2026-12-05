@@ -24,7 +24,7 @@
  * ============================================================================
  */
 import { Check } from 'lucide-react';
-import { Button } from '@/components/ui/button'
+import { Button } from '@/components/ui/button';
 import { MutationButton } from '@/components/ui/MutationButton';
 import { Card } from '@/components/ui/card';
 import { AppPagination } from '@/components/ui/app-pagination';

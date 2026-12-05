@@ -24,8 +24,15 @@ interface SaudeResumoCardProps {
  * widgets que existiam antes (Saúde RH incluído).
  */
 export function SaudeResumoCard({
-  turnover, absenteismo, cadastrosCompletos, totalColaboradores, feriasPendentes, passivoTotal,
-  briefing, pendencias, isLoading,
+  turnover,
+  absenteismo,
+  cadastrosCompletos,
+  totalColaboradores,
+  feriasPendentes,
+  passivoTotal,
+  briefing,
+  pendencias,
+  isLoading,
 }: SaudeResumoCardProps) {
   return (
     <Card className="flex h-full min-h-[210px] flex-col overflow-hidden border border-border/60 rounded-xl">

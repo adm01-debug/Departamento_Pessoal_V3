@@ -26,14 +26,14 @@ export function usePonto(colaboradorId?: string) {
   });
 
   const registrarPonto = useMutation({
-    mutationFn: async ({ 
-      tipo, 
-      colaboradorId: colId, 
+    mutationFn: async ({
+      tipo,
+      colaboradorId: colId,
       geo,
       foto_biometria_url,
-      foto_base64
-    }: { 
-      tipo: 'entrada' | 'saida_almoco' | 'retorno_almoco' | 'saida'; 
+      foto_base64,
+    }: {
+      tipo: 'entrada' | 'saida_almoco' | 'retorno_almoco' | 'saida';
       colaboradorId: string;
       geo?: { latitude: number; longitude: number; accuracy: number };
       foto_biometria_url?: string | null;
@@ -44,19 +44,24 @@ export function usePonto(colaboradorId?: string) {
         longitude: geo?.longitude,
         precisao: geo?.accuracy,
         dispositivoId: navigator.userAgent,
-        foto_biometria_url
+        foto_biometria_url,
       });
       const batida = res;
 
       if (batida && foto_base64 && navigator.onLine) {
-        pontosService.validarBiometria(batida.id, colId, foto_base64)
-          .then(resBio => {
+        pontosService
+          .validarBiometria(batida.id, colId, foto_base64)
+          .then((resBio) => {
             // QA-043: nao existe mais aprovacao/reprovacao automatica de
             // identidade — a foto fica na fila de conferencia humana do RH.
             toast.info(resBio.message ?? 'Foto registrada — identidade pendente de conferencia pelo RH.');
           })
-          .catch(err => {
-            loggerService.error('Erro ao registrar a foto para conferencia', { colaboradorId }, err instanceof Error ? err : new Error(String(err)));
+          .catch((err) => {
+            loggerService.error(
+              'Erro ao registrar a foto para conferencia',
+              { colaboradorId },
+              err instanceof Error ? err : new Error(String(err))
+            );
             toast.warning('Foto nao enviada para conferencia — ponto registrado.');
           });
       }
@@ -71,12 +76,11 @@ export function usePonto(colaboradorId?: string) {
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao registrar ponto.')),
   });
 
-  return { 
-    registros: registros || [], 
+  return {
+    registros: registros || [],
     hoje: hoje || [],
-    isLoading, 
+    isLoading,
     registrarPonto: registrarPonto.mutateAsync,
-    isRegistering: registrarPonto.isPending
+    isRegistering: registrarPonto.isPending,
   };
 }
-

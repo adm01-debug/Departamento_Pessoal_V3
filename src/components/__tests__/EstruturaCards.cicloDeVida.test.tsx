@@ -79,11 +79,7 @@ vi.mock('framer-motion', async () => {
   };
 });
 
-import {
-  CONFIG_ENTRADA_CARD_GLOBAL,
-  atrasoDoSlot,
-  slotConteudoIntercalado,
-} from '@/components/ui/entradaGlobal';
+import { CONFIG_ENTRADA_CARD_GLOBAL, atrasoDoSlot, slotConteudoIntercalado } from '@/components/ui/entradaGlobal';
 import { MapaEstruturaCard } from '../dashboard/MapaEstruturaCard';
 import { TipoVinculoCard } from '../dashboard/TipoVinculoCard';
 
@@ -102,9 +98,7 @@ function propsDe(tag: string) {
 
 /** Fim da régua de entrada do card (mesma conta da variante, sem a margem). */
 function msDaEntrada(slotCascata: number) {
-  return (
-    atrasoDoSlot(slotConteudoIntercalado(slotCascata)) * 1000 + CONFIG_ENTRADA_CARD_GLOBAL.duracaoMs
-  );
+  return atrasoDoSlot(slotConteudoIntercalado(slotCascata)) * 1000 + CONFIG_ENTRADA_CARD_GLOBAL.duracaoMs;
 }
 
 /** Dispara o `onAnimationComplete` das cascas montadas (fim da entrada do card). */
@@ -287,7 +281,7 @@ describe('TipoVinculoCard — ciclo de vida (entrada do card → conteúdo)', ()
 
   it('total zero mantém o skeleton, sem gráfico — mesmo com a entrada concluída', () => {
     const { container } = render(
-      <TipoVinculoCard dados={[{ nome: 'CLT', value: 0 }]} isLoading={false} slotCascata={3} />,
+      <TipoVinculoCard dados={[{ nome: 'CLT', value: 0 }]} isLoading={false} slotCascata={3} />
     );
 
     concluirEntradaDoCard();

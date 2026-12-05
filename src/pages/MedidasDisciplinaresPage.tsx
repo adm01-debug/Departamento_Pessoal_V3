@@ -33,7 +33,6 @@ import { Plus, AlertTriangle } from 'lucide-react';
 
 const tipoOptions = Object.entries(tipoLabels).map(([value, label]) => ({ value, label }));
 
-
 export default function MedidasDisciplinaresPage() {
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
@@ -219,12 +218,7 @@ export default function MedidasDisciplinaresPage() {
                 <DialogTitle className="font-display">Registrar Medida Disciplinar</DialogTitle>
               </DialogHeader>
               <div className="space-y-3">
-                <MedidaFormFields
-                  form={form}
-                  setForm={setForm}
-                  colaboradores={colaboradores}
-                  sugestao={sugestao}
-                />
+                <MedidaFormFields form={form} setForm={setForm} colaboradores={colaboradores} sugestao={sugestao} />
 
                 <Button
                   className="w-full rounded-xl"

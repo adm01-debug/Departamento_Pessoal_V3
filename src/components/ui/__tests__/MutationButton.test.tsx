@@ -5,7 +5,11 @@ import { MutationButton } from '../MutationButton';
 describe('MutationButton', () => {
   it('normal: habilita, mostra o rótulo e dispara o clique', () => {
     const onClick = vi.fn();
-    render(<MutationButton mutation={{ isPending: false }} onClick={onClick}>Salvar</MutationButton>);
+    render(
+      <MutationButton mutation={{ isPending: false }} onClick={onClick}>
+        Salvar
+      </MutationButton>
+    );
     const btn = screen.getByRole('button', { name: 'Salvar' });
     expect(btn).not.toBeDisabled();
     expect(btn).not.toHaveAttribute('aria-busy');
@@ -35,7 +39,11 @@ describe('MutationButton', () => {
   });
 
   it('disabled externo continua valendo mesmo sem pendência', () => {
-    render(<MutationButton mutation={{ isPending: false }} disabled>Salvar</MutationButton>);
+    render(
+      <MutationButton mutation={{ isPending: false }} disabled>
+        Salvar
+      </MutationButton>
+    );
     expect(screen.getByRole('button', { name: 'Salvar' })).toBeDisabled();
   });
 });

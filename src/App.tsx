@@ -502,9 +502,7 @@ export default function App() {
         <Route path="turnos" element={<LazyPage Component={TurnosPage} />} />
         <Route path="escalas" element={<LazyPage Component={EscalasPage} />} />
         <Route path="comunicacao-interna" element={<LazyPage Component={ComunicacaoInternaPage} />} />
-        {import.meta.env.DEV && (
-          <Route path="design-system" element={<LazyPage Component={DesignSystemPage} />} />
-        )}
+        {import.meta.env.DEV && <Route path="design-system" element={<LazyPage Component={DesignSystemPage} />} />}
         <Route path="despesas" element={<LazyPage Component={DespesasPage} />} />
         <Route
           path="controle-acesso"

@@ -25,11 +25,5 @@ export {
   calcularMedias,
 } from './beneficios';
 export type { ParamsDecimo13, GrauInsalubridade } from './beneficios';
-export {
-  calcularRescisao,
-  calcularSeguroDesemprego,
-  calcularEncargos,
-  calcularProRata,
-  calcularPLR,
-} from './rescisao';
+export { calcularRescisao, calcularSeguroDesemprego, calcularEncargos, calcularProRata, calcularPLR } from './rescisao';
 export type { TipoRescisao } from './rescisao';

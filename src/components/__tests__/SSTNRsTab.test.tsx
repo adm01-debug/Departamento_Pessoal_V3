@@ -17,8 +17,7 @@ const mockRiscos = vi.fn();
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: (tabela: string) => {
-      const alvo =
-        tabela === 'colaboradores' ? mockColabs : tabela === 'epis' ? mockEpis : mockRiscos;
+      const alvo = tabela === 'colaboradores' ? mockColabs : tabela === 'epis' ? mockEpis : mockRiscos;
       const builder: Record<string, unknown> = {};
       const encadeavel = () => builder;
       builder.select = encadeavel;
@@ -137,7 +136,9 @@ describe('SSTNRsTab', () => {
   });
 
   it('avaliarNRs não deixa NR-6 depender de EPI cadastrado', () => {
-    const nr6 = avaliarNRs({ colaboradoresAtivos: 10, epis: 10, categoriasRisco: ['Físico'] }).find((r) => r.nr === 'NR-6');
+    const nr6 = avaliarNRs({ colaboradoresAtivos: 10, epis: 10, categoriasRisco: ['Físico'] }).find(
+      (r) => r.nr === 'NR-6'
+    );
     expect(nr6?.situacao).toBe('nao_avaliado');
   });
 });

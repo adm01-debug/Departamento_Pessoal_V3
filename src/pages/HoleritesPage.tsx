@@ -39,7 +39,12 @@ export default function HoleritesPage() {
 
   // O recorte por empresa é da RLS; o id na chave evita que o cache entregue
   // holerites da empresa anterior na primeira pintura após a troca.
-  const { data: holerites, isLoading, isError, refetch } = useQuery({
+  const {
+    data: holerites,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery({
     queryKey: ['holerites', empresaAtualId, mesFiltro],
     queryFn: async () => {
       const { data, error } = await supabase

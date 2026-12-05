@@ -9,18 +9,14 @@ function loadExcelJS(): Promise<typeof ExcelJS> {
   return import('exceljs').then((m) => m.default);
 }
 
-export const XLSX_MIME =
-  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+export const XLSX_MIME = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 
 /**
  * Trigger a browser download of an ExcelJS workbook. Requires DOM (window + document).
  * Centralized here so every exporter (template, useExcelExport, desligamentos, …)
  * shares the exact same blob/mime/anchor logic.
  */
-export async function downloadWorkbook(
-  wb: ExcelJS.Workbook,
-  filename: string
-): Promise<void> {
+export async function downloadWorkbook(wb: ExcelJS.Workbook, filename: string): Promise<void> {
   const buf = await wb.xlsx.writeBuffer();
   const blob = new Blob([buf], { type: XLSX_MIME });
   const url = URL.createObjectURL(blob);

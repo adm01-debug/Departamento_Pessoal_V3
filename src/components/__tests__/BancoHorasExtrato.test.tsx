@@ -62,11 +62,7 @@ vi.mock('framer-motion', async () => {
 });
 
 import { ExtratoBancoHoras } from '../banco-horas/ExtratoBancoHoras';
-import {
-  FILTROS_EXTRATO_PADRAO,
-  type FiltrosExtrato,
-  type RegistroBancoHoras,
-} from '../banco-horas/bancoHorasComum';
+import { FILTROS_EXTRATO_PADRAO, type FiltrosExtrato, type RegistroBancoHoras } from '../banco-horas/bancoHorasComum';
 
 /**
  * ============================================================================

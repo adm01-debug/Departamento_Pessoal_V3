@@ -28,11 +28,7 @@ function MedidaEditarDialogForm({ medida, colaboradores, open, onOpenChange }: M
   const atualizar = useAtualizarMedidaDisciplinar();
 
   const podeSalvar =
-    !!medida &&
-    podeEditarMedida(medida) &&
-    !!form.colaborador_id &&
-    !!form.data_ocorrencia &&
-    !!form.descricao;
+    !!medida && podeEditarMedida(medida) && !!form.colaborador_id && !!form.data_ocorrencia && !!form.descricao;
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
@@ -52,10 +48,7 @@ function MedidaEditarDialogForm({ medida, colaboradores, open, onOpenChange }: M
           disabled={!podeSalvar || atualizar.isPending}
           onClick={() => {
             if (!medida) return;
-            atualizar.mutate(
-              { id: medida.id, ...formParaAtualizacao(form) },
-              { onSuccess: () => onOpenChange(false) }
-            );
+            atualizar.mutate({ id: medida.id, ...formParaAtualizacao(form) }, { onSuccess: () => onOpenChange(false) });
           }}
         >
           {atualizar.isPending ? 'Salvando...' : 'Salvar correção'}

@@ -3,10 +3,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { cardVariants } from '@/components/dashboard/MetricCard';
-import {
-  CONFIG_ENTRADA_CARD_GLOBAL,
-  atrasoEntradaCardGlobal,
-} from '@/components/ui/entradaGlobal';
+import { CONFIG_ENTRADA_CARD_GLOBAL, atrasoEntradaCardGlobal } from '@/components/ui/entradaGlobal';
 import { HEADER_REVEAL } from '../organograma/organogramaHeaderReveal';
 
 /**
@@ -46,8 +43,7 @@ describe('organogramaHeaderReveal', () => {
   it('fecha a cascata do cabeçalho no compasso dos KPIs (último slot + 520ms)', () => {
     // "Recolher tudo" é o último item: o fim dele É o fim da cascata.
     const ultimo = cardVariants.visible(HEADER_REVEAL.recolherTudo);
-    const fim = atrasoEntradaCardGlobal(HEADER_REVEAL.recolherTudo) +
-      CONFIG_ENTRADA_CARD_GLOBAL.duracaoMs / 1000;
+    const fim = atrasoEntradaCardGlobal(HEADER_REVEAL.recolherTudo) + CONFIG_ENTRADA_CARD_GLOBAL.duracaoMs / 1000;
     expect(ultimo.transition.delay + ultimo.transition.duration).toBeCloseTo(fim, 5);
   });
 

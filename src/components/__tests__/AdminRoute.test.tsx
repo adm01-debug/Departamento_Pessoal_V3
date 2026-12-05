@@ -56,7 +56,13 @@ describe('AdminRoute', () => {
   });
 
   it('shows access denied when user is not admin', () => {
-    mockUseAuth.mockReturnValue({ user: { id: '1' }, isReady: true, loading: false, isAdmin: false, rolesStatus: 'success' });
+    mockUseAuth.mockReturnValue({
+      user: { id: '1' },
+      isReady: true,
+      loading: false,
+      isAdmin: false,
+      rolesStatus: 'success',
+    });
     renderRoute(
       <AdminRoute>
         <div>admin content</div>
@@ -104,7 +110,13 @@ describe('AdminRoute', () => {
   // QA-216: `isReady` só quer dizer "sessão resolvida". Enquanto os papéis não
   // chegam, o admin legítimo não pode ver "Acesso Restrito" (o piscar).
   it('QA-216: espera os papéis resolverem em vez de negar', () => {
-    mockUseAuth.mockReturnValue({ user: { id: '1' }, isReady: true, loading: false, isAdmin: false, rolesStatus: 'loading' });
+    mockUseAuth.mockReturnValue({
+      user: { id: '1' },
+      isReady: true,
+      loading: false,
+      isAdmin: false,
+      rolesStatus: 'loading',
+    });
     renderRoute(
       <AdminRoute>
         <div>admin content</div>
@@ -118,8 +130,12 @@ describe('AdminRoute', () => {
   // perdeu o acesso e não tem como saber que foi erro técnico.
   it('QA-216: falha técnica mostra erro de verificação, não Acesso Restrito', () => {
     mockUseAuth.mockReturnValue({
-      user: { id: '1' }, isReady: true, loading: false, isAdmin: false,
-      rolesStatus: 'error', rolesError: 'timeout',
+      user: { id: '1' },
+      isReady: true,
+      loading: false,
+      isAdmin: false,
+      rolesStatus: 'error',
+      rolesError: 'timeout',
     });
     renderRoute(
       <AdminRoute>
@@ -131,7 +147,13 @@ describe('AdminRoute', () => {
   });
 
   it('QA-216: admin com papéis resolvidos entra', async () => {
-    mockUseAuth.mockReturnValue({ user: { id: '1' }, isReady: true, loading: false, isAdmin: true, rolesStatus: 'success' });
+    mockUseAuth.mockReturnValue({
+      user: { id: '1' },
+      isReady: true,
+      loading: false,
+      isAdmin: true,
+      rolesStatus: 'success',
+    });
     renderRoute(
       <AdminRoute>
         <div>admin content</div>

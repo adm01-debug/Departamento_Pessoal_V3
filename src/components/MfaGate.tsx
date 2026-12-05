@@ -94,9 +94,7 @@ export function ErroVerificacaoPermissao({ permission, detalhe }: { permission: 
 export function MfaGate({ children }: { children: React.ReactNode }) {
   const { user, isReady } = useAuth();
   const navigate = useNavigate();
-  const [mfaState, setMfaState] = useState<MfaState>(
-    bypassMfaAtivo() ? 'verified' : 'checking'
-  );
+  const [mfaState, setMfaState] = useState<MfaState>(bypassMfaAtivo() ? 'verified' : 'checking');
   const [factorId, setFactorId] = useState('');
   const [totpCode, setTotpCode] = useState('');
   const [challengeLoading, setChallengeLoading] = useState(false);

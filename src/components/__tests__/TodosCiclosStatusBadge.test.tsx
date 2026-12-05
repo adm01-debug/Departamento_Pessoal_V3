@@ -17,7 +17,8 @@ import { render, screen } from '@testing-library/react';
  * `DesempenhoEntradaCascade.test.tsx` / `DesempenhoBarrasProgresso.test.tsx`.
  */
 vi.mock('framer-motion', () => {
-  const capturar = (Tag: any) =>
+  const capturar =
+    (Tag: any) =>
     ({ children, initial, animate, transition, style, ...rest }: any) => (
       <Tag data-initial={JSON.stringify(initial)} style={style} {...rest}>
         {children}
@@ -31,10 +32,9 @@ vi.mock('framer-motion', () => {
       p: capturar('p'),
       tr: capturar('tr'),
       li: capturar('li'),
-      create: (Component: any) =>
-        ({ children, custom, variants, initial, animate, ...rest }: any) => (
-          <Component {...rest}>{children}</Component>
-        ),
+      create:
+        (Component: any) =>
+        ({ children, custom, variants, initial, animate, ...rest }: any) => <Component {...rest}>{children}</Component>,
     },
     AnimatePresence: ({ children }: any) => children,
     useReducedMotion: () => false,

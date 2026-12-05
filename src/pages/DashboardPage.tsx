@@ -109,7 +109,10 @@ function useDashboardStats(enabled: boolean) {
           .gte('data_inicio', now.toISOString())
           .lte('data_inicio', em30Dias)
           .then((r) => unwrapCount(r, 'dashboard:feriasPendentes')),
-        supabase.from('banco_horas').select('horas, tipo').then((r) => unwrap(r, 'dashboard:bancoHoras')),
+        supabase
+          .from('banco_horas')
+          .select('horas, tipo')
+          .then((r) => unwrap(r, 'dashboard:bancoHoras')),
         supabase
           .from('admissoes')
           .select('id', { count: 'exact', head: true })
@@ -407,7 +410,12 @@ export default function DashboardPage() {
   const { user, isAdmin } = useAuth();
   const { empresaAtualId } = useRealtimeDashboard();
   const isAuthenticated = !!user;
-  const { data: stats, isLoading: loadingStats, isError: erroStats, refetch: refetchStats } = useDashboardStats(isAuthenticated);
+  const {
+    data: stats,
+    isLoading: loadingStats,
+    isError: erroStats,
+    refetch: refetchStats,
+  } = useDashboardStats(isAuthenticated);
   const { data: pendencias, isLoading: loadingPendencias } = usePendencias(isAuthenticated);
   // Mesma queryKey ['morning-briefing', empresaId] que o MorningBriefing ja usa:
   // o react-query deduplica, entao nao ha requisicao nova.
@@ -452,7 +460,7 @@ export default function DashboardPage() {
       <DashboardHeader greeting={greeting} isLoading={loadingStats} onRefresh={() => refetchStats()} />
 
       {/* 2. KPIs Primários — métricas críticas no topo */}
-      <div {...propsGrupoEntradaDashboard("kpi")} className="grid shrink-0 gap-3 grid-cols-1 sm:grid-cols-5">
+      <div {...propsGrupoEntradaDashboard('kpi')} className="grid shrink-0 gap-3 grid-cols-1 sm:grid-cols-5">
         {loadingStats ? (
           Array(4)
             .fill(0)

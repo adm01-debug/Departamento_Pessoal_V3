@@ -122,11 +122,7 @@ export function AnalyticsOrigens({ origens, index }: { origens: OrigemRanking[];
                     {origem.percentual.toFixed(1).replace('.', ',')}%
                   </span>
                 </div>
-                <span
-                  aria-hidden
-                  className={`ml-8 mt-1 flex-[1.15] ${TRILHA_BARRA_INLINE}`}
-                  data-trilho-origem
-                >
+                <span aria-hidden className={`ml-8 mt-1 flex-[1.15] ${TRILHA_BARRA_INLINE}`} data-trilho-origem>
                   {/* Cresce com a cascata da referência ("Amplitude de Liderança"). */}
                   <PreenchimentoBarraAnalytics
                     percentual={Math.min(100, Math.max(2, origem.percentual))}

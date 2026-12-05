@@ -34,7 +34,13 @@ vi.mock('@/components/ui/date-picker', () => ({
 
 import FeriadosPage from '../FeriadosPage';
 
-const FERIADO_DA_EMPRESA = { id: 'f-1', descricao: 'Aniversário da cidade', data: '2026-03-10', tipo: 'municipal', empresa_id: 'emp-1' };
+const FERIADO_DA_EMPRESA = {
+  id: 'f-1',
+  descricao: 'Aniversário da cidade',
+  data: '2026-03-10',
+  tipo: 'municipal',
+  empresa_id: 'emp-1',
+};
 const FERIADO_NACIONAL = { id: 'f-2', descricao: 'Natal', data: '2026-12-25', tipo: 'nacional', empresa_id: null };
 
 function queryResult(data: unknown[]) {

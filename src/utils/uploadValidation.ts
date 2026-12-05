@@ -15,10 +15,28 @@ const ALLOWED_DOCUMENT_TYPES = new Set([
 ]);
 
 const DANGEROUS_EXTENSIONS = new Set([
-  'exe', 'bat', 'cmd', 'com', 'msi', 'scr', 'pif',
-  'js', 'vbs', 'wsf', 'ps1', 'sh', 'bash',
-  'php', 'asp', 'aspx', 'jsp', 'cgi',
-  'svg', 'html', 'htm', 'xhtml',
+  'exe',
+  'bat',
+  'cmd',
+  'com',
+  'msi',
+  'scr',
+  'pif',
+  'js',
+  'vbs',
+  'wsf',
+  'ps1',
+  'sh',
+  'bash',
+  'php',
+  'asp',
+  'aspx',
+  'jsp',
+  'cgi',
+  'svg',
+  'html',
+  'htm',
+  'xhtml',
 ]);
 
 /**

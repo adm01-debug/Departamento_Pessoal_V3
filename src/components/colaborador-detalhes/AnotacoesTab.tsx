@@ -107,8 +107,8 @@ export function AnotacoesTab({ colaboradorId }: { colaboradorId: string }) {
                       size="sm"
                       onClick={() => {
                         if (confirm('Excluir anotação?')) {
-                            void excluir.mutateAsync(a.id).catch(() => {});
-                          }
+                          void excluir.mutateAsync(a.id).catch(() => {});
+                        }
                       }}
                     >
                       <Trash2 className="h-3 w-3 text-destructive" />

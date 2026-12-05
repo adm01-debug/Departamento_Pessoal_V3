@@ -67,15 +67,9 @@ const visivelPara = (indice: number) =>
   };
 
 const cssDoApp = fs.readFileSync(path.resolve(process.cwd(), 'src/index.css'), 'utf8');
-const paginaDoDashboard = fs.readFileSync(
-  path.resolve(process.cwd(), 'src/pages/DashboardPage.tsx'),
-  'utf8'
-);
+const paginaDoDashboard = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/DashboardPage.tsx'), 'utf8');
 /** Fonte do Dashboard Executivo — a rota onde o conteúdo esperava os KPIs. */
-const paginaExecutiva = fs.readFileSync(
-  path.resolve(process.cwd(), 'src/pages/DashboardExecutivoPage.tsx'),
-  'utf8'
-);
+const paginaExecutiva = fs.readFileSync(path.resolve(process.cwd(), 'src/pages/DashboardExecutivoPage.tsx'), 'utf8');
 
 describe('entrada dos cards dos dashboards', () => {
   it('começa 14px abaixo e transparente, termina exatamente na posição original', () => {
@@ -151,9 +145,7 @@ describe('entrada dos cards dos dashboards', () => {
     expect(propsEscopoEntradaDashboard).toEqual({
       'data-entrada-escopo': 'dashboard-principal',
     });
-    expect(cssDoApp).toContain(
-      `[data-entrada-escopo='${ESCOPO_ENTRADA_DASHBOARD}'] .animate-squash`
-    );
+    expect(cssDoApp).toContain(`[data-entrada-escopo='${ESCOPO_ENTRADA_DASHBOARD}'] .animate-squash`);
   });
 
   it('o keyframes do CSS usa os MESMOS números do TS (14px, 520ms) e não tem scale', () => {
@@ -301,9 +293,7 @@ describe('entrada dos cards dos dashboards', () => {
     });
 
     it('o teto de slots impede uma aba longa de esperar mais de ~1,4s para começar', () => {
-      expect(atrasoDoSlot(999) * 1000).toBe(
-        MAX_SLOT_ENTRADA_CARD_GLOBAL * CONFIG_ENTRADA_CARD_GLOBAL.intervaloMs
-      );
+      expect(atrasoDoSlot(999) * 1000).toBe(MAX_SLOT_ENTRADA_CARD_GLOBAL * CONFIG_ENTRADA_CARD_GLOBAL.intervaloMs);
       expect(atrasoDoSlot(999)).toBeLessThan(1.4);
       // E o fim da entrada (último slot + duração) cabe em ~2s.
       expect(atrasoDoSlot(999) + CONFIG_ENTRADA_CARD_GLOBAL.duracaoMs / 1000).toBeLessThan(2);
@@ -494,4 +484,3 @@ describe('entrada dos cards dos dashboards', () => {
     expect(global.transition.delay).toBeCloseTo(0.12, 5);
   });
 });
-

@@ -49,14 +49,7 @@ interface ChipFiltroAuditoriaProps {
   onClick: () => void;
 }
 
-export function ChipFiltroAuditoria({
-  label,
-  total,
-  tema,
-  ponto,
-  ativo,
-  onClick,
-}: ChipFiltroAuditoriaProps) {
+export function ChipFiltroAuditoria({ label, total, tema, ponto, ativo, onClick }: ChipFiltroAuditoriaProps) {
   return (
     <button
       type="button"
@@ -78,9 +71,7 @@ export function ChipFiltroAuditoria({
         ativo && cn(tema.glow, tema.bordaAtiva, tema.fundoAtivo, tema.textoAtivo)
       )}
     >
-      {ponto && (
-        <span aria-hidden data-ponto="" className={cn('h-1.5 w-1.5 shrink-0 rounded-full', ponto)} />
-      )}
+      {ponto && <span aria-hidden data-ponto="" className={cn('h-1.5 w-1.5 shrink-0 rounded-full', ponto)} />}
       {label}
       <span
         data-contador=""

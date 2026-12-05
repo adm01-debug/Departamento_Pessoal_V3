@@ -164,11 +164,7 @@ export const pontoService = {
     return data || [];
   },
 
-  async validarBiometria(
-    batidaId: string,
-    colaboradorId: string,
-    fotoBase64: string
-  ): Promise<ValidacaoBiometria> {
+  async validarBiometria(batidaId: string, colaboradorId: string, fotoBase64: string): Promise<ValidacaoBiometria> {
     const { data, error } = await supabase.functions.invoke<ValidacaoBiometria>('validar-biometria', {
       body: { batidaId, colaboradorId, fotoBase64 },
     });

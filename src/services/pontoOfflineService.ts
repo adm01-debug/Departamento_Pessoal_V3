@@ -447,7 +447,13 @@ export const pontoOfflineService = {
     const db = await pontoOfflineService.openDB();
     const id = crypto.randomUUID();
     const hash = registro.hash || pontoOfflineService.generateIntegrityHash(registro);
-    const entryWithId: OfflineRegistro = { ...registro, id, hash, criado_em: registro.criado_em || new Date().toISOString(), tentativas: registro.tentativas ?? 0 };
+    const entryWithId: OfflineRegistro = {
+      ...registro,
+      id,
+      hash,
+      criado_em: registro.criado_em || new Date().toISOString(),
+      tentativas: registro.tentativas ?? 0,
+    };
 
     // Armazenar foto no IndexedDB se existir (sem limite prático de tamanho)
     if (registro.foto_base64) {

@@ -321,9 +321,7 @@ describe('QA 314 (CEN-23) — fila offline é fatidada em lotes de 100', () => {
     const r = await pontoOfflineService.syncOfflineQueue();
 
     expect(invoke).toHaveBeenCalledTimes(3);
-    const tamanhos = invoke.mock.calls.map(
-      (c) => (c[1] as { body: { registros: unknown[] } }).body.registros.length
-    );
+    const tamanhos = invoke.mock.calls.map((c) => (c[1] as { body: { registros: unknown[] } }).body.registros.length);
     expect(tamanhos).toEqual([100, 100, 50]);
     expect(r.synced).toBe(250);
     expect(r.errors).toBe(0);

@@ -69,7 +69,11 @@ export function EpiCategoryChart({ epis }: CategoryChartProps) {
                           className={`h-full rounded-full ${cat.color}`}
                           initial={{ width: 0 }}
                           animate={{ width: `${pct}%` }}
-                          transition={{ delay: 0.2 + i * 0.08, duration: BARRA_PROGRESSO_DURACAO_S, ease: BARRA_PROGRESSO_EASE }}
+                          transition={{
+                            delay: 0.2 + i * 0.08,
+                            duration: BARRA_PROGRESSO_DURACAO_S,
+                            ease: BARRA_PROGRESSO_EASE,
+                          }}
                         />
                       </div>
                     </div>
