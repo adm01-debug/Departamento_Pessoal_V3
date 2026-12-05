@@ -7,6 +7,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { EmptyList } from '@/components/ui/empty-state';
 import { Spinner } from '@/components/ui/spinner';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import {
   Dialog,
@@ -437,15 +438,22 @@ export default function DocumentosPage() {
                         >
                           <Download className="h-4 w-4" />
                         </Button>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="rounded-xl hover:bg-destructive/10"
-                          onClick={() => deleteMutation.mutate(doc)}
-                          title="Excluir"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
+                        <ConfirmDialog
+                          trigger={
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              className="rounded-xl hover:bg-destructive/10"
+                              title="Excluir"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          }
+                          titulo="Excluir documento?"
+                          descricao={`"${doc.nome || doc.nome_arquivo || 'Documento'}" sai da lista e o arquivo é apagado do cofre. Esta ação não pode ser desfeita.`}
+                          onConfirm={() => deleteMutation.mutate(doc)}
+                          pendente={deleteMutation.isPending}
+                        />
                       </div>
                     </TableCell>
                   </TableRow>

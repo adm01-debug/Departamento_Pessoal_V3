@@ -13,6 +13,7 @@ export * from './dialog';
 export * from './dropdown-menu';
 export * from './tabs';
 export * from './alert-dialog';
+export * from './confirm-dialog';
 export * from './toaster';
 export * from './toast';
 export * from './tooltip';
