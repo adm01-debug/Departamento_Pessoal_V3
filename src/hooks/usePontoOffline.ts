@@ -14,7 +14,7 @@ export function usePontoOffline() {
   const [isSyncing, setIsSyncing] = useState(false);
 
   const updateSize = useCallback(() => {
-    setQueueSize(pontoOfflineService.getQueueSize());
+    void pontoOfflineService.getQueueSize().then(setQueueSize);
   }, []);
 
   useEffect(() => {
