@@ -8,7 +8,10 @@ import { render, screen } from '@testing-library/react';
  *  3. quando ligado, o card deixa explícito que o número é simulado.
  */
 
-const estado = vi.hoisted(() => ({ mockAtivo: false, valor: null as null | { percent: number; label: string; tone: string; tinta: string; hint: string } }));
+const estado = vi.hoisted(() => ({
+  mockAtivo: false,
+  valor: null as null | { percent: number; label: string; tone: string; tinta: string; hint: string },
+}));
 
 vi.mock('@/components/avaliacao/pdiProgressoMock', () => ({
   MOCK_PROGRESSO_PDI_ATIVO: estado.mockAtivo,
@@ -21,7 +24,9 @@ import { derivarPdi, type ColaboradorPdi } from '@/components/avaliacao/pdiComum
 const AGORA = new Date('2026-06-15T12:00:00').getTime();
 
 function item(progresso: number | null) {
-  const colaboradores: ColaboradorPdi[] = [{ id: 'c1', nome_completo: 'Carlos Lima', cargo: 'Dev', departamento: 'TI', foto_url: null }];
+  const colaboradores: ColaboradorPdi[] = [
+    { id: 'c1', nome_completo: 'Carlos Lima', cargo: 'Dev', departamento: 'TI', foto_url: null },
+  ];
   return derivarPdi(
     {
       id: 'p1',
@@ -45,7 +50,13 @@ function item(progresso: number | null) {
 describe('PdiCard — mock visual de progresso', () => {
   it('mostra o progresso REAL do banco quando o plano já está acompanhado', () => {
     estado.mockAtivo = true;
-    estado.valor = { percent: 75, label: '75% concluído', tone: 'bg-primary', tinta: 'text-primary', hint: 'andamento simulado' };
+    estado.valor = {
+      percent: 75,
+      label: '75% concluído',
+      tone: 'bg-primary',
+      tinta: 'text-primary',
+      hint: 'andamento simulado',
+    };
     render(<PdiCard item={item(30)} />);
     expect(screen.getByText('30%')).toBeInTheDocument();
     expect(screen.queryByText('75%')).not.toBeInTheDocument();
@@ -53,7 +64,13 @@ describe('PdiCard — mock visual de progresso', () => {
 
   it('com o mock ligado e o plano sem progresso, exibe o valor simulado e o rótulo de simulação', () => {
     estado.mockAtivo = true;
-    estado.valor = { percent: 75, label: '75% concluído', tone: 'bg-primary', tinta: 'text-primary', hint: 'andamento simulado' };
+    estado.valor = {
+      percent: 75,
+      label: '75% concluído',
+      tone: 'bg-primary',
+      tinta: 'text-primary',
+      hint: 'andamento simulado',
+    };
     render(<PdiCard item={item(null)} />);
     expect(screen.getByText('75%')).toBeInTheDocument();
     expect(screen.getByText('andamento simulado')).toBeInTheDocument();
