@@ -86,7 +86,7 @@ export function FolhaKPIs({ resumo, isLoading }: FolhaKPIsProps) {
       <FolhaKPI title="IRRF Retido" value={resumo?.irrf || 0} icon={Receipt}
         gradient="from-warning to-warning/70" index={5}
         tooltip="Imposto de Renda Retido na Fonte (IRRF)" />
-      <FolhaKPI title="Custo Empresa" value={resumo?.custoTotalEmpresa || (resumo?.totalProventos || 0) * 1.358} icon={DollarSign}
+      <FolhaKPI title="Custo Empresa" value={resumo?.custoTotalEmpresa ?? 0} icon={DollarSign}
         gradient="from-purple-500 to-indigo-600" index={6}
         tooltip="Custo real estimado (Bruto + Encargos + Provisões 1/12)" />
     </div>

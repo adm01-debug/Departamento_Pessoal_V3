@@ -1,3 +1,5 @@
+import { aliquotasPatronais, type EncargosEmpresa } from '@/lib/encargosPatronais';
+
 export interface FolhaItemResumo {
   folha_id: string;
   total_proventos: number | null;
@@ -37,7 +39,10 @@ const sum = (items: FolhaItemResumo[], key: keyof FolhaItemResumo): number =>
  * header. Keeping this pure prevents a relationship filter from accidentally
  * aggregating item rows outside the selected empresa/competência.
  */
-export function buildFolhaResumo(folha: FolhaCabecalhoResumo | null): FolhaResumo {
+export function buildFolhaResumo(
+  folha: FolhaCabecalhoResumo | null,
+  empresa?: EncargosEmpresa | null
+): FolhaResumo {
   const items = folha?.folha_itens ?? [];
   const colaboradores = items.length;
   const totalProventos = sum(items, 'total_proventos');
@@ -56,7 +61,10 @@ export function buildFolhaResumo(folha: FolhaCabecalhoResumo | null): FolhaResum
     fgts,
     irrf,
     liquido: totalProventos - totalDescontos,
-    custoTotalEmpresa: totalProventos + totalProventos * 0.278 + fgts,
+    // Etapa 107 / item folha-paga-0327: a alíquota vem do cadastro da empresa
+    // (regime, RAT, FAP, terceiros) em vez dos 27,8% fixos de antes.
+    custoTotalEmpresa:
+      totalProventos + totalProventos * aliquotasPatronais(empresa).total + fgts,
     status: {
       ponto: hasData ? 'importado' : 'pendente',
       lancamentos: hasData ? 'conferido' : 'pendente',
