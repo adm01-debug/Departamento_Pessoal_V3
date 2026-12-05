@@ -77,20 +77,20 @@ export default function PontoKioskPage() {
       loggerService.error('Erro na sincronização do quiosque', {}, e instanceof Error ? e : new Error(String(e)));
     } finally {
       setIsSyncing(false);
-      setOfflineQueueSize(pontoOfflineService.getQueueSize());
+      void pontoOfflineService.getQueueSize().then(setOfflineQueueSize);
     }
   }, [isSyncing]);
 
   useOnMount(() => {
-    setOfflineQueueSize(pontoOfflineService.getQueueSize());
+    void pontoOfflineService.getQueueSize().then(setOfflineQueueSize);
   });
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setOfflineQueueSize(pontoOfflineService.getQueueSize());
-      if (navigator.onLine && !isSyncing && pontoOfflineService.getQueueSize() > 0) {
-        handleSync();
-      }
+      void pontoOfflineService.getQueueSize().then((tamanho) => {
+        setOfflineQueueSize(tamanho);
+        if (navigator.onLine && !isSyncing && tamanho > 0) handleSync();
+      });
     }, 10000);
     return () => clearInterval(interval);
   }, [isSyncing, handleSync]);
@@ -270,7 +270,7 @@ export default function PontoKioskPage() {
       toast.error(safeErrorMessage(e, 'Erro ao registrar ponto.'));
     } finally {
       setLoading(false);
-      setOfflineQueueSize(pontoOfflineService.getQueueSize());
+      void pontoOfflineService.getQueueSize().then(setOfflineQueueSize);
     }
   };
 

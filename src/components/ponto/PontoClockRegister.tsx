@@ -97,12 +97,12 @@ export function PontoClockRegister({
       loggerService.error('Erro na sincronização automática', {}, e instanceof Error ? e : new Error(String(e)));
     } finally {
       setIsSyncing(false);
-      setOfflineQueueSize(pontoOfflineService.getQueueSize());
+      void pontoOfflineService.getQueueSize().then(setOfflineQueueSize);
     }
   }, [isSyncing]);
 
   useOnMount(() => {
-    setOfflineQueueSize(pontoOfflineService.getQueueSize());
+    void pontoOfflineService.getQueueSize().then(setOfflineQueueSize);
     if (navigator.onLine) {
       handleSync();
     }
@@ -110,7 +110,7 @@ export function PontoClockRegister({
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setOfflineQueueSize(pontoOfflineService.getQueueSize());
+      void pontoOfflineService.getQueueSize().then(setOfflineQueueSize);
     }, 5000);
     return () => {
       clearInterval(interval);
@@ -267,14 +267,14 @@ export function PontoClockRegister({
 
       await pontoOfflineService.queueRegistro({
         ...hashPayload,
-        hash: pontoOfflineService.generateIntegrityHash(hashPayload),
+        hash: await pontoOfflineService.generateIntegrityHash(hashPayload),
       });
 
       setScanProgress(100);
       toast.warning(`Ponto registrado em modo OFFLINE. Será sincronizado quando a conexão voltar.`, {
         icon: <WifiOff className="h-4 w-4" />,
       });
-      setOfflineQueueSize(pontoOfflineService.getQueueSize());
+      void pontoOfflineService.getQueueSize().then(setOfflineQueueSize);
     } catch (e: unknown) {
       toast.error(safeErrorMessage(e, 'Erro no registro offline.'));
     }

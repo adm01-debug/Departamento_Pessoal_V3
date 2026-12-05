@@ -34,8 +34,8 @@ import {
 } from '../pontoOfflineService';
 
 describe('pontoOfflineService.generateIntegrityHash', () => {
-  it('returns a non-empty string', () => {
-    const hash = pontoOfflineService.generateIntegrityHash({
+  it('returns a non-empty string', async () => {
+    const hash = await pontoOfflineService.generateIntegrityHash({
       empresa_id: 'e1',
       colaborador_id: 'c1',
       timestamp: '2024-07-24T08:00:00Z',
@@ -46,27 +46,27 @@ describe('pontoOfflineService.generateIntegrityHash', () => {
     expect(hash.length).toBeGreaterThan(0);
   });
 
-  it('is deterministic for the same input', () => {
+  it('is deterministic for the same input', async () => {
     const data = {
       colaborador_id: 'c1',
       timestamp: '2024-07-24T08:00:00Z',
       tipo: 'entrada',
       dispositivoId: 'dev-1',
     } as const;
-    expect(pontoOfflineService.generateIntegrityHash({ empresa_id: 'e1', ...data })).toBe(
-      pontoOfflineService.generateIntegrityHash({ empresa_id: 'e1', ...data })
+    expect(await pontoOfflineService.generateIntegrityHash({ empresa_id: 'e1', ...data })).toBe(
+      await pontoOfflineService.generateIntegrityHash({ empresa_id: 'e1', ...data })
     );
   });
 
-  it('differs for different inputs', () => {
-    const h1 = pontoOfflineService.generateIntegrityHash({
+  it('differs for different inputs', async () => {
+    const h1 = await pontoOfflineService.generateIntegrityHash({
       empresa_id: 'e1',
       colaborador_id: 'c1',
       timestamp: '2024-01-01T08:00:00Z',
       tipo: 'entrada',
       dispositivoId: 'd1',
     });
-    const h2 = pontoOfflineService.generateIntegrityHash({
+    const h2 = await pontoOfflineService.generateIntegrityHash({
       empresa_id: 'e2',
       colaborador_id: 'c2',
       timestamp: '2024-01-01T08:00:00Z',
@@ -76,8 +76,8 @@ describe('pontoOfflineService.generateIntegrityHash', () => {
     expect(h1).not.toBe(h2);
   });
 
-  it('produces a SHA-256 hex string (64 chars)', () => {
-    const hash = pontoOfflineService.generateIntegrityHash({
+  it('produces a SHA-256 hex string (64 chars)', async () => {
+    const hash = await pontoOfflineService.generateIntegrityHash({
       empresa_id: 'e1',
       colaborador_id: 'c1',
       timestamp: '2024-07-24T08:00:00Z',
@@ -97,13 +97,13 @@ describe('pontoOfflineService.getQueueSize', () => {
     localStorage.clear();
   });
 
-  it('returns 0 when localStorage is empty', () => {
-    expect(pontoOfflineService.getQueueSize()).toBe(0);
+  it('returns 0 when localStorage is empty', async () => {
+    expect(await pontoOfflineService.getQueueSize()).toBe(0);
   });
 
-  it('returns 0 on corrupted data', () => {
+  it('returns 0 on corrupted data', async () => {
     localStorage.setItem('ponto_offline_queue', 'not-valid-encrypted-data');
-    expect(pontoOfflineService.getQueueSize()).toBe(0);
+    expect(await pontoOfflineService.getQueueSize()).toBe(0);
   });
 });
 
@@ -155,7 +155,7 @@ describe('pontoOfflineService.queueRegistro', () => {
     const entry = await pontoOfflineService.queueRegistro(baseReg);
     expect(entry.id).toBeTruthy();
     expect(entry.hash).toMatch(/^[0-9a-f]{64}$/);
-    expect(pontoOfflineService.getQueueSize()).toBe(1);
+    expect(await pontoOfflineService.getQueueSize()).toBe(1);
     expect(spy).toHaveBeenCalled();
     window.removeEventListener('ponto-offline-updated', spy);
   });
@@ -172,7 +172,7 @@ describe('pontoOfflineService.queueRegistro', () => {
     });
     expect(entry.foto_base64).toBeNull();
     expect(entry.has_photo_in_idb).toBe(true);
-    expect(pontoOfflineService.getQueueSize()).toBe(1);
+    expect(await pontoOfflineService.getQueueSize()).toBe(1);
   });
 });
 
@@ -205,7 +205,7 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
     await pontoOfflineService.queueRegistro(baseReg);
     const r = await pontoOfflineService.syncOfflineQueue();
     expect(r).toEqual({ synced: 1, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 });
-    expect(pontoOfflineService.getQueueSize()).toBe(0);
+    expect(await pontoOfflineService.getQueueSize()).toBe(0);
   });
 
   it('falha de comunicação: errors = tamanho da fila e fila preservada', async () => {
@@ -213,7 +213,7 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
     (await mockInvoke()).mockResolvedValueOnce({ data: null, error: { message: 'offline' } });
     const r = await pontoOfflineService.syncOfflineQueue();
     expect(r).toEqual({ synced: 0, errors: 1, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 });
-    expect(pontoOfflineService.getQueueSize()).toBe(1);
+    expect(await pontoOfflineService.getQueueSize()).toBe(1);
   });
 
   it('details: mantém na fila apenas os registros que falharam', async () => {
@@ -229,7 +229,7 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
     });
     const r = await pontoOfflineService.syncOfflineQueue();
     expect(r).toEqual({ synced: 1, errors: 1, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 });
-    expect(pontoOfflineService.getQueueSize()).toBe(1);
+    expect(await pontoOfflineService.getQueueSize()).toBe(1);
     expect([a.id, b.id]).toHaveLength(2);
   });
 
@@ -241,7 +241,7 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
     });
     const r = await pontoOfflineService.syncOfflineQueue();
     expect(r).toEqual({ synced: 0, errors: 0, recusadasRelogio: 1, foraDaJanela: 0, retroativas: 0 });
-    expect(pontoOfflineService.getQueueSize()).toBe(0);
+    expect(await pontoOfflineService.getQueueSize()).toBe(0);
     expect(avisoRecusaRelogio(1)).toContain('relógio da unidade');
   });
 
@@ -260,7 +260,7 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
     const r = await pontoOfflineService.syncOfflineQueue();
     expect(r).toEqual({ synced: 0, errors: 0, recusadasRelogio: 0, foraDaJanela: 1, retroativas: 0 });
     // Recusa definitiva não volta para a fila: reenviar nunca passaria.
-    expect(pontoOfflineService.getQueueSize()).toBe(0);
+    expect(await pontoOfflineService.getQueueSize()).toBe(0);
     expect(avisoBatidaForaDaJanela(1)).toContain('fora do prazo aceito');
   });
 
@@ -278,7 +278,7 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
     });
     const r = await pontoOfflineService.syncOfflineQueue();
     expect(r).toEqual({ synced: 1, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 1 });
-    expect(pontoOfflineService.getQueueSize()).toBe(0);
+    expect(await pontoOfflineService.getQueueSize()).toBe(0);
     expect(avisoBatidaRetroativa(1)).toContain('conferência do RH');
   });
 
@@ -299,7 +299,7 @@ describe('pontoOfflineService.syncOfflineQueue — caminhos de sincronização',
       };
     });
     await pontoOfflineService.syncOfflineQueue();
-    expect(pontoOfflineService.getQueueSize()).toBe(1);
+    expect(await pontoOfflineService.getQueueSize()).toBe(1);
   });
 });
 
@@ -325,7 +325,7 @@ describe('QA 314 (CEN-23) — fila offline é fatidada em lotes de 100', () => {
     expect(tamanhos).toEqual([100, 100, 50]);
     expect(r.synced).toBe(250);
     expect(r.errors).toBe(0);
-    expect(pontoOfflineService.getQueueSize()).toBe(0);
+    expect(await pontoOfflineService.getQueueSize()).toBe(0);
   });
 
   it('falha de transporte na 2ª fatia preserva as fatias não enviadas', async () => {
@@ -349,6 +349,6 @@ describe('QA 314 (CEN-23) — fila offline é fatidada em lotes de 100', () => {
     expect(invoke).toHaveBeenCalledTimes(2);
     expect(r.synced).toBe(100);
     expect(r.errors).toBe(150);
-    expect(pontoOfflineService.getQueueSize()).toBe(150);
+    expect(await pontoOfflineService.getQueueSize()).toBe(150);
   });
 });

@@ -28,7 +28,7 @@ vi.mock('@/services/pontoService', () => ({
 
 vi.mock('@/services/pontoOfflineService', () => ({
   pontoOfflineService: {
-    getQueueSize: vi.fn(() => 0),
+    getQueueSize: vi.fn(async () => 0),
     syncOfflineQueue: vi.fn(async () => ({ synced: 0, errors: 0 })),
     queueRegistro: vi.fn(),
   },
