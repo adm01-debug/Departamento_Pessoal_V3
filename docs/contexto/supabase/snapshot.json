@@ -92057,9 +92057,17 @@
             {
               "file": "supabase/migrations/20261005160000_wave7_audit_fixes.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203160000_admissao_documento_path_por_empresa.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.sql",
+              "hits": 6
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.admissao_marcar_documentos",
@@ -92239,6 +92247,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/admin-usuarios/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261113000000_remediate_rv04_missing_rpcs.sql",
               "hits": 1
             },
@@ -92247,7 +92259,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -92426,11 +92438,19 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/admin-usuarios/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260722101753_35b6be04-0274-4e97-986f-1e45f18286ed.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204090000_admin_remove_user_role.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -92463,9 +92483,17 @@
             {
               "file": "src/pages/ContratacaoPage.tsx",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -93522,6 +93550,10 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/migrations/20261026090000_ciclos_exclusao_autorizada.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261027090000_ninebox_reconciliacao_incremental.sql",
               "hits": 1
             },
@@ -93530,7 +93562,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -94096,9 +94128,13 @@
             {
               "file": "supabase/migrations/20260711145433_9ec8a43a-f6a7-47f9-a876-6c6788f8701d.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203231000_revoke_insert_telemetria_antifraude.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -94354,9 +94390,13 @@
             {
               "file": "supabase/migrations/20260712222151_51c839c6-b3da-4861-afdc-3000fbbfcd7e.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204100000_cron_desduplicacao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -94654,6 +94694,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20260724130000_codex_p1_function_overload_and_auth_gap.sql",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260724130004_codex_p1_function_overload_and_auth_gap.sql",
               "hits": 1
             },
@@ -94678,7 +94722,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -94756,11 +94800,15 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20260724130000_codex_p1_function_overload_and_auth_gap.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20260724130004_codex_p1_function_overload_and_auth_gap.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -95408,9 +95456,13 @@
             {
               "file": "supabase/migrations/20261019000000_qa3_db_fixes.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [
             "public.decrypt_dados_bancarios_tenant"
@@ -97040,9 +97092,13 @@
             {
               "file": "supabase/migrations/20261014160000_onda4c_review_fixes_empresa_id.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 7,
           "cron": [],
           "db": [
             "public.encrypt_contas_bancarias_fields",
@@ -99342,9 +99398,13 @@
             {
               "file": "supabase/migrations/20260712222818_0ca2a3f1-2171-4072-bfce-14a5714f35e9.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [
@@ -100024,9 +100084,13 @@
             {
               "file": "supabase/migrations/20261125140000_backup_logs_revoke_anon_e_tenant_real.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203340000_colaboradores_leitura_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 28,
+          "code_total_files": 29,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -100708,7 +100772,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 79,
+          "code_total_files": 99,
           "cron": [],
           "db": [
             "public.aplicar_medida_folha_ponto",
@@ -100768,10 +100832,6 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/folha-metrics/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20260711145433_9ec8a43a-f6a7-47f9-a876-6c6788f8701d.sql",
               "hits": 1
             },
@@ -100780,7 +100840,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -101087,7 +101147,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 84,
+          "code_total_files": 86,
           "cron": [],
           "db": [
             "public._is_admin_bypass",
@@ -101863,7 +101923,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 79,
+          "code_total_files": 82,
           "cron": [],
           "db": [
             "public.admin_associar_usuario_empresa",
@@ -102172,6 +102232,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20261005010000_onboarding_audit_trigger.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261117170100_onboarding_audit_trigger.sql",
               "hits": 2
             },
@@ -102180,7 +102244,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [
@@ -103608,9 +103672,13 @@
             {
               "file": "supabase/migrations/20261125140000_backup_logs_revoke_anon_e_tenant_real.sql",
               "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261203340000_colaboradores_leitura_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 29,
+          "code_total_files": 30,
           "cron": [],
           "db": [
             "public.clinicas_proximas",
@@ -103910,6 +103978,10 @@
               "hits": 2
             },
             {
+              "file": "supabase/migrations/20261026090000_ciclos_exclusao_autorizada.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261027090000_ninebox_reconciliacao_incremental.sql",
               "hits": 7
             },
@@ -103934,7 +104006,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 13,
+          "code_total_files": 14,
           "cron": [],
           "db": [
             "public.criar_feedback_seguro",
@@ -104078,9 +104150,17 @@
             {
               "file": "supabase/migrations/20261121222000_batidas_relogio_protecao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203220000_sst_incidentes_extintores_rls_por_empresa.sql",
+              "hits": 12
+            },
+            {
+              "file": "supabase/migrations/20261203340000_colaboradores_leitura_por_papel.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 18,
+          "code_total_files": 20,
           "cron": [],
           "db": [
             "public.bloquear_aprovacao_ponto_sem_rh",
@@ -104249,6 +104329,10 @@
               "hits": 4
             },
             {
+              "file": "supabase/migrations/20260925130000_storage_documentos_delete_tenant_scope.sql",
+              "hits": 3
+            },
+            {
               "file": "supabase/migrations/20261013120000_whatsapp_config_policy_pode_gerir_rh.sql",
               "hits": 3
             },
@@ -104287,13 +104371,9 @@
             {
               "file": "supabase/migrations/20261118223000_whatsapp_config_repoe_policy_admin_rh.sql",
               "hits": 3
-            },
-            {
-              "file": "supabase/migrations/20261119130000_ferias_gestor_update.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 38,
+          "code_total_files": 60,
           "cron": [],
           "db": [
             "public.admin_definir_pin_quiosque",
@@ -104379,9 +104459,13 @@
             {
               "file": "supabase/migrations/20261118223000_whatsapp_config_repoe_policy_admin_rh.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261124090000_pagar_desligamento_etapa_concluido.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 9,
+          "code_total_files": 10,
           "cron": [],
           "db": [
             "public.pagar_desligamento",
@@ -104624,9 +104708,13 @@
             {
               "file": "supabase/migrations/20261123090000_ponto_rep_converter_batidas.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203260000_ponto_rep_processar_dias_por_empresa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.ponto_rep_processar_dias"
@@ -104706,9 +104794,17 @@
             {
               "file": "supabase/migrations/20261123090000_ponto_rep_converter_batidas.verify.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203260000_ponto_rep_processar_dias_por_empresa.sql",
+              "hits": 8
+            },
+            {
+              "file": "supabase/migrations/20261203260000_ponto_rep_processar_dias_por_empresa.verify.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -104855,9 +104951,13 @@
             {
               "file": "supabase/migrations/20260513182833_20a60acc-3e79-4009-bf96-f286bedb9c60.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261203300000_auditoria_logs_mascarar_pii.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [
@@ -105977,9 +106077,13 @@
             {
               "file": "supabase/migrations/20260712222151_51c839c6-b3da-4861-afdc-3000fbbfcd7e.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261204100000_cron_desduplicacao.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -106380,9 +106484,13 @@
             {
               "file": "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261203231000_revoke_insert_telemetria_antifraude.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -106439,9 +106547,13 @@
             {
               "file": "supabase/migrations/20261129140000_fecha_escalada_role_display_lockout.verify.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261203231000_revoke_insert_telemetria_antifraude.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 7,
+          "code_total_files": 8,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -106474,9 +106586,13 @@
             {
               "file": "supabase/functions/auth-login/index.ts",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203231000_revoke_insert_telemetria_antifraude.verify.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -108236,9 +108352,17 @@
             {
               "file": "supabase/migrations/20261121222000_batidas_relogio_protecao.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203240000_sou_o_colaborador_e_espelhos_assinados.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203240000_sou_o_colaborador_e_espelhos_assinados.verify.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 12,
+          "code_total_files": 14,
           "cron": [],
           "db": [
             "public.colaborador_usa_relogio_por_id",
@@ -108651,9 +108775,13 @@
             {
               "file": "supabase/migrations/20261126130000_storage_documentos_admissao_rh_read.verify.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261203160000_admissao_documento_path_por_empresa.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -108706,9 +108834,25 @@
             {
               "file": "supabase/migrations/20261126130000_storage_documentos_admissao_rh_read.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203150000_storage_drop_policies_sem_escopo.sql",
+              "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261203170000_storage_ponto_biometria_escopo.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261203190000_storage_contratacao_curriculos_escopo.sql",
+              "hits": 10
+            },
+            {
+              "file": "supabase/migrations/20261203200000_storage_higiene_buckets.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 6,
+          "code_total_files": 10,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -110380,10 +110524,6 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/validar-biometria/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20260314204312_e1d7f934-fdab-47cd-bbb4-fe652d0db8bd.sql",
               "hits": 4
             },
@@ -110466,9 +110606,13 @@
             {
               "file": "supabase/migrations/20260912204000_p1_admission_esocial_claim.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20260925130000_storage_documentos_delete_tenant_scope.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 38,
+          "code_total_files": 44,
           "cron": [],
           "db": [
             "public.contrato_gerar_token_assinatura",
@@ -110525,9 +110669,17 @@
             {
               "file": "supabase/migrations/20260830000002_plano100_e036_pii_access_logs.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203190000_storage_contratacao_curriculos_escopo.sql",
+              "hits": 6
+            },
+            {
+              "file": "supabase/migrations/20261203200000_storage_higiene_buckets.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -110574,6 +110726,10 @@
               "hits": 18
             },
             {
+              "file": "supabase/migrations/20260724140000_t007_backup_logs_rls.sql",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20260724140001_t007_backup_logs_rls.sql",
               "hits": 2
             },
@@ -110590,15 +110746,31 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20260819000000_p0_fix_user_empresa_id_rls.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20260820000000_p0_fix_auditoria_rpc.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20260821000000_p0_rls_dashboard_audit.sql",
+              "hits": 20
+            },
+            {
               "file": "supabase/migrations/20260912143239_p0_secdef_search_path.sql",
               "hits": 1
             },
             {
               "file": "supabase/migrations/20260912150000_p0_secdef_search_path.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203340000_colaboradores_leitura_por_papel.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 10,
+          "code_total_files": 15,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -111003,9 +111175,13 @@
             {
               "file": "src/pages/PontoKioskPage.tsx",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.verify.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
