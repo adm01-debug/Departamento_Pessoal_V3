@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1b7f2c48b06694497430d1c7ee4c5f3aeb2b3853",
+  "commit": "735202eec3245fb48e72ffc1019de7a5ddc4836a",
   "branch": "main",
-  "data_commit": "2026-12-05T18:49:58-03:00",
+  "data_commit": "2026-12-05T20:16:09-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "735202e",
+    "data": "2026-12-05",
+    "assunto": "fix(seguranca): remove do bundle a secret key do Metabase (#1004)"
+   },
+   {
+    "sha": "5fd903e",
+    "data": "2026-12-05",
+    "assunto": "fix(db): validador da SUPABASE_DB_URL normaliza a senha antes de checar o host (#1002)"
+   },
    {
     "sha": "1b7f2c4",
     "data": "2026-12-05",
@@ -121,16 +131,6 @@
     "sha": "1433a6b",
     "data": "2026-12-03",
     "assunto": "chore(ci): sincroniza action-pins.json com os bumps do Dependabot do grupo actions (#956)"
-   },
-   {
-    "sha": "a5561dc",
-    "data": "2026-12-03",
-    "assunto": "fix: etapas 015, 041, 049 e 079 resgatadas de worktree local (#962)"
-   },
-   {
-    "sha": "de12a7a",
-    "data": "2026-12-03",
-    "assunto": "fix: resgata a protecao da fila de ponto offline de outra sessao (#961)"
    }
   ],
   "arquivos_mudados_7d": 1144,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 129
+    "mudancas": 130
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
@@ -234,12 +234,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
     "mudancas": 9
    },
    {
-    "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
-    "mudancas": 9
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 8
    },
    {
     "arquivo": "src/pages/PontoPage.tsx",
@@ -316,19 +316,19 @@
  "contagens": {
   "arquivos_total": 4869,
   "arquivos_codigo": 2737,
-  "linhas_codigo": 535667,
+  "linhas_codigo": 535607,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 89,
   "componentes": 733,
-  "hooks": 141,
+  "hooks": 140,
   "edge_functions": 71,
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1014,
+  "testes": 1015,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1240,7 +1240,7 @@
   },
   "scripts/tests": {
    "arquivos": 23,
-   "linhas": 2532
+   "linhas": 2558
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -1256,7 +1256,7 @@
   },
   "scripts/validate-canonical-db-url.mjs": {
    "arquivos": 1,
-   "linhas": 107
+   "linhas": 142
   },
   "scripts/validate-plan-50.mjs": {
    "arquivos": 1,
@@ -1336,7 +1336,7 @@
   },
   "src/services": {
    "arquivos": 221,
-   "linhas": 46988
+   "linhas": 46867
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1912,13 +1912,6 @@
    "VITE_GESTAO_MOCK",
    "VITE_HOMOLOG_ORIGEM",
    "VITE_LAYOUT_MOCK",
-   "VITE_METABASE_DASHBOARD_ESOCIAL",
-   "VITE_METABASE_DASHBOARD_FOLHA",
-   "VITE_METABASE_DASHBOARD_PASSIVO",
-   "VITE_METABASE_DASHBOARD_RH",
-   "VITE_METABASE_SECRET_KEY",
-   "VITE_METABASE_SITE_URL",
-   "VITE_METABASE_URL",
    "VITE_MOCK_TRILHA",
    "VITE_NINEBOX_MODO_REAL",
    "VITE_PDI_MOCK",

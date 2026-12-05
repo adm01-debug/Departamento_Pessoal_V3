@@ -9029,9 +9029,6 @@
    "src/types/medidasDisciplinares.ts",
    "src/utils/uploadValidation.ts"
   ],
-  "src/services/metabaseService.ts": [
-   "src/services/loggerService.ts"
-  ],
   "src/services/notificacoesService.ts": [
    "src/integrations/supabase/client.ts",
    "src/schemas/validate.ts"

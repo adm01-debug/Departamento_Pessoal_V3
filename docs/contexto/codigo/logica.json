@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 220,
+ "total": 219,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -9,7 +9,7 @@
   "providers": 1,
   "python": 5,
   "schemas": 26,
-  "services": 108,
+  "services": 107,
   "utils": 47,
   "validators": 1
  },
@@ -4022,7 +4022,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 59,
+   "usado_por": 58,
    "usado_por_modulos": [
     "components",
     "components/afastamentos",
@@ -4084,40 +4084,6 @@
    ],
    "coberto_por_testes": 1,
    "orfao": false
-  },
-  {
-   "arquivo": "src/services/metabaseService.ts",
-   "camada": "services",
-   "exports": [
-    "METABASE_DASHBOARD_IDS",
-    "MetabaseConfig",
-    "SignedEmbedParams",
-    "initMetabaseSDK",
-    "useMetabaseEmbed"
-   ],
-   "export_default": null,
-   "linhas": 156,
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "env": [
-    "DEV",
-    "VITE_METABASE_DASHBOARD_ESOCIAL",
-    "VITE_METABASE_DASHBOARD_FOLHA",
-    "VITE_METABASE_DASHBOARD_PASSIVO",
-    "VITE_METABASE_DASHBOARD_RH",
-    "VITE_METABASE_SECRET_KEY",
-    "VITE_METABASE_SITE_URL",
-    "VITE_METABASE_URL"
-   ],
-   "externos": [],
-   "zod_schemas": 0,
-   "flags": [],
-   "papeis": [],
-   "usado_por": 0,
-   "usado_por_modulos": [],
-   "coberto_por_testes": 0,
-   "orfao": true
   },
   {
    "arquivo": "src/services/notificacoesService.ts",

@@ -10750,19 +10750,15 @@
   },
   {
    "modulo": "services",
-   "arquivos": 85,
+   "arquivos": 84,
    "testes": 0,
-   "linhas": 17100,
+   "linhas": 16944,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
-   "hooks_locais": [
-    "useMetabaseEmbed"
-   ],
-   "hooks_definidos": [
-    "useMetabaseEmbed"
-   ],
+   "hooks_locais": [],
+   "hooks_definidos": [],
    "edges": [
     "OCR",
     "adiantamento-salarial",
@@ -11064,13 +11060,6 @@
     "MODE",
     "VITE_COLABORADORES_MOCK",
     "VITE_DESEMPENHO_MOCK",
-    "VITE_METABASE_DASHBOARD_ESOCIAL",
-    "VITE_METABASE_DASHBOARD_FOLHA",
-    "VITE_METABASE_DASHBOARD_PASSIVO",
-    "VITE_METABASE_DASHBOARD_RH",
-    "VITE_METABASE_SECRET_KEY",
-    "VITE_METABASE_SITE_URL",
-    "VITE_METABASE_URL",
     "VITE_NINEBOX_MODO_REAL",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
@@ -11397,7 +11386,7 @@
   {
    "modulo": "services/__tests__",
    "arquivos": 0,
-   "testes": 94,
+   "testes": 95,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1014,
+ "total": 1015,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 966
+  "unit": 967
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 841
+   "arquivos": 842
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -614,7 +614,7 @@
   {
    "arquivo": "scripts/tests/validate-canonical-db-url.test.mjs",
    "tipo": "unit",
-   "linhas": 95,
+   "linhas": 121,
    "testa": [
     "scripts/validate-canonical-db-url.mjs"
    ],
@@ -7747,6 +7747,13 @@
    "casos": 32
   },
   {
+   "arquivo": "src/services/__tests__/metabaseSemSegredoNoBundle.test.ts",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "src/services/__tests__/notificacoesService.test.ts",
    "tipo": "unit",
    "linhas": 200,
@@ -10428,8 +10435,7 @@
    "src/hooks/useResumoComplianceESocial.ts",
    "src/hooks/useVinculos.ts",
    "src/providers/index.ts",
-   "src/providers/ThemeProvider.tsx",
-   "src/services/metabaseService.ts"
+   "src/providers/ThemeProvider.tsx"
   ],
   "edges": [
    "adiantamento-salarial",

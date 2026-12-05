@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1725,
- "arestas": 7651,
+ "nos": 1724,
+ "arestas": 7650,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -94,7 +94,7 @@
   },
   {
    "arquivo": "src/services/loggerService.ts",
-   "importado_por": 64
+   "importado_por": 63
   },
   {
    "arquivo": "supabase/functions/_shared/csrf.ts",
@@ -258,7 +258,6 @@
   "src/services/dominioService.ts",
   "src/services/encryptionService.ts",
   "src/services/folha/provisoesService.ts",
-  "src/services/metabaseService.ts",
   "src/setupTests.ts",
   "src/utils/cursorPagination.ts",
   "src/utils/esocialEventosPeriodicos.ts",

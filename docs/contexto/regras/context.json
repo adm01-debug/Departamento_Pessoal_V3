@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1b7f2c48b06694497430d1c7ee4c5f3aeb2b3853",
+  "sha": "735202eec3245fb48e72ffc1019de7a5ddc4836a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-05 22:03 UTC",
+  "generated_at": "2026-12-05 23:18 UTC",
   "files_total": 4883,
   "code_files": 4189,
-  "code_lines": 618664
+  "code_lines": 618604
  },
  "version": "1.3.2",
- "facts_hash": "ea9ff0513c538210",
+ "facts_hash": "49aa67c9bc9e2c42",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -106830,10 +106830,6 @@
     "file": "src/providers/ThemeProvider.tsx"
    },
    {
-    "name": "useMetabaseEmbed",
-    "file": "src/services/metabaseService.ts"
-   },
-   {
     "name": "useEmpresasMockModule",
     "file": "src/test/empresaMock.ts"
    }
@@ -107196,7 +107192,7 @@
   {
    "module": "scripts",
    "files": 315,
-   "lines": 55340,
+   "lines": 55401,
    "tables": [
     "a",
     "anexos",
@@ -107250,7 +107246,7 @@
     "gerar-esquema-mock.mjs: TipoColuna, ESQUEMA_TABELAS, colunasDaTabela",
     "graphify-local.mjs: GraphError, run, acquire, validateConfig, fingerprint, validateGraph",
     "postcss-escala-rem.mjs: escalaRemArbitraria",
-    "validate-canonical-db-url.mjs: CANONICAL_PROJECT_REF, validateCanonicalDbUrl",
+    "validate-canonical-db-url.mjs: CANONICAL_PROJECT_REF, escaparSenhaCrua, validateCanonicalDbUrl",
     "gerar.unit.mjs: AppRoutes, useContacts, salvar, fim, depois, Texto",
     "any-codemod.mjs: collectCandidates, applyEdits, runAnyPass",
     "lib.mjs: log, sh, git, bin, typecheck, errKey",
@@ -108673,7 +108669,7 @@
   {
    "module": "src/services",
    "files": 221,
-   "lines": 46988,
+   "lines": 46867,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -109027,7 +109023,6 @@
     "src/services/localTrabalhoService.ts",
     "src/services/loggerService.ts",
     "src/services/medidasDisciplinaresService.ts",
-    "src/services/metabaseService.ts",
     "src/services/notificacoesService.ts",
     "src/services/onboardingJornadaService.ts",
     "src/services/pcsService.ts",
@@ -109049,7 +109044,8 @@
     "src/services/sstRiscoService.ts",
     "src/services/tabelasComplementaresService.ts",
     "src/services/tabelasReferenciaService.ts",
-    "src/services/timelineService.ts"
+    "src/services/timelineService.ts",
+    "src/services/turnoService.ts"
    ]
   },
   {
@@ -115144,7 +115140,6 @@
     "src/mocks/treinamentosMock.ts",
     "src/pages/NineBoxPreviewPage.tsx",
     "src/services/loggerService.ts",
-    "src/services/metabaseService.ts",
     "src/services/premiacoesService.ts"
    ],
    "DIAG_MAX_ROWS": [
@@ -115962,26 +115957,8 @@
    "VITE_LAYOUT_MOCK": [
     "src/mocks/layoutMock/gate.ts"
    ],
-   "VITE_METABASE_DASHBOARD_ESOCIAL": [
-    "src/services/metabaseService.ts"
-   ],
-   "VITE_METABASE_DASHBOARD_FOLHA": [
-    "src/services/metabaseService.ts"
-   ],
-   "VITE_METABASE_DASHBOARD_PASSIVO": [
-    "src/services/metabaseService.ts"
-   ],
-   "VITE_METABASE_DASHBOARD_RH": [
-    "src/services/metabaseService.ts"
-   ],
    "VITE_METABASE_SECRET_KEY": [
-    "src/services/metabaseService.ts"
-   ],
-   "VITE_METABASE_SITE_URL": [
-    "src/services/metabaseService.ts"
-   ],
-   "VITE_METABASE_URL": [
-    "src/services/metabaseService.ts"
+    "src/services/__tests__/metabaseSemSegredoNoBundle.test.ts"
    ],
    "VITE_MOCK_TRILHA": [
     "src/components/avaliacao/CicloAtivoPanel.tsx"
@@ -123989,14 +123966,6 @@
     "msg": "empresa_id obrigatório para isolamento de tenant"
    },
    {
-    "file": "src/services/metabaseService.ts",
-    "msg": "Metabase SDK não disponível no window"
-   },
-   {
-    "file": "src/services/metabaseService.ts",
-    "msg": "VITE_METABASE_SECRET_KEY não configurado — use Signed Embedding mode"
-   },
-   {
     "file": "src/services/notificacoesService.ts",
     "msg": "Falha ao notificar ajuste de ponto"
    },
@@ -130023,10 +129992,6 @@
    {
     "file": "src/services/medidasDisciplinaresService.ts",
     "text": "* Aplica os efeitos da medida (desconto/suspensão) na folha e no ponto. */"
-   },
-   {
-    "file": "src/services/metabaseService.ts",
-    "text": "* UUID da sessão de embedding (apenas SDK mode) */"
    },
    {
     "file": "src/services/onboardingJornadaService.ts",
@@ -218405,6 +218370,18 @@
     "name": "throws on DB error"
    },
    {
+    "file": "src/services/__tests__/metabaseSemSegredoNoBundle.test.ts",
+    "name": "Metabase — segredo fora do bundle"
+   },
+   {
+    "file": "src/services/__tests__/metabaseSemSegredoNoBundle.test.ts",
+    "name": "o service orfão que lia VITE_METABASE_SECRET_KEY foi removido"
+   },
+   {
+    "file": "src/services/__tests__/metabaseSemSegredoNoBundle.test.ts",
+    "name": "nenhum arquivo de src/ lê VITE_METABASE_SECRET_KEY"
+   },
+   {
     "file": "src/services/__tests__/notificacoesService.test.ts",
     "name": "criarNotificacao"
    },
@@ -292046,9 +292023,10 @@
   },
   "scripts/validate-canonical-db-url.mjs": {
    "path": "scripts/validate-canonical-db-url.mjs",
-   "lines": 107,
+   "lines": 142,
    "exports": [
     "const CANONICAL_PROJECT_REF",
+    "function escaparSenhaCrua",
     "function validateCanonicalDbUrl"
    ],
    "env": [
@@ -292071,7 +292049,7 @@
     {
      "name": "validateCanonicalDbUrl",
      "params": "raw",
-     "body": "if (!raw || typeof raw !== 'string') throw new Error('SUPABASE_DB_URL ausente'); let url; try { url = new URL(raw); } catch { throw new Error('SUPABASE_DB_URL não é uma URI válida'); } if (!['postgres:', 'postgresql:'].includes(url.protocol)) { throw new Error('SUPABASE_DB_URL deve usar postgresql://'); } // O libpq e o parser de URL do Node discordam quando a autoridade tem mais de // um `@`: o Node corta no ULTIMO (a senha fica com o `@` dentro e a URL passa // como válida), o libpq corta no P …"
+     "body": "if (!raw || typeof raw !== 'string') throw new Error('SUPABASE_DB_URL ausente'); const { value: reescrita, unescaped } = escaparSenhaCrua(raw); let url; try { url = new URL(reescrita); } catch { throw new Error('SUPABASE_DB_URL não é uma URI válida'); } if (!['postgres:', 'postgresql:'].includes(url.protocol)) { throw new Error('SUPABASE_DB_URL deve usar postgresql://'); } // O libpq corta a autoridade no PRIMEIRO `@`; o Node corta no ÚLTIMO. Quando o // `@` cru está DENTRO da senha (`user:pa@ss …"
     }
    ]
   },
@@ -294947,7 +294925,7 @@
   },
   "scripts/tests/validate-canonical-db-url.test.mjs": {
    "path": "scripts/tests/validate-canonical-db-url.test.mjs",
-   "lines": 95,
+   "lines": 121,
    "is_test": true,
    "temporal": [
     "`[REDACTED]db.${CANONICAL_PROJECT_REF}.supabase.co:5432/postgres?sslmode=verify-full&connect_timeout=10&application_name=ci`,"
@@ -350074,37 +350052,6 @@
     "async signedUrlAnexoContestacao(path: string, expiresIn = 3600): Promise<string> {"
    ]
   },
-  "src/services/metabaseService.ts": {
-   "path": "src/services/metabaseService.ts",
-   "lines": 156,
-   "exports": [
-    "interface MetabaseConfig",
-    "interface SignedEmbedParams",
-    "function useMetabaseEmbed",
-    "function initMetabaseSDK",
-    "const METABASE_DASHBOARD_IDS"
-   ],
-   "env": [
-    "DEV",
-    "VITE_METABASE_DASHBOARD_ESOCIAL",
-    "VITE_METABASE_DASHBOARD_FOLHA",
-    "VITE_METABASE_DASHBOARD_PASSIVO",
-    "VITE_METABASE_DASHBOARD_RH",
-    "VITE_METABASE_SECRET_KEY",
-    "VITE_METABASE_SITE_URL",
-    "VITE_METABASE_URL"
-   ],
-   "errors": [
-    "Metabase SDK não disponível no window",
-    "VITE_METABASE_SECRET_KEY não configurado — use Signed Embedding mode"
-   ],
-   "rule_comments": [
-    "* UUID da sessão de embedding (apenas SDK mode) */"
-   ],
-   "hooks": [
-    "useMetabaseEmbed"
-   ]
-  },
   "src/services/notificacoesService.ts": {
    "path": "src/services/notificacoesService.ts",
    "lines": 94,
@@ -353968,6 +353915,19 @@
     "medidasDisciplinaresService.excluir",
     "deletes medida by id",
     "throws on DB error"
+   ]
+  },
+  "src/services/__tests__/metabaseSemSegredoNoBundle.test.ts": {
+   "path": "src/services/__tests__/metabaseSemSegredoNoBundle.test.ts",
+   "lines": 35,
+   "is_test": true,
+   "env": [
+    "VITE_METABASE_SECRET_KEY"
+   ],
+   "tests": [
+    "Metabase — segredo fora do bundle",
+    "o service orfão que lia VITE_METABASE_SECRET_KEY foi removido",
+    "nenhum arquivo de src/ lê VITE_METABASE_SECRET_KEY"
    ]
   },
   "src/services/__tests__/notificacoesService.test.ts": {
@@ -377195,10 +377155,30 @@
   }
  },
  "git": {
-  "sha": "1b7f2c48b06694497430d1c7ee4c5f3aeb2b3853",
+  "sha": "735202eec3245fb48e72ffc1019de7a5ddc4836a",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "735202e",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): remove do bundle a secret key do Metabase (#1004)",
+    "files": [
+     "src/services/__tests__/metabaseSemSegredoNoBundle.test.ts",
+     "src/services/metabaseService.ts"
+    ]
+   },
+   {
+    "sha": "5fd903e",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(db): validador da SUPABASE_DB_URL normaliza a senha antes de checar o host (#1002)",
+    "files": [
+     "scripts/tests/validate-canonical-db-url.test.mjs",
+     "scripts/validate-canonical-db-url.mjs"
+    ]
+   },
    {
     "sha": "1b7f2c4",
     "date": "2026-12-05",
@@ -378542,38 +378522,15 @@
      "supabase/migrations/20261128140000_folha_automatica_parametros.sql",
      "supabase/migrations/20261128140000_folha_automatica_parametros.verify.sql"
     ]
-   },
-   {
-    "sha": "55389e1",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "chore(ci): abre folga no orcamento de bundle para absorver a variacao do runner (#955)",
-    "files": [
-     "scripts/.bundle-budget.json"
-    ]
-   },
-   {
-    "sha": "4691f24",
-    "date": "2026-12-03",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump the testing group across 1 directory with 2 updates (#928)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
-   [
-    "package-lock.json",
-    5
-   ],
    [
     "docs/qa/05-PROGRESSO.md",
     4
    ],
    [
-    "package.json",
+    "package-lock.json",
     4
    ],
    [
@@ -378598,6 +378555,10 @@
    ],
    [
     ".github/workflows/canonical-migrations.yml",
+    3
+   ],
+   [
+    "package.json",
     3
    ],
    [
@@ -378629,16 +378590,16 @@
     3
    ],
    [
-    "scripts/.bundle-budget.json",
-    3
-   ],
-   [
     "src/components/integracoes/ConfigPanels.tsx",
     3
    ],
    [
     "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
     3
+   ],
+   [
+    "scripts/validate-canonical-db-url.mjs",
+    2
    ],
    [
     "supabase/functions/_shared/originSecurity.test.ts",

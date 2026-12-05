@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 141,
+ "total": 140,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -3819,22 +3819,6 @@
     "src/components/ui/theme-toggle.tsx",
     "src/providers/index.ts"
    ],
-   "coberto_por_testes": 0
-  },
-  {
-   "arquivo": "src/services/metabaseService.ts",
-   "hooks_exportados": [
-    "useMetabaseEmbed"
-   ],
-   "linhas": 156,
-   "dominio": "services",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
    "coberto_por_testes": 0
   }
  ]

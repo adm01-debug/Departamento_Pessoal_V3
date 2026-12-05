@@ -17,12 +17,12 @@
    "src/contexts (4)"
   ],
   "servicos_logica": [
-   "src/services (108)",
+   "src/services (107)",
    "src/utils (47)",
    "src/schemas (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (841)",
+   "co-localizado (__tests__) (842)",
    "co-localizado (*.test) (108)",
    "e2e/ (37)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(seguranca): remove do bundle a secret key do Metabase (#1004)",
+   "fix(db): validador da SUPABASE_DB_URL normaliza a senha antes de checar o host (#1002)",
    "feat(seguranca): coletor de ponto entra por segredo de servico (etapa 306) (#987)",
    "feat(dashboard): resgata MetabaseEmbed e cria a Edge Function metabase-embed (#1001)",
-   "test(metricas): resgata contrato de entrada de /functions/v1/metricas (#1000)",
-   "fix(e2e): smoke distingue sondas do diagnóstico de falhas reais + flakes TOTP/recover (#990)",
-   "fix: aceita senha com @ na SUPABASE_DB_URL sem reescrever o secret (#991)"
+   "test(metricas): resgata contrato de entrada de /functions/v1/metricas (#1000)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

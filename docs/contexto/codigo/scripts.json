@@ -2932,8 +2932,8 @@
   },
   {
    "arquivo": "scripts/validate-canonical-db-url.mjs",
-   "descricao": null,
-   "linhas": 107,
+   "descricao": "* Reescreve a senha crua da autoridade como percent-encoded, para que o libpq",
+   "linhas": 142,
    "env": [
     "CANONICAL_SUPABASE_REF",
     "SUPABASE_DB_URL"
