@@ -1,7 +1,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.49.1';
 import { integrityHash, sha256Hex } from '../_shared/integrityHash.ts';
-import { verifyCsrf } from '../_shared/csrf.ts';
+import { hasValidServiceSecret, verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { separarTimestampDataHora } from '../_shared/timestamp.ts';
@@ -53,9 +53,16 @@ serve(async (req: Request): Promise<Response> => {
   }
 
   try {
-    // CSRF fail-closed
-    const csrf = await verifyCsrf(req.clone());
-    if (!csrf.ok) return csrf.response!;
+    // Etapa 306: rota de serviço (coletor de ponto, sem navegador e sem
+    // cookie) entra por segredo dedicado; o ramo de navegador mantém CSRF.
+    const serviceCall = hasValidServiceSecret(
+      req.headers.get('x-point-service-secret') ?? '',
+      Deno.env.get('POINT_COLLECTOR_SECRET') ?? '',
+    );
+    if (!serviceCall) {
+      const csrf = await verifyCsrf(req.clone());
+      if (!csrf.ok) return csrf.response!;
+    }
 
     // JWT auth obrigatória
     const authHeader = req.headers.get('Authorization') ?? '';

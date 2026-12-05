@@ -70,6 +70,27 @@ Deno.test('rota de serviço (etapa 306) só abre com o segredo dedicado', () => 
   assertEquals(hasValidServiceSecret('', 'segredo-abc'), false);
 });
 
+// Etapa 306: o coletor de ponto chama sem navegador e sem cookie. O segredo
+// dedicado substitui o CSRF apenas nesse ramo; sem ele, o caminho de navegador
+// continua exigindo o token de duplo envio.
+function isServiceCall(headers: HeadersInit, expected: string | undefined): boolean {
+  const requestHeaders = new Headers(headers);
+  return hasValidServiceSecret(requestHeaders.get('x-point-service-secret') ?? '', expected ?? '');
+}
+
+Deno.test('etapa 306: coletor autenticado por segredo dispensa CSRF', () => {
+  const envDoProjeto = 'segredo-do-coletor-123';
+  assertEquals(isServiceCall({ 'x-point-service-secret': envDoProjeto }, envDoProjeto), true);
+  assertEquals(isServiceCall({ 'x-point-service-secret': 'outro' }, envDoProjeto), false);
+  assertEquals(isServiceCall({}, envDoProjeto), false);
+});
+
+Deno.test('etapa 306: sem POINT_COLLECTOR_SECRET o ramo de servico nao existe', () => {
+  assertEquals(isServiceCall({ 'x-point-service-secret': 'qualquer' }, undefined), false);
+  assertEquals(isServiceCall({ 'x-point-service-secret': 'qualquer' }, ''), false);
+  assertEquals(isServiceCall({ 'x-point-service-secret': 'qualquer' }, '   '), false);
+});
+
 Deno.test('CSRF_DOUBLE_SUBMIT=off mantém duplo envio opcional', async () => {
   Deno.env.delete('CSRF_DOUBLE_SUBMIT');
   assertEquals(isCsrfEnforced(), false);
