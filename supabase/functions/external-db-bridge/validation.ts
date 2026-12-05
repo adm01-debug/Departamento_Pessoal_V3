@@ -210,6 +210,13 @@ export const RPC_ALLOWLIST = new Set<string>([
   // não são legíveis direto pelo cliente: a RPC é SECURITY DEFINER com guarda
   // user_belongs_to_empresa. Ver 20261126163000_indicadores_pessoal_rpc.sql.
   "get_indicadores_pessoal",
+  // triagem de PII do QA: RH anexa documento à admissão, colunas de
+  // whatsapp_config não-secretas e colaboradores com CPF/PIS/salário reais só
+  // para quem gere o RH. Todas fazem a autorização fina no banco. Ver
+  // 20261203160000_admissao_documento_upload_rh.sql,
+  // 20261203290000_whatsapp_config_api_key_cifrada.sql e
+  // 20261203330000_colaboradores_projecao_pii_por_papel.sql.
+  "admissao_anexar_documento_rh", "whatsapp_config_publica", "rpc_colaboradores_rh",
 ]);
 
 // -------------------- Allowlist de operadores --------------------

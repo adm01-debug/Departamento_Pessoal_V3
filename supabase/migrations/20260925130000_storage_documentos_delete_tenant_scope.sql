@@ -29,6 +29,7 @@
 -- versão antiga coexistindo).
 -- =============================================================================
 
+-- audit-migration-style: allow-silent-drop substituicao idempotente — a policy e recriada logo abaixo no estado final
 DROP POLICY IF EXISTS "documentos_delete_rh_admin" ON storage.objects;
 CREATE POLICY "documentos_delete_rh_admin"
   ON storage.objects FOR DELETE TO authenticated
@@ -37,6 +38,7 @@ CREATE POLICY "documentos_delete_rh_admin"
     AND public.pode_gerir_rh(((storage.foldername(name))[1])::uuid)
   );
 
+-- audit-migration-style: allow-silent-drop substituicao idempotente — a policy e recriada logo abaixo no estado final
 DROP POLICY IF EXISTS "docs_colab_delete_rh_admin" ON storage.objects;
 CREATE POLICY "docs_colab_delete_rh_admin"
   ON storage.objects FOR DELETE TO authenticated
