@@ -8,7 +8,7 @@
  * de filtros, parecer de integridade e o "exportar".
  */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { addDaysLocal, formatDateLocalISO } from '@/utils/dateLocal';
 import { digestDaBatida, normalizarEventos, type LinhaAuditoriaCrua } from '../ponto/centralAuditoria';
 
@@ -72,7 +72,7 @@ const card = (titulo: string) => screen.getByText(titulo).parentElement!.parentE
 const kpi = (titulo: string) => screen.getByText(titulo).closest('div')!.parentElement as HTMLElement;
 
 /** Batida com o digest REAL (a tela verifica de verdade sobre o cenário). */
-function batida(overrides: Partial<LinhaAuditoriaCrua> = {}): LinhaAuditoriaCrua {
+async function batida(overrides: Partial<LinhaAuditoriaCrua> = {}): Promise<LinhaAuditoriaCrua> {
   const data = dia(-1);
   return {
     id: 'aud-batida',
@@ -85,7 +85,7 @@ function batida(overrides: Partial<LinhaAuditoriaCrua> = {}): LinhaAuditoriaCrua
       data,
       hora: '09:10',
       dispositivo_id: 'web-browser',
-      hash_integridade: digestDaBatida('c1', data, '09:10', 'web'),
+      hash_integridade: await digestDaBatida('c1', data, '09:10', 'web'),
     },
     created_at: new Date(`${data}T09:10:00`).toISOString(),
     ...overrides,
@@ -93,14 +93,14 @@ function batida(overrides: Partial<LinhaAuditoriaCrua> = {}): LinhaAuditoriaCrua
 }
 
 /** Sete eventos: uma batida verificada, uma divergente, um DELETE e quatro comuns. */
-function cenarioPadrao(): LinhaAuditoriaCrua[] {
-  const divergente = batida({ id: 'aud-divergente', registro_id: 'bp-2' });
+async function cenarioPadrao(): Promise<LinhaAuditoriaCrua[]> {
+  const divergente = await batida({ id: 'aud-divergente', registro_id: 'bp-2' });
   const dados: Record<string, unknown> = { ...(divergente.dados_novos ?? {}) };
   dados.hash_integridade = `0${String(dados.hash_integridade).slice(1)}`;
 
   return [
-    batida({ id: 'aud-1' }),
-    batida({ ...divergente, dados_novos: dados }),
+    await batida({ id: 'aud-1' }),
+    await batida({ ...divergente, dados_novos: dados }),
     {
       id: 'aud-3',
       tabela: 'registros_ponto',
@@ -152,17 +152,17 @@ function cenarioPadrao(): LinhaAuditoriaCrua[] {
   ];
 }
 
-beforeEach(() => {
-  cenario.linhas = cenarioPadrao() as unknown as Record<string, unknown>[];
+beforeEach(async () => {
+  cenario.linhas = (await cenarioPadrao()) as unknown as Record<string, unknown>[];
   cenario.carregando = false;
   cenario.erro = null;
   cenario.exportar.mockClear();
 });
 
 describe('AuditoriaPonto — cabeçalho e KPIs', () => {
-  it('mostra o título, o subtítulo e as duas ações do cabeçalho', () => {
+  it('mostra o título, o subtítulo e as duas ações do cabeçalho', async () => {
     render(<AuditoriaPonto />);
-    expect(screen.getByText('Central de Auditoria')).toBeInTheDocument();
+    expect(await screen.findByText('Central de Auditoria')).toBeInTheDocument();
     expect(
       screen.getByText(/Histórico de operações, rastreabilidade e integridade dos registros\./i)
     ).toBeInTheDocument();
@@ -170,10 +170,10 @@ describe('AuditoriaPonto — cabeçalho e KPIs', () => {
     expect(screen.getByLabelText('Período da trilha de auditoria')).toBeInTheDocument();
   });
 
-  it('deriva os quatro KPIs das linhas do período', () => {
+  it('deriva os quatro KPIs das linhas do período', async () => {
     render(<AuditoriaPonto />);
     const total = kpi('Total de eventos');
-    expect(within(total).getByText('7')).toBeInTheDocument();
+    expect(await within(total).findByText('7')).toBeInTheDocument();
 
     const atencao = kpi('Eventos de atenção');
     // Atenção = 1 divergente + 1 exclusão sem digest.
@@ -192,17 +192,17 @@ describe('AuditoriaPonto — timeline e painel', () => {
     expect(screen.getByText('Registro de jornada excluído')).toBeInTheDocument();
   });
 
-  it('abre o primeiro evento no painel e troca ao clicar em outro registro', () => {
+  it('abre o primeiro evento no painel e troca ao clicar em outro registro', async () => {
     render(<AuditoriaPonto />);
     expect(screen.getByText('Detalhes do Evento')).toBeInTheDocument();
     // O primeiro da página é a batida verificada.
     expect(screen.getByText('Integridade da evidência')).toBeInTheDocument();
-    expect(screen.getByText('Verificada')).toBeInTheDocument();
+    expect(await screen.findByText('Verificada')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /Ver detalhes: Registro de jornada excluído/i }));
     expect(screen.getByText(/Exclusão de um registro de registro de jornada/i)).toBeInTheDocument();
     // O selo aparece na linha da timeline e no painel — a asserção é do painel.
-    expect(within(card('Detalhes do Evento')).getByText('Revisão recomendada')).toBeInTheDocument();
+    expect(await within(card('Detalhes do Evento')).findByText('Revisão recomendada')).toBeInTheDocument();
   });
 
   it('mostra os metadados do evento aberto', () => {
@@ -216,7 +216,7 @@ describe('AuditoriaPonto — timeline e painel', () => {
     expect(within(painel).getByText('bp-1')).toBeInTheDocument();
   });
 
-  it('não afirma "Verificada" para hash que não é reproduzível no cliente', () => {
+  it('não afirma "Verificada" para hash que não é reproduzível no cliente', async () => {
     cenario.linhas = [
       {
         id: 'aud-sem-prova',
@@ -230,7 +230,7 @@ describe('AuditoriaPonto — timeline e painel', () => {
     ];
     render(<AuditoriaPonto />);
     expect(screen.queryByText('Verificada')).not.toBeInTheDocument();
-    expect(screen.getByText('Não verificada')).toBeInTheDocument();
+    expect(await screen.findByText('Não verificada')).toBeInTheDocument();
   });
 
   it('pagina a timeline e atualiza a faixa do rodapé', () => {
@@ -254,14 +254,15 @@ describe('AuditoriaPonto — leitura visual da integridade', () => {
   /** O cartão do parecer é o `rounded-lg` que envolve título, selo e descrição. */
   const cartaoDoParecer = () => screen.getByText('Integridade da evidência').closest('.rounded-lg') as HTMLElement;
 
-  it('veste verde quando o digest foi recalculado e confere', () => {
+  it('veste verde quando o digest foi recalculado e confere', async () => {
     render(<AuditoriaPonto />);
+    expect(await screen.findByText('Verificada')).toBeInTheDocument();
     const cartao = cartaoDoParecer();
     expect(cartao).toHaveClass('bg-[#0C2922]', 'border-[#146C4B]');
     expect(within(cartao).getByText('Verificada')).toHaveClass('text-[#16D98A]');
   });
 
-  it('veste vermelho quando não há evidência verificável', () => {
+  it('veste vermelho quando não há evidência verificável', async () => {
     cenario.linhas = [
       {
         id: 'aud-sem-prova',
@@ -276,15 +277,15 @@ describe('AuditoriaPonto — leitura visual da integridade', () => {
     render(<AuditoriaPonto />);
     const cartao = cartaoDoParecer();
     expect(cartao).toHaveClass('bg-[#30191E]', 'border-[#87313A]');
-    expect(within(cartao).getByText('Não verificada')).toHaveClass('text-[#FF5364]');
+    expect(await within(cartao).findByText('Não verificada')).toHaveClass('text-[#FF5364]');
   });
 
-  it('veste vermelho na exclusão sem digest (revisão recomendada)', () => {
+  it('veste vermelho na exclusão sem digest (revisão recomendada)', async () => {
     render(<AuditoriaPonto />);
     fireEvent.click(screen.getByRole('button', { name: /Ver detalhes: Registro de jornada excluído/i }));
     const cartao = cartaoDoParecer();
     expect(cartao).toHaveClass('bg-[#30191E]');
-    expect(within(cartao).getByText('Revisão recomendada')).toHaveClass('text-[#FF5364]');
+    expect(await within(cartao).findByText('Revisão recomendada')).toHaveClass('text-[#FF5364]');
   });
 });
 
@@ -353,10 +354,10 @@ describe('AuditoriaPonto — filtros', () => {
 });
 
 describe('AuditoriaPonto — exportação', () => {
-  it('exporta a trilha FILTRADA em CSV', () => {
+  it('exporta a trilha FILTRADA em CSV', async () => {
     render(<AuditoriaPonto />);
     fireEvent.click(screen.getByRole('button', { name: /Exportar Trilha/i }));
-    expect(cenario.exportar).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(cenario.exportar).toHaveBeenCalledTimes(1));
     const [linhas, arquivo] = cenario.exportar.mock.calls[0];
     expect(arquivo).toBe('trilha-auditoria-ponto.csv');
     expect(linhas).toHaveLength(7);

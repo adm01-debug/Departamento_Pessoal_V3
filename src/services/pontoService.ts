@@ -1,9 +1,21 @@
 import { supabase } from '@/integrations/supabase/client';
 import { pontoMonitorService } from './pontoMonitorService';
-import CryptoJS from 'crypto-js';
 import { format } from 'date-fns';
 import { formatDateLocalISO } from '@/utils/dateLocal';
+import { sha256Hex } from '@/utils/hashSeguro';
 import type { Tables, Json } from '@/integrations/supabase/database.types';
+
+/**
+ * QA-043: a resposta NAO tem `valid`/`confidence` — o modelo de conversa nao
+ * compara rostos, entao nada aqui pode ser lido como autorizacao de presenca.
+ * A foto fica gravada e a batida aguarda conferencia humana do RH.
+ */
+export type ValidacaoBiometria = {
+  status: string;
+  verificadoAutomaticamente: false;
+  requerConferenciaHumana: boolean;
+  message?: string;
+};
 
 function getDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
   const R = 6371e3;
@@ -17,18 +29,6 @@ function getDistance(lat1: number, lon1: number, lat2: number, lon2: number): nu
 
   return R * c;
 }
-
-/**
- * QA-043: a resposta NAO tem `valid`/`confidence` — o modelo de conversa nao
- * compara rostos, entao nada aqui pode ser lido como autorizacao de presenca.
- * A foto fica gravada e a batida aguarda conferencia humana do RH.
- */
-export type ValidacaoBiometria = {
-  status: string;
-  verificadoAutomaticamente: false;
-  requerConferenciaHumana: boolean;
-  message?: string;
-};
 
 export const pontoService = {
   async getSettings(empresaId: string): Promise<Tables<'configuracoes_ponto'> | null> {
@@ -101,7 +101,7 @@ export const pontoService = {
       }
 
       const hashPayload = `${colaboradorId}|${data}|${hora}|${options?.dispositivoId || 'web'}`;
-      const hashIntegridade = CryptoJS.SHA256(hashPayload).toString();
+      const hashIntegridade = await sha256Hex(hashPayload);
 
       // Atomic insertion via SECURITY DEFINER RPC:
       //   - Advisory lock on (colaborador_id, data) prevents concurrent ordem collision (C44)

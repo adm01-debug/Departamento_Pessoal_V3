@@ -20,26 +20,28 @@ function dias(quantidade: number): Date[] {
   return Array.from({ length: quantidade }, (_, indice) => new Date(BASE.getTime() + indice * 24 * 60 * 60 * 1000));
 }
 
-function pareceres(agora: Date) {
-  const eventos = normalizarEventos(trilhaAuditoriaDemonstrativa(agora));
-  return eventos.map((evento) => ({
-    tabela: evento.tabela,
-    operacao: evento.operacao,
-    ...evidenciaDoEvento(evento),
-  }));
+async function pareceres(agora: Date) {
+  const eventos = normalizarEventos(await trilhaAuditoriaDemonstrativa(agora));
+  return Promise.all(
+    eventos.map(async (evento) => ({
+      tabela: evento.tabela,
+      operacao: evento.operacao,
+      ...(await evidenciaDoEvento(evento)),
+    }))
+  );
 }
 
 describe('trilha demonstrativa de auditoria', () => {
-  it('mantém exatamente uma linha divergente em qualquer dia do calendário', () => {
+  it('mantém exatamente uma linha divergente em qualquer dia do calendário', async () => {
     for (const agora of dias(120)) {
-      const divergentes = pareceres(agora).filter((parecer) => parecer.estado === 'divergente');
+      const divergentes = (await pareceres(agora)).filter((parecer) => parecer.estado === 'divergente');
       expect(divergentes).toHaveLength(1);
     }
   });
 
-  it('o digest corrompido difere do recalculado só no primeiro caractere', () => {
+  it('o digest corrompido difere do recalculado só no primeiro caractere', async () => {
     for (const agora of dias(120)) {
-      const divergente = pareceres(agora).find((parecer) => parecer.estado === 'divergente');
+      const divergente = (await pareceres(agora)).find((parecer) => parecer.estado === 'divergente');
       if (!divergente) throw new Error('nenhuma linha divergente na trilha demonstrativa');
       const { hashRegistrado, hashCalculado } = divergente;
       if (!hashRegistrado || !hashCalculado) throw new Error('parecer divergente sem os dois hashes');
@@ -49,10 +51,10 @@ describe('trilha demonstrativa de auditoria', () => {
     }
   });
 
-  it('as batidas de ponto com receita continuam verificadas', () => {
+  it('as batidas de ponto com receita continuam verificadas', async () => {
     // A única batida fora da receita é a de DELETE (exclusão não tem digest),
     // que por regra cai em "Revisão recomendada" — não em "Não verificada".
-    const batidas = pareceres(BASE).filter(
+    const batidas = (await pareceres(BASE)).filter(
       (parecer) => parecer.tabela === 'batidas_ponto' && parecer.operacao !== 'DELETE'
     );
     expect(batidas.length).toBeGreaterThan(4);
@@ -62,8 +64,8 @@ describe('trilha demonstrativa de auditoria', () => {
     expect(batidas.filter((batida) => batida.estado === 'verificada').length).toBeGreaterThan(3);
   });
 
-  it('a exclusão de batida sem digest pede revisão, nunca "verificada"', () => {
-    const exclusao = pareceres(BASE).find(
+  it('a exclusão de batida sem digest pede revisão, nunca "verificada"', async () => {
+    const exclusao = (await pareceres(BASE)).find(
       (parecer) => parecer.tabela === 'batidas_ponto' && parecer.operacao === 'DELETE'
     );
     if (!exclusao) throw new Error('a trilha demonstrativa precisa manter uma exclusão de batida');
