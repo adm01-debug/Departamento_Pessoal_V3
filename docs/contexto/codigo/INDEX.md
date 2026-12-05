@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9209aeae5148e982cd87b5ceefaa7443a1068472` (2026-12-05T13:19:30-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6830812b58a5e6d02ab0e3483a4880216122dc7b` (2026-12-05T14:21:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4850 |
 | arquivos_codigo | 2718 |
-| linhas_codigo | 533358 |
+| linhas_codigo | 533352 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
@@ -383,7 +383,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - env de integração (só nomes): AI_GATEWAY_API_KEY, CRON_SECRET, DEEPSEEK_API_KEY, E2E_PONTO_HASH_SECRET, GOVBR_CLIENT_ID, GOVBR_CLIENT_SECRET, OPENAI_API_KEY, PONTO_HASH_SECRET, REPORT_SCHEDULER_SECRET, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE, SLACK_WEBHOOK_URL, TRAINING_IMAGE_DISPATCH_SECRET, TURNSTILE_SECRET_KEY, VITE_AUTH_GOOGLE_ENABLED, VITE_METABASE_SECRET_KEY, VITE_SENTRY_DSN, VITE_SENTRY_ORG, VITE_SENTRY_PROJECT, VITE_SENTRY_RELEASE, WEBHOOK_DISPATCH_KEY, WEBHOOK_REQUIRE_TIMESTAMP, WEBHOOK_SECRET
 
 ## Permissões / papéis
-- papéis no código: dialog (63), tablist (36), rh (31), alert (29), status (29), admin (23), user (22), gestor (17), combobox (16), group (15), progressbar (10), tab (10), row (9), rowgroup (7), menuitem (6), option (6), switch (5), table (5), alertdialog (4), list (4), service_role (4), tooltip (4), cell (3), columnheader (3), img (3), system (3), tabpanel (3), assistant (2), checkbox (2), grid (2), listitem (2), agent (1), anon (1), authenticated (1), banner (1), button (1), ci_auditor (1), colaborador (1), coordenador (1), heading (1), main (1), radio (1), radiogroup (1), search (1), slider (1), sup (1), supabase_admin (1), super_admin (1), supervisor (1)
+- papéis no código: dialog (63), tablist (36), rh (31), alert (29), status (29), admin (23), user (22), gestor (17), combobox (16), group (15), progressbar (10), tab (10), row (9), rowgroup (7), menuitem (6), option (6), alertdialog (5), switch (5), table (5), list (4), service_role (4), tooltip (4), cell (3), columnheader (3), img (3), system (3), tabpanel (3), assistant (2), checkbox (2), grid (2), listitem (2), agent (1), anon (1), authenticated (1), banner (1), button (1), ci_auditor (1), colaborador (1), coordenador (1), heading (1), main (1), radio (1), radiogroup (1), search (1), slider (1), sup (1), supabase_admin (1), super_admin (1), supervisor (1)
 - enums de papel: app_role: admin|moderator|user|supervisor|coordenador; dp_user_role: colaborador|gestor|rh|auditoria|admin|dpo
 - guards: src/components/ProtectedRoute.tsx, src/components/RouteErrorBoundary.tsx · rotas protegidas: 111 · públicas: /assinar-contrato/:token, /ciencia-medida/:token, /contratacao, /login, /verificar-contrato, /verificar-contrato/:hash
 - feature flags: FEATURE_X, nova-tela, novo-inbox
@@ -406,7 +406,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34061 nós · 76223 arestas · 3107 comunidades · grafo do commit `9209aeae`
+- 34061 nós · 76222 arestas · 3107 comunidades · grafo do commit `6830812b`
 - comunidades maiores: useEmpresas (691), lucide-react (641), button.tsx (509), 20260831_corrected_public.sql (493), canonical_schema.sql (481), ref_node_fs (428), vitest (401), cn (331), react (330), contract.ts (318), GestaoCandidatos.tsx (226), PremiacoesPage.tsx (219)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -679,6 +679,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-05 `6830812` fix(ui): ConfirmDialog unico cobre os tres modos de uso (resgate da etapa 001) (#979)
 - 2026-12-05 `9209aea` feat(ui): confirmacao de exclusao em 33 pontos e progresso do QA (etapas 001-004, 015, 041, 049, 079, 309) (#965)
 - 2026-12-05 `cf26d8d` docs: reconferência das pendências dos docs contra main e banco (2026-12-05) (#970)
 - 2026-12-05 `87a9ebb` chore(ci): abre folga no orçamento de bundle (+1 KB) após etapas 309/310/313 e demais (#971)
@@ -693,7 +694,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `d2c1234` chore(deps): bump nginx (#952)
 - 2026-12-03 `61d2253` feat: regras de ponto com efeito real e folha automatica lendo os parametros da tela (#916)
 - 2026-12-03 `55389e1` chore(ci): abre folga no orcamento de bundle para absorver a variacao do runner (#955)
-- 2026-12-03 `4691f24` chore(deps-dev): bump the testing group across 1 directory with 2 updates (#928)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

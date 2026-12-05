@@ -1,17 +1,17 @@
 # Graph Report - Departamento_Pessoal_V3  (2026-12-05)
 
 ## Corpus Check
-- 4742 files · ~5,534,932 words
+- 4742 files · ~5,534,947 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 42 file(s) not represented in the graph (top: (none) 17, .toml 5, .csv 5)
 
 ## Summary
-- 34061 nodes · 76223 edges · 3107 communities (1565 shown, 1542 thin omitted)
+- 34061 nodes · 76222 edges · 3107 communities (1565 shown, 1542 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 2826 edges (avg confidence: 0.94)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `9209aeae`
+- Built from commit: `6830812b`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2178,7 +2178,7 @@
 3. `react` - 830 edges
 4. `lucide-react` - 621 edges
 5. `@testing-library/react` - 535 edges
-6. `Button` - 425 edges
+6. `Button` - 424 edges
 7. `useEmpresas()` - 417 edges
 8. `@tanstack/react-query` - 386 edges
 9. `framer-motion` - 348 edges
@@ -8518,4 +8518,4 @@ _Questions this graph is uniquely positioned to answer:_
 - **Should `lucide-react` be split into smaller, more focused modules?**
   _Cohesion score 0.010793681747269891 - nodes in this community are weakly interconnected._
 - **Should `button.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.02978667450458673 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.029771204925513977 - nodes in this community are weakly interconnected._

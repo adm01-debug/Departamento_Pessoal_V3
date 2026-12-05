@@ -2383,16 +2383,16 @@
     "ocorrencias": 6
    },
    {
+    "papel": "alertdialog",
+    "ocorrencias": 5
+   },
+   {
     "papel": "switch",
     "ocorrencias": 5
    },
    {
     "papel": "table",
     "ocorrencias": 5
-   },
-   {
-    "papel": "alertdialog",
-    "ocorrencias": 4
    },
    {
     "papel": "list",

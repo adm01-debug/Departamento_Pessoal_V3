@@ -5461,8 +5461,7 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/confirm-dialog.tsx": [
-   "src/components/ui/alert-dialog.tsx",
-   "src/components/ui/button.tsx"
+   "src/components/ui/alert-dialog.tsx"
   ],
   "src/components/ui/cpf-input.tsx": [
    "src/components/ui/input.tsx",

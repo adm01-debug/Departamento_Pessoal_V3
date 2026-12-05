@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9209aeae5148e982cd87b5ceefaa7443a1068472",
+  "sha": "6830812b58a5e6d02ab0e3483a4880216122dc7b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-05 16:21 UTC",
+  "generated_at": "2026-12-05 17:23 UTC",
   "files_total": 4864,
   "code_files": 4170,
-  "code_lines": 616355
+  "code_lines": 616349
  },
  "version": "1.3.2",
- "facts_hash": "4e171039e53e9996",
+ "facts_hash": "efc6e17ba70f361a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -107493,7 +107493,7 @@
   {
    "module": "src/components",
    "files": 1226,
-   "lines": 237547,
+   "lines": 237541,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -128483,10 +128483,6 @@
    {
     "file": "src/components/ui/cascade-motion.ts",
     "text": "* IMPORTANTE: quem anima `scaleX/scaleY` NÃO pode ter `scale-*` do Tailwind no"
-   },
-   {
-    "file": "src/components/ui/confirm-dialog.tsx",
-    "text": "diálogo fantasma; um só elemento, montado apenas quando aberto, resolve."
    },
    {
     "file": "src/components/ui/date-picker.tsx",
@@ -203608,11 +203604,11 @@
    },
    {
     "file": "src/components/ui/__tests__/confirm-dialog.test.tsx",
-    "name": "chama onConfirm uma única vez ao confirmar e fecha"
+    "name": "chama onConfirm uma única vez ao confirmar"
    },
    {
     "file": "src/components/ui/__tests__/confirm-dialog.test.tsx",
-    "name": "mantém o diálogo aberto enquanto a exclusão está pendente"
+    "name": "mostra o texto de confirmação informado e trava os botões enquanto pendente"
    },
    {
     "file": "src/components/ui/__tests__/data-table-toolbar.test.tsx",
@@ -324151,13 +324147,10 @@
   },
   "src/components/ui/confirm-dialog.tsx": {
    "path": "src/components/ui/confirm-dialog.tsx",
-   "lines": 113,
+   "lines": 103,
    "exports": [
     "interface ConfirmDialogProps",
     "function ConfirmDialog"
-   ],
-   "rule_comments": [
-    "diálogo fantasma; um só elemento, montado apenas quando aberto, resolve."
    ]
   },
   "src/components/ui/cpf-input.tsx": {
@@ -324971,13 +324964,13 @@
   },
   "src/components/ui/__tests__/confirm-dialog.test.tsx": {
    "path": "src/components/ui/__tests__/confirm-dialog.test.tsx",
-   "lines": 65,
+   "lines": 69,
    "is_test": true,
    "tests": [
     "ConfirmDialog",
     "não chama onConfirm quando o usuário cancela",
-    "chama onConfirm uma única vez ao confirmar e fecha",
-    "mantém o diálogo aberto enquanto a exclusão está pendente"
+    "chama onConfirm uma única vez ao confirmar",
+    "mostra o texto de confirmação informado e trava os botões enquanto pendente"
    ]
   },
   "src/components/ui/__tests__/data-table-toolbar.test.tsx": {
@@ -376349,10 +376342,21 @@
   }
  },
  "git": {
-  "sha": "9209aeae5148e982cd87b5ceefaa7443a1068472",
+  "sha": "6830812b58a5e6d02ab0e3483a4880216122dc7b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "6830812",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(ui): ConfirmDialog unico cobre os tres modos de uso (resgate da etapa 001) (#979)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "src/components/ui/__tests__/confirm-dialog.test.tsx",
+     "src/components/ui/confirm-dialog.tsx"
+    ]
+   },
    {
     "sha": "9209aea",
     "date": "2026-12-05",
@@ -377706,17 +377710,6 @@
      "src/components/avaliacao/NovoFeedbackDialog.tsx",
      "src/pages/AvaliacaoPage.tsx"
     ]
-   },
-   {
-    "sha": "b02eb71",
-    "date": "2026-11-30",
-    "author": "adm01-debug",
-    "subject": "fix(design): declara no Tailwind os tokens danger/status/destructive-vivid/glow que as telas já usam (#933)",
-    "files": [
-     "scripts/.bundle-budget.json",
-     "src/index.css",
-     "tailwind.config.js"
-    ]
    }
   ],
   "hot_files": [
@@ -377730,11 +377723,15 @@
    ],
    [
     "scripts/.bundle-budget.json",
-    5
+    4
    ],
    [
     "package.json",
     4
+   ],
+   [
+    ".impeccable/hook.cache.json",
+    3
    ],
    [
     ".github/workflows/canonical-migrations.yml",
@@ -377769,11 +377766,15 @@
     3
    ],
    [
-    ".github/workflows/canonical-sql-diag.yml",
+    "src/components/ui/__tests__/confirm-dialog.test.tsx",
     2
    ],
    [
-    ".impeccable/hook.cache.json",
+    "src/components/ui/confirm-dialog.tsx",
+    2
+   ],
+   [
+    ".github/workflows/canonical-sql-diag.yml",
     2
    ],
    [
@@ -377790,14 +377791,6 @@
    ],
    [
     "src/components/ponto/PontoClockRegister.tsx",
-    2
-   ],
-   [
-    "src/components/portal/PortalDocumentosTab.tsx",
-    2
-   ],
-   [
-    "src/hooks/useExecutiveDashboard.ts",
     2
    ]
   ]

@@ -4,10 +4,10 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: npm run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "9209aeae5148e982cd87b5ceefaa7443a1068472",
+ "commit_do_grafo": "6830812b58a5e6d02ab0e3483a4880216122dc7b",
  "grafo_atual": true,
  "nos": 34061,
- "arestas": 76223,
+ "arestas": 76222,
  "comunidades_total": 3107,
  "relacoes": {
   "calls": 7641,
@@ -17,7 +17,7 @@
   "dynamic_import": 189,
   "extends": 7,
   "imports": 16400,
-  "imports_from": 14085,
+  "imports_from": 14084,
   "indexes": 2285,
   "indirect_call": 402,
   "inherits": 50,
@@ -29,7 +29,7 @@
   "triggers": 1019
  },
  "origem": {
-  "EXTRACTED": 73397,
+  "EXTRACTED": 73396,
   "INFERRED": 2826
  },
  "comunidades": [
@@ -1305,14 +1305,14 @@
    "id": "src_components_ui_button",
    "rotulo": "button.tsx",
    "arquivo": "src/components/ui/button.tsx",
-   "grau": 433,
+   "grau": 432,
    "comunidade": "button.tsx"
   },
   {
    "id": "src_components_ui_button_button",
    "rotulo": "Button",
    "arquivo": "src/components/ui/button.tsx",
-   "grau": 425,
+   "grau": 424,
    "comunidade": "button.tsx"
   },
   {

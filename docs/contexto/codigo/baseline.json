@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9209aeae5148e982cd87b5ceefaa7443a1068472",
+  "commit": "6830812b58a5e6d02ab0e3483a4880216122dc7b",
   "branch": "main",
-  "data_commit": "2026-12-05T13:19:30-03:00",
+  "data_commit": "2026-12-05T14:21:46-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "6830812",
+    "data": "2026-12-05",
+    "assunto": "fix(ui): ConfirmDialog unico cobre os tres modos de uso (resgate da etapa 001) (#979)"
+   },
    {
     "sha": "9209aea",
     "data": "2026-12-05",
@@ -126,11 +131,6 @@
     "sha": "c67f826",
     "data": "2026-12-01",
     "assunto": "fix: validador recusa URL de banco que o psql leria com outro host (#947)"
-   },
-   {
-    "sha": "a316470",
-    "data": "2026-12-01",
-    "assunto": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#939)"
    }
   ],
   "arquivos_mudados_7d": 1095,
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 112
+    "mudancas": 114
    },
    {
     "pasta": "src/components/avaliacao",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 50
+    "mudancas": 49
    },
    {
     "pasta": "src/components/dashboard",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4850,
   "arquivos_codigo": 2718,
-  "linhas_codigo": 533358,
+  "linhas_codigo": 533352,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -1288,7 +1288,7 @@
   },
   "src/components": {
    "arquivos": 1226,
-   "linhas": 237547
+   "linhas": 237541
   },
   "src/constants": {
    "arquivos": 7,

@@ -5171,7 +5171,7 @@
   {
    "arquivo": "src/components/ui/__tests__/confirm-dialog.test.tsx",
    "tipo": "unit",
-   "linhas": 65,
+   "linhas": 69,
    "testa": [
     "src/components/ui/button.tsx",
     "src/components/ui/confirm-dialog.tsx"
