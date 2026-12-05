@@ -79,6 +79,44 @@ END
 $migration$;
 
 -- As duas policies que precisam sobreviver.
+--
+-- Sao RECRIADAS se estiverem ausentes, em vez de reprovar o lote: as duas vem
+-- da `20260803000000_p0_004_anon_tokens_logs`, que esta no repositorio mas sem
+-- registro no ledger e sem os objetos no banco vivo (A-036). Sem recriar, esta
+-- migration reprovava o lote de 37 arquivos por causa de um pre-requisito que
+-- nao esta no proprio lote. Os predicados sao copia literal daquela migration.
+DO $migration$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'logs_sistema'
+      AND policyname = 'authenticated_insert_logs'
+  ) THEN
+    CREATE POLICY "authenticated_insert_logs" ON public.logs_sistema
+      FOR INSERT TO authenticated
+      WITH CHECK (
+        empresa_id = (
+          current_setting('request.jwt.claims', true)::jsonb
+            -> 'app_metadata' ->> 'empresa_id'
+        )::uuid
+        OR empresa_id IS NULL -- logs de sistema (sem tenant)
+      );
+    RAISE NOTICE 'logs_sistema: authenticated_insert_logs recriada (ausente no banco vivo)';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'logs_sistema'
+      AND policyname = 'admin_select_logs'
+  ) THEN
+    CREATE POLICY "admin_select_logs" ON public.logs_sistema
+      FOR SELECT TO authenticated
+      USING (public.is_admin(auth.uid()));
+    RAISE NOTICE 'logs_sistema: admin_select_logs recriada (ausente no banco vivo)';
+  END IF;
+END
+$migration$;
+
 DO $migration$
 DECLARE
   faltando text[] := ARRAY[]::text[];

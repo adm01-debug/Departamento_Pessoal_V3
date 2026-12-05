@@ -67,3 +67,13 @@ DROP TRIGGER IF EXISTS trg_auditoria_logs_mask_sensitive ON public.auditoria_log
 CREATE TRIGGER trg_auditoria_logs_mask_sensitive
   BEFORE INSERT ON public.auditoria_logs
   FOR EACH ROW EXECUTE FUNCTION public.mask_sensitive_audit_data();
+
+-- (3) O gatilho de `audit_log` veio da 20260719160000, que o banco canonico
+-- nao tem (so a 01_baseline e as 1146 versoes registradas; aquela versao nao
+-- esta entre elas). Sem ele, o sidecar de verificacao abortava o lote. Como a
+-- funcao ja esta garantida logo acima (CREATE OR REPLACE com a lista completa
+-- de chaves), recriar o gatilho aqui e seguro e idempotente.
+DROP TRIGGER IF EXISTS trg_audit_log_mask_sensitive ON public.audit_log;
+CREATE TRIGGER trg_audit_log_mask_sensitive
+  BEFORE INSERT ON public.audit_log
+  FOR EACH ROW EXECUTE FUNCTION public.mask_sensitive_audit_data();
