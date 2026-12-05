@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 133,
+ "total": 139,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -108,6 +108,27 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/components/dashboard/entradaDashboard.ts",
+   "hooks_exportados": [
+    "useEntradaCascataDashboard"
+   ],
+   "linhas": 597,
+   "dominio": "components/dashboard",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useLayoutEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/pages/DashboardExecutivoPage.tsx",
+    "src/pages/DashboardPage.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/components/dashboard/useMorningBriefing.ts",
    "hooks_exportados": [
     "useMorningBriefing"
@@ -118,23 +139,51 @@
     "admissoes",
     "afastamentos",
     "batidas_ponto",
-    "colaboradores",
     "esocial_eventos",
     "exames",
-    "ferias"
+    "ferias",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 6,
    "usado_por_arquivos": [
+    "src/components/dashboard/AlertasProximasCard.tsx",
     "src/components/dashboard/MorningBriefing.tsx",
     "src/components/dashboard/ProximasAtividadesCard.tsx",
     "src/components/dashboard/ResumoOperacionalCard.tsx",
+    "src/components/dashboard/SaudeResumoCard.tsx",
     "src/pages/DashboardPage.tsx"
    ],
    "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/components/descontos/emprestimoEdicao.tsx",
+   "hooks_exportados": [
+    "useMargemConsignavel"
+   ],
+   "linhas": 126,
+   "dominio": "components/descontos",
+   "tabelas": [
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMemo",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 4,
+   "usado_por_arquivos": [
+    "src/components/descontos/EditarEmprestimoDialog.tsx",
+    "src/components/descontos/EmprestimosTable.tsx",
+    "src/components/descontos/NewLoanDialog.tsx",
+    "src/pages/DescontosPage.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/kanban/entradaKanban.ts",
@@ -160,29 +209,11 @@
    "coberto_por_testes": 1
   },
   {
-   "arquivo": "src/components/layout/Breadcrumb.tsx",
-   "hooks_exportados": [
-    "useBreadcrumb"
-   ],
-   "linhas": 19,
-   "dominio": "components/layout",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useLocation"
-   ],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
-  },
-  {
    "arquivo": "src/components/onboarding/GuidedTour.tsx",
    "hooks_exportados": [
     "useGuidedTour"
    ],
-   "linhas": 234,
+   "linhas": 239,
    "dominio": "components/onboarding",
    "tabelas": [],
    "rpcs": [],
@@ -193,10 +224,9 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 1,
    "usado_por_arquivos": [
-    "src/components/layout/MainLayout.tsx",
-    "src/components/layout/SidebarFooter.tsx"
+    "src/components/layout/MainLayout.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -241,11 +271,14 @@
     "useRef"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 4,
    "usado_por_arquivos": [
-    "src/components/ponto/PontoGeoDistancia.tsx"
+    "src/components/ponto/GestaoPontoAnalytics.tsx",
+    "src/components/ponto/PontoGeoDistancia.tsx",
+    "src/components/ponto/PontoHorasSemanaCard.tsx",
+    "src/components/premiacoes/RewardsSimulator.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/components/ui/form.tsx",
@@ -313,11 +346,11 @@
    "hooks_exportados": [
     "useAuth"
    ],
-   "linhas": 438,
+   "linhas": 442,
    "dominio": "contexts",
    "tabelas": [
-    "colaboradores",
-    "empresas"
+    "empresas",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
     "get_user_roles"
@@ -332,13 +365,14 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "usado_por_arquivos": [
     "src/components/layout/MainLayout.tsx",
     "src/components/portal/PortalRegimentoCard.tsx",
     "src/components/premiacoes/AuditoriaTab.tsx",
     "src/components/settings/InlineTabs.tsx",
     "src/components/settings/MFASetup.tsx",
+    "src/components/settings/PreferenciasNotificacao.tsx",
     "src/components/ui/user-profile-menu.tsx",
     "src/contexts/index.ts",
     "src/hooks/useAuth.ts",
@@ -361,7 +395,7 @@
    "hooks_exportados": [
     "useEmpresa"
    ],
-   "linhas": 63,
+   "linhas": 66,
    "dominio": "contexts",
    "tabelas": [],
    "rpcs": [],
@@ -372,12 +406,13 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/contexts/index.ts",
-    "src/hooks/useFeriados.ts",
     "src/hooks/usePonto.ts",
-    "src/pages/BackupPage.tsx"
+    "src/pages/BackupPage.tsx",
+    "src/pages/SegurancaPage.tsx",
+    "src/pages/UsuariosPage.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -395,7 +430,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 28,
+   "usado_por": 30,
    "usado_por_arquivos": [
     "src/components/ferias/FeriasActions.tsx",
     "src/components/ferias/FeriasTable.tsx",
@@ -407,12 +442,14 @@
     "src/components/ponto/PontoStreakCard.tsx",
     "src/components/sst/SSTIncidentesTab.tsx",
     "src/components/sst/SSTKPIs.tsx",
+    "src/components/sst/SSTNRsTab.tsx",
     "src/components/sst/SSTProgramasTab.tsx",
     "src/components/sst/SSTRiscosTab.tsx",
     "src/components/ui/command-palette.tsx",
     "src/hooks/useAssinarAvisoFerias.ts",
     "src/hooks/useFeriasAprovacao.ts",
     "src/hooks/useImportacaoColaboradores.ts",
+    "src/hooks/usePontoDashboard.ts",
     "src/main.tsx",
     "src/pages/ColaboradorFormPage.tsx",
     "src/pages/ConveniosPage.tsx",
@@ -426,7 +463,7 @@
     "src/pages/SSTPage.tsx",
     "src/pages/SegurosVidaPage.tsx"
    ],
-   "coberto_por_testes": 1
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/contexts/NotificationContext.tsx",
@@ -510,9 +547,9 @@
    "linhas": 95,
    "dominio": "hooks/ferias",
    "tabelas": [
-    "colaboradores",
     "empresas",
-    "ferias_coletivas"
+    "ferias_coletivas",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
     "registrar_comunicado_ferias_coletivas"
@@ -697,7 +734,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -769,18 +805,19 @@
     "useWebhooks",
     "useWebhooksAvancados"
    ],
-   "linhas": 169,
+   "linhas": 168,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 59,
+   "usado_por": 61,
    "usado_por_arquivos": [
     "scripts/ai-context/cenarios.mjs",
     "src/components/admissoes/AuditoriaAdmissoesContent.tsx",
     "src/components/colaborador-detalhes/AfastamentosTab.tsx",
+    "src/components/colaborador-detalhes/ComplianceTab.tsx",
     "src/components/colaborador-detalhes/DocumentosComplianceResumoTab.tsx",
     "src/components/colaborador-detalhes/FeriasResumoTab.tsx",
     "src/components/colaborador-detalhes/FinanceiroResumoCards.tsx",
@@ -795,6 +832,7 @@
     "src/components/colaborador-detalhes/documentos/PrazosAlertasCard.tsx",
     "src/components/colaborador-detalhes/documentos/StatusComplianceCard.tsx",
     "src/components/ferias/FeriasSaldoReport.tsx",
+    "src/components/folha/FGTSDigitalDashboard.tsx",
     "src/components/folha/FolhaESocialSync.tsx",
     "src/components/medidas-disciplinares/MedidaContestacaoDialog.tsx",
     "src/components/ponto/GestaoRegistrosPonto.tsx",
@@ -805,11 +843,9 @@
     "src/components/turnos/useTurnosEscalas.ts",
     "src/pages/AvaliacaoPage.tsx",
     "src/pages/BancoHorasPage.tsx",
-    "src/pages/CanalContabilidadePage.tsx",
-    "src/pages/CanalEticaPage.tsx",
-    "src/pages/CentrosCustoPage.tsx"
+    "src/pages/CanalContabilidadePage.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 5
   },
   {
    "arquivo": "src/hooks/use-mobile.tsx",
@@ -1263,12 +1299,13 @@
     "useEmpresas"
    ],
    "canais_realtime": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/components/colaboradores/RecontratarColaboradorDialog.tsx",
     "src/hooks/index.ts",
     "src/pages/CargosPage.tsx",
-    "src/pages/ColaboradorFormPage.tsx"
+    "src/pages/ColaboradorFormPage.tsx",
+    "src/pages/DashboardExecutivoPage.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -1316,7 +1353,7 @@
     "useValoresCamposCustomizados",
     "useWebhooks"
    ],
-   "linhas": 360,
+   "linhas": 371,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1349,7 +1386,7 @@
     "src/hooks/usePendenciasColaborador.ts",
     "src/hooks/useProximosEventos.ts"
    ],
-   "coberto_por_testes": 16
+   "coberto_por_testes": 17
   },
   {
    "arquivo": "src/hooks/useColaboradores.ts",
@@ -1367,13 +1404,14 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_arquivos": [
     "src/components/afastamentos/AfastamentoForm.tsx",
     "src/components/ferias/FeriasForm.tsx",
     "src/components/ferias/programacao/NovaProgramacaoDialog.tsx",
     "src/hooks/index.ts",
     "src/pages/ColaboradoresPage.tsx",
+    "src/pages/DashboardExecutivoPage.tsx",
     "src/pages/FeriasProgramacaoPage.tsx",
     "src/pages/HorasExtrasPage.tsx"
    ],
@@ -1412,7 +1450,7 @@
    "linhas": 74,
    "dominio": "hooks",
    "tabelas": [
-    "colaboradores"
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
     "vincular_colaborador_ao_usuario"
@@ -1471,8 +1509,9 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/colaborador-detalhes/ComplianceTab.tsx",
     "src/components/colaborador-detalhes/DocumentosComplianceResumoTab.tsx",
     "src/components/colaborador-detalhes/documentos/StatusComplianceCard.tsx"
    ],
@@ -1699,7 +1738,7 @@
    "hooks_exportados": [
     "useDepartamentos"
    ],
-   "linhas": 44,
+   "linhas": 51,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1708,15 +1747,16 @@
     "useEmpresas"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/components/colaboradores/RecontratarColaboradorDialog.tsx",
     "src/components/departamentos/NovoDepartamentoDialog.tsx",
     "src/hooks/index.ts",
     "src/pages/ColaboradorFormPage.tsx",
+    "src/pages/DashboardExecutivoPage.tsx",
     "src/pages/DepartamentosPage.tsx"
    ],
-   "coberto_por_testes": 3
+   "coberto_por_testes": 4
   },
   {
    "arquivo": "src/hooks/useDesenvolvimentoColaborador.ts",
@@ -1774,7 +1814,7 @@
    "hooks_exportados": [
     "useDocumentOCR"
    ],
-   "linhas": 106,
+   "linhas": 122,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -1823,7 +1863,7 @@
     "useEmpresaStore",
     "useEmpresas"
    ],
-   "linhas": 379,
+   "linhas": 382,
    "dominio": "hooks",
    "tabelas": [
     "empresas"
@@ -1842,7 +1882,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 133,
+   "usado_por": 138,
    "usado_por_arquivos": [
     "src/components/admissoes/AdmissoesKanban.tsx",
     "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
@@ -1873,9 +1913,30 @@
     "src/components/folha/CalculoFolhaWizard.tsx",
     "src/components/folha/DistribuirHoleritesButton.tsx",
     "src/components/folha/LancamentosDialog.tsx",
-    "src/components/folha/PagamentoBancarioWizard.tsx"
+    "src/components/folha/MetricasFolhaDashboard.tsx"
    ],
    "coberto_por_testes": 6
+  },
+  {
+   "arquivo": "src/hooks/useEmpresaTabSync.ts",
+   "hooks_exportados": [
+    "useEmpresaTabSync"
+   ],
+   "linhas": 59,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/App.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useEntradaCardConcluida.ts",
@@ -1893,12 +1954,17 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 10,
    "usado_por_arquivos": [
     "src/components/banco-horas/EvolucaoSaldoCard.tsx",
     "src/components/banco-horas/SituacaoSaldosCard.tsx",
+    "src/components/dashboard/MapaEstruturaCard.tsx",
+    "src/components/dashboard/TipoVinculoCard.tsx",
     "src/components/ponto/PontoEquipeStatusCard.tsx",
     "src/components/ponto/PontoFechamentoCard.tsx",
+    "src/components/ponto/PontoHorasSemanaCard.tsx",
+    "src/components/recrutamento/AnalyticsOrigens.tsx",
+    "src/components/recrutamento/AnalyticsVagas.tsx",
     "src/components/turnos/ColunaLateralTurnos.tsx"
    ],
    "coberto_por_testes": 0
@@ -1962,13 +2028,13 @@
    "dominio": "hooks",
    "tabelas": [
     "afastamentos",
-    "colaboradores",
     "desligamentos",
     "ferias",
     "folha_itens",
     "folhas_pagamento",
     "personnel_budget",
     "solicitacoes_ajuste_ponto",
+    "v_colaboradores_pii_projetada",
     "vw_kpi_absenteismo"
    ],
    "rpcs": [
@@ -1983,31 +2049,6 @@
    "usado_por_arquivos": [
     "src/pages/DashboardExecutivoPage.tsx",
     "src/pages/DashboardPage.tsx"
-   ],
-   "coberto_por_testes": 1
-  },
-  {
-   "arquivo": "src/hooks/useFeriados.ts",
-   "hooks_exportados": [
-    "useFeriados"
-   ],
-   "linhas": 58,
-   "dominio": "hooks",
-   "tabelas": [
-    "feriados"
-   ],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useEmpresa",
-    "useMutation",
-    "useQuery",
-    "useQueryClient"
-   ],
-   "canais_realtime": [],
-   "usado_por": 1,
-   "usado_por_arquivos": [
-    "src/hooks/index.ts"
    ],
    "coberto_por_testes": 1
   },
@@ -2165,7 +2206,7 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 10,
+   "usado_por": 12,
    "usado_por_arquivos": [
     "src/hooks/useAfastamentos.ts",
     "src/hooks/useBeneficios.ts",
@@ -2175,6 +2216,8 @@
     "src/hooks/useDesligamentos.ts",
     "src/hooks/useFolha.ts",
     "src/hooks/useLocaisTrabalho.ts",
+    "src/hooks/useSstProgramas.ts",
+    "src/hooks/useSstRiscos.ts",
     "src/hooks/useTodasEmpresas.ts",
     "src/hooks/useWebhooksAvancados.ts"
    ],
@@ -2235,7 +2278,7 @@
    "hooks_exportados": [
     "useHistoricoContratos"
    ],
-   "linhas": 50,
+   "linhas": 51,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2305,12 +2348,14 @@
    "hooks_exportados": [
     "useImportacaoColaboradores"
    ],
-   "linhas": 82,
+   "linhas": 86,
    "dominio": "hooks",
    "tabelas": [
     "colaboradores"
    ],
-   "rpcs": [],
+   "rpcs": [
+    "rpc_colaboradores_rh"
+   ],
    "edges": [],
    "hooks_internos": [
     "useCallback",
@@ -2387,8 +2432,9 @@
     "useEmpresas"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_arquivos": [
+    "src/components/sst/SSTRiscosTab.tsx",
     "src/hooks/index.ts",
     "src/pages/LocaisTrabalhoPage.tsx"
    ],
@@ -2492,17 +2538,38 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useNoReferrer.ts",
+   "hooks_exportados": [
+    "useNoReferrer"
+   ],
+   "linhas": 35,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEffect"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/pages/AssinarContratoPage.tsx",
+    "src/pages/CienciaMedidaPage.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
    "arquivo": "src/hooks/useNotificacoes.ts",
    "hooks_exportados": [
     "useNotificacoes"
    ],
-   "linhas": 336,
+   "linhas": 346,
    "dominio": "hooks",
    "tabelas": [
-    "colaboradores",
     "ferias",
     "notificacoes",
-    "periodos_aquisitivos"
+    "periodos_aquisitivos",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [],
    "edges": [],
@@ -2513,8 +2580,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 6,
+   "usado_por": 7,
    "usado_por_arquivos": [
+    "src/components/dashboard/AnalyticsSection.tsx",
     "src/components/notifications/NotificationBell.tsx",
     "src/components/ui/notification-center.tsx",
     "src/contexts/NotificationContext.tsx",
@@ -2522,7 +2590,7 @@
     "src/hooks/useFeriasAprovacao.ts",
     "src/pages/NotificacoesPage.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useNovasTabelas.ts",
@@ -2566,8 +2634,9 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_arquivos": [
+    "src/components/medidas-disciplinares/MedidaEditarDialog.tsx",
     "src/hooks/index.ts",
     "src/hooks/useHistoricoColaborador.ts",
     "src/pages/JornadasPage.tsx"
@@ -2605,8 +2674,8 @@
    "linhas": 69,
    "dominio": "hooks",
    "tabelas": [
-    "colaboradores",
-    "departamentos"
+    "departamentos",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [],
    "edges": [],
@@ -2785,7 +2854,7 @@
    "hooks_exportados": [
     "usePiiMask"
    ],
-   "linhas": 38,
+   "linhas": 40,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2835,7 +2904,7 @@
    "hooks_exportados": [
     "usePonto"
    ],
-   "linhas": 85,
+   "linhas": 87,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2857,19 +2926,21 @@
    "arquivo": "src/hooks/usePontoDashboard.ts",
    "hooks_exportados": [
     "useColaboradoresEquipePonto",
+    "usePodeGerirPonto",
     "useRegistrosPontoEmpresa",
     "useSolicitacoesAjustePontoPendentes"
    ],
-   "linhas": 159,
+   "linhas": 174,
    "dominio": "hooks",
    "tabelas": [
-    "colaboradores",
     "registros_ponto",
-    "solicitacoes_ajuste_ponto"
+    "solicitacoes_ajuste_ponto",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [],
    "edges": [],
    "hooks_internos": [
+    "useAuth",
     "useEmpresas",
     "useQuery"
    ],
@@ -2935,7 +3006,7 @@
    "hooks_exportados": [
     "usePontoOffline"
    ],
-   "linhas": 115,
+   "linhas": 126,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -2973,6 +3044,31 @@
     "src/hooks/index.ts"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/usePreferenciasNotificacao.ts",
+   "hooks_exportados": [
+    "usePreferenciasNotificacao"
+   ],
+   "linhas": 81,
+   "dominio": "hooks",
+   "tabelas": [
+    "portal_notificacoes_settings"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/components/portal/PortalMeusDadosTab.tsx",
+    "src/components/settings/PreferenciasNotificacao.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useProximosEventos.ts",
@@ -3073,6 +3169,26 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useResumoComplianceESocial.ts",
+   "hooks_exportados": [
+    "useResumoComplianceESocial"
+   ],
+   "linhas": 42,
+   "dominio": "hooks",
+   "tabelas": [
+    "esocial_eventos"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/DashboardExecutivoPage.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useSecureVisibility.ts",
    "hooks_exportados": [
     "useSecureVisibility"
@@ -3097,7 +3213,7 @@
    "hooks_exportados": [
     "useSecurityMonitor"
    ],
-   "linhas": 68,
+   "linhas": 69,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3137,7 +3253,7 @@
    "hooks_exportados": [
     "useSessionTimeout"
    ],
-   "linhas": 105,
+   "linhas": 107,
    "dominio": "hooks",
    "tabelas": [],
    "rpcs": [],
@@ -3151,6 +3267,26 @@
    "usado_por": 1,
    "usado_por_arquivos": [
     "src/App.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useSignedUrl.ts",
+   "hooks_exportados": [
+    "useSignedUrl"
+   ],
+   "linhas": 20,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/PerfilPage.tsx"
    ],
    "coberto_por_testes": 1
   },
@@ -3180,6 +3316,46 @@
     "src/hooks/index.ts"
    ],
    "coberto_por_testes": 2
+  },
+  {
+   "arquivo": "src/hooks/useSstProgramas.ts",
+   "hooks_exportados": [
+    "useSstProgramas"
+   ],
+   "linhas": 38,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEmpresas"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/sst/SSTProgramasTab.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useSstRiscos.ts",
+   "hooks_exportados": [
+    "useSstRiscos"
+   ],
+   "linhas": 45,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useEmpresas"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/components/sst/SSTRiscosTab.tsx"
+   ],
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/useStepUpMfa.ts",
@@ -3499,26 +3675,6 @@
    "coberto_por_testes": 2
   },
   {
-   "arquivo": "src/i18n/useTranslation.ts",
-   "hooks_exportados": [
-    "useTranslation"
-   ],
-   "linhas": 72,
-   "dominio": "i18n",
-   "tabelas": [],
-   "rpcs": [],
-   "edges": [],
-   "hooks_internos": [
-    "useCallback",
-    "useEffect",
-    "useState"
-   ],
-   "canais_realtime": [],
-   "usado_por": 0,
-   "usado_por_arquivos": [],
-   "coberto_por_testes": 0
-  },
-  {
    "arquivo": "src/lib/cursor.ts",
    "hooks_exportados": [
     "useCursorPagination"
@@ -3550,7 +3706,7 @@
     "useReducedMotion"
    ],
    "canais_realtime": [],
-   "usado_por": 34,
+   "usado_por": 41,
    "usado_por_arquivos": [
     "src/components/avaliacao/AnaliticosDesempenho.tsx",
     "src/components/avaliacao/CicloAtivoPanel.tsx",
@@ -3568,20 +3724,20 @@
     "src/components/colaboradores/ColaboradorViewSwitcher.tsx",
     "src/components/dashboard/DepartmentsCard.tsx",
     "src/components/dashboard/DonutChart.tsx",
+    "src/components/dashboard/MapaEstruturaCard.tsx",
+    "src/components/dashboard/TipoVinculoCard.tsx",
     "src/components/desligamentos/TurnoverChart.tsx",
     "src/components/horas-extras/HistoricoSolicitacoes.tsx",
     "src/components/pesquisas/BarraAdesao.tsx",
+    "src/components/ponto/GestaoPontoAnalytics.tsx",
     "src/components/ponto/PontoEquipeStatusCard.tsx",
     "src/components/ponto/PontoFechamentoCard.tsx",
     "src/components/ponto/PontoGeofencingPainel.tsx",
+    "src/components/ponto/PontoHorasSemanaCard.tsx",
     "src/components/premiacoes/AuditoriaTab.tsx",
-    "src/components/recrutamento/DesempenhoVagasDialog.tsx",
-    "src/components/recrutamento/TabelaCandidatos.tsx",
-    "src/components/treinamentos/InscricoesPainel.tsx",
-    "src/components/turnos/CalendarioMensal.tsx",
-    "src/components/turnos/CalendarioSemanal.tsx",
-    "src/components/turnos/ColunaLateralTurnos.tsx",
-    "src/components/ui/command.tsx"
+    "src/components/premiacoes/RewardsSimulator.tsx",
+    "src/components/recrutamento/AnalyticsOrigens.tsx",
+    "src/components/recrutamento/AnalyticsVagas.tsx"
    ],
    "coberto_por_testes": 1
   },

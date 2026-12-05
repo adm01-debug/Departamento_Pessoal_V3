@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2246)",
-   "SQL (1363)",
-   "Markdown (382)",
-   "JavaScript (137)",
+   "TypeScript (2415)",
+   "SQL (1454)",
+   "Markdown (439)",
+   "JavaScript (296)",
    "JSON (64)",
-   "Shell (60)",
+   "Shell (61)",
    "YAML (56)",
    "Python (8)"
   ],
@@ -1090,6 +1090,26 @@
    "linhas": 74
   },
   {
+   "arquivo": "docs/API.md",
+   "titulo": "API Documentation",
+   "linhas": 24
+  },
+  {
+   "arquivo": "docs/API_REFERENCE.md",
+   "titulo": "API_REFERENCE",
+   "linhas": 33
+  },
+  {
+   "arquivo": "docs/ARCHITECTURE.md",
+   "titulo": "Arquitetura do Sistema",
+   "linhas": 42
+  },
+  {
+   "arquivo": "docs/ARQUITETURA.md",
+   "titulo": "Arquitetura do Sistema",
+   "linhas": 30
+  },
+  {
    "arquivo": "docs/AUDITORIA_SISTEMA_COMPLETA.md",
    "titulo": "📋 Auditoria Completa do Sistema — Departamento Pessoal",
    "linhas": 311
@@ -1165,6 +1185,16 @@
    "linhas": 19
   },
   {
+   "arquivo": "docs/CONTRIBUTING.md",
+   "titulo": "Contribuindo",
+   "linhas": 17
+  },
+  {
+   "arquivo": "docs/CONTRIBUTING_V15.md",
+   "titulo": "🤝 Guia de Contribuição - V15",
+   "linhas": 49
+  },
+  {
    "arquivo": "docs/CUTOVER_10_DE_10.md",
    "titulo": "Cutover 10/10 — Certificado de conclusão",
    "linhas": 90
@@ -1178,6 +1208,26 @@
    "arquivo": "docs/DATABASE.md",
    "titulo": "DATABASE",
    "linhas": 33
+  },
+  {
+   "arquivo": "docs/DEPLOY.md",
+   "titulo": "Guia de Deploy",
+   "linhas": 32
+  },
+  {
+   "arquivo": "docs/DEPLOYMENT.md",
+   "titulo": "Deploy",
+   "linhas": 39
+  },
+  {
+   "arquivo": "docs/DEPLOYMENT_GUIDE.md",
+   "titulo": "🚀 Guia de Deploy - V15",
+   "linhas": 51
+  },
+  {
+   "arquivo": "docs/DEPLOY_GUIDE.md",
+   "titulo": "Guia de Deploy - Sistema DP V18",
+   "linhas": 43
   },
   {
    "arquivo": "docs/DESENVOLVIMENTO.md",
@@ -1578,15 +1628,23 @@
  "docs_em_subpastas": [
   {
    "pasta": "docs/auditoria",
-   "arquivos_md": 95
+   "arquivos_md": 97
   },
   {
    "pasta": "docs/_archive",
    "arquivos_md": 41
   },
   {
+   "pasta": "docs/api",
+   "arquivos_md": 37
+  },
+  {
    "pasta": "docs/guides",
    "arquivos_md": 33
+  },
+  {
+   "pasta": "docs/ADR",
+   "arquivos_md": 7
   },
   {
    "pasta": "docs/adr",
@@ -1594,7 +1652,7 @@
   },
   {
    "pasta": "docs/agentes",
-   "arquivos_md": 6
+   "arquivos_md": 7
   },
   {
    "pasta": "docs/qa",
@@ -1630,6 +1688,8 @@
   "declaradas_no_env_example": [
    "VITE_API_URL",
    "VITE_AUTH_GOOGLE_ENABLED",
+   "VITE_E2E_BYPASS_MFA",
+   "VITE_PAGAMENTO_VIA_EDGE",
    "VITE_SENTRY_DSN",
    "VITE_SENTRY_ORG",
    "VITE_SENTRY_PROJECT",
@@ -1653,9 +1713,14 @@
    "SUPABASE_ANON_KEY",
    "SUPABASE_PUBLISHABLE_KEY",
    "SUPABASE_URL",
+   "VITE_ADMISSOES_MOCK",
+   "VITE_AUDITORIA_MOCK",
    "VITE_AUTH_GOOGLE_ENABLED",
+   "VITE_CALCULADORA_MOCK",
    "VITE_COLABORADORES_MOCK",
+   "VITE_DASHBOARD_MOCK",
    "VITE_DESEMPENHO_MOCK",
+   "VITE_DESLIGAMENTOS_MOCK",
    "VITE_E2E_BYPASS_MFA",
    "VITE_GESTAO_MOCK",
    "VITE_HOMOLOG_ORIGEM",
@@ -1669,9 +1734,11 @@
    "VITE_METABASE_URL",
    "VITE_MOCK_TRILHA",
    "VITE_NINEBOX_MODO_REAL",
-   "VITE_PDI_MOCK",
+   "VITE_PAGAMENTO_VIA_EDGE",
    "VITE_PESQUISAS_MOCK",
    "VITE_PONTO_MOCK",
+   "VITE_PREMIACOES_MOCK",
+   "VITE_RECRUTAMENTO_MOCK",
    "VITE_SENTRY_DSN",
    "VITE_SENTRY_RELEASE",
    "VITE_SUPABASE_FUNCTIONS_BASE",
@@ -1717,6 +1784,7 @@
    "GOVBR_BASE_URL",
    "GOVBR_CLIENT_ID",
    "GOVBR_CLIENT_SECRET",
+   "GOVBR_ISSUER",
    "OPENAI_API_KEY",
    "PIX_APROVACAO_DUPLA_CENTAVOS",
    "PONTO_HASH_SECRET",
@@ -1780,9 +1848,13 @@
    "SUPABASE_ANON_KEY",
    "SUPABASE_PUBLISHABLE_KEY",
    "SUPABASE_URL",
+   "VITE_ADMISSOES_MOCK",
+   "VITE_AUDITORIA_MOCK",
+   "VITE_CALCULADORA_MOCK",
    "VITE_COLABORADORES_MOCK",
+   "VITE_DASHBOARD_MOCK",
    "VITE_DESEMPENHO_MOCK",
-   "VITE_E2E_BYPASS_MFA",
+   "VITE_DESLIGAMENTOS_MOCK",
    "VITE_GESTAO_MOCK",
    "VITE_HOMOLOG_ORIGEM",
    "VITE_LAYOUT_MOCK",
@@ -1795,9 +1867,10 @@
    "VITE_METABASE_URL",
    "VITE_MOCK_TRILHA",
    "VITE_NINEBOX_MODO_REAL",
-   "VITE_PDI_MOCK",
    "VITE_PESQUISAS_MOCK",
    "VITE_PONTO_MOCK",
+   "VITE_PREMIACOES_MOCK",
+   "VITE_RECRUTAMENTO_MOCK",
    "VITE_TREINAMENTOS_MOCK",
    "VITE_TREINAMENTOS_PREVIEW_PROGRESSO"
   ],
@@ -1944,6 +2017,14 @@
     "arquivos": 3
    },
    {
+    "host": "hooks.test",
+    "arquivos": 3
+   },
+   {
+    "host": "randomuser.me",
+    "arquivos": 3
+   },
+   {
     "host": "tile.openstreetmap.org",
     "arquivos": 3
    },
@@ -1964,19 +2045,15 @@
     "arquivos": 2
    },
    {
-    "host": "hooks.test",
-    "arquivos": 2
-   },
-   {
     "host": "id-preview--6b75936b-47df-442a-8778-2840c71d84af.lovable.app",
     "arquivos": 2
    },
    {
-    "host": "randomuser.me",
+    "host": "signed.url",
     "arquivos": 2
    },
    {
-    "host": "signed.url",
+    "host": "sso.acesso.gov.br",
     "arquivos": 2
    },
    {
@@ -2056,6 +2133,10 @@
     "arquivos": 1
    },
    {
+    "host": "evil.example",
+    "arquivos": 1
+   },
+   {
     "host": "evil.unified-harmony-hub.lovable.app.evil.com",
     "arquivos": 1
    },
@@ -2077,6 +2158,10 @@
    },
    {
     "host": "exemplo.test",
+    "arquivos": 1
+   },
+   {
+    "host": "fgtsdigital.sistema.gov.br",
     "arquivos": 1
    },
    {
@@ -2128,7 +2213,15 @@
     "arquivos": 1
    },
    {
+    "host": "proj.supabase",
+    "arquivos": 1
+   },
+   {
     "host": "proj.supabase.co",
+    "arquivos": 1
+   },
+   {
+    "host": "promo.bitrix24.com.br",
     "arquivos": 1
    },
    {
@@ -2152,10 +2245,6 @@
     "arquivos": 1
    },
    {
-    "host": "sso.acesso.gov.br",
-    "arquivos": 1
-   },
-   {
     "host": "sua-api.com",
     "arquivos": 1
    },
@@ -2169,6 +2258,10 @@
    },
    {
     "host": "x.com",
+    "arquivos": 1
+   },
+   {
+    "host": "x.test",
     "arquivos": 1
    },
    {
@@ -2227,15 +2320,23 @@
   "papeis_no_codigo": [
    {
     "papel": "dialog",
+    "ocorrencias": 63
+   },
+   {
+    "papel": "tablist",
     "ocorrencias": 36
    },
    {
     "papel": "rh",
-    "ocorrencias": 28
+    "ocorrencias": 31
    },
    {
     "papel": "alert",
-    "ocorrencias": 27
+    "ocorrencias": 29
+   },
+   {
+    "papel": "status",
+    "ocorrencias": 29
    },
    {
     "papel": "admin",
@@ -2247,38 +2348,54 @@
    },
    {
     "papel": "gestor",
-    "ocorrencias": 14
+    "ocorrencias": 17
+   },
+   {
+    "papel": "combobox",
+    "ocorrencias": 16
    },
    {
     "papel": "group",
-    "ocorrencias": 13
-   },
-   {
-    "papel": "status",
-    "ocorrencias": 12
-   },
-   {
-    "papel": "tablist",
-    "ocorrencias": 10
+    "ocorrencias": 15
    },
    {
     "papel": "progressbar",
-    "ocorrencias": 9
+    "ocorrencias": 10
    },
    {
     "papel": "tab",
+    "ocorrencias": 10
+   },
+   {
+    "papel": "row",
+    "ocorrencias": 9
+   },
+   {
+    "papel": "rowgroup",
     "ocorrencias": 7
    },
    {
     "papel": "menuitem",
+    "ocorrencias": 6
+   },
+   {
+    "papel": "option",
+    "ocorrencias": 6
+   },
+   {
+    "papel": "switch",
     "ocorrencias": 5
    },
    {
-    "papel": "row",
+    "papel": "table",
     "ocorrencias": 5
    },
    {
-    "papel": "combobox",
+    "papel": "alertdialog",
+    "ocorrencias": 4
+   },
+   {
+    "papel": "list",
     "ocorrencias": 4
    },
    {
@@ -2286,7 +2403,7 @@
     "ocorrencias": 4
    },
    {
-    "papel": "switch",
+    "papel": "tooltip",
     "ocorrencias": 4
    },
    {
@@ -2298,27 +2415,27 @@
     "ocorrencias": 3
    },
    {
-    "papel": "list",
+    "papel": "img",
     "ocorrencias": 3
    },
    {
-    "papel": "rowgroup",
+    "papel": "system",
     "ocorrencias": 3
    },
    {
-    "papel": "table",
+    "papel": "tabpanel",
     "ocorrencias": 3
    },
    {
-    "papel": "tooltip",
-    "ocorrencias": 3
-   },
-   {
-    "papel": "grid",
+    "papel": "assistant",
     "ocorrencias": 2
    },
    {
-    "papel": "img",
+    "papel": "checkbox",
+    "ocorrencias": 2
+   },
+   {
+    "papel": "grid",
     "ocorrencias": 2
    },
    {
@@ -2326,27 +2443,11 @@
     "ocorrencias": 2
    },
    {
-    "papel": "option",
-    "ocorrencias": 2
-   },
-   {
-    "papel": "system",
-    "ocorrencias": 2
-   },
-   {
     "papel": "agent",
     "ocorrencias": 1
    },
    {
-    "papel": "alertdialog",
-    "ocorrencias": 1
-   },
-   {
     "papel": "anon",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "assistant",
     "ocorrencias": 1
    },
    {
@@ -2382,6 +2483,14 @@
     "ocorrencias": 1
    },
    {
+    "papel": "radio",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "radiogroup",
+    "ocorrencias": 1
+   },
+   {
     "papel": "search",
     "ocorrencias": 1
    },
@@ -2403,10 +2512,6 @@
    },
    {
     "papel": "supervisor",
-    "ocorrencias": 1
-   },
-   {
-    "papel": "tabpanel",
     "ocorrencias": 1
    }
   ],
@@ -2438,6 +2543,7 @@
    "admin_definir_pin_quiosque",
    "admin_list_profiles",
    "admin_list_user_roles",
+   "admin_remove_user_role",
    "admin_set_user_role",
    "associar_pis_colaborador_afdt",
    "get_empresa_admin_ids",
@@ -2467,12 +2573,12 @@
    "curriculos_arquivos",
    "faixas_inss",
    "faixas_irrf",
+   "ferias_legacy_003",
    "lgpd_purge_log",
    "medidas_ciencia_tokens",
    "migration_naming_audit",
    "mv_refresh_log",
    "onboarding_documentos_obrigatorios",
-   "onboarding_kits",
    "triagem_notas",
    "vaga_entrevistas",
    "vaga_etapas"
@@ -2517,7 +2623,7 @@
   ]
  },
  "i18n": {
-  "arquivos": 5,
+  "arquivos": 3,
   "idiomas": [
    "en-US",
    "es-ES",

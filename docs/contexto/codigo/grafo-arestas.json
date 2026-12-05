@@ -63,6 +63,7 @@
    "src/components/layout/index.ts",
    "src/components/ui/skeleton.tsx",
    "src/hooks/use-stagger-cards.ts",
+   "src/hooks/useEmpresaTabSync.ts",
    "src/hooks/useSecureVisibility.ts",
    "src/hooks/useSecurityMonitor.ts",
    "src/hooks/useSessionTimeout.ts",
@@ -186,7 +187,8 @@
   ],
   "src/calculators/beneficios.ts": [
    "src/calculators/impostos.ts",
-   "src/calculators/tabelas.ts"
+   "src/calculators/tabelas.ts",
+   "src/lib/money.ts"
   ],
   "src/calculators/folhaCompleta.ts": [
    "src/calculators/beneficios.ts",
@@ -220,6 +222,7 @@
    "src/components/ui/label.tsx",
    "src/hooks/useAuth.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/e2eBypassMfa.ts",
    "src/services/loggerService.ts"
   ],
   "src/components/MfaStepUpDialog.tsx": [
@@ -239,6 +242,7 @@
    "src/components/ui/label.tsx",
    "src/hooks/useAuth.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/e2eBypassMfa.ts",
    "src/services/loggerService.ts"
   ],
   "src/components/RouteErrorBoundary.tsx": [
@@ -265,7 +269,8 @@
    "src/integrations/supabase/types.ts"
   ],
   "src/components/admin/telemetry/TelemetryCharts.tsx": [
-   "src/components/ui/card.tsx"
+   "src/components/ui/card.tsx",
+   "src/components/ui/tooltipGrafico.tsx"
   ],
   "src/components/admin/telemetry/TelemetryFilters.tsx": [
    "src/components/ui/button.tsx",
@@ -305,6 +310,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dropdown-menu.tsx",
+   "src/components/ui/progressMotion.ts",
+   "src/components/ui/tooltipGrafico.tsx",
    "src/integrations/supabase/types.ts",
    "src/lib/utils.ts",
    "src/utils/format.ts"
@@ -321,6 +328,7 @@
   ],
   "src/components/admissoes/ArquivosAdmissaoLista.tsx": [
    "src/components/ui/button.tsx",
+   "src/components/ui/select.tsx",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
    "src/lib/utils.ts",
@@ -346,6 +354,10 @@
    "src/hooks/index.ts",
    "src/lib/utils.ts",
    "src/services/auditoriaAdmissoesService.ts"
+  ],
+  "src/components/admissoes/ChipFiltroAuditoria.tsx": [
+   "src/components/avaliacao/chipFiltroComum.ts",
+   "src/lib/utils.ts"
   ],
   "src/components/admissoes/DetalhesAdmissaoDialog.tsx": [
    "src/components/admissao/AdmissaoChecklist.tsx",
@@ -455,9 +467,6 @@
    "src/components/ui/dropdown-menu.tsx",
    "src/lib/utils.ts",
    "src/utils/dateLocal.ts"
-  ],
-  "src/components/admissoes/OnboardingDashboard.tsx": [
-   "src/components/ui/card.tsx"
   ],
   "src/components/admissoes/OnboardingDetalheDialog.tsx": [
    "src/components/admissoes/admissoesDerivacoes.ts",
@@ -837,11 +846,6 @@
    "src/lib/motionMode.ts",
    "src/lib/utils.ts"
   ],
-  "src/components/avaliacao/NineBoxMatrix.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/card.tsx",
-   "src/components/ui/tooltip.tsx"
-  ],
   "src/components/avaliacao/NineBoxMatriz.tsx": [
    "src/components/avaliacao/NineBoxQuadrante.tsx",
    "src/components/avaliacao/entradaCards.tsx",
@@ -931,7 +935,6 @@
    "src/components/avaliacao/desempenhoComum.ts",
    "src/components/avaliacao/entradaCards.tsx",
    "src/components/avaliacao/pdiComum.ts",
-   "src/components/avaliacao/pdiProgressoMock.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/lib/utils.ts",
@@ -1043,7 +1046,8 @@
    "src/lib/utils.ts"
   ],
   "src/components/avaliacao/barraProgressoAnim.ts": [
-   "src/components/avaliacao/desempenhoComum.ts"
+   "src/components/avaliacao/desempenhoComum.ts",
+   "src/components/ui/progressMotion.ts"
   ],
   "src/components/avaliacao/criacaoFeedback.ts": [
    "src/components/avaliacao/nineBoxConsolidacao.ts"
@@ -1098,9 +1102,6 @@
   "src/components/avaliacao/pdiComum.ts": [
    "src/components/avaliacao/chipFiltroComum.ts",
    "src/components/avaliacao/desempenhoComum.ts"
-  ],
-  "src/components/avaliacao/pdiProgressoMock.ts": [
-   "src/components/avaliacao/pdiComum.ts"
   ],
   "src/components/avaliacao/servicoDemo.ts": [
    "src/components/avaliacao/FeedbackAcoesRodape.tsx",
@@ -1223,7 +1224,36 @@
   ],
   "src/components/beneficios/BeneficiosDashboard.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/tooltipGrafico.tsx",
    "src/integrations/supabase/types.ts"
+  ],
+  "src/components/calculadoraRescisao/FormularioRescisao.tsx": [
+   "src/components/calculadoraRescisao/rescisaoView.ts",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/command.tsx",
+   "src/components/ui/currency-input.tsx",
+   "src/components/ui/entrada-cards.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/popover.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/switch.tsx",
+   "src/components/ui/user-avatar.tsx",
+   "src/lib/utils.ts"
+  ],
+  "src/components/calculadoraRescisao/ResultadoRescisao.tsx": [
+   "src/components/calculadoraRescisao/rescisaoView.ts",
+   "src/components/dashboard/AnimatedNumber.tsx",
+   "src/components/ui/animated-tabs.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/entrada-cards.tsx",
+   "src/components/ui/separator.tsx",
+   "src/components/ui/tabs.tsx",
+   "src/lib/utils.ts",
+   "src/utils/rescisaoCalc.ts"
   ],
   "src/components/calculadoraRescisao/rescisaoView.ts": [
    "src/utils/rescisaoCalc.ts"
@@ -1311,6 +1341,13 @@
    "src/utils/safeError.ts",
    "src/utils/safeUrl.ts"
   ],
+  "src/components/colaborador-detalhes/ComplianceTab.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/hooks/index.ts",
+   "src/hooks/useComplianceColaborador.ts"
+  ],
   "src/components/colaborador-detalhes/ContasBancariasTab.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -1387,6 +1424,7 @@
   "src/components/colaborador-detalhes/EditarJornadaDialog.tsx": [
    "src/components/colaborador-detalhes/FalhaConsulta.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/date-picker.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
@@ -1451,6 +1489,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/progressMotion.ts",
    "src/components/ui/spinner.tsx",
    "src/hooks/index.ts",
    "src/hooks/useColaboradorDetalhes.ts",
@@ -1492,6 +1531,7 @@
   "src/components/colaborador-detalhes/HistoricoContratosTab.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/table.tsx",
@@ -1589,6 +1629,7 @@
    "src/components/dashboard/MetricCard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/progressMotion.ts",
    "src/components/ui/spinner.tsx",
    "src/hooks/index.ts",
    "src/utils/format.ts"
@@ -1867,6 +1908,10 @@
    "src/components/colaborador-detalhes/historico/HistoricoColaborador.tsx",
    "src/components/colaboradores/ColaboradorHistory.tsx"
   ],
+  "src/components/colaboradores/AnimatedDossieTabs.tsx": [
+   "src/components/ui/animated-tabs.tsx",
+   "src/lib/utils.ts"
+  ],
   "src/components/colaboradores/ColaboradorActiveFilterChips.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx"
@@ -1970,6 +2015,12 @@
    "src/hooks/useContratosVencendo.ts",
    "src/services/contratoTemplateService.ts"
   ],
+  "src/components/dashboard/AlertasProximasCard.tsx": [
+   "src/components/dashboard/ProximasAtividadesCard.tsx",
+   "src/components/dashboard/analytics/widgets.tsx",
+   "src/components/dashboard/useMorningBriefing.ts",
+   "src/components/ui/card.tsx"
+  ],
   "src/components/dashboard/AnalyticsSection.tsx": [
    "src/components/dashboard/AnimatedNumber.tsx",
    "src/components/dashboard/BarChartWidget.tsx",
@@ -1981,6 +2032,8 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/module-skeleton.tsx",
+   "src/components/ui/progressMotion.ts",
+   "src/hooks/useNotificacoes.ts",
    "src/hooks/usePendencias.ts",
    "src/hooks/usePontoMelhorado.ts",
    "src/hooks/useRealTimeSubscription.ts",
@@ -2006,6 +2059,7 @@
    "src/lib/motionMode.ts"
   ],
   "src/components/dashboard/DonutChart.tsx": [
+   "src/components/dashboard/anelDonut.tsx",
    "src/lib/motionMode.ts"
   ],
   "src/components/dashboard/EventTimeline.tsx": [
@@ -2024,10 +2078,18 @@
    "src/components/ui/tooltipGrafico.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/dashboard/MapaEstruturaCard.tsx": [
+   "src/components/dashboard/estruturaAnimacoes.ts",
+   "src/components/ui/card.tsx",
+   "src/components/ui/entradaGlobal.ts",
+   "src/hooks/useEntradaCardConcluida.ts",
+   "src/lib/motionMode.ts"
+  ],
   "src/components/dashboard/MetricCard.tsx": [
    "src/components/dashboard/AnimatedNumber.tsx",
    "src/components/dashboard/MiniSparkline.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/entradaGlobal.ts",
    "src/components/ui/info-tooltip.tsx",
    "src/lib/utils.ts"
   ],
@@ -2051,6 +2113,10 @@
    "src/components/ui/card.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/dashboard/QuickActionsMenu.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dropdown-menu.tsx"
+  ],
   "src/components/dashboard/ResumoOperacionalCard.tsx": [
    "src/components/dashboard/useMorningBriefing.ts",
    "src/components/ui/card.tsx",
@@ -2058,8 +2124,12 @@
    "src/lib/utils.ts",
    "src/pages/DashboardPage.tsx"
   ],
-  "src/components/dashboard/SectionHeader.tsx": [
-   "src/lib/utils.ts"
+  "src/components/dashboard/SaudeResumoCard.tsx": [
+   "src/components/dashboard/ResumoOperacionalCard.tsx",
+   "src/components/dashboard/WorkforceHealthScore.tsx",
+   "src/components/dashboard/useMorningBriefing.ts",
+   "src/components/ui/card.tsx",
+   "src/pages/DashboardPage.tsx"
   ],
   "src/components/dashboard/SystemStatusCard.tsx": [
    "src/components/ui/button.tsx",
@@ -2071,6 +2141,15 @@
    "src/lib/utils.ts",
    "src/services/edgeFunctionsService.ts",
    "src/utils/safeError.ts"
+  ],
+  "src/components/dashboard/TipoVinculoCard.tsx": [
+   "src/components/dashboard/DonutChart.tsx",
+   "src/components/dashboard/donutMotion.ts",
+   "src/components/dashboard/estruturaAnimacoes.ts",
+   "src/components/ui/card.tsx",
+   "src/components/ui/entradaGlobal.ts",
+   "src/hooks/useEntradaCardConcluida.ts",
+   "src/lib/motionMode.ts"
   ],
   "src/components/dashboard/WorkforceHealthScore.tsx": [
    "src/components/ui/badge.tsx",
@@ -2085,6 +2164,11 @@
    "src/hooks/useAlertasPreditivos.ts",
    "src/hooks/useAuth.ts",
    "src/hooks/useEmpresas.ts",
+   "src/lib/utils.ts"
+  ],
+  "src/components/dashboard/analytics/ComplianceESocialCard.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/dashboard/analytics/NotificationsDialog.tsx": [
@@ -2113,11 +2197,18 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/module-skeleton.tsx",
+   "src/components/ui/progressMotion.ts",
    "src/lib/utils.ts",
    "src/services/tabelasComplementaresService.ts"
   ],
+  "src/components/dashboard/anelDonut.tsx": [
+   "src/components/dashboard/arcoDonutMotion.ts"
+  ],
   "src/components/dashboard/arcoDonutMotion.ts": [
    "src/components/dashboard/donutMotion.ts"
+  ],
+  "src/components/dashboard/entradaDashboard.ts": [
+   "src/components/ui/entradaGlobal.ts"
   ],
   "src/components/dashboard/index.ts": [
    "src/components/dashboard/AnalyticsSection.tsx",
@@ -2149,12 +2240,26 @@
    "src/utils/safeError.ts"
   ],
   "src/components/descontos/AdiantamentosTable.tsx": [
+   "src/components/descontos/adiantamentoEdicao.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/table.tsx",
    "src/types/descontos.ts"
   ],
+  "src/components/descontos/EditarEmprestimoDialog.tsx": [
+   "src/components/descontos/MargemConsignavelPainel.tsx",
+   "src/components/descontos/NewLoanDialog.tsx",
+   "src/components/descontos/emprestimoEdicao.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/types/descontos.ts"
+  ],
   "src/components/descontos/EmprestimosTable.tsx": [
+   "src/components/descontos/emprestimoEdicao.tsx",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -2175,6 +2280,8 @@
    "src/utils/dateLocal.ts"
   ],
   "src/components/descontos/NewLoanDialog.tsx": [
+   "src/components/descontos/MargemConsignavelPainel.tsx",
+   "src/components/descontos/emprestimoEdicao.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
@@ -2183,6 +2290,13 @@
    "src/integrations/supabase/client.ts",
    "src/types/descontos.ts",
    "src/utils/dateLocal.ts"
+  ],
+  "src/components/descontos/adiantamentoEdicao.ts": [
+   "src/types/descontos.ts"
+  ],
+  "src/components/descontos/emprestimoEdicao.tsx": [
+   "src/integrations/supabase/client.ts",
+   "src/types/descontos.ts"
   ],
   "src/components/desligamentos/DesligamentoAtencaoBanner.tsx": [
    "src/components/dashboard/MetricCard.tsx",
@@ -2258,6 +2372,8 @@
   ],
   "src/components/desligamentos/NovoDesligamentoDialog.tsx": [
    "src/components/ui/button.tsx",
+   "src/components/ui/cascade-dialog.tsx",
+   "src/components/ui/cascade-motion.ts",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -2301,6 +2417,7 @@
    "src/components/desligamentos/entradaCards.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/tooltipGrafico.tsx",
    "src/lib/motionMode.ts"
   ],
   "src/components/desligamentos/desligamentosDerivacoes.ts": [
@@ -2361,6 +2478,7 @@
   ],
   "src/components/epis/EpiCategoryChart.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/progressMotion.ts",
    "src/components/ui/tooltip.tsx",
    "src/integrations/supabase/types.ts"
   ],
@@ -2522,6 +2640,7 @@
   ],
   "src/components/exames/ExameTipoChart.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/progressMotion.ts",
    "src/components/ui/tooltip.tsx",
    "src/integrations/supabase/types.ts"
   ],
@@ -2596,6 +2715,7 @@
   "src/components/ferias/FeriasDashboard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/tooltipGrafico.tsx",
    "src/types/entities.ts"
   ],
   "src/components/ferias/FeriasForm.tsx": [
@@ -2681,6 +2801,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -2755,6 +2876,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/progressMotion.ts",
    "src/hooks/useCalculoFolha.ts",
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
@@ -2777,6 +2899,14 @@
    "src/integrations/supabase/client.ts",
    "src/utils/safeError.ts"
   ],
+  "src/components/folha/FGTSDigitalDashboard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/index.ts",
+   "src/services/edgeFunctionsService.ts",
+   "src/utils/safeError.ts"
+  ],
   "src/components/folha/FolhaAuditTimeline.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -2792,12 +2922,14 @@
   ],
   "src/components/folha/FolhaComposicao.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/progressMotion.ts",
    "src/components/ui/tooltip.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/folha/FolhaDashboard.tsx": [
    "src/components/folha/folhaDashboardData.ts",
    "src/components/ui/card.tsx",
+   "src/components/ui/tooltipGrafico.tsx",
    "src/integrations/supabase/client.ts"
   ],
   "src/components/folha/FolhaESocialSync.tsx": [
@@ -2838,6 +2970,7 @@
   "src/components/folha/LancamentosDialog.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -2851,6 +2984,7 @@
   "src/components/folha/MetricasFolhaDashboard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/components/folha/PagamentoBancarioWizard.tsx": [
@@ -3065,6 +3199,7 @@
    "src/components/ui/theme-toggle.tsx",
    "src/components/ui/tooltip.tsx",
    "src/hooks/useAuth.ts",
+   "src/hooks/useEmpresas.ts",
    "src/hooks/usePWA.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts",
@@ -3076,12 +3211,6 @@
    "src/lib/utils.ts"
   ],
   "src/components/layout/Breadcrumbs.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/layout/Column.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/layout/Container.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/layout/EmpresaSelector.tsx": [
@@ -3119,12 +3248,6 @@
    "src/components/ui/sync-error-state.tsx",
    "src/components/ui/table.tsx"
   ],
-  "src/components/layout/Flex.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/layout/Grid.tsx": [
-   "src/lib/utils.ts"
-  ],
   "src/components/layout/Header.tsx": [
    "src/components/i18n/LanguageSelector.tsx",
    "src/components/layout/BackButton.tsx",
@@ -3160,12 +3283,6 @@
    "src/hooks/useAuth.ts",
    "src/lib/utils.ts"
   ],
-  "src/components/layout/NavItem.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/layout/PageContainer.tsx": [
-   "src/lib/utils.ts"
-  ],
   "src/components/layout/PageHeader.tsx": [
    "src/lib/utils.ts"
   ],
@@ -3174,24 +3291,6 @@
    "src/components/ui/button.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/tooltip.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/layout/Row.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/layout/Section.tsx": [
-   "src/components/ui/card.tsx",
-   "src/lib/utils.ts"
-  ],
-  "src/components/layout/SectionHeader.tsx": [
-   "src/lib/utils.ts"
-  ],
-  "src/components/layout/SidebarFooter.tsx": [
-   "src/components/onboarding/GuidedTour.tsx",
-   "src/components/ui/avatar.tsx",
-   "src/components/ui/tooltip.tsx"
-  ],
-  "src/components/layout/Stack.tsx": [
    "src/lib/utils.ts"
   ],
   "src/components/layout/index.ts": [
@@ -3226,6 +3325,24 @@
    "src/types/medidasDisciplinares.ts",
    "src/utils/safeError.ts"
   ],
+  "src/components/medidas-disciplinares/MedidaEditarDialog.tsx": [
+   "src/components/medidas-disciplinares/MedidaFormFields.tsx",
+   "src/components/medidas-disciplinares/medidaEdicao.ts",
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/hooks/useNovasTabelas.ts",
+   "src/types/medidasDisciplinares.ts"
+  ],
+  "src/components/medidas-disciplinares/MedidaFormFields.tsx": [
+   "src/components/medidas-disciplinares/medidaFormConstants.ts",
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/checkbox.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/textarea.tsx"
+  ],
   "src/components/medidas-disciplinares/MedidaWorkflowTimeline.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
@@ -3233,6 +3350,7 @@
   ],
   "src/components/medidas-disciplinares/MedidasGravityScale.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/progressMotion.ts",
    "src/components/ui/tooltip.tsx",
    "src/types/medidasDisciplinares.ts"
   ],
@@ -3254,6 +3372,7 @@
    "src/types/medidasDisciplinares.ts"
   ],
   "src/components/medidas-disciplinares/MedidasTable.tsx": [
+   "src/components/medidas-disciplinares/medidaEdicao.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -3271,12 +3390,20 @@
   "src/components/medidas-disciplinares/index.ts": [
    "src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx",
    "src/components/medidas-disciplinares/MedidaContestacaoDialog.tsx",
+   "src/components/medidas-disciplinares/MedidaEditarDialog.tsx",
+   "src/components/medidas-disciplinares/MedidaFormFields.tsx",
    "src/components/medidas-disciplinares/MedidaWorkflowTimeline.tsx",
    "src/components/medidas-disciplinares/MedidasGravityScale.tsx",
    "src/components/medidas-disciplinares/MedidasKPIs.tsx",
    "src/components/medidas-disciplinares/MedidasKanban.tsx",
    "src/components/medidas-disciplinares/MedidasTable.tsx",
-   "src/components/medidas-disciplinares/MedidasTimeline.tsx"
+   "src/components/medidas-disciplinares/MedidasTimeline.tsx",
+   "src/components/medidas-disciplinares/medidaEdicao.ts",
+   "src/components/medidas-disciplinares/medidaFormConstants.ts"
+  ],
+  "src/components/medidas-disciplinares/medidaEdicao.ts": [
+   "src/components/medidas-disciplinares/medidaFormConstants.ts",
+   "src/types/medidasDisciplinares.ts"
   ],
   "src/components/notifications/NotificationBell.tsx": [
    "src/components/ui/button.tsx",
@@ -3284,9 +3411,6 @@
    "src/components/ui/scroll-area.tsx",
    "src/hooks/useNotificacoes.ts",
    "src/lib/utils.ts"
-  ],
-  "src/components/notifications/NotificationCenter.tsx": [
-   "src/components/ui/card.tsx"
   ],
   "src/components/notifications/NotificationItem.tsx": [
    "src/components/ui/card.tsx"
@@ -3330,6 +3454,7 @@
   ],
   "src/components/onboarding/GuidedTour.tsx": [
    "src/components/ui/button.tsx",
+   "src/components/ui/progressMotion.ts",
    "src/lib/utils.ts"
   ],
   "src/components/organograma/DepartmentRow.tsx": [
@@ -3387,6 +3512,7 @@
   "src/components/pcs/PcsBenchmarkTab.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -3412,6 +3538,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/spinner.tsx",
    "src/hooks/usePcs.ts",
    "src/types/pcs.ts"
@@ -3521,6 +3648,7 @@
   ],
   "src/components/ponto/CentralAjustesPaginacao.tsx": [
    "src/components/ponto/centralAjustes.ts",
+   "src/components/ui/MutationButton.tsx",
    "src/components/ui/app-pagination.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx"
@@ -3607,6 +3735,7 @@
    "src/utils/safeError.ts"
   ],
   "src/components/ponto/GerarAEJDialog.tsx": [
+   "src/components/ponto/acoesCabecalhoPonto.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
@@ -3623,9 +3752,13 @@
    "src/integrations/supabase/client.ts"
   ],
   "src/components/ponto/GestaoPontoAnalytics.tsx": [
+   "src/components/dashboard/anelDonut.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/crescimentoBarras.ts",
+   "src/components/ui/tooltipGrafico.tsx",
    "src/integrations/supabase/types.ts",
+   "src/lib/motionMode.ts",
    "src/lib/utils.ts"
   ],
   "src/components/ponto/GestaoRegistrosPonto.tsx": [
@@ -3652,6 +3785,7 @@
    "src/utils/safeError.ts"
   ],
   "src/components/ponto/ImportarAFDTDialog.tsx": [
+   "src/components/ponto/acoesCabecalhoPonto.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/select.tsx",
@@ -3704,6 +3838,7 @@
   ],
   "src/components/ponto/PontoCharts.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/tooltipGrafico.tsx",
    "src/contexts/index.ts",
    "src/integrations/supabase/client.ts",
    "src/utils/dateLocal.ts"
@@ -3743,6 +3878,9 @@
    "src/components/ui/progressMotion.ts",
    "src/hooks/useEntradaCardConcluida.ts",
    "src/lib/motionMode.ts"
+  ],
+  "src/components/ponto/PontoFluxoEntradasDica.tsx": [
+   "src/lib/utils.ts"
   ],
   "src/components/ponto/PontoGeoAnalytics.tsx": [
    "src/components/ui/badge.tsx",
@@ -3794,6 +3932,19 @@
    "src/mocks/pontoGeoMock.ts",
    "src/utils/pontoGeofencing.ts"
   ],
+  "src/components/ponto/PontoHorasSemanaCard.tsx": [
+   "src/components/dashboard/MetricCard.tsx",
+   "src/components/ponto/acoesCardsPonto.ts",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/crescimentoBarras.ts",
+   "src/components/ui/entradaGlobal.ts",
+   "src/components/ui/tooltipGrafico.tsx",
+   "src/hooks/useEntradaCardConcluida.ts",
+   "src/lib/motionMode.ts",
+   "src/lib/utils.ts",
+   "src/utils/pontoDuracao.ts"
+  ],
   "src/components/ponto/PontoInconsistencyPanel.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -3808,10 +3959,6 @@
   "src/components/ponto/PontoIndicadoresKpi.tsx": [
    "src/components/dashboard/MetricCard.tsx",
    "src/components/ponto/indicadoresPonto.ts"
-  ],
-  "src/components/ponto/PontoLeaderboard.tsx": [
-   "src/components/ui/badge.tsx",
-   "src/components/ui/card.tsx"
   ],
   "src/components/ponto/PontoOcorrenciasCard.tsx": [
    "src/components/dashboard/MetricCard.tsx",
@@ -3840,14 +3987,28 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/progressMotion.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/utils.ts",
    "src/services/turnoService.ts"
+  ],
+  "src/components/ponto/PontoUltimasBatidasCard.tsx": [
+   "src/components/dashboard/MetricCard.tsx",
+   "src/components/ponto/acoesCardsPonto.ts",
+   "src/components/ponto/vermelhoVibrante.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/table.tsx",
+   "src/lib/utils.ts"
   ],
   "src/components/ponto/PontoWeekSummary.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/integrations/supabase/types.ts"
+  ],
+  "src/components/ponto/acoesCabecalhoPonto.ts": [
+   "src/lib/utils.ts"
   ],
   "src/components/ponto/acoesCardsPonto.ts": [
    "src/lib/utils.ts"
@@ -3906,6 +4067,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -3930,6 +4092,7 @@
    "src/components/ui/separator.tsx",
    "src/components/ui/switch.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/usePreferenciasNotificacao.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
    "src/schemas/validate.ts"
@@ -3952,6 +4115,10 @@
    "src/integrations/supabase/client.ts",
    "src/utils/safeError.ts",
    "src/utils/sanitizeHtml.ts"
+  ],
+  "src/components/portal/PortalSkeleton.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx"
   ],
   "src/components/premiacoes/AuditoriaEventoDialog.tsx": [
    "src/components/premiacoes/auditoriaComum.ts",
@@ -4084,6 +4251,13 @@
    "src/lib/utils.ts",
    "src/utils/format.ts"
   ],
+  "src/components/premiacoes/PainelAuditoriaRoi.tsx": [
+   "src/components/premiacoes/premiacoesComum.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/utils/format.ts"
+  ],
   "src/components/premiacoes/RewardsSimulator.tsx": [
    "src/components/premiacoes/ComparacaoCenarios.tsx",
    "src/components/premiacoes/ScenarioParameterCard.tsx",
@@ -4091,10 +4265,14 @@
    "src/components/premiacoes/simuladorRoiComum.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/confirm-dialog.tsx",
+   "src/components/ui/crescimentoBarras.ts",
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/info-tooltip.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/tooltipGrafico.tsx",
    "src/hooks/useEmpresas.ts",
+   "src/lib/motionMode.ts",
    "src/lib/utils.ts",
    "src/services/premiacoesService.ts",
    "src/utils/format.ts"
@@ -4136,7 +4314,9 @@
   "src/components/recrutamento/AnalyticsEvolucao.tsx": [
    "src/components/recrutamento/AnalyticsPainel.tsx",
    "src/components/recrutamento/analyticsComum.ts",
+   "src/components/ui/revelacaoGrafico.tsx",
    "src/components/ui/select.tsx",
+   "src/components/ui/tooltipGrafico.tsx",
    "src/types/recrutamento.ts"
   ],
   "src/components/recrutamento/AnalyticsFunil.tsx": [
@@ -4151,7 +4331,11 @@
   ],
   "src/components/recrutamento/AnalyticsOrigens.tsx": [
    "src/components/recrutamento/AnalyticsPainel.tsx",
-   "src/components/recrutamento/analyticsComum.ts"
+   "src/components/recrutamento/analyticsComum.ts",
+   "src/components/recrutamento/analyticsVisual.ts",
+   "src/components/recrutamento/barraProgressoAnalytics.tsx",
+   "src/hooks/useEntradaCardConcluida.ts",
+   "src/lib/motionMode.ts"
   ],
   "src/components/recrutamento/AnalyticsPainel.tsx": [
    "src/components/ui/card.tsx",
@@ -4189,6 +4373,13 @@
    "src/components/recrutamento/DesempenhoVagasDialog.tsx",
    "src/components/recrutamento/analyticsComum.ts",
    "src/components/recrutamento/analyticsVisual.ts",
+   "src/components/recrutamento/barraProgressoAnalytics.tsx",
+   "src/hooks/useEntradaCardConcluida.ts",
+   "src/lib/motionMode.ts",
+   "src/lib/utils.ts"
+  ],
+  "src/components/recrutamento/AnalyticsVariacao.tsx": [
+   "src/components/recrutamento/analyticsComum.ts",
    "src/lib/utils.ts"
   ],
   "src/components/recrutamento/CandidatoDetalhesDialog.tsx": [
@@ -4239,6 +4430,20 @@
    "src/lib/motionMode.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/recrutamento/NovaVagaDialog.tsx": [
+   "src/components/recrutamento/novaVagaRascunho.ts",
+   "src/components/ui/button.tsx",
+   "src/components/ui/cascade-dialog.tsx",
+   "src/components/ui/cascade-motion.ts",
+   "src/components/ui/info-tooltip.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/switch.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/lib/utils.ts"
+  ],
   "src/components/recrutamento/PipelineBoard.tsx": [
    "src/components/recrutamento/PipelineCard.tsx",
    "src/components/recrutamento/PipelineColumn.tsx",
@@ -4274,6 +4479,7 @@
    "src/components/ui/checkbox.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/entrada-cards.tsx",
+   "src/components/ui/linha-tabela-hover.ts",
    "src/components/ui/table-row-reveal.ts",
    "src/lib/motionMode.ts",
    "src/lib/utils.ts",
@@ -4307,6 +4513,9 @@
   ],
   "src/components/recrutamento/analyticsFiltros.ts": [
    "src/components/recrutamento/analyticsComum.ts"
+  ],
+  "src/components/recrutamento/analyticsFunilAnimacao.ts": [
+   "src/components/ui/entradaGlobal.ts"
   ],
   "src/components/recrutamento/analyticsRelatorio.ts": [
    "src/components/recrutamento/analyticsComum.ts"
@@ -4346,6 +4555,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -4357,6 +4567,7 @@
   ],
   "src/components/relatorios/RelatoriosAnalyticsTab.tsx": [
    "src/components/ui/card.tsx",
+   "src/components/ui/tooltipGrafico.tsx",
    "src/lib/utils.ts"
   ],
   "src/components/relatorios/RelatoriosExportTab.tsx": [
@@ -4391,6 +4602,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -4408,6 +4620,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -4432,6 +4645,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
@@ -4457,9 +4671,11 @@
   ],
   "src/components/settings/InlineTabs.tsx": [
    "src/components/forms/index.ts",
+   "src/components/settings/PreferenciasNotificacao.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -4493,6 +4709,15 @@
    "src/schemas/validate.ts",
    "src/utils/safeError.ts"
   ],
+  "src/components/settings/PreferenciasNotificacao.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/separator.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/switch.tsx",
+   "src/contexts/AuthContext.tsx",
+   "src/hooks/usePreferenciasNotificacao.ts"
+  ],
   "src/components/settings/SystemHealthTab.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -4506,6 +4731,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
@@ -4549,6 +4775,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
+   "src/components/ui/tooltipGrafico.tsx",
    "src/lib/utils.ts",
    "src/types/entities.ts"
   ],
@@ -4572,23 +4799,43 @@
    "src/lib/utils.ts"
   ],
   "src/components/sst/SSTNRsTab.tsx": [
+   "src/components/sst/sstNrAvaliacao.ts",
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/contexts/index.ts",
+   "src/integrations/supabase/client.ts",
    "src/lib/utils.ts"
   ],
   "src/components/sst/SSTProgramasTab.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
    "src/contexts/index.ts",
+   "src/hooks/useSstProgramas.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts",
+   "src/utils/dateLocal.ts",
    "src/utils/safeUrl.ts"
   ],
   "src/components/sst/SSTRiscosTab.tsx": [
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/textarea.tsx",
    "src/contexts/index.ts",
+   "src/hooks/useLocaisTrabalho.ts",
+   "src/hooks/useSstRiscos.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts"
   ],
@@ -4701,6 +4948,7 @@
    "src/components/ui/app-pagination.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/entrada-cards.tsx",
+   "src/components/ui/progressMotion.ts",
    "src/components/ui/select.tsx",
    "src/lib/motionMode.ts",
    "src/lib/utils.ts"
@@ -5137,6 +5385,9 @@
    "src/hooks/index.ts",
    "src/services/turnoService.ts"
   ],
+  "src/components/ui/MutationButton.tsx": [
+   "src/components/ui/button.tsx"
+  ],
   "src/components/ui/alert-dialog.tsx": [
    "src/components/ui/button.tsx",
    "src/lib/utils.ts"
@@ -5209,6 +5460,10 @@
    "src/lib/motionMode.ts",
    "src/lib/utils.ts"
   ],
+  "src/components/ui/confirm-dialog.tsx": [
+   "src/components/ui/alert-dialog.tsx",
+   "src/components/ui/button.tsx"
+  ],
   "src/components/ui/cpf-input.tsx": [
    "src/components/ui/input.tsx",
    "src/lib/utils.ts"
@@ -5250,8 +5505,13 @@
    "src/lib/utils.ts"
   ],
   "src/components/ui/entrada-cards.tsx": [
-   "src/components/dashboard/MetricCard.tsx",
-   "src/components/ui/card.tsx"
+   "src/components/ui/card.tsx",
+   "src/components/ui/entradaGlobal.ts"
+  ],
+  "src/components/ui/estado-erro-consulta.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/lib/utils.ts"
   ],
   "src/components/ui/filter-chip.tsx": [
    "src/lib/utils.ts"
@@ -5273,6 +5533,7 @@
    "src/components/ui/card.tsx",
    "src/components/ui/checkbox.tsx",
    "src/components/ui/collapsible.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/components/ui/empty-state.tsx",
@@ -5523,7 +5784,6 @@
    "src/hooks/useESocial.ts",
    "src/hooks/useEmpresas.ts",
    "src/hooks/useExcelExport.ts",
-   "src/hooks/useFeriados.ts",
    "src/hooks/useFerias.ts",
    "src/hooks/useFolha.ts",
    "src/hooks/useHistoricoContratos.ts",
@@ -5635,7 +5895,8 @@
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/database.types.ts",
    "src/mocks/colaboradoresMock.ts",
-   "src/services/colaboradorDetalhesService.ts"
+   "src/services/colaboradorDetalhesService.ts",
+   "src/utils/safeError.ts"
   ],
   "src/hooks/useColaboradorLotacao.ts": [
    "src/services/colaboradorLotacaoService.ts"
@@ -5740,6 +6001,9 @@
    "src/hooks/useServerValidation.ts",
    "src/services/esocialService.ts"
   ],
+  "src/hooks/useEmpresaTabSync.ts": [
+   "src/hooks/useEmpresas.ts"
+  ],
   "src/hooks/useEmpresas.ts": [
    "src/constants/regimes.ts",
    "src/contexts/AuthContext.tsx",
@@ -5757,13 +6021,6 @@
   ],
   "src/hooks/useExecutiveDashboard.ts": [
    "src/integrations/supabase/client.ts"
-  ],
-  "src/hooks/useFeriados.ts": [
-   "src/contexts/EmpresaContext.tsx",
-   "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts",
-   "src/schemas/validate.ts",
-   "src/utils/safeError.ts"
   ],
   "src/hooks/useFerias.ts": [
    "src/hooks/useEmpresas.ts",
@@ -5844,6 +6101,7 @@
    "src/schemas/validate.ts",
    "src/services/loggerService.ts",
    "src/utils/importacao/parser.ts",
+   "src/utils/importacao/resumo.ts",
    "src/utils/importacao/validators.ts",
    "src/utils/safeError.ts"
   ],
@@ -5939,6 +6197,7 @@
    "src/utils/safeError.ts"
   ],
   "src/hooks/usePontoDashboard.ts": [
+   "src/contexts/index.ts",
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
    "src/utils/dateLocal.ts"
@@ -5963,6 +6222,12 @@
    "src/hooks/useEmpresas.ts",
    "src/services/pontoAbertoService.ts"
   ],
+  "src/hooks/usePreferenciasNotificacao.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/schemas/validate.ts",
+   "src/utils/safeError.ts"
+  ],
   "src/hooks/useProximosEventos.ts": [
    "src/hooks/useColaboradorDetalhes.ts",
    "src/hooks/useDesenvolvimentoColaborador.ts",
@@ -5975,6 +6240,9 @@
   ],
   "src/hooks/useRealtimeDashboard.ts": [
    "src/hooks/useEmpresas.ts",
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useResumoComplianceESocial.ts": [
    "src/integrations/supabase/client.ts"
   ],
   "src/hooks/useSSTColaborador.ts": [
@@ -5995,6 +6263,22 @@
    "src/integrations/supabase/client.ts",
    "src/lib/queryClient.ts",
    "src/lib/sessaoLocal.ts"
+  ],
+  "src/hooks/useSignedUrl.ts": [
+   "src/integrations/supabase/client.ts"
+  ],
+  "src/hooks/useSstProgramas.ts": [
+   "src/hooks/useEmpresas.ts",
+   "src/hooks/useGenericCrud.ts",
+   "src/integrations/supabase/database.types.ts",
+   "src/integrations/supabase/types.ts",
+   "src/services/sstProgramaService.ts"
+  ],
+  "src/hooks/useSstRiscos.ts": [
+   "src/hooks/useEmpresas.ts",
+   "src/hooks/useGenericCrud.ts",
+   "src/integrations/supabase/types.ts",
+   "src/services/sstRiscoService.ts"
   ],
   "src/hooks/useStepUpMfa.ts": [
    "src/integrations/supabase/client.ts",
@@ -6037,9 +6321,6 @@
    "src/hooks/useGenericCrud.ts",
    "src/services/webhookService.ts"
   ],
-  "src/i18n/useTranslation.ts": [
-   "src/i18n/index.ts"
-  ],
   "src/integrations/lovable/index.ts": [
    "src/integrations/supabase/client.ts"
   ],
@@ -6060,8 +6341,15 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
   ],
+  "src/lib/queryClient.ts": [
+   "src/services/loggerService.ts",
+   "src/utils/safeError.ts"
+  ],
   "src/lib/retry.ts": [
    "src/services/loggerService.ts"
+  ],
+  "src/lib/sessaoLocal.ts": [
+   "src/services/pontoOfflineService.ts"
   ],
   "src/main.tsx": [
    "src/App.tsx",
@@ -6071,6 +6359,10 @@
    "src/providers/index.ts",
    "src/services/loggerService.ts"
   ],
+  "src/mocks/calculadoraRescisaoMock.ts": [
+   "src/mocks/colaboradoresMock.ts",
+   "src/utils/dateLocal.ts"
+  ],
   "src/mocks/colaboradoresMock.ts": [
    "src/types/entities.ts",
    "src/utils/dateLocal.ts"
@@ -6078,6 +6370,13 @@
   "src/mocks/desempenhoMock.ts": [
    "src/components/avaliacao/nineBoxModo.ts",
    "src/mocks/colaboradoresMock.ts",
+   "src/utils/dateLocal.ts"
+  ],
+  "src/mocks/desligamentosMock.ts": [
+   "src/mocks/colaboradoresMock.ts",
+   "src/utils/dateLocal.ts"
+  ],
+  "src/mocks/feriasPeriodosAquisitivosMock.ts": [
    "src/utils/dateLocal.ts"
   ],
   "src/mocks/gestaoMock/dados.ts": [
@@ -6113,6 +6412,12 @@
   "src/mocks/pontoGeoMock.ts": [
    "src/utils/dateLocal.ts",
    "src/utils/pontoGeofencing.ts"
+  ],
+  "src/mocks/premiacoesMock.ts": [
+   "src/mocks/colaboradoresMock.ts"
+  ],
+  "src/mocks/recrutamentoMock.ts": [
+   "src/mocks/colaboradoresMock.ts"
   ],
   "src/mocks/treinamentosMock.ts": [
    "src/mocks/colaboradoresMock.ts"
@@ -6353,6 +6658,7 @@
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
+   "src/components/ui/tooltipGrafico.tsx",
    "src/hooks/useAfastamentos.ts",
    "src/hooks/useEmpresas.ts",
    "src/services/afastamentoService.ts",
@@ -6367,6 +6673,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/skeleton.tsx",
+   "src/hooks/useNoReferrer.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/reciboAssinaturaPdf.ts",
    "src/services/loggerService.ts"
@@ -6405,6 +6712,7 @@
    "src/components/ui/data-table-toolbar.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/scroll-area.tsx",
    "src/components/ui/select.tsx",
@@ -6482,8 +6790,10 @@
    "src/components/banco-horas/bancoHorasComum.ts",
    "src/components/banco-horas/exportarBancoHoras.ts",
    "src/components/layout/index.ts",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/hooks/index.ts",
-   "src/services/bancoHorasService.ts"
+   "src/services/bancoHorasService.ts",
+   "src/utils/dateLocal.ts"
   ],
   "src/pages/BeneficioFormPage.tsx": [
    "src/components/PageTitle.tsx",
@@ -6598,6 +6908,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -6619,6 +6930,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/skeleton.tsx",
    "src/components/ui/textarea.tsx",
+   "src/hooks/useNoReferrer.ts",
    "src/integrations/supabase/client.ts"
   ],
   "src/pages/ColaboradorDetalhesPage.tsx": [
@@ -6704,6 +7016,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/checkbox.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -6777,6 +7090,7 @@
   "src/pages/ContratoTemplatesPage.tsx": [
    "src/components/contratos/ContratosAssinaturaKPICard.tsx",
    "src/components/contratos/ContratosVencendoPanel.tsx",
+   "src/components/ui/MutationButton.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -6793,6 +7107,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/sheet.tsx",
    "src/components/ui/skeleton.tsx",
@@ -6812,6 +7127,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -6828,6 +7144,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -6844,17 +7161,30 @@
   ],
   "src/pages/DashboardExecutivoPage.tsx": [
    "src/components/PageTitle.tsx",
+   "src/components/dashboard/MapaEstruturaCard.tsx",
+   "src/components/dashboard/TipoVinculoCard.tsx",
+   "src/components/dashboard/analytics/ComplianceESocialCard.tsx",
+   "src/components/dashboard/entradaDashboard.ts",
    "src/components/dashboard/index.ts",
    "src/components/layout/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/entrada-cards.tsx",
+   "src/components/ui/entradaGlobal.ts",
    "src/components/ui/module-skeleton.tsx",
+   "src/components/ui/progressMotion.ts",
    "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
+   "src/components/ui/tooltipGrafico.tsx",
+   "src/hooks/useCargos.ts",
+   "src/hooks/useColaboradores.ts",
+   "src/hooks/useDepartamentos.ts",
    "src/hooks/useEmpresas.ts",
    "src/hooks/useExecutiveDashboard.ts",
    "src/hooks/useRealTimeSubscription.ts",
+   "src/hooks/useResumoComplianceESocial.ts",
+   "src/integrations/supabase/client.ts",
    "src/lib/utils.ts"
   ],
   "src/pages/DashboardPage.tsx": [
@@ -6870,13 +7200,16 @@
    "src/components/dashboard/ResumoOperacionalCard.tsx",
    "src/components/dashboard/SystemStatusCard.tsx",
    "src/components/dashboard/WorkforceHealthScore.tsx",
+   "src/components/dashboard/entradaDashboard.ts",
    "src/components/dashboard/useMorningBriefing.ts",
    "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/module-skeleton.tsx",
    "src/contexts/AuthContext.tsx",
    "src/hooks/useExecutiveDashboard.ts",
    "src/hooks/useRealtimeDashboard.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/supabaseResult.ts",
    "src/lib/utils.ts",
    "src/utils/dateLocal.ts"
   ],
@@ -6893,10 +7226,12 @@
   "src/pages/DescontosPage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/descontos/AdiantamentosTable.tsx",
+   "src/components/descontos/EditarEmprestimoDialog.tsx",
    "src/components/descontos/EmprestimosTable.tsx",
    "src/components/descontos/FinancialSummaryCards.tsx",
    "src/components/descontos/NewAdvanceDialog.tsx",
    "src/components/descontos/NewLoanDialog.tsx",
+   "src/components/descontos/emprestimoEdicao.tsx",
    "src/components/layout/index.ts",
    "src/components/ui/card.tsx",
    "src/components/ui/spinner.tsx",
@@ -6937,6 +7272,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -6958,6 +7294,7 @@
    "src/components/layout/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
@@ -7035,6 +7372,7 @@
    "src/components/ui/label.tsx",
    "src/components/ui/phone-input.tsx",
    "src/components/ui/spinner.tsx",
+   "src/components/ui/switch.tsx",
    "src/components/ui/tabs.tsx",
    "src/contexts/index.ts",
    "src/hooks/useFormGuard.ts",
@@ -7049,6 +7387,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
    "src/hooks/useTodasEmpresas.ts",
+   "src/lib/utils.ts",
    "src/types/entities.ts"
   ],
   "src/pages/EscalasPage.tsx": [
@@ -7057,6 +7396,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -7087,6 +7427,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -7203,6 +7544,8 @@
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
    "src/hooks/useDataAccessLog.ts",
    "src/hooks/useEmpresas.ts",
@@ -7213,6 +7556,7 @@
    "src/pages/folhaResumo.ts",
    "src/services/edgeFunctionsService.ts",
    "src/services/folhaPagamentoService.ts",
+   "src/utils/folha/mensagensFechamento.ts",
    "src/utils/format.ts",
    "src/utils/safeError.ts"
   ],
@@ -7262,6 +7606,7 @@
    "src/components/layout/index.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
@@ -7333,6 +7678,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -7352,6 +7698,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
@@ -7372,6 +7719,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/table.tsx",
@@ -7399,6 +7747,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -7413,18 +7762,12 @@
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
    "src/components/medidas-disciplinares/index.ts",
-   "src/components/ui/alert.tsx",
-   "src/components/ui/badge.tsx",
+   "src/components/medidas-disciplinares/medidaFormConstants.ts",
    "src/components/ui/button.tsx",
-   "src/components/ui/checkbox.tsx",
    "src/components/ui/data-table-toolbar.tsx",
    "src/components/ui/dialog.tsx",
-   "src/components/ui/input.tsx",
-   "src/components/ui/label.tsx",
    "src/components/ui/module-skeleton.tsx",
-   "src/components/ui/select.tsx",
    "src/components/ui/tabs.tsx",
-   "src/components/ui/textarea.tsx",
    "src/hooks/index.ts",
    "src/integrations/supabase/client.ts",
    "src/services/index.ts",
@@ -7472,6 +7815,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/select.tsx",
@@ -7554,6 +7898,8 @@
    "src/components/ui/card.tsx",
    "src/components/ui/module-skeleton.tsx",
    "src/components/ui/progress.tsx",
+   "src/components/ui/progressMotion.ts",
+   "src/components/ui/tooltipGrafico.tsx",
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts",
@@ -7566,6 +7912,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -7591,6 +7938,7 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/contexts/AuthContext.tsx",
+   "src/hooks/useSignedUrl.ts",
    "src/integrations/supabase/client.ts",
    "src/lib/utils.ts",
    "src/schemas/validate.ts",
@@ -7611,6 +7959,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/cascade-dialog.tsx",
    "src/components/ui/cascade-motion.ts",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/entrada-cards.tsx",
    "src/components/ui/input.tsx",
@@ -7645,6 +7994,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -7697,9 +8047,13 @@
    "src/components/ponto/PontoStreakCard.tsx",
    "src/components/ponto/PontoTodayCard.tsx",
    "src/components/ponto/PontoWeekSummary.tsx",
+   "src/components/ponto/acoesCabecalhoPonto.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/dropdown-menu.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/skeleton.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/contexts/index.ts",
@@ -7722,12 +8076,15 @@
    "src/components/portal/PortalMeusDadosTab.tsx",
    "src/components/portal/PortalOverviewTab.tsx",
    "src/components/portal/PortalRegimentoCard.tsx",
+   "src/components/portal/PortalSkeleton.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
    "src/components/ui/tabs.tsx",
    "src/contexts/AuthContext.tsx",
    "src/hooks/useColaboradorVinculo.ts",
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
+   "src/lib/supabaseResult.ts",
    "src/services/piiAccessLogService.ts"
   ],
   "src/pages/PremiacoesPage.tsx": [
@@ -7791,6 +8148,7 @@
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/components/ui/tooltip.tsx",
+   "src/components/ui/tooltipGrafico.tsx",
    "src/hooks/useEmpresas.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
@@ -7803,6 +8161,7 @@
   ],
   "src/pages/RecrutamentoPage.tsx": [
    "src/components/PageTitle.tsx",
+   "src/components/colaboradores/AnimatedDossieTabs.tsx",
    "src/components/layout/index.ts",
    "src/components/recrutamento/AnalyticsRecrutamento.tsx",
    "src/components/recrutamento/CandidatoDetalhesDialog.tsx",
@@ -7860,6 +8219,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -7902,6 +8262,7 @@
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
+   "src/contexts/EmpresaContext.tsx",
    "src/services/securityService.ts"
   ],
   "src/pages/SegurosVidaPage.tsx": [
@@ -7932,6 +8293,7 @@
    "src/components/layout/index.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -8011,10 +8373,20 @@
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
    "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/confirm-dialog.tsx",
+   "src/components/ui/dialog.tsx",
    "src/components/ui/empty-state.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
-   "src/integrations/supabase/client.ts"
+   "src/contexts/EmpresaContext.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/services/edgeFunctionsService.ts",
+   "src/utils/safeError.ts"
   ],
   "src/pages/ValesPage.tsx": [
    "src/components/PageTitle.tsx",
@@ -8022,6 +8394,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -8064,6 +8437,7 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/dialog.tsx",
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
@@ -8082,6 +8456,10 @@
    "src/services/workflowService.ts",
    "src/types/db.ts",
    "src/utils/format.ts"
+  ],
+  "src/pages/__MeasureTestPage.tsx": [
+   "src/components/colaborador-detalhes/index.ts",
+   "src/components/ui/animated-cascade-dialog.tsx"
   ],
   "src/pages/adminCatEdicao.ts": [
    "src/utils/dateLocal.ts"
@@ -8145,6 +8523,7 @@
    "src/providers/ToastProvider.tsx"
   ],
   "src/schemas/admissao.ts": [
+   "src/lib/documentos.ts",
    "src/schemas/common.ts"
   ],
   "src/schemas/afastamento.ts": [
@@ -8157,6 +8536,9 @@
    "src/schemas/common.ts"
   ],
   "src/schemas/colaborador.ts": [
+   "src/calculators/tabelas.ts",
+   "src/lib/documentos.ts",
+   "src/lib/regrasTrabalhistas.ts",
    "src/schemas/common.ts"
   ],
   "src/schemas/colaboradorDetalhes.ts": [
@@ -8171,6 +8553,9 @@
   "src/schemas/documento.ts": [
    "src/schemas/common.ts"
   ],
+  "src/schemas/esocial/helpers.ts": [
+   "src/lib/documentos.ts"
+  ],
   "src/schemas/esocial/index.ts": [
    "src/schemas/esocial/helpers.ts",
    "src/schemas/esocial/naoPeriodicosValidators.ts",
@@ -8179,6 +8564,7 @@
    "src/schemas/esocial/sstValidators.ts"
   ],
   "src/schemas/esocial/naoPeriodicosValidators.ts": [
+   "src/lib/regrasTrabalhistas.ts",
    "src/schemas/esocial/helpers.ts"
   ],
   "src/schemas/esocial/periodicosValidators.ts": [
@@ -8195,6 +8581,7 @@
    "src/schemas/common.ts"
   ],
   "src/schemas/folha.ts": [
+   "src/constants/workflow-status.ts",
    "src/schemas/common.ts"
   ],
   "src/schemas/index.ts": [
@@ -8272,7 +8659,8 @@
   ],
   "src/services/avaliacaoService.ts": [
    "src/components/avaliacao/escritaOperacional.ts",
-   "src/integrations/supabase/client.ts"
+   "src/integrations/supabase/client.ts",
+   "src/schemas/validate.ts"
   ],
   "src/services/backupService.ts": [
    "src/integrations/supabase/client.ts",
@@ -8338,8 +8726,10 @@
   ],
   "src/services/cnabService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/lib/documentos.ts",
    "src/schemas/validate.ts",
    "src/schemas/workflowsPremiacoesCnab.ts",
+   "src/services/edgeFunctionsService.ts",
    "src/utils/dateLocal.ts"
   ],
   "src/services/colaboradorDetalhesService.ts": [
@@ -8547,6 +8937,8 @@
    "src/services/pontoAbertoService.ts",
    "src/services/pontoService.ts",
    "src/services/provisaoService.ts",
+   "src/services/sstProgramaService.ts",
+   "src/services/sstRiscoService.ts",
    "src/services/turnoService.ts",
    "src/services/vinculoService.ts",
    "src/services/webhookService.ts",
@@ -8586,7 +8978,8 @@
   "src/services/medidasDisciplinaresService.ts": [
    "src/integrations/supabase/client.ts",
    "src/schemas/validate.ts",
-   "src/types/medidasDisciplinares.ts"
+   "src/types/medidasDisciplinares.ts",
+   "src/utils/uploadValidation.ts"
   ],
   "src/services/metabaseService.ts": [
    "src/services/loggerService.ts"
@@ -8683,6 +9076,7 @@
    "src/integrations/supabase/types.ts"
   ],
   "src/services/rescisaoService.ts": [
+   "src/constants/workflow-status.ts",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
    "src/schemas/validate.ts",
@@ -8696,6 +9090,14 @@
    "src/integrations/supabase/client.base.ts",
    "src/schemas/common.ts",
    "src/services/loggerService.ts"
+  ],
+  "src/services/sstProgramaService.ts": [
+   "src/integrations/supabase/database.types.ts",
+   "src/services/baseService.ts"
+  ],
+  "src/services/sstRiscoService.ts": [
+   "src/integrations/supabase/database.types.ts",
+   "src/services/baseService.ts"
   ],
   "src/services/tabelas/adminService.ts": [
    "src/integrations/supabase/client.ts",
@@ -8812,8 +9214,7 @@
   ],
   "src/services/whatsappService.ts": [
    "src/integrations/supabase/client.ts",
-   "src/integrations/supabase/types.ts",
-   "src/schemas/validate.ts"
+   "src/integrations/supabase/types.ts"
   ],
   "src/services/workflowService.ts": [
    "src/integrations/supabase/client.ts",
@@ -8895,6 +9296,7 @@
    "src/utils/importacao/excelDownload.ts"
   ],
   "src/utils/importacao/validators.ts": [
+   "src/lib/documentos.ts",
    "src/utils/dateLocal.ts"
   ],
   "src/utils/pontoGeofencing.ts": [
@@ -8912,16 +9314,27 @@
   "src/utils/rescisaoVerbas.ts": [
    "src/utils/rescisaoCalc.ts"
   ],
+  "src/utils/uploadValidation.ts": [
+   "src/utils/fileSignature.ts"
+  ],
+  "supabase/functions/OCR/authz.ts": [
+   "supabase/functions/_shared/authz.ts"
+  ],
   "supabase/functions/OCR/index.ts": [
+   "supabase/functions/OCR/authz.ts",
    "supabase/functions/_shared/aiProvider.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
+   "supabase/functions/_shared/registroIa.ts",
    "supabase/functions/_shared/safe-fetch.ts",
    "supabase/functions/_shared/sentry.ts"
   ],
   "supabase/functions/_shared/aal2.ts": [
    "supabase/functions/_shared/contract.ts"
+  ],
+  "supabase/functions/_shared/arquivoPeriodo.ts": [
+   "supabase/functions/_shared/timestamp.ts"
   ],
   "supabase/functions/_shared/authz.ts": [
    "supabase/functions/_shared/contract.ts"
@@ -8941,17 +9354,25 @@
   "supabase/functions/_shared/ocr.ts": [
    "supabase/functions/_shared/aiProvider.ts",
    "supabase/functions/_shared/circuitBreaker.ts",
+   "supabase/functions/_shared/registroIa.ts",
    "supabase/functions/_shared/safe-fetch.ts"
   ],
   "supabase/functions/_shared/outboundDelivery.ts": [
    "supabase/functions/_shared/resendDelivery.ts",
-   "supabase/functions/_shared/safe-fetch.ts"
+   "supabase/functions/_shared/safe-fetch.ts",
+   "supabase/functions/_shared/sanitize.ts"
   ],
   "supabase/functions/_shared/rateLimit.ts": [
    "supabase/functions/_shared/contract.ts"
   ],
+  "supabase/functions/_shared/registroIa.ts": [
+   "supabase/functions/_shared/aiProvider.ts"
+  ],
   "supabase/functions/_shared/safe-fetch.ts": [
    "supabase/functions/_shared/ssrf-guard.ts"
+  ],
+  "supabase/functions/_shared/sentry.ts": [
+   "supabase/functions/_shared/safe-fetch.ts"
   ],
   "supabase/functions/_shared/trainingImages/allowlist.ts": [
    "supabase/functions/_shared/trainingImages/uuid.ts"
@@ -9000,13 +9421,22 @@
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/db-write.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts"
+  ],
+  "supabase/functions/admin-usuarios/index.ts": [
+   "src/integrations/supabase/types.ts",
+   "supabase/functions/_shared/authz.ts",
+   "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/rateLimit.ts"
   ],
   "supabase/functions/admissao-publica/index.ts": [
    "supabase/functions/_shared/clientIp.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/integrityHash.ts",
    "supabase/functions/_shared/ocr.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts"
@@ -9043,7 +9473,8 @@
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/safe-fetch.ts",
-   "supabase/functions/_shared/sentry.ts"
+   "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/assistente-ia/schema.ts"
   ],
   "supabase/functions/auditoria/index.ts": [
    "supabase/functions/_shared/authz.ts",
@@ -9054,17 +9485,20 @@
    "supabase/functions/_shared/sentry.ts"
   ],
   "supabase/functions/auth-gov-br/index.ts": [
+   "supabase/functions/_shared/clientIp.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/safe-fetch.ts",
    "supabase/functions/_shared/sentry.ts",
-   "supabase/functions/auth-gov-br/govbrIdentity.ts"
+   "supabase/functions/auth-gov-br/govbrIdentity.ts",
+   "supabase/functions/auth-gov-br/idToken.ts"
   ],
   "supabase/functions/auth-login/index.ts": [
    "supabase/functions/_shared/clientIp.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/rateLimit.ts",
+   "supabase/functions/_shared/safe-fetch.ts",
    "supabase/functions/_shared/sentry.ts",
    "supabase/functions/auth-login/lockoutContract.ts"
   ],
@@ -9078,17 +9512,16 @@
    "supabase/functions/backup-automatico/backupSnapshot.ts"
   ],
   "supabase/functions/backup/index.ts": [
-   "supabase/functions/_shared/aal2.ts",
-   "supabase/functions/_shared/contract.ts",
-   "supabase/functions/_shared/csrf.ts",
-   "supabase/functions/_shared/rateLimit.ts",
-   "supabase/functions/_shared/sentry.ts"
+   "supabase/functions/_shared/contract.ts"
   ],
   "supabase/functions/cache/index.ts": [
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts"
+  ],
+  "supabase/functions/calcular-13-salario/avos_110_test.ts": [
+   "supabase/functions/calcular-13-salario/index.ts"
   ],
   "supabase/functions/calcular-13-salario/index.ts": [
    "supabase/functions/_shared/authz.ts",
@@ -9103,8 +9536,10 @@
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/db-write.ts",
    "supabase/functions/_shared/inss.ts",
    "supabase/functions/_shared/irrf.ts",
+   "supabase/functions/_shared/money.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts"
   ],
@@ -9122,17 +9557,24 @@
    "supabase/functions/_shared/schemas/common.ts",
    "supabase/functions/_shared/sentry.ts"
   ],
+  "supabase/functions/calcular-provisoes/fecharLog.ts": [
+   "supabase/functions/_shared/db-write.ts",
+   "supabase/functions/_shared/sentry.ts"
+  ],
   "supabase/functions/calcular-provisoes/index.ts": [
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/db-write.ts",
    "supabase/functions/_shared/rateLimit.ts",
-   "supabase/functions/_shared/sentry.ts"
+   "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/calcular-provisoes/fecharLog.ts"
   ],
   "supabase/functions/calcular-rescisao/index.ts": [
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/db-write.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts",
    "supabase/functions/calcular-rescisao/motor.ts"
@@ -9146,6 +9588,7 @@
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/db-write.ts",
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/integrityHash.ts",
    "supabase/functions/_shared/rateLimit.ts",
@@ -9180,6 +9623,8 @@
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/db-write.ts",
+   "supabase/functions/_shared/duplicidade.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts"
   ],
@@ -9195,12 +9640,17 @@
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/outboundDelivery.ts",
    "supabase/functions/_shared/rateLimit.ts",
-   "supabase/functions/_shared/sentry.ts"
+   "supabase/functions/_shared/rpc-error-logging.ts",
+   "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/distribuir-holerites/claim.ts",
+   "supabase/functions/distribuir-holerites/distribuicao.ts",
+   "supabase/functions/distribuir-holerites/lote.ts"
   ],
   "supabase/functions/emprestimo-consignado/index.ts": [
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/db-write.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts"
   ],
@@ -9270,19 +9720,24 @@
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/db-write.ts",
    "supabase/functions/_shared/folhaIntegrity.ts",
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/integrityHash.ts",
-   "supabase/functions/_shared/rateLimit.ts"
+   "supabase/functions/_shared/rateLimit.ts",
+   "supabase/functions/_shared/sentry.ts"
   ],
   "supabase/functions/fgts-digital/index.ts": [
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/db-write.ts",
+   "supabase/functions/_shared/duplicidade.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts"
   ],
   "supabase/functions/folha-metrics/index.ts": [
+   "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
@@ -9290,6 +9745,7 @@
    "supabase/functions/folha-metrics/auditActions.ts"
   ],
   "supabase/functions/gerar-aej/index.ts": [
+   "supabase/functions/_shared/arquivoPeriodo.ts",
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/clientIp.ts",
    "supabase/functions/_shared/contract.ts",
@@ -9298,6 +9754,7 @@
    "supabase/functions/_shared/sentry.ts"
   ],
   "supabase/functions/gerar-afd/index.ts": [
+   "supabase/functions/_shared/arquivoPeriodo.ts",
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/clientIp.ts",
    "supabase/functions/_shared/contract.ts",
@@ -9310,6 +9767,7 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
+   "supabase/functions/_shared/rpc-error-logging.ts",
    "supabase/functions/_shared/sentry.ts"
   ],
   "supabase/functions/gerar-guias/index.ts": [
@@ -9319,7 +9777,8 @@
    "supabase/functions/_shared/inss.ts",
    "supabase/functions/_shared/irrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
-   "supabase/functions/_shared/sentry.ts"
+   "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/gerar-guias/baseDarf.ts"
   ],
   "supabase/functions/gerar-holerite/index.ts": [
    "supabase/functions/_shared/authz.ts",
@@ -9335,6 +9794,7 @@
    "supabase/functions/_shared/inss.ts"
   ],
   "supabase/functions/gerar-ltcat-os/index.ts": [
+   "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
@@ -9348,6 +9808,7 @@
    "supabase/functions/_shared/sentry.ts"
   ],
   "supabase/functions/gerar-pgr/index.ts": [
+   "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
@@ -9363,8 +9824,10 @@
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/rateLimit.ts",
-   "supabase/functions/_shared/sentry.ts"
+   "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/importacao/resultado.ts"
   ],
   "supabase/functions/ingest-ponto-rep/index.ts": [
    "supabase/functions/_shared/clientIp.ts",
@@ -9383,7 +9846,8 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
-   "supabase/functions/_shared/sentry.ts"
+   "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/limpeza/triagem.ts"
   ],
   "supabase/functions/metricas/index.ts": [
    "supabase/functions/_shared/contract.ts",
@@ -9417,6 +9881,7 @@
    "supabase/functions/pagar-desligamento/rpcErrors.ts"
   ],
   "supabase/functions/parse-afdt/index.ts": [
+   "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts"
@@ -9426,6 +9891,7 @@
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/db-write.ts",
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/integrityHash.ts",
    "supabase/functions/_shared/rateLimit.ts",
@@ -9456,18 +9922,22 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/integrityHash.ts",
+   "supabase/functions/_shared/janelaPontoOffline.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts",
-   "supabase/functions/processar-ponto-offline/janelaRetroativa.ts"
+   "supabase/functions/_shared/timestamp.ts"
   ],
   "supabase/functions/processar-ponto/index.ts": [
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/db-write.ts",
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/integrityHash.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/_shared/timestamp.ts",
+   "supabase/functions/processar-ponto/banco-horas.ts",
    "supabase/functions/processar-ponto/logica.ts"
   ],
   "supabase/functions/rateLimit/index.ts": [
@@ -9481,10 +9951,13 @@
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/db-write.ts",
    "supabase/functions/_shared/folhaIntegrity.ts",
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/integrityHash.ts",
-   "supabase/functions/_shared/rateLimit.ts"
+   "supabase/functions/_shared/rateLimit.ts",
+   "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/reabrir-folha/guardaReabertura.ts"
   ],
   "supabase/functions/relatorio/index.ts": [
    "supabase/functions/_shared/contract.ts",
@@ -9496,6 +9969,7 @@
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/safe-fetch.ts",
+   "supabase/functions/_shared/sanitize.ts",
    "supabase/functions/_shared/sentry.ts",
    "supabase/functions/_shared/ssrf-guard.ts"
   ],
@@ -9530,24 +10004,24 @@
   "supabase/functions/upload-certificado/index.ts": [
    "supabase/functions/_shared/aal2.ts",
    "supabase/functions/_shared/authz.ts",
+   "supabase/functions/_shared/clientIp.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/idempotency.ts",
+   "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts",
-   "supabase/functions/upload-certificado/certRow.ts"
+   "supabase/functions/upload-certificado/certRow.ts",
+   "supabase/functions/upload-certificado/duplicata.ts"
   ],
   "supabase/functions/validar-biometria/index.ts": [
-   "supabase/functions/_shared/aiProvider.ts",
+   "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
-   "supabase/functions/_shared/safe-fetch.ts",
    "supabase/functions/_shared/sentry.ts"
   ],
-  "supabase/functions/warmup/index.ts": [
-   "supabase/functions/_shared/contract.ts",
-   "supabase/functions/_shared/csrf.ts",
-   "supabase/functions/_shared/rateLimit.ts",
-   "supabase/functions/_shared/sentry.ts"
+  "supabase/functions/webhook/desfecho_083_085_test.ts": [
+   "supabase/functions/webhook/index.ts"
   ],
   "supabase/functions/webhook/index.ts": [
    "supabase/functions/_shared/clientIp.ts",
@@ -9555,6 +10029,14 @@
    "supabase/functions/_shared/monitor.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/schemas/common.ts"
+  ],
+  "supabase/functions/whatsapp-config/index.ts": [
+   "supabase/functions/_shared/authz.ts",
+   "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/rateLimit.ts",
+   "supabase/functions/_shared/schemas/common.ts",
+   "supabase/functions/_shared/sentry.ts"
   ],
   "supabase/functions/whatsapp-send/index.ts": [
    "src/integrations/supabase/types.ts",

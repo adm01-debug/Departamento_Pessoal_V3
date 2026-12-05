@@ -1,60 +1,60 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1484,
- "arestas": 7200,
+ "nos": 1713,
+ "arestas": 7602,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 406
+   "importado_por": 425
   },
   {
    "arquivo": "src/lib/utils.ts",
-   "importado_por": 340
+   "importado_por": 342
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 299
+   "importado_por": 308
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 289
+   "importado_por": 294
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 247
+   "importado_por": 250
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 187
+   "importado_por": 194
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 166
+   "importado_por": 171
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 162
+   "importado_por": 170
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 147
+   "importado_por": 154
   },
   {
    "arquivo": "src/utils/safeError.ts",
-   "importado_por": 142
+   "importado_por": 146
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
-   "importado_por": 139
-  },
-  {
-   "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 121
+   "importado_por": 144
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 120
+   "importado_por": 123
+  },
+  {
+   "arquivo": "src/components/ui/table.tsx",
+   "importado_por": 122
   },
   {
    "arquivo": "src/schemas/validate.ts",
@@ -62,15 +62,15 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 99
+   "importado_por": 102
+  },
+  {
+   "arquivo": "src/integrations/supabase/database.types.ts",
+   "importado_por": 92
   },
   {
    "arquivo": "src/components/PageTitle.tsx",
    "importado_por": 90
-  },
-  {
-   "arquivo": "src/integrations/supabase/database.types.ts",
-   "importado_por": 89
   },
   {
    "arquivo": "src/components/layout/index.ts",
@@ -78,19 +78,19 @@
   },
   {
    "arquivo": "src/utils/dateLocal.ts",
-   "importado_por": 81
+   "importado_por": 86
   },
   {
    "arquivo": "supabase/functions/_shared/contract.ts",
-   "importado_por": 77
+   "importado_por": 78
   },
   {
    "arquivo": "supabase/functions/_shared/rateLimit.ts",
-   "importado_por": 68
+   "importado_por": 69
   },
   {
    "arquivo": "src/hooks/index.ts",
-   "importado_por": 62
+   "importado_por": 66
   },
   {
    "arquivo": "supabase/functions/_shared/csrf.ts",
@@ -98,38 +98,46 @@
   },
   {
    "arquivo": "src/services/loggerService.ts",
-   "importado_por": 59
+   "importado_por": 60
   },
   {
    "arquivo": "supabase/functions/_shared/sentry.ts",
-   "importado_por": 57
+   "importado_por": 59
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 53
+   "importado_por": 55
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 51
-  },
-  {
-   "arquivo": "src/components/dashboard/MetricCard.tsx",
-   "importado_por": 47
+   "importado_por": 52
   },
   {
    "arquivo": "src/components/ui/entrada-cards.tsx",
+   "importado_por": 50
+  },
+  {
+   "arquivo": "src/components/dashboard/MetricCard.tsx",
+   "importado_por": 49
+  },
+  {
+   "arquivo": "src/components/ui/cascade-motion.ts",
    "importado_por": 47
   },
   {
    "arquivo": "src/utils/format.ts",
-   "importado_por": 46
+   "importado_por": 47
   },
   {
-   "arquivo": "src/components/ui/cascade-motion.ts",
-   "importado_por": 45
+   "arquivo": "src/components/ui/dropdown-menu.tsx",
+   "importado_por": 42
   },
   {
-   "arquivo": "src/components/ui/tooltip.tsx",
+   "arquivo": "src/lib/motionMode.ts",
+   "importado_por": 42
+  },
+  {
+   "arquivo": "supabase/functions/_shared/authz.ts",
    "importado_por": 42
   },
   {
@@ -137,7 +145,7 @@
    "importado_por": 41
   },
   {
-   "arquivo": "src/components/ui/dropdown-menu.tsx",
+   "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 40
   },
   {
@@ -149,20 +157,12 @@
    "importado_por": 40
   },
   {
-   "arquivo": "src/lib/motionMode.ts",
-   "importado_por": 35
-  },
-  {
-   "arquivo": "src/hooks/useColaboradorDetalhes.ts",
-   "importado_por": 34
+   "arquivo": "src/components/ui/confirm-dialog.tsx",
+   "importado_por": 36
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 33
-  },
-  {
-   "arquivo": "supabase/functions/_shared/authz.ts",
-   "importado_por": 33
+   "importado_por": 35
   }
  ],
  "ciclos": {
@@ -203,49 +203,53 @@
   "public/sw-custom.js",
   "src/assets/index.ts",
   "src/calculators/folhaCompleta.ts",
-  "src/components/admissoes/OnboardingDashboard.tsx",
+  "src/components/admissoes/ChipFiltroAuditoria.tsx",
   "src/components/animate-ui/components/animate/tabs.tsx",
   "src/components/auth/index.ts",
-  "src/components/avaliacao/NineBoxMatrix.tsx",
-  "src/components/calculadoraRescisao/rescisaoView.ts",
+  "src/components/calculadoraRescisao/FormularioRescisao.tsx",
+  "src/components/calculadoraRescisao/ResultadoRescisao.tsx",
+  "src/components/colaborador-detalhes/CampoInfo.tsx",
+  "src/components/colaborador-detalhes/ComplianceTab.tsx",
   "src/components/colaboradores/index.ts",
-  "src/components/dashboard/SectionHeader.tsx",
-  "src/components/dashboard/arcoDonutMotion.ts",
+  "src/components/dashboard/AlertasProximasCard.tsx",
+  "src/components/dashboard/QuickActionsMenu.tsx",
+  "src/components/dashboard/SaudeResumoCard.tsx",
+  "src/components/folha/FGTSDigitalDashboard.tsx",
   "src/components/index.ts",
-  "src/components/layout/Breadcrumb.tsx",
-  "src/components/layout/Column.tsx",
-  "src/components/layout/Container.tsx",
-  "src/components/layout/Flex.tsx",
-  "src/components/layout/Footer.tsx",
-  "src/components/layout/Grid.tsx",
-  "src/components/layout/NavItem.tsx",
-  "src/components/layout/PageContainer.tsx",
-  "src/components/layout/Row.tsx",
-  "src/components/layout/Section.tsx",
-  "src/components/layout/SectionHeader.tsx",
-  "src/components/layout/SidebarFooter.tsx",
-  "src/components/layout/Stack.tsx",
-  "src/components/notifications/NotificationCenter.tsx",
   "src/components/notifications/index.ts",
-  "src/components/ponto/PontoLeaderboard.tsx",
-  "src/components/recrutamento/novaVagaRascunho.ts",
+  "src/components/ponto/PontoFluxoEntradasDica.tsx",
+  "src/components/ponto/PontoHorasSemanaCard.tsx",
+  "src/components/ponto/PontoUltimasBatidasCard.tsx",
+  "src/components/ponto/jornadaEtapas.ts",
+  "src/components/premiacoes/PainelAuditoriaRoi.tsx",
+  "src/components/recrutamento/AnalyticsVariacao.tsx",
+  "src/components/recrutamento/NovaVagaDialog.tsx",
+  "src/components/recrutamento/OrigemLogotipo.tsx",
+  "src/components/recrutamento/analyticsFunilAnimacao.ts",
   "src/components/ui/data-table.tsx",
   "src/components/ui/form.tsx",
   "src/components/ui/masked-input.tsx",
   "src/components/ui/page-header.tsx",
   "src/components/ui/sidebar.tsx",
+  "src/components/ui/timelineReveal.ts",
   "src/components/ui/use-toast.ts",
-  "src/constants/workflow-status.ts",
   "src/hooks/useActionStateHelper.ts",
   "src/hooks/useCalculoFeriasPreview.ts",
   "src/hooks/useFeriasCursor.ts",
-  "src/i18n/useTranslation.ts",
   "src/integrations/supabase/index.ts",
   "src/lib/detectorReactDuplicado.ts",
   "src/lib/functionsUrl.ts",
+  "src/mocks/admissoesMock.ts",
+  "src/mocks/auditoriaMock.ts",
+  "src/mocks/calculadoraRescisaoMock.ts",
+  "src/mocks/dashboardMockData.ts",
+  "src/mocks/desligamentosMock.ts",
+  "src/mocks/feriasPeriodosAquisitivosMock.ts",
   "src/mocks/gestaoMock/index.ts",
   "src/mocks/layoutMock/index.ts",
   "src/mocks/pontoFluxoMock.ts",
+  "src/mocks/premiacoesMock.ts",
+  "src/mocks/recrutamentoMock.ts",
   "src/schemas/ponto.ts",
   "src/services/automacaoService.ts",
   "src/services/cnabLayoutService.ts",
@@ -259,18 +263,26 @@
   "src/utils/esocialEventosPeriodicos.ts",
   "src/utils/esocialEventosSST.ts",
   "supabase/functions/backup-automatico/config.ts",
+  "supabase/functions/backup/backup_099_test.ts",
+  "supabase/functions/calcular-13-salario/avos_110_test.ts",
   "supabase/functions/calcular-13-salario/config.ts",
   "supabase/functions/calcular-ferias/config.ts",
   "supabase/functions/calcular-folha/config.ts",
   "supabase/functions/calcular-rescisao/config.ts",
   "supabase/functions/enviar-esocial/config.ts",
   "supabase/functions/enviar-esocial/s2299.ts",
+  "supabase/functions/enviar-esocial/signer.ts",
   "supabase/functions/enviar-relatorio/config.ts",
+  "supabase/functions/external-db-bridge/debug-test.ts",
   "supabase/functions/gerar-guias/config.ts",
   "supabase/functions/gerar-holerite/config.ts",
+  "supabase/functions/integracao/sync_093_test.ts",
+  "supabase/functions/notificacao/fila_098_test.ts",
+  "supabase/functions/processar-ponto-offline/janelaRetroativa.ts",
   "supabase/functions/processar-ponto/config.ts",
   "supabase/functions/sincronizar-bitrix/config.ts",
   "supabase/functions/webhook/contract_test.ts",
+  "supabase/functions/webhook/desfecho_083_085_test.ts",
   "supabase/functions/webhook/webhook_test.ts",
   "tools/coletor-ponto-atecsoft/coletor.py",
   "tools/coletor-ponto-atecsoft/fb15_client.py"
@@ -278,13 +290,13 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "pages",
-   "depende_de": 58,
+   "depende_de": 59,
    "importado_por": 1
   },
   {
    "modulo": "components/ui",
-   "depende_de": 8,
-   "importado_por": 50
+   "depende_de": 7,
+   "importado_por": 51
   },
   {
    "modulo": "hooks",
@@ -292,9 +304,19 @@
    "importado_por": 35
   },
   {
+   "modulo": "lib",
+   "depende_de": 2,
+   "importado_por": 46
+  },
+  {
    "modulo": "services",
-   "depende_de": 11,
+   "depende_de": 12,
    "importado_por": 36
+  },
+  {
+   "modulo": "utils",
+   "depende_de": 5,
+   "importado_por": 41
   },
   {
    "modulo": "integrations/supabase",
@@ -302,19 +324,14 @@
    "importado_por": 42
   },
   {
-   "modulo": "utils",
-   "depende_de": 5,
-   "importado_por": 40
-  },
-  {
-   "modulo": "lib",
-   "depende_de": 1,
-   "importado_por": 40
-  },
-  {
    "modulo": "components/dashboard",
    "depende_de": 9,
    "importado_por": 14
+  },
+  {
+   "modulo": "schemas",
+   "depende_de": 5,
+   "importado_por": 13
   },
   {
    "modulo": "types",
@@ -324,7 +341,7 @@
   {
    "modulo": "components/avaliacao",
    "depende_de": 7,
-   "importado_por": 9
+   "importado_por": 10
   },
   {
    "modulo": "contexts",
@@ -332,18 +349,13 @@
    "importado_por": 11
   },
   {
-   "modulo": "components/ponto",
+   "modulo": "components/admissoes",
    "depende_de": 12,
    "importado_por": 3
   },
   {
-   "modulo": "schemas",
-   "depende_de": 2,
-   "importado_por": 13
-  },
-  {
-   "modulo": "components/admissoes",
-   "depende_de": 11,
+   "modulo": "components/ponto",
+   "depende_de": 12,
    "importado_por": 3
   },
   {

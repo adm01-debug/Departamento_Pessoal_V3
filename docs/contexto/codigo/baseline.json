@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dbc06fbc0fcba2037b86103c0dd11aea697335bc",
+  "commit": "9209aeae5148e982cd87b5ceefaa7443a1068472",
   "branch": "main",
-  "data_commit": "2026-12-05T05:00:07-03:00",
+  "data_commit": "2026-12-05T13:19:30-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9209aea",
+    "data": "2026-12-05",
+    "assunto": "feat(ui): confirmacao de exclusao em 33 pontos e progresso do QA (etapas 001-004, 015, 041, 049, 079, 309) (#965)"
+   },
+   {
+    "sha": "cf26d8d",
+    "data": "2026-12-05",
+    "assunto": "docs: reconferência das pendências dos docs contra main e banco (2026-12-05) (#970)"
+   },
+   {
+    "sha": "87a9ebb",
+    "data": "2026-12-05",
+    "assunto": "chore(ci): abre folga no orçamento de bundle (+1 KB) após etapas 309/310/313 e demais (#971)"
+   },
    {
     "sha": "dbc06fb",
     "data": "2026-12-05",
@@ -116,101 +131,86 @@
     "sha": "a316470",
     "data": "2026-12-01",
     "assunto": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#939)"
-   },
-   {
-    "sha": "615d5d1",
-    "data": "2026-12-01",
-    "assunto": "fix: recalculo de folha apaga os itens que sairam do calculo (#941)"
-   },
-   {
-    "sha": "767a9df",
-    "data": "2026-12-01",
-    "assunto": "chore: auditoria de QA completa + plano de correcao em 318 etapas (#938)"
-   },
-   {
-    "sha": "e78f9bb",
-    "data": "2026-12-01",
-    "assunto": "fix: fixa o relogio no teste do relatorio de ferias (#940)"
    }
   ],
-  "arquivos_mudados_7d": 190,
+  "arquivos_mudados_7d": 1095,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 384
-   },
-   {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 108
+    "mudancas": 453
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 103
+    "mudancas": 124
+   },
+   {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 123
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 100
+    "mudancas": 112
    },
    {
     "pasta": "src/components/avaliacao",
-    "mudancas": 96
+    "mudancas": 104
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 81
+    "mudancas": 94
    },
    {
     "pasta": "src/components/recrutamento",
-    "mudancas": 68
-   },
-   {
-    "pasta": "src/components/treinamentos",
-    "mudancas": 66
-   },
-   {
-    "pasta": "src/components/ponto",
-    "mudancas": 64
+    "mudancas": 83
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 59
+    "mudancas": 81
    },
    {
-    "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 43
+    "pasta": "src/components/ponto",
+    "mudancas": 79
    },
    {
-    "pasta": "src/utils/__tests__",
-    "mudancas": 39
+    "pasta": "src/components/treinamentos",
+    "mudancas": 69
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 38
-   },
-   {
-    "pasta": "src/components/dashboard",
-    "mudancas": 32
+    "mudancas": 58
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 31
+    "mudancas": 50
+   },
+   {
+    "pasta": "src/components/dashboard",
+    "mudancas": 48
+   },
+   {
+    "pasta": ".github/workflows/canonical-migrations.yml",
+    "mudancas": 44
+   },
+   {
+    "pasta": "src/utils/__tests__",
+    "mudancas": 42
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
     "mudancas": 24
    },
    {
-    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
-    "mudancas": 14
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 15
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
     "mudancas": 14
    },
    {
@@ -226,27 +226,35 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/schemas/tableColumns.ts",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md",
     "mudancas": 10
    },
    {
-    "arquivo": "src/schemas/tableColumns.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "docs/auditoria/sql-preservado/README.md",
-    "mudancas": 7
+    "mudancas": 9
    },
    {
     "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/PontoPage.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "docs/auditoria/sql-preservado/README.md",
     "mudancas": 7
    },
    {
@@ -254,12 +262,12 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/PontoPage.tsx",
+    "arquivo": "src/pages/DashboardPage.tsx",
     "mudancas": 7
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 6
+    "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
+    "mudancas": 7
    },
    {
     "arquivo": "docs/agentes/banco.md",
@@ -274,28 +282,20 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/DashboardPage.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "analise-prs/funcionalidades.csv",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/auditoria/RESGATE_MURI_PENDENTE_2026-11-19.md",
-    "mudancas": 5
-   },
-   {
-    "arquivo": "docs/pendencias/_ordem.md",
-    "mudancas": 5
-   },
-   {
     "arquivo": "src/App.tsx",
-    "mudancas": 5
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/index.css",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/AvaliacaoPage.tsx",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "src/pages/PontoKioskPage.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,24 +314,24 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4370,
-  "arquivos_codigo": 2390,
-  "linhas_codigo": 484741,
+  "arquivos_total": 4850,
+  "arquivos_codigo": 2718,
+  "linhas_codigo": 533358,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
-  "itens_menu": 98,
-  "modulos": 88,
-  "componentes": 719,
-  "hooks": 133,
-  "edge_functions": 69,
-  "tabelas": 438,
-  "migrations": 1289,
+  "itens_menu": 105,
+  "modulos": 87,
+  "componentes": 732,
+  "hooks": 139,
+  "edge_functions": 70,
+  "tabelas": 441,
+  "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 908,
+  "testes": 1007,
   "workflows": 21,
-  "scripts": 138,
-  "docs_md": 382
+  "scripts": 296,
+  "docs_md": 439
  },
  "por_pasta": {
   "capacitor.config.ts": {
@@ -342,17 +342,21 @@
    "arquivos": 1,
    "linhas": 9
   },
+  "e2e/audit-checklist.spec.ts": {
+   "arquivos": 1,
+   "linhas": 33
+  },
   "e2e/auth-non-admin.setup.ts": {
    "arquivos": 1,
-   "linhas": 89
+   "linhas": 95
   },
   "e2e/auth.setup.ts": {
    "arquivos": 1,
-   "linhas": 257
+   "linhas": 265
   },
   "e2e/authenticated": {
-   "arquivos": 21,
-   "linhas": 2229
+   "arquivos": 23,
+   "linhas": 2382
   },
   "e2e/authenticated-non-admin": {
    "arquivos": 1,
@@ -361,6 +365,10 @@
   "e2e/cleanup": {
    "arquivos": 2,
    "linhas": 130
+  },
+  "e2e/fuzz-testing.spec.ts": {
+   "arquivos": 1,
+   "linhas": 27
   },
   "e2e/mobile": {
    "arquivos": 1,
@@ -394,6 +402,614 @@
    "arquivos": 1,
    "linhas": 40
   },
+  "scripts/_medir-cards.mjs": {
+   "arquivos": 1,
+   "linhas": 107
+  },
+  "scripts/_tmp-analisar-quadros.mjs": {
+   "arquivos": 1,
+   "linhas": 50
+  },
+  "scripts/_tmp-anim-diag.mjs": {
+   "arquivos": 1,
+   "linhas": 86
+  },
+  "scripts/_tmp-animacao.mjs": {
+   "arquivos": 1,
+   "linhas": 94
+  },
+  "scripts/_tmp-auditar-tipografia.mjs": {
+   "arquivos": 1,
+   "linhas": 194
+  },
+  "scripts/_tmp-cabecalho-scale.mjs": {
+   "arquivos": 1,
+   "linhas": 75
+  },
+  "scripts/_tmp-capturar-final-direita.mjs": {
+   "arquivos": 1,
+   "linhas": 53
+  },
+  "scripts/_tmp-capturar-tipografia-ds.mjs": {
+   "arquivos": 1,
+   "linhas": 43
+  },
+  "scripts/_tmp-capturar-tipografia.mjs": {
+   "arquivos": 1,
+   "linhas": 44
+  },
+  "scripts/_tmp-cascata-check.mjs": {
+   "arquivos": 1,
+   "linhas": 94
+  },
+  "scripts/_tmp-cascata-expandir.mjs": {
+   "arquivos": 1,
+   "linhas": 63
+  },
+  "scripts/_tmp-cascata-sequencia.mjs": {
+   "arquivos": 1,
+   "linhas": 148
+  },
+  "scripts/_tmp-cascata-validacao.mjs": {
+   "arquivos": 1,
+   "linhas": 362
+  },
+  "scripts/_tmp-checa-overflow-campanhas.mjs": {
+   "arquivos": 1,
+   "linhas": 72
+  },
+  "scripts/_tmp-checa-painel-gerencial.mjs": {
+   "arquivos": 1,
+   "linhas": 39
+  },
+  "scripts/_tmp-checar-fontes.mjs": {
+   "arquivos": 1,
+   "linhas": 26
+  },
+  "scripts/_tmp-checar-overflow-mobile.mjs": {
+   "arquivos": 1,
+   "linhas": 70
+  },
+  "scripts/_tmp-checar-pagamentos-reduzido.mjs": {
+   "arquivos": 1,
+   "linhas": 119
+  },
+  "scripts/_tmp-comparar-kpis.mjs": {
+   "arquivos": 1,
+   "linhas": 73
+  },
+  "scripts/_tmp-diag-feedbacks-overflow.mjs": {
+   "arquivos": 1,
+   "linhas": 133
+  },
+  "scripts/_tmp-diag-overflow-auditoria.mjs": {
+   "arquivos": 1,
+   "linhas": 64
+  },
+  "scripts/_tmp-diagnosticar-overflow.mjs": {
+   "arquivos": 1,
+   "linhas": 56
+  },
+  "scripts/_tmp-diagnosticar-truncamento-1280.mjs": {
+   "arquivos": 1,
+   "linhas": 51
+  },
+  "scripts/_tmp-diagnosticar-truncamento-pag2.mjs": {
+   "arquivos": 1,
+   "linhas": 53
+  },
+  "scripts/_tmp-diagnosticar-truncamento.mjs": {
+   "arquivos": 1,
+   "linhas": 50
+  },
+  "scripts/_tmp-diagnostico-aprovacao-gestor.mjs": {
+   "arquivos": 1,
+   "linhas": 222
+  },
+  "scripts/_tmp-diagnostico-conta-abner.mjs": {
+   "arquivos": 1,
+   "linhas": 137
+  },
+  "scripts/_tmp-diagnostico-encaminhamento.mjs": {
+   "arquivos": 1,
+   "linhas": 129
+  },
+  "scripts/_tmp-diagnostico-gestor-abner.mjs": {
+   "arquivos": 1,
+   "linhas": 80
+  },
+  "scripts/_tmp-diagnostico-homologacao-real.mjs": {
+   "arquivos": 1,
+   "linhas": 87
+  },
+  "scripts/_tmp-diagnostico-premiacoes.mjs": {
+   "arquivos": 1,
+   "linhas": 166
+  },
+  "scripts/_tmp-evidencias-tipografia.mjs": {
+   "arquivos": 1,
+   "linhas": 36
+  },
+  "scripts/_tmp-export-check.mjs": {
+   "arquivos": 1,
+   "linhas": 74
+  },
+  "scripts/_tmp-export-paridade.mjs": {
+   "arquivos": 1,
+   "linhas": 83
+  },
+  "scripts/_tmp-frames-animacao.mjs": {
+   "arquivos": 1,
+   "linhas": 52
+  },
+  "scripts/_tmp-medir-acoes-pagamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 45
+  },
+  "scripts/_tmp-medir-animacao.mjs": {
+   "arquivos": 1,
+   "linhas": 107
+  },
+  "scripts/_tmp-medir-bloco-direita.mjs": {
+   "arquivos": 1,
+   "linhas": 150
+  },
+  "scripts/_tmp-medir-campanhas-grid-depois.mjs": {
+   "arquivos": 1,
+   "linhas": 90
+  },
+  "scripts/_tmp-medir-campanhas-grid.mjs": {
+   "arquivos": 1,
+   "linhas": 73
+  },
+  "scripts/_tmp-medir-campanhas.mjs": {
+   "arquivos": 1,
+   "linhas": 75
+  },
+  "scripts/_tmp-medir-cartoes.mjs": {
+   "arquivos": 1,
+   "linhas": 50
+  },
+  "scripts/_tmp-medir-ciclos.mjs": {
+   "arquivos": 1,
+   "linhas": 104
+  },
+  "scripts/_tmp-medir-conteudo-campanhas.mjs": {
+   "arquivos": 1,
+   "linhas": 53
+  },
+  "scripts/_tmp-medir-donut-resumo.mjs": {
+   "arquivos": 1,
+   "linhas": 137
+  },
+  "scripts/_tmp-medir-estados-2-botoes.mjs": {
+   "arquivos": 1,
+   "linhas": 89
+  },
+  "scripts/_tmp-medir-fluxo-resumo.mjs": {
+   "arquivos": 1,
+   "linhas": 87
+  },
+  "scripts/_tmp-medir-geometria-financeira.mjs": {
+   "arquivos": 1,
+   "linhas": 78
+  },
+  "scripts/_tmp-medir-pagamentos-grid-depois.mjs": {
+   "arquivos": 1,
+   "linhas": 92
+  },
+  "scripts/_tmp-medir-pagamentos-grid.mjs": {
+   "arquivos": 1,
+   "linhas": 89
+  },
+  "scripts/_tmp-medir-por-viewport.mjs": {
+   "arquivos": 1,
+   "linhas": 73
+  },
+  "scripts/_tmp-medir-rotulos-pagamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 38
+  },
+  "scripts/_tmp-medir-tabela.mjs": {
+   "arquivos": 1,
+   "linhas": 73
+  },
+  "scripts/_tmp-medir-textos-pagamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 76
+  },
+  "scripts/_tmp-migration-ninebox-check.mjs": {
+   "arquivos": 1,
+   "linhas": 380
+  },
+  "scripts/_tmp-overflow-pagamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 46
+  },
+  "scripts/_tmp-pagamentos-foco.mjs": {
+   "arquivos": 1,
+   "linhas": 93
+  },
+  "scripts/_tmp-probe-avatar.mjs": {
+   "arquivos": 1,
+   "linhas": 32
+  },
+  "scripts/_tmp-probe-concluido.mjs": {
+   "arquivos": 1,
+   "linhas": 70
+  },
+  "scripts/_tmp-probe-contexto-admin.mjs": {
+   "arquivos": 1,
+   "linhas": 41
+  },
+  "scripts/_tmp-probe-contexto-rh.mjs": {
+   "arquivos": 1,
+   "linhas": 41
+  },
+  "scripts/_tmp-probe-desempenho.mjs": {
+   "arquivos": 1,
+   "linhas": 54
+  },
+  "scripts/_tmp-probe-donut.mjs": {
+   "arquivos": 1,
+   "linhas": 47
+  },
+  "scripts/_tmp-probe-geometria.mjs": {
+   "arquivos": 1,
+   "linhas": 69
+  },
+  "scripts/_tmp-probe-migration-aprovacao.mjs": {
+   "arquivos": 1,
+   "linhas": 70
+  },
+  "scripts/_tmp-probe-overflow-1024.mjs": {
+   "arquivos": 1,
+   "linhas": 56
+  },
+  "scripts/_tmp-probe-pagina-avaliacao.mjs": {
+   "arquivos": 1,
+   "linhas": 37
+  },
+  "scripts/_tmp-probe-pendencias.mjs": {
+   "arquivos": 1,
+   "linhas": 63
+  },
+  "scripts/_tmp-probe-reabrir.mjs": {
+   "arquivos": 1,
+   "linhas": 72
+  },
+  "scripts/_tmp-probe-real-encaminhamento.mjs": {
+   "arquivos": 1,
+   "linhas": 140
+  },
+  "scripts/_tmp-prova-autocura-sw.mjs": {
+   "arquivos": 1,
+   "linhas": 92
+  },
+  "scripts/_tmp-prova-build-premiacoes.mjs": {
+   "arquivos": 1,
+   "linhas": 74
+  },
+  "scripts/_tmp-prova-rpc-feedback.mjs": {
+   "arquivos": 1,
+   "linhas": 213
+  },
+  "scripts/_tmp-prova-visual-premiacoes.mjs": {
+   "arquivos": 1,
+   "linhas": 137
+  },
+  "scripts/_tmp-resumo-pagamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 44
+  },
+  "scripts/_tmp-roi-anim-diagnostico.mjs": {
+   "arquivos": 1,
+   "linhas": 149
+  },
+  "scripts/_tmp-roi-reduced-motion.mjs": {
+   "arquivos": 1,
+   "linhas": 49
+  },
+  "scripts/_tmp-roi-scroll-real.mjs": {
+   "arquivos": 1,
+   "linhas": 85
+  },
+  "scripts/_tmp-roi-validacao-usuario.mjs": {
+   "arquivos": 1,
+   "linhas": 91
+  },
+  "scripts/_tmp-roteiro-demo.mjs": {
+   "arquivos": 1,
+   "linhas": 720
+  },
+  "scripts/_tmp-screenshots-pagamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 34
+  },
+  "scripts/_tmp-shot-auditoria-filtros.mjs": {
+   "arquivos": 1,
+   "linhas": 93
+  },
+  "scripts/_tmp-shot-bases.mjs": {
+   "arquivos": 1,
+   "linhas": 41
+  },
+  "scripts/_tmp-shot-campanhas.mjs": {
+   "arquivos": 1,
+   "linhas": 27
+  },
+  "scripts/_tmp-shot-cores.mjs": {
+   "arquivos": 1,
+   "linhas": 83
+  },
+  "scripts/_tmp-shot-hover-acoes.mjs": {
+   "arquivos": 1,
+   "linhas": 55
+  },
+  "scripts/_tmp-shot-limpo.mjs": {
+   "arquivos": 1,
+   "linhas": 43
+  },
+  "scripts/_tmp-shot-painel-lateral.mjs": {
+   "arquivos": 1,
+   "linhas": 31
+  },
+  "scripts/_tmp-shot-tabela.mjs": {
+   "arquivos": 1,
+   "linhas": 38
+  },
+  "scripts/_tmp-shot-treinamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 91
+  },
+  "scripts/_tmp-valida-acoes-modal.mjs": {
+   "arquivos": 1,
+   "linhas": 91
+  },
+  "scripts/_tmp-valida-filtros-cards.mjs": {
+   "arquivos": 1,
+   "linhas": 101
+  },
+  "scripts/_tmp-validar-1512.mjs": {
+   "arquivos": 1,
+   "linhas": 103
+  },
+  "scripts/_tmp-validar-acoes-por-etapa.mjs": {
+   "arquivos": 1,
+   "linhas": 197
+  },
+  "scripts/_tmp-validar-alerta-treinamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 107
+  },
+  "scripts/_tmp-validar-animacao-alinhamento.mjs": {
+   "arquivos": 1,
+   "linhas": 720
+  },
+  "scripts/_tmp-validar-animacao-auditoria-v2.mjs": {
+   "arquivos": 1,
+   "linhas": 294
+  },
+  "scripts/_tmp-validar-animacao-auditoria-viewports.mjs": {
+   "arquivos": 1,
+   "linhas": 185
+  },
+  "scripts/_tmp-validar-animacao-auditoria.mjs": {
+   "arquivos": 1,
+   "linhas": 177
+  },
+  "scripts/_tmp-validar-animacao-treinamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 421
+  },
+  "scripts/_tmp-validar-aninhado-treinamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 111
+  },
+  "scripts/_tmp-validar-aprovacao-local.mjs": {
+   "arquivos": 1,
+   "linhas": 354
+  },
+  "scripts/_tmp-validar-botao-limpar-filtros.mjs": {
+   "arquivos": 1,
+   "linhas": 101
+  },
+  "scripts/_tmp-validar-botoes-acoes.mjs": {
+   "arquivos": 1,
+   "linhas": 102
+  },
+  "scripts/_tmp-validar-botoes-aprovacao.mjs": {
+   "arquivos": 1,
+   "linhas": 107
+  },
+  "scripts/_tmp-validar-campanhas-funcional.mjs": {
+   "arquivos": 1,
+   "linhas": 93
+  },
+  "scripts/_tmp-validar-ciclos-modal.mjs": {
+   "arquivos": 1,
+   "linhas": 54
+  },
+  "scripts/_tmp-validar-compactacao-trilha.mjs": {
+   "arquivos": 1,
+   "linhas": 193
+  },
+  "scripts/_tmp-validar-conclusao-gestor.mjs": {
+   "arquivos": 1,
+   "linhas": 153
+  },
+  "scripts/_tmp-validar-detalhe-curso.mjs": {
+   "arquivos": 1,
+   "linhas": 216
+  },
+  "scripts/_tmp-validar-encaminhamento-alinhamento.mjs": {
+   "arquivos": 1,
+   "linhas": 352
+  },
+  "scripts/_tmp-validar-encaminhamento-automatico.mjs": {
+   "arquivos": 1,
+   "linhas": 596
+  },
+  "scripts/_tmp-validar-entrada-pagamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 297
+  },
+  "scripts/_tmp-validar-entrada-premiacoes.mjs": {
+   "arquivos": 1,
+   "linhas": 359
+  },
+  "scripts/_tmp-validar-entrada-trilhas.mjs": {
+   "arquivos": 1,
+   "linhas": 204
+  },
+  "scripts/_tmp-validar-estado-aprovacao.mjs": {
+   "arquivos": 1,
+   "linhas": 93
+  },
+  "scripts/_tmp-validar-fluxo-resumo.mjs": {
+   "arquivos": 1,
+   "linhas": 142
+  },
+  "scripts/_tmp-validar-fluxo.mjs": {
+   "arquivos": 1,
+   "linhas": 142
+  },
+  "scripts/_tmp-validar-gestor-admin.mjs": {
+   "arquivos": 1,
+   "linhas": 119
+  },
+  "scripts/_tmp-validar-hover-proximas-acoes.mjs": {
+   "arquivos": 1,
+   "linhas": 104
+  },
+  "scripts/_tmp-validar-hover-tabelas.mjs": {
+   "arquivos": 1,
+   "linhas": 112
+  },
+  "scripts/_tmp-validar-interacao-auditoria.mjs": {
+   "arquivos": 1,
+   "linhas": 68
+  },
+  "scripts/_tmp-validar-interacoes-treinamentos.mjs": {
+   "arquivos": 1,
+   "linhas": 140
+  },
+  "scripts/_tmp-validar-janelas-mobile.mjs": {
+   "arquivos": 1,
+   "linhas": 58
+  },
+  "scripts/_tmp-validar-janelas-premiacoes.mjs": {
+   "arquivos": 1,
+   "linhas": 643
+  },
+  "scripts/_tmp-validar-largura-curso.mjs": {
+   "arquivos": 1,
+   "linhas": 146
+  },
+  "scripts/_tmp-validar-limpar-filtros.mjs": {
+   "arquivos": 1,
+   "linhas": 116
+  },
+  "scripts/_tmp-validar-modal-auditoria.mjs": {
+   "arquivos": 1,
+   "linhas": 355
+  },
+  "scripts/_tmp-validar-pagamentos-funcional.mjs": {
+   "arquivos": 1,
+   "linhas": 119
+  },
+  "scripts/_tmp-validar-pagamentos-tab.mjs": {
+   "arquivos": 1,
+   "linhas": 302
+  },
+  "scripts/_tmp-validar-paginacao-6.mjs": {
+   "arquivos": 1,
+   "linhas": 122
+  },
+  "scripts/_tmp-validar-painel-lateral.mjs": {
+   "arquivos": 1,
+   "linhas": 98
+  },
+  "scripts/_tmp-validar-premium-curso.mjs": {
+   "arquivos": 1,
+   "linhas": 90
+  },
+  "scripts/_tmp-validar-redesign-trilha-aux.mjs": {
+   "arquivos": 1,
+   "linhas": 116
+  },
+  "scripts/_tmp-validar-redesign-trilha.mjs": {
+   "arquivos": 1,
+   "linhas": 182
+  },
+  "scripts/_tmp-validar-referencia-pendencias.mjs": {
+   "arquivos": 1,
+   "linhas": 86
+  },
+  "scripts/_tmp-validar-remocao.mjs": {
+   "arquivos": 1,
+   "linhas": 121
+  },
+  "scripts/_tmp-validar-sem-cabecalho.mjs": {
+   "arquivos": 1,
+   "linhas": 87
+  },
+  "scripts/_tmp-validar-simulador-roi.mjs": {
+   "arquivos": 1,
+   "linhas": 175
+  },
+  "scripts/_tmp-verificar-filtros-paginacao.mjs": {
+   "arquivos": 1,
+   "linhas": 103
+  },
+  "scripts/_tmp-verificar-final.mjs": {
+   "arquivos": 1,
+   "linhas": 92
+  },
+  "scripts/_tmp-verificar-migration-aprovacao.mjs": {
+   "arquivos": 1,
+   "linhas": 128
+  },
+  "scripts/_tmp-verificar-migration-restricoes.mjs": {
+   "arquivos": 1,
+   "linhas": 44
+  },
+  "scripts/_tmp-verificar-painel-premiacoes.mjs": {
+   "arquivos": 1,
+   "linhas": 149
+  },
+  "scripts/_tmp-video-animacao.mjs": {
+   "arquivos": 1,
+   "linhas": 46
+  },
+  "scripts/_tmp-visual-premiacoes.mjs": {
+   "arquivos": 1,
+   "linhas": 202
+  },
+  "scripts/_tmp-write-ciclo-ui.mjs": {
+   "arquivos": 1,
+   "linhas": 91
+  },
+  "scripts/_visual-auditoria.mjs": {
+   "arquivos": 1,
+   "linhas": 46
+  },
+  "scripts/_visual-desempenho.mjs": {
+   "arquivos": 1,
+   "linhas": 83
+  },
+  "scripts/_visual-preview-ninebox.mjs": {
+   "arquivos": 1,
+   "linhas": 116
+  },
+  "scripts/_visual-strip-removal.mjs": {
+   "arquivos": 1,
+   "linhas": 55
+  },
+  "scripts/_visual-timeline.mjs": {
+   "arquivos": 1,
+   "linhas": 77
+  },
   "scripts/ai-context": {
    "arquivos": 3,
    "linhas": 1631
@@ -412,7 +1028,7 @@
   },
   "scripts/audit-edge-audit-log-contract.mjs": {
    "arquivos": 1,
-   "linhas": 223
+   "linhas": 236
   },
   "scripts/audit-edge-authz.mjs": {
    "arquivos": 1,
@@ -452,7 +1068,7 @@
   },
   "scripts/audit-secdef-authz.mjs": {
    "arquivos": 1,
-   "linhas": 277
+   "linhas": 279
   },
   "scripts/audit-security-config.mjs": {
    "arquivos": 1,
@@ -506,6 +1122,10 @@
    "arquivos": 3,
    "linhas": 773
   },
+  "scripts/escala-global.unit.mjs": {
+   "arquivos": 1,
+   "linhas": 12
+  },
   "scripts/eslint-tests-any.config.mjs": {
    "arquivos": 1,
    "linhas": 36
@@ -534,6 +1154,10 @@
    "arquivos": 1,
    "linhas": 36
   },
+  "scripts/gerar-esquema-mock.mjs": {
+   "arquivos": 1,
+   "linhas": 122
+  },
   "scripts/graphify-local.mjs": {
    "arquivos": 1,
    "linhas": 997
@@ -550,6 +1174,10 @@
    "arquivos": 5,
    "linhas": 1074
   },
+  "scripts/limpar-cache-vite.mjs": {
+   "arquivos": 1,
+   "linhas": 95
+  },
   "scripts/load": {
    "arquivos": 1,
    "linhas": 80
@@ -557,6 +1185,14 @@
   "scripts/maintenance": {
    "arquivos": 4,
    "linhas": 2125
+  },
+  "scripts/paridade-lockfiles.unit.mjs": {
+   "arquivos": 1,
+   "linhas": 12
+  },
+  "scripts/postcss-escala-rem.mjs": {
+   "arquivos": 1,
+   "linhas": 75
   },
   "scripts/probes": {
    "arquivos": 2,
@@ -598,9 +1234,13 @@
    "arquivos": 2,
    "linhas": 2867
   },
+  "scripts/sync-lockfiles.cjs": {
+   "arquivos": 1,
+   "linhas": 320
+  },
   "scripts/tests": {
    "arquivos": 23,
-   "linhas": 2526
+   "linhas": 2532
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -622,6 +1262,10 @@
    "arquivos": 1,
    "linhas": 122
   },
+  "scripts/verificar-escala-global.mjs": {
+   "arquivos": 1,
+   "linhas": 59
+  },
   "scripts/verificar-layout-protegido.mjs": {
    "arquivos": 1,
    "linhas": 129
@@ -632,71 +1276,67 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 530
+   "linhas": 564
   },
   "src/assets": {
    "arquivos": 1,
    "linhas": 3
   },
   "src/calculators": {
-   "arquivos": 18,
-   "linhas": 2468
+   "arquivos": 23,
+   "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1175,
-   "linhas": 224950
+   "arquivos": 1226,
+   "linhas": 237547
   },
   "src/constants": {
    "arquivos": 7,
-   "linhas": 813
+   "linhas": 803
   },
   "src/contexts": {
    "arquivos": 7,
-   "linhas": 1055
+   "linhas": 1075
   },
   "src/errors": {
    "arquivos": 4,
    "linhas": 176
   },
   "src/hooks": {
-   "arquivos": 218,
-   "linhas": 25589
-  },
-  "src/i18n": {
-   "arquivos": 2,
-   "linhas": 554
+   "arquivos": 228,
+   "linhas": 26115
   },
   "src/integrations": {
    "arquivos": 11,
-   "linhas": 26739
+   "linhas": 27164
   },
   "src/lib": {
-   "arquivos": 25,
-   "linhas": 3351
+   "arquivos": 35,
+   "linhas": 3872
   },
   "src/main.tsx": {
    "arquivos": 1,
-   "linhas": 213
+   "linhas": 242
   },
   "src/mocks": {
-   "arquivos": 19,
-   "linhas": 9653
+   "arquivos": 27,
+   "linhas": 15240
   },
   "src/pages": {
-   "arquivos": 149,
-   "linhas": 53336
+   "arquivos": 163,
+   "linhas": 55747
   },
   "src/providers": {
-   "arquivos": 5,
-   "linhas": 78
+   "arquivos": 6,
+   "linhas": 152
   },
   "src/schemas": {
-   "arquivos": 34,
-   "linhas": 8897
+   "arquivos": 36,
+   "linhas": 9153
   },
   "src/services": {
-   "arquivos": 212,
-   "linhas": 44641
+   "arquivos": 221,
+   "linhas": 46960
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -707,24 +1347,24 @@
    "linhas": 501
   },
   "src/tests": {
-   "arquivos": 4,
-   "linhas": 276
+   "arquivos": 5,
+   "linhas": 334
   },
   "src/types": {
    "arquivos": 14,
-   "linhas": 973
+   "linhas": 994
   },
   "src/utils": {
-   "arquivos": 84,
-   "linhas": 10589
+   "arquivos": 88,
+   "linhas": 10891
   },
   "stylelint.config.js": {
    "arquivos": 1,
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 204,
-   "linhas": 30513
+   "arquivos": 256,
+   "linhas": 34520
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -748,7 +1388,7 @@
   },
   "vite.config.ts": {
    "arquivos": 1,
-   "linhas": 161
+   "linhas": 175
   },
   "vitest.config.ts": {
    "arquivos": 1,
@@ -758,11 +1398,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 25576
+   "linhas": 26001
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4322
+   "linhas": 4328
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -777,6 +1417,10 @@
    "linhas": 1988
   },
   {
+   "arquivo": "src/services/cnabService.ts",
+   "linhas": 1805
+  },
+  {
    "arquivo": "scripts/supabase_snapshot/snapshot.py",
    "linhas": 1802
   },
@@ -785,12 +1429,16 @@
    "linhas": 1778
   },
   {
+   "arquivo": "src/mocks/recrutamentoMock.ts",
+   "linhas": 1653
+  },
+  {
    "arquivo": "src/pages/AvaliacaoPage.tsx",
-   "linhas": 1591
+   "linhas": 1612
   },
   {
    "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
-   "linhas": 1582
+   "linhas": 1588
   },
   {
    "arquivo": "src/mocks/layoutMock/dados.ts",
@@ -802,15 +1450,23 @@
   },
   {
    "arquivo": "src/components/premiacoes/RewardsSimulator.tsx",
-   "linhas": 1372
+   "linhas": 1406
   },
   {
    "arquivo": "src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx",
    "linhas": 1342
   },
   {
+   "arquivo": "src/components/recrutamento/NovaVagaDialog.tsx",
+   "linhas": 1325
+  },
+  {
    "arquivo": "src/pages/TreinamentosPage.tsx",
    "linhas": 1299
+  },
+  {
+   "arquivo": "src/mocks/admissoesMock.ts",
+   "linhas": 1254
   },
   {
    "arquivo": "src/components/desligamentos/DesligamentoDetailSheet.tsx",
@@ -821,10 +1477,6 @@
    "linhas": 1231
   },
   {
-   "arquivo": "src/services/cnabService.ts",
-   "linhas": 1209
-  },
-  {
    "arquivo": "src/pages/OnboardingPage.tsx",
    "linhas": 1079
   },
@@ -833,37 +1485,25 @@
    "linhas": 1057
   },
   {
+   "arquivo": "src/mocks/desligamentosMock.ts",
+   "linhas": 1052
+  },
+  {
    "arquivo": "src/components/avaliacao/nineBoxConsolidacao.ts",
    "linhas": 1044
   },
   {
-   "arquivo": "src/components/colaborador-detalhes/FeriasResumoTab.tsx",
-   "linhas": 1029
-  },
-  {
-   "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
-   "linhas": 1000
-  },
-  {
-   "arquivo": "scripts/graphify-local.mjs",
-   "linhas": 997
-  },
-  {
-   "arquivo": "src/components/premiacoes/AuditoriaTab.tsx",
-   "linhas": 977
-  },
-  {
-   "arquivo": "src/pages/PesquisasClimaPage.tsx",
-   "linhas": 946
+   "arquivo": "src/components/banco-horas/bancoHorasComum.ts",
+   "linhas": 1040
   }
  ],
  "qualidade": {
-  "any": 187,
-  "console_log": 423,
+  "any": 287,
+  "console_log": 696,
   "ts_ignore": 1,
   "eslint_disable": 4,
-  "todos": 29,
-  "arquivos_acima_500_linhas": 133
+  "todos": 33,
+  "arquivos_acima_500_linhas": 147
  },
  "todos": [
   {
@@ -871,6 +1511,12 @@
    "linha": 9,
    "tipo": "TODO",
    "texto": "O RESTO: NetworkOnly — nunca cacheado"
+  },
+  {
+   "arquivo": "scripts/_tmp-auditar-tipografia.mjs",
+   "linha": 191,
+   "tipo": "TODO",
+   "texto": "O SISTEMA ===');"
   },
   {
    "arquivo": "scripts/ai-context/gerar.mjs",
@@ -921,6 +1567,12 @@
    "texto": "nó interno (nível ≥ 1, os"
   },
   {
+   "arquivo": "src/components/__tests__/PontoAcoesCabecalho.test.tsx",
+   "linha": 210,
+   "tipo": "TODO",
+   "texto": "tom novo precisa dele)."
+  },
+  {
    "arquivo": "src/components/admissoes/auditoriaDerivacoes.ts",
    "linha": 288,
    "tipo": "TODO",
@@ -943,6 +1595,18 @@
    "linha": 25,
    "tipo": "TODO",
    "texto": "o sistema (`dashboard/DonutChart.tsx`), com o"
+  },
+  {
+   "arquivo": "src/components/dashboard/entradaDashboard.ts",
+   "linha": 125,
+   "tipo": "TODO",
+   "texto": "`.animate-squash` do documento e"
+  },
+  {
+   "arquivo": "src/components/dashboard/entradaDashboard.ts",
+   "linha": 403,
+   "tipo": "TODO",
+   "texto": "`Card` do sistema, e `animation` de folha de estilo vence `transform`"
   },
   {
    "arquivo": "src/components/horas-extras/HorasExtrasKpis.tsx",
@@ -1000,7 +1664,7 @@
   },
   {
    "arquivo": "src/pages/RecrutamentoPage.tsx",
-   "linha": 137,
+   "linha": 163,
    "tipo": "TODO",
    "texto": "o processo — sem esta leitura separada, filtrar o Pipeline mudava os"
   },
@@ -1030,7 +1694,7 @@
   },
   {
    "arquivo": "supabase/functions/OCR/index.ts",
-   "linha": 121,
+   "linha": 130,
    "tipo": "XXX",
    "texto": ".XXX.XXX-XX.',"
   },
@@ -1051,16 +1715,14 @@
    "assistente-ia",
    "auditoria",
    "backup",
-   "cnab-remessa",
    "dctfweb",
    "emprestimo-consignado",
+   "folha-metrics",
    "integracao",
-   "pix-lote",
    "process-document-ocr",
    "relatorio",
    "training-image-dispatch",
-   "training-image-generate",
-   "warmup"
+   "training-image-generate"
   ],
   "edges_chamadas_sem_pasta": [],
   "tabelas_sem_rls": [
@@ -1070,12 +1732,12 @@
    "curriculos_arquivos",
    "faixas_inss",
    "faixas_irrf",
+   "ferias_legacy_003",
    "lgpd_purge_log",
    "medidas_ciencia_tokens",
    "migration_naming_audit",
    "mv_refresh_log",
    "onboarding_documentos_obrigatorios",
-   "onboarding_kits",
    "triagem_notas",
    "vaga_entrevistas",
    "vaga_etapas"
@@ -1142,6 +1804,7 @@
    "notificacoes",
    "notificacoes_admissao",
    "onboarding_tarefas",
+   "pdi_plano_desenvolvimento",
    "pensoes",
    "periodos_aquisitivos",
    "pix_itens",
@@ -1172,25 +1835,23 @@
    "fail_admission_esocial_event"
   ],
   "componentes_orfaos": [
-   "src/components/admissoes/OnboardingDashboard.tsx",
+   "src/components/admissoes/ChipFiltroAuditoria.tsx",
    "src/components/animate-ui/components/animate/tabs.tsx",
-   "src/components/avaliacao/NineBoxMatrix.tsx",
-   "src/components/dashboard/SectionHeader.tsx",
-   "src/components/layout/Breadcrumb.tsx",
-   "src/components/layout/Column.tsx",
-   "src/components/layout/Container.tsx",
-   "src/components/layout/Flex.tsx",
-   "src/components/layout/Footer.tsx",
-   "src/components/layout/Grid.tsx",
-   "src/components/layout/NavItem.tsx",
-   "src/components/layout/PageContainer.tsx",
-   "src/components/layout/Row.tsx",
-   "src/components/layout/Section.tsx",
-   "src/components/layout/SectionHeader.tsx",
-   "src/components/layout/SidebarFooter.tsx",
-   "src/components/layout/Stack.tsx",
-   "src/components/notifications/NotificationCenter.tsx",
-   "src/components/ponto/PontoLeaderboard.tsx",
+   "src/components/calculadoraRescisao/FormularioRescisao.tsx",
+   "src/components/calculadoraRescisao/ResultadoRescisao.tsx",
+   "src/components/colaborador-detalhes/CampoInfo.tsx",
+   "src/components/colaborador-detalhes/ComplianceTab.tsx",
+   "src/components/dashboard/AlertasProximasCard.tsx",
+   "src/components/dashboard/QuickActionsMenu.tsx",
+   "src/components/dashboard/SaudeResumoCard.tsx",
+   "src/components/folha/FGTSDigitalDashboard.tsx",
+   "src/components/ponto/PontoFluxoEntradasDica.tsx",
+   "src/components/ponto/PontoHorasSemanaCard.tsx",
+   "src/components/ponto/PontoUltimasBatidasCard.tsx",
+   "src/components/premiacoes/PainelAuditoriaRoi.tsx",
+   "src/components/recrutamento/AnalyticsVariacao.tsx",
+   "src/components/recrutamento/NovaVagaDialog.tsx",
+   "src/components/recrutamento/OrigemLogotipo.tsx",
    "src/components/ui/data-table.tsx",
    "src/components/ui/form.tsx",
    "src/components/ui/masked-input.tsx",
@@ -1206,13 +1867,12 @@
    "FormField",
    "GestaoVisualizacao",
    "IndicatorRow",
+   "MARGEM_CONSIGNAVEL_BANCO",
+   "MARGEM_CONSIGNAVEL_TELA",
    "MotionCard",
-   "NotificationCenter",
    "PageHeader",
    "PendenciaItem",
    "QuickStat",
-   "SectionHeader",
-   "SidebarFooter",
    "SignaturePad",
    "StatusBadge",
    "Tabs",
@@ -1237,9 +1897,13 @@
    "SUPABASE_ANON_KEY",
    "SUPABASE_PUBLISHABLE_KEY",
    "SUPABASE_URL",
+   "VITE_ADMISSOES_MOCK",
+   "VITE_AUDITORIA_MOCK",
+   "VITE_CALCULADORA_MOCK",
    "VITE_COLABORADORES_MOCK",
+   "VITE_DASHBOARD_MOCK",
    "VITE_DESEMPENHO_MOCK",
-   "VITE_E2E_BYPASS_MFA",
+   "VITE_DESLIGAMENTOS_MOCK",
    "VITE_GESTAO_MOCK",
    "VITE_HOMOLOG_ORIGEM",
    "VITE_LAYOUT_MOCK",
@@ -1252,9 +1916,10 @@
    "VITE_METABASE_URL",
    "VITE_MOCK_TRILHA",
    "VITE_NINEBOX_MODO_REAL",
-   "VITE_PDI_MOCK",
    "VITE_PESQUISAS_MOCK",
    "VITE_PONTO_MOCK",
+   "VITE_PREMIACOES_MOCK",
+   "VITE_RECRUTAMENTO_MOCK",
    "VITE_TREINAMENTOS_MOCK",
    "VITE_TREINAMENTOS_PREVIEW_PROGRESSO"
   ],

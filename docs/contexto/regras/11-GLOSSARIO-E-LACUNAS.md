@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dbc06fbc0f` · branch `main` · 2026-12-05 08:01 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9209aeae51` · branch `main` · 2026-12-05 16:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -10,7 +10,7 @@
 | `_test_ctx` | _(sem COMMENT ON TABLE — significado não documentado)_ | 2 colunas | migration |
 | `adiantamentos_salariais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `adicionais` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `admissao_tokens` | [P0-004] Acesso anon corrigido — portador só vê seu próprio token via header. | 16 colunas | migration |
+| `admissao_tokens` | [P0-004] Acesso anon corrigido — portador só vê seu próprio token via header. | 18 colunas | migration |
 | `admissoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 31 colunas | migration |
 | `aej_geracoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `afastamentos` | [P0-001] RLS tenant-scoped via JOIN colaboradores. | 32 colunas | migration |
@@ -25,6 +25,7 @@
 | `audit_log` | DEPRECATED — migrado para audit_log_unified na Etapa 8. Manter para observação; remover após janela de 90 dias. | 16 colunas | migration |
 | `audit_log_unified` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `audit_log_unified_archive` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
+| `audit_log_unified_falhas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `audit_logs` | DEPRECATED — migrado para audit_log_unified na Etapa 8. | 12 colunas | migration |
 | `auditoria` | [P0-005] Append-only. INSERT direto bloqueado; usar public.registrar_auditoria(). | 12 colunas | migration |
 | `auditoria_acesso_bancario` | LGPD/ISO 27001: auditoria de todo acesso a dados bancários descriptografados. | 8 colunas | migration |
@@ -105,6 +106,7 @@
 | `colaboradores` | [P0-001] RLS tenant-scoped via get_auth_empresa_id(). | 149 colunas | migration |
 | `colaboradores_historico` | _(sem COMMENT ON TABLE — significado não documentado)_ | 3 colunas | migration |
 | `colaboradores_pin` | _(sem COMMENT ON TABLE — significado não documentado)_ | 6 colunas | migration |
+| `colaboradores_pin_origem` | _(sem COMMENT ON TABLE — significado não documentado)_ | 5 colunas | migration |
 | `comissoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `competencias_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `competencias_matriz` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
@@ -305,9 +307,7 @@
 | `password_policies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `password_reset_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| `pcs_avaliacoes_cargo` | Cargo evaluation whose total is always calculated by a trigger. | 10 colunas | migration |
-| `pcs_fatores` | Server-validated weighted PCS factors and allowed scores. | 9 colunas | migration |
-| … +458 linhas — lista completa em `context.json` | | | |
+| … +480 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -351,15 +351,15 @@
 | status | valor `slow` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admin/HealthTrendCard.tsx`<br>`compara:src/components/dashboard/SystemStatusCard.tsx`<br>`compara:src/components/layout/Header.tsx`<br>`compara:src/pages/AdminDiagnosticoMigracaoPage.tsx` |
 | status | valor `ativos` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admissoes/GestaoKits.tsx` |
 | status | valor `inativos` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/admissoes/GestaoKits.tsx` |
-| status | valor `aprovada_gestor` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/FeedbackAcoesRodape.tsx`<br>`compara:src/components/avaliacao/FeedbacksTab.tsx`<br>`compara:src/components/avaliacao/aprovacaoGestor.ts` |
+| status | valor `aprovada_gestor` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/FeedbackAcoesRodape.tsx`<br>`compara:src/components/avaliacao/FeedbacksTab.tsx`<br>`compara:src/components/avaliacao/aprovacaoGestor.ts`<br>`escreve:src/mocks/auditoriaMock.ts` |
 | status | valor `concluida_validada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/FeedbackAcoesRodape.tsx`<br>`compara:src/components/avaliacao/aprovacaoGestor.ts`<br>`compara:src/components/avaliacao/feedbackCanonico.ts` |
 | status | valor `em_preparacao` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/aprovacaoGestor.ts` |
 | status | valor `devolvida` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/avaliacao/feedbackCanonico.ts`<br>`compara:src/pages/AvaliacaoPage.tsx` |
 | status | valor `recusado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dashboard/AnalyticsSection.tsx`<br>`compara:src/hooks/usePontoMelhorado.ts`<br>`escreve:src/components/dashboard/AnalyticsSection.tsx`<br>`escreve:src/components/dashboard/analytics/PendenciasDetailDialog.tsx` |
 | status | valor `excellent` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/dashboard/WorkforceHealthScore.tsx` |
 | status | valor `sem_colaboradores` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/dashboard/analytics/AlertasPreditivosWidget.tsx`<br>`escreve:src/hooks/useAlertasPreditivos.ts`<br>`escreve:supabase/functions/alertas-preditivos/index.ts` |
-| status | valor `comunicado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/desligamentos/desligamentosDerivacoes.ts`<br>`compara:src/components/desligamentos/trilhaDerivacoes.ts` |
-| status | valor `Status` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/desligamentos/trilhaDerivacoes.ts`<br>`escreve:src/i18n/index.ts` |
+| status | valor `Status` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/desligamentos/trilhaDerivacoes.ts` |
+| status | valor `aprovado_parcial` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/folha/CNABDialog.tsx`<br>`compara:supabase/functions/pix-lote/index.ts` |
 | status | valor `sent` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/folha/FolhaESocialSync.tsx`<br>`compara:supabase/functions/distribuir-holerites/index.ts`<br>`compara:supabase/functions/whatsapp-send/index.ts`<br>`escreve:supabase/functions/_shared/outboundDelivery.ts` |
 | status | valor `healthy` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/settings/SystemHealthTab.tsx`<br>`escreve:src/components/settings/SystemHealthTab.tsx` |
 | status | valor `em_investigacao` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/sst/SSTIncidentesTab.tsx` |
@@ -368,7 +368,7 @@
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRealTimeSubscription.ts` |
 | status | valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRealTimeSubscription.ts` |
 | status | valor `all` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/ferias/useProgramacaoFerias.ts`<br>`compara:src/pages/ColaboradoresPage.tsx`<br>`compara:src/services/colaboradorService.ts`<br>`compara:src/services/feriasService.ts` |
-| status | valor `Estado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/i18n/index.ts` |
+| status | valor `em_aviso` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/auditoriaMock.ts`<br>`escreve:src/mocks/desligamentosMock.ts` |
 | status | valor `aguardando_inicio` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/treinamentosMock.ts` |
 | status | valor `contabilizado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/gestaoMock/dados.ts` |
 | status | valor `planejada` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/layoutMock/dados.ts` |
@@ -382,22 +382,20 @@
 | status | valor `registrada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/FaltasPage.tsx` |
 | status | valor `duplicado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ImportacaoPage.tsx` |
 | status | valor `configurando` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/IntegracoesPage.tsx` |
-| status | valor `gerada` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/ObrigacoesFiscaisPage.tsx`<br>`escreve:supabase/functions/dctfweb/index.ts`<br>`escreve:supabase/functions/fgts-digital/index.ts`<br>`filtra:supabase/functions/gerar-guias/index.ts` |
+| status | valor `gerada` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/ObrigacoesFiscaisPage.tsx`<br>`escreve:supabase/functions/dctfweb/index.ts`<br>`filtra:supabase/functions/gerar-guias/index.ts` |
 | status | valor `excluido` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/PlanosSaudePage.tsx`<br>`escreve:src/services/tabelas/beneficiosService.ts`<br>`filtra:src/services/calculoBeneficiosService.ts` |
 | status | valor `CONCLUIDO` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ProvisoesPage.tsx`<br>`escreve:supabase/functions/calcular-provisoes/index.ts`<br>`filtra:src/pages/ProvisoesPage.tsx` |
 | status | valor `PROCESSANDO` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ProvisoesPage.tsx`<br>`escreve:supabase/functions/calcular-provisoes/index.ts` |
-| status | valor `completo` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/services/backupService.ts` |
+| status | valor `desabilitado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/services/whatsappService.ts` |
 | status | valor `number` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/trainingImages/pipeline.ts` |
 | status | valor `simulado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/enviar-esocial/index.ts` |
 | status | valor `very_slow` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/external-db-bridge/index.ts` |
-| status | valor `received` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/integracao/index.ts`<br>`escreve:supabase/functions/webhook/index.ts` |
-| status | valor `aprovado_parcial` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/pix-lote/index.ts` |
+| status | valor `nao_implementado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/integracao/index.ts`<br>`escreve:supabase/functions/integracao/sync_093_test.ts` |
+| status | valor `received` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/integracao/sync_093_test.ts`<br>`escreve:supabase/functions/webhook/index.ts` |
 | status | valor `sem_registro` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/processar-ponto/index.ts`<br>`escreve:supabase/functions/processar-ponto/index.ts` |
 | status | valor `Ativo` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/sincronizar-bitrix/index.ts` |
 | status | valor `active` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook/contract_test.ts` |
-| status | valor `processed` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook/index.ts` |
-| status | valor `processed_v1` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook/index.ts` |
-| status | valor `processed_v2` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook/index.ts` |
+| status | valor `recebido_nao_processado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook/index.ts` |
 | status | valor `Etapa` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/desligamentos/trilhaDerivacoes.ts` |
 | status | valor `banco` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/portal/PortalDocumentosTab.tsx` |
 | status | valor `banco-sem-arquivo` para `etapa` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/portal/PortalDocumentosTab.tsx` |
@@ -411,6 +409,14 @@
 | status | valor `already_sent` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/services/esocialService.ts` |
 | status | valor `not_recorded` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:src/services/esocialService.ts` |
 | status | valor `idle` para `state` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/migrations/20260726120000_p4_068_connection_pooling.sql` |
+| status | valor `2026-08-12` para `data_proxima_etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/recrutamentoMock.ts` |
+| status | valor `2026-08-14` para `data_proxima_etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/recrutamentoMock.ts` |
+| status | valor `2026-08-21` para `data_proxima_etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/recrutamentoMock.ts` |
+| status | valor `2026-09-12` para `data_proxima_etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/recrutamentoMock.ts` |
+| status | valor `2026-08-19` para `data_proxima_etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/recrutamentoMock.ts` |
+| status | valor `2026-08-27` para `data_proxima_etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/recrutamentoMock.ts` |
+| status | valor `2026-08-05` para `data_proxima_etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/recrutamentoMock.ts` |
+| status | valor `2026-07-30` para `data_proxima_etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/mocks/recrutamentoMock.ts` |
 | status | valor `upload` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ImportacaoPage.tsx`<br>`escreve:supabase/functions/gerar-contrato-pdf/index.ts`<br>`escreve:supabase/functions/gerar-medida-disciplinar-pdf/index.ts` |
 | status | valor `preview` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ImportacaoPage.tsx` |
 | status | valor `importing` para `step` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ImportacaoPage.tsx` |
@@ -422,17 +428,17 @@
 | status | valor `cleanup_orphan` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/admissao-publica/index.ts` |
 | status | valor `createSignedUrl` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/admissao-publica/index.ts` |
 | status | valor `ocr` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/admissao-publica/index.ts` |
-| status | valor `insert` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/gerar-contrato-pdf/index.ts`<br>`escreve:supabase/functions/upload-certificado/index.ts` |
 | status | valor `encrypt_senha` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/upload-certificado/index.ts` |
 | status | valor `encrypt_arquivo` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/upload-certificado/index.ts` |
-| coluna | coluna `departamento_id` usada no código não existe no schema de `colaboradores` |  |
-| coluna | coluna `metadata` usada no código não existe no schema de `colaboradores` |  |
-| coluna | coluna `salario` usada no código não existe no schema de `colaboradores` |  |
 | coluna | coluna `data_fim` usada no código não existe no schema de `afastamentos` |  |
+| coluna | coluna `user_id` usada no código não existe no schema de `admissoes` |  |
 | coluna | coluna `data_hora` usada no código não existe no schema de `registros_ponto` |  |
 | coluna | coluna `cei` usada no código não existe no schema de `empresas` |  |
 | coluna | coluna `endereco` usada no código não existe no schema de `empresas` |  |
 | coluna | coluna `nome` usada no código não existe no schema de `empresas` |  |
+| coluna | coluna `departamento_id` usada no código não existe no schema de `colaboradores` |  |
+| coluna | coluna `metadata` usada no código não existe no schema de `colaboradores` |  |
+| coluna | coluna `salario` usada no código não existe no schema de `colaboradores` |  |
 | coluna | coluna `ativo` usada no código não existe no schema de `integracoes` |  |
 | coluna | coluna `empresa_id` usada no código não existe no schema de `integracoes` |  |
 | rls | `config_afastamentos`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/services/tabelas/rhService.ts` |
@@ -458,7 +464,9 @@
 | rpc | RPC `foo` chamada mas não definida nas migrations/types | `eslint.config.js` |
 | rpc | RPC `listar_historico_feedback` chamada mas não definida nas migrations/types | `src/services/avaliacaoService.ts` |
 | rpc | RPC `pode_aprovar_colaborador` chamada mas não definida nas migrations/types | `src/services/avaliacaoService.ts` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/admissoes/ArquivosAdmissaoLista.tsx` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/portal/PortalDocumentosTab.tsx` |
+| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/components/sst/SSTProgramasTab.tsx` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/integrations/supabase/client.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/pages/AdminDiagnosticoMigracaoPage.tsx` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/pages/ObrigacoesFiscaisPage.tsx` |
@@ -468,7 +476,6 @@
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/services/tabelasReferenciaService.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `src/services/trainingImages/storage.ts` |
 | dinâmico | 2 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/admissao-publica/index.ts` |
-| dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/backup/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/backup-automatico/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/cache/index.ts` |
 | dinâmico | 1 chamada(s) `.from(variável)` — tabela só conhecida em runtime | `supabase/functions/enviar-relatorio/index.ts` |
@@ -564,7 +571,6 @@
 | segurança | função `gerar_alertas_preditivos_ia` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `gerar_qr_extintor` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `gerar_rubricas_ferias` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `get_admissao_por_token` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `get_audit_trail_by_entity` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `get_audit_trail_by_user` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `get_colaborador_banco_horas` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
@@ -583,7 +589,6 @@
 | segurança | função `is_ip_blocked` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `is_ip_whitelisted` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `limpar_govbr_states_expirados` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `listar_auditoria` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `log_audit_change` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `log_despesa_status_change` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `log_esocial_transmission` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
@@ -624,7 +629,6 @@
 | segurança | função `reconciliar_ferias_folha_batch` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `record_pii_access` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `refresh_dashboard_mvs` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `registrar_auditoria` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `registrar_auditoria_contratual` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `registrar_auditoria_ponto` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `registrar_comunicado_ferias_coletivas` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
@@ -643,15 +647,13 @@
 | segurança | função `sst_extintores_dashboard` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sst_regimento_dashboard` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sst_regimento_notificar_pendentes` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `sst_regimento_pendentes_lista` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `sst_regimento_publicar` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `sugerir_proxima_medida` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `trg_audit_status_change` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +46 linhas — lista completa em `context.json` | | |
+| … +54 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
 - Nenhuma regra manual em `manual/`: prazos, limites, exceções comerciais, quem aprova o quê — só o negócio sabe.
+- `audit_log.status_anterior` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
+- `audit_log.status_posterior` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `auth.oauth_authorizations.state` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `auth.users.email_change_confirm_status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `medidas_disciplinares.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -662,8 +664,6 @@
 - `ferias_coletivas.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admissoes.estado_civil` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `admissoes.status_esocial` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `audit_log.status_anterior` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- `audit_log.status_posterior` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `automacao_logs.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `beneficiarios_plano.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `beneficiarios_seguro.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
@@ -764,7 +764,7 @@
 - `afd_geracoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `ponto_rep_funcionarios.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `feedbacks_360_consolidacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
-- 399/478 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
+- 401/481 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
 
 ## Regras manuais presentes
 

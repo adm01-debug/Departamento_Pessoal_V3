@@ -5,43 +5,50 @@
   "vitest",
   "playwright"
  ],
- "total": 908,
+ "total": 1007,
  "por_tipo": {
-  "contrato": 4,
-  "e2e": 36,
+  "contrato": 3,
+  "e2e": 40,
   "pytest": 3,
-  "unit": 863
+  "unit": 959
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 765
+   "arquivos": 834
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 84
+   "arquivos": 108
   },
   {
    "padrao": "e2e/",
-   "arquivos": 33
+   "arquivos": 37
   },
   {
    "padrao": "outro",
-   "arquivos": 24
+   "arquivos": 26
   }
  ],
  "arquivos": [
   {
+   "arquivo": "e2e/audit-checklist.spec.ts",
+   "tipo": "e2e",
+   "linhas": 33,
+   "testa": [],
+   "casos": 1
+  },
+  {
    "arquivo": "e2e/auth-non-admin.setup.ts",
    "tipo": "e2e",
-   "linhas": 89,
+   "linhas": 95,
    "testa": [],
    "casos": 0
   },
   {
    "arquivo": "e2e/auth.setup.ts",
    "tipo": "e2e",
-   "linhas": 257,
+   "linhas": 265,
    "testa": [],
    "casos": 0
   },
@@ -158,6 +165,13 @@
    "casos": 2
   },
   {
+   "arquivo": "e2e/authenticated/ninebox-aprovacao.spec.ts",
+   "tipo": "e2e",
+   "linhas": 86,
+   "testa": [],
+   "casos": 1
+  },
+  {
    "arquivo": "e2e/authenticated/ponto-afdt-espelho.spec.ts",
    "tipo": "e2e",
    "linhas": 66,
@@ -170,6 +184,13 @@
    "linhas": 92,
    "testa": [],
    "casos": 4
+  },
+  {
+   "arquivo": "e2e/authenticated/premiacoes-auditoria.spec.ts",
+   "tipo": "e2e",
+   "linhas": 67,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "e2e/authenticated/recrutamento-pipeline-animacao.spec.ts",
@@ -210,6 +231,13 @@
    "arquivo": "e2e/cleanup/seed-cleanup.spec.ts",
    "tipo": "e2e",
    "linhas": 88,
+   "testa": [],
+   "casos": 1
+  },
+  {
+   "arquivo": "e2e/fuzz-testing.spec.ts",
+   "tipo": "e2e",
+   "linhas": 27,
    "testa": [],
    "casos": 1
   },
@@ -377,6 +405,13 @@
    "casos": 0
   },
   {
+   "arquivo": "scripts/escala-global.unit.mjs",
+   "tipo": "unit",
+   "linhas": 12,
+   "testa": [],
+   "casos": 1
+  },
+  {
    "arquivo": "scripts/graphify-local.unit.mjs",
    "tipo": "unit",
    "linhas": 452,
@@ -394,6 +429,13 @@
     "scripts/maintenance/run.mjs"
    ],
    "casos": 44
+  },
+  {
+   "arquivo": "scripts/paridade-lockfiles.unit.mjs",
+   "tipo": "unit",
+   "linhas": 12,
+   "testa": [],
+   "casos": 1
   },
   {
    "arquivo": "scripts/regras_negocio/test_generate.py",
@@ -419,7 +461,7 @@
   {
    "arquivo": "scripts/tests/audit-edge-audit-log-contract.test.mjs",
    "tipo": "contrato",
-   "linhas": 86,
+   "linhas": 92,
    "testa": [],
    "casos": 0
   },
@@ -597,21 +639,30 @@
   {
    "arquivo": "src/calculators/__tests__/beneficios.test.ts",
    "tipo": "unit",
-   "linhas": 281,
+   "linhas": 245,
    "testa": [
     "src/calculators/beneficios.ts"
    ],
-   "casos": 42
+   "casos": 36
   },
   {
    "arquivo": "src/calculators/__tests__/calculatorExtra.test.ts",
    "tipo": "unit",
-   "linhas": 192,
+   "linhas": 111,
    "testa": [
     "src/calculators/rescisao.ts",
     "src/calculators/trabalhista-base.ts"
    ],
-   "casos": 32
+   "casos": 20
+  },
+  {
+   "arquivo": "src/calculators/__tests__/ferias-paridade-115.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/calculators/beneficios.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/calculators/__tests__/folhaCompleta.test.ts",
@@ -623,6 +674,15 @@
    "casos": 17
   },
   {
+   "arquivo": "src/calculators/__tests__/impostos-falha-fechada-111.test.ts",
+   "tipo": "unit",
+   "linhas": 27,
+   "testa": [
+    "src/calculators/impostos.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/calculators/__tests__/impostos.test.ts",
    "tipo": "unit",
    "linhas": 83,
@@ -632,24 +692,54 @@
    "casos": 17
   },
   {
+   "arquivo": "src/calculators/__tests__/noturno-horas-extras-134.test.ts",
+   "tipo": "unit",
+   "linhas": 26,
+   "testa": [
+    "src/calculators/beneficios.ts",
+    "src/calculators/trabalhista-base.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/calculators/__tests__/paridade-fiscal.test.ts",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "src/calculators/impostos.ts",
+    "supabase/functions/_shared/inss.ts",
+    "supabase/functions/_shared/irrf.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/calculators/__tests__/rescisao.test.ts",
    "tipo": "unit",
-   "linhas": 79,
+   "linhas": 81,
    "testa": [
     "src/calculators/rescisao.ts"
    ],
    "casos": 11
   },
   {
+   "arquivo": "src/calculators/__tests__/salario-familia-132.test.ts",
+   "tipo": "unit",
+   "linhas": 48,
+   "testa": [
+    "src/calculators/tabelas.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/calculators/__tests__/scenarios.test.ts",
    "tipo": "unit",
-   "linhas": 416,
+   "linhas": 380,
    "testa": [
     "src/calculators/beneficios.ts",
     "src/calculators/impostos.ts",
     "src/calculators/rescisao.ts"
    ],
-   "casos": 52
+   "casos": 46
   },
   {
    "arquivo": "src/calculators/__tests__/tabelas.test.ts",
@@ -681,20 +771,21 @@
   {
    "arquivo": "src/components/__tests__/AdiantamentosTable.test.tsx",
    "tipo": "unit",
-   "linhas": 75,
+   "linhas": 83,
    "testa": [
-    "src/components/descontos/AdiantamentosTable.tsx"
+    "src/components/descontos/AdiantamentosTable.tsx",
+    "src/types/descontos.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/components/__tests__/AdminRoute.test.tsx",
    "tipo": "unit",
-   "linhas": 104,
+   "linhas": 165,
    "testa": [
     "src/components/AdminRoute.tsx"
    ],
-   "casos": 6
+   "casos": 9
   },
   {
    "arquivo": "src/components/__tests__/AdmissaoChecklist.test.tsx",
@@ -802,7 +893,7 @@
   {
    "arquivo": "src/components/__tests__/AnalyticsSection.test.tsx",
    "tipo": "unit",
-   "linhas": 244,
+   "linhas": 253,
    "testa": [
     "src/components/dashboard/AnalyticsSection.tsx"
    ],
@@ -876,13 +967,23 @@
    "casos": 7
   },
   {
+   "arquivo": "src/components/__tests__/ArcoDonutMotion.test.ts",
+   "tipo": "unit",
+   "linhas": 124,
+   "testa": [
+    "src/components/dashboard/arcoDonutMotion.ts",
+    "src/components/dashboard/donutMotion.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/components/__tests__/ArquivosAdmissaoLista.test.tsx",
    "tipo": "unit",
-   "linhas": 161,
+   "linhas": 204,
    "testa": [
     "src/components/admissoes/ArquivosAdmissaoLista.tsx"
    ],
-   "casos": 9
+   "casos": 12
   },
   {
    "arquivo": "src/components/__tests__/ASOTab.test.tsx",
@@ -926,12 +1027,13 @@
   {
    "arquivo": "src/components/__tests__/AuditoriaAnimacao.test.tsx",
    "tipo": "unit",
-   "linhas": 269,
+   "linhas": 270,
    "testa": [
     "src/components/dashboard/MetricCard.tsx",
     "src/components/premiacoes/AuditoriaTab.tsx",
     "src/components/premiacoes/auditoriaEntrada.ts",
-    "src/components/premiacoes/premiacoesComum.ts"
+    "src/components/premiacoes/premiacoesComum.ts",
+    "src/components/ui/entradaGlobal.ts"
    ],
    "casos": 3
   },
@@ -1035,6 +1137,19 @@
    "casos": 12
   },
   {
+   "arquivo": "src/components/__tests__/BancoHorasCards.test.tsx",
+   "tipo": "unit",
+   "linhas": 264,
+   "testa": [
+    "src/components/banco-horas/AlertaSaldoNegativoCard.tsx",
+    "src/components/banco-horas/BancoHorasKpis.tsx",
+    "src/components/banco-horas/SituacaoSaldosCard.tsx",
+    "src/components/banco-horas/TotaisHorasCard.tsx",
+    "src/components/banco-horas/bancoHorasComum.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "src/components/__tests__/BancoHorasComum.test.ts",
    "tipo": "unit",
    "linhas": 418,
@@ -1044,6 +1159,16 @@
    "casos": 29
   },
   {
+   "arquivo": "src/components/__tests__/BancoHorasExtrato.test.tsx",
+   "tipo": "unit",
+   "linhas": 175,
+   "testa": [
+    "src/components/banco-horas/ExtratoBancoHoras.tsx",
+    "src/components/banco-horas/bancoHorasComum.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/__tests__/BarChartWidget.test.tsx",
    "tipo": "unit",
    "linhas": 72,
@@ -1051,6 +1176,15 @@
     "src/components/dashboard/BarChartWidget.tsx"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/__tests__/BarrasProgressoRegua.test.ts",
+   "tipo": "unit",
+   "linhas": 210,
+   "testa": [
+    "src/components/ui/progressMotion.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/components/__tests__/BeneficioHistorico.test.tsx",
@@ -1326,6 +1460,16 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/__tests__/ComplianceTab.test.tsx",
+   "tipo": "unit",
+   "linhas": 41,
+   "testa": [
+    "src/components/colaborador-detalhes/ComplianceTab.tsx",
+    "src/hooks/index.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/__tests__/ConfiguracoesGeraisTab.test.tsx",
    "tipo": "unit",
    "linhas": 104,
@@ -1333,15 +1477,6 @@
     "src/components/settings/ConfiguracoesGeraisTab.tsx"
    ],
    "casos": 7
-  },
-  {
-   "arquivo": "src/components/__tests__/Container.test.tsx",
-   "tipo": "unit",
-   "linhas": 46,
-   "testa": [
-    "src/components/layout/Container.tsx"
-   ],
-   "casos": 8
   },
   {
    "arquivo": "src/components/__tests__/ContasBancariasTab.test.tsx",
@@ -1421,6 +1556,17 @@
    "casos": 9
   },
   {
+   "arquivo": "src/components/__tests__/DashboardEntrada.test.ts",
+   "tipo": "unit",
+   "linhas": 481,
+   "testa": [
+    "src/components/dashboard/MetricCard.tsx",
+    "src/components/dashboard/entradaDashboard.ts",
+    "src/components/ui/entradaGlobal.ts"
+   ],
+   "casos": 35
+  },
+  {
    "arquivo": "src/components/__tests__/DashboardHeader.test.tsx",
    "tipo": "unit",
    "linhas": 66,
@@ -1432,12 +1578,11 @@
   {
    "arquivo": "src/components/__tests__/DashboardWidgets.test.tsx",
    "tipo": "unit",
-   "linhas": 96,
+   "linhas": 73,
    "testa": [
-    "src/components/dashboard/QuickActionsGrid.tsx",
-    "src/components/dashboard/SectionHeader.tsx"
+    "src/components/dashboard/QuickActionsGrid.tsx"
    ],
-   "casos": 10
+   "casos": 6
   },
   {
    "arquivo": "src/components/__tests__/DeclaracoesTable.test.tsx",
@@ -1479,13 +1624,32 @@
    "casos": 7
   },
   {
+   "arquivo": "src/components/__tests__/DescontosAdiantamentos.test.tsx",
+   "tipo": "unit",
+   "linhas": 19,
+   "testa": [
+    "src/components/descontos/adiantamentoEdicao.ts"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/components/__tests__/DescontosEmprestimos.test.tsx",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "src/components/descontos/emprestimoEdicao.tsx"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/components/__tests__/DesempenhoBarrasProgresso.test.tsx",
    "tipo": "unit",
-   "linhas": 181,
+   "linhas": 186,
    "testa": [
     "src/components/avaliacao/CicloAtivoPanel.tsx",
     "src/components/avaliacao/barraProgresso.tsx",
-    "src/components/avaliacao/barraProgressoAnim.ts"
+    "src/components/avaliacao/barraProgressoAnim.ts",
+    "src/components/ui/progressMotion.ts"
    ],
    "casos": 10
   },
@@ -1691,16 +1855,6 @@
    "casos": 7
   },
   {
-   "arquivo": "src/components/__tests__/EmpresaSelector.test.tsx",
-   "tipo": "unit",
-   "linhas": 136,
-   "testa": [
-    "src/components/empresa/EmpresaSelector.tsx",
-    "src/hooks/useEmpresas.ts"
-   ],
-   "casos": 8
-  },
-  {
    "arquivo": "src/components/__tests__/EmpresaSettingsTab.test.tsx",
    "tipo": "unit",
    "linhas": 172,
@@ -1724,7 +1878,7 @@
   {
    "arquivo": "src/components/__tests__/EmprestimosFinanceiros.test.tsx",
    "tipo": "unit",
-   "linhas": 91,
+   "linhas": 93,
    "testa": [
     "src/components/descontos/EmprestimosTable.tsx",
     "src/components/descontos/FinancialSummaryCards.tsx"
@@ -1734,7 +1888,7 @@
   {
    "arquivo": "src/components/__tests__/EmprestimosTable.test.tsx",
    "tipo": "unit",
-   "linhas": 157,
+   "linhas": 158,
    "testa": [
     "src/components/descontos/EmprestimosTable.tsx"
    ],
@@ -1951,6 +2105,16 @@
    "casos": 10
   },
   {
+   "arquivo": "src/components/__tests__/estado-erro-componentes-078.test.tsx",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "src/components/settings/GlobalAuditLogTab.tsx",
+    "src/components/sst/SSTRiscosTab.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/__tests__/EstagiarioTab.test.tsx",
    "tipo": "unit",
    "linhas": 70,
@@ -1969,6 +2133,17 @@
     "src/hooks/useColaboradorDetalhes.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/__tests__/EstruturaCards.cicloDeVida.test.tsx",
+   "tipo": "unit",
+   "linhas": 310,
+   "testa": [
+    "src/components/dashboard/MapaEstruturaCard.tsx",
+    "src/components/dashboard/TipoVinculoCard.tsx",
+    "src/components/ui/entradaGlobal.ts"
+   ],
+   "casos": 13
   },
   {
    "arquivo": "src/components/__tests__/EventTimeline.test.tsx",
@@ -2269,6 +2444,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/__tests__/FGTSDigitalDashboard.test.tsx",
+   "tipo": "unit",
+   "linhas": 67,
+   "testa": [
+    "src/components/folha/FGTSDigitalDashboard.tsx"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/components/__tests__/FinancialSummaryCards.test.tsx",
    "tipo": "unit",
    "linhas": 55,
@@ -2373,6 +2557,16 @@
    "casos": 26
   },
   {
+   "arquivo": "src/components/__tests__/FormularioRescisao.test.tsx",
+   "tipo": "unit",
+   "linhas": 129,
+   "testa": [
+    "src/components/calculadoraRescisao/FormularioRescisao.tsx",
+    "src/components/calculadoraRescisao/rescisaoView.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/components/__tests__/GerarAEJDialog.test.tsx",
    "tipo": "unit",
    "linhas": 75,
@@ -2434,7 +2628,7 @@
   {
    "arquivo": "src/components/__tests__/GestaoPontoAnalytics.test.tsx",
    "tipo": "unit",
-   "linhas": 107,
+   "linhas": 120,
    "testa": [
     "src/components/ponto/GestaoPontoAnalytics.tsx",
     "src/integrations/supabase/types.ts"
@@ -2444,7 +2638,7 @@
   {
    "arquivo": "src/components/__tests__/GestaoRegistrosPonto.test.tsx",
    "tipo": "unit",
-   "linhas": 347,
+   "linhas": 349,
    "testa": [
     "src/components/ponto/GestaoRegistrosPonto.tsx",
     "src/integrations/supabase/client.ts"
@@ -2540,6 +2734,16 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/__tests__/HoleritesTab.test.tsx",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/components/colaborador-detalhes/HoleritesTab.tsx",
+    "src/hooks/useColaboradorDetalhes.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/__tests__/ImportarAFDTDialog.test.tsx",
    "tipo": "unit",
    "linhas": 90,
@@ -2560,13 +2764,13 @@
   {
    "arquivo": "src/components/__tests__/InlineTabs.test.tsx",
    "tipo": "unit",
-   "linhas": 571,
+   "linhas": 556,
    "testa": [
     "src/components/settings/InlineTabs.tsx",
     "src/integrations/supabase/client.ts",
     "src/services/edgeFunctionsService.ts"
    ],
-   "casos": 46
+   "casos": 44
   },
   {
    "arquivo": "src/components/__tests__/IPBlockingTab.test.tsx",
@@ -2607,38 +2811,12 @@
   {
    "arquivo": "src/components/__tests__/layout.test.tsx",
    "tipo": "unit",
-   "linhas": 114,
+   "linhas": 95,
    "testa": [
     "src/components/layout/BackButton.tsx",
-    "src/components/layout/PageHeader.tsx",
-    "src/components/layout/SectionHeader.tsx"
+    "src/components/layout/PageHeader.tsx"
    ],
-   "casos": 11
-  },
-  {
-   "arquivo": "src/components/__tests__/LayoutGridSection.test.tsx",
-   "tipo": "unit",
-   "linhas": 291,
-   "testa": [
-    "src/components/layout/Column.tsx",
-    "src/components/layout/Grid.tsx",
-    "src/components/layout/Row.tsx",
-    "src/components/layout/Section.tsx"
-   ],
-   "casos": 39
-  },
-  {
-   "arquivo": "src/components/__tests__/LayoutPrimitives.test.tsx",
-   "tipo": "unit",
-   "linhas": 124,
-   "testa": [
-    "src/components/layout/Flex.tsx",
-    "src/components/layout/Footer.tsx",
-    "src/components/layout/NavItem.tsx",
-    "src/components/layout/PageContainer.tsx",
-    "src/components/layout/Stack.tsx"
-   ],
-   "casos": 14
+   "casos": 8
   },
   {
    "arquivo": "src/components/__tests__/LockoutMessage.test.tsx",
@@ -2790,7 +2968,7 @@
   {
    "arquivo": "src/components/__tests__/MetricasFolhaDashboard.test.tsx",
    "tipo": "unit",
-   "linhas": 87,
+   "linhas": 93,
    "testa": [
     "src/components/folha/MetricasFolhaDashboard.tsx"
    ],
@@ -2799,7 +2977,7 @@
   {
    "arquivo": "src/components/__tests__/MetricCard.test.tsx",
    "tipo": "unit",
-   "linhas": 207,
+   "linhas": 204,
    "testa": [
     "src/components/dashboard/MetricCard.tsx"
    ],
@@ -2943,15 +3121,6 @@
    "casos": 20
   },
   {
-   "arquivo": "src/components/__tests__/NineBoxMatrix.test.tsx",
-   "tipo": "unit",
-   "linhas": 57,
-   "testa": [
-    "src/components/avaliacao/NineBoxMatrix.tsx"
-   ],
-   "casos": 7
-  },
-  {
    "arquivo": "src/components/__tests__/NineBoxQuadrante.test.tsx",
    "tipo": "unit",
    "linhas": 92,
@@ -2994,21 +3163,21 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/__tests__/NotificacoesTab.test.tsx",
+   "tipo": "unit",
+   "linhas": 127,
+   "testa": [
+    "src/components/settings/PreferenciasNotificacao.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/__tests__/NotificationBell.test.tsx",
    "tipo": "unit",
    "linhas": 149,
    "testa": [
     "src/components/notifications/NotificationBell.tsx",
     "src/hooks/useNotificacoes.ts"
-   ],
-   "casos": 8
-  },
-  {
-   "arquivo": "src/components/__tests__/NotificationCenter.test.tsx",
-   "tipo": "unit",
-   "linhas": 53,
-   "testa": [
-    "src/components/notifications/NotificationCenter.tsx"
    ],
    "casos": 8
   },
@@ -3079,6 +3248,24 @@
    "casos": 11
   },
   {
+   "arquivo": "src/components/__tests__/NovoDesligamentoDialogAnimacao.test.tsx",
+   "tipo": "unit",
+   "linhas": 240,
+   "testa": [
+    "src/components/desligamentos/NovoDesligamentoDialog.tsx"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/__tests__/NovoDesligamentoDialogFechamento.test.tsx",
+   "tipo": "unit",
+   "linhas": 116,
+   "testa": [
+    "src/components/desligamentos/NovoDesligamentoDialog.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/__tests__/ObrigacoesKPIs.test.tsx",
    "tipo": "unit",
    "linhas": 61,
@@ -3088,21 +3275,13 @@
    "casos": 7
   },
   {
-   "arquivo": "src/components/__tests__/OnboardingDashboard.test.tsx",
-   "tipo": "unit",
-   "linhas": 81,
-   "testa": [
-    "src/components/admissoes/OnboardingDashboard.tsx"
-   ],
-   "casos": 8
-  },
-  {
    "arquivo": "src/components/__tests__/OrganogramaHeaderReveal.test.tsx",
    "tipo": "unit",
-   "linhas": 57,
+   "linhas": 64,
    "testa": [
     "src/components/dashboard/MetricCard.tsx",
-    "src/components/organograma/organogramaHeaderReveal.ts"
+    "src/components/organograma/organogramaHeaderReveal.ts",
+    "src/components/ui/entradaGlobal.ts"
    ],
    "casos": 4
   },
@@ -3178,15 +3357,6 @@
    "casos": 24
   },
   {
-   "arquivo": "src/components/__tests__/PageContainer.test.tsx",
-   "tipo": "unit",
-   "linhas": 147,
-   "testa": [
-    "src/components/layout/PageContainer.tsx"
-   ],
-   "casos": 15
-  },
-  {
    "arquivo": "src/components/__tests__/PageTitle.test.tsx",
    "tipo": "unit",
    "linhas": 58,
@@ -3219,22 +3389,21 @@
   {
    "arquivo": "src/components/__tests__/PdiCard.test.tsx",
    "tipo": "unit",
-   "linhas": 175,
+   "linhas": 184,
    "testa": [
     "src/components/avaliacao/PdiCard.tsx",
-    "src/components/avaliacao/pdiComum.ts",
-    "src/components/avaliacao/pdiProgressoMock.ts"
+    "src/components/avaliacao/pdiComum.ts"
    ],
-   "casos": 14
+   "casos": 17
   },
   {
    "arquivo": "src/components/__tests__/PdiDerivacoes.test.tsx",
    "tipo": "unit",
-   "linhas": 298,
+   "linhas": 305,
    "testa": [
     "src/components/avaliacao/pdiComum.ts"
    ],
-   "casos": 28
+   "casos": 29
   },
   {
    "arquivo": "src/components/__tests__/PendenciasAprovacao.test.tsx",
@@ -3306,6 +3475,30 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/__tests__/PontoAcoesCabecalho.test.tsx",
+   "tipo": "unit",
+   "linhas": 216,
+   "testa": [
+    "src/components/dashboard/DashboardHeader.tsx",
+    "src/components/ponto/GerarAEJDialog.tsx",
+    "src/components/ponto/ImportarAFDTDialog.tsx",
+    "src/components/ponto/acoesCabecalhoPonto.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/components/__tests__/PontoAcoesCards.test.tsx",
+   "tipo": "unit",
+   "linhas": 270,
+   "testa": [
+    "src/components/ponto/PontoBancoHorasCard.tsx",
+    "src/components/ponto/PontoHorasSemanaCard.tsx",
+    "src/components/ponto/PontoUltimasBatidasCard.tsx",
+    "src/components/ponto/acoesCardsPonto.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/components/__tests__/PontoAdjustmentRequests.test.tsx",
    "tipo": "unit",
    "linhas": 237,
@@ -3333,6 +3526,16 @@
     "src/components/ponto/PontoAuditTimeline.tsx"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/components/__tests__/PontoCardsMotion.test.tsx",
+   "tipo": "unit",
+   "linhas": 207,
+   "testa": [
+    "src/components/ponto/PontoEquipeStatusCard.tsx",
+    "src/components/ui/crescimentoBarras.ts"
+   ],
+   "casos": 10
   },
   {
    "arquivo": "src/components/__tests__/PontoCentralAjustesFiltros.test.tsx",
@@ -3378,13 +3581,37 @@
   {
    "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
    "tipo": "unit",
-   "linhas": 280,
+   "linhas": 284,
    "testa": [
     "src/components/ponto/PontoClockRegister.tsx",
     "src/integrations/supabase/types.ts",
     "src/services/pontoOfflineService.ts"
    ],
    "casos": 20
+  },
+  {
+   "arquivo": "src/components/__tests__/PontoDashboardCards.test.tsx",
+   "tipo": "unit",
+   "linhas": 333,
+   "testa": [
+    "src/components/ponto/PontoBancoHorasCard.tsx",
+    "src/components/ponto/PontoEquipeStatusCard.tsx",
+    "src/components/ponto/PontoFechamentoCard.tsx",
+    "src/components/ponto/PontoHorasSemanaCard.tsx",
+    "src/components/ponto/PontoIndicadoresKpi.tsx",
+    "src/components/ponto/PontoPendenciasCard.tsx",
+    "src/components/ponto/PontoUltimasBatidasCard.tsx"
+   ],
+   "casos": 16
+  },
+  {
+   "arquivo": "src/components/__tests__/PontoFluxoEntradasDica.test.tsx",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [
+    "src/components/ponto/PontoFluxoEntradasDica.tsx"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/__tests__/PontoGeoAnalytics.test.tsx",
@@ -3433,15 +3660,6 @@
    "casos": 17
   },
   {
-   "arquivo": "src/components/__tests__/PontoLeaderboard.test.tsx",
-   "tipo": "unit",
-   "linhas": 47,
-   "testa": [
-    "src/components/ponto/PontoLeaderboard.tsx"
-   ],
-   "casos": 6
-  },
-  {
    "arquivo": "src/components/__tests__/PontoStreakCard.test.tsx",
    "tipo": "unit",
    "linhas": 80,
@@ -3472,7 +3690,7 @@
   {
    "arquivo": "src/components/__tests__/PortalDocumentosTab.test.tsx",
    "tipo": "unit",
-   "linhas": 433,
+   "linhas": 441,
    "testa": [
     "src/components/portal/PortalDocumentosTab.tsx",
     "src/services/documentoService.ts",
@@ -3538,11 +3756,11 @@
   {
    "arquivo": "src/components/__tests__/ProtectedRoute.test.tsx",
    "tipo": "unit",
-   "linhas": 113,
+   "linhas": 139,
    "testa": [
     "src/components/ProtectedRoute.tsx"
    ],
-   "casos": 6
+   "casos": 8
   },
   {
    "arquivo": "src/components/__tests__/ProximaAcaoCell.test.tsx",
@@ -3571,6 +3789,15 @@
     "src/components/dashboard/QuickActionsGrid.tsx"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/components/__tests__/QuickActionsMenu.test.tsx",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "src/components/dashboard/QuickActionsMenu.tsx"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/components/__tests__/RejeitarDialog.test.tsx",
@@ -3630,7 +3857,7 @@
   {
    "arquivo": "src/components/__tests__/RewardsSimulator.test.tsx",
    "tipo": "unit",
-   "linhas": 186,
+   "linhas": 187,
    "testa": [
     "src/components/premiacoes/RewardsSimulator.tsx",
     "src/services/premiacoesService.ts"
@@ -3665,24 +3892,6 @@
     "src/components/premiacoes/ScenarioParameterCard.tsx"
    ],
    "casos": 5
-  },
-  {
-   "arquivo": "src/components/__tests__/SectionHeader.test.tsx",
-   "tipo": "unit",
-   "linhas": 59,
-   "testa": [
-    "src/components/dashboard/SectionHeader.tsx"
-   ],
-   "casos": 8
-  },
-  {
-   "arquivo": "src/components/__tests__/SidebarFooter.test.tsx",
-   "tipo": "unit",
-   "linhas": 101,
-   "testa": [
-    "src/components/layout/SidebarFooter.tsx"
-   ],
-   "casos": 12
   },
   {
    "arquivo": "src/components/__tests__/SignaturePad.test.tsx",
@@ -3768,30 +3977,32 @@
   {
    "arquivo": "src/components/__tests__/SSTNRsTab.test.tsx",
    "tipo": "unit",
-   "linhas": 56,
+   "linhas": 145,
    "testa": [
-    "src/components/sst/SSTNRsTab.tsx"
+    "src/components/sst/SSTNRsTab.tsx",
+    "src/components/sst/sstNrAvaliacao.ts"
    ],
-   "casos": 8
+   "casos": 11
   },
   {
    "arquivo": "src/components/__tests__/SSTProgramasTab.test.tsx",
    "tipo": "unit",
-   "linhas": 111,
+   "linhas": 211,
    "testa": [
     "src/components/sst/SSTProgramasTab.tsx",
-    "src/contexts/index.ts"
+    "src/hooks/useSstProgramas.ts"
    ],
-   "casos": 8
+   "casos": 7
   },
   {
    "arquivo": "src/components/__tests__/SSTRiscosTab.test.tsx",
    "tipo": "unit",
-   "linhas": 75,
+   "linhas": 173,
    "testa": [
-    "src/components/sst/SSTRiscosTab.tsx"
+    "src/components/sst/SSTRiscosTab.tsx",
+    "src/hooks/useSstRiscos.ts"
    ],
-   "casos": 8
+   "casos": 6
   },
   {
    "arquivo": "src/components/__tests__/StatusComplianceCardErro.test.tsx",
@@ -3876,6 +4087,15 @@
    "casos": 8
   },
   {
+   "arquivo": "src/components/__tests__/TodosCiclosStatusBadge.test.tsx",
+   "tipo": "unit",
+   "linhas": 148,
+   "testa": [
+    "src/components/avaliacao/TodosCiclosTable.tsx"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/components/__tests__/TokenInput.test.tsx",
    "tipo": "unit",
    "linhas": 112,
@@ -3883,6 +4103,15 @@
     "src/components/contratacao/TokenInput.tsx"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/__tests__/TooltipGraficoRegua.test.tsx",
+   "tipo": "unit",
+   "linhas": 228,
+   "testa": [
+    "src/components/ui/tooltipGrafico.tsx"
+   ],
+   "casos": 13
   },
   {
    "arquivo": "src/components/__tests__/TrabalhoHierarquiaTab.test.tsx",
@@ -3945,16 +4174,16 @@
   {
    "arquivo": "src/components/__tests__/UserRolesTab.test.tsx",
    "tipo": "unit",
-   "linhas": 99,
+   "linhas": 122,
    "testa": [
     "src/components/settings/UserRolesTab.tsx"
    ],
-   "casos": 8
+   "casos": 6
   },
   {
    "arquivo": "src/components/__tests__/VinculosRelogioTab.test.tsx",
    "tipo": "unit",
-   "linhas": 158,
+   "linhas": 160,
    "testa": [
     "src/components/ponto/relogio/VinculosRelogioTab.tsx"
    ],
@@ -3990,6 +4219,25 @@
    "casos": 7
   },
   {
+   "arquivo": "src/components/banco-horas/__tests__/AlertaSaldoNegativoCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 68,
+   "testa": [
+    "src/components/banco-horas/AlertaSaldoNegativoCard.tsx",
+    "src/components/banco-horas/bancoHorasComum.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/components/banco-horas/__tests__/bancoHoras.regra.test.ts",
+   "tipo": "unit",
+   "linhas": 174,
+   "testa": [
+    "src/components/banco-horas/bancoHorasComum.ts"
+   ],
+   "casos": 18
+  },
+  {
    "arquivo": "src/components/colaborador-detalhes/__tests__/CamposCustomizadosTab.test.tsx",
    "tipo": "unit",
    "linhas": 231,
@@ -4013,7 +4261,7 @@
   {
    "arquivo": "src/components/colaborador-detalhes/__tests__/EditarJornadaDialog.test.tsx",
    "tipo": "unit",
-   "linhas": 334,
+   "linhas": 335,
    "testa": [
     "src/components/colaborador-detalhes/EditarJornadaDialog.tsx",
     "src/integrations/supabase/database.types.ts",
@@ -4078,7 +4326,7 @@
   {
    "arquivo": "src/components/colaborador-detalhes/documentos/__tests__/FileUploadField.test.tsx",
    "tipo": "unit",
-   "linhas": 85,
+   "linhas": 94,
    "testa": [
     "src/components/colaborador-detalhes/documentos/FileUploadField.tsx"
    ],
@@ -4105,6 +4353,22 @@
     "src/utils/dateLocal.ts"
    ],
    "casos": 15
+  },
+  {
+   "arquivo": "src/components/dashboard/__tests__/AnalyticsSection.notificacoes.test.tsx",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [
+    "src/hooks/useNotificacoes.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/components/empresa/__tests__/EmpresaSelector.test.tsx",
+   "tipo": "unit",
+   "linhas": 24,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "src/components/ferias/__tests__/feriasStatusCicloDeVida.test.ts",
@@ -4239,6 +4503,15 @@
    "casos": 16
   },
   {
+   "arquivo": "src/components/integracoes/__tests__/webhook-selo-086.test.tsx",
+   "tipo": "unit",
+   "linhas": 105,
+   "testa": [
+    "src/components/integracoes/ConfigPanels.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/kanban/__tests__/entradaKanban.test.ts",
    "tipo": "unit",
    "linhas": 38,
@@ -4255,6 +4528,40 @@
     "src/components/layout/AppSidebar.tsx"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/components/layout/__tests__/AppSidebar.prefetch.test.tsx",
+   "tipo": "unit",
+   "linhas": 18,
+   "testa": [],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/components/layout/__tests__/EmpresaSelector.header.test.tsx",
+   "tipo": "unit",
+   "linhas": 144,
+   "testa": [
+    "src/components/layout/EmpresaSelector.tsx"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/components/medidas-disciplinares/__tests__/medidaEdicao.test.ts",
+   "tipo": "unit",
+   "linhas": 76,
+   "testa": [
+    "src/components/medidas-disciplinares/medidaEdicao.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/components/obrigacoes/__tests__/guias-sem-codigo-barras-090.test.tsx",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "src/components/obrigacoes/GuiasTable.tsx"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/components/pesquisas/__tests__/BarraAdesao.test.tsx",
@@ -4315,6 +4622,19 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/recrutamento/__tests__/analyticsBarrasProgresso.test.tsx",
+   "tipo": "unit",
+   "linhas": 174,
+   "testa": [
+    "src/components/recrutamento/AnalyticsOrigens.tsx",
+    "src/components/recrutamento/AnalyticsVagas.tsx",
+    "src/components/recrutamento/analyticsComum.ts",
+    "src/components/recrutamento/analyticsVisual.ts",
+    "src/components/recrutamento/barraProgressoAnalytics.tsx"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/components/recrutamento/__tests__/analyticsComum.test.ts",
    "tipo": "unit",
    "linhas": 341,
@@ -4323,6 +4643,16 @@
     "src/types/recrutamento.ts"
    ],
    "casos": 18
+  },
+  {
+   "arquivo": "src/components/recrutamento/__tests__/analyticsEvolucaoRevelacao.test.tsx",
+   "tipo": "unit",
+   "linhas": 103,
+   "testa": [
+    "src/components/recrutamento/AnalyticsEvolucao.tsx",
+    "src/components/ui/revelacaoGrafico.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/recrutamento/__tests__/analyticsExportarAnimacao.test.tsx",
@@ -4344,6 +4674,15 @@
     "src/types/recrutamento.ts"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/components/recrutamento/__tests__/analyticsFunilAnimacao.test.ts",
+   "tipo": "unit",
+   "linhas": 160,
+   "testa": [
+    "src/components/recrutamento/analyticsFunilAnimacao.ts"
+   ],
+   "casos": 15
   },
   {
    "arquivo": "src/components/recrutamento/__tests__/AnalyticsRecrutamento.recorte.test.tsx",
@@ -4443,6 +4782,15 @@
    "casos": 17
   },
   {
+   "arquivo": "src/components/recrutamento/__tests__/NovaVagaDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 91,
+   "testa": [
+    "src/components/recrutamento/NovaVagaDialog.tsx"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/components/recrutamento/__tests__/novaVagaRascunho.test.ts",
    "tipo": "unit",
    "linhas": 220,
@@ -4479,6 +4827,17 @@
     "src/types/recrutamento.ts"
    ],
    "casos": 10
+  },
+  {
+   "arquivo": "src/components/recrutamento/__tests__/TabelaCandidatosHover.test.tsx",
+   "tipo": "unit",
+   "linhas": 142,
+   "testa": [
+    "src/components/recrutamento/TabelaCandidatos.tsx",
+    "src/components/ui/linha-tabela-hover.ts",
+    "src/types/recrutamento.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/components/recrutamento/__tests__/VagaCard.test.tsx",
@@ -4810,6 +5169,16 @@
    "casos": 29
   },
   {
+   "arquivo": "src/components/ui/__tests__/confirm-dialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 65,
+   "testa": [
+    "src/components/ui/button.tsx",
+    "src/components/ui/confirm-dialog.tsx"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/components/ui/__tests__/data-table-toolbar.test.tsx",
    "tipo": "unit",
    "linhas": 33,
@@ -4828,6 +5197,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/ui/__tests__/estado-erro-consulta.test.tsx",
+   "tipo": "unit",
+   "linhas": 31,
+   "testa": [
+    "src/components/ui/estado-erro-consulta.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/ui/__tests__/filter-chip-brilho.test.tsx",
    "tipo": "unit",
    "linhas": 178,
@@ -4835,6 +5213,15 @@
     "src/components/ui/filter-chip.tsx"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/ui/__tests__/MutationButton.test.tsx",
+   "tipo": "unit",
+   "linhas": 50,
+   "testa": [
+    "src/components/ui/MutationButton.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/ui/__tests__/popover-combobox.test.tsx",
@@ -4941,11 +5328,12 @@
   {
    "arquivo": "src/contexts/__tests__/AuthContext.test.tsx",
    "tipo": "unit",
-   "linhas": 294,
+   "linhas": 307,
    "testa": [
-    "src/contexts/AuthContext.tsx"
+    "src/contexts/AuthContext.tsx",
+    "src/lib/queryClient.ts"
    ],
-   "casos": 16
+   "casos": 17
   },
   {
    "arquivo": "src/contexts/__tests__/EmpresaContext.test.tsx",
@@ -5137,11 +5525,11 @@
   {
    "arquivo": "src/hooks/__tests__/useColaboradorDetalhes.test.ts",
    "tipo": "unit",
-   "linhas": 895,
+   "linhas": 959,
    "testa": [
     "src/hooks/useColaboradorDetalhes.ts"
    ],
-   "casos": 55
+   "casos": 59
   },
   {
    "arquivo": "src/hooks/__tests__/useColaboradores.test.ts",
@@ -5279,6 +5667,15 @@
    "casos": 6
   },
   {
+   "arquivo": "src/hooks/__tests__/useDepartamentos.test.tsx",
+   "tipo": "unit",
+   "linhas": 26,
+   "testa": [
+    "src/hooks/useDepartamentos.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/hooks/__tests__/useDesenvolvimentoColaborador.test.ts",
    "tipo": "unit",
    "linhas": 193,
@@ -5299,7 +5696,7 @@
   {
    "arquivo": "src/hooks/__tests__/useDocumentOCR.test.ts",
    "tipo": "unit",
-   "linhas": 193,
+   "linhas": 195,
    "testa": [
     "src/hooks/useDocumentOCR.ts"
    ],
@@ -5322,6 +5719,16 @@
     "src/hooks/useEmpresas.ts"
    ],
    "casos": 20
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useEmpresaTabSync.test.tsx",
+   "tipo": "unit",
+   "linhas": 56,
+   "testa": [
+    "src/hooks/useEmpresaTabSync.ts",
+    "src/hooks/useEmpresas.ts"
+   ],
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/useESocial.test.ts",
@@ -5349,15 +5756,6 @@
     "src/hooks/useExecutiveDashboard.ts"
    ],
    "casos": 18
-  },
-  {
-   "arquivo": "src/hooks/__tests__/useFeriados.test.ts",
-   "tipo": "unit",
-   "linhas": 120,
-   "testa": [
-    "src/hooks/useFeriados.ts"
-   ],
-   "casos": 5
   },
   {
    "arquivo": "src/hooks/__tests__/useFerias.test.ts",
@@ -5492,7 +5890,7 @@
   {
    "arquivo": "src/hooks/__tests__/useImportacaoColaboradores.test.ts",
    "tipo": "unit",
-   "linhas": 156,
+   "linhas": 158,
    "testa": [
     "src/hooks/useImportacaoColaboradores.ts"
    ],
@@ -5554,6 +5952,22 @@
     "src/hooks/useNavigationGuard.tsx"
    ],
    "casos": 7
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useNoReferrer.test.ts",
+   "tipo": "unit",
+   "linhas": 29,
+   "testa": [
+    "src/hooks/useNoReferrer.ts"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useNotificacoes.invalidacao.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [],
+   "casos": 3
   },
   {
    "arquivo": "src/hooks/__tests__/useNotificacoes.test.ts",
@@ -5659,11 +6073,11 @@
   {
    "arquivo": "src/hooks/__tests__/usePonto.test.ts",
    "tipo": "unit",
-   "linhas": 106,
+   "linhas": 132,
    "testa": [
     "src/hooks/usePonto.ts"
    ],
-   "casos": 7
+   "casos": 8
   },
   {
    "arquivo": "src/hooks/__tests__/usePontoMelhorado.test.ts",
@@ -5758,11 +6172,20 @@
   {
    "arquivo": "src/hooks/__tests__/useSessionTimeout.test.ts",
    "tipo": "unit",
-   "linhas": 102,
+   "linhas": 116,
    "testa": [
     "src/hooks/useSessionTimeout.ts"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/hooks/__tests__/useSignedUrl.test.tsx",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [
+    "src/hooks/useSignedUrl.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "src/hooks/__tests__/useSSTColaborador.test.ts",
@@ -5983,6 +6406,24 @@
    "casos": 13
   },
   {
+   "arquivo": "src/lib/__tests__/documentos.test.ts",
+   "tipo": "unit",
+   "linhas": 49,
+   "testa": [
+    "src/lib/documentos.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/lib/__tests__/e2eBypassMfa.test.ts",
+   "tipo": "unit",
+   "linhas": 23,
+   "testa": [
+    "src/lib/e2eBypassMfa.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/lib/__tests__/masks.test.ts",
    "tipo": "unit",
    "linhas": 293,
@@ -5990,6 +6431,16 @@
     "src/lib/masks.ts"
    ],
    "casos": 55
+  },
+  {
+   "arquivo": "src/lib/__tests__/money.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/lib/money.ts",
+    "supabase/functions/_shared/money.ts"
+   ],
+   "casos": 9
   },
   {
    "arquivo": "src/lib/__tests__/organogramaTree.test.ts",
@@ -6026,6 +6477,24 @@
     "src/lib/retry.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "src/lib/__tests__/sessaoLocal.test.ts",
+   "tipo": "unit",
+   "linhas": 46,
+   "testa": [
+    "src/lib/sessaoLocal.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "src/lib/__tests__/supabaseResult.test.ts",
+   "tipo": "unit",
+   "linhas": 40,
+   "testa": [
+    "src/lib/supabaseResult.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "src/lib/__tests__/utils.test.ts",
@@ -6123,6 +6592,13 @@
    "casos": 3
   },
   {
+   "arquivo": "src/pages/__tests__/adminOperacao-dlq-096.test.ts",
+   "tipo": "unit",
+   "linhas": 29,
+   "testa": [],
+   "casos": 4
+  },
+  {
    "arquivo": "src/pages/__tests__/AdminRegimentoInternoPage.test.tsx",
    "tipo": "unit",
    "linhas": 110,
@@ -6152,7 +6628,7 @@
   {
    "arquivo": "src/pages/__tests__/CalculadoraRescisaoImportar.test.tsx",
    "tipo": "unit",
-   "linhas": 351,
+   "linhas": 354,
    "testa": [
     "src/pages/CalculadoraRescisaoPage.tsx"
    ],
@@ -6233,6 +6709,33 @@
    "casos": 7
   },
   {
+   "arquivo": "src/pages/__tests__/DashboardExecutivoComplianceEsocial.test.tsx",
+   "tipo": "unit",
+   "linhas": 172,
+   "testa": [
+    "src/pages/DashboardExecutivoPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/DashboardExecutivoEstrutura.test.tsx",
+   "tipo": "unit",
+   "linhas": 188,
+   "testa": [
+    "src/pages/DashboardExecutivoPage.tsx"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/pages/__tests__/DashboardPage.erro.test.tsx",
+   "tipo": "unit",
+   "linhas": 113,
+   "testa": [
+    "src/pages/DashboardPage.tsx"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "src/pages/__tests__/DepartamentosPage.permissao.test.tsx",
    "tipo": "unit",
    "linhas": 97,
@@ -6241,6 +6744,44 @@
     "src/types/entities.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/EmpresaFormPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 34,
+   "testa": [],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/pages/__tests__/estado-erro-telas-rh-2.test.tsx",
+   "tipo": "unit",
+   "linhas": 105,
+   "testa": [
+    "src/pages/BancoHorasPage.tsx",
+    "src/pages/ContratosGeradosPage.tsx",
+    "src/pages/ControleAcessoPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/estado-erro-telas-rh.test.tsx",
+   "tipo": "unit",
+   "linhas": 115,
+   "testa": [
+    "src/pages/AuditoriaPage.tsx",
+    "src/pages/HoleritesPage.tsx",
+    "src/pages/UsuariosPage.tsx"
+   ],
+   "casos": 3
+  },
+  {
+   "arquivo": "src/pages/__tests__/FeriadosPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 123,
+   "testa": [
+    "src/pages/FeriadosPage.tsx"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/pages/__tests__/folhaResumo.test.ts",
@@ -6254,7 +6795,7 @@
   {
    "arquivo": "src/pages/__tests__/ImportacaoPage.test.tsx",
    "tipo": "unit",
-   "linhas": 170,
+   "linhas": 173,
    "testa": [
     "src/pages/ImportacaoPage.tsx"
    ],
@@ -6282,7 +6823,7 @@
   {
    "arquivo": "src/pages/__tests__/ObrigacoesFiscaisPage.fgtsDigital.test.tsx",
    "tipo": "unit",
-   "linhas": 163,
+   "linhas": 165,
    "testa": [
     "src/pages/ObrigacoesFiscaisPage.tsx"
    ],
@@ -6330,9 +6871,18 @@
    "casos": 20
   },
   {
+   "arquivo": "src/pages/__tests__/PassivoTrabalhistaComposicao.test.tsx",
+   "tipo": "unit",
+   "linhas": 145,
+   "testa": [
+    "src/pages/PassivoTrabalhistaPage.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/pages/__tests__/PensoesPage.test.tsx",
    "tipo": "unit",
-   "linhas": 159,
+   "linhas": 160,
    "testa": [
     "src/pages/PensoesPage.tsx"
    ],
@@ -6341,7 +6891,7 @@
   {
    "arquivo": "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx",
    "tipo": "unit",
-   "linhas": 178,
+   "linhas": 181,
    "testa": [
     "src/pages/PesquisasClimaPage.tsx"
    ],
@@ -6366,6 +6916,24 @@
    "casos": 4
   },
   {
+   "arquivo": "src/pages/__tests__/PontoPage.erro.test.tsx",
+   "tipo": "unit",
+   "linhas": 102,
+   "testa": [
+    "src/pages/PontoPage.tsx"
+   ],
+   "casos": 1
+  },
+  {
+   "arquivo": "src/pages/__tests__/PortalPage.erro.test.tsx",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [
+    "src/pages/PortalPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/pages/__tests__/PremiacoesPage.test.tsx",
    "tipo": "unit",
    "linhas": 132,
@@ -6385,6 +6953,17 @@
    "casos": 2
   },
   {
+   "arquivo": "src/pages/__tests__/RecrutamentoTablist.test.tsx",
+   "tipo": "unit",
+   "linhas": 196,
+   "testa": [
+    "src/components/colaboradores/AnimatedDossieTabs.tsx",
+    "src/hooks/index.ts",
+    "src/pages/RecrutamentoPage.tsx"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/pages/__tests__/SegurosVidaPage.test.tsx",
    "tipo": "unit",
    "linhas": 183,
@@ -6394,11 +6973,29 @@
    "casos": 7
   },
   {
+   "arquivo": "src/pages/__tests__/UsuariosPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 137,
+   "testa": [
+    "src/pages/UsuariosPage.tsx"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/pages/__tests__/ValesPage.test.tsx",
    "tipo": "unit",
    "linhas": 92,
    "testa": [
     "src/pages/ValesPage.tsx"
+   ],
+   "casos": 2
+  },
+  {
+   "arquivo": "src/providers/__tests__/QueryProvider.mutationCache.test.tsx",
+   "tipo": "unit",
+   "linhas": 74,
+   "testa": [
+    "src/providers/QueryProvider.tsx"
    ],
    "casos": 2
   },
@@ -6411,6 +7008,26 @@
     "src/providers/QueryProvider.tsx"
    ],
    "casos": 1
+  },
+  {
+   "arquivo": "src/schemas/__tests__/documentos-139.test.ts",
+   "tipo": "unit",
+   "linhas": 88,
+   "testa": [
+    "src/schemas/admissao.ts",
+    "src/schemas/colaborador.ts"
+   ],
+   "casos": 5
+  },
+  {
+   "arquivo": "src/schemas/__tests__/piso-idade-140.test.ts",
+   "tipo": "unit",
+   "linhas": 95,
+   "testa": [
+    "src/calculators/tabelas.ts",
+    "src/schemas/colaborador.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/schemas/__tests__/validate.test.ts",
@@ -6645,7 +7262,7 @@
   {
    "arquivo": "src/services/__tests__/calculoBeneficiosService.test.ts",
    "tipo": "unit",
-   "linhas": 119,
+   "linhas": 124,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/calculoBeneficiosService.ts"
@@ -6691,6 +7308,24 @@
     "src/services/cnabService.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "src/services/__tests__/cnabService.edge.test.ts",
+   "tipo": "unit",
+   "linhas": 147,
+   "testa": [
+    "src/services/cnabService.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "src/services/__tests__/cnabService.pix.edge.test.ts",
+   "tipo": "unit",
+   "linhas": 159,
+   "testa": [
+    "src/services/cnabService.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/services/__tests__/cnabService.test.ts",
@@ -6848,12 +7483,21 @@
   {
    "arquivo": "src/services/__tests__/documentUploadService.test.ts",
    "tipo": "unit",
-   "linhas": 156,
+   "linhas": 166,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/documentUploadService.ts"
    ],
    "casos": 13
+  },
+  {
+   "arquivo": "src/services/__tests__/edgeFunctionsService.pagamento.test.ts",
+   "tipo": "unit",
+   "linhas": 148,
+   "testa": [
+    "src/services/edgeFunctionsService.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/services/__tests__/edgeFunctionsService.test.ts",
@@ -6896,7 +7540,7 @@
   {
    "arquivo": "src/services/__tests__/esocialService.test.ts",
    "tipo": "unit",
-   "linhas": 605,
+   "linhas": 606,
    "testa": [
     "src/services/esocialService.ts"
    ],
@@ -6924,22 +7568,22 @@
   {
    "arquivo": "src/services/__tests__/feriasService.test.ts",
    "tipo": "unit",
-   "linhas": 488,
+   "linhas": 541,
    "testa": [
     "src/services/feriasService.ts"
    ],
-   "casos": 34
+   "casos": 37
   },
   {
    "arquivo": "src/services/__tests__/folhaPagamentoService.test.ts",
    "tipo": "unit",
-   "linhas": 191,
+   "linhas": 241,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/folhaPagamentoService.ts",
     "src/utils/folha/validadorFolha.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/services/__tests__/folhaService.test.ts",
@@ -7027,11 +7671,11 @@
   {
    "arquivo": "src/services/__tests__/loggerService.test.ts",
    "tipo": "unit",
-   "linhas": 129,
+   "linhas": 159,
    "testa": [
     "src/services/loggerService.ts"
    ],
-   "casos": 9
+   "casos": 11
   },
   {
    "arquivo": "src/services/__tests__/medidasDisciplinaresService.test.ts",
@@ -7130,6 +7774,15 @@
    "casos": 8
   },
   {
+   "arquivo": "src/services/__tests__/pontoOfflineRetencao.test.ts",
+   "tipo": "unit",
+   "linhas": 53,
+   "testa": [
+    "src/services/pontoOfflineService.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/services/__tests__/pontoOfflineService.corrompida.test.ts",
    "tipo": "unit",
    "linhas": 117,
@@ -7162,17 +7815,17 @@
   {
    "arquivo": "src/services/__tests__/pontoOfflineService.test.ts",
    "tipo": "unit",
-   "linhas": 305,
+   "linhas": 355,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/pontoOfflineService.ts"
    ],
-   "casos": 18
+   "casos": 20
   },
   {
    "arquivo": "src/services/__tests__/pontoService.test.ts",
    "tipo": "unit",
-   "linhas": 266,
+   "linhas": 281,
    "testa": [
     "src/services/pontoService.ts",
     "src/utils/dateLocal.ts"
@@ -7233,6 +7886,27 @@
     "src/integrations/supabase/client.ts"
    ],
    "casos": 4
+  },
+  {
+   "arquivo": "src/services/__tests__/rescisaoService.etapas.test.ts",
+   "tipo": "unit",
+   "linhas": 128,
+   "testa": [
+    "src/constants/workflow-status.ts",
+    "src/services/rescisaoService.ts"
+   ],
+   "casos": 7
+  },
+  {
+   "arquivo": "src/services/__tests__/rescisaoService.retrocesso-123.test.ts",
+   "tipo": "unit",
+   "linhas": 113,
+   "testa": [
+    "src/constants/workflow-status.ts",
+    "src/schemas/folha.ts",
+    "src/services/rescisaoService.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/services/__tests__/rescisaoService.test.ts",
@@ -7303,11 +7977,11 @@
   {
    "arquivo": "src/services/__tests__/whatsappService.test.ts",
    "tipo": "unit",
-   "linhas": 297,
+   "linhas": 343,
    "testa": [
     "src/services/whatsappService.ts"
    ],
-   "casos": 22
+   "casos": 25
   },
   {
    "arquivo": "src/services/__tests__/workflowService.test.ts",
@@ -7319,19 +7993,28 @@
    "casos": 56
   },
   {
+   "arquivo": "src/services/folha/__tests__/calculoLoteService.pagamento.test.ts",
+   "tipo": "unit",
+   "linhas": 147,
+   "testa": [
+    "src/services/folha/calculoLoteService.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/services/folha/__tests__/calculoLoteService.test.ts",
    "tipo": "unit",
-   "linhas": 319,
+   "linhas": 380,
    "testa": [
     "src/services/folha/calculoLoteService.ts",
     "src/utils/folhaCalc.ts"
    ],
-   "casos": 14
+   "casos": 17
   },
   {
    "arquivo": "src/services/folha/__tests__/provisoesService.test.ts",
    "tipo": "unit",
-   "linhas": 110,
+   "linhas": 115,
    "testa": [
     "src/services/folha/provisoesService.ts"
    ],
@@ -7540,6 +8223,13 @@
    "casos": 4
   },
   {
+   "arquivo": "src/tests/estado-erro-varredura.test.ts",
+   "tipo": "unit",
+   "linhas": 58,
+   "testa": [],
+   "casos": 3
+  },
+  {
    "arquivo": "src/tests/rls-logic.test.ts",
    "tipo": "unit",
    "linhas": 59,
@@ -7735,6 +8425,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/utils/__tests__/mensagensFechamento.test.ts",
+   "tipo": "unit",
+   "linhas": 43,
+   "testa": [
+    "src/utils/folha/mensagensFechamento.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/utils/__tests__/passwordPolicy.test.ts",
    "tipo": "unit",
    "linhas": 112,
@@ -7875,11 +8574,11 @@
   {
    "arquivo": "src/utils/__tests__/uploadValidation.test.ts",
    "tipo": "unit",
-   "linhas": 90,
+   "linhas": 131,
    "testa": [
     "src/utils/uploadValidation.ts"
    ],
-   "casos": 16
+   "casos": 20
   },
   {
    "arquivo": "src/utils/folha/__tests__/pontoIntegracaoUtils.test.ts",
@@ -7929,6 +8628,15 @@
    "casos": 13
   },
   {
+   "arquivo": "src/utils/importacao/__tests__/resumo.test.ts",
+   "tipo": "unit",
+   "linhas": 27,
+   "testa": [
+    "src/utils/importacao/resumo.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/utils/importacao/__tests__/template.test.ts",
    "tipo": "unit",
    "linhas": 81,
@@ -7966,6 +8674,24 @@
    "casos": 2
   },
   {
+   "arquivo": "supabase/functions/_shared/arquivoPeriodo.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "supabase/functions/_shared/arquivoPeriodo.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/_shared/authz.test.ts",
+   "tipo": "unit",
+   "linhas": 78,
+   "testa": [
+    "supabase/functions/_shared/authz.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/_shared/circuitBreaker.test.ts",
    "tipo": "unit",
    "linhas": 137,
@@ -7989,6 +8715,24 @@
    "linhas": 62,
    "testa": [
     "supabase/functions/_shared/contract.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/db-write.test.ts",
+   "tipo": "unit",
+   "linhas": 34,
+   "testa": [
+    "supabase/functions/_shared/db-write.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/_shared/duplicidade.test.ts",
+   "tipo": "unit",
+   "linhas": 29,
+   "testa": [
+    "supabase/functions/_shared/duplicidade.ts"
    ],
    "casos": 4
   },
@@ -8029,6 +8773,15 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/_shared/janelaPontoOffline.test.ts",
+   "tipo": "unit",
+   "linhas": 63,
+   "testa": [
+    "supabase/functions/_shared/janelaPontoOffline.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "supabase/functions/_shared/ocr.test.ts",
    "tipo": "unit",
    "linhas": 158,
@@ -8059,11 +8812,20 @@
   {
    "arquivo": "supabase/functions/_shared/rateLimit.test.ts",
    "tipo": "unit",
-   "linhas": 192,
+   "linhas": 217,
    "testa": [
     "supabase/functions/_shared/rateLimit.ts"
    ],
-   "casos": 10
+   "casos": 13
+  },
+  {
+   "arquivo": "supabase/functions/_shared/registroIa.test.ts",
+   "tipo": "unit",
+   "linhas": 61,
+   "testa": [
+    "supabase/functions/_shared/registroIa.ts"
+   ],
+   "casos": 2
   },
   {
    "arquivo": "supabase/functions/_shared/resendDelivery.test.ts",
@@ -8075,6 +8837,15 @@
    "casos": 1
   },
   {
+   "arquivo": "supabase/functions/_shared/sanitize.test.ts",
+   "tipo": "unit",
+   "linhas": 20,
+   "testa": [
+    "supabase/functions/_shared/sanitize.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/_shared/ssrf-guard.test.ts",
    "tipo": "unit",
    "linhas": 48,
@@ -8082,6 +8853,15 @@
     "supabase/functions/_shared/ssrf-guard.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/_shared/timestamp.test.ts",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "supabase/functions/_shared/timestamp.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/_shared/webPush.test.ts",
@@ -8103,6 +8883,15 @@
    "casos": 1
   },
   {
+   "arquivo": "supabase/functions/assistente-ia/schema.test.ts",
+   "tipo": "unit",
+   "linhas": 45,
+   "testa": [
+    "supabase/functions/assistente-ia/schema.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/auth-gov-br/govbrIdentity.test.ts",
    "tipo": "unit",
    "linhas": 70,
@@ -8110,6 +8899,15 @@
     "supabase/functions/auth-gov-br/govbrIdentity.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/auth-gov-br/idToken.test.ts",
+   "tipo": "unit",
+   "linhas": 102,
+   "testa": [
+    "supabase/functions/auth-gov-br/idToken.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/auth-login/lockoutContract.test.ts",
@@ -8129,6 +8927,15 @@
     "supabase/functions/backup-automatico/backupSnapshot.ts"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "supabase/functions/calcular-ferias/auditoria.test.ts",
+   "tipo": "unit",
+   "linhas": 51,
+   "testa": [
+    "supabase/functions/_shared/db-write.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "supabase/functions/calcular-folha/e2e_concorrencia.test.ts",
@@ -8152,6 +8959,22 @@
    "casos": 1
   },
   {
+   "arquivo": "supabase/functions/calcular-folha/reconciliacao.test.ts",
+   "tipo": "unit",
+   "linhas": 81,
+   "testa": [],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/calcular-provisoes/logErro.test.ts",
+   "tipo": "unit",
+   "linhas": 47,
+   "testa": [
+    "supabase/functions/calcular-provisoes/fecharLog.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/calcular-rescisao/motor.test.ts",
    "tipo": "unit",
    "linhas": 202,
@@ -8159,6 +8982,33 @@
     "supabase/functions/calcular-rescisao/motor.ts"
    ],
    "casos": 17
+  },
+  {
+   "arquivo": "supabase/functions/distribuir-holerites/claim.test.ts",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [
+    "supabase/functions/distribuir-holerites/claim.ts"
+   ],
+   "casos": 6
+  },
+  {
+   "arquivo": "supabase/functions/distribuir-holerites/distribuicao.test.ts",
+   "tipo": "unit",
+   "linhas": 30,
+   "testa": [
+    "supabase/functions/distribuir-holerites/distribuicao.ts"
+   ],
+   "casos": 4
+  },
+  {
+   "arquivo": "supabase/functions/distribuir-holerites/lote.test.ts",
+   "tipo": "unit",
+   "linhas": 57,
+   "testa": [
+    "supabase/functions/distribuir-holerites/lote.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/enviar-email-admissao/admissaoLink.test.ts",
@@ -8242,13 +9092,22 @@
   {
    "arquivo": "supabase/functions/external-db-bridge/validation.test.ts",
    "tipo": "unit",
-   "linhas": 423,
+   "linhas": 473,
    "testa": [
     "supabase/functions/external-db-bridge/access.ts",
     "supabase/functions/external-db-bridge/request-schema.ts",
     "supabase/functions/external-db-bridge/validation.ts"
    ],
-   "casos": 30
+   "casos": 32
+  },
+  {
+   "arquivo": "supabase/functions/fechar-folha/compensacao.test.ts",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "supabase/functions/_shared/db-write.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/fechar-folha/e2e_concorrencia.test.ts",
@@ -8267,6 +9126,15 @@
    "casos": 2
   },
   {
+   "arquivo": "supabase/functions/gerar-guias/baseDarf.test.ts",
+   "tipo": "unit",
+   "linhas": 40,
+   "testa": [
+    "supabase/functions/gerar-guias/baseDarf.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/gerar-holerite/inss.test.ts",
    "tipo": "unit",
    "linhas": 23,
@@ -8274,6 +9142,15 @@
     "supabase/functions/gerar-holerite/inss.ts"
    ],
    "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/importacao/resultado.test.ts",
+   "tipo": "unit",
+   "linhas": 42,
+   "testa": [
+    "supabase/functions/importacao/resultado.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/ingest-ponto-rep/logica.test.ts",
@@ -8285,13 +9162,13 @@
    "casos": 17
   },
   {
-   "arquivo": "supabase/functions/metricas/contract.test.ts",
-   "tipo": "contrato",
-   "linhas": 16,
+   "arquivo": "supabase/functions/limpeza/triagem.test.ts",
+   "tipo": "unit",
+   "linhas": 56,
    "testa": [
-    "supabase/functions/_shared/schemas/common.ts"
+    "supabase/functions/limpeza/triagem.ts"
    ],
-   "casos": 2
+   "casos": 4
   },
   {
    "arquivo": "supabase/functions/metrics/metricsMath.test.ts",
@@ -8310,6 +9187,15 @@
     "supabase/functions/notificacao/plainText.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/OCR/authz.test.ts",
+   "tipo": "unit",
+   "linhas": 162,
+   "testa": [
+    "supabase/functions/OCR/authz.ts"
+   ],
+   "casos": 11
   },
   {
    "arquivo": "supabase/functions/pagar-desligamento/rpcErrors.test.ts",
@@ -8355,6 +9241,15 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/processar-ponto/banco-horas.test.ts",
+   "tipo": "unit",
+   "linhas": 37,
+   "testa": [
+    "supabase/functions/processar-ponto/banco-horas.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/processar-ponto/e2e_idempotencia.test.ts",
    "tipo": "unit",
    "linhas": 96,
@@ -8378,6 +9273,15 @@
    "casos": 1
   },
   {
+   "arquivo": "supabase/functions/reabrir-folha/guardas.test.ts",
+   "tipo": "unit",
+   "linhas": 98,
+   "testa": [
+    "supabase/functions/reabrir-folha/guardaReabertura.ts"
+   ],
+   "casos": 10
+  },
+  {
    "arquivo": "supabase/functions/upload-certificado/certRow.test.ts",
    "tipo": "unit",
    "linhas": 24,
@@ -8385,6 +9289,15 @@
     "supabase/functions/upload-certificado/certRow.ts"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "supabase/functions/upload-certificado/duplicata.test.ts",
+   "tipo": "unit",
+   "linhas": 70,
+   "testa": [
+    "supabase/functions/upload-certificado/duplicata.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "supabase/functions/webhook/index.test.ts",
@@ -8444,12 +9357,12 @@
   "scripts/maintenance/run.mjs": 1,
   "scripts/validate-canonical-db-url.mjs": 1,
   "src/calculators/auditHelper.ts": 1,
-  "src/calculators/beneficios.ts": 2,
+  "src/calculators/beneficios.ts": 4,
   "src/calculators/folhaCompleta.ts": 1,
-  "src/calculators/impostos.ts": 3,
+  "src/calculators/impostos.ts": 5,
   "src/calculators/rescisao.ts": 3,
-  "src/calculators/tabelas.ts": 1,
-  "src/calculators/trabalhista-base.ts": 2,
+  "src/calculators/tabelas.ts": 3,
+  "src/calculators/trabalhista-base.ts": 3,
   "src/components/AdminRoute.tsx": 1,
   "src/components/PageTitle.tsx": 1,
   "src/components/PermissionRoute.tsx": 1,
@@ -8473,7 +9386,6 @@
   "src/components/admissoes/GestaoCandidatos.tsx": 1,
   "src/components/admissoes/KitOnboardingDialog.tsx": 1,
   "src/components/admissoes/NovaAdmissaoDialog.tsx": 1,
-  "src/components/admissoes/OnboardingDashboard.tsx": 1,
   "src/components/admissoes/admissoesDerivacoes.ts": 1,
   "src/components/admissoes/auditoriaDerivacoes.ts": 2,
   "src/components/admissoes/onboardingComum.ts": 1,
@@ -8502,7 +9414,6 @@
   "src/components/avaliacao/NineBoxFiltros.tsx": 1,
   "src/components/avaliacao/NineBoxFocoBanner.tsx": 1,
   "src/components/avaliacao/NineBoxLateral.tsx": 1,
-  "src/components/avaliacao/NineBoxMatrix.tsx": 1,
   "src/components/avaliacao/NineBoxQuadrante.tsx": 1,
   "src/components/avaliacao/NineBoxQuadranteDialog.tsx": 1,
   "src/components/avaliacao/NineBoxTalentosDialog.tsx": 2,
@@ -8512,7 +9423,7 @@
   "src/components/avaliacao/PendenciasAprovacao.tsx": 1,
   "src/components/avaliacao/PerformanceAuditTimeline.tsx": 2,
   "src/components/avaliacao/PerformanceDashboard.tsx": 1,
-  "src/components/avaliacao/TodosCiclosTable.tsx": 1,
+  "src/components/avaliacao/TodosCiclosTable.tsx": 2,
   "src/components/avaliacao/acoesFeedback.ts": 2,
   "src/components/avaliacao/animacaoFeedbacks.ts": 1,
   "src/components/avaliacao/aprovacaoGestor.ts": 6,
@@ -8539,13 +9450,19 @@
   "src/components/avaliacao/nineBoxModo.ts": 3,
   "src/components/avaliacao/papeisAvaliacao.ts": 1,
   "src/components/avaliacao/pdiComum.ts": 2,
-  "src/components/avaliacao/pdiProgressoMock.ts": 1,
   "src/components/avaliacao/servicoDemo.ts": 1,
   "src/components/avaliacao/statusFeedback.ts": 1,
+  "src/components/banco-horas/AlertaSaldoNegativoCard.tsx": 2,
+  "src/components/banco-horas/BancoHorasKpis.tsx": 1,
   "src/components/banco-horas/CabecalhoBancoHoras.tsx": 1,
-  "src/components/banco-horas/bancoHorasComum.ts": 2,
+  "src/components/banco-horas/ExtratoBancoHoras.tsx": 1,
+  "src/components/banco-horas/SituacaoSaldosCard.tsx": 1,
+  "src/components/banco-horas/TotaisHorasCard.tsx": 1,
+  "src/components/banco-horas/bancoHorasComum.ts": 6,
   "src/components/beneficios/BeneficioHistorico.tsx": 1,
   "src/components/beneficios/BeneficiosDashboard.tsx": 1,
+  "src/components/calculadoraRescisao/FormularioRescisao.tsx": 1,
+  "src/components/calculadoraRescisao/rescisaoView.ts": 1,
   "src/components/colaborador-detalhes/ASOTab.tsx": 1,
   "src/components/colaborador-detalhes/AfastamentosTab.tsx": 1,
   "src/components/colaborador-detalhes/AnotacoesTab.tsx": 1,
@@ -8553,6 +9470,7 @@
   "src/components/colaborador-detalhes/BeneficiosTab.tsx": 1,
   "src/components/colaborador-detalhes/CamposCustomizadosTab.tsx": 2,
   "src/components/colaborador-detalhes/ColaboradorDocuments.tsx": 1,
+  "src/components/colaborador-detalhes/ComplianceTab.tsx": 1,
   "src/components/colaborador-detalhes/ContasBancariasTab.tsx": 1,
   "src/components/colaborador-detalhes/DadosPessoaisTab.tsx": 1,
   "src/components/colaborador-detalhes/DependentesTab.tsx": 1,
@@ -8567,7 +9485,7 @@
   "src/components/colaborador-detalhes/FormacaoTab.tsx": 2,
   "src/components/colaborador-detalhes/HistoricoContratosTab.tsx": 1,
   "src/components/colaborador-detalhes/HistoricoSalarialTab.tsx": 1,
-  "src/components/colaborador-detalhes/HoleritesTab.tsx": 1,
+  "src/components/colaborador-detalhes/HoleritesTab.tsx": 2,
   "src/components/colaborador-detalhes/JornadaPontoTab.tsx": 2,
   "src/components/colaborador-detalhes/PCDTab.tsx": 1,
   "src/components/colaborador-detalhes/PendenciasDialog.tsx": 1,
@@ -8579,6 +9497,7 @@
   "src/components/colaborador-detalhes/documentos/PrazosAlertasCard.tsx": 1,
   "src/components/colaborador-detalhes/documentos/StatusComplianceCard.tsx": 1,
   "src/components/colaborador-detalhes/historico/HistoricoColaborador.tsx": 1,
+  "src/components/colaboradores/AnimatedDossieTabs.tsx": 1,
   "src/components/colaboradores/ColaboradorActiveFilterChips.tsx": 1,
   "src/components/colaboradores/ColaboradorDirectoryGrid.tsx": 2,
   "src/components/colaboradores/ColaboradorFilters.tsx": 1,
@@ -8594,32 +9513,39 @@
   "src/components/dashboard/AnalyticsSection.tsx": 1,
   "src/components/dashboard/AnimatedNumber.tsx": 1,
   "src/components/dashboard/BarChartWidget.tsx": 1,
-  "src/components/dashboard/DashboardHeader.tsx": 2,
+  "src/components/dashboard/DashboardHeader.tsx": 3,
   "src/components/dashboard/DepartmentsCard.tsx": 1,
   "src/components/dashboard/DonutChart.tsx": 1,
   "src/components/dashboard/EventTimeline.tsx": 1,
   "src/components/dashboard/HeadcountOverviewCard.tsx": 1,
-  "src/components/dashboard/MetricCard.tsx": 5,
+  "src/components/dashboard/MapaEstruturaCard.tsx": 1,
+  "src/components/dashboard/MetricCard.tsx": 6,
   "src/components/dashboard/MiniSparkline.tsx": 1,
   "src/components/dashboard/MorningBriefing.tsx": 1,
   "src/components/dashboard/QuickActionsGrid.tsx": 2,
-  "src/components/dashboard/SectionHeader.tsx": 2,
+  "src/components/dashboard/QuickActionsMenu.tsx": 1,
   "src/components/dashboard/SystemStatusCard.tsx": 1,
+  "src/components/dashboard/TipoVinculoCard.tsx": 1,
   "src/components/dashboard/WorkforceHealthScore.tsx": 1,
   "src/components/dashboard/analytics/AlertasPreditivosWidget.tsx": 1,
+  "src/components/dashboard/arcoDonutMotion.ts": 1,
+  "src/components/dashboard/donutMotion.ts": 1,
+  "src/components/dashboard/entradaDashboard.ts": 1,
   "src/components/departamentos/NovoDepartamentoDialog.tsx": 1,
   "src/components/descontos/AdiantamentosTable.tsx": 1,
   "src/components/descontos/EmprestimosTable.tsx": 2,
   "src/components/descontos/FinancialSummaryCards.tsx": 2,
   "src/components/descontos/NewAdvanceDialog.tsx": 1,
   "src/components/descontos/NewLoanDialog.tsx": 1,
+  "src/components/descontos/adiantamentoEdicao.ts": 1,
+  "src/components/descontos/emprestimoEdicao.tsx": 1,
   "src/components/desligamentos/DesligamentoChecklist.tsx": 1,
   "src/components/desligamentos/DesligamentoDetailSheet.tsx": 2,
   "src/components/desligamentos/DesligamentoFilters.tsx": 1,
   "src/components/desligamentos/DesligamentoKPIs.tsx": 1,
   "src/components/desligamentos/DesligamentoStatusBadge.tsx": 3,
   "src/components/desligamentos/GestaoDesligamentos.tsx": 1,
-  "src/components/desligamentos/NovoDesligamentoDialog.tsx": 1,
+  "src/components/desligamentos/NovoDesligamentoDialog.tsx": 3,
   "src/components/desligamentos/ProximaAcaoCell.tsx": 1,
   "src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx": 1,
   "src/components/desligamentos/TurnoverChart.tsx": 1,
@@ -8629,7 +9555,6 @@
   "src/components/desligamentos/trilhaReveal.ts": 1,
   "src/components/documents/DocumentoPreview.tsx": 1,
   "src/components/documents/DocumentoTimeline.tsx": 1,
-  "src/components/empresa/EmpresaSelector.tsx": 1,
   "src/components/epis/EpiCatalogoTable.tsx": 1,
   "src/components/epis/EpiCategoryChart.tsx": 1,
   "src/components/epis/EpiEntregasTable.tsx": 1,
@@ -8678,6 +9603,7 @@
   "src/components/folha/CNABDialog.tsx": 1,
   "src/components/folha/CalculoFolhaWizard.tsx": 1,
   "src/components/folha/DistribuirHoleritesButton.tsx": 1,
+  "src/components/folha/FGTSDigitalDashboard.tsx": 1,
   "src/components/folha/FolhaAuditTimeline.tsx": 1,
   "src/components/folha/FolhaAuditoriaTable.tsx": 1,
   "src/components/folha/FolhaComposicao.tsx": 1,
@@ -8705,29 +9631,18 @@
   "src/components/horas-extras/NovaSolicitacaoDialog.tsx": 2,
   "src/components/horas-extras/SolicitacaoDetalhesDialog.tsx": 3,
   "src/components/horas-extras/horasExtrasComum.ts": 9,
-  "src/components/integracoes/ConfigPanels.tsx": 1,
+  "src/components/integracoes/ConfigPanels.tsx": 2,
   "src/components/kanban/entradaKanban.ts": 1,
   "src/components/layout/AppSidebar.tsx": 1,
   "src/components/layout/BackButton.tsx": 1,
   "src/components/layout/Breadcrumbs.tsx": 1,
-  "src/components/layout/Column.tsx": 1,
-  "src/components/layout/Container.tsx": 1,
+  "src/components/layout/EmpresaSelector.tsx": 1,
   "src/components/layout/EmpresaSwitcher.tsx": 1,
   "src/components/layout/EntityPageContainer.tsx": 1,
-  "src/components/layout/Flex.tsx": 1,
-  "src/components/layout/Footer.tsx": 1,
-  "src/components/layout/Grid.tsx": 1,
   "src/components/layout/MobileBottomNav.tsx": 1,
   "src/components/layout/MobileQuickActions.tsx": 1,
-  "src/components/layout/NavItem.tsx": 1,
-  "src/components/layout/PageContainer.tsx": 2,
   "src/components/layout/PageHeader.tsx": 1,
   "src/components/layout/PageLayout.tsx": 1,
-  "src/components/layout/Row.tsx": 1,
-  "src/components/layout/Section.tsx": 1,
-  "src/components/layout/SectionHeader.tsx": 1,
-  "src/components/layout/SidebarFooter.tsx": 1,
-  "src/components/layout/Stack.tsx": 1,
   "src/components/layout/index.ts": 1,
   "src/components/login/LockoutMessage.tsx": 1,
   "src/components/medidas-disciplinares/MedidaContestacaoDialog.tsx": 1,
@@ -8736,13 +9651,13 @@
   "src/components/medidas-disciplinares/MedidasKPIs.tsx": 2,
   "src/components/medidas-disciplinares/MedidasTable.tsx": 2,
   "src/components/medidas-disciplinares/MedidasTimeline.tsx": 2,
+  "src/components/medidas-disciplinares/medidaEdicao.ts": 1,
   "src/components/notifications/NotificationBell.tsx": 1,
-  "src/components/notifications/NotificationCenter.tsx": 1,
   "src/components/notifications/NotificationItem.tsx": 2,
   "src/components/notifications/NotificationList.tsx": 2,
   "src/components/obrigacoes/DarfTab.tsx": 1,
   "src/components/obrigacoes/DeclaracoesTable.tsx": 1,
-  "src/components/obrigacoes/GuiasTable.tsx": 1,
+  "src/components/obrigacoes/GuiasTable.tsx": 2,
   "src/components/obrigacoes/ObrigacoesKPIs.tsx": 1,
   "src/components/obrigacoes/simulacaoResumo.ts": 1,
   "src/components/onboarding/GuidedTour.tsx": 1,
@@ -8768,23 +9683,32 @@
   "src/components/ponto/CentralAjustesTabela.tsx": 1,
   "src/components/ponto/EditarEscalaDialog.tsx": 1,
   "src/components/ponto/EspelhosPapelPanel.tsx": 1,
-  "src/components/ponto/GerarAEJDialog.tsx": 1,
+  "src/components/ponto/GerarAEJDialog.tsx": 2,
   "src/components/ponto/GestaoPontoAnalytics.tsx": 1,
   "src/components/ponto/GestaoRegistrosPonto.tsx": 1,
-  "src/components/ponto/ImportarAFDTDialog.tsx": 1,
+  "src/components/ponto/ImportarAFDTDialog.tsx": 2,
   "src/components/ponto/PontoAdjustmentRequests.tsx": 1,
   "src/components/ponto/PontoAuditTimeline.tsx": 1,
+  "src/components/ponto/PontoBancoHorasCard.tsx": 2,
   "src/components/ponto/PontoCharts.tsx": 1,
   "src/components/ponto/PontoClockRegister.tsx": 1,
+  "src/components/ponto/PontoEquipeStatusCard.tsx": 2,
+  "src/components/ponto/PontoFechamentoCard.tsx": 1,
+  "src/components/ponto/PontoFluxoEntradasDica.tsx": 1,
   "src/components/ponto/PontoGeoAnalytics.tsx": 1,
   "src/components/ponto/PontoGeoDistancia.tsx": 1,
   "src/components/ponto/PontoGeoMapa.tsx": 1,
   "src/components/ponto/PontoGeofencingPainel.tsx": 1,
+  "src/components/ponto/PontoHorasSemanaCard.tsx": 2,
   "src/components/ponto/PontoInconsistencyPanel.tsx": 1,
-  "src/components/ponto/PontoLeaderboard.tsx": 1,
+  "src/components/ponto/PontoIndicadoresKpi.tsx": 1,
+  "src/components/ponto/PontoPendenciasCard.tsx": 1,
   "src/components/ponto/PontoStreakCard.tsx": 1,
   "src/components/ponto/PontoTodayCard.tsx": 1,
+  "src/components/ponto/PontoUltimasBatidasCard.tsx": 2,
   "src/components/ponto/PontoWeekSummary.tsx": 1,
+  "src/components/ponto/acoesCabecalhoPonto.ts": 1,
+  "src/components/ponto/acoesCardsPonto.ts": 1,
   "src/components/ponto/centralAjustes.ts": 5,
   "src/components/ponto/centralAuditoria.ts": 3,
   "src/components/ponto/relogio/JustificativasRelogioTab.tsx": 1,
@@ -8808,20 +9732,27 @@
   "src/components/premiacoes/premiacoesComum.ts": 5,
   "src/components/premiacoes/simuladorRoiComum.ts": 1,
   "src/components/recrutamento/AnalyticsBarraFiltros.tsx": 1,
+  "src/components/recrutamento/AnalyticsEvolucao.tsx": 1,
+  "src/components/recrutamento/AnalyticsOrigens.tsx": 1,
   "src/components/recrutamento/AnalyticsRecrutamento.tsx": 2,
-  "src/components/recrutamento/AnalyticsVagas.tsx": 1,
+  "src/components/recrutamento/AnalyticsVagas.tsx": 2,
   "src/components/recrutamento/CandidatoDetalhesDialog.tsx": 1,
   "src/components/recrutamento/CandidatoTimeline.tsx": 1,
   "src/components/recrutamento/CandidatosPainel.tsx": 1,
   "src/components/recrutamento/DesempenhoVagasDialog.tsx": 1,
+  "src/components/recrutamento/NovaVagaDialog.tsx": 1,
   "src/components/recrutamento/PipelineBoard.tsx": 1,
+  "src/components/recrutamento/TabelaCandidatos.tsx": 1,
   "src/components/recrutamento/VagaCard.tsx": 1,
   "src/components/recrutamento/VagasPainel.tsx": 1,
-  "src/components/recrutamento/analyticsComum.ts": 3,
+  "src/components/recrutamento/analyticsComum.ts": 4,
   "src/components/recrutamento/analyticsFiltros.ts": 2,
+  "src/components/recrutamento/analyticsFunilAnimacao.ts": 1,
   "src/components/recrutamento/analyticsRelatorio.ts": 1,
   "src/components/recrutamento/analyticsVagasFiltros.ts": 1,
+  "src/components/recrutamento/analyticsVisual.ts": 1,
   "src/components/recrutamento/animacaoDetalheVaga.ts": 1,
+  "src/components/recrutamento/barraProgressoAnalytics.tsx": 1,
   "src/components/recrutamento/candidatosComum.ts": 1,
   "src/components/recrutamento/competenciasComum.ts": 1,
   "src/components/recrutamento/novaVagaRascunho.ts": 1,
@@ -8838,11 +9769,12 @@
   "src/components/settings/CamposCustomizadosTab.tsx": 1,
   "src/components/settings/ConfiguracoesGeraisTab.tsx": 1,
   "src/components/settings/EmpresaSettingsTab.tsx": 1,
-  "src/components/settings/GlobalAuditLogTab.tsx": 1,
+  "src/components/settings/GlobalAuditLogTab.tsx": 2,
   "src/components/settings/IPBlockingTab.tsx": 1,
   "src/components/settings/InlineTabs.tsx": 1,
   "src/components/settings/LogsIntegracoesTab.tsx": 1,
   "src/components/settings/MFASetup.tsx": 1,
+  "src/components/settings/PreferenciasNotificacao.tsx": 1,
   "src/components/settings/SystemHealthTab.tsx": 1,
   "src/components/settings/UserRolesTab.tsx": 1,
   "src/components/sst/GerarLtcatOsButton.tsx": 1,
@@ -8853,7 +9785,8 @@
   "src/components/sst/SSTKPIs.tsx": 1,
   "src/components/sst/SSTNRsTab.tsx": 1,
   "src/components/sst/SSTProgramasTab.tsx": 1,
-  "src/components/sst/SSTRiscosTab.tsx": 1,
+  "src/components/sst/SSTRiscosTab.tsx": 2,
+  "src/components/sst/sstNrAvaliacao.ts": 1,
   "src/components/treinamentos/AgendaSemanal.tsx": 1,
   "src/components/treinamentos/CabecalhoColunaTurma.tsx": 1,
   "src/components/treinamentos/CalendarioTurmasDialog.tsx": 1,
@@ -8881,25 +9814,33 @@
   "src/components/turnos/turnosCalendario.ts": 3,
   "src/components/turnos/turnosCores.ts": 1,
   "src/components/turnos/turnosMetricas.ts": 4,
+  "src/components/ui/MutationButton.tsx": 1,
   "src/components/ui/animated-cascade-dialog.tsx": 1,
   "src/components/ui/animated-tabs.tsx": 1,
   "src/components/ui/app-pagination.tsx": 1,
+  "src/components/ui/button.tsx": 1,
   "src/components/ui/cascade-dialog.tsx": 2,
   "src/components/ui/cascade-motion.ts": 5,
   "src/components/ui/command.tsx": 1,
+  "src/components/ui/confirm-dialog.tsx": 1,
   "src/components/ui/cpf-input.tsx": 1,
+  "src/components/ui/crescimentoBarras.ts": 1,
   "src/components/ui/currency-input.tsx": 1,
   "src/components/ui/data-table-toolbar.tsx": 1,
   "src/components/ui/dropdown-menu.tsx": 1,
-  "src/components/ui/entradaGlobal.ts": 1,
+  "src/components/ui/entradaGlobal.ts": 5,
+  "src/components/ui/estado-erro-consulta.tsx": 1,
   "src/components/ui/filter-chip.tsx": 1,
   "src/components/ui/index.ts": 1,
+  "src/components/ui/linha-tabela-hover.ts": 1,
   "src/components/ui/popover.tsx": 1,
-  "src/components/ui/progressMotion.ts": 1,
+  "src/components/ui/progressMotion.ts": 3,
+  "src/components/ui/revelacaoGrafico.tsx": 1,
   "src/components/ui/select.tsx": 1,
   "src/components/ui/status-badge.tsx": 1,
   "src/components/ui/table-row-reveal.ts": 1,
   "src/components/ui/tabs.tsx": 2,
+  "src/components/ui/tooltipGrafico.tsx": 1,
   "src/components/ui/user-avatar.tsx": 1,
   "src/components/ui/user-profile-menu.tsx": 1,
   "src/components/workflows/WorkflowDesigner.tsx": 2,
@@ -8907,11 +9848,10 @@
   "src/components/workflows/ordenarEtapas.ts": 1,
   "src/constants/regimes.ts": 1,
   "src/constants/rubricas.ts": 3,
-  "src/constants/workflow-status.ts": 1,
+  "src/constants/workflow-status.ts": 3,
   "src/contexts/AuthContext.tsx": 3,
   "src/contexts/EmpresaContext.tsx": 1,
   "src/contexts/NotificationContext.tsx": 1,
-  "src/contexts/index.ts": 1,
   "src/errors/AppError.ts": 1,
   "src/hooks/ferias/useAdiantamento13.ts": 1,
   "src/hooks/ferias/useAlertasPagamentoD2.ts": 2,
@@ -8919,7 +9859,7 @@
   "src/hooks/ferias/useProgramacaoFerias.ts": 2,
   "src/hooks/ferias/useReconciliacaoFolha.ts": 2,
   "src/hooks/ferias/useReconciliacaoLogs.ts": 2,
-  "src/hooks/index.ts": 3,
+  "src/hooks/index.ts": 5,
   "src/hooks/use-mobile.tsx": 1,
   "src/hooks/use-stagger-cards.ts": 1,
   "src/hooks/useActionStateHelper.ts": 1,
@@ -8939,7 +9879,7 @@
   "src/hooks/useCalculoFeriasPreview.ts": 1,
   "src/hooks/useCalculoFolha.ts": 1,
   "src/hooks/useCargos.ts": 2,
-  "src/hooks/useColaboradorDetalhes.ts": 16,
+  "src/hooks/useColaboradorDetalhes.ts": 17,
   "src/hooks/useColaboradorLotacao.ts": 1,
   "src/hooks/useColaboradorVinculo.ts": 1,
   "src/hooks/useColaboradores.ts": 2,
@@ -8953,16 +9893,16 @@
   "src/hooks/useContratosVencendo.ts": 2,
   "src/hooks/useDataAccessLog.ts": 1,
   "src/hooks/useDebounce.ts": 1,
-  "src/hooks/useDepartamentos.ts": 3,
+  "src/hooks/useDepartamentos.ts": 4,
   "src/hooks/useDesenvolvimentoColaborador.ts": 1,
   "src/hooks/useDesligamentos.ts": 2,
   "src/hooks/useDocumentOCR.ts": 1,
   "src/hooks/useDocumentos.ts": 2,
   "src/hooks/useESocial.ts": 1,
+  "src/hooks/useEmpresaTabSync.ts": 1,
   "src/hooks/useEmpresas.ts": 6,
   "src/hooks/useExcelExport.ts": 1,
   "src/hooks/useExecutiveDashboard.ts": 1,
-  "src/hooks/useFeriados.ts": 1,
   "src/hooks/useFerias.ts": 2,
   "src/hooks/useFeriasAprovacao.ts": 1,
   "src/hooks/useFolha.ts": 2,
@@ -8980,7 +9920,8 @@
   "src/hooks/useMediaQuery.ts": 1,
   "src/hooks/useMountEffects.ts": 1,
   "src/hooks/useNavigationGuard.tsx": 1,
-  "src/hooks/useNotificacoes.ts": 2,
+  "src/hooks/useNoReferrer.ts": 1,
+  "src/hooks/useNotificacoes.ts": 3,
   "src/hooks/useNovasTabelas.ts": 1,
   "src/hooks/useNow.ts": 1,
   "src/hooks/useOrganograma.ts": 1,
@@ -9004,6 +9945,9 @@
   "src/hooks/useSecurityMonitor.ts": 1,
   "src/hooks/useServerValidation.ts": 1,
   "src/hooks/useSessionTimeout.ts": 1,
+  "src/hooks/useSignedUrl.ts": 1,
+  "src/hooks/useSstProgramas.ts": 1,
+  "src/hooks/useSstRiscos.ts": 1,
   "src/hooks/useStepUpMfa.ts": 1,
   "src/hooks/useSyncedState.ts": 1,
   "src/hooks/useSystemHealth.ts": 1,
@@ -9025,12 +9969,17 @@
   "src/lib/circuitBreaker.ts": 2,
   "src/lib/cursor.ts": 1,
   "src/lib/detectorReactDuplicado.ts": 1,
+  "src/lib/documentos.ts": 1,
+  "src/lib/e2eBypassMfa.ts": 1,
   "src/lib/masks.ts": 1,
+  "src/lib/money.ts": 1,
   "src/lib/motionMode.ts": 1,
   "src/lib/organogramaTree.ts": 4,
-  "src/lib/queryClient.ts": 2,
+  "src/lib/queryClient.ts": 3,
   "src/lib/reciboAssinaturaPdf.ts": 1,
   "src/lib/retry.ts": 2,
+  "src/lib/sessaoLocal.ts": 1,
+  "src/lib/supabaseResult.ts": 1,
   "src/lib/utils.ts": 1,
   "src/mocks/gestaoMock/dados.ts": 1,
   "src/mocks/gestaoMock/gate.ts": 1,
@@ -9042,15 +9991,23 @@
   "src/pages/AdminExtintoresPage.tsx": 1,
   "src/pages/AdminRegimentoInternoPage.tsx": 1,
   "src/pages/AdmissoesPage.tsx": 1,
+  "src/pages/AuditoriaPage.tsx": 1,
+  "src/pages/BancoHorasPage.tsx": 1,
   "src/pages/CalculadoraRescisaoPage.tsx": 2,
   "src/pages/CanalEticaPage.tsx": 1,
   "src/pages/CienciaMedidaPage.tsx": 1,
   "src/pages/ColaboradorFormPage.tsx": 1,
   "src/pages/ColaboradoresPage.tsx": 1,
   "src/pages/ComunicacaoInternaPage.tsx": 1,
+  "src/pages/ContratosGeradosPage.tsx": 1,
+  "src/pages/ControleAcessoPage.tsx": 1,
   "src/pages/ConveniosPage.tsx": 1,
+  "src/pages/DashboardExecutivoPage.tsx": 2,
+  "src/pages/DashboardPage.tsx": 1,
   "src/pages/DepartamentosPage.tsx": 1,
+  "src/pages/FeriadosPage.tsx": 1,
   "src/pages/FolhaPage.tsx": 1,
+  "src/pages/HoleritesPage.tsx": 1,
   "src/pages/ImportacaoPage.tsx": 1,
   "src/pages/IndicadoresPessoalPage.tsx": 1,
   "src/pages/LoginPage.tsx": 2,
@@ -9059,20 +10016,25 @@
   "src/pages/ObrigacoesFiscaisPage.tsx": 2,
   "src/pages/OnboardingPage.tsx": 1,
   "src/pages/OrganogramaPage.tsx": 1,
+  "src/pages/PassivoTrabalhistaPage.tsx": 1,
   "src/pages/PensoesPage.tsx": 1,
   "src/pages/PesquisasClimaPage.tsx": 1,
   "src/pages/PlanosSaudePage.tsx": 1,
   "src/pages/PontoKioskPage.tsx": 1,
+  "src/pages/PontoPage.tsx": 1,
+  "src/pages/PortalPage.tsx": 1,
   "src/pages/PremiacoesPage.tsx": 1,
-  "src/pages/RecrutamentoPage.tsx": 1,
+  "src/pages/RecrutamentoPage.tsx": 2,
   "src/pages/SegurosVidaPage.tsx": 1,
-  "src/pages/UsuariosPage.tsx": 1,
+  "src/pages/UsuariosPage.tsx": 3,
   "src/pages/ValesPage.tsx": 1,
   "src/pages/adminCatEdicao.ts": 1,
   "src/pages/colaboradorFormSchema.ts": 1,
   "src/pages/colaboradorPayload.ts": 1,
   "src/pages/folhaResumo.ts": 1,
-  "src/providers/QueryProvider.tsx": 1,
+  "src/providers/QueryProvider.tsx": 2,
+  "src/schemas/admissao.ts": 1,
+  "src/schemas/colaborador.ts": 2,
   "src/schemas/common.ts": 1,
   "src/schemas/esocial/helpers.ts": 1,
   "src/schemas/esocial/naoPeriodicosValidators.ts": 2,
@@ -9080,6 +10042,7 @@
   "src/schemas/esocial/rubricaValidator.ts": 2,
   "src/schemas/esocial/sstValidators.ts": 2,
   "src/schemas/ferias.ts": 1,
+  "src/schemas/folha.ts": 1,
   "src/schemas/validate.ts": 1,
   "src/services/admissaoService.ts": 1,
   "src/services/afastamentoService.ts": 1,
@@ -9100,7 +10063,7 @@
   "src/services/cargoService.ts": 1,
   "src/services/catalogoCursoService.ts": 1,
   "src/services/cnabLayoutService.ts": 1,
-  "src/services/cnabService.ts": 3,
+  "src/services/cnabService.ts": 5,
   "src/services/colaboradorDetalhesService.ts": 2,
   "src/services/colaboradorLotacaoService.ts": 1,
   "src/services/colaboradorService.ts": 2,
@@ -9115,7 +10078,7 @@
   "src/services/despesaService.ts": 1,
   "src/services/documentUploadService.ts": 1,
   "src/services/documentoService.ts": 2,
-  "src/services/edgeFunctionsService.ts": 4,
+  "src/services/edgeFunctionsService.ts": 5,
   "src/services/empresaService.ts": 1,
   "src/services/encryptionService.ts": 1,
   "src/services/episService.ts": 1,
@@ -9123,7 +10086,7 @@
   "src/services/exportService.ts": 1,
   "src/services/faltasService.ts": 1,
   "src/services/feriasService.ts": 1,
-  "src/services/folha/calculoLoteService.ts": 1,
+  "src/services/folha/calculoLoteService.ts": 2,
   "src/services/folha/provisoesService.ts": 1,
   "src/services/folhaPagamentoService.ts": 1,
   "src/services/folhaService.ts": 1,
@@ -9145,14 +10108,14 @@
   "src/services/pontoAbertoService.ts": 1,
   "src/services/pontoAuditService.ts": 1,
   "src/services/pontoMonitorService.ts": 1,
-  "src/services/pontoOfflineService.ts": 5,
+  "src/services/pontoOfflineService.ts": 6,
   "src/services/pontoService.ts": 1,
   "src/services/pontosService.ts": 1,
   "src/services/premiacoesService.ts": 4,
   "src/services/provisaoService.ts": 1,
   "src/services/pushNotificationService.ts": 1,
   "src/services/recrutamentoService.ts": 1,
-  "src/services/rescisaoService.ts": 1,
+  "src/services/rescisaoService.ts": 3,
   "src/services/securityService.ts": 1,
   "src/services/tabelas/adminService.ts": 1,
   "src/services/tabelas/beneficiosService.ts": 1,
@@ -9171,10 +10134,11 @@
   "src/services/workflowService.ts": 1,
   "src/types/afastamentos.ts": 1,
   "src/types/db.ts": 1,
+  "src/types/descontos.ts": 1,
   "src/types/entities.ts": 8,
   "src/types/medidasDisciplinares.ts": 6,
   "src/types/pcs.ts": 1,
-  "src/types/recrutamento.ts": 10,
+  "src/types/recrutamento.ts": 11,
   "src/types/timelineEvent.ts": 1,
   "src/utils/afastamentoPDF.ts": 1,
   "src/utils/auditLogger.ts": 2,
@@ -9190,6 +10154,7 @@
   "src/utils/esocialXmlGenerator.ts": 1,
   "src/utils/evaluationPDF.ts": 1,
   "src/utils/feriasPDF.ts": 2,
+  "src/utils/folha/mensagensFechamento.ts": 1,
   "src/utils/folha/pontoIntegracaoUtils.ts": 1,
   "src/utils/folha/validadorFolha.ts": 2,
   "src/utils/folhaCalc.ts": 2,
@@ -9198,6 +10163,7 @@
   "src/utils/importacao/columnMap.ts": 3,
   "src/utils/importacao/excelDownload.ts": 1,
   "src/utils/importacao/parser.ts": 1,
+  "src/utils/importacao/resumo.ts": 1,
   "src/utils/importacao/template.ts": 1,
   "src/utils/importacao/validators.ts": 2,
   "src/utils/passwordPolicy.ts": 1,
@@ -9216,22 +10182,31 @@
   "src/utils/secureJson.ts": 1,
   "src/utils/toError.ts": 1,
   "src/utils/uploadValidation.ts": 1,
+  "supabase/functions/OCR/authz.ts": 1,
   "supabase/functions/_shared/aal2.ts": 1,
   "supabase/functions/_shared/aiProvider.ts": 1,
+  "supabase/functions/_shared/arquivoPeriodo.ts": 1,
+  "supabase/functions/_shared/authz.ts": 1,
   "supabase/functions/_shared/circuitBreaker.ts": 2,
   "supabase/functions/_shared/clientIp.ts": 1,
   "supabase/functions/_shared/contract.ts": 2,
   "supabase/functions/_shared/csrf.ts": 1,
+  "supabase/functions/_shared/db-write.ts": 3,
+  "supabase/functions/_shared/duplicidade.ts": 1,
   "supabase/functions/_shared/idempotency.ts": 1,
-  "supabase/functions/_shared/inss.ts": 1,
+  "supabase/functions/_shared/inss.ts": 2,
   "supabase/functions/_shared/integrityHash.ts": 1,
-  "supabase/functions/_shared/irrf.ts": 1,
+  "supabase/functions/_shared/irrf.ts": 2,
+  "supabase/functions/_shared/janelaPontoOffline.ts": 1,
+  "supabase/functions/_shared/money.ts": 1,
   "supabase/functions/_shared/ocr.ts": 1,
   "supabase/functions/_shared/outboundDelivery.ts": 1,
   "supabase/functions/_shared/rateLimit.ts": 1,
+  "supabase/functions/_shared/registroIa.ts": 1,
   "supabase/functions/_shared/resendDelivery.ts": 1,
-  "supabase/functions/_shared/schemas/common.ts": 1,
+  "supabase/functions/_shared/sanitize.ts": 1,
   "supabase/functions/_shared/ssrf-guard.ts": 1,
+  "supabase/functions/_shared/timestamp.ts": 1,
   "supabase/functions/_shared/trainingImages/allowlist.ts": 1,
   "supabase/functions/_shared/trainingImages/briefing.ts": 1,
   "supabase/functions/_shared/trainingImages/hash.ts": 1,
@@ -9242,11 +10217,17 @@
   "supabase/functions/_shared/trainingImages/uuid.ts": 1,
   "supabase/functions/_shared/webPush.ts": 1,
   "supabase/functions/alertas-dp/deliveryStatus.ts": 1,
+  "supabase/functions/assistente-ia/schema.ts": 1,
   "supabase/functions/auth-gov-br/govbrIdentity.ts": 1,
+  "supabase/functions/auth-gov-br/idToken.ts": 1,
   "supabase/functions/auth-login/lockoutContract.ts": 1,
   "supabase/functions/backup-automatico/backupAudit.ts": 1,
   "supabase/functions/backup-automatico/backupSnapshot.ts": 1,
+  "supabase/functions/calcular-provisoes/fecharLog.ts": 1,
   "supabase/functions/calcular-rescisao/motor.ts": 1,
+  "supabase/functions/distribuir-holerites/claim.ts": 1,
+  "supabase/functions/distribuir-holerites/distribuicao.ts": 1,
+  "supabase/functions/distribuir-holerites/lote.ts": 1,
   "supabase/functions/enviar-email-admissao/admissaoLink.ts": 1,
   "supabase/functions/enviar-esocial/s2299.ts": 1,
   "supabase/functions/enviar-esocial/transmissionStatus.ts": 1,
@@ -9259,16 +10240,22 @@
   "supabase/functions/external-db-bridge/tenantScope.ts": 1,
   "supabase/functions/external-db-bridge/validation.ts": 1,
   "supabase/functions/folha-metrics/auditActions.ts": 1,
+  "supabase/functions/gerar-guias/baseDarf.ts": 1,
   "supabase/functions/gerar-holerite/inss.ts": 1,
+  "supabase/functions/importacao/resultado.ts": 1,
   "supabase/functions/ingest-ponto-rep/logica.ts": 1,
+  "supabase/functions/limpeza/triagem.ts": 1,
   "supabase/functions/metrics/metricsMath.ts": 1,
   "supabase/functions/notificacao/plainText.ts": 1,
   "supabase/functions/pagar-desligamento/rpcErrors.ts": 1,
   "supabase/functions/processar-agendamentos/folhaAutomatica.ts": 1,
   "supabase/functions/processar-agendamentos/scheduleContract.ts": 1,
   "supabase/functions/processar-ponto-offline/janelaRetroativa.ts": 1,
+  "supabase/functions/processar-ponto/banco-horas.ts": 1,
   "supabase/functions/processar-ponto/logica.ts": 1,
-  "supabase/functions/upload-certificado/certRow.ts": 1
+  "supabase/functions/reabrir-folha/guardaReabertura.ts": 1,
+  "supabase/functions/upload-certificado/certRow.ts": 1,
+  "supabase/functions/upload-certificado/duplicata.ts": 1
  },
  "sem_teste": {
   "telas": [
@@ -9287,11 +10274,9 @@
    "src/pages/AssinarContratoPage.tsx",
    "src/pages/AssinaturasPage.tsx",
    "src/pages/AssistenteIAPage.tsx",
-   "src/pages/AuditoriaPage.tsx",
    "src/pages/AuthCallbackPage.tsx",
    "src/pages/AvaliacaoPage.tsx",
    "src/pages/BackupPage.tsx",
-   "src/pages/BancoHorasPage.tsx",
    "src/pages/BeneficioFormPage.tsx",
    "src/pages/BeneficiosPage.tsx",
    "src/pages/CanalContabilidadePage.tsx",
@@ -9302,10 +10287,6 @@
    "src/pages/ContabilidadePage.tsx",
    "src/pages/ContratacaoPage.tsx",
    "src/pages/ContratoTemplatesPage.tsx",
-   "src/pages/ContratosGeradosPage.tsx",
-   "src/pages/ControleAcessoPage.tsx",
-   "src/pages/DashboardExecutivoPage.tsx",
-   "src/pages/DashboardPage.tsx",
    "src/pages/DescontosPage.tsx",
    "src/pages/DesignSystemPage.tsx",
    "src/pages/DesligamentosPage.tsx",
@@ -9318,14 +10299,12 @@
    "src/pages/EscalasPage.tsx",
    "src/pages/ExamesPage.tsx",
    "src/pages/FaltasPage.tsx",
-   "src/pages/FeriadosPage.tsx",
    "src/pages/FeriasPage.tsx",
    "src/pages/FeriasProgramacaoPage.tsx",
    "src/pages/FinanceiroBancarioPage.tsx",
    "src/pages/FolhaCompliancePage.tsx",
    "src/pages/FolhaPagamentoPage.tsx",
    "src/pages/GeradorDocumentosPage.tsx",
-   "src/pages/HoleritesPage.tsx",
    "src/pages/HorasExtrasPage.tsx",
    "src/pages/IntegracoesPage.tsx",
    "src/pages/JornadasPage.tsx",
@@ -9335,11 +10314,8 @@
    "src/pages/MedidasDisciplinaresPage.tsx",
    "src/pages/MovimentacoesPage.tsx",
    "src/pages/NotificacoesPage.tsx",
-   "src/pages/PassivoTrabalhistaPage.tsx",
    "src/pages/PerfilPage.tsx",
    "src/pages/PlanoCargosSalariosPage.tsx",
-   "src/pages/PontoPage.tsx",
-   "src/pages/PortalPage.tsx",
    "src/pages/PromoBrindesPage.tsx",
    "src/pages/ProvisoesPage.tsx",
    "src/pages/RelatoriosPage.tsx",
@@ -9360,12 +10336,11 @@
    "src/components/animate-ui/primitives/effects/highlight.tsx",
    "src/components/avaliacao/useHistoricoFeedback.ts",
    "src/components/dashboard/useMorningBriefing.ts",
-   "src/components/layout/Breadcrumb.tsx",
    "src/components/turnos/useTurnosEscalas.ts",
-   "src/components/ui/crescimentoBarras.ts",
    "src/components/ui/form.tsx",
    "src/components/ui/sidebar.tsx",
    "src/components/ui/use-toast.ts",
+   "src/contexts/index.ts",
    "src/hooks/useColetoresPonto.ts",
    "src/hooks/useEntradaCardConcluida.ts",
    "src/hooks/useFeriasCursor.ts",
@@ -9373,44 +10348,40 @@
    "src/hooks/useJornadaOnboarding.ts",
    "src/hooks/usePontoDashboard.ts",
    "src/hooks/usePontoGeofencing.ts",
+   "src/hooks/usePreferenciasNotificacao.ts",
+   "src/hooks/useResumoComplianceESocial.ts",
    "src/hooks/useVinculos.ts",
-   "src/i18n/useTranslation.ts",
    "src/providers/index.ts",
    "src/providers/ThemeProvider.tsx",
    "src/services/metabaseService.ts"
   ],
   "edges": [
    "adiantamento-salarial",
+   "admin-usuarios",
    "admissao-publica",
    "alertas-preditivos",
    "assinaturaDigital",
-   "assistente-ia",
-   "auditoria",
    "backup",
    "cache",
    "calcular-13-salario",
-   "calcular-ferias",
-   "calcular-provisoes",
    "cnab-remessa",
    "consultarCEP",
    "consultarCNPJ",
    "criptografia",
    "dctfweb",
    "disparo-webhooks",
-   "distribuir-holerites",
    "emprestimo-consignado",
    "exportacao",
    "fgts-digital",
    "gerar-aej",
    "gerar-afd",
    "gerar-contrato-pdf",
-   "gerar-guias",
    "gerar-ltcat-os",
    "gerar-medida-disciplinar-pdf",
    "gerar-pgr",
    "healthcheck",
    "integracao",
-   "limpeza",
+   "metricas",
    "parse-afdt",
    "pix-lote",
    "process-document-ocr",
@@ -9420,7 +10391,7 @@
    "training-image-dispatch",
    "training-image-generate",
    "validar-biometria",
-   "warmup",
+   "whatsapp-config",
    "whatsapp-send"
   ],
   "servicos": [
@@ -9428,6 +10399,8 @@
    "src/services/relogio/coletoresService.ts",
    "src/services/relogio/espelhosPapelService.ts",
    "src/services/relogio/vinculosService.ts",
+   "src/services/sstProgramaService.ts",
+   "src/services/sstRiscoService.ts",
    "src/services/tabelas/index.ts",
    "src/services/tabelasComplementaresService.ts",
    "src/services/trainingImages/briefing.ts",

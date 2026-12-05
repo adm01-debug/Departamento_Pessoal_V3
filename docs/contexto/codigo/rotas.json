@@ -5,7 +5,7 @@
   "urls": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
-  "itens_menu": 98,
+  "itens_menu": 105,
   "lazy": 108
  },
  "urls": [
@@ -72,12 +72,12 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -87,11 +87,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -99,6 +101,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -111,6 +114,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -127,11 +131,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 74
+   "arquivos_puxados": 75
   },
   {
    "protegida": true,
@@ -249,12 +254,12 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -265,11 +270,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -277,6 +284,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -289,6 +297,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -305,11 +314,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 78
+   "arquivos_puxados": 79
   },
   {
    "protegida": true,
@@ -424,9 +434,9 @@
    ],
    "tabelas": [
     "afdt_divergencias",
-    "colaboradores",
     "empresas",
-    "push_subscriptions"
+    "push_subscriptions",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
@@ -549,13 +559,13 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "exames_agendamentos",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -566,11 +576,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -578,6 +590,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -590,6 +603,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -606,11 +620,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 85
   },
   {
    "protegida": true,
@@ -649,9 +664,9 @@
    ],
    "tabelas": [
     "asos",
-    "colaboradores",
     "empresas",
-    "push_subscriptions"
+    "push_subscriptions",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
@@ -705,10 +720,10 @@
     "useEmpresas"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "push_subscriptions",
-    "sst_cat"
+    "sst_cat",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
@@ -791,12 +806,12 @@
    ],
    "tabelas": [
     "clinicas_partners",
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -806,11 +821,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -818,6 +835,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -830,6 +848,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -846,11 +865,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 85
+   "arquivos_puxados": 86
   },
   {
    "protegida": true,
@@ -887,9 +907,9 @@
     "useEmpresas"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
-    "push_subscriptions"
+    "push_subscriptions",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
@@ -943,14 +963,14 @@
     "useEmpresas"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "epis",
     "epis_entregas",
     "epis_fichas",
     "epis_fichas_assinaturas",
     "epis_fichas_itens",
-    "push_subscriptions"
+    "push_subscriptions",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
@@ -966,7 +986,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 43
+   "arquivos_puxados": 46
   },
   {
    "protegida": true,
@@ -1004,11 +1024,11 @@
     "useEmpresas"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "push_subscriptions",
     "sst_extintores",
-    "sst_extintores_inspecoes"
+    "sst_extintores_inspecoes",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
@@ -1064,10 +1084,10 @@
     "usePiiMask"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "push_subscriptions",
-    "sst_regimento_documentos"
+    "sst_regimento_documentos",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
@@ -1122,7 +1142,7 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 22
+   "arquivos_puxados": 23
   },
   {
    "protegida": true,
@@ -1233,7 +1253,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -1408,7 +1427,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -1487,6 +1505,7 @@
     "ajustes_ponto",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -1550,7 +1569,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -1594,6 +1612,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -1623,6 +1642,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_alertas_compensacao",
@@ -1654,6 +1674,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "admissao_anexar_documento_rh",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
@@ -1688,13 +1709,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -1703,6 +1727,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -1719,6 +1744,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -1726,6 +1752,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -1740,11 +1767,12 @@
     "main",
     "progressbar",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 272
+   "arquivos_puxados": 282
   },
   {
    "protegida": true,
@@ -1823,7 +1851,6 @@
    "tabelas": [
     "afastamentos",
     "cid10",
-    "colaboradores",
     "config_afastamentos",
     "documentos_afastamento",
     "empresas",
@@ -1832,6 +1859,7 @@
     "periodos_aquisitivos",
     "prorrogacoes_afastamento",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -1842,11 +1870,13 @@
     "log_frontend_error",
     "record_pii_access",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -1854,6 +1884,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -1866,6 +1897,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -1883,11 +1915,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 122
   },
   {
    "protegida": false,
@@ -1906,11 +1939,14 @@
    "hooks": [
     "useEffect",
     "useMemo",
+    "useNoReferrer",
     "useReducedMotion",
     "useSearchParams",
     "useState"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useNoReferrer"
+   ],
    "tabelas": [],
    "rpcs": [
     "contrato_assinar_por_token",
@@ -1924,7 +1960,7 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 19
+   "arquivos_puxados": 20
   },
   {
    "protegida": true,
@@ -1975,6 +2011,7 @@
     "admissoes",
     "afastamentos",
     "ajustes_ponto",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -2062,6 +2099,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -2083,6 +2121,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "vw_alertas_compensacao",
     "vw_alertas_rh",
     "vw_banco_horas_saldo",
@@ -2111,6 +2150,7 @@
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
+    "admissao_anexar_documento_rh",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
     "claim_admission_esocial_event",
@@ -2144,13 +2184,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -2159,6 +2202,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -2175,12 +2219,14 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [],
@@ -2188,7 +2234,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 150
+   "arquivos_puxados": 155
   },
   {
    "protegida": true,
@@ -2253,12 +2299,12 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -2268,11 +2314,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -2280,6 +2328,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -2292,6 +2341,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -2309,11 +2359,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 82
+   "arquivos_puxados": 83
   },
   {
    "protegida": true,
@@ -2381,12 +2432,12 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -2399,11 +2450,13 @@
     "log_frontend_error",
     "record_pii_access",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -2411,6 +2464,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -2423,6 +2477,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -2434,16 +2489,18 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "banner",
     "list",
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 92
+   "arquivos_puxados": 94
   },
   {
    "protegida": true,
@@ -2582,7 +2639,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -2760,7 +2816,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -2842,6 +2897,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -2892,7 +2948,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -2934,6 +2989,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -2959,6 +3015,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -3005,13 +3062,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -3020,6 +3080,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -3035,6 +3096,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -3042,6 +3104,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -3065,7 +3128,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 331
+   "arquivos_puxados": 332
   },
   {
    "protegida": true,
@@ -3098,7 +3161,6 @@
    ],
    "tabelas": [
     "ciclos_avaliacao",
-    "colaboradores",
     "competencias_config",
     "empresas",
     "feedbacks_360",
@@ -3108,6 +3170,7 @@
     "metas_okrs",
     "pdi_plano_desenvolvimento",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "vw_feedbacks_360_versao"
    ],
    "rpcs": [
@@ -3132,7 +3195,7 @@
     "status",
     "user"
    ],
-   "arquivos_puxados": 49
+   "arquivos_puxados": 50
   },
   {
    "protegida": true,
@@ -3198,12 +3261,12 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -3214,11 +3277,13 @@
     "log_frontend_error",
     "record_pii_access",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -3226,6 +3291,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -3238,6 +3304,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -3254,11 +3321,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 82
+   "arquivos_puxados": 83
   },
   {
    "protegida": true,
@@ -3367,7 +3435,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -3539,7 +3606,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -3617,6 +3683,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -3667,7 +3734,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -3709,6 +3775,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -3734,6 +3801,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -3780,13 +3848,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -3795,6 +3866,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -3810,6 +3882,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -3817,6 +3890,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -3825,6 +3899,7 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "banner",
     "group",
     "img",
@@ -3832,11 +3907,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 261
+   "arquivos_puxados": 264
   },
   {
    "protegida": true,
@@ -3902,6 +3978,7 @@
    ],
    "tabelas": [
     "afastamentos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -3962,6 +4039,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -3978,6 +4056,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "versao_banco",
     "vw_feedbacks_360_versao",
     "webhook_logs",
@@ -4016,6 +4095,7 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
     "validar_potencial_avaliacao"
@@ -4023,6 +4103,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -4031,6 +4112,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -4044,6 +4126,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -4061,11 +4144,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 159
+   "arquivos_puxados": 166
   },
   {
    "protegida": true,
@@ -4133,12 +4217,12 @@
    ],
    "tabelas": [
     "beneficios_colaborador",
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -4148,11 +4232,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -4160,6 +4246,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -4172,6 +4259,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -4188,11 +4276,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 93
+   "arquivos_puxados": 94
   },
   {
    "protegida": true,
@@ -4260,12 +4349,12 @@
    ],
    "tabelas": [
     "beneficios_colaborador",
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -4275,11 +4364,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -4287,6 +4378,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -4299,6 +4391,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -4315,11 +4408,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 93
+   "arquivos_puxados": 94
   },
   {
    "protegida": true,
@@ -4396,6 +4490,7 @@
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -4408,11 +4503,13 @@
     "log_frontend_error",
     "record_pii_access",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -4420,6 +4517,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -4432,6 +4530,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -4449,11 +4548,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 93
+   "arquivos_puxados": 94
   },
   {
    "protegida": true,
@@ -4561,7 +4661,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -4730,7 +4829,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -4807,6 +4905,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -4857,7 +4956,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -4899,6 +4997,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -4924,6 +5023,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -4970,13 +5070,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -4985,6 +5088,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -5000,6 +5104,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -5007,6 +5112,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -5020,11 +5126,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 223
+   "arquivos_puxados": 228
   },
   {
    "protegida": true,
@@ -5091,12 +5198,12 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -5106,11 +5213,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -5118,6 +5227,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -5130,6 +5240,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -5147,11 +5258,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 103
+   "arquivos_puxados": 104
   },
   {
    "protegida": true,
@@ -5229,7 +5341,6 @@
    ],
    "tabelas": [
     "cargos",
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
@@ -5240,6 +5351,7 @@
     "pcs_planos",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -5253,11 +5365,13 @@
     "pcs_grades_mercado",
     "pcs_simular_impacto",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -5265,6 +5379,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -5277,6 +5392,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -5293,11 +5409,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 98
   },
   {
    "protegida": true,
@@ -5405,7 +5522,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -5574,7 +5690,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -5651,6 +5766,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -5701,7 +5817,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -5743,6 +5858,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -5768,6 +5884,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -5814,13 +5931,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -5829,6 +5949,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -5844,6 +5965,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -5851,6 +5973,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -5864,11 +5987,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 225
+   "arquivos_puxados": 231
   },
   {
    "protegida": false,
@@ -5886,10 +6010,13 @@
    "redireciona": null,
    "hooks": [
     "useEffect",
+    "useNoReferrer",
     "useSearchParams",
     "useState"
    ],
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useNoReferrer"
+   ],
    "tabelas": [],
    "rpcs": [
     "log_frontend_error",
@@ -5902,11 +6029,12 @@
    "papeis": [
     "alert"
    ],
-   "arquivos_puxados": 15
+   "arquivos_puxados": 16
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -5983,12 +6111,12 @@
     "useVinculosResumo"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -5999,11 +6127,13 @@
     "log_frontend_error",
     "record_pii_access",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -6011,6 +6141,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -6023,6 +6154,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -6041,15 +6173,17 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 118
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -6156,7 +6290,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -6345,7 +6478,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -6435,6 +6567,7 @@
     "ajustes_ponto",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -6497,7 +6630,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -6543,6 +6675,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -6576,6 +6709,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_alertas_compensacao",
@@ -6638,13 +6772,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -6653,6 +6790,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -6668,6 +6806,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -6675,6 +6814,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -6696,11 +6836,12 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 359
+   "arquivos_puxados": 369
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -6804,7 +6945,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -6975,7 +7115,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -7053,6 +7192,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -7103,7 +7243,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -7145,6 +7284,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -7170,6 +7310,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -7217,13 +7358,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -7232,6 +7376,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "consultarCEP",
     "criptografia",
     "enviar-email-admissao",
@@ -7248,6 +7393,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -7255,6 +7401,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -7268,15 +7415,17 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 239
+   "arquivos_puxados": 244
   },
   {
    "protegida": true,
    "wrappers": [
+    "PermissionRoute",
     "LazyPage"
    ],
    "pai": "/",
@@ -7380,7 +7529,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -7551,7 +7699,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -7629,6 +7776,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -7679,7 +7827,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -7721,6 +7868,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -7746,6 +7894,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -7793,13 +7942,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -7808,6 +7960,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "consultarCEP",
     "criptografia",
     "enviar-email-admissao",
@@ -7824,6 +7977,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -7831,6 +7985,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -7844,11 +7999,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 239
+   "arquivos_puxados": 244
   },
   {
    "protegida": true,
@@ -7956,7 +8112,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -8125,7 +8280,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -8202,6 +8356,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -8252,7 +8407,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -8294,6 +8448,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -8319,6 +8474,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -8365,13 +8521,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -8380,6 +8539,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -8395,6 +8555,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -8402,6 +8563,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -8416,11 +8578,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 228
+   "arquivos_puxados": 234
   },
   {
    "protegida": true,
@@ -8529,7 +8692,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -8571,6 +8733,7 @@
     "usePonto",
     "usePontoOffline",
     "usePontosAbertos",
+    "usePreferenciasNotificacao",
     "usePrefersDarkMode",
     "usePrefersReducedMotion",
     "useProrrogacoesAfastamento",
@@ -8700,7 +8863,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -8738,6 +8900,7 @@
     "usePonto",
     "usePontoOffline",
     "usePontosAbertos",
+    "usePreferenciasNotificacao",
     "usePrefersDarkMode",
     "usePrefersReducedMotion",
     "useProrrogacoesAfastamento",
@@ -8779,6 +8942,7 @@
     "ajustes_ponto",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -8842,7 +9006,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -8889,10 +9052,12 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
     "pontos_abertos",
+    "portal_notificacoes_settings",
     "profiles",
     "prorrogacoes_afastamento",
     "provisoes_mensais",
@@ -8919,6 +9084,7 @@
     "trilhas_cursos",
     "turnos",
     "user_mfa",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_alertas_compensacao",
@@ -8952,6 +9118,7 @@
    "rpcs": [
     "admin_associar_usuario_empresa",
     "admin_list_user_roles",
+    "admin_remove_user_role",
     "admin_set_user_role",
     "aplicar_medida_folha_ponto",
     "aprovar_despesa",
@@ -8984,13 +9151,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -8999,6 +9169,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -9014,6 +9185,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -9021,6 +9193,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -9029,18 +9202,20 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "banner",
     "coordenador",
     "list",
     "listitem",
     "main",
     "rh",
+    "status",
     "supervisor",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 255
+   "arquivos_puxados": 265
   },
   {
    "protegida": true,
@@ -9086,12 +9261,12 @@
     "useEmpresas"
    ],
    "tabelas": [
-    "colaboradores",
     "contrato_templates",
     "contrato_token_eventos",
     "contratos_gerados",
     "empresas",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "v_contrato_token_timeline",
     "v_contratos_assinatura_kpi",
     "v_contratos_tokens_pendentes",
@@ -9115,7 +9290,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 41
+   "arquivos_puxados": 42
   },
   {
    "protegida": true,
@@ -9181,6 +9356,7 @@
    ],
    "tabelas": [
     "afastamentos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -9240,6 +9416,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -9256,6 +9433,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "versao_banco",
     "vw_feedbacks_360_versao",
     "webhook_logs",
@@ -9294,6 +9472,7 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
     "validar_potencial_avaliacao"
@@ -9301,6 +9480,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -9309,6 +9489,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -9322,6 +9503,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -9339,11 +9521,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 152
+   "arquivos_puxados": 158
   },
   {
    "protegida": true,
@@ -9451,7 +9634,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -9620,7 +9802,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -9697,6 +9878,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -9750,7 +9932,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -9792,6 +9973,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -9817,6 +9999,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -9863,13 +10046,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -9878,6 +10064,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -9893,6 +10080,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -9900,6 +10088,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -9913,11 +10102,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 228
+   "arquivos_puxados": 233
   },
   {
    "protegida": false,
@@ -9972,7 +10162,8 @@
     "fail_admission_esocial_event",
     "get_admissao_por_token",
     "log_frontend_error",
-    "registrar_auditoria"
+    "registrar_auditoria",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "admissao-publica",
@@ -9980,12 +10171,13 @@
     "enviar-email-admissao",
     "enviar-esocial",
     "upload-certificado",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [],
    "flags": [],
    "papeis": [],
-   "arquivos_puxados": 44
+   "arquivos_puxados": 46
   },
   {
    "protegida": true,
@@ -10025,12 +10217,12 @@
     "useSyncedState"
    ],
    "tabelas": [
-    "colaboradores",
     "contrato_templates",
     "contrato_token_eventos",
     "contratos_gerados",
     "empresas",
-    "push_subscriptions"
+    "push_subscriptions",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
@@ -10049,9 +10241,10 @@
    "canais_realtime": [],
    "flags": [],
    "papeis": [
+    "alert",
     "user"
    ],
-   "arquivos_puxados": 35
+   "arquivos_puxados": 36
   },
   {
    "protegida": true,
@@ -10160,7 +10353,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -10329,7 +10521,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -10406,6 +10597,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -10456,7 +10648,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -10498,6 +10689,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -10523,6 +10715,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -10569,13 +10762,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -10584,6 +10780,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -10599,6 +10796,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -10606,6 +10804,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -10614,16 +10813,18 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "banner",
     "list",
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 225
+   "arquivos_puxados": 231
   },
   {
    "protegida": true,
@@ -10731,7 +10932,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -10900,7 +11100,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -10977,6 +11176,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -11029,7 +11229,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -11071,6 +11270,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -11096,6 +11296,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -11142,13 +11343,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -11157,6 +11361,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -11172,6 +11377,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -11179,6 +11385,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -11192,11 +11399,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 227
+   "arquivos_puxados": 233
   },
   {
    "protegida": true,
@@ -11219,13 +11427,16 @@
     "useEffect",
     "useEmpresaStore",
     "useEmpresas",
+    "useEntradaCascataDashboard",
     "useExecutiveKPIs",
     "useInView",
+    "useLayoutEffect",
     "useMemo",
     "useMorningBriefing",
     "useMovimentoReduzido",
     "useMutation",
     "useNavigate",
+    "useNotificacoes",
     "usePendencias",
     "usePontoMelhorado",
     "useQuery",
@@ -11245,9 +11456,11 @@
     "useAuth",
     "useEmpresaStore",
     "useEmpresas",
+    "useEntradaCascataDashboard",
     "useExecutiveKPIs",
     "useMorningBriefing",
     "useMovimentoReduzido",
+    "useNotificacoes",
     "usePendencias",
     "usePontoMelhorado",
     "useRealTimeSubscription",
@@ -11268,7 +11481,6 @@
     "bitrix24_config",
     "bitrix24_sync_logs",
     "colaborador_beneficios",
-    "colaboradores",
     "config_afastamentos",
     "desligamentos",
     "documento_templates",
@@ -11297,6 +11509,7 @@
     "onboarding_template_tarefas",
     "onboarding_templates",
     "pendencias",
+    "periodos_aquisitivos",
     "periodos_ponto",
     "personnel_budget",
     "push_subscriptions",
@@ -11306,6 +11519,7 @@
     "seguros_colaboradores",
     "solicitacoes_ajuste_ponto",
     "treinamento_participantes",
+    "v_colaboradores_pii_projetada",
     "versao_banco",
     "vw_alertas_compensacao",
     "vw_alertas_rh",
@@ -11337,6 +11551,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "alertas-preditivos",
     "assinaturaDigital",
@@ -11345,6 +11560,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -11357,6 +11573,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -11372,7 +11589,7 @@
     "rh",
     "user"
    ],
-   "arquivos_puxados": 98
+   "arquivos_puxados": 106
   },
   {
    "protegida": true,
@@ -11393,16 +11610,22 @@
     "useAuth",
     "useBackGesture",
     "useCallback",
+    "useCargos",
+    "useColaboradores",
     "useContext",
     "useDebounce",
+    "useDepartamentos",
     "useEffect",
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
+    "useEntradaCardConcluida",
+    "useEntradaCascataDashboard",
     "useExecutiveKPIs",
     "useGrupo",
     "useGuidedTour",
     "useInView",
+    "useLayoutEffect",
     "useLocation",
     "useMemo",
     "useMovimentoReduzido",
@@ -11420,6 +11643,7 @@
     "useRealTimeSubscription",
     "useReducedMotion",
     "useRef",
+    "useResumoComplianceESocial",
     "useState",
     "useStrategicFinancials",
     "useSystemHealth",
@@ -11431,10 +11655,15 @@
     "useAlertasPreditivos",
     "useAuth",
     "useBackGesture",
+    "useCargos",
+    "useColaboradores",
     "useDebounce",
+    "useDepartamentos",
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
+    "useEntradaCardConcluida",
+    "useEntradaCascataDashboard",
     "useExecutiveKPIs",
     "useGrupo",
     "useGuidedTour",
@@ -11447,6 +11676,7 @@
     "usePiiMask",
     "usePontoMelhorado",
     "useRealTimeSubscription",
+    "useResumoComplianceESocial",
     "useStrategicFinancials",
     "useSystemHealth",
     "useTheme",
@@ -11461,7 +11691,6 @@
     "bitrix24_config",
     "bitrix24_sync_logs",
     "colaborador_beneficios",
-    "colaboradores",
     "config_afastamentos",
     "conformidade_ponto_logs",
     "desligamentos",
@@ -11471,6 +11700,7 @@
     "documentos_assinatura",
     "documentos_colaborador",
     "empresas",
+    "esocial_eventos",
     "esocial_lotes",
     "eventos_variaveis",
     "ferias",
@@ -11498,7 +11728,9 @@
     "saved_filters",
     "seguros_colaboradores",
     "solicitacoes_ajuste_ponto",
+    "times",
     "treinamento_participantes",
+    "v_colaboradores_pii_projetada",
     "versao_banco",
     "vw_alertas_compensacao",
     "vw_alertas_rh",
@@ -11528,11 +11760,13 @@
     "log_frontend_error",
     "record_pii_access",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "alertas-preditivos",
     "assinaturaDigital",
@@ -11541,6 +11775,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -11553,6 +11788,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -11568,15 +11804,17 @@
     "admin",
     "alert",
     "banner",
+    "img",
     "list",
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 132
+   "arquivos_puxados": 161
   },
   {
    "protegida": true,
@@ -11645,12 +11883,12 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -11660,11 +11898,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -11672,6 +11912,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -11684,6 +11925,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -11701,11 +11943,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 102
+   "arquivos_puxados": 103
   },
   {
    "protegida": true,
@@ -11813,7 +12056,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -11833,6 +12075,7 @@
     "useJornadaHorarios",
     "useLocaisTrabalho",
     "useLocation",
+    "useMargemConsignavel",
     "useMediaQuery",
     "useMedidasDisciplinares",
     "useMedidasDisciplinaresColaborador",
@@ -11982,7 +12225,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -12001,6 +12243,7 @@
     "useIsMobile",
     "useJornadaHorarios",
     "useLocaisTrabalho",
+    "useMargemConsignavel",
     "useMediaQuery",
     "useMedidasDisciplinares",
     "useMedidasDisciplinaresColaborador",
@@ -12060,6 +12303,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -12111,7 +12355,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -12153,6 +12396,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -12178,6 +12422,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -12224,13 +12469,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -12239,6 +12487,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -12254,6 +12503,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -12261,6 +12511,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -12274,11 +12525,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 233
+   "arquivos_puxados": 243
   },
   {
    "protegida": true,
@@ -12379,7 +12631,6 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "dependentes",
     "desligamentos",
     "empresas",
@@ -12388,6 +12639,7 @@
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "verbas_rescisorias",
     "versao_banco"
    ],
@@ -12402,11 +12654,13 @@
     "log_frontend_error",
     "record_pii_access",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -12414,6 +12668,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -12427,6 +12682,7 @@
     "metricas",
     "notificacao",
     "pagar-desligamento",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -12444,11 +12700,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 149
+   "arquivos_puxados": 153
   },
   {
    "protegida": true,
@@ -12556,7 +12813,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -12725,7 +12981,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -12802,6 +13057,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -12852,7 +13108,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -12894,6 +13149,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -12919,6 +13175,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -12965,13 +13222,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -12980,6 +13240,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -12995,6 +13256,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -13002,6 +13264,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -13015,11 +13278,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 227
+   "arquivos_puxados": 233
   },
   {
    "protegida": true,
@@ -13088,6 +13352,7 @@
    ],
    "tabelas": [
     "afastamentos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -13148,6 +13413,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -13164,6 +13430,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "versao_banco",
     "vw_feedbacks_360_versao",
     "webhook_logs",
@@ -13202,6 +13469,7 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
     "validar_potencial_avaliacao"
@@ -13209,6 +13477,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -13217,6 +13486,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -13230,6 +13500,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -13247,11 +13518,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 159
+   "arquivos_puxados": 167
   },
   {
    "protegida": true,
@@ -13318,12 +13590,12 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -13333,11 +13605,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -13345,6 +13619,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -13357,6 +13632,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -13374,11 +13650,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 96
+   "arquivos_puxados": 97
   },
   {
    "protegida": true,
@@ -13449,6 +13726,7 @@
    ],
    "tabelas": [
     "afastamentos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -13508,6 +13786,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -13524,6 +13803,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "versao_banco",
     "vw_feedbacks_360_versao",
     "webhook_logs",
@@ -13562,6 +13842,7 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
     "validar_potencial_avaliacao"
@@ -13569,6 +13850,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -13577,6 +13859,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "consultarCEP",
     "consultarCNPJ",
     "criptografia",
@@ -13592,6 +13875,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -13609,11 +13893,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 182
+   "arquivos_puxados": 189
   },
   {
    "protegida": true,
@@ -13684,6 +13969,7 @@
    ],
    "tabelas": [
     "afastamentos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -13743,6 +14029,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -13759,6 +14046,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "versao_banco",
     "vw_feedbacks_360_versao",
     "webhook_logs",
@@ -13797,6 +14085,7 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
     "validar_potencial_avaliacao"
@@ -13804,6 +14093,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -13812,6 +14102,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "consultarCEP",
     "consultarCNPJ",
     "criptografia",
@@ -13827,6 +14118,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -13844,11 +14136,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 182
+   "arquivos_puxados": 189
   },
   {
    "protegida": true,
@@ -13956,7 +14249,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -14125,7 +14417,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -14202,6 +14493,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -14252,7 +14544,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -14294,6 +14585,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -14319,6 +14611,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -14365,13 +14658,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -14380,6 +14676,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -14395,6 +14692,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -14402,6 +14700,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -14415,11 +14714,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 234
+   "arquivos_puxados": 239
   },
   {
    "protegida": true,
@@ -14527,7 +14827,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -14696,7 +14995,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -14773,6 +15071,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -14824,7 +15123,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -14866,6 +15164,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -14891,6 +15190,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -14937,13 +15237,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -14952,6 +15255,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -14967,6 +15271,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -14974,6 +15279,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -14987,11 +15293,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 225
+   "arquivos_puxados": 231
   },
   {
    "protegida": true,
@@ -15061,7 +15368,6 @@
    ],
    "tabelas": [
     "certificados_digitais",
-    "colaboradores",
     "configuracoes_esocial",
     "empresas",
     "esocial_eventos",
@@ -15071,6 +15377,7 @@
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -15084,11 +15391,13 @@
     "log_frontend_error",
     "record_pii_access",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -15096,6 +15405,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-esocial",
     "enviar-relatorio",
@@ -15109,6 +15419,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -15126,11 +15437,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 124
+   "arquivos_puxados": 127
   },
   {
    "protegida": true,
@@ -15238,7 +15550,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -15407,7 +15718,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -15484,6 +15794,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -15535,7 +15846,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -15577,6 +15887,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -15602,6 +15913,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -15648,13 +15960,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -15663,6 +15978,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -15678,6 +15994,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -15685,6 +16002,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -15698,11 +16016,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 233
+   "arquivos_puxados": 238
   },
   {
    "protegida": true,
@@ -15810,7 +16129,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -15979,7 +16297,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -16056,6 +16373,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -16106,7 +16424,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -16148,6 +16465,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -16173,6 +16491,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -16219,13 +16538,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -16234,6 +16556,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -16249,6 +16572,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -16256,6 +16580,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -16269,11 +16594,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 227
+   "arquivos_puxados": 233
   },
   {
    "protegida": true,
@@ -16338,13 +16664,13 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "feriados",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -16354,11 +16680,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -16366,6 +16694,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -16378,6 +16707,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -16394,11 +16724,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 85
   },
   {
    "protegida": true,
@@ -16510,7 +16841,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacao",
     "useFeriasAprovacoes",
@@ -16689,7 +17019,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacao",
     "useFeriasAprovacoes",
@@ -16771,6 +17100,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -16821,7 +17151,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -16864,6 +17193,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -16890,6 +17220,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "v_ferias_alerta_pagamento_d2",
     "v_ferias_folha_reconciliacao",
     "valores_campos_customizados",
@@ -16941,14 +17272,17 @@
     "registrar_comunicado_ferias_coletivas",
     "registrar_pagamento_ferias",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "solicitar_adiantamento_13_ferias",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -16957,6 +17291,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -16972,6 +17307,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -16979,6 +17315,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -16998,7 +17335,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 269
+   "arquivos_puxados": 277
   },
   {
    "protegida": true,
@@ -17047,11 +17384,11 @@
     "useProgramacaoMutations"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias_programacao",
     "periodos_aquisitivos",
-    "push_subscriptions"
+    "push_subscriptions",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
@@ -17076,7 +17413,7 @@
     "rh",
     "user"
    ],
-   "arquivos_puxados": 54
+   "arquivos_puxados": 57
   },
   {
    "protegida": true,
@@ -17142,6 +17479,7 @@
    ],
    "tabelas": [
     "afastamentos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -17201,6 +17539,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -17217,6 +17556,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "versao_banco",
     "vw_feedbacks_360_versao",
     "webhook_logs",
@@ -17255,6 +17595,7 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
     "validar_potencial_avaliacao"
@@ -17262,6 +17603,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -17270,6 +17612,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -17283,6 +17626,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -17300,11 +17644,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 156
+   "arquivos_puxados": 162
   },
   {
    "protegida": true,
@@ -17381,6 +17726,7 @@
    ],
    "tabelas": [
     "adiantamentos_salariais",
+    "auditoria",
     "beneficios_colaborador",
     "cnab_configuracoes",
     "cnab_itens",
@@ -17401,10 +17747,12 @@
     "notificacoes",
     "pensoes",
     "periodos_aquisitivos",
+    "pix_itens",
     "pix_lotes",
     "push_subscriptions",
     "registros_ponto",
     "rubricas_folha",
+    "v_colaboradores_pii_projetada",
     "vales_alimentacao",
     "vales_transporte",
     "versao_banco"
@@ -17417,11 +17765,13 @@
     "log_frontend_error",
     "next_cnab_sequencial",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -17429,6 +17779,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -17442,6 +17793,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -17459,11 +17811,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 128
   },
   {
    "protegida": true,
@@ -17574,7 +17927,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -17750,7 +18102,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -17830,6 +18181,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -17928,6 +18280,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -17955,6 +18308,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "vales_alimentacao",
     "vales_transporte",
     "valores_campos_customizados",
@@ -18003,13 +18357,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -18019,6 +18376,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -18035,6 +18393,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -18043,6 +18402,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -18056,11 +18416,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 270
+   "arquivos_puxados": 280
   },
   {
    "protegida": true,
@@ -18125,12 +18486,12 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco",
     "vw_folha_compliance"
    ],
@@ -18142,11 +18503,13 @@
     "log_frontend_error",
     "record_pii_access",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -18154,12 +18517,12 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
     "external-db-bridge",
     "fgts-digital",
-    "folha-metrics",
     "gerar-guias",
     "gerar-holerite",
     "healthcheck",
@@ -18167,6 +18530,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -18183,11 +18547,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 86
+   "arquivos_puxados": 87
   },
   {
    "protegida": true,
@@ -18252,12 +18617,12 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -18268,11 +18633,13 @@
     "log_frontend_error",
     "record_pii_access",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -18280,6 +18647,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -18292,6 +18660,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -18308,11 +18677,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 81
+   "arquivos_puxados": 82
   },
   {
    "protegida": true,
@@ -18378,7 +18748,6 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "folha_itens",
@@ -18387,6 +18756,7 @@
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -18397,11 +18767,13 @@
     "log_frontend_error",
     "record_pii_access",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -18409,6 +18781,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "distribuir-holerites",
     "enviar-relatorio",
@@ -18422,6 +18795,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -18433,16 +18807,18 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "banner",
     "list",
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 90
   },
   {
    "protegida": true,
@@ -18472,7 +18848,6 @@
     "useGrupo",
     "useGuidedTour",
     "useHorasExtras",
-    "useInView",
     "useLocation",
     "useMemo",
     "useMovimentoReduzido",
@@ -18514,13 +18889,13 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
     "solicitacoes_hora_extra",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -18531,11 +18906,13 @@
     "log_frontend_error",
     "record_pii_access",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -18543,6 +18920,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -18555,6 +18933,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -18571,11 +18950,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
@@ -18648,6 +19028,7 @@
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -18657,11 +19038,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -18669,6 +19052,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -18681,6 +19065,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -18697,11 +19082,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 86
+   "arquivos_puxados": 89
   },
   {
    "protegida": true,
@@ -18768,12 +19154,12 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -18784,11 +19170,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -18796,6 +19184,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -18808,6 +19197,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -18824,11 +19214,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 81
+   "arquivos_puxados": 82
   },
   {
    "protegida": true,
@@ -18911,7 +19302,6 @@
     "cnab_configuracoes",
     "cnab_remessas",
     "colaborador_beneficios",
-    "colaboradores",
     "config_afastamentos",
     "documento_templates",
     "documentos_admissao",
@@ -18946,6 +19336,7 @@
     "saved_filters",
     "seguros_colaboradores",
     "treinamento_participantes",
+    "v_colaboradores_pii_projetada",
     "versao_banco",
     "vw_alertas_compensacao",
     "vw_alertas_rh",
@@ -18980,12 +19371,15 @@
     "log_frontend_error",
     "registrar_auditoria",
     "revogar_coletor_ponto",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
-    "vincular_funcionario_relogio"
+    "vincular_funcionario_relogio",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -18993,6 +19387,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -19005,10 +19400,12 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
     "sincronizar-bitrix",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -19029,7 +19426,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 111
+   "arquivos_puxados": 112
   },
   {
    "protegida": true,
@@ -19137,7 +19534,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -19306,7 +19702,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -19383,6 +19778,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -19433,7 +19829,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -19475,6 +19870,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -19500,6 +19896,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -19546,13 +19943,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -19561,6 +19961,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -19576,6 +19977,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -19583,6 +19985,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -19596,11 +19999,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 225
+   "arquivos_puxados": 231
   },
   {
    "protegida": true,
@@ -19709,7 +20113,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -19878,7 +20281,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -19955,6 +20357,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -20005,7 +20408,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -20048,6 +20450,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -20073,6 +20476,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -20119,13 +20523,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -20134,6 +20541,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -20149,6 +20557,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -20156,6 +20565,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -20169,11 +20579,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 224
+   "arquivos_puxados": 230
   },
   {
    "protegida": true,
@@ -20240,12 +20651,12 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -20255,11 +20666,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -20267,6 +20680,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -20279,6 +20693,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -20296,11 +20711,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 97
+   "arquivos_puxados": 100
   },
   {
    "protegida": false,
@@ -20334,9 +20750,9 @@
     "useSyncedState"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
-    "push_subscriptions"
+    "push_subscriptions",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
     "get_user_roles",
@@ -20459,7 +20875,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -20628,7 +21043,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -20705,6 +21119,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -20755,7 +21170,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -20798,6 +21212,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -20823,6 +21238,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -20869,13 +21285,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -20884,6 +21303,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -20899,6 +21319,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -20906,6 +21327,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -20919,11 +21341,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 224
+   "arquivos_puxados": 230
   },
   {
    "protegida": true,
@@ -21033,7 +21456,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -21204,7 +21626,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -21281,6 +21702,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -21331,7 +21753,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -21373,6 +21794,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -21398,6 +21820,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -21445,13 +21868,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -21460,6 +21886,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -21475,6 +21902,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -21482,6 +21910,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -21496,11 +21925,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 243
+   "arquivos_puxados": 252
   },
   {
    "protegida": true,
@@ -21608,7 +22038,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -21777,7 +22206,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -21854,6 +22282,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -21906,7 +22335,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -21948,6 +22376,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -21975,6 +22404,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -22021,13 +22451,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -22036,6 +22469,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -22051,6 +22485,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -22058,6 +22493,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -22071,11 +22507,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 227
+   "arquivos_puxados": 232
   },
   {
    "protegida": true,
@@ -22140,13 +22577,13 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "historico_alertas",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -22156,11 +22593,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -22168,6 +22607,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -22180,6 +22620,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -22197,11 +22638,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 85
+   "arquivos_puxados": 88
   },
   {
    "protegida": true,
@@ -22309,7 +22751,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -22478,7 +22919,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -22555,6 +22995,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -22606,7 +23047,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -22651,6 +23091,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -22678,6 +23119,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -22724,13 +23166,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -22739,6 +23184,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -22754,6 +23200,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -22761,6 +23208,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -22774,11 +23222,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 235
+   "arquivos_puxados": 240
   },
   {
    "protegida": true,
@@ -22856,7 +23305,6 @@
    ],
    "tabelas": [
     "admissoes",
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
@@ -22865,6 +23313,7 @@
     "profiles",
     "push_subscriptions",
     "tarefas_onboarding",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -22874,11 +23323,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -22886,6 +23337,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -22898,6 +23350,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -22921,7 +23374,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 106
+   "arquivos_puxados": 108
   },
   {
    "protegida": true,
@@ -22989,13 +23442,13 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "departamentos",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -23005,11 +23458,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -23017,6 +23472,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -23029,6 +23485,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -23046,11 +23503,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 99
+   "arquivos_puxados": 101
   },
   {
    "protegida": true,
@@ -23115,7 +23573,6 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "folhas_pagamento",
@@ -23123,6 +23580,7 @@
     "periodos_aquisitivos",
     "provisoes_mensais",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -23133,11 +23591,13 @@
     "log_frontend_error",
     "record_pii_access",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -23145,6 +23605,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -23157,6 +23618,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -23173,11 +23635,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 82
+   "arquivos_puxados": 84
   },
   {
    "protegida": true,
@@ -23285,7 +23748,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -23454,7 +23916,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -23531,6 +23992,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -23581,7 +24043,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -23624,6 +24085,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -23649,6 +24111,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -23695,13 +24158,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -23710,6 +24176,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -23725,6 +24192,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -23732,6 +24200,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -23745,11 +24214,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 225
+   "arquivos_puxados": 231
   },
   {
    "protegida": true,
@@ -23790,6 +24260,7 @@
     "useQueryClient",
     "useReducedMotion",
     "useRef",
+    "useSignedUrl",
     "useState",
     "useSystemHealth",
     "useTheme",
@@ -23809,18 +24280,19 @@
     "useOnMount",
     "usePWA",
     "usePiiMask",
+    "useSignedUrl",
     "useSystemHealth",
     "useTheme",
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "profiles",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -23830,11 +24302,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -23842,6 +24316,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -23854,6 +24329,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -23870,11 +24346,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 87
   },
   {
    "protegida": true,
@@ -23982,7 +24459,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -23997,7 +24473,6 @@
     "useHoleritesColaborador",
     "useHorasExtras",
     "useIdentidadesGenero",
-    "useInView",
     "useIncidentesColaborador",
     "useIsMobile",
     "useJornadaHorarios",
@@ -24153,7 +24628,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -24231,6 +24705,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -24281,7 +24756,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -24323,6 +24797,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -24348,6 +24823,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -24394,13 +24870,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -24409,6 +24888,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -24424,6 +24904,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -24431,6 +24912,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -24444,11 +24926,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 243
+   "arquivos_puxados": 245
   },
   {
    "protegida": true,
@@ -24556,7 +25039,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -24725,7 +25207,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -24803,6 +25284,7 @@
     "ajustes_ponto",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -24863,7 +25345,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -24907,6 +25388,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "planos_saude",
@@ -24938,6 +25420,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_alertas_compensacao",
@@ -25000,13 +25483,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -25015,6 +25501,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -25030,6 +25517,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -25037,6 +25525,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -25050,11 +25539,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 234
+   "arquivos_puxados": 240
   },
   {
    "protegida": true,
@@ -25165,7 +25655,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -25207,6 +25696,7 @@
     "usePeriodoExperiencia",
     "usePeriodosAquisitivos",
     "usePiiMask",
+    "usePodeGerirPonto",
     "usePonto",
     "usePontoGeofencing",
     "usePontoOffline",
@@ -25343,7 +25833,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -25379,6 +25868,7 @@
     "usePeriodoExperiencia",
     "usePeriodosAquisitivos",
     "usePiiMask",
+    "usePodeGerirPonto",
     "usePonto",
     "usePontoGeofencing",
     "usePontoOffline",
@@ -25424,6 +25914,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -25474,7 +25965,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -25517,6 +26007,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -25544,6 +26035,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -25595,14 +26087,17 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
     "validar_potencial_avaliacao",
-    "verificar_espelho_ponto"
+    "verificar_espelho_ponto",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -25611,6 +26106,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -25629,6 +26125,7 @@
     "metricas",
     "notificacao",
     "parse-afdt",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -25636,6 +26133,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -25661,7 +26159,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 307
+   "arquivos_puxados": 318
   },
   {
    "protegida": true,
@@ -25707,7 +26205,8 @@
     "empresas",
     "ponto_auditoria",
     "push_subscriptions",
-    "registros_ponto"
+    "registros_ponto",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
@@ -25768,6 +26267,7 @@
     "usePWA",
     "usePiiMask",
     "usePortalCompleto",
+    "usePreferenciasNotificacao",
     "useQuery",
     "useQueryClient",
     "useReducedMotion",
@@ -25792,12 +26292,14 @@
     "useOnMount",
     "usePWA",
     "usePiiMask",
+    "usePreferenciasNotificacao",
     "useSystemHealth",
     "useTheme",
     "useTranslation"
    ],
    "tabelas": [
     "afastamentos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -25859,6 +26361,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -25879,6 +26382,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "versao_banco",
     "vw_feedbacks_360_versao",
     "webhook_logs",
@@ -25917,6 +26421,7 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sst_regimento_assinar",
     "sugerir_proxima_medida",
@@ -25926,6 +26431,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -25934,6 +26440,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -25947,6 +26454,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -25959,16 +26467,18 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "banner",
     "list",
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 166
+   "arquivos_puxados": 179
   },
   {
    "protegida": true,
@@ -26024,6 +26534,7 @@
     "useContext",
     "useContratacaoDigital",
     "useContratos",
+    "useCrescimentoBarras",
     "useCriarASO",
     "useCriarAnotacao",
     "useCriarCentroCusto",
@@ -26076,7 +26587,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -26201,6 +26711,7 @@
     "useContatosEmergencia",
     "useContratacaoDigital",
     "useContratos",
+    "useCrescimentoBarras",
     "useCriarASO",
     "useCriarAnotacao",
     "useCriarCentroCusto",
@@ -26252,7 +26763,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -26332,6 +26842,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -26382,7 +26893,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -26424,6 +26934,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -26454,6 +26965,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -26500,13 +27012,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -26515,6 +27030,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -26530,6 +27046,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -26537,6 +27054,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -26561,7 +27079,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 273
+   "arquivos_puxados": 285
   },
   {
    "protegida": true,
@@ -26626,13 +27144,13 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "promo_brindes",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -26642,11 +27160,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -26654,6 +27174,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -26666,6 +27187,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -26682,11 +27204,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 85
   },
   {
    "protegida": true,
@@ -26751,7 +27274,6 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
@@ -26760,6 +27282,7 @@
     "push_subscriptions",
     "times",
     "times_brindes",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -26769,11 +27292,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -26781,6 +27306,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -26793,6 +27319,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -26809,11 +27336,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 85
   },
   {
    "protegida": true,
@@ -26880,6 +27408,7 @@
    ],
    "tabelas": [
     "afastamentos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -26939,6 +27468,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -26956,6 +27486,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "versao_banco",
     "vw_feedbacks_360_versao",
     "webhook_logs",
@@ -26994,6 +27525,7 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
     "validar_potencial_avaliacao"
@@ -27001,6 +27533,7 @@
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -27009,6 +27542,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -27022,6 +27556,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -27039,11 +27574,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 154
+   "arquivos_puxados": 161
   },
   {
    "protegida": true,
@@ -27136,6 +27672,7 @@
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
+    "useEntradaCardConcluida",
     "useEntradaKanbanColuna",
     "useEpis",
     "useEpisEntregas",
@@ -27154,7 +27691,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -27164,16 +27700,19 @@
     "useFormacoes",
     "useGrupo",
     "useGuidedTour",
+    "useHighlight",
     "useHistoricoContratos",
     "useHistoricoSalarial",
     "useHoleritesColaborador",
     "useHorasExtras",
     "useId",
     "useIdentidadesGenero",
+    "useImperativeHandle",
     "useInView",
     "useIncidentesColaborador",
     "useIsMobile",
     "useJornadaHorarios",
+    "useLayoutEffect",
     "useLocaisTrabalho",
     "useLocation",
     "useMediaQuery",
@@ -27224,6 +27763,7 @@
     "useServerValidation",
     "useState",
     "useSystemHealth",
+    "useTabs",
     "useTheme",
     "useTimes",
     "useTiposAdmissao",
@@ -27311,6 +27851,7 @@
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
+    "useEntradaCardConcluida",
     "useEntradaKanbanColuna",
     "useEpis",
     "useEpisEntregas",
@@ -27329,7 +27870,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -27339,6 +27879,7 @@
     "useFormacoes",
     "useGrupo",
     "useGuidedTour",
+    "useHighlight",
     "useHistoricoContratos",
     "useHistoricoSalarial",
     "useHoleritesColaborador",
@@ -27385,6 +27926,7 @@
     "useSalvarValorCampoCustomizado",
     "useServerValidation",
     "useSystemHealth",
+    "useTabs",
     "useTheme",
     "useTimes",
     "useTiposAdmissao",
@@ -27407,6 +27949,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -27459,7 +28002,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -27501,6 +28043,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -27529,6 +28072,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "vagas",
     "valores_campos_customizados",
     "versao_banco",
@@ -27576,13 +28120,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -27591,6 +28138,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -27606,6 +28154,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -27613,6 +28162,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -27628,11 +28178,13 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
+    "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 281
+   "arquivos_puxados": 294
   },
   {
    "protegida": true,
@@ -27702,7 +28254,6 @@
    ],
    "tabelas": [
     "admissoes",
-    "colaboradores",
     "desligamentos",
     "empresas",
     "ferias",
@@ -27712,6 +28263,7 @@
     "periodos_aquisitivos",
     "push_subscriptions",
     "relatorios_agendados",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -27724,11 +28276,13 @@
     "log_frontend_error",
     "record_pii_access",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -27736,6 +28290,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -27748,6 +28303,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -27764,11 +28320,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 96
+   "arquivos_puxados": 100
   },
   {
    "protegida": true,
@@ -27876,7 +28433,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -28045,7 +28601,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -28122,6 +28677,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -28172,7 +28728,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -28214,6 +28769,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -28240,6 +28796,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -28286,13 +28843,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -28301,6 +28861,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -28316,6 +28877,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -28323,6 +28885,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -28336,11 +28899,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 226
+   "arquivos_puxados": 232
   },
   {
    "protegida": true,
@@ -28407,7 +28971,6 @@
    ],
    "tabelas": [
     "blocked_ips",
-    "colaboradores",
     "empresas",
     "ferias",
     "geo_blocked_attempts",
@@ -28417,6 +28980,7 @@
     "push_subscriptions",
     "rate_limit_logs",
     "security_alerts",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -28427,12 +28991,14 @@
     "log_frontend_error",
     "registrar_auditoria",
     "resolve_security_alert",
+    "rpc_colaboradores_rh",
     "sec_audit_policies",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -28440,6 +29006,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -28452,6 +29019,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -28468,11 +29036,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 84
   },
   {
    "protegida": true,
@@ -28580,7 +29149,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -28749,7 +29317,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -28827,6 +29394,7 @@
     "ajustes_ponto",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -28887,7 +29455,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -28931,6 +29498,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -28962,6 +29530,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_alertas_compensacao",
@@ -29024,13 +29593,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -29039,6 +29611,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -29054,6 +29627,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -29061,6 +29635,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -29074,11 +29649,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 235
+   "arquivos_puxados": 240
   },
   {
    "protegida": true,
@@ -29186,7 +29762,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -29355,7 +29930,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -29432,6 +30006,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -29482,7 +30057,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -29524,6 +30098,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -29550,6 +30125,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -29596,13 +30172,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -29611,6 +30190,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -29626,6 +30206,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -29633,6 +30214,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -29646,11 +30228,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 224
+   "arquivos_puxados": 230
   },
   {
    "protegida": true,
@@ -29671,6 +30254,7 @@
     "useBackGesture",
     "useCallback",
     "useContext",
+    "useDadosEmpresaNr",
     "useDebounce",
     "useEffect",
     "useEmpresa",
@@ -29678,6 +30262,7 @@
     "useEmpresas",
     "useGrupo",
     "useGuidedTour",
+    "useLocaisTrabalho",
     "useLocation",
     "useMemo",
     "useMutation",
@@ -29691,6 +30276,8 @@
     "useQueryClient",
     "useReducedMotion",
     "useRef",
+    "useSstProgramas",
+    "useSstRiscos",
     "useState",
     "useSystemHealth",
     "useTheme",
@@ -29705,11 +30292,14 @@
     "useEmpresas",
     "useGrupo",
     "useGuidedTour",
+    "useLocaisTrabalho",
     "useNotificacoes",
     "useNotification",
     "useOnMount",
     "usePWA",
     "usePiiMask",
+    "useSstProgramas",
+    "useSstRiscos",
     "useSystemHealth",
     "useTheme",
     "useTranslation"
@@ -29721,12 +30311,14 @@
     "epis",
     "epis_entregas",
     "ferias",
+    "locais_trabalho",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
     "sst_incidentes",
     "sst_programas",
     "sst_riscos_ambientais",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -29737,11 +30329,13 @@
     "log_frontend_error",
     "record_pii_access",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -29749,6 +30343,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -29763,6 +30358,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -29774,16 +30370,18 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "banner",
     "list",
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 103
+   "arquivos_puxados": 116
   },
   {
    "protegida": true,
@@ -29891,7 +30489,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -30060,7 +30657,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -30137,6 +30733,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -30187,7 +30784,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -30229,6 +30825,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -30254,6 +30851,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -30300,13 +30898,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -30315,6 +30916,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -30330,6 +30932,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -30337,6 +30940,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -30350,11 +30954,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 226
+   "arquivos_puxados": 231
   },
   {
    "protegida": true,
@@ -30462,7 +31067,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -30634,7 +31238,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -30713,6 +31316,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -30763,7 +31367,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -30805,6 +31408,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -30832,6 +31436,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -30878,13 +31483,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -30893,6 +31501,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -30908,6 +31517,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -30915,6 +31525,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -30935,12 +31546,13 @@
     "rh",
     "row",
     "rowgroup",
+    "status",
     "tab",
     "table",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 299
+   "arquivos_puxados": 305
   },
   {
    "protegida": true,
@@ -31050,7 +31662,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -31225,7 +31836,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -31306,6 +31916,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -31356,7 +31967,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -31399,6 +32009,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -31424,6 +32035,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -31470,13 +32082,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -31485,6 +32100,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -31500,6 +32116,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -31507,6 +32124,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -31522,12 +32140,13 @@
     "main",
     "rh",
     "slider",
+    "status",
     "switch",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 266
+   "arquivos_puxados": 269
   },
   {
    "protegida": true,
@@ -31593,12 +32212,12 @@
     "useTranslation"
    ],
    "tabelas": [
-    "colaboradores",
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
     "push_subscriptions",
+    "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
    "rpcs": [
@@ -31609,11 +32228,13 @@
     "get_user_roles",
     "log_frontend_error",
     "registrar_auditoria",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -31621,6 +32242,7 @@
     "calcular-ferias",
     "calcular-folha",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-relatorio",
     "exportacao",
@@ -31633,6 +32255,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "rateLimit",
@@ -31644,16 +32267,18 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "banner",
     "list",
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 78
+   "arquivos_puxados": 89
   },
   {
    "protegida": true,
@@ -31761,7 +32386,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -31930,7 +32554,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -32007,6 +32630,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -32057,7 +32681,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -32099,6 +32722,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -32124,6 +32748,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "vales_alimentacao",
     "vales_transporte",
     "valores_campos_customizados",
@@ -32172,13 +32797,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -32187,6 +32815,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -32202,6 +32831,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -32209,6 +32839,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -32222,11 +32853,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 226
+   "arquivos_puxados": 232
   },
   {
    "protegida": false,
@@ -32400,7 +33032,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -32569,7 +33200,6 @@
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
-    "useFeriados",
     "useFerias",
     "useFeriasAprovacoes",
     "useFeriasArquivos",
@@ -32646,6 +33276,7 @@
     "afastamentos",
     "anotacoes_colaborador",
     "asos",
+    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
@@ -32696,7 +33327,6 @@
     "feedbacks_360_aprovacoes_gestor",
     "feedbacks_360_consolidacoes",
     "feedbacks_360_validacoes_potencial",
-    "feriados",
     "ferias",
     "ferias_aprovacoes",
     "ferias_aprovacoes_log",
@@ -32738,6 +33368,7 @@
     "pesquisas",
     "pesquisas_perguntas",
     "pesquisas_respostas",
+    "pix_itens",
     "pix_lotes",
     "plano_contas",
     "ponto_auditoria",
@@ -32763,6 +33394,7 @@
     "trilhas_aprendizado",
     "trilhas_cursos",
     "turnos",
+    "v_colaboradores_pii_projetada",
     "valores_campos_customizados",
     "versao_banco",
     "vw_feedbacks_360_versao",
@@ -32809,13 +33441,16 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
-    "validar_potencial_avaliacao"
+    "validar_potencial_avaliacao",
+    "whatsapp_config_publica"
    ],
    "edges": [
     "OCR",
     "adiantamento-salarial",
+    "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
     "backup-automatico",
@@ -32824,6 +33459,7 @@
     "calcular-folha",
     "calcular-provisoes",
     "calcular-rescisao",
+    "cnab-remessa",
     "criptografia",
     "enviar-email-admissao",
     "enviar-esocial",
@@ -32839,6 +33475,7 @@
     "limpeza",
     "metricas",
     "notificacao",
+    "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
     "processar-ponto-offline",
@@ -32846,6 +33483,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "whatsapp-config",
     "whatsapp-send"
    ],
    "canais_realtime": [
@@ -32860,11 +33498,12 @@
     "listitem",
     "main",
     "rh",
+    "status",
     "tab",
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 233
+   "arquivos_puxados": 239
   }
  ],
  "rotas_http_backend": [
@@ -33333,6 +33972,24 @@
    "resolve_para": "src/pages/BeneficiosPage.tsx"
   },
   {
+   "rotulo": "BI e Metas",
+   "destino": "/relatorios",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/dashboard/QuickActionsMenu.tsx",
+   "resolve_para": "src/pages/RelatoriosPage.tsx"
+  },
+  {
+   "rotulo": "Calcular Folha",
+   "destino": "/folha/calcular",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/dashboard/QuickActionsMenu.tsx",
+   "resolve_para": "src/pages/FolhaPagamentoPage.tsx"
+  },
+  {
    "rotulo": "Canal Contabilidade",
    "destino": "/contabilidade/canal",
    "grupo": null,
@@ -33648,6 +34305,15 @@
    "resolve_para": "src/pages/FeriasPage.tsx"
   },
   {
+   "rotulo": "Férias / Ausências",
+   "destino": "/ferias",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/dashboard/QuickActionsMenu.tsx",
+   "resolve_para": "src/pages/FeriasPage.tsx"
+  },
+  {
    "rotulo": "Fichas de EPI",
    "destino": "/admin/sst/epis",
    "grupo": null,
@@ -33711,6 +34377,15 @@
    "resolve_para": "src/pages/HorasExtrasPage.tsx"
   },
   {
+   "rotulo": "IA Insights",
+   "destino": "/assistente-ia",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/dashboard/QuickActionsMenu.tsx",
+   "resolve_para": "src/pages/AssistenteIAPage.tsx"
+  },
+  {
    "rotulo": "Idempotência",
    "destino": "/admin/idempotencia",
    "grupo": null,
@@ -33754,6 +34429,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/AppSidebar.tsx",
    "resolve_para": "src/pages/JornadasPage.tsx"
+  },
+  {
+   "rotulo": "Lançar Ponto",
+   "destino": "/ponto",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/dashboard/QuickActionsMenu.tsx",
+   "resolve_para": "src/pages/PontoPage.tsx"
   },
   {
    "rotulo": "LGPD",
@@ -33817,6 +34501,15 @@
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/AppSidebar.tsx",
    "resolve_para": "src/pages/MovimentacoesPage.tsx"
+  },
+  {
+   "rotulo": "Novo Colaborador",
+   "destino": "/colaboradores/novo",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/dashboard/QuickActionsMenu.tsx",
+   "resolve_para": "src/pages/ColaboradorFormPage.tsx"
   },
   {
    "rotulo": "Obrigações Fiscais",
@@ -33951,6 +34644,15 @@
    "papeis": [],
    "papeis_nao_resolvidos": null,
    "definido_em": "src/components/layout/AppSidebar.tsx",
+   "resolve_para": "src/pages/RelatoriosPage.tsx"
+  },
+  {
+   "rotulo": "Relatórios DP",
+   "destino": "/relatorios",
+   "grupo": null,
+   "papeis": [],
+   "papeis_nao_resolvidos": null,
+   "definido_em": "src/components/dashboard/QuickActionsMenu.tsx",
    "resolve_para": "src/pages/RelatoriosPage.tsx"
   },
   {

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 69,
+ "total": 70,
  "verify_jwt_false": [
   "admissao-publica",
   "auth-gov-br",
@@ -18,6 +18,9 @@
   "supabase/functions/_shared/aal2.ts",
   "supabase/functions/_shared/aiProvider.test.ts",
   "supabase/functions/_shared/aiProvider.ts",
+  "supabase/functions/_shared/arquivoPeriodo.test.ts",
+  "supabase/functions/_shared/arquivoPeriodo.ts",
+  "supabase/functions/_shared/authz.test.ts",
   "supabase/functions/_shared/authz.ts",
   "supabase/functions/_shared/cache.ts",
   "supabase/functions/_shared/circuitBreaker.test.ts",
@@ -27,6 +30,10 @@
   "supabase/functions/_shared/contract.test.ts",
   "supabase/functions/_shared/contract.ts",
   "supabase/functions/_shared/csrf.ts",
+  "supabase/functions/_shared/db-write.test.ts",
+  "supabase/functions/_shared/db-write.ts",
+  "supabase/functions/_shared/duplicidade.test.ts",
+  "supabase/functions/_shared/duplicidade.ts",
   "supabase/functions/_shared/folhaIntegrity.ts",
   "supabase/functions/_shared/idempotency.test.ts",
   "supabase/functions/_shared/idempotency.ts",
@@ -36,7 +43,10 @@
   "supabase/functions/_shared/integrityHash.ts",
   "supabase/functions/_shared/irrf.test.ts",
   "supabase/functions/_shared/irrf.ts",
+  "supabase/functions/_shared/janelaPontoOffline.test.ts",
+  "supabase/functions/_shared/janelaPontoOffline.ts",
   "supabase/functions/_shared/logger.ts",
+  "supabase/functions/_shared/money.ts",
   "supabase/functions/_shared/monitor.ts",
   "supabase/functions/_shared/ocr.test.ts",
   "supabase/functions/_shared/ocr.ts",
@@ -45,15 +55,21 @@
   "supabase/functions/_shared/outboundDelivery.ts",
   "supabase/functions/_shared/rateLimit.test.ts",
   "supabase/functions/_shared/rateLimit.ts",
+  "supabase/functions/_shared/registroIa.test.ts",
+  "supabase/functions/_shared/registroIa.ts",
   "supabase/functions/_shared/resendDelivery.test.ts",
   "supabase/functions/_shared/resendDelivery.ts",
   "supabase/functions/_shared/rpc-error-logging.ts",
   "supabase/functions/_shared/safe-fetch.ts",
+  "supabase/functions/_shared/sanitize.test.ts",
+  "supabase/functions/_shared/sanitize.ts",
   "supabase/functions/_shared/schemas/colaborador.ts",
   "supabase/functions/_shared/schemas/common.ts",
   "supabase/functions/_shared/sentry.ts",
   "supabase/functions/_shared/ssrf-guard.test.ts",
   "supabase/functions/_shared/ssrf-guard.ts",
+  "supabase/functions/_shared/timestamp.test.ts",
+  "supabase/functions/_shared/timestamp.ts",
   "supabase/functions/_shared/trace.ts",
   "supabase/functions/_shared/trainingImages/allowlist.ts",
   "supabase/functions/_shared/trainingImages/briefing.ts",
@@ -75,14 +91,17 @@
   {
    "nome": "OCR",
    "entrada": "supabase/functions/OCR/index.ts",
-   "arquivos": 1,
-   "linhas": 164,
+   "arquivos": 2,
+   "linhas": 339,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
     "POST"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "admissoes",
+    "documentos"
+   ],
    "rpcs": [],
    "env": [
     "SUPABASE_ANON_KEY",
@@ -94,9 +113,11 @@
    "hosts_externos": [],
    "usa_shared": [
     "aiProvider.ts",
+    "authz.ts",
     "contract.ts",
     "csrf.ts",
     "rateLimit.ts",
+    "registroIa.ts",
     "safe-fetch.ts",
     "sentry.ts"
    ],
@@ -106,13 +127,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "adiantamento-salarial",
    "entrada": "supabase/functions/adiantamento-salarial/index.ts",
    "arquivos": 1,
-   "linhas": 171,
+   "linhas": 172,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -136,8 +157,48 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "db-write.ts",
     "rateLimit.ts",
     "sentry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/services/edgeFunctionsService.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
+  },
+  {
+   "nome": "admin-usuarios",
+   "entrada": "supabase/functions/admin-usuarios/index.ts",
+   "arquivos": 1,
+   "linhas": 233,
+   "verify_jwt": true,
+   "metodos": [
+    "POST"
+   ],
+   "tabelas": [
+    "audit_log",
+    "user_roles"
+   ],
+   "rpcs": [
+    "admin_associar_usuario_empresa",
+    "admin_set_user_role"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "authz.ts",
+    "contract.ts",
+    "csrf.ts",
+    "rateLimit.ts"
    ],
    "chamada_pelo_front": [
     "src/services/edgeFunctionsService.ts"
@@ -151,7 +212,7 @@
    "nome": "admissao-publica",
    "entrada": "supabase/functions/admissao-publica/index.ts",
    "arquivos": 1,
-   "linhas": 174,
+   "linhas": 196,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -173,6 +234,7 @@
     "clientIp.ts",
     "contract.ts",
     "csrf.ts",
+    "integrityHash.ts",
     "ocr.ts",
     "rateLimit.ts",
     "sentry.ts"
@@ -325,8 +387,8 @@
   {
    "nome": "assistente-ia",
    "entrada": "supabase/functions/assistente-ia/index.ts",
-   "arquivos": 1,
-   "linhas": 168,
+   "arquivos": 2,
+   "linhas": 196,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -354,7 +416,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "auditoria",
@@ -390,13 +452,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 0
+   "testes": 2
   },
   {
    "nome": "auth-gov-br",
    "entrada": "supabase/functions/auth-gov-br/index.ts",
-   "arquivos": 2,
-   "linhas": 373,
+   "arquivos": 3,
+   "linhas": 573,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -412,6 +474,7 @@
     "GOVBR_BASE_URL",
     "GOVBR_CLIENT_ID",
     "GOVBR_CLIENT_SECRET",
+    "GOVBR_ISSUER",
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
     "SUPABASE_URL"
@@ -423,6 +486,7 @@
     "sso.acesso.gov.br"
    ],
    "usa_shared": [
+    "clientIp.ts",
     "contract.ts",
     "csrf.ts",
     "rateLimit.ts",
@@ -436,13 +500,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "auth-login",
    "entrada": "supabase/functions/auth-login/index.ts",
    "arquivos": 2,
-   "linhas": 222,
+   "linhas": 239,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS",
@@ -469,6 +533,7 @@
     "clientIp.ts",
     "contract.ts",
     "rateLimit.ts",
+    "safe-fetch.ts",
     "sentry.ts"
    ],
    "chamada_pelo_front": [],
@@ -480,31 +545,20 @@
   {
    "nome": "backup",
    "entrada": "supabase/functions/backup/index.ts",
-   "arquivos": 1,
-   "linhas": 119,
+   "arquivos": 2,
+   "linhas": 41,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
    ],
-   "tabelas": [
-    "audit_log",
-    "user_roles"
-   ],
+   "tabelas": [],
    "rpcs": [],
-   "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
+   "env": [],
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "aal2.ts",
-    "contract.ts",
-    "csrf.ts",
-    "rateLimit.ts",
-    "sentry.ts"
+    "contract.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
@@ -593,8 +647,8 @@
   {
    "nome": "calcular-13-salario",
    "entrada": "supabase/functions/calcular-13-salario/index.ts",
-   "arquivos": 2,
-   "linhas": 250,
+   "arquivos": 3,
+   "linhas": 298,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -633,7 +687,7 @@
    "nome": "calcular-ferias",
    "entrada": "supabase/functions/calcular-ferias/index.ts",
    "arquivos": 2,
-   "linhas": 239,
+   "linhas": 248,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -658,8 +712,10 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "db-write.ts",
     "inss.ts",
     "irrf.ts",
+    "money.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
@@ -669,7 +725,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "calcular-folha",
@@ -726,13 +782,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "calcular-provisoes",
    "entrada": "supabase/functions/calcular-provisoes/index.ts",
-   "arquivos": 1,
-   "linhas": 339,
+   "arquivos": 2,
+   "linhas": 397,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -758,6 +814,7 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "db-write.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
@@ -767,13 +824,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "calcular-rescisao",
    "entrada": "supabase/functions/calcular-rescisao/index.ts",
    "arquivos": 3,
-   "linhas": 496,
+   "linhas": 502,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -793,6 +850,7 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "db-write.ts",
     "inss.ts",
     "irrf.ts",
     "rateLimit.ts",
@@ -810,7 +868,7 @@
    "nome": "cnab-remessa",
    "entrada": "supabase/functions/cnab-remessa/index.ts",
    "arquivos": 1,
-   "linhas": 214,
+   "linhas": 227,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -836,15 +894,18 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "db-write.ts",
     "idempotency.ts",
     "integrityHash.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/services/edgeFunctionsService.ts"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 0
   },
   {
@@ -963,7 +1024,7 @@
    "nome": "dctfweb",
    "entrada": "supabase/functions/dctfweb/index.ts",
    "arquivos": 1,
-   "linhas": 175,
+   "linhas": 206,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -985,6 +1046,8 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "db-write.ts",
+    "duplicidade.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
@@ -1031,8 +1094,8 @@
   {
    "nome": "distribuir-holerites",
    "entrada": "supabase/functions/distribuir-holerites/index.ts",
-   "arquivos": 1,
-   "linhas": 284,
+   "arquivos": 4,
+   "linhas": 519,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1058,6 +1121,7 @@
     "idempotency.ts",
     "outboundDelivery.ts",
     "rateLimit.ts",
+    "rpc-error-logging.ts",
     "sentry.ts"
    ],
    "chamada_pelo_front": [
@@ -1066,13 +1130,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 3
   },
   {
    "nome": "emprestimo-consignado",
    "entrada": "supabase/functions/emprestimo-consignado/index.ts",
    "arquivos": 1,
-   "linhas": 205,
+   "linhas": 206,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1096,6 +1160,7 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "db-write.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
@@ -1150,8 +1215,8 @@
   {
    "nome": "enviar-esocial",
    "entrada": "supabase/functions/enviar-esocial/index.ts",
-   "arquivos": 5,
-   "linhas": 528,
+   "arquivos": 6,
+   "linhas": 584,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -1291,8 +1356,8 @@
   {
    "nome": "external-db-bridge",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
-   "arquivos": 6,
-   "linhas": 1528,
+   "arquivos": 7,
+   "linhas": 1581,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -1335,7 +1400,7 @@
    "nome": "fechar-folha",
    "entrada": "supabase/functions/fechar-folha/index.ts",
    "arquivos": 1,
-   "linhas": 250,
+   "linhas": 296,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -1359,10 +1424,12 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "db-write.ts",
     "folhaIntegrity.ts",
     "idempotency.ts",
     "integrityHash.ts",
-    "rateLimit.ts"
+    "rateLimit.ts",
+    "sentry.ts"
    ],
    "chamada_pelo_front": [
     "src/services/folhaPagamentoService.ts"
@@ -1370,13 +1437,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "fgts-digital",
    "entrada": "supabase/functions/fgts-digital/index.ts",
    "arquivos": 1,
-   "linhas": 202,
+   "linhas": 235,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1399,6 +1466,8 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "db-write.ts",
+    "duplicidade.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
@@ -1414,7 +1483,7 @@
    "nome": "folha-metrics",
    "entrada": "supabase/functions/folha-metrics/index.ts",
    "arquivos": 2,
-   "linhas": 152,
+   "linhas": 169,
    "verify_jwt": true,
    "metodos": [
     "GET",
@@ -1425,9 +1494,7 @@
     "audit_log",
     "idempotency_keys"
    ],
-   "rpcs": [
-    "get_user_roles"
-   ],
+   "rpcs": [],
    "env": [
     "FOLHA_ALERT_CONFLICT_THRESHOLD",
     "FOLHA_ALERT_FAILED_THRESHOLD",
@@ -1440,24 +1507,23 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "authz.ts",
     "contract.ts",
     "csrf.ts",
     "rateLimit.ts",
     "safe-fetch.ts"
    ],
-   "chamada_pelo_front": [
-    "src/components/folha/MetricasFolhaDashboard.tsx"
-   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": false,
+   "orfa": true,
    "testes": 1
   },
   {
    "nome": "gerar-aej",
    "entrada": "supabase/functions/gerar-aej/index.ts",
    "arquivos": 1,
-   "linhas": 290,
+   "linhas": 310,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1479,6 +1545,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "arquivoPeriodo.ts",
     "authz.ts",
     "clientIp.ts",
     "contract.ts",
@@ -1498,7 +1565,7 @@
    "nome": "gerar-afd",
    "entrada": "supabase/functions/gerar-afd/index.ts",
    "arquivos": 1,
-   "linhas": 258,
+   "linhas": 278,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1519,6 +1586,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "arquivoPeriodo.ts",
     "authz.ts",
     "clientIp.ts",
     "contract.ts",
@@ -1538,7 +1606,7 @@
    "nome": "gerar-contrato-pdf",
    "entrada": "supabase/functions/gerar-contrato-pdf/index.ts",
    "arquivos": 1,
-   "linhas": 231,
+   "linhas": 238,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1565,6 +1633,7 @@
     "contract.ts",
     "csrf.ts",
     "rateLimit.ts",
+    "rpc-error-logging.ts",
     "sentry.ts"
    ],
    "chamada_pelo_front": [
@@ -1578,8 +1647,8 @@
   {
    "nome": "gerar-guias",
    "entrada": "supabase/functions/gerar-guias/index.ts",
-   "arquivos": 2,
-   "linhas": 343,
+   "arquivos": 3,
+   "linhas": 439,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1588,6 +1657,8 @@
    "tabelas": [
     "audit_log",
     "colaboradores",
+    "folha_itens",
+    "folhas_pagamento",
     "logs_integracoes"
    ],
    "rpcs": [],
@@ -1614,7 +1685,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "gerar-holerite",
@@ -1661,7 +1732,7 @@
    "nome": "gerar-ltcat-os",
    "entrada": "supabase/functions/gerar-ltcat-os/index.ts",
    "arquivos": 1,
-   "linhas": 332,
+   "linhas": 333,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1669,8 +1740,7 @@
    "tabelas": [
     "empresas",
     "sst_ltcat_laudos",
-    "sst_ordens_servico",
-    "user_empresas"
+    "sst_ordens_servico"
    ],
    "rpcs": [],
    "env": [
@@ -1683,6 +1753,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "authz.ts",
     "contract.ts",
     "csrf.ts",
     "rateLimit.ts",
@@ -1739,7 +1810,7 @@
    "nome": "gerar-pgr",
    "entrada": "supabase/functions/gerar-pgr/index.ts",
    "arquivos": 1,
-   "linhas": 280,
+   "linhas": 277,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1747,8 +1818,7 @@
    "tabelas": [
     "empresas",
     "sst_programas",
-    "sst_riscos_ambientais",
-    "user_empresas"
+    "sst_riscos_ambientais"
    ],
    "rpcs": [],
    "env": [
@@ -1762,6 +1832,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "authz.ts",
     "contract.ts",
     "csrf.ts",
     "rateLimit.ts",
@@ -1779,10 +1850,10 @@
    "nome": "healthcheck",
    "entrada": "supabase/functions/healthcheck/index.ts",
    "arquivos": 1,
-   "linhas": 72,
+   "linhas": 83,
    "verify_jwt": false,
    "metodos": [
-    "OPTIONS"
+    "GET"
    ],
    "tabelas": [
     "colaboradores",
@@ -1814,8 +1885,8 @@
   {
    "nome": "importacao",
    "entrada": "supabase/functions/importacao/index.ts",
-   "arquivos": 1,
-   "linhas": 273,
+   "arquivos": 2,
+   "linhas": 390,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1837,6 +1908,7 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "idempotency.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
@@ -1846,7 +1918,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 6
+   "testes": 8
   },
   {
    "nome": "ingest-ponto-rep",
@@ -1893,8 +1965,8 @@
   {
    "nome": "integracao",
    "entrada": "supabase/functions/integracao/index.ts",
-   "arquivos": 1,
-   "linhas": 152,
+   "arquivos": 2,
+   "linhas": 187,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1932,8 +2004,8 @@
   {
    "nome": "limpeza",
    "entrada": "supabase/functions/limpeza/index.ts",
-   "arquivos": 1,
-   "linhas": 173,
+   "arquivos": 2,
+   "linhas": 230,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1971,7 +2043,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "metricas",
@@ -2017,13 +2089,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 0
   },
   {
    "nome": "metrics",
    "entrada": "supabase/functions/metrics/index.ts",
    "arquivos": 2,
-   "linhas": 317,
+   "linhas": 321,
    "verify_jwt": false,
    "metodos": [
     "GET"
@@ -2057,8 +2129,8 @@
   {
    "nome": "notificacao",
    "entrada": "supabase/functions/notificacao/index.ts",
-   "arquivos": 2,
-   "linhas": 238,
+   "arquivos": 3,
+   "linhas": 258,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2146,8 +2218,7 @@
    ],
    "tabelas": [
     "afdt_importacoes",
-    "afdt_registros_raw",
-    "user_empresas"
+    "afdt_registros_raw"
    ],
    "rpcs": [],
    "env": [
@@ -2159,6 +2230,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "authz.ts",
     "contract.ts",
     "csrf.ts",
     "rateLimit.ts"
@@ -2175,7 +2247,7 @@
    "nome": "pix-lote",
    "entrada": "supabase/functions/pix-lote/index.ts",
    "arquivos": 1,
-   "linhas": 326,
+   "linhas": 353,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2200,22 +2272,25 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "db-write.ts",
     "idempotency.ts",
     "integrityHash.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
-   "chamada_pelo_front": [],
+   "chamada_pelo_front": [
+    "src/services/edgeFunctionsService.ts"
+   ],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
-   "orfa": true,
+   "orfa": false,
    "testes": 0
   },
   {
    "nome": "process-document-ocr",
    "entrada": "supabase/functions/process-document-ocr/index.ts",
    "arquivos": 1,
-   "linhas": 78,
+   "linhas": 84,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2296,8 +2371,8 @@
   {
    "nome": "processar-ponto",
    "entrada": "supabase/functions/processar-ponto/index.ts",
-   "arquivos": 3,
-   "linhas": 745,
+   "arquivos": 4,
+   "linhas": 801,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2328,10 +2403,12 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "db-write.ts",
     "idempotency.ts",
     "integrityHash.ts",
     "rateLimit.ts",
-    "sentry.ts"
+    "sentry.ts",
+    "timestamp.ts"
    ],
    "chamada_pelo_front": [
     "src/services/edgeFunctionsService.ts"
@@ -2339,13 +2416,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "processar-ponto-offline",
    "entrada": "supabase/functions/processar-ponto-offline/index.ts",
    "arquivos": 2,
-   "linhas": 555,
+   "linhas": 476,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2374,8 +2451,10 @@
     "contract.ts",
     "csrf.ts",
     "integrityHash.ts",
+    "janelaPontoOffline.ts",
     "rateLimit.ts",
-    "sentry.ts"
+    "sentry.ts",
+    "timestamp.ts"
    ],
    "chamada_pelo_front": [
     "src/services/pontoOfflineService.ts"
@@ -2389,7 +2468,7 @@
    "nome": "rateLimit",
    "entrada": "supabase/functions/rateLimit/index.ts",
    "arquivos": 1,
-   "linhas": 110,
+   "linhas": 125,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2421,14 +2500,15 @@
   {
    "nome": "reabrir-folha",
    "entrada": "supabase/functions/reabrir-folha/index.ts",
-   "arquivos": 1,
-   "linhas": 278,
+   "arquivos": 2,
+   "linhas": 419,
    "verify_jwt": true,
    "metodos": [
     "POST"
    ],
    "tabelas": [
     "audit_log",
+    "folha_itens",
     "folhas_pagamento"
    ],
    "rpcs": [],
@@ -2445,10 +2525,12 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "db-write.ts",
     "folhaIntegrity.ts",
     "idempotency.ts",
     "integrityHash.ts",
-    "rateLimit.ts"
+    "rateLimit.ts",
+    "sentry.ts"
    ],
    "chamada_pelo_front": [
     "src/services/folhaPagamentoService.ts"
@@ -2456,7 +2538,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "relatorio",
@@ -2503,7 +2585,7 @@
    "nome": "sincronizar-bitrix",
    "entrada": "supabase/functions/sincronizar-bitrix/index.ts",
    "arquivos": 2,
-   "linhas": 277,
+   "linhas": 288,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2534,6 +2616,7 @@
     "csrf.ts",
     "rateLimit.ts",
     "safe-fetch.ts",
+    "sanitize.ts",
     "sentry.ts",
     "ssrf-guard.ts"
    ],
@@ -2672,8 +2755,8 @@
   {
    "nome": "upload-certificado",
    "entrada": "supabase/functions/upload-certificado/index.ts",
-   "arquivos": 2,
-   "linhas": 134,
+   "arquivos": 3,
+   "linhas": 250,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -2695,8 +2778,11 @@
    "usa_shared": [
     "aal2.ts",
     "authz.ts",
+    "clientIp.ts",
     "contract.ts",
     "csrf.ts",
+    "idempotency.ts",
+    "rateLimit.ts",
     "sentry.ts"
    ],
    "chamada_pelo_front": [
@@ -2705,13 +2791,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "validar-biometria",
    "entrada": "supabase/functions/validar-biometria/index.ts",
    "arquivos": 1,
-   "linhas": 206,
+   "linhas": 181,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2721,9 +2807,7 @@
     "batidas_ponto",
     "colaboradores"
    ],
-   "rpcs": [
-    "user_belongs_to_empresa"
-   ],
+   "rpcs": [],
    "env": [
     "SUPABASE_ANON_KEY",
     "SUPABASE_SERVICE_ROLE_KEY",
@@ -2733,11 +2817,10 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
-    "aiProvider.ts",
+    "authz.ts",
     "contract.ts",
     "csrf.ts",
     "rateLimit.ts",
-    "safe-fetch.ts",
     "sentry.ts"
    ],
    "chamada_pelo_front": [
@@ -2749,47 +2832,16 @@
    "testes": 0
   },
   {
-   "nome": "warmup",
-   "entrada": "supabase/functions/warmup/index.ts",
-   "arquivos": 1,
-   "linhas": 62,
-   "verify_jwt": true,
-   "metodos": [
-    "OPTIONS",
-    "POST"
-   ],
-   "tabelas": [],
-   "rpcs": [],
-   "env": [
-    "SUPABASE_ANON_KEY",
-    "SUPABASE_SERVICE_ROLE_KEY",
-    "SUPABASE_URL"
-   ],
-   "buckets": [],
-   "chama_edges": [],
-   "hosts_externos": [],
-   "usa_shared": [
-    "contract.ts",
-    "csrf.ts",
-    "rateLimit.ts",
-    "sentry.ts"
-   ],
-   "chamada_pelo_front": [],
-   "chamada_por_edges": [],
-   "chamada_por_sql_ou_cron": false,
-   "orfa": true,
-   "testes": 0
-  },
-  {
    "nome": "webhook",
    "entrada": "supabase/functions/webhook/index.ts",
-   "arquivos": 3,
-   "linhas": 356,
+   "arquivos": 4,
+   "linhas": 507,
    "verify_jwt": false,
    "metodos": [
     "OPTIONS"
    ],
    "tabelas": [
+    "auditoria",
     "webhook_logs"
    ],
    "rpcs": [],
@@ -2813,6 +2865,45 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 1
+  },
+  {
+   "nome": "whatsapp-config",
+   "entrada": "supabase/functions/whatsapp-config/index.ts",
+   "arquivos": 1,
+   "linhas": 133,
+   "verify_jwt": true,
+   "metodos": [
+    "OPTIONS",
+    "POST"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "salvar_whatsapp_config",
+    "whatsapp_config_publica"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "authz.ts",
+    "common.ts",
+    "contract.ts",
+    "csrf.ts",
+    "rateLimit.ts",
+    "sentry.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/services/whatsappService.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
   },
   {
    "nome": "whatsapp-send",
