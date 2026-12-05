@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "92944591a0f7b8f1a46992a18820813299016670",
+  "sha": "dbc06fbc0fcba2037b86103c0dd11aea697335bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-04 23:05 UTC",
+  "generated_at": "2026-12-05 08:01 UTC",
   "files_total": 4386,
   "code_files": 3751,
   "code_lines": 561069
  },
  "version": "1.3.2",
- "facts_hash": "4b07026022413745",
+ "facts_hash": "a65bbc3e6f96f760",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -62,7 +62,7 @@
     "in": "package.json"
    },
    "react-router-dom": {
-    "version": "^7.18.5",
+    "version": "^7.18.6",
     "role": "Roteamento (React Router)",
     "in": "package.json"
    },
@@ -357667,10 +357667,29 @@
   }
  },
  "git": {
-  "sha": "92944591a0f7b8f1a46992a18820813299016670",
+  "sha": "dbc06fbc0fcba2037b86103c0dd11aea697335bc",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "dbc06fb",
+    "date": "2026-12-05",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#942)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "bc4a54b",
+    "date": "2026-12-05",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (#967)",
+    "files": [
+     "package-lock.json"
+    ]
+   },
    {
     "sha": "9294459",
     "date": "2026-12-04",
@@ -358094,45 +358113,19 @@
      "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/commits-desde-19-11.txt",
      "docs/auditoria/LEVANTAMENTO_EXAUSTIVO_2026-11-29/pendencias.csv"
     ]
-   },
-   {
-    "sha": "26695ae",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat(dashboard): liga Visão Geral da Empresa e Departamentos ao Dashboard (#923)",
-    "files": [
-     "scripts/.bundle-budget.json",
-     "src/components/__tests__/DepartmentsCard.cicloDeVida.test.tsx",
-     "src/components/__tests__/HeadcountOverviewCard.test.tsx",
-     "src/components/dashboard/DepartmentsCard.tsx",
-     "src/components/dashboard/HeadcountOverviewCard.tsx",
-     "src/components/dashboard/index.ts",
-     "src/pages/DashboardPage.tsx"
-    ]
-   },
-   {
-    "sha": "463a2c4",
-    "date": "2026-11-29",
-    "author": "adm01-debug",
-    "subject": "feat(pesquisas): perguntas do rascunho e recusa de publicar pesquisa sem pergunta (#922)",
-    "files": [
-     "scripts/.bundle-budget.json",
-     "src/pages/PesquisasClimaPage.tsx",
-     "src/pages/__tests__/PesquisasClimaPerguntas.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
-    "scripts/.bundle-budget.json",
-    5
+    "package-lock.json",
+    6
    ],
    [
-    "docs/qa/05-PROGRESSO.md",
+    "package.json",
     4
    ],
    [
-    "package-lock.json",
+    "docs/qa/05-PROGRESSO.md",
     4
    ],
    [
@@ -358140,15 +358133,11 @@
     3
    ],
    [
-    "package.json",
-    3
-   ],
-   [
     ".github/workflows/canonical-migrations.yml",
     3
    ],
    [
-    "src/pages/DashboardPage.tsx",
+    "scripts/.bundle-budget.json",
     3
    ],
    [
@@ -358181,6 +358170,10 @@
    ],
    [
     "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
+    2
+   ],
+   [
+    "src/pages/DashboardPage.tsx",
     2
    ],
    [

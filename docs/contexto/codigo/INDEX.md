@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `92944591a0f7b8f1a46992a18820813299016670` (2026-12-04T19:57:29-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dbc06fbc0fcba2037b86103c0dd11aea697335bc` (2026-12-05T05:00:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -406,7 +406,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 31582 nós · 71373 arestas · 2934 comunidades · grafo do commit `92944591`
+- 31582 nós · 71373 arestas · 2934 comunidades · grafo do commit `dbc06fbc`
 - comunidades maiores: cn (619), lucide-react (566), button.tsx (509), 20260831_corrected_public.sql (493), canonical_schema.sql (481), vitest (429), useEmpresas (361), @tanstack/react-query (334), ref_https (233), AvaliacaoPage.tsx (189), FeedbackAcoesRodape.tsx (181), App.tsx (177)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), formatDateLocalISO() (src/utils/dateLocal.ts), validateInput() (src/schemas/validate.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -416,10 +416,10 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/canonical-invariants.sql (24)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
 - src/integrations/supabase/types.ts (14)
+- package-lock.json (12)
+- package.json (12)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
-- package.json (11)
 - docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md (10)
-- package-lock.json (10)
 - src/schemas/tableColumns.ts (10)
 - scripts/automation.config.json (8)
 - src/pages/CalculadoraRescisaoPage.tsx (8)
@@ -669,6 +669,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-05 `dbc06fb` chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#942)
+- 2026-12-05 `bc4a54b` chore(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (#967)
 - 2026-12-04 `9294459` feat: calcular-folha exige segundo fator com elevacao na tela - etapa 310 (#960)
 - 2026-12-04 `e54469d` feat(ponto): janela de retroatividade da batida offline (etapa 313) (#963)
 - 2026-12-03 `1433a6b` chore(ci): sincroniza action-pins.json com os bumps do Dependabot do grupo actions (#956)
@@ -682,8 +684,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-03 `e55c9b5` chore(deps-dev): bump @testing-library/jest-dom from 7.0.1 to 8.0.0 (#930)
 - 2026-12-03 `19fb550` docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92) (#951)
 - 2026-12-03 `b135462` fix: views de marco nao tentam mais renomear coluna no replay do preview (#949)
-- 2026-12-03 `23e564b` feat: preserva modulos orfaos do agente Muri (34 arquivos, 138 testes verdes) (#953)
-- 2026-12-01 `02a8e65` chore: registra o resultado da etapa 301 e encerra a 302 no plano de QA (#950)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

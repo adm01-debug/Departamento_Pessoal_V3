@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "92944591a0f7b8f1a46992a18820813299016670",
+  "commit": "dbc06fbc0fcba2037b86103c0dd11aea697335bc",
   "branch": "main",
-  "data_commit": "2026-12-04T19:57:29-03:00",
+  "data_commit": "2026-12-05T05:00:07-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "dbc06fb",
+    "data": "2026-12-05",
+    "assunto": "chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#942)"
+   },
+   {
+    "sha": "bc4a54b",
+    "data": "2026-12-05",
+    "assunto": "chore(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (#967)"
+   },
    {
     "sha": "9294459",
     "data": "2026-12-04",
@@ -121,23 +131,13 @@
     "sha": "e78f9bb",
     "data": "2026-12-01",
     "assunto": "fix: fixa o relogio no teste do relatorio de ferias (#940)"
-   },
-   {
-    "sha": "2e16d32",
-    "data": "2026-11-30",
-    "assunto": "fix(avaliacao): formulário de feedback só fecha depois da gravação confirmada (#934)"
-   },
-   {
-    "sha": "b02eb71",
-    "data": "2026-11-30",
-    "assunto": "fix(design): declara no Tailwind os tokens danger/status/destructive-vivid/glow que as telas já usam (#933)"
    }
   ],
   "arquivos_mudados_7d": 190,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 385
+    "mudancas": 384
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -189,11 +189,11 @@
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 33
+    "mudancas": 32
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 32
+    "mudancas": 31
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -214,19 +214,19 @@
     "mudancas": 14
    },
    {
+    "arquivo": "package-lock.json",
+    "mudancas": 12
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 12
+   },
+   {
     "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
     "mudancas": 11
    },
    {
-    "arquivo": "package.json",
-    "mudancas": 11
-   },
-   {
     "arquivo": "docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "package-lock.json",
     "mudancas": 10
    },
    {
@@ -274,10 +274,6 @@
     "mudancas": 6
    },
    {
-    "arquivo": "src/pages/ColaboradoresPage.tsx",
-    "mudancas": 6
-   },
-   {
     "arquivo": "src/pages/DashboardPage.tsx",
     "mudancas": 6
    },
@@ -296,16 +292,20 @@
    {
     "arquivo": "docs/pendencias/_ordem.md",
     "mudancas": 5
+   },
+   {
+    "arquivo": "src/App.tsx",
+    "mudancas": 5
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 288
+    "commits": 286
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 6
+    "commits": 8
    },
    {
     "autor": "github-actions[bot]",

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#942)",
+   "chore(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (#967)",
    "feat: calcular-folha exige segundo fator com elevacao na tela - etapa 310 (#960)",
    "feat(ponto): janela de retroatividade da batida offline (etapa 313) (#963)",
-   "chore(ci): sincroniza action-pins.json com os bumps do Dependabot do grupo actions (#956)",
-   "fix: etapas 015, 041, 049 e 079 resgatadas de worktree local (#962)",
-   "fix: resgata a protecao da fila de ponto offline de outra sessao (#961)"
+   "chore(ci): sincroniza action-pins.json com os bumps do Dependabot do grupo actions (#956)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
