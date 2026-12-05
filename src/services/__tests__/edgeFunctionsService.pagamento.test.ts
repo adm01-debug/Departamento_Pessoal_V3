@@ -65,6 +65,7 @@ describe('edgeFunctionsService.cnabRemessa (QA-068)', () => {
         itens: [item],
         idempotency_key: `cnab-${EMPRESA}-folha-1`,
       },
+      headers: expect.objectContaining({ 'x-csrf-token': expect.any(String) }),
     });
     expect(r.sequencial_arquivo).toBe(7);
   });
@@ -109,6 +110,7 @@ describe('edgeFunctionsService.pixLote / aprovarPixLote (QA-068)', () => {
         itens: [{ tipo_chave: 'email', chave_pix: 'a@b.com', valor_centavos: 1000 }],
         valor_total_centavos: 1000,
       },
+      headers: expect.objectContaining({ 'x-csrf-token': expect.any(String) }),
     });
     expect(r.exige_dupla_aprovacao).toBe(true);
   });
@@ -116,7 +118,10 @@ describe('edgeFunctionsService.pixLote / aprovarPixLote (QA-068)', () => {
   it('aprova mandando só lote_id, sem empresa (a edge resolve pelo lote)', async () => {
     mockInvoke.mockResolvedValue({ data: { success: true, status: 'aprovado_parcial', aprovacoes: 1 }, error: null });
     const r = await edgeFunctionsService.aprovarPixLote({ loteId: LOTE });
-    expect(mockInvoke).toHaveBeenCalledWith('pix-lote', { body: { action: 'aprovar', lote_id: LOTE } });
+    expect(mockInvoke).toHaveBeenCalledWith('pix-lote', {
+      body: { action: 'aprovar', lote_id: LOTE },
+      headers: expect.objectContaining({ 'x-csrf-token': expect.any(String) }),
+    });
     expect(r.status).toBe('aprovado_parcial');
   });
 });

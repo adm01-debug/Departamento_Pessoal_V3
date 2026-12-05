@@ -28,6 +28,43 @@ export interface CsrfResult {
   response?: Response;
 }
 
+export const CSRF_COOKIE_NAME = 'csrf_token';
+export const CSRF_HEADER_NAME = 'x-csrf-token';
+
+/**
+ * `CSRF_DOUBLE_SUBMIT=enforce` torna o token obrigatório em mutações vindas de
+ * navegador (requisição com Origin/Referer de origem permitida). Chamadas
+ * server-to-server (sem Origin/Referer) carregam `Authorization` de service_role
+ * e segredo próprio (etapa 306) — exigir cookie de usuário delas quebraria cron
+ * e integrações.
+ */
+export function isCsrfEnforced(): boolean {
+  return (Deno.env.get('CSRF_DOUBLE_SUBMIT') ?? '').trim().toLowerCase() === 'enforce';
+}
+
+/**
+ * Etapa 306 — a rota de serviço só entra quando a função tem segredo dedicado
+ * configurado e o request prova a posse dele por igualdade em tempo constante.
+ * Comparar contra env vazia nunca vale: sem o segredo, o caminho M2M não existe.
+ */
+export function hasValidServiceSecret(received: string, expected: string): boolean {
+  const secret = expected.trim();
+  if (!secret || !received) return false;
+  return constantTimeEqual(received, secret);
+}
+
+function constantTimeEqual(a: string, b: string): boolean {
+  const enc = new TextEncoder();
+  const left = enc.encode(a);
+  const right = enc.encode(b);
+  let diff = left.length ^ right.length;
+  const len = Math.max(left.length, right.length);
+  for (let i = 0; i < len; i++) {
+    diff |= (left[i] ?? 0) ^ (right[i] ?? 0);
+  }
+  return diff === 0;
+}
+
 /**
  * Verifies CSRF protection on state-changing requests (POST/PUT/PATCH/DELETE).
  * - GET/HEAD/OPTIONS bypass automatically.
@@ -80,13 +117,23 @@ export async function verifyCsrf(req: Request): Promise<CsrfResult> {
     };
   }
 
-  // Double-submit token (optional, activated when client sends X-CSRF-Token)
-  const csrfHeader = req.headers.get('x-csrf-token');
+  // Double-submit token: comparado sempre que o cliente envia o header e
+  // obrigatório quando CSRF_DOUBLE_SUBMIT=enforce.
+  const csrfHeader = req.headers.get(CSRF_HEADER_NAME);
+  if (!csrfHeader && isCsrfEnforced()) {
+    return {
+      ok: false,
+      response: new Response(
+        JSON.stringify({ error: 'CSRF: missing double-submit token', code: 'CSRF_TOKEN_MISSING' }),
+        { status: 403, headers: { ...getCorsHeaders(req), 'Content-Type': 'application/json' } },
+      ),
+    };
+  }
   if (csrfHeader) {
     const cookie = req.headers.get('cookie') || '';
     const match = cookie.match(/(?:^|;\s*)csrf_token=([^;]+)/);
     const cookieToken = match ? decodeURIComponent(match[1]) : null;
-    if (!cookieToken || cookieToken !== csrfHeader) {
+    if (!cookieToken || !constantTimeEqual(cookieToken, csrfHeader)) {
       return {
         ok: false,
         response: new Response(

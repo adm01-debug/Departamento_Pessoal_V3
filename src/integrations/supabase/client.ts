@@ -6,6 +6,7 @@ import { brokeredPreviewStorage } from './previewAuthStorage';
 import { secureJsonParse } from '@/utils/secureJson';
 import { loggerService } from '@/services/loggerService';
 import { withTraceId } from '@/lib/tracing';
+import { csrfHeaders } from '@/lib/csrf';
 
 // Projeto ativo: variáveis de ambiente são obrigatórias (P0-008).
 // Chave canônica única: VITE_SUPABASE_PUBLISHABLE_KEY (sem fallback legado).
@@ -45,8 +46,11 @@ const functionsAwareFetch: typeof fetch = FUNCTIONS_BASE.startsWith('/')
 // Base client usado para Auth/Storage. Toda I/O de dados vai pela bridge.
 // Exportado também como `supabaseBase` para uso em casos especiais (ex.: client.base.ts)
 // onde o proxy de bridge não deve mediar (Auth, Storage e Realtime).
+// `x-csrf-token` vai para TODAS as chamadas (inclusive functions.invoke) porque
+// `verifyCsrf` das edge functions exige o par cookie x header quando
+// CSRF_DOUBLE_SUBMIT=enforce. Chamadas ao próprio Supabase ignoram o header.
 export const supabaseBase = createClient<Database>(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY, {
-  global: { fetch: functionsAwareFetch },
+  global: { fetch: functionsAwareFetch, headers: csrfHeaders() },
   auth: {
     storage: brokeredPreviewStorage(),
     persistSession: true,
@@ -205,6 +209,7 @@ const callBridge = async <T = unknown>(
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
+          ...csrfHeaders(),
           apikey: SUPABASE_PUBLISHABLE_KEY,
           Authorization: `Bearer ${bearerToken || SUPABASE_PUBLISHABLE_KEY}`,
         },

@@ -1,12 +1,14 @@
 import { supabase } from '@/integrations/supabase/client';
 import { bitrixBreaker, resendBreaker, genericBreaker } from '@/lib/circuitBreaker';
 import { retryWithIdempotency } from '@/lib/retry';
+import { CSRF_HEADER_NAME, getCsrfToken } from '@/lib/csrf';
 import { loggerService } from '@/services/loggerService';
 import type { RescisaoResult } from '@/utils/rescisaoCalc';
 
 // NOTA: não enviamos headers customizados (ex.: 'x-request-id') nas invocações de
 // edge functions. O CORS das funções (supabase/functions/_shared/contract.ts) só
-// permite: authorization, x-client-info, apikey, content-type, x-hub-signature-256.
+// permite: authorization, x-client-info, apikey, content-type, x-hub-signature-256,
+// idempotency-key e x-csrf-token.
 // Um header fora dessa lista faz o preflight (OPTIONS) cross-origin falhar e
 // derruba TODAS as chamadas no browser. Correlação, se necessária, deve ir no body.
 
@@ -45,11 +47,19 @@ const isClientRejection = (status?: number): boolean =>
 const handleInvoke = async <T>(name: string, options: InvokeOptions, breaker = genericBreaker): Promise<T> => {
   try {
     let clientError: EdgeFunctionInvokeError | undefined;
+    // Etapa 305: envia o par cookie x header mesmo quando o chamador passou
+    // headers próprios (que substituem o `global.headers` do client).
+    const csrfToken = getCsrfToken();
+    const invokeOptions = (
+      csrfToken
+        ? {
+            ...options,
+            headers: { ...options.headers, [CSRF_HEADER_NAME]: csrfToken },
+          }
+        : options
+    ) as Parameters<typeof supabase.functions.invoke>[1];
     const result = await breaker.execute(async () => {
-      const { data, error, response } = await supabase.functions.invoke(
-        name,
-        options as Parameters<typeof supabase.functions.invoke>[1]
-      );
+      const { data, error, response } = await supabase.functions.invoke(name, invokeOptions);
       if (error) {
         let payload: unknown;
         if (response) {
