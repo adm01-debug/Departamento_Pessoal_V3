@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1718,
- "arestas": 7633,
+ "nos": 1721,
+ "arestas": 7640,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -93,12 +93,12 @@
    "importado_por": 66
   },
   {
-   "arquivo": "supabase/functions/_shared/csrf.ts",
-   "importado_por": 62
+   "arquivo": "src/services/loggerService.ts",
+   "importado_por": 63
   },
   {
-   "arquivo": "src/services/loggerService.ts",
-   "importado_por": 60
+   "arquivo": "supabase/functions/_shared/csrf.ts",
+   "importado_por": 62
   },
   {
    "arquivo": "supabase/functions/_shared/sentry.ts",
@@ -149,15 +149,15 @@
    "importado_por": 41
   },
   {
+   "arquivo": "src/types/entities.ts",
+   "importado_por": 41
+  },
+  {
    "arquivo": "src/components/ui/tooltip.tsx",
    "importado_por": 40
   },
   {
    "arquivo": "src/services/index.ts",
-   "importado_por": 40
-  },
-  {
-   "arquivo": "src/types/entities.ts",
    "importado_por": 40
   },
   {
@@ -239,6 +239,7 @@
   "src/integrations/supabase/index.ts",
   "src/lib/detectorReactDuplicado.ts",
   "src/lib/functionsUrl.ts",
+  "src/lib/tracedService.ts",
   "src/mocks/admissoesMock.ts",
   "src/mocks/auditoriaMock.ts",
   "src/mocks/calculadoraRescisaoMock.ts",
@@ -262,6 +263,7 @@
   "src/utils/cursorPagination.ts",
   "src/utils/esocialEventosPeriodicos.ts",
   "src/utils/esocialEventosSST.ts",
+  "src/validators/esocialValidators.ts",
   "supabase/functions/backup-automatico/config.ts",
   "supabase/functions/backup/backup_099_test.ts",
   "supabase/functions/calcular-13-salario/avos_110_test.ts",
@@ -331,7 +333,7 @@
   {
    "modulo": "schemas",
    "depende_de": 5,
-   "importado_por": 13
+   "importado_por": 14
   },
   {
    "modulo": "types",

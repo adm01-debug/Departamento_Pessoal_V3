@@ -209,7 +209,7 @@
   {
    "modulo": "components/__tests__",
    "arquivos": 0,
-   "testes": 358,
+   "testes": 360,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -9072,19 +9072,24 @@
   },
   {
    "modulo": "lib",
-   "arquivos": 22,
+   "arquivos": 24,
    "testes": 2,
-   "linhas": 2233,
+   "linhas": 2470,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [
-    "useMovimentoReduzido"
+    "useMovimentoReduzido",
+    "useNewTraceId",
+    "useTracing"
    ],
    "hooks_definidos": [
     "useCursorPagination",
-    "useMovimentoReduzido"
+    "useMovimentoReduzido",
+    "useTracing",
+    "useNewTraceId",
+    "useTracing"
    ],
    "edges": [
     "processar-ponto-offline"
@@ -9176,7 +9181,7 @@
   {
    "modulo": "lib/__tests__",
    "arquivos": 0,
-   "testes": 13,
+   "testes": 14,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -10615,7 +10620,8 @@
     "pages",
     "services",
     "services/folha",
-    "services/tabelas"
+    "services/tabelas",
+    "validators"
    ],
    "depende_de_modulos": [
     "calculators",
@@ -10683,7 +10689,8 @@
    "importado_por_outros_modulos": [
     "components/folha",
     "schemas",
-    "services"
+    "services",
+    "validators"
    ],
    "depende_de_modulos": [
     "constants",
@@ -12028,6 +12035,37 @@
    "pacotes_externos": [
     "exceljs"
    ]
+  },
+  {
+   "modulo": "validators",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 10,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [],
+   "rpcs": [],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [],
+   "depende_de_modulos": [
+    "schemas",
+    "schemas/esocial"
+   ],
+   "pacotes_externos": []
   }
  ]
 }

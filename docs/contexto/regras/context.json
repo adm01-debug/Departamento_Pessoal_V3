@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "71688f3912dc5bb0c17b595a4797e0365d565406",
+  "sha": "b3467ce12266fdd40ca67e4db49440535bb61e3b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-05 19:50 UTC",
-  "files_total": 4872,
-  "code_files": 4178,
-  "code_lines": 617232
+  "generated_at": "2026-12-05 20:10 UTC",
+  "files_total": 4878,
+  "code_files": 4184,
+  "code_lines": 617717
  },
  "version": "1.3.2",
- "facts_hash": "c7047bd02881ac14",
+ "facts_hash": "59244a2860ba5e9a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,8 +389,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1214,
-   ".ts": 1209,
+   ".tsx": 1216,
+   ".ts": 1213,
    ".mjs": 269,
    ".js": 15,
    ".cjs": 12,
@@ -105715,7 +105715,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1228,
+  "components_count": 1230,
   "hooks": [
    {
     "name": "useContacts",
@@ -106794,6 +106794,14 @@
     "file": "src/lib/motionMode.ts"
    },
    {
+    "name": "useTracing",
+    "file": "src/lib/useTracing.ts"
+   },
+   {
+    "name": "useNewTraceId",
+    "file": "src/lib/useTracing.ts"
+   },
+   {
     "name": "useTheme",
     "file": "src/providers/ThemeProvider.tsx"
    },
@@ -107492,8 +107500,8 @@
   },
   {
    "module": "src/components",
-   "files": 1228,
-   "lines": 237921,
+   "files": 1230,
+   "lines": 238067,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108084,8 +108092,8 @@
   },
   {
    "module": "src/lib",
-   "files": 37,
-   "lines": 3957,
+   "files": 40,
+   "lines": 4286,
    "tables": [],
    "exports": [
     "avatarTons.ts: TONS_AVATAR, tomDoAvatar",
@@ -108107,7 +108115,9 @@
     "retry.ts: RetryOptions, RetryResult, retryWithIdempotency, retryEdgeFunction",
     "sessaoLocal.ts: IDLE_ACTIVITY_KEY, SESSION_FP_KEY, limparSessaoLocalComSync, limparSessaoLocal",
     "supabaseResult.ts: RespostaSupabase, RespostaSupabaseContagem, SupabaseErro, ErroConsultaSupabase, unwrap, unwrapNullable",
+    "tracedService.ts: TracedRequest, createTracedService",
     "tracing.ts: novoTraceId, withTraceId",
+    "useTracing.ts: Span, TracingContext, useTracing, useNewTraceId, tracingContext",
     "utils.ts: cn, sleep, generateId, truncate, capitalize, debounce"
    ],
    "docs": [
@@ -108120,6 +108130,7 @@
    ],
    "deps": [
     "@tanstack/react-query",
+    "@testing-library/react",
     "clsx",
     "framer-motion",
     "jspdf",
@@ -108157,7 +108168,9 @@
     "src/lib/retry.ts",
     "src/lib/sessaoLocal.ts",
     "src/lib/supabaseResult.ts",
+    "src/lib/tracedService.ts",
     "src/lib/tracing.ts",
+    "src/lib/useTracing.ts",
     "src/lib/utils.ts",
     "src/lib/__tests__/circuitBreaker.test.ts",
     "src/lib/__tests__/csrf.test.ts",
@@ -108171,6 +108184,7 @@
     "src/lib/__tests__/retry.test.ts",
     "src/lib/__tests__/sessaoLocal.test.ts",
     "src/lib/__tests__/supabaseResult.test.ts",
+    "src/lib/__tests__/useTracing.test.ts",
     "src/lib/__tests__/utils.test.ts"
    ]
   },
@@ -109283,6 +109297,23 @@
     "src/utils/folha/validadorFolha.ts",
     "src/utils/folha/__tests__/pontoIntegracaoUtils.test.ts",
     "src/utils/folha/__tests__/validadorFolha.test.ts"
+   ]
+  },
+  {
+   "module": "src/validators",
+   "files": 1,
+   "lines": 10,
+   "tables": [],
+   "exports": [],
+   "docs": [
+    "esocialValidators.ts: @deprecated — Canônico: src/schemas/ Este arquivo existe apenas para backward compat. Novos imports devem usar: import from '@/schemas/esocial' P2-040: consolidado em src/schemas/esocial/"
+   ],
+   "deps": [],
+   "imports_modules": [
+    "src/schemas"
+   ],
+   "file_list": [
+    "src/validators/esocialValidators.ts"
    ]
   },
   {
@@ -130496,6 +130527,10 @@
    {
     "file": "src/utils/importacao/validators.ts",
     "text": "Etapa 139 do QA: validação de CPF centralizada em src/lib/documentos.ts."
+   },
+   {
+    "file": "src/validators/esocialValidators.ts",
+    "text": "Este arquivo existe apenas para backward compat."
    },
    {
     "file": "supabase/functions/OCR/authz.ts",
@@ -186732,6 +186767,26 @@
     "name": "parses large amounts correctly"
    },
    {
+    "file": "src/components/__tests__/DadosPessoaisTab.test.tsx",
+    "name": "DadosPessoaisTab"
+   },
+   {
+    "file": "src/components/__tests__/DadosPessoaisTab.test.tsx",
+    "name": "mostra os cartões de identificação e de contato"
+   },
+   {
+    "file": "src/components/__tests__/DadosPessoaisTab.test.tsx",
+    "name": "mostra o CPF completo e o e-mail para quem enxerga PII"
+   },
+   {
+    "file": "src/components/__tests__/DadosPessoaisTab.test.tsx",
+    "name": "mascara CPF, RG, e-mail e endereço de quem não enxerga PII e não registra acesso"
+   },
+   {
+    "file": "src/components/__tests__/DadosPessoaisTab.test.tsx",
+    "name": "registra na trilha de PII quando quem tem permissão abre a ficha"
+   },
+   {
     "file": "src/components/__tests__/DarfTab.test.tsx",
     "name": "DarfTab"
    },
@@ -197590,6 +197645,18 @@
    {
     "file": "src/components/__tests__/SSTProgramasTab.test.tsx",
     "name": "mostra o erro da consulta com tentar novamente"
+   },
+   {
+    "file": "src/components/__tests__/SSTResumoTab.test.tsx",
+    "name": "SSTResumoTab"
+   },
+   {
+    "file": "src/components/__tests__/SSTResumoTab.test.tsx",
+    "name": "mostra tipo, data e situação da CAT sem vazar o CID"
+   },
+   {
+    "file": "src/components/__tests__/SSTResumoTab.test.tsx",
+    "name": "não afirma conformidade quando não há nenhum registro"
    },
    {
     "file": "src/components/__tests__/SSTRiscosTab.test.tsx",
@@ -209898,6 +209965,42 @@
    {
     "file": "src/lib/__tests__/supabaseResult.test.ts",
     "name": "unwrapCount recusa contagem ausente sem erro"
+   },
+   {
+    "file": "src/lib/__tests__/useTracing.test.ts",
+    "name": "useTracing"
+   },
+   {
+    "file": "src/lib/__tests__/useTracing.test.ts",
+    "name": "abre o trace com um UUID por instância e registra a duração do span"
+   },
+   {
+    "file": "src/lib/__tests__/useTracing.test.ts",
+    "name": "withSpan devolve o resultado e marca sucesso no span"
+   },
+   {
+    "file": "src/lib/__tests__/useTracing.test.ts",
+    "name": "withSpan propaga o erro e marca falha no span"
+   },
+   {
+    "file": "src/lib/__tests__/useTracing.test.ts",
+    "name": "endSpan sem start apenas avisa no log, sem criar span fantasma"
+   },
+   {
+    "file": "src/lib/__tests__/useTracing.test.ts",
+    "name": "useNewTraceId devolve ids diferentes a cada chamada"
+   },
+   {
+    "file": "src/lib/__tests__/useTracing.test.ts",
+    "name": "createTracedService"
+   },
+   {
+    "file": "src/lib/__tests__/useTracing.test.ts",
+    "name": "não altera o resultado dos métodos e repassa o trace_id"
+   },
+   {
+    "file": "src/lib/__tests__/useTracing.test.ts",
+    "name": "mantém propriedades que não são funções intactas"
    },
    {
     "file": "src/lib/__tests__/utils.test.ts",
@@ -298400,6 +298503,18 @@
     "parses large amounts correctly"
    ]
   },
+  "src/components/__tests__/DadosPessoaisTab.test.tsx": {
+   "path": "src/components/__tests__/DadosPessoaisTab.test.tsx",
+   "lines": 98,
+   "is_test": true,
+   "tests": [
+    "DadosPessoaisTab",
+    "mostra os cartões de identificação e de contato",
+    "mostra o CPF completo e o e-mail para quem enxerga PII",
+    "mascara CPF, RG, e-mail e endereço de quem não enxerga PII e não registra acesso",
+    "registra na trilha de PII quando quem tem permissão abre a ficha"
+   ]
+  },
   "src/components/__tests__/DarfTab.test.tsx": {
    "path": "src/components/__tests__/DarfTab.test.tsx",
    "lines": 61,
@@ -303256,6 +303371,16 @@
     "não oferece editar/excluir para laudo gerado pelo sistema",
     "edita e exclui laudo externo",
     "mostra o erro da consulta com tentar novamente"
+   ]
+  },
+  "src/components/__tests__/SSTResumoTab.test.tsx": {
+   "path": "src/components/__tests__/SSTResumoTab.test.tsx",
+   "lines": 48,
+   "is_test": true,
+   "tests": [
+    "SSTResumoTab",
+    "mostra tipo, data e situação da CAT sem vazar o CID",
+    "não afirma conformidade quando não há nenhum registro"
    ]
   },
   "src/components/__tests__/SSTRiscosTab.test.tsx": {
@@ -332638,6 +332763,15 @@
    ],
    "doc": "O cliente Supabase NÃO lança exceção: devolve `{ data, error }`. Um `queryFn` que só olha `data` termina com sucesso quando a consulta falhou (RLS, 400, timeout) e o `|| 0` da tela transforma a falha em zero — o RH lê \"0 colaboradores\" como fato. Estas funções convertem `error` em exceção para que o …"
   },
+  "src/lib/tracedService.ts": {
+   "path": "src/lib/tracedService.ts",
+   "lines": 81,
+   "exports": [
+    "interface TracedRequest",
+    "function createTracedService"
+   ],
+   "doc": "P3-054: Tracing wrapper para serviços críticos Adiciona trace_id automaticamente em todas as chamadas de serviço."
+  },
   "src/lib/tracing.ts": {
    "path": "src/lib/tracing.ts",
    "lines": 42,
@@ -332647,6 +332781,22 @@
    ],
    "rule_comments": [
     "`edgeFunctionsService` registra que \"correlação, se necessária, deve ir no"
+   ]
+  },
+  "src/lib/useTracing.ts": {
+   "path": "src/lib/useTracing.ts",
+   "lines": 156,
+   "exports": [
+    "interface Span",
+    "interface TracingContext",
+    "function useTracing",
+    "function useNewTraceId",
+    "const tracingContext"
+   ],
+   "doc": "P3-054/P3-064: Hook de Tracing para React Integra tracing distribuído com hooks React. Gera e persiste trace_id na sessão. Uso: const { traceId, startSpan, endSpan, log } = useTracing(); startSpan('fetch-folha'); await fetchFolha(); endSpan('fetch-folha'); log('info', 'Folha carregada');",
+   "hooks": [
+    "useTracing",
+    "useNewTraceId"
    ]
   },
   "src/lib/utils.ts": {
@@ -332957,6 +333107,25 @@
     "unwrapNullable preserva o null legítimo de maybeSingle",
     "unwrapCount lança em erro em vez de relatar contagem zero",
     "unwrapCount recusa contagem ausente sem erro"
+   ]
+  },
+  "src/lib/__tests__/useTracing.test.ts": {
+   "path": "src/lib/__tests__/useTracing.test.ts",
+   "lines": 92,
+   "is_test": true,
+   "errors": [
+    "estourou"
+   ],
+   "tests": [
+    "useTracing",
+    "abre o trace com um UUID por instância e registra a duração do span",
+    "withSpan devolve o resultado e marca sucesso no span",
+    "withSpan propaga o erro e marca falha no span",
+    "endSpan sem start apenas avisa no log, sem criar span fantasma",
+    "useNewTraceId devolve ids diferentes a cada chamada",
+    "createTracedService",
+    "não altera o resultado dos métodos e repassa o trace_id",
+    "mantém propriedades que não são funções intactas"
    ]
   },
   "src/lib/__tests__/utils.test.ts": {
@@ -359239,6 +359408,14 @@
     "parses decimal string with period"
    ]
   },
+  "src/validators/esocialValidators.ts": {
+   "path": "src/validators/esocialValidators.ts",
+   "lines": 10,
+   "rule_comments": [
+    "Este arquivo existe apenas para backward compat."
+   ],
+   "doc": "@deprecated — Canônico: src/schemas/ Este arquivo existe apenas para backward compat. Novos imports devem usar: import from '@/schemas/esocial' P2-040: consolidado em src/schemas/esocial/"
+  },
   "supabase/FIX_APLICAR_REGISTRAR_AUDITORIA.sql": {
    "path": "supabase/FIX_APLICAR_REGISTRAR_AUDITORIA.sql",
    "lines": 155,
@@ -376646,10 +376823,39 @@
   }
  },
  "git": {
-  "sha": "71688f3912dc5bb0c17b595a4797e0365d565406",
+  "sha": "b3467ce12266fdd40ca67e4db49440535bb61e3b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b3467ce",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(tracing): resgata o hook useTracing e o tracedService da branch muri (#986)",
+    "files": [
+     "src/lib/__tests__/useTracing.test.ts",
+     "src/lib/tracedService.ts",
+     "src/lib/useTracing.ts"
+    ]
+   },
+   {
+    "sha": "f5a3ce8",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "perf(ponto): SHA-256 e AES nativos no lugar do crypto-js (resgate da perf-webcrypto-ponto) (#975)",
+    "files": []
+   },
+   {
+    "sha": "84fc79f",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "test(colaborador): resgata os testes de DadosPessoaisTab e SSTResumoTab da branch muri (#985)",
+    "files": [
+     "src/components/__tests__/DadosPessoaisTab.test.tsx",
+     "src/components/__tests__/SSTResumoTab.test.tsx",
+     "src/validators/esocialValidators.ts"
+    ]
+   },
    {
     "sha": "71688f3",
     "date": "2026-12-05",
@@ -378022,47 +378228,6 @@
      "scripts/tests/validate-canonical-db-url.test.mjs",
      "scripts/validate-canonical-db-url.mjs"
     ]
-   },
-   {
-    "sha": "25cec79",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix: ferias com um vocabulario de status coerente com o mapa de transicoes (#946)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.sql",
-     "supabase/migrations/20261201143000_ferias_status_ciclo_de_vida_coerente.verify.sql"
-    ]
-   },
-   {
-    "sha": "874f899",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix: app de ferias para de filtrar por status que o banco nunca aceita (#948)",
-    "files": [
-     "src/components/__tests__/AssinarAvisoDialog.test.tsx",
-     "src/components/__tests__/FeriasActions.test.tsx",
-     "src/components/__tests__/FeriasRelatorioDialog.test.tsx",
-     "src/components/ferias/CalendarioFerias.tsx",
-     "src/components/ferias/FeriasRelatorioDialog.tsx",
-     "src/components/ferias/__tests__/feriasStatusCicloDeVida.test.ts",
-     "src/hooks/useExecutiveDashboard.ts",
-     "src/pages/DashboardPage.tsx",
-     "src/pages/FeriasPage.tsx",
-     "src/pages/PassivoTrabalhistaPage.tsx",
-     "src/types/entities.ts",
-     "src/utils/__tests__/feriasPDF.test.ts"
-    ]
-   },
-   {
-    "sha": "c67f826",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix: validador recusa URL de banco que o psql leria com outro host (#947)",
-    "files": [
-     "scripts/tests/validate-canonical-db-url.test.mjs",
-     "scripts/validate-canonical-db-url.mjs"
-    ]
    }
   ],
   "hot_files": [
@@ -378119,10 +378284,6 @@
     3
    ],
    [
-    ".github/workflows/canonical-migrations.yml",
-    3
-   ],
-   [
     "scripts/.bundle-budget.json",
     3
    ],
@@ -378135,15 +378296,19 @@
     3
    ],
    [
-    "src/pages/DashboardPage.tsx",
-    3
-   ],
-   [
     "src/components/__tests__/PdiDerivacoes.test.tsx",
     2
    ],
    [
     "src/components/avaliacao/PdiCard.tsx",
+    2
+   ],
+   [
+    "src/components/avaliacao/pdiComum.ts",
+    2
+   ],
+   [
+    "src/components/avaliacao/pdiProgressoMock.ts",
     2
    ]
   ]

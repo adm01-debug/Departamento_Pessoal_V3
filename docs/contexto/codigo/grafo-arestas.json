@@ -6371,6 +6371,15 @@
   "src/lib/sessaoLocal.ts": [
    "src/services/pontoOfflineService.ts"
   ],
+  "src/lib/tracedService.ts": [
+   "src/lib/tracing.ts",
+   "src/lib/useTracing.ts",
+   "src/services/loggerService.ts"
+  ],
+  "src/lib/useTracing.ts": [
+   "src/lib/tracing.ts",
+   "src/services/loggerService.ts"
+  ],
   "src/main.tsx": [
    "src/App.tsx",
    "src/contexts/index.ts",
@@ -9351,6 +9360,10 @@
   ],
   "src/utils/uploadValidation.ts": [
    "src/utils/fileSignature.ts"
+  ],
+  "src/validators/esocialValidators.ts": [
+   "src/schemas/common.ts",
+   "src/schemas/esocial/index.ts"
   ],
   "supabase/functions/OCR/authz.ts": [
    "supabase/functions/_shared/authz.ts"

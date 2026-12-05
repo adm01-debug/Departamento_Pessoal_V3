@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 139,
+ "total": 141,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -3315,7 +3315,7 @@
     "src/components/colaborador-detalhes/SSTResumoTab.tsx",
     "src/hooks/index.ts"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useSstProgramas.ts",
@@ -3738,6 +3738,44 @@
     "src/components/premiacoes/RewardsSimulator.tsx",
     "src/components/recrutamento/AnalyticsOrigens.tsx",
     "src/components/recrutamento/AnalyticsVagas.tsx"
+   ],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/lib/tracedService.ts",
+   "hooks_exportados": [
+    "useTracing"
+   ],
+   "linhas": 81,
+   "dominio": "lib",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [],
+   "canais_realtime": [],
+   "usado_por": 0,
+   "usado_por_arquivos": [],
+   "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/lib/useTracing.ts",
+   "hooks_exportados": [
+    "useNewTraceId",
+    "useTracing"
+   ],
+   "linhas": 156,
+   "dominio": "lib",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useCallback",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/lib/tracedService.ts"
    ],
    "coberto_por_testes": 1
   },

@@ -1,16 +1,17 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 217,
+ "total": 220,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
-  "lib": 22,
+  "lib": 24,
   "providers": 1,
   "python": 5,
   "schemas": 26,
   "services": 108,
-  "utils": 47
+  "utils": 47,
+  "validators": 1
  },
  "arquivos": [
   {
@@ -1143,6 +1144,29 @@
    "orfao": false
   },
   {
+   "arquivo": "src/lib/tracedService.ts",
+   "camada": "lib",
+   "exports": [
+    "TracedRequest",
+    "createTracedService",
+    "useTracing"
+   ],
+   "export_default": null,
+   "linhas": 81,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 1,
+   "orfao": true
+  },
+  {
    "arquivo": "src/lib/tracing.ts",
    "camada": "lib",
    "exports": [
@@ -1159,11 +1183,41 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 3,
    "usado_por_modulos": [
-    "integrations/supabase"
+    "integrations/supabase",
+    "lib"
    ],
    "coberto_por_testes": 0,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/lib/useTracing.ts",
+   "camada": "lib",
+   "exports": [
+    "Span",
+    "TracingContext",
+    "tracingContext",
+    "useNewTraceId",
+    "useTracing"
+   ],
+   "export_default": null,
+   "linhas": 156,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [
+    "react"
+   ],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "lib"
+   ],
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -1457,10 +1511,11 @@
    "zod_schemas": 7,
    "flags": [],
    "papeis": [],
-   "usado_por": 16,
+   "usado_por": 17,
    "usado_por_modulos": [
     "schemas",
-    "services"
+    "services",
+    "validators"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -1655,11 +1710,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 4,
+   "usado_por": 5,
    "usado_por_modulos": [
     "components/folha",
     "schemas",
-    "services"
+    "services",
+    "validators"
    ],
    "coberto_por_testes": 0,
    "orfao": false
@@ -3964,7 +4020,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 56,
+   "usado_por": 58,
    "usado_por_modulos": [
     "components",
     "components/afastamentos",
@@ -3982,7 +4038,7 @@
     "services/tabelas",
     "utils"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {
@@ -4232,7 +4288,7 @@
     "pages",
     "services"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -7019,6 +7075,25 @@
    ],
    "coberto_por_testes": 1,
    "orfao": false
+  },
+  {
+   "arquivo": "src/validators/esocialValidators.ts",
+   "camada": "validators",
+   "exports": [],
+   "export_default": null,
+   "linhas": 10,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 0,
+   "usado_por_modulos": [],
+   "coberto_por_testes": 0,
+   "orfao": true
   },
   {
    "arquivo": "tools/coletor-ponto-atecsoft/coletor.py",
