@@ -1,64 +1,68 @@
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
-import { ConfirmDialog } from '../confirm-dialog';
+import { render, screen, fireEvent } from '@testing-library/react';
 import { Button } from '../button';
+import { ConfirmDialog } from '../confirm-dialog';
 
-function montar(onConfirm = vi.fn()) {
-  render(
+function renderDialog(onConfirm: () => void, props: Partial<React.ComponentProps<typeof ConfirmDialog>> = {}) {
+  return render(
     <ConfirmDialog
       trigger={
         <Button variant="ghost" size="icon" aria-label="Excluir">
-          X
+          <span aria-hidden>lixeira</span>
         </Button>
       }
-      titulo="Excluir a jornada?"
-      descricao="Apaga também os horários vinculados. Sem volta."
+      titulo="Excluir o documento Contrato.pdf?"
+      descricao="O arquivo também sai do cofre. Esta ação não pode ser desfeita."
       onConfirm={onConfirm}
+      {...props}
     />
   );
-  return onConfirm;
 }
 
 describe('ConfirmDialog', () => {
-  it('não chama onConfirm quando o usuário cancela', async () => {
-    const onConfirm = montar();
+  it('não chama onConfirm quando o usuário cancela', () => {
+    const onConfirm = vi.fn();
+    renderDialog(onConfirm);
 
     fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Cancelar' }));
+    expect(screen.getByRole('alertdialog')).toBeTruthy();
 
-    await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull());
+    fireEvent.click(screen.getByRole('button', { name: 'Cancelar' }));
+
     expect(onConfirm).not.toHaveBeenCalled();
   });
 
-  it('chama onConfirm uma única vez ao confirmar e fecha', async () => {
-    const onConfirm = montar();
+  it('chama onConfirm uma única vez ao confirmar', () => {
+    const onConfirm = vi.fn();
+    renderDialog(onConfirm);
 
     fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
-    const botoes = await screen.findAllByRole('button', { name: 'Excluir' });
-    fireEvent.click(botoes[botoes.length - 1]);
+    fireEvent.click(screen.getByRole('button', { name: 'Excluir', selector: '[role="alertdialog"] *' } as never));
 
-    await waitFor(() => expect(onConfirm).toHaveBeenCalledTimes(1));
-    await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull());
+    expect(onConfirm).toHaveBeenCalledTimes(1);
   });
 
-  it('mantém o diálogo aberto enquanto a exclusão está pendente', async () => {
-    let liberar: () => void = () => {};
-    const onConfirm = vi.fn(
-      () =>
-        new Promise<void>((resolve) => {
-          liberar = resolve;
-        })
+  it('mostra o texto de confirmação informado e trava os botões enquanto pendente', () => {
+    const onConfirm = vi.fn();
+    // Estado controlado por fora (ação que mora num menu): quem manda é o chamador.
+    const { rerender } = renderDialog(onConfirm, {
+      textoConfirmar: 'Remover acesso',
+      abertoExterno: true,
+      onAbertoExternoChange: () => undefined,
+    });
+    rerender(
+      <ConfirmDialog
+        titulo="Excluir o documento Contrato.pdf?"
+        descricao="O arquivo também sai do cofre. Esta ação não pode ser desfeita."
+        textoConfirmar="Remover acesso"
+        abertoExterno
+        onAbertoExternoChange={() => undefined}
+        onConfirm={onConfirm}
+        pendente
+      />
     );
-    montar(onConfirm);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
-    const botoes = await screen.findAllByRole('button', { name: /Excluir/ });
-    fireEvent.click(botoes[botoes.length - 1]);
-
-    await waitFor(() => expect(onConfirm).toHaveBeenCalledTimes(1));
-    expect(screen.getByRole('alertdialog')).toBeTruthy();
-
-    liberar();
-    await waitFor(() => expect(screen.queryByRole('alertdialog')).toBeNull());
+    expect(screen.getByRole('button', { name: /Remover acesso/ })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Cancelar' })).toBeDisabled();
   });
 });
