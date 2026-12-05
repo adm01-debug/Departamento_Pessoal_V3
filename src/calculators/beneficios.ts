@@ -151,7 +151,10 @@ export function calcularPlanoSaude(custoTotal: number, coparticipacao = 0, mensa
 }
 
 export function calcularPensaoAlimenticia(baseCalculo: number, percentual: number): number {
-  return Math.trunc(baseCalculo * (percentual / 100) * 100) / 100;
+  // Item beneficios-0156: sem limite, um percentual digitado errado (1100 ou
+  // negativo) descontava mais do que o salário inteiro.
+  const pct = Number.isFinite(percentual) ? Math.min(Math.max(percentual, 0), 100) : 0;
+  return Math.trunc(baseCalculo * (pct / 100) * 100) / 100;
 }
 
 // Etapa 132 do QA: critério único nos três motores (aqui, `calcular-folha/index.ts:471`

@@ -17,8 +17,10 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { channel: mockChannel, removeChannel: mockRemoveChannel },
 }));
 
+const { empresaState } = vi.hoisted(() => ({ empresaState: { id: 'emp-1' as string | undefined } }));
+
 vi.mock('@/hooks/useEmpresas', () => ({
-  useEmpresas: () => ({ empresaAtualId: 'emp-1' }),
+  useEmpresas: () => ({ empresaAtualId: empresaState.id }),
 }));
 
 vi.mock('sonner', () => ({ toast: { info: vi.fn() } }));
@@ -32,6 +34,7 @@ function wrapper({ children }: { children: React.ReactNode }) {
 
 describe('useRealtimeDashboard', () => {
   beforeEach(() => {
+    empresaState.id = 'emp-1';
     vi.clearAllMocks();
     const mockSubscribe = vi.fn().mockReturnValue({});
     const mockOn = vi.fn();
@@ -60,6 +63,24 @@ describe('useRealtimeDashboard', () => {
       expect.any(Function)
     );
     expect(channelObj.subscribe).toHaveBeenCalled();
+  });
+
+  it('filtra o canal pela empresa selecionada', () => {
+    renderHook(() => useRealtimeDashboard(), { wrapper });
+    const channelObj = mockChannel.mock.results[0].value;
+    expect(channelObj.on).toHaveBeenCalledWith(
+      'postgres_changes',
+      expect.objectContaining({ filter: 'empresa_id=eq.emp-1' }),
+      expect.any(Function)
+    );
+  });
+
+  // Item relatorios-0292: sem empresa, o canal era assinado sem filtro e
+  // reagia a mudanças de qualquer empresa.
+  it('não assina canal sem empresa selecionada', () => {
+    empresaState.id = undefined;
+    renderHook(() => useRealtimeDashboard(), { wrapper });
+    expect(mockChannel).not.toHaveBeenCalled();
   });
 
   it('removes channel on unmount', () => {
