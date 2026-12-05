@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `38eb2a28bb` · branch `main` · 2026-12-05 19:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `71688f3912` · branch `main` · 2026-12-05 19:50 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4580,6 +4580,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `/** Potencial informado pelo gestor (100% do eixo horizontal). */` | `src/components/avaliacao/motorAvaliacao360.ts` |
 | `* ausência é de ACOMPANHAMENTO, não um 0% de execução.` | `src/components/avaliacao/pdiComum.ts` |
 | `* o card nunca converte status em percentual nem mostra 0% no lugar do vazio.` | `src/components/avaliacao/pdiComum.ts` |
+| `* • 0–39 % → âmbar (`from-warning/60 to-warning`)` | `src/components/avaliacao/pdiProgressoMock.ts` |
+| `* • 40–79 % → lima (`from-primary/70 to-primary`)` | `src/components/avaliacao/pdiProgressoMock.ts` |
+| `* • 80–100% → verde (`from-success to-primary`)` | `src/components/avaliacao/pdiProgressoMock.ts` |
+| `// Secundário coerente com a faixa: em 100% "andamento" não faz sentido.` | `src/components/avaliacao/pdiProgressoMock.ts` |
 | `* Proporção da faixa: o protagonista leva ~28% da largura e divide a linha com` | `src/components/banco-horas/BancoHorasKpis.tsx` |
 | `* │ ↑ +12% vs. anterior │ └──────────────┘ └──────────────┘` | `src/components/banco-horas/BancoHorasKpis.tsx` |
 | `* │ ↑ +20% vs. anterior │ ← leitura auxiliar` | `src/components/banco-horas/BancoHorasKpis.tsx` |
@@ -4807,11 +4811,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `* delay: 0.15 + i * 0.1, ease: 'easeOut' }}` | `src/components/ui/progressMotion.ts` |
 | `* Um `<clipPath>` cujo `<rect>` cresce de 0 a 100% da largura do desenho:` | `src/components/ui/revelacaoGrafico.tsx` |
 | `* em 100% (`initial={false}`), sem espera e sem varredura.` | `src/components/ui/revelacaoGrafico.tsx` |
-| `// Radix em si fica intocado (ref/seleção/teclado/Collection 100% originais)` | `src/components/ui/select.tsx` |
-| `100% Radix (posicionamento/Popper/scroll/collision, intocados).` | `src/components/ui/select.tsx` |
-| `* → 4 etapas (3 passos) e último marcador a 84% do traço, medido com as` | `src/components/ui/timelineReveal.ts` |
-| `function bezierPath(x1: number, y1: number, x2: number, y2: number, dx = Math.abs(x2 - x1) * 0.5): string {` | `src/components/workflows/WorkflowDesigner.tsx` |
-| … +167 linhas — lista completa em `context.json` | |
+| … +171 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -5864,7 +5864,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11398 testes em 962 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11403 testes em 963 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5900,11 +5900,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/medidasDisciplinaresService.test.ts` | 40 | medidasDisciplinaresService.listar · returns all medidas without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/components/__tests__/BancoHorasComum.test.ts` | 39 | leitura de um lançamento · trata  · converte o interval textual e aplica o sinal do tipo · distingue valor AUSENTE de valor ZERO … |
 | `src/components/__tests__/DashboardEntrada.test.ts` | 39 | entrada dos cards dos dashboards · começa 14px abaixo e transparente, termina exatamente na posição original · 520ms por card, 120ms entre cards e ease-out (cubic-bezier(0,0,.58,1)) · o card seguinte parte com o anterior a ~23% do percurso — cascata sobreposta, não exagerada … |
+| `src/components/__tests__/PdiDerivacoes.test.tsx` | 39 | pdiComum — categoria de status · mapeia os status reais do banco · trata o status como texto livre (caixa/espaços/acento) · status vazio conta como pendente e desconhecido cai em andamento … |
 | `src/schemas/esocial/__tests__/helpers.test.ts` | 39 | required · adds no error for a non-empty string · adds error for empty string · adds error for null … |
 | `src/schemas/esocial/__tests__/naoPeriodicosValidators.test.ts` | 39 | validarS2190 · returns valid for complete data · errors when cpfTrab is missing · errors when dtAdm is missing … |
 | `src/services/__tests__/turnoService.test.ts` | 39 | turnoService.listarTurnos · returns all turnos without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/trainingImages/__tests__/trainingImages.test.ts` | 39 | caminhos do bucket training-images · monta o caminho canônico por tipos de conteúdo · recusa identificadores que quebrariam o escopo do tenant · valida o caminho contra a empresa (isolamento multiempresa) … |
-| `src/components/__tests__/PdiDerivacoes.test.tsx` | 38 | pdiComum — categoria de status · mapeia os status reais do banco · trata o status como texto livre (caixa/espaços/acento) · status vazio conta como pendente e desconhecido cai em andamento … |
 | `src/lib/__tests__/organogramaTree.test.ts` | 37 | normalizeText · lowercases and strips accents · countTree · counts departamentos and colaboradores recursively … |
 | `src/components/__tests__/AprovacaoLocal.test.ts` | 35 | chaveLocal / estado vazio · normaliza ids nulos e monta a chave colaborador x ciclo · estadoLocalVazio nao traz decisao nem historico · ler/gravar/limpar … |
 | `src/components/__tests__/Motor360.test.tsx` | 35 | 360 · pesos aprovados · são exatamente Gestor 60 · Pares 25 · Auto 10 · Subordinados 5 · somam 100% e estão centralizados (nenhum número solto no motor) · 360 · cálculo ponderado … |
@@ -6168,7 +6168,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `scripts/tests/contexto-publicacao.test.mjs` | 11 | cada upload fornece um ID e cada download usa destino explícito sem ocultar falhas · produtores independentes falham de verdade e o publisher ainda aceita as fontes disponíveis · falha fatal de ${failed} mantém sua versão anterior e publica as duas fontes saudáveis · publisher ${previousBranch ?  … |
 | `src/components/__tests__/AnimatedNumber.test.tsx` | 11 | AnimatedNumber · renders 0 initially when not in view · renders initial 0 even when format prop is provided · applies custom className to span … |
 | `src/components/__tests__/AuditoriaComum.test.ts` | 11 | auditoriaComum — normalização fiel aos dados · resolve valor anterior/posterior, entidade, colaborador e responsável · lida com data/entidade/valor ausentes sem inventar informação · não inventa valor quando não há campo nem citação monetária … |
-| … +662 linhas — lista completa em `context.json` | | |
+| … +663 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6543,4 +6543,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ─── Ações: UMA regra para lista, fila e modal ───────────────────────────── */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | * Por que não pode (texto exibido no `title` do controle). */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | * Cancelado é SOMENTE LEITURA até reabertura administrativa. */ | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1298 linhas — lista completa em `context.json` | |
+| … +1303 linhas — lista completa em `context.json` | |

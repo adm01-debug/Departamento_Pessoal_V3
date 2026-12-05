@@ -937,6 +937,7 @@
    "src/components/avaliacao/desempenhoComum.ts",
    "src/components/avaliacao/entradaCards.tsx",
    "src/components/avaliacao/pdiComum.ts",
+   "src/components/avaliacao/pdiProgressoMock.ts",
    "src/components/ui/button.tsx",
    "src/components/ui/dropdown-menu.tsx",
    "src/lib/utils.ts",
@@ -1104,6 +1105,9 @@
   "src/components/avaliacao/pdiComum.ts": [
    "src/components/avaliacao/chipFiltroComum.ts",
    "src/components/avaliacao/desempenhoComum.ts"
+  ],
+  "src/components/avaliacao/pdiProgressoMock.ts": [
+   "src/components/avaliacao/pdiComum.ts"
   ],
   "src/components/avaliacao/servicoDemo.ts": [
    "src/components/avaliacao/FeedbackAcoesRodape.tsx",

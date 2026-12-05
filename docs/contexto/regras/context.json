@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "38eb2a28bb0f776d2c4953ebd9f2f2223e2d7ea6",
+  "sha": "71688f3912dc5bb0c17b595a4797e0365d565406",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-05 19:34 UTC",
-  "files_total": 4870,
-  "code_files": 4176,
-  "code_lines": 617009
+  "generated_at": "2026-12-05 19:50 UTC",
+  "files_total": 4872,
+  "code_files": 4178,
+  "code_lines": 617232
  },
  "version": "1.3.2",
- "facts_hash": "e73d7416ca11b172",
+ "facts_hash": "c7047bd02881ac14",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,8 +389,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1213,
-   ".ts": 1208,
+   ".tsx": 1214,
+   ".ts": 1209,
    ".mjs": 269,
    ".js": 15,
    ".cjs": 12,
@@ -93117,7 +93117,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 318
+    "deps_count": 319
    },
    {
     "path": "",
@@ -105715,7 +105715,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1226,
+  "components_count": 1228,
   "hooks": [
    {
     "name": "useContacts",
@@ -107492,8 +107492,8 @@
   },
   {
    "module": "src/components",
-   "files": 1226,
-   "lines": 237698,
+   "files": 1228,
+   "lines": 237921,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -115056,6 +115056,7 @@
     "src/components/avaliacao/OrigemHomologacao.tsx",
     "src/components/avaliacao/nineBoxMock.ts",
     "src/components/avaliacao/nineBoxModo.ts",
+    "src/components/avaliacao/pdiProgressoMock.ts",
     "src/components/desligamentos/TurnoverChart.tsx",
     "src/components/treinamentos/InscricoesPainel.tsx",
     "src/errors/ErrorBoundary.tsx",
@@ -115363,6 +115364,7 @@
    "MODE": [
     "src/components/avaliacao/nineBoxMock.ts",
     "src/components/avaliacao/nineBoxModo.ts",
+    "src/components/avaliacao/pdiProgressoMock.ts",
     "src/components/treinamentos/InscricoesPainel.tsx",
     "src/main.tsx",
     "src/mocks/__tests__/pontoFluxoMock.test.ts",
@@ -115924,6 +115926,9 @@
    "VITE_PAGAMENTO_VIA_EDGE": [
     "src/components/folha/CNABDialog.tsx",
     "src/components/folha/PagamentoBancarioWizard.tsx"
+   ],
+   "VITE_PDI_MOCK": [
+    "src/components/avaliacao/pdiProgressoMock.ts"
    ],
    "VITE_PESQUISAS_MOCK": [
     "src/mocks/pesquisasClimaMock.ts"
@@ -126999,6 +127004,26 @@
    {
     "file": "src/components/avaliacao/pdiComum.ts",
     "text": "* Conta DIAS DE CALENDÁRIO: compara o começo do dia do prazo com o começo do"
+   },
+   {
+    "file": "src/components/avaliacao/pdiProgressoMock.ts",
+    "text": "* Este arquivo existe SOMENTE para avaliar como ficam as barrinhas de progresso"
+   },
+   {
+    "file": "src/components/avaliacao/pdiProgressoMock.ts",
+    "text": "COLORIDAS dentro dos cards da aba PDI, antes de decidir a regra real."
+   },
+   {
+    "file": "src/components/avaliacao/pdiProgressoMock.ts",
+    "text": "• não cria migration, coluna, tabela nem regra de negócio;"
+   },
+   {
+    "file": "src/components/avaliacao/pdiProgressoMock.ts",
+    "text": "apenas com os cortes pedidos para este teste (40 / 80):"
+   },
+   {
+    "file": "src/components/avaliacao/pdiProgressoMock.ts",
+    "text": "Quando a regra real for definida, a fonte única volta a ser"
    },
    {
     "file": "src/components/avaliacao/servicoDemo.ts",
@@ -179313,6 +179338,22 @@
     "line": "* o card nunca converte status em percentual nem mostra 0% no lugar do vazio."
    },
    {
+    "file": "src/components/avaliacao/pdiProgressoMock.ts",
+    "line": "* • 0–39 % → âmbar (`from-warning/60 to-warning`)"
+   },
+   {
+    "file": "src/components/avaliacao/pdiProgressoMock.ts",
+    "line": "* • 40–79 % → lima (`from-primary/70 to-primary`)"
+   },
+   {
+    "file": "src/components/avaliacao/pdiProgressoMock.ts",
+    "line": "* • 80–100% → verde (`from-success to-primary`)"
+   },
+   {
+    "file": "src/components/avaliacao/pdiProgressoMock.ts",
+    "line": "// Secundário coerente com a faixa: em 100% \"andamento\" não faz sentido."
+   },
+   {
     "file": "src/components/banco-horas/BancoHorasKpis.tsx",
     "line": "* Proporção da faixa: o protagonista leva ~28% da largura e divide a linha com"
    },
@@ -195148,7 +195189,11 @@
    },
    {
     "file": "src/components/__tests__/PdiDerivacoes.test.tsx",
-    "name": "ignora a coluna "
+    "name": "expõe "
+   },
+   {
+    "file": "src/components/__tests__/PdiDerivacoes.test.tsx",
+    "name": "progresso ausente ou inválido vira null — nunca 0%"
    },
    {
     "file": "src/components/__tests__/PdiDerivacoes.test.tsx",
@@ -195221,6 +195266,22 @@
    {
     "file": "src/components/__tests__/PdiDerivacoes.test.tsx",
     "name": "termo vazio ou só espaços não recorta nada"
+   },
+   {
+    "file": "src/components/__tests__/PdiProgressoMock.test.tsx",
+    "name": "PdiCard — mock visual de progresso"
+   },
+   {
+    "file": "src/components/__tests__/PdiProgressoMock.test.tsx",
+    "name": "mostra o progresso REAL do banco quando o plano já está acompanhado"
+   },
+   {
+    "file": "src/components/__tests__/PdiProgressoMock.test.tsx",
+    "name": "com o mock ligado e o plano sem progresso, exibe o valor simulado e o rótulo de simulação"
+   },
+   {
+    "file": "src/components/__tests__/PdiProgressoMock.test.tsx",
+    "name": "com o mock desligado, plano sem progresso volta ao estado honesto"
    },
    {
     "file": "src/components/__tests__/PendenciasAprovacao.test.tsx",
@@ -302024,7 +302085,7 @@
   },
   "src/components/__tests__/PdiDerivacoes.test.tsx": {
    "path": "src/components/__tests__/PdiDerivacoes.test.tsx",
-   "lines": 305,
+   "lines": 311,
    "is_test": true,
    "rule_comments": [
     "• a regra de ATRASO é a existente (`estaAtrasado`): prazo passado E plano",
@@ -302051,7 +302112,8 @@
     "pdiComum — progresso real desde a etapa 175 (nada de percentual falso)",
     "declara que a tabela consultada agora tem progresso",
     "a ausência continua sendo lida como ausência, não como 0%",
-    "ignora a coluna ",
+    "expõe ",
+    "progresso ausente ou inválido vira null — nunca 0%",
     "pdiComum — contadores das pílulas",
     "conta cada plano em uma só categoria, com ",
     "devolve as quatro chaves zeradas com a lista vazia",
@@ -302070,6 +302132,17 @@
     "acha por título, por colaborador e por competência",
     "acha pela ação de desenvolvimento e pelos comentários",
     "termo vazio ou só espaços não recorta nada"
+   ]
+  },
+  "src/components/__tests__/PdiProgressoMock.test.tsx": {
+   "path": "src/components/__tests__/PdiProgressoMock.test.tsx",
+   "lines": 86,
+   "is_test": true,
+   "tests": [
+    "PdiCard — mock visual de progresso",
+    "mostra o progresso REAL do banco quando o plano já está acompanhado",
+    "com o mock ligado e o plano sem progresso, exibe o valor simulado e o rótulo de simulação",
+    "com o mock desligado, plano sem progresso volta ao estado honesto"
    ]
   },
   "src/components/__tests__/PendenciasAprovacao.test.tsx": {
@@ -306590,7 +306663,7 @@
   },
   "src/components/avaliacao/PdiCard.tsx": {
    "path": "src/components/avaliacao/PdiCard.tsx",
-   "lines": 314,
+   "lines": 328,
    "exports": [
     "function PdiCard"
    ],
@@ -308345,7 +308418,7 @@
   },
   "src/components/avaliacao/pdiComum.ts": {
    "path": "src/components/avaliacao/pdiComum.ts",
-   "lines": 399,
+   "lines": 407,
    "exports": [
     "type CategoriaPdi",
     "const ROTULO_CATEGORIA",
@@ -308445,6 +308518,33 @@
    "percents": [
     "* ausência é de ACOMPANHAMENTO, não um 0% de execução.",
     "* o card nunca converte status em percentual nem mostra 0% no lugar do vazio."
+   ]
+  },
+  "src/components/avaliacao/pdiProgressoMock.ts": {
+   "path": "src/components/avaliacao/pdiProgressoMock.ts",
+   "lines": 109,
+   "exports": [
+    "const MOCK_PROGRESSO_PDI_ATIVO",
+    "interface ProgressoMock",
+    "function getMockPdiProgress"
+   ],
+   "env": [
+    "DEV",
+    "MODE",
+    "VITE_PDI_MOCK"
+   ],
+   "rule_comments": [
+    "* Este arquivo existe SOMENTE para avaliar como ficam as barrinhas de progresso",
+    "COLORIDAS dentro dos cards da aba PDI, antes de decidir a regra real.",
+    "• não cria migration, coluna, tabela nem regra de negócio;",
+    "apenas com os cortes pedidos para este teste (40 / 80):",
+    "Quando a regra real for definida, a fonte única volta a ser"
+   ],
+   "percents": [
+    "* • 0–39 % → âmbar (`from-warning/60 to-warning`)",
+    "* • 40–79 % → lima (`from-primary/70 to-primary`)",
+    "* • 80–100% → verde (`from-success to-primary`)",
+    "// Secundário coerente com a faixa: em 100% \"andamento\" não faz sentido."
    ]
   },
   "src/components/avaliacao/servicoDemo.ts": {
@@ -376546,10 +376646,23 @@
   }
  },
  "git": {
-  "sha": "38eb2a28bb0f776d2c4953ebd9f2f2223e2d7ea6",
+  "sha": "71688f3912dc5bb0c17b595a4797e0365d565406",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "71688f3",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "feat(desempenho): mock visual de progresso do PDI + progresso real lido (#983)",
+    "files": [
+     "src/components/__tests__/PdiDerivacoes.test.tsx",
+     "src/components/__tests__/PdiProgressoMock.test.tsx",
+     "src/components/avaliacao/PdiCard.tsx",
+     "src/components/avaliacao/pdiComum.ts",
+     "src/components/avaliacao/pdiProgressoMock.ts"
+    ]
+   },
    {
     "sha": "38eb2a2",
     "date": "2026-12-05",
@@ -377950,21 +378063,12 @@
      "scripts/tests/validate-canonical-db-url.test.mjs",
      "scripts/validate-canonical-db-url.mjs"
     ]
-   },
-   {
-    "sha": "a316470",
-    "date": "2026-12-01",
-    "author": "adm01-debug",
-    "subject": "fix(deps): cross-spawn 7.1.2 fecha vulnerabilidade crítica (#939)",
-    "files": [
-     "package-lock.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "package-lock.json",
-    6
+    5
    ],
    [
     "src/components/__tests__/PontoClockRegister.test.tsx",
@@ -378035,11 +378139,11 @@
     3
    ],
    [
-    "src/services/__tests__/edgeFunctionsService.pagamento.test.ts",
+    "src/components/__tests__/PdiDerivacoes.test.tsx",
     2
    ],
    [
-    "src/services/edgeFunctionsService.ts",
+    "src/components/avaliacao/PdiCard.tsx",
     2
    ]
   ]

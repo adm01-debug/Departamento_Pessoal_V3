@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `38eb2a28bb0f776d2c4953ebd9f2f2223e2d7ea6` (2026-12-05T16:28:55-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `71688f3912dc5bb0c17b595a4797e0365d565406` (2026-12-05T16:46:55-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2421), SQL (1454), Markdown (439), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
+- linguagens: TypeScript (2423), SQL (1454), Markdown (439), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4856 |
-| arquivos_codigo | 2724 |
-| linhas_codigo | 534012 |
+| arquivos_total | 4858 |
+| arquivos_codigo | 2726 |
+| linhas_codigo | 534235 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 441 |
 | migrations | 1377 |
 | cron_jobs | 43 |
-| testes | 1009 |
+| testes | 1010 |
 | workflows | 21 |
 | scripts | 296 |
 | docs_md | 439 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (612), src/pages (112), src/contexts (3)
 - hooks: src/hooks (116), src/components (13), src/contexts (4)
 - servicos_logica: src/services (108), src/utils (47), src/schemas (26)
-- testes: co-localizado (__tests__) (836), co-localizado (*.test) (108), e2e/ (37)
+- testes: co-localizado (__tests__) (837), co-localizado (*.test) (108), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
@@ -74,7 +74,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/admin | 0 | 0 | 8 | 1 | 0 | 2 |
 | components/admissoes | 0 | 0 | 22 | 148 | 38 | 171 |
 | components/afastamentos | 0 | 0 | 6 | 9 | 0 | 8 |
-| components/avaliacao | 0 | 0 | 82 | 5 | 0 | 12 |
+| components/avaliacao | 0 | 0 | 83 | 5 | 0 | 12 |
 | components/banco-horas | 0 | 0 | 11 | 2 | 0 | 0 |
 | components/colaborador-detalhes | 0 | 0 | 64 | 159 | 37 | 176 |
 | components/colaboradores | 0 | 0 | 10 | 12 | 0 | 4 |
@@ -401,13 +401,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes_orfaos: 22 — ex.: src/components/admissoes/ChipFiltroAuditoria.tsx, src/components/animate-ui/components/animate/tabs.tsx, src/components/calculadoraRescisao/FormularioRescisao.tsx
 - componentes_com_nome_duplicado: 23 — ex.: AlertasRHWidget, CadastroIncompletoWidget, CamposCustomizadosTab
 - scripts_orfaos: 0
-- env_usadas_nao_declaradas: 37 — ex.: CI, DEV, GITHUB_ACTIONS
+- env_usadas_nao_declaradas: 38 — ex.: CI, DEV, GITHUB_ACTIONS
 - ciclos_de_import: 4
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34099 nós · 76356 arestas · 3174 comunidades · grafo do commit `38eb2a28`
-- comunidades maiores: 20260831_corrected_public.sql (493), canonical_schema.sql (481), react (418), card.tsx (416), ref_node_fs (378), cn (350), vitest (350), useEmpresas (322), App.tsx (312), services/index.ts (280), contract.ts (279), deepChain.ts (226)
+- 34110 nós · 76382 arestas · 3179 comunidades · grafo do commit `71688f39`
+- comunidades maiores: useEmpresas (615), lucide-react (579), 20260831_corrected_public.sql (493), canonical_schema.sql (481), vitest (448), ref_node_fs (384), cn (331), services/index.ts (303), contract.ts (293), App.tsx (240), ref_node_path (209), react (194)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -679,6 +679,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-05 `71688f3` feat(desempenho): mock visual de progresso do PDI + progresso real lido (#983)
 - 2026-12-05 `38eb2a2` fix(seguranca): reaplica a etapa 305 (CSRF de duplo envio) sobre a main atual (#984)
 - 2026-12-05 `4582a86` feat(ui): troca os window.confirm restantes pelo ConfirmDialog (#980)
 - 2026-12-05 `0755abf` fix(test): await no getQueueSize pos-WebCrypto (#975) (#981)
@@ -693,7 +694,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-04 `e54469d` feat(ponto): janela de retroatividade da batida offline (etapa 313) (#963)
 - 2026-12-03 `1433a6b` chore(ci): sincroniza action-pins.json com os bumps do Dependabot do grupo actions (#956)
 - 2026-12-03 `a5561dc` fix: etapas 015, 041, 049 e 079 resgatadas de worktree local (#962)
-- 2026-12-03 `de12a7a` fix: resgata a protecao da fila de ponto offline de outra sessao (#961)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

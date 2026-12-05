@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "38eb2a28bb0f776d2c4953ebd9f2f2223e2d7ea6",
+  "commit": "71688f3912dc5bb0c17b595a4797e0365d565406",
   "branch": "main",
-  "data_commit": "2026-12-05T16:28:55-03:00",
+  "data_commit": "2026-12-05T16:46:55-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "71688f3",
+    "data": "2026-12-05",
+    "assunto": "feat(desempenho): mock visual de progresso do PDI + progresso real lido (#983)"
+   },
    {
     "sha": "38eb2a2",
     "data": "2026-12-05",
@@ -126,18 +131,13 @@
     "sha": "23e564b",
     "data": "2026-12-03",
     "assunto": "feat: preserva modulos orfaos do agente Muri (34 arquivos, 138 testes verdes) (#953)"
-   },
-   {
-    "sha": "02a8e65",
-    "data": "2026-12-01",
-    "assunto": "chore: registra o resultado da etapa 301 e encerra a 302 no plano de QA (#950)"
    }
   ],
-  "arquivos_mudados_7d": 1132,
+  "arquivos_mudados_7d": 1133,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 458
+    "mudancas": 460
    },
    {
     "pasta": "src/services/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/avaliacao",
-    "mudancas": 104
+    "mudancas": 107
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4856,
-  "arquivos_codigo": 2724,
-  "linhas_codigo": 534012,
+  "arquivos_total": 4858,
+  "arquivos_codigo": 2726,
+  "linhas_codigo": 534235,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1009,
+  "testes": 1010,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1226,
-   "linhas": 237698
+   "arquivos": 1228,
+   "linhas": 237921
   },
   "src/constants": {
    "arquivos": 7,
@@ -1916,6 +1916,7 @@
    "VITE_METABASE_URL",
    "VITE_MOCK_TRILHA",
    "VITE_NINEBOX_MODO_REAL",
+   "VITE_PDI_MOCK",
    "VITE_PESQUISAS_MOCK",
    "VITE_PONTO_MOCK",
    "VITE_PREMIACOES_MOCK",

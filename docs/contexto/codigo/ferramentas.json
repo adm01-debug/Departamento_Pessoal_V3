@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2421)",
+   "TypeScript (2423)",
    "SQL (1454)",
    "Markdown (439)",
    "JavaScript (296)",
@@ -1735,6 +1735,7 @@
    "VITE_MOCK_TRILHA",
    "VITE_NINEBOX_MODO_REAL",
    "VITE_PAGAMENTO_VIA_EDGE",
+   "VITE_PDI_MOCK",
    "VITE_PESQUISAS_MOCK",
    "VITE_PONTO_MOCK",
    "VITE_PREMIACOES_MOCK",
@@ -1868,6 +1869,7 @@
    "VITE_METABASE_URL",
    "VITE_MOCK_TRILHA",
    "VITE_NINEBOX_MODO_REAL",
+   "VITE_PDI_MOCK",
    "VITE_PESQUISAS_MOCK",
    "VITE_PONTO_MOCK",
    "VITE_PREMIACOES_MOCK",
