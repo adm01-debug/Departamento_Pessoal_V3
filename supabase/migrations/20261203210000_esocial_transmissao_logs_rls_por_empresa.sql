@@ -39,6 +39,14 @@ DECLARE
   existe boolean;
   restantes integer;
 BEGIN
+  -- A policy aberta pode ter sido RENOMEADA desde que esta migration foi
+  -- escrita: o DROP so casaria o nome antigo, sobraria uma policy FOR SELECT
+  -- TO public ao lado das novas e o bloco reprovaria o lote por um detalhe de
+  -- nome, bloqueando tambem as migrations das outras tabelas. Derruba por
+  -- NOME (registrando o que casou) e, em seguida, por FORMA: qualquer policy
+  -- PERMISSIVA de SELECT/ALL cujos papeis incluam public ou anon (isto e, sem
+  -- recorte de empresa) sai. As policies por verbo criadas abaixo sao TO
+  -- authenticated e nao casam com esse criterio.
   FOREACH alvo IN ARRAY policies LOOP
     SELECT EXISTS (
       SELECT 1 FROM pg_policies
@@ -49,18 +57,33 @@ BEGIN
 
     IF existe THEN
       EXECUTE format('DROP POLICY %I ON public.esocial_transmissao_logs', alvo);
+      RAISE NOTICE 'esocial_transmissao_logs: policy % derrubada por nome', alvo;
     END IF;
+  END LOOP;
+
+  FOR alvo IN
+    SELECT policyname FROM pg_policies
+     WHERE schemaname = 'public'
+       AND tablename = 'esocial_transmissao_logs'
+       AND permissive = 'PERMISSIVE'
+       AND cmd IN ('SELECT', 'ALL')
+       AND roles::text[] && ARRAY['public', 'anon']
+  LOOP
+    EXECUTE format('DROP POLICY %I ON public.esocial_transmissao_logs', alvo);
+    RAISE NOTICE 'esocial_transmissao_logs: policy % derrubada por nao ter recorte de empresa', alvo;
   END LOOP;
 
   SELECT count(*) INTO restantes
   FROM pg_policies
   WHERE schemaname = 'public'
     AND tablename = 'esocial_transmissao_logs'
-    AND policyname = ANY (policies);
+    AND permissive = 'PERMISSIVE'
+    AND cmd IN ('SELECT', 'ALL')
+    AND roles::text[] && ARRAY['public', 'anon'];
 
   IF restantes > 0 THEN
     RAISE EXCEPTION
-      'DROP das policies de public.esocial_transmissao_logs nao removeu % policy(ies) esperadas -- nome pode ter mudado, conferir o estado vivo (pg_policies) antes de reaplicar.',
+      'DROP das policies de public.esocial_transmissao_logs nao removeu % policy(ies) sem recorte de empresa -- conferir o estado vivo (pg_policies) antes de reaplicar.',
       restantes;
   END IF;
 END

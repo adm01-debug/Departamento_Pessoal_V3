@@ -22,6 +22,17 @@ BEGIN
     RAISE EXCEPTION 'verify: AUTO_PURGE sumiu do CHECK — regressao da 20261014120000';
   END IF;
 
+  -- Acoes que existiam no CHECK vivo de producao em 05/12/2026 e que a lista
+  -- original desta migration esquecia: o DROP+ADD as teria apagado.
+  IF position($q$'CALCULATE'$q$ in v_def) = 0
+     OR position($q$'TERMINATION_CALC'$q$ in v_def) = 0
+     OR position($q$'FOLHA_PROCESS'$q$ in v_def) = 0
+     OR position($q$'FOLHA_CLOSE'$q$ in v_def) = 0
+     OR position($q$'FOLHA_REOPEN'$q$ in v_def) = 0
+     OR position($q$'FOLHA_REPROCESS'$q$ in v_def) = 0 THEN
+    RAISE EXCEPTION 'verify: acao viva do CHECK de producao sumiu (CALCULATE/TERMINATION_CALC/FOLHA_*)';
+  END IF;
+
   IF position($q$'ESOCIAL_SEND'$q$ in v_def) = 0 THEN
     RAISE EXCEPTION 'verify: lista canonica perdida';
   END IF;
