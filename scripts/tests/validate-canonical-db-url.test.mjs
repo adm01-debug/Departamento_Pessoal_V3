@@ -50,10 +50,36 @@ const auditorPooler = validateCanonicalDbUrl(
 assert.equal(auditorPooler.connectionKind, 'pooler');
 assert.equal(auditorPooler.role, `ci_auditor.${CANONICAL_PROJECT_REF}`);
 
+// `@` cru na senha (o que o painel do Supabase gera quando a senha tem `@`):
+// em vez de recusar, a URL é normalizada para a forma que o libpq entende. O
+// workflow reexporta `--emit-normalized`; recusar aqui deixava todo workflow de
+// banco sem saída, porque o secret é a única entrada permitida.
+for (const [label, cru, senhaEsperada] of [
+  [
+    '@ no fim da senha (regressao de producao)',
+    `postgresql://postgres:senha@@db.${CANONICAL_PROJECT_REF}.supabase.co:5432/postgres?sslmode=require`,
+    'senha@',
+  ],
+  [
+    '@ no meio da senha',
+    `postgresql://postgres:se@nha@db.${CANONICAL_PROJECT_REF}.supabase.co:5432/postgres?sslmode=require`,
+    'se@nha',
+  ],
+  [
+    '@ crua com usuário do pooler',
+    `postgresql://postgres.${CANONICAL_PROJECT_REF}:pa@ss@aws-1-us-east-2.pooler.supabase.com:5432/postgres?sslmode=require`,
+    'pa@ss',
+  ],
+]) {
+  const r = validateCanonicalDbUrl(cru);
+  assert.equal(decodeURIComponent(new URL(r.normalizedUrl).password), senhaEsperada, label);
+  // A forma normalizada tem de passar pelo MESMO gate: se o `@` vazasse, o
+  // host lido pelo libpq divergiria e este round-trip falharia.
+  assert.equal(validateCanonicalDbUrl(r.normalizedUrl).hostFingerprint, r.hostFingerprint, `${label} (round-trip)`);
+}
+
 for (const [label, value] of [
   ['missing', ''],
-  ['@ sem escape no fim da senha (regressao de producao)', `postgresql://postgres:senha@@db.${CANONICAL_PROJECT_REF}.supabase.co:5432/postgres?sslmode=require`],
-  ['@ sem escape no meio da senha', `postgresql://postgres:se@nha@db.${CANONICAL_PROJECT_REF}.supabase.co:5432/postgres?sslmode=require`],
   ['sem autoridade', 'postgresql:postgres?sslmode=require'],
   ['usuário fora da lista (direct)', `postgresql://readonly:secret@db.${CANONICAL_PROJECT_REF}.supabase.co:5432/postgres?sslmode=require`],
   ['auditor com ref errada (pooler)', 'postgresql://ci_auditor.wrong:secret@aws-1-us-east-2.pooler.supabase.com:5432/postgres?sslmode=require'],
