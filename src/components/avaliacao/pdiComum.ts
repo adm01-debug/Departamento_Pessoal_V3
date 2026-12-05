@@ -264,6 +264,8 @@ export interface PdiDerivado {
   /** Descrição da ação de desenvolvimento (campo real, sem "próxima ação"). */
   acao: string | null;
   comentarios: string | null;
+  /** Percentual de 0 a 100 informado pelo gestor (etapa 175). `null` = não acompanhado. */
+  progresso: number | null;
   categoria: CategoriaPdi;
   statusRotulo: string;
   prazoTexto: string;
@@ -315,6 +317,12 @@ export function derivarPdi(
     competencia: String(p.competencia_foco ?? '').trim() || null,
     acao: String(p.acao_desenvolvimento ?? '').trim() || null,
     comentarios: String(p.comentarios ?? '').trim() || null,
+    progresso:
+      p.progresso === null || p.progresso === undefined || p.progresso === ''
+        ? null
+        : Number.isFinite(Number(p.progresso))
+          ? Number(p.progresso)
+          : null,
     categoria,
     statusRotulo: rotuloStatus(p.status),
     prazoTexto: p.prazo ? formatarData(p.prazo) : '—',
