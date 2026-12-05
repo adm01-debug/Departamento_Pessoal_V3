@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -192,22 +193,24 @@ export function RubricasDialog() {
               Gestão de Rubricas (Eventos)
             </DialogTitle>
             <div className="flex items-center gap-2">
-              <Button
-                variant="outline"
-                size="sm"
-                className="gap-2 rounded-xl border-primary/20 text-primary hover:bg-primary/5"
-                disabled={importarPadraoMutation.isPending}
-                onClick={() => {
-                  if (
-                    confirm('Deseja importar as rubricas padrão do eSocial? Códigos já cadastrados serão mantidos.')
-                  ) {
-                    importarPadraoMutation.mutate();
-                  }
-                }}
-              >
-                <DownloadCloud className="h-4 w-4" />
-                <span className="hidden lg:inline">Importar Padrão</span>
-              </Button>
+              <ConfirmDialog
+                trigger={
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="gap-2 rounded-xl border-primary/20 text-primary hover:bg-primary/5"
+                    disabled={importarPadraoMutation.isPending}
+                  >
+                    <DownloadCloud className="h-4 w-4" />
+                    <span className="hidden lg:inline">Importar Padrão</span>
+                  </Button>
+                }
+                titulo="Importar as rubricas padrão do eSocial?"
+                descricao="As rubricas que já existem são mantidas; só entram as que faltam."
+                textoConfirmar="Importar"
+                onConfirm={() => importarPadraoMutation.mutate()}
+                pendente={importarPadraoMutation.isPending}
+              />
               <Button size="sm" className="gap-2 rounded-xl" onClick={() => setIsAdding(!isAdding)}>
                 {isAdding ? <X className="h-4 w-4" /> : <Plus className="h-4 w-4" />}
                 {isAdding ? 'Cancelar' : 'Nova Rubrica'}
@@ -374,39 +377,46 @@ export function RubricasDialog() {
                           </Badge>
                         ) : (
                           <div className="flex items-center gap-1">
+                            <ConfirmDialog
+                              trigger={
+                                <Button
+                                  variant="ghost"
+                                  size="icon"
+                                  aria-label="Corrigir"
+                                  className="h-8 w-8 text-warning hover:text-warning hover:bg-warning/10"
+                                  title="Corrigir divergência eSocial"
+                                  disabled={!sugerirCorrecaoRubrica(rubrica)}
+                                >
+                                  <Wrench className="h-4 w-4" />
+                                </Button>
+                              }
+                              titulo="Aplicar as correções do eSocial nesta rubrica?"
+                              descricao="Os campos divergentes passam a valer o valor oficial do eSocial. Dá para editar de novo depois."
+                              textoConfirmar="Aplicar"
+                              onConfirm={() => {
+                                const corrigida = sugerirCorrecaoRubrica(rubrica);
+                                if (corrigida) corrigirMutation.mutate({ id: rubrica.id, correcao: corrigida });
+                              }}
+                              pendente={corrigirMutation.isPending}
+                            />
+                          </div>
+                        )}
+                        <ConfirmDialog
+                          trigger={
                             <Button
                               variant="ghost"
                               size="icon"
-                              aria-label="Corrigir"
-                              className="h-8 w-8 text-warning hover:text-warning hover:bg-warning/10"
-                              title="Corrigir divergência eSocial"
-                              onClick={() => {
-                                const corrigida = sugerirCorrecaoRubrica(rubrica);
-                                if (
-                                  corrigida &&
-                                  confirm('Deseja aplicar as correções automáticas do eSocial para esta rubrica?')
-                                ) {
-                                  corrigirMutation.mutate({ id: rubrica.id, correcao: corrigida });
-                                }
-                              }}
+                              aria-label="Excluir"
+                              className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
                             >
-                              <Wrench className="h-4 w-4" />
+                              <Trash2 className="h-4 w-4" />
                             </Button>
-                          </div>
-                        )}
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label="Excluir"
-                          className="h-8 w-8 text-destructive hover:text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
-                          onClick={() => {
-                            if (confirm('Deseja realmente excluir esta rubrica?')) {
-                              deleteMutation.mutate(rubrica.id);
-                            }
-                          }}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
+                          }
+                          titulo={`Excluir a rubrica ${rubrica.codigo}?`}
+                          descricao="Ela sai da lista de rubricas e deixa de ser oferecida na folha. Não há como desfazer."
+                          onConfirm={() => deleteMutation.mutate(rubrica.id)}
+                          pendente={deleteMutation.isPending}
+                        />
                       </div>
                     </TableCell>
                   </TableRow>

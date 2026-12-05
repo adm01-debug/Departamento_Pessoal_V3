@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -139,7 +140,6 @@ export function DocumentosPessoaisTab({ colaboradorId }: { colaboradorId: string
   };
 
   const handleExcluir = async (doc: { id: string; storage_path?: string | null }) => {
-    if (!confirm('Excluir documento?')) return;
     try {
       // Arquivo primeiro: se o Storage recusar, a linha fica no banco e o
       // documento segue visivel, em vez de virar objeto orfao com PII.
@@ -266,9 +266,17 @@ export function DocumentosPessoaisTab({ colaboradorId }: { colaboradorId: string
                           <ExternalLink className="h-4 w-4 text-info" />
                         </Button>
                       )}
-                      <Button variant="ghost" size="sm" aria-label="Excluir" onClick={() => handleExcluir(d)}>
-                        <Trash2 className="h-4 w-4 text-destructive" />
-                      </Button>
+                      <ConfirmDialog
+                        trigger={
+                          <Button variant="ghost" size="sm" aria-label="Excluir">
+                            <Trash2 className="h-4 w-4 text-destructive" />
+                          </Button>
+                        }
+                        titulo="Excluir documento?"
+                        descricao="O arquivo é apagado do armazenamento e some da ficha do colaborador. Não há como desfazer."
+                        onConfirm={() => handleExcluir(d)}
+                        pendente={excluir.isPending}
+                      />
                     </div>
                   </TableCell>
                 </TableRow>

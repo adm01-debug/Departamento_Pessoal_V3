@@ -88,9 +88,8 @@ export default function DesligamentosPage() {
     setShowDetail(true);
   };
 
-  const handleExcluir = async (id: string, e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (!confirm('Tem certeza que deseja excluir este desligamento?')) return;
+  const handleExcluir = async (id: string, e?: React.MouseEvent) => {
+    e?.stopPropagation();
     if (!empresaAtual?.id) {
       toast.error('Empresa ativa não carregada.');
       return;

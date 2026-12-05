@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -194,16 +195,17 @@ export function FormacaoTab({
                       <Button variant="ghost" size="sm" aria-label="Editar formação" onClick={() => abrirEdicao(f)}>
                         <Edit2 className="h-4 w-4" />
                       </Button>
-                      <Button
-                        variant="ghost"
-                        size="sm"
-                        aria-label="Excluir formação"
-                        onClick={() => {
-                          if (confirm('Excluir formação?')) excluir.mutate(f.id);
-                        }}
-                      >
-                        <Trash2 className="h-4 w-4 text-destructive" />
-                      </Button>
+                      <ConfirmDialog
+                        trigger={
+                          <Button variant="ghost" size="sm" aria-label="Excluir formação">
+                            <Trash2 className="h-4 w-4 text-destructive" />
+                          </Button>
+                        }
+                        titulo="Excluir formação?"
+                        descricao={`${f.curso || f.tipo_escolaridade || 'A formação'} sai da ficha do colaborador. Não há como desfazer.`}
+                        onConfirm={() => excluir.mutate(f.id)}
+                        pendente={excluir.isPending}
+                      />
                     </div>
                   </TableCell>
                 </TableRow>

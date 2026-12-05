@@ -498,20 +498,24 @@ export default function PlanosSaudePage() {
                           >
                             <Pencil className="h-4 w-4" />
                           </Button>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            aria-label="Excluir plano"
-                            title="Excluir"
-                            disabled={excluirPlano.isPending}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              if (confirm('Excluir este plano? Os beneficiários vinculados também serão removidos.'))
-                                excluirPlano.mutate(p.id);
-                            }}
-                          >
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                          </Button>
+                          <ConfirmDialog
+                            trigger={
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                aria-label="Excluir plano"
+                                title="Excluir"
+                                disabled={excluirPlano.isPending}
+                                onClick={(e) => e.stopPropagation()}
+                              >
+                                <Trash2 className="h-4 w-4 text-destructive" />
+                              </Button>
+                            }
+                            titulo={`Excluir o plano ${p.operadora}?`}
+                            descricao="Os beneficiários vinculados a este plano também são removidos. Não há como desfazer."
+                            onConfirm={() => excluirPlano.mutate(p.id)}
+                            pendente={excluirPlano.isPending}
+                          />
                         </TableCell>
                       </TableRow>
                       {expandedPlano === p.id && (

@@ -6,6 +6,7 @@ import { useEmpresas } from '@/hooks/useEmpresas';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
@@ -464,16 +465,18 @@ export default function AdminClinicasPartnersPage() {
                         <Button size="icon" variant="ghost" aria-label="Editar" onClick={() => openEdit(c)}>
                           <Pencil className="h-4 w-4" />
                         </Button>
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          aria-label="Excluir"
-                          onClick={() => {
-                            if (confirm(`Remover ${c.razao_social}?`)) deleteMutation.mutate(c.id);
-                          }}
-                        >
-                          <Trash2 className="h-4 w-4 text-destructive" />
-                        </Button>
+                        <ConfirmDialog
+                          trigger={
+                            <Button size="icon" variant="ghost" aria-label="Excluir">
+                              <Trash2 className="h-4 w-4 text-destructive" />
+                            </Button>
+                          }
+                          titulo={`Remover ${c.razao_social}?`}
+                          descricao="A clínica sai da lista de parceiras e deixa de receber encaminhamentos. Não há como desfazer."
+                          textoConfirmar="Remover"
+                          onConfirm={() => deleteMutation.mutate(c.id)}
+                          pendente={deleteMutation.isPending}
+                        />
                       </TableCell>
                     </TableRow>
                   ))}

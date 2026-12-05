@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useDocumentosAfastamento } from '@/hooks/useAfastamentos';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -112,12 +113,10 @@ export function AfastamentoDocumentManager({ afastamentoId }: AfastamentoDocumen
   };
 
   const handleExcluir = async (id: string) => {
-    if (confirm('Deseja excluir este documento permanentemente?')) {
-      try {
-        await excluir(id);
-      } catch (error) {
-        toast.error('Não foi possível excluir o documento agora.');
-      }
+    try {
+      await excluir(id);
+    } catch (error) {
+      toast.error('Não foi possível excluir o documento agora.');
     }
   };
 
@@ -209,9 +208,16 @@ export function AfastamentoDocumentManager({ afastamentoId }: AfastamentoDocumen
                       <Eye className="h-4 w-4" />
                     </a>
                   </Button>
-                  <Button variant="ghost" size="icon" onClick={() => handleExcluir(doc.id)}>
-                    <Trash2 className="h-4 w-4 text-destructive" />
-                  </Button>
+                  <ConfirmDialog
+                    trigger={
+                      <Button variant="ghost" size="icon" aria-label="Excluir documento">
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                      </Button>
+                    }
+                    titulo="Excluir este documento?"
+                    descricao="O arquivo sai do armazenamento e a ficha do afastamento deixa de listá-lo. Não há como desfazer."
+                    onConfirm={() => handleExcluir(doc.id)}
+                  />
                 </div>
               </div>
             ))}

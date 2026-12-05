@@ -15,6 +15,7 @@
  */
 import { useEffect, useMemo, useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Checkbox } from '@/components/ui/checkbox';
 import { Spinner } from '@/components/ui/spinner';
@@ -294,7 +295,7 @@ function VisualizacaoToggle({
 interface AcoesLinha {
   onOpenDetalhes: (d: DesligamentoLike) => void;
   onCalcular: () => void;
-  onExcluir: (id: string, e: React.MouseEvent) => void;
+  onExcluir: (id: string, e?: React.MouseEvent) => void;
 }
 
 /* ─── Tabela ──────────────────────────────────────────────────────────────── */
@@ -421,13 +422,17 @@ function AcoesDropdown({ d, onOpenDetalhes, onCalcular, onExcluir }: { d: Deslig
           Calcular Rescisão
         </DropdownMenuItem>
         <DropdownMenuSeparator />
-        <DropdownMenuItem
-          onClick={(e) => onExcluir(String(d.id), e)}
-          className="text-destructive focus:text-destructive"
-        >
-          <Trash2 className="h-3.5 w-3.5 mr-2" />
-          Excluir
-        </DropdownMenuItem>
+        <ConfirmDialog
+          trigger={
+            <DropdownMenuItem onSelect={(e) => e.preventDefault()} className="text-destructive focus:text-destructive">
+              <Trash2 className="h-3.5 w-3.5 mr-2" />
+              Excluir
+            </DropdownMenuItem>
+          }
+          titulo="Excluir este desligamento?"
+          descricao="O registro sai da lista de desligamentos e não entra mais em relatórios. Não há como desfazer."
+          onConfirm={() => onExcluir(String(d.id))}
+        />
       </DropdownMenuContent>
     </DropdownMenu>
   );
@@ -500,7 +505,7 @@ interface GestaoDesligamentosProps {
   isLoading?: boolean;
   onOpenDetalhes: (d: DesligamentoLike) => void;
   onNovo: () => void;
-  onExcluir: (id: string, e: React.MouseEvent) => void;
+  onExcluir: (id: string, e?: React.MouseEvent) => void;
   onCalcular: () => void;
   /** Vem da faixa de atenção: filtra só os processos que precisam de att. */
   atencaoAtiva?: boolean;

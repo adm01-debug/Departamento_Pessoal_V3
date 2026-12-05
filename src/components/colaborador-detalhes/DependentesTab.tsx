@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -176,17 +177,17 @@ export function DependentesTab({ colaboradorId }: { colaboradorId: string }) {
                     {d.incapacidade_fisica_mental ? <Badge variant="destructive">Sim</Badge> : 'Não'}
                   </TableCell>
                   <TableCell>
-                    <Button
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => {
-                        if (confirm('Excluir dependente?')) {
-                          void excluir.mutateAsync(d.id).catch(() => {});
-                        }
-                      }}
-                    >
-                      <Trash2 className="h-4 w-4 text-destructive" />
-                    </Button>
+                    <ConfirmDialog
+                      trigger={
+                        <Button variant="ghost" size="sm" aria-label="Excluir dependente">
+                          <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                      }
+                      titulo="Excluir dependente?"
+                      descricao={`${d.nome || 'O dependente'} sai da ficha do colaborador e deixa de contar em IR e salário-família. Não há como desfazer.`}
+                      onConfirm={() => excluir.mutateAsync(d.id).then(() => undefined)}
+                      pendente={excluir.isPending}
+                    />
                   </TableCell>
                 </TableRow>
               ))}

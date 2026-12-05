@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { MutationButton } from '@/components/ui/MutationButton';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
@@ -122,14 +123,17 @@ export default function ContratoTemplatesPage() {
                     >
                       <Copy className="h-4 w-4" />
                     </MutationButton>
-                    <Button
-                      size="icon"
-                      variant="ghost"
-                      onClick={() => confirm('Excluir modelo?') && excluir.mutate(t.id)}
-                      aria-label="Excluir"
-                    >
-                      <Trash2 className="h-4 w-4 text-destructive" />
-                    </Button>
+                    <ConfirmDialog
+                      trigger={
+                        <Button size="icon" variant="ghost" aria-label="Excluir">
+                          <Trash2 className="h-4 w-4 text-destructive" />
+                        </Button>
+                      }
+                      titulo={`Excluir o modelo ${t.nome}?`}
+                      descricao="O modelo deixa de estar disponível para gerar novos contratos. Os contratos já gerados não são afetados."
+                      onConfirm={() => excluir.mutate(t.id)}
+                      pendente={excluir.isPending}
+                    />
                   </div>
                 </div>
               ))}

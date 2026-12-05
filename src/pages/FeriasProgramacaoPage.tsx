@@ -121,11 +121,7 @@ export default function FeriasProgramacaoPage() {
           onAprovarGestor={(id) => aprovarGestor.mutate(id)}
           onAprovarRH={(id) => aprovarRH.mutate(id)}
           onRejeitar={(p) => setRejeitarAlvo(p)}
-          onConverter={(p) => {
-            if (window.confirm(`Converter em solicitação de férias formal para ${p.colaborador?.nome_completo}?`)) {
-              converter.mutate(p.id);
-            }
-          }}
+          onConverter={(p) => converter.mutate(p.id)}
         />
       )}
 

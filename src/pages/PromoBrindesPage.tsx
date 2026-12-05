@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -250,16 +251,17 @@ export default function PromoBrindesPage() {
                           <Button size="icon" variant="ghost" aria-label="Editar" onClick={() => handleEdit(item)}>
                             <Edit2 className="h-4 w-4 text-muted-foreground" />
                           </Button>
-                          <Button
-                            size="icon"
-                            variant="ghost"
-                            aria-label="Excluir"
-                            onClick={() => {
-                              if (confirm('Deseja excluir este brinde?')) excluir.mutate(item.id);
-                            }}
-                          >
-                            <Trash2 className="h-4 w-4 text-destructive" />
-                          </Button>
+                          <ConfirmDialog
+                            trigger={
+                              <Button size="icon" variant="ghost" aria-label="Excluir">
+                                <Trash2 className="h-4 w-4 text-destructive" />
+                              </Button>
+                            }
+                            titulo={`Excluir o brinde ${item.nome}?`}
+                            descricao="O brinde sai do catálogo de brindes Promo e deixa de estar disponível para alocação. Não há como desfazer."
+                            onConfirm={() => excluir.mutate(item.id)}
+                            pendente={excluir.isPending}
+                          />
                         </div>
                       </TableCell>
                     </TableRow>

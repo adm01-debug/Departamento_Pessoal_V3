@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   MoreHorizontal,
   FileText,
@@ -68,9 +69,7 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const handleExcluir = async (id: string) => {
-    if (confirm('Tem certeza que deseja excluir este registro?')) {
-      await excluir(id);
-    }
+    await excluir(id);
   };
 
   const copyToClipboard = (text: string, id: string) => {
@@ -234,12 +233,19 @@ export function AfastamentoTable({ data, onEdit, onProrrogacao, onDocuments, onT
                       <Calendar className="mr-2 h-4 w-4" /> Prorrogar
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                      onClick={() => handleExcluir(af.id)}
-                      className="text-destructive focus:text-destructive"
-                    >
-                      <Trash2 className="mr-2 h-4 w-4" /> Excluir
-                    </DropdownMenuItem>
+                    <ConfirmDialog
+                      trigger={
+                        <DropdownMenuItem
+                          onSelect={(e) => e.preventDefault()}
+                          className="text-destructive focus:text-destructive"
+                        >
+                          <Trash2 className="mr-2 h-4 w-4" /> Excluir
+                        </DropdownMenuItem>
+                      }
+                      titulo={`Excluir o afastamento de ${af.colaborador?.nome_completo || 'colaborador'}?`}
+                      descricao="O registro sai da lista de afastamentos e não aparece mais no histórico. Não há como desfazer."
+                      onConfirm={() => handleExcluir(af.id)}
+                    />
                   </DropdownMenuContent>
                 </DropdownMenu>
               </TableCell>
