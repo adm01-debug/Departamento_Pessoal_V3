@@ -121,7 +121,7 @@ describe('régua global do preenchimento das barras de progresso', () => {
    */
   it('as barras de origens e vagas usam a cascata do card de referência', () => {
     const referencia = ler('src/pages/DashboardExecutivoPage.tsx');
-    const cascata = referencia.match(/delay: ([\d.]+) \+ i \* ([\d.]+), ease: '([\w]+)' \}\}/);
+    const cascata = referencia.match(/delay: ([\d.]+) \+ i \* ([\d.]+),\s*ease: '([\w]+)',?\s*\}\}/);
     expect(cascata, 'cascata de "Amplitude de Liderança" não encontrada').not.toBeNull();
     const [, atraso, passo, ease] = cascata as RegExpMatchArray;
     expect(Number(atraso), 'atraso da 1ª barra').toBe(BARRA_PROGRESSO_ATRASO_S);
@@ -188,7 +188,7 @@ describe('régua global do preenchimento das barras de progresso', () => {
     // então as duas continuam idênticas (paridade provada em
     // `DesempenhoBarrasProgresso.test.tsx`).
     expect(ler('src/pages/DashboardExecutivoPage.tsx')).toMatch(
-      /animate=\{\{ width: `\$\{faixa\.pct\}%` \}\}\s*\n\s*transition=\{\{ duration: BARRA_PROGRESSO_DURACAO_S, delay: 0\.15 \+ i \* 0\.1, ease: 'easeOut' \}\}/
+      /animate=\{\{\s*width:\s*`\$\{faixa\.pct\}%`\s*\}\}\s*\n\s*transition=\{\{\s*duration:\s*BARRA_PROGRESSO_DURACAO_S,\s*delay:\s*0\.15 \+ i \* 0\.1,\s*ease:\s*'easeOut',?\s*\}\}/
     );
     expect(ler('src/components/avaliacao/barraProgressoAnim.ts')).toContain(
       'export const BARRA_DURACAO_S = BARRA_PROGRESSO_DURACAO_S;'

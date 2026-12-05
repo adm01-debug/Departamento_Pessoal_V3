@@ -167,11 +167,9 @@ describe('entrada dos cards dos dashboards', () => {
       expect(propsGrupoEntradaDashboard('kpi')).toEqual({ 'data-entrada-grupo': 'kpi' });
 
       // Paridade JSX↔driver: o grid dos KPI precisa ser o container do grupo `kpi`.
-      const gridDosKpis = paginaDoDashboard
-        .split('\n')
-        .find((linha) => linha.includes('grid shrink-0 gap-3 grid-cols-1 sm:grid-cols-5'));
-      expect(gridDosKpis).toBeDefined();
-      expect(gridDosKpis).toContain('propsGrupoEntradaDashboard("kpi")');
+      expect(paginaDoDashboard).toMatch(
+        /<div[^>]*propsGrupoEntradaDashboard\(\s*['"]kpi['"]\s*\)[^>]*grid shrink-0 gap-3 grid-cols-1 sm:grid-cols-5/
+      );
     });
 
     it('KPI e conteúdo entram na MESMA cadência (120ms), cada grupo com relógio próprio', () => {
@@ -314,16 +312,12 @@ describe('entrada dos cards dos dashboards', () => {
       // Os 5 KPIs NÃO entram mais todos no mesmo instante: cada um tem seu slot.
       expect(paginaExecutiva).not.toContain('custom={INDICE_ENTRADA_KPI}');
 
-      const gridDosKpis = paginaExecutiva
-        .split('\n')
-        .find((linha) => linha.includes('grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5'));
-      expect(gridDosKpis).toBeDefined();
-      expect(gridDosKpis).toContain("propsGrupoEntradaDashboard('kpi')");
+      expect(paginaExecutiva).toMatch(
+        /<div[^>]*propsGrupoEntradaDashboard\(\s*['"]kpi['"]\s*\)[^>]*grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5/
+      );
 
       // Um único call site dos KPIs, dentro do map (os comentários não contam).
-      const callSitesDosKpis = paginaExecutiva
-        .split('\n')
-        .filter((linha) => linha.includes('<MotionCard') && linha.includes('custom={posicaoKpi}'));
+      const callSitesDosKpis = paginaExecutiva.match(/<MotionCard[^>]*?custom=\{posicaoKpi\}[^>]*?>/g);
       expect(callSitesDosKpis).toHaveLength(1);
     });
 
