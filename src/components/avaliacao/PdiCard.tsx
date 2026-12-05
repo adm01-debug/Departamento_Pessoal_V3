@@ -11,6 +11,8 @@ import { cn } from '@/lib/utils';
 import { iniciais } from './desempenhoComum';
 import { BarraProgresso } from './barraProgresso';
 import { MotionCard, entradaCard } from './entradaCards';
+// Mock visual de progresso: liga só em DEV com VITE_PDI_MOCK=true (ver o próprio arquivo).
+import { getMockPdiProgress } from './pdiProgressoMock';
 import {
   CLASSE_STATUS,
   COR_PONTO_PRAZO,
@@ -113,14 +115,16 @@ export function PdiCard({
   const podeExcluir = Boolean(onExcluir && item.id);
 
   /**
-   * Percentual REAL do plano. Hoje a tabela não tem o campo, então `null` —
-   * o trilho fica vazio e a leitura é textual. Nada é derivado do status.
+   * Percentual REAL do plano (`progresso`, etapa 175 do QA). `null` quando o
+   * plano nunca foi acompanhado — o trilho fica vazio e a leitura é textual.
+   * Nada é derivado do status.
    */
-  const bruto = item.pdi?.progresso;
-  const percentualNumerico = bruto === null || bruto === undefined || bruto === '' ? NaN : Number(bruto);
-  const percentual = Number.isFinite(percentualNumerico) ? percentualNumerico : null;
-  const exibido = percentual;
-  const corBarra = percentual === null ? 'bg-muted-foreground/40' : 'bg-primary';
+  const percentual = item.progresso;
+  /* MOCK VISUAL: só substitui quando o plano NÃO tem progresso real. Plano já
+     acompanhado continua mostrando o número do banco — o mock nunca o esconde. */
+  const mock = percentual === null ? getMockPdiProgress(item) : null;
+  const exibido = mock ? mock.percent : percentual;
+  const corBarra = mock ? mock.tone : percentual === null ? 'bg-muted-foreground/40' : 'bg-primary';
 
   return (
     <MotionCard
@@ -178,7 +182,12 @@ export function PdiCard({
                 reduzirMovimento={reduzirMovimento}
                 trilhoClassName="h-1.5 min-w-[56px] flex-1 bg-muted/60"
               />
-              <span className="shrink-0 text-[11px] font-semibold tabular-nums text-muted-foreground">
+              <span
+                className={cn(
+                  'shrink-0 text-[11px] font-semibold tabular-nums',
+                  mock ? mock.tinta : 'text-muted-foreground'
+                )}
+              >
                 {exibido === null ? '—' : `${exibido}%`}
               </span>
             </div>
@@ -197,7 +206,12 @@ export function PdiCard({
                 />
               </label>
             ) : null}
-            {percentual === null ? (
+            {mock ? (
+              <>
+                <p className="text-[10px] font-medium leading-snug text-foreground/90">{mock.label}</p>
+                <p className="text-[10px] leading-snug text-muted-foreground/70">{mock.hint}</p>
+              </>
+            ) : percentual === null ? (
               <p className="text-[10px] leading-snug text-muted-foreground">{TEXTO_PROGRESSO_AUSENTE}</p>
             ) : (
               <p className="text-[10px] leading-snug text-muted-foreground">{percentual}% de execução registrada</p>

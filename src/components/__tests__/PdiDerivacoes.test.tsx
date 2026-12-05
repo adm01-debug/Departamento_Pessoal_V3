@@ -181,10 +181,16 @@ describe('pdiComum — progresso real desde a etapa 175 (nada de percentual fals
     expect(DETALHE_PROGRESSO_AUSENTE).not.toMatch(/0%/);
   });
 
-  it('ignora a coluna `progresso` da tabela legada mesmo quando ela aparece', () => {
+  it('expõe `progresso` como número, sem percentual calculado a partir do status', () => {
     const d = derivarPdi(pdi({ progresso: 60 }), [], AGORA);
+    expect(d.progresso).toBe(60);
     expect(d).not.toHaveProperty('percentual');
-    expect(Object.values(d)).not.toContain(60);
+  });
+
+  it('progresso ausente ou inválido vira null — nunca 0%', () => {
+    expect(derivarPdi(pdi({ progresso: null }), [], AGORA).progresso).toBeNull();
+    expect(derivarPdi(pdi({}), [], AGORA).progresso).toBeNull();
+    expect(derivarPdi(pdi({ progresso: 'abc' }), [], AGORA).progresso).toBeNull();
   });
 });
 
