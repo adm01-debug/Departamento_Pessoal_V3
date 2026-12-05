@@ -1,32 +1,31 @@
 ﻿import { supabase } from '@/integrations/supabase/client';
-import CryptoJS from 'crypto-js';
+import { cifrarCompativel, decifrarCompativel } from '@/utils/cofreLocal';
+import { sha256Hex } from '@/utils/hashSeguro';
 import { loggerService } from './loggerService';
 
 const PONTO_OFFLINE_STORAGE_KEY = 'ponto_offline_queue';
 
-function getCryptoKey(): string {
+async function getCryptoKey(): Promise<string> {
   const sessionData = sessionStorage.getItem('sb-session-id') || '';
   const userAgent = navigator.userAgent || '';
-  return CryptoJS.SHA256(`ponto-offline:${sessionData}:${userAgent}`).toString().slice(0, 32);
+  return (await sha256Hex(`ponto-offline:${sessionData}:${userAgent}`)).slice(0, 32);
 }
 const LEGACY_KEY = 'lovable-ponto-secure-v1';
 
-function decryptQueue(stored: string): OfflineRegistro[] {
+async function decryptQueue(stored: string): Promise<OfflineRegistro[]> {
   try {
-    const bytes = CryptoJS.AES.decrypt(stored, getCryptoKey());
-    return JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
+    return JSON.parse(await decifrarCompativel(stored, await getCryptoKey()));
   } catch {
     try {
-      const bytes = CryptoJS.AES.decrypt(stored, LEGACY_KEY);
-      return JSON.parse(bytes.toString(CryptoJS.enc.Utf8));
+      return JSON.parse(await decifrarCompativel(stored, LEGACY_KEY));
     } catch {
       return [];
     }
   }
 }
 
-function encryptQueue(queue: OfflineRegistro[]): string {
-  return CryptoJS.AES.encrypt(JSON.stringify(queue), getCryptoKey()).toString();
+async function encryptQueue(queue: OfflineRegistro[]): Promise<string> {
+  return cifrarCompativel(JSON.stringify(queue), await getCryptoKey());
 }
 
 const PONTO_OFFLINE_QUARENTENA_PREFIX = 'ponto_offline_queue_corrompida_';
@@ -100,9 +99,9 @@ function liberarLock() {
 }
 
 /** Remove da fila atual apenas os registros enviados nesta sincronização. */
-function removerEnviados(idsEnviados: string[]): { restante: OfflineRegistro[]; restanteIds: string[] } {
+async function removerEnviados(idsEnviados: string[]): Promise<{ restante: OfflineRegistro[]; restanteIds: string[] }> {
   const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
-  const atual = stored ? decryptQueue(stored) : [];
+  const atual = stored ? await decryptQueue(stored) : [];
   const restante = atual.filter((r) => !idsEnviados.includes(r.id));
   return { restante, restanteIds: restante.map((r) => r.id) };
 }
@@ -113,14 +112,14 @@ function removerEnviados(idsEnviados: string[]): { restante: OfflineRegistro[]; 
  */
 async function gravarFilaPreservando(idsEnviados: string[], falhas: OfflineRegistro[]) {
   const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
-  const atual = stored ? decryptQueue(stored) : [];
+  const atual = stored ? await decryptQueue(stored) : [];
   const novas = atual.filter((r) => !idsEnviados.includes(r.id));
   const idsNovos = new Set(novas.map((r) => r.id));
   const restante = [...novas, ...falhas.filter((f) => !idsNovos.has(f.id))];
   if (restante.length === 0) {
     localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
   } else {
-    localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, encryptQueue(restante));
+    localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, await encryptQueue(restante));
   }
 }
 
@@ -210,7 +209,7 @@ async function executarSync(): Promise<{
 
   let queue: OfflineRegistro[];
   try {
-    queue = decryptQueue(stored);
+    queue = await decryptQueue(stored);
     if (!queue.length && stored) throw new Error('empty');
   } catch (e) {
     preservarFilaIlegivel(stored);
@@ -272,7 +271,7 @@ async function executarSync(): Promise<{
             .map((r) => r.id)
             .filter((id): id is string => !!id)
         );
-        const { restante } = removerEnviados(idsEnviados);
+        const { restante } = await removerEnviados(idsEnviados);
         for (const item of restante) if (!definitivas.has(item.id)) remaining.push(item);
       }
 
@@ -297,7 +296,7 @@ async function executarSync(): Promise<{
 
   if (remaining.length === 0 && (synced > 0 || errors > 0 || recusadasRelogio > 0 || foraDaJanela > 0)) {
     // Relê a fila: o que outra aba enfileirou durante o envio não pode ser perdido.
-    const { restante, restanteIds } = removerEnviados(idsEnviados);
+    const { restante, restanteIds } = await removerEnviados(idsEnviados);
     // Limpar fotos do IndexedDB apenas dos itens enviados
     for (const id of idsEnviados) {
       if (restanteIds.includes(id)) continue;
@@ -306,7 +305,7 @@ async function executarSync(): Promise<{
     if (restante.length === 0) {
       localStorage.removeItem(PONTO_OFFLINE_STORAGE_KEY);
     } else {
-      localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, encryptQueue(restante));
+      localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, await encryptQueue(restante));
     }
     await limparFotosOrfas(db, restanteIds);
   } else if (remaining.length > 0) {
@@ -322,6 +321,22 @@ async function executarSync(): Promise<{
   return { synced, errors, recusadasRelogio, foraDaJanela, retroativas };
 }
 
+/**
+ * Tamanho da fila offline. A leitura é assíncrona porque a descriptografia usa
+ * o WebCrypto; a assinatura síncrona antiga devolvia `Promise` disfarçada de
+ * número e quebrava o contador da tela.
+ */
+export async function tamanhoDaFilaOffline(): Promise<number> {
+  const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
+  if (!stored) return 0;
+  try {
+    const queue = await decryptQueue(stored);
+    return queue.length;
+  } catch (e) {
+    return 0;
+  }
+}
+
 export const pontoOfflineService = {
   openDB: async () => {
     const { openDB } = await import('idb');
@@ -334,17 +349,17 @@ export const pontoOfflineService = {
     });
   },
 
-  generateIntegrityHash: (
+  generateIntegrityHash: async (
     data: Pick<OfflineRegistro, 'empresa_id' | 'colaborador_id' | 'timestamp' | 'tipo' | 'dispositivoId'>
   ) => {
     const payload = `${data.empresa_id}|${data.colaborador_id}|${data.timestamp}|${data.tipo}|${data.dispositivoId}`;
-    return CryptoJS.SHA256(payload).toString();
+    return sha256Hex(payload);
   },
 
   queueRegistro: async (registro: Omit<OfflineRegistro, 'id'>) => {
     const db = await pontoOfflineService.openDB();
     const id = crypto.randomUUID();
-    const hash = registro.hash || pontoOfflineService.generateIntegrityHash(registro);
+    const hash = registro.hash || (await pontoOfflineService.generateIntegrityHash(registro));
     const entryWithId: OfflineRegistro = { ...registro, id, hash };
 
     // Armazenar foto no IndexedDB se existir (sem limite prático de tamanho)
@@ -374,7 +389,7 @@ export const pontoOfflineService = {
 
     if (stored) {
       try {
-        queue = decryptQueue(stored);
+        queue = await decryptQueue(stored);
       } catch (e) {
         preservarFilaIlegivel(stored);
         queue = [];
@@ -382,7 +397,7 @@ export const pontoOfflineService = {
     }
 
     queue.push(entryWithId);
-    const encrypted = encryptQueue(queue);
+    const encrypted = await encryptQueue(queue);
     localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, encrypted);
 
     // Disparar evento customizado para notificar abas
@@ -418,17 +433,6 @@ export const pontoOfflineService = {
     } finally {
       liberarLock();
       syncEmAndamento = false;
-    }
-  },
-
-  getQueueSize: () => {
-    const stored = localStorage.getItem(PONTO_OFFLINE_STORAGE_KEY);
-    if (!stored) return 0;
-    try {
-      const queue = decryptQueue(stored);
-      return queue.length;
-    } catch (e) {
-      return 0;
     }
   },
 };

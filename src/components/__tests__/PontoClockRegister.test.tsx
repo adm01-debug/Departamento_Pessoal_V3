@@ -47,8 +47,8 @@ vi.mock('@/integrations/supabase/client', () => ({
 }));
 
 vi.mock('@/services/pontoOfflineService', () => ({
+  tamanhoDaFilaOffline: vi.fn(async () => state.queueSize),
   pontoOfflineService: {
-    getQueueSize: vi.fn(() => state.queueSize),
     sync: vi.fn().mockResolvedValue(undefined),
     syncOfflineQueue: vi.fn(async () => ({
       synced: 0,
@@ -58,7 +58,7 @@ vi.mock('@/services/pontoOfflineService', () => ({
       retroativas: 0,
     })),
     queueRegistro: vi.fn(async () => undefined),
-    generateIntegrityHash: vi.fn(() => 'hash-abc'),
+    generateIntegrityHash: vi.fn(async () => 'hash-abc'),
   },
 }));
 

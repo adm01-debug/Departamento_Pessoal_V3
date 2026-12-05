@@ -27,7 +27,7 @@ vi.mock('@/services/pontoMonitorService', () => ({
   },
 }));
 
-import { pontoOfflineService } from '../pontoOfflineService';
+import { pontoOfflineService, tamanhoDaFilaOffline } from '../pontoOfflineService';
 
 const baseReg = {
   tipo: 'entrada' as const,
@@ -65,7 +65,7 @@ describe('pontoOfflineService.syncOfflineQueue — fila enfileirada durante a si
     const r = await pontoOfflineService.syncOfflineQueue();
 
     expect(r).toEqual({ synced: 1, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 });
-    expect(pontoOfflineService.getQueueSize()).toBe(1);
+    expect(await tamanhoDaFilaOffline()).toBe(1);
   });
 
   it('preserva batida enfileirada durante o await e mantém na fila a que falhou no lote', async () => {
@@ -84,7 +84,7 @@ describe('pontoOfflineService.syncOfflineQueue — fila enfileirada durante a si
 
     expect(r).toEqual({ synced: 0, errors: 1, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 });
     // A que falhou continua na fila e a nova (enfileirada no meio do envio) não foi perdida.
-    expect(pontoOfflineService.getQueueSize()).toBe(2);
+    expect(await tamanhoDaFilaOffline()).toBe(2);
     expect(a.id).toBeTruthy();
   });
 

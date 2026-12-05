@@ -6,7 +6,12 @@ import { Clock, User, Fingerprint, WifiOff, RefreshCw, Smartphone } from 'lucide
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { pontoService } from '@/services/pontoService';
-import { avisoRecusaRelogioQuiosque, avisoBatidaRetroativa, pontoOfflineService } from '@/services/pontoOfflineService';
+import {
+  avisoRecusaRelogioQuiosque,
+  avisoBatidaRetroativa,
+  pontoOfflineService,
+  tamanhoDaFilaOffline,
+} from '@/services/pontoOfflineService';
 import { supabase } from '@/integrations/supabase/client';
 import { Badge } from '@/components/ui/badge';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -74,20 +79,20 @@ export default function PontoKioskPage() {
       loggerService.error('Erro na sincronização do quiosque', {}, e instanceof Error ? e : new Error(String(e)));
     } finally {
       setIsSyncing(false);
-      setOfflineQueueSize(pontoOfflineService.getQueueSize());
+      void tamanhoDaFilaOffline().then(setOfflineQueueSize);
     }
   }, [isSyncing]);
 
   useOnMount(() => {
-    setOfflineQueueSize(pontoOfflineService.getQueueSize());
+    void tamanhoDaFilaOffline().then(setOfflineQueueSize);
   });
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setOfflineQueueSize(pontoOfflineService.getQueueSize());
-      if (navigator.onLine && !isSyncing && pontoOfflineService.getQueueSize() > 0) {
-        handleSync();
-      }
+      void tamanhoDaFilaOffline().then((tamanho) => {
+        setOfflineQueueSize(tamanho);
+        if (navigator.onLine && !isSyncing && tamanho > 0) handleSync();
+      });
     }, 10000);
     return () => clearInterval(interval);
   }, [isSyncing, handleSync]);
@@ -267,7 +272,7 @@ export default function PontoKioskPage() {
       toast.error(safeErrorMessage(e, 'Erro ao registrar ponto.'));
     } finally {
       setLoading(false);
-      setOfflineQueueSize(pontoOfflineService.getQueueSize());
+      void tamanhoDaFilaOffline().then(setOfflineQueueSize);
     }
   };
 

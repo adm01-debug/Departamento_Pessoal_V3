@@ -46,8 +46,8 @@
  * "Verificada".
  * ============================================================================
  */
-import CryptoJS from 'crypto-js';
 import { addDaysLocal, formatDateLocalISO, parseDateLocalISO, todayLocalISO } from '@/utils/dateLocal';
+import { sha256Hex } from '@/utils/hashSeguro';
 import { intervaloAnterior, variacaoPercentual, type IntervaloGeo } from '@/utils/pontoGeofencing';
 
 /* ─── Período ─────────────────────────────────────────────────────────────── */
@@ -375,8 +375,13 @@ const DISPOSITIVO_WEB_DIGEST = 'web';
 const DISPOSITIVO_WEB_COLUNA = 'web-browser';
 
 /** Digest de uma batida — a MESMA receita de `pontoService.registrarBatida`. */
-export function digestDaBatida(colaboradorId: string, data: string, hora: string, dispositivo: string): string {
-  return CryptoJS.SHA256(`${colaboradorId}|${data}|${hora}|${dispositivo}`).toString();
+export async function digestDaBatida(
+  colaboradorId: string,
+  data: string,
+  hora: string,
+  dispositivo: string
+): Promise<string> {
+  return sha256Hex(`${colaboradorId}|${data}|${hora}|${dispositivo}`);
 }
 
 /** Candidatos de dispositivo: o gravado e, no fallback web, os dois nomes. */
@@ -392,11 +397,11 @@ function dispositivosCandidatos(valor: unknown): string[] {
  * digest gravado. Devolve `null` quando a linha não traz os campos da receita
  * (aí a tela cai em "sem comprovação", nunca em "verificada").
  */
-function verificarBatida(dados: Record<string, unknown> | null): {
+async function verificarBatida(dados: Record<string, unknown> | null): Promise<{
   registrado: string;
   calculado: string;
   confere: boolean;
-} | null {
+} | null> {
   if (!dados) return null;
   const colaboradorId = texto(dados.colaborador_id);
   const data = normalizarDataISO(texto(dados.data));
@@ -404,12 +409,25 @@ function verificarBatida(dados: Record<string, unknown> | null): {
   const registrado = texto(dados.hash_integridade) ?? texto(dados.hash_sha256);
   if (!colaboradorId || !data || !hora || !registrado) return null;
 
-  const candidatos = dispositivosCandidatos(dados.dispositivo_id).map((dispositivo) =>
-    digestDaBatida(colaboradorId, data, hora, dispositivo)
+  const candidatos = await Promise.all(
+    dispositivosCandidatos(dados.dispositivo_id).map((dispositivo) =>
+      digestDaBatida(colaboradorId, data, hora, dispositivo)
+    )
   );
   const igual = registrado.toLowerCase();
   const calculado = candidatos.find((digest) => digest.toLowerCase() === igual) ?? candidatos[0];
   return { registrado, calculado, confere: calculado.toLowerCase() === igual };
+}
+
+/**
+ * Evidência de todos os eventos de uma vez: um único await por batida do ponto
+ * (a verificação é criptográfica, feita no WebCrypto nativo).
+ */
+export async function evidenciasDosEventos(
+  eventos: readonly EventoAuditoria[]
+): Promise<Map<string, EvidenciaAuditoria>> {
+  const pares = await Promise.all(eventos.map(async (evento) => [evento.id, await evidenciaDoEvento(evento)] as const));
+  return new Map(pares);
 }
 
 /**
@@ -419,9 +437,9 @@ function verificarBatida(dados: Record<string, unknown> | null): {
  * (2) exclusão sem digest → revisão recomendada; (3) qualquer outro caso —
  * inclusive "tem hash, mas não sei reproduzir" — → sem comprovação.
  */
-export function evidenciaDoEvento(evento: EventoAuditoria): EvidenciaAuditoria {
+export async function evidenciaDoEvento(evento: EventoAuditoria): Promise<EvidenciaAuditoria> {
   if (evento.tabela === 'batidas_ponto') {
-    const resultado = verificarBatida(evento.dadosNovos) ?? verificarBatida(evento.dadosAnteriores);
+    const resultado = (await verificarBatida(evento.dadosNovos)) ?? (await verificarBatida(evento.dadosAnteriores));
     if (resultado) {
       return resultado.confere
         ? {
@@ -561,20 +579,20 @@ export interface ResumoAuditoria {
 }
 
 /** Conta os eventos por operação e aplica o parecer de integridade. */
-export function resumoAuditoria(eventos: readonly EventoAuditoria[]): ResumoAuditoria {
+export async function resumoAuditoria(eventos: readonly EventoAuditoria[]): Promise<ResumoAuditoria> {
   let criados = 0;
   let alterados = 0;
   let excluidos = 0;
   let atencao = 0;
 
-  eventos.forEach((evento) => {
+  for (const evento of eventos) {
     if (evento.operacao === 'INSERT') criados += 1;
     else if (evento.operacao === 'UPDATE') alterados += 1;
     else if (evento.operacao === 'DELETE') excluidos += 1;
 
-    const estado = evidenciaDoEvento(evento).estado;
+    const estado = (await evidenciaDoEvento(evento)).estado;
     if (estado === 'divergente' || estado === 'revisao') atencao += 1;
-  });
+  }
 
   return { total: eventos.length, criados, alterados, excluidos, atencao };
 }

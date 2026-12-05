@@ -6,7 +6,7 @@
  * variação contra o período anterior, paginação e — principalmente — o parecer
  * de integridade, que nunca pode dizer "Verificada" sem recalcular o SHA-256.
  */
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import {
   TAMANHO_PAGINA_AUDITORIA,
   dataBR,
@@ -61,7 +61,7 @@ const LINHA_NOVA: LinhaAuditoriaCrua = {
 };
 
 /** Batida com o digest REAL da receita do serviço. */
-function linhaBatida(overrides: Partial<LinhaAuditoriaCrua> = {}): LinhaAuditoriaCrua {
+async function linhaBatida(overrides: Partial<LinhaAuditoriaCrua> = {}): Promise<LinhaAuditoriaCrua> {
   const dados = { colaborador_id: 'c1', data: '2026-11-03', hora: '09:10', dispositivo_id: 'web-browser' };
   return {
     id: 'log-batida',
@@ -69,7 +69,7 @@ function linhaBatida(overrides: Partial<LinhaAuditoriaCrua> = {}): LinhaAuditori
     registro_id: 'bp-1',
     acao: 'INSERT',
     user_email: 'rh@empresa.com.br',
-    dados_novos: { ...dados, hash_integridade: digestDaBatida('c1', '2026-11-03', '09:10', 'web') },
+    dados_novos: { ...dados, hash_integridade: await digestDaBatida('c1', '2026-11-03', '09:10', 'web') },
     created_at: '2026-11-03T09:10:00.000Z',
     ...overrides,
   };
@@ -139,30 +139,30 @@ describe('títulos legíveis', () => {
 /* ─── Integridade da evidência ─────────────────────────────────────────────── */
 
 describe('integridade da evidência', () => {
-  it('verifica de verdade a batida cujo digest confere', () => {
-    const parecer = evidenciaDoEvento(evento(linhaBatida()));
+  it('verifica de verdade a batida cujo digest confere', async () => {
+    const parecer = await evidenciaDoEvento(evento(await linhaBatida()));
     expect(parecer.estado).toBe('verificada');
     expect(parecer.rotulo).toBe('Verificada');
     expect(parecer.algoritmo).toBe('SHA-256');
     expect(parecer.hashCalculado).toBe(parecer.hashRegistrado);
   });
 
-  it('aceita a batida em que o dispositivo gravado é o fallback "web-browser"', () => {
+  it('aceita a batida em que o dispositivo gravado é o fallback "web-browser"', async () => {
     // A coluna guarda 'web-browser', mas o digest foi calculado com 'web'.
-    expect(evidenciaDoEvento(evento(linhaBatida())).estado).toBe('verificada');
+    expect((await evidenciaDoEvento(evento(await linhaBatida()))).estado).toBe('verificada');
   });
 
-  it('acusa divergência quando o digest gravado não corresponde', () => {
-    const corrompida = linhaBatida();
+  it('acusa divergência quando o digest gravado não corresponde', async () => {
+    const corrompida = await linhaBatida();
     const dados: Record<string, unknown> = { ...(corrompida.dados_novos ?? {}) };
     dados.hash_integridade = `0${String(dados.hash_integridade).slice(1)}`;
-    const parecer = evidenciaDoEvento(evento({ ...corrompida, dados_novos: dados }));
+    const parecer = await evidenciaDoEvento(evento({ ...corrompida, dados_novos: dados }));
     expect(parecer.estado).toBe('divergente');
     expect(parecer.hashCalculado).not.toBe(parecer.hashRegistrado);
   });
 
-  it('NÃO marca como verificada só porque existe um hash de receita desconhecida', () => {
-    const parecer = evidenciaDoEvento(
+  it('NÃO marca como verificada só porque existe um hash de receita desconhecida', async () => {
+    const parecer = await evidenciaDoEvento(
       evento({
         ...LINHA_LEGADA,
         dados_novos: { ...(LINHA_LEGADA.dados_novos ?? {}), hash_integridade: 'abc123' },
@@ -173,15 +173,15 @@ describe('integridade da evidência', () => {
     expect(parecer.descricao).toMatch(/não pode ser confirmada/i);
   });
 
-  it('exclusão sem digest pede revisão', () => {
-    const parecer = evidenciaDoEvento(evento({ ...LINHA_LEGADA, acao: 'DELETE', tabela: 'registros_ponto' }));
+  it('exclusão sem digest pede revisão', async () => {
+    const parecer = await evidenciaDoEvento(evento({ ...LINHA_LEGADA, acao: 'DELETE', tabela: 'registros_ponto' }));
     expect(parecer.estado).toBe('revisao');
     expect(parecer.rotulo).toBe('Revisão recomendada');
   });
 
-  it('batida sem os campos da receita cai em sem comprovação', () => {
-    const parecer = evidenciaDoEvento(
-      evento(linhaBatida({ dados_novos: { colaborador_id: 'c1', hash_integridade: 'xyz' } }))
+  it('batida sem os campos da receita cai em sem comprovação', async () => {
+    const parecer = await evidenciaDoEvento(
+      evento(await linhaBatida({ dados_novos: { colaborador_id: 'c1', hash_integridade: 'xyz' } }))
     );
     expect(parecer.estado).toBe('sem_comprovacao');
   });
@@ -230,12 +230,15 @@ describe('período', () => {
 /* ─── Filtros, resumo e paginação ──────────────────────────────────────────── */
 
 describe('filtros, resumo e variação', () => {
-  const eventos = normalizarEventos([
-    linhaBatida({ id: 'e1', created_at: '2026-11-04T09:00:00.000Z' }),
-    linhaBatida({ id: 'e2', acao: 'UPDATE', created_at: '2026-11-03T09:00:00.000Z' }),
-    { ...LINHA_LEGADA, id: 'e3', created_at: '2026-10-01T09:00:00.000Z', user_email: 'outro@empresa.com.br' },
-    { ...LINHA_LEGADA, id: 'e4', acao: 'DELETE', created_at: '2026-11-02T09:00:00.000Z' },
-  ]);
+  let eventos: EventoAuditoria[] = [];
+  beforeAll(async () => {
+    eventos = normalizarEventos([
+      await linhaBatida({ id: 'e1', created_at: '2026-11-04T09:00:00.000Z' }),
+      await linhaBatida({ id: 'e2', acao: 'UPDATE', created_at: '2026-11-03T09:00:00.000Z' }),
+      { ...LINHA_LEGADA, id: 'e3', created_at: '2026-10-01T09:00:00.000Z', user_email: 'outro@empresa.com.br' },
+      { ...LINHA_LEGADA, id: 'e4', acao: 'DELETE', created_at: '2026-11-02T09:00:00.000Z' },
+    ]);
+  });
 
   it('recorta pelo intervalo (dia local)', () => {
     const recorte = filtrarEventos(eventos, { intervalo: { inicio: '2026-11-01', fim: HOJE } });
@@ -251,20 +254,20 @@ describe('filtros, resumo e variação', () => {
     expect(filtrarEventos(eventos, { busca: 'horas_extras' }).map((item) => item.id)).toEqual(['e3', 'e4']);
   });
 
-  it('conta os KPIs e os eventos de atenção', () => {
-    const resumo = resumoAuditoria(eventos);
+  it('conta os KPIs e os eventos de atenção', async () => {
+    const resumo = await resumoAuditoria(eventos);
     expect(resumo).toEqual({ total: 4, criados: 1, alterados: 2, excluidos: 1, atencao: 1 });
   });
 
-  it('sem base de comparação a variação é nula', () => {
-    const variacoes = variacoesAuditoria(resumoAuditoria(eventos), resumoAuditoria([]));
+  it('sem base de comparação a variação é nula', async () => {
+    const variacoes = variacoesAuditoria(await resumoAuditoria(eventos), await resumoAuditoria([]));
     expect(variacoes.total).toBeNull();
     expect(variacoes.atencao).toBeNull();
   });
 
-  it('com base de comparação devolve o percentual arredondado', () => {
+  it('com base de comparação devolve o percentual arredondado', async () => {
     const anterior = { total: 2, criados: 1, alterados: 1, excluidos: 0, atencao: 0 };
-    const variacoes = variacoesAuditoria(resumoAuditoria(eventos), anterior);
+    const variacoes = variacoesAuditoria(await resumoAuditoria(eventos), anterior);
     expect(variacoes.total).toBe(100);
     expect(variacoes.atencao).toBeNull();
   });

@@ -1,8 +1,8 @@
 import { supabase } from '@/integrations/supabase/client';
 import { pontoMonitorService } from './pontoMonitorService';
-import CryptoJS from 'crypto-js';
 import { format } from 'date-fns';
 import { formatDateLocalISO } from '@/utils/dateLocal';
+import { sha256Hex } from '@/utils/hashSeguro';
 import type { Tables, Json } from '@/integrations/supabase/database.types';
 
 function getDistance(lat1: number, lon1: number, lat2: number, lon2: number): number {
@@ -89,7 +89,7 @@ export const pontoService = {
       }
 
       const hashPayload = `${colaboradorId}|${data}|${hora}|${options?.dispositivoId || 'web'}`;
-      const hashIntegridade = CryptoJS.SHA256(hashPayload).toString();
+      const hashIntegridade = await sha256Hex(hashPayload);
 
       // Atomic insertion via SECURITY DEFINER RPC:
       //   - Advisory lock on (colaborador_id, data) prevents concurrent ordem collision (C44)

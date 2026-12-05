@@ -27,7 +27,7 @@ vi.mock('@/services/pontoMonitorService', () => ({
   },
 }));
 
-import { pontoOfflineService } from '../pontoOfflineService';
+import { pontoOfflineService, tamanhoDaFilaOffline } from '../pontoOfflineService';
 
 const LOCK_KEY = 'ponto_offline_sync_lock';
 
@@ -91,7 +91,7 @@ describe('pontoOfflineService.syncOfflineQueue — lock entre abas', () => {
 
     expect(r).toEqual({ synced: 0, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0, ignorado: true });
     expect(invoke).not.toHaveBeenCalled();
-    expect(aba.getQueueSize()).toBe(1);
+    expect(await tamanhoDaFilaOffline()).toBe(1);
     // O lock de outra aba não é removido por quem não o detém.
     expect(localStorage.getItem(LOCK_KEY)).toContain('outra-aba');
   });
@@ -107,7 +107,7 @@ describe('pontoOfflineService.syncOfflineQueue — lock entre abas', () => {
 
     expect(r).toEqual({ synced: 1, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0 });
     expect(invoke).toHaveBeenCalledTimes(1);
-    expect(aba.getQueueSize()).toBe(0);
+    expect(await tamanhoDaFilaOffline()).toBe(0);
   });
 
   it('libera o lock mesmo quando o envio falha', async () => {

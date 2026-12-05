@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { toast } from 'sonner';
-import { avisoRecusaRelogio, pontoOfflineService } from '@/services/pontoOfflineService';
+import { avisoRecusaRelogio, pontoOfflineService, tamanhoDaFilaOffline } from '@/services/pontoOfflineService';
 import { loggerService } from '@/services/loggerService';
 import { useOnMount } from './useMountEffects';
 
@@ -9,7 +9,7 @@ export function usePontoOffline() {
   const [isSyncing, setIsSyncing] = useState(false);
 
   const updateSize = useCallback(() => {
-    setQueueSize(pontoOfflineService.getQueueSize());
+    void tamanhoDaFilaOffline().then(setQueueSize);
   }, []);
 
   useEffect(() => {

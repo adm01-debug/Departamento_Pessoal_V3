@@ -22,8 +22,8 @@ vi.mock('@/services/pontoOfflineService', async (importOriginal) => {
   const actual = await importOriginal<Record<string, unknown>>();
   return {
     ...actual,
+    tamanhoDaFilaOffline: mockGetQueueSize,
     pontoOfflineService: {
-      getQueueSize: mockGetQueueSize,
       queueRegistro: mockQueueRegistro,
       syncOfflineQueue: mockSyncOfflineQueue,
     },
@@ -39,7 +39,7 @@ import { usePontoOffline } from '../usePontoOffline';
 describe('usePontoOffline', () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    mockGetQueueSize.mockReturnValue(0);
+    mockGetQueueSize.mockResolvedValue(0);
     mockSyncOfflineQueue.mockResolvedValue({ synced: 0, errors: 0 });
     Object.defineProperty(navigator, 'onLine', { value: false, writable: true, configurable: true });
   });
@@ -52,9 +52,10 @@ describe('usePontoOffline', () => {
     expect(typeof result.current.isSyncing).toBe('boolean');
   });
 
-  it('initializes offlineBatidasCount from getQueueSize', () => {
-    mockGetQueueSize.mockReturnValue(3);
+  it('initializes offlineBatidasCount from getQueueSize', async () => {
+    mockGetQueueSize.mockResolvedValue(3);
     const { result } = renderHook(() => usePontoOffline());
+    await act(async () => {});
     expect(result.current.offlineBatidasCount).toBe(3);
   });
 
