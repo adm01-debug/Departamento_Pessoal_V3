@@ -84,6 +84,8 @@ export default function ESocialPage() {
     reenviarEvento,
     gerarEventosPeriodo,
     isSending,
+    eventoEmEnvio,
+    enviandoLote,
     enviarLote,
     config,
     certificados,
@@ -238,7 +240,7 @@ export default function ESocialPage() {
             <Button
               size="sm"
               className="rounded-xl gap-1.5 bg-gradient-to-r from-primary to-primary-glow"
-              disabled={isSending || !empresaAtual}
+              disabled={isSending || enviandoLote || !empresaAtual}
               onClick={() => {
                 if (empresaAtual?.id) {
                   gerarEventosPeriodo({
@@ -248,7 +250,11 @@ export default function ESocialPage() {
                 }
               }}
             >
-              {isSending ? <Loader2 className="h-4 w-4 animate-spin" /> : <RefreshCw className="h-4 w-4" />}
+              {isSending && !eventoEmEnvio ? (
+                <Loader2 className="h-4 w-4 animate-spin" />
+              ) : (
+                <RefreshCw className="h-4 w-4" />
+              )}
               Gerar Eventos Periódicos ({selectedCompetencia})
             </Button>
           </div>
@@ -355,9 +361,9 @@ export default function ESocialPage() {
                                 size="sm"
                                 className="rounded-xl gap-1.5 bg-gradient-to-r from-primary to-primary-glow"
                                 onClick={handleEnviarLote}
-                                disabled={isSending}
+                                disabled={isSending || enviandoLote}
                               >
-                                {isSending ? (
+                                {isSending || enviandoLote ? (
                                   <Loader2 className="h-4 w-4 animate-spin" />
                                 ) : (
                                   <Send className="h-4 w-4" />
@@ -674,11 +680,11 @@ export default function ESocialPage() {
                                   {e.status === 'pendente' && empresaAtual?.id && (
                                     <Button
                                       size="sm"
-                                      disabled={isSending}
+                                      disabled={isSending || enviandoLote}
                                       onClick={() => enviarEvento({ eventoId: e.id, empresaId: empresaAtual.id })}
                                       className="rounded-xl bg-gradient-to-r from-primary-glow to-primary hover:opacity-90 text-primary-foreground font-body h-8"
                                     >
-                                      {isSending ? (
+                                      {eventoEmEnvio === e.id ? (
                                         <Loader2 className="h-3 w-3 animate-spin" />
                                       ) : (
                                         <>
@@ -690,11 +696,11 @@ export default function ESocialPage() {
                                   {e.status === 'erro' && empresaAtual?.id && (
                                     <Button
                                       size="sm"
-                                      disabled={isSending}
+                                      disabled={isSending || enviandoLote}
                                       onClick={() => reenviarEvento({ eventoId: e.id, empresaId: empresaAtual.id })}
                                       className="rounded-xl bg-gradient-to-r from-destructive to-destructive/70/70 hover:opacity-90 text-primary-foreground font-body h-8"
                                     >
-                                      {isSending ? (
+                                      {eventoEmEnvio === e.id ? (
                                         <Loader2 className="h-3 w-3 animate-spin" />
                                       ) : (
                                         <>

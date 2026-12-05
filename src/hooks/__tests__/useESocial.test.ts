@@ -124,6 +124,40 @@ describe('useESocial', () => {
     expect(result.current.isSending).toBe(false);
   });
 
+  // Item esocial-fi-0387: só a linha clicada deve reagir, e o lote precisa
+  // entrar em algum flag (antes não entrava em nenhum).
+  it('expoe o id do evento em envio e nao confunde com a geracao', async () => {
+    let resolver: (v: unknown) => void = () => {};
+    mockEnviarEvento.mockReturnValue(new Promise((r) => { resolver = r; }));
+    const { result } = renderHook(() => useESocial(), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    act(() => result.current.enviarEvento({ eventoId: 'e-42', empresaId: 'empresa-1' }));
+
+    await waitFor(() => expect(result.current.eventoEmEnvio).toBe('e-42'));
+    expect(result.current.enviandoLote).toBe(false);
+
+    await act(async () => {
+      resolver({ success: true, simulated: true, protocolo: 'SIM-9' });
+    });
+    await waitFor(() => expect(result.current.eventoEmEnvio).toBe(null));
+  });
+
+  it('enviandoLote fica verdadeiro durante o lote', async () => {
+    let resolver: (v: unknown) => void = () => {};
+    mockEnviarEvento.mockReturnValue(new Promise((r) => { resolver = r; }));
+    const { result } = renderHook(() => useESocial(), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    act(() => result.current.enviarLote({ eventoIds: ['e1'], empresaId: 'empresa-1' }));
+    await waitFor(() => expect(result.current.enviandoLote).toBe(true));
+
+    await act(async () => {
+      resolver({ success: true, simulated: true, protocolo: 'SIM-10' });
+    });
+    await waitFor(() => expect(result.current.enviandoLote).toBe(false));
+  });
+
   it('does not claim a simulated batch was sent to the Government', async () => {
     mockEnviarEvento.mockResolvedValue({ success: true, simulated: true, protocolo: 'SIM-1' });
     const { result } = renderHook(() => useESocial(), { wrapper });

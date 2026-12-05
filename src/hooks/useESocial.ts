@@ -131,5 +131,14 @@ export function useESocial() {
     adicionarCertificado: esocialService.adicionarCertificado,
     refreshLogs: () => queryClient.invalidateQueries({ queryKey: ['esocial-logs'] }),
     isSending: enviarMutation.isPending || reenviarMutation.isPending || gerarEventosMutation.isPending,
+    // Item esocial-fi-0387: `isSending` era um único flag global, então clicar
+    // em "Enviar" numa linha travava e girava o spinner de todas. Estes dois
+    // permitem que só o botão da linha em processamento reaja, e o envio em
+    // lote (que antes não entrava em nenhum flag) passa a ser visível.
+    eventoEmEnvio:
+      (enviarMutation.isPending ? enviarMutation.variables?.eventoId : null) ??
+      (reenviarMutation.isPending ? reenviarMutation.variables?.eventoId : null) ??
+      null,
+    enviandoLote: enviarLoteMutation.isPending,
   };
 }
