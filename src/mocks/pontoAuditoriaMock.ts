@@ -16,7 +16,7 @@
  * para "ficar bonito".
  * ============================================================================
  */
-import CryptoJS from 'crypto-js';
+import { sha256Hex } from '@/utils/hashSeguro';
 import { addDaysLocal, formatDateLocalISO } from '@/utils/dateLocal';
 import type { LinhaAuditoriaCrua } from '@/components/ponto/centralAuditoria';
 
@@ -26,8 +26,8 @@ export function isPontoAuditoriaMockEnabled(): boolean {
 }
 
 /** Receita do digest das batidas — a MESMA de `pontoService.registrarBatida`. */
-function digestBatida(colaboradorId: string, data: string, hora: string, dispositivo = 'web'): string {
-  return CryptoJS.SHA256(`${colaboradorId}|${data}|${hora}|${dispositivo}`).toString();
+function digestBatida(colaboradorId: string, data: string, hora: string, dispositivo = 'web'): Promise<string> {
+  return sha256Hex(`${colaboradorId}|${data}|${hora}|${dispositivo}`);
 }
 
 /** Autores fictícios dos eventos demonstrativos. */
@@ -270,43 +270,45 @@ const ROTEIRO: Roteiro[] = [
  * Trilha demonstrativa no MESMO formato de `audit_log` (linha legada), com
  * datas relativas a "hoje" para a tela sempre ter atividade recente.
  */
-export function trilhaAuditoriaDemonstrativa(agora: Date = new Date()): LinhaAuditoriaCrua[] {
-  return ROTEIRO.map((linha, indice) => {
-    const dia = formatDateLocalISO(addDaysLocal(agora, -linha.dias));
-    const criadoEm = new Date(`${dia}T${linha.hora}:00`).toISOString();
+export async function trilhaAuditoriaDemonstrativa(agora: Date = new Date()): Promise<LinhaAuditoriaCrua[]> {
+  return Promise.all(
+    ROTEIRO.map(async (linha, indice) => {
+      const dia = formatDateLocalISO(addDaysLocal(agora, -linha.dias));
+      const criadoEm = new Date(`${dia}T${linha.hora}:00`).toISOString();
 
-    const dados: Record<string, unknown> = { ...linha.dados };
-    if (dados.data === '') dados.data = dia;
-    if (dados.data_ponto === '') dados.data_ponto = dia;
+      const dados: Record<string, unknown> = { ...linha.dados };
+      if (dados.data === '') dados.data = dia;
+      if (dados.data_ponto === '') dados.data_ponto = dia;
 
-    // Batidas recebem o digest REAL da receita (a tela verifica de verdade).
-    if (linha.tabela === 'batidas_ponto') {
-      const colaboradorId = String(dados.colaborador_id ?? '');
-      const horaBatida = String(dados.hora ?? '08:00');
-      dados.dispositivo_id = 'web-browser';
-      const digest = digestBatida(colaboradorId, dia, horaBatida);
-      // Índice 10 nasce com o digest corrompido — é o caso "Divergente".
-      //
-      // A troca do primeiro caractere NÃO pode ser cega: o SHA-256 hex começa em
-      // '0' em ~1 a cada 16 digests, e aí `'0' + digest.slice(1)` devolveria o
-      // próprio digest válido — a demonstração perdia a única linha divergente e
-      // o selo saía "Verificada" numa linha que deveria acusar a fraude.
-      dados.hash_integridade = indice === 10 ? `${digest[0] === '0' ? '1' : '0'}${digest.slice(1)}` : digest;
-    }
+      // Batidas recebem o digest REAL da receita (a tela verifica de verdade).
+      if (linha.tabela === 'batidas_ponto') {
+        const colaboradorId = String(dados.colaborador_id ?? '');
+        const horaBatida = String(dados.hora ?? '08:00');
+        dados.dispositivo_id = 'web-browser';
+        const digest = await digestBatida(colaboradorId, dia, horaBatida);
+        // Índice 10 nasce com o digest corrompido — é o caso "Divergente".
+        //
+        // A troca do primeiro caractere NÃO pode ser cega: o SHA-256 hex começa em
+        // '0' em ~1 a cada 16 digests, e aí `'0' + digest.slice(1)` devolveria o
+        // próprio digest válido — a demonstração perdia a única linha divergente e
+        // o selo saía "Verificada" numa linha que deveria acusar a fraude.
+        dados.hash_integridade = indice === 10 ? `${digest[0] === '0' ? '1' : '0'}${digest.slice(1)}` : digest;
+      }
 
-    return {
-      id: `mock-aud-${String(indice + 1).padStart(3, '0')}`,
-      tabela: linha.tabela,
-      registro_id: linha.registroId,
-      acao: linha.acao,
-      user_id: null,
-      user_email: linha.autor,
-      ip_address: '187.45.12.9',
-      user_agent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/141.0.0.0 Safari/537.36',
-      dados_anteriores: linha.anteriores ?? null,
-      dados_novos: dados,
-      campos_alterados: linha.campos ?? null,
-      created_at: criadoEm,
-    } satisfies LinhaAuditoriaCrua;
-  });
+      return {
+        id: `mock-aud-${String(indice + 1).padStart(3, '0')}`,
+        tabela: linha.tabela,
+        registro_id: linha.registroId,
+        acao: linha.acao,
+        user_id: null,
+        user_email: linha.autor,
+        ip_address: '187.45.12.9',
+        user_agent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/141.0.0.0 Safari/537.36',
+        dados_anteriores: linha.anteriores ?? null,
+        dados_novos: dados,
+        campos_alterados: linha.campos ?? null,
+        created_at: criadoEm,
+      } satisfies LinhaAuditoriaCrua;
+    })
+  );
 }

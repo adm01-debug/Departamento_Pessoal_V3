@@ -66,6 +66,7 @@ import {
   dataHoraDoEvento,
   entidadesDosEventos,
   evidenciaDoEvento,
+  evidenciasDosEventos,
   filtrarEventos,
   intervaloAnteriorAuditoria,
   intervaloDoPeriodoAuditoria,
@@ -77,13 +78,18 @@ import {
   resumoAuditoria,
   rotuloDoPeriodoAuditoria,
   variacoesAuditoria,
+  type EvidenciaAuditoria,
   type EventoAuditoria,
   type FiltroOperacao,
   type LinhaAuditoriaCrua,
   type PeriodoAuditoria,
   type RecortePersonalizado,
+  type ResumoAuditoria,
 } from './centralAuditoria';
 import { isPontoAuditoriaMockEnabled, trilhaAuditoriaDemonstrativa } from '@/mocks/pontoAuditoriaMock';
+
+/** Resumo inicial enquanto a verificação criptográfica da página não termina. */
+const RESUMO_VAZIO: ResumoAuditoria = { total: 0, criados: 0, alterados: 0, excluidos: 0, atencao: 0 };
 
 /** Teto de linhas por consulta — o mesmo espírito do limite anterior (100). */
 const LIMITE_EVENTOS = 500;
@@ -125,7 +131,7 @@ export function AuditoriaPonto() {
     queryKey: ['ponto-audit-logs', empresaId, janela.inicio, janela.fim],
     queryFn: async (): Promise<ResultadoTrilha> => {
       if (mockAtivo) {
-        return { eventos: normalizarEventos(trilhaAuditoriaDemonstrativa()), erro: null };
+        return { eventos: normalizarEventos(await trilhaAuditoriaDemonstrativa()), erro: null };
       }
       try {
         // Caminho autorizado da trilha: RPC `get_audit_trail` (o gate
@@ -182,8 +188,21 @@ export function AuditoriaPonto() {
     [eventos, janelaAnterior.inicio, janelaAnterior.fim]
   );
 
-  const resumo = useMemo(() => resumoAuditoria(doPeriodo), [doPeriodo]);
-  const resumoAnterior = useMemo(() => resumoAuditoria(doPeriodoAnterior), [doPeriodoAnterior]);
+  // O parecer de integridade é criptográfico (WebCrypto), portanto assíncrono:
+  // resumo e evidências são calculados juntos, uma vez por página.
+  const [resumo, setResumo] = useState<ResumoAuditoria>(RESUMO_VAZIO);
+  const [resumoAnterior, setResumoAnterior] = useState<ResumoAuditoria>(RESUMO_VAZIO);
+  useEffect(() => {
+    let cancelado = false;
+    void Promise.all([resumoAuditoria(doPeriodo), resumoAuditoria(doPeriodoAnterior)]).then(([atual, anterior]) => {
+      if (cancelado) return;
+      setResumo(atual);
+      setResumoAnterior(anterior);
+    });
+    return () => {
+      cancelado = true;
+    };
+  }, [doPeriodo, doPeriodoAnterior]);
   const variacoes = useMemo(() => variacoesAuditoria(resumo, resumoAnterior), [resumo, resumoAnterior]);
 
   /** Timeline: período + busca + operação + entidade + responsável. */
@@ -208,6 +227,19 @@ export function AuditoriaPonto() {
     const escolhida = idAtiva ? filtrados.find((evento) => evento.id === idAtiva) : undefined;
     return escolhida ?? linhasDaPagina[0] ?? filtrados[0] ?? null;
   }, [painelVisivel, idAtiva, filtrados, linhasDaPagina]);
+
+  /** Parecer de integridade da página e do evento aberto (um await por lote). */
+  const [evidencias, setEvidencias] = useState<ReadonlyMap<string, EvidenciaAuditoria>>(new Map());
+  useEffect(() => {
+    let cancelado = false;
+    const alvo = ativa && !linhasDaPagina.some((e) => e.id === ativa.id) ? [...linhasDaPagina, ativa] : linhasDaPagina;
+    void evidenciasDosEventos(alvo).then((mapa) => {
+      if (!cancelado) setEvidencias(mapa);
+    });
+    return () => {
+      cancelado = true;
+    };
+  }, [linhasDaPagina, ativa]);
 
   const entidades = useMemo(() => entidadesDosEventos(doPeriodo), [doPeriodo]);
   const responsaveis = useMemo(() => responsaveisDosEventos(doPeriodo), [doPeriodo]);
@@ -267,12 +299,13 @@ export function AuditoriaPonto() {
     });
   };
 
-  const exportar = () => {
+  const exportar = async () => {
     if (filtrados.length === 0) {
       toast.info('Não há eventos para exportar neste recorte.');
       return;
     }
     try {
+      const pareceres = await evidenciasDosEventos(filtrados);
       const linhas = filtrados.map((evento) => {
         const { data: dia, hora } = dataHoraDoEvento(evento.criadoEm);
         return {
@@ -282,7 +315,7 @@ export function AuditoriaPonto() {
           operacao: evento.acao,
           entidade: evento.tabela,
           registro_id: evento.registroId ?? '',
-          integridade: evidenciaDoEvento(evento).rotulo,
+          integridade: pareceres.get(evento.id)?.rotulo ?? 'Sem comprovação',
           campos_alterados: (evento.camposAlterados ?? []).join(' | '),
         };
       });
@@ -347,6 +380,7 @@ export function AuditoriaPonto() {
                 pagina={paginaAtual}
                 tamanhoPagina={TAMANHO_PAGINA_AUDITORIA}
                 idAtivo={ativa?.id ?? null}
+                evidencias={evidencias}
                 carregando={isLoading}
                 erro={erro}
                 temFiltros={filtrosAtivos > 0}
@@ -360,6 +394,7 @@ export function AuditoriaPonto() {
           <div ref={painelRef} className="flex min-w-0 scroll-mt-4">
             <CentralAuditoriaDetalhes
               evento={ativa}
+              evidencia={ativa ? evidencias.get(ativa.id) : undefined}
               onFechar={() => {
                 setPainelVisivel(false);
                 setIdAtiva(null);

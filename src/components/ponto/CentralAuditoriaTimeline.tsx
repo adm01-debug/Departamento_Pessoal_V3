@@ -63,13 +63,13 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import {
   dataHoraDoEvento,
-  evidenciaDoEvento,
   faixaExibidaAuditoria,
   paginasVisiveisAuditoria,
   responsavelDoEvento,
   rotuloDoRecurso,
   tituloDoEvento,
   type EstadoEvidencia,
+  type EvidenciaAuditoria,
   type EventoAuditoria,
   type OperacaoAuditoria,
 } from './centralAuditoria';
@@ -84,6 +84,8 @@ interface CentralAuditoriaTimelineProps {
   tamanhoPagina: number;
   /** Evento aberto no painel (ou `null`). */
   idAtivo: string | null;
+  /** Parecer de integridade já calculado, por id de evento (um await por página). */
+  evidencias?: ReadonlyMap<string, EvidenciaAuditoria>;
   carregando?: boolean;
   /** Mensagem de erro da consulta (a lista fica vazia e o card avisa). */
   erro?: string | null;
@@ -134,6 +136,7 @@ export function CentralAuditoriaTimeline({
   pagina,
   tamanhoPagina,
   idAtivo,
+  evidencias,
   carregando = false,
   erro = null,
   temFiltros,
@@ -191,6 +194,7 @@ export function CentralAuditoriaTimeline({
                   key={evento.id}
                   evento={evento}
                   ativo={evento.id === idAtivo}
+                  evidencia={evidencias?.get(evento.id)}
                   onSelecionar={onSelecionar}
                 />
               ))}
@@ -261,6 +265,8 @@ export function CentralAuditoriaTimeline({
 interface LinhaEventoProps {
   evento: EventoAuditoria;
   ativo: boolean;
+  /** Parecer já calculado pela página; sem ele o selo cai em "sem comprovação". */
+  evidencia?: EvidenciaAuditoria;
   onSelecionar: (id: string) => void;
 }
 
@@ -268,11 +274,10 @@ interface LinhaEventoProps {
  * Evento compacto: marcador + chip da operação + (selo, título, responsável ·
  * data · hora) + (entidade, integridade, chevron).
  */
-function LinhaEvento({ evento, ativo, onSelecionar }: LinhaEventoProps) {
+function LinhaEvento({ evento, ativo, evidencia, onSelecionar }: LinhaEventoProps) {
   const moldura = MOLDURA_OPERACAO[evento.operacao];
   const Icone = moldura.icone;
-  const evidencia = evidenciaDoEvento(evento);
-  const seloEvidencia = SELO_EVIDENCIA[evidencia.estado];
+  const seloEvidencia = SELO_EVIDENCIA[evidencia?.estado ?? 'sem_comprovacao'];
   const IconeEvidencia = seloEvidencia.icone;
   const { data, hora } = dataHoraDoEvento(evento.criadoEm);
   const responsavel = responsavelDoEvento(evento);

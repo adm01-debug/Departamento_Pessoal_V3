@@ -3,7 +3,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { notificarAjustePonto } from '@/services/notificacoesService';
-import CryptoJS from 'crypto-js';
+import { sha256Hex } from '@/utils/hashSeguro';
 import { validateTablePayload } from '@/schemas/validate';
 
 export interface SolicitacaoAjuste {
@@ -67,9 +67,9 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
         timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
         geofencing: true,
         divergencia_minutos: 0,
-        sha256_integridade: CryptoJS.SHA256(
+        sha256_integridade: await sha256Hex(
           `${payload.colaborador_id}|${payload.data_ponto}|${payload.hora_sugerida}|CONFORM_PORTARIA_671`
-        ).toString(),
+        ),
         portaria_671_conformidade: true,
       };
 

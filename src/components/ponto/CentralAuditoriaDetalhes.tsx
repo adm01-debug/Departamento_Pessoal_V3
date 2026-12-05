@@ -44,13 +44,13 @@ import { Card } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import {
   dataHoraDoEvento,
-  evidenciaDoEvento,
   jsonDoEvento,
   responsavelDoEvento,
   resumoDaOperacao,
   rotuloDoRecurso,
   tituloDoEvento,
   type EstadoEvidencia,
+  type EvidenciaAuditoria,
   type EventoAuditoria,
   type OperacaoAuditoria,
 } from './centralAuditoria';
@@ -58,8 +58,23 @@ import {
 interface CentralAuditoriaDetalhesProps {
   /** Evento aberto; `null` mostra o estado de espera. */
   evento: EventoAuditoria | null;
+  /** Parecer de integridade já calculado pela página para este evento. */
+  evidencia?: EvidenciaAuditoria;
   onFechar: () => void;
 }
+
+/**
+ * Parecer exibido enquanto a página ainda não calculou o hash do evento: nunca
+ * "Verificada" sem criptografia — a tela cai em "sem comprovação".
+ */
+const EVIDENCIA_SEM_CALCULO: EvidenciaAuditoria = {
+  estado: 'sem_comprovacao',
+  rotulo: 'Sem comprovação',
+  descricao: 'Esta operação não tem digest reproduzível a partir dos dados do evento.',
+  algoritmo: null,
+  hashRegistrado: null,
+  hashCalculado: null,
+};
 
 /** Selo da operação no cabeçalho do painel. */
 const SELO_OPERACAO: Record<OperacaoAuditoria, 'success' | 'info' | 'destructive' | 'outline'> = {
@@ -143,7 +158,7 @@ const CARTAO_EVIDENCIA: Record<EstadoEvidencia, TomEvidencia> = {
 /** Título de seção do painel — a mesma régua em todos os blocos. */
 const TITULO_SECAO = 'flex items-center gap-1 text-[10px] font-semibold tracking-wide text-muted-foreground uppercase';
 
-export function CentralAuditoriaDetalhes({ evento, onFechar }: CentralAuditoriaDetalhesProps) {
+export function CentralAuditoriaDetalhes({ evento, evidencia, onFechar }: CentralAuditoriaDetalhesProps) {
   /** Feedback do "copiar" — zera sozinho depois de 2 s. */
   const [copiado, setCopiado] = useState(false);
 
@@ -167,8 +182,8 @@ export function CentralAuditoriaDetalhes({ evento, onFechar }: CentralAuditoriaD
     );
   }
 
-  const evidencia = evidenciaDoEvento(evento);
-  const cartao = CARTAO_EVIDENCIA[evidencia.estado];
+  const parecer = evidencia ?? EVIDENCIA_SEM_CALCULO;
+  const cartao = CARTAO_EVIDENCIA[parecer.estado];
   const IconeEvidencia = cartao.icone;
   const json = jsonDoEvento(evento);
   const { data, hora } = dataHoraDoEvento(evento.criadoEm);
@@ -266,14 +281,14 @@ export function CentralAuditoriaDetalhes({ evento, onFechar }: CentralAuditoriaD
             <div className="flex items-center gap-1.5">
               <p className="truncate text-[11px] font-semibold">Integridade da evidência</p>
               <Badge variant="outline" size="sm" className={cn('ml-auto shrink-0', cartao.selo)}>
-                {evidencia.rotulo}
+                {parecer.rotulo}
               </Badge>
             </div>
-            <p className={cn('mt-0.5 text-[10px] leading-snug', cartao.descricao)}>{evidencia.descricao}</p>
-            {evidencia.hashRegistrado && (
+            <p className={cn('mt-0.5 text-[10px] leading-snug', cartao.descricao)}>{parecer.descricao}</p>
+            {parecer.hashRegistrado && (
               <p className={cn('mt-1 font-mono text-[9.5px] leading-tight break-all', cartao.digest)}>
-                {evidencia.algoritmo} gravado: {evidencia.hashRegistrado}
-                {evidencia.hashCalculado !== evidencia.hashRegistrado && <> · recalculado: {evidencia.hashCalculado}</>}
+                {parecer.algoritmo} gravado: {parecer.hashRegistrado}
+                {parecer.hashCalculado !== parecer.hashRegistrado && <> · recalculado: {parecer.hashCalculado}</>}
               </p>
             )}
           </div>
