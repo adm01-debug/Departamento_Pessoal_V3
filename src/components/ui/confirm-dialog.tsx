@@ -1,9 +1,8 @@
 import * as React from 'react';
 import { Loader2 } from 'lucide-react';
-
-import { Button } from './button';
 import {
   AlertDialog,
+  AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
   AlertDialogDescription,
@@ -14,26 +13,29 @@ import {
 } from './alert-dialog';
 
 export interface ConfirmDialogProps {
+  /** Elemento que abre o diálogo (normalmente o botão de excluir). Recebe `asChild`. */
   trigger?: React.ReactNode;
+  /** Pergunta direta: "Excluir o documento X?" */
   titulo: React.ReactNode;
-  /** O que exatamente some — sem isso o usuário confirma no escuro. */
+  /** O que some junto e se há como desfazer. */
   descricao: React.ReactNode;
+  /** Rótulo do botão que executa a ação. Padrão: "Excluir". */
   textoConfirmar?: string;
+  /** Rótulo do botão que cancela. Padrão: "Cancelar". */
   textoCancelar?: string;
   onConfirm: () => void | Promise<void>;
-  /** Enquanto a ação está no ar: mantém o diálogo aberto e travado. */
+  /** Trava os botões enquanto a mutation está em andamento. */
   pendente?: boolean;
+  /** `true` quando a ação é reversível (inativação, revogação): o botão não fica vermelho. */
+  reversivel?: boolean;
+  /** Abre por fora do trigger (ação que mora num menu). */
   abertoExterno?: boolean;
   onAbertoExternoChange?: (aberto: boolean) => void;
 }
 
 /**
- * Um único `AlertDialog` com `open` controlado. Quando a ação mora num menu,
- * sem botão próprio para envolver, não há trigger visível — o diálogo abre por
- * `abertoExterno`.
- *
- * Dois `AlertDialog` aninhados faziam o clique de confirmação se perder no
- * diálogo fantasma; um só elemento, montado apenas quando aberto, resolve.
+ * Confirmação única de ação destrutiva (etapa 001 do docs/qa).
+ * Substitui o `AlertDialog` copiado à mão em cada tela e o `window.confirm`.
  */
 export function ConfirmDialog({
   trigger,
@@ -43,31 +45,20 @@ export function ConfirmDialog({
   textoCancelar = 'Cancelar',
   onConfirm,
   pendente = false,
+  reversivel = false,
   abertoExterno,
   onAbertoExternoChange,
 }: ConfirmDialogProps) {
   const [abertoInterno, setAbertoInterno] = React.useState(false);
+  // Com `onAbertoExternoChange` o estado é do chamador; sem ele, local.
   const controlado = onAbertoExternoChange !== undefined;
   const aberto = controlado ? !!abertoExterno : abertoInterno;
-  // Ficar aberto também enquanto a exclusão está no ar evita que o diálogo
-  // suma no clique e o usuário não saiba se a ação foi ou não disparada.
+  // Continua visível enquanto a mutation está no ar: fechar no clique esconde
+  // o carregamento e o erro.
   const visivel = aberto || pendente;
-
   const definirAberto = (valor: boolean) => {
     if (controlado) onAbertoExternoChange?.(valor);
     else setAbertoInterno(valor);
-  };
-
-  // Quem chama já mostra o erro de `onConfirm`; mantê-lo aberto deixa o
-  // usuário tentar de novo sem perder o contexto da exclusão.
-  const confirmar = async () => {
-    if (pendente) return;
-    try {
-      await onConfirm();
-      definirAberto(false);
-    } catch {
-      /* erro já exibido por quem chama */
-    }
   };
 
   return (
@@ -79,34 +70,33 @@ export function ConfirmDialog({
       }}
     >
       {trigger ? <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger> : null}
-      {visivel && (
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>{titulo}</AlertDialogTitle>
-            <AlertDialogDescription>{descricao}</AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel disabled={pendente}>{textoCancelar}</AlertDialogCancel>
-            {/*
-              Botão próprio no lugar do `AlertDialogAction`: aquele fecha o
-              diálogo no clique, antes de a exclusão terminar, e o fechamento
-              depende daqui — só fecha quando `onConfirm` resolver.
-            */}
-            <Button
-              type="button"
-              variant="destructive"
-              disabled={pendente}
-              aria-busy={pendente}
-              className="mt-2 sm:mt-0"
-              data-confirmacao-destrutiva=""
-              onClick={() => void confirmar()}
-            >
-              {pendente ? <Loader2 className="mr-2 h-4 w-4 animate-spin" aria-hidden /> : null}
-              {textoConfirmar}
-            </Button>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      )}
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>{titulo}</AlertDialogTitle>
+          <AlertDialogDescription>{descricao}</AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel disabled={pendente}>{textoCancelar}</AlertDialogCancel>
+          <AlertDialogAction
+            disabled={pendente}
+            data-confirmacao-destrutiva=""
+            className={reversivel ? undefined : 'bg-destructive text-destructive-foreground hover:bg-destructive/90'}
+            onClick={(event) => {
+              // Sem isso o Radix fecha o diálogo antes de a mutation terminar,
+              // escondendo o estado de carregamento e o erro.
+              event.preventDefault();
+              void Promise.resolve(onConfirm()).then(
+                () => definirAberto(false),
+                /* erro já exibido por quem chama: mantém aberto para tentar de novo */
+                () => undefined
+              );
+            }}
+          >
+            {pendente ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+            {textoConfirmar}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
     </AlertDialog>
   );
 }
