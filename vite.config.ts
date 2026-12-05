@@ -154,7 +154,11 @@ export default defineConfig(({ mode }) => {
             // no default o cola no chunk `index` (entry) e o Vite ainda duplica um
             // chunk `excelDownload` para quebrar o ciclo index ↔ exceljs (medido
             // 04/12: index 986 KB + excelDownload 929 KB).
-            if (/[\\/]node_modules[\\/]exceljs[\\/]/.test(id)) return 'vendor-excel';
+            // O chunk manual precisa ter o MESMO nome do chunk que o import()
+            // dinâmico já gera (`excelDownload`): com nomes diferentes o
+            // rolldown emite os dois (905 KB + 908 KB, medido 05/12) e o
+            // exceljs inteiro pesa duas vezes no total do bundle.
+            if (/[\\/]node_modules[\\/]exceljs[\\/]/.test(id)) return 'excelDownload';
             // jspdf, jspdf-autotable, xlsx são carregados sob demanda via import dinâmico
             return undefined;
           },
