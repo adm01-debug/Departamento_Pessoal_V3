@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "test(metricas): resgata contrato de entrada de /functions/v1/metricas (#1000)",
+   "fix(e2e): smoke distingue sondas do diagnóstico de falhas reais + flakes TOTP/recover (#990)",
    "fix: aceita senha com @ na SUPABASE_DB_URL sem reescrever o secret (#991)",
    "chore(deps): bump do grupo minor/patch reaplicado sobre a main atual (#988)",
-   "feat(tracing): resgata o hook useTracing e o tracedService da branch muri (#986)",
-   "perf(ponto): SHA-256 e AES nativos no lugar do crypto-js (resgate da perf-webcrypto-ponto) (#975)",
-   "test(colaborador): resgata os testes de DadosPessoaisTab e SSTResumoTab da branch muri (#985)"
+   "feat(tracing): resgata o hook useTracing e o tracedService da branch muri (#986)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

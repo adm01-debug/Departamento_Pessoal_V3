@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "182922c821848f26cf6eac8a4ccf2daf5f26e2b7",
+  "sha": "dbbe061fc3365a9f676717a71eb78f18d8fdc4e4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-05 21:41 UTC",
-  "files_total": 4878,
-  "code_files": 4184,
-  "code_lines": 617733
+  "generated_at": "2026-12-05 21:54 UTC",
+  "files_total": 4879,
+  "code_files": 4185,
+  "code_lines": 617832
  },
  "version": "1.3.2",
- "facts_hash": "b4640cd1587f8290",
+ "facts_hash": "daf9d344bc1965dc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -390,7 +390,7 @@
   "languages": {
    ".sql": 1454,
    ".tsx": 1216,
-   ".ts": 1213,
+   ".ts": 1214,
    ".mjs": 269,
    ".js": 15,
    ".cjs": 12,
@@ -107101,7 +107101,7 @@
   {
    "module": "e2e",
    "files": 37,
-   "lines": 3342,
+   "lines": 3368,
    "tables": [
     "colaboradores",
     "empresas",
@@ -109353,8 +109353,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 256,
-   "lines": 34614,
+   "files": 257,
+   "lines": 34687,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -131515,6 +131515,10 @@
    {
     "file": "supabase/functions/limpeza/index.ts",
     "text": "Cleanup old rate limit logs (>7 days)"
+   },
+   {
+    "file": "supabase/functions/metricas/contract_test.ts",
+    "text": "* O que este arquivo prova e o que o handler garante de fato: a validacao do"
    },
    {
     "file": "supabase/functions/metricas/index.ts",
@@ -287900,7 +287904,7 @@
   },
   "e2e/auth.setup.ts": {
    "path": "e2e/auth.setup.ts",
-   "lines": 265,
+   "lines": 291,
    "env": [
     "E2E_TOTP_SECRET",
     "E2E_USER_EMAIL",
@@ -287914,6 +287918,9 @@
     "Login caiu no desafio TOTP mas E2E_TOTP_SECRET não está configurado.",
     "Login não saiu de /login e o desafio TOTP não apareceu.",
     "MFA verify do E2E falhou: ${JSON.stringify(verified)}"
+   ],
+   "rule_comments": [
+    "O retry ganha wait próprio: `leftLogin` expira 20s após o clique inicial"
    ],
    "temporal": [
     ".waitFor({ state: 'visible', timeout: 20_000 })",
@@ -367652,6 +367659,13 @@
    ],
    "doc": "Etapa 195 do QA (ER-15): a rotina de limpeza lia só `data` nos cinco DELETE. Delete recusado devolve `error` com `data` nulo, que o código traduzia como \"nada havia para limpar\" — a rotina podia falhar há meses relatando sucesso. A limpeza precisa tentar TODAS as tabelas mesmo quando uma falha, entã …"
   },
+  "supabase/functions/metricas/contract_test.ts": {
+   "path": "supabase/functions/metricas/contract_test.ts",
+   "lines": 73,
+   "rule_comments": [
+    "* O que este arquivo prova e o que o handler garante de fato: a validacao do"
+   ]
+  },
   "supabase/functions/metricas/index.ts": {
    "path": "supabase/functions/metricas/index.ts",
    "lines": 307,
@@ -376823,10 +376837,28 @@
   }
  },
  "git": {
-  "sha": "182922c821848f26cf6eac8a4ccf2daf5f26e2b7",
+  "sha": "dbbe061fc3365a9f676717a71eb78f18d8fdc4e4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "dbbe061",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "test(metricas): resgata contrato de entrada de /functions/v1/metricas (#1000)",
+    "files": [
+     "supabase/functions/metricas/contract_test.ts"
+    ]
+   },
+   {
+    "sha": "bc69507",
+    "date": "2026-12-05",
+    "author": "adm01-debug",
+    "subject": "fix(e2e): smoke distingue sondas do diagnóstico de falhas reais + flakes TOTP/recover (#990)",
+    "files": [
+     "e2e/auth.setup.ts"
+    ]
+   },
    {
     "sha": "182922c",
     "date": "2026-12-05",
@@ -378166,66 +378198,6 @@
     "files": [
      "docs/auditoria/estado/WORKFLOWS_STATUS.md"
     ]
-   },
-   {
-    "sha": "b135462",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix: views de marco nao tentam mais renomear coluna no replay do preview (#949)",
-    "files": [
-     "supabase/migrations/20260317001935_1663bc94-c134-4084-9b08-4b4257a48256.sql"
-    ]
-   },
-   {
-    "sha": "23e564b",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "feat: preserva modulos orfaos do agente Muri (34 arquivos, 138 testes verdes) (#953)",
-    "files": [
-     "src/calculators/__tests__/folhaCompleta.test.ts",
-     "src/calculators/folhaCompleta.ts",
-     "src/components/calculadoraRescisao/rescisaoView.ts",
-     "src/components/dashboard/arcoDonutMotion.ts",
-     "src/components/recrutamento/__tests__/novaVagaRascunho.test.ts",
-     "src/components/recrutamento/novaVagaRascunho.ts",
-     "src/hooks/__tests__/useActionStateHelper.test.ts",
-     "src/hooks/__tests__/useCalculoFeriasPreview.test.ts",
-     "src/hooks/useActionStateHelper.ts",
-     "src/hooks/useCalculoFeriasPreview.ts",
-     "src/hooks/useFeriasCursor.ts",
-     "src/lib/detectorReactDuplicado.test.ts",
-     "src/lib/detectorReactDuplicado.ts",
-     "src/lib/functionsUrl.ts",
-     "src/mocks/__tests__/layoutMockAjustes.test.ts",
-     "src/mocks/__tests__/pontoFluxoMock.test.ts",
-     "src/mocks/__tests__/pontoGeoDistribuicao.test.ts",
-     "src/mocks/gestaoMock/__tests__/dados.test.ts",
-     "src/mocks/gestaoMock/dados.ts",
-     "src/mocks/gestaoMock/esquema.ts",
-     "src/mocks/gestaoMock/gate.ts",
-     "src/mocks/gestaoMock/index.ts",
-     "src/mocks/layoutMock/dados.ts",
-     "src/mocks/layoutMock/gate.ts",
-     "src/mocks/layoutMock/index.ts",
-     "src/mocks/layoutMock/postgrest.ts",
-     "src/mocks/pontoFluxoMock.ts",
-     "src/schemas/ponto.ts",
-     "src/services/__tests__/automacaoService.test.ts",
-     "src/services/__tests__/cnabLayoutService.test.ts",
-     "src/services/automacaoService.ts",
-     "src/services/cnabLayoutService.ts",
-     "src/services/dominioAlterdataService.ts",
-     "src/services/dominioService.ts",
-     "src/services/folha/__tests__/provisoesService.test.ts",
-     "src/services/folha/provisoesService.ts",
-     "src/services/metabaseService.ts",
-     "src/types/pagination.ts",
-     "src/utils/__tests__/esocialEventos.test.ts",
-     "src/utils/__tests__/esocialEventosPeriodicos.test.ts",
-     "src/utils/__tests__/esocialEventosSST.test.ts",
-     "src/utils/esocialEventosPeriodicos.ts",
-     "src/utils/esocialEventosSST.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -378298,15 +378270,15 @@
     3
    ],
    [
+    "e2e/auth.setup.ts",
+    2
+   ],
+   [
     "src/components/__tests__/PdiDerivacoes.test.tsx",
     2
    ],
    [
     "src/components/avaliacao/PdiCard.tsx",
-    2
-   ],
-   [
-    "src/components/avaliacao/pdiComum.ts",
     2
    ]
   ]

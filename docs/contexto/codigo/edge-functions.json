@@ -2048,8 +2048,8 @@
   {
    "nome": "metricas",
    "entrada": "supabase/functions/metricas/index.ts",
-   "arquivos": 1,
-   "linhas": 307,
+   "arquivos": 2,
+   "linhas": 380,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"

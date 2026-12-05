@@ -48,7 +48,7 @@
   {
    "arquivo": "e2e/auth.setup.ts",
    "tipo": "e2e",
-   "linhas": 265,
+   "linhas": 291,
    "testa": [],
    "casos": 0
   },

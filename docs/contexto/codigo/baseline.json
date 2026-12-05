@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "182922c821848f26cf6eac8a4ccf2daf5f26e2b7",
+  "commit": "dbbe061fc3365a9f676717a71eb78f18d8fdc4e4",
   "branch": "main",
-  "data_commit": "2026-12-05T18:38:28-03:00",
+  "data_commit": "2026-12-05T18:49:45-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "dbbe061",
+    "data": "2026-12-05",
+    "assunto": "test(metricas): resgata contrato de entrada de /functions/v1/metricas (#1000)"
+   },
+   {
+    "sha": "bc69507",
+    "data": "2026-12-05",
+    "assunto": "fix(e2e): smoke distingue sondas do diagnóstico de falhas reais + flakes TOTP/recover (#990)"
+   },
    {
     "sha": "182922c",
     "data": "2026-12-05",
@@ -121,23 +131,13 @@
     "sha": "d2c1234",
     "data": "2026-12-03",
     "assunto": "chore(deps): bump nginx (#952)"
-   },
-   {
-    "sha": "61d2253",
-    "data": "2026-12-03",
-    "assunto": "feat: regras de ponto com efeito real e folha automatica lendo os parametros da tela (#916)"
-   },
-   {
-    "sha": "55389e1",
-    "data": "2026-12-03",
-    "assunto": "chore(ci): abre folga no orcamento de bundle para absorver a variacao do runner (#955)"
    }
   ],
-  "arquivos_mudados_7d": 1139,
+  "arquivos_mudados_7d": 1140,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 462
+    "mudancas": 461
    },
    {
     "pasta": "src/services/__tests__",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4864,
-  "arquivos_codigo": 2732,
-  "linhas_codigo": 534736,
+  "arquivos_total": 4865,
+  "arquivos_codigo": 2733,
+  "linhas_codigo": 534835,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -352,7 +352,7 @@
   },
   "e2e/auth.setup.ts": {
    "arquivos": 1,
-   "linhas": 265
+   "linhas": 291
   },
   "e2e/authenticated": {
    "arquivos": 23,
@@ -1367,8 +1367,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 256,
-   "linhas": 34614
+   "arquivos": 257,
+   "linhas": 34687
   },
   "supabase/tests": {
    "arquivos": 3,

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1721,
+ "nos": 1722,
  "arestas": 7640,
  "hubs": [
   {
@@ -279,6 +279,7 @@
   "supabase/functions/gerar-guias/config.ts",
   "supabase/functions/gerar-holerite/config.ts",
   "supabase/functions/integracao/sync_093_test.ts",
+  "supabase/functions/metricas/contract_test.ts",
   "supabase/functions/notificacao/fila_098_test.ts",
   "supabase/functions/processar-ponto-offline/janelaRetroativa.ts",
   "supabase/functions/processar-ponto/config.ts",
