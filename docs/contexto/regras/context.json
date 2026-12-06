@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "92edae037285a235a63bc3555307ed81f2e8f564",
+  "sha": "89fdd53b8ba2cc8f76bd79ac88e24e40c6ef9c02",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 09:05 UTC",
-  "files_total": 4905,
-  "code_files": 4211,
-  "code_lines": 622898
+  "generated_at": "2026-12-06 09:15 UTC",
+  "files_total": 4909,
+  "code_files": 4215,
+  "code_lines": 623418
  },
  "version": "1.3.2",
- "facts_hash": "9b3eff5a55e73a1a",
+ "facts_hash": "6f17017ec0990211",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,8 +389,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1230,
-   ".ts": 1226,
+   ".tsx": 1232,
+   ".ts": 1228,
    ".mjs": 269,
    ".js": 15,
    ".cjs": 12,
@@ -92369,12 +92369,14 @@
     "path": "",
     "file": "src/pages/AdminSecurityPage.tsx",
     "component": "AdminSecurityPage",
-    "tables_transitive": [],
+    "tables_transitive": [
+     "sec_policy_regressions"
+    ],
     "invokes_transitive": [],
     "rpc_transitive": [
      "log_frontend_error"
     ],
-    "deps_count": 20
+    "deps_count": 26
    },
    {
     "path": "",
@@ -105792,7 +105794,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1247,
+  "components_count": 1249,
   "hooks": [
    {
     "name": "useContacts",
@@ -107573,8 +107575,8 @@
   },
   {
    "module": "src/components",
-   "files": 1247,
-   "lines": 241706,
+   "files": 1249,
+   "lines": 242019,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108340,7 +108342,7 @@
   {
    "module": "src/pages",
    "files": 164,
-   "lines": 56209,
+   "lines": 56212,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -108721,8 +108723,8 @@
   },
   {
    "module": "src/services",
-   "files": 227,
-   "lines": 47693,
+   "files": 229,
+   "lines": 47897,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -108894,6 +108896,7 @@
     "relatorios_agendados",
     "rubricas_folha",
     "saved_filters",
+    "sec_policy_regressions",
     "security_alerts",
     "seguros_colaboradores",
     "solicitacoes_hora_extra",
@@ -112641,6 +112644,11 @@
     ],
     "delete": [
      "src/services/tabelas/adminService.ts"
+    ]
+   },
+   "sec_policy_regressions": {
+    "select": [
+     "src/services/seguranca/regressoesRlsService.ts"
     ]
    },
    "security_alerts": {
@@ -117754,7 +117762,6 @@
    "saml_providers",
    "saml_relay_states",
    "schema_migrations",
-   "sec_policy_regressions",
    "sec_seal_events",
    "sessions",
    "sso_domains",
@@ -158682,6 +158689,11 @@
     "value": "'documentos-colaboradores'"
    },
    {
+    "file": "src/services/seguranca/regressoesRlsService.ts",
+    "name": "LIMITE_REGRESSOES",
+    "value": "600"
+   },
+   {
     "file": "src/services/sst/documentosTecnicosService.ts",
     "name": "BUCKET_SST",
     "value": "'sst-programas'"
@@ -178155,6 +178167,12 @@
     "name": "gerarToken",
     "params": "empresaId: string, unidade: string, nome: string",
     "body": "exigirEmpresa(empresaId); const { data, error } = await supabase.rpc('gerar_token_coletor_ponto', { _empresa_id: empresaId, _unidade: unidade.trim(), _nome: nome.trim(), }); if (error) throw error; const linha = Array.isArray(data) ? data[0] : null; if (!linha?.token) throw new Error('O banco não devolveu o token do coletor.'); return { dispositivo_id: linha.dispositivo_id, token: linha.token };"
+   },
+   {
+    "file": "src/services/seguranca/regressoesRlsService.ts",
+    "name": "gerarCsvRegressoes",
+    "params": "achados: RegressaoRls[]",
+    "body": "return toCsv( achados.map((l) => ({ scan_at: l.scan_at, tabela: l.tabela, policy_name: l.policy_name, cmd: l.cmd ?? '', motivo: l.motivo, })), COLUNAS_CSV, { delimiter: ';' } );"
    },
    {
     "file": "src/services/trainingImages/paths.ts",
@@ -203155,6 +203173,38 @@
     "name": "não finge segurança quando o usuário não tem permissão de auditoria"
    },
    {
+    "file": "src/components/seguranca/__tests__/RegressoesRlsPanel.test.tsx",
+    "name": "RegressoesRlsPanel"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/RegressoesRlsPanel.test.tsx",
+    "name": "mostra o resumo da varredura e as políticas expostas"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/RegressoesRlsPanel.test.tsx",
+    "name": "traduz o motivo técnico para linguagem de negócio"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/RegressoesRlsPanel.test.tsx",
+    "name": "filtra pela tabela digitada"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/RegressoesRlsPanel.test.tsx",
+    "name": "avisa quando nada corresponde ao filtro"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/RegressoesRlsPanel.test.tsx",
+    "name": "não afirma "
+   },
+   {
+    "file": "src/components/seguranca/__tests__/RegressoesRlsPanel.test.tsx",
+    "name": "diz que não há varredura quando o banco está vazio"
+   },
+   {
+    "file": "src/components/seguranca/__tests__/RegressoesRlsPanel.test.tsx",
+    "name": "exporta o CSV da varredura atual"
+   },
+   {
     "file": "src/components/sst/__tests__/GerarLtcatOsButton.test.tsx",
     "name": "GerarLtcatOsButton"
    },
@@ -220533,6 +220583,42 @@
    {
     "file": "src/services/__tests__/recrutamentoService.test.ts",
     "name": "inserts and returns new anotacao"
+   },
+   {
+    "file": "src/services/__tests__/regressoesRlsService.test.ts",
+    "name": "regressoesRlsService"
+   },
+   {
+    "file": "src/services/__tests__/regressoesRlsService.test.ts",
+    "name": "lê a varredura mais recente primeiro, respeitando o teto de linhas"
+   },
+   {
+    "file": "src/services/__tests__/regressoesRlsService.test.ts",
+    "name": "propaga o erro em vez de devolver lista vazia"
+   },
+   {
+    "file": "src/services/__tests__/regressoesRlsService.test.ts",
+    "name": "separa a varredura atual, as novas e as corrigidas"
+   },
+   {
+    "file": "src/services/__tests__/regressoesRlsService.test.ts",
+    "name": "não inventa comparação quando só existe uma varredura"
+   },
+   {
+    "file": "src/services/__tests__/regressoesRlsService.test.ts",
+    "name": "marca a janela como incompleta quando o teto de linhas é atingido"
+   },
+   {
+    "file": "src/services/__tests__/regressoesRlsService.test.ts",
+    "name": "devolve panorama vazio sem varredura alguma"
+   },
+   {
+    "file": "src/services/__tests__/regressoesRlsService.test.ts",
+    "name": "distingue políticas pela combinação tabela/política/operação/motivo"
+   },
+   {
+    "file": "src/services/__tests__/regressoesRlsService.test.ts",
+    "name": "exporta CSV com cabeçalho e ponto e vírgula"
    },
    {
     "file": "src/services/__tests__/rescisaoSecurity.test.ts",
@@ -322633,6 +322719,13 @@
     "staleTime: 5 * 60 * 1000,"
    ]
   },
+  "src/components/seguranca/RegressoesRlsPanel.tsx": {
+   "path": "src/components/seguranca/RegressoesRlsPanel.tsx",
+   "lines": 182,
+   "exports": [
+    "function RegressoesRlsPanel"
+   ]
+  },
   "src/components/seguranca/__tests__/PolicyAuditPanel.test.tsx": {
    "path": "src/components/seguranca/__tests__/PolicyAuditPanel.test.tsx",
    "lines": 66,
@@ -322645,6 +322738,31 @@
     "usa a RPC de auditoria de políticas",
     "lista as políticas sem escopo de empresa quando houver regressão",
     "não finge segurança quando o usuário não tem permissão de auditoria"
+   ]
+  },
+  "src/components/seguranca/__tests__/RegressoesRlsPanel.test.tsx": {
+   "path": "src/components/seguranca/__tests__/RegressoesRlsPanel.test.tsx",
+   "lines": 131,
+   "is_test": true,
+   "params": [
+    {
+     "name": "HOJE",
+     "value": "'2026-12-06T04:00:00.000Z'"
+    },
+    {
+     "name": "ONTEM",
+     "value": "'2026-12-05T04:00:00.000Z'"
+    }
+   ],
+   "tests": [
+    "RegressoesRlsPanel",
+    "mostra o resumo da varredura e as políticas expostas",
+    "traduz o motivo técnico para linguagem de negócio",
+    "filtra pela tabela digitada",
+    "avisa quando nada corresponde ao filtro",
+    "não afirma ",
+    "diz que não há varredura quando o banco está vazio",
+    "exporta o CSV da varredura atual"
    ]
   },
   "src/components/settings/BeneficiosSettingsTab.tsx": {
@@ -340150,7 +340268,7 @@
   },
   "src/pages/AdminSecurityPage.tsx": {
    "path": "src/pages/AdminSecurityPage.tsx",
-   "lines": 211,
+   "lines": 214,
    "exports": [
     "function AdminSecurityPage"
    ],
@@ -355912,6 +356030,22 @@
     "inserts and returns new anotacao"
    ]
   },
+  "src/services/__tests__/regressoesRlsService.test.ts": {
+   "path": "src/services/__tests__/regressoesRlsService.test.ts",
+   "lines": 111,
+   "is_test": true,
+   "tests": [
+    "regressoesRlsService",
+    "lê a varredura mais recente primeiro, respeitando o teto de linhas",
+    "propaga o erro em vez de devolver lista vazia",
+    "separa a varredura atual, as novas e as corrigidas",
+    "não inventa comparação quando só existe uma varredura",
+    "marca a janela como incompleta quando o teto de linhas é atingido",
+    "devolve panorama vazio sem varredura alguma",
+    "distingue políticas pela combinação tabela/política/operação/motivo",
+    "exporta CSV com cabeçalho e ponto e vírgula"
+   ]
+  },
   "src/services/__tests__/rescisaoSecurity.test.ts": {
    "path": "src/services/__tests__/rescisaoSecurity.test.ts",
    "lines": 78,
@@ -357001,6 +357135,39 @@
     {
      "name": "TIPOS_DIA_RELOGIO",
      "values": "'normal', 'feriado', 'compensado', 'folga', 'falta', 'atestado', 'ferias', 'licenca',"
+    }
+   ]
+  },
+  "src/services/seguranca/regressoesRlsService.ts": {
+   "path": "src/services/seguranca/regressoesRlsService.ts",
+   "lines": 93,
+   "exports": [
+    "type RegressaoRls",
+    "const LIMITE_REGRESSOES",
+    "interface ScanRls",
+    "interface PanoramaRegressoesRls",
+    "function chaveRegressao",
+    "function listarRegressoesRls",
+    "function montarPanorama",
+    "function gerarCsvRegressoes"
+   ],
+   "tables": [
+    {
+     "table": "sec_policy_regressions",
+     "op": "select"
+    }
+   ],
+   "params": [
+    {
+     "name": "LIMITE_REGRESSOES",
+     "value": "600"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "gerarCsvRegressoes",
+     "params": "achados: RegressaoRls[]",
+     "body": "return toCsv( achados.map((l) => ({ scan_at: l.scan_at, tabela: l.tabela, policy_name: l.policy_name, cmd: l.cmd ?? '', motivo: l.motivo, })), COLUNAS_CSV, { delimiter: ';' } );"
     }
    ]
   },
@@ -378785,10 +378952,23 @@
   }
  },
  "git": {
-  "sha": "92edae037285a235a63bc3555307ed81f2e8f564",
+  "sha": "89fdd53b8ba2cc8f76bd79ac88e24e40c6ef9c02",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "89fdd53",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(segurança): tela das regressões de RLS da varredura diária (#1013)",
+    "files": [
+     "src/components/seguranca/RegressoesRlsPanel.tsx",
+     "src/components/seguranca/__tests__/RegressoesRlsPanel.test.tsx",
+     "src/pages/AdminSecurityPage.tsx",
+     "src/services/__tests__/regressoesRlsService.test.ts",
+     "src/services/seguranca/regressoesRlsService.ts"
+    ]
+   },
    {
     "sha": "92edae0",
     "date": "2026-12-06",
@@ -380105,20 +380285,6 @@
     "files": [
      "package-lock.json"
     ]
-   },
-   {
-    "sha": "9294459",
-    "date": "2026-12-04",
-    "author": "adm01-debug",
-    "subject": "feat: calcular-folha exige segundo fator com elevacao na tela - etapa 310 (#960)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/MfaStepUpDialog.tsx",
-     "src/hooks/__tests__/useStepUpMfa.test.tsx",
-     "src/hooks/useStepUpMfa.ts",
-     "src/pages/FolhaPagamentoPage.tsx",
-     "supabase/functions/calcular-folha/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -380128,10 +380294,6 @@
    ],
    [
     "src/services/edgeFunctionsService.ts",
-    3
-   ],
-   [
-    "docs/qa/05-PROGRESSO.md",
     3
    ],
    [
@@ -380176,6 +380338,10 @@
    ],
    [
     "scripts/validate-canonical-db-url.mjs",
+    2
+   ],
+   [
+    "docs/qa/05-PROGRESSO.md",
     2
    ],
    [

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `92edae0372` · branch `main` · 2026-12-06 09:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `89fdd53b8b` · branch `main` · 2026-12-06 09:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4205,6 +4205,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   exigirEmpresa(empresaId); const { data, error } = await supabase.rpc('gerar_token_coletor_ponto', { _empresa_id: empresaId, _unidade: unidade.trim(), _nome: nome.trim(), }); if (error) throw error; const linha = Array.isArray(data) ? data[0] : null; if (!linha?.token) throw new Error('O banco não devolveu o token do coletor.'); return { dispositivo_id: linha.dispositivo_id, token: linha.token };
   ```
+- **gerarCsvRegressoes(achados: RegressaoRls[])** — `src/services/seguranca/regressoesRlsService.ts`
+  ```
+  return toCsv( achados.map((l) => ({ scan_at: l.scan_at, tabela: l.tabela, policy_name: l.policy_name, cmd: l.cmd ?? '', motivo: l.motivo, })), COLUNAS_CSV, { delimiter: ';' } );
+  ```
 - **validarCaminhoDaEmpresa(caminho: string | null | undefined, empresaId: string | null | undefined)** — `src/services/trainingImages/paths.ts`
   ```
   if (!caminho || !empresaId) return false; if (!segmentoSeguro(empresaId)) return false; // Recusa navegação de diretório e segmentos vazios. if (caminho.includes('..') || caminho.includes('//') || caminho.startsWith('/')) return false; return empresaDoCaminho(caminho) === empresaId;
@@ -5146,7 +5150,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DURACAO_MINI_S` | `0.3` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `ATRASO_PRIMEIRA_DESLIZE_S` | `0.35` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `PASSO_ETAPA_S` | `0.12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +355 linhas — lista completa em `context.json` | | |
+| … +356 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5891,7 +5895,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11552 testes em 979 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11569 testes em 981 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6195,7 +6199,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
 | `src/utils/__tests__/rescisaoPDF.test.ts` | 12 | gerarPDFRescisao · carimba data, motor e assinatura do cálculo no TRCT · declara motor e assinatura ausentes em vez de omitir o carimbo · creates a jsPDF instance and saves the PDF … |
 | `src/utils/importacao/__tests__/excelDownload.test.ts` | 12 | XLSX_MIME · is the correct OOXML MIME type · downloadWorkbook · calls writeBuffer and creates object URL … |
-| … +679 linhas — lista completa em `context.json` | | |
+| … +681 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

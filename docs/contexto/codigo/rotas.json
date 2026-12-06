@@ -480,13 +480,16 @@
    "definida_em": "src/App.tsx",
    "redireciona": null,
    "hooks": [
+    "useMemo",
     "useMutation",
+    "useQuery",
     "useQueryClient",
     "useReducedMotion",
     "useState"
    ],
    "hooks_locais": [],
    "tabelas": [
+    "sec_policy_regressions",
     "security_alerts"
    ],
    "rpcs": [
@@ -496,8 +499,10 @@
    "edges": [],
    "canais_realtime": [],
    "flags": [],
-   "papeis": [],
-   "arquivos_puxados": 21
+   "papeis": [
+    "alert"
+   ],
+   "arquivos_puxados": 27
   },
   {
    "protegida": true,

@@ -7,7 +7,7 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (618)",
+   "src/components (619)",
    "src/pages (112)",
    "src/contexts (3)"
   ],
@@ -17,12 +17,12 @@
    "src/contexts (4)"
   ],
   "servicos_logica": [
-   "src/services (110)",
+   "src/services (111)",
    "src/utils (47)",
    "src/schemas (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (853)",
+   "co-localizado (__tests__) (855)",
    "co-localizado (*.test) (108)",
    "e2e/ (37)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 25,
  "extensao_componentes": [
-  ".tsx (738)"
+  ".tsx (739)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(segurança): tela das regressões de RLS da varredura diária (#1013)",
    "feat(beneficios): excluir ou inativar plano e corrigir contador de adesões (#1017)",
    "fix(auditoria): permitir escolher o período do log unificado (#1016)",
    "feat(lgpd): tela de prazos de expurgo de log na aba Retenção (#1015)",
-   "feat(recrutamento): cadastro, edição e exclusão de candidato na aba Candidatos (#1014)",
-   "feat(convenios): tela de empréstimo consignado chamando a edge function existente (#1012)"
+   "feat(recrutamento): cadastro, edição e exclusão de candidato na aba Candidatos (#1014)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

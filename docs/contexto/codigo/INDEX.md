@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `92edae037285a235a63bc3555307ed81f2e8f564` (2026-12-06T05:58:36-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `89fdd53b8ba2cc8f76bd79ac88e24e40c6ef9c02` (2026-12-06T06:14:14-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2456), SQL (1454), Markdown (439), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
+- linguagens: TypeScript (2460), SQL (1454), Markdown (439), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4891 |
-| arquivos_codigo | 2759 |
-| linhas_codigo | 539957 |
+| arquivos_total | 4895 |
+| arquivos_codigo | 2763 |
+| linhas_codigo | 540477 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
 | itens_menu | 105 |
-| modulos | 92 |
-| componentes | 738 |
+| modulos | 93 |
+| componentes | 739 |
 | hooks | 140 |
 | edge_functions | 71 |
 | tabelas | 441 |
 | migrations | 1377 |
 | cron_jobs | 43 |
-| testes | 1026 |
+| testes | 1028 |
 | workflows | 21 |
 | scripts | 296 |
 | docs_md | 439 |
 
 ## Onde ficam as coisas
 - telas: src/pages (111), src/components (1)
-- componentes: src/components (618), src/pages (112), src/contexts (3)
+- componentes: src/components (619), src/pages (112), src/contexts (3)
 - hooks: src/hooks (116), src/components (13), src/contexts (4)
-- servicos_logica: src/services (110), src/utils (47), src/schemas (26)
-- testes: co-localizado (__tests__) (853), co-localizado (*.test) (108), e2e/ (37)
+- servicos_logica: src/services (111), src/utils (47), src/schemas (26)
+- testes: co-localizado (__tests__) (855), co-localizado (*.test) (108), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
@@ -108,7 +108,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | integrations/supabase | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib | 0 | 0 | 24 | 3 | 1 | 1 |
 | mocks | 0 | 0 | 23 | 0 | 0 | 0 |
-| pages | 104 | 115 | 117 | 241 | 54 | 287 |
+| pages | 104 | 115 | 117 | 241 | 54 | 288 |
 | schemas | 0 | 0 | 20 | 0 | 0 | 0 |
 | schemas/esocial | 0 | 0 | 6 | 0 | 0 | 0 |
 | services | 0 | 0 | 85 | 0 | 43 | 202 |
@@ -407,8 +407,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34283 nós · 77040 arestas · 3159 comunidades · grafo do commit `92edae03`
-- comunidades maiores: useEmpresas (737), card.tsx (576), 20260831_corrected_public.sql (493), ref_node_fs (485), canonical_schema.sql (481), cn (479), react (446), vitest (341), GestaoCandidatos.tsx (323), lucide-react (290), DashboardExecutivoPage.tsx (223), ref_node_path (211)
+- 34304 nós · 77126 arestas · 3148 comunidades · grafo do commit `89fdd53b`
+- comunidades maiores: cn (925), card.tsx (493), 20260831_corrected_public.sql (493), canonical_schema.sql (481), useEmpresas (427), @tanstack/react-query (416), vitest (412), ref_node_fs (360), contract.ts (254), MetricCard.tsx (209), supabase/types.ts (197), services/index.ts (175)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -680,6 +680,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-06 `89fdd53` feat(segurança): tela das regressões de RLS da varredura diária (#1013)
 - 2026-12-06 `92edae0` feat(beneficios): excluir ou inativar plano e corrigir contador de adesões (#1017)
 - 2026-12-06 `dee2ba1` fix(auditoria): permitir escolher o período do log unificado (#1016)
 - 2026-12-06 `0f3c20e` feat(lgpd): tela de prazos de expurgo de log na aba Retenção (#1015)
@@ -694,7 +695,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `dbbe061` test(metricas): resgata contrato de entrada de /functions/v1/metricas (#1000)
 - 2026-12-05 `bc69507` fix(e2e): smoke distingue sondas do diagnóstico de falhas reais + flakes TOTP/recover (#990)
 - 2026-12-05 `182922c` fix: aceita senha com @ na SUPABASE_DB_URL sem reescrever o secret (#991)
-- 2026-12-05 `7a7cb54` chore(deps): bump do grupo minor/patch reaplicado sobre a main atual (#988)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

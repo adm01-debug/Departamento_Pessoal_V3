@@ -4672,6 +4672,16 @@
    "src/components/ui/table.tsx",
    "src/integrations/supabase/client.ts"
   ],
+  "src/components/seguranca/RegressoesRlsPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/table.tsx",
+   "src/services/seguranca/regressoesRlsService.ts",
+   "src/utils/format.ts"
+  ],
   "src/components/settings/BeneficiosSettingsTab.tsx": [
    "src/components/forms/index.ts",
    "src/components/ui/alert-dialog.tsx",
@@ -6710,6 +6720,7 @@
   ],
   "src/pages/AdminSecurityPage.tsx": [
    "src/components/PageTitle.tsx",
+   "src/components/seguranca/RegressoesRlsPanel.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -9230,6 +9241,11 @@
    "src/integrations/supabase/client.base.ts",
    "src/schemas/common.ts",
    "src/services/loggerService.ts"
+  ],
+  "src/services/seguranca/regressoesRlsService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts",
+   "src/utils/csv.ts"
   ],
   "src/services/sst/documentosTecnicosService.ts": [
    "src/integrations/supabase/client.ts",

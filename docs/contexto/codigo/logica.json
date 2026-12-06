@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 222,
+ "total": 223,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -9,7 +9,7 @@
   "providers": 1,
   "python": 5,
   "schemas": 26,
-  "services": 110,
+  "services": 111,
   "utils": 47,
   "validators": 1
  },
@@ -351,7 +351,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 268,
+   "usado_por": 269,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -388,13 +388,14 @@
     "services",
     "services/folha",
     "services/relogio",
+    "services/seguranca",
     "services/sst",
     "services/tabelas",
     "services/trainingImages",
     "utils",
     "utils/folha"
    ],
-   "coberto_por_testes": 30,
+   "coberto_por_testes": 31,
    "orfao": false
   },
   {
@@ -513,7 +514,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 92,
+   "usado_por": 93,
    "usado_por_modulos": [
     "components/admin",
     "components/admissoes",
@@ -534,6 +535,7 @@
     "services",
     "services/folha",
     "services/relogio",
+    "services/seguranca",
     "services/sst",
     "services/tabelas",
     "types",
@@ -4828,6 +4830,38 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/seguranca/regressoesRlsService.ts",
+   "camada": "services",
+   "exports": [
+    "LIMITE_REGRESSOES",
+    "PanoramaRegressoesRls",
+    "RegressaoRls",
+    "ScanRls",
+    "chaveRegressao",
+    "gerarCsvRegressoes",
+    "listarRegressoesRls",
+    "montarPanorama"
+   ],
+   "export_default": null,
+   "linhas": 93,
+   "tabelas": [
+    "sec_policy_regressions"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/seguranca"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/sst/documentosTecnicosService.ts",
    "camada": "services",
    "exports": [
@@ -6012,10 +6046,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "pages",
-    "services"
+    "services",
+    "services/seguranca"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -6426,7 +6461,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 46,
+   "usado_por": 47,
    "usado_por_modulos": [
     "components/admissoes",
     "components/afastamentos",
@@ -6438,6 +6473,7 @@
     "components/horas-extras",
     "components/premiacoes",
     "components/recrutamento",
+    "components/seguranca",
     "pages"
    ],
    "coberto_por_testes": 2,

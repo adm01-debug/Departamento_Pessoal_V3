@@ -6253,17 +6253,19 @@
   },
   {
    "modulo": "components/seguranca",
-   "arquivos": 1,
-   "testes": 1,
-   "linhas": 134,
+   "arquivos": 2,
+   "testes": 2,
+   "linhas": 316,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 1,
+   "componentes": 2,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
-   "tabelas": [],
+   "tabelas": [
+    "sec_policy_regressions"
+   ],
    "rpcs": [
     "log_frontend_error",
     "sec_audit_policies"
@@ -6277,7 +6279,9 @@
     "VITE_SUPABASE_URL"
    ],
    "flags": [],
-   "papeis": [],
+   "papeis": [
+    "alert"
+   ],
    "diretos": {
     "edges": [],
     "tabelas": [],
@@ -6290,11 +6294,14 @@
    ],
    "depende_de_modulos": [
     "components/ui",
-    "integrations/supabase"
+    "integrations/supabase",
+    "services/seguranca",
+    "utils"
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
-    "lucide-react"
+    "lucide-react",
+    "sonner"
    ]
   },
   {
@@ -9284,6 +9291,7 @@
     "services",
     "services/folha",
     "services/relogio",
+    "services/seguranca",
     "services/sst",
     "services/tabelas",
     "services/trainingImages",
@@ -9505,7 +9513,7 @@
    "modulo": "pages",
    "arquivos": 117,
    "testes": 0,
-   "linhas": 49081,
+   "linhas": 49084,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -10241,6 +10249,7 @@
     "relatorios_agendados",
     "rubricas_folha",
     "saved_filters",
+    "sec_policy_regressions",
     "security_alerts",
     "sefip_arquivos",
     "seguros_colaboradores",
@@ -11588,7 +11597,7 @@
   {
    "modulo": "services/__tests__",
    "arquivos": 0,
-   "testes": 98,
+   "testes": 99,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -11762,6 +11771,50 @@
    "depende_de_modulos": [
     "integrations/supabase",
     "services"
+   ],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "services/seguranca",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 93,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [
+    "sec_policy_regressions"
+   ],
+   "rpcs": [
+    "log_frontend_error"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "sec_policy_regressions"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/seguranca"
+   ],
+   "depende_de_modulos": [
+    "integrations/supabase",
+    "utils"
    ],
    "pacotes_externos": []
   },
@@ -12193,6 +12246,7 @@
     "components/premiacoes",
     "components/recrutamento",
     "components/relatorios",
+    "components/seguranca",
     "components/settings",
     "components/sst",
     "components/turnos",
@@ -12206,6 +12260,7 @@
     "pages",
     "services",
     "services/folha",
+    "services/seguranca",
     "services/tabelas",
     "utils/importacao"
    ],
