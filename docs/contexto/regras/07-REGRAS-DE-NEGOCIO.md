@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c55df07f7b` · branch `main` · 2026-12-06 10:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dcb6f8bd72` · branch `main` · 2026-12-06 10:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2665,6 +2665,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `novo-ciclo-inicio` | type=date | `src/components/avaliacao/NovoCicloDialog.tsx` |
 | `novo-ciclo-fim` | type=date | `src/components/avaliacao/NovoCicloDialog.tsx` |
 | `novo-pdi-prazo` | type=date | `src/components/avaliacao/NovoPdiDialog.tsx` |
+| `adesao-inicio` | type=date | `src/components/beneficios/AdesoesBeneficioDialog.tsx` |
+| `adesao-valor` | type=number, min=0, step=0.01 | `src/components/beneficios/AdesoesBeneficioDialog.tsx` |
 | `servico-preco` | type=number, step=0.01, min=0 | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
 | `servico-prazo` | type=number, min=0 | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
 | `horario-intervalo` | type=number, min=1 | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
@@ -3214,6 +3216,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **evolucaoSaldo(registros: readonly RegistroBancoHoras[])** — `src/components/banco-horas/bancoHorasComum.ts`
   ```
   const porDia = new Map<string, number>(); for (const registro of registros) { const data = (registro.data ?? '').slice(0, 10); if (!data) continue; porDia.set(data, (porDia.get(data) ?? 0) + horasComSinal(registro)); } let acumulado = 0; return Array.from(porDia.entries()) .sort((a, b) => (a[0] > b[0] ? 1 : a[0] < b[0] ? -1 : 0)) .map(([data, variacao]) => { acumulado += variacao; return { data, eixo: rotuloEixoData(data), saldo: acumulado, variacao }; });
+  ```
+- **formatCurrency(v: number | null)** — `src/components/beneficios/AdesoesBeneficioDialog.tsx`
+  ```
+  return v === null || v === undefined ? '—' : new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
   ```
 - **formatCurrency(v: number)** — `src/components/beneficios/BeneficiosDashboard.tsx`
   ```
@@ -5708,6 +5714,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | transicao_invalida | `src/components/avaliacao/servicoDemo.ts` |
 | Não foi possível copiar o lançamento | `src/components/banco-horas/ExtratoBancoHoras.tsx` |
 | Nenhum lançamento para exportar neste recorte | `src/components/banco-horas/exportarBancoHoras.ts` |
+| Nada foi alterado: sem permissão de escrita nesta adesão. | `src/components/beneficios/AdesoesBeneficioDialog.tsx` |
+| Nada foi apagado: sem permissão de escrita nesta adesão. | `src/components/beneficios/AdesoesBeneficioDialog.tsx` |
+| Nenhum benefício selecionado. | `src/components/beneficios/AdesoesBeneficioDialog.tsx` |
 | Já existe uma faixa deste dia começando nesse horário. | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
 | Nada foi alterado: sem permissão de escrita nos horários desta clínica. | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
 | Nada foi alterado: sem permissão de escrita nos serviços desta clínica. | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
@@ -5841,10 +5850,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Acesso à câmera é obrigatório para biometria. | `src/components/ponto/PontoClockRegister.tsx` |
 | Colaborador ou empresa não identificados localmente | `src/components/ponto/PontoClockRegister.tsx` |
 | Colaborador ou empresa não identificados para o upload biométrico | `src/components/ponto/PontoClockRegister.tsx` |
-| Foto não enviada — o ponto foi registrado sem foto. | `src/components/ponto/PontoClockRegister.tsx` |
-| Ponto registrado em modo OFFLINE. Será sincronizado quando a conexão voltar. | `src/components/ponto/PontoClockRegister.tsx` |
-| ${inc.colaborador} não tem login vinculado; não é possível enviar a cobrança. | `src/components/ponto/PontoInconsistencyPanel.tsx` |
-| … +833 linhas — lista completa em `context.json` | |
+| … +836 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5921,7 +5927,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11597 testes em 985 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11606 testes em 986 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6225,7 +6231,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
 | `src/utils/__tests__/rescisaoPDF.test.ts` | 12 | gerarPDFRescisao · carimba data, motor e assinatura do cálculo no TRCT · declara motor e assinatura ausentes em vez de omitir o carimbo · creates a jsPDF instance and saves the PDF … |
 | `src/utils/importacao/__tests__/excelDownload.test.ts` | 12 | XLSX_MIME · is the correct OOXML MIME type · downloadWorkbook · calls writeBuffer and creates object URL … |
-| … +685 linhas — lista completa em `context.json` | | |
+| … +686 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

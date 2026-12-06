@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 741,
+ "total": 742,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -1613,6 +1613,23 @@
     "useMovimentoReduzido"
    ],
    "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/beneficios/AdesoesBeneficioDialog.tsx",
+   "exports": [
+    "AdesoesBeneficioDialog",
+    "BeneficioResumo"
+   ],
+   "export_default": null,
+   "linhas": 339,
+   "dominio": "components/beneficios",
+   "hooks_locais": [],
+   "tabelas": [
+    "beneficios_colaboradores"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -8856,7 +8873,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 257,
+   "usado_por": 258,
    "orfao": false
   },
   {
@@ -8871,7 +8888,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 433,
+   "usado_por": 434,
    "orfao": false
   },
   {
@@ -9047,7 +9064,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 57,
+   "usado_por": 58,
    "orfao": false
   },
   {
@@ -9155,7 +9172,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 176,
+   "usado_por": 177,
    "orfao": false
   },
   {
@@ -9312,7 +9329,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 200,
+   "usado_por": 201,
    "orfao": false
   },
   {
@@ -9326,7 +9343,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 175,
+   "usado_por": 176,
    "orfao": false
   },
   {
@@ -9535,7 +9552,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 155,
+   "usado_por": 156,
    "orfao": false
   },
   {
@@ -9699,7 +9716,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 127,
+   "usado_por": 128,
    "orfao": false
   },
   {
@@ -9777,7 +9794,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 128,
+   "usado_por": 129,
    "orfao": false
   },
   {
@@ -10486,7 +10503,7 @@
     "BeneficiosPage"
    ],
    "export_default": "BeneficiosPage",
-   "linhas": 256,
+   "linhas": 277,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"

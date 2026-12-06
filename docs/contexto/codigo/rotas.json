@@ -4023,6 +4023,7 @@
     "beneficio_movimentacoes",
     "beneficios",
     "beneficios_colaborador",
+    "beneficios_colaboradores",
     "canal_etica",
     "catalogo_cursos",
     "ciclos_avaliacao",
@@ -4189,7 +4190,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 170
+   "arquivos_puxados": 172
   },
   {
    "protegida": true,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c55df07f7be8b295c546a9735dbd9ba0a2d5a5a3",
+  "sha": "dcb6f8bd722b4ad78edd507faf46b8e79d5d1a1f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 10:21 UTC",
-  "files_total": 4915,
-  "code_files": 4221,
-  "code_lines": 624901
+  "generated_at": "2026-12-06 10:36 UTC",
+  "files_total": 4917,
+  "code_files": 4223,
+  "code_lines": 625507
  },
  "version": "1.3.2",
- "facts_hash": "a1c3bd987e05dae5",
+ "facts_hash": "80f2bffe00865457",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,7 +389,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1238,
+   ".tsx": 1240,
    ".ts": 1228,
    ".mjs": 269,
    ".js": 15,
@@ -93387,6 +93387,7 @@
      "beneficio_movimentacoes",
      "beneficios",
      "beneficios_colaborador",
+     "beneficios_colaboradores",
      "canal_etica",
      "catalogo_cursos",
      "ciclos_avaliacao",
@@ -93506,7 +93507,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 162
+    "deps_count": 164
    },
    {
     "path": "",
@@ -105796,7 +105797,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1254,
+  "components_count": 1256,
   "hooks": [
    {
     "name": "useContacts",
@@ -107577,8 +107578,8 @@
   },
   {
    "module": "src/components",
-   "files": 1254,
-   "lines": 243265,
+   "files": 1256,
+   "lines": 243826,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -107588,6 +107589,7 @@
     "batidas_ponto",
     "beneficio_movimentacoes",
     "beneficios",
+    "beneficios_colaboradores",
     "blocked_ips",
     "campos_customizados",
     "cargos",
@@ -107739,6 +107741,7 @@
     "src/components/index.ts",
     "src/components/__tests__/ASOTab.test.tsx",
     "src/components/__tests__/AcoesFeedback.test.ts",
+    "src/components/__tests__/AdesoesBeneficioDialog.test.tsx",
     "src/components/__tests__/AdiantamentosTable.test.tsx",
     "src/components/__tests__/AdminRoute.test.tsx",
     "src/components/__tests__/AdmissaoChecklist.test.tsx",
@@ -107807,8 +107810,7 @@
     "src/components/__tests__/ColaboradorKpiCards.test.tsx",
     "src/components/__tests__/ColaboradorSeloPassagem.test.tsx",
     "src/components/__tests__/ColaboradorTable.test.tsx",
-    "src/components/__tests__/ColaboradorViewSwitcher.test.tsx",
-    "src/components/__tests__/ComparacaoCenarios.test.tsx"
+    "src/components/__tests__/ColaboradorViewSwitcher.test.tsx"
    ]
   },
   {
@@ -108346,7 +108348,7 @@
   {
    "module": "src/pages",
    "files": 165,
-   "lines": 56411,
+   "lines": 56456,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -110267,6 +110269,20 @@
     ],
     "ref": [
      "src/services/calculoBeneficiosService.ts"
+    ]
+   },
+   "beneficios_colaboradores": {
+    "select": [
+     "src/components/beneficios/AdesoesBeneficioDialog.tsx"
+    ],
+    "ref": [
+     "src/components/beneficios/AdesoesBeneficioDialog.tsx"
+    ],
+    "update": [
+     "src/components/beneficios/AdesoesBeneficioDialog.tsx"
+    ],
+    "delete": [
+     "src/components/beneficios/AdesoesBeneficioDialog.tsx"
     ]
    },
    "bitrix24_config": {
@@ -113671,6 +113687,15 @@
     "id",
     "status_vinculo",
     "valor"
+   ],
+   "beneficios_colaboradores": [
+    "ativo",
+    "beneficio_id",
+    "colaborador_id",
+    "data_fim",
+    "data_inicio",
+    "id",
+    "valor_customizado"
    ],
    "bitrix24_config": [
     "id"
@@ -117668,7 +117693,6 @@
    "beneficio_arquivos",
    "beneficio_regras_elegibilidade",
    "beneficio_utilizacao",
-   "beneficios_colaboradores",
    "beneficios_elegibilidade",
    "beneficios_movimentacoes",
    "buckets",
@@ -119218,6 +119242,16 @@
     "file": "src/components/avaliacao/NovoPdiDialog.tsx",
     "field": "novo-pdi-prazo",
     "rules": "type=date"
+   },
+   {
+    "file": "src/components/beneficios/AdesoesBeneficioDialog.tsx",
+    "field": "adesao-inicio",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/beneficios/AdesoesBeneficioDialog.tsx",
+    "field": "adesao-valor",
+    "rules": "type=number, min=0, step=0.01"
    },
    {
     "file": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
@@ -121658,6 +121692,18 @@
    {
     "file": "src/components/banco-horas/exportarBancoHoras.ts",
     "msg": "Nenhum lançamento para exportar neste recorte"
+   },
+   {
+    "file": "src/components/beneficios/AdesoesBeneficioDialog.tsx",
+    "msg": "Nada foi alterado: sem permissão de escrita nesta adesão."
+   },
+   {
+    "file": "src/components/beneficios/AdesoesBeneficioDialog.tsx",
+    "msg": "Nada foi apagado: sem permissão de escrita nesta adesão."
+   },
+   {
+    "file": "src/components/beneficios/AdesoesBeneficioDialog.tsx",
+    "msg": "Nenhum benefício selecionado."
    },
    {
     "file": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
@@ -176793,6 +176839,12 @@
     "body": "const porDia = new Map<string, number>(); for (const registro of registros) { const data = (registro.data ?? '').slice(0, 10); if (!data) continue; porDia.set(data, (porDia.get(data) ?? 0) + horasComSinal(registro)); } let acumulado = 0; return Array.from(porDia.entries()) .sort((a, b) => (a[0] > b[0] ? 1 : a[0] < b[0] ? -1 : 0)) .map(([data, variacao]) => { acumulado += variacao; return { data, eixo: rotuloEixoData(data), saldo: acumulado, variacao }; });"
    },
    {
+    "file": "src/components/beneficios/AdesoesBeneficioDialog.tsx",
+    "name": "formatCurrency",
+    "params": "v: number | null",
+    "body": "return v === null || v === undefined ? '—' : new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);"
+   },
+   {
     "file": "src/components/beneficios/BeneficiosDashboard.tsx",
     "name": "formatCurrency",
     "params": "v: number",
@@ -183931,6 +183983,38 @@
    {
     "file": "src/components/__tests__/AcoesFeedback.test.ts",
     "name": "traduz os três estados oficiais e o desconhecido"
+   },
+   {
+    "file": "src/components/__tests__/AdesoesBeneficioDialog.test.tsx",
+    "name": "AdesoesBeneficioDialog"
+   },
+   {
+    "file": "src/components/__tests__/AdesoesBeneficioDialog.test.tsx",
+    "name": "lista as adesões com valor próprio, fim e status"
+   },
+   {
+    "file": "src/components/__tests__/AdesoesBeneficioDialog.test.tsx",
+    "name": "só habilita Incluir com colaborador e data de início"
+   },
+   {
+    "file": "src/components/__tests__/AdesoesBeneficioDialog.test.tsx",
+    "name": "envia a adesão com o valor próprio informado"
+   },
+   {
+    "file": "src/components/__tests__/AdesoesBeneficioDialog.test.tsx",
+    "name": "não oferece no seletor quem já tem adesão ativa"
+   },
+   {
+    "file": "src/components/__tests__/AdesoesBeneficioDialog.test.tsx",
+    "name": "encerrar marca ativo=false e preenche data_fim"
+   },
+   {
+    "file": "src/components/__tests__/AdesoesBeneficioDialog.test.tsx",
+    "name": "avisa quando o RLS bloqueia a escrita em vez de dizer que salvou"
+   },
+   {
+    "file": "src/components/__tests__/AdesoesBeneficioDialog.test.tsx",
+    "name": "apaga a adesão após confirmar"
    },
    {
     "file": "src/components/__tests__/AdiantamentosTable.test.tsx",
@@ -211387,6 +211471,10 @@
    {
     "file": "src/pages/__tests__/BeneficiosPage.test.tsx",
     "name": "com adesões, inativa em vez de excluir e diz quantos colaboradores recebem"
+   },
+   {
+    "file": "src/pages/__tests__/BeneficiosPage.test.tsx",
+    "name": "abre as adesões do plano pela linha"
    },
    {
     "file": "src/pages/__tests__/BeneficiosPage.test.tsx",
@@ -298343,6 +298431,27 @@
     "traduz os três estados oficiais e o desconhecido"
    ]
   },
+  "src/components/__tests__/AdesoesBeneficioDialog.test.tsx": {
+   "path": "src/components/__tests__/AdesoesBeneficioDialog.test.tsx",
+   "lines": 222,
+   "is_test": true,
+   "html_constraints": [
+    {
+     "field": "id",
+     "rules": "type=date"
+    }
+   ],
+   "tests": [
+    "AdesoesBeneficioDialog",
+    "lista as adesões com valor próprio, fim e status",
+    "só habilita Incluir com colaborador e data de início",
+    "envia a adesão com o valor próprio informado",
+    "não oferece no seletor quem já tem adesão ativa",
+    "encerrar marca ativo=false e preenche data_fim",
+    "avisa quando o RLS bloqueia a escrita em vez de dizer que salvou",
+    "apaga a adesão após confirmar"
+   ]
+  },
   "src/components/__tests__/AdiantamentosTable.test.tsx": {
    "path": "src/components/__tests__/AdiantamentosTable.test.tsx",
    "lines": 83,
@@ -310803,6 +310912,65 @@
     "vencido e acima do teto não são contados duas vezes no total a pagar",
     "rotuloPrazoBancoHoras",
     "singular e plural"
+   ]
+  },
+  "src/components/beneficios/AdesoesBeneficioDialog.tsx": {
+   "path": "src/components/beneficios/AdesoesBeneficioDialog.tsx",
+   "lines": 339,
+   "exports": [
+    "interface BeneficioResumo",
+    "function AdesoesBeneficioDialog"
+   ],
+   "tables": [
+    {
+     "table": "beneficios_colaboradores",
+     "op": "select"
+    },
+    {
+     "table": "beneficios_colaboradores",
+     "op": "ref"
+    },
+    {
+     "table": "beneficios_colaboradores",
+     "op": "select,update"
+    },
+    {
+     "table": "beneficios_colaboradores",
+     "op": "delete,select"
+    }
+   ],
+   "table_cols": {
+    "beneficios_colaboradores": [
+     "ativo",
+     "beneficio_id",
+     "colaborador_id",
+     "data_fim",
+     "data_inicio",
+     "id",
+     "valor_customizado"
+    ]
+   },
+   "errors": [
+    "Nada foi alterado: sem permissão de escrita nesta adesão.",
+    "Nada foi apagado: sem permissão de escrita nesta adesão.",
+    "Nenhum benefício selecionado."
+   ],
+   "html_constraints": [
+    {
+     "field": "adesao-inicio",
+     "rules": "type=date"
+    },
+    {
+     "field": "adesao-valor",
+     "rules": "type=number, min=0, step=0.01"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "formatCurrency",
+     "params": "v: number | null",
+     "body": "return v === null || v === undefined ? '—' : new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);"
+    }
    ]
   },
   "src/components/beneficios/BeneficioHistorico.tsx": {
@@ -341188,7 +341356,7 @@
   },
   "src/pages/BeneficiosPage.tsx": {
    "path": "src/pages/BeneficiosPage.tsx",
-   "lines": 256,
+   "lines": 277,
    "exports": [
     "function BeneficiosPage"
    ],
@@ -345763,12 +345931,13 @@
   },
   "src/pages/__tests__/BeneficiosPage.test.tsx": {
    "path": "src/pages/__tests__/BeneficiosPage.test.tsx",
-   "lines": 139,
+   "lines": 163,
    "is_test": true,
    "tests": [
     "BeneficiosPage — remover plano",
     "exclui o benefício sem nenhuma adesão, pela empresa atual",
     "com adesões, inativa em vez de excluir e diz quantos colaboradores recebem",
+    "abre as adesões do plano pela linha",
     "não oferece ação para benefício já inativo que ainda tem adesões",
     "falha na exclusão aparece como erro, não como sucesso"
    ]
@@ -379412,10 +379581,22 @@
   }
  },
  "git": {
-  "sha": "c55df07f7be8b295c546a9735dbd9ba0a2d5a5a3",
+  "sha": "dcb6f8bd722b4ad78edd507faf46b8e79d5d1a1f",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "dcb6f8b",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(benefícios): tela das adesões do plano (incluir, encerrar, apagar) (#1021)",
+    "files": [
+     "src/components/__tests__/AdesoesBeneficioDialog.test.tsx",
+     "src/components/beneficios/AdesoesBeneficioDialog.tsx",
+     "src/pages/BeneficiosPage.tsx",
+     "src/pages/__tests__/BeneficiosPage.test.tsx"
+    ]
+   },
    {
     "sha": "c55df07",
     "date": "2026-12-06",
@@ -380746,22 +380927,20 @@
      "supabase/rollback/20261026090000_ciclos_exclusao_autorizada_rollback.sql",
      "vite.config.ts"
     ]
-   },
-   {
-    "sha": "cf26d8d",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "docs: reconferência das pendências dos docs contra main e banco (2026-12-05) (#970)",
-    "files": [
-     "docs/auditoria/RECONFERENCIA_2026-12-05/README.md",
-     "docs/auditoria/RECONFERENCIA_2026-12-05/reconferencia.csv"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/services/edgeFunctionsService.ts",
     4
+   ],
+   [
+    "src/pages/BeneficiosPage.tsx",
+    2
+   ],
+   [
+    "src/pages/__tests__/BeneficiosPage.test.tsx",
+    2
    ],
    [
     "src/pages/AdminClinicasPartnersPage.tsx",
@@ -380829,14 +381008,6 @@
    ],
    [
     "src/pages/DashboardPage.tsx",
-    2
-   ],
-   [
-    "e2e/auth.setup.ts",
-    2
-   ],
-   [
-    ".github/workflows/canonical-migrations.yml",
     2
    ]
   ]

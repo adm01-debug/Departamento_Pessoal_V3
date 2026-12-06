@@ -211,7 +211,7 @@
   {
    "modulo": "components/__tests__",
    "arquivos": 0,
-   "testes": 363,
+   "testes": 364,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -1148,26 +1148,31 @@
   },
   {
    "modulo": "components/beneficios",
-   "arquivos": 2,
+   "arquivos": 3,
    "testes": 0,
-   "linhas": 252,
+   "linhas": 591,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 2,
+   "componentes": 3,
    "hooks_locais": [],
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [
-    "beneficio_movimentacoes"
+    "beneficio_movimentacoes",
+    "beneficios_colaboradores",
+    "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
-    "log_frontend_error"
+    "log_frontend_error",
+    "record_pii_access"
    ],
    "buckets": [],
    "canais_realtime": [],
    "env": [
     "DEV",
+    "MODE",
+    "VITE_COLABORADORES_MOCK",
     "VITE_SUPABASE_FUNCTIONS_BASE",
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
@@ -1177,7 +1182,8 @@
    "diretos": {
     "edges": [],
     "tabelas": [
-     "beneficio_movimentacoes"
+     "beneficio_movimentacoes",
+     "beneficios_colaboradores"
     ],
     "rpcs": []
    },
@@ -1186,14 +1192,18 @@
    ],
    "depende_de_modulos": [
     "components/ui",
-    "integrations/supabase"
+    "integrations/supabase",
+    "schemas",
+    "services",
+    "utils"
    ],
    "pacotes_externos": [
     "@tanstack/react-query",
     "date-fns",
     "framer-motion",
     "lucide-react",
-    "recharts"
+    "recharts",
+    "sonner"
    ]
   },
   {
@@ -9624,7 +9634,7 @@
    "modulo": "pages",
    "arquivos": 117,
    "testes": 0,
-   "linhas": 49176,
+   "linhas": 49197,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -10173,6 +10183,7 @@
     "beneficio_movimentacoes",
     "beneficios",
     "beneficios_colaborador",
+    "beneficios_colaboradores",
     "bitrix24_config",
     "bitrix24_sync_logs",
     "blocked_ips",
@@ -10974,6 +10985,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/beneficios",
     "components/clinicas",
     "components/dashboard",
     "components/ferias",
@@ -11652,6 +11664,7 @@
     "components/afastamentos",
     "components/avaliacao",
     "components/banco-horas",
+    "components/beneficios",
     "components/colaborador-detalhes",
     "components/colaboradores",
     "components/contratos",
@@ -12342,6 +12355,7 @@
     "components/afastamentos",
     "components/avaliacao",
     "components/banco-horas",
+    "components/beneficios",
     "components/calculadoraRescisao",
     "components/clinicas",
     "components/colaborador-detalhes",

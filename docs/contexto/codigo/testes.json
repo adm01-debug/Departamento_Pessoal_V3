@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1032,
+ "total": 1033,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 984
+  "unit": 985
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 859
+   "arquivos": 860
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -767,6 +767,15 @@
     "src/components/avaliacao/acoesFeedback.ts"
    ],
    "casos": 25
+  },
+  {
+   "arquivo": "src/components/__tests__/AdesoesBeneficioDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 222,
+   "testa": [
+    "src/components/beneficios/AdesoesBeneficioDialog.tsx"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/components/__tests__/AdiantamentosTable.test.tsx",
@@ -6789,12 +6798,12 @@
   {
    "arquivo": "src/pages/__tests__/BeneficiosPage.test.tsx",
    "tipo": "unit",
-   "linhas": 139,
+   "linhas": 163,
    "testa": [
     "src/pages/BeneficiosPage.tsx",
     "src/services/index.ts"
    ],
-   "casos": 4
+   "casos": 5
   },
   {
    "arquivo": "src/pages/__tests__/CalculadoraRescisaoHistorico.test.tsx",
@@ -9704,6 +9713,7 @@
   "src/components/banco-horas/SituacaoSaldosCard.tsx": 1,
   "src/components/banco-horas/TotaisHorasCard.tsx": 1,
   "src/components/banco-horas/bancoHorasComum.ts": 6,
+  "src/components/beneficios/AdesoesBeneficioDialog.tsx": 1,
   "src/components/beneficios/BeneficioHistorico.tsx": 1,
   "src/components/beneficios/BeneficiosDashboard.tsx": 1,
   "src/components/calculadoraRescisao/FormularioRescisao.tsx": 1,

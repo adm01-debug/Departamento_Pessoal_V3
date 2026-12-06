@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c55df07f7be8b295c546a9735dbd9ba0a2d5a5a3` (2026-12-06T07:19:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `dcb6f8bd722b4ad78edd507faf46b8e79d5d1a1f` (2026-12-06T07:35:36-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2466), SQL (1454), Markdown (439), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
+- linguagens: TypeScript (2468), SQL (1454), Markdown (439), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4901 |
-| arquivos_codigo | 2769 |
-| linhas_codigo | 541960 |
+| arquivos_total | 4903 |
+| arquivos_codigo | 2771 |
+| linhas_codigo | 542566 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
 | itens_menu | 105 |
 | modulos | 94 |
-| componentes | 741 |
+| componentes | 742 |
 | hooks | 140 |
 | edge_functions | 71 |
 | tabelas | 441 |
 | migrations | 1377 |
 | cron_jobs | 43 |
-| testes | 1032 |
+| testes | 1033 |
 | workflows | 21 |
 | scripts | 296 |
 | docs_md | 439 |
 
 ## Onde ficam as coisas
 - telas: src/pages (111), src/components (1)
-- componentes: src/components (621), src/pages (112), src/contexts (3)
+- componentes: src/components (622), src/pages (112), src/contexts (3)
 - hooks: src/hooks (116), src/components (13), src/contexts (4)
 - servicos_logica: src/services (111), src/utils (47), src/schemas (26)
-- testes: co-localizado (__tests__) (859), co-localizado (*.test) (108), e2e/ (37)
+- testes: co-localizado (__tests__) (860), co-localizado (*.test) (108), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
@@ -108,7 +108,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | integrations/supabase | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib | 0 | 0 | 24 | 3 | 1 | 1 |
 | mocks | 0 | 0 | 23 | 0 | 0 | 0 |
-| pages | 104 | 115 | 117 | 241 | 55 | 290 |
+| pages | 104 | 115 | 117 | 241 | 55 | 291 |
 | schemas | 0 | 0 | 20 | 0 | 0 | 0 |
 | schemas/esocial | 0 | 0 | 6 | 0 | 0 | 0 |
 | services | 0 | 0 | 85 | 0 | 44 | 202 |
@@ -407,8 +407,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34339 nós · 77274 arestas · 3133 comunidades · grafo do commit `c55df07f`
-- comunidades maiores: useEmpresas (656), lucide-react (608), 20260831_corrected_public.sql (493), canonical_schema.sql (481), ref_node_fs (475), button.tsx (425), vitest (410), cn (388), @tanstack/react-query (379), contract.ts (286), ColaboradorDetalhesPage.tsx (235), nineBoxComum.ts (208)
+- 34352 nós · 77347 arestas · 3189 comunidades · grafo do commit `dcb6f8bd`
+- comunidades maiores: lucide-react (610), button.tsx (509), 20260831_corrected_public.sql (493), canonical_schema.sql (481), useEmpresas (437), cn (384), ref_node_fs (358), client.ts (351), vitest (345), App.tsx (334), contract.ts (292), ref_node_path (210)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -680,6 +680,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-06 `dcb6f8b` feat(benefícios): tela das adesões do plano (incluir, encerrar, apagar) (#1021)
 - 2026-12-06 `c55df07` feat(clínicas): serviços e horários da clínica parceira pela tela (#1020)
 - 2026-12-06 `0d6d478` feat(obrigações): botão Gerar DCTFWeb na aba, chamando a edge existente (#1019)
 - 2026-12-06 `0eb3118` feat(treinamentos): editar turma a partir do detalhe (#1018)
@@ -694,7 +695,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-05 `735202e` fix(seguranca): remove do bundle a secret key do Metabase (#1004)
 - 2026-12-05 `5fd903e` fix(db): validador da SUPABASE_DB_URL normaliza a senha antes de checar o host (#1002)
 - 2026-12-05 `1b7f2c4` feat(seguranca): coletor de ponto entra por segredo de servico (etapa 306) (#987)
-- 2026-12-05 `ef302a3` feat(dashboard): resgata MetabaseEmbed e cria a Edge Function metabase-embed (#1001)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
