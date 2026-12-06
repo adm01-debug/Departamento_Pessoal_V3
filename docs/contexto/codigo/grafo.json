@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1749,
- "arestas": 7866,
+ "nos": 1750,
+ "arestas": 7872,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 318
+   "importado_por": 319
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -50,11 +50,11 @@
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 135
+   "importado_por": 136
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 132
+   "importado_por": 133
   },
   {
    "arquivo": "src/schemas/validate.ts",
@@ -118,7 +118,7 @@
   },
   {
    "arquivo": "src/utils/format.ts",
-   "importado_por": 53
+   "importado_por": 55
   },
   {
    "arquivo": "src/components/ui/entrada-cards.tsx",

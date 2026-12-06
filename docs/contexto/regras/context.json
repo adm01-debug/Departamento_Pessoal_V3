@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b515dd6f01195a32f75abe0fb0de8d86150c3bd4",
+  "sha": "debdb838d1b61b0861128c909256203018bd9471",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 14:45 UTC",
-  "files_total": 4936,
-  "code_files": 4242,
-  "code_lines": 629522
+  "generated_at": "2026-12-06 15:14 UTC",
+  "files_total": 4938,
+  "code_files": 4244,
+  "code_lines": 629784
  },
  "version": "1.3.2",
- "facts_hash": "bdaf6f26bf9dfe0c",
+ "facts_hash": "20501e01a87264f0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,7 +389,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1259,
+   ".tsx": 1261,
    ".ts": 1228,
    ".mjs": 269,
    ".js": 15,
@@ -93379,15 +93379,19 @@
     "component": "BeneficiosPage",
     "tables_transitive": [
      "afastamentos",
+     "ajustes_ponto",
      "auditoria",
      "banco_horas",
      "banco_horas_config",
      "batidas_ponto",
      "beneficiarios_plano",
+     "beneficiarios_seguro",
      "beneficio_movimentacoes",
      "beneficios",
      "beneficios_colaborador",
      "beneficios_colaboradores",
+     "bitrix24_config",
+     "bitrix24_sync_logs",
      "canal_etica",
      "catalogo_cursos",
      "ciclos_avaliacao",
@@ -93395,6 +93399,7 @@
      "cnab_configuracoes",
      "cnab_itens",
      "cnab_remessas",
+     "colaborador_beneficios",
      "colaboradores",
      "competencias_config",
      "comunicados",
@@ -93408,11 +93413,17 @@
      "dependentes",
      "despesas",
      "despesas_aprovacoes_log",
+     "documento_templates",
+     "documentos_admissao",
      "documentos_afastamento",
+     "documentos_assinatura",
+     "documentos_colaborador",
      "empresas",
      "epis",
      "epis_entregas",
      "escalas_trabalho",
+     "esocial_lotes",
+     "eventos_variaveis",
      "faltas",
      "feedbacks_360",
      "feedbacks_360_aprovacoes_gestor",
@@ -93420,22 +93431,33 @@
      "feedbacks_360_validacoes_potencial",
      "ferias",
      "ferias_aprovacoes_log",
+     "ferias_solicitacoes",
      "folha_itens",
      "folhas_pagamento",
+     "historico_cargo",
      "historico_contratos",
+     "historico_ferias",
      "inscricoes_cursos",
      "jornadas",
      "jornadas_horarios",
      "lancamentos_contabeis",
+     "lancamentos_folha",
      "lgpd_consentimentos",
      "lgpd_retencao_logs",
      "lgpd_solicitacoes",
+     "linhas_transporte",
+     "log_envio_relatorios",
      "medidas_disciplinares",
      "medidas_disciplinares_contestacao_anexos",
      "medidas_disciplinares_integracao",
      "medidas_disciplinares_workflow_log",
      "metas_okrs",
      "notificacoes",
+     "notificacoes_admissao",
+     "onboarding_colaborador",
+     "onboarding_tarefas",
+     "onboarding_template_tarefas",
+     "onboarding_templates",
      "pdi_plano_desenvolvimento",
      "periodos_aquisitivos",
      "periodos_ponto",
@@ -93452,16 +93474,37 @@
      "push_subscriptions",
      "recargas_vale",
      "registros_ponto",
+     "relatorios_agendados",
+     "rubricas_folha",
+     "saved_filters",
+     "seguros_colaboradores",
      "solicitacoes_hora_extra",
      "treinamento_certificados",
      "treinamento_feedback",
      "treinamento_instancias",
+     "treinamento_participantes",
      "trilhas_aprendizado",
      "trilhas_cursos",
      "turnos",
      "v_colaboradores_pii_projetada",
      "versao_banco",
+     "vw_alertas_compensacao",
+     "vw_alertas_rh",
+     "vw_banco_horas_saldo",
+     "vw_batidas_dia",
+     "vw_batidas_resumo",
+     "vw_cadastro_incompleto",
+     "vw_colaboradores_completo",
+     "vw_dashboard_time",
+     "vw_faltas_mensal",
      "vw_feedbacks_360_versao",
+     "vw_ferias_resumo",
+     "vw_folha_ponto_mensal",
+     "vw_kpi_absenteismo",
+     "vw_kpi_beneficios_custo",
+     "vw_kpi_ponto_resumo",
+     "vw_kpi_turnover",
+     "vw_saldo_compensacao_mensal",
      "webhook_logs",
      "workflows_definicoes",
      "workflows_etapas",
@@ -93507,7 +93550,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 164
+    "deps_count": 175
    },
    {
     "path": "",
@@ -105801,7 +105844,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1273,
+  "components_count": 1275,
   "hooks": [
    {
     "name": "useContacts",
@@ -107582,8 +107625,8 @@
   },
   {
    "module": "src/components",
-   "files": 1273,
-   "lines": 246851,
+   "files": 1275,
+   "lines": 247098,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108353,7 +108396,7 @@
   {
    "module": "src/pages",
    "files": 167,
-   "lines": 56949,
+   "lines": 56956,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -108735,7 +108778,7 @@
   {
    "module": "src/services",
    "files": 229,
-   "lines": 48294,
+   "lines": 48302,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -127732,6 +127775,10 @@
    {
     "file": "src/components/banco-horas/exportarBancoHoras.ts",
     "text": "* Devolve `true` quando o arquivo foi gerado — a página usa o retorno apenas"
+   },
+   {
+    "file": "src/components/beneficios/CustoBeneficiosPorTipo.tsx",
+    "text": "volta por coparticipação (o mesmo valor que vai para desconto em folha)."
    },
    {
     "file": "src/components/calculadoraRescisao/FormularioRescisao.tsx",
@@ -201095,6 +201142,30 @@
    {
     "file": "src/components/banco-horas/__tests__/bancoHoras.regra.test.ts",
     "name": "singular e plural"
+   },
+   {
+    "file": "src/components/beneficios/__tests__/CustoBeneficiosPorTipo.test.tsx",
+    "name": "CustoBeneficiosPorTipo"
+   },
+   {
+    "file": "src/components/beneficios/__tests__/CustoBeneficiosPorTipo.test.tsx",
+    "name": "mostra custo da empresa e coparticipação por tipo, com total"
+   },
+   {
+    "file": "src/components/beneficios/__tests__/CustoBeneficiosPorTipo.test.tsx",
+    "name": "sem empresa selecionada não consulta a view"
+   },
+   {
+    "file": "src/components/beneficios/__tests__/CustoBeneficiosPorTipo.test.tsx",
+    "name": "view vazia mostra aviso, não tabela"
+   },
+   {
+    "file": "src/components/beneficios/__tests__/CustoBeneficiosPorTipo.test.tsx",
+    "name": "erro da view não derruba a aba"
+   },
+   {
+    "file": "src/components/beneficios/__tests__/CustoBeneficiosPorTipo.test.tsx",
+    "name": "tipo fora do mapa aparece legível, sem underscore"
    },
    {
     "file": "src/components/colaborador-detalhes/__tests__/CamposCustomizadosTab.test.tsx",
@@ -311878,6 +311949,29 @@
     "transition={{ delay: i * 0.05 }}"
    ]
   },
+  "src/components/beneficios/CustoBeneficiosPorTipo.tsx": {
+   "path": "src/components/beneficios/CustoBeneficiosPorTipo.tsx",
+   "lines": 151,
+   "exports": [
+    "function CustoBeneficiosPorTipo"
+   ],
+   "rule_comments": [
+    "volta por coparticipação (o mesmo valor que vai para desconto em folha)."
+   ]
+  },
+  "src/components/beneficios/__tests__/CustoBeneficiosPorTipo.test.tsx": {
+   "path": "src/components/beneficios/__tests__/CustoBeneficiosPorTipo.test.tsx",
+   "lines": 96,
+   "is_test": true,
+   "tests": [
+    "CustoBeneficiosPorTipo",
+    "mostra custo da empresa e coparticipação por tipo, com total",
+    "sem empresa selecionada não consulta a view",
+    "view vazia mostra aviso, não tabela",
+    "erro da view não derruba a aba",
+    "tipo fora do mapa aparece legível, sem underscore"
+   ]
+  },
   "src/components/calculadoraRescisao/FormularioRescisao.tsx": {
    "path": "src/components/calculadoraRescisao/FormularioRescisao.tsx",
    "lines": 607,
@@ -342582,7 +342676,7 @@
   },
   "src/pages/BeneficiosPage.tsx": {
    "path": "src/pages/BeneficiosPage.tsx",
-   "lines": 277,
+   "lines": 284,
    "exports": [
     "function BeneficiosPage"
    ],
@@ -359731,7 +359825,7 @@
   },
   "src/services/tabelas/viewsService.ts": {
    "path": "src/services/tabelas/viewsService.ts",
-   "lines": 156,
+   "lines": 164,
    "exports": [
     "const viewsService"
    ],
@@ -380978,10 +381072,22 @@
   }
  },
  "git": {
-  "sha": "b515dd6f01195a32f75abe0fb0de8d86150c3bd4",
+  "sha": "debdb838d1b61b0861128c909256203018bd9471",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "debdb83",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(beneficios): custo real por tipo na tela de Benefícios (#1034)",
+    "files": [
+     "src/components/beneficios/CustoBeneficiosPorTipo.tsx",
+     "src/components/beneficios/__tests__/CustoBeneficiosPorTipo.test.tsx",
+     "src/pages/BeneficiosPage.tsx",
+     "src/services/tabelas/viewsService.ts"
+    ]
+   },
    {
     "sha": "b515dd6",
     "date": "2026-12-06",
@@ -381344,16 +381450,6 @@
      ".github/workflows/canonical-migrations.yml",
      "scripts/validate-canonical-db-url.mjs"
     ]
-   },
-   {
-    "sha": "7a7cb54",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "chore(deps): bump do grupo minor/patch reaplicado sobre a main atual (#988)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -381362,11 +381458,11 @@
     4
    ],
    [
-    "src/pages/LGPDPage.tsx",
-    2
+    "src/pages/BeneficiosPage.tsx",
+    3
    ],
    [
-    "src/pages/BeneficiosPage.tsx",
+    "src/pages/LGPDPage.tsx",
     2
    ],
    [
@@ -381376,6 +381472,18 @@
    [
     "scripts/validate-canonical-db-url.mjs",
     2
+   ],
+   [
+    "src/components/beneficios/CustoBeneficiosPorTipo.tsx",
+    1
+   ],
+   [
+    "src/components/beneficios/__tests__/CustoBeneficiosPorTipo.test.tsx",
+    1
+   ],
+   [
+    "src/services/tabelas/viewsService.ts",
+    1
    ],
    [
     "src/components/__tests__/CNABDialog.test.tsx",
@@ -381423,18 +381531,6 @@
    ],
    [
     "src/pages/DespesasPage.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
-    1
-   ],
-   [
-    "src/services/__tests__/despesaService.test.ts",
-    1
-   ],
-   [
-    "src/services/despesaService.ts",
     1
    ]
   ]

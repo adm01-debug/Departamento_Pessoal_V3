@@ -1269,6 +1269,13 @@
    "src/components/ui/tooltipGrafico.tsx",
    "src/integrations/supabase/types.ts"
   ],
+  "src/components/beneficios/CustoBeneficiosPorTipo.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/table.tsx",
+   "src/services/tabelas/index.ts",
+   "src/utils/format.ts"
+  ],
   "src/components/calculadoraRescisao/FormularioRescisao.tsx": [
    "src/components/calculadoraRescisao/rescisaoView.ts",
    "src/components/ui/button.tsx",
@@ -7079,6 +7086,7 @@
    "src/components/beneficios/AdesoesBeneficioDialog.tsx",
    "src/components/beneficios/BeneficioHistorico.tsx",
    "src/components/beneficios/BeneficiosDashboard.tsx",
+   "src/components/beneficios/CustoBeneficiosPorTipo.tsx",
    "src/components/layout/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

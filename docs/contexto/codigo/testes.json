@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1043,
+ "total": 1044,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 995
+  "unit": 996
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 870
+   "arquivos": 871
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4331,6 +4331,16 @@
     "src/components/banco-horas/bancoHorasComum.ts"
    ],
    "casos": 18
+  },
+  {
+   "arquivo": "src/components/beneficios/__tests__/CustoBeneficiosPorTipo.test.tsx",
+   "tipo": "unit",
+   "linhas": 96,
+   "testa": [
+    "src/components/beneficios/CustoBeneficiosPorTipo.tsx",
+    "src/utils/format.ts"
+   ],
+   "casos": 5
   },
   {
    "arquivo": "src/components/colaborador-detalhes/__tests__/CamposCustomizadosTab.test.tsx",
@@ -9809,6 +9819,7 @@
   "src/components/beneficios/AdesoesBeneficioDialog.tsx": 1,
   "src/components/beneficios/BeneficioHistorico.tsx": 1,
   "src/components/beneficios/BeneficiosDashboard.tsx": 1,
+  "src/components/beneficios/CustoBeneficiosPorTipo.tsx": 1,
   "src/components/calculadoraRescisao/FormularioRescisao.tsx": 1,
   "src/components/calculadoraRescisao/rescisaoView.ts": 1,
   "src/components/clinicas/ClinicaServicosHorariosDialog.tsx": 1,
@@ -10535,7 +10546,7 @@
   "src/utils/folha/pontoIntegracaoUtils.ts": 1,
   "src/utils/folha/validadorFolha.ts": 2,
   "src/utils/folhaCalc.ts": 2,
-  "src/utils/format.ts": 2,
+  "src/utils/format.ts": 3,
   "src/utils/holeritePDF.ts": 1,
   "src/utils/importacao/columnMap.ts": 3,
   "src/utils/importacao/excelDownload.ts": 1,
