@@ -356,7 +356,14 @@ const createQueryBuilder = (table: string): TerminalQueryBuilder => {
   const addFilter = (column: string, op: string, value: unknown): TerminalQueryBuilder => {
     // Se o valor for "undefined" ou "null" como string, converte para null real.
     // Se for "all", ignoramos o filtro para permitir listagem completa.
-    if (value === 'all') return builder;
+    // Item edge-funct-0487: "all" era descartado em silêncio em QUALQUER
+    // filtro, inclusive `.eq('status', 'all')`, que devolvia a tabela inteira
+    // sem aviso. Continua sendo o sentinela de "sem filtro" (o contrato da UI
+    // depende disso), mas agora registra o descarte para não passar em branco.
+    if (value === 'all') {
+      logSeguro.warn('Filtro "all" ignorado (listagem sem filtro)', { tabela: table, coluna: column, op });
+      return builder;
+    }
 
     // Filtros de busca vazios não devem ser aplicados
     if (value === '' && (op === 'ilike' || op === 'like')) return builder;

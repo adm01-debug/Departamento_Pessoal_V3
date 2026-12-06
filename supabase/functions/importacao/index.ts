@@ -55,7 +55,7 @@ function sanitizeCell(v: unknown): string {
 }
 
 /** Parser CSV RFC-4180-compliant (aspas, escape "", CRLF, vírgulas em campos). */
-function parseCSVStrict(text: string): Record<string, string>[] {
+export function parseCSVStrict(text: string, maxRows = MAX_ROWS): Record<string, string>[] {
   const rows: string[][] = [];
   let cur: string[] = [];
   let field = '';
@@ -77,14 +77,22 @@ function parseCSVStrict(text: string): Record<string, string>[] {
     if (c === '\r') { i++; continue; }
     if (c === '\n') {
       cur.push(field); field = '';
-      if (cur.some((x) => x !== '')) rows.push(cur);
+      if (cur.some((x) => x !== '')) {
+        rows.push(cur);
+        // Item edge-funct-0108: aborta no teto em vez de parsear o CSV inteiro
+        // (até 5MB) para só depois descartar. +1 pela linha de cabeçalho.
+        if (rows.length > maxRows + 1) throw new Error(`CSV excede ${maxRows} linhas`);
+      }
       cur = []; i++; continue;
     }
     field += c; i++;
   }
   if (field !== '' || cur.length > 0) {
     cur.push(field);
-    if (cur.some((x) => x !== '')) rows.push(cur);
+    if (cur.some((x) => x !== '')) {
+      rows.push(cur);
+      if (rows.length > maxRows + 1) throw new Error(`CSV excede ${maxRows} linhas`);
+    }
   }
 
   if (rows.length < 2) return [];
