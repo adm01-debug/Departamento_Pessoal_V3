@@ -16,6 +16,8 @@ vi.mock('@/services/cnabService', () => ({
     getConfig: vi.fn(() => Promise.resolve(null)),
     saveConfig: vi.fn(() => Promise.resolve()),
     generateCNAB240: vi.fn(() => Promise.resolve('cnab content')),
+    generateCNAB400: vi.fn(() => Promise.resolve('cnab 400 content')),
+    lotePixPendente: vi.fn(() => Promise.resolve(null)),
     generatePIXBatch: vi.fn(() => Promise.resolve('pix content')),
   },
 }));
@@ -68,6 +70,25 @@ import type { CNABConfig } from '@/services/cnabService';
 import { toast } from 'sonner';
 import { loggerService } from '@/services/loggerService';
 
+/** Remessa 400 válida: toda linha tem exatamente 400 colunas. */
+function arquivo400(linhas = 3): string {
+  return Array.from({ length: linhas }, (_, i) => String(i).padEnd(400, ' ')).join('\r\n');
+}
+
+/** Remessa 240 — é o que o cache do serviço devolve quando o 240 já foi enviado. */
+function arquivo240(linhas = 2): string {
+  return Array.from({ length: linhas }, (_, i) => String(i).padEnd(240, ' ')).join('\r\n');
+}
+
+/** Nome do arquivo que a âncora de download recebeu no último clique. */
+function espiarDownload(): { nomes: string[] } {
+  const nomes: string[] = [];
+  vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (this: HTMLAnchorElement) {
+    nomes.push(this.download);
+  });
+  return { nomes };
+}
+
 function deferred<T>() {
   let resolve!: (value: T) => void;
   let reject!: (reason?: unknown) => void;
@@ -86,6 +107,7 @@ describe('CNABDialog', () => {
     vi.mocked(cnabService.getConfig).mockResolvedValue(null);
     vi.mocked(cnabService.saveConfig).mockResolvedValue();
     vi.mocked(cnabService.generateCNAB240).mockResolvedValue('cnab content');
+    vi.mocked(cnabService.generateCNAB400).mockResolvedValue(arquivo400());
     vi.mocked(cnabService.generatePIXBatch).mockResolvedValue('pix content');
     vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
     Object.defineProperty(window.URL, 'createObjectURL', {
@@ -244,6 +266,51 @@ describe('CNABDialog', () => {
     expect(window.URL.createObjectURL).toHaveBeenCalled();
     expect(window.URL.revokeObjectURL).toHaveBeenCalledWith('blob:cnab');
     expect(HTMLAnchorElement.prototype.click).toHaveBeenCalled();
+  });
+
+  it('gera CNAB 400 pelo botão do layout legado e baixa com o nome do layout', async () => {
+    const espiao = espiarDownload();
+    render(<CNABDialog folhaId="f-001" />);
+    act(() => testState.onOpenChange?.(true));
+    const botao400 = screen.getByText('CNAB 400').closest('button');
+    await waitFor(() => expect(botao400).toBeEnabled());
+
+    fireEvent.click(botao400!);
+
+    await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Arquivo CNAB 400 (Remessa de Salários) gerado!'));
+    expect(cnabService.generateCNAB400).toHaveBeenCalledWith('emp-1', 'f-001');
+    expect(cnabService.generateCNAB240).not.toHaveBeenCalled();
+    expect(espiao.nomes).toEqual(['CNAB400_PAGTO_REM_2026-07-24.rem']);
+  });
+
+  it('não baixa quando o serviço devolve a remessa 240 em cache no lugar do 400', async () => {
+    // `cnab_remessas` não guarda o layout: a idempotência por (empresa, folha,
+    // banco) devolve o arquivo 240 já enviado. Baixar isso mandaria 240 ao
+    // banco com nome de 400.
+    vi.mocked(cnabService.generateCNAB400).mockResolvedValue(arquivo240());
+    render(<CNABDialog folhaId="f-001" />);
+    act(() => testState.onOpenChange?.(true));
+    const botao400 = screen.getByText('CNAB 400').closest('button');
+    await waitFor(() => expect(botao400).toBeEnabled());
+
+    fireEvent.click(botao400!);
+
+    await waitFor(() => expect(toast.error).toHaveBeenCalled());
+    expect(window.URL.createObjectURL).not.toHaveBeenCalled();
+    expect(toast.success).not.toHaveBeenCalled();
+  });
+
+  it('com pagamento pelo servidor ligado, o 400 fica bloqueado e o 240 continua liberado', async () => {
+    vi.stubEnv('VITE_PAGAMENTO_VIA_EDGE', 'true');
+    try {
+      render(<CNABDialog folhaId="f-001" />);
+      act(() => testState.onOpenChange?.(true));
+      const botao240 = screen.getByText('CNAB 240').closest('button');
+      await waitFor(() => expect(botao240).toBeEnabled());
+      expect(screen.getByText('CNAB 400').closest('button')).toBeDisabled();
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it('gera lote PIX com sucesso: baixa .csv e avisa', async () => {
