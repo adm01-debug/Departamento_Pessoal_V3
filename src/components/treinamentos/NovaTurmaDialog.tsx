@@ -11,18 +11,33 @@ import { TreinamentosCascadeDialog, TreinamentosCascadeItem } from './Treinament
 import type { ColaboradorTurma, CursoTurma } from './turmasDerivacoes';
 
 /**
- * NOVA TURMA — formulário real de criação.
+ * TURMA — formulário real de criação e de edição.
  *
- * Usa SOMENTE a operação existente `catalogoCursoService.criarInstancia` (sem
- * API/DB/migration novas). O status nasce com o default do banco (`planejado`);
- * a lista é invalidada pelo chamador após sucesso. No modo demonstração, o
- * guard `bloquearEscritaTreinamentos` impede o insert, como em todas as outras
- * criações do módulo.
+ * Usa SOMENTE as operações existentes `catalogoCursoService.criarInstancia` e
+ * `catalogoCursoService.atualizarInstancia` (sem API/DB/migration novas). Na
+ * criação o status nasce com o default do banco (`planejado`); na edição o
+ * status não é tocado. A lista é invalidada pelo chamador após sucesso. No modo
+ * demonstração, o guard `bloquearEscritaTreinamentos` impede a escrita, como em
+ * todas as outras operações do módulo.
  */
 export interface NovaTurmaPayload {
   curso_id: string;
   instrutor_id: string | null;
   data_inicio: string;
+  local_link: string | null;
+  capacidade_maxima: number | null;
+}
+
+/**
+ * Valores que abrem o formulário já preenchido (edição). `data` é o dia local
+ * (`AAAA-MM-DD`) e `hora` o `HH:mm` — o par é remontado em `data_inicio` ao
+ * salvar, como na criação.
+ */
+export interface TurmaInicial {
+  curso_id: string;
+  instrutor_id: string | null;
+  data: string;
+  hora: string;
   local_link: string | null;
   capacidade_maxima: number | null;
 }
@@ -33,7 +48,12 @@ export interface NovaTurmaDialogProps {
   /** Mantém o componente montado para a animação de saída do shell. */
   open?: boolean;
   onOpenChange: (aberto: boolean) => void;
+  /** Recebe o payload tanto na criação quanto na edição; o chamador decide a operação. */
   onCriar: (dados: NovaTurmaPayload) => void;
+  /** Preenche o formulário e troca os rótulos para edição. Precisa ser estável
+   * entre renders (`useMemo` no chamador): é dependência do efeito que carrega
+   * os campos. */
+  inicial?: TurmaInicial | null;
   pendente?: boolean;
   /** A leitura do catálogo falhou: a lista vazia não prova ausência de cursos. */
   erroCursos?: boolean;
@@ -45,6 +65,7 @@ export function NovaTurmaDialog({
   open = true,
   onOpenChange,
   onCriar,
+  inicial = null,
   pendente = false,
   erroCursos = false,
 }: NovaTurmaDialogProps) {
@@ -55,17 +76,19 @@ export function NovaTurmaDialog({
   const [local, setLocal] = useState('');
   const [capacidade, setCapacidade] = useState('');
 
-  // Reabrir sempre começa limpo, como quando o modal era remontado pelo pai.
+  // Reabrir carrega os valores de `inicial` (edição) ou começa limpo (criação),
+  // como quando o modal era remontado pelo pai.
   useEffect(() => {
     if (!open) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- reabrir limpa o formulário, como no mount anterior
-    setCursoId('');
-    setInstrutorId('sem_instrutor');
-    setData('');
-    setHora('');
-    setLocal('');
-    setCapacidade('');
-  }, [open]);
+    /* eslint-disable react-hooks/set-state-in-effect -- reabrir recarrega o formulário, como no mount anterior */
+    setCursoId(inicial?.curso_id ?? '');
+    setInstrutorId(inicial?.instrutor_id ?? 'sem_instrutor');
+    setData(inicial?.data ?? '');
+    setHora(inicial?.hora ?? '');
+    setLocal(inicial?.local_link ?? '');
+    setCapacidade(inicial?.capacidade_maxima != null ? String(inicial.capacidade_maxima) : '');
+    /* eslint-enable react-hooks/set-state-in-effect */
+  }, [open, inicial]);
 
   const capacidadeNumero = capacidade.trim() ? Number(capacidade) : null;
   const capacidadeInvalida = capacidadeNumero !== null && (!Number.isFinite(capacidadeNumero) || capacidadeNumero <= 0);
@@ -91,9 +114,17 @@ export function NovaTurmaDialog({
     <TreinamentosCascadeDialog open={open} onOpenChange={onOpenChange} blocks={3} className="max-w-[500px]">
       <TreinamentosCascadeItem>
         <DialogHeader>
-          <DialogTitle className="text-left text-base">Nova Turma</DialogTitle>
+          <DialogTitle className="text-left text-base">{inicial ? 'Editar Turma' : 'Nova Turma'}</DialogTitle>
           <DialogDescription className="text-left text-xs leading-relaxed">
-            Cadastre uma nova instância de treinamento. A turma será criada como <strong>Planejada</strong>.
+            {inicial ? (
+              <>
+                Altere os dados desta instância de treinamento. A <strong>situação</strong> da turma não muda aqui.
+              </>
+            ) : (
+              <>
+                Cadastre uma nova instância de treinamento. A turma será criada como <strong>Planejada</strong>.
+              </>
+            )}
           </DialogDescription>
         </DialogHeader>
       </TreinamentosCascadeItem>
@@ -103,7 +134,11 @@ export function NovaTurmaDialog({
           <div className="grid gap-1.5">
             <Label htmlFor="nova-turma-curso">Curso *</Label>
             <Select value={cursoId} onValueChange={setCursoId}>
-              <SelectTrigger id="nova-turma-curso" aria-label="Curso da nova turma" className="h-10">
+              <SelectTrigger
+                id="nova-turma-curso"
+                aria-label={inicial ? 'Curso da turma' : 'Curso da nova turma'}
+                className="h-10"
+              >
                 <SelectValue placeholder="Selecione o curso" />
               </SelectTrigger>
               <SelectContent>
@@ -129,7 +164,11 @@ export function NovaTurmaDialog({
           <div className="grid gap-1.5">
             <Label htmlFor="nova-turma-instrutor">Instrutor</Label>
             <Select value={instrutorId} onValueChange={setInstrutorId}>
-              <SelectTrigger id="nova-turma-instrutor" aria-label="Instrutor da nova turma" className="h-10">
+              <SelectTrigger
+                id="nova-turma-instrutor"
+                aria-label={inicial ? 'Instrutor da turma' : 'Instrutor da nova turma'}
+                className="h-10"
+              >
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -153,7 +192,7 @@ export function NovaTurmaDialog({
                 value={data}
                 onChange={setData}
                 className="h-10"
-                aria-label="Data de início da nova turma"
+                aria-label={inicial ? 'Data de início da turma' : 'Data de início da nova turma'}
               />
             </div>
             <div className="grid gap-1.5">

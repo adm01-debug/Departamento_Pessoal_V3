@@ -77,3 +77,44 @@ describe('NovaTurmaDialog — criação real', () => {
     expect(screen.getByRole('button', { name: 'Salvar' })).toBeDisabled();
   });
 });
+
+const INICIAL = {
+  curso_id: 'curso-2',
+  instrutor_id: null,
+  data: '2026-03-10',
+  hora: '14:30',
+  local_link: 'Sala 2',
+  capacidade_maxima: 15,
+};
+
+describe('NovaTurmaDialog — edição real', () => {
+  it('abre com os valores da turma e troca os rótulos', () => {
+    render(
+      <NovaTurmaDialog cursos={CURSOS} colaboradores={[]} onOpenChange={vi.fn()} onCriar={vi.fn()} inicial={INICIAL} />
+    );
+
+    expect(screen.getByText('Editar Turma')).toBeInTheDocument();
+    expect(screen.getByLabelText('Curso da turma')).toHaveTextContent('Liderança e Gestão de Equipes');
+    expect(document.getElementById('nova-turma-hora')).toHaveValue('14:30');
+    expect(document.getElementById('nova-turma-local')).toHaveValue('Sala 2');
+    expect(document.getElementById('nova-turma-capacidade')).toHaveValue(15);
+    expect(screen.getByRole('button', { name: 'Salvar' })).toBeEnabled();
+  });
+
+  it('remonta data_inicio a partir do par data/hora carregado', async () => {
+    const salvar = vi.fn();
+    render(
+      <NovaTurmaDialog cursos={CURSOS} colaboradores={[]} onOpenChange={vi.fn()} onCriar={salvar} inicial={INICIAL} />
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: 'Salvar' }));
+
+    expect(salvar).toHaveBeenCalledWith({
+      curso_id: 'curso-2',
+      instrutor_id: null,
+      data_inicio: new Date('2026-03-10T14:30:00').toISOString(),
+      local_link: 'Sala 2',
+      capacidade_maxima: 15,
+    });
+  });
+});
