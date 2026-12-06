@@ -10,7 +10,7 @@
  * ============================================================================
  */
 import { parseDateLocalISO, addDaysLocal } from '@/utils/dateLocal';
-import { ETAPA_FLUXO, proximaAcaoDaEtapa } from './desligamentosComum';
+import { ETAPA_FLUXO, etapaDaTela, proximaAcaoDaEtapa } from './desligamentosComum';
 
 /** Registro mínimo que as telas do módulo leem (desligamento real ou fictício). */
 export type DesligamentoLike = {
@@ -335,5 +335,5 @@ export function construirSerieMensal(lista: DesligamentoLike[], meses: number, a
 
 /** Índice da etapa no fluxo (para barras de progresso), `-1` se desconhecida. */
 export function indiceEtapa(etapa?: string | null): number {
-  return ETAPA_FLUXO.indexOf((etapa ?? '') as (typeof ETAPA_FLUXO)[number]);
+  return ETAPA_FLUXO.indexOf(etapaDaTela(etapa) as (typeof ETAPA_FLUXO)[number]);
 }

@@ -307,10 +307,11 @@ describe('DesligamentoDetailSheet — conclusão em lote do checklist', () => {
     const payload = mockAtualizar.mock.calls[0][1];
     expect(payload.checklist_comunicacao).toBe(true);
     expect(payload.checklist_documentacao).toBe(true);
-    expect(payload.status).toBe('comunicado');
-    // Duas marcações em sequência levam de `comunicacao` a `calculo`, o mesmo
-    // destino do toggle item a item — e não além dele.
-    expect(payload.etapa).toBe('calculo');
+    // Item rescisao-d-0177: `comunicado` está fora de chk_desligamentos_status.
+    expect(payload.status).toBe('em_andamento');
+    // Duas marcações em sequência levam de `comunicacao` a `calculo_rescisao`,
+    // o mesmo destino do toggle item a item — e não além dele.
+    expect(payload.etapa).toBe('calculo_rescisao');
   });
 
   it('não rebaixa a etapa de um cadastro já adiantado', async () => {
