@@ -1,7 +1,7 @@
 // Onda 30 — Adiantamento salarial hardened
 // - CSRF + JWT + tenant scope
 // - Zod strict, centavos BigInt
-// - Regras CLT: colaborador ativo, valor ≤ 40% salário, 1 por competência
+// - Regras: colaborador ativo, valor ≤ 30% salário (RN-15), 1 por competência
 // - Auditoria bloqueante
 
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
@@ -11,6 +11,7 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { mustWrite } from '../_shared/db-write.ts';
 import { captureException } from '../_shared/sentry.ts';
+import { calcularLimiteCentavos, resolverPctMax } from './limite.ts';
 
 const noStore = { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 
@@ -90,20 +91,16 @@ Deno.serve(async (req) => {
       return createErrorResponse('Salário base do colaborador é inválido', 422, 'INVALID_SALARY');
     }
 
-    // Percentual máximo (fallback 40%)
-    let pctMax = 40;
+    // Percentual máximo: teto de 30% (RN-15); o parâmetro da empresa só reduz
     const { data: param } = await service
       .from('parametros_sistema')
       .select('valor')
       .eq('empresa_id', empresa_id)
       .eq('nome', 'ADIANTAMENTO_PCT_MAX')
       .maybeSingle();
-    if (param?.valor) {
-      const n = Number(param.valor);
-      if (Number.isFinite(n) && n > 0 && n <= 100) pctMax = n;
-    }
+    const pctMax = resolverPctMax(param?.valor);
 
-    const limiteCentavos = (salarioCentavos * BigInt(Math.round(pctMax * 100))) / 10_000n;
+    const limiteCentavos = calcularLimiteCentavos(salarioCentavos, pctMax);
     if (BigInt(valor_centavos) > limiteCentavos) {
       return createErrorResponse(
         `Valor excede o limite de ${pctMax}% do salário base`,
