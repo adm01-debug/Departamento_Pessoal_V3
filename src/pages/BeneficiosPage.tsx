@@ -20,6 +20,7 @@ import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { BeneficiosDashboard } from '@/components/beneficios/BeneficiosDashboard';
+import { CustoBeneficiosPorTipo } from '@/components/beneficios/CustoBeneficiosPorTipo';
 import { BeneficioHistorico } from '@/components/beneficios/BeneficioHistorico';
 import { AdesoesBeneficioDialog, type BeneficioResumo } from '@/components/beneficios/AdesoesBeneficioDialog';
 
@@ -108,7 +109,13 @@ export default function BeneficiosPage() {
                 <Spinner size="lg" />
               </div>
             ) : (
-              <BeneficiosDashboard beneficios={beneficios} />
+              <>
+                <BeneficiosDashboard beneficios={beneficios} />
+                {/* O dashboard acima estima custo por `valor × adesões`; esta
+                    faixa traz o custo real da view, separando empresa de
+                    coparticipação do colaborador. */}
+                <CustoBeneficiosPorTipo empresaId={empresaId} />
+              </>
             )}
           </TabsContent>
 
