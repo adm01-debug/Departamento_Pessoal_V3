@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0eb31183d6e6f93deb03cc636a4b275b3b8b08bb",
+  "commit": "0d6d478012942cd42d1b61f51971aaa6f2fad8f5",
   "branch": "main",
-  "data_commit": "2026-12-06T06:28:31-03:00",
+  "data_commit": "2026-12-06T06:47:10-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "0d6d478",
+    "data": "2026-12-06",
+    "assunto": "feat(obrigações): botão Gerar DCTFWeb na aba, chamando a edge existente (#1019)"
+   },
    {
     "sha": "0eb3118",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "0755abf",
     "data": "2026-12-05",
     "assunto": "fix(test): await no getQueueSize pos-WebCrypto (#975) (#981)"
-   },
-   {
-    "sha": "3d24b21",
-    "data": "2026-12-05",
-    "assunto": "feat(ponto): auditoria central e integridade via WebCrypto (resgate da PR 972) (#976)"
    }
   ],
-  "arquivos_mudados_7d": 1186,
+  "arquivos_mudados_7d": 1189,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 61
+    "mudancas": 62
    },
    {
     "pasta": "src/components/layout",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4896,
-  "arquivos_codigo": 2764,
-  "linhas_codigo": 540714,
+  "arquivos_total": 4899,
+  "arquivos_codigo": 2767,
+  "linhas_codigo": 541259,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 93,
-  "componentes": 739,
+  "componentes": 740,
   "hooks": 140,
   "edge_functions": 71,
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1029,
+  "testes": 1031,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1250,
-   "linhas": 242209
+   "arquivos": 1252,
+   "linhas": 242582
   },
   "src/constants": {
    "arquivos": 7,
@@ -1323,8 +1323,8 @@
    "linhas": 15242
   },
   "src/pages": {
-   "arquivos": 164,
-   "linhas": 56259
+   "arquivos": 165,
+   "linhas": 56393
   },
   "src/providers": {
    "arquivos": 6,
@@ -1336,7 +1336,7 @@
   },
   "src/services": {
    "arquivos": 229,
-   "linhas": 47897
+   "linhas": 47935
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1719,7 +1719,6 @@
    "assistente-ia",
    "auditoria",
    "backup",
-   "dctfweb",
    "folha-metrics",
    "integracao",
    "metabase-embed",

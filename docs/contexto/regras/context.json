@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0eb31183d6e6f93deb03cc636a4b275b3b8b08bb",
+  "sha": "0d6d478012942cd42d1b61f51971aaa6f2fad8f5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 09:32 UTC",
-  "files_total": 4910,
-  "code_files": 4216,
-  "code_lines": 623655
+  "generated_at": "2026-12-06 09:53 UTC",
+  "files_total": 4913,
+  "code_files": 4219,
+  "code_lines": 624200
  },
  "version": "1.3.2",
- "facts_hash": "bc7dc911ea3875c5",
+ "facts_hash": "b1491ae4530059db",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,7 +389,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1233,
+   ".tsx": 1236,
    ".ts": 1228,
    ".mjs": 269,
    ".js": 15,
@@ -99065,7 +99065,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 220
+    "deps_count": 222
    },
    {
     "path": "",
@@ -105794,7 +105794,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1250,
+  "components_count": 1252,
   "hooks": [
    {
     "name": "useContacts",
@@ -107575,8 +107575,8 @@
   },
   {
    "module": "src/components",
-   "files": 1250,
-   "lines": 242209,
+   "files": 1252,
+   "lines": 242582,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108341,8 +108341,8 @@
   },
   {
    "module": "src/pages",
-   "files": 164,
-   "lines": 56259,
+   "files": 165,
+   "lines": 56393,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -108724,7 +108724,7 @@
   {
    "module": "src/services",
    "files": 229,
-   "lines": 47897,
+   "lines": 47935,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -119297,6 +119297,16 @@
     "rules": "max"
    },
    {
+    "file": "src/components/obrigacoes/GerarDctfWebDialog.tsx",
+    "field": "dctf-remuneracao",
+    "rules": "type=number, step=0.01, min=0"
+   },
+   {
+    "file": "src/components/obrigacoes/GerarDctfWebDialog.tsx",
+    "field": "dctf-fgts",
+    "rules": "type=number, step=0.01, min=0"
+   },
+   {
     "file": "src/components/pcs/PcsEquidadeTab.tsx",
     "field": "pcs-encargos",
     "rules": "type=number, min=0, max=200"
@@ -121976,6 +121986,14 @@
    {
     "file": "src/components/metabase/MetabaseEmbed.tsx",
     "msg": "HTTP ${res.status}: ${body}"
+   },
+   {
+    "file": "src/components/obrigacoes/GerarDctfWebDialog.tsx",
+    "msg": "Informe pelo menos um débito com código de receita, descrição e valor."
+   },
+   {
+    "file": "src/components/obrigacoes/GerarDctfWebDialog.tsx",
+    "msg": "Selecione uma empresa"
    },
    {
     "file": "src/components/pcs/PcsEquidadeTab.tsx",
@@ -176907,6 +176925,24 @@
     "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);"
    },
    {
+    "file": "src/components/obrigacoes/GerarDctfWebDialog.tsx",
+    "name": "formatCurrency",
+    "params": "v: number",
+    "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);"
+   },
+   {
+    "file": "src/components/obrigacoes/GerarDctfWebDialog.tsx",
+    "name": "GerarDctfWebDialog",
+    "params": "{ open, onOpenChange, competencia, empresaId, totalFgtsCompetencia = 0, onGerada, }: GerarDctfWebDialogProps",
+    "body": "const [remuneracao, setRemuneracao] = useState(''); const [fgts, setFgts] = useState(''); const [debitos, setDebitos] = useState<DebitoForm[]>([{ ...DEBITO_VAZIO }]); const [gerando, setGerando] = useState(false); const debitosValidos = debitos.filter( (d) => d.codigoReceita.trim().length >= 3 && d.descricao.trim().length > 0 && Number(d.valor) > 0 ); const totalDebitos = debitosValidos.reduce((acc, d) => acc + centavos(Number(d.valor)), 0); const alterarDebito = (indice: number, campo: keyof De …"
+   },
+   {
+    "file": "src/components/obrigacoes/GerarDctfWebDialog.tsx",
+    "name": "gerar",
+    "params": "",
+    "body": "if (!empresaId) { toast.error('Selecione uma empresa'); return; } if (debitosValidos.length === 0) { toast.error('Informe pelo menos um débito com código de receita, descrição e valor.'); return; } const [mes, ano] = competencia.split('/'); setGerando(true); try { const resposta = await edgeFunctionsService.gerarDctfWeb({ empresaId, competencia: `${ano}-${mes}`, totalRemuneracaoCentavos: centavos(Number(remuneracao) || 0), // Sem valor digitado vale o FGTS já apurado da competência. totalFgtsCen …"
+   },
+   {
     "file": "src/components/obrigacoes/GuiasTable.tsx",
     "name": "formatCurrency",
     "params": "v: number",
@@ -191655,6 +191691,38 @@
    {
     "file": "src/components/__tests__/GerarAEJDialog.test.tsx",
     "name": "renders date inputs"
+   },
+   {
+    "file": "src/components/__tests__/GerarDctfWebDialog.test.tsx",
+    "name": "GerarDctfWebDialog"
+   },
+   {
+    "file": "src/components/__tests__/GerarDctfWebDialog.test.tsx",
+    "name": "bloqueia o envio enquanto não há débito válido"
+   },
+   {
+    "file": "src/components/__tests__/GerarDctfWebDialog.test.tsx",
+    "name": "mostra o FGTS já apurado na competência"
+   },
+   {
+    "file": "src/components/__tests__/GerarDctfWebDialog.test.tsx",
+    "name": "soma os débitos válidos em centavos"
+   },
+   {
+    "file": "src/components/__tests__/GerarDctfWebDialog.test.tsx",
+    "name": "envia competência AAAA-MM, centavos e débitos para a edge"
+   },
+   {
+    "file": "src/components/__tests__/GerarDctfWebDialog.test.tsx",
+    "name": "avisa sem duplicar quando a edge devolve declaração existente"
+   },
+   {
+    "file": "src/components/__tests__/GerarDctfWebDialog.test.tsx",
+    "name": "mostra o erro da edge sem fechar o diálogo"
+   },
+   {
+    "file": "src/components/__tests__/GerarDctfWebDialog.test.tsx",
+    "name": "adiciona e remove linhas de débito"
    },
    {
     "file": "src/components/__tests__/GerarLtcatOsButton.test.tsx",
@@ -211611,6 +211679,22 @@
    {
     "file": "src/pages/__tests__/LoginPage.google.test.tsx",
     "name": "mostra o Google lado a lado com o Gov.br e inicia o OAuth quando a flag é "
+   },
+   {
+    "file": "src/pages/__tests__/ObrigacoesFiscaisPage.dctfweb.test.tsx",
+    "name": "ObrigacoesFiscaisPage — aba DCTFWeb (edge dctfweb)"
+   },
+   {
+    "file": "src/pages/__tests__/ObrigacoesFiscaisPage.dctfweb.test.tsx",
+    "name": "abre o formulário de geração pela aba DCTFWeb"
+   },
+   {
+    "file": "src/pages/__tests__/ObrigacoesFiscaisPage.dctfweb.test.tsx",
+    "name": "gera a declaração da competência selecionada chamando a edge"
+   },
+   {
+    "file": "src/pages/__tests__/ObrigacoesFiscaisPage.dctfweb.test.tsx",
+    "name": "lista as declarações lidas de dctfweb_declaracoes"
    },
    {
     "file": "src/pages/__tests__/ObrigacoesFiscaisPage.fgtsDigital.test.tsx",
@@ -301646,6 +301730,21 @@
     "renders date inputs"
    ]
   },
+  "src/components/__tests__/GerarDctfWebDialog.test.tsx": {
+   "path": "src/components/__tests__/GerarDctfWebDialog.test.tsx",
+   "lines": 115,
+   "is_test": true,
+   "tests": [
+    "GerarDctfWebDialog",
+    "bloqueia o envio enquanto não há débito válido",
+    "mostra o FGTS já apurado na competência",
+    "soma os débitos válidos em centavos",
+    "envia competência AAAA-MM, centavos e débitos para a edge",
+    "avisa sem duplicar quando a edge devolve declaração existente",
+    "mostra o erro da edge sem fechar o diálogo",
+    "adiciona e remove linhas de débito"
+   ]
+  },
   "src/components/__tests__/GerarLtcatOsButton.test.tsx": {
    "path": "src/components/__tests__/GerarLtcatOsButton.test.tsx",
    "lines": 153,
@@ -317282,6 +317381,44 @@
      "name": "formatCurrency",
      "params": "v: number",
      "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);"
+    }
+   ]
+  },
+  "src/components/obrigacoes/GerarDctfWebDialog.tsx": {
+   "path": "src/components/obrigacoes/GerarDctfWebDialog.tsx",
+   "lines": 258,
+   "exports": [
+    "function GerarDctfWebDialog"
+   ],
+   "errors": [
+    "Informe pelo menos um débito com código de receita, descrição e valor.",
+    "Selecione uma empresa"
+   ],
+   "html_constraints": [
+    {
+     "field": "dctf-remuneracao",
+     "rules": "type=number, step=0.01, min=0"
+    },
+    {
+     "field": "dctf-fgts",
+     "rules": "type=number, step=0.01, min=0"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "formatCurrency",
+     "params": "v: number",
+     "body": "return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);"
+    },
+    {
+     "name": "GerarDctfWebDialog",
+     "params": "{ open, onOpenChange, competencia, empresaId, totalFgtsCompetencia = 0, onGerada, }: GerarDctfWebDialogProps",
+     "body": "const [remuneracao, setRemuneracao] = useState(''); const [fgts, setFgts] = useState(''); const [debitos, setDebitos] = useState<DebitoForm[]>([{ ...DEBITO_VAZIO }]); const [gerando, setGerando] = useState(false); const debitosValidos = debitos.filter( (d) => d.codigoReceita.trim().length >= 3 && d.descricao.trim().length > 0 && Number(d.valor) > 0 ); const totalDebitos = debitosValidos.reduce((acc, d) => acc + centavos(Number(d.valor)), 0); const alterarDebito = (indice: number, campo: keyof De …"
+    },
+    {
+     "name": "gerar",
+     "params": "",
+     "body": "if (!empresaId) { toast.error('Selecione uma empresa'); return; } if (debitosValidos.length === 0) { toast.error('Informe pelo menos um débito com código de receita, descrição e valor.'); return; } const [mes, ano] = competencia.split('/'); setGerando(true); try { const resposta = await edgeFunctionsService.gerarDctfWeb({ empresaId, competencia: `${ano}-${mes}`, totalRemuneracaoCentavos: centavos(Number(remuneracao) || 0), // Sem valor digitado vale o FGTS já apurado da competência. totalFgtsCen …"
     }
    ]
   },
@@ -343245,7 +343382,7 @@
   },
   "src/pages/ObrigacoesFiscaisPage.tsx": {
    "path": "src/pages/ObrigacoesFiscaisPage.tsx",
-   "lines": 706,
+   "lines": 733,
    "exports": [
     "function ObrigacoesFiscaisPage"
    ],
@@ -345633,6 +345770,17 @@
     "oculta o Google e deixa o Gov.br em largura total quando a flag está ausente",
     "oculta o Google para qualquer valor diferente de ",
     "mostra o Google lado a lado com o Gov.br e inicia o OAuth quando a flag é "
+   ]
+  },
+  "src/pages/__tests__/ObrigacoesFiscaisPage.dctfweb.test.tsx": {
+   "path": "src/pages/__tests__/ObrigacoesFiscaisPage.dctfweb.test.tsx",
+   "lines": 107,
+   "is_test": true,
+   "tests": [
+    "ObrigacoesFiscaisPage — aba DCTFWeb (edge dctfweb)",
+    "abre o formulário de geração pela aba DCTFWeb",
+    "gera a declaração da competência selecionada chamando a edge",
+    "lista as declarações lidas de dctfweb_declaracoes"
    ]
   },
   "src/pages/__tests__/ObrigacoesFiscaisPage.fgtsDigital.test.tsx": {
@@ -350483,7 +350631,7 @@
   },
   "src/services/edgeFunctionsService.ts": {
    "path": "src/services/edgeFunctionsService.ts",
-   "lines": 571,
+   "lines": 609,
    "exports": [
     "class EdgeFunctionInvokeError",
     "function isDefinitiveIdempotencyFailure",
@@ -378998,10 +379146,23 @@
   }
  },
  "git": {
-  "sha": "0eb31183d6e6f93deb03cc636a4b275b3b8b08bb",
+  "sha": "0d6d478012942cd42d1b61f51971aaa6f2fad8f5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "0d6d478",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(obrigações): botão Gerar DCTFWeb na aba, chamando a edge existente (#1019)",
+    "files": [
+     "src/components/__tests__/GerarDctfWebDialog.test.tsx",
+     "src/components/obrigacoes/GerarDctfWebDialog.tsx",
+     "src/pages/ObrigacoesFiscaisPage.tsx",
+     "src/pages/__tests__/ObrigacoesFiscaisPage.dctfweb.test.tsx",
+     "src/services/edgeFunctionsService.ts"
+    ]
+   },
    {
     "sha": "0eb3118",
     "date": "2026-12-06",
@@ -380327,26 +380488,20 @@
     "files": [
      "scripts/.bundle-budget.json"
     ]
-   },
-   {
-    "sha": "dbc06fb",
-    "date": "2026-12-05",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#942)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
+   [
+    "src/services/edgeFunctionsService.ts",
+    4
+   ],
    [
     "scripts/.bundle-budget.json",
     3
    ],
    [
-    "src/services/edgeFunctionsService.ts",
-    3
+    "src/pages/ObrigacoesFiscaisPage.tsx",
+    2
    ],
    [
     "src/components/beneficios/BeneficiosDashboard.tsx",
@@ -380413,11 +380568,7 @@
     2
    ],
    [
-    "package-lock.json",
-    2
-   ],
-   [
-    "package.json",
+    "src/components/__tests__/PdiDerivacoes.test.tsx",
     2
    ]
   ]

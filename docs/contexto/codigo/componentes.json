@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 739,
+ "total": 740,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -5466,6 +5466,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/obrigacoes/GerarDctfWebDialog.tsx",
+   "exports": [
+    "GerarDctfWebDialog"
+   ],
+   "export_default": null,
+   "linhas": 258,
+   "dominio": "components/obrigacoes",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/obrigacoes/GuiasTable.tsx",
    "exports": [
     "GuiaLinha",
@@ -8839,7 +8853,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 431,
+   "usado_por": 432,
    "orfao": false
   },
   {
@@ -9123,7 +9137,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 174,
+   "usado_por": 175,
    "orfao": false
   },
   {
@@ -9280,7 +9294,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 198,
+   "usado_por": 199,
    "orfao": false
   },
   {
@@ -9294,7 +9308,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 173,
+   "usado_por": 174,
    "orfao": false
   },
   {
@@ -11477,7 +11491,7 @@
     "ObrigacoesFiscaisPage"
    ],
    "export_default": "ObrigacoesFiscaisPage",
-   "linhas": 706,
+   "linhas": 733,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"

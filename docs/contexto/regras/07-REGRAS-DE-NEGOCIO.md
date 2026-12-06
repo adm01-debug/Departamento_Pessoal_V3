@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0eb31183d6` · branch `main` · 2026-12-06 09:32 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0d6d478012` · branch `main` · 2026-12-06 09:53 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2690,6 +2690,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `whatsapp-api-key` | type=password | `src/components/integracoes/ConfigPanels.tsx` |
 | `regra-dias` | type=number, min=1, max=DIAS_MAXIMO | `src/components/lgpd/RetencaoLogsPanel.tsx` |
 | `regra-observacao` | max | `src/components/lgpd/RetencaoLogsPanel.tsx` |
+| `dctf-remuneracao` | type=number, step=0.01, min=0 | `src/components/obrigacoes/GerarDctfWebDialog.tsx` |
+| `dctf-fgts` | type=number, step=0.01, min=0 | `src/components/obrigacoes/GerarDctfWebDialog.tsx` |
 | `pcs-encargos` | type=number, min=0, max=200 | `src/components/pcs/PcsEquidadeTab.tsx` |
 | `pcs-grades-n` | type=number, min=2, max=30 | `src/components/pcs/PcsGradesTab.tsx` |
 | `pcs-grades-base` | type=number, min=0 | `src/components/pcs/PcsGradesTab.tsx` |
@@ -3360,6 +3362,18 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **formatCurrency(v: number)** — `src/components/obrigacoes/FgtsDigitalTable.tsx`
   ```
   return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
+  ```
+- **formatCurrency(v: number)** — `src/components/obrigacoes/GerarDctfWebDialog.tsx`
+  ```
+  return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(v);
+  ```
+- **GerarDctfWebDialog({ open, onOpenChange, competencia, empresaId, totalFgtsCompetencia = 0, onGerada, }: GerarDctfWebDialogProps)** — `src/components/obrigacoes/GerarDctfWebDialog.tsx`
+  ```
+  const [remuneracao, setRemuneracao] = useState(''); const [fgts, setFgts] = useState(''); const [debitos, setDebitos] = useState<DebitoForm[]>([{ ...DEBITO_VAZIO }]); const [gerando, setGerando] = useState(false); const debitosValidos = debitos.filter( (d) => d.codigoReceita.trim().length >= 3 && d.descricao.trim().length > 0 && Number(d.valor) > 0 ); const totalDebitos = debitosValidos.reduce((acc, d) => acc + centavos(Number(d.valor)), 0); const alterarDebito = (indice: number, campo: keyof De …
+  ```
+- **gerar()** — `src/components/obrigacoes/GerarDctfWebDialog.tsx`
+  ```
+  if (!empresaId) { toast.error('Selecione uma empresa'); return; } if (debitosValidos.length === 0) { toast.error('Informe pelo menos um débito com código de receita, descrição e valor.'); return; } const [mes, ano] = competencia.split('/'); setGerando(true); try { const resposta = await edgeFunctionsService.gerarDctfWeb({ empresaId, competencia: `${ano}-${mes}`, totalRemuneracaoCentavos: centavos(Number(remuneracao) || 0), // Sem valor digitado vale o FGTS já apurado da competência. totalFgtsCen …
   ```
 - **formatCurrency(v: number)** — `src/components/obrigacoes/GuiasTable.tsx`
   ```
@@ -5781,6 +5795,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ; import { Badge } from  | `src/components/medidas-disciplinares/MedidaFormFields.tsx` |
 | Transição inválida: ${origem} → ${alvo} | `src/components/medidas-disciplinares/MedidasKanban.tsx` |
 | HTTP ${res.status}: ${body} | `src/components/metabase/MetabaseEmbed.tsx` |
+| Informe pelo menos um débito com código de receita, descrição e valor. | `src/components/obrigacoes/GerarDctfWebDialog.tsx` |
+| Selecione uma empresa | `src/components/obrigacoes/GerarDctfWebDialog.tsx` |
 | Nada a exportar — gere a matriz salarial primeiro. | `src/components/pcs/PcsEquidadeTab.tsx` |
 | ; import { Badge } from  | `src/components/ponto/AssinarEspelhoDialog.tsx` |
 | Divergência detectada: hash não bate | `src/components/ponto/AssinarEspelhoDialog.tsx` |
@@ -5816,9 +5832,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | >         <p className= | `src/components/ponto/relogio/JustificativasRelogioTab.tsx` |
 | Não foi possível salvar: ${mensagemErro(err)} | `src/components/ponto/relogio/JustificativasRelogioTab.tsx` |
 | >       <p className= | `src/components/ponto/relogio/RelogiosPanel.tsx` |
-| Falha ao gerar novo token: ${mensagemErro(err)} | `src/components/ponto/relogio/RelogiosPanel.tsx` |
-| Falha ao gerar token: ${mensagemErro(err)} | `src/components/ponto/relogio/RelogiosPanel.tsx` |
-| … +825 linhas — lista completa em `context.json` | |
+| … +827 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5895,7 +5909,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11576 testes em 982 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11588 testes em 984 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6199,7 +6213,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
 | `src/utils/__tests__/rescisaoPDF.test.ts` | 12 | gerarPDFRescisao · carimba data, motor e assinatura do cálculo no TRCT · declara motor e assinatura ausentes em vez de omitir o carimbo · creates a jsPDF instance and saves the PDF … |
 | `src/utils/importacao/__tests__/excelDownload.test.ts` | 12 | XLSX_MIME · is the correct OOXML MIME type · downloadWorkbook · calls writeBuffer and creates object URL … |
-| … +682 linhas — lista completa em `context.json` | | |
+| … +684 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

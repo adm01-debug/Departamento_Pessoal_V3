@@ -889,9 +889,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
-    "calculators"
+    "calculators",
+    "components/obrigacoes"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -3324,7 +3325,7 @@
     "mensagemPagamento"
    ],
    "export_default": null,
-   "linhas": 571,
+   "linhas": 609,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -3340,6 +3341,7 @@
     "calcular-rescisao",
     "cnab-remessa",
     "criptografia",
+    "dctfweb",
     "emprestimo-consignado",
     "enviar-relatorio",
     "exportacao",
@@ -3363,18 +3365,19 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "usado_por_modulos": [
     "components/convenios",
     "components/dashboard",
     "components/folha",
     "components/layout",
+    "components/obrigacoes",
     "components/settings",
     "hooks",
     "pages",
     "services"
    ],
-   "coberto_por_testes": 5,
+   "coberto_por_testes": 7,
    "orfao": false
   },
   {
@@ -7046,7 +7049,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 149,
+   "usado_por": 150,
    "usado_por_modulos": [
     "components/admissoes",
     "components/banco-horas",
@@ -7061,6 +7064,7 @@
     "components/layout",
     "components/lgpd",
     "components/medidas-disciplinares",
+    "components/obrigacoes",
     "components/ponto",
     "components/portal",
     "components/premiacoes",

@@ -7,7 +7,7 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (619)",
+   "src/components (620)",
    "src/pages (112)",
    "src/contexts (3)"
   ],
@@ -22,7 +22,7 @@
    "src/schemas (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (856)",
+   "co-localizado (__tests__) (858)",
    "co-localizado (*.test) (108)",
    "e2e/ (37)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 25,
  "extensao_componentes": [
-  ".tsx (739)"
+  ".tsx (740)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(obrigações): botão Gerar DCTFWeb na aba, chamando a edge existente (#1019)",
    "feat(treinamentos): editar turma a partir do detalhe (#1018)",
    "feat(segurança): tela das regressões de RLS da varredura diária (#1013)",
    "feat(beneficios): excluir ou inativar plano e corrigir contador de adesões (#1017)",
-   "fix(auditoria): permitir escolher o período do log unificado (#1016)",
-   "feat(lgpd): tela de prazos de expurgo de log na aba Retenção (#1015)"
+   "fix(auditoria): permitir escolher o período do log unificado (#1016)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
