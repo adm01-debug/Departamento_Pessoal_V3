@@ -1,7 +1,7 @@
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
-import { UserCircle, DollarSign, FileText, Edit, ShieldCheck } from 'lucide-react';
+import { UserCircle, DollarSign, FileText, Edit, ShieldCheck, MessageSquareHeart } from 'lucide-react';
 import { PortalRegimentoCard } from '@/components/portal/PortalRegimentoCard';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '@/contexts/AuthContext';
@@ -20,6 +20,7 @@ import { useColaboradorVinculo } from '@/hooks/useColaboradorVinculo';
 import { unwrap, unwrapNullable, type SupabaseErro } from '@/lib/supabaseResult';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { PortalSkeleton } from '@/components/portal/PortalSkeleton';
+import { PortalPesquisasTab } from '@/components/portal/PortalPesquisasTab';
 
 /**
  * Carrega o painel do colaborador SEMPRE ancorado em três eixos:
@@ -229,6 +230,10 @@ export default function PortalPage() {
                 <Edit className="mr-1 h-4 w-4" />
                 Meus Dados
               </TabsTrigger>
+              <TabsTrigger value="pesquisas">
+                <MessageSquareHeart className="mr-1 h-4 w-4" />
+                Pesquisas
+              </TabsTrigger>
               <TabsTrigger value="regimento">
                 <ShieldCheck className="mr-1 h-4 w-4" />
                 Regimento SST
@@ -255,6 +260,9 @@ export default function PortalPage() {
                 userId={user?.id || ''}
                 navigate={navigate}
               />
+            </TabsContent>
+            <TabsContent value="pesquisas">
+              <PortalPesquisasTab empresaId={empresaAtual?.id} />
             </TabsContent>
             <TabsContent value="regimento">
               <PortalRegimentoCard />

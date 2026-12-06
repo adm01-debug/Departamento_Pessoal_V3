@@ -9,6 +9,11 @@ export type LgpdSolicitacaoComColaborador = Tables<'lgpd_solicitacoes'> & {
   colaborador: { nome_completo: string } | null;
 };
 
+/** Regra de expurgo de log lida por `run_lgpd_purge`. Configuração global (sem
+ * `empresa_id`): o isolamento é a policy `Admins gerenciam retencao de logs`,
+ * que exige `has_role(auth.uid(), 'admin')` para ler e escrever. */
+export type LgpdRegraRetencao = Tables<'lgpd_retencao_logs'>;
+
 export const lgpdService = {
   /** `colaboradorId` opcional: o Dossiê pede só os consentimentos de um
    * colaborador, em vez de trazer os da empresa inteira para filtrar na tela. */
@@ -78,6 +83,33 @@ export const lgpdService = {
       .maybeSingle();
     if (error) throw error;
     if (!data) throw new Error('Nenhum registro de solicitação LGPD foi retornado.');
+    return data;
+  },
+
+  async listarRegrasRetencao(): Promise<LgpdRegraRetencao[]> {
+    const { data, error } = await supabase
+      .from('lgpd_retencao_logs')
+      .select('*')
+      .order('ativo', { ascending: false })
+      .order('tabela', { ascending: true });
+    if (error) throw error;
+    return (data as LgpdRegraRetencao[] | null) || [];
+  },
+
+  /** `updated_at` fica de fora: o gatilho `trg_lgpd_retencao_logs_updated_at`
+   * já carimba a hora no banco. */
+  async atualizarRegraRetencao(
+    id: string,
+    d: Pick<Updatable<'lgpd_retencao_logs'>, 'dias' | 'ativo' | 'observacao'>
+  ): Promise<LgpdRegraRetencao> {
+    const { data, error } = await supabase
+      .from('lgpd_retencao_logs')
+      .update(validateTablePayload('lgpd_retencao_logs', d, 'lgpdService:lgpd_retencao_logs'))
+      .eq('id', id)
+      .select()
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) throw new Error('A regra de retenção não foi atualizada — exige perfil de administrador.');
     return data;
   },
 

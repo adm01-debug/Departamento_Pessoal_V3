@@ -35,9 +35,17 @@ export const viewsService = {
       return rethrowViewError('vw_kpi_absenteismo', e);
     }
   },
-  kpiBeneficiosCusto: async () => {
+  /**
+   * Custo de benefícios por tipo. A view tem `security_invoker = true`
+   * (migration 20260802000000_p0_007_views_security_invoker), então a RLS das
+   * tabelas-base já recorta por empresa; o filtro explícito é defesa em
+   * profundidade e evita somar empresas quando o usuário é admin de várias.
+   */
+  kpiBeneficiosCusto: async (empresaId?: string) => {
     try {
-      const { data, error } = await supabase.from('vw_kpi_beneficios_custo').select('*');
+      let q = supabase.from('vw_kpi_beneficios_custo').select('*');
+      if (empresaId) q = q.eq('empresa_id', empresaId);
+      const { data, error } = await q;
       if (error) throw error;
       return data || [];
     } catch (e) {

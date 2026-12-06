@@ -15,6 +15,10 @@ export type DespesaComColaborador = Tables<'despesas'> & {
 type AprovarDespesaResult = Database['public']['Functions']['aprovar_despesa']['Returns'];
 type RejeitarDespesaResult = Database['public']['Functions']['rejeitar_despesa']['Returns'];
 
+/** Status de folha que ainda aceitam lançamento de reembolso. */
+export const STATUS_FOLHA_ACEITA_DESPESA = ['aberta', 'calculada'] as const;
+export type StatusFolhaAceita = (typeof STATUS_FOLHA_ACEITA_DESPESA)[number];
+
 export const despesaService = {
   async listar(
     empresaId: string,
@@ -102,6 +106,19 @@ export const despesaService = {
 
   async integrarFolha(id: string, folhaId: string, empresaId: string): Promise<Tables<'despesas'> | null> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    // Folha fechada ou paga não pode receber reembolso novo: o valor entraria
+    // num período já encerrado, sem recálculo. Mesmo padrão de pré-checagem
+    // usado em `rejeitar`.
+    const { data: folha, error: folhaErr } = await supabase
+      .from('folhas_pagamento')
+      .select('status')
+      .eq('id', folhaId)
+      .eq('empresa_id', empresaId)
+      .maybeSingle();
+    if (folhaErr) throw folhaErr;
+    if (!folha) throw new Error('Folha não encontrada ou sem permissão');
+    if (!STATUS_FOLHA_ACEITA_DESPESA.includes(folha.status as StatusFolhaAceita))
+      throw new Error('Esta folha já está fechada: escolha uma folha aberta ou calculada.');
     const { data, error } = await supabase
       .from('despesas')
       .update(
@@ -122,6 +139,8 @@ export const despesaService = {
       .select()
       .maybeSingle();
     if (error) throw error;
+    if (!data)
+      throw new Error('Nada foi integrado: a despesa não está mais aprovada ou você não tem permissão sobre ela.');
     return data;
   },
 

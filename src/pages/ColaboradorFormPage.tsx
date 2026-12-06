@@ -81,6 +81,16 @@ export default function ColaboradorFormPage() {
     return lista.map((nome) => ({ value: nome, label: nome }));
   }, [departamentos, getValues]);
 
+  // QA 169 (mesmo cuidado de `opcoesDepartamento`): o cargo atual pode estar
+  // inativo ou ter sido renomeado. Se ele sumir da lista, o campo abre vazio e
+  // o próximo salvamento apaga o vínculo do colaborador.
+  const opcoesCargo = useMemo(() => {
+    const nomes = cargos.map((c) => c.nome);
+    const atual = getValues('cargo');
+    const lista = atual && !nomes.includes(atual) ? [...cargos, { nome: atual }] : cargos;
+    return lista.map((c) => ({ value: c.nome, label: c.nome }));
+  }, [cargos, getValues]);
+
   // Proteção contra perda de dados
   useFormGuard(isDirty);
 
@@ -346,8 +356,16 @@ export default function ColaboradorFormPage() {
                     <FormSelect
                       label="Cargo"
                       value={watch('cargo')}
-                      options={cargos.map((c) => ({ value: c.nome, label: c.nome }))}
-                      onChange={(v) => setValue('cargo', v)}
+                      options={opcoesCargo}
+                      onChange={(v) => {
+                        // `cargo` é texto livre no banco; `cargo_id` é a FK para
+                        // `cargos`. Até 07/12/2026 só o texto era gravado, e
+                        // todos os 16 colaboradores ficaram com cargo_id nulo —
+                        // PCS, organograma e SST (que leem a FK) sem dado.
+                        // Mantemos as duas colunas em sincronia.
+                        setValue('cargo', v);
+                        setValue('cargo_id', cargos.find((c) => c.nome === v)?.id ?? null);
+                      }}
                       error={errors.cargo?.message}
                     />
                     <FormSelect

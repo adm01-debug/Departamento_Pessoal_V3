@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import type { ComponentType, ElementType, ReactNode } from 'react';
 
 vi.mock('framer-motion', () => {
@@ -86,12 +87,13 @@ const PESQUISA: PesquisaListada = {
   total_convidados: 215,
 };
 
-function renderCartao(pesquisa: Partial<PesquisaListada> = {}, indice = 0) {
+function renderCartao(pesquisa: Partial<PesquisaListada> = {}, indice = 0, onResponder = vi.fn()) {
   return render(
     <CardPesquisa
       pesquisa={{ ...PESQUISA, ...pesquisa }}
       indice={indice}
       onResultados={vi.fn()}
+      onResponder={onResponder}
       onEditar={vi.fn()}
       onPublicar={vi.fn()}
       onEncerrar={vi.fn()}
@@ -353,5 +355,39 @@ describe('CardPesquisa — cor da pílula de status', () => {
     expect(temClasse(pilula, 'border-warning/35')).toBe(true);
     expect(temClasse(pilula, 'text-warning')).toBe(true);
     expect(temClasse(bolinha('Rascunho'), 'bg-warning')).toBe(true);
+  });
+});
+
+describe('CardPesquisa — ação de responder', () => {
+  const abrirMenu = async (user: ReturnType<typeof userEvent.setup>) => {
+    await user.click(screen.getAllByRole('button', { name: /Ações da pesquisa/i })[0]);
+  };
+
+  it('oferece "Responder pesquisa" na pesquisa ativa e repassa a pesquisa', async () => {
+    const user = userEvent.setup();
+    const onResponder = vi.fn();
+    renderCartao({ status: 'ativa' }, 0, onResponder);
+
+    await abrirMenu(user);
+    await user.click(await screen.findByText('Responder pesquisa'));
+
+    expect(onResponder).toHaveBeenCalledTimes(1);
+    expect(onResponder.mock.calls[0][0]).toMatchObject({ id: PESQUISA.id, status: 'ativa' });
+  });
+
+  it('não oferece responder em rascunho nem em pesquisa encerrada', async () => {
+    const user = userEvent.setup();
+    renderCartao({ status: 'rascunho' });
+    await abrirMenu(user);
+    expect(screen.queryByText('Responder pesquisa')).not.toBeInTheDocument();
+  });
+
+  it('pesquisa encerrada não aceita resposta nova', async () => {
+    const user = userEvent.setup();
+    renderCartao({ status: 'encerrada' });
+    await abrirMenu(user);
+    // "Ver resultados" aparece no menu E como ação principal do cartão encerrado.
+    expect((await screen.findAllByText('Ver resultados')).length).toBeGreaterThanOrEqual(1);
+    expect(screen.queryByText('Responder pesquisa')).not.toBeInTheDocument();
   });
 });
