@@ -159,6 +159,23 @@ export function useNotificacoes() {
         data_referencia: string;
       }> = [];
 
+      // Item outros-0430: uma consulta em lote por tipo em vez de um
+      // `.maybeSingle()` por linha (o N+1 estourava com muitas pendencias).
+      const existentes = new Set<string>();
+      const carregarExistentes = async (tipo: string, ids: string[]) => {
+        if (ids.length === 0) return;
+        const { data: jaExistem } = await supabase
+          .from('notificacoes')
+          .select('tipo, entidade_id')
+          .eq('empresa_id', empresaAtualId)
+          .eq('tipo', tipo)
+          .in('entidade_id', ids);
+        for (const row of (jaExistem ?? []) as Array<{ tipo: string; entidade_id: string | null }>) {
+          if (row.entidade_id) existentes.add(`${tipo}:${row.entidade_id}`);
+        }
+      };
+      const jaExiste = (tipo: string, id: string) => existentes.has(`${tipo}:${id}`);
+
       // 1. Períodos aquisitivos vencendo
       const { data: periodos } = await supabase
         .from('periodos_aquisitivos')
@@ -167,6 +184,10 @@ export function useNotificacoes() {
         .eq('colaboradores.empresa_id', empresaAtualId!);
 
       if (periodos) {
+        await carregarExistentes(
+          'periodo_aquisitivo',
+          periodos.map((p) => p.id)
+        );
         for (const periodo of periodos) {
           const colaborador = periodo.colaboradores as ColaboradorRelation;
           if (!colaborador || colaborador.status !== 'ativo') continue;
@@ -175,13 +196,7 @@ export function useNotificacoes() {
           const dataFimConcessivo = addMonths(parseISO(periodo.data_fim), 12);
           const diasRestantes = differenceInDays(dataFimConcessivo, hoje);
           if (diasRestantes <= 60 && diasRestantes > 0) {
-            const { data: existente } = await supabase
-              .from('notificacoes')
-              .select('id')
-              .eq('tipo', 'periodo_aquisitivo')
-              .eq('entidade_id', periodo.id)
-              .maybeSingle();
-            if (!existente) {
+            if (!jaExiste('periodo_aquisitivo', periodo.id)) {
               notificacoesParaCriar.push({
                 user_id: currentUser.id,
                 empresa_id: empresaAtualId,
@@ -207,19 +222,17 @@ export function useNotificacoes() {
         .eq('empresa_id', empresaAtualId);
 
       if (colaboradores) {
+        await carregarExistentes(
+          'contrato_vencendo',
+          colaboradores.map((c) => c.id)
+        );
         for (const colab of colaboradores) {
           const duracaoContrato =
             colab.tipo_contrato === 'estagiario' ? 730 : colab.tipo_contrato === 'aprendiz' ? 730 : 180;
           const dataFimContrato = addDays(parseISO(colab.data_admissao), duracaoContrato);
           const diasRestantes = differenceInDays(dataFimContrato, hoje);
           if (diasRestantes <= 30 && diasRestantes > 0) {
-            const { data: existente } = await supabase
-              .from('notificacoes')
-              .select('id')
-              .eq('tipo', 'contrato_vencendo')
-              .eq('entidade_id', colab.id)
-              .maybeSingle();
-            if (!existente) {
+            if (!jaExiste('contrato_vencendo', colab.id)) {
               notificacoesParaCriar.push({
                 user_id: currentUser.id,
                 empresa_id: empresaAtualId,
@@ -245,18 +258,16 @@ export function useNotificacoes() {
         .eq('empresa_id', empresaAtualId);
 
       if (colaboradoresDoc) {
+        await carregarExistentes(
+          'documento_vencendo',
+          colaboradoresDoc.map((c) => c.id)
+        );
         for (const colab of colaboradoresDoc) {
           if (!colab.cnh_validade) continue;
           const dataValidade = parseISO(colab.cnh_validade);
           const diasRestantes = differenceInDays(dataValidade, hoje);
           if (diasRestantes <= 30 && diasRestantes > 0) {
-            const { data: existente } = await supabase
-              .from('notificacoes')
-              .select('id')
-              .eq('tipo', 'documento_vencendo')
-              .eq('entidade_id', colab.id)
-              .maybeSingle();
-            if (!existente) {
+            if (!jaExiste('documento_vencendo', colab.id)) {
               notificacoesParaCriar.push({
                 user_id: currentUser.id,
                 empresa_id: empresaAtualId,
@@ -281,19 +292,17 @@ export function useNotificacoes() {
         .eq('empresa_id', empresaAtualId);
 
       if (feriasProgramadas) {
+        await carregarExistentes(
+          'ferias_vencendo',
+          feriasProgramadas.map((f) => f.id)
+        );
         for (const ferias of feriasProgramadas) {
           const colaborador = ferias.colaboradores as ColaboradorRelation;
           if (!colaborador) continue;
           const dataInicio = parseISO(ferias.data_inicio);
           const diasAteInicio = differenceInDays(dataInicio, hoje);
           if (diasAteInicio <= 7 && diasAteInicio > 0) {
-            const { data: existente } = await supabase
-              .from('notificacoes')
-              .select('id')
-              .eq('tipo', 'ferias_vencendo')
-              .eq('entidade_id', ferias.id)
-              .maybeSingle();
-            if (!existente) {
+            if (!jaExiste('ferias_vencendo', ferias.id)) {
               notificacoesParaCriar.push({
                 user_id: currentUser.id,
                 empresa_id: empresaAtualId,

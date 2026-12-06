@@ -9,6 +9,7 @@
 import { SALARIO_MINIMO_2026, SALARIO_FAMILIA_TETO, SALARIO_FAMILIA_VALOR, VA_VR_MAX_DESCONTO_PAT } from './tabelas';
 import { calcularINSS, calcularIRRF } from './impostos';
 import { roundCents, somaCents } from '@/lib/money';
+import { calcularDSR as calcularDSRBase } from './trabalhista-base';
 
 export interface ParamsDecimo13 {
   salarioBase: number;
@@ -105,10 +106,11 @@ export function calcularHorasExtrasComDsr(
   return { valor50, valor100, total: totalExtras, dsr, totalComDsr: Math.trunc((totalExtras + dsr) * 100) / 100 };
 }
 
+// Passo 46 do QA: uma única fórmula de DSR no projeto. Delega para
+// `trabalhista-base.ts` (que também devolve 0 para total <= 0) em vez de
+// manter duas implementações que podiam divergir com o tempo.
 export function calcularDSR(totalVariaveis: number, diasUteis: number, domingosEFeriados: number): number {
-  if (diasUteis <= 0) return 0;
-  const valorDsr = (totalVariaveis / diasUteis) * domingosEFeriados;
-  return Math.trunc(valorDsr * 100) / 100;
+  return calcularDSRBase(totalVariaveis, diasUteis, domingosEFeriados);
 }
 
 export function calcularAdicionalNoturno(
