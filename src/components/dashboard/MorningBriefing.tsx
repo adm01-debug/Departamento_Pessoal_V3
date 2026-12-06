@@ -70,6 +70,27 @@ function BriefingItem({
   );
 }
 
+/** Item edge-funct-0578: a mensagem precisa refletir a entrega real. */
+export function mensagemDeEntrega(
+  entrega: 'accepted' | 'not_configured' | 'no_recipients' | 'rejected' | 'not_needed',
+  processados: number
+): string {
+  switch (entrega) {
+    case 'accepted':
+      return 'O provedor confirmou a entrega dos alertas.';
+    case 'not_needed':
+      return processados === 0
+        ? 'Nenhum alerta pendente — nada foi enviado.'
+        : `Alertas processados (${processados}), sem envio de e-mail necessário.`;
+    case 'no_recipients':
+      return 'Alertas gerados, mas nenhum destinatário cadastrado — nenhum e-mail foi enviado.';
+    case 'not_configured':
+      return 'Alertas gerados, mas o envio de e-mail não está configurado — nenhum e-mail foi enviado.';
+    case 'rejected':
+      return 'O provedor de e-mail recusou os alertas.';
+  }
+}
+
 export function MorningBriefing({ empresaId }: { empresaId?: string }) {
   const { data, isLoading, error } = useMorningBriefing(empresaId);
   const [runningAction, setRunningAction] = useState<string | null>(null);
@@ -92,16 +113,25 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
       toast.error('Selecione uma empresa antes de disparar alertas.');
       return;
     }
-    await handleAction(
-      'alertas',
-      async () => {
-        const result = await edgeFunctionsService.dispararAlertasDP(empresaId);
-        if (!result.success) {
-          throw new Error('O provedor não confirmou a entrega dos alertas.');
-        }
-      },
-      'O provedor confirmou a entrega dos alertas.'
-    );
+    // Item edge-funct-0578: `success` só diz que a função rodou. A entrega
+    // real vem em `email_delivery`, e "not_needed"/"no_recipients"/
+    // "not_configured" NÃO são envio confirmado — antes a UI afirmava
+    // "provedor confirmou a entrega" mesmo quando nada foi enviado.
+    setRunningAction('alertas');
+    try {
+      const result = await edgeFunctionsService.dispararAlertasDP(empresaId);
+      if (!result.success) {
+        throw new Error('O provedor não confirmou a entrega dos alertas.');
+      }
+      if (result.email_delivery === 'rejected') {
+        throw new Error('O provedor de e-mail recusou os alertas.');
+      }
+      toast.success(mensagemDeEntrega(result.email_delivery, result.alertas_processados));
+    } catch (err) {
+      toast.error(safeErrorMessage(err, 'Erro ao disparar alertas.'));
+    } finally {
+      setRunningAction(null);
+    }
   };
   if (isLoading) return <CardSkeleton className="h-64" />;
 
