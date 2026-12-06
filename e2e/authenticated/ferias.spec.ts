@@ -48,7 +48,7 @@ test.describe('Módulo Férias', () => {
     }
   });
 
-  test('navega para página de编程ação de férias', async ({ page }) => {
+  test('navega para página de programação de férias', async ({ page }) => {
     const programmingLink = page
       .getByRole('link', { name: /programação/i })
       .or(page.getByRole('button', { name: /programação/i }));

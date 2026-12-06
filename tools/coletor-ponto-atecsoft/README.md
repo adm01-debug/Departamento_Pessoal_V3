@@ -9,7 +9,9 @@ Plano completo: `docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md` (Fase 4).
 ## Estado
 
 - Pronto e testado: leitura, conversão, divisão em envios, repetição em falha de rede (17 testes).
-- **Ainda não funciona de ponta a ponta**: a função `ingest-ponto-rep` que recebe os envios ainda não existe no DP V3.
+- A função receptora **existe**: `supabase/functions/ingest-ponto-rep/index.ts` (286 linhas), registrada em
+  `supabase/config.toml` (`[functions.ingest-ponto-rep]`), chamada máquina-a-máquina pelo coletor. É ela que
+  recebe os envios descritos neste README.
 - **Não testado em Windows nem com banco real.** As três consultas foram validadas contra o banco vazio do instalador
   2.1.13; o caminho da DLL, a DPAPI e a tarefa agendada só podem ser provados no PC da unidade.
 - Não escreve no AtecSoft. A gravação de atestado, férias e cadastro é a Fase 9 do plano.
