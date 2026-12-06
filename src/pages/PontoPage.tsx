@@ -87,6 +87,7 @@ export default function PontoPage() {
   // configuracoes_ponto.exige_reconhecimento_facial — alimenta
   // PontoClockRegister (o switch da aba Configurações agora tem efeito).
   const [abaPrincipal, setAbaPrincipal] = useState<'meu-ponto' | 'gestao'>('meu-ponto');
+  const [abaAtiva, setAbaAtiva] = useState('overview');
 
   const qPontoCfg = useQuery({
     queryKey: ['configuracoes-ponto-clock', empresaAtual?.id],
@@ -487,11 +488,11 @@ export default function PontoPage() {
               size="sm"
               variant="outline"
               className={ACAO_ESPELHO_671}
-              onClick={() =>
-                toast.success('Relatório MTP 671 Gerado com Sucesso!', {
-                  description: 'O documento foi assinado digitalmente e está disponível no histórico de auditoria.',
-                })
-              }
+              // ponto-jorn-0447: o botao antes so exibia um toast afirmando que o
+              // relatorio foi gerado e assinado - nada existia. Agora leva ao
+              // controle real de espelhos de papel da competencia.
+              onClick={() => setAbaAtiva('espelhos-papel')}
+              title="Abrir o controle de espelhos de ponto (MTP 671)"
             >
               <ShieldCheck className="h-4 w-4" />
               <span className="hidden sm:inline">Espelho 671</span>
@@ -720,7 +721,7 @@ export default function PontoPage() {
                 </Card>
               </div>
 
-              <Tabs defaultValue="overview" className="w-full">
+              <Tabs value={abaAtiva} onValueChange={setAbaAtiva} className="w-full">
                 <TabsList className="bg-muted/30 p-1 mb-6">
                   <TabsTrigger value="overview" className="gap-2">
                     <BarChart3 className="h-4 w-4" /> Visão Geral
