@@ -881,10 +881,10 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **237** — Confirmar o teto de linhas do PostgREST e registrar o número que todas as correções de paginação vão usar — onda 6 — alta — merge direto — depende de: —
   - evidência: `GET /v1/projects/frjbfeamybqsejlvmqbl/postgrest` → `"max_rows": 1000` (07/12/2026). Registrado em `docs/agentes/arquitetura.md`, subseção "Teto de linhas do PostgREST", com a regra de paginação e a explicação de por que `SHOW pgrst.db_max_rows` falha (parâmetro do serviço, não do Postgres). Nada mais foi tocado.
   - evidência:
-- [ ] **238** — Paginar a leitura de colaboradores em gerar-afd e gerar-aej para o arquivo legal deixar de sair incompleto — onda 6 — alta — merge direto — depende de: 237
-  - evidência:
-- [ ] **239** — Paginar e fatiar o laço dias × colaboradores de processar-ponto — onda 6 — alta — merge direto — depende de: 238
-  - evidência:
+- [x] **238** — Paginar a leitura de colaboradores em gerar-afd e gerar-aej para o arquivo legal deixar de sair incompleto — onda 6 — alta — merge direto — depende de: 237
+  - evidência: helper novo `supabase/functions/_shared/paginar.ts` (`PAGINA_LEITURA = 1000`, laço por `range` com `order` estável); `gerar-afd` e `gerar-aej` passam a chamar `paginar(...)` na leitura de colaboradores. `deno check` limpo nas duas funções; `deno test supabase/functions/_shared/paginar.test.ts` → 5 passed (inclui lista múltipla exata da página, lista vazia e erro na segunda página).
+- [x] **239** — Paginar e fatiar o laço dias × colaboradores de processar-ponto — onda 6 — alta — merge direto — depende de: 238
+  - evidência: `processar-ponto/index.ts` lê colaboradores por `paginar`, processa no máximo `CHUNK_SIZE = 200` pares por invocação com `CONCORRENCIA_COLABORADOR = 5` e devolve `{ concluido, proximo: { dataRef, cursor } }`; lógica de fatia isolada em `fatiamento.ts`. `edgeFunctionsService.processarPonto` repete até `concluido: true`. `deno check` e `npx tsc --noEmit` limpos; `deno test supabase/functions/processar-ponto/` → 23 passed, 0 failed.
 - [ ] **240** — Limitar a concorrência e permitir reprocessar falhas em distribuir-holerites — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 238
   - evidência:
 - [ ] **241** — Fatiar a gravação dos itens de folha e enxugar o corpo de resposta de calcular-folha — onda 6 — média — merge direto — depende de: —
