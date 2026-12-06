@@ -54,6 +54,10 @@ for (const raw of toml.split(/\r?\n/)) {
   if (currentFn && line.startsWith('verify_jwt')) fnBlocks.push([line, currentFn, jwt[1]]);
   else if (jwt[1] === 'false') fail(`verify_jwt = false fora de um bloco [functions.<nome>] reconhecível: ${line}`);
 }
+// eventos-despachante e colaboradores-api (RB-006): serviço-a-serviço, sem JWT de usuário.
+// O despachante exige x-cron-secret (PROMO_EVENTOS_CRON_SECRET); a API exige HMAC de
+// x-timestamp + corpo (DP_COLABORADORES_API_SECRETS). Ambas fail-closed sem o segredo.
+JWT_PUBLIC_ALLOWLIST.add('eventos-despachante').add('colaboradores-api');
 for (const [, fn, val] of fnBlocks) {
   if (val === 'false' && !JWT_PUBLIC_ALLOWLIST.has(fn)) {
     fail(`função '${fn}' com verify_jwt=false fora da allowlist ${[...JWT_PUBLIC_ALLOWLIST].join(', ')}`);
