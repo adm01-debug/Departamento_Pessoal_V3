@@ -6,17 +6,36 @@
  * entrega exatamente o mesmo digest — `sha256Hex` reproduz byte a byte o valor
  * de `CryptoJS.SHA256(x).toString()` (hex minúsculo, 64 caracteres).
  *
- * `crypto.subtle` só existe em contexto seguro (https/localhost), que é o
- * único lugar onde o app roda; a marcação de ponto fora desses casos é tratada
- * como falha de ambiente pelo chamador.
+ * Item outros-0434: `crypto.subtle` só existe em contexto seguro
+ * (https/localhost). Em http, WebView antiga ou navegador sem WebCrypto ele vem
+ * `undefined` e o erro era `TypeError: Cannot read properties of undefined
+ * (reading 'digest')` — sem dizer qual operação falhou nem o que fazer. O hash
+ * protege assinatura de cálculo, ponto e anexos, então ele NÃO pode cair para
+ * um digest fraco em silêncio: falha alto, com mensagem acionável.
  */
 
 /** SHA-256(utf8(input)) → string hex lowercase (64 caracteres). */
 export async function sha256Hex(input: string): Promise<string> {
-  const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
-  return Array.from(new Uint8Array(digest))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
+  return sha256HexDeBytes(new TextEncoder().encode(input));
+}
+
+/** SHA-256(bytes) → string hex lowercase (64 caracteres). */
+export async function sha256HexDeBytes(bytes: ArrayBuffer | Uint8Array<ArrayBuffer>): Promise<string> {
+  const cryptoApi = globalThis.crypto;
+  if (!cryptoApi?.subtle) {
+    throw new Error(
+      'Não foi possível calcular a assinatura digital: este navegador não expõe a WebCrypto. Acesse o sistema por https (ou localhost) num navegador atualizado.'
+    );
+  }
+  try {
+    const digest = await cryptoApi.subtle.digest('SHA-256', bytes as BufferSource);
+    return Array.from(new Uint8Array(digest))
+      .map((b) => b.toString(16).padStart(2, '0'))
+      .join('');
+  } catch (error) {
+    const detalhe = error instanceof Error ? error.message : String(error);
+    throw new Error(`Não foi possível calcular a assinatura digital (SHA-256): ${detalhe}`, { cause: error });
+  }
 }
 
 /** Bytes a partir de um base64 padrão (atob é mais rápido que o Decoder do JS). */

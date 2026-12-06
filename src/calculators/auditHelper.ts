@@ -1,4 +1,5 @@
 import { auditLogger } from '@/utils/auditLogger';
+import { sha256Hex } from '@/utils/hashSeguro';
 
 interface FolhaResultado {
   proventos?: number | { totalProventos?: number };
@@ -37,11 +38,9 @@ function canonicalizar(value: unknown): unknown {
 }
 
 export async function signCalculation(data: unknown) {
-  const encoder = new TextEncoder();
-  const rawData = serializarCanonico(data);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', encoder.encode(rawData));
-  const hashArray = Array.from(new Uint8Array(hashBuffer));
-  return hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+  // Item outros-0434: delega ao hashSeguro, que falha com mensagem acionável
+  // quando o navegador não expõe WebCrypto (antes era um TypeError cru).
+  return sha256Hex(serializarCanonico(data));
 }
 
 export async function auditCalculation(colaboradorId: string, competencia: string, resultado: FolhaResultado) {
