@@ -17,17 +17,41 @@ async function getCryptoKey(): Promise<string> {
   const userAgent = navigator.userAgent || '';
   return (await sha256Hex(`ponto-offline:${sessionData}:${userAgent}`)).slice(0, 32);
 }
+// seguranca--0034 (C49): chave da versao anterior do cofre local. NAO e chave
+// de leitura do sistema — existe apenas para a virada. Toda fila legivel com
+// ela e RE-CIFRADA com a chave derivada da sessao na primeira leitura
+// (`migrarFilaLegada`), e o dado sai do aparelho protegido so por essa chave
+// derivavel (que nunca vai para o servidor) na proxima gravação.
 const LEGACY_KEY = 'lovable-ponto-secure-v1';
 
 async function decryptQueue(stored: string): Promise<OfflineRegistro[]> {
+  const chaveAtual = await getCryptoKey();
   try {
-    return JSON.parse(await decifrarCompativel(stored, await getCryptoKey()));
+    return JSON.parse(await decifrarCompativel(stored, chaveAtual));
   } catch {
     try {
-      return JSON.parse(await decifrarCompativel(stored, LEGACY_KEY));
+      const fila = JSON.parse(await decifrarCompativel(stored, LEGACY_KEY)) as OfflineRegistro[];
+      // Re-cifra imediatamente: a partir daqui a fila deixa de depender da
+      // chave legada (que estava no bundle, logo e publica).
+      await migrarFilaLegada(fila, chaveAtual);
+      return fila;
     } catch {
       return [];
     }
+  }
+}
+
+/** Re-grava a fila com a chave da sessao. Falha de storage nao derruba a leitura. */
+async function migrarFilaLegada(fila: OfflineRegistro[], chaveAtual: string): Promise<void> {
+  try {
+    localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, await cifrarCompativel(JSON.stringify(fila), chaveAtual));
+    loggerService.warn('Fila offline de ponto migrada da chave legada', { registros: fila.length });
+  } catch (e) {
+    loggerService.error(
+      'Falha ao migrar fila offline da chave legada',
+      { registros: fila.length },
+      e instanceof Error ? e : new Error(String(e))
+    );
   }
 }
 
