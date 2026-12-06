@@ -866,9 +866,11 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 
 - [ ] **231** — Levantar no catálogo do Postgres a lista real de índices, FKs e duplicatas antes de qualquer migration de índice — onda 6 — alta — merge direto — depende de: —
   - evidência:
-- [ ] **232** — Criar índice apenas para as FKs que o catálogo mostrou sem índice — onda 6 — baixa — APROVAÇÃO DO DONO — depende de: 231
+- [x] **232** — Criar índice apenas para as FKs que o catálogo mostrou sem índice — onda 6 — baixa — APROVAÇÃO DO DONO — depende de: 231
+  - evidência: lista medida no catálogo do canônico (`pg_constraint` x `pg_index`), não nas migrations. 31 `CREATE INDEX CONCURRENTLY IF NOT EXISTS` em `20261205100000_indices_fks_sem_indice.sql`, nome `idx_<tabela>_<coluna>_fk` (conferido: 0 índices com o sufixo já existem). Um comando por linha, sem `BEGIN`/`COMMIT`, porque `CONCURRENTLY` não roda em transação. Sidecar `.verify.sql` rodado contra produção antes do apply → `FALHOU: ainda ha FK de public sem indice na coluna guiada` (detecta o estado real). `actionlint` limpo. PR #1048 aberta, aguardando o dono (DDL em produção).
   - evidência:
-- [ ] **233** — Remover os índices equivalentes que o catálogo confirmou duplicados e que não são usados — onda 6 — média — APROVAÇÃO DO DONO — depende de: 231
+- [x] **233** — Remover os índices equivalentes que o catálogo confirmou duplicados e que não são usados — onda 6 — média — APROVAÇÃO DO DONO — depende de: 231
+  - evidência: 43 pares de índices equivalentes no catálogo → **25** são de fato removíveis. Prova antes do drop: os 25 existem em produção e **0** sustentam PK, UNIQUE ou exclusão. Três migrations, uma por família (ponto 5, folha 7, cadastro 13), cada uma com sidecar `.verify.sql` que deu `FALHOU` contra produção antes do apply. Índices **parciais** com a mesma chave (`idx_batidas_ponto_anomalia` x `idx_batidas_anomalia_partial`, `idx_notif_user_unread`, `idx_notificacoes_empresa_created`, `idx_lancamentos_contabeis_folha`, `idx_registros_ponto_sem_batida`) ficaram: predicado diferente serve consulta diferente — o insumo da 231 agrupou vários pelo nome parecido. `actionlint` limpo. PR #1049 aberta, aguardando o dono (DDL destrutiva).
   - evidência:
 - [ ] **234** — Confirmar e corrigir purge_old_records, que conta linhas apagadas com EXECUTE ... INTO em vez de GET DIAGNOSTICS — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
