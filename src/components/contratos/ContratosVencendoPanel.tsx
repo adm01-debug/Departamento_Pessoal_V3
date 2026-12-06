@@ -8,6 +8,7 @@ import { useContratosVencendo, type SeveridadeContrato } from '@/hooks/useContra
 import { LIMITE_DIAS_CONTRATO, TIPO_CONTRATO_LABELS, type TipoContrato } from '@/services/contratoTemplateService';
 import { ProrrogarContratoDialog } from '@/components/contratos/ProrrogarContratoDialog';
 import type { ContratoVencendoRow } from '@/hooks/useContratosVencendo';
+import { parseDateLocalISO } from '@/utils/dateLocal';
 
 const SEV_BADGE: Record<
   SeveridadeContrato,
@@ -106,7 +107,7 @@ export function ContratosVencendoPanel() {
                       <span className="text-sm font-medium truncate">{c.template_nome}</span>
                     </div>
                     <p className="text-xs text-muted-foreground mt-1">
-                      {tipoLabel} · Fim: {new Date(c.data_fim).toLocaleDateString('pt-BR')} ·{' '}
+                      {tipoLabel} · Fim: {(parseDateLocalISO(c.data_fim) ?? new Date(c.data_fim)).toLocaleDateString('pt-BR')} ·{' '}
                       <span
                         className={
                           c.severidade === 'vencido' || c.severidade === 'critico' ? 'text-destructive font-medium' : ''
