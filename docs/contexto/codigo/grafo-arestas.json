@@ -1268,6 +1268,20 @@
   "src/components/calculadoraRescisao/rescisaoView.ts": [
    "src/utils/rescisaoCalc.ts"
   ],
+  "src/components/clinicas/ClinicaServicosHorariosDialog.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/confirm-dialog.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/table.tsx",
+   "src/components/ui/tabs.tsx",
+   "src/integrations/supabase/client.ts",
+   "src/schemas/validate.ts",
+   "src/utils/safeError.ts"
+  ],
   "src/components/colaborador-detalhes/ASOTab.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -6610,6 +6624,7 @@
   ],
   "src/pages/AdminClinicasPartnersPage.tsx": [
    "src/components/PageTitle.tsx",
+   "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
    "src/components/layout/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

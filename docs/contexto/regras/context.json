@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0d6d478012942cd42d1b61f51971aaa6f2fad8f5",
+  "sha": "c55df07f7be8b295c546a9735dbd9ba0a2d5a5a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 09:53 UTC",
-  "files_total": 4913,
-  "code_files": 4219,
-  "code_lines": 624200
+  "generated_at": "2026-12-06 10:21 UTC",
+  "files_total": 4915,
+  "code_files": 4221,
+  "code_lines": 624901
  },
  "version": "1.3.2",
- "facts_hash": "b1491ae4530059db",
+ "facts_hash": "a1c3bd987e05dae5",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,7 +389,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1236,
+   ".tsx": 1238,
    ".ts": 1228,
    ".mjs": 269,
    ".js": 15,
@@ -92209,6 +92209,8 @@
     "file": "src/pages/AdminClinicasPartnersPage.tsx",
     "component": "AdminClinicasPartnersPage",
     "tables_transitive": [
+     "clinicas_partners_horarios",
+     "clinicas_partners_servicos",
      "empresas",
      "ferias",
      "notificacoes",
@@ -92230,7 +92232,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 80
+    "deps_count": 82
    },
    {
     "path": "",
@@ -105794,7 +105796,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1252,
+  "components_count": 1254,
   "hooks": [
    {
     "name": "useContacts",
@@ -107575,8 +107577,8 @@
   },
   {
    "module": "src/components",
-   "files": 1252,
-   "lines": 242582,
+   "files": 1254,
+   "lines": 243265,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -107589,6 +107591,8 @@
     "blocked_ips",
     "campos_customizados",
     "cargos",
+    "clinicas_partners_horarios",
+    "clinicas_partners_servicos",
     "colaboradores",
     "config_alertas_indicadores",
     "configuracoes",
@@ -107793,6 +107797,7 @@
     "src/components/__tests__/CascadeDialogFrameAnimacao.test.tsx",
     "src/components/__tests__/CascadeSaidaPerfis.test.ts",
     "src/components/__tests__/CascadeSaidaRapidaAnimacao.test.tsx",
+    "src/components/__tests__/ClinicaServicosHorariosDialog.test.tsx",
     "src/components/__tests__/ColaboradorActiveFilterChips.test.tsx",
     "src/components/__tests__/ColaboradorCamposCustomizadosTab.test.tsx",
     "src/components/__tests__/ColaboradorDirectoryGridPii.test.tsx",
@@ -107803,8 +107808,7 @@
     "src/components/__tests__/ColaboradorSeloPassagem.test.tsx",
     "src/components/__tests__/ColaboradorTable.test.tsx",
     "src/components/__tests__/ColaboradorViewSwitcher.test.tsx",
-    "src/components/__tests__/ComparacaoCenarios.test.tsx",
-    "src/components/__tests__/ComplianceTab.test.tsx"
+    "src/components/__tests__/ComparacaoCenarios.test.tsx"
    ]
   },
   {
@@ -108342,7 +108346,7 @@
   {
    "module": "src/pages",
    "files": 165,
-   "lines": 56393,
+   "lines": 56411,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -110448,6 +110452,34 @@
     ],
     "delete": [
      "src/pages/AdminClinicasPartnersPage.tsx"
+    ]
+   },
+   "clinicas_partners_horarios": {
+    "select": [
+     "src/components/clinicas/ClinicaServicosHorariosDialog.tsx"
+    ],
+    "ref": [
+     "src/components/clinicas/ClinicaServicosHorariosDialog.tsx"
+    ],
+    "update": [
+     "src/components/clinicas/ClinicaServicosHorariosDialog.tsx"
+    ],
+    "delete": [
+     "src/components/clinicas/ClinicaServicosHorariosDialog.tsx"
+    ]
+   },
+   "clinicas_partners_servicos": {
+    "select": [
+     "src/components/clinicas/ClinicaServicosHorariosDialog.tsx"
+    ],
+    "ref": [
+     "src/components/clinicas/ClinicaServicosHorariosDialog.tsx"
+    ],
+    "update": [
+     "src/components/clinicas/ClinicaServicosHorariosDialog.tsx"
+    ],
+    "delete": [
+     "src/components/clinicas/ClinicaServicosHorariosDialog.tsx"
     ]
    },
    "cnab_configuracoes": {
@@ -113714,6 +113746,24 @@
    "clinicas_partners": [
     "empresa_id",
     "id"
+   ],
+   "clinicas_partners_horarios": [
+    "ativo",
+    "capacidade_por_slot",
+    "clinica_id",
+    "dia_semana",
+    "hora_abertura",
+    "hora_fechamento",
+    "id",
+    "intervalo_slot_min"
+   ],
+   "clinicas_partners_servicos": [
+    "ativo",
+    "clinica_id",
+    "id",
+    "prazo_resultado_dias",
+    "preco",
+    "tipo_exame"
    ],
    "cnab_configuracoes": [
     "empresa_id",
@@ -117631,8 +117681,6 @@
    "categorias_trabalhador",
    "cbo",
    "ciencia_rate_limits",
-   "clinicas_partners_horarios",
-   "clinicas_partners_servicos",
    "cnab_sequencias",
    "cnae",
    "colaboradores_historico",
@@ -119170,6 +119218,26 @@
     "file": "src/components/avaliacao/NovoPdiDialog.tsx",
     "field": "novo-pdi-prazo",
     "rules": "type=date"
+   },
+   {
+    "file": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
+    "field": "servico-preco",
+    "rules": "type=number, step=0.01, min=0"
+   },
+   {
+    "file": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
+    "field": "servico-prazo",
+    "rules": "type=number, min=0"
+   },
+   {
+    "file": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
+    "field": "horario-intervalo",
+    "rules": "type=number, min=1"
+   },
+   {
+    "file": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
+    "field": "horario-capacidade",
+    "rules": "type=number, min=1"
    },
    {
     "file": "src/components/desligamentos/DesligamentoDetailSheet.tsx",
@@ -121590,6 +121658,30 @@
    {
     "file": "src/components/banco-horas/exportarBancoHoras.ts",
     "msg": "Nenhum lançamento para exportar neste recorte"
+   },
+   {
+    "file": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
+    "msg": "Já existe uma faixa deste dia começando nesse horário."
+   },
+   {
+    "file": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
+    "msg": "Nada foi alterado: sem permissão de escrita nos horários desta clínica."
+   },
+   {
+    "file": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
+    "msg": "Nada foi alterado: sem permissão de escrita nos serviços desta clínica."
+   },
+   {
+    "file": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
+    "msg": "Nada foi removido: sem permissão de escrita nos horários desta clínica."
+   },
+   {
+    "file": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
+    "msg": "Nada foi removido: sem permissão de escrita nos serviços desta clínica."
+   },
+   {
+    "file": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
+    "msg": "Nenhuma clínica selecionada."
    },
    {
     "file": "src/components/colaborador-detalhes/ASOTab.tsx",
@@ -127494,6 +127586,10 @@
    {
     "file": "src/components/calculadoraRescisao/rescisaoView.ts",
     "text": "progressivos e a tabela não deve afirmar um percentual que o motor não usou."
+   },
+   {
+    "file": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
+    "text": "20260717185207 e não tinham nenhuma tela: o preço do exame, o prazo do"
    },
    {
     "file": "src/components/colaborador-detalhes/AfastamentosTab.tsx",
@@ -176703,6 +176799,18 @@
     "body": "v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });"
    },
    {
+    "file": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
+    "name": "invalidarServicos",
+    "params": "",
+    "body": "qc.invalidateQueries({ queryKey: ['clinica-servicos', clinicaId] });"
+   },
+   {
+    "file": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
+    "name": "invalidarHorarios",
+    "params": "",
+    "body": "qc.invalidateQueries({ queryKey: ['clinica-horarios', clinicaId] });"
+   },
+   {
     "file": "src/components/colaborador-detalhes/BeneficiosTab.tsx",
     "name": "formatCurrency",
     "params": "v: number | null",
@@ -186707,6 +186815,42 @@
    {
     "file": "src/components/__tests__/CascadeSaidaRapidaAnimacao.test.tsx",
     "name": "o perfil rápido fecha bem abaixo de 1 s e o padrão continua em 1,67 s"
+   },
+   {
+    "file": "src/components/__tests__/ClinicaServicosHorariosDialog.test.tsx",
+    "name": "ClinicaServicosHorariosDialog"
+   },
+   {
+    "file": "src/components/__tests__/ClinicaServicosHorariosDialog.test.tsx",
+    "name": "lista os serviços da clínica com preço e prazo"
+   },
+   {
+    "file": "src/components/__tests__/ClinicaServicosHorariosDialog.test.tsx",
+    "name": "insere serviço novo com preço numérico e ativo"
+   },
+   {
+    "file": "src/components/__tests__/ClinicaServicosHorariosDialog.test.tsx",
+    "name": "não envia nada quando o tipo de exame está vazio"
+   },
+   {
+    "file": "src/components/__tests__/ClinicaServicosHorariosDialog.test.tsx",
+    "name": "avisa quando a RLS não deixa inativar o serviço"
+   },
+   {
+    "file": "src/components/__tests__/ClinicaServicosHorariosDialog.test.tsx",
+    "name": "exibe os horários com a faixa de atendimento e a capacidade"
+   },
+   {
+    "file": "src/components/__tests__/ClinicaServicosHorariosDialog.test.tsx",
+    "name": "barra o horário cujo fechamento não é depois da abertura"
+   },
+   {
+    "file": "src/components/__tests__/ClinicaServicosHorariosDialog.test.tsx",
+    "name": "traduz a violação de unicidade da faixa de horário"
+   },
+   {
+    "file": "src/components/__tests__/ClinicaServicosHorariosDialog.test.tsx",
+    "name": "remove o horário depois da confirmação"
    },
    {
     "file": "src/components/__tests__/ColaboradorActiveFilterChips.test.tsx",
@@ -299512,6 +299656,25 @@
     "o perfil rápido fecha bem abaixo de 1 s e o padrão continua em 1,67 s"
    ]
   },
+  "src/components/__tests__/ClinicaServicosHorariosDialog.test.tsx": {
+   "path": "src/components/__tests__/ClinicaServicosHorariosDialog.test.tsx",
+   "lines": 191,
+   "is_test": true,
+   "rule_comments": [
+    "Sem preço nem prazo o banco guarda NULL: a tela mostra travessão, não 0."
+   ],
+   "tests": [
+    "ClinicaServicosHorariosDialog",
+    "lista os serviços da clínica com preço e prazo",
+    "insere serviço novo com preço numérico e ativo",
+    "não envia nada quando o tipo de exame está vazio",
+    "avisa quando a RLS não deixa inativar o serviço",
+    "exibe os horários com a faixa de atendimento e a capacidade",
+    "barra o horário cujo fechamento não é depois da abertura",
+    "traduz a violação de unicidade da faixa de horário",
+    "remove o horário depois da confirmação"
+   ]
+  },
   "src/components/__tests__/ColaboradorActiveFilterChips.test.tsx": {
    "path": "src/components/__tests__/ColaboradorActiveFilterChips.test.tsx",
    "lines": 71,
@@ -310752,6 +310915,109 @@
     "* Regra da casa: nenhum número é inventado. Cada linha do demonstrativo é um",
     "no modo demonstração (a consulta real projeta apenas `id, nome_completo`):",
     "progressivos e a tabela não deve afirmar um percentual que o motor não usou."
+   ]
+  },
+  "src/components/clinicas/ClinicaServicosHorariosDialog.tsx": {
+   "path": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
+   "lines": 492,
+   "exports": [
+    "interface ClinicaResumo",
+    "function ClinicaServicosHorariosDialog"
+   ],
+   "tables": [
+    {
+     "table": "clinicas_partners_servicos",
+     "op": "select"
+    },
+    {
+     "table": "clinicas_partners_horarios",
+     "op": "select"
+    },
+    {
+     "table": "clinicas_partners_servicos",
+     "op": "ref"
+    },
+    {
+     "table": "clinicas_partners_servicos",
+     "op": "select,update"
+    },
+    {
+     "table": "clinicas_partners_servicos",
+     "op": "delete,select"
+    },
+    {
+     "table": "clinicas_partners_horarios",
+     "op": "ref"
+    },
+    {
+     "table": "clinicas_partners_horarios",
+     "op": "select,update"
+    },
+    {
+     "table": "clinicas_partners_horarios",
+     "op": "delete,select"
+    }
+   ],
+   "table_cols": {
+    "clinicas_partners_servicos": [
+     "ativo",
+     "clinica_id",
+     "id",
+     "prazo_resultado_dias",
+     "preco",
+     "tipo_exame"
+    ],
+    "clinicas_partners_horarios": [
+     "ativo",
+     "capacidade_por_slot",
+     "clinica_id",
+     "dia_semana",
+     "hora_abertura",
+     "hora_fechamento",
+     "id",
+     "intervalo_slot_min"
+    ]
+   },
+   "errors": [
+    "Já existe uma faixa deste dia começando nesse horário.",
+    "Nada foi alterado: sem permissão de escrita nos horários desta clínica.",
+    "Nada foi alterado: sem permissão de escrita nos serviços desta clínica.",
+    "Nada foi removido: sem permissão de escrita nos horários desta clínica.",
+    "Nada foi removido: sem permissão de escrita nos serviços desta clínica.",
+    "Nenhuma clínica selecionada."
+   ],
+   "html_constraints": [
+    {
+     "field": "servico-preco",
+     "rules": "type=number, step=0.01, min=0"
+    },
+    {
+     "field": "servico-prazo",
+     "rules": "type=number, min=0"
+    },
+    {
+     "field": "horario-intervalo",
+     "rules": "type=number, min=1"
+    },
+    {
+     "field": "horario-capacidade",
+     "rules": "type=number, min=1"
+    }
+   ],
+   "rule_comments": [
+    "20260717185207 e não tinham nenhuma tela: o preço do exame, o prazo do"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidarServicos",
+     "params": "",
+     "body": "qc.invalidateQueries({ queryKey: ['clinica-servicos', clinicaId] });"
+    },
+    {
+     "name": "invalidarHorarios",
+     "params": "",
+     "body": "qc.invalidateQueries({ queryKey: ['clinica-horarios', clinicaId] });"
+    }
    ]
   },
   "src/components/colaborador-detalhes/ASOTab.tsx": {
@@ -339818,7 +340084,7 @@
   },
   "src/pages/AdminClinicasPartnersPage.tsx": {
    "path": "src/pages/AdminClinicasPartnersPage.tsx",
-   "lines": 492,
+   "lines": 510,
    "exports": [
     "function AdminClinicasPartnersPage"
    ],
@@ -379146,10 +379412,21 @@
   }
  },
  "git": {
-  "sha": "0d6d478012942cd42d1b61f51971aaa6f2fad8f5",
+  "sha": "c55df07f7be8b295c546a9735dbd9ba0a2d5a5a3",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "c55df07",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(clínicas): serviços e horários da clínica parceira pela tela (#1020)",
+    "files": [
+     "src/components/__tests__/ClinicaServicosHorariosDialog.test.tsx",
+     "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
+     "src/pages/AdminClinicasPartnersPage.tsx"
+    ]
+   },
    {
     "sha": "0d6d478",
     "date": "2026-12-06",
@@ -380479,15 +380756,6 @@
      "docs/auditoria/RECONFERENCIA_2026-12-05/README.md",
      "docs/auditoria/RECONFERENCIA_2026-12-05/reconferencia.csv"
     ]
-   },
-   {
-    "sha": "87a9ebb",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "chore(ci): abre folga no orçamento de bundle (+1 KB) após etapas 309/310/313 e demais (#971)",
-    "files": [
-     "scripts/.bundle-budget.json"
-    ]
    }
   ],
   "hot_files": [
@@ -380496,8 +380764,8 @@
     4
    ],
    [
-    "scripts/.bundle-budget.json",
-    3
+    "src/pages/AdminClinicasPartnersPage.tsx",
+    2
    ],
    [
     "src/pages/ObrigacoesFiscaisPage.tsx",
@@ -380509,6 +380777,10 @@
    ],
    [
     "src/pages/LGPDPage.tsx",
+    2
+   ],
+   [
+    "scripts/.bundle-budget.json",
     2
    ],
    [
@@ -380565,10 +380837,6 @@
    ],
    [
     ".github/workflows/canonical-migrations.yml",
-    2
-   ],
-   [
-    "src/components/__tests__/PdiDerivacoes.test.tsx",
     2
    ]
   ]

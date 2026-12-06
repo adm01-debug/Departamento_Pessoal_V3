@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0d6d478012942cd42d1b61f51971aaa6f2fad8f5",
+  "commit": "c55df07f7be8b295c546a9735dbd9ba0a2d5a5a3",
   "branch": "main",
-  "data_commit": "2026-12-06T06:47:10-03:00",
+  "data_commit": "2026-12-06T07:19:19-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "c55df07",
+    "data": "2026-12-06",
+    "assunto": "feat(clínicas): serviços e horários da clínica parceira pela tela (#1020)"
+   },
    {
     "sha": "0d6d478",
     "data": "2026-12-06",
@@ -126,18 +131,13 @@
     "sha": "4582a86",
     "data": "2026-12-05",
     "assunto": "feat(ui): troca os window.confirm restantes pelo ConfirmDialog (#980)"
-   },
-   {
-    "sha": "0755abf",
-    "data": "2026-12-05",
-    "assunto": "fix(test): await no getQueueSize pos-WebCrypto (#975) (#981)"
    }
   ],
-  "arquivos_mudados_7d": 1189,
+  "arquivos_mudados_7d": 1191,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 455
+    "mudancas": 456
    },
    {
     "pasta": "src/services/__tests__",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4899,
-  "arquivos_codigo": 2767,
-  "linhas_codigo": 541259,
+  "arquivos_total": 4901,
+  "arquivos_codigo": 2769,
+  "linhas_codigo": 541960,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 105,
-  "modulos": 93,
-  "componentes": 740,
+  "modulos": 94,
+  "componentes": 741,
   "hooks": 140,
   "edge_functions": 71,
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1031,
+  "testes": 1032,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1252,
-   "linhas": 242582
+   "arquivos": 1254,
+   "linhas": 243265
   },
   "src/constants": {
    "arquivos": 7,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 165,
-   "linhas": 56393
+   "linhas": 56411
   },
   "src/providers": {
    "arquivos": 6,
@@ -1507,7 +1507,7 @@
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 33,
-  "arquivos_acima_500_linhas": 147
+  "arquivos_acima_500_linhas": 148
  },
  "todos": [
   {

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 740,
+ "total": 741,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -1677,6 +1677,24 @@
    "edges": [],
    "usado_por": 0,
    "orfao": true
+  },
+  {
+   "arquivo": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
+   "exports": [
+    "ClinicaResumo",
+    "ClinicaServicosHorariosDialog"
+   ],
+   "export_default": null,
+   "linhas": 492,
+   "dominio": "components/clinicas",
+   "hooks_locais": [],
+   "tabelas": [
+    "clinicas_partners_horarios",
+    "clinicas_partners_servicos"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
   },
   {
    "arquivo": "src/components/colaborador-detalhes/AfastamentosTab.tsx",
@@ -8838,7 +8856,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 256,
+   "usado_por": 257,
    "orfao": false
   },
   {
@@ -8853,7 +8871,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 432,
+   "usado_por": 433,
    "orfao": false
   },
   {
@@ -9029,7 +9047,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 56,
+   "usado_por": 57,
    "orfao": false
   },
   {
@@ -9137,7 +9155,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 175,
+   "usado_por": 176,
    "orfao": false
   },
   {
@@ -9294,7 +9312,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 199,
+   "usado_por": 200,
    "orfao": false
   },
   {
@@ -9308,7 +9326,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 174,
+   "usado_por": 175,
    "orfao": false
   },
   {
@@ -9517,7 +9535,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 154,
+   "usado_por": 155,
    "orfao": false
   },
   {
@@ -9759,7 +9777,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 127,
+   "usado_por": 128,
    "orfao": false
   },
   {
@@ -9776,7 +9794,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 52,
+   "usado_por": 53,
    "orfao": false
   },
   {
@@ -10093,7 +10111,7 @@
     "AdminClinicasPartnersPage"
    ],
    "export_default": "AdminClinicasPartnersPage",
-   "linhas": 492,
+   "linhas": 510,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"

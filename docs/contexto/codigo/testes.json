@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1031,
+ "total": 1032,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 983
+  "unit": 984
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 858
+   "arquivos": 859
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1346,6 +1346,15 @@
     "src/components/ponto/centralAuditoria.ts"
    ],
    "casos": 26
+  },
+  {
+   "arquivo": "src/components/__tests__/ClinicaServicosHorariosDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 191,
+   "testa": [
+    "src/components/clinicas/ClinicaServicosHorariosDialog.tsx"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/components/__tests__/CNABDialog.test.tsx",
@@ -9699,6 +9708,7 @@
   "src/components/beneficios/BeneficiosDashboard.tsx": 1,
   "src/components/calculadoraRescisao/FormularioRescisao.tsx": 1,
   "src/components/calculadoraRescisao/rescisaoView.ts": 1,
+  "src/components/clinicas/ClinicaServicosHorariosDialog.tsx": 1,
   "src/components/colaborador-detalhes/ASOTab.tsx": 1,
   "src/components/colaborador-detalhes/AfastamentosTab.tsx": 1,
   "src/components/colaborador-detalhes/AnotacoesTab.tsx": 1,

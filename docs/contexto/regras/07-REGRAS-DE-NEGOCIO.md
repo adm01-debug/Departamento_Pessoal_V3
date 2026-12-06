@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0d6d478012` · branch `main` · 2026-12-06 09:53 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c55df07f7b` · branch `main` · 2026-12-06 10:21 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2665,6 +2665,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `novo-ciclo-inicio` | type=date | `src/components/avaliacao/NovoCicloDialog.tsx` |
 | `novo-ciclo-fim` | type=date | `src/components/avaliacao/NovoCicloDialog.tsx` |
 | `novo-pdi-prazo` | type=date | `src/components/avaliacao/NovoPdiDialog.tsx` |
+| `servico-preco` | type=number, step=0.01, min=0 | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
+| `servico-prazo` | type=number, min=0 | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
+| `horario-intervalo` | type=number, min=1 | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
+| `horario-capacidade` | type=number, min=1 | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
 | `saldo-fgts` | type=number, min=0, step=0.01 | `src/components/desligamentos/DesligamentoDetailSheet.tsx` |
 | `dias-aviso` | type=number, min=0, max=30 | `src/components/desligamentos/DesligamentoDetailSheet.tsx` |
 | `data-fim-contrato` | type=date | `src/components/desligamentos/DesligamentoDetailSheet.tsx` |
@@ -3214,6 +3218,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **formatCurrency(v: number)** — `src/components/beneficios/BeneficiosDashboard.tsx`
   ```
   v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+  ```
+- **invalidarServicos()** — `src/components/clinicas/ClinicaServicosHorariosDialog.tsx`
+  ```
+  qc.invalidateQueries({ queryKey: ['clinica-servicos', clinicaId] });
+  ```
+- **invalidarHorarios()** — `src/components/clinicas/ClinicaServicosHorariosDialog.tsx`
+  ```
+  qc.invalidateQueries({ queryKey: ['clinica-horarios', clinicaId] });
   ```
 - **formatCurrency(v: number | null)** — `src/components/colaborador-detalhes/BeneficiosTab.tsx`
   ```
@@ -5696,6 +5708,12 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | transicao_invalida | `src/components/avaliacao/servicoDemo.ts` |
 | Não foi possível copiar o lançamento | `src/components/banco-horas/ExtratoBancoHoras.tsx` |
 | Nenhum lançamento para exportar neste recorte | `src/components/banco-horas/exportarBancoHoras.ts` |
+| Já existe uma faixa deste dia começando nesse horário. | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
+| Nada foi alterado: sem permissão de escrita nos horários desta clínica. | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
+| Nada foi alterado: sem permissão de escrita nos serviços desta clínica. | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
+| Nada foi removido: sem permissão de escrita nos horários desta clínica. | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
+| Nada foi removido: sem permissão de escrita nos serviços desta clínica. | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
+| Nenhuma clínica selecionada. | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
 | Data do exame é obrigatória | `src/components/colaborador-detalhes/ASOTab.tsx` |
 | Erro ao registrar ASO | `src/components/colaborador-detalhes/ASOTab.tsx` |
 | Tipo é obrigatório | `src/components/colaborador-detalhes/ASOTab.tsx` |
@@ -5826,13 +5844,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Foto não enviada — o ponto foi registrado sem foto. | `src/components/ponto/PontoClockRegister.tsx` |
 | Ponto registrado em modo OFFLINE. Será sincronizado quando a conexão voltar. | `src/components/ponto/PontoClockRegister.tsx` |
 | ${inc.colaborador} não tem login vinculado; não é possível enviar a cobrança. | `src/components/ponto/PontoInconsistencyPanel.tsx` |
-| Registro de ponto sem empresa vinculada. | `src/components/ponto/PontoInconsistencyPanel.tsx` |
-| Sem permissão para aprovar este registro. | `src/components/ponto/PontoInconsistencyPanel.tsx` |
-| Sessão expirada. Entre novamente. | `src/components/ponto/PontoInconsistencyPanel.tsx` |
-| >         <p className= | `src/components/ponto/relogio/JustificativasRelogioTab.tsx` |
-| Não foi possível salvar: ${mensagemErro(err)} | `src/components/ponto/relogio/JustificativasRelogioTab.tsx` |
-| >       <p className= | `src/components/ponto/relogio/RelogiosPanel.tsx` |
-| … +827 linhas — lista completa em `context.json` | |
+| … +833 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5909,7 +5921,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11588 testes em 984 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11597 testes em 985 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6213,7 +6225,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
 | `src/utils/__tests__/rescisaoPDF.test.ts` | 12 | gerarPDFRescisao · carimba data, motor e assinatura do cálculo no TRCT · declara motor e assinatura ausentes em vez de omitir o carimbo · creates a jsPDF instance and saves the PDF … |
 | `src/utils/importacao/__tests__/excelDownload.test.ts` | 12 | XLSX_MIME · is the correct OOXML MIME type · downloadWorkbook · calls writeBuffer and creates object URL … |
-| … +684 linhas — lista completa em `context.json` | | |
+| … +685 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6588,4 +6600,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Por que a decisão NÃO pode ser executada (texto pronto; `null` = pode). */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | ─── Ações: UMA regra para lista, fila e modal ───────────────────────────── */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | * Por que não pode (texto exibido no `title` do controle). */ | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1316 linhas — lista completa em `context.json` | |
+| … +1317 linhas — lista completa em `context.json` | |

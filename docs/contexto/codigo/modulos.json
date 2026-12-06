@@ -211,7 +211,7 @@
   {
    "modulo": "components/__tests__",
    "arquivos": 0,
-   "testes": 362,
+   "testes": 363,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -1248,6 +1248,58 @@
     "date-fns",
     "framer-motion",
     "lucide-react"
+   ]
+  },
+  {
+   "modulo": "components/clinicas",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 492,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [
+    "clinicas_partners_horarios",
+    "clinicas_partners_servicos"
+   ],
+   "rpcs": [
+    "log_frontend_error"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "clinicas_partners_horarios",
+     "clinicas_partners_servicos"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "integrations/supabase",
+    "schemas",
+    "utils"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react",
+    "sonner"
    ]
   },
   {
@@ -7720,6 +7772,7 @@
     "components/banco-horas",
     "components/beneficios",
     "components/calculadoraRescisao",
+    "components/clinicas",
     "components/colaborador-detalhes",
     "components/colaboradores",
     "components/contratacao",
@@ -9316,6 +9369,7 @@
     "components/afastamentos",
     "components/avaliacao",
     "components/beneficios",
+    "components/clinicas",
     "components/colaborador-detalhes",
     "components/contratacao",
     "components/dashboard",
@@ -9570,7 +9624,7 @@
    "modulo": "pages",
    "arquivos": 117,
    "testes": 0,
-   "linhas": 49158,
+   "linhas": 49176,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -10133,6 +10187,8 @@
     "ciclos_avaliacao",
     "cid10",
     "clinicas_partners",
+    "clinicas_partners_horarios",
+    "clinicas_partners_servicos",
     "cnab_configuracoes",
     "cnab_itens",
     "cnab_remessas",
@@ -10709,6 +10765,7 @@
     "components/avaliacao",
     "components/banco-horas",
     "components/beneficios",
+    "components/clinicas",
     "components/colaborador-detalhes",
     "components/colaboradores",
     "components/contratacao",
@@ -10917,6 +10974,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/clinicas",
     "components/dashboard",
     "components/ferias",
     "components/folha",
@@ -12285,6 +12343,7 @@
     "components/avaliacao",
     "components/banco-horas",
     "components/calculadoraRescisao",
+    "components/clinicas",
     "components/colaborador-detalhes",
     "components/colaboradores",
     "components/convenios",

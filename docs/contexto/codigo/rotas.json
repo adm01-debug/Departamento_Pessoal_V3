@@ -819,6 +819,8 @@
    ],
    "tabelas": [
     "clinicas_partners",
+    "clinicas_partners_horarios",
+    "clinicas_partners_servicos",
     "empresas",
     "ferias",
     "notificacoes",
@@ -885,7 +887,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 89
+   "arquivos_puxados": 91
   },
   {
    "protegida": true,
