@@ -2,9 +2,12 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
-import { AlertTriangle, Clock, CheckCircle2, Link2, RefreshCw, Inbox } from 'lucide-react';
+import { useState } from 'react';
+import { AlertTriangle, CalendarClock, Clock, CheckCircle2, Link2, RefreshCw, Inbox } from 'lucide-react';
 import { useContratosVencendo, type SeveridadeContrato } from '@/hooks/useContratosVencendo';
-import { TIPO_CONTRATO_LABELS, type TipoContrato } from '@/services/contratoTemplateService';
+import { LIMITE_DIAS_CONTRATO, TIPO_CONTRATO_LABELS, type TipoContrato } from '@/services/contratoTemplateService';
+import { ProrrogarContratoDialog } from '@/components/contratos/ProrrogarContratoDialog';
+import type { ContratoVencendoRow } from '@/hooks/useContratosVencendo';
 
 const SEV_BADGE: Record<SeveridadeContrato, { label: string; variant: 'destructive' | 'secondary' | 'outline' | 'default' }> = {
   vencido: { label: 'Vencido', variant: 'destructive' },
@@ -21,7 +24,8 @@ function fmtDias(d: number): string {
 }
 
 export function ContratosVencendoPanel() {
-  const { contratos, resumo, isLoading, isError, refetch, gerarLink } = useContratosVencendo();
+  const { contratos, resumo, isLoading, isError, refetch, gerarLink, prorrogar } = useContratosVencendo();
+  const [prorrogando, setProrrogando] = useState<ContratoVencendoRow | null>(null);
 
   return (
     <Card>
@@ -78,6 +82,9 @@ export function ContratosVencendoPanel() {
               const sev = SEV_BADGE[c.severidade];
               const tipoLabel = TIPO_CONTRATO_LABELS[c.tipo_contrato as TipoContrato] ?? c.tipo_contrato;
               const podeGerarLink = c.status !== 'assinado' && c.status !== 'cancelado';
+              // Prorrogar só o que tem prazo legal e ainda não foi prorrogado (CLT art. 451).
+              const podeProrrogar =
+                !c.prorrogado && !!LIMITE_DIAS_CONTRATO[c.tipo_contrato as TipoContrato] && c.status !== 'cancelado';
               return (
                 <li key={c.id} className="p-3 flex flex-col md:flex-row md:items-center gap-3">
                   <div className="flex-1 min-w-0">
@@ -93,22 +100,49 @@ export function ContratosVencendoPanel() {
                       </span>
                     </p>
                   </div>
-                  {podeGerarLink && (
-                    <Button
-                      size="sm"
-                      variant="secondary"
-                      onClick={() => gerarLink.mutate(c.id)}
-                      disabled={gerarLink.isPending}
-                    >
-                      <Link2 className="h-4 w-4 mr-1" />
-                      Link de assinatura
-                    </Button>
-                  )}
+                  <div className="flex flex-wrap gap-2">
+                    {podeGerarLink && (
+                      <Button
+                        size="sm"
+                        variant="secondary"
+                        onClick={() => gerarLink.mutate(c.id)}
+                        disabled={gerarLink.isPending}
+                      >
+                        <Link2 className="h-4 w-4 mr-1" />
+                        Link de assinatura
+                      </Button>
+                    )}
+                    {podeProrrogar && (
+                      <Button
+                        size="sm"
+                        variant="outline"
+                        aria-label={`Prorrogar ${c.template_nome}`}
+                        onClick={() => setProrrogando(c)}
+                        disabled={prorrogar.isPending}
+                      >
+                        <CalendarClock className="h-4 w-4 mr-1" />
+                        Prorrogar
+                      </Button>
+                    )}
+                  </div>
                 </li>
               );
             })}
           </ul>
         )}
+
+        <ProrrogarContratoDialog
+          contrato={prorrogando}
+          pendente={prorrogar.isPending}
+          onFechar={() => setProrrogando(null)}
+          onConfirmar={(novaDataFim) => {
+            if (!prorrogando) return;
+            prorrogar.mutate(
+              { contratoId: prorrogando.id, novaDataFim },
+              { onSuccess: () => setProrrogando(null) }
+            );
+          }}
+        />
       </CardContent>
     </Card>
   );

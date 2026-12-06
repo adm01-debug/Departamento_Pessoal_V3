@@ -23,7 +23,11 @@ Object.defineProperty(window, 'location', {
   writable: true,
 });
 
-import { contratoTemplateService } from '../contratoTemplateService';
+import {
+  contratoTemplateService,
+  duracaoDiasContrato,
+  motivoProrrogacaoInvalida,
+} from '../contratoTemplateService';
 
 const EMPRESA_ID = 'emp-1';
 
@@ -271,5 +275,110 @@ describe('contratoTemplateService.listarEventos', () => {
     makeListChain(null as never);
     const result = await contratoTemplateService.listarEventos('c-1');
     expect(result).toEqual([]);
+  });
+});
+
+// ─── Prorrogação (CLT art. 445/451) ──────────────────────────────────────────
+
+/** Chain de UPDATE que termina em `.select('id')`, como `prorrogar` usa. */
+function makeUpdateChain(data: { id: string }[] | null, error: { message: string } | null = null) {
+  const selectFn = vi.fn().mockResolvedValue({ data, error });
+  const chain: Record<string, unknown> = { select: selectFn };
+  const eqFn = vi.fn().mockReturnValue(chain);
+  chain.eq = eqFn;
+  const updateFn = vi.fn().mockReturnValue(chain);
+  mockFrom.mockReturnValue({ update: updateFn });
+  return { updateFn, eqFn, selectFn };
+}
+
+describe('duracaoDiasContrato', () => {
+  it('conta o primeiro e o último dia', () => {
+    expect(duracaoDiasContrato('2026-01-01', '2026-02-14')).toBe(45);
+    expect(duracaoDiasContrato('2026-01-01', '2026-03-31')).toBe(90);
+  });
+
+  it('devolve null em data inválida', () => {
+    expect(duracaoDiasContrato('', '2026-03-31')).toBeNull();
+  });
+});
+
+describe('motivoProrrogacaoInvalida', () => {
+  const base = {
+    tipoContrato: 'clt_experiencia',
+    dataInicio: '2026-01-01',
+    dataFimAtual: '2026-02-14',
+    novaDataFim: '2026-03-31',
+    prorrogado: false,
+  };
+
+  it('libera a prorrogação de 45+45 dentro do limite', () => {
+    expect(motivoProrrogacaoInvalida(base)).toBeNull();
+  });
+
+  it('bloqueia a segunda prorrogação (art. 451)', () => {
+    expect(motivoProrrogacaoInvalida({ ...base, prorrogado: true })).toMatch(/art\. 451/);
+  });
+
+  it('bloqueia quando a duração total passa de 90 dias na experiência', () => {
+    const motivo = motivoProrrogacaoInvalida({ ...base, novaDataFim: '2026-04-30' });
+    expect(motivo).toMatch(/120 dias/);
+    expect(motivo).toMatch(/90 dias no total/);
+  });
+
+  it('bloqueia data igual ou anterior à atual', () => {
+    expect(motivoProrrogacaoInvalida({ ...base, novaDataFim: '2026-02-14' })).toMatch(/precisa ser depois/);
+    expect(motivoProrrogacaoInvalida({ ...base, novaDataFim: '2026-01-20' })).toMatch(/precisa ser depois/);
+  });
+
+  it('bloqueia tipo sem prazo', () => {
+    expect(motivoProrrogacaoInvalida({ ...base, tipoContrato: 'clt_indeterminado' })).toMatch(/não tem prazo/);
+  });
+
+  it('exige a nova data', () => {
+    expect(motivoProrrogacaoInvalida({ ...base, novaDataFim: '' })).toMatch(/Informe a nova data/);
+  });
+
+  it('aceita 2 anos em prazo determinado', () => {
+    expect(
+      motivoProrrogacaoInvalida({
+        ...base,
+        tipoContrato: 'clt_determinado',
+        dataFimAtual: '2026-06-30',
+        novaDataFim: '2027-12-31',
+      })
+    ).toBeNull();
+  });
+});
+
+describe('contratoTemplateService.prorrogar', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('grava data_fim e prorrogado, filtrando empresa e prorrogado=false', async () => {
+    const { updateFn, eqFn } = makeUpdateChain([{ id: 'cg-1' }]);
+    await contratoTemplateService.prorrogar({
+      contratoId: 'cg-1',
+      empresaId: EMPRESA_ID,
+      novaDataFim: '2026-03-31',
+    });
+    expect(updateFn).toHaveBeenCalledWith({ data_fim: '2026-03-31', prorrogado: true });
+    expect(eqFn).toHaveBeenCalledWith('id', 'cg-1');
+    expect(eqFn).toHaveBeenCalledWith('empresa_id', EMPRESA_ID);
+    expect(eqFn).toHaveBeenCalledWith('prorrogado', false);
+  });
+
+  it('falha quando nada foi prorrogado', async () => {
+    makeUpdateChain([]);
+    await expect(
+      contratoTemplateService.prorrogar({ contratoId: 'cg-1', empresaId: EMPRESA_ID, novaDataFim: '2026-03-31' })
+    ).rejects.toThrow(/Nada foi prorrogado/);
+  });
+
+  it('exige empresa_id', async () => {
+    makeUpdateChain([{ id: 'cg-1' }]);
+    await expect(
+      contratoTemplateService.prorrogar({ contratoId: 'cg-1', empresaId: '', novaDataFim: '2026-03-31' })
+    ).rejects.toThrow(/empresa_id/);
   });
 });
