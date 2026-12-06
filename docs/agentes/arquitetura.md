@@ -105,6 +105,20 @@ Código: `supabase/functions/external-db-bridge/index.ts` + `_shared/validation.
 CSP, HSTS, COOP/CORP, Permissions-Policy e `X-Robots-Tag: noindex` em `vercel.json`; equivalente para Docker
 em `nginx.conf`. Mudanças nesses arquivos exigem code owner.
 
+## Teto de linhas do PostgREST
+
+**`max_rows = 1000`** — medido em 07/12/2026 no projeto canônico `frjbfeamybqsejlvmqbl` pela API de
+configuração (`GET /v1/projects/{ref}/postgrest`). O PostgREST corta a resposta nesse número **sem avisar e
+sem erro**, então uma leitura que cresce com o número de colaboradores nunca pode depender dele.
+
+O parâmetro não aparece em `pg_settings` (é configuração do serviço, não do Postgres), por isso `SHOW
+pgrst.db_max_rows` falha e `SELECT ... FROM pg_settings WHERE name ILIKE '%pgrst%'` volta vazio — isso
+**não** significa "sem teto".
+
+Regra para código novo: ou pagina até o fim (padrão `lerCatalogo` em
+`supabase/functions/ingest-ponto-rep/index.ts`), ou declara `.range()` explícito e trata a continuação.
+Não altere o teto para "resolver" uma consulta: isso mascara o defeito e troca o corte por timeout.
+
 ## Comandos úteis
 
 ```bash
