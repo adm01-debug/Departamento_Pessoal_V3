@@ -17,6 +17,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { lgpdService } from '@/services/lgpdService';
+import { TrilhaAcessoPiiTab } from '@/components/lgpd/TrilhaAcessoPiiTab';
 import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
@@ -33,6 +34,7 @@ import {
   Database,
   Eye,
   Clock,
+  Fingerprint,
 } from 'lucide-react';
 
 const statusColors: Record<string, string> = {
@@ -323,6 +325,10 @@ export default function LGPDPage() {
             <TabsTrigger value="conformidade" className="rounded-lg font-body">
               <Eye className="mr-1 h-4 w-4" />
               Conformidade
+            </TabsTrigger>
+            <TabsTrigger value="trilha" className="rounded-lg font-body">
+              <Fingerprint className="mr-1 h-4 w-4" />
+              Trilha de acesso
             </TabsTrigger>
           </TabsList>
 
@@ -618,6 +624,11 @@ export default function LGPDPage() {
                 </CardContent>
               </Card>
             </div>
+          </TabsContent>
+
+          {/* Trilha de acesso a PII (art. 37) */}
+          <TabsContent value="trilha">
+            <TrilhaAcessoPiiTab />
           </TabsContent>
         </Tabs>
       </PageLayout>

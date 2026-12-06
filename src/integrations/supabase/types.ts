@@ -15157,6 +15157,45 @@ export type Database = {
           },
         ]
       }
+      pii_access_logs: {
+        Row: {
+          acao: string
+          created_at: string
+          empresa_id: string
+          id: string
+          ip: string | null
+          registro_count: number
+          registro_id: string | null
+          tabela: string
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          acao?: string
+          created_at?: string
+          empresa_id: string
+          id?: string
+          ip?: string | null
+          registro_count?: number
+          registro_id?: string | null
+          tabela: string
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          acao?: string
+          created_at?: string
+          empresa_id?: string
+          id?: string
+          ip?: string | null
+          registro_count?: number
+          registro_id?: string | null
+          tabela?: string
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       pix_itens: {
         Row: {
           chave_pix: string
@@ -23045,6 +23084,19 @@ export type Database = {
           rows: number | null
           stddev_ms: number | null
           total_ms: number | null
+        }
+        Relationships: []
+      }
+      v_pii_access_suspeitos: {
+        Row: {
+          acao: string | null
+          empresa_id: string | null
+          janela: string | null
+          tabela: string | null
+          total_eventos: number | null
+          total_registros: number | null
+          ultimo_evento: string | null
+          user_id: string | null
         }
         Relationships: []
       }
