@@ -42,7 +42,9 @@ function toPayload(d: typeof FORM_VAZIO) {
       beneficiario: d.beneficiario,
       cpf_beneficiario: d.cpf_beneficiario || null,
       tipo: d.tipo,
-      percentual: d.percentual ? Number(d.percentual) : null,
+      // Item beneficios-0156: o banco não tem CHECK em `percentual`; a tela
+      // limitava nada e dava para gravar 1100%.
+      percentual: d.percentual ? Math.min(Math.max(Number(d.percentual), 0), 100) : null,
       valor_fixo: d.valor_fixo ? Number(d.valor_fixo) : null,
       banco: d.banco || null,
       agencia: d.agencia || null,
@@ -225,6 +227,9 @@ export default function PensoesPage() {
                     <Label>Percentual (%)</Label>
                     <Input
                       type="number"
+                      min={0}
+                      max={100}
+                      step="0.01"
                       value={form.percentual}
                       onChange={(e) => setForm((p) => ({ ...p, percentual: e.target.value }))}
                     />

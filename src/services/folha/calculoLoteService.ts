@@ -3,12 +3,15 @@ import type { Json, TablesInsert } from '@/integrations/supabase/types';
 import { folhaCalc } from '@/utils/folhaCalc';
 import { SALARIO_FAMILIA_TETO, SALARIO_FAMILIA_VALOR } from '@/calculators/tabelas';
 import { toast } from 'sonner';
+import { ajustarHeAprovadaNoPonto } from '@/services/horasExtrasFolha';
+import type { AjusteHeFolha, SolicitacaoHeAprovada } from '@/services/horasExtrasFolha';
 import { pontoIntegracaoUtils } from '@/utils/folha/pontoIntegracaoUtils';
 import { safeErrorMessage } from '@/utils/safeError';
 import { formatDateLocalISO } from '@/utils/dateLocal';
 import { loggerService } from '../loggerService';
 import { folhaSchema } from '@/schemas/folha';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
+import { feriadoService } from '@/services/feriadoService';
 
 export interface BatchProgress {
   total: number;
@@ -22,6 +25,17 @@ interface EventoFolha {
   descricao: string;
   tipo: 'provento' | 'desconto';
   valor: number;
+}
+
+interface RegistroPontoFolha {
+  colaborador_id: string;
+  data: string;
+  horas_extras: string | null;
+  horas_extras_50: string | null;
+  horas_extras_100: string | null;
+  horas_noturnas: string | null;
+  he_banco_horas: string | null;
+  horas_falta: string | null;
 }
 
 interface ColaboradorFolha {
@@ -186,16 +200,11 @@ export const calculoLoteService = {
       // DSR real da competência: domingos + feriados (empresa ou nacionais)
       // dentro do mês — antes era a constante 26/4 para qualquer mês.
       // Sem .or(): o bridge não aceita — filtra empresa/global no cliente.
-      const { data: feriadosMes } = await supabase
-        .from('feriados')
-        .select('data, empresa_id')
-        .gte('data', dataInicio)
-        .lte('data', dataFim);
+      // ponto-jorn-0023: mesma regra da tela de feriados, agora num serviço só.
+      const feriadosMes = await feriadoService.listarNoPeriodo(empresaId, dataInicio, dataFim);
       const diasNoMes = Number(dataFim.slice(8, 10));
       // Set único de datas DSR — feriado em domingo conta uma vez só.
-      const dsrDatas = new Set<string>(
-        (feriadosMes ?? []).filter((f) => f.empresa_id === null || f.empresa_id === empresaId).map((f) => f.data)
-      );
+      const dsrDatas = new Set<string>(feriadosMes);
       for (let d = 1; d <= diasNoMes; d++) {
         const dt = new Date(Number(ano), Number(mes) - 1, d);
         if (dt.getDay() === 0) dsrDatas.add(formatDateLocalISO(dt));
@@ -248,6 +257,36 @@ export const calculoLoteService = {
         adiantamentosPorColaborador.set(a.colaborador_id, lista);
       }
 
+      const idsColaboradores = colaboradores.map((c) => c.id);
+      // folha-paga-0328: uma única query de ponto para a competência inteira.
+      // Antes era uma query por colaborador dentro do laço (N+1).
+      const { data: pontoRows } = await supabase
+        .from('registros_ponto')
+        .select(
+          'colaborador_id, data, horas_extras, horas_extras_50, horas_extras_100, horas_noturnas, he_banco_horas, horas_falta'
+        )
+        .in('colaborador_id', idsColaboradores)
+        .eq('aprovado', true)
+        .gte('data', dataInicio)
+        .lte('data', dataFim);
+
+      // ponto-jorn-0021: HE aprovada pelo gestor que o espelho do dia nao
+      // registrava. Mesma competencia, uma query para o lote inteiro.
+      const { data: heAprovadaRows } = await supabase
+        .from('solicitacoes_hora_extra')
+        .select('colaborador_id, data, horas_solicitadas')
+        .in('colaborador_id', idsColaboradores)
+        .eq('status', 'aprovada')
+        .gte('data', dataInicio)
+        .lte('data', dataFim);
+
+      const pontoPorColaborador = new Map<string, RegistroPontoFolha[]>();
+      for (const r of (pontoRows ?? []) as unknown as RegistroPontoFolha[]) {
+        const lista = pontoPorColaborador.get(r.colaborador_id) ?? [];
+        lista.push(r);
+        pontoPorColaborador.set(r.colaborador_id, lista);
+      }
+
       const progress: BatchProgress = {
         total: colaboradores.length,
         current: 0,
@@ -283,35 +322,53 @@ export const calculoLoteService = {
           const jornada = Number.isFinite(jornadaInformada) && jornadaInformada > 0 ? jornadaInformada : 220;
 
           // 3.1 Integrar dados de PONTO ELETRÔNICO (Horas Extras e Faltas Aprovadas)
-          const { data: registrosPonto } = await supabase
-            .from('registros_ponto')
-            .select('horas_extras, horas_extras_50, horas_extras_100, horas_noturnas, he_banco_horas, horas_falta')
-            .eq('colaborador_id', colab.id)
-            .eq('aprovado', true)
-            .gte('data', dataInicio)
-            .lte('data', dataFim);
+          const registrosPonto = pontoPorColaborador.get(colab.id) ?? [];
 
           let totalHE = 0;
           let totalHE100 = 0;
           let totalNoturno = 0;
           let totalFaltas = 0;
 
-          if (registrosPonto) {
+          {
+            const porDia = new Map<string, AjusteHeFolha>();
             registrosPonto.forEach((r) => {
               // Legado = colunas novas NULL (escritas antes da onda 5): o total
               // vira HE 50% como antes. Registro novo sempre grava '00:00' nas
               // parcelas — zero explícito NÃO é legado; se fosse, horas já
               // enviadas ao banco seriam pagas de novo via horas_extras.
               const legado = r.horas_extras_50 === null && r.horas_extras_100 === null && r.he_banco_horas === null;
-              if (legado) {
-                totalHE += pontoIntegracaoUtils.intervalToDecimal(r.horas_extras);
-              } else {
-                totalHE += pontoIntegracaoUtils.intervalToDecimal(r.horas_extras_50);
+              const extra50 = legado
+                ? pontoIntegracaoUtils.intervalToDecimal(r.horas_extras)
+                : pontoIntegracaoUtils.intervalToDecimal(r.horas_extras_50);
+              if (!legado) {
                 totalHE100 += pontoIntegracaoUtils.intervalToDecimal(r.horas_extras_100);
               }
+              const falta = pontoIntegracaoUtils.intervalToDecimal(r.horas_falta);
+              porDia.set(r.data, {
+                extra50: (porDia.get(r.data)?.extra50 ?? 0) + extra50,
+                falta: (porDia.get(r.data)?.falta ?? 0) + falta,
+              });
               totalNoturno += pontoIntegracaoUtils.intervalToDecimal(r.horas_noturnas);
-              totalFaltas += pontoIntegracaoUtils.intervalToDecimal(r.horas_falta);
             });
+
+            const ajustado = ajustarHeAprovadaNoPonto(
+              ((heAprovadaRows ?? []) as unknown as SolicitacaoHeAprovada[]).filter(
+                (h) => h.colaborador_id === colab.id,
+              ),
+              porDia,
+            );
+            for (const [chaveDia, valores] of ajustado) {
+              if (chaveDia.startsWith(`${colab.id}|`)) {
+                totalHE += valores.extra50;
+                totalFaltas += valores.falta;
+              }
+            }
+            for (const [dia, valores] of porDia) {
+              if (!ajustado.has(`${colab.id}|${dia}`)) {
+                totalHE += valores.extra50;
+                totalFaltas += valores.falta;
+              }
+            }
           }
 
           // 3.2 Buscar Benefícios Ativos (Vale Transporte / Vale Alimentação / Refeição)

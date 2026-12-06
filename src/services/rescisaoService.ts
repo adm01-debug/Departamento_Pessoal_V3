@@ -8,13 +8,7 @@ import { vinculoService } from './vinculoService';
 import type { Tables } from '@/integrations/supabase/database.types';
 import { validateTablePayload } from '@/schemas/validate';
 import { DESLIGAMENTO_ETAPA, type DesligamentoEtapa } from '@/constants/workflow-status';
-
-async function sha256Hex(data: string): Promise<string> {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(data));
-  return Array.from(new Uint8Array(buf))
-    .map((b) => b.toString(16).padStart(2, '0'))
-    .join('');
-}
+import { sha256Hex } from '@/utils/hashSeguro';
 
 // Ordem lógica das etapas para validação. Derivada de DESLIGAMENTO_ETAPA — a
 // constante que espelha o CHECK chk_desligamentos_etapa — para não existir um

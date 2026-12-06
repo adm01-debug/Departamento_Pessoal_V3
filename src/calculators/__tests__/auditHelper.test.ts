@@ -30,6 +30,17 @@ describe('signCalculation', () => {
     expect(h1).not.toBe(h2);
   });
 
+  // Item seguranca--0430: a ordem das chaves não pode mudar a assinatura.
+  it('é determinístico independente da ordem das chaves (inclusive aninhadas)', async () => {
+    const a = { total: 1000, detalhe: { inss: 80, irrf: 0 }, itens: [{ b: 2, a: 1 }] };
+    const b = { itens: [{ a: 1, b: 2 }], detalhe: { irrf: 0, inss: 80 }, total: 1000 };
+    expect(await signCalculation(a)).toBe(await signCalculation(b));
+  });
+
+  it('não confunde campos ausentes com campos undefined', async () => {
+    expect(await signCalculation({ a: 1 })).toBe(await signCalculation({ a: 1, b: undefined }));
+  });
+
   it('produces a 64-character SHA-256 hex string', async () => {
     const hash = await signCalculation({ test: true });
     expect(hash).toHaveLength(64);
@@ -85,6 +96,11 @@ describe('verifyCalculationIntegrity', () => {
     const sig = await signCalculation(data);
     const ok = await verifyCalculationIntegrity({ total: 1001 }, sig);
     expect(ok).toBe(false);
+  });
+
+  it('aprova o mesmo resultado recalculado com as chaves em outra ordem', async () => {
+    const sig = await signCalculation({ liquido: 2.7, inss: 0.3 });
+    expect(await verifyCalculationIntegrity({ inss: 0.3, liquido: 2.7 }, sig)).toBe(true);
   });
 
   it('returns false for wrong signature', async () => {

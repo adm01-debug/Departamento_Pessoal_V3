@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
+import { montarPayload13Salario } from './calculo13Payload';
 
 interface Dados13Salario {
   colaboradorId: string;
@@ -46,7 +47,9 @@ export function useCalcular13Salario() {
     setResultado(null);
     try {
       const { data, error } = await supabase.functions.invoke('calcular-13-salario', {
-        body: dados,
+        // folha-paga-0020: a edge valida snake_case; mandar o objeto da tela
+        // (camelCase, sem empresa_id) dava 400 em toda simulação.
+        body: montarPayload13Salario(dados),
       });
       if (error) throw error;
       if (!data?.success) throw new Error(data?.error || 'Erro no cálculo');

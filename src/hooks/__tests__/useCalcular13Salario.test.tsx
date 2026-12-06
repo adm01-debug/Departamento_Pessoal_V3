@@ -19,7 +19,7 @@ vi.mock('sonner', () => ({
 }));
 
 const baseDados = {
-  colaboradorId: 'colab-1',
+  colaboradorId: 'c1a2b3c4-0000-4000-8000-000000000002',
   salario: 5000,
   mediaVariaveis: 0,
   dataAdmissao: '2022-01-01',
@@ -97,7 +97,10 @@ describe('useCalcular13Salario', () => {
     await act(async () => {
       await result.current.calcular(baseDados);
     });
-    expect(mockInvoke).toHaveBeenCalledWith('calcular-13-salario', { body: baseDados });
+    expect(mockInvoke).toHaveBeenCalledWith('calcular-13-salario', {
+      // folha-paga-0020: payload da edge em snake_case.
+      body: expect.objectContaining({ colaborador_id: baseDados.colaboradorId }),
+    });
   });
 
   it('shows success toast with parcela number', async () => {

@@ -167,7 +167,9 @@ serve(async (req: Request): Promise<Response> => {
             nome_completo: `${user.NAME} ${user.LAST_NAME}`.trim(),
             email: user.EMAIL,
             empresa_id: config.empresa_id,
-            status: 'Ativo',
+            // Item integracoe-0313: o enum do banco é minúsculo; 'Ativo' fazia
+            // o upsert falhar (ou gravava valor fora do domínio).
+            status: 'ativo',
             matricula: `BX-${user.ID}`,
             departamento: user.UF_DEPARTMENT ? 'Bitrix Sync' : 'Geral',
           }, { onConflict: 'empresa_id,email' });
