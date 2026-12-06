@@ -34,7 +34,10 @@ export interface ProgramacaoFerias {
     id: string;
     nome_completo: string;
     foto_url: string | null;
-    departamento_id?: string | null;
+    // `colaboradores.departamento` é texto livre: não existe
+    // `departamento_id` na tabela (PostgREST devolvia 42703 e a tela
+    // inteira falhava).
+    departamento?: string | null;
   } | null;
   periodo_aquisitivo?: {
     id: string;
@@ -65,7 +68,7 @@ export function useProgramacaoFerias(ano: number, filters: ProgramacaoFilters = 
         .from('ferias_programacao')
         .select(
           `*,
-           colaborador:colaboradores!ferias_programacao_colaborador_id_fkey(id,nome_completo,foto_url,departamento_id),
+           colaborador:colaboradores!ferias_programacao_colaborador_id_fkey(id,nome_completo,foto_url,departamento),
            periodo_aquisitivo:periodos_aquisitivos(id,data_inicio,data_fim,data_limite_concessao)`
         )
         .eq('empresa_id', empresaId!)
@@ -78,7 +81,7 @@ export function useProgramacaoFerias(ano: number, filters: ProgramacaoFilters = 
       if (error) throw error;
       let list = (data as unknown as ProgramacaoFerias[]) || [];
       if (filters.departamentoId) {
-        list = list.filter((p) => p.colaborador?.departamento_id === filters.departamentoId);
+        list = list.filter((p) => p.colaborador?.departamento === filters.departamentoId);
       }
       if (filters.search && filters.search.length >= 2) {
         const s = filters.search.toLowerCase();
