@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f4c8ba28f` · branch `main` · 2026-12-06 19:46 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7015b6d7c2` · branch `main` · 2026-12-06 22:31 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -4447,6 +4447,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   if (typeof caminho !== 'string' || typeof empresaId !== 'string') return false; if (!segmentoSeguro(empresaId)) return false; if (caminho.includes('..') || caminho.includes('//') || caminho.startsWith('/')) return false; return caminho.split('/')[0] === empresaId;
   ```
+- **calcularLimiteCentavos(salarioCentavos: bigint, pctMax: number)** — `supabase/functions/adiantamento-salarial/limite.ts`
+  ```
+  return (salarioCentavos * BigInt(Math.round(pctMax * 100))) / 10_000n;
+  ```
 - **validarVinculo(userId: string, sub: string, cpf: string, db: GovbrLookups,)** — `supabase/functions/auth-gov-br/govbrIdentity.ts`
   ```
   const outros = unicos(await db.profilesPorGovbrUid(sub)).filter((id) => id !== userId); if (outros.length > 0) { return { ok: false, status: 409, erro: 'Esta conta gov.br já está vinculada a outro usuário.' }; } const hashes = unicos(await db.cpfHashesDoUsuario(userId)); if (hashes.length > 0 && !hashes.includes(await sha256Hex(cpf))) { return { ok: false, status: 403, erro: 'O CPF do gov.br não confere com o CPF do seu cadastro.' }; } return { ok: true, userId };
@@ -4884,7 +4888,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `* delay: 0.15 + i * 0.1, ease: 'easeOut' }}` | `src/components/ui/progressMotion.ts` |
 | `* Um `<clipPath>` cujo `<rect>` cresce de 0 a 100% da largura do desenho:` | `src/components/ui/revelacaoGrafico.tsx` |
 | `* em 100% (`initial={false}`), sem espera e sem varredura.` | `src/components/ui/revelacaoGrafico.tsx` |
-| … +172 linhas — lista completa em `context.json` | |
+| … +175 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -5192,7 +5196,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DURACAO_MINI_S` | `0.3` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `ATRASO_PRIMEIRA_DESLIZE_S` | `0.35` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `PASSO_ETAPA_S` | `0.12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +356 linhas — lista completa em `context.json` | | |
+| … +357 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5939,7 +5943,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11722 testes em 997 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11728 testes em 998 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6243,7 +6247,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/webhookService.test.ts` | 12 | webhookService · listar · returns paginated records when found · applies empresa_id filter when provided … |
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
 | `src/utils/__tests__/rescisaoPDF.test.ts` | 12 | gerarPDFRescisao · carimba data, motor e assinatura do cálculo no TRCT · declara motor e assinatura ausentes em vez de omitir o carimbo · creates a jsPDF instance and saves the PDF … |
-| … +697 linhas — lista completa em `context.json` | | |
+| … +698 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6619,4 +6623,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Por que a decisão NÃO pode ser executada (texto pronto; `null` = pode). */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | ─── Ações: UMA regra para lista, fila e modal ───────────────────────────── */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | * Por que não pode (texto exibido no `title` do controle). */ | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1334 linhas — lista completa em `context.json` | |
+| … +1336 linhas — lista completa em `context.json` | |

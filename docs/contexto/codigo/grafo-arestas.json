@@ -9751,7 +9751,8 @@
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/db-write.ts",
    "supabase/functions/_shared/rateLimit.ts",
-   "supabase/functions/_shared/sentry.ts"
+   "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/adiantamento-salarial/limite.ts"
   ],
   "supabase/functions/admin-usuarios/index.ts": [
    "src/integrations/supabase/types.ts",

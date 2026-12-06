@@ -132,8 +132,8 @@
   {
    "nome": "adiantamento-salarial",
    "entrada": "supabase/functions/adiantamento-salarial/index.ts",
-   "arquivos": 1,
-   "linhas": 172,
+   "arquivos": 2,
+   "linhas": 194,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -167,7 +167,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "admin-usuarios",

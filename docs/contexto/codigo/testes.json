@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1044,
+ "total": 1045,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 996
+  "unit": 997
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 108
+   "arquivos": 109
   },
   {
    "padrao": "e2e/",
@@ -9229,6 +9229,15 @@
    "casos": 12
   },
   {
+   "arquivo": "supabase/functions/adiantamento-salarial/limite.test.ts",
+   "tipo": "unit",
+   "linhas": 36,
+   "testa": [
+    "supabase/functions/adiantamento-salarial/limite.ts"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "supabase/functions/alertas-dp/deliveryStatus.test.ts",
    "tipo": "unit",
    "linhas": 18,
@@ -10605,6 +10614,7 @@
   "supabase/functions/_shared/trainingImages/types.ts": 2,
   "supabase/functions/_shared/trainingImages/uuid.ts": 1,
   "supabase/functions/_shared/webPush.ts": 1,
+  "supabase/functions/adiantamento-salarial/limite.ts": 1,
   "supabase/functions/alertas-dp/deliveryStatus.ts": 1,
   "supabase/functions/assistente-ia/schema.ts": 1,
   "supabase/functions/auth-gov-br/govbrIdentity.ts": 1,
@@ -10741,7 +10751,6 @@
    "src/providers/ThemeProvider.tsx"
   ],
   "edges": [
-   "adiantamento-salarial",
    "admin-usuarios",
    "admissao-publica",
    "alertas-preditivos",

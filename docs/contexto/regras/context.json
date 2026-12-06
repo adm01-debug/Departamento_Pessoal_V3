@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6f4c8ba28f683fc709f23870c32c6a798a53c460",
+  "sha": "7015b6d7c277543ec7f97d215446d7bcbe2055ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 19:46 UTC",
-  "files_total": 4938,
-  "code_files": 4244,
-  "code_lines": 629807
+  "generated_at": "2026-12-06 22:31 UTC",
+  "files_total": 4940,
+  "code_files": 4246,
+  "code_lines": 629865
  },
  "version": "1.3.2",
- "facts_hash": "849d2fb0506cfd3f",
+ "facts_hash": "1124151e016fda72",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -390,7 +390,7 @@
   "languages": {
    ".sql": 1454,
    ".tsx": 1261,
-   ".ts": 1228,
+   ".ts": 1230,
    ".mjs": 269,
    ".js": 15,
    ".cjs": 12,
@@ -102730,7 +102730,7 @@
     ],
     "external": [],
     "invokes": [],
-    "doc": "Onda 30 — Adiantamento salarial hardened - CSRF + JWT + tenant scope - Zod strict, centavos BigInt - Regras CLT: colaborador ativo, valor ≤ 40% salário, 1 por competência - Auditoria bloqueante",
+    "doc": "Onda 30 — Adiantamento salarial hardened - CSRF + JWT + tenant scope - Zod strict, centavos BigInt - Regras: colaborador ativo, valor ≤ 30% salário (RN-15), 1 por competência - Auditoria bloqueante",
     "errors": [],
     "side_effects": [],
     "webhook_events": [],
@@ -109492,8 +109492,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 259,
-   "lines": 35016,
+   "files": 261,
+   "lines": 35074,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -109747,10 +109747,10 @@
     "supabase/functions/_shared/trainingImages/types.ts",
     "supabase/functions/_shared/trainingImages/uuid.ts",
     "supabase/functions/adiantamento-salarial/index.ts",
+    "supabase/functions/adiantamento-salarial/limite.test.ts",
+    "supabase/functions/adiantamento-salarial/limite.ts",
     "supabase/functions/admin-usuarios/index.ts",
-    "supabase/functions/admissao-publica/index.ts",
-    "supabase/functions/alertas-dp/deliveryStatus.test.ts",
-    "supabase/functions/alertas-dp/deliveryStatus.ts"
+    "supabase/functions/admissao-publica/index.ts"
    ]
   },
   {
@@ -131477,7 +131477,15 @@
    },
    {
     "file": "supabase/functions/adiantamento-salarial/index.ts",
-    "text": "Percentual máximo (fallback 40%)"
+    "text": "Percentual máximo: teto de 30% (RN-15); o parâmetro da empresa só reduz"
+   },
+   {
+    "file": "supabase/functions/adiantamento-salarial/limite.ts",
+    "text": "RN-15 (regra do dono): vale/adiantamento salarial de até 30% do salário,"
+   },
+   {
+    "file": "supabase/functions/adiantamento-salarial/limite.ts",
+    "text": "* Valor máximo do adiantamento, em centavos inteiros (arredonda para baixo). */"
    },
    {
     "file": "supabase/functions/admin-usuarios/index.ts",
@@ -159422,6 +159430,11 @@
     "value": "'training-images'"
    },
    {
+    "file": "supabase/functions/adiantamento-salarial/limite.ts",
+    "name": "ADIANTAMENTO_PCT_TETO",
+    "value": "30"
+   },
+   {
     "file": "supabase/functions/admin-usuarios/index.ts",
     "name": "BAN_INFINITO",
     "value": "'876000h'"
@@ -179035,6 +179048,12 @@
     "body": "if (typeof caminho !== 'string' || typeof empresaId !== 'string') return false; if (!segmentoSeguro(empresaId)) return false; if (caminho.includes('..') || caminho.includes('//') || caminho.startsWith('/')) return false; return caminho.split('/')[0] === empresaId;"
    },
    {
+    "file": "supabase/functions/adiantamento-salarial/limite.ts",
+    "name": "calcularLimiteCentavos",
+    "params": "salarioCentavos: bigint, pctMax: number",
+    "body": "return (salarioCentavos * BigInt(Math.round(pctMax * 100))) / 10_000n;"
+   },
+   {
     "file": "supabase/functions/auth-gov-br/govbrIdentity.ts",
     "name": "validarVinculo",
     "params": "userId: string, sub: string, cpf: string, db: GovbrLookups,",
@@ -181914,7 +181933,19 @@
    },
    {
     "file": "supabase/functions/adiantamento-salarial/index.ts",
-    "line": "// - Regras CLT: colaborador ativo, valor ≤ 40% salário, 1 por competência"
+    "line": "// - Regras: colaborador ativo, valor ≤ 30% salário (RN-15), 1 por competência"
+   },
+   {
+    "file": "supabase/functions/adiantamento-salarial/index.ts",
+    "line": "// Percentual máximo: teto de 30% (RN-15); o parâmetro da empresa só reduz"
+   },
+   {
+    "file": "supabase/functions/adiantamento-salarial/limite.ts",
+    "line": "* acima de 30% cai no teto."
+   },
+   {
+    "file": "supabase/functions/adiantamento-salarial/limite.ts",
+    "line": "// RN-15 (regra do dono): vale/adiantamento salarial de até 30% do salário,"
    },
    {
     "file": "supabase/functions/alertas-preditivos/index.ts",
@@ -228001,6 +228032,30 @@
    {
     "file": "supabase/functions/_shared/webPush.test.ts",
     "name": "enviarWebPush: entrega 2xx registra sucesso e mantem o circuito fechado"
+   },
+   {
+    "file": "supabase/functions/adiantamento-salarial/limite.test.ts",
+    "name": "RN-15: teto do adiantamento é 30% do salário"
+   },
+   {
+    "file": "supabase/functions/adiantamento-salarial/limite.test.ts",
+    "name": "sem parâmetro da empresa vale o teto de 30%"
+   },
+   {
+    "file": "supabase/functions/adiantamento-salarial/limite.test.ts",
+    "name": "parâmetro da empresa pode reduzir o teto"
+   },
+   {
+    "file": "supabase/functions/adiantamento-salarial/limite.test.ts",
+    "name": "parâmetro acima de 30% ou inválido não fura o teto"
+   },
+   {
+    "file": "supabase/functions/adiantamento-salarial/limite.test.ts",
+    "name": "limite em centavos: 30% de R$ 3.000,00 = R$ 900,00"
+   },
+   {
+    "file": "supabase/functions/adiantamento-salarial/limite.test.ts",
+    "name": "limite arredonda para baixo (nunca libera centavo a mais)"
    },
    {
     "file": "supabase/functions/alertas-dp/deliveryStatus.test.ts",
@@ -365867,7 +365922,7 @@
   },
   "supabase/functions/adiantamento-salarial/index.ts": {
    "path": "supabase/functions/adiantamento-salarial/index.ts",
-   "lines": 172,
+   "lines": 169,
    "tables": [
     {
      "table": "colaboradores",
@@ -365944,16 +365999,61 @@
    "rule_comments": [
     "Papel, não apenas vínculo: o padrão anterior (`!belongs && !isAdmin`)",
     "era um OU — pertencer à empresa já bastava, e o is_admin apenas somava",
-    "Percentual máximo (fallback 40%)"
+    "Percentual máximo: teto de 30% (RN-15); o parâmetro da empresa só reduz"
    ],
-   "doc": "Onda 30 — Adiantamento salarial hardened - CSRF + JWT + tenant scope - Zod strict, centavos BigInt - Regras CLT: colaborador ativo, valor ≤ 40% salário, 1 por competência - Auditoria bloqueante",
+   "doc": "Onda 30 — Adiantamento salarial hardened - CSRF + JWT + tenant scope - Zod strict, centavos BigInt - Regras: colaborador ativo, valor ≤ 30% salário (RN-15), 1 por competência - Auditoria bloqueante",
    "percents": [
-    "// - Regras CLT: colaborador ativo, valor ≤ 40% salário, 1 por competência"
+    "// - Regras: colaborador ativo, valor ≤ 30% salário (RN-15), 1 por competência",
+    "// Percentual máximo: teto de 30% (RN-15); o parâmetro da empresa só reduz"
    ],
    "pagination": [
     "1"
    ],
    "uses_service_role": true
+  },
+  "supabase/functions/adiantamento-salarial/limite.test.ts": {
+   "path": "supabase/functions/adiantamento-salarial/limite.test.ts",
+   "lines": 36,
+   "is_test": true,
+   "tests": [
+    "RN-15: teto do adiantamento é 30% do salário",
+    "sem parâmetro da empresa vale o teto de 30%",
+    "parâmetro da empresa pode reduzir o teto",
+    "parâmetro acima de 30% ou inválido não fura o teto",
+    "limite em centavos: 30% de R$ 3.000,00 = R$ 900,00",
+    "limite arredonda para baixo (nunca libera centavo a mais)"
+   ]
+  },
+  "supabase/functions/adiantamento-salarial/limite.ts": {
+   "path": "supabase/functions/adiantamento-salarial/limite.ts",
+   "lines": 25,
+   "exports": [
+    "const ADIANTAMENTO_PCT_TETO",
+    "function resolverPctMax",
+    "function calcularLimiteCentavos"
+   ],
+   "params": [
+    {
+     "name": "ADIANTAMENTO_PCT_TETO",
+     "value": "30"
+    }
+   ],
+   "rule_comments": [
+    "RN-15 (regra do dono): vale/adiantamento salarial de até 30% do salário,",
+    "* Valor máximo do adiantamento, em centavos inteiros (arredonda para baixo). */"
+   ],
+   "doc": "RN-15 (regra do dono): vale/adiantamento salarial de até 30% do salário, 1 por competência, aprovado pelo Financeiro e descontado na folha seguinte.",
+   "calc_fns": [
+    {
+     "name": "calcularLimiteCentavos",
+     "params": "salarioCentavos: bigint, pctMax: number",
+     "body": "return (salarioCentavos * BigInt(Math.round(pctMax * 100))) / 10_000n;"
+    }
+   ],
+   "percents": [
+    "* acima de 30% cai no teto.",
+    "// RN-15 (regra do dono): vale/adiantamento salarial de até 30% do salário,"
+   ]
   },
   "supabase/functions/admin-usuarios/index.ts": {
    "path": "supabase/functions/admin-usuarios/index.ts",
@@ -381062,10 +381162,21 @@
   }
  },
  "git": {
-  "sha": "6f4c8ba28f683fc709f23870c32c6a798a53c460",
+  "sha": "7015b6d7c277543ec7f97d215446d7bcbe2055ee",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "7015b6d",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(dp): limite do adiantamento salarial passa de 40% para 30% do salário (RN-15) (#1042)",
+    "files": [
+     "supabase/functions/adiantamento-salarial/index.ts",
+     "supabase/functions/adiantamento-salarial/limite.test.ts",
+     "supabase/functions/adiantamento-salarial/limite.ts"
+    ]
+   },
    {
     "sha": "6f4c8ba",
     "date": "2026-12-06",
@@ -381433,15 +381544,6 @@
     "files": [
      "supabase/functions/metricas/contract_test.ts"
     ]
-   },
-   {
-    "sha": "bc69507",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(e2e): smoke distingue sondas do diagnóstico de falhas reais + flakes TOTP/recover (#990)",
-    "files": [
-     "e2e/auth.setup.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -381460,6 +381562,18 @@
    [
     "src/pages/__tests__/BeneficiosPage.test.tsx",
     2
+   ],
+   [
+    "supabase/functions/adiantamento-salarial/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/adiantamento-salarial/limite.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/adiantamento-salarial/limite.ts",
+    1
    ],
    [
     "src/hooks/ferias/useProgramacaoFerias.ts",
@@ -381511,18 +381625,6 @@
    ],
    [
     "src/components/recrutamento/__tests__/RegistrarEventoHistorico.test.tsx",
-    1
-   ],
-   [
-    "src/components/__tests__/MedidasTable.test.tsx",
-    1
-   ],
-   [
-    "src/components/medidas-disciplinares/MedidasTable.tsx",
-    1
-   ],
-   [
-    "src/pages/MedidasDisciplinaresPage.tsx",
     1
    ]
   ]

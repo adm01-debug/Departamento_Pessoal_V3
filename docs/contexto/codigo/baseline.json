@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6f4c8ba28f683fc709f23870c32c6a798a53c460",
+  "commit": "7015b6d7c277543ec7f97d215446d7bcbe2055ee",
   "branch": "main",
-  "data_commit": "2026-12-06T16:39:00-03:00",
+  "data_commit": "2026-12-06T19:28:12-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "7015b6d",
+    "data": "2026-12-06",
+    "assunto": "fix(dp): limite do adiantamento salarial passa de 40% para 30% do salário (RN-15) (#1042)"
+   },
    {
     "sha": "6f4c8ba",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "f1b46f4",
     "data": "2026-12-06",
     "assunto": "feat(ponto): histórico de AFD, AEJ e importações do relógio de ponto (#1008)"
-   },
-   {
-    "sha": "735202e",
-    "data": "2026-12-05",
-    "assunto": "fix(seguranca): remove do bundle a secret key do Metabase (#1004)"
    }
   ],
-  "arquivos_mudados_7d": 1197,
+  "arquivos_mudados_7d": 1199,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -226,12 +226,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md",
+    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 10
    },
    {
-    "arquivo": "src/schemas/tableColumns.ts",
-    "mudancas": 10
+    "arquivo": "docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md",
+    "mudancas": 9
    },
    {
     "arquivo": "src/pages/PontoPage.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4924,
-  "arquivos_codigo": 2792,
-  "linhas_codigo": 546866,
+  "arquivos_total": 4926,
+  "arquivos_codigo": 2794,
+  "linhas_codigo": 546924,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1044,
+  "testes": 1045,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1367,8 +1367,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 259,
-   "linhas": 35016
+   "arquivos": 261,
+   "linhas": 35074
   },
   "supabase/tests": {
    "arquivos": 3,
