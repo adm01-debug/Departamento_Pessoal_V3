@@ -4,7 +4,7 @@
  */
 import { useQuery, useMutation, useQueryClient, type QueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
-import { differenceInDays, parseISO, addDays, format } from 'date-fns';
+import { differenceInDays, parseISO, addDays, addMonths, format } from 'date-fns';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { validateTablePayload } from '@/schemas/validate';
 
@@ -170,7 +170,9 @@ export function useNotificacoes() {
         for (const periodo of periodos) {
           const colaborador = periodo.colaboradores as ColaboradorRelation;
           if (!colaborador || colaborador.status !== 'ativo') continue;
-          const dataFimConcessivo = addDays(parseISO(periodo.data_fim), 365);
+          // Item ferias-afa-0138: periodo concessivo = 12 meses do fim do
+          // aquisitivo. addDays(365) erra em ano bissexto e antecipa o alerta.
+          const dataFimConcessivo = addMonths(parseISO(periodo.data_fim), 12);
           const diasRestantes = differenceInDays(dataFimConcessivo, hoje);
           if (diasRestantes <= 60 && diasRestantes > 0) {
             const { data: existente } = await supabase

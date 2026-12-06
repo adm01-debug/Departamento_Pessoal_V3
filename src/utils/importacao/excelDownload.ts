@@ -40,10 +40,12 @@ export async function buildTabularWorkbook(
   const ExcelJS = await loadExcelJS();
   const wb = new ExcelJS.Workbook();
   const ws = wb.addWorksheet((sheetName || 'Sheet1').substring(0, 31));
-  ws.columns = headers.map((h) => ({
+  // Item outros-0431: o `headers.indexOf(h)` rodava por linha por coluna
+  // (O(n*m*h)). O indice da coluna e o proprio indice do map.
+  ws.columns = headers.map((h, coluna) => ({
     header: h,
     key: h,
-    width: Math.max(h.length, ...rows.map((r) => String(r[headers.indexOf(h)] ?? '').length)) + 2,
+    width: Math.max(h.length, ...rows.map((r) => String(r[coluna] ?? '').length)) + 2,
   }));
   // ws.columns already added the header row
   for (const r of rows) ws.addRow(r);
