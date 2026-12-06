@@ -345,6 +345,44 @@ export const edgeFunctionsService = {
     });
   },
 
+  /**
+   * Gera a declaração DCTFWeb da competência (edge `dctfweb`): valida a
+   * competência, soma os débitos em centavos, bloqueia duplicidade por
+   * (empresa, competência) nos status ativos e audita com hash do payload.
+   *
+   * Sem retry automático: a edge não tem janela de idempotência por chave —
+   * a trava é o índice único, que já devolve a declaração existente como
+   * `duplicada: true`. Reenviar às cegas só trocaria o 201 por esse 200.
+   */
+  gerarDctfWeb: async (params: {
+    empresaId: string;
+    competencia: string; // AAAA-MM
+    totalRemuneracaoCentavos: number;
+    totalFgtsCentavos: number;
+    debitos: { codigoReceita: string; descricao: string; valorCentavos: number }[];
+  }) =>
+    // Contrato snake_case da edge (bodySchema em supabase/functions/dctfweb/index.ts).
+    handleInvoke<{
+      success: boolean;
+      id: string;
+      total_debitos_centavos?: number;
+      payload_sha256?: string;
+      status?: string;
+      duplicada?: boolean;
+    }>('dctfweb', {
+      body: {
+        empresa_id: params.empresaId,
+        competencia: params.competencia,
+        total_remuneracao_centavos: params.totalRemuneracaoCentavos,
+        total_fgts_centavos: params.totalFgtsCentavos,
+        debitos: params.debitos.map((d) => ({
+          codigo_receita: d.codigoReceita,
+          descricao: d.descricao,
+          valor_centavos: d.valorCentavos,
+        })),
+      },
+    }),
+
   /** Processa ponto do período — retry com idempotência. */
   processarPonto: async (params: { empresaId: string; dataInicio: string; dataFim: string }) => {
     // Chave por CLIQUE: um novo processamento deliberado deve reapurar (novas
