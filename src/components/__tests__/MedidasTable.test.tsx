@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { describe, it, expect, vi } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 
 vi.mock('framer-motion', () => ({
   motion: {
@@ -31,8 +32,19 @@ vi.mock('@/components/ui/badge', () => ({
 }));
 
 vi.mock('@/components/ui/button', () => ({
-  Button: ({ children, onClick, disabled }: { children?: ReactNode; onClick?: () => void; disabled?: boolean }) => (
-    <button onClick={onClick} disabled={disabled}>
+  // Repassa `aria-label` (as ações da linha são identificadas por ele).
+  Button: ({
+    children,
+    onClick,
+    disabled,
+    ...rest
+  }: {
+    children?: ReactNode;
+    onClick?: () => void;
+    disabled?: boolean;
+    [key: string]: unknown;
+  }) => (
+    <button onClick={onClick} disabled={disabled} {...rest}>
       {children}
     </button>
   ),
@@ -109,5 +121,35 @@ describe('MedidasTable', () => {
   it('renders Ações column header', () => {
     render(<MedidasTable data={MOCK_DATA} onMarcarCiencia={vi.fn()} onExcluir={vi.fn()} />);
     expect(screen.getByText('Ações')).toBeInTheDocument();
+  });
+});
+
+// O documento assinável fica em bucket privado: `pdf_url` é o caminho no
+// storage, não uma URL navegável. Reabrir precisa de URL assinada nova.
+describe('MedidasTable — abrir documento já gerado', () => {
+  const COM_PDF = [
+    { ...MOCK_DATA[0], pdf_url: 'emp-1/m1/documento-a.html', pdf_gerado_em: '2026-07-02T10:00:00Z' },
+  ] as unknown as MedidaDisciplinarComColaborador[];
+
+  it('não oferece a ação quando a medida não tem documento gerado', () => {
+    render(<MedidasTable data={MOCK_DATA} onMarcarCiencia={vi.fn()} onExcluir={vi.fn()} onAbrirDocumento={vi.fn()} />);
+    expect(screen.queryByRole('button', { name: 'Abrir documento gerado' })).not.toBeInTheDocument();
+  });
+
+  it('abre o documento pelo caminho do storage, sem regerar', async () => {
+    const onAbrirDocumento = vi.fn();
+    const onGerarPDF = vi.fn();
+    render(
+      <MedidasTable
+        data={COM_PDF}
+        onMarcarCiencia={vi.fn()}
+        onExcluir={vi.fn()}
+        onGerarPDF={onGerarPDF}
+        onAbrirDocumento={onAbrirDocumento}
+      />
+    );
+    await userEvent.click(screen.getByRole('button', { name: 'Abrir documento gerado' }));
+    expect(onAbrirDocumento).toHaveBeenCalledWith('emp-1/m1/documento-a.html');
+    expect(onGerarPDF).not.toHaveBeenCalled();
   });
 });
