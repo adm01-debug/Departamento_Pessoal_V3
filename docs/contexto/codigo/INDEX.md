@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7c46f24ca8b38f269f7c34d0604b3dc81f43b917` (2026-12-06T09:46:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4d930a02f1c9b1e7c890d2d4288b5b6424061880` (2026-12-06T10:03:35-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2478), SQL (1454), Markdown (439), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
+- linguagens: TypeScript (2480), SQL (1454), Markdown (439), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4913 |
-| arquivos_codigo | 2781 |
-| linhas_codigo | 544328 |
+| arquivos_total | 4915 |
+| arquivos_codigo | 2783 |
+| linhas_codigo | 544810 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
 | itens_menu | 105 |
 | modulos | 95 |
-| componentes | 747 |
+| componentes | 748 |
 | hooks | 140 |
 | edge_functions | 71 |
 | tabelas | 441 |
 | migrations | 1377 |
 | cron_jobs | 43 |
-| testes | 1038 |
+| testes | 1039 |
 | workflows | 21 |
 | scripts | 296 |
 | docs_md | 439 |
 
 ## Onde ficam as coisas
 - telas: src/pages (111), src/components (1)
-- componentes: src/components (627), src/pages (112), src/contexts (3)
+- componentes: src/components (628), src/pages (112), src/contexts (3)
 - hooks: src/hooks (116), src/components (13), src/contexts (4)
 - servicos_logica: src/services (111), src/utils (47), src/schemas (26)
-- testes: co-localizado (__tests__) (865), co-localizado (*.test) (108), e2e/ (37)
+- testes: co-localizado (__tests__) (866), co-localizado (*.test) (108), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
@@ -74,7 +74,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/admin | 0 | 0 | 9 | 1 | 0 | 2 |
 | components/admissoes | 0 | 0 | 22 | 148 | 41 | 172 |
 | components/afastamentos | 0 | 0 | 6 | 9 | 0 | 8 |
-| components/avaliacao | 0 | 0 | 83 | 5 | 0 | 12 |
+| components/avaliacao | 0 | 0 | 84 | 5 | 0 | 12 |
 | components/banco-horas | 0 | 0 | 11 | 2 | 0 | 0 |
 | components/colaborador-detalhes | 0 | 0 | 64 | 159 | 40 | 177 |
 | components/colaboradores | 0 | 0 | 10 | 12 | 0 | 4 |
@@ -407,8 +407,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34404 nós · 77571 arestas · 3116 comunidades · grafo do commit `7c46f24c`
-- comunidades maiores: useEmpresas (776), lucide-react (636), button.tsx (520), ref_node_fs (495), 20260831_corrected_public.sql (493), canonical_schema.sql (481), cn (476), vitest (418), contract.ts (289), deepChain.ts (255), Insertable (236), ref_node_path (201)
+- 34416 nós · 77642 arestas · 3101 comunidades · grafo do commit `4d930a02`
+- comunidades maiores: useEmpresas (640), cn (587), button.tsx (514), 20260831_corrected_public.sql (493), lucide-react (492), canonical_schema.sql (481), vitest (406), ref_node_fs (347), contract.ts (226), ColaboradorDetalhesPage.tsx (190), @testing-library/user-event (189), Onda 5 — Robustez: erros, estados e concorrência (182)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -680,6 +680,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-06 `4d930a0` feat: aba Competências na Gestão de Desempenho (#1026)
 - 2026-12-06 `7c46f24` feat: aba Pesquisas no Portal do Colaborador (#1024)
 - 2026-12-06 `e2bf37e` feat: aba de alertas de acesso a PII no painel LGPD (#1025)
 - 2026-12-06 `f17d509` feat: ver e liberar contas travadas por erro de senha (#1023)
@@ -694,7 +695,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `0f3c20e` feat(lgpd): tela de prazos de expurgo de log na aba Retenção (#1015)
 - 2026-12-06 `b2c21d9` feat(recrutamento): cadastro, edição e exclusão de candidato na aba Candidatos (#1014)
 - 2026-12-06 `431cd4b` feat(convenios): tela de empréstimo consignado chamando a edge function existente (#1012)
-- 2026-12-06 `c8da25a` fix(sst): Ordem de Serviço com cargo real e histórico de OS/LTCAT com download (#1009)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

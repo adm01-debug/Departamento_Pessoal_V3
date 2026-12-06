@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7c46f24ca8b38f269f7c34d0604b3dc81f43b917",
+  "sha": "4d930a02f1c9b1e7c890d2d4288b5b6424061880",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 12:48 UTC",
-  "files_total": 4927,
-  "code_files": 4233,
-  "code_lines": 627269
+  "generated_at": "2026-12-06 13:05 UTC",
+  "files_total": 4929,
+  "code_files": 4235,
+  "code_lines": 627751
  },
  "version": "1.3.2",
- "facts_hash": "d81278fb5b6dca25",
+ "facts_hash": "aeacf542bf41a025",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,7 +389,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1250,
+   ".tsx": 1252,
    ".ts": 1228,
    ".mjs": 269,
    ".js": 15,
@@ -93124,7 +93124,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 319
+    "deps_count": 322
    },
    {
     "path": "",
@@ -98846,7 +98846,7 @@
      "pode_gerir_avaliacoes",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 47
+    "deps_count": 48
    },
    {
     "path": "",
@@ -105801,7 +105801,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1266,
+  "components_count": 1268,
   "hooks": [
    {
     "name": "useContacts",
@@ -107582,8 +107582,8 @@
   },
   {
    "module": "src/components",
-   "files": 1266,
-   "lines": 245310,
+   "files": 1268,
+   "lines": 245734,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108353,7 +108353,7 @@
   {
    "module": "src/pages",
    "files": 165,
-   "lines": 56533,
+   "lines": 56541,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -108735,7 +108735,7 @@
   {
    "module": "src/services",
    "files": 229,
-   "lines": 48011,
+   "lines": 48061,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -108969,7 +108969,7 @@
     "auditoriaService.ts: AuditoriaFiltros, AuditoriaRegistro, TrilhaAuditoriaFiltros, TrilhaAuditoriaRegistro, auditoriaService, notificacaoService",
     "authService.ts: authService",
     "automacaoService.ts: automacaoService",
-    "avaliacaoService.ts: avaliacaoService",
+    "avaliacaoService.ts: CompetenciaNova, avaliacaoService",
     "backupService.ts: BackupRecord, exportarBackupCSV, exportarBackupJSON, downloadBlob",
     "bancoHorasConfigService.ts: bancoHorasConfigService",
     "bancoHorasService.ts: RegistroBancoHorasDaEmpresa, bancoHorasService",
@@ -123752,6 +123752,14 @@
    {
     "file": "src/services/avaliacaoService.ts",
     "msg": "EXCLUSAO_FISICA_DESATIVADA: o feedback ${id} não pode ser apagado. "
+   },
+   {
+    "file": "src/services/avaliacaoService.ts",
+    "msg": "Nada foi apagado: sem permissão de escrita nesta competência."
+   },
+   {
+    "file": "src/services/avaliacaoService.ts",
+    "msg": "O banco não confirmou a criação da competência."
    },
    {
     "file": "src/services/avaliacaoService.ts",
@@ -176689,6 +176697,12 @@
     "body": "const local = email.split('@')[0] ?? email; const partes = local.split(/[._-]+/).filter(Boolean); const duas = partes.slice(0, 2).map((p) => p[0]?.toUpperCase() ?? ''); return duas.join('') || local.slice(0, 2).toUpperCase();"
    },
    {
+    "file": "src/components/avaliacao/CompetenciasTab.tsx",
+    "name": "invalidar",
+    "params": "",
+    "body": "qc.invalidateQueries({ queryKey: ['competencias'] });"
+   },
+   {
     "file": "src/components/avaliacao/FeedbackAcoesRodape.tsx",
     "name": "FeedbackAcoesRodape",
     "params": "{ item, previa, estadoAprovacao, servicoDemo, contexto = 'avaliacoes', }: { item: FeedbackDerivado; previa?: PreviewAcoe",
@@ -200721,6 +200735,42 @@
     "name": "devolve null para janela inválida, em vez de consultar errado"
    },
    {
+    "file": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
+    "name": "CompetenciasTab"
+   },
+   {
+    "file": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
+    "name": "lista as competências da empresa com nível e categoria"
+   },
+   {
+    "file": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
+    "name": "cadastra com o payload que o banco espera"
+   },
+   {
+    "file": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
+    "name": "não deixa cadastrar sem nome"
+   },
+   {
+    "file": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
+    "name": "exclui depois da confirmação"
+   },
+   {
+    "file": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
+    "name": "não exclui se a confirmação for cancelada"
+   },
+   {
+    "file": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
+    "name": "avisa por toast quando o banco recusa a exclusão"
+   },
+   {
+    "file": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
+    "name": "mostra vazio e estado de erro"
+   },
+   {
+    "file": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
+    "name": "sem empresa ativa não consulta o banco"
+   },
+   {
     "file": "src/components/banco-horas/__tests__/AlertaSaldoNegativoCard.test.tsx",
     "name": "AlertaSaldoNegativoCard"
    },
@@ -215202,11 +215252,19 @@
    },
    {
     "file": "src/services/__tests__/avaliacaoService.test.ts",
+    "name": "recusa cadastro sem empresa_id (isolamento de tenant)"
+   },
+   {
+    "file": "src/services/__tests__/avaliacaoService.test.ts",
     "name": "avaliacaoService.excluirCompetencia"
    },
    {
     "file": "src/services/__tests__/avaliacaoService.test.ts",
     "name": "deletes competencia by id"
+   },
+   {
+    "file": "src/services/__tests__/avaliacaoService.test.ts",
+    "name": "avisa quando nada foi apagado (RLS recusou)"
    },
    {
     "file": "src/services/__tests__/backupService.test.ts",
@@ -308187,6 +308245,20 @@
     "function ColoredFilterChip"
    ]
   },
+  "src/components/avaliacao/CompetenciasTab.tsx": {
+   "path": "src/components/avaliacao/CompetenciasTab.tsx",
+   "lines": 288,
+   "exports": [
+    "function CompetenciasTab"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "qc.invalidateQueries({ queryKey: ['competencias'] });"
+    }
+   ]
+  },
   "src/components/avaliacao/DialogoDevolucao.tsx": {
    "path": "src/components/avaliacao/DialogoDevolucao.tsx",
    "lines": 116,
@@ -310864,6 +310936,28 @@
    "doc": "============================================================================ PONTE ÚNICA CARD ↔ MODAL PARA O HISTÓRICO. • Registro real/`demo-*` → RPC autorizada `listar_historico_feedback`. • Registro da vitrine (`mock-*`) → trilha local, sem rede/Supabase. O card e o modal usam ESTA MESMA query (m …",
    "hooks": [
     "useHistoricoFeedback"
+   ]
+  },
+  "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx": {
+   "path": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
+   "lines": 136,
+   "is_test": true,
+   "params": [
+    {
+     "name": "EMPRESA",
+     "value": "'11111111-1111-1111-1111-111111111111'"
+    }
+   ],
+   "tests": [
+    "CompetenciasTab",
+    "lista as competências da empresa com nível e categoria",
+    "cadastra com o payload que o banco espera",
+    "não deixa cadastrar sem nome",
+    "exclui depois da confirmação",
+    "não exclui se a confirmação for cancelada",
+    "avisa por toast quando o banco recusa a exclusão",
+    "mostra vazio e estado de erro",
+    "sem empresa ativa não consulta o banco"
    ]
   },
   "src/components/banco-horas/AlertaSaldoNegativoCard.tsx": {
@@ -341703,7 +341797,7 @@
   },
   "src/pages/AvaliacaoPage.tsx": {
    "path": "src/pages/AvaliacaoPage.tsx",
-   "lines": 1612,
+   "lines": 1620,
    "exports": [
     "function AvaliacaoPage"
    ],
@@ -349132,8 +349226,9 @@
   },
   "src/services/avaliacaoService.ts": {
    "path": "src/services/avaliacaoService.ts",
-   "lines": 632,
+   "lines": 660,
    "exports": [
+    "type CompetenciaNova",
     "const avaliacaoService"
    ],
    "tables": [
@@ -349215,7 +349310,7 @@
     },
     {
      "table": "competencias_config",
-     "op": "delete"
+     "op": "delete,select"
     }
    ],
    "table_cols": {
@@ -349265,6 +349360,8 @@
    ],
    "errors": [
     "EXCLUSAO_FISICA_DESATIVADA: o feedback ${id} não pode ser apagado. ",
+    "Nada foi apagado: sem permissão de escrita nesta competência.",
+    "O banco não confirmou a criação da competência.",
     "Progresso deve ser um inteiro entre 0 e 100.",
     "ciclo_id obrigatório",
     "empresa_id obrigatório para isolamento de tenant",
@@ -355031,7 +355128,7 @@
   },
   "src/services/__tests__/avaliacaoService.test.ts": {
    "path": "src/services/__tests__/avaliacaoService.test.ts",
-   "lines": 394,
+   "lines": 416,
    "is_test": true,
    "tests": [
     "avaliacaoService.listarCiclos",
@@ -355082,8 +355179,10 @@
     "filters by empresa_id when provided",
     "avaliacaoService.criarCompetencia",
     "inserts and returns new competencia",
+    "recusa cadastro sem empresa_id (isolamento de tenant)",
     "avaliacaoService.excluirCompetencia",
-    "deletes competencia by id"
+    "deletes competencia by id",
+    "avisa quando nada foi apagado (RLS recusou)"
    ]
   },
   "src/services/__tests__/backupService.test.ts": {
@@ -380208,10 +380307,23 @@
   }
  },
  "git": {
-  "sha": "7c46f24ca8b38f269f7c34d0604b3dc81f43b917",
+  "sha": "4d930a02f1c9b1e7c890d2d4288b5b6424061880",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "4d930a0",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: aba Competências na Gestão de Desempenho (#1026)",
+    "files": [
+     "src/components/avaliacao/CompetenciasTab.tsx",
+     "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
+     "src/pages/AvaliacaoPage.tsx",
+     "src/services/__tests__/avaliacaoService.test.ts",
+     "src/services/avaliacaoService.ts"
+    ]
+   },
    {
     "sha": "7c46f24",
     "date": "2026-12-06",
@@ -380568,39 +380680,6 @@
      "supabase/functions/_shared/csrf.ts",
      "supabase/functions/_shared/originSecurity.test.ts"
     ]
-   },
-   {
-    "sha": "4582a86",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(ui): troca os window.confirm restantes pelo ConfirmDialog (#980)",
-    "files": [
-     "src/components/__tests__/RubricasDialog.test.tsx",
-     "src/components/afastamentos/AfastamentoDocumentManager.tsx",
-     "src/components/afastamentos/AfastamentoTable.tsx",
-     "src/components/colaborador-detalhes/AnotacoesTab.tsx",
-     "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
-     "src/components/colaborador-detalhes/ContasBancariasTab.tsx",
-     "src/components/colaborador-detalhes/DependentesTab.tsx",
-     "src/components/colaborador-detalhes/DocumentosPessoaisTab.tsx",
-     "src/components/colaborador-detalhes/EmergenciaTab.tsx",
-     "src/components/colaborador-detalhes/FormacaoTab.tsx",
-     "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
-     "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx",
-     "src/components/desligamentos/GestaoDesligamentos.tsx",
-     "src/components/ferias/programacao/CardProgramacao.tsx",
-     "src/components/folha/RubricasDialog.tsx",
-     "src/pages/AdminClinicasPartnersPage.tsx",
-     "src/pages/ContratoTemplatesPage.tsx",
-     "src/pages/DesligamentosPage.tsx",
-     "src/pages/FeriadosPage.tsx",
-     "src/pages/FeriasProgramacaoPage.tsx",
-     "src/pages/PlanosSaudePage.tsx",
-     "src/pages/PromoBrindesPage.tsx",
-     "src/pages/TimesPage.tsx",
-     "src/pages/VinculosPromoPage.tsx",
-     "src/pages/__tests__/FeriadosPage.test.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -380621,16 +380700,32 @@
     2
    ],
    [
-    "src/pages/AdminClinicasPartnersPage.tsx",
-    2
-   ],
-   [
     "scripts/validate-canonical-db-url.mjs",
     2
    ],
    [
     "supabase/functions/_shared/originSecurity.test.ts",
     2
+   ],
+   [
+    "src/components/avaliacao/CompetenciasTab.tsx",
+    1
+   ],
+   [
+    "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
+    1
+   ],
+   [
+    "src/pages/AvaliacaoPage.tsx",
+    1
+   ],
+   [
+    "src/services/__tests__/avaliacaoService.test.ts",
+    1
+   ],
+   [
+    "src/services/avaliacaoService.ts",
+    1
    ],
    [
     "src/components/__tests__/PortalPesquisasTab.test.tsx",
@@ -380666,22 +380761,6 @@
    ],
    [
     "src/pages/UsuariosPage.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/UsuariosPage.test.tsx",
-    1
-   ],
-   [
-    "supabase/functions/admin-usuarios/index.ts",
-    1
-   ],
-   [
-    "src/components/pesquisas/CardPesquisa.tsx",
-    1
-   ],
-   [
-    "src/components/pesquisas/ResponderPesquisaDialog.tsx",
     1
    ]
   ]

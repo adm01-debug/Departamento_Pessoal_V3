@@ -981,13 +981,13 @@
   },
   {
    "modulo": "components/avaliacao",
-   "arquivos": 83,
-   "testes": 0,
-   "linhas": 23177,
+   "arquivos": 84,
+   "testes": 1,
+   "linhas": 23465,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 52,
+   "componentes": 53,
    "hooks_locais": [
     "useAuth",
     "useDebounce",
@@ -1046,6 +1046,7 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "gestor",
     "group",
     "img",
@@ -9958,7 +9959,7 @@
    "modulo": "pages",
    "arquivos": 117,
    "testes": 0,
-   "linhas": 49245,
+   "linhas": 49253,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -11407,7 +11408,7 @@
    "modulo": "services",
    "arquivos": 85,
    "testes": 0,
-   "linhas": 17241,
+   "linhas": 17269,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

@@ -3155,6 +3155,7 @@
    "flags": [],
    "papeis": [
     "admin",
+    "alert",
     "banner",
     "gestor",
     "group",
@@ -3170,7 +3171,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 337
+   "arquivos_puxados": 340
   },
   {
    "protegida": true,

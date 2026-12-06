@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7c46f24ca8b38f269f7c34d0604b3dc81f43b917",
+  "commit": "4d930a02f1c9b1e7c890d2d4288b5b6424061880",
   "branch": "main",
-  "data_commit": "2026-12-06T09:46:59-03:00",
+  "data_commit": "2026-12-06T10:03:35-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "4d930a0",
+    "data": "2026-12-06",
+    "assunto": "feat: aba Competências na Gestão de Desempenho (#1026)"
+   },
    {
     "sha": "7c46f24",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "7a7cb54",
     "data": "2026-12-05",
     "assunto": "chore(deps): bump do grupo minor/patch reaplicado sobre a main atual (#988)"
-   },
-   {
-    "sha": "b3467ce",
-    "data": "2026-12-05",
-    "assunto": "feat(tracing): resgata o hook useTracing e o tracedService da branch muri (#986)"
    }
   ],
-  "arquivos_mudados_7d": 1207,
+  "arquivos_mudados_7d": 1210,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 135
+    "mudancas": 136
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/avaliacao",
-    "mudancas": 107
+    "mudancas": 109
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -258,6 +258,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/AvaliacaoPage.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/DashboardPage.tsx",
     "mudancas": 7
    },
@@ -275,10 +279,6 @@
    },
    {
     "arquivo": "docs/agentes/banco.md",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "docs/auditoria/VEREDITO_MURI_2026-11-17.md",
     "mudancas": 6
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4913,
-  "arquivos_codigo": 2781,
-  "linhas_codigo": 544328,
+  "arquivos_total": 4915,
+  "arquivos_codigo": 2783,
+  "linhas_codigo": 544810,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 95,
-  "componentes": 747,
+  "componentes": 748,
   "hooks": 140,
   "edge_functions": 71,
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1038,
+  "testes": 1039,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1266,
-   "linhas": 245310
+   "arquivos": 1268,
+   "linhas": 245734
   },
   "src/constants": {
    "arquivos": 7,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 165,
-   "linhas": 56533
+   "linhas": 56541
   },
   "src/providers": {
    "arquivos": 6,
@@ -1336,7 +1336,7 @@
   },
   "src/services": {
    "arquivos": 229,
-   "linhas": 48011
+   "linhas": 48061
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1438,7 +1438,7 @@
   },
   {
    "arquivo": "src/pages/AvaliacaoPage.tsx",
-   "linhas": 1612
+   "linhas": 1620
   },
   {
    "arquivo": "src/components/admissoes/AdmissoesDashboard.tsx",
@@ -1502,7 +1502,7 @@
   }
  ],
  "qualidade": {
-  "any": 287,
+  "any": 286,
   "console_log": 696,
   "ts_ignore": 1,
   "eslint_disable": 4,
@@ -1662,7 +1662,7 @@
   },
   {
    "arquivo": "src/pages/AvaliacaoPage.tsx",
-   "linha": 168,
+   "linha": 170,
    "tipo": "TODO",
    "texto": "reenvio da MESMA tentativa (duplo clique, erro de"
   },

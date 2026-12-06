@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `7c46f24ca8` · branch `main` · 2026-12-06 12:48 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d930a02f1` · branch `main` · 2026-12-06 13:05 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3041,6 +3041,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const local = email.split('@')[0] ?? email; const partes = local.split(/[._-]+/).filter(Boolean); const duas = partes.slice(0, 2).map((p) => p[0]?.toUpperCase() ?? ''); return duas.join('') || local.slice(0, 2).toUpperCase();
   ```
+- **invalidar()** — `src/components/avaliacao/CompetenciasTab.tsx`
+  ```
+  qc.invalidateQueries({ queryKey: ['competencias'] });
+  ```
 - **FeedbackAcoesRodape({ item, previa, estadoAprovacao, servicoDemo, contexto = 'avaliacoes', }: { item: FeedbackDerivado; previa?: PreviewAcoe)** — `src/components/avaliacao/FeedbackAcoesRodape.tsx`
   ```
   const qc = useQueryClient(); const { user, isAdmin, hasRole } = useAuth(); const f = (item?.feedback ?? {}) as Record<string, unknown>; const feedbackId = String(f?.id ?? '').trim(); const empresaId = String(f?.empresa_id ?? '').trim(); const cicloId = String(f?.ciclo_id ?? '').trim(); const statusAtual = normalizarStatus(f?.status); /** Status canônico do registro — badge de fallback quando não há aprovação. */ const statusRegistro = statusCanonico(f?.status); /* ─── Prévia local (DEV) × operaç …
@@ -5856,7 +5860,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Arquivo excede 10MB | `src/components/ponto/ImportarAFDTDialog.tsx` |
 | Empresa não selecionada | `src/components/ponto/ImportarAFDTDialog.tsx` |
 | Selecione um arquivo .txt | `src/components/ponto/ImportarAFDTDialog.tsx` |
-| … +840 linhas — lista completa em `context.json` | |
+| … +842 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5933,7 +5937,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11653 testes em 991 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11664 testes em 992 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5954,8 +5958,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/calculators/__tests__/beneficios.test.ts` | 56 | calcularDecimo13 · parcela 1 returns half the proportional value with no deductions · parcela 2 deducts INSS and IRRF · proportional: 6 months = 50% of salary … |
 | `src/calculators/__tests__/scenarios.test.ts` | 55 | Simulação — INSS (progressivo 2026, teto R$ 8.475,55) · zero e negativos retornam 0 · NaN não propaga (robustez) · piso (salário mínimo 1518) => 113,85 … |
 | `src/hooks/__tests__/useTabelasReferencia.test.ts` | 54 | useNacionalidades · calls listarNacionalidades · useTiposDesligamento · calls listarTiposDesligamento and returns data … |
+| `src/services/__tests__/avaliacaoService.test.ts` | 52 | avaliacaoService.listarCiclos · returns ciclos without empresa filter · filters by empresa_id when provided · returns empty array when data is null … |
 | `src/components/__tests__/InlineTabs.test.tsx` | 51 | PreferenciasTab · renders Preferências de Interface title · renders Modo Escuro switch label · renders Salvar Alterações button … |
-| `src/services/__tests__/avaliacaoService.test.ts` | 50 | avaliacaoService.listarCiclos · returns ciclos without empresa filter · filters by empresa_id when provided · returns empty array when data is null … |
 | `src/services/__tests__/premiacoesService.test.ts` | 50 | premiacoesService.listarCampanhas · returns campanhas without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/feriasService.test.ts` | 49 | feriasService.listSolicitacoes · returns data and count from supabase · returns empty data when supabase returns null · filters by empresa_id when provided … |
 | `src/components/__tests__/NineBoxConsolidacao.test.tsx` | 48 | consolidação — escala e validação das notas · aceita apenas notas dentro da escala 1–5 e isola o resto · nota fora da escala não classifica e é contada como problema de dado · consolidação — cenários de avaliação por colaborador … |
@@ -6237,7 +6241,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
 | `src/utils/__tests__/rescisaoPDF.test.ts` | 12 | gerarPDFRescisao · carimba data, motor e assinatura do cálculo no TRCT · declara motor e assinatura ausentes em vez de omitir o carimbo · creates a jsPDF instance and saves the PDF … |
 | `src/utils/importacao/__tests__/excelDownload.test.ts` | 12 | XLSX_MIME · is the correct OOXML MIME type · downloadWorkbook · calls writeBuffer and creates object URL … |
-| … +691 linhas — lista completa em `context.json` | | |
+| … +692 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
