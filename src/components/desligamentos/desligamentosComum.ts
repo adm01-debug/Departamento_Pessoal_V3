@@ -18,8 +18,39 @@
 /** Tons semânticos da paleta usados pelos indicadores desta área. */
 export type Tone = 'primary' | 'info' | 'success' | 'warning' | 'destructive';
 
-/** Etapas reais do fluxo de desligamento (coluna `etapa` de `desligamentos`). */
+/**
+ * Etapas do fluxo na visão da tela — agrupamento do vocabulário do banco.
+ *
+ * Item rescisao-d-0177: a tela chegou a gravar `etapa: 'calculo'` (que o CHECK
+ * `chk_desligamentos_etapa` recusa) e a filtrar/pintar essa chave, então a pill
+ * "Cálculo" nunca encontrava nada e o selo mostrava o texto cru. `calculo` é
+ * aceito aqui só como alias de leitura dos registros antigos.
+ */
 export type EtapaDesligamento = 'comunicacao' | 'documentacao' | 'calculo' | 'homologacao' | 'pagamento' | 'finalizado';
+
+/** Etapa do banco → chave de tela. */
+export function etapaDaTela(etapa?: string | null): string {
+  const chave = (etapa ?? '').trim();
+  switch (chave) {
+    case 'calculo':
+    case 'calculo_rescisao':
+      return 'calculo';
+    case 'concluido':
+    case 'finalizado':
+      return 'finalizado';
+    case 'iniciado':
+    case 'comunicacao':
+      return 'comunicacao';
+    // Etapas operacionais do banco sem pill própria entram na etapa anterior
+    // mais próxima, para a barra de progresso não travar no início.
+    case 'esocial':
+    case 'devolucao_equipamentos':
+    case 'revogacao_acessos':
+      return 'pagamento';
+    default:
+      return chave;
+  }
+}
 
 /** Rótulo curto de cada etapa (chips de filtro rápido e selo da tabela). */
 export const ETAPA_LABELS: Record<string, string> = {
@@ -29,6 +60,13 @@ export const ETAPA_LABELS: Record<string, string> = {
   homologacao: 'Aprovação',
   pagamento: 'Pagamento',
   finalizado: 'Finalização',
+  // Etapas do banco que não têm pill própria — sem rótulo o selo mostrava o texto cru.
+  iniciado: 'Iniciado',
+  calculo_rescisao: 'Cálculo',
+  esocial: 'eSocial',
+  devolucao_equipamentos: 'Equipamentos',
+  revogacao_acessos: 'Acessos',
+  concluido: 'Finalização',
 };
 
 /**

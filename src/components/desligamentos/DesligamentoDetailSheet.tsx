@@ -254,10 +254,11 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
 
       if (key === 'checklist_comunicacao' && value) {
         updates.etapa = 'documentacao';
-        updates.status = 'comunicado';
+        // Item rescisao-d-0177: 'comunicado' está fora de chk_desligamentos_status.
+        updates.status = 'em_andamento';
       } else if (key === 'checklist_documentacao' && value) {
         // Se concluiu documentação, habilita etapa de cálculo
-        if (d.etapa === 'documentacao') updates.etapa = 'calculo';
+        if (d.etapa === 'documentacao') updates.etapa = 'calculo_rescisao';
       }
 
       await desligamentoService.atualizar(d.id, updates, d.empresa_id ?? '');
@@ -286,10 +287,10 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
     let etapa = d.etapa || 'comunicacao';
     if (updates.checklist_comunicacao === true && etapa === 'comunicacao') {
       etapa = 'documentacao';
-      updates.status = 'comunicado';
+      updates.status = 'em_andamento';
     }
     const documentacaoConcluida = updates.checklist_documentacao === true || d.checklist_documentacao === true;
-    if (documentacaoConcluida && etapa === 'documentacao') etapa = 'calculo';
+    if (documentacaoConcluida && etapa === 'documentacao') etapa = 'calculo_rescisao';
     if (etapa !== (d.etapa || 'comunicacao')) updates.etapa = etapa;
 
     try {

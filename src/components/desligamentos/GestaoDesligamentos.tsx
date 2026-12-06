@@ -49,7 +49,7 @@ import { StatusBadge, TipoBadge } from './DesligamentoStatusBadge';
 import { DesligamentoFilters } from './DesligamentoFilters';
 import { MotionCard, entradaCard, EntradaPresenca } from './entradaCards';
 import { AppPagination } from '@/components/ui/app-pagination';
-import { ETAPA_BADGE, ETAPA_LABELS, STATUS_LABELS } from './desligamentosComum';
+import { ETAPA_BADGE, ETAPA_LABELS, STATUS_LABELS, etapaDaTela } from './desligamentosComum';
 import {
   dataValida,
   formatCurrencyBRL,
@@ -87,8 +87,11 @@ const POR_PAGINA_CARDS: readonly number[] = [6, 12, 24];
 /** Uma etapa "casa" com a pill? `finalizacao` agrupa pagamento + finalizado. */
 function etapaCasa(etapa: string | null | undefined, alvo: string): boolean {
   if (alvo === 'todos') return true;
-  if (alvo === 'finalizacao') return etapa === 'pagamento' || etapa === 'finalizado';
-  return etapa === alvo;
+  // Item rescisao-d-0177: o banco grava `calculo_rescisao`/`concluido`; sem a
+  // tradução a pill "Cálculo" e a "Finalização" nunca encontravam esses registros.
+  const chave = etapaDaTela(etapa);
+  if (alvo === 'finalizacao') return chave === 'pagamento' || chave === 'finalizado';
+  return chave === alvo;
 }
 
 function valoresUnicos(valores: (string | null | undefined)[]): string[] {
