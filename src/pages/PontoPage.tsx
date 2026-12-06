@@ -34,6 +34,7 @@ import {
   Map as MapIcon,
   ClipboardList,
   FileSignature,
+  FileDigit,
   MoreHorizontal,
 } from 'lucide-react';
 import { pontoService, batidasPontoService } from '@/services';
@@ -69,6 +70,7 @@ import { PontoBancoHorasCard, type BancoHorasResumo } from '@/components/ponto/P
 import { PontoPendenciasCard } from '@/components/ponto/PontoPendenciasCard';
 import { PontoFechamentoCard } from '@/components/ponto/PontoFechamentoCard';
 import { EspelhosPapelPanel } from '@/components/ponto/EspelhosPapelPanel';
+import { ArquivosFiscaisPanel } from '@/components/ponto/ArquivosFiscaisPanel';
 import { formatDateLocalISO, todayLocalISO } from '@/utils/dateLocal';
 import { resumirEquipeDoDia, temSaidaPendente } from '@/utils/pontoEquipe';
 import { loggerService } from '@/services/loggerService';
@@ -740,6 +742,9 @@ export default function PontoPage() {
                   <TabsTrigger value="espelhos-papel" className="gap-2">
                     <FileSignature className="h-4 w-4" /> Espelhos em papel
                   </TabsTrigger>
+                  <TabsTrigger value="arquivos-fiscais" className="gap-2">
+                    <FileDigit className="h-4 w-4" /> Arquivos fiscais
+                  </TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="overview">
@@ -765,6 +770,14 @@ export default function PontoPage() {
                 <TabsContent value="espelhos-papel">
                   {empresaAtual ? (
                     <EspelhosPapelPanel empresaId={empresaAtual.id} />
+                  ) : (
+                    <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>
+                  )}
+                </TabsContent>
+
+                <TabsContent value="arquivos-fiscais">
+                  {empresaAtual ? (
+                    <ArquivosFiscaisPanel empresaId={empresaAtual.id} />
                   ) : (
                     <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>
                   )}
