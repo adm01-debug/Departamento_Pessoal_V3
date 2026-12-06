@@ -13,7 +13,7 @@ import { mustWrite } from '../_shared/db-write.ts';
 import { acaoBancoHoras, ErroBancoHoras } from './banco-horas.ts';
 import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { ehDataISO } from '../_shared/timestamp.ts';
-import { apurarDia, fmt, minutosNoturnos, timeToMin } from './logica.ts';
+import { apurarDia, deficitInterjornada, deficitIntrajornada, fmt, intervaloIntrajornada, minutosNoturnos, timeToMin } from './logica.ts';
 import type { BatidaDia, JornadaDia, ResultadoDia } from './logica.ts';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -424,6 +424,19 @@ serve(async (req) => {
       const ehDsr = diaSemana === 0 || feriados.has(dataRef) || jornada.folga === true;
       const r = apurarDia(batidas, dataRef, jornada, ehDsr, dataRef === hojeISO);
 
+      // ponto-jorn-0219: violações de jornada que a apuração de horas não
+      // mostra. Intrajornada (art. 71) sai do próprio dia; interjornada
+      // (art. 66) compara a primeira entrada de hoje com a última saída de
+      // ontem (relativa à meia-noite de hoje, por isso o -1440).
+      const deficitIntraMin = deficitIntrajornada(r.totalMin, intervaloIntrajornada(r.slots));
+      const ultimaSaidaOntem = (prevDia ?? [])
+        .filter((b: any) => b.tipo !== 'entrada')
+        .reduce<string | null>((ult, b: any) => (!ult || b.hora > ult ? b.hora : ult), null);
+      const deficitInterMin = deficitInterjornada(
+        ultimaSaidaOntem ? timeToMin(ultimaSaidaOntem) - 1440 : null,
+        r.slots[0]?.entrada?.hora ? timeToMin(r.slots[0].entrada.hora) : 0,
+      );
+
       const extraTotalMin = r.extra50Min + r.extra100Min;
       let heBancoMin = 0;
       // Compensação: extras vão ao banco quando a empresa tem acordo ativo —
@@ -539,6 +552,9 @@ serve(async (req) => {
         atraso_minutos: r.atrasoMin,
         // Vem do calculo do dia, nao do payload do upsert (ver statusDia).
         status: statusDia,
+        // Minutos de intervalo faltantes por exigencia legal (art. 71 e 66).
+        deficit_intrajornada_min: deficitIntraMin,
+        deficit_interjornada_min: deficitInterMin,
       };
     };
 
