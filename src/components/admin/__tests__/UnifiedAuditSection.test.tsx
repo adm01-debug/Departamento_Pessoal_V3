@@ -12,7 +12,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { UnifiedAuditSection, AUDIT_UNIFIED_LIMIT } from '@/components/admin/UnifiedAuditSection';
@@ -20,6 +20,22 @@ import { supabase } from '@/integrations/supabase/client';
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { rpc: vi.fn() },
+}));
+
+// `Input type="date"` delega para o DatePicker do design system (popover +
+// calendário, ver src/components/ui/input.tsx): o campo é um <button>, não um
+// input. O mock devolve o contrato mínimo (value + onChange) para o teste
+// poder escolher um período.
+vi.mock('@/components/ui/date-picker', () => ({
+  DatePicker: ({
+    value,
+    onChange,
+    'aria-label': ariaLabel,
+  }: {
+    value?: string | null;
+    onChange: (v: string) => void;
+    'aria-label'?: string;
+  }) => <input type="date" aria-label={ariaLabel} value={value ?? ''} onChange={(e) => onChange(e.target.value)} />,
 }));
 
 const rpc = supabase.rpc as unknown as ReturnType<typeof vi.fn>;
@@ -74,6 +90,8 @@ describe('UnifiedAuditSection — integração', () => {
     await waitFor(() => expect(rpc).toHaveBeenCalled());
     expect(rpc).toHaveBeenCalledWith('search_audit_unified', {
       _source_table: null,
+      _from: expect.any(String),
+      _to: expect.any(String),
       _limit: 100,
     });
     // Limite deve ser exatamente 100 — nada de listagens abertas
@@ -93,6 +111,8 @@ describe('UnifiedAuditSection — integração', () => {
     await waitFor(() => expect(rpc).toHaveBeenCalled());
     expect(rpc).toHaveBeenCalledWith('search_audit_unified', {
       _source_table: 'ponto_auditoria',
+      _from: expect.any(String),
+      _to: expect.any(String),
       _limit: 100,
     });
   });
@@ -163,5 +183,68 @@ describe('UnifiedAuditSection — integração', () => {
     const args = rpc.mock.calls[0]?.[1] as { _limit: number };
     expect(args._limit).toBe(100);
     expect(screen.getByText(/100 eventos/i)).toBeInTheDocument();
+  });
+});
+
+// ─── janela de datas (o período deixou de ser fixo em 30 dias) ────────────────
+
+describe('UnifiedAuditSection — janela de datas', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('envia o período escolhido para a RPC, cobrindo o dia final inteiro', async () => {
+    rpc.mockResolvedValue({ data: [], error: null });
+    const user = userEvent.setup();
+    renderWithClient();
+
+    // input[type=date] nao aceita clear()/type() no jsdom: muda-se o valor direto.
+    fireEvent.change(screen.getByLabelText('Data inicial'), { target: { value: '2026-07-01' } });
+    fireEvent.change(screen.getByLabelText('Data final'), { target: { value: '2026-07-31' } });
+    await user.click(screen.getByRole('button', { name: /buscar/i }));
+
+    await waitFor(() => expect(rpc).toHaveBeenCalled());
+    const args = rpc.mock.calls[0]?.[1] as { _from: string; _to: string };
+    // Recorte em dia local: o primeiro instante do dia inicial e o último do final.
+    expect(new Date(args._from).getTime()).toBe(new Date(2026, 6, 1, 0, 0, 0, 0).getTime());
+    expect(new Date(args._to).getTime()).toBe(new Date(2026, 6, 31, 23, 59, 59, 999).getTime());
+  });
+
+  it('período invertido não consulta e diz o motivo', async () => {
+    rpc.mockResolvedValue({ data: [], error: null });
+    const user = userEvent.setup();
+    renderWithClient();
+
+    fireEvent.change(screen.getByLabelText('Data inicial'), { target: { value: '2026-08-31' } });
+    fireEvent.change(screen.getByLabelText('Data final'), { target: { value: '2026-08-01' } });
+
+    expect(screen.getByTestId('erro-janela-auditoria')).toHaveTextContent(/não pode ser depois/i);
+    expect(screen.getByRole('button', { name: /buscar/i })).toBeDisabled();
+    expect(rpc).not.toHaveBeenCalled();
+  });
+
+  it('lista cortada no teto avisa que há eventos antes — não finge estar completa', async () => {
+    const many = Array.from({ length: AUDIT_UNIFIED_LIMIT }, (_, i) =>
+      sampleRow({ id: String(i), source_table: 'audit_log' })
+    );
+    rpc.mockResolvedValue({ data: many, error: null });
+    const user = userEvent.setup();
+    renderWithClient();
+
+    await user.click(screen.getByRole('button', { name: /buscar/i }));
+
+    await waitFor(() => expect(screen.getByTestId('audit-list')).toBeInTheDocument());
+    expect(screen.getByTestId('aviso-teto-auditoria')).toHaveTextContent(/há outros/i);
+  });
+
+  it('abaixo do teto não mostra aviso de corte', async () => {
+    rpc.mockResolvedValue({ data: [sampleRow({ source_table: 'ferias_audit_log' })], error: null });
+    const user = userEvent.setup();
+    renderWithClient();
+
+    await user.click(screen.getByRole('button', { name: /buscar/i }));
+
+    await waitFor(() => expect(screen.getByTestId('audit-list')).toBeInTheDocument());
+    expect(screen.queryByTestId('aviso-teto-auditoria')).not.toBeInTheDocument();
   });
 });

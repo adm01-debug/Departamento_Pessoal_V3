@@ -478,6 +478,62 @@ export type Database = {
           },
         ]
       }
+      afd_geracoes: {
+        Row: {
+          colaboradores_sem_pis: number | null
+          created_at: string | null
+          empresa_id: string
+          erro: string | null
+          gerado_por: string | null
+          hash_sha256: string | null
+          id: string
+          periodo_fim: string
+          periodo_inicio: string
+          status: string | null
+          tamanho_bytes: number | null
+          total_colaboradores: number | null
+          total_marcacoes: number | null
+        }
+        Insert: {
+          colaboradores_sem_pis?: number | null
+          created_at?: string | null
+          empresa_id: string
+          erro?: string | null
+          gerado_por?: string | null
+          hash_sha256?: string | null
+          id?: string
+          periodo_fim: string
+          periodo_inicio: string
+          status?: string | null
+          tamanho_bytes?: number | null
+          total_colaboradores?: number | null
+          total_marcacoes?: number | null
+        }
+        Update: {
+          colaboradores_sem_pis?: number | null
+          created_at?: string | null
+          empresa_id?: string
+          erro?: string | null
+          gerado_por?: string | null
+          hash_sha256?: string | null
+          id?: string
+          periodo_fim?: string
+          periodo_inicio?: string
+          status?: string | null
+          tamanho_bytes?: number | null
+          total_colaboradores?: number | null
+          total_marcacoes?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "afd_geracoes_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       afdt_divergencias: {
         Row: {
           batida_id: string | null

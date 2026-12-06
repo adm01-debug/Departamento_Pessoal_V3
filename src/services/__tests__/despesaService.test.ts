@@ -114,10 +114,35 @@ describe('despesaService — escritas e storage', () => {
     expect(d?.status).toBe('pago');
   });
 
-  it('integrarFolha: retorna null quando status não é aprovado (update sem match)', async () => {
-    from().mockReturnValue(makeChain({ data: null, error: null }));
+  // `integrarFolha` lê a folha antes de escrever (folha fechada não recebe
+  // reembolso) e depois exige que o UPDATE case com uma despesa aprovada.
+  it('integrarFolha: grava folha_id quando a folha está aberta', async () => {
+    from()
+      .mockReturnValueOnce(makeChain({ data: { status: 'aberta' }, error: null }))
+      .mockReturnValueOnce(makeChain({ data: { id: 'd1', status: 'integrado_folha', folha_id: 'f1' }, error: null }));
     const d = await despesaService.integrarFolha('d1', 'f1', 'e1');
-    expect(d).toBeNull();
+    expect(d).toMatchObject({ status: 'integrado_folha', folha_id: 'f1' });
+  });
+
+  it('integrarFolha: recusa folha fechada', async () => {
+    from().mockReturnValue(makeChain({ data: { status: 'fechada' }, error: null }));
+    await expect(despesaService.integrarFolha('d1', 'f1', 'e1')).rejects.toThrow(/fechada/i);
+  });
+
+  it('integrarFolha: recusa folha de outra empresa (sem match na pré-checagem)', async () => {
+    from().mockReturnValue(makeChain({ data: null, error: null }));
+    await expect(despesaService.integrarFolha('d1', 'f1', 'e1')).rejects.toThrow(/não encontrada/i);
+  });
+
+  it('integrarFolha: lança quando a despesa não está mais aprovada (update sem match)', async () => {
+    from()
+      .mockReturnValueOnce(makeChain({ data: { status: 'calculada' }, error: null }))
+      .mockReturnValueOnce(makeChain({ data: null, error: null }));
+    await expect(despesaService.integrarFolha('d1', 'f1', 'e1')).rejects.toThrow(/Nada foi integrado/i);
+  });
+
+  it('integrarFolha: exige empresa_id', async () => {
+    await expect(despesaService.integrarFolha('d1', 'f1', '')).rejects.toThrow(/empresa_id/);
   });
 
   it('excluir: propaga erro do delete', async () => {

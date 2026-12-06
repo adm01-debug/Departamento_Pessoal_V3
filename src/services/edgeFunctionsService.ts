@@ -198,6 +198,29 @@ const GERAR_GUIAS_TIPO = {
   todos: 'TODAS',
 } as const;
 
+/** Alerta de leitura em massa de dado pessoal (`pii_access_alerts`). */
+export type AlertaPii = {
+  id: string;
+  user_id: string;
+  usuario_nome: string | null;
+  tabela: string;
+  acao: string;
+  janela: string;
+  total_registros: number;
+  created_at: string;
+};
+
+/** Linha de `login_lockouts` devolvida pela ação `listar_bloqueios`. */
+export type BloqueioLogin = {
+  id: string;
+  identifier: string;
+  identifier_type: string;
+  attempts: number;
+  is_locked: boolean;
+  lockout_until: string | null;
+  last_attempt: string;
+};
+
 /** Perfis que a tela de Usuários pode conceder no convite. */
 export type PerfilConvidavel = 'admin' | 'gestor' | 'rh' | 'supervisor' | 'coordenador';
 
@@ -219,6 +242,74 @@ export const edgeFunctionsService = {
   desativarUsuario: async (params: { userId: string }) =>
     handleInvoke<{ user_id: string; bloqueado: boolean; papeis_removidos: string[] }>('admin-usuarios', {
       body: { acao: 'desativar', user_id: params.userId },
+    }),
+
+  /**
+   * Contas travadas pelo contador de erro de senha. `login_lockouts` só tem
+   * policy para service_role, então a tela não lê a tabela direto — nem com o
+   * JWT de admin.
+   */
+  listarBloqueiosLogin: async () =>
+    handleInvoke<{ bloqueios: BloqueioLogin[] }>('admin-usuarios', {
+      body: { acao: 'listar_bloqueios' },
+    }),
+
+  /** Zera o contador e solta a conta na hora. */
+  desbloquearLogin: async (params: { identifier: string; identifierType?: 'email' | 'ip' }) =>
+    handleInvoke<{ identifier: string; desbloqueado: boolean }>('admin-usuarios', {
+      body: {
+        acao: 'desbloquear',
+        identifier: params.identifier,
+        identifier_type: params.identifierType ?? 'email',
+      },
+    }),
+
+  /**
+   * Alertas de leitura em massa de dado pessoal (LGPD art. 37).
+   * `pii_access_alerts` está com RLS ligada e ZERO policies — a tabela só é
+   * alcançável pelo service_role, dentro da função `auditoria` (que já exige
+   * papel de RH/admin na empresa).
+   */
+  listarAlertasPii: async (params: { empresaId: string; limit?: number }) =>
+    handleInvoke<{ alertas: AlertaPii[] }>('auditoria', {
+      body: {
+        action: 'alertas_pii',
+        empresaId: params.empresaId,
+        data: params.limit ? { limit: params.limit } : undefined,
+      },
+    }),
+
+  /**
+   * Contrata um empréstimo consignado. O valor da parcela e o teto de margem
+   * (35% do salário) são calculados no servidor, em centavos inteiros — a tela
+   * nunca manda parcela nem valor total, só o principal, a taxa e o prazo.
+   */
+  contratarConsignado: async (params: {
+    empresaId: string;
+    colaboradorId: string;
+    convenioId?: string | null;
+    instituicaoFinanceira: string;
+    valorPrincipalCentavos: number;
+    taxaJurosMensal: number;
+    prazoMeses: number;
+    observacoes?: string;
+  }) =>
+    handleInvoke<{
+      success: boolean;
+      id: string;
+      parcela_centavos: number;
+      valor_total_centavos: number;
+    }>('emprestimo-consignado', {
+      body: {
+        empresa_id: params.empresaId,
+        colaborador_id: params.colaboradorId,
+        convenio_id: params.convenioId ?? null,
+        instituicao_financeira: params.instituicaoFinanceira,
+        valor_principal_centavos: params.valorPrincipalCentavos,
+        taxa_juros_mensal: params.taxaJurosMensal,
+        prazo_meses: params.prazoMeses,
+        ...(params.observacoes ? { observacoes: params.observacoes } : {}),
+      },
     }),
 
   /** Dispara alertas automáticos no tenant selecionado. */
@@ -311,6 +402,44 @@ export const edgeFunctionsService = {
       onRetry: (a, d, e) => loggerService.warn('gerarGuiaFgtsDigital retry', { attempt: a, delayMs: d, error: e }),
     });
   },
+
+  /**
+   * Gera a declaração DCTFWeb da competência (edge `dctfweb`): valida a
+   * competência, soma os débitos em centavos, bloqueia duplicidade por
+   * (empresa, competência) nos status ativos e audita com hash do payload.
+   *
+   * Sem retry automático: a edge não tem janela de idempotência por chave —
+   * a trava é o índice único, que já devolve a declaração existente como
+   * `duplicada: true`. Reenviar às cegas só trocaria o 201 por esse 200.
+   */
+  gerarDctfWeb: async (params: {
+    empresaId: string;
+    competencia: string; // AAAA-MM
+    totalRemuneracaoCentavos: number;
+    totalFgtsCentavos: number;
+    debitos: { codigoReceita: string; descricao: string; valorCentavos: number }[];
+  }) =>
+    // Contrato snake_case da edge (bodySchema em supabase/functions/dctfweb/index.ts).
+    handleInvoke<{
+      success: boolean;
+      id: string;
+      total_debitos_centavos?: number;
+      payload_sha256?: string;
+      status?: string;
+      duplicada?: boolean;
+    }>('dctfweb', {
+      body: {
+        empresa_id: params.empresaId,
+        competencia: params.competencia,
+        total_remuneracao_centavos: params.totalRemuneracaoCentavos,
+        total_fgts_centavos: params.totalFgtsCentavos,
+        debitos: params.debitos.map((d) => ({
+          codigo_receita: d.codigoReceita,
+          descricao: d.descricao,
+          valor_centavos: d.valorCentavos,
+        })),
+      },
+    }),
 
   /** Processa ponto do período — retry com idempotência. */
   processarPonto: async (params: { empresaId: string; dataInicio: string; dataFim: string }) => {

@@ -27,6 +27,7 @@ import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { edgeFunctionsService, type PerfilConvidavel } from '@/services/edgeFunctionsService';
+import { BloqueiosLoginCard } from '@/components/usuarios/BloqueiosLoginCard';
 
 const PERFIS_CONVITE: { value: PerfilConvidavel; label: string }[] = [
   { value: 'gestor', label: 'Gestor' },
@@ -161,6 +162,10 @@ export default function UsuariosPage() {
             </Table>
           </motion.div>
         )}
+
+        <div className="mt-6">
+          <BloqueiosLoginCard />
+        </div>
 
         <Dialog open={convidarAberto} onOpenChange={setConvidarAberto}>
           <DialogContent className="rounded-2xl">

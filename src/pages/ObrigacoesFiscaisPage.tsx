@@ -21,6 +21,7 @@ import { ObrigacoesKPIs } from '@/components/obrigacoes/ObrigacoesKPIs';
 import { GuiasTable, type GuiaTabela } from '@/components/obrigacoes/GuiasTable';
 import { FgtsDigitalTable, type FgtsDigitalLinha } from '@/components/obrigacoes/FgtsDigitalTable';
 import { DctfTable, SefipTable } from '@/components/obrigacoes/DeclaracoesTable';
+import { GerarDctfWebDialog } from '@/components/obrigacoes/GerarDctfWebDialog';
 import { DarfTab, type DarfIrrfSituacao } from '@/components/obrigacoes/DarfTab';
 import { SimuladorWhatIf } from '@/components/folha/SimuladorWhatIf';
 import { resumoSimulacao } from '@/components/obrigacoes/simulacaoResumo';
@@ -50,6 +51,7 @@ export default function ObrigacoesFiscaisPage() {
   const [guiaForm, setGuiaForm] = useState({ tipo: 'fgts', valor: '', vencimento: '' });
   const [gerandoServidor, setGerandoServidor] = useState(false);
   const [openFgtsDigital, setOpenFgtsDigital] = useState(false);
+  const [openDctf, setOpenDctf] = useState(false);
   const [gerandoFgtsDigital, setGerandoFgtsDigital] = useState(false);
   const [fgtsDigitalValor, setFgtsDigitalValor] = useState('');
 
@@ -610,7 +612,24 @@ export default function ObrigacoesFiscaisPage() {
               />
             </TabsContent>
             <TabsContent value="dctf">
-              <DctfTable data={dctf} />
+              <div className="space-y-4">
+                <div className="flex items-center justify-between gap-3 flex-wrap">
+                  <p className="text-sm text-muted-foreground font-body">
+                    Declaração da competência com os débitos de INSS/IRRF. Lançamento interno de RH — a transmissão à
+                    Receita continua no portal.
+                  </p>
+                  <Button
+                    className="rounded-xl bg-gradient-to-r from-primary to-primary-glow font-body gap-1.5"
+                    data-testid="abrir-gerar-dctf"
+                    onClick={() => setOpenDctf(true)}
+                    disabled={!empresaAtual?.id}
+                  >
+                    <FileText className="h-4 w-4" />
+                    Gerar DCTFWeb
+                  </Button>
+                </div>
+                <DctfTable data={dctf} />
+              </div>
             </TabsContent>
             <TabsContent value="sefip">
               <SefipTable data={sefip} />
@@ -699,6 +718,14 @@ export default function ObrigacoesFiscaisPage() {
             </TabsContent>
           </Tabs>
         )}
+        <GerarDctfWebDialog
+          open={openDctf}
+          onOpenChange={setOpenDctf}
+          competencia={competencia}
+          empresaId={empresaAtual?.id}
+          totalFgtsCompetencia={totalFgtsCompetencia}
+          onGerada={() => qc.invalidateQueries({ queryKey: ['dctfweb'] })}
+        />
       </PageLayout>
     </>
   );

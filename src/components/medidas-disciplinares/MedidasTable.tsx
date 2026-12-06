@@ -12,6 +12,7 @@ import {
   ExternalLink,
   AlertTriangle,
   FileDown,
+  FileText,
   Loader2,
   MessageSquareWarning,
   Link2,
@@ -57,6 +58,8 @@ interface MedidasTableProps {
   onMarcarCiencia: (id: string) => void;
   onExcluir: (id: string) => void;
   onGerarPDF?: (id: string) => void;
+  /** Reabre o documento já gerado (`pdf_url`) sem regerar o arquivo. */
+  onAbrirDocumento?: (path: string) => void;
   onAbrirContestacao?: (m: MedidaDisciplinarComColaborador) => void;
   onGerarLinkCiencia?: (m: MedidaDisciplinarComColaborador) => void;
   /** Corrigir medida ainda em rascunho (QA 172). */
@@ -69,6 +72,7 @@ export function MedidasTable({
   onMarcarCiencia,
   onExcluir,
   onGerarPDF,
+  onAbrirDocumento,
   onAbrirContestacao,
   onGerarLinkCiencia,
   onEditar,
@@ -216,6 +220,26 @@ export function MedidasTable({
                               </Button>
                             </TooltipTrigger>
                             <TooltipContent>Ver documento</TooltipContent>
+                          </Tooltip>
+                        )}
+                        {onAbrirDocumento && m.pdf_url && (
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button
+                                size="icon"
+                                variant="ghost"
+                                className="h-7 w-7 rounded-lg"
+                                onClick={() => onAbrirDocumento(m.pdf_url as string)}
+                                aria-label="Abrir documento gerado"
+                              >
+                                <FileText className="h-3.5 w-3.5 text-primary" />
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>
+                              {m.pdf_gerado_em
+                                ? `Abrir documento gerado em ${formatDate(m.pdf_gerado_em)}`
+                                : 'Abrir documento gerado'}
+                            </TooltipContent>
                           </Tooltip>
                         )}
                         {onGerarPDF && (

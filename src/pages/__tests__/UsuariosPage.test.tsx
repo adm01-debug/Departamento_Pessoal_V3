@@ -9,6 +9,7 @@ const mocks = vi.hoisted(() => ({
   rpc: vi.fn(),
   convidar: vi.fn(),
   desativar: vi.fn(),
+  listarBloqueios: vi.fn(),
   toastSuccess: vi.fn(),
   toastError: vi.fn(),
 }));
@@ -25,6 +26,7 @@ vi.mock('@/services/edgeFunctionsService', () => ({
   edgeFunctionsService: {
     convidarUsuario: mocks.convidar,
     desativarUsuario: mocks.desativar,
+    listarBloqueiosLogin: mocks.listarBloqueios,
   },
 }));
 
@@ -63,6 +65,7 @@ describe('UsuariosPage — convite e desativação', () => {
     mocks.rpc.mockResolvedValue({ data: PERFIS, error: null });
     mocks.convidar.mockResolvedValue({ user_id: 'u3' });
     mocks.desativar.mockResolvedValue({ user_id: 'u2', bloqueado: true, papeis_removidos: ['gestor'] });
+    mocks.listarBloqueios.mockResolvedValue({ bloqueios: [] });
   });
 
   it('lista os usuários vindos de admin_list_profiles', async () => {
@@ -132,5 +135,31 @@ describe('UsuariosPage — convite e desativação', () => {
 
     await waitFor(() => expect(mocks.desativar).toHaveBeenCalledWith({ userId: 'u2' }));
     await waitFor(() => expect(mocks.toastSuccess).toHaveBeenCalledWith('Acesso desativado'));
+  });
+});
+
+describe('UsuariosPage — contas travadas por erro de senha', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    mocks.rpc.mockResolvedValue({ data: PERFIS, error: null });
+    mocks.listarBloqueios.mockResolvedValue({
+      bloqueios: [
+        {
+          id: 'b1',
+          identifier: 'ana@empresa.com',
+          identifier_type: 'email',
+          attempts: 6,
+          is_locked: true,
+          lockout_until: new Date(Date.now() + 600000).toISOString(),
+          last_attempt: new Date(Date.now() - 600000).toISOString(),
+        },
+      ],
+    });
+  });
+
+  it('mostra a seção de bloqueios na própria tela de usuários', async () => {
+    renderPage();
+    expect(await screen.findByTestId('bloqueios-login')).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Liberar ana@empresa.com' })).toBeInTheDocument();
   });
 });
