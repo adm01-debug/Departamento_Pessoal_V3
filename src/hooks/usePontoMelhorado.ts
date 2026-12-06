@@ -107,7 +107,8 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
       observacoes,
     }: {
       id: string;
-      status: 'aprovado' | 'recusado';
+      // Item ponto-jorn-0314: o CHECK da tabela só aceita 'aprovada'/'rejeitada'.
+      status: 'aprovado' | 'aprovada' | 'recusado' | 'rejeitada';
       observacoes?: string;
     }) => {
       // Aprovar/recusar ajuste de ponto e escrita: sem empresa no contexto a
@@ -124,7 +125,8 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
           validateTablePayload(
             'solicitacoes_ajuste_ponto',
             {
-              status,
+              status:
+                status === 'aprovado' ? 'aprovada' : status === 'recusado' ? 'rejeitada' : status,
               observacoes_gestor: observacoes,
               analisado_por: user?.id,
               data_analise: new Date().toISOString(),

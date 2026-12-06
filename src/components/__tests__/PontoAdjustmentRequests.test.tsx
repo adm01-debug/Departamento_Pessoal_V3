@@ -211,6 +211,8 @@ describe('Central de Ajustes (PontoAdjustmentRequests)', () => {
     render(<PontoAdjustmentRequests />);
     fireEvent.click(screen.getByRole('button', { name: /^Rejeitar solicitação$/ }));
     fireEvent.click(screen.getByRole('button', { name: /^Rejeitar$/ }));
+    // Item ponto-jorn-0314: a mutation recebe o rótulo; quem traduz para o
+    // valor do CHECK é a mutation real — coberto por centralAjustes.test.ts.
     expect(cenario.mutate).toHaveBeenCalledWith({ id: 'saj-1', status: 'recusado' });
   });
 
