@@ -3040,12 +3040,15 @@
    "exports": [
     "ContratoGerado",
     "ContratoTemplate",
+    "LIMITE_DIAS_CONTRATO",
     "TIPO_CONTRATO_LABELS",
     "TipoContrato",
-    "contratoTemplateService"
+    "contratoTemplateService",
+    "duracaoDiasContrato",
+    "motivoProrrogacaoInvalida"
    ],
    "export_default": null,
-   "linhas": 242,
+   "linhas": 326,
    "tabelas": [
     "contrato_templates",
     "contrato_token_eventos",
@@ -3064,7 +3067,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 7,
+   "usado_por": 8,
    "usado_por_modulos": [
     "components/admissoes",
     "components/contratos",
@@ -6117,7 +6120,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 77,
+   "usado_por": 78,
    "usado_por_modulos": [
     "components/admin",
     "components/admissoes",

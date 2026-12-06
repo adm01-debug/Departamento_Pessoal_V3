@@ -1620,7 +1620,7 @@
    "hooks_exportados": [
     "useContratosVencendo"
    ],
-   "linhas": 94,
+   "linhas": 107,
    "dominio": "hooks",
    "tabelas": [
     "v_contratos_vencendo"
@@ -1635,11 +1635,12 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_arquivos": [
-    "src/components/contratos/ContratosVencendoPanel.tsx"
+    "src/components/contratos/ContratosVencendoPanel.tsx",
+    "src/components/contratos/ProrrogarContratoDialog.tsx"
    ],
-   "coberto_por_testes": 2
+   "coberto_por_testes": 3
   },
   {
    "arquivo": "src/hooks/useContratoTemplates.ts",

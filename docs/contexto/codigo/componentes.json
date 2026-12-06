@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 748,
+ "total": 749,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -2905,7 +2905,7 @@
     "ContratosVencendoPanel"
    ],
    "export_default": null,
-   "linhas": 141,
+   "linhas": 192,
    "dominio": "components/contratos",
    "hooks_locais": [
     "useContratosVencendo"
@@ -2926,6 +2926,20 @@
    "hooks_locais": [
     "useContratoTokenTimeline"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/contratos/ProrrogarContratoDialog.tsx",
+   "exports": [
+    "ProrrogarContratoDialog"
+   ],
+   "export_default": null,
+   "linhas": 137,
+   "dominio": "components/contratos",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -8963,7 +8977,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 438,
+   "usado_por": 439,
    "orfao": false
   },
   {
@@ -9247,7 +9261,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 179,
+   "usado_por": 180,
    "orfao": false
   },
   {
@@ -9404,7 +9418,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 202,
+   "usado_por": 203,
    "orfao": false
   },
   {
@@ -9418,7 +9432,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 178,
+   "usado_por": 179,
    "orfao": false
   },
   {

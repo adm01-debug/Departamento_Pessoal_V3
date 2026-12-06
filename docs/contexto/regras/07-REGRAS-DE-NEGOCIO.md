@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `4d930a02f1` · branch `main` · 2026-12-06 13:05 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `726179e7ae` · branch `main` · 2026-12-06 13:18 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2675,6 +2675,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `servico-prazo` | type=number, min=0 | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
 | `horario-intervalo` | type=number, min=1 | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
 | `horario-capacidade` | type=number, min=1 | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
+| `prorrogar-nova-data` | type=date | `src/components/contratos/ProrrogarContratoDialog.tsx` |
 | `saldo-fgts` | type=number, min=0, step=0.01 | `src/components/desligamentos/DesligamentoDetailSheet.tsx` |
 | `dias-aviso` | type=number, min=0, max=30 | `src/components/desligamentos/DesligamentoDetailSheet.tsx` |
 | `data-fim-contrato` | type=date | `src/components/desligamentos/DesligamentoDetailSheet.tsx` |
@@ -5860,7 +5861,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Arquivo excede 10MB | `src/components/ponto/ImportarAFDTDialog.tsx` |
 | Empresa não selecionada | `src/components/ponto/ImportarAFDTDialog.tsx` |
 | Selecione um arquivo .txt | `src/components/ponto/ImportarAFDTDialog.tsx` |
-| … +842 linhas — lista completa em `context.json` | |
+| … +844 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5937,7 +5938,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11664 testes em 992 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11688 testes em 993 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5970,6 +5971,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/tabelas/__tests__/rhService.test.ts` | 44 | configAfastamentosService · obter calls from config_afastamentos · obter throws on error · salvar calls upsert … |
 | `src/services/__tests__/recrutamentoService.test.ts` | 41 | recrutamentoService.listarVagas · returns vagas without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/colaboradorService.test.ts` | 40 | colaboradorService.listar · returns data and total from supabase · returns empty data with total 0 when supabase returns null · adds or() filter when search is provided … |
+| `src/services/__tests__/contratoTemplateService.test.ts` | 40 | contratoTemplateService.listar · returns templates list · returns empty array when data is null · throws on DB error … |
 | `src/services/__tests__/medidasDisciplinaresService.test.ts` | 40 | medidasDisciplinaresService.listar · returns all medidas without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/components/__tests__/BancoHorasComum.test.ts` | 39 | leitura de um lançamento · trata  · converte o interval textual e aplica o sinal do tipo · distingue valor AUSENTE de valor ZERO … |
 | `src/components/__tests__/DashboardEntrada.test.ts` | 39 | entrada dos cards dos dashboards · começa 14px abaixo e transparente, termina exatamente na posição original · 520ms por card, 120ms entre cards e ease-out (cubic-bezier(0,0,.58,1)) · o card seguinte parte com o anterior a ~23% do percurso — cascata sobreposta, não exagerada … |
@@ -6028,7 +6030,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/CriacaoFeedbackIntegracao.test.ts` | 25 | textoOuNulo · apara e converte vazio em nulo · assinaturaFeedback (identifica a TENTATIVA) · é estável e ignora a ordem das chaves … |
 | `src/components/pesquisas/__tests__/CardPesquisa.test.tsx` | 25 | CardPesquisa — barra de adesão em degradê lime → verde · pinta o preenchimento com  · não voltou ao degradê chapado lime → lime ( · fecha o degradê no próprio raio da pílula ( … |
 | `src/services/__tests__/contratoService.test.ts` | 25 | contratoService.listar · returns all contratos without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
-| `src/services/__tests__/contratoTemplateService.test.ts` | 25 | contratoTemplateService.listar · returns templates list · returns empty array when data is null · throws on DB error … |
 | `src/services/__tests__/horaExtraService.test.ts` | 25 | horaExtraService.listar · returns records without empresa filter · returns empty array when data is null · applies empresa_id filter when provided … |
 | `src/services/__tests__/pontoService.test.ts` | 25 | pontoService.getSettings · returns settings for empresa · returns null when no settings found · throws on DB error … |
 | `src/utils/__tests__/folhaCalc.test.ts` | 25 | Motor de Cálculo de Folha (folhaCalc) · deve processar uma folha simples corretamente · deve incluir horas extras e DSR no cálculo · deve calcular 13º salário quando solicitado … |
@@ -6241,7 +6242,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
 | `src/utils/__tests__/rescisaoPDF.test.ts` | 12 | gerarPDFRescisao · carimba data, motor e assinatura do cálculo no TRCT · declara motor e assinatura ausentes em vez de omitir o carimbo · creates a jsPDF instance and saves the PDF … |
 | `src/utils/importacao/__tests__/excelDownload.test.ts` | 12 | XLSX_MIME · is the correct OOXML MIME type · downloadWorkbook · calls writeBuffer and creates object URL … |
-| … +692 linhas — lista completa em `context.json` | | |
+| … +693 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6617,4 +6618,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Por que a decisão NÃO pode ser executada (texto pronto; `null` = pode). */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | ─── Ações: UMA regra para lista, fila e modal ───────────────────────────── */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | * Por que não pode (texto exibido no `title` do controle). */ | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1318 linhas — lista completa em `context.json` | |
+| … +1328 linhas — lista completa em `context.json` | |
