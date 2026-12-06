@@ -352,7 +352,9 @@ describe('DesligamentoDetailSheet — pagamento da rescisão', () => {
     await user.type(screen.getByLabelText(/Comprovante do pagamento/i), 'https://banco/comp.pdf');
     await user.click(screen.getByTestId('pagar-rescisao'));
 
-    await waitFor(() => expect(mockProcessarPagamento).toHaveBeenCalledWith('des-1', 'emp-1', 'https://banco/comp.pdf'));
+    await waitFor(() =>
+      expect(mockProcessarPagamento).toHaveBeenCalledWith('des-1', 'emp-1', 'https://banco/comp.pdf')
+    );
   });
 
   it('não oferece o pagamento antes da homologação', () => {

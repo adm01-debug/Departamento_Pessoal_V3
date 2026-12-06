@@ -27,16 +27,19 @@ export function useRealtimeDashboard() {
   const timeouts = useRef<Record<string, NodeJS.Timeout>>({});
 
   // P2-051: useCallback estabiliza a referência, evitando re-execução do useEffect.
-  const debounceInvalidate = useCallback((keys: string[][], delay = 2000) => {
-    const keyString = JSON.stringify(keys);
-    if (timeouts.current[keyString]) {
-      clearTimeout(timeouts.current[keyString]);
-    }
-    timeouts.current[keyString] = setTimeout(() => {
-      keys.forEach(key => void queryClient.invalidateQueries({ queryKey: key }));
-      delete timeouts.current[keyString];
-    }, delay);
-  }, [queryClient]);
+  const debounceInvalidate = useCallback(
+    (keys: string[][], delay = 2000) => {
+      const keyString = JSON.stringify(keys);
+      if (timeouts.current[keyString]) {
+        clearTimeout(timeouts.current[keyString]);
+      }
+      timeouts.current[keyString] = setTimeout(() => {
+        keys.forEach((key) => void queryClient.invalidateQueries({ queryKey: key }));
+        delete timeouts.current[keyString];
+      }, delay);
+    },
+    [queryClient]
+  );
 
   useEffect(() => {
     // Captura a referência atual para uso seguro no cleanup (evita ref defasada)
@@ -48,30 +51,35 @@ export function useRealtimeDashboard() {
     // Escuta mudanças em tabelas críticas para o Dashboard
     const tables = ['admissoes', 'desligamentos', 'ferias', 'folhas_pagamento', 'registros_ponto'];
     const channelName = `dashboard-updates-${empresaAtualId}-${crypto.randomUUID()}`;
-    
-    const channel = supabase.channel(channelName)
-      .on('postgres_changes', { 
-        event: '*', 
-        schema: 'public',
-        filter: `empresa_id=eq.${empresaAtualId}`
-      }, (payload) => {
-        if (payload.table && tables.includes(payload.table)) {
-          debounceInvalidate([['dashboard-stats'], ['dashboard-pendencias']]);
-          
-          const label = TABLE_LABELS[payload.table] || 'Dados atualizados';
-          toast.info(label, {
-            description: 'O painel será atualizado em instantes.',
-            duration: 3000
-          });
+
+    const channel = supabase
+      .channel(channelName)
+      .on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          filter: `empresa_id=eq.${empresaAtualId}`,
+        },
+        (payload) => {
+          if (payload.table && tables.includes(payload.table)) {
+            debounceInvalidate([['dashboard-stats'], ['dashboard-pendencias']]);
+
+            const label = TABLE_LABELS[payload.table] || 'Dados atualizados';
+            toast.info(label, {
+              description: 'O painel será atualizado em instantes.',
+              duration: 3000,
+            });
+          }
         }
-      })
+      )
       .subscribe();
 
     return () => {
       void supabase.removeChannel(channel);
       Object.values(pendingTimeouts).forEach(clearTimeout);
     };
-  // P2-051: deps agora estáveis (debounceInvalidate via useCallback).
+    // P2-051: deps agora estáveis (debounceInvalidate via useCallback).
   }, [empresaAtualId, debounceInvalidate]);
 
   return { empresaAtualId };
