@@ -33,6 +33,7 @@ import {
   Calendar,
   Flag,
   Info,
+  MessageSquarePlus,
   MoreHorizontal,
   PencilLine,
   Play,
@@ -66,6 +67,8 @@ export interface CardPesquisaProps {
   /** Índice na cascata de entrada da grade. */
   indice?: number;
   onResultados: (pesquisa: PesquisaListada) => void;
+  /** Abre o formulário de resposta (só faz sentido com a pesquisa ativa). */
+  onResponder: (pesquisa: PesquisaListada) => void;
   onEditar: (pesquisa: PesquisaListada) => void;
   onPublicar: (pesquisa: PesquisaListada) => void;
   onEncerrar: (pesquisa: PesquisaListada) => void;
@@ -113,12 +116,13 @@ function TagStatus({ status }: { status: string }) {
 function MenuAcoes({
   pesquisa,
   onResultados,
+  onResponder,
   onEditar,
   onPublicar,
   onEncerrar,
   onExcluir,
   className,
-}: Pick<CardPesquisaProps, 'onResultados' | 'onEditar' | 'onPublicar' | 'onEncerrar' | 'onExcluir'> & {
+}: Pick<CardPesquisaProps, 'onResultados' | 'onResponder' | 'onEditar' | 'onPublicar' | 'onEncerrar' | 'onExcluir'> & {
   pesquisa: PesquisaListada;
   className?: string;
 }) {
@@ -156,9 +160,14 @@ function MenuAcoes({
           </DropdownMenuItem>
         )}
         {!rascunho && !encerrada && (
-          <DropdownMenuItem onClick={() => onEncerrar(pesquisa)} className="gap-2 text-[12px]">
-            <Flag className="h-3.5 w-3.5" /> Encerrar pesquisa
-          </DropdownMenuItem>
+          <>
+            <DropdownMenuItem onClick={() => onResponder(pesquisa)} className="gap-2 text-[12px]">
+              <MessageSquarePlus className="h-3.5 w-3.5" /> Responder pesquisa
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={() => onEncerrar(pesquisa)} className="gap-2 text-[12px]">
+              <Flag className="h-3.5 w-3.5" /> Encerrar pesquisa
+            </DropdownMenuItem>
+          </>
         )}
         <DropdownMenuSeparator />
         <DropdownMenuItem
@@ -197,6 +206,7 @@ export function CardPesquisa({
   pesquisa,
   indice = 0,
   onResultados,
+  onResponder,
   onEditar,
   onPublicar,
   onEncerrar,
@@ -237,6 +247,7 @@ export function CardPesquisa({
         <MenuAcoes
           pesquisa={pesquisa}
           onResultados={onResultados}
+          onResponder={onResponder}
           onEditar={onEditar}
           onPublicar={onPublicar}
           onEncerrar={onEncerrar}
@@ -334,6 +345,7 @@ export function CardPesquisa({
           <MenuAcoes
             pesquisa={pesquisa}
             onResultados={onResultados}
+            onResponder={onResponder}
             onEditar={onEditar}
             onPublicar={onPublicar}
             onEncerrar={onEncerrar}

@@ -48,6 +48,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { EntradaPresenca } from '@/components/ui/entrada-cards';
 import { PALETAS_CHIP, TEMA_TODOS } from '@/components/avaliacao/chipFiltroComum';
 import { BarraAdesao } from '@/components/pesquisas/BarraAdesao';
+import { ResponderPesquisaDialog } from '@/components/pesquisas/ResponderPesquisaDialog';
+import { ResultadosPesquisa } from '@/components/pesquisas/ResultadosPesquisa';
 import { CardPesquisa } from '@/components/pesquisas/CardPesquisa';
 import { IndicadorPesquisa } from '@/components/pesquisas/IndicadorPesquisa';
 import { PilulaFiltroPesquisa } from '@/components/pesquisas/PilulaFiltroPesquisa';
@@ -158,6 +160,7 @@ export default function PesquisasClimaPage() {
   const [editando, setEditando] = useState<PesquisaListada | null>(null);
   const [form, setForm] = useState<FormPesquisa>(FORM_VAZIO);
   const [resultados, setResultados] = useState<PesquisaListada | null>(null);
+  const [respondendo, setRespondendo] = useState<PesquisaListada | null>(null);
   /** Texto da pergunta sendo redigida no rascunho aberto. */
   const [novaPergunta, setNovaPergunta] = useState('');
   const [novoTipoPergunta, setNovoTipoPergunta] = useState<TipoPergunta>('escala');
@@ -624,6 +627,7 @@ export default function PesquisasClimaPage() {
                       pesquisa={pesquisa}
                       indice={indice}
                       onResultados={setResultados}
+                      onResponder={setRespondendo}
                       onEditar={abrirEdicao}
                       onPublicar={publicar}
                       onEncerrar={encerrar}
@@ -860,6 +864,24 @@ export default function PesquisasClimaPage() {
           "Pendências" (`CascadeDialogFrame` + `cascadeItemVariants`): a janela
           emerge pequena e se abre, e o véu entra em fade junto (`backdrop-blur-sm`
           incluso), sem nenhuma animação paralela inventada aqui. */}
+        {/* Montado só quando há pesquisa escolhida: o diálogo lê o usuário
+            logado (`useAuth`) para identificar o respondente, e manter isso
+            vivo com a janela fechada acoplaria a página inteira ao contexto de
+            autenticação sem necessidade. */}
+        {respondendo && (
+          <ResponderPesquisaDialog
+            pesquisa={respondendo}
+            open
+            onOpenChange={(aberto) => {
+              if (!aberto) setRespondendo(null);
+            }}
+            onRespondida={() => {
+              qc.invalidateQueries({ queryKey: ['pesquisa-respostas'] });
+              qc.invalidateQueries({ queryKey: ['pesquisas'] });
+            }}
+          />
+        )}
+
         <CascadeDialogFrame
           open={resultados !== null}
           onOpenChange={(aberto) => {
@@ -925,9 +947,11 @@ export default function PesquisasClimaPage() {
                   </p>
                 )}
 
-                <p className="text-[10px] leading-snug text-muted-foreground">
-                  O detalhamento por pergunta não faz parte deste módulo — este painel reúne os dados da pesquisa.
-                </p>
+                {/* Detalhamento por pergunta lido de `pesquisas_respostas`
+                    (`ResultadosPesquisa`). Antes havia aqui uma nota dizendo
+                    que o módulo não detalhava por pergunta: detalha, agora que
+                    existe tela para responder. */}
+                <ResultadosPesquisa pesquisaId={resultados.id} anonima={resultados.anonima} />
               </div>
             )}
           </motion.div>
