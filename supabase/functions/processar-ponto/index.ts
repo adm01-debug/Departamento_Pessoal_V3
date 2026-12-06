@@ -459,15 +459,19 @@ serve(async (req) => {
         he_banco_horas: fmt(heBancoMin),
         horas_falta: fmt(r.faltaMin),
         atraso_minutos: r.atrasoMin,
-        // Sem nenhum turno do dia (ex.: a única batida fechou o turno de
-        // ontem) o registro não é 'completo' — é ausência de jornada própria.
-        // Overflow de turnos (>3 slots) também marca 'incompleto': as colunas
-        // não representam todas as batidas — sinaliza revisão manual em vez de
-        // omitir silenciosamente um turno fechado (horas seguem contadas).
-        status: s.length === 0
-          ? 'sem_registro'
-          : (r.incompleto || r.slots.length > 3 ? 'incompleto' : 'completo'),
+        // Item ponto-jorn-0318: este objeto vai direto para o upsert de
+        // `registros_ponto`, que NAO tem coluna `status` — o campo fazia o
+        // PostgREST recusar a escrita inteira e o espelho do dia nunca era
+        // gravado. O estado de completude fica so no retorno HTTP (abaixo),
+        // para quem chama decidir; o banco guarda as horas.
       };
+
+      // Classificacao do dia devolvida ao chamador (nao persistida): sem turno
+      // proprio (a unica batida fechou o turno de ontem) = 'sem_registro';
+      // overflow de turnos (>3 slots) = 'incompleto', sinalizando revisao
+      // manual em vez de omitir silenciosamente um turno fechado.
+      const statusDia: 'sem_registro' | 'incompleto' | 'completo' =
+        s.length === 0 ? 'sem_registro' : r.incompleto || r.slots.length > 3 ? 'incompleto' : 'completo';
 
       const { data: regRow, error: uErr } = await supabase
         .from('registros_ponto')
@@ -533,7 +537,8 @@ serve(async (req) => {
         he_banco_horas: registro.he_banco_horas,
         horas_falta: registro.horas_falta,
         atraso_minutos: r.atrasoMin,
-        status: registro.status,
+        // Vem do calculo do dia, nao do payload do upsert (ver statusDia).
+        status: statusDia,
       };
     };
 
@@ -564,7 +569,9 @@ serve(async (req) => {
           const dataRef = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
           for (const c of colabs ?? []) {
             const r = await processarColaboradorDia(c.id, dataRef);
-            if (r.status !== 'sem_registro') diasProcessados.push(r);
+            // O dia sem batida nao tem espelho gravado nem horas a somar; a
+          // classificacao continua valida para o chamador.
+          if (r.status !== 'sem_registro') diasProcessados.push(r);
           }
         }
 
