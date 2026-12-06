@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1020,
+ "total": 1022,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 972
+  "unit": 974
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 847
+   "arquivos": 849
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4395,6 +4395,16 @@
    "casos": 15
   },
   {
+   "arquivo": "src/components/convenios/__tests__/ConsignadosPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 245,
+   "testa": [
+    "src/components/convenios/ConsignadosPanel.tsx",
+    "src/services/consignadoService.ts"
+   ],
+   "casos": 9
+  },
+  {
    "arquivo": "src/components/dashboard/__tests__/AnalyticsSection.notificacoes.test.tsx",
    "tipo": "unit",
    "linhas": 36,
@@ -7484,6 +7494,15 @@
    "casos": 22
   },
   {
+   "arquivo": "src/services/__tests__/consignadoService.test.ts",
+   "tipo": "unit",
+   "linhas": 128,
+   "testa": [
+    "src/services/consignadoService.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "src/services/__tests__/contabilidadeService.test.ts",
    "tipo": "unit",
    "linhas": 188,
@@ -9635,6 +9654,7 @@
   "src/components/contratos/ContratoTokenTimelineDialog.tsx": 1,
   "src/components/contratos/ContratosAssinaturaKPICard.tsx": 1,
   "src/components/contratos/ContratosVencendoPanel.tsx": 1,
+  "src/components/convenios/ConsignadosPanel.tsx": 1,
   "src/components/dashboard/AnalyticsSection.tsx": 1,
   "src/components/dashboard/AnimatedNumber.tsx": 1,
   "src/components/dashboard/BarChartWidget.tsx": 1,
@@ -10199,6 +10219,7 @@
   "src/services/colaboradorLotacaoService.ts": 1,
   "src/services/colaboradorService.ts": 2,
   "src/services/comunicacaoService.ts": 3,
+  "src/services/consignadoService.ts": 2,
   "src/services/contabilidadeService.ts": 1,
   "src/services/contratacaoService.ts": 2,
   "src/services/contratoService.ts": 1,

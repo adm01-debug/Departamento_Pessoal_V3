@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c8da25ae6cf1c85a6ee1c2284504d8ac681fd3c5",
+  "commit": "431cd4bf34072905908fa79501622962544ee951",
   "branch": "main",
-  "data_commit": "2026-12-06T03:34:30-03:00",
+  "data_commit": "2026-12-06T04:37:03-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "431cd4b",
+    "data": "2026-12-06",
+    "assunto": "feat(convenios): tela de empréstimo consignado chamando a edge function existente (#1012)"
+   },
    {
     "sha": "c8da25a",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "bc4a54b",
     "data": "2026-12-05",
     "assunto": "chore(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (#967)"
-   },
-   {
-    "sha": "9294459",
-    "data": "2026-12-04",
-    "assunto": "feat: calcular-folha exige segundo fator com elevacao na tela - etapa 310 (#960)"
    }
   ],
-  "arquivos_mudados_7d": 1155,
+  "arquivos_mudados_7d": 1159,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 132
+    "mudancas": 133
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -254,10 +254,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/DashboardPage.tsx",
     "mudancas": 7
    },
@@ -283,6 +279,10 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 6
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4878,
-  "arquivos_codigo": 2746,
-  "linhas_codigo": 537454,
+  "arquivos_total": 4882,
+  "arquivos_codigo": 2750,
+  "linhas_codigo": 538390,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 105,
-  "modulos": 90,
-  "componentes": 735,
+  "modulos": 91,
+  "componentes": 736,
   "hooks": 140,
   "edge_functions": 71,
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1020,
+  "testes": 1022,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1237,
-   "linhas": 239906
+   "arquivos": 1239,
+   "linhas": 240553
   },
   "src/constants": {
    "arquivos": 7,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 55876
+   "linhas": 55886
   },
   "src/providers": {
    "arquivos": 6,
@@ -1335,8 +1335,8 @@
    "linhas": 9168
   },
   "src/services": {
-   "arquivos": 225,
-   "linhas": 47323
+   "arquivos": 227,
+   "linhas": 47602
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1720,7 +1720,6 @@
    "auditoria",
    "backup",
    "dctfweb",
-   "emprestimo-consignado",
    "folha-metrics",
    "integracao",
    "metabase-embed",

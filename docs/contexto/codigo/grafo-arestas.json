@@ -2030,6 +2030,23 @@
    "src/hooks/useContratosVencendo.ts",
    "src/services/contratoTemplateService.ts"
   ],
+  "src/components/convenios/ConsignadosPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/input.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/table.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/services/consignadoService.ts",
+   "src/services/edgeFunctionsService.ts",
+   "src/utils/format.ts",
+   "src/utils/safeError.ts"
+  ],
   "src/components/dashboard/AlertasProximasCard.tsx": [
    "src/components/dashboard/ProximasAtividadesCard.tsx",
    "src/components/dashboard/analytics/widgets.tsx",
@@ -7208,6 +7225,7 @@
   ],
   "src/pages/ConveniosPage.tsx": [
    "src/components/PageTitle.tsx",
+   "src/components/convenios/ConsignadosPanel.tsx",
    "src/components/layout/index.ts",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/badge.tsx",
@@ -8830,6 +8848,10 @@
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/database.types.ts",
    "src/schemas/validate.ts"
+  ],
+  "src/services/consignadoService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
   ],
   "src/services/contabilidadeService.ts": [
    "src/integrations/supabase/client.ts",

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 221,
+ "total": 222,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -9,7 +9,7 @@
   "providers": 1,
   "python": 5,
   "schemas": 26,
-  "services": 109,
+  "services": 110,
   "utils": 47,
   "validators": 1
  },
@@ -351,7 +351,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 267,
+   "usado_por": 268,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -513,7 +513,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 91,
+   "usado_por": 92,
    "usado_por_modulos": [
     "components/admin",
     "components/admissoes",
@@ -2899,6 +2899,47 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/consignadoService.ts",
+   "camada": "services",
+   "exports": [
+    "ColaboradorConsignado",
+    "Consignado",
+    "ConsignadoComColaborador",
+    "MARGEM_CONSIGNAVEL_PCT",
+    "ROTULO_STATUS",
+    "STATUS_CONSIGNADO",
+    "StatusConsignado",
+    "alterarStatusConsignado",
+    "listarColaboradoresParaConsignado",
+    "listarConsignados",
+    "listarConveniosAtivos",
+    "margemComprometida",
+    "margemMaxima",
+    "progressoParcelas",
+    "registrarParcelaPaga"
+   ],
+   "export_default": null,
+   "linhas": 118,
+   "tabelas": [
+    "colaboradores",
+    "convenios",
+    "emprestimos_consignados"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/convenios"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/contabilidadeService.ts",
    "camada": "services",
    "exports": [
@@ -3281,7 +3322,7 @@
     "mensagemPagamento"
    ],
    "export_default": null,
-   "linhas": 538,
+   "linhas": 571,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -3297,6 +3338,7 @@
     "calcular-rescisao",
     "cnab-remessa",
     "criptografia",
+    "emprestimo-consignado",
     "enviar-relatorio",
     "exportacao",
     "external-db-bridge",
@@ -3319,8 +3361,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "usado_por_modulos": [
+    "components/convenios",
     "components/dashboard",
     "components/folha",
     "components/layout",
@@ -6379,11 +6422,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 45,
+   "usado_por": 46,
    "usado_por_modulos": [
     "components/admissoes",
     "components/afastamentos",
     "components/colaborador-detalhes",
+    "components/convenios",
     "components/desligamentos",
     "components/esocial",
     "components/folha",
@@ -6962,11 +7006,12 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 146,
+   "usado_por": 147,
    "usado_por_modulos": [
     "components/admissoes",
     "components/banco-horas",
     "components/colaborador-detalhes",
+    "components/convenios",
     "components/dashboard",
     "components/departamentos",
     "components/desligamentos",

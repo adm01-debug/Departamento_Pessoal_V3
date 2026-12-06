@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 735,
+ "total": 736,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -2877,6 +2877,20 @@
    "hooks_locais": [
     "useContratoTokenTimeline"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/convenios/ConsignadosPanel.tsx",
+   "exports": [
+    "ConsignadosPanel"
+   ],
+   "export_default": null,
+   "linhas": 402,
+   "dominio": "components/convenios",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -8765,7 +8779,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 253,
+   "usado_por": 254,
    "orfao": false
   },
   {
@@ -8780,7 +8794,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 426,
+   "usado_por": 427,
    "orfao": false
   },
   {
@@ -8815,7 +8829,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 311,
+   "usado_por": 312,
    "orfao": false
   },
   {
@@ -9064,7 +9078,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 171,
+   "usado_por": 172,
    "orfao": false
   },
   {
@@ -9137,7 +9151,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "orfao": false
   },
   {
@@ -9221,7 +9235,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 194,
+   "usado_por": 195,
    "orfao": false
   },
   {
@@ -9235,7 +9249,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 170,
+   "usado_por": 171,
    "orfao": false
   },
   {
@@ -9444,7 +9458,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 153,
+   "usado_por": 154,
    "orfao": false
   },
   {
@@ -9608,7 +9622,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 125,
+   "usado_por": 126,
    "orfao": false
   },
   {
@@ -9686,7 +9700,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 124,
+   "usado_por": 125,
    "orfao": false
   },
   {
@@ -9718,7 +9732,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 55,
+   "usado_por": 56,
    "orfao": false
   },
   {
@@ -10699,7 +10713,7 @@
     "ConveniosPage"
    ],
    "export_default": "ConveniosPage",
-   "linhas": 515,
+   "linhas": 525,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c8da25ae6cf1c85a6ee1c2284504d8ac681fd3c5",
+  "sha": "431cd4bf34072905908fa79501622962544ee951",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 06:36 UTC",
-  "files_total": 4892,
-  "code_files": 4198,
-  "code_lines": 620395
+  "generated_at": "2026-12-06 07:38 UTC",
+  "files_total": 4896,
+  "code_files": 4202,
+  "code_lines": 621331
  },
  "version": "1.3.2",
- "facts_hash": "d400624919e61ac6",
+ "facts_hash": "f99e96cbe4fa3fee",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,8 +389,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1223,
-   ".ts": 1220,
+   ".tsx": 1225,
+   ".ts": 1222,
    ".mjs": 269,
    ".js": 15,
    ".cjs": 12,
@@ -95373,6 +95373,7 @@
      "documentos_afastamento",
      "documentos_pessoais_arquivos",
      "empresas",
+     "emprestimos_consignados",
      "epis",
      "epis_entregas",
      "escalas_trabalho",
@@ -95507,7 +95508,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 210
+    "deps_count": 218
    },
    {
     "path": "",
@@ -105745,7 +105746,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1237,
+  "components_count": 1239,
   "hooks": [
    {
     "name": "useContacts",
@@ -107526,8 +107527,8 @@
   },
   {
    "module": "src/components",
-   "files": 1237,
-   "lines": 239906,
+   "files": 1239,
+   "lines": 240553,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108293,7 +108294,7 @@
   {
    "module": "src/pages",
    "files": 163,
-   "lines": 55876,
+   "lines": 55886,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -108674,8 +108675,8 @@
   },
   {
    "module": "src/services",
-   "files": 225,
-   "lines": 47323,
+   "files": 227,
+   "lines": 47602,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -108731,6 +108732,7 @@
     "contratos",
     "contratos_gerados",
     "controle_acesso",
+    "convenios",
     "dados_estagiario",
     "dados_estrangeiro",
     "deficiencias",
@@ -108923,6 +108925,7 @@
     "colaboradorLotacaoService.ts: LotacaoCatalogo, ColaboradorLotacao, colaboradorLotacaoService",
     "colaboradorService.ts: colaboradorService",
     "comunicacaoService.ts: comunicacaoService",
+    "consignadoService.ts: Consignado, ConsignadoComColaborador, ColaboradorConsignado, MARGEM_CONSIGNAVEL_PCT, STATUS_CONSIGNADO, StatusConsignado",
     "contabilidadeService.ts: LancamentoComContas, contabilidadeService",
     "contratacaoService.ts: contratacaoService",
     "contratoService.ts: contratoService",
@@ -108937,8 +108940,7 @@
     "dominioService.ts: DomainType, CBORow, CNAERow, IRRFTable, INSSTable, FeriadoRow",
     "edgeFunctionsService.ts: EdgeFunctionInvokeError, isDefinitiveIdempotencyFailure, ItemCnabRemessa, CnabRemessaResult, TipoChavePix, ItemPixLote",
     "empresaService.ts: empresaService",
-    "encryptionService.ts: validateCPF, validateCNPJ, maskCPF, maskCNPJ, maskContaBancaria, sanitizeForLogging",
-    "episService.ts: episService, episEntregasService"
+    "encryptionService.ts: validateCPF, validateCNPJ, maskCPF, maskCNPJ, maskContaBancaria, sanitizeForLogging"
    ],
    "docs": [
     "assistenteIAService.ts: P5-081: Assistente IA — service layer Simulação de cenários: 1. Edge function timeout (30s) → AbortController + friendly error 2. Request em andamento → cancela anterior (same-key cancellation) 3. 401 Unauthorized → refresh token + retry 4. Resposta malformada → fallback com mensagem CLT 5. Offline …",
@@ -109003,6 +109005,7 @@
     "src/services/colaboradorLotacaoService.ts",
     "src/services/colaboradorService.ts",
     "src/services/comunicacaoService.ts",
+    "src/services/consignadoService.ts",
     "src/services/contabilidadeService.ts",
     "src/services/contratacaoService.ts",
     "src/services/contratoService.ts",
@@ -109057,8 +109060,7 @@
     "src/services/sstRiscoService.ts",
     "src/services/tabelasComplementaresService.ts",
     "src/services/tabelasReferenciaService.ts",
-    "src/services/timelineService.ts",
-    "src/services/turnoService.ts"
+    "src/services/timelineService.ts"
    ]
   },
   {
@@ -110468,6 +110470,7 @@
      "src/pages/MovimentacoesPage.tsx",
      "src/services/admissaoService.ts",
      "src/services/cnabService.ts",
+     "src/services/consignadoService.ts",
      "src/services/pontoService.ts",
      "supabase/functions/adiantamento-salarial/index.ts",
      "supabase/functions/alertas-dp/index.ts",
@@ -110750,6 +110753,7 @@
    "convenios": {
     "select": [
      "src/pages/ConveniosPage.tsx",
+     "src/services/consignadoService.ts",
      "supabase/functions/emprestimo-consignado/index.ts"
     ],
     "ref": [
@@ -111018,6 +111022,7 @@
    "emprestimos_consignados": {
     "select": [
      "src/pages/DescontosPage.tsx",
+     "src/services/consignadoService.ts",
      "supabase/functions/calcular-folha/index.ts",
      "supabase/functions/emprestimo-consignado/index.ts"
     ],
@@ -111026,7 +111031,8 @@
      "supabase/functions/emprestimo-consignado/index.ts"
     ],
     "update": [
-     "src/pages/DescontosPage.tsx"
+     "src/pages/DescontosPage.tsx",
+     "src/services/consignadoService.ts"
     ],
     "ref": [
      "src/services/folha/calculoLoteService.ts"
@@ -113791,7 +113797,8 @@
    "convenios": [
     "ativo",
     "empresa_id",
-    "id"
+    "id",
+    "nome"
    ],
    "convenios_colaboradores": [
     "id"
@@ -120598,6 +120605,11 @@
     "values": "rh | contabilidade | sistema"
    },
    {
+    "file": "src/services/consignadoService.ts",
+    "name": "STATUS_CONSIGNADO",
+    "values": "'ativo', 'quitado', 'suspenso', 'cancelado'"
+   },
+   {
     "file": "src/services/contratoTemplateService.ts",
     "name": "TipoContrato",
     "values": "clt_indeterminado | clt_experiencia | clt_determinado | estagio | pj | temporario | intermitente | jovem_aprendiz"
@@ -121687,6 +121699,26 @@
    {
     "file": "src/components/colaborador-detalhes/historico/HistoryCreateSalaryDialog.tsx",
     "msg": "Salário deve ser maior que zero"
+   },
+   {
+    "file": "src/components/convenios/ConsignadosPanel.tsx",
+    "msg": "A taxa mensal deve ficar entre 0% e 15%."
+   },
+   {
+    "file": "src/components/convenios/ConsignadosPanel.tsx",
+    "msg": "Escolha o colaborador."
+   },
+   {
+    "file": "src/components/convenios/ConsignadosPanel.tsx",
+    "msg": "Informe a instituição financeira."
+   },
+   {
+    "file": "src/components/convenios/ConsignadosPanel.tsx",
+    "msg": "Informe o valor emprestado."
+   },
+   {
+    "file": "src/components/convenios/ConsignadosPanel.tsx",
+    "msg": "O prazo deve ser de 1 a 84 meses."
    },
    {
     "file": "src/components/dashboard/EventTimeline.tsx",
@@ -123651,6 +123683,10 @@
    {
     "file": "src/services/comunicacaoService.ts",
     "msg": "empresa_id obrigatório para isolamento de tenant"
+   },
+   {
+    "file": "src/services/consignadoService.ts",
+    "msg": "Todas as parcelas já foram registradas."
    },
    {
     "file": "src/services/contabilidadeService.ts",
@@ -129959,6 +129995,10 @@
    {
     "file": "src/services/edgeFunctionsService.ts",
     "text": "edge é técnica; o usuário não pode ver \"SEGREGATION_OF_DUTIES\" na tela."
+   },
+   {
+    "file": "src/services/edgeFunctionsService.ts",
+    "text": "nunca manda parcela nem valor total, só o principal, a taxa e o prazo."
    },
    {
     "file": "src/services/edgeFunctionsService.ts",
@@ -156809,6 +156849,11 @@
     "value": "0.05"
    },
    {
+    "file": "src/components/convenios/ConsignadosPanel.tsx",
+    "name": "SEM_CONVENIO",
+    "value": "'__sem_convenio__'"
+   },
+   {
     "file": "src/components/dashboard/anelDonut.tsx",
     "name": "GAP_PADRAO",
     "value": "3"
@@ -158387,6 +158432,11 @@
     "file": "src/services/colaboradorService.ts",
     "name": "LIMITE_OR_BRIDGE",
     "value": "500"
+   },
+   {
+    "file": "src/services/consignadoService.ts",
+    "name": "MARGEM_CONSIGNAVEL_PCT",
+    "value": "35"
    },
    {
     "file": "src/services/dominioAlterdataService.ts",
@@ -160974,6 +161024,54 @@
     "file": "src/components/contratos/ContratosVencendoPanel.tsx",
     "field": "status",
     "value": "cancelado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/convenios/ConsignadosPanel.tsx",
+    "field": "status",
+    "value": "suspenso",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/convenios/ConsignadosPanel.tsx",
+    "field": "status",
+    "value": "ativo",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/convenios/ConsignadosPanel.tsx",
+    "field": "status",
+    "value": "cancelado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/convenios/ConsignadosPanel.tsx",
+    "field": "status",
+    "value": "ativo",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/convenios/ConsignadosPanel.tsx",
+    "field": "status",
+    "value": "ativo",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/convenios/ConsignadosPanel.tsx",
+    "field": "status",
+    "value": "suspenso",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/convenios/ConsignadosPanel.tsx",
+    "field": "status",
+    "value": "ativo",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/convenios/ConsignadosPanel.tsx",
+    "field": "status",
+    "value": "suspenso",
     "kind": "compara"
    },
    {
@@ -172479,6 +172577,18 @@
     "kind": "filtra"
    },
    {
+    "file": "src/services/consignadoService.ts",
+    "field": "status",
+    "value": "ativo",
+    "kind": "compara"
+   },
+   {
+    "file": "src/services/consignadoService.ts",
+    "field": "status",
+    "value": "ativo",
+    "kind": "filtra"
+   },
+   {
     "file": "src/services/contabilidadeService.ts",
     "field": "status",
     "value": "pendente",
@@ -177719,6 +177829,18 @@
     "body": "const { data, error } = await supabase .from('valores_campos_customizados') .upsert( validateTablePayload( 'valores_campos_customizados', { campo_customizado_id: campoId, colaborador_id: colaboradorId, valor }, 'colaboradorDetalhesService:valores_campos_customizados' ), { onConflict: 'campo_customizado_id,colaborador_id' } ) .select() .maybeSingle(); if (error) throw error; return data;"
    },
    {
+    "file": "src/services/consignadoService.ts",
+    "name": "progressoParcelas",
+    "params": "c: Pick<Consignado, 'parcelas_pagas' | 'numero_parcelas'>",
+    "body": "if (!c.numero_parcelas) return 0; return Math.round(((c.parcelas_pagas ?? 0) / c.numero_parcelas) * 100);"
+   },
+   {
+    "file": "src/services/consignadoService.ts",
+    "name": "registrarParcelaPaga",
+    "params": "c: Consignado",
+    "body": "const pagas = (c.parcelas_pagas ?? 0) + 1; if (pagas > c.numero_parcelas) { throw new Error('Todas as parcelas já foram registradas.'); } const { error } = await supabase .from('emprestimos_consignados') .update({ parcelas_pagas: pagas, status: pagas === c.numero_parcelas ? 'quitado' : c.status }) .eq('id', c.id); if (error) throw error;"
+   },
+   {
     "file": "src/services/contabilidadeService.ts",
     "name": "gerarLancamentosFolha",
     "params": "empresaId: string, folhaId: string",
@@ -180903,6 +181025,10 @@
    {
     "file": "src/services/cnabService.ts",
     "line": "// QA-r4: Math.trunc(9.95*100) perdia 1 centavo (~5,9% dos valores) —"
+   },
+   {
+    "file": "src/services/edgeFunctionsService.ts",
+    "line": "* (35% do salário) são calculados no servidor, em centavos inteiros — a tela"
    },
    {
     "file": "src/services/index.ts",
@@ -200439,6 +200565,46 @@
     "name": "não envia nada enquanto a recontratação está em andamento"
    },
    {
+    "file": "src/components/convenios/__tests__/ConsignadosPanel.test.tsx",
+    "name": "ConsignadosPanel"
+   },
+   {
+    "file": "src/components/convenios/__tests__/ConsignadosPanel.test.tsx",
+    "name": "mostra contrato com parcela, progresso e situação"
+   },
+   {
+    "file": "src/components/convenios/__tests__/ConsignadosPanel.test.tsx",
+    "name": "registrar parcela chama o serviço com o contrato da linha"
+   },
+   {
+    "file": "src/components/convenios/__tests__/ConsignadosPanel.test.tsx",
+    "name": "suspender e cancelar mudam a situação"
+   },
+   {
+    "file": "src/components/convenios/__tests__/ConsignadosPanel.test.tsx",
+    "name": "contratação manda só principal, taxa e prazo para a edge"
+   },
+   {
+    "file": "src/components/convenios/__tests__/ConsignadosPanel.test.tsx",
+    "name": "mostra a margem comprometida do colaborador escolhido"
+   },
+   {
+    "file": "src/components/convenios/__tests__/ConsignadosPanel.test.tsx",
+    "name": "prazo fora de 1-84 não chega na edge"
+   },
+   {
+    "file": "src/components/convenios/__tests__/ConsignadosPanel.test.tsx",
+    "name": "recusa da edge aparece como erro, sem fingir sucesso"
+   },
+   {
+    "file": "src/components/convenios/__tests__/ConsignadosPanel.test.tsx",
+    "name": "não afirma "
+   },
+   {
+    "file": "src/components/convenios/__tests__/ConsignadosPanel.test.tsx",
+    "name": "sem permissão de RH a tela é só leitura"
+   },
+   {
     "file": "src/components/dashboard/__tests__/AnalyticsSection.notificacoes.test.tsx",
     "name": "notificações do dashboard (Etapa 104)"
    },
@@ -215869,6 +216035,66 @@
    {
     "file": "src/services/__tests__/comunicacaoService.test.ts",
     "name": "throws when data is null"
+   },
+   {
+    "file": "src/services/__tests__/consignadoService.test.ts",
+    "name": "consignadoService"
+   },
+   {
+    "file": "src/services/__tests__/consignadoService.test.ts",
+    "name": "lista os consignados da empresa com o nome do colaborador"
+   },
+   {
+    "file": "src/services/__tests__/consignadoService.test.ts",
+    "name": "colaborador sem nome não esconde o contrato"
+   },
+   {
+    "file": "src/services/__tests__/consignadoService.test.ts",
+    "name": "propaga erro de leitura em vez de devolver lista vazia"
+   },
+   {
+    "file": "src/services/__tests__/consignadoService.test.ts",
+    "name": "registrarParcelaPaga"
+   },
+   {
+    "file": "src/services/__tests__/consignadoService.test.ts",
+    "name": "a última parcela quita o empréstimo no mesmo update"
+   },
+   {
+    "file": "src/services/__tests__/consignadoService.test.ts",
+    "name": "parcela intermediária mantém a situação atual"
+   },
+   {
+    "file": "src/services/__tests__/consignadoService.test.ts",
+    "name": "não registra parcela além do contratado"
+   },
+   {
+    "file": "src/services/__tests__/consignadoService.test.ts",
+    "name": "erro do banco sobe para a tela"
+   },
+   {
+    "file": "src/services/__tests__/consignadoService.test.ts",
+    "name": "margem"
+   },
+   {
+    "file": "src/services/__tests__/consignadoService.test.ts",
+    "name": "margem máxima é o percentual que o servidor aplica"
+   },
+   {
+    "file": "src/services/__tests__/consignadoService.test.ts",
+    "name": "só parcela de empréstimo ativo do próprio colaborador conta"
+   },
+   {
+    "file": "src/services/__tests__/consignadoService.test.ts",
+    "name": "progressoParcelas"
+   },
+   {
+    "file": "src/services/__tests__/consignadoService.test.ts",
+    "name": "calcula o percentual pago"
+   },
+   {
+    "file": "src/services/__tests__/consignadoService.test.ts",
+    "name": "contrato sem parcelas não divide por zero"
    },
    {
     "file": "src/services/__tests__/contabilidadeService.test.ts",
@@ -258593,6 +258819,7 @@
       "compara:src/components/desligamentos/trilhaDerivacoes.ts",
       "compara:src/hooks/useProximosEventos.ts",
       "compara:src/pages/AdminAgendamentoExamesPage.tsx",
+      "escreve:src/components/convenios/ConsignadosPanel.tsx",
       "escreve:src/components/descontos/AdiantamentosTable.tsx",
       "escreve:src/components/descontos/EmprestimosTable.tsx",
       "escreve:src/mocks/desligamentosMock.ts",
@@ -258796,6 +259023,102 @@
       "compara:src/pages/ContratosGeradosPage.tsx",
       "escreve:src/components/portal/PortalDocumentosTab.tsx"
      ],
+     "suspenso": [
+      "compara:src/components/convenios/ConsignadosPanel.tsx",
+      "compara:src/components/premiacoes/CampanhaTabela.tsx",
+      "escreve:src/components/convenios/ConsignadosPanel.tsx"
+     ],
+     "ativo": [
+      "compara:src/components/convenios/ConsignadosPanel.tsx",
+      "compara:src/components/descontos/EmprestimosTable.tsx",
+      "compara:src/components/descontos/FinancialSummaryCards.tsx",
+      "compara:src/components/descontos/emprestimoEdicao.tsx",
+      "compara:src/components/premiacoes/CampanhaTabela.tsx",
+      "compara:src/components/sst/GerarPgrButton.tsx",
+      "compara:src/components/ui/status-badge.tsx",
+      "compara:src/hooks/useNotificacoes.ts",
+      "compara:src/mocks/calculadoraRescisaoMock.ts",
+      "compara:src/mocks/colaboradoresMock.ts",
+      "compara:src/mocks/desligamentosMock.ts",
+      "compara:src/mocks/layoutMock/dados.ts",
+      "compara:src/pages/AdminClinicasPartnersPage.tsx",
+      "compara:src/pages/AfastamentosPage.tsx",
+      "compara:src/pages/AvaliacaoPage.tsx",
+      "compara:src/pages/ColaboradorDetalhesPage.tsx",
+      "compara:src/pages/RelatoriosPage.tsx",
+      "compara:src/services/consignadoService.ts",
+      "compara:src/services/folha/provisoesService.ts",
+      "compara:src/utils/folha/validadorFolha.ts",
+      "compara:supabase/functions/adiantamento-salarial/index.ts",
+      "compara:supabase/functions/emprestimo-consignado/index.ts",
+      "compara:supabase/functions/metricas/index.ts",
+      "escreve:src/components/convenios/ConsignadosPanel.tsx",
+      "escreve:src/components/premiacoes/CampaignWizard.tsx",
+      "escreve:src/contexts/AuthContext.tsx",
+      "escreve:src/hooks/useImportacaoColaboradores.ts",
+      "escreve:src/mocks/colaboradoresMock.ts",
+      "escreve:src/mocks/desempenhoMock.ts",
+      "escreve:src/mocks/gestaoMock/dados.ts",
+      "escreve:src/mocks/layoutMock/dados.ts",
+      "escreve:src/mocks/premiacoesMock.ts",
+      "escreve:src/pages/AdminClinicasPartnersPage.tsx",
+      "escreve:src/pages/AfastamentosPage.tsx",
+      "escreve:src/pages/ColaboradorFormPage.tsx",
+      "escreve:src/pages/DescontosPage.tsx",
+      "escreve:src/pages/IntegracoesPage.tsx",
+      "escreve:src/pages/PlanosSaudePage.tsx",
+      "escreve:src/pages/SegurosVidaPage.tsx",
+      "escreve:src/services/admissaoService.ts",
+      "escreve:src/services/colaboradorService.ts",
+      "escreve:src/services/contratoService.ts",
+      "escreve:src/services/premiacoesService.ts",
+      "escreve:src/services/vinculoService.ts",
+      "escreve:src/types/entities.ts",
+      "escreve:supabase/functions/emprestimo-consignado/index.ts",
+      "escreve:supabase/functions/gerar-ltcat-os/index.ts",
+      "escreve:supabase/functions/gerar-pgr/index.ts",
+      "filtra:src/components/dashboard/useMorningBriefing.ts",
+      "filtra:src/components/desligamentos/NovoDesligamentoDialog.tsx",
+      "filtra:src/components/folha/LancamentosDialog.tsx",
+      "filtra:src/components/layout/AppSidebar.tsx",
+      "filtra:src/components/sst/SSTNRsTab.tsx",
+      "filtra:src/contexts/AuthContext.tsx",
+      "filtra:src/hooks/ferias/useGerarComunicadoColetivas.ts",
+      "filtra:src/hooks/useExecutiveDashboard.ts",
+      "filtra:src/hooks/useNotificacoes.ts",
+      "filtra:src/hooks/useOrganograma.ts",
+      "filtra:src/hooks/usePontoDashboard.ts",
+      "filtra:src/pages/AdminPontoDivergenciasPage.tsx",
+      "filtra:src/pages/CalculadoraRescisaoPage.tsx",
+      "filtra:src/pages/ConveniosPage.tsx",
+      "filtra:src/pages/DashboardPage.tsx",
+      "filtra:src/pages/DescontosPage.tsx",
+      "filtra:src/pages/GeradorDocumentosPage.tsx",
+      "filtra:src/pages/PassivoTrabalhistaPage.tsx",
+      "filtra:src/pages/ProvisoesPage.tsx",
+      "filtra:src/pages/RelatoriosPage.tsx",
+      "filtra:src/pages/SegurosVidaPage.tsx",
+      "filtra:src/pages/ValesPage.tsx",
+      "filtra:src/services/afastamentoService.ts",
+      "filtra:src/services/automacaoService.ts",
+      "filtra:src/services/consignadoService.ts",
+      "filtra:src/services/folha/calculoLoteService.ts",
+      "filtra:src/services/turnoService.ts",
+      "filtra:supabase/functions/alertas-dp/index.ts",
+      "filtra:supabase/functions/alertas-preditivos/index.ts",
+      "filtra:supabase/functions/calcular-folha/index.ts",
+      "filtra:supabase/functions/calcular-provisoes/index.ts",
+      "filtra:supabase/functions/emprestimo-consignado/index.ts",
+      "filtra:supabase/functions/enviar-relatorio/index.ts",
+      "filtra:supabase/functions/gerar-aej/index.ts",
+      "filtra:supabase/functions/gerar-afd/index.ts",
+      "filtra:supabase/functions/gerar-guias/index.ts",
+      "filtra:supabase/functions/gerar-ltcat-os/index.ts",
+      "filtra:supabase/functions/gerar-pgr/index.ts",
+      "filtra:supabase/functions/processar-ponto/index.ts",
+      "filtra:supabase/migrations/20261118235000_consignado_margem_consignavel_trigger.sql",
+      "filtra:supabase/migrations/20261119110000_consignado_teto_30_pct_lei_10820.sql"
+     ],
      "aprovado": [
       "compara:src/components/dashboard/AnalyticsSection.tsx",
       "compara:src/components/descontos/AdiantamentosTable.tsx",
@@ -258862,93 +259185,6 @@
       "escreve:supabase/functions/ingest-ponto-rep/index.ts",
       "escreve:supabase/functions/parse-afdt/index.ts",
       "escreve:supabase/functions/processar-agendamentos/index.ts"
-     ],
-     "ativo": [
-      "compara:src/components/descontos/EmprestimosTable.tsx",
-      "compara:src/components/descontos/FinancialSummaryCards.tsx",
-      "compara:src/components/descontos/emprestimoEdicao.tsx",
-      "compara:src/components/premiacoes/CampanhaTabela.tsx",
-      "compara:src/components/sst/GerarPgrButton.tsx",
-      "compara:src/components/ui/status-badge.tsx",
-      "compara:src/hooks/useNotificacoes.ts",
-      "compara:src/mocks/calculadoraRescisaoMock.ts",
-      "compara:src/mocks/colaboradoresMock.ts",
-      "compara:src/mocks/desligamentosMock.ts",
-      "compara:src/mocks/layoutMock/dados.ts",
-      "compara:src/pages/AdminClinicasPartnersPage.tsx",
-      "compara:src/pages/AfastamentosPage.tsx",
-      "compara:src/pages/AvaliacaoPage.tsx",
-      "compara:src/pages/ColaboradorDetalhesPage.tsx",
-      "compara:src/pages/RelatoriosPage.tsx",
-      "compara:src/services/folha/provisoesService.ts",
-      "compara:src/utils/folha/validadorFolha.ts",
-      "compara:supabase/functions/adiantamento-salarial/index.ts",
-      "compara:supabase/functions/emprestimo-consignado/index.ts",
-      "compara:supabase/functions/metricas/index.ts",
-      "escreve:src/components/premiacoes/CampaignWizard.tsx",
-      "escreve:src/contexts/AuthContext.tsx",
-      "escreve:src/hooks/useImportacaoColaboradores.ts",
-      "escreve:src/mocks/colaboradoresMock.ts",
-      "escreve:src/mocks/desempenhoMock.ts",
-      "escreve:src/mocks/gestaoMock/dados.ts",
-      "escreve:src/mocks/layoutMock/dados.ts",
-      "escreve:src/mocks/premiacoesMock.ts",
-      "escreve:src/pages/AdminClinicasPartnersPage.tsx",
-      "escreve:src/pages/AfastamentosPage.tsx",
-      "escreve:src/pages/ColaboradorFormPage.tsx",
-      "escreve:src/pages/DescontosPage.tsx",
-      "escreve:src/pages/IntegracoesPage.tsx",
-      "escreve:src/pages/PlanosSaudePage.tsx",
-      "escreve:src/pages/SegurosVidaPage.tsx",
-      "escreve:src/services/admissaoService.ts",
-      "escreve:src/services/colaboradorService.ts",
-      "escreve:src/services/contratoService.ts",
-      "escreve:src/services/premiacoesService.ts",
-      "escreve:src/services/vinculoService.ts",
-      "escreve:src/types/entities.ts",
-      "escreve:supabase/functions/emprestimo-consignado/index.ts",
-      "escreve:supabase/functions/gerar-ltcat-os/index.ts",
-      "escreve:supabase/functions/gerar-pgr/index.ts",
-      "filtra:src/components/dashboard/useMorningBriefing.ts",
-      "filtra:src/components/desligamentos/NovoDesligamentoDialog.tsx",
-      "filtra:src/components/folha/LancamentosDialog.tsx",
-      "filtra:src/components/layout/AppSidebar.tsx",
-      "filtra:src/components/sst/SSTNRsTab.tsx",
-      "filtra:src/contexts/AuthContext.tsx",
-      "filtra:src/hooks/ferias/useGerarComunicadoColetivas.ts",
-      "filtra:src/hooks/useExecutiveDashboard.ts",
-      "filtra:src/hooks/useNotificacoes.ts",
-      "filtra:src/hooks/useOrganograma.ts",
-      "filtra:src/hooks/usePontoDashboard.ts",
-      "filtra:src/pages/AdminPontoDivergenciasPage.tsx",
-      "filtra:src/pages/CalculadoraRescisaoPage.tsx",
-      "filtra:src/pages/ConveniosPage.tsx",
-      "filtra:src/pages/DashboardPage.tsx",
-      "filtra:src/pages/DescontosPage.tsx",
-      "filtra:src/pages/GeradorDocumentosPage.tsx",
-      "filtra:src/pages/PassivoTrabalhistaPage.tsx",
-      "filtra:src/pages/ProvisoesPage.tsx",
-      "filtra:src/pages/RelatoriosPage.tsx",
-      "filtra:src/pages/SegurosVidaPage.tsx",
-      "filtra:src/pages/ValesPage.tsx",
-      "filtra:src/services/afastamentoService.ts",
-      "filtra:src/services/automacaoService.ts",
-      "filtra:src/services/folha/calculoLoteService.ts",
-      "filtra:src/services/turnoService.ts",
-      "filtra:supabase/functions/alertas-dp/index.ts",
-      "filtra:supabase/functions/alertas-preditivos/index.ts",
-      "filtra:supabase/functions/calcular-folha/index.ts",
-      "filtra:supabase/functions/calcular-provisoes/index.ts",
-      "filtra:supabase/functions/emprestimo-consignado/index.ts",
-      "filtra:supabase/functions/enviar-relatorio/index.ts",
-      "filtra:supabase/functions/gerar-aej/index.ts",
-      "filtra:supabase/functions/gerar-afd/index.ts",
-      "filtra:supabase/functions/gerar-guias/index.ts",
-      "filtra:supabase/functions/gerar-ltcat-os/index.ts",
-      "filtra:supabase/functions/gerar-pgr/index.ts",
-      "filtra:supabase/functions/processar-ponto/index.ts",
-      "filtra:supabase/migrations/20261118235000_consignado_margem_consignavel_trigger.sql",
-      "filtra:supabase/migrations/20261119110000_consignado_teto_30_pct_lei_10820.sql"
      ],
      "sem_colaboradores": [
       "compara:src/components/dashboard/analytics/AlertasPreditivosWidget.tsx",
@@ -259126,9 +259362,6 @@
       "compara:src/pages/AdminRegimentoInternoPage.tsx",
       "filtra:src/components/portal/PortalRegimentoCard.tsx",
       "filtra:src/pages/AdminRegimentoInternoPage.tsx"
-     ],
-     "suspenso": [
-      "compara:src/components/premiacoes/CampanhaTabela.tsx"
      ],
      "rejected": [
       "compara:src/components/premiacoes/PagamentosTab.tsx",
@@ -311218,6 +311451,88 @@
     }
    ]
   },
+  "src/components/convenios/ConsignadosPanel.tsx": {
+   "path": "src/components/convenios/ConsignadosPanel.tsx",
+   "lines": 402,
+   "exports": [
+    "function ConsignadosPanel"
+   ],
+   "errors": [
+    "A taxa mensal deve ficar entre 0% e 15%.",
+    "Escolha o colaborador.",
+    "Informe a instituição financeira.",
+    "Informe o valor emprestado.",
+    "O prazo deve ser de 1 a 84 meses."
+   ],
+   "params": [
+    {
+     "name": "SEM_CONVENIO",
+     "value": "'__sem_convenio__'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "suspenso",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "cancelado",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "suspenso",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "suspenso",
+     "kind": "compara"
+    }
+   ]
+  },
+  "src/components/convenios/__tests__/ConsignadosPanel.test.tsx": {
+   "path": "src/components/convenios/__tests__/ConsignadosPanel.test.tsx",
+   "lines": 245,
+   "is_test": true,
+   "rule_comments": [
+    "A parcela é cálculo do servidor: a tela manda principal, taxa e prazo."
+   ],
+   "tests": [
+    "ConsignadosPanel",
+    "mostra contrato com parcela, progresso e situação",
+    "registrar parcela chama o serviço com o contrato da linha",
+    "suspender e cancelar mudam a situação",
+    "contratação manda só principal, taxa e prazo para a edge",
+    "mostra a margem comprometida do colaborador escolhido",
+    "prazo fora de 1-84 não chega na edge",
+    "recusa da edge aparece como erro, sem fingir sucesso",
+    "não afirma ",
+    "sem permissão de RH a tela é só leitura"
+   ]
+  },
   "src/components/dashboard/AlertasProximasCard.tsx": {
    "path": "src/components/dashboard/AlertasProximasCard.tsx",
    "lines": 32,
@@ -340415,7 +340730,7 @@
   },
   "src/pages/ConveniosPage.tsx": {
    "path": "src/pages/ConveniosPage.tsx",
-   "lines": 515,
+   "lines": 525,
    "exports": [
     "function ConveniosPage"
    ],
@@ -348643,6 +348958,107 @@
     "empresa_id obrigatório para isolamento de tenant"
    ]
   },
+  "src/services/consignadoService.ts": {
+   "path": "src/services/consignadoService.ts",
+   "lines": 118,
+   "exports": [
+    "type Consignado",
+    "interface ConsignadoComColaborador",
+    "interface ColaboradorConsignado",
+    "const MARGEM_CONSIGNAVEL_PCT",
+    "const STATUS_CONSIGNADO",
+    "type StatusConsignado",
+    "const ROTULO_STATUS",
+    "function listarConsignados",
+    "function listarColaboradoresParaConsignado",
+    "function listarConveniosAtivos",
+    "function margemComprometida",
+    "function margemMaxima",
+    "function progressoParcelas",
+    "function registrarParcelaPaga",
+    "function alterarStatusConsignado"
+   ],
+   "tables": [
+    {
+     "table": "emprestimos_consignados",
+     "op": "select"
+    },
+    {
+     "table": "colaboradores",
+     "op": "select"
+    },
+    {
+     "table": "convenios",
+     "op": "select"
+    },
+    {
+     "table": "emprestimos_consignados",
+     "op": "update"
+    },
+    {
+     "table": "emprestimos_consignados",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "emprestimos_consignados": [
+     "empresa_id",
+     "id"
+    ],
+    "colaboradores": [
+     "empresa_id",
+     "id",
+     "nome_completo",
+     "salario_base",
+     "status"
+    ],
+    "convenios": [
+     "ativo",
+     "empresa_id",
+     "id",
+     "nome"
+    ]
+   },
+   "errors": [
+    "Todas as parcelas já foram registradas."
+   ],
+   "enums": [
+    {
+     "name": "STATUS_CONSIGNADO",
+     "values": "'ativo', 'quitado', 'suspenso', 'cancelado'"
+    }
+   ],
+   "params": [
+    {
+     "name": "MARGEM_CONSIGNAVEL_PCT",
+     "value": "35"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "filtra"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "progressoParcelas",
+     "params": "c: Pick<Consignado, 'parcelas_pagas' | 'numero_parcelas'>",
+     "body": "if (!c.numero_parcelas) return 0; return Math.round(((c.parcelas_pagas ?? 0) / c.numero_parcelas) * 100);"
+    },
+    {
+     "name": "registrarParcelaPaga",
+     "params": "c: Consignado",
+     "body": "const pagas = (c.parcelas_pagas ?? 0) + 1; if (pagas > c.numero_parcelas) { throw new Error('Todas as parcelas já foram registradas.'); } const { error } = await supabase .from('emprestimos_consignados') .update({ parcelas_pagas: pagas, status: pagas === c.numero_parcelas ? 'quitado' : c.status }) .eq('id', c.id); if (error) throw error;"
+    }
+   ]
+  },
   "src/services/contabilidadeService.ts": {
    "path": "src/services/contabilidadeService.ts",
    "lines": 104,
@@ -349287,7 +349703,7 @@
   },
   "src/services/edgeFunctionsService.ts": {
    "path": "src/services/edgeFunctionsService.ts",
-   "lines": 538,
+   "lines": 571,
    "exports": [
     "class EdgeFunctionInvokeError",
     "function isDefinitiveIdempotencyFailure",
@@ -349334,10 +349750,14 @@
     "não pode contar como falha no circuit breaker compartilhado. 408/429 seguem contando.",
     "* Somente dígitos (11 = CPF, 14 = CNPJ) — a edge recusa máscara. */",
     "edge é técnica; o usuário não pode ver \"SEGREGATION_OF_DUTIES\" na tela.",
+    "nunca manda parcela nem valor total, só o principal, a taxa e o prazo.",
     "Chave por CLIQUE: um novo processamento deliberado deve reapurar (novas",
     "* Verifica rate limit */",
     "`idempotencyKey` deve ser estável por (empresa, folha) para que um clique",
     "* Aprova um lote PIX já criado. Acima do limite, são necessárias duas aprovações. */"
+   ],
+   "percents": [
+    "* (35% do salário) são calculados no servidor, em centavos inteiros — a tela"
    ],
    "side_effects": [
     "invoke("
@@ -353346,6 +353766,28 @@
     "comunicacaoService.atualizarDenuncia",
     "updates and returns denuncia",
     "throws when data is null"
+   ]
+  },
+  "src/services/__tests__/consignadoService.test.ts": {
+   "path": "src/services/__tests__/consignadoService.test.ts",
+   "lines": 128,
+   "is_test": true,
+   "tests": [
+    "consignadoService",
+    "lista os consignados da empresa com o nome do colaborador",
+    "colaborador sem nome não esconde o contrato",
+    "propaga erro de leitura em vez de devolver lista vazia",
+    "registrarParcelaPaga",
+    "a última parcela quita o empréstimo no mesmo update",
+    "parcela intermediária mantém a situação atual",
+    "não registra parcela além do contratado",
+    "erro do banco sobe para a tela",
+    "margem",
+    "margem máxima é o percentual que o servidor aplica",
+    "só parcela de empréstimo ativo do próprio colaborador conta",
+    "progressoParcelas",
+    "calcula o percentual pago",
+    "contrato sem parcelas não divide por zero"
    ]
   },
   "src/services/__tests__/contabilidadeService.test.ts": {
@@ -377703,10 +378145,24 @@
   }
  },
  "git": {
-  "sha": "c8da25ae6cf1c85a6ee1c2284504d8ac681fd3c5",
+  "sha": "431cd4bf34072905908fa79501622962544ee951",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "431cd4b",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(convenios): tela de empréstimo consignado chamando a edge function existente (#1012)",
+    "files": [
+     "src/components/convenios/ConsignadosPanel.tsx",
+     "src/components/convenios/__tests__/ConsignadosPanel.test.tsx",
+     "src/pages/ConveniosPage.tsx",
+     "src/services/__tests__/consignadoService.test.ts",
+     "src/services/consignadoService.ts",
+     "src/services/edgeFunctionsService.ts"
+    ]
+   },
    {
     "sha": "c8da25a",
     "date": "2026-12-06",
@@ -379051,19 +379507,6 @@
      "src/services/__tests__/pontoOfflineService.test.ts",
      "src/services/pontoOfflineService.ts"
     ]
-   },
-   {
-    "sha": "24de31d",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix: homologacao da rescisao deriva a etapa do estado gravado (etapa 309) (#958)",
-    "files": [
-     "src/components/__tests__/DesligamentoDetailSheet.test.tsx",
-     "src/components/__tests__/DesligamentoDetailSheetCalculo.test.tsx",
-     "src/components/desligamentos/DesligamentoDetailSheet.tsx",
-     "src/services/__tests__/rescisaoService.test.ts",
-     "src/services/rescisaoService.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -379086,6 +379529,10 @@
    [
     "src/services/pontoOfflineService.ts",
     4
+   ],
+   [
+    "src/services/edgeFunctionsService.ts",
+    3
    ],
    [
     "supabase/functions/processar-ponto-offline/index.ts",
@@ -379120,6 +379567,10 @@
     3
    ],
    [
+    "src/pages/ConveniosPage.tsx",
+    2
+   ],
+   [
     "src/pages/SSTPage.tsx",
     2
    ],
@@ -379137,14 +379588,6 @@
    ],
    [
     "src/schemas/tableColumns.ts",
-    2
-   ],
-   [
-    "scripts/validate-canonical-db-url.mjs",
-    2
-   ],
-   [
-    "supabase/functions/_shared/originSecurity.test.ts",
     2
    ]
   ]

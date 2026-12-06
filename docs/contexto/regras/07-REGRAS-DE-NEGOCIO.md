@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c8da25ae6c` · branch `main` · 2026-12-06 06:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `431cd4bf34` · branch `main` · 2026-12-06 07:38 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1988,6 +1988,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ThreadCategoria | folha \| esocial \| admissao \| rescisao \| tributos \| ferias \| outro | `src/services/canalContabilidadeService.ts` |
 | ThreadPrioridade | baixa \| normal \| alta \| urgente | `src/services/canalContabilidadeService.ts` |
 | AutorTipo | rh \| contabilidade \| sistema | `src/services/canalContabilidadeService.ts` |
+| STATUS_CONSIGNADO | 'ativo', 'quitado', 'suspenso', 'cancelado' | `src/services/consignadoService.ts` |
 | TipoContrato | clt_indeterminado \| clt_experiencia \| clt_determinado \| estagio \| pj \| temporario \| intermitente \| jovem_aprendiz | `src/services/contratoTemplateService.ts` |
 | DespesaStatus | rascunho \| pendente \| aprovado \| rejeitado \| integrado_folha \| pago \| cancelado | `src/services/despesaService.ts` |
 | DespesaTipo | reembolso \| adiantamento \| despesa_viagem \| material \| alimentacao \| transporte \| outro | `src/services/despesaService.ts` |
@@ -2032,7 +2033,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | PAYROLL_AUDIT_READ_ACTIONS | 'PAYROLL_CALC', 'PAYROLL_CLOSE', 'PAYROLL_REOPEN', // Read-only compatibility for rows created before the physical CHECK was // aligned with the Edge Function writers. 'CLOSE', 'REOPEN', | `supabase/functions/folha-metrics/auditActions.ts` |
 | StatusImportacao | completo \| parcial \| vazio | `supabase/functions/importacao/resultado.ts` |
 | ErroVinculo | ambiguidade \| abortar | `supabase/functions/ingest-ponto-rep/logica.ts` |
-| AcaoBancoHoras | update \| insert \| delete \| none | `supabase/functions/processar-ponto/banco-horas.ts` |
+| … +1 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -4079,6 +4080,14 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const { data, error } = await supabase .from('valores_campos_customizados') .upsert( validateTablePayload( 'valores_campos_customizados', { campo_customizado_id: campoId, colaborador_id: colaboradorId, valor }, 'colaboradorDetalhesService:valores_campos_customizados' ), { onConflict: 'campo_customizado_id,colaborador_id' } ) .select() .maybeSingle(); if (error) throw error; return data;
   ```
+- **progressoParcelas(c: Pick<Consignado, 'parcelas_pagas' | 'numero_parcelas'>)** — `src/services/consignadoService.ts`
+  ```
+  if (!c.numero_parcelas) return 0; return Math.round(((c.parcelas_pagas ?? 0) / c.numero_parcelas) * 100);
+  ```
+- **registrarParcelaPaga(c: Consignado)** — `src/services/consignadoService.ts`
+  ```
+  const pagas = (c.parcelas_pagas ?? 0) + 1; if (pagas > c.numero_parcelas) { throw new Error('Todas as parcelas já foram registradas.'); } const { error } = await supabase .from('emprestimos_consignados') .update({ parcelas_pagas: pagas, status: pagas === c.numero_parcelas ? 'quitado' : c.status }) .eq('id', c.id); if (error) throw error;
+  ```
 - **gerarLancamentosFolha(empresaId: string, folhaId: string)** — `src/services/contabilidadeService.ts`
   ```
   try { // Fetch folha summary const { data: folha, error: fError } = await supabase .from('folhas_pagamento') .select('*') .eq('id', folhaId) .single(); if (fError) throw fError; // Fetch plano de contas const { data: plano, error: pError } = await supabase .from('plano_contas') .select('*') .eq('empresa_id', empresaId); if (pError) throw pError; const contaSalariosPagar = plano?.find((c) => c.codigo === '2.1.01.001'); const contaDespesaSalarios = plano?.find((c) => c.codigo === '3.1.01.001'); if …
@@ -4812,7 +4821,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `* delay: 0.15 + i * 0.1, ease: 'easeOut' }}` | `src/components/ui/progressMotion.ts` |
 | `* Um `<clipPath>` cujo `<rect>` cresce de 0 a 100% da largura do desenho:` | `src/components/ui/revelacaoGrafico.tsx` |
 | `* em 100% (`initial={false}`), sem espera e sem varredura.` | `src/components/ui/revelacaoGrafico.tsx` |
-| … +171 linhas — lista completa em `context.json` | |
+| … +172 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -4970,6 +4979,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ROW_DURATION` | `0.28` | `src/components/colaboradores/ColaboradorTable.tsx` |
 | `ROW_MAX_STAGGER_INDEX` | `7` | `src/components/colaboradores/ColaboradorTable.tsx` |
 | `ROW_STAGGER_STEP` | `0.05` | `src/components/colaboradores/ColaboradorTable.tsx` |
+| `SEM_CONVENIO` | `'__sem_convenio__'` | `src/components/convenios/ConsignadosPanel.tsx` |
 | `GAP_PADRAO` | `3` | `src/components/dashboard/anelDonut.tsx` |
 | `INDICE_ENTRADA_KPI` | `0` | `src/components/dashboard/entradaDashboard.ts` |
 | `ESCOPO_ENTRADA_DASHBOARD` | `'dashboard-principal'` | `src/components/dashboard/entradaDashboard.ts` |
@@ -5119,8 +5129,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `PASSO_ETAPA_S` | `0.12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `ATRASO_PRIMEIRO_MINI_S` | `0.95` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `PASSO_MINI_S` | `0.1` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| `FRACAO_VISIVEL_PARA_INICIAR` | `0.2` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +351 linhas — lista completa em `context.json` | | |
+| … +353 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5704,6 +5713,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Erro ao registrar alteração | `src/components/colaborador-detalhes/historico/HistoryCreateSalaryDialog.tsx` |
 | Motivo é obrigatório | `src/components/colaborador-detalhes/historico/HistoryCreateSalaryDialog.tsx` |
 | Salário deve ser maior que zero | `src/components/colaborador-detalhes/historico/HistoryCreateSalaryDialog.tsx` |
+| A taxa mensal deve ficar entre 0% e 15%. | `src/components/convenios/ConsignadosPanel.tsx` |
+| Escolha o colaborador. | `src/components/convenios/ConsignadosPanel.tsx` |
+| Informe a instituição financeira. | `src/components/convenios/ConsignadosPanel.tsx` |
+| Informe o valor emprestado. | `src/components/convenios/ConsignadosPanel.tsx` |
+| O prazo deve ser de 1 a 84 meses. | `src/components/convenios/ConsignadosPanel.tsx` |
 |  className= | `src/components/dashboard/EventTimeline.tsx` |
 | O provedor não confirmou a entrega dos alertas. | `src/components/dashboard/MorningBriefing.tsx` |
 | Selecione uma empresa antes de disparar alertas. | `src/components/dashboard/MorningBriefing.tsx` |
@@ -5783,12 +5797,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Falha ao revogar: ${mensagemErro(err)} | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | Não foi possível copiar. Selecione o texto e copie manualmente. | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | >         <p className= | `src/components/ponto/relogio/VinculosRelogioTab.tsx` |
-| Não foi possível desfazer: ${mensagemErro(err)} | `src/components/ponto/relogio/VinculosRelogioTab.tsx` |
-| Não foi possível vincular: ${mensagemErro(err)} | `src/components/ponto/relogio/VinculosRelogioTab.tsx` |
-| Empresa não identificada | `src/components/portal/PortalDocumentosTab.tsx` |
-| Erro ao baixar arquivo | `src/components/portal/PortalDocumentosTab.tsx` |
-| Selecione um arquivo e tipo | `src/components/portal/PortalDocumentosTab.tsx` |
-| … +812 linhas — lista completa em `context.json` | |
+| … +818 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5865,7 +5874,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11468 testes em 973 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11493 testes em 975 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6083,6 +6092,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/treinamentos/__tests__/inscricoesDerivacoes.test.ts` | 15 | montarInscricoes · faz join de colaborador, curso e certificado sem inventar dados · preserva o status original e não exibe underscore no rótulo · usa Não informado quando datas não existem e nunca transforma status em progresso … |
 | `src/hooks/__tests__/useGrupo.test.tsx` | 15 | useGrupo · initial state: isLoading=true, empty arrays · returns all empresas after query resolves · empresasAtivas only includes ativa=true entries … |
 | `src/lib/__tests__/queryClient.test.ts` | 15 | queryClient · is a QueryClient instance · has staleTime of 5 minutes · has gcTime of 30 minutes … |
+| `src/services/__tests__/consignadoService.test.ts` | 15 | consignadoService · lista os consignados da empresa com o nome do colaborador · colaborador sem nome não esconde o contrato · propaga erro de leitura em vez de devolver lista vazia … |
 | `src/services/__tests__/documentosTecnicosService.test.ts` | 15 | documentosTecnicosService · lista OS da empresa, mais recentes primeiro · lista LTCAT da empresa · propaga erro de leitura em vez de devolver lista vazia … |
 | `src/utils/__tests__/sanitizeHtml.test.ts` | 15 | sanitizeHtml — baseline hardened profile · strips <script> entirely · preserves safe anchors (http, mailto, tel, hash) · forces rel= … |
 | `src/components/__tests__/AfastamentoForm.test.tsx` | 14 | AfastamentoForm · renders Colaborador label · renders Motivo do Afastamento label · renders Data de Início label … |
@@ -6168,8 +6178,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `supabase/functions/_shared/webPush.test.ts` | 12 | cifrarPush: payload cifrado volta inteiro pelas chaves da assinatura · cifrarPush: salt e chave efemera mudam a cada chamada · cifrarPush: assinatura malformada falha em vez de gerar corpo invalido · criarVapidJwt: assinatura ES256 verificavel e claims corretos … |
 | `e2e/authenticated/recrutamento-pipeline.spec.ts` | 11 | Pipeline — estrutura e scroll no padrão de Admissão · 5 colunas de 272px, mesma altura, rodapés alinhados e scroll horizontal · A/B/C — lista rola, encadeia para a página; cabeçalho/espaço vazio rolam direto · D — arrasta de Triagem para Entrevista sem duplicar e atualiza contadores … |
 | `scripts/tests/contexto-publicacao.test.mjs` | 11 | cada upload fornece um ID e cada download usa destino explícito sem ocultar falhas · produtores independentes falham de verdade e o publisher ainda aceita as fontes disponíveis · falha fatal de ${failed} mantém sua versão anterior e publica as duas fontes saudáveis · publisher ${previousBranch ?  … |
-| `src/components/__tests__/AnimatedNumber.test.tsx` | 11 | AnimatedNumber · renders 0 initially when not in view · renders initial 0 even when format prop is provided · applies custom className to span … |
-| … +673 linhas — lista completa em `context.json` | | |
+| … +675 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6544,4 +6553,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ─── Ações: UMA regra para lista, fila e modal ───────────────────────────── */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | * Por que não pode (texto exibido no `title` do controle). */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | * Cancelado é SOMENTE LEITURA até reabertura administrativa. */ | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1307 linhas — lista completa em `context.json` | |
+| … +1308 linhas — lista completa em `context.json` | |

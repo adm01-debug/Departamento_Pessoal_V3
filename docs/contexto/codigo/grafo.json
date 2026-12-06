@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1728,
- "arestas": 7678,
+ "nos": 1730,
+ "arestas": 7696,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 427
+   "importado_por": 428
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,35 +14,35 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 311
+   "importado_por": 312
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 297
+   "importado_por": 298
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 253
+   "importado_por": 254
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 194
+   "importado_por": 195
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 171
+   "importado_por": 172
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 170
+   "importado_por": 171
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 154
+   "importado_por": 155
   },
   {
    "arquivo": "src/utils/safeError.ts",
-   "importado_por": 147
+   "importado_por": 148
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
@@ -50,11 +50,11 @@
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 125
+   "importado_por": 126
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 124
+   "importado_por": 125
   },
   {
    "arquivo": "src/schemas/validate.ts",
@@ -62,7 +62,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 104
+   "importado_por": 105
   },
   {
    "arquivo": "src/integrations/supabase/database.types.ts",
@@ -110,7 +110,7 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 55
+   "importado_por": 56
   },
   {
    "arquivo": "src/components/ui/tabs.tsx",
@@ -125,11 +125,11 @@
    "importado_por": 49
   },
   {
-   "arquivo": "src/components/ui/cascade-motion.ts",
-   "importado_por": 47
+   "arquivo": "src/utils/format.ts",
+   "importado_por": 48
   },
   {
-   "arquivo": "src/utils/format.ts",
+   "arquivo": "src/components/ui/cascade-motion.ts",
    "importado_por": 47
   },
   {
@@ -293,13 +293,13 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "pages",
-   "depende_de": 60,
+   "depende_de": 61,
    "importado_por": 1
   },
   {
    "modulo": "components/ui",
    "depende_de": 7,
-   "importado_por": 52
+   "importado_por": 53
   },
   {
    "modulo": "hooks",
@@ -307,14 +307,14 @@
    "importado_por": 35
   },
   {
+   "modulo": "services",
+   "depende_de": 12,
+   "importado_por": 38
+  },
+  {
    "modulo": "lib",
    "depende_de": 2,
    "importado_por": 47
-  },
-  {
-   "modulo": "services",
-   "depende_de": 12,
-   "importado_por": 37
   },
   {
    "modulo": "integrations/supabase",
@@ -324,7 +324,7 @@
   {
    "modulo": "utils",
    "depende_de": 5,
-   "importado_por": 41
+   "importado_por": 42
   },
   {
    "modulo": "components/dashboard",
