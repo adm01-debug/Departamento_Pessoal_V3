@@ -25,8 +25,9 @@ import userEvent from '@testing-library/user-event';
  * ============================================================================
  */
 
-const { mockCalcularESalvar, mockAtualizar } = vi.hoisted(() => ({
+const { mockCalcularESalvar, mockAtualizar, mockProcessarPagamento } = vi.hoisted(() => ({
   mockCalcularESalvar: vi.fn(async () => undefined),
+  mockProcessarPagamento: vi.fn(async () => ({})),
   mockAtualizar: vi.fn(
     async (_id: string, _updates: Record<string, unknown>, _empresaId: string): Promise<undefined> => undefined
   ),
@@ -68,6 +69,7 @@ vi.mock('@/services/rescisaoService', () => ({
     homologar: vi.fn(),
     obterVerbas: vi.fn().mockResolvedValue([]),
     proximaEtapaHomologacao: vi.fn().mockResolvedValue('rh'),
+    processarPagamento: mockProcessarPagamento,
   },
   rotuloEtapaHomologacao: (etapa: string) =>
     ({ rh: 'RH', financeiro: 'Financeiro', juridico: 'Jurídico' })[etapa] ?? etapa,
@@ -131,6 +133,7 @@ function registro(extra: Record<string, unknown> = {}): Registro {
 beforeEach(() => {
   mockCalcularESalvar.mockClear();
   mockAtualizar.mockClear();
+  mockProcessarPagamento.mockClear();
 });
 
 describe('DesligamentoDetailSheet — parâmetros do cálculo da rescisão', () => {
@@ -330,5 +333,36 @@ describe('DesligamentoDetailSheet — conclusão em lote do checklist', () => {
     const payload = mockAtualizar.mock.calls[0][1];
     expect(payload.etapa).toBeUndefined();
     expect(payload.status).toBeUndefined();
+  });
+});
+
+describe('DesligamentoDetailSheet — pagamento da rescisão', () => {
+  // Item rescisao-d-0001: o serviço existia e nenhuma tela o chamava, então o
+  // desligamento homologado nunca virava 'pago' nem desativava o colaborador.
+  it('registra o pagamento pela edge quando a homologação terminou', async () => {
+    const user = userEvent.setup();
+    render(
+      <DesligamentoDetailSheet
+        desligamento={registro({ status: 'homologado', etapa: 'pagamento', valor_liquido: 5000 })}
+        open
+        onClose={vi.fn()}
+      />
+    );
+
+    await user.type(screen.getByLabelText(/Comprovante do pagamento/i), 'https://banco/comp.pdf');
+    await user.click(screen.getByTestId('pagar-rescisao'));
+
+    await waitFor(() => expect(mockProcessarPagamento).toHaveBeenCalledWith('des-1', 'emp-1', 'https://banco/comp.pdf'));
+  });
+
+  it('não oferece o pagamento antes da homologação', () => {
+    render(
+      <DesligamentoDetailSheet
+        desligamento={registro({ status: 'em_andamento', etapa: 'calculo_rescisao', valor_liquido: 5000 })}
+        open
+        onClose={vi.fn()}
+      />
+    );
+    expect(screen.queryByTestId('pagar-rescisao')).toBeNull();
   });
 });
