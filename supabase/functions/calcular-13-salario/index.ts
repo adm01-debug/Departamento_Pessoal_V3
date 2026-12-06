@@ -9,6 +9,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
+import { dividirHalfUp } from '../_shared/bigint-arredondamento.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
@@ -167,7 +168,9 @@ serve(async (req: Request): Promise<Response> => {
     if (salarioMedioCents > MAX_SALARIO_CENTS) {
       return json({ success: false, error: 'Salário excede limite operacional', code: 'PAYLOAD_TOO_LARGE' }, 413);
     }
-    const brutoIntegralCents = (salarioMedioCents * BigInt(avos)) / 12n;
+    // Item folha-paga-0307: bruto e parcelas em half-up (o truncamento nativo
+    // tirava centavos do trabalhador e do total da folha).
+    const brutoIntegralCents = dividirHalfUp(salarioMedioCents * BigInt(avos), 12n);
 
     // Parcelas
     let valorParcelaCents = 0n;
@@ -177,10 +180,10 @@ serve(async (req: Request): Promise<Response> => {
     let dataLimite: string;
 
     if (d.parcela === '1') {
-      valorParcelaCents = brutoIntegralCents / 2n;
+      valorParcelaCents = dividirHalfUp(brutoIntegralCents, 2n);
       dataLimite = `${anoRef}-11-30`;
     } else if (d.parcela === '2') {
-      adiantamento1Cents = brutoIntegralCents / 2n;
+      adiantamento1Cents = dividirHalfUp(brutoIntegralCents, 2n);
       inssCents = calcularINSSCents(brutoIntegralCents, d.competencia);
       irrfCents = calcularIRRFCents(brutoIntegralCents, d.dependentes_irrf, d.competencia);
       valorParcelaCents = brutoIntegralCents - adiantamento1Cents;
