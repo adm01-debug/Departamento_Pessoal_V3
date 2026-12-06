@@ -89,7 +89,10 @@ export function ProrrogarContratoDialog({
           <div className="space-y-4">
             <div className="rounded-xl border bg-muted/40 p-3 text-sm" data-testid="prorrogar-contexto">
               <p>
-                Fim atual: <strong>{(parseDateLocalISO(contrato.data_fim) ?? new Date(contrato.data_fim)).toLocaleDateString('pt-BR')}</strong>
+                Fim atual:{' '}
+                <strong>
+                  {(parseDateLocalISO(contrato.data_fim) ?? new Date(contrato.data_fim)).toLocaleDateString('pt-BR')}
+                </strong>
                 {duracaoAtual !== null ? ` · ${duracaoAtual} dias de contrato` : ''}
               </p>
               {limite ? (

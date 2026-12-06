@@ -107,7 +107,8 @@ export function ContratosVencendoPanel() {
                       <span className="text-sm font-medium truncate">{c.template_nome}</span>
                     </div>
                     <p className="text-xs text-muted-foreground mt-1">
-                      {tipoLabel} · Fim: {(parseDateLocalISO(c.data_fim) ?? new Date(c.data_fim)).toLocaleDateString('pt-BR')} ·{' '}
+                      {tipoLabel} · Fim:{' '}
+                      {(parseDateLocalISO(c.data_fim) ?? new Date(c.data_fim)).toLocaleDateString('pt-BR')} ·{' '}
                       <span
                         className={
                           c.severidade === 'vencido' || c.severidade === 'critico' ? 'text-destructive font-medium' : ''
