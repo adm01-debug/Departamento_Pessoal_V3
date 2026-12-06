@@ -6633,13 +6633,13 @@
   },
   {
    "modulo": "components/sst",
-   "arquivos": 12,
-   "testes": 0,
-   "linhas": 2098,
+   "arquivos": 13,
+   "testes": 2,
+   "linhas": 2698,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 10,
+   "componentes": 11,
    "hooks_locais": [
     "useAuth",
     "useEmpresa",
@@ -6657,6 +6657,7 @@
     "gerar-pgr"
    ],
    "tabelas": [
+    "cargos",
     "colaboradores",
     "empresas",
     "epis",
@@ -6666,6 +6667,8 @@
     "periodos_aquisitivos",
     "push_subscriptions",
     "sst_incidentes",
+    "sst_ltcat_laudos",
+    "sst_ordens_servico",
     "sst_programas",
     "sst_riscos_ambientais",
     "v_colaboradores_pii_projetada"
@@ -6720,6 +6723,7 @@
     "integrations/supabase",
     "lib",
     "services",
+    "services/sst",
     "types",
     "utils"
    ],
@@ -9105,6 +9109,7 @@
     "services",
     "services/folha",
     "services/relogio",
+    "services/sst",
     "services/tabelas",
     "services/trainingImages",
     "types",
@@ -9325,7 +9330,7 @@
    "modulo": "pages",
    "arquivos": 117,
    "testes": 0,
-   "linhas": 48880,
+   "linhas": 48887,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -10073,6 +10078,8 @@
     "sst_extintores",
     "sst_extintores_inspecoes",
     "sst_incidentes",
+    "sst_ltcat_laudos",
+    "sst_ordens_servico",
     "sst_programas",
     "sst_regimento_assinaturas",
     "sst_regimento_documentos",
@@ -11392,7 +11399,7 @@
   {
    "modulo": "services/__tests__",
    "arquivos": 0,
-   "testes": 96,
+   "testes": 97,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -11566,6 +11573,59 @@
    "depende_de_modulos": [
     "integrations/supabase",
     "services"
+   ],
+   "pacotes_externos": []
+  },
+  {
+   "modulo": "services/sst",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 155,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 0,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [
+    "cargos",
+    "epis",
+    "sst_ltcat_laudos",
+    "sst_ordens_servico",
+    "sst_riscos_ambientais",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [
+    "log_frontend_error"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [
+     "cargos",
+     "epis",
+     "sst_ltcat_laudos",
+     "sst_ordens_servico",
+     "sst_riscos_ambientais",
+     "v_colaboradores_pii_projetada"
+    ],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "components/sst"
+   ],
+   "depende_de_modulos": [
+    "integrations/supabase"
    ],
    "pacotes_externos": []
   },

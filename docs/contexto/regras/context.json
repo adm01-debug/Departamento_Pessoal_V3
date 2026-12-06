@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f1b46f4cf301f59f65c95443f29749b7f428d2e2",
+  "sha": "c8da25ae6cf1c85a6ee1c2284504d8ac681fd3c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 04:22 UTC",
-  "files_total": 4887,
-  "code_files": 4193,
-  "code_lines": 619210
+  "generated_at": "2026-12-06 06:36 UTC",
+  "files_total": 4892,
+  "code_files": 4198,
+  "code_lines": 620395
  },
  "version": "1.3.2",
- "facts_hash": "99814021dc017e0e",
+ "facts_hash": "d400624919e61ac6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,8 +389,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1220,
-   ".ts": 1218,
+   ".tsx": 1223,
+   ".ts": 1220,
    ".mjs": 269,
    ".js": 15,
    ".cjs": 12,
@@ -100907,6 +100907,7 @@
     "file": "src/pages/SSTPage.tsx",
     "component": "SSTPage",
     "tables_transitive": [
+     "cargos",
      "colaboradores",
      "empresas",
      "ferias",
@@ -100914,6 +100915,8 @@
      "notificacoes",
      "periodos_aquisitivos",
      "push_subscriptions",
+     "sst_ltcat_laudos",
+     "sst_ordens_servico",
      "sst_programas",
      "sst_riscos_ambientais",
      "v_colaboradores_pii_projetada",
@@ -100935,7 +100938,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 108
+    "deps_count": 111
    },
    {
     "path": "",
@@ -105742,7 +105745,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1234,
+  "components_count": 1237,
   "hooks": [
    {
     "name": "useContacts",
@@ -107523,8 +107526,8 @@
   },
   {
    "module": "src/components",
-   "files": 1234,
-   "lines": 239019,
+   "files": 1237,
+   "lines": 239906,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108290,7 +108293,7 @@
   {
    "module": "src/pages",
    "files": 163,
-   "lines": 55869,
+   "lines": 55876,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -108671,8 +108674,8 @@
   },
   {
    "module": "src/services",
-   "files": 223,
-   "lines": 47032,
+   "files": 225,
+   "lines": 47323,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -108699,6 +108702,7 @@
     "canal_etica",
     "candidatos",
     "candidaturas",
+    "cargos",
     "catalogo_cursos",
     "centros_custo",
     "certificados_digitais",
@@ -108844,6 +108848,9 @@
     "security_alerts",
     "seguros_colaboradores",
     "solicitacoes_hora_extra",
+    "sst_ltcat_laudos",
+    "sst_ordens_servico",
+    "sst_riscos_ambientais",
     "tarefas_onboarding",
     "times",
     "tipos_admissao",
@@ -110307,6 +110314,7 @@
     "select": [
      "src/components/pcs/PcsAvaliacaoTab.tsx",
      "src/pages/MovimentacoesPage.tsx",
+     "src/services/sst/documentosTecnicosService.ts",
      "supabase/functions/sincronizar-bitrix/index.ts"
     ],
     "update": [
@@ -111028,7 +111036,8 @@
     "select": [
      "src/components/sst/SSTNRsTab.tsx",
      "src/pages/SSTPage.tsx",
-     "src/services/episService.ts"
+     "src/services/episService.ts",
+     "src/services/sst/documentosTecnicosService.ts"
     ],
     "insert": [
      "src/services/episService.ts"
@@ -112718,11 +112727,17 @@
     ]
    },
    "sst_ltcat_laudos": {
+    "select": [
+     "src/services/sst/documentosTecnicosService.ts"
+    ],
     "update": [
      "supabase/functions/gerar-ltcat-os/index.ts"
     ]
    },
    "sst_ordens_servico": {
+    "select": [
+     "src/services/sst/documentosTecnicosService.ts"
+    ],
     "update": [
      "supabase/functions/gerar-ltcat-os/index.ts"
     ]
@@ -112759,6 +112774,7 @@
    "sst_riscos_ambientais": {
     "select": [
      "src/components/sst/SSTNRsTab.tsx",
+     "src/services/sst/documentosTecnicosService.ts",
      "supabase/functions/gerar-pgr/index.ts"
     ]
    },
@@ -113062,6 +113078,7 @@
      "src/services/onboardingJornadaService.ts",
      "src/services/relogio/espelhosPapelService.ts",
      "src/services/relogio/vinculosService.ts",
+     "src/services/sst/documentosTecnicosService.ts",
      "src/services/tabelasReferenciaService.ts",
      "src/services/turnoService.ts"
     ],
@@ -113890,8 +113907,10 @@
     "valor_parcela"
    ],
    "epis": [
+    "ca",
     "empresa_id",
-    "id"
+    "id",
+    "nome"
    ],
    "epis_entregas": [
     "colaborador_id",
@@ -120634,6 +120653,11 @@
     "values": "'normal', 'feriado', 'compensado', 'folga', 'falta', 'atestado', 'ferias', 'licenca',"
    },
    {
+    "file": "src/services/sst/documentosTecnicosService.ts",
+    "name": "TipoAgenteNocivo",
+    "values": "fisico | quimico | biologico | ergonomico"
+   },
+   {
     "file": "src/services/trainingImages/config.ts",
     "name": "TRAINING_IMAGES_MIME_TYPES",
     "values": "'image/webp', 'image/png', 'image/jpeg'"
@@ -122143,6 +122167,18 @@
    {
     "file": "src/components/settings/SystemHealthTab.tsx",
     "msg": "Selecione uma empresa antes de gerar o backup."
+   },
+   {
+    "file": "src/components/sst/GerarLtcatOsButton.tsx",
+    "msg": "Escolha o cargo da Ordem de Serviço"
+   },
+   {
+    "file": "src/components/sst/GerarLtcatOsButton.tsx",
+    "msg": "Escolha o colaborador da Ordem de Serviço"
+   },
+   {
+    "file": "src/components/sst/GerarLtcatOsButton.tsx",
+    "msg": "O LTCAT exige o registro profissional do responsável (CREA/CRM)"
    },
    {
     "file": "src/components/sst/GerarLtcatOsButton.tsx",
@@ -124363,6 +124399,10 @@
    {
     "file": "src/services/relogio/espelhosPapelService.ts",
     "msg": "Competência inválida."
+   },
+   {
+    "file": "src/services/sst/documentosTecnicosService.ts",
+    "msg": "Não foi possível gerar o link do documento."
    },
    {
     "file": "src/services/tabelas/adminService.ts",
@@ -158444,6 +158484,11 @@
     "value": "'documentos-colaboradores'"
    },
    {
+    "file": "src/services/sst/documentosTecnicosService.ts",
+    "name": "BUCKET_SST",
+    "value": "'sst-programas'"
+   },
+   {
     "file": "src/services/trainingImages/briefing.ts",
     "name": "PROMPT_VERSION",
     "value": "'v2'"
@@ -164014,6 +164059,48 @@
     "field": "tipo",
     "value": "ltcat",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/sst/GerarLtcatOsButton.tsx",
+    "field": "tipo",
+    "value": "os",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sst/GerarLtcatOsButton.tsx",
+    "field": "tipo",
+    "value": "os",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sst/GerarLtcatOsButton.tsx",
+    "field": "tipo",
+    "value": "os",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sst/GerarLtcatOsButton.tsx",
+    "field": "tipo",
+    "value": "os",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sst/GerarLtcatOsButton.tsx",
+    "field": "tipo",
+    "value": "os",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sst/GerarLtcatOsButton.tsx",
+    "field": "tipo",
+    "value": "ltcat",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/sst/GerarLtcatOsButton.tsx",
+    "field": "tipo",
+    "value": "os",
+    "kind": "compara"
    },
    {
     "file": "src/components/sst/GerarLtcatOsButton.tsx",
@@ -172986,6 +173073,12 @@
     "kind": "filtra"
    },
    {
+    "file": "src/services/sst/documentosTecnicosService.ts",
+    "field": "status",
+    "value": "desligado",
+    "kind": "filtra"
+   },
+   {
     "file": "src/services/tabelas/beneficiosService.ts",
     "field": "status",
     "value": "excluido",
@@ -176771,7 +176864,7 @@
     "file": "src/components/sst/GerarLtcatOsButton.tsx",
     "name": "GerarLtcatOsButton",
     "params": "",
-    "body": "const { empresaAtual } = useEmpresas(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [tipo, setTipo] = useState<'os' | 'ltcat'>('os'); const [form, setForm] = useState({ titulo: '', responsavel_nome: '', responsavel_registro: '', responsavel_tipo: 'engenheiro' as 'engenheiro' | 'medico', descricao: '', conclusao: '', }); const handleGerar = async () => { if (!empresaAtual?.id) { toast.error('Selecione uma empresa'); return; } if (!form.titulo || ! …"
+    "body": "const { empresaAtual } = useEmpresas(); const queryClient = useQueryClient(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [tipo, setTipo] = useState<'os' | 'ltcat'>('os'); const [escopo, setEscopo] = useState<Escopo>('cargo'); const [cargoId, setCargoId] = useState(''); const [colaboradorId, setColaboradorId] = useState(''); const [riscosMarcados, setRiscosMarcados] = useState<Set<string>>(new Set()); const [episMarcados, setEpisMarcados] = useSt …"
    },
    {
     "file": "src/components/sst/GerarPgrButton.tsx",
@@ -191271,11 +191364,7 @@
    },
    {
     "file": "src/components/__tests__/GerarLtcatOsButton.test.tsx",
-    "name": "invokes supabase function when form is valid"
-   },
-   {
-    "file": "src/components/__tests__/GerarLtcatOsButton.test.tsx",
-    "name": "shows success toast after successful generation"
+    "name": "não invoca a edge sem cargo escolhido"
    },
    {
     "file": "src/components/__tests__/GerarPgrButton.test.tsx",
@@ -202548,6 +202637,46 @@
    {
     "file": "src/components/seguranca/__tests__/PolicyAuditPanel.test.tsx",
     "name": "não finge segurança quando o usuário não tem permissão de auditoria"
+   },
+   {
+    "file": "src/components/sst/__tests__/GerarLtcatOsButton.test.tsx",
+    "name": "GerarLtcatOsButton"
+   },
+   {
+    "file": "src/components/sst/__tests__/GerarLtcatOsButton.test.tsx",
+    "name": "não emite OS sem cargo escolhido (antes ia um UUID aleatório que quebrava a FK)"
+   },
+   {
+    "file": "src/components/sst/__tests__/GerarLtcatOsButton.test.tsx",
+    "name": "envia cargo real, riscos do inventário e EPIs marcados"
+   },
+   {
+    "file": "src/components/sst/__tests__/GerarLtcatOsButton.test.tsx",
+    "name": "LTCAT leva os agentes nocivos com medição e técnica do cadastro"
+   },
+   {
+    "file": "src/components/sst/__tests__/SSTDocumentosTecnicosTab.test.tsx",
+    "name": "SSTDocumentosTecnicosTab"
+   },
+   {
+    "file": "src/components/sst/__tests__/SSTDocumentosTecnicosTab.test.tsx",
+    "name": "mostra a OS emitida com cargo resolvido, versão, contagens e hash"
+   },
+   {
+    "file": "src/components/sst/__tests__/SSTDocumentosTecnicosTab.test.tsx",
+    "name": "baixa o PDF por URL assinada nova (a da geração vale só 5 min)"
+   },
+   {
+    "file": "src/components/sst/__tests__/SSTDocumentosTecnicosTab.test.tsx",
+    "name": "registro sem PDF no bucket não oferece download"
+   },
+   {
+    "file": "src/components/sst/__tests__/SSTDocumentosTecnicosTab.test.tsx",
+    "name": "não afirma "
+   },
+   {
+    "file": "src/components/sst/__tests__/SSTDocumentosTecnicosTab.test.tsx",
+    "name": "informa lista vazia quando a empresa não emitiu OS"
    },
    {
     "file": "src/components/treinamentos/__tests__/AgendaSemanal.test.tsx",
@@ -216540,6 +216669,66 @@
    {
     "file": "src/services/__tests__/documentoService.test.ts",
     "name": "passes empresa_id from filters"
+   },
+   {
+    "file": "src/services/__tests__/documentosTecnicosService.test.ts",
+    "name": "documentosTecnicosService"
+   },
+   {
+    "file": "src/services/__tests__/documentosTecnicosService.test.ts",
+    "name": "lista OS da empresa, mais recentes primeiro"
+   },
+   {
+    "file": "src/services/__tests__/documentosTecnicosService.test.ts",
+    "name": "lista LTCAT da empresa"
+   },
+   {
+    "file": "src/services/__tests__/documentosTecnicosService.test.ts",
+    "name": "propaga erro de leitura em vez de devolver lista vazia"
+   },
+   {
+    "file": "src/services/__tests__/documentosTecnicosService.test.ts",
+    "name": "assina URL do PDF no bucket privado por 5 minutos"
+   },
+   {
+    "file": "src/services/__tests__/documentosTecnicosService.test.ts",
+    "name": "falha explícita quando o storage não devolve URL"
+   },
+   {
+    "file": "src/services/__tests__/documentosTecnicosService.test.ts",
+    "name": "mapeamento do inventário de riscos"
+   },
+   {
+    "file": "src/services/__tests__/documentosTecnicosService.test.ts",
+    "name": "tira o acento da categoria para o enum da edge"
+   },
+   {
+    "file": "src/services/__tests__/documentosTecnicosService.test.ts",
+    "name": "não classifica "
+   },
+   {
+    "file": "src/services/__tests__/documentosTecnicosService.test.ts",
+    "name": "risco vira item de OS com categoria, agente e nível"
+   },
+   {
+    "file": "src/services/__tests__/documentosTecnicosService.test.ts",
+    "name": "risco vira agente nocivo com medição, limite e técnica"
+   },
+   {
+    "file": "src/services/__tests__/documentosTecnicosService.test.ts",
+    "name": "campos vazios do cadastro não entram no payload"
+   },
+   {
+    "file": "src/services/__tests__/documentosTecnicosService.test.ts",
+    "name": "medidasDoTexto"
+   },
+   {
+    "file": "src/services/__tests__/documentosTecnicosService.test.ts",
+    "name": "uma medida por linha, sem linhas vazias"
+   },
+   {
+    "file": "src/services/__tests__/documentosTecnicosService.test.ts",
+    "name": "texto vazio não gera medida"
    },
    {
     "file": "src/services/__tests__/edgeFunctionsService.pagamento.test.ts",
@@ -257629,6 +257818,7 @@
       "escreve:src/components/sst/GerarLtcatOsButton.tsx"
      ],
      "ltcat": [
+      "compara:src/components/sst/GerarLtcatOsButton.tsx",
       "escreve:src/components/sst/GerarLtcatOsButton.tsx"
      ],
      "PGR": [
@@ -258597,7 +258787,8 @@
       "escreve:src/mocks/colaboradoresMock.ts",
       "filtra:src/services/colaboradorService.ts",
       "filtra:src/services/departamentoService.ts",
-      "filtra:src/services/relogio/espelhosPapelService.ts"
+      "filtra:src/services/relogio/espelhosPapelService.ts",
+      "filtra:src/services/sst/documentosTecnicosService.ts"
      ],
      "assinado": [
       "compara:src/components/contratos/ContratosVencendoPanel.tsx",
@@ -300703,7 +300894,7 @@
   },
   "src/components/__tests__/GerarLtcatOsButton.test.tsx": {
    "path": "src/components/__tests__/GerarLtcatOsButton.test.tsx",
-   "lines": 156,
+   "lines": 153,
    "is_test": true,
    "tests": [
     "GerarLtcatOsButton",
@@ -300712,8 +300903,7 @@
     "shows LTCAT description text",
     "renders Gerar button initially not loading",
     "shows toast error when titulo is empty on submit",
-    "invokes supabase function when form is valid",
-    "shows success toast after successful generation"
+    "não invoca a edge sem cargo escolhido"
    ]
   },
   "src/components/__tests__/GerarPgrButton.test.tsx": {
@@ -321985,7 +322175,7 @@
   },
   "src/components/sst/GerarLtcatOsButton.tsx": {
    "path": "src/components/sst/GerarLtcatOsButton.tsx",
-   "lines": 156,
+   "lines": 458,
    "exports": [
     "function GerarLtcatOsButton"
    ],
@@ -321993,6 +322183,9 @@
     "gerar-ltcat-os"
    ],
    "errors": [
+    "Escolha o cargo da Ordem de Serviço",
+    "Escolha o colaborador da Ordem de Serviço",
+    "O LTCAT exige o registro profissional do responsável (CREA/CRM)",
     "Preencha título e responsável técnico",
     "Selecione uma empresa"
    ],
@@ -322021,13 +322214,48 @@
      "field": "tipo",
      "value": "os",
      "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "os",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "os",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "ltcat",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "os",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "os",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "os",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "os",
+     "kind": "compara"
     }
    ],
    "calc_fns": [
     {
      "name": "GerarLtcatOsButton",
      "params": "",
-     "body": "const { empresaAtual } = useEmpresas(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [tipo, setTipo] = useState<'os' | 'ltcat'>('os'); const [form, setForm] = useState({ titulo: '', responsavel_nome: '', responsavel_registro: '', responsavel_tipo: 'engenheiro' as 'engenheiro' | 'medico', descricao: '', conclusao: '', }); const handleGerar = async () => { if (!empresaAtual?.id) { toast.error('Selecione uma empresa'); return; } if (!form.titulo || ! …"
+     "body": "const { empresaAtual } = useEmpresas(); const queryClient = useQueryClient(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [tipo, setTipo] = useState<'os' | 'ltcat'>('os'); const [escopo, setEscopo] = useState<Escopo>('cargo'); const [cargoId, setCargoId] = useState(''); const [colaboradorId, setColaboradorId] = useState(''); const [riscosMarcados, setRiscosMarcados] = useState<Set<string>>(new Set()); const [episMarcados, setEpisMarcados] = useSt …"
     }
    ],
    "side_effects": [
@@ -322094,6 +322322,13 @@
    ],
    "pagination": [
     "10"
+   ]
+  },
+  "src/components/sst/SSTDocumentosTecnicosTab.tsx": {
+   "path": "src/components/sst/SSTDocumentosTecnicosTab.tsx",
+   "lines": 297,
+   "exports": [
+    "function SSTDocumentosTecnicosTab"
    ]
   },
   "src/components/sst/SSTEPIsTab.tsx": {
@@ -322404,7 +322639,7 @@
   },
   "src/components/sst/index.ts": {
    "path": "src/components/sst/index.ts",
-   "lines": 8
+   "lines": 9
   },
   "src/components/sst/sstNrAvaliacao.ts": {
    "path": "src/components/sst/sstNrAvaliacao.ts",
@@ -322470,6 +322705,30 @@
     "* EPI cadastrado apenas levanta a pergunta (a empresa entrega EPI); nao decide"
    ],
    "doc": "Catalogo das normas. O texto e a descricao valem para toda empresa; o selo de aplicabilidade NAO vem daqui -- e derivado do dado real da empresa."
+  },
+  "src/components/sst/__tests__/GerarLtcatOsButton.test.tsx": {
+   "path": "src/components/sst/__tests__/GerarLtcatOsButton.test.tsx",
+   "lines": 175,
+   "is_test": true,
+   "tests": [
+    "GerarLtcatOsButton",
+    "não emite OS sem cargo escolhido (antes ia um UUID aleatório que quebrava a FK)",
+    "envia cargo real, riscos do inventário e EPIs marcados",
+    "LTCAT leva os agentes nocivos com medição e técnica do cadastro"
+   ]
+  },
+  "src/components/sst/__tests__/SSTDocumentosTecnicosTab.test.tsx": {
+   "path": "src/components/sst/__tests__/SSTDocumentosTecnicosTab.test.tsx",
+   "lines": 115,
+   "is_test": true,
+   "tests": [
+    "SSTDocumentosTecnicosTab",
+    "mostra a OS emitida com cargo resolvido, versão, contagens e hash",
+    "baixa o PDF por URL assinada nova (a da geração vale só 5 min)",
+    "registro sem PDF no bucket não oferece download",
+    "não afirma ",
+    "informa lista vazia quando a empresa não emitiu OS"
+   ]
   },
   "src/components/treinamentos/AgendaSemanal.tsx": {
    "path": "src/components/treinamentos/AgendaSemanal.tsx",
@@ -343247,7 +343506,7 @@
   },
   "src/pages/SSTPage.tsx": {
    "path": "src/pages/SSTPage.tsx",
-   "lines": 296,
+   "lines": 303,
    "exports": [
     "function SSTPage"
    ],
@@ -353388,6 +353647,28 @@
     "passes empresa_id from filters"
    ]
   },
+  "src/services/__tests__/documentosTecnicosService.test.ts": {
+   "path": "src/services/__tests__/documentosTecnicosService.test.ts",
+   "lines": 136,
+   "is_test": true,
+   "tests": [
+    "documentosTecnicosService",
+    "lista OS da empresa, mais recentes primeiro",
+    "lista LTCAT da empresa",
+    "propaga erro de leitura em vez de devolver lista vazia",
+    "assina URL do PDF no bucket privado por 5 minutos",
+    "falha explícita quando o storage não devolve URL",
+    "mapeamento do inventário de riscos",
+    "tira o acento da categoria para o enum da edge",
+    "não classifica ",
+    "risco vira item de OS com categoria, agente e nível",
+    "risco vira agente nocivo com medição, limite e técnica",
+    "campos vazios do cadastro não entram no payload",
+    "medidasDoTexto",
+    "uma medida por linha, sem linhas vazias",
+    "texto vazio não gera medida"
+   ]
+  },
   "src/services/__tests__/edgeFunctionsService.pagamento.test.ts": {
    "path": "src/services/__tests__/edgeFunctionsService.pagamento.test.ts",
    "lines": 153,
@@ -355638,6 +355919,107 @@
     {
      "name": "TIPOS_DIA_RELOGIO",
      "values": "'normal', 'feriado', 'compensado', 'folga', 'falta', 'atestado', 'ferias', 'licenca',"
+    }
+   ]
+  },
+  "src/services/sst/documentosTecnicosService.ts": {
+   "path": "src/services/sst/documentosTecnicosService.ts",
+   "lines": 155,
+   "exports": [
+    "type OrdemServicoSst",
+    "type LaudoLtcat",
+    "type RiscoAmbiental",
+    "const BUCKET_SST",
+    "function listarOrdensServico",
+    "function listarLaudosLtcat",
+    "function urlDocumentoSst",
+    "interface CargoOpcao",
+    "interface ColaboradorOpcao",
+    "interface EpiOpcao",
+    "function listarCargosDaEmpresa",
+    "function listarColaboradoresDaEmpresa",
+    "function listarRiscosDaEmpresa",
+    "function listarEpisDaEmpresa",
+    "type TipoAgenteNocivo",
+    "function tipoAgenteDaCategoria",
+    "function riscoParaItemOs",
+    "function riscoParaAgenteNocivo",
+    "function medidasDoTexto"
+   ],
+   "tables": [
+    {
+     "table": "sst_ordens_servico",
+     "op": "select"
+    },
+    {
+     "table": "sst_ltcat_laudos",
+     "op": "select"
+    },
+    {
+     "table": "cargos",
+     "op": "select"
+    },
+    {
+     "table": "v_colaboradores_pii_projetada",
+     "op": "select"
+    },
+    {
+     "table": "sst_riscos_ambientais",
+     "op": "select"
+    },
+    {
+     "table": "epis",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "sst_ordens_servico": [
+     "empresa_id"
+    ],
+    "sst_ltcat_laudos": [
+     "empresa_id"
+    ],
+    "cargos": [
+     "empresa_id",
+     "id",
+     "nome"
+    ],
+    "v_colaboradores_pii_projetada": [
+     "empresa_id",
+     "id",
+     "nome_completo",
+     "status"
+    ],
+    "sst_riscos_ambientais": [
+     "empresa_id"
+    ],
+    "epis": [
+     "ca",
+     "empresa_id",
+     "id",
+     "nome"
+    ]
+   },
+   "errors": [
+    "Não foi possível gerar o link do documento."
+   ],
+   "enums": [
+    {
+     "name": "TipoAgenteNocivo",
+     "values": "fisico | quimico | biologico | ergonomico"
+    }
+   ],
+   "params": [
+    {
+     "name": "BUCKET_SST",
+     "value": "'sst-programas'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "desligado",
+     "kind": "filtra"
     }
    ]
   },
@@ -377321,10 +377703,27 @@
   }
  },
  "git": {
-  "sha": "f1b46f4cf301f59f65c95443f29749b7f428d2e2",
+  "sha": "c8da25ae6cf1c85a6ee1c2284504d8ac681fd3c5",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "c8da25a",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(sst): Ordem de Serviço com cargo real e histórico de OS/LTCAT com download (#1009)",
+    "files": [
+     "src/components/__tests__/GerarLtcatOsButton.test.tsx",
+     "src/components/sst/GerarLtcatOsButton.tsx",
+     "src/components/sst/SSTDocumentosTecnicosTab.tsx",
+     "src/components/sst/__tests__/GerarLtcatOsButton.test.tsx",
+     "src/components/sst/__tests__/SSTDocumentosTecnicosTab.test.tsx",
+     "src/components/sst/index.ts",
+     "src/pages/SSTPage.tsx",
+     "src/services/__tests__/documentosTecnicosService.test.ts",
+     "src/services/sst/documentosTecnicosService.ts"
+    ]
+   },
    {
     "sha": "f1b46f4",
     "date": "2026-12-06",
@@ -378665,16 +379064,6 @@
      "src/services/__tests__/rescisaoService.test.ts",
      "src/services/rescisaoService.ts"
     ]
-   },
-   {
-    "sha": "d2c1234",
-    "date": "2026-12-03",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump nginx (#952)",
-    "files": [
-     "Dockerfile",
-     "Dockerfile.prod"
-    ]
    }
   ],
   "hot_files": [
@@ -378731,6 +379120,10 @@
     3
    ],
    [
+    "src/pages/SSTPage.tsx",
+    2
+   ],
+   [
     "scripts/.types-drift-baseline.json",
     2
    ],
@@ -378752,10 +379145,6 @@
    ],
    [
     "supabase/functions/_shared/originSecurity.test.ts",
-    2
-   ],
-   [
-    "src/pages/DashboardPage.tsx",
     2
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f1b46f4cf3` · branch `main` · 2026-12-06 04:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c8da25ae6c` · branch `main` · 2026-12-06 06:36 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1677,7 +1677,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `liquido_negativo` | escreve | `src/utils/folha/validadorFolha.ts` |
 | `tipo` | `lista` | compara | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `lista_colaboradores` | compara | `supabase/functions/enviar-relatorio/index.ts` |
-| `tipo` | `ltcat` | escreve | `src/components/sst/GerarLtcatOsButton.tsx` |
+| `tipo` | `ltcat` | compara, escreve | `src/components/sst/GerarLtcatOsButton.tsx` |
 | `tipo` | `mandato_sindical` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `media` | compara | `src/components/dashboard/analytics/widgets.tsx` |
 | `tipo` | `mensal` | escreve, filtra | `src/components/folha/FolhaDashboard.tsx`<br>`src/hooks/useCalculoFolha.ts`<br>`src/mocks/gestaoMock/dados.ts`<br>`src/pages/FolhaPagamentoPage.tsx`<br>`src/pages/ObrigacoesFiscaisPage.tsx`<br>… +4 |
@@ -1999,6 +1999,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | SEQUENCIA_HOMOLOGACAO | 'rh', 'financeiro', 'juridico', 'colaborador' | `src/services/rescisaoService.ts` |
 | VinculoMetodo | cpf \| pis \| matricula \| manual | `src/services/relogio/vinculosService.ts` |
 | TIPOS_DIA_RELOGIO | 'normal', 'feriado', 'compensado', 'folga', 'falta', 'atestado', 'ferias', 'licenca', | `src/services/relogio/vinculosService.ts` |
+| TipoAgenteNocivo | fisico \| quimico \| biologico \| ergonomico | `src/services/sst/documentosTecnicosService.ts` |
 | TRAINING_IMAGES_MIME_TYPES | 'image/webp', 'image/png', 'image/jpeg' | `src/services/trainingImages/config.ts` |
 | TrainingContentType | course \| learning_path \| training_session \| certificate | `src/services/trainingImages/types.ts` |
 | TrainingCoverFormat | quadrada \| faixa \| miniatura | `src/services/trainingImages/types.ts` |
@@ -3508,7 +3509,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **GerarLtcatOsButton()** — `src/components/sst/GerarLtcatOsButton.tsx`
   ```
-  const { empresaAtual } = useEmpresas(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [tipo, setTipo] = useState<'os' | 'ltcat'>('os'); const [form, setForm] = useState({ titulo: '', responsavel_nome: '', responsavel_registro: '', responsavel_tipo: 'engenheiro' as 'engenheiro' | 'medico', descricao: '', conclusao: '', }); const handleGerar = async () => { if (!empresaAtual?.id) { toast.error('Selecione uma empresa'); return; } if (!form.titulo || ! …
+  const { empresaAtual } = useEmpresas(); const queryClient = useQueryClient(); const [open, setOpen] = useState(false); const [loading, setLoading] = useState(false); const [tipo, setTipo] = useState<'os' | 'ltcat'>('os'); const [escopo, setEscopo] = useState<Escopo>('cargo'); const [cargoId, setCargoId] = useState(''); const [colaboradorId, setColaboradorId] = useState(''); const [riscosMarcados, setRiscosMarcados] = useState<Set<string>>(new Set()); const [episMarcados, setEpisMarcados] = useSt …
   ```
 - **GerarPgrButton()** — `src/components/sst/GerarPgrButton.tsx`
   ```
@@ -5119,7 +5120,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ATRASO_PRIMEIRO_MINI_S` | `0.95` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `PASSO_MINI_S` | `0.1` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `FRACAO_VISIVEL_PARA_INICIAR` | `0.2` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +350 linhas — lista completa em `context.json` | | |
+| … +351 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5787,7 +5788,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Empresa não identificada | `src/components/portal/PortalDocumentosTab.tsx` |
 | Erro ao baixar arquivo | `src/components/portal/PortalDocumentosTab.tsx` |
 | Selecione um arquivo e tipo | `src/components/portal/PortalDocumentosTab.tsx` |
-| … +808 linhas — lista completa em `context.json` | |
+| … +812 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5864,7 +5865,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11444 testes em 970 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11468 testes em 973 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6082,6 +6083,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/treinamentos/__tests__/inscricoesDerivacoes.test.ts` | 15 | montarInscricoes · faz join de colaborador, curso e certificado sem inventar dados · preserva o status original e não exibe underscore no rótulo · usa Não informado quando datas não existem e nunca transforma status em progresso … |
 | `src/hooks/__tests__/useGrupo.test.tsx` | 15 | useGrupo · initial state: isLoading=true, empty arrays · returns all empresas after query resolves · empresasAtivas only includes ativa=true entries … |
 | `src/lib/__tests__/queryClient.test.ts` | 15 | queryClient · is a QueryClient instance · has staleTime of 5 minutes · has gcTime of 30 minutes … |
+| `src/services/__tests__/documentosTecnicosService.test.ts` | 15 | documentosTecnicosService · lista OS da empresa, mais recentes primeiro · lista LTCAT da empresa · propaga erro de leitura em vez de devolver lista vazia … |
 | `src/utils/__tests__/sanitizeHtml.test.ts` | 15 | sanitizeHtml — baseline hardened profile · strips <script> entirely · preserves safe anchors (http, mailto, tel, hash) · forces rel= … |
 | `src/components/__tests__/AfastamentoForm.test.tsx` | 14 | AfastamentoForm · renders Colaborador label · renders Motivo do Afastamento label · renders Data de Início label … |
 | `src/components/__tests__/AlertasPreditivosWidget.test.tsx` | 14 | AlertasPreditivosWidget · nega a análise para quem não é RH nem admin · libera para admin mesmo sem o papel de rh · pede uma empresa específica quando está no modo consolidado … |
@@ -6167,8 +6169,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `e2e/authenticated/recrutamento-pipeline.spec.ts` | 11 | Pipeline — estrutura e scroll no padrão de Admissão · 5 colunas de 272px, mesma altura, rodapés alinhados e scroll horizontal · A/B/C — lista rola, encadeia para a página; cabeçalho/espaço vazio rolam direto · D — arrasta de Triagem para Entrevista sem duplicar e atualiza contadores … |
 | `scripts/tests/contexto-publicacao.test.mjs` | 11 | cada upload fornece um ID e cada download usa destino explícito sem ocultar falhas · produtores independentes falham de verdade e o publisher ainda aceita as fontes disponíveis · falha fatal de ${failed} mantém sua versão anterior e publica as duas fontes saudáveis · publisher ${previousBranch ?  … |
 | `src/components/__tests__/AnimatedNumber.test.tsx` | 11 | AnimatedNumber · renders 0 initially when not in view · renders initial 0 even when format prop is provided · applies custom className to span … |
-| `src/components/__tests__/AuditoriaComum.test.ts` | 11 | auditoriaComum — normalização fiel aos dados · resolve valor anterior/posterior, entidade, colaborador e responsável · lida com data/entidade/valor ausentes sem inventar informação · não inventa valor quando não há campo nem citação monetária … |
-| … +670 linhas — lista completa em `context.json` | | |
+| … +673 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

@@ -30310,6 +30310,7 @@
    ],
    "tabelas": [
     "asos",
+    "cargos",
     "colaboradores",
     "empresas",
     "epis",
@@ -30320,6 +30321,8 @@
     "periodos_aquisitivos",
     "push_subscriptions",
     "sst_incidentes",
+    "sst_ltcat_laudos",
+    "sst_ordens_servico",
     "sst_programas",
     "sst_riscos_ambientais",
     "v_colaboradores_pii_projetada",
@@ -30385,7 +30388,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 117
+   "arquivos_puxados": 120
   },
   {
    "protegida": true,

@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 220,
+ "total": 221,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -9,7 +9,7 @@
   "providers": 1,
   "python": 5,
   "schemas": 26,
-  "services": 108,
+  "services": 109,
   "utils": 47,
   "validators": 1
  },
@@ -351,7 +351,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 266,
+   "usado_por": 267,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -388,6 +388,7 @@
     "services",
     "services/folha",
     "services/relogio",
+    "services/sst",
     "services/tabelas",
     "services/trainingImages",
     "utils",
@@ -512,7 +513,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 90,
+   "usado_por": 91,
    "usado_por_modulos": [
     "components/admin",
     "components/admissoes",
@@ -533,6 +534,7 @@
     "services",
     "services/folha",
     "services/relogio",
+    "services/sst",
     "services/tabelas",
     "types",
     "utils"
@@ -4780,6 +4782,54 @@
    "orfao": false
   },
   {
+   "arquivo": "src/services/sst/documentosTecnicosService.ts",
+   "camada": "services",
+   "exports": [
+    "BUCKET_SST",
+    "CargoOpcao",
+    "ColaboradorOpcao",
+    "EpiOpcao",
+    "LaudoLtcat",
+    "OrdemServicoSst",
+    "RiscoAmbiental",
+    "TipoAgenteNocivo",
+    "listarCargosDaEmpresa",
+    "listarColaboradoresDaEmpresa",
+    "listarEpisDaEmpresa",
+    "listarLaudosLtcat",
+    "listarOrdensServico",
+    "listarRiscosDaEmpresa",
+    "medidasDoTexto",
+    "riscoParaAgenteNocivo",
+    "riscoParaItemOs",
+    "tipoAgenteDaCategoria",
+    "urlDocumentoSst"
+   ],
+   "export_default": null,
+   "linhas": 155,
+   "tabelas": [
+    "cargos",
+    "epis",
+    "sst_ltcat_laudos",
+    "sst_ordens_servico",
+    "sst_riscos_ambientais",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 2,
+   "usado_por_modulos": [
+    "components/sst"
+   ],
+   "coberto_por_testes": 3,
+   "orfao": false
+  },
+  {
    "arquivo": "src/services/sstProgramaService.ts",
    "camada": "services",
    "exports": [
@@ -6912,7 +6962,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 145,
+   "usado_por": 146,
    "usado_por_modulos": [
     "components/admissoes",
     "components/banco-horas",
@@ -6960,7 +7010,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 14,
+   "usado_por": 15,
    "usado_por_modulos": [
     "components/afastamentos",
     "components/colaborador-detalhes",

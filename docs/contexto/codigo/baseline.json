@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f1b46f4cf301f59f65c95443f29749b7f428d2e2",
+  "commit": "c8da25ae6cf1c85a6ee1c2284504d8ac681fd3c5",
   "branch": "main",
-  "data_commit": "2026-12-06T01:18:49-03:00",
+  "data_commit": "2026-12-06T03:34:30-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "c8da25a",
+    "data": "2026-12-06",
+    "assunto": "fix(sst): Ordem de Serviço com cargo real e histórico de OS/LTCAT com download (#1009)"
+   },
    {
     "sha": "f1b46f4",
     "data": "2026-12-06",
@@ -126,22 +131,17 @@
     "sha": "9294459",
     "data": "2026-12-04",
     "assunto": "feat: calcular-folha exige segundo fator com elevacao na tela - etapa 310 (#960)"
-   },
-   {
-    "sha": "e54469d",
-    "data": "2026-12-04",
-    "assunto": "feat(ponto): janela de retroatividade da batida offline (etapa 313) (#963)"
    }
   ],
-  "arquivos_mudados_7d": 1147,
+  "arquivos_mudados_7d": 1155,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 460
+    "mudancas": 461
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 131
+    "mudancas": 132
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 99
+    "mudancas": 98
    },
    {
     "pasta": "src/components/ponto",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4873,
-  "arquivos_codigo": 2741,
-  "linhas_codigo": 536269,
+  "arquivos_total": 4878,
+  "arquivos_codigo": 2746,
+  "linhas_codigo": 537454,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 105,
-  "modulos": 89,
-  "componentes": 734,
+  "modulos": 90,
+  "componentes": 735,
   "hooks": 140,
   "edge_functions": 71,
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1017,
+  "testes": 1020,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1234,
-   "linhas": 239019
+   "arquivos": 1237,
+   "linhas": 239906
   },
   "src/constants": {
    "arquivos": 7,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 55869
+   "linhas": 55876
   },
   "src/providers": {
    "arquivos": 6,
@@ -1335,8 +1335,8 @@
    "linhas": 9168
   },
   "src/services": {
-   "arquivos": 223,
-   "linhas": 47032
+   "arquivos": 225,
+   "linhas": 47323
   },
   "src/setupTests.ts": {
    "arquivos": 1,

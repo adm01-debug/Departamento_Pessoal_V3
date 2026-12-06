@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 734,
+ "total": 735,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -7595,7 +7595,7 @@
     "GerarLtcatOsButton"
    ],
    "export_default": null,
-   "linhas": 156,
+   "linhas": 458,
    "dominio": "components/sst",
    "hooks_locais": [
     "useEmpresas"
@@ -7636,6 +7636,22 @@
    "linhas": 94,
    "dominio": "components/sst",
    "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/sst/SSTDocumentosTecnicosTab.tsx",
+   "exports": [
+    "SSTDocumentosTecnicosTab"
+   ],
+   "export_default": null,
+   "linhas": 297,
+   "dominio": "components/sst",
+   "hooks_locais": [
+    "useEmpresas"
+   ],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -8749,7 +8765,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 252,
+   "usado_por": 253,
    "orfao": false
   },
   {
@@ -8764,7 +8780,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 425,
+   "usado_por": 426,
    "orfao": false
   },
   {
@@ -8799,7 +8815,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 310,
+   "usado_por": 311,
    "orfao": false
   },
   {
@@ -8862,7 +8878,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 22,
+   "usado_por": 23,
    "orfao": false
   },
   {
@@ -9121,7 +9137,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 13,
+   "usado_por": 14,
    "orfao": false
   },
   {
@@ -9592,7 +9608,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 124,
+   "usado_por": 125,
    "orfao": false
   },
   {
@@ -9670,7 +9686,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 123,
+   "usado_por": 124,
    "orfao": false
   },
   {
@@ -9687,7 +9703,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 51,
+   "usado_por": 52,
    "orfao": false
   },
   {
@@ -11817,7 +11833,7 @@
     "SSTPage"
    ],
    "export_default": "SSTPage",
-   "linhas": 296,
+   "linhas": 303,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
