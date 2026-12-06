@@ -14,7 +14,8 @@ import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { despesaService, type DespesaStatus, type DespesaTipo } from '@/services/despesaService';
-import { colaboradorService } from '@/services';
+import { colaboradorService, folhaService } from '@/services';
+import { EnviarParaFolhaDialog, type DespesaParaFolha } from '@/components/despesas/EnviarParaFolhaDialog';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
@@ -29,6 +30,7 @@ import {
   Trash2,
   Eye,
   DollarSign as DollarIcon,
+  Send,
 } from 'lucide-react';
 import { formatCurrency } from '@/utils/format';
 
@@ -79,6 +81,7 @@ export default function DespesasPage() {
   const [file, setFile] = useState<File | null>(null);
   const [rejectTarget, setRejectTarget] = useState<string | null>(null);
   const [rejectMotivo, setRejectMotivo] = useState('');
+  const [integrando, setIntegrando] = useState<DespesaParaFolha | null>(null);
 
   const { data: despesas = [], isLoading } = useQuery({
     queryKey: ['despesas', empresaAtual?.id],
@@ -90,6 +93,14 @@ export default function DespesasPage() {
     queryFn: () => colaboradorService.list(empresaAtual!.id),
     enabled: !!empresaAtual?.id,
   });
+  // Serve ao diálogo de integração e também a mostrar, na linha, em qual folha
+  // o reembolso já integrado vai ser pago.
+  const { data: folhas = [], isLoading: carregandoFolhas } = useQuery({
+    queryKey: ['folhas-despesas', empresaAtual?.id],
+    queryFn: () => folhaService.list(undefined, empresaAtual!.id),
+    enabled: !!empresaAtual?.id,
+  });
+  const competenciaPorFolha = new Map(folhas.map((f) => [f.id, f.competencia]));
 
   const criar = useMutation({
     mutationFn: async () => {
@@ -135,6 +146,18 @@ export default function DespesasPage() {
       qc.invalidateQueries({ queryKey: ['despesas'] });
       toast.success('Marcada como paga');
     },
+  });
+
+  const integrarFolha = useMutation({
+    mutationFn: (p: { id: string; folhaId: string }) => despesaService.integrarFolha(p.id, p.folhaId, empresaAtual!.id),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['despesas'] });
+      toast.success('Despesa enviada para a folha', {
+        description: 'Ela sai do pendente de pagamento e fica registrada na competência escolhida.',
+      });
+      setIntegrando(null);
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao enviar a despesa para a folha.')),
   });
 
   const excluir = useMutation({
@@ -361,6 +384,11 @@ export default function DespesasPage() {
                         <Badge variant={statusColors[d.status as DespesaStatus]}>
                           {statusLabels[d.status as DespesaStatus] || d.status}
                         </Badge>
+                        {d.status === 'integrado_folha' && d.folha_id && competenciaPorFolha.get(d.folha_id) ? (
+                          <span className="ml-2 text-xs text-muted-foreground">
+                            {competenciaPorFolha.get(d.folha_id)}
+                          </span>
+                        ) : null}
                       </TableCell>
                       <TableCell>
                         <div className="flex gap-1 justify-end">
@@ -397,15 +425,27 @@ export default function DespesasPage() {
                             </>
                           )}
                           {d.status === 'aprovado' && (
-                            <Button
-                              size="sm"
-                              variant="ghost"
-                              className="text-primary"
-                              title="Marcar como pago"
-                              onClick={() => marcarPago.mutate(d.id)}
-                            >
-                              <DollarIcon className="h-4 w-4" />
-                            </Button>
+                            <>
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                className="text-primary"
+                                aria-label={`Enviar ${d.descricao} para a folha`}
+                                title="Enviar para a folha"
+                                onClick={() => setIntegrando(d)}
+                              >
+                                <Send className="h-4 w-4" />
+                              </Button>
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                className="text-primary"
+                                title="Marcar como pago"
+                                onClick={() => marcarPago.mutate(d.id)}
+                              >
+                                <DollarIcon className="h-4 w-4" />
+                              </Button>
+                            </>
                           )}
                           <ConfirmDialog
                             trigger={
@@ -470,6 +510,19 @@ export default function DespesasPage() {
             </DialogFooter>
           </DialogContent>
         </Dialog>
+
+        <EnviarParaFolhaDialog
+          key={integrando?.id ?? 'sem-despesa'}
+          despesa={integrando}
+          folhas={folhas}
+          carregandoFolhas={carregandoFolhas}
+          pendente={integrarFolha.isPending}
+          onFechar={() => setIntegrando(null)}
+          onConfirmar={(folhaId) => {
+            if (!integrando) return;
+            integrarFolha.mutate({ id: integrando.id, folhaId });
+          }}
+        />
       </PageLayout>
     </>
   );
