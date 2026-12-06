@@ -309,11 +309,30 @@ describe('colaboradorService.list', () => {
     expect(result).toEqual(records);
   });
 
-  it('uses pageSize 1000 to load all records', async () => {
-    const { rangeFn } = setupListarChain([], 0);
-    await colaboradorService.list('emp-1');
-    // pageSize 1000 → range(0, 999)
-    expect(rangeFn).toHaveBeenCalledWith(0, 999);
+  // `BaseService.listar` corta pageSize em 100, então `list()` precisa paginar.
+  it('pagina ate o fim em vez de devolver so a primeira pagina', async () => {
+    const pagina1 = Array.from({ length: 100 }, (_, i) => ({ id: `c${i}` }));
+    const pagina2 = Array.from({ length: 50 }, (_, i) => ({ id: `c${100 + i}` }));
+    const rangeFn = vi
+      .fn()
+      .mockResolvedValueOnce({ data: pagina1, count: 150, error: null })
+      .mockResolvedValueOnce({ data: pagina2, count: 150, error: null });
+    const orderFn = vi.fn().mockReturnValue({ range: rangeFn });
+    mockFrom.mockReturnValue({ select: vi.fn().mockReturnValue({ order: orderFn }) });
+
+    const result = await colaboradorService.list('emp-1');
+
+    expect(result).toHaveLength(150);
+    expect(result[149]).toEqual({ id: 'c149' });
+    expect(rangeFn).toHaveBeenCalledWith(0, 99);
+    expect(rangeFn).toHaveBeenCalledWith(100, 199);
+  });
+
+  it('repassa a busca ao banco para nao baixar a empresa inteira', async () => {
+    const { eqFn, orFn } = setupListarChain([], 0);
+    await colaboradorService.list('emp-1', false, 'ana');
+    expect(eqFn).toHaveBeenCalledWith('empresa_id', 'emp-1');
+    expect(orFn).toHaveBeenCalledWith(expect.stringContaining('ana'));
   });
 });
 
