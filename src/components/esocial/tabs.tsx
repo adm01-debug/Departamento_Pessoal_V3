@@ -5,6 +5,7 @@
  * reduzir tamanho, isolar responsabilidades e permitir testes/reuso.
  * Nenhuma lógica alterada — apenas movimentação estrutural.
  */
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -21,7 +22,19 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { StatusBadge } from '@/components/ui/status-badge';
-import { RefreshCw, Key, Plus, ShieldCheck, Globe, Info, FileCheck, AlertCircle, Download } from 'lucide-react';
+import {
+  RefreshCw,
+  Key,
+  Plus,
+  ShieldCheck,
+  Globe,
+  Info,
+  FileCheck,
+  AlertCircle,
+  Download,
+  Trash2,
+  Loader2,
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatDate, formatDateTime } from '@/utils/format';
 import { toast } from 'sonner';
@@ -154,6 +167,10 @@ export interface ESocialConfigTabProps {
   empresaAtual: { id: string; cnpj?: string | null } | null | undefined;
   salvarConfig: (payload: { empresa_id: string; ambiente: string; certificado_id?: string }) => void;
   adicionarCertificado: (payload: AdicionarCertificadoPayload) => void;
+  /** esocial-fi-0002: feedback de envio e acao de remover certificado. */
+  enviandoCertificado?: boolean;
+  excluirCertificado?: (payload: { id: string }) => void;
+  excluindoCertificado?: boolean;
 }
 
 export function ESocialConfigTab({
@@ -162,7 +179,13 @@ export function ESocialConfigTab({
   empresaAtual,
   salvarConfig,
   adicionarCertificado,
+  enviandoCertificado,
+  excluirCertificado,
+  excluindoCertificado,
 }: ESocialConfigTabProps) {
+  // O envio passa por FileReader + edge com AAL2: sem fechar o dialogo o RH
+  // clicava de novo e gerava outro Idempotency-Key (dois certificados).
+  const [certOpen, setCertOpen] = useState(false);
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <Card className="border border-border/30 rounded-2xl overflow-hidden">
@@ -220,12 +243,24 @@ export function ESocialConfigTab({
                       Usar este
                     </Button>
                   )}
+                  {excluirCertificado && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={`Remover certificado ${c.subject ?? ''}`}
+                      className="h-7 w-7 rounded-lg text-muted-foreground hover:text-destructive"
+                      disabled={Boolean(excluindoCertificado) || config?.certificado_id === c.id}
+                      onClick={() => excluirCertificado({ id: c.id })}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </Button>
+                  )}
                 </div>
               </div>
             ))
           )}
 
-          <Dialog>
+          <Dialog open={certOpen} onOpenChange={(v) => !enviandoCertificado && setCertOpen(v)}>
             <DialogTrigger asChild>
               <Button variant="outline" className="w-full rounded-xl border-dashed">
                 <Plus className="h-4 w-4 mr-2" /> Novo Certificado (.p12 / .pfx)
@@ -293,8 +328,13 @@ export function ESocialConfigTab({
                   <Label>Identificação (Ex: e-CNPJ Empresa)</Label>
                   <Input name="subject" placeholder="Nome para o certificado" required />
                 </div>
-                <Button type="submit" className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow">
-                  Salvar Certificado
+                <Button
+                  type="submit"
+                  disabled={Boolean(enviandoCertificado)}
+                  className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
+                >
+                  {enviandoCertificado && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  {enviandoCertificado ? 'Enviando certificado…' : 'Salvar Certificado'}
                 </Button>
               </form>
             </DialogContent>

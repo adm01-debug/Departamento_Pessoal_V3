@@ -32,6 +32,30 @@ export function useESocial() {
     queryClient.invalidateQueries({ queryKey: ['esocial-stats'] });
   };
 
+  // esocial-fi-0002: o upload ia direto ao service, sem loading, sem erro e sem
+  // recarregar a lista — o certificado gravado não aparecia até um F5.
+  const invalidarCertificados = () => {
+    queryClient.invalidateQueries({ queryKey: ['esocial-certificados', empresaId] });
+  };
+
+  const adicionarCertificadoMutation = useMutation({
+    mutationFn: esocialService.adicionarCertificado,
+    onSuccess: () => {
+      invalidarCertificados();
+      toast.success('Certificado enviado');
+    },
+    onError: (err) => handleServerError(err),
+  });
+
+  const excluirCertificadoMutation = useMutation({
+    mutationFn: ({ id }: { id: string }) => esocialService.excluirCertificado(id, empresaId!),
+    onSuccess: () => {
+      invalidarCertificados();
+      toast.success('Certificado removido');
+    },
+    onError: (err) => handleServerError(err),
+  });
+
   const enviarMutation = useMutation({
     mutationFn: async ({ eventoId, empresaId }: { eventoId: string; empresaId: string }) => {
       return await esocialService.enviarEvento(eventoId, empresaId);
@@ -128,7 +152,10 @@ export function useESocial() {
     reenviarEvento: reenviarMutation.mutate,
     gerarEventosPeriodo: gerarEventosMutation.mutate,
     salvarConfig: esocialService.salvarConfig,
-    adicionarCertificado: esocialService.adicionarCertificado,
+    adicionarCertificado: adicionarCertificadoMutation.mutate,
+    enviandoCertificado: adicionarCertificadoMutation.isPending,
+    excluirCertificado: excluirCertificadoMutation.mutate,
+    excluindoCertificado: excluirCertificadoMutation.isPending,
     refreshLogs: () => queryClient.invalidateQueries({ queryKey: ['esocial-logs'] }),
     isSending: enviarMutation.isPending || reenviarMutation.isPending || gerarEventosMutation.isPending,
     // Item esocial-fi-0387: `isSending` era um único flag global, então clicar

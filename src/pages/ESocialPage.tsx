@@ -92,6 +92,9 @@ export default function ESocialPage() {
     logs,
     salvarConfig,
     adicionarCertificado,
+    enviandoCertificado,
+    excluirCertificado,
+    excluindoCertificado,
     refreshLogs,
   } = useESocial();
   const { empresaAtual } = useEmpresas();
@@ -742,6 +745,9 @@ export default function ESocialPage() {
                   empresaAtual={empresaAtual}
                   salvarConfig={salvarConfig}
                   adicionarCertificado={adicionarCertificado}
+                  enviandoCertificado={enviandoCertificado}
+                  excluirCertificado={excluirCertificado}
+                  excluindoCertificado={excluindoCertificado}
                 />
               </TabsContent>
             </Tabs>
