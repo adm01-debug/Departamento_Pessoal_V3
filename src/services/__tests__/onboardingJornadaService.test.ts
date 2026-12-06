@@ -7,7 +7,13 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { from: (...args: unknown[]) => deepChain(mockFrom(...args)) },
 }));
 
-import { listarKits, criarKit, definirAtivoKit } from '../onboardingJornadaService';
+import {
+  listarKits,
+  criarKit,
+  definirAtivoKit,
+  criarTarefaJornada,
+  excluirTarefaJornada,
+} from '../onboardingJornadaService';
 
 interface Resposta {
   data: unknown;
@@ -157,5 +163,78 @@ describe('definirAtivoKit', () => {
     mockFrom.mockReturnValue({ update: vi.fn().mockReturnValue(chain) });
 
     await expect(definirAtivoKit('kit-1', true)).rejects.toEqual({ message: 'row level security' });
+  });
+});
+
+describe('criarTarefaJornada', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('grava título, descrição e prazo na admissão informada', async () => {
+    const chain = makeChain({ data: null, error: null });
+    const insertFn = vi.fn().mockReturnValue(chain);
+    mockFrom.mockReturnValue({ insert: insertFn });
+
+    await criarTarefaJornada('adm-1', { titulo: '  Exame admissional  ', descricao: ' ASO ', prazoDias: 3 });
+
+    expect(mockFrom).toHaveBeenCalledWith('tarefas_onboarding');
+    expect(insertFn).toHaveBeenCalledWith({
+      admissao_id: 'adm-1',
+      titulo: 'Exame admissional',
+      descricao: 'ASO',
+      prazo_dias: 3,
+    });
+  });
+
+  it('sem descrição e sem prazo, deixa o default da coluna valer', async () => {
+    const chain = makeChain({ data: null, error: null });
+    const insertFn = vi.fn().mockReturnValue(chain);
+    mockFrom.mockReturnValue({ insert: insertFn });
+
+    await criarTarefaJornada('adm-1', { titulo: 'Crachá' });
+
+    expect(insertFn).toHaveBeenCalledWith({ admissao_id: 'adm-1', titulo: 'Crachá' });
+  });
+
+  it('recusa admissão vazia antes de tocar no banco (isolamento de tenant)', async () => {
+    await expect(criarTarefaJornada('', { titulo: 'Crachá' })).rejects.toThrow(/admissao_id/);
+    expect(mockFrom).not.toHaveBeenCalled();
+  });
+
+  it('recusa título em branco', async () => {
+    await expect(criarTarefaJornada('adm-1', { titulo: '   ' })).rejects.toThrow(/título/i);
+    expect(mockFrom).not.toHaveBeenCalled();
+  });
+
+  it('propaga o erro do insert', async () => {
+    const chain = makeChain({ data: null, error: { message: 'row level security' } });
+    mockFrom.mockReturnValue({ insert: vi.fn().mockReturnValue(chain) });
+
+    await expect(criarTarefaJornada('adm-1', { titulo: 'Crachá' })).rejects.toEqual({
+      message: 'row level security',
+    });
+  });
+});
+
+describe('excluirTarefaJornada', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('apaga só a tarefa pedida', async () => {
+    const chain = makeChain({ data: null, error: null });
+    const deleteFn = vi.fn().mockReturnValue(chain);
+    mockFrom.mockReturnValue({ delete: deleteFn });
+
+    await excluirTarefaJornada('tar-1');
+
+    expect(mockFrom).toHaveBeenCalledWith('tarefas_onboarding');
+    expect(chain.eq).toHaveBeenCalledWith('id', 'tar-1');
+  });
+
+  it('recusa id vazio (um delete sem filtro apagaria a tabela)', async () => {
+    await expect(excluirTarefaJornada('')).rejects.toThrow(/id da tarefa/);
+    expect(mockFrom).not.toHaveBeenCalled();
   });
 });
