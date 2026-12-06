@@ -15213,6 +15213,45 @@ export type Database = {
           },
         ]
       }
+      pii_access_logs: {
+        Row: {
+          acao: string
+          created_at: string
+          empresa_id: string
+          id: string
+          ip: string | null
+          registro_count: number
+          registro_id: string | null
+          tabela: string
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          acao?: string
+          created_at?: string
+          empresa_id: string
+          id?: string
+          ip?: string | null
+          registro_count?: number
+          registro_id?: string | null
+          tabela: string
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          acao?: string
+          created_at?: string
+          empresa_id?: string
+          id?: string
+          ip?: string | null
+          registro_count?: number
+          registro_id?: string | null
+          tabela?: string
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       pix_itens: {
         Row: {
           chave_pix: string
@@ -23104,6 +23143,19 @@ export type Database = {
         }
         Relationships: []
       }
+      v_pii_access_suspeitos: {
+        Row: {
+          acao: string | null
+          empresa_id: string | null
+          janela: string | null
+          tabela: string | null
+          total_eventos: number | null
+          total_registros: number | null
+          ultimo_evento: string | null
+          user_id: string | null
+        }
+        Relationships: []
+      }
       v_system_health: {
         Row: {
           audit_events_total: number | null
@@ -24106,6 +24158,29 @@ export type Database = {
       }
       _purge_audit_log_internal: { Args: { _dias?: number }; Returns: number }
       _scan_status_anomalies_global: { Args: never; Returns: number }
+      admin_list_pii_access: {
+        Args: {
+          _empresa_id: string
+          _de?: string
+          _ate?: string
+          _acao?: string
+          _tabela?: string
+          _user_id?: string
+          _limite?: number
+        }
+        Returns: {
+          acao: string
+          created_at: string
+          empresa_id: string
+          id: string
+          ip: string | null
+          registro_count: number
+          registro_id: string | null
+          tabela: string
+          user_agent: string | null
+          user_id: string
+        }[]
+      }
       admin_list_profiles: {
         Args: never
         Returns: {
