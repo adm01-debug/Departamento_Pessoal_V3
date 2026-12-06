@@ -25,6 +25,14 @@ vi.mock('@radix-ui/react-dialog', () => ({
   ),
 }));
 
+// O compositor de registros tem suíte própria (RegistrarEventoHistorico.test):
+// aqui só precisa provar que a janela o monta para a candidatura exibida.
+vi.mock('@/components/recrutamento/RegistrarEventoHistorico', () => ({
+  RegistrarEventoHistorico: ({ candidaturaId }: { candidaturaId: string }) => (
+    <div data-testid="registro-historico">{`Registrar em ${candidaturaId}`}</div>
+  ),
+}));
+
 vi.mock('@/components/recrutamento/CandidatoTimeline', () => ({
   CandidatoTimeline: ({ candidaturaId }: { candidaturaId: string }) => (
     <div data-testid="historico">{`Histórico de ${candidaturaId}`}</div>
@@ -62,6 +70,7 @@ describe('CandidatoDetalhesDialog', () => {
     // Etapa aparece no selo do cabeçalho e no resumo do indicador.
     expect(screen.getAllByText('Triagem').length).toBeGreaterThan(0);
     expect(screen.getByTestId('historico')).toHaveTextContent('Histórico de cand-1');
+    expect(screen.getByTestId('registro-historico')).toHaveTextContent('Registrar em cand-1');
   });
 
   it('destaca SOMENTE a etapa efetiva do candidato no indicador', () => {

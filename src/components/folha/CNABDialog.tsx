@@ -140,7 +140,17 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
     }
   };
 
-  const handleGenerate = async () => {
+  /**
+   * Remessa de salários nos dois layouts que os bancos aceitam.
+   *
+   * `240` é o FEBRABAN atual e, com `VITE_PAGAMENTO_VIA_EDGE`, passa pela edge
+   * `cnab-remessa` (RH + AAL2, teto de valor/itens, sequencial atômico, hash de
+   * auditoria). `400` é o layout legado (Bradesco/Itaú/Santander ainda exigem em
+   * contratos antigos): `cnabService.generateCNAB400` existia desde sempre sem
+   * nenhuma tela que o chamasse, e por isso quem tem contrato em 400 não tinha
+   * como gerar a remessa pelo sistema.
+   */
+  const handleGenerate = async (layout: '240' | '400' = '240') => {
     if (!empresaAtual?.id) return;
     if (saving || loadingConfig || configEmpresaId !== empresaAtual.id) {
       toast.error('A configuração da empresa atual ainda não foi carregada.');
@@ -155,9 +165,11 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
       // (MFA, teto de valor/itens, sequencial atômico, auditoria com hash) e
       // devolve o mesmo texto CNAB240 para download.
       const content =
-        import.meta.env.VITE_PAGAMENTO_VIA_EDGE === 'true'
-          ? await cnabService.generateCNAB240ViaEdge(empresaId, folhaId)
-          : await cnabService.generateCNAB240(empresaId, folhaId);
+        layout === '400'
+          ? await cnabService.generateCNAB400(empresaId, folhaId)
+          : import.meta.env.VITE_PAGAMENTO_VIA_EDGE === 'true'
+            ? await cnabService.generateCNAB240ViaEdge(empresaId, folhaId)
+            : await cnabService.generateCNAB240(empresaId, folhaId);
       if (
         !openRef.current ||
         empresaAtualIdRef.current !== empresaId ||
@@ -166,17 +178,30 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
       )
         return;
 
+      // `cnab_remessas` não guarda o layout e a idempotência do serviço é por
+      // (empresa, folha, banco): uma remessa 240 já "enviada" volta do cache
+      // mesmo quando o pedido é 400. Sem esta conferência de colunas, o banco
+      // receberia um arquivo 240 com nome de 400.
+      if (layout === '400') {
+        const linhas = content.split(/\r?\n/).filter((linha) => linha.length > 0);
+        if (linhas.length === 0 || linhas.some((linha) => linha.length !== 400)) {
+          throw new Error(
+            'Esta folha já tem remessa CNAB 240 enviada neste banco: o sistema devolveu aquele arquivo, não um 400. Gere o 400 antes do 240 ou use outro banco.'
+          );
+        }
+      }
+
       const blob = new Blob([content], { type: 'text/plain' });
       const url = window.URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `CNAB240_PAGTO_REM_${todayLocalISO()}.rem`;
+      a.download = `CNAB${layout}_PAGTO_REM_${todayLocalISO()}.rem`;
       document.body.appendChild(a);
       a.click();
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
 
-      toast.success('Arquivo CNAB 240 (Remessa de Salários) gerado!');
+      toast.success(`Arquivo CNAB ${layout} (Remessa de Salários) gerado!`);
       handleOpenChange(false);
     } catch (err) {
       if (operationVersionRef.current === operationVersion) {
@@ -417,9 +442,9 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
             </div>
           )}
 
-          <div className="grid grid-cols-2 gap-3 pt-2">
+          <div className="grid grid-cols-2 gap-3 pt-2 sm:grid-cols-3">
             <Button
-              onClick={handleGenerate}
+              onClick={() => handleGenerate('240')}
               className="rounded-xl gap-2 h-12 shadow-lg bg-gradient-to-r from-primary to-primary-glow"
               disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id}
             >
@@ -427,6 +452,26 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
               <div className="flex flex-col items-start leading-tight">
                 <span className="text-sm">CNAB 240</span>
                 <span className="text-[10px] opacity-70">Remessa FEBRABAN</span>
+              </div>
+            </Button>
+            <Button
+              onClick={() => handleGenerate('400')}
+              variant="outline"
+              className="rounded-xl gap-2 h-12 border-primary/30 hover:bg-primary/5"
+              data-testid="gerar-cnab-400"
+              title={
+                pagamentoViaEdge
+                  ? 'Com o pagamento pelo servidor ligado, a remessa 400 ainda não passa pela aprovação com MFA da edge — gere o 240.'
+                  : undefined
+              }
+              disabled={loading || saving || loadingConfig || configEmpresaId !== empresaAtual?.id || pagamentoViaEdge}
+            >
+              {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : <FileDown className="h-5 w-5 text-primary" />}
+              <div className="flex flex-col items-start leading-tight">
+                <span className="text-sm">CNAB 400</span>
+                <span className="text-[10px] opacity-70 text-muted-foreground">
+                  {pagamentoViaEdge ? 'Indisponível via servidor' : 'Layout legado'}
+                </span>
               </div>
             </Button>
             <Button

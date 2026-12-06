@@ -1,5 +1,6 @@
 /**
- * admin-usuarios — convidar pessoa nova e desativar acesso de quem saiu.
+ * admin-usuarios — convidar pessoa nova, desativar acesso de quem saiu e
+ * liberar conta travada por erro de senha.
  *
  * Etapa 166 do plano de QA (docs/qa/04-PLANO.md, achado UI-07). Antes desta
  * função, dar acesso a alguém ou bloquear quem saiu só acontecia no painel do
@@ -34,6 +35,13 @@ import type { Database } from '../../../src/integrations/supabase/types.ts';
 /** Teto de bloqueio: 100 anos, na prática "até alguém desbloquear à mão". */
 const BAN_INFINITO = '876000h';
 
+/**
+ * Tipos de identificador de `login_lockouts`. Hoje `record_login_attempt` só
+ * grava 'email' (migration 20260912142506), mas a coluna é livre: o default
+ * cobre o caso real sem travar a tabela num único tipo.
+ */
+const IDENTIFICADOR_TIPOS = ['email', 'ip'] as const;
+
 const CorpoSchema = z.discriminatedUnion('acao', [
   z
     .object({
@@ -47,6 +55,14 @@ const CorpoSchema = z.discriminatedUnion('acao', [
     .object({
       acao: z.literal('desativar'),
       user_id: z.string().uuid(),
+    })
+    .strict(),
+  z.object({ acao: z.literal('listar_bloqueios') }).strict(),
+  z
+    .object({
+      acao: z.literal('desbloquear'),
+      identifier: z.string().trim().min(3).max(320),
+      identifier_type: z.enum(IDENTIFICADOR_TIPOS).default('email'),
     })
     .strict(),
 ]);
@@ -111,12 +127,14 @@ serve(async (req: Request): Promise<Response> => {
 
     const rate = await checkRateLimit(admin, {
       key: `admin-usuarios:${corpo.acao}:${chamador.id}`,
-      limit: corpo.acao === 'convidar' ? 10 : 30,
+      limit: corpo.acao === 'convidar' ? 10 : corpo.acao === 'listar_bloqueios' ? 60 : 30,
       windowSec: 60,
     });
     if (!rate.allowed) return rateLimitResponse(rate, req);
 
     if (corpo.acao === 'convidar') return await convidar(admin, corpo, chamador.id, req);
+    if (corpo.acao === 'listar_bloqueios') return await listarBloqueios(admin, req);
+    if (corpo.acao === 'desbloquear') return await desbloquear(admin, corpo, chamador.id, req);
     return await desativar(admin, corpo, chamador.id, req);
   } catch (err) {
     // Sem detalhe do erro na resposta: pode carregar e-mail ou UUID de terceiro.
@@ -226,6 +244,77 @@ async function desativar(
   });
 
   return new Response(JSON.stringify({ user_id: corpo.user_id, bloqueado: true, papeis_removidos: removidos }), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
+/**
+ * Contas travadas pelo contador de erro de senha.
+ *
+ * `login_lockouts` só tem policy para service_role (nenhuma para
+ * `authenticated`), logo a tela não consegue ler a tabela direto nem com o
+ * JWT de admin — o caminho é por aqui.
+ */
+async function listarBloqueios(admin: SupabaseClient<Database>, req: Request): Promise<Response> {
+  const { data, error } = await admin
+    .from('login_lockouts')
+    .select('id, identifier, identifier_type, attempts, is_locked, lockout_until, last_attempt')
+    .order('last_attempt', { ascending: false })
+    .limit(100);
+  if (error) {
+    return createErrorResponse('Não foi possível listar os bloqueios', 502, 'LISTAGEM_FALHOU', undefined, req);
+  }
+  return new Response(JSON.stringify({ bloqueios: data ?? [] }), {
+    status: 200,
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
+/**
+ * Zera o contador e solta a conta na hora.
+ *
+ * O identificador é normalizado igual a `record_login_attempt`
+ * (`lower(trim(...))`): sem isso "Pessoa@Empresa.com" não casaria com a linha
+ * gravada em minúsculas e o desbloqueio diria "não encontrado" com a conta
+ * ainda travada.
+ */
+async function desbloquear(
+  admin: SupabaseClient<Database>,
+  corpo: Extract<Corpo, { acao: 'desbloquear' }>,
+  chamadorId: string,
+  req: Request,
+): Promise<Response> {
+  const identificador = corpo.identifier.trim().toLowerCase();
+
+  const { data, error } = await admin
+    .from('login_lockouts')
+    .update({ attempts: 0, is_locked: false, lockout_until: null, updated_at: new Date().toISOString() })
+    .eq('identifier', identificador)
+    .eq('identifier_type', corpo.identifier_type)
+    .select('id');
+  if (error) {
+    return createErrorResponse('Não foi possível desbloquear', 502, 'DESBLOQUEIO_FALHOU', undefined, req);
+  }
+  // Sem linha afetada não houve desbloqueio: devolver 200 faria a tela avisar
+  // "liberado" com a conta do mesmo jeito travada.
+  if (!data?.length) {
+    return createErrorResponse('Nenhum bloqueio com este identificador', 404, 'NAO_ENCONTRADO', undefined, req);
+  }
+
+  await admin.from('audit_log').insert({
+    tabela: 'login_lockouts',
+    registro_id: data[0].id,
+    acao: 'UPDATE',
+    user_id: chamadorId,
+    dados_novos: {
+      identifier: identificador,
+      identifier_type: corpo.identifier_type,
+      acao: 'admin-usuarios/desbloquear',
+    },
+  });
+
+  return new Response(JSON.stringify({ identifier: identificador, desbloqueado: true }), {
     status: 200,
     headers: { 'Content-Type': 'application/json' },
   });

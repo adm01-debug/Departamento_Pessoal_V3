@@ -15,10 +15,11 @@ import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogT
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Building2, MapPin, Plus, Search, Trash2, Pencil, Stethoscope } from 'lucide-react';
+import { Building2, CalendarClock, MapPin, Plus, Search, Trash2, Pencil, Stethoscope } from 'lucide-react';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
+import { ClinicaServicosHorariosDialog, type ClinicaResumo } from '@/components/clinicas/ClinicaServicosHorariosDialog';
 
 type Clinica = Tables<'clinicas_partners'>;
 
@@ -41,6 +42,7 @@ export default function AdminClinicasPartnersPage() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [editingId, setEditingId] = useState<string | null>(null);
+  const [clinicaServicos, setClinicaServicos] = useState<ClinicaResumo | null>(null);
 
   const empresaId = empresaAtual?.id;
 
@@ -422,7 +424,7 @@ export default function AdminClinicasPartnersPage() {
                     <TableHead>Tipos de exame</TableHead>
                     <TableHead>SLA</TableHead>
                     <TableHead>Status</TableHead>
-                    <TableHead className="w-24 text-right">Ações</TableHead>
+                    <TableHead className="w-32 text-right">Ações</TableHead>
                   </TableRow>
                 </TableHeader>
                 <TableBody>
@@ -462,6 +464,14 @@ export default function AdminClinicasPartnersPage() {
                         <Badge variant={c.status === 'ativo' ? 'default' : 'secondary'}>{c.status}</Badge>
                       </TableCell>
                       <TableCell className="text-right">
+                        <Button
+                          size="icon"
+                          variant="ghost"
+                          aria-label={`Serviços e horários de ${c.razao_social}`}
+                          onClick={() => setClinicaServicos({ id: c.id, razao_social: c.razao_social })}
+                        >
+                          <CalendarClock className="h-4 w-4" />
+                        </Button>
                         <Button size="icon" variant="ghost" aria-label="Editar" onClick={() => openEdit(c)}>
                           <Pencil className="h-4 w-4" />
                         </Button>
@@ -485,6 +495,14 @@ export default function AdminClinicasPartnersPage() {
             )}
           </CardContent>
         </Card>
+
+        <ClinicaServicosHorariosDialog
+          clinica={clinicaServicos}
+          open={!!clinicaServicos}
+          onOpenChange={(aberto) => {
+            if (!aberto) setClinicaServicos(null);
+          }}
+        />
       </PageLayout>
     </>
   );

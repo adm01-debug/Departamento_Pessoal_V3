@@ -114,7 +114,7 @@ async function coletarDados(
     case "lista_colaboradores": {
       const { data, error } = await supabase
         .from("colaboradores")
-        .select("id,nome_completo,email,status,cargo_id,departamento_id")
+        .select("id,nome_completo,email,status,cargo_id,departamento")
         .eq("empresa_id", empresaId)
         .eq("status", "ativo")
         .limit(REPORT_MAX_ROWS + 1);

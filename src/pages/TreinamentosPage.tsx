@@ -41,7 +41,9 @@ import { CertificadoDetalheDialog } from '@/components/treinamentos/CertificadoD
 import { InscricoesPainel } from '@/components/treinamentos/InscricoesPainel';
 import { montarCertificados, type Certificado } from '@/components/treinamentos/certificadosDerivacoes';
 import { TreinamentosTabsList } from '@/components/treinamentos/TreinamentosTabsList';
-import { NovaTurmaDialog, type NovaTurmaPayload } from '@/components/treinamentos/NovaTurmaDialog';
+import { NovaTurmaDialog, type NovaTurmaPayload, type TurmaInicial } from '@/components/treinamentos/NovaTurmaDialog';
+import type { Turma } from '@/components/treinamentos/turmasDerivacoes';
+import { formatDateLocalISO } from '@/utils/dateLocal';
 import { AppPagination } from '@/components/ui/app-pagination';
 import { TrilhaCard } from '@/components/treinamentos/TrilhaCard';
 import { TrilhaDetalheDialog } from '@/components/treinamentos/TrilhaDetalheDialog';
@@ -629,8 +631,10 @@ export default function TreinamentosPage() {
   });
 
   // === Turmas / Instâncias ===
-  // A criação usa a operação JÁ existente `criarInstancia`; não há API nova.
+  // Criação e edição usam as operações JÁ existentes `criarInstancia` e
+  // `atualizarInstancia`; não há API nova.
   const [openTurma, setOpenTurma] = useState(false);
+  const [turmaEditando, setTurmaEditando] = useState<Turma | null>(null);
   const criarTurma = useMutation({
     mutationFn: (dados: NovaTurmaPayload) => catalogoCursoService.criarInstancia(dados),
     onSuccess: () => {
@@ -640,6 +644,35 @@ export default function TreinamentosPage() {
     },
     onError: () => toast.error('Erro ao criar turma'),
   });
+  const atualizarTurma = useMutation({
+    mutationFn: ({ id, dados }: { id: string; dados: NovaTurmaPayload }) =>
+      catalogoCursoService.atualizarInstancia(id, dados),
+    onSuccess: (registro) => {
+      qc.invalidateQueries({ queryKey: ['treinamento_instancias'] });
+      setTurmaEditando(null);
+      // `maybeSingle` devolve null quando a RLS não deixa a linha voltar: dizer
+      // "turma atualizada" aí seria mentira para quem está na tela.
+      if (registro) toast.success('Turma atualizada!');
+      else toast.error('A turma não foi atualizada — sem permissão para esta empresa.');
+    },
+    onError: () => toast.error('Erro ao atualizar turma'),
+  });
+
+  // Estável entre renders: o formulário recarrega os campos quando `inicial` muda.
+  const turmaInicial = useMemo<TurmaInicial | null>(
+    () =>
+      turmaEditando
+        ? {
+            curso_id: turmaEditando.cursoId ?? '',
+            instrutor_id: turmaEditando.instrutorId,
+            data: turmaEditando.data ? formatDateLocalISO(turmaEditando.data) : '',
+            hora: turmaEditando.hora ?? '',
+            local_link: turmaEditando.local,
+            capacidade_maxima: turmaEditando.capacidade,
+          }
+        : null,
+    [turmaEditando]
+  );
 
   const isLoading = loadTrein || loadCursos || loadTrilhas || loadInsc || loadInst || loadCert;
 
@@ -1270,6 +1303,7 @@ export default function TreinamentosPage() {
                 erro={erroInst}
                 onTentarNovamente={() => void recarregarInst()}
                 onNovaTurma={() => setOpenTurma(true)}
+                onEditarTurma={setTurmaEditando}
                 podeCriarTurma={podeCriarTurma}
               />
             </TabsContent>
@@ -1277,20 +1311,33 @@ export default function TreinamentosPage() {
         )}
 
         <NovaTurmaDialog
-          open={openTurma}
+          open={openTurma || !!turmaEditando}
           cursos={cursos as any[]}
           erroCursos={erroCursos}
           colaboradores={colaboradores as any[]}
-          onOpenChange={setOpenTurma}
+          inicial={turmaInicial}
+          onOpenChange={(aberto) => {
+            if (aberto) {
+              setOpenTurma(true);
+              return;
+            }
+            setOpenTurma(false);
+            setTurmaEditando(null);
+          }}
           onCriar={(dados) => {
             if (!empresaAtual?.id) {
-              toast.error('Selecione uma empresa antes de criar a turma');
+              toast.error('Selecione uma empresa antes de salvar a turma');
+              return;
+            }
+            if (turmaEditando) {
+              if (bloquearEscritaTreinamentos('Editar turma')) return;
+              atualizarTurma.mutate({ id: turmaEditando.id, dados });
               return;
             }
             if (bloquearEscritaTreinamentos('Criar turma')) return;
             criarTurma.mutate(dados);
           }}
-          pendente={criarTurma.isPending}
+          pendente={criarTurma.isPending || atualizarTurma.isPending}
         />
       </PageLayout>
     </MotionConfig>

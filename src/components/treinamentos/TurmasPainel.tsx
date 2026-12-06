@@ -69,6 +69,8 @@ export interface TurmasPainelProps {
   onTentarNovamente?: () => void;
   /** Fluxo REAL de criação de turma (modal/formulário) — ausente = sem CTA. */
   onNovaTurma?: () => void;
+  /** Fluxo REAL de edição de turma — ausente = detalhe só de leitura. */
+  onEditarTurma?: (turma: Turma) => void;
   /** Vem do chamador; hoje é valor fixo — não há verificação de permissão nesta base. */
   podeCriarTurma?: boolean;
   /**
@@ -229,6 +231,7 @@ export function TurmasPainel({
   erro = false,
   onTentarNovamente,
   onNovaTurma,
+  onEditarTurma,
   podeCriarTurma = false,
   referencia,
 }: TurmasPainelProps) {
@@ -450,6 +453,16 @@ export function TurmasPainel({
         onOpenChange={(aberto) => {
           if (!aberto) setDetalhe(null);
         }}
+        onEditar={
+          onEditarTurma
+            ? (turma) => {
+                // Fecha o detalhe antes de abrir o formulário: dois diálogos
+                // empilhados prendem o foco no de baixo.
+                setDetalhe(null);
+                onEditarTurma(turma);
+              }
+            : undefined
+        }
       />
     </div>
   );
