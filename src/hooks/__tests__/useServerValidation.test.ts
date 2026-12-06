@@ -135,7 +135,11 @@ describe('useServerValidation — erro de edge function', () => {
       context: {
         status: 422,
         body: JSON.stringify({
-          error: { code: 'VALIDATION_ERROR', message: 'Dados inválidos', fields: [{ field: 'nome', message: 'obrigatório' }] },
+          error: {
+            code: 'VALIDATION_ERROR',
+            message: 'Dados inválidos',
+            fields: [{ field: 'nome', message: 'obrigatório' }],
+          },
         }),
       },
     });

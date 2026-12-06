@@ -61,7 +61,12 @@ describe('feriadoService', () => {
       '2026-01-20',
     ]);
     mockFrom.mockReturnValueOnce(
-      chain({ data: [{ data: '2026-01-01', empresa_id: null }, { data: '2026-01-20', empresa_id: 'emp-1' }] })
+      chain({
+        data: [
+          { data: '2026-01-01', empresa_id: null },
+          { data: '2026-01-20', empresa_id: 'emp-1' },
+        ],
+      })
     );
     expect(await feriadoService.listarNoPeriodo(null, '2026-01-01', '2026-01-31')).toEqual(['2026-01-01']);
   });

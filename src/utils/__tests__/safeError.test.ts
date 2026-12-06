@@ -57,7 +57,10 @@ describe('safeErrorMessage — corpo de erro de edge function (ui-ux-desi-0004)'
   it('lê a mensagem real embutida em context.body de FunctionsHttpError', () => {
     const err = new Error('Edge Function returned a non-2xx status code');
     Object.assign(err, {
-      context: { status: 422, body: JSON.stringify({ error: { code: 'VALIDATION_ERROR', message: 'Competência inválida' } }) },
+      context: {
+        status: 422,
+        body: JSON.stringify({ error: { code: 'VALIDATION_ERROR', message: 'Competência inválida' } }),
+      },
     });
     expect(safeErrorMessage(err)).toBe('Competência inválida');
   });

@@ -353,9 +353,9 @@ export const calculoLoteService = {
 
             const ajustado = ajustarHeAprovadaNoPonto(
               ((heAprovadaRows ?? []) as unknown as SolicitacaoHeAprovada[]).filter(
-                (h) => h.colaborador_id === colab.id,
+                (h) => h.colaborador_id === colab.id
               ),
-              porDia,
+              porDia
             );
             for (const [chaveDia, valores] of ajustado) {
               if (chaveDia.startsWith(`${colab.id}|`)) {
