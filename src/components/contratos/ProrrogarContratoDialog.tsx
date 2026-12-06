@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useState } from 'react';
 import { CalendarClock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
@@ -45,20 +45,14 @@ export function ProrrogarContratoDialog({
   onFechar,
   onConfirmar,
 }: ProrrogarContratoDialogProps) {
+  // O painel remonta este diálogo por contrato (`key`), então o campo nasce
+  // vazio a cada abertura: a data do contrato anterior não serve de sugestão e,
+  // se ficasse, prorrogaria o contrato errado por engano.
   const [novaDataFim, setNovaDataFim] = useState('');
-
-  // Cada contrato abre com o campo limpo: a data do anterior não serve de
-  // sugestão e, se ficasse, prorrogaria o contrato errado por engano.
-  useEffect(() => {
-    setNovaDataFim('');
-  }, [contrato?.id]);
 
   const limite = contrato ? LIMITE_DIAS_CONTRATO[contrato.tipo_contrato as TipoContrato] : undefined;
 
-  const duracaoAtual = useMemo(
-    () => (contrato?.data_inicio ? duracaoDiasContrato(contrato.data_inicio, contrato.data_fim) : null),
-    [contrato?.data_inicio, contrato?.data_fim]
-  );
+  const duracaoAtual = contrato?.data_inicio ? duracaoDiasContrato(contrato.data_inicio, contrato.data_fim) : null;
 
   const motivo = contrato
     ? motivoProrrogacaoInvalida({

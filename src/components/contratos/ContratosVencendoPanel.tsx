@@ -9,7 +9,10 @@ import { LIMITE_DIAS_CONTRATO, TIPO_CONTRATO_LABELS, type TipoContrato } from '@
 import { ProrrogarContratoDialog } from '@/components/contratos/ProrrogarContratoDialog';
 import type { ContratoVencendoRow } from '@/hooks/useContratosVencendo';
 
-const SEV_BADGE: Record<SeveridadeContrato, { label: string; variant: 'destructive' | 'secondary' | 'outline' | 'default' }> = {
+const SEV_BADGE: Record<
+  SeveridadeContrato,
+  { label: string; variant: 'destructive' | 'secondary' | 'outline' | 'default' }
+> = {
   vencido: { label: 'Vencido', variant: 'destructive' },
   critico: { label: 'Crítico', variant: 'destructive' },
   atencao: { label: 'Atenção', variant: 'secondary' },
@@ -39,13 +42,7 @@ export function ContratosVencendoPanel() {
             CLT Art. 445 — contratos por prazo determinado convertem em indeterminados se ultrapassarem o fim previsto.
           </CardDescription>
         </div>
-        <Button
-          size="sm"
-          variant="outline"
-          onClick={() => refetch()}
-          disabled={isLoading}
-          aria-label="Atualizar lista"
-        >
+        <Button size="sm" variant="outline" onClick={() => refetch()} disabled={isLoading} aria-label="Atualizar lista">
           <RefreshCw className={`h-4 w-4 mr-1 ${isLoading ? 'animate-spin' : ''}`} />
           Atualizar
         </Button>
@@ -54,9 +51,24 @@ export function ContratosVencendoPanel() {
       <CardContent className="space-y-4">
         {/* KPIs de resumo */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-          <ResumoCard label="Vencidos" value={resumo.vencido} tone="destructive" icon={<AlertTriangle className="h-4 w-4" />} />
-          <ResumoCard label="Críticos (≤3d)" value={resumo.critico} tone="destructive" icon={<AlertTriangle className="h-4 w-4" />} />
-          <ResumoCard label="Atenção (≤7d)" value={resumo.atencao} tone="secondary" icon={<Clock className="h-4 w-4" />} />
+          <ResumoCard
+            label="Vencidos"
+            value={resumo.vencido}
+            tone="destructive"
+            icon={<AlertTriangle className="h-4 w-4" />}
+          />
+          <ResumoCard
+            label="Críticos (≤3d)"
+            value={resumo.critico}
+            tone="destructive"
+            icon={<AlertTriangle className="h-4 w-4" />}
+          />
+          <ResumoCard
+            label="Atenção (≤7d)"
+            value={resumo.atencao}
+            tone="secondary"
+            icon={<Clock className="h-4 w-4" />}
+          />
           <ResumoCard label="Em dia" value={resumo.ok} tone="muted" icon={<CheckCircle2 className="h-4 w-4" />} />
         </div>
 
@@ -95,7 +107,11 @@ export function ContratosVencendoPanel() {
                     </div>
                     <p className="text-xs text-muted-foreground mt-1">
                       {tipoLabel} · Fim: {new Date(c.data_fim).toLocaleDateString('pt-BR')} ·{' '}
-                      <span className={c.severidade === 'vencido' || c.severidade === 'critico' ? 'text-destructive font-medium' : ''}>
+                      <span
+                        className={
+                          c.severidade === 'vencido' || c.severidade === 'critico' ? 'text-destructive font-medium' : ''
+                        }
+                      >
                         {fmtDias(c.dias_para_vencer)}
                       </span>
                     </p>
@@ -132,15 +148,13 @@ export function ContratosVencendoPanel() {
         )}
 
         <ProrrogarContratoDialog
+          key={prorrogando?.id ?? 'sem-contrato'}
           contrato={prorrogando}
           pendente={prorrogar.isPending}
           onFechar={() => setProrrogando(null)}
           onConfirmar={(novaDataFim) => {
             if (!prorrogando) return;
-            prorrogar.mutate(
-              { contratoId: prorrogando.id, novaDataFim },
-              { onSuccess: () => setProrrogando(null) }
-            );
+            prorrogar.mutate({ contratoId: prorrogando.id, novaDataFim }, { onSuccess: () => setProrrogando(null) });
           }}
         />
       </CardContent>
@@ -167,7 +181,10 @@ function ResumoCard({
         : 'border-border bg-muted/40 text-muted-foreground';
   return (
     <div className={`rounded-md border p-3 ${toneClass}`}>
-      <div className="flex items-center gap-2 text-xs">{icon}<span>{label}</span></div>
+      <div className="flex items-center gap-2 text-xs">
+        {icon}
+        <span>{label}</span>
+      </div>
       <p className="text-2xl font-semibold mt-1">{value}</p>
     </div>
   );

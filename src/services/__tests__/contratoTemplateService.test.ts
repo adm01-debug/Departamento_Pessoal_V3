@@ -23,11 +23,7 @@ Object.defineProperty(window, 'location', {
   writable: true,
 });
 
-import {
-  contratoTemplateService,
-  duracaoDiasContrato,
-  motivoProrrogacaoInvalida,
-} from '../contratoTemplateService';
+import { contratoTemplateService, duracaoDiasContrato, motivoProrrogacaoInvalida } from '../contratoTemplateService';
 
 const EMPRESA_ID = 'emp-1';
 

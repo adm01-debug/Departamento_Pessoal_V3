@@ -23,7 +23,13 @@ vi.mock('@/components/ui/dialog', async () => {
 // teste ele vira um input nativo, como nas outras suítes de formulário.
 vi.mock('@/components/ui/date-picker', () => ({
   DatePicker: ({ value, onChange, id }: { value?: string | null; onChange: (v: string) => void; id?: string }) => (
-    <input type="date" id={id} aria-label="Nova data de fim" value={value ?? ''} onChange={(e) => onChange(e.target.value)} />
+    <input
+      type="date"
+      id={id}
+      aria-label="Nova data de fim"
+      value={value ?? ''}
+      onChange={(e) => onChange(e.target.value)}
+    />
   ),
 }));
 
