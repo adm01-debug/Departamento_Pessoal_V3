@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "431cd4bf34072905908fa79501622962544ee951",
+  "sha": "b2c21d92ccb795f6d7ae0b972c63c49ec2808b7d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 07:38 UTC",
-  "files_total": 4896,
-  "code_files": 4202,
-  "code_lines": 621331
+  "generated_at": "2026-12-06 08:17 UTC",
+  "files_total": 4899,
+  "code_files": 4205,
+  "code_lines": 621868
  },
  "version": "1.3.2",
- "facts_hash": "f99e96cbe4fa3fee",
+ "facts_hash": "d7672b2e3261a560",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,8 +389,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1225,
-   ".ts": 1222,
+   ".tsx": 1227,
+   ".ts": 1223,
    ".mjs": 269,
    ".js": 15,
    ".cjs": 12,
@@ -100682,7 +100682,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 272
+    "deps_count": 274
    },
    {
     "path": "",
@@ -105746,7 +105746,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1239,
+  "components_count": 1242,
   "hooks": [
    {
     "name": "useContacts",
@@ -107527,8 +107527,8 @@
   },
   {
    "module": "src/components",
-   "files": 1239,
-   "lines": 240553,
+   "files": 1242,
+   "lines": 240974,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108294,7 +108294,7 @@
   {
    "module": "src/pages",
    "files": 163,
-   "lines": 55886,
+   "lines": 56002,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -119288,6 +119288,21 @@
     "rules": "type=number, step=0.01"
    },
    {
+    "file": "src/components/recrutamento/CandidatoFormDialog.tsx",
+    "field": "candidato-email",
+    "rules": "type=email"
+   },
+   {
+    "file": "src/components/recrutamento/CandidatoFormDialog.tsx",
+    "field": "candidato-experiencia",
+    "rules": "type=number, min=0, max=70"
+   },
+   {
+    "file": "src/components/recrutamento/CandidatoFormDialog.tsx",
+    "field": "candidato-pretensao",
+    "rules": "type=number, min=0, step=0.01"
+   },
+   {
     "file": "src/components/sst/SSTProgramasTab.tsx",
     "field": "prog-versao",
     "rules": "type=number, min=1"
@@ -122107,6 +122122,10 @@
    {
     "file": "src/components/recrutamento/AnalyticsRecrutamento.tsx",
     "msg": "Não foi possível exportar o relatório."
+   },
+   {
+    "file": "src/components/recrutamento/CandidatoFormDialog.tsx",
+    "msg": " className="
    },
    {
     "file": "src/components/recrutamento/CandidatosPainel.tsx",
@@ -128315,6 +128334,10 @@
    {
     "file": "src/components/recrutamento/animacaoDetalheVaga.ts",
     "text": "sistema (regra de `lib/motionMode.ts`)."
+   },
+   {
+    "file": "src/components/recrutamento/candidatoForm.ts",
+    "text": "validação sem renderizar. Espelha `candidatoSchema`"
    },
    {
     "file": "src/components/recrutamento/novaVagaRascunho.ts",
@@ -176941,6 +176964,12 @@
     "body": "return atrasoMiniCard(3) + DURACAO_MINI_S;"
    },
    {
+    "file": "src/components/recrutamento/candidatoForm.ts",
+    "name": "validarCandidato",
+    "params": "v: CandidatoFormValores",
+    "body": "if (!v.nome.trim()) return 'Informe o nome do candidato.'; if (v.nome.trim().length > 200) return 'O nome passa de 200 caracteres.'; if (v.email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v.email)) return 'E-mail inválido.'; if (v.cpf && v.cpf.length !== 11) return 'O CPF precisa ter 11 dígitos.'; if (v.experiencia_anos !== null && (v.experiencia_anos < 0 || v.experiencia_anos > 70)) return 'Anos de experiência deve ficar entre 0 e 70.'; if (v.pretensao_salarial !== null && v.pretensao_salarial < 0) …"
+   },
+   {
     "file": "src/components/recrutamento/novaVagaRascunho.ts",
     "name": "validarEtapa",
     "params": "etapa: EtapaNovaVaga, rascunho: RascunhoVaga",
@@ -201747,6 +201776,62 @@
    {
     "file": "src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx",
     "name": "não renderiza conteúdo com a janela fechada"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
+    "name": "validarCandidato"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
+    "name": "exige nome"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
+    "name": "recusa e-mail inválido"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
+    "name": "exige 11 dígitos no CPF"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
+    "name": "limita anos de experiência a 0–70"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
+    "name": "recusa pretensão negativa"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
+    "name": "aceita o mínimo: só nome"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
+    "name": "CandidatoFormDialog"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
+    "name": "cadastra: campos vazios e envia só o nome preenchido"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
+    "name": "edita: carrega o cadastro atual e devolve a correção"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
+    "name": "não envia nada quando a validação falha e mostra o motivo"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
+    "name": "guarda só os dígitos do CPF"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
+    "name": "bloqueia o envio enquanto salva"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
+    "name": "fecha pelo Cancelar"
    },
    {
     "file": "src/components/recrutamento/__tests__/CandidatosPainel.test.tsx",
@@ -320276,6 +320361,30 @@
     "limite de altura; ocupa 100% da largura útil do modal. */}"
    ]
   },
+  "src/components/recrutamento/CandidatoFormDialog.tsx": {
+   "path": "src/components/recrutamento/CandidatoFormDialog.tsx",
+   "lines": 248,
+   "exports": [
+    "function CandidatoFormDialog"
+   ],
+   "errors": [
+    " className="
+   ],
+   "html_constraints": [
+    {
+     "field": "candidato-email",
+     "rules": "type=email"
+    },
+    {
+     "field": "candidato-experiencia",
+     "rules": "type=number, min=0, max=70"
+    },
+    {
+     "field": "candidato-pretensao",
+     "rules": "type=number, min=0, step=0.01"
+    }
+   ]
+  },
   "src/components/recrutamento/CandidatoTimeline.tsx": {
    "path": "src/components/recrutamento/CandidatoTimeline.tsx",
    "lines": 181,
@@ -321026,6 +321135,25 @@
     "function PreenchimentoBarraAnalytics"
    ]
   },
+  "src/components/recrutamento/candidatoForm.ts": {
+   "path": "src/components/recrutamento/candidatoForm.ts",
+   "lines": 36,
+   "exports": [
+    "interface CandidatoFormValores",
+    "function soDigitos",
+    "function validarCandidato"
+   ],
+   "rule_comments": [
+    "validação sem renderizar. Espelha `candidatoSchema`"
+   ],
+   "calc_fns": [
+    {
+     "name": "validarCandidato",
+     "params": "v: CandidatoFormValores",
+     "body": "if (!v.nome.trim()) return 'Informe o nome do candidato.'; if (v.nome.trim().length > 200) return 'O nome passa de 200 caracteres.'; if (v.email && !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(v.email)) return 'E-mail inválido.'; if (v.cpf && v.cpf.length !== 11) return 'O CPF precisa ter 11 dígitos.'; if (v.experiencia_anos !== null && (v.experiencia_anos < 0 || v.experiencia_anos > 70)) return 'Anos de experiência deve ficar entre 0 e 70.'; if (v.pretensao_salarial !== null && v.pretensao_salarial < 0) …"
+    }
+   ]
+  },
   "src/components/recrutamento/candidatosComum.ts": {
    "path": "src/components/recrutamento/candidatosComum.ts",
    "lines": 400,
@@ -321447,6 +321575,27 @@
     "aciona fechar e avançar pelos mesmos callbacks da página",
     "mascara e-mail e telefone para quem não é admin/rh",
     "não renderiza conteúdo com a janela fechada"
+   ]
+  },
+  "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx": {
+   "path": "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
+   "lines": 137,
+   "is_test": true,
+   "tests": [
+    "validarCandidato",
+    "exige nome",
+    "recusa e-mail inválido",
+    "exige 11 dígitos no CPF",
+    "limita anos de experiência a 0–70",
+    "recusa pretensão negativa",
+    "aceita o mínimo: só nome",
+    "CandidatoFormDialog",
+    "cadastra: campos vazios e envia só o nome preenchido",
+    "edita: carrega o cadastro atual e devolve a correção",
+    "não envia nada quando a validação falha e mostra o motivo",
+    "guarda só os dígitos do CPF",
+    "bloqueia o envio enquanto salva",
+    "fecha pelo Cancelar"
    ]
   },
   "src/components/recrutamento/__tests__/CandidatosPainel.test.tsx": {
@@ -343606,7 +343755,7 @@
   },
   "src/pages/RecrutamentoPage.tsx": {
    "path": "src/pages/RecrutamentoPage.tsx",
-   "lines": 858,
+   "lines": 974,
    "exports": [
     "function RecrutamentoPage"
    ],
@@ -378145,10 +378294,23 @@
   }
  },
  "git": {
-  "sha": "431cd4bf34072905908fa79501622962544ee951",
+  "sha": "b2c21d92ccb795f6d7ae0b972c63c49ec2808b7d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b2c21d9",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(recrutamento): cadastro, edição e exclusão de candidato na aba Candidatos (#1014)",
+    "files": [
+     "scripts/.bundle-budget.json",
+     "src/components/recrutamento/CandidatoFormDialog.tsx",
+     "src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx",
+     "src/components/recrutamento/candidatoForm.ts",
+     "src/pages/RecrutamentoPage.tsx"
+    ]
+   },
    {
     "sha": "431cd4b",
     "date": "2026-12-06",
@@ -379491,22 +379653,6 @@
      "src/utils/__tests__/csv.test.ts",
      "src/utils/csv.ts"
     ]
-   },
-   {
-    "sha": "de12a7a",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix: resgata a protecao da fila de ponto offline de outra sessao (#961)",
-    "files": [
-     ".git-msg.tmp",
-     "src/components/__tests__/PontoClockRegister.test.tsx",
-     "src/hooks/usePontoOffline.ts",
-     "src/services/__tests__/pontoOfflineService.corrompida.test.ts",
-     "src/services/__tests__/pontoOfflineService.lock.test.ts",
-     "src/services/__tests__/pontoOfflineService.merge.test.ts",
-     "src/services/__tests__/pontoOfflineService.test.ts",
-     "src/services/pontoOfflineService.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -379519,16 +379665,8 @@
     4
    ],
    [
-    "src/components/__tests__/PontoClockRegister.test.tsx",
-    4
-   ],
-   [
-    "src/services/__tests__/pontoOfflineService.test.ts",
-    4
-   ],
-   [
-    "src/services/pontoOfflineService.ts",
-    4
+    "scripts/.bundle-budget.json",
+    3
    ],
    [
     "src/services/edgeFunctionsService.ts",
@@ -379543,11 +379681,11 @@
     3
    ],
    [
-    "src/components/ponto/PontoClockRegister.tsx",
+    "src/components/__tests__/PontoClockRegister.test.tsx",
     3
    ],
    [
-    "src/hooks/usePontoOffline.ts",
+    "src/components/ponto/PontoClockRegister.tsx",
     3
    ],
    [
@@ -379555,16 +379693,20 @@
     3
    ],
    [
-    "src/services/__tests__/pontoOfflineService.lock.test.ts",
+    "src/services/__tests__/pontoOfflineService.test.ts",
     3
    ],
    [
-    "src/services/__tests__/pontoOfflineService.merge.test.ts",
+    "src/services/pontoOfflineService.ts",
     3
    ],
    [
     ".impeccable/hook.cache.json",
     3
+   ],
+   [
+    "src/pages/RecrutamentoPage.tsx",
+    2
    ],
    [
     "src/pages/ConveniosPage.tsx",
@@ -379588,6 +379730,10 @@
    ],
    [
     "src/schemas/tableColumns.ts",
+    2
+   ],
+   [
+    "scripts/validate-canonical-db-url.mjs",
     2
    ]
   ]

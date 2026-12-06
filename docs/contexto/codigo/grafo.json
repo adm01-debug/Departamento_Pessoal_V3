@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1730,
- "arestas": 7696,
+ "nos": 1732,
+ "arestas": 7706,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 428
+   "importado_por": 429
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -26,15 +26,15 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 195
+   "importado_por": 196
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 172
+   "importado_por": 173
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 171
+   "importado_por": 172
   },
   {
    "arquivo": "src/components/ui/select.tsx",
@@ -105,11 +105,11 @@
    "importado_por": 59
   },
   {
-   "arquivo": "src/components/ui/confirm-dialog.tsx",
-   "importado_por": 56
+   "arquivo": "src/components/ui/textarea.tsx",
+   "importado_por": 57
   },
   {
-   "arquivo": "src/components/ui/textarea.tsx",
+   "arquivo": "src/components/ui/confirm-dialog.tsx",
    "importado_por": 56
   },
   {

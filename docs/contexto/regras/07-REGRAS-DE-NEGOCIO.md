@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `431cd4bf34` · branch `main` · 2026-12-06 07:38 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2c21d92cc` · branch `main` · 2026-12-06 08:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2701,6 +2701,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `coletor-unidade` | max | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | `coletor-nome` | max | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | `valor-folha` | type=number, step=0.01 | `src/components/premiacoes/PagamentosDialogs.tsx` |
+| `candidato-email` | type=email | `src/components/recrutamento/CandidatoFormDialog.tsx` |
+| `candidato-experiencia` | type=number, min=0, max=70 | `src/components/recrutamento/CandidatoFormDialog.tsx` |
+| `candidato-pretensao` | type=number, min=0, step=0.01 | `src/components/recrutamento/CandidatoFormDialog.tsx` |
 | `prog-versao` | type=number, min=1 | `src/components/sst/SSTProgramasTab.tsx` |
 | `prog-titulo` | max | `src/components/sst/SSTProgramasTab.tsx` |
 | `prog-emissao` | type=date | `src/components/sst/SSTProgramasTab.tsx` |
@@ -3487,6 +3490,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **duracaoTotalS()** — `src/components/recrutamento/analyticsFunilAnimacao.ts`
   ```
   return atrasoMiniCard(3) + DURACAO_MINI_S;
+  ```
+- **validarCandidato(v: CandidatoFormValores)** — `src/components/recrutamento/candidatoForm.ts`
+  ```
+  if (!v.nome.trim()) return 'Informe o nome do candidato.'; if (v.nome.trim().length > 200) return 'O nome passa de 200 caracteres.'; if (v.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) return 'E-mail inválido.'; if (v.cpf && v.cpf.length !== 11) return 'O CPF precisa ter 11 dígitos.'; if (v.experiencia_anos !== null && (v.experiencia_anos < 0 || v.experiencia_anos > 70)) return 'Anos de experiência deve ficar entre 0 e 70.'; if (v.pretensao_salarial !== null && v.pretensao_salarial < 0) …
   ```
 - **validarEtapa(etapa: EtapaNovaVaga, rascunho: RascunhoVaga)** — `src/components/recrutamento/novaVagaRascunho.ts`
   ```
@@ -5797,7 +5804,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Falha ao revogar: ${mensagemErro(err)} | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | Não foi possível copiar. Selecione o texto e copie manualmente. | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | >         <p className= | `src/components/ponto/relogio/VinculosRelogioTab.tsx` |
-| … +818 linhas — lista completa em `context.json` | |
+| … +819 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5874,7 +5881,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11493 testes em 975 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11507 testes em 976 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6109,6 +6116,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/destinosDossie.test.ts` | 14 | destinoPendencia · ajuste de ponto vai para Jornada > Ponto · onboarding atrasado vai para Profissional > Desenvolvimento, não Trabalho · ASO vencido fica no dossiê, em Profissional > ASO … |
 | `src/components/__tests__/trilhaReveal.test.ts` | 14 | trilhaReveal — preset do Organograma · reusa curva e deslocamento do Organograma (só o ritmo é local) · usa a calibração local de ritmo (700ms por bloco, 150ms de passo) · o passo é menor que a duração: há SOBREPOSIÇÃO entre os eventos … |
 | `src/components/colaborador-detalhes/__tests__/SSTResumoTab.test.tsx` | 14 | SSTResumoTab · mostra skeleton enquanto qualquer consulta carrega, sem estado vazio · sem nenhum registro mostra o vazio honesto, não conformidade · consulta ainda não resolvida (hook desabilitado) não vira  … |
+| `src/components/recrutamento/__tests__/CandidatoFormDialog.test.tsx` | 14 | validarCandidato · exige nome · recusa e-mail inválido · exige 11 dígitos no CPF … |
 | `src/components/recrutamento/__tests__/vagasComum.test.ts` | 14 | vagasComum — contadores, identidade e datas · conta todas/abertas/fechadas pelos status reais · resolve a identidade por departamento e especialidade de dados · preserva YYYY-MM-DD no fuso local e retorna null para data inválida … |
 | `src/lib/__tests__/circuitBreaker.test.ts` | 14 | CircuitBreaker · starts in CLOSED state · executes fn and returns its result when CLOSED · propagates errors thrown by fn when CLOSED … |
 | `src/lib/__tests__/retry.test.ts` | 14 | retryWithIdempotency · retorna na primeira tentativa sem retry · repassa idempotencyKey no resultado · faz retry em erro 5xx e devolve o sucesso seguinte … |
@@ -6177,8 +6185,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/importacao/__tests__/excelDownload.test.ts` | 12 | XLSX_MIME · is the correct OOXML MIME type · downloadWorkbook · calls writeBuffer and creates object URL … |
 | `supabase/functions/_shared/webPush.test.ts` | 12 | cifrarPush: payload cifrado volta inteiro pelas chaves da assinatura · cifrarPush: salt e chave efemera mudam a cada chamada · cifrarPush: assinatura malformada falha em vez de gerar corpo invalido · criarVapidJwt: assinatura ES256 verificavel e claims corretos … |
 | `e2e/authenticated/recrutamento-pipeline.spec.ts` | 11 | Pipeline — estrutura e scroll no padrão de Admissão · 5 colunas de 272px, mesma altura, rodapés alinhados e scroll horizontal · A/B/C — lista rola, encadeia para a página; cabeçalho/espaço vazio rolam direto · D — arrasta de Triagem para Entrevista sem duplicar e atualiza contadores … |
-| `scripts/tests/contexto-publicacao.test.mjs` | 11 | cada upload fornece um ID e cada download usa destino explícito sem ocultar falhas · produtores independentes falham de verdade e o publisher ainda aceita as fontes disponíveis · falha fatal de ${failed} mantém sua versão anterior e publica as duas fontes saudáveis · publisher ${previousBranch ?  … |
-| … +675 linhas — lista completa em `context.json` | | |
+| … +676 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6553,4 +6560,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ─── Ações: UMA regra para lista, fila e modal ───────────────────────────── */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | * Por que não pode (texto exibido no `title` do controle). */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | * Cancelado é SOMENTE LEITURA até reabertura administrativa. */ | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1308 linhas — lista completa em `context.json` | |
+| … +1309 linhas — lista completa em `context.json` | |

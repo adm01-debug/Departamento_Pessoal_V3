@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 736,
+ "total": 737,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -7133,6 +7133,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/recrutamento/CandidatoFormDialog.tsx",
+   "exports": [
+    "CandidatoFormDialog"
+   ],
+   "export_default": null,
+   "linhas": 248,
+   "dominio": "components/recrutamento",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/recrutamento/CandidatosPainel.tsx",
    "exports": [
     "CandidatosPainel"
@@ -8794,7 +8808,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 427,
+   "usado_por": 428,
    "orfao": false
   },
   {
@@ -9078,7 +9092,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 172,
+   "usado_por": 173,
    "orfao": false
   },
   {
@@ -9235,7 +9249,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 195,
+   "usado_por": 196,
    "orfao": false
   },
   {
@@ -9249,7 +9263,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 171,
+   "usado_por": 172,
    "orfao": false
   },
   {
@@ -9732,7 +9746,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 56,
+   "usado_por": 57,
    "orfao": false
   },
   {
@@ -11731,7 +11745,7 @@
     "RecrutamentoPage"
    ],
    "export_default": "RecrutamentoPage",
-   "linhas": 858,
+   "linhas": 974,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",

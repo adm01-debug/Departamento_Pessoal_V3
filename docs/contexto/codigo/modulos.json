@@ -6041,13 +6041,13 @@
   },
   {
    "modulo": "components/recrutamento",
-   "arquivos": 39,
-   "testes": 26,
-   "linhas": 10646,
+   "arquivos": 41,
+   "testes": 27,
+   "linhas": 10930,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 24,
+   "componentes": 25,
    "hooks_locais": [
     "useAuth",
     "useEntradaCardConcluida",
@@ -9428,7 +9428,7 @@
    "modulo": "pages",
    "arquivos": 117,
    "testes": 0,
-   "linhas": 48897,
+   "linhas": 49013,
    "itens_menu": [
     "Admissões",
     "Afastamentos",

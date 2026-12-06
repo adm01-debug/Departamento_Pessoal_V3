@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "431cd4bf34072905908fa79501622962544ee951",
+  "commit": "b2c21d92ccb795f6d7ae0b972c63c49ec2808b7d",
   "branch": "main",
-  "data_commit": "2026-12-06T04:37:03-03:00",
+  "data_commit": "2026-12-06T05:12:56-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b2c21d9",
+    "data": "2026-12-06",
+    "assunto": "feat(recrutamento): cadastro, edição e exclusão de candidato na aba Candidatos (#1014)"
+   },
    {
     "sha": "431cd4b",
     "data": "2026-12-06",
@@ -126,18 +131,13 @@
     "sha": "dbc06fb",
     "data": "2026-12-05",
     "assunto": "chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#942)"
-   },
-   {
-    "sha": "bc4a54b",
-    "data": "2026-12-05",
-    "assunto": "chore(deps-dev): bump minimatch from 11.0.9 to 11.0.10 (#967)"
    }
   ],
-  "arquivos_mudados_7d": 1159,
+  "arquivos_mudados_7d": 1162,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 461
+    "mudancas": 456
    },
    {
     "pasta": "src/services/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 113
+    "mudancas": 111
    },
    {
     "pasta": "src/components/avaliacao",
@@ -164,12 +164,12 @@
     "mudancas": 86
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 84
+    "pasta": "src/components/recrutamento",
+    "mudancas": 86
    },
    {
-    "pasta": "src/components/recrutamento",
-    "mudancas": 83
+    "pasta": "supabase/functions/_shared",
+    "mudancas": 84
    },
    {
     "pasta": "src/components/treinamentos",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4882,
-  "arquivos_codigo": 2750,
-  "linhas_codigo": 538390,
+  "arquivos_total": 4885,
+  "arquivos_codigo": 2753,
+  "linhas_codigo": 538927,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 91,
-  "componentes": 736,
+  "componentes": 737,
   "hooks": 140,
   "edge_functions": 71,
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1022,
+  "testes": 1023,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1239,
-   "linhas": 240553
+   "arquivos": 1242,
+   "linhas": 240974
   },
   "src/constants": {
    "arquivos": 7,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 55886
+   "linhas": 56002
   },
   "src/providers": {
    "arquivos": 6,
@@ -1668,7 +1668,7 @@
   },
   {
    "arquivo": "src/pages/RecrutamentoPage.tsx",
-   "linha": 163,
+   "linha": 170,
    "tipo": "TODO",
    "texto": "o processo — sem esta leitura separada, filtrar o Pipeline mudava os"
   },
