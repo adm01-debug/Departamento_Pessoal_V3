@@ -42,6 +42,8 @@ export const colaboradorFormSchema = z.object({
   salario_base: z.number().positive('Salário deve ser positivo'),
   cargo: z.string().min(1, 'Cargo obrigatório'),
   departamento: z.string().min(1, 'Departamento obrigatório'),
+  // FK para `cargos`, preenchida junto de `cargo` pelo formulário.
+  cargo_id: z.string().uuid().nullable().optional(),
   tipo_contrato: z.enum(['clt', 'pj', 'estagiario', 'temporario', 'intermitente', 'aprendiz']).default('clt'),
   // Enum fechado, igual ao `status_colaborador` do banco. Era `z.string()`, e
   // por isso a tela conseguia submeter um status que o Postgres recusa — o
