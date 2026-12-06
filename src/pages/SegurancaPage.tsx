@@ -12,8 +12,20 @@ import { Spinner } from '@/components/ui/spinner';
 import { securityService } from '@/services/securityService';
 import { PolicyAuditPanel } from '@/components/seguranca/PolicyAuditPanel';
 import { useEmpresa } from '@/contexts/EmpresaContext';
+import { useAuth } from '@/contexts/AuthContext';
+import { safeErrorMessage } from '@/utils/safeError';
 
-import { ShieldAlert, Lock, Unlock, Globe, AlertTriangle, CheckCircle, History, ShieldCheck } from 'lucide-react';
+import {
+  ShieldAlert,
+  Lock,
+  Unlock,
+  Globe,
+  AlertTriangle,
+  CheckCircle,
+  History,
+  ShieldCheck,
+  LogOut,
+} from 'lucide-react';
 import {
   BarChart,
   Bar,
@@ -33,6 +45,8 @@ export default function SegurancaPage() {
   const qc = useQueryClient();
   const { empresaAtualId } = useEmpresa();
   const [activeTab, setActiveTab] = useState('overview');
+  const { signOutOutrasSessoes } = useAuth();
+  const [encerrandoOutras, setEncerrandoOutras] = useState(false);
 
   // Chaves com o id da empresa: sem o discriminador o cache servia a tela de
   // uma empresa com os alertas/IPs tentativas da anterior.
@@ -218,6 +232,42 @@ export default function SegurancaPage() {
                       ))
                     )}
                   </div>
+                </CardContent>
+              </Card>
+
+              {/* seguranca--0056: encerrar as sessões abertas em outros
+                  dispositivos sem precisar trocar a senha. */}
+              <Card className="border-border/30 shadow-none">
+                <CardHeader>
+                  <CardTitle className="text-lg font-display flex items-center gap-2">
+                    <LogOut className="h-5 w-5 text-primary" />
+                    Sessões em outros dispositivos
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-sm text-muted-foreground font-body">
+                    Se você esqueceu a sessão aberta em outro computador ou celular, encerre todas as outras agora. Esta
+                    sessão continua ativa.
+                  </p>
+                  <Button
+                    variant="outline"
+                    className="gap-2 shrink-0"
+                    disabled={encerrandoOutras}
+                    onClick={async () => {
+                      setEncerrandoOutras(true);
+                      try {
+                        await signOutOutrasSessoes();
+                        toast.success('As outras sessões foram encerradas.');
+                      } catch (e) {
+                        toast.error(safeErrorMessage(e, 'Não foi possível encerrar as outras sessões.'));
+                      } finally {
+                        setEncerrandoOutras(false);
+                      }
+                    }}
+                  >
+                    {encerrandoOutras ? <Spinner className="h-4 w-4" /> : <LogOut className="h-4 w-4" />}
+                    Sair dos outros dispositivos
+                  </Button>
                 </CardContent>
               </Card>
 
