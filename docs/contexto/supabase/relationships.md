@@ -105,6 +105,7 @@
 | public.colaboradores | user_id | auth.users | id | SET NULL | NO ACTION |
 | public.colaboradores_pin | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
 | public.colaboradores_pin | updated_by | auth.users | id | NO ACTION | NO ACTION |
+| public.colaboradores_pin_origem | colaborador_id | public.colaboradores | id | CASCADE | NO ACTION |
 | public.competencias_config | empresa_id | public.empresas | id | CASCADE | NO ACTION |
 | public.competencias_matriz | empresa_id | public.empresas | id | NO ACTION | NO ACTION |
 | public.comunicados | empresa_id | public.empresas | id | NO ACTION | NO ACTION |

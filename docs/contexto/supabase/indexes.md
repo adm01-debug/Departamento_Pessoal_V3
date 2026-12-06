@@ -9,6 +9,7 @@ Uso e tamanho em `stats.md`.
 | public.adiantamentos_salariais | idx_adiantamentos_salariais_colaborador_id | btree | colaborador_id | não | sim |  |
 | public.adiantamentos_salariais | idx_adiantamentos_salariais_empresa_id | btree | empresa_id | não | sim |  |
 | public.admissao_tokens | admissao_tokens_pkey | btree | id | sim | sim |  |
+| public.admissao_tokens | admissao_tokens_token_hash_uidx | btree | token_hash | sim | sim | `(token_hash IS NOT NULL)` |
 | public.admissao_tokens | admissao_tokens_token_key | btree | token | sim | sim |  |
 | public.admissao_tokens | idx_admissao_tokens_admissao_id | btree | admissao_id | não | sim |  |
 | public.admissoes | admissoes_pkey | btree | id | sim | sim |  |
@@ -82,6 +83,7 @@ Uso e tamanho em `stats.md`.
 | public.audit_log_unified | uq_audit_unified_source | btree | source_table, source_id | sim | sim | `(source_id IS NOT NULL)` |
 | public.audit_log_unified_archive | idx_audit_archive_empresa | btree | empresa_id, occurred_at | não | sim |  |
 | public.audit_log_unified_archive | idx_audit_archive_occurred_at | btree | occurred_at | não | sim |  |
+| public.audit_log_unified_falhas | audit_log_unified_falhas_pkey | btree | dia, source_table | sim | sim |  |
 | public.audit_logs | audit_logs_pkey | btree | id | sim | sim |  |
 | public.audit_logs | idx_audit_logs_created_at | btree | created_at | não | sim |  |
 | public.audit_logs | idx_audit_logs_empresa_id | btree | empresa_id | não | sim |  |
@@ -275,6 +277,7 @@ Uso e tamanho em `stats.md`.
 | public.colaboradores | idx_colaboradores_tipo_salario_id | btree | tipo_salario_id | não | sim |  |
 | public.colaboradores | ux_colaboradores_cpf_hash | btree | cpf_hash | sim | sim | `(cpf_hash IS NOT NULL)` |
 | public.colaboradores_pin | colaboradores_pin_pkey | btree | colaborador_id | sim | sim |  |
+| public.colaboradores_pin_origem | colaboradores_pin_origem_pkey | btree | colaborador_id, origem | sim | sim |  |
 | public.competencias_config | competencias_config_pkey | btree | id | sim | sim |  |
 | public.competencias_config | idx_competencias_config_empresa_id | btree | empresa_id | não | sim |  |
 | public.competencias_matriz | competencias_matriz_pkey | btree | id | sim | sim |  |
@@ -1014,6 +1017,7 @@ Uso e tamanho em `stats.md`.
 | public.ponto_espelhos_revogacoes | ponto_espelhos_revogacoes_pkey | btree | id | sim | sim |  |
 | public.ponto_regras_aprovacao | ponto_regras_aprovacao_pkey | btree | id | sim | sim |  |
 | public.ponto_rep_dias | idx_ponto_rep_dias_empresa_data | btree | empresa_id, data | não | sim |  |
+| public.ponto_rep_dias | idx_ponto_rep_dias_empresa_pendentes | btree | empresa_id, data | não | sim | `(processado_em IS NULL)` |
 | public.ponto_rep_dias | idx_ponto_rep_dias_lote_id | btree | lote_id | não | sim |  |
 | public.ponto_rep_dias | idx_ponto_rep_dias_pendentes | btree | dispositivo_id, data | não | sim | `(processado_em IS NULL)` |
 | public.ponto_rep_dias | ponto_rep_dias_dispositivo_func_data_key | btree | dispositivo_id, funcionario_codigo, data | sim | sim |  |

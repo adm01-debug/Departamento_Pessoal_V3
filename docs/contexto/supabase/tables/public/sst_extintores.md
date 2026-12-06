@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -80,15 +80,45 @@
 
 ## Policies (RLS)
 
-### `Users manage extintores from their empresa`
+### `sst_extintores_delete`
 
 | campo | valor |
 |---|---|
-| comando | ALL |
+| comando | DELETE |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `(empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE (user_empresas.user_id = auth.uid())))` |
-| WITH CHECK | `(empresa_id IN ( SELECT user_empresas.empresa_id    FROM user_empresas   WHERE (user_empresas.user_id = auth.uid())))` |
+| USING | `pode_gerir_pessoas(empresa_id)` |
+| WITH CHECK |  |
+
+### `sst_extintores_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `pode_gerir_pessoas(empresa_id)` |
+
+### `sst_extintores_select`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |
+| WITH CHECK |  |
+
+### `sst_extintores_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `pode_gerir_pessoas(empresa_id)` |
+| WITH CHECK | `pode_gerir_pessoas(empresa_id)` |
 
 
 ## Triggers

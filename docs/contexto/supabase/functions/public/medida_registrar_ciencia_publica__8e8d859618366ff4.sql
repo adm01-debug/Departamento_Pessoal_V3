@@ -7,9 +7,36 @@ AS $function$
 DECLARE
   v_tok RECORD;
   v_hash TEXT;
+  v_ip INET;
+  v_jwt_role TEXT;
+  v_xff TEXT;
 BEGIN
   IF p_acao NOT IN ('ciencia','recusa') THEN
     RAISE EXCEPTION 'Ação inválida';
+  END IF;
+
+  -- IP confiavel: p_ip so para service_role; os demais usam o rightmost XFF
+  -- anexado pelo gateway. Sem cabecalho, fica NULL — evidencia sem IP e melhor
+  -- que evidencia com IP escolhido pelo signatario.
+  BEGIN
+    v_jwt_role := current_setting('request.jwt.claims', true)::jsonb ->> 'role';
+  EXCEPTION WHEN OTHERS THEN
+    v_jwt_role := NULL;
+  END;
+
+  IF current_user = 'service_role' OR v_jwt_role = 'service_role' THEN
+    v_ip := NULLIF(btrim(p_ip), '')::inet;
+  ELSE
+    BEGIN
+      v_xff := current_setting('request.headers', true)::jsonb ->> 'x-forwarded-for';
+    EXCEPTION WHEN OTHERS THEN
+      v_xff := NULL;
+    END;
+    BEGIN
+      v_ip := NULLIF(btrim(split_part(v_xff, ',', -1)), '')::inet;
+    EXCEPTION WHEN OTHERS THEN
+      v_ip := NULL;
+    END;
   END IF;
 
   SELECT * INTO v_tok FROM public.medidas_ciencia_tokens
@@ -25,7 +52,7 @@ BEGIN
   END IF;
 
   v_hash := encode(digest(
-    v_tok.token || '|' || p_acao || '|' || coalesce(p_motivo_recusa,'') || '|' || now()::text || '|' || coalesce(p_ip,''),
+    v_tok.token || '|' || p_acao || '|' || coalesce(p_motivo_recusa,'') || '|' || now()::text || '|' || coalesce(v_ip::text,''),
     'sha256'
   ), 'hex');
 
@@ -33,7 +60,7 @@ BEGIN
   SET used_at = now(),
       acao = p_acao,
       motivo_recusa = p_motivo_recusa,
-      ip_address = p_ip,
+      ip_address = v_ip,
       user_agent = p_user_agent,
       geolocation = p_geo,
       assinatura_hash = v_hash
@@ -54,7 +81,7 @@ BEGIN
     v_tok.medida_id, v_tok.empresa_id,
     'ciencia_' || p_acao,
     NULL,
-    jsonb_build_object('token_id', v_tok.id, 'ip', p_ip, 'user_agent', p_user_agent,
+    jsonb_build_object('token_id', v_tok.id, 'ip', v_ip, 'user_agent', p_user_agent,
                        'hash', v_hash, 'motivo_recusa', p_motivo_recusa)
   );
 
@@ -69,4 +96,5 @@ BEGIN
   WHERE ue.empresa_id = v_tok.empresa_id AND ur.role IN ('admin','rh');
 
   RETURN jsonb_build_object('success', true, 'acao', p_acao, 'hash', v_hash, 'registrado_em', now());
-END; $function$
+END;
+$function$

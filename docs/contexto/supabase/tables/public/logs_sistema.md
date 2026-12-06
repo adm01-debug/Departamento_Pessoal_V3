@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 3 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -47,16 +47,6 @@
 
 ## Policies (RLS)
 
-### `Admins can see all logs`
-
-| campo | valor |
-|---|---|
-| comando | SELECT |
-| tipo | PERMISSIVE |
-| roles | public |
-| USING | `(EXISTS ( SELECT 1    FROM auth.users   WHERE ((users.id = auth.uid()) AND ((users.raw_user_meta_data ->> 'role'::text) = 'admin'::text))))` |
-| WITH CHECK |  |
-
 ### `Apenas administradores veem logs do sistema`
 
 | campo | valor |
@@ -76,6 +66,26 @@
 | roles | public |
 | USING |  |
 | WITH CHECK | `(auth.uid() = user_id)` |
+
+### `admin_select_logs`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `is_admin(auth.uid())` |
+| WITH CHECK |  |
+
+### `authenticated_insert_logs`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `((empresa_id = ((((current_setting('request.jwt.claims'::text, true))::jsonb -> 'app_metadata'::text) ->> 'empresa_id'::text))::uuid) OR (empresa_id IS NULL))` |
 
 
 ## Triggers

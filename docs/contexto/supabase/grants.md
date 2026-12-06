@@ -63,6 +63,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.audit_log_unified_archive | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.audit_log_unified_archive | dp_mcp_role | SELECT |
 | public.audit_log_unified_archive | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.audit_log_unified_falhas | authenticated | SELECT |
+| public.audit_log_unified_falhas | dp_mcp_role | SELECT |
+| public.audit_log_unified_falhas | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.audit_logs | anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.audit_logs | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.audit_logs | dp_mcp_role | SELECT |
@@ -247,10 +250,10 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.colaboradores | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.colaboradores | dp_mcp_role | SELECT |
 | public.colaboradores | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.colaboradores_pin | anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.colaboradores_pin | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.colaboradores_pin | dp_mcp_role | SELECT |
 | public.colaboradores_pin | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.colaboradores_pin_origem | dp_mcp_role | SELECT |
+| public.colaboradores_pin_origem | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.competencias_config | anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.competencias_config | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.competencias_config | dp_mcp_role | SELECT |
@@ -443,22 +446,16 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.dp_audit_log | authenticated | MAINTAIN, SELECT |
 | public.dp_audit_log | dp_mcp_role | INSERT, SELECT |
 | public.dp_audit_log | service_role | INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE |
-| public.dp_audit_log_2026_07 | authenticated | MAINTAIN, SELECT |
 | public.dp_audit_log_2026_07 | dp_mcp_role | SELECT |
 | public.dp_audit_log_2026_07 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.dp_audit_log_2026_08 | authenticated | MAINTAIN, SELECT |
 | public.dp_audit_log_2026_08 | dp_mcp_role | SELECT |
 | public.dp_audit_log_2026_08 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.dp_audit_log_2026_09 | authenticated | MAINTAIN, SELECT |
 | public.dp_audit_log_2026_09 | dp_mcp_role | SELECT |
 | public.dp_audit_log_2026_09 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.dp_audit_log_2026_10 | authenticated | MAINTAIN, SELECT |
 | public.dp_audit_log_2026_10 | dp_mcp_role | SELECT |
 | public.dp_audit_log_2026_10 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.dp_audit_log_2026_11 | authenticated | MAINTAIN, SELECT |
 | public.dp_audit_log_2026_11 | dp_mcp_role | SELECT |
 | public.dp_audit_log_2026_11 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.dp_audit_log_2026_12 | authenticated | MAINTAIN, SELECT |
 | public.dp_audit_log_2026_12 | dp_mcp_role | SELECT |
 | public.dp_audit_log_2026_12 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.dp_audit_log_2027_01 | dp_mcp_role | SELECT |
@@ -468,7 +465,6 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.dp_audit_log_colaborador | authenticated | MAINTAIN, SELECT |
 | public.dp_audit_log_colaborador | dp_mcp_role | SELECT |
 | public.dp_audit_log_colaborador | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.dp_audit_log_default | authenticated | MAINTAIN, SELECT |
 | public.dp_audit_log_default | dp_mcp_role | SELECT |
 | public.dp_audit_log_default | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.dp_audit_log_rh | authenticated | MAINTAIN, SELECT |
@@ -832,8 +828,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.log_envio_relatorios | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.log_envio_relatorios | dp_mcp_role | SELECT |
 | public.log_envio_relatorios | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.login_attempts | anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.login_attempts | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.login_attempts | anon | DELETE, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.login_attempts | authenticated | DELETE, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.login_attempts | dp_mcp_role | SELECT |
 | public.login_attempts | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.login_lockouts | anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -1180,8 +1176,8 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.rate_limit_config | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.rate_limit_config | dp_mcp_role | SELECT |
 | public.rate_limit_config | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.rate_limit_logs | anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.rate_limit_logs | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.rate_limit_logs | anon | DELETE, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.rate_limit_logs | authenticated | DELETE, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.rate_limit_logs | dp_mcp_role | SELECT |
 | public.rate_limit_logs | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.rate_limits | anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -1478,6 +1474,9 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.v_audit_trail | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, TRIGGER, TRUNCATE, UPDATE |
 | public.v_audit_trail | dp_mcp_role | SELECT |
 | public.v_audit_trail | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.v_colaboradores_pii_projetada | authenticated | SELECT |
+| public.v_colaboradores_pii_projetada | dp_mcp_role | SELECT |
+| public.v_colaboradores_pii_projetada | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.v_contrato_token_timeline | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.v_contrato_token_timeline | dp_mcp_role | SELECT |
 | public.v_contrato_token_timeline | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -1659,7 +1658,7 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.webhooks_logs | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.webhooks_logs | dp_mcp_role | SELECT |
 | public.webhooks_logs | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
-| public.whatsapp_config | authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| public.whatsapp_config | authenticated | DELETE, MAINTAIN, REFERENCES, TRIGGER, TRUNCATE |
 | public.whatsapp_config | dp_mcp_role | SELECT |
 | public.whatsapp_config | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
 | public.whatsapp_mensagens_logs | anon | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
@@ -1749,6 +1748,16 @@ Roles da API: `anon` (sem login), `authenticated` (logado), `service_role` (bypa
 | public.ponto_rep_funcionarios.updated_at | authenticated | SELECT |
 | public.ponto_rep_funcionarios.vinculado_em | authenticated | SELECT |
 | public.ponto_rep_funcionarios.vinculo_metodo | authenticated | SELECT |
+| public.whatsapp_config.created_at | authenticated | SELECT |
+| public.whatsapp_config.empresa_id | authenticated | SELECT |
+| public.whatsapp_config.id | authenticated | SELECT |
+| public.whatsapp_config.instancia_nome | authenticated | SELECT, UPDATE |
+| public.whatsapp_config.instancia_url | authenticated | SELECT, UPDATE |
+| public.whatsapp_config.notificar_ferias | authenticated | SELECT, UPDATE |
+| public.whatsapp_config.notificar_holerite | authenticated | SELECT, UPDATE |
+| public.whatsapp_config.notificar_ponto | authenticated | SELECT, UPDATE |
+| public.whatsapp_config.status | authenticated | SELECT, UPDATE |
+| public.whatsapp_config.updated_at | authenticated | SELECT |
 
 
 ## Sequences (roles da API)

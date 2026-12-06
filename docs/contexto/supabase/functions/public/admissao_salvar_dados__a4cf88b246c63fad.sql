@@ -7,7 +7,7 @@ AS $function$
 DECLARE
   v_token public.admissao_tokens;
 BEGIN
-  v_token := public._admissao_token_row(_token);
+  v_token := public._admissao_token_row(_token, false);
   IF v_token IS NULL THEN
     RAISE EXCEPTION 'token invalido ou expirado' USING ERRCODE = 'P0002';
   END IF;
@@ -24,5 +24,7 @@ BEGIN
   UPDATE public.admissao_tokens
   SET dados_preenchidos = true, updated_at = now()
   WHERE id = v_token.id;
+
+  PERFORM public._admissao_consumir_token(v_token.id);
 END;
 $function$

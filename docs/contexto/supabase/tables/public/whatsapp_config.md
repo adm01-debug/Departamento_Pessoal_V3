@@ -27,6 +27,7 @@
 | 9 | `notificar_holerite` | `boolean` | sim | `false` |  |  |
 | 10 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 11 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
+| 12 | `api_key_encrypted` | `text` | sim |  |  | api_key da Evolution API cifrada (QA-042). A coluna legada api_key fica NULL depois da parte 2 da migração. |
 
 
 ## Constraints
@@ -64,12 +65,29 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | update_whatsapp_config_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
+| whatsapp_config_protege_segredo | BEFORE | INSERT OR UPDATE | ROW | enabled | public.whatsapp_config_protege_segredo |
 
 
 ## Grants
 
 | role | privilégios |
 |---|---|
-| authenticated | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+| authenticated | DELETE, MAINTAIN, REFERENCES, TRIGGER, TRUNCATE |
 | dp_mcp_role | SELECT |
 | service_role | DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE |
+
+
+Grants por coluna:
+
+| coluna | role | privilégios |
+|---|---|---|
+| created_at | authenticated | SELECT |
+| empresa_id | authenticated | SELECT |
+| id | authenticated | SELECT |
+| instancia_nome | authenticated | SELECT, UPDATE |
+| instancia_url | authenticated | SELECT, UPDATE |
+| notificar_ferias | authenticated | SELECT, UPDATE |
+| notificar_holerite | authenticated | SELECT, UPDATE |
+| notificar_ponto | authenticated | SELECT, UPDATE |
+| status | authenticated | SELECT, UPDATE |
+| updated_at | authenticated | SELECT |

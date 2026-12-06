@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 2 |
+| policies | 4 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -52,25 +52,45 @@
 
 ## Policies (RLS)
 
-### `Colaboradores veem seus próprios certificados`
+### `treinamento_certificados_delete`
+
+| campo | valor |
+|---|---|
+| comando | DELETE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `pode_gerir_rh(empresa_id)` |
+| WITH CHECK |  |
+
+### `treinamento_certificados_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `pode_gerir_rh(empresa_id)` |
+
+### `treinamento_certificados_select`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `(auth.uid() = ( SELECT profiles.user_id    FROM profiles   WHERE (profiles.id = treinamento_certificados.colaborador_id)))` |
+| roles | authenticated |
+| USING | `(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))` |
 | WITH CHECK |  |
 
-### `RH e Gestores veem todos os certificados`
+### `treinamento_certificados_update`
 
 | campo | valor |
 |---|---|
-| comando | SELECT |
+| comando | UPDATE |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `(auth.uid() IN ( SELECT user_roles.user_id    FROM user_roles   WHERE (user_roles.role = ANY (ARRAY['admin'::app_role, 'rh'::app_role, 'gestor'::app_role]))))` |
-| WITH CHECK |  |
+| roles | authenticated |
+| USING | `pode_gerir_rh(empresa_id)` |
+| WITH CHECK | `pode_gerir_rh(empresa_id)` |
 
 
 ## Triggers

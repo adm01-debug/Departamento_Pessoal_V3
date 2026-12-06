@@ -370,6 +370,32 @@
         "type": "text"
       },
       {
+        "comment": "QA-038: sha256(hex) do token. Preenchido por trigger; o portal casa por ele.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "token_hash",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "admissao_tokens",
+        "type": "text"
+      },
+      {
+        "comment": "QA-038: primeiro uso bem-sucedido do token (uso unico por documento).",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "consumido_em",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "admissao_tokens",
+        "type": "timestamp with time zone"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -3292,6 +3318,71 @@
         "position": 13,
         "schema": "public",
         "table": "audit_log_unified_archive",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "CURRENT_DATE",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "dia",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "audit_log_unified_falhas",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "source_table",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "audit_log_unified_falhas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "falhas",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "audit_log_unified_falhas",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultimo_erro",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "audit_log_unified_falhas",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ultima_falha",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "audit_log_unified_falhas",
         "type": "timestamp with time zone"
       },
       {
@@ -12211,6 +12302,71 @@
         "schema": "public",
         "table": "colaboradores_pin",
         "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "colaborador_id",
+        "nullable": false,
+        "position": 1,
+        "schema": "public",
+        "table": "colaboradores_pin_origem",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "origem",
+        "nullable": false,
+        "position": 2,
+        "schema": "public",
+        "table": "colaboradores_pin_origem",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": "0",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "failed_attempts",
+        "nullable": false,
+        "position": 3,
+        "schema": "public",
+        "table": "colaboradores_pin_origem",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "locked_until",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "colaboradores_pin_origem",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": "now()",
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": false,
+        "position": 5,
+        "schema": "public",
+        "table": "colaboradores_pin_origem",
+        "type": "timestamp with time zone"
       },
       {
         "comment": null,
@@ -26618,7 +26774,7 @@
       },
       {
         "comment": null,
-        "default": "'programada'::character varying",
+        "default": "'solicitada'::character varying",
         "generated": null,
         "identity": null,
         "is_enum": false,
@@ -41045,6 +41201,19 @@
         "schema": "public",
         "table": "pdi_plano_desenvolvimento",
         "type": "timestamp with time zone"
+      },
+      {
+        "comment": "Percentual de execucao (0-100) informado pelo gestor. NULL = nao acompanhado; nunca derivado do status.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "progresso",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "pdi_plano_desenvolvimento",
+        "type": "smallint"
       },
       {
         "comment": null,
@@ -59252,6 +59421,1943 @@
         "generated": null,
         "identity": null,
         "is_enum": false,
+        "name": "agencia",
+        "nullable": true,
+        "position": 1,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "aposentado",
+        "nullable": true,
+        "position": 2,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "bairro",
+        "nullable": true,
+        "position": 3,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "banco_codigo",
+        "nullable": true,
+        "position": 4,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "banco_nome",
+        "nullable": true,
+        "position": 5,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "bitrix_id",
+        "nullable": true,
+        "position": 6,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "character varying(50)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "bitrix_sync_status",
+        "nullable": true,
+        "position": 7,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "character varying(50)"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "bitrix_ultima_sync",
+        "nullable": true,
+        "position": 8,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cargo",
+        "nullable": true,
+        "position": 9,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cargo_confianca",
+        "nullable": true,
+        "position": 10,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cargo_id",
+        "nullable": true,
+        "position": 11,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "categoria_trabalhador",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "categoria_trabalhador_id",
+        "nullable": true,
+        "position": 13,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cbo",
+        "nullable": true,
+        "position": 14,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "celular",
+        "nullable": true,
+        "position": 15,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "centro_custo",
+        "nullable": true,
+        "position": 16,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "centro_custo_id",
+        "nullable": true,
+        "position": 17,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cep",
+        "nullable": true,
+        "position": 18,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "certificado_reservista",
+        "nullable": true,
+        "position": 19,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cidade",
+        "nullable": true,
+        "position": 20,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cipa",
+        "nullable": true,
+        "position": 21,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cnh_categoria",
+        "nullable": true,
+        "position": 22,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cnh_data_emissao",
+        "nullable": true,
+        "position": 23,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cnh_numero",
+        "nullable": true,
+        "position": 24,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cnh_validade",
+        "nullable": true,
+        "position": 25,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "codigo_firebird",
+        "nullable": true,
+        "position": 26,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "complemento",
+        "nullable": true,
+        "position": 27,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conjuge_cpf",
+        "nullable": true,
+        "position": 28,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conjuge_data_nascimento",
+        "nullable": true,
+        "position": 29,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conjuge_nome",
+        "nullable": true,
+        "position": 30,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conjuge_telefone",
+        "nullable": true,
+        "position": 31,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conselho_profissional",
+        "nullable": true,
+        "position": 32,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "conta",
+        "nullable": true,
+        "position": 33,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cpf_proj",
+        "nullable": true,
+        "position": 34,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cpf_hash",
+        "nullable": true,
+        "position": 35,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cpf_last4",
+        "nullable": true,
+        "position": 36,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_at",
+        "nullable": true,
+        "position": 37,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "created_by",
+        "nullable": true,
+        "position": 38,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ctps_data_emissao",
+        "nullable": true,
+        "position": 39,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ctps_numero",
+        "nullable": true,
+        "position": 40,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ctps_serie",
+        "nullable": true,
+        "position": 41,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "ctps_uf",
+        "nullable": true,
+        "position": 42,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "cursos_certificacoes",
+        "nullable": true,
+        "position": 43,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_admissao",
+        "nullable": true,
+        "position": 44,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_chegada_pais",
+        "nullable": true,
+        "position": 45,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_desligamento",
+        "nullable": true,
+        "position": 46,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_exame_admissional",
+        "nullable": true,
+        "position": 47,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_nascimento",
+        "nullable": true,
+        "position": 48,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_saida_pais",
+        "nullable": true,
+        "position": 49,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "data_senioridade",
+        "nullable": true,
+        "position": 50,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "departamento",
+        "nullable": true,
+        "position": 51,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "email",
+        "nullable": true,
+        "position": 52,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "email_corporativo",
+        "nullable": true,
+        "position": 53,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "email_pessoal",
+        "nullable": true,
+        "position": 54,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "empresa_id",
+        "nullable": true,
+        "position": 55,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": true,
+        "name": "escolaridade",
+        "nullable": true,
+        "position": 56,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "escolaridade"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": true,
+        "name": "estado_civil",
+        "nullable": true,
+        "position": 57,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "estado_civil"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "etnia",
+        "nullable": true,
+        "position": 58,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "expatriado",
+        "nullable": true,
+        "position": 59,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "experiencia_fim_1",
+        "nullable": true,
+        "position": 60,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "experiencia_fim_2",
+        "nullable": true,
+        "position": 61,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "experiencia_tipo",
+        "nullable": true,
+        "position": 62,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "face_id",
+        "nullable": true,
+        "position": 63,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "facebook",
+        "nullable": true,
+        "position": 64,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "formacao",
+        "nullable": true,
+        "position": 65,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "foto_referencia_url",
+        "nullable": true,
+        "position": 66,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "foto_url",
+        "nullable": true,
+        "position": 67,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "genero_documento_id",
+        "nullable": true,
+        "position": 68,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "gestor_ferias_id",
+        "nullable": true,
+        "position": 69,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "horario_entrada",
+        "nullable": true,
+        "position": 70,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "time without time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "horario_saida",
+        "nullable": true,
+        "position": 71,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "time without time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "id",
+        "nullable": true,
+        "position": 72,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "identidade_genero",
+        "nullable": true,
+        "position": 73,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "identificador_tipo",
+        "nullable": true,
+        "position": 74,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "identificador_validade",
+        "nullable": true,
+        "position": 75,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "inscricao_orgao_classe",
+        "nullable": true,
+        "position": 76,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "instagram",
+        "nullable": true,
+        "position": 77,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "intervalo_minutos",
+        "nullable": true,
+        "position": 78,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "jornada_horas_mensais",
+        "nullable": true,
+        "position": 79,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "jornada_semanal",
+        "nullable": true,
+        "position": 80,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "linkedin",
+        "nullable": true,
+        "position": 81,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "local_trabalho",
+        "nullable": true,
+        "position": 82,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "local_trabalho_id",
+        "nullable": true,
+        "position": 83,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "logradouro",
+        "nullable": true,
+        "position": 84,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "matricula",
+        "nullable": true,
+        "position": 85,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "moeda",
+        "nullable": true,
+        "position": 86,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "moeda_base",
+        "nullable": true,
+        "position": 87,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nacionalidade",
+        "nullable": true,
+        "position": 88,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nacionalidade_id",
+        "nullable": true,
+        "position": 89,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "naturalidade_cidade",
+        "nullable": true,
+        "position": 90,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "naturalidade_uf",
+        "nullable": true,
+        "position": 91,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome_completo",
+        "nullable": true,
+        "position": 92,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome_mae",
+        "nullable": true,
+        "position": 93,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome_nascimento",
+        "nullable": true,
+        "position": 94,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome_pai",
+        "nullable": true,
+        "position": 95,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "nome_social",
+        "nullable": true,
+        "position": 96,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "numero",
+        "nullable": true,
+        "position": 97,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "observacoes",
+        "nullable": true,
+        "position": 98,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pais_nascimento",
+        "nullable": true,
+        "position": 99,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pais_origem",
+        "nullable": true,
+        "position": 100,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pais_residencia_fiscal",
+        "nullable": true,
+        "position": 101,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pis_proj",
+        "nullable": true,
+        "position": 102,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pix_chave",
+        "nullable": true,
+        "position": 103,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pix_tipo",
+        "nullable": true,
+        "position": 104,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "primeiro_emprego",
+        "nullable": true,
+        "position": 105,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "pronomes",
+        "nullable": true,
+        "position": 106,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "regime_fiscal_especial",
+        "nullable": true,
+        "position": 107,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reservista",
+        "nullable": true,
+        "position": 108,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reservista_ra",
+        "nullable": true,
+        "position": 109,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "reservista_serie",
+        "nullable": true,
+        "position": 110,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "rg",
+        "nullable": true,
+        "position": 111,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "rg_data_emissao",
+        "nullable": true,
+        "position": 112,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "rg_data_validade",
+        "nullable": true,
+        "position": 113,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "date"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "rg_orgao_emissor",
+        "nullable": true,
+        "position": 114,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "rg_uf",
+        "nullable": true,
+        "position": 115,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "salario_proj",
+        "nullable": true,
+        "position": 116,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "numeric"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "seguro_desemprego",
+        "nullable": true,
+        "position": 117,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "boolean"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": true,
+        "name": "sexo",
+        "nullable": true,
+        "position": 118,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "sexo"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": true,
+        "name": "status",
+        "nullable": true,
+        "position": 119,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "status_colaborador"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "supervisor_id",
+        "nullable": true,
+        "position": 120,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "telefone",
+        "nullable": true,
+        "position": 121,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "telefone_residencial",
+        "nullable": true,
+        "position": 122,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tiktok",
+        "nullable": true,
+        "position": 123,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "time_id",
+        "nullable": true,
+        "position": 124,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "timeman_ultima_sync",
+        "nullable": true,
+        "position": 125,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "timeman_ultimo_status",
+        "nullable": true,
+        "position": 126,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo_admissao",
+        "nullable": true,
+        "position": 127,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": true,
+        "name": "tipo_conta",
+        "nullable": true,
+        "position": 128,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "tipo_conta"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": true,
+        "name": "tipo_contrato",
+        "nullable": true,
+        "position": 129,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "tipo_contrato"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo_estabilidade",
+        "nullable": true,
+        "position": 130,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo_pagamento",
+        "nullable": true,
+        "position": 131,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo_pagamento_id",
+        "nullable": true,
+        "position": 132,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo_salario",
+        "nullable": true,
+        "position": 133,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo_salario_descricao",
+        "nullable": true,
+        "position": 134,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo_salario_id",
+        "nullable": true,
+        "position": 135,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "tipo_sanguineo",
+        "nullable": true,
+        "position": 136,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "titulo_eleitor",
+        "nullable": true,
+        "position": 137,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "titulo_eleitor_uf",
+        "nullable": true,
+        "position": 138,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "titulo_secao",
+        "nullable": true,
+        "position": 139,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "titulo_zona",
+        "nullable": true,
+        "position": 140,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "uf",
+        "nullable": true,
+        "position": 141,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "unidade",
+        "nullable": true,
+        "position": 142,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "character varying"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "uniforme_calca",
+        "nullable": true,
+        "position": 143,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "uniforme_calcado",
+        "nullable": true,
+        "position": 144,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "uniforme_camiseta",
+        "nullable": true,
+        "position": 145,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "updated_at",
+        "nullable": true,
+        "position": 146,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "timestamp with time zone"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "user_id",
+        "nullable": true,
+        "position": 147,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "uuid"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "version",
+        "nullable": true,
+        "position": 148,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "integer"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "whatsapp",
+        "nullable": true,
+        "position": 149,
+        "schema": "public",
+        "table": "v_colaboradores_pii_projetada",
+        "type": "text"
+      },
+      {
+        "comment": null,
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
         "name": "id",
         "nullable": true,
         "position": 1,
@@ -66072,6 +68178,19 @@
         "type": "timestamp with time zone"
       },
       {
+        "comment": "api_key da Evolution API cifrada (QA-042). A coluna legada api_key fica NULL depois da parte 2 da migração.",
+        "default": null,
+        "generated": null,
+        "identity": null,
+        "is_enum": false,
+        "name": "api_key_encrypted",
+        "nullable": true,
+        "position": 12,
+        "schema": "public",
+        "table": "whatsapp_config",
+        "type": "text"
+      },
+      {
         "comment": null,
         "default": "gen_random_uuid()",
         "generated": null,
@@ -67859,7 +69978,7 @@
           "acao"
         ],
         "deferrable": false,
-        "definition": "CHECK (acao = ANY (ARRAY['INSERT'::text, 'UPDATE'::text, 'DELETE'::text, 'PAYROLL_CALC'::text, 'PAYROLL_CALC_BLOCKED'::text, 'PAYROLL_CLOSE'::text, 'PAYROLL_REOPEN'::text, 'FERIAS_CALC'::text, 'FERIAS_CANCEL'::text, 'RESCISAO_CALC'::text, 'PROVISOES_CALC'::text, 'ESOCIAL_SEND'::text, 'DECIMO_CALC'::text, 'IDEMPOTENCY_REPLAY'::text, 'IDEMPOTENCY_CONFLICT'::text, 'BACKUP_CREATED'::text, 'BACKUP_FAILED'::text, 'CLOSE'::text, 'REOPEN'::text, 'BACKUP_RUN'::text, 'SYSTEM_ACTION'::text, 'AUTH_ACTION'::text, 'EXPORT'::text, 'IMPORT'::text, 'VISUALIZACAO'::text, 'EXECUTE_CALC'::text, 'SIGN'::text, 'STATUS_CHANGE'::text, 'AUTO_PURGE'::text]))",
+        "definition": "CHECK (acao = ANY (ARRAY['INSERT'::text, 'UPDATE'::text, 'DELETE'::text, 'PAYROLL_CALC'::text, 'PAYROLL_CALC_BLOCKED'::text, 'PAYROLL_CLOSE'::text, 'PAYROLL_REOPEN'::text, 'FERIAS_CALC'::text, 'FERIAS_CANCEL'::text, 'RESCISAO_CALC'::text, 'PROVISOES_CALC'::text, 'ESOCIAL_SEND'::text, 'DECIMO_CALC'::text, 'IDEMPOTENCY_REPLAY'::text, 'IDEMPOTENCY_CONFLICT'::text, 'BACKUP_CREATED'::text, 'BACKUP_FAILED'::text, 'CLOSE'::text, 'REOPEN'::text, 'BACKUP_RUN'::text, 'SYSTEM_ACTION'::text, 'AUTH_ACTION'::text, 'EXPORT'::text, 'IMPORT'::text, 'VISUALIZACAO'::text, 'EXECUTE_CALC'::text, 'SIGN'::text, 'STATUS_CHANGE'::text, 'AUTO_PURGE'::text, 'CALCULATE'::text, 'TERMINATION_CALC'::text, 'FOLHA_PROCESS'::text, 'FOLHA_CLOSE'::text, 'FOLHA_REOPEN'::text, 'FOLHA_REPROCESS'::text, 'ENVIO_IA'::text]))",
         "name": "audit_log_acao_check",
         "on_delete": null,
         "on_update": null,
@@ -67921,6 +70040,24 @@
         "ref_table": null,
         "schema": "public",
         "table": "audit_log_unified",
+        "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "dia",
+          "source_table"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (dia, source_table)",
+        "name": "audit_log_unified_falhas_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "audit_log_unified_falhas",
         "type": "PRIMARY KEY",
         "validated": true
       },
@@ -71057,6 +73194,43 @@
         "schema": "public",
         "table": "colaboradores_pin",
         "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "colaborador_id"
+        ],
+        "deferrable": false,
+        "definition": "FOREIGN KEY (colaborador_id) REFERENCES colaboradores(id) ON DELETE CASCADE",
+        "name": "colaboradores_pin_origem_colaborador_id_fkey",
+        "on_delete": "CASCADE",
+        "on_update": "NO ACTION",
+        "ref_columns": [
+          "id"
+        ],
+        "ref_schema": "public",
+        "ref_table": "colaboradores",
+        "schema": "public",
+        "table": "colaboradores_pin_origem",
+        "type": "FOREIGN KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "colaborador_id",
+          "origem"
+        ],
+        "deferrable": false,
+        "definition": "PRIMARY KEY (colaborador_id, origem)",
+        "name": "colaboradores_pin_origem_pkey",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "colaboradores_pin_origem",
+        "type": "PRIMARY KEY",
         "validated": true
       },
       {
@@ -76499,6 +78673,23 @@
       },
       {
         "columns": [
+          "tipo_evento"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (tipo_evento ~ '^S-[0-9]{4}$'::text) NOT VALID",
+        "name": "esocial_eventos_tipo_evento_formato",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "esocial_eventos",
+        "type": "CHECK",
+        "validated": false
+      },
+      {
+        "columns": [
           "empresa_id"
         ],
         "deferrable": false,
@@ -77481,7 +79672,7 @@
           "status"
         ],
         "deferrable": false,
-        "definition": "CHECK (status IS NULL OR (status::text = ANY (ARRAY['pendente'::character varying::text, 'programada'::character varying::text, 'solicitada'::character varying::text, 'em_analise'::character varying::text, 'aprovada'::character varying::text, 'rejeitada'::character varying::text, 'cancelada'::character varying::text, 'agendada'::character varying::text, 'em_gozo'::character varying::text, 'concluida'::character varying::text, 'pendente_aprovacao'::character varying::text, 'vencida'::character varying::text]))) NOT VALID",
+        "definition": "CHECK (status IS NULL OR (status::text = ANY (ARRAY['solicitada'::text, 'em_analise'::text, 'pendente_aprovacao'::text, 'aprovada'::text, 'rejeitada'::text, 'cancelada'::text, 'agendada'::text, 'em_gozo'::text, 'concluida'::text, 'vencida'::text]))) NOT VALID",
         "name": "chk_ferias_status",
         "on_delete": null,
         "on_update": null,
@@ -77637,23 +79828,6 @@
         "table": "ferias",
         "type": "PRIMARY KEY",
         "validated": true
-      },
-      {
-        "columns": [
-          "status"
-        ],
-        "deferrable": false,
-        "definition": "CHECK (status IS NULL OR (status::text = ANY (ARRAY['pendente'::character varying::text, 'programada'::character varying::text, 'solicitada'::character varying::text, 'em_analise'::character varying::text, 'aprovada'::character varying::text, 'rejeitada'::character varying::text, 'cancelada'::character varying::text, 'agendada'::character varying::text, 'em_gozo'::character varying::text, 'concluida'::character varying::text, 'pendente_aprovacao'::character varying::text, 'vencida'::character varying::text]))) NOT VALID",
-        "name": "ferias_status_check",
-        "on_delete": null,
-        "on_update": null,
-        "ref_columns": [],
-        "ref_schema": null,
-        "ref_table": null,
-        "schema": "public",
-        "table": "ferias",
-        "type": "CHECK",
-        "validated": false
       },
       {
         "columns": [
@@ -83184,6 +85358,23 @@
         "schema": "public",
         "table": "pdi_plano_desenvolvimento",
         "type": "PRIMARY KEY",
+        "validated": true
+      },
+      {
+        "columns": [
+          "progresso"
+        ],
+        "deferrable": false,
+        "definition": "CHECK (progresso IS NULL OR progresso >= 0 AND progresso <= 100)",
+        "name": "pdi_plano_desenvolvimento_progresso_check",
+        "on_delete": null,
+        "on_update": null,
+        "ref_columns": [],
+        "ref_schema": null,
+        "ref_table": null,
+        "schema": "public",
+        "table": "pdi_plano_desenvolvimento",
+        "type": "CHECK",
         "validated": true
       },
       {
@@ -92043,6 +94234,46 @@
     "foreign_servers": [],
     "functions": [
       {
+        "args": "_token_row_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [
+            "public.admissao_assinar_contrato",
+            "public.admissao_marcar_documentos",
+            "public.admissao_registrar_documento",
+            "public.admissao_salvar_dados"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "40a564707f2355f0",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "_admissao_consumir_token",
+        "owner": "postgres",
+        "returns": "void",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_token text",
         "callers": {
           "code": [
@@ -92070,10 +94301,10 @@
           "code_total_files": 5,
           "cron": [],
           "db": [
+            "public.admissao_assinar_contrato",
             "public.admissao_marcar_documentos",
             "public.admissao_registrar_documento",
-            "public.admissao_salvar_dados",
-            "public.get_admissao_por_token"
+            "public.admissao_salvar_dados"
           ],
           "triggers": [],
           "views": []
@@ -92083,7 +94314,63 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "d8fa04f5415a468b",
+        "definition_sha": "5340f018586c993c",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "_admissao_token_row",
+        "owner": "postgres",
+        "returns": "admissao_tokens",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "_token text, _exigir_nao_consumido boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "scripts/canonical-invariants.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261002103000_p0_fix_audit_critical_gaps.sql",
+              "hits": 4
+            },
+            {
+              "file": "supabase/migrations/20261005160000_wave7_audit_fixes.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203160000_admissao_documento_path_por_empresa.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.sql",
+              "hits": 6
+            }
+          ],
+          "code_total_files": 5,
+          "cron": [],
+          "db": [
+            "public.admissao_assinar_contrato",
+            "public.admissao_marcar_documentos",
+            "public.admissao_registrar_documento",
+            "public.admissao_salvar_dados"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "bc009fe2695325cd",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -92097,6 +94384,43 @@
         "security_definer": true,
         "strict": false,
         "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261203280000_admissao_tokens_hash_uso_unico.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.admissao_tokens.admissao_tokens_set_hash"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, extensions"
+        ],
+        "definition": null,
+        "definition_sha": "fc62b2c71c099b6a",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "_admissao_tokens_set_hash",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
       },
       {
         "args": "",
@@ -92438,6 +94762,45 @@
               "hits": 1
             },
             {
+              "file": "supabase/migrations/20261204090000_admin_remove_user_role.verify.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Único caminho de remoção de papel em user_roles a partir do bridge (a tabela está na TABLE_DENYLIST). Verifica is_admin(auth.uid()) internamente e impede a remoção do próprio admin e do último admin do sistema — ver achado UI-08 do QA.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "8c1595a311306e27",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "admin_remove_user_role",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_target_user_id uuid, _role app_role",
+        "callers": {
+          "code": [
+            {
+              "file": "src/components/settings/UserRolesTab.tsx",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/admin-usuarios/index.ts",
               "hits": 1
             },
@@ -92477,6 +94840,45 @@
         "volatility": "volatile"
       },
       {
+        "args": "_admissao_id uuid, _tipo text, _nome_arquivo text, _url text, _tamanho_bytes bigint",
+        "callers": {
+          "code": [
+            {
+              "file": "src/components/admissoes/ArquivosAdmissaoLista.tsx",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203160000_admissao_documento_upload_rh.verify.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "7de80f345437b9e4",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "admissao_anexar_documento_rh",
+        "owner": "postgres",
+        "returns": "uuid",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_token text, _assinatura_base64 text, _ip text",
         "callers": {
           "code": [
@@ -92501,10 +94903,10 @@
         },
         "comment": null,
         "config": [
-          "search_path=pg_catalog, public"
+          "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "79070633c19caaab",
+        "definition_sha": "26a64a17fcd69d37",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -92539,7 +94941,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "689a29883789b492",
+        "definition_sha": "c42e7ae30e59c0d2",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -92578,7 +94980,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "ca033d75afac5ef1",
+        "definition_sha": "9f017df119cd6b26",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -92613,7 +95015,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "237d0c556c33b1df",
+        "definition_sha": "dd96c7ee2f3b4ced",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -95465,7 +97867,8 @@
           "code_total_files": 6,
           "cron": [],
           "db": [
-            "public.decrypt_dados_bancarios_tenant"
+            "public.decrypt_dados_bancarios_tenant",
+            "public.whatsapp_config_chave"
           ],
           "triggers": [],
           "views": []
@@ -97025,6 +99428,49 @@
         "volatility": "immutable"
       },
       {
+        "args": "p_competencia text",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261128140000_folha_automatica_parametros.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261128140000_folha_automatica_parametros.verify.sql",
+              "hits": 3
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "E-FLX-26b: empresas ativas com os parametros folha.dia_fechamento/dia_pagamento/calculo_automatico resolvidos. Consumida por processar-agendamentos (folha automatica). Somente leitura.",
+        "config": [
+          "search_path=pg_catalog, public"
+        ],
+        "definition": null,
+        "definition_sha": "f8de1278ddc786d7",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "empresas_folha_automatica",
+        "owner": "postgres",
+        "returns": "TABLE(empresa_id uuid, empresa_nome text, dia_fechamento text, dia_pagamento text, calculo_automatico text)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "",
         "callers": {
           "code": [
@@ -97102,7 +99548,8 @@
           "cron": [],
           "db": [
             "public.encrypt_contas_bancarias_fields",
-            "public.encrypt_pix_itens_fields"
+            "public.encrypt_pix_itens_fields",
+            "public.salvar_whatsapp_config"
           ],
           "triggers": [],
           "views": []
@@ -99429,7 +101876,7 @@
           "search_path=pg_catalog, public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "3a56b2b70780f447",
+        "definition_sha": "db795221a081e5a0",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -99850,12 +102297,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": null,
+        "comment": "Portal publico de contratacao. Casa por sha256 do token (ou pelo valor em claro, em linhas legadas). O token nunca volta no payload.",
         "config": [
-          "search_path=pg_catalog, public"
+          "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "866a790b3ff18f9b",
+        "definition_sha": "446a0850434a6746",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -99864,7 +102311,7 @@
         "leakproof": false,
         "name": "get_admissao_por_token",
         "owner": "postgres",
-        "returns": "TABLE(token_row admissao_tokens, admissao jsonb)",
+        "returns": "TABLE(token_row jsonb, admissao jsonb)",
         "schema": "public",
         "security_definer": true,
         "strict": false,
@@ -100794,7 +103241,8 @@
             "public.rejeitar_despesa",
             "public.situacao_aprovacao",
             "public.sugerir_proxima_medida",
-            "public.validar_potencial_avaliacao"
+            "public.validar_potencial_avaliacao",
+            "public.verificar_pin_quiosque"
           ],
           "triggers": [],
           "views": []
@@ -101835,6 +104283,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/metabase-embed/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/metricas/index.ts",
               "hits": 1
             },
@@ -101917,18 +104369,15 @@
             {
               "file": "supabase/migrations/20260711145433_9ec8a43a-f6a7-47f9-a876-6c6788f8701d.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260713125122_10586a25-75f3-4d51-a949-e4a59fded62e.sql",
-              "hits": 2
             }
           ],
-          "code_total_files": 82,
+          "code_total_files": 83,
           "cron": [],
           "db": [
             "public.admin_associar_usuario_empresa",
             "public.admin_list_profiles",
             "public.admin_list_user_roles",
+            "public.admin_remove_user_role",
             "public.admin_set_user_role",
             "public.anonimizar_dados_pessoais",
             "public.assinar_desligamento",
@@ -102480,6 +104929,46 @@
         "volatility": "volatile"
       },
       {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20260719160000_security_hardening_audit_retention.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203300000_auditoria_logs_mascarar_pii.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.audit_log.trg_audit_log_mask_sensitive",
+            "public.auditoria_logs.trg_auditoria_logs_mask_sensitive"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": null,
+        "definition": null,
+        "definition_sha": "b495e004690df59e",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "mask_sensitive_audit_data",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "sql_b64 text, lim integer, allow_all_rows boolean",
         "callers": {
           "code": [
@@ -102776,7 +105265,7 @@
           "search_path=pg_catalog, public, extensions"
         ],
         "definition": null,
-        "definition_sha": "1aee72327b367fae",
+        "definition_sha": "ebc6f3c4176750ac",
         "execute_api_roles": "anon, authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -103157,7 +105646,7 @@
           "search_path=pg_catalog, public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "bb57994585e1105c",
+        "definition_sha": "5ea87bb78df411a6",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -104393,11 +106882,14 @@
             "public.pcs_pode_gerir_plano",
             "public.processar_ajuste_aprovado",
             "public.registrar_batida_ponto",
-            "public.reprocessar_ponto_relogio"
+            "public.reprocessar_ponto_relogio",
+            "public.rpc_colaboradores_rh",
+            "public.salvar_whatsapp_config"
           ],
           "triggers": [],
           "views": [
-            "public.contas_bancarias_decrypted"
+            "public.contas_bancarias_decrypted",
+            "public.v_colaboradores_pii_projetada"
           ]
         },
         "comment": null,
@@ -104784,6 +107276,53 @@
         "volatility": "immutable"
       },
       {
+        "args": "_empresa_id uuid, _limite integer",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/ingest-ponto-rep/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261123090000_ponto_rep_converter_batidas.verify.sql",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203260000_ponto_rep_processar_dias_por_empresa.sql",
+              "hits": 8
+            },
+            {
+              "file": "supabase/migrations/20261203260000_ponto_rep_processar_dias_por_empresa.verify.sql",
+              "hits": 2
+            }
+          ],
+          "code_total_files": 4,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "Converte os dias de ponto pendentes DE UMA EMPRESA. QA-035: o filtro de tenant é obrigatório — a versão anterior drenava a fila global.",
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "e80f7d255b7a1268",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "ponto_rep_processar_dias",
+        "owner": "postgres",
+        "returns": "TABLE(processados integer, batidas integer, com_erro integer)",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
         "args": "_limite integer",
         "callers": {
           "code": [
@@ -104815,7 +107354,7 @@
           "search_path=public, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "60a8187fef3530ae",
+        "definition_sha": "badd7a65080fc886",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -104826,7 +107365,7 @@
         "owner": "postgres",
         "returns": "TABLE(processados integer, batidas integer, com_erro integer)",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -105267,7 +107806,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "7ce0d7b190272d3f",
+        "definition_sha": "578055e3c74aad05",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -107564,6 +110103,57 @@
         "volatility": "stable"
       },
       {
+        "args": "_empresa_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "src/components/ui/command-palette.tsx",
+              "hits": 1
+            },
+            {
+              "file": "src/hooks/useImportacaoColaboradores.ts",
+              "hits": 1
+            },
+            {
+              "file": "src/services/calculoBeneficiosService.ts",
+              "hits": 1
+            },
+            {
+              "file": "src/services/folha/provisoesService.ts",
+              "hits": 1
+            },
+            {
+              "file": "src/services/folhaPagamentoService.ts",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 5,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": "QA-052: colaboradores da empresa com CPF/PIS/salario REAIS, so para quem pode gerir o RH da empresa. Para qualquer outro papel use v_colaboradores_pii_projetada, que entrega os valores mascarados.",
+        "config": [
+          "search_path=public"
+        ],
+        "definition": null,
+        "definition_sha": "f0f8a999c7147087",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "rpc_colaboradores_rh",
+        "owner": "postgres",
+        "returns": "SETOF colaboradores",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
         "args": "p_dry_run boolean",
         "callers": {
           "code": [
@@ -107642,6 +110232,47 @@
         "returns": "SETOF text",
         "schema": "public",
         "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "_empresa_id uuid, _instancia_url text, _instancia_nome text, _api_key text, _habilitado boolean, _notificar_ponto boolean, _notificar_ferias boolean, _notificar_holerite boolean",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/whatsapp-config/index.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql",
+              "hits": 4
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [
+            "public.whatsapp_config_protege_segredo"
+          ],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "74f0079098bfd7ce",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "salvar_whatsapp_config",
+        "owner": "postgres",
+        "returns": "boolean",
+        "schema": "public",
+        "security_definer": true,
         "strict": false,
         "volatility": "volatile"
       },
@@ -108379,7 +111010,7 @@
           "search_path=pg_catalog, public, extensions, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "9ecc6910fb27e197",
+        "definition_sha": "808cbfd89e5645f5",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -108390,7 +111021,7 @@
         "owner": "postgres",
         "returns": "boolean",
         "schema": "public",
-        "security_definer": false,
+        "security_definer": true,
         "strict": false,
         "volatility": "stable"
       },
@@ -108787,12 +111418,12 @@
           "triggers": [],
           "views": []
         },
-        "comment": "Extrai o admissao_id de um caminho de storage no formato admissao_<uuid>/... e devolve NULL (negando, sem erro) em qualquer outro formato.",
+        "comment": "Extrai o admissao_id de um caminho de storage: admissao_<uuid>/... (legado) ou <empresa_id>/admissao/<uuid>/... (vigente). Devolve NULL (negando, sem erro) em qualquer outro formato.",
         "config": [
           "search_path=public, pg_catalog"
         ],
         "definition": null,
-        "definition_sha": "b8298bbee06f59d4",
+        "definition_sha": "4d407d0f3292c362",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -110508,6 +113139,10 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/metabase-embed/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/functions/metricas/index.ts",
               "hits": 1
             },
@@ -110606,15 +113241,12 @@
             {
               "file": "supabase/migrations/20260912204000_p1_admission_esocial_claim.sql",
               "hits": 1
-            },
-            {
-              "file": "supabase/migrations/20260925130000_storage_documentos_delete_tenant_scope.sql",
-              "hits": 1
             }
           ],
-          "code_total_files": 44,
+          "code_total_files": 45,
           "cron": [],
           "db": [
+            "public.admissao_anexar_documento_rh",
             "public.contrato_gerar_token_assinatura",
             "public.contrato_montar_variaveis",
             "public.contrato_resolver_template",
@@ -111021,7 +113653,7 @@
           "search_path=public"
         ],
         "definition": null,
-        "definition_sha": "2e160c8cdd281b13",
+        "definition_sha": "9b05e15003514cf4",
         "execute_api_roles": "service_role",
         "execute_public": false,
         "is_trigger_fn": true,
@@ -111192,7 +113824,7 @@
           "search_path=pg_catalog, public, extensions, pg_temp"
         ],
         "definition": null,
-        "definition_sha": "b2fafbedb87ddec1",
+        "definition_sha": "5121df886b4a1be3",
         "execute_api_roles": "authenticated, service_role",
         "execute_public": false,
         "is_trigger_fn": false,
@@ -111440,6 +114072,125 @@
         "security_definer": true,
         "strict": false,
         "volatility": "volatile"
+      },
+      {
+        "args": "_empresa_id uuid",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/functions/_shared/outboundDelivery.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 2,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "a0387f4aa73bbf64",
+        "execute_api_roles": "service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "whatsapp_config_chave",
+        "owner": "postgres",
+        "returns": "text",
+        "schema": "public",
+        "security_definer": true,
+        "strict": false,
+        "volatility": "stable"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 1,
+          "cron": [],
+          "db": [],
+          "triggers": [
+            "public.whatsapp_config.whatsapp_config_protege_segredo"
+          ],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "5b4b2d24b471e5ed",
+        "execute_api_roles": "anon, authenticated, service_role",
+        "execute_public": true,
+        "is_trigger_fn": true,
+        "kind": "function",
+        "language": "plpgsql",
+        "leakproof": false,
+        "name": "whatsapp_config_protege_segredo",
+        "owner": "postgres",
+        "returns": "trigger",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "volatile"
+      },
+      {
+        "args": "",
+        "callers": {
+          "code": [
+            {
+              "file": "src/services/whatsappService.ts",
+              "hits": 1
+            },
+            {
+              "file": "supabase/functions/whatsapp-config/index.ts",
+              "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261203290000_whatsapp_config_api_key_cifrada.sql",
+              "hits": 1
+            }
+          ],
+          "code_total_files": 3,
+          "cron": [],
+          "db": [],
+          "triggers": [],
+          "views": []
+        },
+        "comment": null,
+        "config": [
+          "search_path=public, pg_temp"
+        ],
+        "definition": null,
+        "definition_sha": "af9f9783bfc75d04",
+        "execute_api_roles": "authenticated, service_role",
+        "execute_public": false,
+        "is_trigger_fn": false,
+        "kind": "function",
+        "language": "sql",
+        "leakproof": false,
+        "name": "whatsapp_config_publica",
+        "owner": "postgres",
+        "returns": "TABLE(id uuid, empresa_id uuid, instancia_url text, instancia_nome text, status text, notificar_ponto boolean, notificar_ferias boolean, notificar_holerite boolean, chave_configurada boolean, updated_at timestamp with time zone)",
+        "schema": "public",
+        "security_definer": false,
+        "strict": false,
+        "volatility": "stable"
       }
     ],
     "grants": {
@@ -111653,6 +114404,76 @@
           "privileges": "SELECT",
           "schema": "public",
           "table": "ponto_rep_funcionarios"
+        },
+        {
+          "column": "created_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "whatsapp_config"
+        },
+        {
+          "column": "empresa_id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "whatsapp_config"
+        },
+        {
+          "column": "id",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "whatsapp_config"
+        },
+        {
+          "column": "instancia_nome",
+          "grantee": "authenticated",
+          "privileges": "SELECT, UPDATE",
+          "schema": "public",
+          "table": "whatsapp_config"
+        },
+        {
+          "column": "instancia_url",
+          "grantee": "authenticated",
+          "privileges": "SELECT, UPDATE",
+          "schema": "public",
+          "table": "whatsapp_config"
+        },
+        {
+          "column": "notificar_ferias",
+          "grantee": "authenticated",
+          "privileges": "SELECT, UPDATE",
+          "schema": "public",
+          "table": "whatsapp_config"
+        },
+        {
+          "column": "notificar_holerite",
+          "grantee": "authenticated",
+          "privileges": "SELECT, UPDATE",
+          "schema": "public",
+          "table": "whatsapp_config"
+        },
+        {
+          "column": "notificar_ponto",
+          "grantee": "authenticated",
+          "privileges": "SELECT, UPDATE",
+          "schema": "public",
+          "table": "whatsapp_config"
+        },
+        {
+          "column": "status",
+          "grantee": "authenticated",
+          "privileges": "SELECT, UPDATE",
+          "schema": "public",
+          "table": "whatsapp_config"
+        },
+        {
+          "column": "updated_at",
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "whatsapp_config"
         }
       ],
       "default_privileges": [
@@ -112677,6 +115498,24 @@
           "table": "audit_log_unified_archive"
         },
         {
+          "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "audit_log_unified_falhas"
+        },
+        {
+          "grantee": "dp_mcp_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "audit_log_unified_falhas"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "audit_log_unified_falhas"
+        },
+        {
           "grantee": "anon",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
@@ -113781,18 +116620,6 @@
           "table": "colaboradores"
         },
         {
-          "grantee": "anon",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "colaboradores_pin"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
-          "schema": "public",
-          "table": "colaboradores_pin"
-        },
-        {
           "grantee": "dp_mcp_role",
           "privileges": "SELECT",
           "schema": "public",
@@ -113803,6 +116630,18 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "colaboradores_pin"
+        },
+        {
+          "grantee": "dp_mcp_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "colaboradores_pin_origem"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "colaboradores_pin_origem"
         },
         {
           "grantee": "anon",
@@ -114957,12 +117796,6 @@
           "table": "dp_audit_log"
         },
         {
-          "grantee": "authenticated",
-          "privileges": "MAINTAIN, SELECT",
-          "schema": "public",
-          "table": "dp_audit_log_2026_07"
-        },
-        {
           "grantee": "dp_mcp_role",
           "privileges": "SELECT",
           "schema": "public",
@@ -114973,12 +117806,6 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "dp_audit_log_2026_07"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "MAINTAIN, SELECT",
-          "schema": "public",
-          "table": "dp_audit_log_2026_08"
         },
         {
           "grantee": "dp_mcp_role",
@@ -114993,12 +117820,6 @@
           "table": "dp_audit_log_2026_08"
         },
         {
-          "grantee": "authenticated",
-          "privileges": "MAINTAIN, SELECT",
-          "schema": "public",
-          "table": "dp_audit_log_2026_09"
-        },
-        {
           "grantee": "dp_mcp_role",
           "privileges": "SELECT",
           "schema": "public",
@@ -115009,12 +117830,6 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "dp_audit_log_2026_09"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "MAINTAIN, SELECT",
-          "schema": "public",
-          "table": "dp_audit_log_2026_10"
         },
         {
           "grantee": "dp_mcp_role",
@@ -115029,12 +117844,6 @@
           "table": "dp_audit_log_2026_10"
         },
         {
-          "grantee": "authenticated",
-          "privileges": "MAINTAIN, SELECT",
-          "schema": "public",
-          "table": "dp_audit_log_2026_11"
-        },
-        {
           "grantee": "dp_mcp_role",
           "privileges": "SELECT",
           "schema": "public",
@@ -115045,12 +117854,6 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "dp_audit_log_2026_11"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "MAINTAIN, SELECT",
-          "schema": "public",
-          "table": "dp_audit_log_2026_12"
         },
         {
           "grantee": "dp_mcp_role",
@@ -115105,12 +117908,6 @@
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "dp_audit_log_colaborador"
-        },
-        {
-          "grantee": "authenticated",
-          "privileges": "MAINTAIN, SELECT",
-          "schema": "public",
-          "table": "dp_audit_log_default"
         },
         {
           "grantee": "dp_mcp_role",
@@ -117292,13 +120089,13 @@
         },
         {
           "grantee": "anon",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "login_attempts"
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "login_attempts"
         },
@@ -119380,13 +122177,13 @@
         },
         {
           "grantee": "anon",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "rate_limit_logs"
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "rate_limit_logs"
         },
@@ -121168,6 +123965,24 @@
         },
         {
           "grantee": "authenticated",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "v_colaboradores_pii_projetada"
+        },
+        {
+          "grantee": "dp_mcp_role",
+          "privileges": "SELECT",
+          "schema": "public",
+          "table": "v_colaboradores_pii_projetada"
+        },
+        {
+          "grantee": "service_role",
+          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "schema": "public",
+          "table": "v_colaboradores_pii_projetada"
+        },
+        {
+          "grantee": "authenticated",
           "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
           "schema": "public",
           "table": "v_contrato_token_timeline"
@@ -122254,7 +125069,7 @@
         },
         {
           "grantee": "authenticated",
-          "privileges": "DELETE, INSERT, MAINTAIN, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE",
+          "privileges": "DELETE, MAINTAIN, REFERENCES, TRIGGER, TRUNCATE",
           "schema": "public",
           "table": "whatsapp_config"
         },
@@ -122646,6 +125461,20 @@
         "method": "btree",
         "name": "admissao_tokens_pkey",
         "predicate": null,
+        "schema": "public",
+        "table": "admissao_tokens"
+      },
+      {
+        "columns": [
+          "token_hash"
+        ],
+        "definition": "CREATE UNIQUE INDEX admissao_tokens_token_hash_uidx ON public.admissao_tokens USING btree (token_hash) WHERE (token_hash IS NOT NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "admissao_tokens_token_hash_uidx",
+        "predicate": "(token_hash IS NOT NULL)",
         "schema": "public",
         "table": "admissao_tokens"
       },
@@ -123707,6 +126536,21 @@
         "predicate": null,
         "schema": "public",
         "table": "audit_log_unified_archive"
+      },
+      {
+        "columns": [
+          "dia",
+          "source_table"
+        ],
+        "definition": "CREATE UNIQUE INDEX audit_log_unified_falhas_pkey ON public.audit_log_unified_falhas USING btree (dia, source_table)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "audit_log_unified_falhas_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "audit_log_unified_falhas"
       },
       {
         "columns": [
@@ -126470,6 +129314,21 @@
         "predicate": null,
         "schema": "public",
         "table": "colaboradores_pin"
+      },
+      {
+        "columns": [
+          "colaborador_id",
+          "origem"
+        ],
+        "definition": "CREATE UNIQUE INDEX colaboradores_pin_origem_pkey ON public.colaboradores_pin_origem USING btree (colaborador_id, origem)",
+        "is_primary": true,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "colaboradores_pin_origem_pkey",
+        "predicate": null,
+        "schema": "public",
+        "table": "colaboradores_pin_origem"
       },
       {
         "columns": [
@@ -136985,6 +139844,21 @@
       },
       {
         "columns": [
+          "empresa_id",
+          "data"
+        ],
+        "definition": "CREATE INDEX idx_ponto_rep_dias_empresa_pendentes ON public.ponto_rep_dias USING btree (empresa_id, data) WHERE (processado_em IS NULL)",
+        "is_primary": false,
+        "is_unique": false,
+        "is_valid": true,
+        "method": "btree",
+        "name": "idx_ponto_rep_dias_empresa_pendentes",
+        "predicate": "(processado_em IS NULL)",
+        "schema": "public",
+        "table": "ponto_rep_dias"
+      },
+      {
+        "columns": [
           "lote_id"
         ],
         "definition": "CREATE INDEX idx_ponto_rep_dias_lote_id ON public.ponto_rep_dias USING btree (lote_id)",
@@ -142465,6 +145339,12 @@
       {
         "code": "rls_no_policies",
         "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
+        "object": "public.colaboradores_pin_origem",
+        "severity": "MÉDIA"
+      },
+      {
+        "code": "rls_no_policies",
+        "detail": "RLS ligado sem policies: inacessível via API (só service_role).",
         "object": "public.medidas_ciencia_tokens",
         "severity": "MÉDIA"
       },
@@ -142808,6 +145688,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.audit_log_unified_archive.Admins podem ler audit archive",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.audit_log_unified_falhas.Admins leem falhas do encaminhamento de auditoria",
         "severity": "BAIXA"
       },
       {
@@ -143161,7 +146047,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.colaboradores.Colaborador vê o próprio cadastro",
+        "object": "public.colaboradores.colaboradores_self_read",
         "severity": "BAIXA"
       },
       {
@@ -143629,7 +146515,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.esocial_transmissao_logs.Gestores e RH podem ver logs de transmissão",
+        "object": "public.esocial_transmissao_logs.esocial_transmissao_logs_select",
         "severity": "BAIXA"
       },
       {
@@ -143779,7 +146665,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.fgts_digital_logs.Gestores veem logs FGTS",
+        "object": "public.fgts_digital_logs.fgts_digital_logs_select",
         "severity": "BAIXA"
       },
       {
@@ -144019,12 +146905,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.login_attempts.System can insert login attempts",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.login_rate_limits.Admins can manage rate limits",
         "severity": "BAIXA"
       },
@@ -144049,12 +146929,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.logs_sistema.Admins can see all logs",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.logs_sistema.Apenas administradores veem logs do sistema",
         "severity": "BAIXA"
       },
@@ -144062,6 +146936,12 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.logs_sistema.Users can insert their own logs",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "public.logs_sistema.admin_select_logs",
         "severity": "BAIXA"
       },
       {
@@ -144445,12 +147325,6 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.ponto_espelhos_assinados.Colaboradores podem ver seus próprios espelhos",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.ponto_espelhos_papel.ponto_espelhos_papel_delete_rh",
         "severity": "BAIXA"
       },
@@ -144763,19 +147637,13 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.rate_limit_logs.System can insert rate limit logs",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "public.recargas_vale.tenant_recargas_vale",
         "severity": "BAIXA"
       },
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.recrutamento_agendamentos.Gestores veem seus agendamentos",
+        "object": "public.recrutamento_agendamentos.recrutamento_agendamentos_select",
         "severity": "BAIXA"
       },
       {
@@ -145021,19 +147889,19 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.sst_extintores.Users manage extintores from their empresa",
+        "object": "public.sst_extintores.sst_extintores_select",
         "severity": "BAIXA"
       },
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.sst_extintores_inspecoes.Users manage inspecoes from their empresa",
+        "object": "public.sst_extintores_inspecoes.sst_extintores_inspecoes_select",
         "severity": "BAIXA"
       },
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.sst_incidentes.Gestores e RH gerenciam incidentes",
+        "object": "public.sst_incidentes.sst_incidentes_select",
         "severity": "BAIXA"
       },
       {
@@ -145063,7 +147931,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.sst_programas.Gestores veem programas de SST",
+        "object": "public.sst_programas.sst_programas_select",
         "severity": "BAIXA"
       },
       {
@@ -145093,7 +147961,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.sst_riscos_ambientais.Acesso aos riscos da empresa",
+        "object": "public.sst_riscos_ambientais.sst_riscos_ambientais_select",
         "severity": "BAIXA"
       },
       {
@@ -145177,13 +148045,7 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.treinamento_certificados.Colaboradores veem seus próprios certificados",
-        "severity": "BAIXA"
-      },
-      {
-        "code": "policy_auth_fn_not_wrapped",
-        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.treinamento_certificados.RH e Gestores veem todos os certificados",
+        "object": "public.treinamento_certificados.treinamento_certificados_select",
         "severity": "BAIXA"
       },
       {
@@ -145423,13 +148285,13 @@
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.whatsapp_mensagens_logs.Gestores veem logs de mensagens WhatsApp",
+        "object": "public.whatsapp_mensagens_logs.whatsapp_mensagens_logs_select",
         "severity": "BAIXA"
       },
       {
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
-        "object": "public.whatsapp_templates.Gestores veem templates WhatsApp",
+        "object": "public.whatsapp_templates.whatsapp_templates_select",
         "severity": "BAIXA"
       },
       {
@@ -145520,6 +148382,72 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "storage.objects.afastamentos_update_authenticated",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.assinaturas_delete_gestor",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.assinaturas_insert_empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.assinaturas_select_empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.contratacao_delete_gestor",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.contratacao_insert_empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.contratacao_select_empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.contratacao_update_empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.curriculos_delete_empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.curriculos_insert_empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.curriculos_select_empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.curriculos_update_empresa",
         "severity": "BAIXA"
       },
       {
@@ -145646,6 +148574,18 @@
         "code": "policy_auth_fn_not_wrapped",
         "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
         "object": "storage.objects.pol_ponto_biometria_insert_tenant",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.ponto_biometria_insert_empresa",
+        "severity": "BAIXA"
+      },
+      {
+        "code": "policy_auth_fn_not_wrapped",
+        "detail": "Policy chama auth.uid()/jwt() sem `(select ...)`: é reavaliada por linha; envolva em subselect.",
+        "object": "storage.objects.ponto_biometria_select_proprio_ou_empresa",
         "severity": "BAIXA"
       },
       {
@@ -151727,6 +154667,19 @@
         "with_check": "(admissao_id IN ( SELECT admissoes.id\n   FROM admissoes\n  WHERE (admissoes.empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))))"
       },
       {
+        "cmd": "SELECT",
+        "name": "anon_select_own_token_via_header",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "anon",
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "admissao_tokens",
+        "using": "(token_hash = encode(extensions.digest(COALESCE(((current_setting('request.headers'::text, true))::jsonb ->> 'x-admissao-token'::text), ''::text), 'sha256'::text), 'hex'::text))",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "Admissoes scoped by empresa",
         "permissive": "PERMISSIVE",
@@ -152011,6 +154964,18 @@
         ],
         "schema": "public",
         "table": "audit_log_unified_archive",
+        "using": "has_role(auth.uid(), 'admin'::app_role)",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "Admins leem falhas do encaminhamento de auditoria",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "audit_log_unified_falhas",
         "using": "has_role(auth.uid(), 'admin'::app_role)",
         "with_check": null
       },
@@ -152915,18 +155880,6 @@
         "with_check": "rls_tenant_or_admin(empresa_id)"
       },
       {
-        "cmd": "SELECT",
-        "name": "Colaborador vê o próprio cadastro",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "colaboradores",
-        "using": "(user_id = auth.uid())",
-        "with_check": null
-      },
-      {
         "cmd": "ALL",
         "name": "colaboradores_rh_manage",
         "permissive": "PERMISSIVE",
@@ -152940,14 +155893,26 @@
       },
       {
         "cmd": "SELECT",
-        "name": "colaboradores_tenant_read",
+        "name": "colaboradores_self_read",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "colaboradores",
-        "using": "pertence_a_empresa(empresa_id)",
+        "using": "(user_id = auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "SELECT",
+        "name": "colaboradores_time_read",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "colaboradores",
+        "using": "(pode_gerir_rh(empresa_id) OR pode_gerir_pessoas(empresa_id))",
         "with_check": null
       },
       {
@@ -154367,16 +157332,52 @@
         "with_check": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))"
       },
       {
-        "cmd": "SELECT",
-        "name": "Gestores e RH podem ver logs de transmissão",
+        "cmd": "DELETE",
+        "name": "esocial_transmissao_logs_delete",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "esocial_transmissao_logs",
-        "using": "(auth.uid() IN ( SELECT user_roles.user_id\n   FROM user_roles\n  WHERE (user_roles.role = ANY (ARRAY['admin'::app_role, 'gestor'::app_role, 'rh'::app_role]))))",
+        "using": "pode_gerir_rh(empresa_id)",
         "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "esocial_transmissao_logs_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "esocial_transmissao_logs",
+        "using": null,
+        "with_check": "pode_gerir_rh(empresa_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "esocial_transmissao_logs_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "esocial_transmissao_logs",
+        "using": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "esocial_transmissao_logs_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "esocial_transmissao_logs",
+        "using": "pode_gerir_rh(empresa_id)",
+        "with_check": "pode_gerir_rh(empresa_id)"
       },
       {
         "cmd": "SELECT",
@@ -154751,16 +157752,52 @@
         "with_check": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))"
       },
       {
-        "cmd": "SELECT",
-        "name": "Gestores veem logs FGTS",
+        "cmd": "DELETE",
+        "name": "fgts_digital_logs_delete",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "fgts_digital_logs",
-        "using": "(auth.uid() IN ( SELECT user_roles.user_id\n   FROM user_roles\n  WHERE (user_roles.role = ANY (ARRAY['admin'::app_role, 'gestor'::app_role]))))",
+        "using": "pode_gerir_rh(empresa_id)",
         "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "fgts_digital_logs_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "fgts_digital_logs",
+        "using": null,
+        "with_check": "pode_gerir_rh(empresa_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "fgts_digital_logs_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "fgts_digital_logs",
+        "using": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "fgts_digital_logs_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "fgts_digital_logs",
+        "using": "pode_gerir_rh(empresa_id)",
+        "with_check": "pode_gerir_rh(empresa_id)"
       },
       {
         "cmd": "SELECT",
@@ -155519,18 +158556,6 @@
         "with_check": null
       },
       {
-        "cmd": "INSERT",
-        "name": "System can insert login attempts",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "login_attempts",
-        "using": null,
-        "with_check": "(auth.uid() IS NOT NULL)"
-      },
-      {
         "cmd": "ALL",
         "name": "login_lockouts_service_role_all",
         "permissive": "PERMISSIVE",
@@ -155592,18 +158617,6 @@
       },
       {
         "cmd": "SELECT",
-        "name": "Admins can see all logs",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "public"
-        ],
-        "schema": "public",
-        "table": "logs_sistema",
-        "using": "(EXISTS ( SELECT 1\n   FROM auth.users\n  WHERE ((users.id = auth.uid()) AND ((users.raw_user_meta_data ->> 'role'::text) = 'admin'::text))))",
-        "with_check": null
-      },
-      {
-        "cmd": "SELECT",
         "name": "Apenas administradores veem logs do sistema",
         "permissive": "PERMISSIVE",
         "roles": [
@@ -155625,6 +158638,30 @@
         "table": "logs_sistema",
         "using": null,
         "with_check": "(auth.uid() = user_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "admin_select_logs",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "logs_sistema",
+        "using": "is_admin(auth.uid())",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "authenticated_insert_logs",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "logs_sistema",
+        "using": null,
+        "with_check": "((empresa_id = ((((current_setting('request.jwt.claims'::text, true))::jsonb -> 'app_metadata'::text) ->> 'empresa_id'::text))::uuid) OR (empresa_id IS NULL))"
       },
       {
         "cmd": "ALL",
@@ -156767,16 +159804,40 @@
         "with_check": null
       },
       {
-        "cmd": "SELECT",
-        "name": "Colaboradores podem ver seus próprios espelhos",
+        "cmd": "INSERT",
+        "name": "ponto_espelhos_assinados_insert",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "ponto_espelhos_assinados",
-        "using": "(auth.uid() = colaborador_id)",
+        "using": null,
+        "with_check": "pode_gerir_rh(empresa_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "ponto_espelhos_assinados_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ponto_espelhos_assinados",
+        "using": "(sou_o_colaborador(colaborador_id) OR pode_gerir_rh(empresa_id))",
         "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "ponto_espelhos_assinados_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "ponto_espelhos_assinados",
+        "using": "pode_gerir_rh(empresa_id)",
+        "with_check": "pode_gerir_rh(empresa_id)"
       },
       {
         "cmd": "DELETE",
@@ -157523,18 +160584,6 @@
         "with_check": null
       },
       {
-        "cmd": "INSERT",
-        "name": "System can insert rate limit logs",
-        "permissive": "PERMISSIVE",
-        "roles": [
-          "authenticated"
-        ],
-        "schema": "public",
-        "table": "rate_limit_logs",
-        "using": null,
-        "with_check": "(auth.uid() IS NOT NULL)"
-      },
-      {
         "cmd": "ALL",
         "name": "rate_limits_deny_all_non_service",
         "permissive": "RESTRICTIVE",
@@ -157607,16 +160656,52 @@
         "with_check": "pode_gerir_rh(empresa_id)"
       },
       {
-        "cmd": "SELECT",
-        "name": "Gestores veem seus agendamentos",
+        "cmd": "DELETE",
+        "name": "recrutamento_agendamentos_delete",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "recrutamento_agendamentos",
-        "using": "(auth.uid() IN ( SELECT user_roles.user_id\n   FROM user_roles\n  WHERE (user_roles.role = ANY (ARRAY['admin'::app_role, 'rh'::app_role, 'gestor'::app_role]))))",
+        "using": "pode_gerir_rh(empresa_id)",
         "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "recrutamento_agendamentos_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "recrutamento_agendamentos",
+        "using": null,
+        "with_check": "pode_gerir_rh(empresa_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "recrutamento_agendamentos_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "recrutamento_agendamentos",
+        "using": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "recrutamento_agendamentos_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "recrutamento_agendamentos",
+        "using": "pode_gerir_rh(empresa_id)",
+        "with_check": "pode_gerir_rh(empresa_id)"
       },
       {
         "cmd": "ALL",
@@ -158279,40 +161364,148 @@
         "with_check": null
       },
       {
-        "cmd": "ALL",
-        "name": "Users manage extintores from their empresa",
+        "cmd": "DELETE",
+        "name": "sst_extintores_delete",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "sst_extintores",
-        "using": "(empresa_id IN ( SELECT user_empresas.empresa_id\n   FROM user_empresas\n  WHERE (user_empresas.user_id = auth.uid())))",
-        "with_check": "(empresa_id IN ( SELECT user_empresas.empresa_id\n   FROM user_empresas\n  WHERE (user_empresas.user_id = auth.uid())))"
+        "using": "pode_gerir_pessoas(empresa_id)",
+        "with_check": null
       },
       {
-        "cmd": "ALL",
-        "name": "Users manage inspecoes from their empresa",
+        "cmd": "INSERT",
+        "name": "sst_extintores_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_extintores",
+        "using": null,
+        "with_check": "pode_gerir_pessoas(empresa_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "sst_extintores_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_extintores",
+        "using": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "sst_extintores_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_extintores",
+        "using": "pode_gerir_pessoas(empresa_id)",
+        "with_check": "pode_gerir_pessoas(empresa_id)"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "sst_extintores_inspecoes_delete",
         "permissive": "PERMISSIVE",
         "roles": [
           "authenticated"
         ],
         "schema": "public",
         "table": "sst_extintores_inspecoes",
-        "using": "(empresa_id IN ( SELECT user_empresas.empresa_id\n   FROM user_empresas\n  WHERE (user_empresas.user_id = auth.uid())))",
-        "with_check": "(empresa_id IN ( SELECT user_empresas.empresa_id\n   FROM user_empresas\n  WHERE (user_empresas.user_id = auth.uid())))"
+        "using": "pode_gerir_pessoas(empresa_id)",
+        "with_check": null
       },
       {
-        "cmd": "ALL",
-        "name": "Gestores e RH gerenciam incidentes",
+        "cmd": "INSERT",
+        "name": "sst_extintores_inspecoes_insert",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_extintores_inspecoes",
+        "using": null,
+        "with_check": "pode_gerir_pessoas(empresa_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "sst_extintores_inspecoes_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_extintores_inspecoes",
+        "using": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "sst_extintores_inspecoes_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_extintores_inspecoes",
+        "using": "pode_gerir_pessoas(empresa_id)",
+        "with_check": "pode_gerir_pessoas(empresa_id)"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "sst_incidentes_delete",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
         ],
         "schema": "public",
         "table": "sst_incidentes",
-        "using": "(auth.uid() IN ( SELECT user_roles.user_id\n   FROM user_roles\n  WHERE (user_roles.role = ANY (ARRAY['admin'::app_role, 'rh'::app_role, 'gestor'::app_role]))))",
+        "using": "pode_gerir_pessoas(empresa_id)",
         "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "sst_incidentes_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_incidentes",
+        "using": null,
+        "with_check": "pode_gerir_pessoas(empresa_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "sst_incidentes_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_incidentes",
+        "using": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "sst_incidentes_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_incidentes",
+        "using": "pode_gerir_pessoas(empresa_id)",
+        "with_check": "pode_gerir_pessoas(empresa_id)"
       },
       {
         "cmd": "ALL",
@@ -158363,16 +161556,52 @@
         "with_check": null
       },
       {
-        "cmd": "SELECT",
-        "name": "Gestores veem programas de SST",
+        "cmd": "DELETE",
+        "name": "sst_programas_delete",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "sst_programas",
-        "using": "(auth.uid() IN ( SELECT user_roles.user_id\n   FROM user_roles\n  WHERE (user_roles.role = ANY (ARRAY['admin'::app_role, 'rh'::app_role, 'gestor'::app_role]))))",
+        "using": "pode_gerir_rh(empresa_id)",
         "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "sst_programas_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_programas",
+        "using": null,
+        "with_check": "pode_gerir_rh(empresa_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "sst_programas_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_programas",
+        "using": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "sst_programas_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_programas",
+        "using": "pode_gerir_rh(empresa_id)",
+        "with_check": "pode_gerir_rh(empresa_id)"
       },
       {
         "cmd": "INSERT",
@@ -158435,16 +161664,52 @@
         "with_check": null
       },
       {
-        "cmd": "SELECT",
-        "name": "Acesso aos riscos da empresa",
+        "cmd": "DELETE",
+        "name": "sst_riscos_ambientais_delete",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "sst_riscos_ambientais",
-        "using": "(auth.uid() IN ( SELECT user_roles.user_id\n   FROM user_roles\n  WHERE (user_roles.role = ANY (ARRAY['admin'::app_role, 'rh'::app_role, 'gestor'::app_role]))))",
+        "using": "pode_gerir_rh(empresa_id)",
         "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "sst_riscos_ambientais_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_riscos_ambientais",
+        "using": null,
+        "with_check": "pode_gerir_rh(empresa_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "sst_riscos_ambientais_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_riscos_ambientais",
+        "using": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "sst_riscos_ambientais_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "sst_riscos_ambientais",
+        "using": "pode_gerir_rh(empresa_id)",
+        "with_check": "pode_gerir_rh(empresa_id)"
       },
       {
         "cmd": "ALL",
@@ -158759,28 +162024,52 @@
         "with_check": "(colaborador_id IN ( SELECT colaboradores.id\n   FROM colaboradores\n  WHERE (colaboradores.empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))))"
       },
       {
-        "cmd": "SELECT",
-        "name": "Colaboradores veem seus próprios certificados",
+        "cmd": "DELETE",
+        "name": "treinamento_certificados_delete",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "treinamento_certificados",
-        "using": "(auth.uid() = ( SELECT profiles.user_id\n   FROM profiles\n  WHERE (profiles.id = treinamento_certificados.colaborador_id)))",
+        "using": "pode_gerir_rh(empresa_id)",
         "with_check": null
       },
       {
-        "cmd": "SELECT",
-        "name": "RH e Gestores veem todos os certificados",
+        "cmd": "INSERT",
+        "name": "treinamento_certificados_insert",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "treinamento_certificados",
-        "using": "(auth.uid() IN ( SELECT user_roles.user_id\n   FROM user_roles\n  WHERE (user_roles.role = ANY (ARRAY['admin'::app_role, 'rh'::app_role, 'gestor'::app_role]))))",
+        "using": null,
+        "with_check": "pode_gerir_rh(empresa_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "treinamento_certificados_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "treinamento_certificados",
+        "using": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))",
         "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "treinamento_certificados_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "treinamento_certificados",
+        "using": "pode_gerir_rh(empresa_id)",
+        "with_check": "pode_gerir_rh(empresa_id)"
       },
       {
         "cmd": "ALL",
@@ -159347,28 +162636,100 @@
         "with_check": "pode_gerir_rh(empresa_id)"
       },
       {
-        "cmd": "SELECT",
-        "name": "Gestores veem logs de mensagens WhatsApp",
+        "cmd": "DELETE",
+        "name": "whatsapp_mensagens_logs_delete",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
         ],
         "schema": "public",
         "table": "whatsapp_mensagens_logs",
-        "using": "(auth.uid() IN ( SELECT user_roles.user_id\n   FROM user_roles\n  WHERE (user_roles.role = ANY (ARRAY['admin'::app_role, 'gestor'::app_role, 'rh'::app_role]))))",
+        "using": "pode_gerir_rh(empresa_id)",
         "with_check": null
       },
       {
-        "cmd": "SELECT",
-        "name": "Gestores veem templates WhatsApp",
+        "cmd": "INSERT",
+        "name": "whatsapp_mensagens_logs_insert",
         "permissive": "PERMISSIVE",
         "roles": [
-          "public"
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "whatsapp_mensagens_logs",
+        "using": null,
+        "with_check": "pode_gerir_rh(empresa_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "whatsapp_mensagens_logs_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "whatsapp_mensagens_logs",
+        "using": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "whatsapp_mensagens_logs_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "whatsapp_mensagens_logs",
+        "using": "pode_gerir_rh(empresa_id)",
+        "with_check": "pode_gerir_rh(empresa_id)"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "whatsapp_templates_delete",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
         ],
         "schema": "public",
         "table": "whatsapp_templates",
-        "using": "(auth.uid() IN ( SELECT user_roles.user_id\n   FROM user_roles\n  WHERE (user_roles.role = ANY (ARRAY['admin'::app_role, 'gestor'::app_role, 'rh'::app_role]))))",
+        "using": "pode_gerir_rh(empresa_id)",
         "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "whatsapp_templates_insert",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "whatsapp_templates",
+        "using": null,
+        "with_check": "pode_gerir_rh(empresa_id)"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "whatsapp_templates_select",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "whatsapp_templates",
+        "using": "(empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "whatsapp_templates_update",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "public",
+        "table": "whatsapp_templates",
+        "using": "pode_gerir_rh(empresa_id)",
+        "with_check": "pode_gerir_rh(empresa_id)"
       },
       {
         "cmd": "ALL",
@@ -159551,6 +162912,42 @@
         "with_check": "((bucket_id = 'afastamentos'::text) AND user_belongs_to_empresa(auth.uid(), storage_path_empresa_id(name)))"
       },
       {
+        "cmd": "DELETE",
+        "name": "assinaturas_delete_gestor",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'assinaturas'::text) AND user_can_manage_tenant_storage(auth.uid(), storage_path_empresa_id(name)))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "assinaturas_insert_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": null,
+        "with_check": "((bucket_id = 'assinaturas'::text) AND user_can_manage_tenant_storage(auth.uid(), storage_path_empresa_id(name)))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "assinaturas_select_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'assinaturas'::text) AND user_belongs_to_empresa(auth.uid(), storage_path_empresa_id(name)))",
+        "with_check": null
+      },
+      {
         "cmd": "ALL",
         "name": "backups_service_role_all",
         "permissive": "PERMISSIVE",
@@ -159561,6 +162958,102 @@
         "table": "objects",
         "using": "(bucket_id = 'backups'::text)",
         "with_check": "(bucket_id = 'backups'::text)"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "contratacao_delete_gestor",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'contratacao'::text) AND user_can_manage_tenant_storage(auth.uid(), storage_path_empresa_id(name)))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "contratacao_insert_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": null,
+        "with_check": "((bucket_id = 'contratacao'::text) AND user_belongs_to_empresa(auth.uid(), storage_path_empresa_id(name)))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "contratacao_select_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'contratacao'::text) AND user_belongs_to_empresa(auth.uid(), storage_path_empresa_id(name)))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "contratacao_update_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'contratacao'::text) AND user_belongs_to_empresa(auth.uid(), storage_path_empresa_id(name)))",
+        "with_check": "((bucket_id = 'contratacao'::text) AND user_belongs_to_empresa(auth.uid(), storage_path_empresa_id(name)))"
+      },
+      {
+        "cmd": "DELETE",
+        "name": "curriculos_delete_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'recrutamento-curriculos'::text) AND user_can_manage_tenant_storage(auth.uid(), storage_path_empresa_id(name)))",
+        "with_check": null
+      },
+      {
+        "cmd": "INSERT",
+        "name": "curriculos_insert_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": null,
+        "with_check": "((bucket_id = 'recrutamento-curriculos'::text) AND user_can_manage_tenant_storage(auth.uid(), storage_path_empresa_id(name)))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "curriculos_select_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'recrutamento-curriculos'::text) AND user_can_manage_tenant_storage(auth.uid(), storage_path_empresa_id(name)))",
+        "with_check": null
+      },
+      {
+        "cmd": "UPDATE",
+        "name": "curriculos_update_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'recrutamento-curriculos'::text) AND user_can_manage_tenant_storage(auth.uid(), storage_path_empresa_id(name)))",
+        "with_check": "((bucket_id = 'recrutamento-curriculos'::text) AND user_can_manage_tenant_storage(auth.uid(), storage_path_empresa_id(name)))"
       },
       {
         "cmd": "DELETE",
@@ -159837,6 +163330,30 @@
         "table": "objects",
         "using": null,
         "with_check": "((bucket_id = 'ponto-biometria'::text) AND user_belongs_to_empresa(auth.uid(), storage_path_empresa_id(name)))"
+      },
+      {
+        "cmd": "INSERT",
+        "name": "ponto_biometria_insert_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": null,
+        "with_check": "((bucket_id = 'ponto-biometria'::text) AND user_belongs_to_empresa(auth.uid(), storage_path_empresa_id(name)))"
+      },
+      {
+        "cmd": "SELECT",
+        "name": "ponto_biometria_select_proprio_ou_empresa",
+        "permissive": "PERMISSIVE",
+        "roles": [
+          "authenticated"
+        ],
+        "schema": "storage",
+        "table": "objects",
+        "using": "((bucket_id = 'ponto-biometria'::text) AND user_belongs_to_empresa(auth.uid(), storage_path_empresa_id(name)) AND (pode_gerir_rh(storage_path_empresa_id(name)) OR (EXISTS ( SELECT 1\n   FROM colaboradores c\n  WHERE (((c.id)::text = (storage.foldername(objects.name))[2]) AND (c.user_id = auth.uid()))))))",
+        "with_check": null
       },
       {
         "cmd": "DELETE",
@@ -160832,6 +164349,21 @@
         "from_extension": false,
         "is_partition": false,
         "kind": "table",
+        "name": "audit_log_unified_falhas",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
         "name": "audit_logs",
         "owner": "postgres",
         "parent": null,
@@ -161568,6 +165100,21 @@
         "is_partition": false,
         "kind": "table",
         "name": "colaboradores_pin",
+        "owner": "postgres",
+        "parent": null,
+        "partition_bound": null,
+        "partition_key": null,
+        "replica_identity": "default",
+        "rls_enabled": true,
+        "rls_forced": false,
+        "schema": "public"
+      },
+      {
+        "comment": null,
+        "from_extension": false,
+        "is_partition": false,
+        "kind": "table",
+        "name": "colaboradores_pin_origem",
         "owner": "postgres",
         "parent": null,
         "partition_bound": null,
@@ -166646,6 +170193,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER admissao_tokens_set_hash BEFORE INSERT OR UPDATE OF token ON admissao_tokens FOR EACH ROW EXECUTE FUNCTION _admissao_tokens_set_hash()",
+        "events": "INSERT OR UPDATE",
+        "function": "public._admissao_tokens_set_hash",
+        "level": "ROW",
+        "name": "admissao_tokens_set_hash",
+        "schema": "public",
+        "status": "enabled",
+        "table": "admissao_tokens",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER tr_admissao_tokens_updated_at BEFORE UPDATE ON admissao_tokens FOR EACH ROW EXECUTE FUNCTION update_updated_at_column()",
         "events": "UPDATE",
         "function": "public.update_updated_at_column",
@@ -166954,6 +170512,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER trg_audit_log_mask_sensitive BEFORE INSERT ON audit_log FOR EACH ROW EXECUTE FUNCTION mask_sensitive_audit_data()",
+        "events": "INSERT",
+        "function": "public.mask_sensitive_audit_data",
+        "level": "ROW",
+        "name": "trg_audit_log_mask_sensitive",
+        "schema": "public",
+        "status": "enabled",
+        "table": "audit_log",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_audit_log_no_delete BEFORE DELETE ON audit_log FOR EACH ROW EXECUTE FUNCTION audit_log_append_only()",
         "events": "DELETE",
         "function": "public.audit_log_append_only",
@@ -167135,6 +170704,17 @@
         "function": "public.audit_log_append_only",
         "level": "ROW",
         "name": "trg_auditoria_logs_append_only",
+        "schema": "public",
+        "status": "enabled",
+        "table": "auditoria_logs",
+        "timing": "BEFORE"
+      },
+      {
+        "definition": "CREATE TRIGGER trg_auditoria_logs_mask_sensitive BEFORE INSERT ON auditoria_logs FOR EACH ROW EXECUTE FUNCTION mask_sensitive_audit_data()",
+        "events": "INSERT",
+        "function": "public.mask_sensitive_audit_data",
+        "level": "ROW",
+        "name": "trg_auditoria_logs_mask_sensitive",
         "schema": "public",
         "status": "enabled",
         "table": "auditoria_logs",
@@ -171662,6 +175242,17 @@
         "timing": "BEFORE"
       },
       {
+        "definition": "CREATE TRIGGER whatsapp_config_protege_segredo BEFORE INSERT OR UPDATE ON whatsapp_config FOR EACH ROW EXECUTE FUNCTION whatsapp_config_protege_segredo()",
+        "events": "INSERT OR UPDATE",
+        "function": "public.whatsapp_config_protege_segredo",
+        "level": "ROW",
+        "name": "whatsapp_config_protege_segredo",
+        "schema": "public",
+        "status": "enabled",
+        "table": "whatsapp_config",
+        "timing": "BEFORE"
+      },
+      {
         "definition": "CREATE TRIGGER trg_whatsapp_mensagens_logs_no_delete BEFORE DELETE ON whatsapp_mensagens_logs FOR EACH ROW EXECUTE FUNCTION audit_log_append_only()",
         "events": "DELETE",
         "function": "public.audit_log_append_only",
@@ -172398,6 +175989,23 @@
         "name": "v_audit_trail",
         "options": [
           "security_invoker=true"
+        ],
+        "owner": "postgres",
+        "populated": null,
+        "schema": "public",
+        "security_invoker": true
+      },
+      {
+        "comment": "QA-052: colaboradores com CPF/PIS/salario projetados por papel. RH ou o proprio colaborador veem completo; os demais veem cpf_last4, ultimos 4 do PIS e salario NULL. As colunas projetadas sao cpf_proj, pis_proj e salario_proj; todas as demais mantem nome e tipo.",
+        "definition": " SELECT agencia,\n    aposentado,\n    bairro,\n    banco_codigo,\n    banco_nome,\n    bitrix_id,\n    bitrix_sync_status,\n    bitrix_ultima_sync,\n    cargo,\n    cargo_confianca,\n    cargo_id,\n    categoria_trabalhador,\n    categoria_trabalhador_id,\n    cbo,\n    celular,\n    centro_custo,\n    centro_custo_id,\n    cep,\n    certificado_reservista,\n    cidade,\n    cipa,\n    cnh_categoria,\n    cnh_data_emissao,\n    cnh_numero,\n    cnh_validade,\n    codigo_firebird,\n    complemento,\n    conjuge_cpf,\n    conjuge_data_nascimento,\n    conjuge_nome,\n    conjuge_telefone,\n    conselho_profissional,\n    conta,\n        CASE\n            WHEN auth.uid() IS NULL THEN cpf\n            WHEN pode_gerir_rh(empresa_id) THEN cpf\n            WHEN user_id = auth.uid() THEN cpf\n            ELSE COALESCE('***.***.**-'::text || cpf_last4, '***.***.**-****'::text)\n        END AS cpf_proj,\n    cpf_hash,\n    cpf_last4,\n    created_at,\n    created_by,\n    ctps_data_emissao,\n    ctps_numero,\n    ctps_serie,\n    ctps_uf,\n    cursos_certificacoes,\n    data_admissao,\n    data_chegada_pais,\n    data_desligamento,\n    data_exame_admissional,\n    data_nascimento,\n    data_saida_pais,\n    data_senioridade,\n    departamento,\n    email,\n    email_corporativo,\n    email_pessoal,\n    empresa_id,\n    escolaridade,\n    estado_civil,\n    etnia,\n    expatriado,\n    experiencia_fim_1,\n    experiencia_fim_2,\n    experiencia_tipo,\n    face_id,\n    facebook,\n    formacao,\n    foto_referencia_url,\n    foto_url,\n    genero_documento_id,\n    gestor_ferias_id,\n    horario_entrada,\n    horario_saida,\n    id,\n    identidade_genero,\n    identificador_tipo,\n    identificador_validade,\n    inscricao_orgao_classe,\n    instagram,\n    intervalo_minutos,\n    jornada_horas_mensais,\n    jornada_semanal,\n    linkedin,\n    local_trabalho,\n    local_trabalho_id,\n    logradouro,\n    matricula,\n    moeda,\n    moeda_base,\n    nacionalidade,\n    nacionalidade_id,\n    naturalidade_cidade,\n    naturalidade_uf,\n    nome_completo,\n    nome_mae,\n    nome_nascimento,\n    nome_pai,\n    nome_social,\n    numero,\n    observacoes,\n    pais_nascimento,\n    pais_origem,\n    pais_residencia_fiscal,\n        CASE\n            WHEN auth.uid() IS NULL THEN pis_pasep\n            WHEN pode_gerir_rh(empresa_id) THEN pis_pasep\n            WHEN user_id = auth.uid() THEN pis_pasep\n            ELSE COALESCE('******'::text || \"right\"(regexp_replace(pis_pasep, '\\D'::text, ''::text, 'g'::text), 4), '***********'::text)\n        END AS pis_proj,\n    pix_chave,\n    pix_tipo,\n    primeiro_emprego,\n    pronomes,\n    regime_fiscal_especial,\n    reservista,\n    reservista_ra,\n    reservista_serie,\n    rg,\n    rg_data_emissao,\n    rg_data_validade,\n    rg_orgao_emissor,\n    rg_uf,\n        CASE\n            WHEN auth.uid() IS NULL THEN salario_base\n            WHEN pode_gerir_rh(empresa_id) THEN salario_base\n            WHEN user_id = auth.uid() THEN salario_base\n            ELSE NULL::numeric\n        END AS salario_proj,\n    seguro_desemprego,\n    sexo,\n    status,\n    supervisor_id,\n    telefone,\n    telefone_residencial,\n    tiktok,\n    time_id,\n    timeman_ultima_sync,\n    timeman_ultimo_status,\n    tipo_admissao,\n    tipo_conta,\n    tipo_contrato,\n    tipo_estabilidade,\n    tipo_pagamento,\n    tipo_pagamento_id,\n    tipo_salario,\n    tipo_salario_descricao,\n    tipo_salario_id,\n    tipo_sanguineo,\n    titulo_eleitor,\n    titulo_eleitor_uf,\n    titulo_secao,\n    titulo_zona,\n    uf,\n    unidade,\n    uniforme_calca,\n    uniforme_calcado,\n    uniforme_camiseta,\n    updated_at,\n    user_id,\n    version,\n    whatsapp\n   FROM colaboradores c;",
+        "depends_on": [
+          "public.colaboradores"
+        ],
+        "kind": "view",
+        "name": "v_colaboradores_pii_projetada",
+        "options": [
+          "security_invoker=true",
+          "security_barrier=true"
         ],
         "owner": "postgres",
         "populated": null,

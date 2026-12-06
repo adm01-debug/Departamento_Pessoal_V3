@@ -39,7 +39,7 @@
 
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
-| audit_log_acao_check | CHECK | `CHECK (acao = ANY (ARRAY['INSERT'::text, 'UPDATE'::text, 'DELETE'::text, 'PAYROLL_CALC'::text, 'PAYROLL_CALC_BLOCKED'::text, 'PAYROLL_CLOSE'::text, 'PAYROLL_REOPEN'::text, 'FERIAS_CALC'::text, 'FERIAS_CANCEL'::text, 'RESCISAO_CALC'::text, 'PROVISOES_CALC'::text, 'ESOCIAL_SEND'::text, 'DECIMO_CALC'::text, 'IDEMPOTENCY_REPLAY'::text, 'IDEMPOTENCY_CONFLICT'::text, 'BACKUP_CREATED'::text, 'BACKUP_FAILED'::text, 'CLOSE'::text, 'REOPEN'::text, 'BACKUP_RUN'::text, 'SYSTEM_ACTION'::text, 'AUTH_ACTION'::text, 'EXPORT'::text, 'IMPORT'::text, 'VISUALIZACAO'::text, 'EXECUTE_CALC'::text, 'SIGN'::text, 'STATUS_CHANGE'::text, 'AUTO_PURGE'::text]))` |  |  | sim |
+| audit_log_acao_check | CHECK | `CHECK (acao = ANY (ARRAY['INSERT'::text, 'UPDATE'::text, 'DELETE'::text, 'PAYROLL_CALC'::text, 'PAYROLL_CALC_BLOCKED'::text, 'PAYROLL_CLOSE'::text, 'PAYROLL_REOPEN'::text, 'FERIAS_CALC'::text, 'FERIAS_CANCEL'::text, 'RESCISAO_CALC'::text, 'PROVISOES_CALC'::text, 'ESOCIAL_SEND'::text, 'DECIMO_CALC'::text, 'IDEMPOTENCY_REPLAY'::text, 'IDEMPOTENCY_CONFLICT'::text, 'BACKUP_CREATED'::text, 'BACKUP_FAILED'::text, 'CLOSE'::text, 'REOPEN'::text, 'BACKUP_RUN'::text, 'SYSTEM_ACTION'::text, 'AUTH_ACTION'::text, 'EXPORT'::text, 'IMPORT'::text, 'VISUALIZACAO'::text, 'EXECUTE_CALC'::text, 'SIGN'::text, 'STATUS_CHANGE'::text, 'AUTO_PURGE'::text, 'CALCULATE'::text, 'TERMINATION_CALC'::text, 'FOLHA_PROCESS'::text, 'FOLHA_CLOSE'::text, 'FOLHA_REOPEN'::text, 'FOLHA_REPROCESS'::text, 'ENVIO_IA'::text]))` |  |  | sim |
 | audit_log_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
 | audit_log_user_id_fkey | FOREIGN KEY | `FOREIGN KEY (user_id) REFERENCES auth.users(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 
@@ -112,6 +112,7 @@
 | detect_status_anomaly | AFTER | INSERT | ROW | enabled | public.trg_detect_status_anomaly |
 | trg_audit_log_append_only | BEFORE | DELETE OR UPDATE | ROW | enabled | public.audit_log_append_only |
 | trg_audit_log_enriquecer_feedback | BEFORE | INSERT | ROW | enabled | public.tg_audit_log_enriquecer_feedback |
+| trg_audit_log_mask_sensitive | BEFORE | INSERT | ROW | enabled | public.mask_sensitive_audit_data |
 | trg_audit_log_no_delete | BEFORE | DELETE | ROW | enabled | public.audit_log_append_only |
 | trg_audit_log_no_update | BEFORE | UPDATE | ROW | enabled | public.audit_log_append_only |
 | trg_fwd_audit_unified | AFTER | INSERT | ROW | enabled | public.fwd_to_audit_unified |

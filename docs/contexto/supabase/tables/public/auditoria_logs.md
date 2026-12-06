@@ -101,6 +101,7 @@
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
 | trg_auditoria_logs_append_only | BEFORE | DELETE OR UPDATE | ROW | enabled | public.audit_log_append_only |
+| trg_auditoria_logs_mask_sensitive | BEFORE | INSERT | ROW | enabled | public.mask_sensitive_audit_data |
 | trg_auditoria_logs_no_delete | BEFORE | DELETE | ROW | enabled | public.audit_log_append_only |
 | trg_auditoria_logs_no_update | BEFORE | UPDATE | ROW | enabled | public.audit_log_append_only |
 | trg_fwd_audit_unified | AFTER | INSERT | ROW | enabled | public.fwd_to_audit_unified |

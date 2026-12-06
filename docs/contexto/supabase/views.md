@@ -620,6 +620,186 @@ SELECT a.id,
      LEFT JOIN profiles p ON p.user_id = a.user_id;
 ```
 
+## public.v_colaboradores_pii_projetada (view)
+
+| campo | valor |
+|---|---|
+| owner | postgres |
+| security_invoker | sim |
+| opções | security_invoker=true, security_barrier=true |
+| depende de | public.colaboradores |
+| populada | n/a |
+| comentário | QA-052: colaboradores com CPF/PIS/salario projetados por papel. RH ou o proprio colaborador veem completo; os demais veem cpf_last4, ultimos 4 do PIS e salario NULL. As colunas projetadas sao cpf_proj, pis_proj e salario_proj; todas as demais mantem nome e tipo. |
+
+
+```sql
+SELECT agencia,
+    aposentado,
+    bairro,
+    banco_codigo,
+    banco_nome,
+    bitrix_id,
+    bitrix_sync_status,
+    bitrix_ultima_sync,
+    cargo,
+    cargo_confianca,
+    cargo_id,
+    categoria_trabalhador,
+    categoria_trabalhador_id,
+    cbo,
+    celular,
+    centro_custo,
+    centro_custo_id,
+    cep,
+    certificado_reservista,
+    cidade,
+    cipa,
+    cnh_categoria,
+    cnh_data_emissao,
+    cnh_numero,
+    cnh_validade,
+    codigo_firebird,
+    complemento,
+    conjuge_cpf,
+    conjuge_data_nascimento,
+    conjuge_nome,
+    conjuge_telefone,
+    conselho_profissional,
+    conta,
+        CASE
+            WHEN auth.uid() IS NULL THEN cpf
+            WHEN pode_gerir_rh(empresa_id) THEN cpf
+            WHEN user_id = auth.uid() THEN cpf
+            ELSE COALESCE('***.***.**-'::text || cpf_last4, '***.***.**-****'::text)
+        END AS cpf_proj,
+    cpf_hash,
+    cpf_last4,
+    created_at,
+    created_by,
+    ctps_data_emissao,
+    ctps_numero,
+    ctps_serie,
+    ctps_uf,
+    cursos_certificacoes,
+    data_admissao,
+    data_chegada_pais,
+    data_desligamento,
+    data_exame_admissional,
+    data_nascimento,
+    data_saida_pais,
+    data_senioridade,
+    departamento,
+    email,
+    email_corporativo,
+    email_pessoal,
+    empresa_id,
+    escolaridade,
+    estado_civil,
+    etnia,
+    expatriado,
+    experiencia_fim_1,
+    experiencia_fim_2,
+    experiencia_tipo,
+    face_id,
+    facebook,
+    formacao,
+    foto_referencia_url,
+    foto_url,
+    genero_documento_id,
+    gestor_ferias_id,
+    horario_entrada,
+    horario_saida,
+    id,
+    identidade_genero,
+    identificador_tipo,
+    identificador_validade,
+    inscricao_orgao_classe,
+    instagram,
+    intervalo_minutos,
+    jornada_horas_mensais,
+    jornada_semanal,
+    linkedin,
+    local_trabalho,
+    local_trabalho_id,
+    logradouro,
+    matricula,
+    moeda,
+    moeda_base,
+    nacionalidade,
+    nacionalidade_id,
+    naturalidade_cidade,
+    naturalidade_uf,
+    nome_completo,
+    nome_mae,
+    nome_nascimento,
+    nome_pai,
+    nome_social,
+    numero,
+    observacoes,
+    pais_nascimento,
+    pais_origem,
+    pais_residencia_fiscal,
+        CASE
+            WHEN auth.uid() IS NULL THEN pis_pasep
+            WHEN pode_gerir_rh(empresa_id) THEN pis_pasep
+            WHEN user_id = auth.uid() THEN pis_pasep
+            ELSE COALESCE('******'::text || "right"(regexp_replace(pis_pasep, '\D'::text, ''::text, 'g'::text), 4), '***********'::text)
+        END AS pis_proj,
+    pix_chave,
+    pix_tipo,
+    primeiro_emprego,
+    pronomes,
+    regime_fiscal_especial,
+    reservista,
+    reservista_ra,
+    reservista_serie,
+    rg,
+    rg_data_emissao,
+    rg_data_validade,
+    rg_orgao_emissor,
+    rg_uf,
+        CASE
+            WHEN auth.uid() IS NULL THEN salario_base
+            WHEN pode_gerir_rh(empresa_id) THEN salario_base
+            WHEN user_id = auth.uid() THEN salario_base
+            ELSE NULL::numeric
+        END AS salario_proj,
+    seguro_desemprego,
+    sexo,
+    status,
+    supervisor_id,
+    telefone,
+    telefone_residencial,
+    tiktok,
+    time_id,
+    timeman_ultima_sync,
+    timeman_ultimo_status,
+    tipo_admissao,
+    tipo_conta,
+    tipo_contrato,
+    tipo_estabilidade,
+    tipo_pagamento,
+    tipo_pagamento_id,
+    tipo_salario,
+    tipo_salario_descricao,
+    tipo_salario_id,
+    tipo_sanguineo,
+    titulo_eleitor,
+    titulo_eleitor_uf,
+    titulo_secao,
+    titulo_zona,
+    uf,
+    unidade,
+    uniforme_calca,
+    uniforme_calcado,
+    uniforme_camiseta,
+    updated_at,
+    user_id,
+    version,
+    whatsapp
+   FROM colaboradores c;
+```
+
 ## public.v_contrato_token_timeline (view)
 
 | campo | valor |

@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 2 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -32,6 +32,8 @@
 | 14 | `created_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 15 | `updated_at` | `timestamp with time zone` | não | `now()` |  |  |
 | 16 | `assinatura_url` | `text` | sim |  |  |  |
+| 17 | `token_hash` | `text` | sim |  |  | QA-038: sha256(hex) do token. Preenchido por trigger; o portal casa por ele. |
+| 18 | `consumido_em` | `timestamp with time zone` | sim |  |  | QA-038: primeiro uso bem-sucedido do token (uso unico por documento). |
 
 
 ## Constraints
@@ -48,6 +50,7 @@
 | nome | método | colunas | único | válido | predicado | definição |
 |---|---|---|---|---|---|---|
 | admissao_tokens_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX admissao_tokens_pkey ON public.admissao_tokens USING btree (id)` |
+| admissao_tokens_token_hash_uidx | btree | token_hash | sim | sim | `(token_hash IS NOT NULL)` | `CREATE UNIQUE INDEX admissao_tokens_token_hash_uidx ON public.admissao_tokens USING btree (token_hash) WHERE (token_hash IS NOT NULL)` |
 | admissao_tokens_token_key | btree | token | sim | sim |  | `CREATE UNIQUE INDEX admissao_tokens_token_key ON public.admissao_tokens USING btree (token)` |
 | idx_admissao_tokens_admissao_id | btree | admissao_id | não | sim |  | `CREATE INDEX idx_admissao_tokens_admissao_id ON public.admissao_tokens USING btree (admissao_id)` |
 
@@ -64,11 +67,22 @@
 | USING | `(admissao_id IN ( SELECT admissoes.id    FROM admissoes   WHERE (admissoes.empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))))` |
 | WITH CHECK | `(admissao_id IN ( SELECT admissoes.id    FROM admissoes   WHERE (admissoes.empresa_id IN ( SELECT get_user_empresas(auth.uid()) AS get_user_empresas))))` |
 
+### `anon_select_own_token_via_header`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | anon, authenticated |
+| USING | `(token_hash = encode(extensions.digest(COALESCE(((current_setting('request.headers'::text, true))::jsonb ->> 'x-admissao-token'::text), ''::text), 'sha256'::text), 'hex'::text))` |
+| WITH CHECK |  |
+
 
 ## Triggers
 
 | nome | timing | eventos | nível | status | função |
 |---|---|---|---|---|---|
+| admissao_tokens_set_hash | BEFORE | INSERT OR UPDATE | ROW | enabled | public._admissao_tokens_set_hash |
 | tr_admissao_tokens_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 | update_admissao_tokens_updated_at | BEFORE | UPDATE | ROW | enabled | public.update_updated_at_column |
 

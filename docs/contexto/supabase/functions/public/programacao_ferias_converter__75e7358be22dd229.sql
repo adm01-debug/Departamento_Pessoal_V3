@@ -29,7 +29,7 @@ BEGIN
   v_fim    := COALESCE(r.data_fim_prevista, (v_inicio + (r.dias_previstos - 1) * INTERVAL '1 day')::date);
 
   INSERT INTO public.ferias (empresa_id, colaborador_id, periodo_aquisitivo_id, data_inicio, data_fim, dias_abono, status)
-  VALUES (r.empresa_id, r.colaborador_id, r.periodo_aquisitivo_id, v_inicio, v_fim, 0, 'pendente')
+  VALUES (r.empresa_id, r.colaborador_id, r.periodo_aquisitivo_id, v_inicio, v_fim, 0, 'solicitada')
   RETURNING * INTO v_ferias;
 
   UPDATE public.ferias_programacao

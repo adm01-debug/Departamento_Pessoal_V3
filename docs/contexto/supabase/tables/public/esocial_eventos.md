@@ -50,6 +50,7 @@
 | esocial_eventos_admissao_id_fkey | FOREIGN KEY | `FOREIGN KEY (admissao_id) REFERENCES admissoes(id) ON DELETE SET NULL` | SET NULL | NO ACTION | sim |
 | esocial_eventos_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id)` | NO ACTION | NO ACTION | sim |
 | esocial_eventos_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| esocial_eventos_tipo_evento_formato | CHECK | `CHECK (tipo_evento ~ '^S-[0-9]{4}$'::text) NOT VALID` |  |  | não |
 
 
 ## Referenciada por (FKs de outras tabelas)

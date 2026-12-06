@@ -10,7 +10,7 @@
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
-| usada por views | public.excecoes_ponto, public.mv_ferias_balance, public.mv_headcount_daily, public.mv_turnover_rate, public.pontos_abertos, public.v_contratos_tokens_pendentes, public.v_ferias_alertas_criticos, public.v_ferias_folha_reconciliacao, public.vw_alertas_compensacao, public.vw_banco_horas_saldo, public.vw_batidas_dia, public.vw_batidas_resumo, public.vw_cadastro_incompleto, public.vw_colaboradores_completo, public.vw_dashboard_time, public.vw_espelho_ponto_mensal, public.vw_ferias_resumo, public.vw_folha_ponto_mensal, public.vw_kpi_ponto_resumo, public.vw_kpi_turnover, public.vw_matriz_nine_box, public.vw_passivo_trabalhista_consolidado, public.vw_saldo_compensacao_mensal |
+| usada por views | public.excecoes_ponto, public.mv_ferias_balance, public.mv_headcount_daily, public.mv_turnover_rate, public.pontos_abertos, public.v_colaboradores_pii_projetada, public.v_contratos_tokens_pendentes, public.v_ferias_alertas_criticos, public.v_ferias_folha_reconciliacao, public.vw_alertas_compensacao, public.vw_banco_horas_saldo, public.vw_batidas_dia, public.vw_batidas_resumo, public.vw_cadastro_incompleto, public.vw_colaboradores_completo, public.vw_dashboard_time, public.vw_espelho_ponto_mensal, public.vw_ferias_resumo, public.vw_folha_ponto_mensal, public.vw_kpi_ponto_resumo, public.vw_kpi_turnover, public.vw_matriz_nine_box, public.vw_passivo_trabalhista_consolidado, public.vw_saldo_compensacao_mensal |
 
 
 ## Colunas
@@ -221,6 +221,7 @@
 | public.colaboradores | colaboradores_gestor_ferias_id_fkey | gestor_ferias_id | NO ACTION |
 | public.colaboradores | colaboradores_supervisor_id_fkey | supervisor_id | NO ACTION |
 | public.colaboradores_pin | colaboradores_pin_colaborador_id_fkey | colaborador_id | CASCADE |
+| public.colaboradores_pin_origem | colaboradores_pin_origem_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.contas_bancarias | contas_bancarias_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.contatos_emergencia | contatos_emergencia_colaborador_id_fkey | colaborador_id | CASCADE |
 | public.contratos | contratos_colaborador_id_fkey | colaborador_id | CASCADE |
@@ -345,16 +346,6 @@
 
 ## Policies (RLS)
 
-### `Colaborador vê o próprio cadastro`
-
-| campo | valor |
-|---|---|
-| comando | SELECT |
-| tipo | PERMISSIVE |
-| roles | authenticated |
-| USING | `(user_id = auth.uid())` |
-| WITH CHECK |  |
-
 ### `colaboradores_rh_manage`
 
 | campo | valor |
@@ -365,14 +356,24 @@
 | USING | `pode_gerir_rh(empresa_id)` |
 | WITH CHECK | `pode_gerir_rh(empresa_id)` |
 
-### `colaboradores_tenant_read`
+### `colaboradores_self_read`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
 | roles | authenticated |
-| USING | `pertence_a_empresa(empresa_id)` |
+| USING | `(user_id = auth.uid())` |
+| WITH CHECK |  |
+
+### `colaboradores_time_read`
+
+| campo | valor |
+|---|---|
+| comando | SELECT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `(pode_gerir_rh(empresa_id) OR pode_gerir_pessoas(empresa_id))` |
 | WITH CHECK |  |
 
 

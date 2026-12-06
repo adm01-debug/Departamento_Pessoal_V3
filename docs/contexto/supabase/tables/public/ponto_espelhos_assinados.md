@@ -6,7 +6,7 @@
 | owner | postgres |
 | RLS habilitado | sim |
 | RLS forçado (owner) | não |
-| policies | 1 |
+| policies | 3 |
 | realtime (publication) | não |
 | replica identity | default |
 | vem de extensão | não |
@@ -68,15 +68,35 @@
 
 ## Policies (RLS)
 
-### `Colaboradores podem ver seus próprios espelhos`
+### `ponto_espelhos_assinados_insert`
+
+| campo | valor |
+|---|---|
+| comando | INSERT |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING |  |
+| WITH CHECK | `pode_gerir_rh(empresa_id)` |
+
+### `ponto_espelhos_assinados_select`
 
 | campo | valor |
 |---|---|
 | comando | SELECT |
 | tipo | PERMISSIVE |
-| roles | public |
-| USING | `(auth.uid() = colaborador_id)` |
+| roles | authenticated |
+| USING | `(sou_o_colaborador(colaborador_id) OR pode_gerir_rh(empresa_id))` |
 | WITH CHECK |  |
+
+### `ponto_espelhos_assinados_update`
+
+| campo | valor |
+|---|---|
+| comando | UPDATE |
+| tipo | PERMISSIVE |
+| roles | authenticated |
+| USING | `pode_gerir_rh(empresa_id)` |
+| WITH CHECK | `pode_gerir_rh(empresa_id)` |
 
 
 ## Triggers

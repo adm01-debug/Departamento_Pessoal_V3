@@ -35,7 +35,7 @@
 | 16 | `descontos_inss` | `numeric(12,2)` | sim | `0` |  |  |
 | 17 | `descontos_irrf` | `numeric(12,2)` | sim | `0` |  |  |
 | 18 | `valor_liquido` | `numeric(12,2)` | não |  |  |  |
-| 19 | `status` | `character varying(20)` | sim | `'programada'::character varying` |  |  |
+| 19 | `status` | `character varying(20)` | sim | `'solicitada'::character varying` |  |  |
 | 20 | `aprovado_por` | `uuid` | sim |  |  |  |
 | 21 | `aprovado_em` | `timestamp with time zone` | sim |  |  |  |
 | 22 | `observacoes` | `text` | sim |  |  |  |
@@ -92,7 +92,7 @@
 | nome | tipo | definição | on delete | on update | validada |
 |---|---|---|---|---|---|
 | chk_ferias_periodo_coerente | CHECK | `CHECK (data_inicio IS NULL OR data_fim IS NULL OR data_fim >= data_inicio) NOT VALID` |  |  | não |
-| chk_ferias_status | CHECK | `CHECK (status IS NULL OR (status::text = ANY (ARRAY['pendente'::character varying::text, 'programada'::character varying::text, 'solicitada'::character varying::text, 'em_analise'::character varying::text, 'aprovada'::character varying::text, 'rejeitada'::character varying::text, 'cancelada'::character varying::text, 'agendada'::character varying::text, 'em_gozo'::character varying::text, 'concluida'::character varying::text, 'pendente_aprovacao'::character varying::text, 'vencida'::character varying::text]))) NOT VALID` |  |  | não |
+| chk_ferias_status | CHECK | `CHECK (status IS NULL OR (status::text = ANY (ARRAY['solicitada'::text, 'em_analise'::text, 'pendente_aprovacao'::text, 'aprovada'::text, 'rejeitada'::text, 'cancelada'::text, 'agendada'::text, 'em_gozo'::text, 'concluida'::text, 'vencida'::text]))) NOT VALID` |  |  | não |
 | ferias_colaborador_id_fkey | FOREIGN KEY | `FOREIGN KEY (colaborador_id) REFERENCES colaboradores(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | ferias_datas_coerentes | CHECK | `CHECK (data_fim >= data_inicio)` |  |  | sim |
 | ferias_dias_abono_clt | CHECK | `CHECK (dias_abono >= 0 AND dias_abono <= 10)` |  |  | sim |
@@ -101,7 +101,6 @@
 | ferias_pagamento_confirmado_por_fkey | FOREIGN KEY | `FOREIGN KEY (pagamento_confirmado_por) REFERENCES auth.users(id)` | NO ACTION | NO ACTION | sim |
 | ferias_periodo_aquisitivo_id_fkey | FOREIGN KEY | `FOREIGN KEY (periodo_aquisitivo_id) REFERENCES periodos_aquisitivos(id)` | NO ACTION | NO ACTION | sim |
 | ferias_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
-| ferias_status_check | CHECK | `CHECK (status IS NULL OR (status::text = ANY (ARRAY['pendente'::character varying::text, 'programada'::character varying::text, 'solicitada'::character varying::text, 'em_analise'::character varying::text, 'aprovada'::character varying::text, 'rejeitada'::character varying::text, 'cancelada'::character varying::text, 'agendada'::character varying::text, 'em_gozo'::character varying::text, 'concluida'::character varying::text, 'pendente_aprovacao'::character varying::text, 'vencida'::character varying::text]))) NOT VALID` |  |  | não |
 
 
 ## Referenciada por (FKs de outras tabelas)

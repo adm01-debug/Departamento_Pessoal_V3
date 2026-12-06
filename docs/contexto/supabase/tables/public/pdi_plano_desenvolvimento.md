@@ -27,6 +27,7 @@
 | 9 | `comentarios` | `text` | sim |  |  |  |
 | 10 | `created_at` | `timestamp with time zone` | não | `timezone('utc'::text, now())` |  |  |
 | 11 | `updated_at` | `timestamp with time zone` | não | `timezone('utc'::text, now())` |  |  |
+| 12 | `progresso` | `smallint` | sim |  |  | Percentual de execucao (0-100) informado pelo gestor. NULL = nao acompanhado; nunca derivado do status. |
 
 
 ## Constraints
@@ -36,6 +37,7 @@
 | pdi_plano_desenvolvimento_colaborador_id_fkey | FOREIGN KEY | `FOREIGN KEY (colaborador_id) REFERENCES colaboradores(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | pdi_plano_desenvolvimento_empresa_id_fkey | FOREIGN KEY | `FOREIGN KEY (empresa_id) REFERENCES empresas(id) ON DELETE CASCADE` | CASCADE | NO ACTION | sim |
 | pdi_plano_desenvolvimento_pkey | PRIMARY KEY | `PRIMARY KEY (id)` |  |  | sim |
+| pdi_plano_desenvolvimento_progresso_check | CHECK | `CHECK (progresso IS NULL OR progresso >= 0 AND progresso <= 100)` |  |  | sim |
 | pdi_plano_desenvolvimento_status_check | CHECK | `CHECK (status = ANY (ARRAY['pendente'::text, 'em_andamento'::text, 'concluido'::text, 'cancelado'::text]))` |  |  | sim |
 
 

@@ -7,6 +7,8 @@ AS $function$
   SELECT CASE
            WHEN p_name ~ '^admissao_[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/'
              THEN replace(split_part(p_name, '/', 1), 'admissao_', '')::uuid
+           WHEN p_name ~ '^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/admissao/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/'
+             THEN split_part(p_name, '/', 3)::uuid
            ELSE NULL
          END;
 $function$

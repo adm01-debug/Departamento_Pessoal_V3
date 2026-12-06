@@ -39,7 +39,7 @@ BEGIN
   END IF;
 
   UPDATE public.desligamentos
-  SET status = 'pago', etapa = 'finalizado', checklist_pagamento = true,
+  SET status = 'pago', etapa = 'concluido', checklist_pagamento = true,
       data_pagamento = now(), comprovante_pagamento_url = COALESCE(_comprovante_url, comprovante_pagamento_url)
   WHERE id = _desligamento_id
   RETURNING * INTO v_row;
