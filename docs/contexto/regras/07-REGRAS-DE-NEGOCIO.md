@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `13a6e3720e` · branch `main` · 2026-12-06 14:02 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e0e7155823` · branch `main` · 2026-12-06 14:24 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1561,6 +1561,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `alimenticia` | escreve | `src/pages/PensoesPage.tsx` |
 | `tipo` | `alta` | compara | `src/components/dashboard/analytics/widgets.tsx` |
 | `tipo` | `alterdata` | escreve | `src/services/dominioAlterdataService.ts` |
+| `tipo` | `anotacao` | compara | `src/components/recrutamento/RegistrarEventoHistorico.tsx` |
 | `tipo` | `anual` | escreve | `src/mocks/desempenhoMock.ts` |
 | `tipo` | `aprovacao` | escreve | `src/components/premiacoes/premiacoesComum.ts` |
 | `tipo` | `aso` | compara, escreve | `src/components/colaborador-detalhes/destinosDossie.ts`<br>`src/hooks/useProximosEventos.ts`<br>`src/mocks/gestaoMock/dados.ts` |
@@ -1619,6 +1620,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `empresa` | compara, escreve | `src/mocks/desempenhoMock.ts`<br>`src/mocks/layoutMock/dados.ts`<br>`src/services/rescisaoService.ts` |
 | `tipo` | `enps` | compara, escreve | `src/components/pesquisas/pesquisasComum.ts`<br>`src/mocks/pesquisasClimaMock.ts` |
 | `tipo` | `entrada` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/hooks/usePonto.ts`<br>`src/hooks/usePontoOffline.ts`<br>`src/mocks/auditoriaMock.ts`<br>`src/mocks/layoutMock/dados.ts`<br>… +10 |
+| `tipo` | `entrevista` | compara | `src/components/recrutamento/RegistrarEventoHistorico.tsx` |
 | `tipo` | `equipe` | escreve | `src/mocks/desempenhoMock.ts` |
 | `tipo` | `esocial` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `estagiario` | escreve | `src/mocks/gestaoMock/dados.ts` |
@@ -1725,9 +1727,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `revogar` | compara, escreve | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | `tipo` | `rg` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `risco` | escreve | `src/components/avaliacao/nineBoxComum.ts` |
-| `tipo` | `rotacionar` | compara, escreve | `src/components/ponto/relogio/RelogiosPanel.tsx` |
-| `tipo` | `saida` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`src/mocks/pontoAuditoriaMock.ts`<br>`src/pages/ControleAcessoPage.tsx`<br>`src/utils/pontoEquipe.ts`<br>… +2 |
-| … +330 linhas — lista completa em `context.json` | | | |
+| … +333 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2719,6 +2719,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `candidato-email` | type=email | `src/components/recrutamento/CandidatoFormDialog.tsx` |
 | `candidato-experiencia` | type=number, min=0, max=70 | `src/components/recrutamento/CandidatoFormDialog.tsx` |
 | `candidato-pretensao` | type=number, min=0, step=0.01 | `src/components/recrutamento/CandidatoFormDialog.tsx` |
+| `evento-data` | type=date | `src/components/recrutamento/RegistrarEventoHistorico.tsx` |
 | `prog-versao` | type=number, min=1 | `src/components/sst/SSTProgramasTab.tsx` |
 | `prog-titulo` | max | `src/components/sst/SSTProgramasTab.tsx` |
 | `prog-emissao` | type=date | `src/components/sst/SSTProgramasTab.tsx` |
@@ -5861,7 +5862,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Arquivo excede 10MB | `src/components/ponto/ImportarAFDTDialog.tsx` |
 | Empresa não selecionada | `src/components/ponto/ImportarAFDTDialog.tsx` |
 | Selecione um arquivo .txt | `src/components/ponto/ImportarAFDTDialog.tsx` |
-| … +848 linhas — lista completa em `context.json` | |
+| … +849 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5938,7 +5939,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11705 testes em 995 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11713 testes em 996 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6242,7 +6243,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/webhookService.test.ts` | 12 | webhookService · listar · returns paginated records when found · applies empresa_id filter when provided … |
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
 | `src/utils/__tests__/rescisaoPDF.test.ts` | 12 | gerarPDFRescisao · carimba data, motor e assinatura do cálculo no TRCT · declara motor e assinatura ausentes em vez de omitir o carimbo · creates a jsPDF instance and saves the PDF … |
-| … +695 linhas — lista completa em `context.json` | | |
+| … +696 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

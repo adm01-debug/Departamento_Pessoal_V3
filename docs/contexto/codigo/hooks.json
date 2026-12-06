@@ -1102,7 +1102,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "usado_por_arquivos": [
     "src/components/AdminRoute.tsx",
     "src/components/MfaGate.tsx",
@@ -1115,6 +1115,7 @@
     "src/components/layout/MobileBottomNav.tsx",
     "src/components/layout/MobileQuickActions.tsx",
     "src/components/ponto/relogio/RelogiosPanel.tsx",
+    "src/components/recrutamento/RegistrarEventoHistorico.tsx",
     "src/components/turnos/TurnosConteudo.tsx",
     "src/hooks/index.ts",
     "src/hooks/useAssinaturas.ts",

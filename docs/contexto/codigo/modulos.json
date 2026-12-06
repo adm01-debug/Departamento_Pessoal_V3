@@ -6514,13 +6514,13 @@
   },
   {
    "modulo": "components/recrutamento",
-   "arquivos": 41,
-   "testes": 27,
-   "linhas": 10930,
+   "arquivos": 42,
+   "testes": 28,
+   "linhas": 11226,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 25,
+   "componentes": 26,
    "hooks_locais": [
     "useAuth",
     "useEntradaCardConcluida",
@@ -6531,12 +6531,15 @@
    "hooks_definidos": [],
    "edges": [],
    "tabelas": [
+    "candidatos",
+    "candidaturas",
     "empresas",
     "push_subscriptions",
     "recrutamento_anotacoes",
     "recrutamento_entrevistas",
     "recrutamento_testes",
-    "v_colaboradores_pii_projetada"
+    "v_colaboradores_pii_projetada",
+    "vagas"
    ],
    "rpcs": [
     "get_user_roles",
@@ -6583,6 +6586,7 @@
     "hooks",
     "integrations/supabase",
     "lib",
+    "services",
     "types",
     "utils"
    ],
@@ -12067,6 +12071,7 @@
     "components/ponto",
     "components/portal",
     "components/premiacoes",
+    "components/recrutamento",
     "components/settings",
     "components/sst",
     "components/treinamentos",

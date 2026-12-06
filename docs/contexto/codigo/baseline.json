@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "13a6e3720ef42fad099fc6f8533127aa1347ea03",
+  "commit": "e0e7155823b5af048f0e60f724a668d1860a4ac2",
   "branch": "main",
-  "data_commit": "2026-12-06T10:58:22-03:00",
+  "data_commit": "2026-12-06T11:21:09-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "e0e7155",
+    "data": "2026-12-06",
+    "assunto": "feat(recrutamento): registra entrevista, teste e anotação no histórico do candidato (#1032)"
+   },
    {
     "sha": "13a6e37",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "ef302a3",
     "data": "2026-12-05",
     "assunto": "feat(dashboard): resgata MetabaseEmbed e cria a Edge Function metabase-embed (#1001)"
-   },
-   {
-    "sha": "dbbe061",
-    "data": "2026-12-05",
-    "assunto": "test(metricas): resgata contrato de entrada de /functions/v1/metricas (#1000)"
    }
   ],
-  "arquivos_mudados_7d": 1218,
+  "arquivos_mudados_7d": 1222,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/recrutamento",
-    "mudancas": 86
+    "mudancas": 90
    },
    {
     "pasta": "src/components/ponto",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4920,
-  "arquivos_codigo": 2788,
-  "linhas_codigo": 546004,
+  "arquivos_total": 4922,
+  "arquivos_codigo": 2790,
+  "linhas_codigo": 546469,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 96,
-  "componentes": 750,
+  "componentes": 751,
   "hooks": 140,
   "edge_functions": 71,
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1042,
+  "testes": 1043,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1271,
-   "linhas": 246274
+   "arquivos": 1273,
+   "linhas": 246739
   },
   "src/constants": {
    "arquivos": 7,

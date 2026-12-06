@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "13a6e3720ef42fad099fc6f8533127aa1347ea03",
+  "sha": "e0e7155823b5af048f0e60f724a668d1860a4ac2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 14:02 UTC",
-  "files_total": 4934,
-  "code_files": 4240,
-  "code_lines": 628945
+  "generated_at": "2026-12-06 14:24 UTC",
+  "files_total": 4936,
+  "code_files": 4242,
+  "code_lines": 629410
  },
  "version": "1.3.2",
- "facts_hash": "c8508da6bb3b0a72",
+ "facts_hash": "2cf23e0aa4fe5084",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,7 +389,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1257,
+   ".tsx": 1259,
    ".ts": 1228,
    ".mjs": 269,
    ".js": 15,
@@ -100725,7 +100725,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 274
+    "deps_count": 275
    },
    {
     "path": "",
@@ -105801,7 +105801,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1271,
+  "components_count": 1273,
   "hooks": [
    {
     "name": "useContacts",
@@ -107582,8 +107582,8 @@
   },
   {
    "module": "src/components",
-   "files": 1271,
-   "lines": 246274,
+   "files": 1273,
+   "lines": 246739,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -119551,6 +119551,11 @@
     "rules": "type=number, min=0, step=0.01"
    },
    {
+    "file": "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+    "field": "evento-data",
+    "rules": "type=date"
+   },
+   {
     "file": "src/components/sst/SSTProgramasTab.tsx",
     "field": "prog-versao",
     "rules": "type=number, min=1"
@@ -122459,6 +122464,10 @@
    {
     "file": "src/components/recrutamento/PipelineBoard.tsx",
     "msg": "\n        data-pipeline-erro\n        className="
+   },
+   {
+    "file": "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+    "msg": "Informe a data e a hora da entrevista."
    },
    {
     "file": "src/components/recrutamento/VagasPainel.tsx",
@@ -164392,6 +164401,72 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+    "field": "status",
+    "value": "agendada",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+    "field": "status",
+    "value": "enviado",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+    "field": "tipo",
+    "value": "entrevista",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+    "field": "tipo",
+    "value": "teste",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+    "field": "tipo",
+    "value": "entrevista",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+    "field": "tipo",
+    "value": "teste",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+    "field": "tipo",
+    "value": "entrevista",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+    "field": "tipo",
+    "value": "teste",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+    "field": "tipo",
+    "value": "entrevista",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+    "field": "tipo",
+    "value": "teste",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+    "field": "tipo",
+    "value": "anotacao",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/recrutamento/analyticsComum.ts",
     "field": "tipo",
     "value": "gargalo",
@@ -203032,6 +203107,38 @@
    {
     "file": "src/components/recrutamento/__tests__/PipelineBoard.test.tsx",
     "name": "mantém o dossiê e os botões internos independentes do arraste"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/RegistrarEventoHistorico.test.tsx",
+    "name": "RegistrarEventoHistorico"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/RegistrarEventoHistorico.test.tsx",
+    "name": "começa fechado, com só o botão de abrir"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/RegistrarEventoHistorico.test.tsx",
+    "name": "agenda entrevista com data, hora, formato e local"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/RegistrarEventoHistorico.test.tsx",
+    "name": "sem data e hora o registro fica bloqueado"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/RegistrarEventoHistorico.test.tsx",
+    "name": "registra teste com nome e link"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/RegistrarEventoHistorico.test.tsx",
+    "name": "adiciona anotação privada com o autor"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/RegistrarEventoHistorico.test.tsx",
+    "name": "anotação em branco não grava"
+   },
+   {
+    "file": "src/components/recrutamento/__tests__/RegistrarEventoHistorico.test.tsx",
+    "name": "avisa quando o banco recusa o registro"
    },
    {
     "file": "src/components/recrutamento/__tests__/TabelaCandidatosHover.test.tsx",
@@ -259516,6 +259623,15 @@
       "compara:supabase/functions/pix-lote/index.ts",
       "escreve:src/mocks/recrutamentoMock.ts"
      ],
+     "entrevista": [
+      "compara:src/components/recrutamento/RegistrarEventoHistorico.tsx"
+     ],
+     "teste": [
+      "compara:src/components/recrutamento/RegistrarEventoHistorico.tsx"
+     ],
+     "anotacao": [
+      "compara:src/components/recrutamento/RegistrarEventoHistorico.tsx"
+     ],
      "gargalo": [
       "escreve:src/components/recrutamento/analyticsComum.ts"
      ],
@@ -260246,6 +260362,7 @@
       "compara:supabase/functions/distribuir-holerites/index.ts",
       "compara:supabase/functions/enviar-esocial/index.ts",
       "compara:supabase/functions/metricas/index.ts",
+      "escreve:src/components/recrutamento/RegistrarEventoHistorico.tsx",
       "escreve:src/mocks/auditoriaMock.ts",
       "escreve:src/mocks/desligamentosMock.ts",
       "escreve:src/services/cnabService.ts",
@@ -260901,7 +261018,8 @@
       "escreve:src/mocks/recrutamentoMock.ts"
      ],
      "agendada": [
-      "compara:src/components/recrutamento/CandidatoTimeline.tsx"
+      "compara:src/components/recrutamento/CandidatoTimeline.tsx",
+      "escreve:src/components/recrutamento/RegistrarEventoHistorico.tsx"
      ],
      "contratado": [
       "compara:src/components/recrutamento/analyticsComum.ts",
@@ -322444,7 +322562,7 @@
   },
   "src/components/recrutamento/CandidatoDetalhesDialog.tsx": {
    "path": "src/components/recrutamento/CandidatoDetalhesDialog.tsx",
-   "lines": 246,
+   "lines": 251,
    "exports": [
     "function CandidatoDetalhesDialog"
    ],
@@ -322760,6 +322878,79 @@
    ],
    "rule_comments": [
     "A COLUNA é a zona de soltura (os cards são apenas arrastáveis) — o mesmo"
+   ]
+  },
+  "src/components/recrutamento/RegistrarEventoHistorico.tsx": {
+   "path": "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+   "lines": 291,
+   "exports": [
+    "function RegistrarEventoHistorico"
+   ],
+   "errors": [
+    "Informe a data e a hora da entrevista."
+   ],
+   "html_constraints": [
+    {
+     "field": "evento-data",
+     "rules": "type=date"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "agendada",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "enviado",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "entrevista",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "teste",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "entrevista",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "teste",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "entrevista",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "teste",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "entrevista",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "teste",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "anotacao",
+     "kind": "compara"
+    }
    ]
   },
   "src/components/recrutamento/TabelaCandidatos.tsx": {
@@ -323663,7 +323854,7 @@
   },
   "src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx": {
    "path": "src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx",
-   "lines": 137,
+   "lines": 146,
    "is_test": true,
    "tests": [
     "CandidatoDetalhesDialog",
@@ -323760,6 +323951,27 @@
     "usa largura/altura de coluna e scroll da referência de Admissão",
     "desabilita o arraste de candidatura arquivada para não contornar o estado",
     "mantém o dossiê e os botões internos independentes do arraste"
+   ]
+  },
+  "src/components/recrutamento/__tests__/RegistrarEventoHistorico.test.tsx": {
+   "path": "src/components/recrutamento/__tests__/RegistrarEventoHistorico.test.tsx",
+   "lines": 160,
+   "is_test": true,
+   "html_constraints": [
+    {
+     "field": "id",
+     "rules": "type=date"
+    }
+   ],
+   "tests": [
+    "RegistrarEventoHistorico",
+    "começa fechado, com só o botão de abrir",
+    "agenda entrevista com data, hora, formato e local",
+    "sem data e hora o registro fica bloqueado",
+    "registra teste com nome e link",
+    "adiciona anotação privada com o autor",
+    "anotação em branco não grava",
+    "avisa quando o banco recusa o registro"
    ]
   },
   "src/components/recrutamento/__tests__/TabelaCandidatosHover.test.tsx": {
@@ -380746,10 +380958,22 @@
   }
  },
  "git": {
-  "sha": "13a6e3720ef42fad099fc6f8533127aa1347ea03",
+  "sha": "e0e7155823b5af048f0e60f724a668d1860a4ac2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "e0e7155",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(recrutamento): registra entrevista, teste e anotação no histórico do candidato (#1032)",
+    "files": [
+     "src/components/recrutamento/CandidatoDetalhesDialog.tsx",
+     "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+     "src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx",
+     "src/components/recrutamento/__tests__/RegistrarEventoHistorico.test.tsx"
+    ]
+   },
    {
     "sha": "13a6e37",
     "date": "2026-12-06",
@@ -381111,13 +381335,6 @@
      "src/lib/tracedService.ts",
      "src/lib/useTracing.ts"
     ]
-   },
-   {
-    "sha": "f5a3ce8",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "perf(ponto): SHA-256 e AES nativos no lugar do crypto-js (resgate da perf-webcrypto-ponto) (#975)",
-    "files": []
    }
   ],
   "hot_files": [
@@ -381140,6 +381357,22 @@
    [
     "scripts/validate-canonical-db-url.mjs",
     2
+   ],
+   [
+    "src/components/recrutamento/CandidatoDetalhesDialog.tsx",
+    1
+   ],
+   [
+    "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+    1
+   ],
+   [
+    "src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx",
+    1
+   ],
+   [
+    "src/components/recrutamento/__tests__/RegistrarEventoHistorico.test.tsx",
+    1
    ],
    [
     "src/components/__tests__/MedidasTable.test.tsx",
@@ -381183,22 +381416,6 @@
    ],
    [
     "src/components/contratos/ContratosVencendoPanel.tsx",
-    1
-   ],
-   [
-    "src/components/contratos/ProrrogarContratoDialog.tsx",
-    1
-   ],
-   [
-    "src/components/contratos/__tests__/ProrrogarContrato.test.tsx",
-    1
-   ],
-   [
-    "src/hooks/useContratosVencendo.ts",
-    1
-   ],
-   [
-    "src/services/__tests__/contratoTemplateService.test.ts",
     1
    ]
   ]

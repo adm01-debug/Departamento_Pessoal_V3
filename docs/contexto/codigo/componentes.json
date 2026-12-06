@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 750,
+ "total": 751,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -7292,7 +7292,7 @@
     "CandidatoDetalhesDialog"
    ],
    "export_default": null,
-   "linhas": 246,
+   "linhas": 251,
    "dominio": "components/recrutamento",
    "hooks_locais": [
     "usePiiMask"
@@ -7440,6 +7440,22 @@
    "dominio": "components/recrutamento",
    "hooks_locais": [
     "useEntradaKanbanColuna"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/recrutamento/RegistrarEventoHistorico.tsx",
+   "exports": [
+    "RegistrarEventoHistorico"
+   ],
+   "export_default": null,
+   "linhas": 291,
+   "dominio": "components/recrutamento",
+   "hooks_locais": [
+    "useAuth"
    ],
    "tabelas": [],
    "edges": [],
@@ -8993,7 +9009,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 440,
+   "usado_por": 441,
    "orfao": false
   },
   {
@@ -9091,7 +9107,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 23,
+   "usado_por": 24,
    "orfao": false
   },
   {
@@ -9434,7 +9450,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 203,
+   "usado_por": 204,
    "orfao": false
   },
   {
@@ -9448,7 +9464,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 180,
+   "usado_por": 181,
    "orfao": false
   },
   {
@@ -9931,7 +9947,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 60,
+   "usado_por": 61,
    "orfao": false
   },
   {

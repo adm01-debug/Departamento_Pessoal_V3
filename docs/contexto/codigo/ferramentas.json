@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2485)",
+   "TypeScript (2487)",
    "SQL (1454)",
    "Markdown (439)",
    "JavaScript (296)",
@@ -2193,6 +2193,10 @@
     "arquivos": 1
    },
    {
+    "host": "meet.example",
+    "arquivos": 1
+   },
+   {
     "host": "myapp.lovable.app",
     "arquivos": 1
    },
@@ -2246,6 +2250,10 @@
    },
    {
     "host": "sua-api.com",
+    "arquivos": 1
+   },
+   {
+    "host": "teste.example",
     "arquivos": 1
    },
    {
@@ -2357,7 +2365,7 @@
    },
    {
     "papel": "group",
-    "ocorrencias": 15
+    "ocorrencias": 16
    },
    {
     "papel": "progressbar",
