@@ -3,6 +3,8 @@ import type { Json, TablesInsert } from '@/integrations/supabase/types';
 import { folhaCalc } from '@/utils/folhaCalc';
 import { SALARIO_FAMILIA_TETO, SALARIO_FAMILIA_VALOR } from '@/calculators/tabelas';
 import { toast } from 'sonner';
+import { ajustarHeAprovadaNoPonto } from '@/services/horasExtrasFolha';
+import type { AjusteHeFolha, SolicitacaoHeAprovada } from '@/services/horasExtrasFolha';
 import { pontoIntegracaoUtils } from '@/utils/folha/pontoIntegracaoUtils';
 import { safeErrorMessage } from '@/utils/safeError';
 import { formatDateLocalISO } from '@/utils/dateLocal';
@@ -26,6 +28,7 @@ interface EventoFolha {
 
 interface RegistroPontoFolha {
   colaborador_id: string;
+  data: string;
   horas_extras: string | null;
   horas_extras_50: string | null;
   horas_extras_100: string | null;
@@ -264,10 +267,20 @@ export const calculoLoteService = {
       const { data: pontoRows } = await supabase
         .from('registros_ponto')
         .select(
-          'colaborador_id, horas_extras, horas_extras_50, horas_extras_100, horas_noturnas, he_banco_horas, horas_falta'
+          'colaborador_id, data, horas_extras, horas_extras_50, horas_extras_100, horas_noturnas, he_banco_horas, horas_falta'
         )
         .in('colaborador_id', idsColaboradores)
         .eq('aprovado', true)
+        .gte('data', dataInicio)
+        .lte('data', dataFim);
+
+      // ponto-jorn-0021: HE aprovada pelo gestor que o espelho do dia nao
+      // registrava. Mesma competencia, uma query para o lote inteiro.
+      const { data: heAprovadaRows } = await supabase
+        .from('solicitacoes_hora_extra')
+        .select('colaborador_id, data, horas_solicitadas')
+        .in('colaborador_id', idsColaboradores)
+        .eq('status', 'aprovada')
         .gte('data', dataInicio)
         .lte('data', dataFim);
 
@@ -321,21 +334,45 @@ export const calculoLoteService = {
           let totalFaltas = 0;
 
           {
+            const porDia = new Map<string, AjusteHeFolha>();
             registrosPonto.forEach((r) => {
               // Legado = colunas novas NULL (escritas antes da onda 5): o total
               // vira HE 50% como antes. Registro novo sempre grava '00:00' nas
               // parcelas — zero explícito NÃO é legado; se fosse, horas já
               // enviadas ao banco seriam pagas de novo via horas_extras.
               const legado = r.horas_extras_50 === null && r.horas_extras_100 === null && r.he_banco_horas === null;
-              if (legado) {
-                totalHE += pontoIntegracaoUtils.intervalToDecimal(r.horas_extras);
-              } else {
-                totalHE += pontoIntegracaoUtils.intervalToDecimal(r.horas_extras_50);
+              const extra50 = legado
+                ? pontoIntegracaoUtils.intervalToDecimal(r.horas_extras)
+                : pontoIntegracaoUtils.intervalToDecimal(r.horas_extras_50);
+              if (!legado) {
                 totalHE100 += pontoIntegracaoUtils.intervalToDecimal(r.horas_extras_100);
               }
+              const falta = pontoIntegracaoUtils.intervalToDecimal(r.horas_falta);
+              porDia.set(r.data, {
+                extra50: (porDia.get(r.data)?.extra50 ?? 0) + extra50,
+                falta: (porDia.get(r.data)?.falta ?? 0) + falta,
+              });
               totalNoturno += pontoIntegracaoUtils.intervalToDecimal(r.horas_noturnas);
-              totalFaltas += pontoIntegracaoUtils.intervalToDecimal(r.horas_falta);
             });
+
+            const ajustado = ajustarHeAprovadaNoPonto(
+              ((heAprovadaRows ?? []) as unknown as SolicitacaoHeAprovada[]).filter(
+                (h) => h.colaborador_id === colab.id,
+              ),
+              porDia,
+            );
+            for (const [chaveDia, valores] of ajustado) {
+              if (chaveDia.startsWith(`${colab.id}|`)) {
+                totalHE += valores.extra50;
+                totalFaltas += valores.falta;
+              }
+            }
+            for (const [dia, valores] of porDia) {
+              if (!ajustado.has(`${colab.id}|${dia}`)) {
+                totalHE += valores.extra50;
+                totalFaltas += valores.falta;
+              }
+            }
           }
 
           // 3.2 Buscar Benefícios Ativos (Vale Transporte / Vale Alimentação / Refeição)
