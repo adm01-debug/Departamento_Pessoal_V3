@@ -22,7 +22,7 @@
    "src/schemas (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (868)",
+   "co-localizado (__tests__) (869)",
    "co-localizado (*.test) (108)",
    "e2e/ (37)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: reabrir documento da medida disciplinar sem regerar o arquivo (#1029)",
    "feat: enviar despesa aprovada para a folha de pagamento (#1028)",
    "feat: prorrogar contrato com prazo na tela de contratos vencendo (#1027)",
    "feat: aba Competências na Gestão de Desempenho (#1026)",
-   "feat: aba Pesquisas no Portal do Colaborador (#1024)",
-   "feat: aba de alertas de acesso a PII no painel LGPD (#1025)"
+   "feat: aba Pesquisas no Portal do Colaborador (#1024)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

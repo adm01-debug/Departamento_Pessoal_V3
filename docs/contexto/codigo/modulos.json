@@ -4311,7 +4311,7 @@
    "modulo": "components/medidas-disciplinares",
    "arquivos": 13,
    "testes": 1,
-   "linhas": 2085,
+   "linhas": 2109,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10009,7 +10009,7 @@
    "modulo": "pages",
    "arquivos": 117,
    "testes": 0,
-   "linhas": 49306,
+   "linhas": 49321,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -11228,7 +11228,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 49,
+   "testes": 50,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],

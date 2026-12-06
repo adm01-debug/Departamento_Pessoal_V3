@@ -5385,7 +5385,7 @@
     "MedidasTable"
    ],
    "export_default": null,
-   "linhas": 406,
+   "linhas": 430,
    "dominio": "components/medidas-disciplinares",
    "hooks_locais": [],
    "tabelas": [],
@@ -11557,7 +11557,7 @@
     "MedidasDisciplinaresPage"
    ],
    "export_default": "MedidasDisciplinaresPage",
-   "linhas": 288,
+   "linhas": 303,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

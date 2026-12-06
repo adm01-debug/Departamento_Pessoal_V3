@@ -8037,7 +8037,8 @@
    "src/integrations/supabase/client.ts",
    "src/services/index.ts",
    "src/types/medidasDisciplinares.ts",
-   "src/utils/safeError.ts"
+   "src/utils/safeError.ts",
+   "src/utils/safeUrl.ts"
   ],
   "src/pages/MovimentacoesPage.tsx": [
    "src/components/PageTitle.tsx",
