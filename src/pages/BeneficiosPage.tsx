@@ -12,7 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { beneficioService } from '@/services';
 import { useEmpresas } from '@/hooks/useEmpresas';
-import { Edit, Gift, LayoutDashboard, List, History, Settings, ArrowRight, Trash2 } from 'lucide-react';
+import { Edit, Gift, LayoutDashboard, List, History, Settings, ArrowRight, Trash2, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 
@@ -21,9 +21,11 @@ import { motion } from 'framer-motion';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { BeneficiosDashboard } from '@/components/beneficios/BeneficiosDashboard';
 import { BeneficioHistorico } from '@/components/beneficios/BeneficioHistorico';
+import { AdesoesBeneficioDialog, type BeneficioResumo } from '@/components/beneficios/AdesoesBeneficioDialog';
 
 export default function BeneficiosPage() {
   const [search, setSearch] = useState('');
+  const [adesoesDe, setAdesoesDe] = useState<BeneficioResumo | null>(null);
   const { empresaAtual } = useEmpresas();
   const navigate = useNavigate();
 
@@ -134,7 +136,7 @@ export default function BeneficiosPage() {
                       <TableHead className="font-display font-semibold text-center">Adesões</TableHead>
                       <TableHead className="font-display font-semibold text-right">Custo Total</TableHead>
                       <TableHead className="font-display font-semibold">Status</TableHead>
-                      <TableHead className="w-[110px] font-display font-semibold text-right">Ações</TableHead>
+                      <TableHead className="w-[150px] font-display font-semibold text-right">Ações</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -176,6 +178,16 @@ export default function BeneficiosPage() {
                           </TableCell>
                           <TableCell className="text-right">
                             <div className="flex justify-end gap-1">
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                aria-label={`Adesões de ${b.nome}`}
+                                className="h-8 w-8 rounded-xl hover:bg-primary/10 transition-colors"
+                                title="Adesões"
+                                onClick={() => setAdesoesDe({ id: b.id, nome: b.nome, valor: b.valor })}
+                              >
+                                <Users className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
+                              </Button>
                               <Button
                                 variant="ghost"
                                 size="icon"
@@ -249,6 +261,15 @@ export default function BeneficiosPage() {
             </Card>
           </TabsContent>
         </Tabs>
+        <AdesoesBeneficioDialog
+          beneficio={adesoesDe}
+          empresaId={empresaId}
+          open={!!adesoesDe}
+          onOpenChange={(aberto) => {
+            if (!aberto) setAdesoesDe(null);
+          }}
+          onMudou={() => queryClient.invalidateQueries({ queryKey: ['beneficios-full', empresaId] })}
+        />
       </PageLayout>
     </>
   );

@@ -27,6 +27,10 @@ vi.mock('@/components/layout', () => ({
 }));
 vi.mock('@/components/beneficios/BeneficiosDashboard', () => ({ BeneficiosDashboard: () => null }));
 vi.mock('@/components/beneficios/BeneficioHistorico', () => ({ BeneficioHistorico: () => null }));
+vi.mock('@/components/beneficios/AdesoesBeneficioDialog', () => ({
+  AdesoesBeneficioDialog: ({ beneficio, open }: { beneficio: { nome: string } | null; open: boolean }) =>
+    open ? <div data-testid="adesoes-dialog">{beneficio?.nome}</div> : null,
+}));
 vi.mock('@/services', () => ({
   beneficioService: {
     listComAdesao: vi.fn(),
@@ -101,6 +105,26 @@ describe('BeneficiosPage — remover plano', () => {
     await user.click(screen.getByRole('button', { name: 'Inativar' }));
     await waitFor(() => expect(beneficioService.atualizar).toHaveBeenCalledWith('ben-2', { ativo: false }, 'emp-1'));
     expect(beneficioService.excluir).not.toHaveBeenCalled();
+  });
+
+  it('abre as adesões do plano pela linha', async () => {
+    lista = [
+      {
+        id: 'ben-4',
+        nome: 'Plano de Saúde',
+        tipo: 'saude',
+        valor: 350,
+        ativo: true,
+        beneficios_colaboradores: [{ count: 74 }],
+      },
+    ];
+    const user = userEvent.setup();
+    renderPage();
+    await abrirGestao(user);
+
+    expect(screen.queryByTestId('adesoes-dialog')).not.toBeInTheDocument();
+    await user.click(await screen.findByLabelText('Adesões de Plano de Saúde'));
+    expect(await screen.findByTestId('adesoes-dialog')).toHaveTextContent('Plano de Saúde');
   });
 
   it('não oferece ação para benefício já inativo que ainda tem adesões', async () => {
