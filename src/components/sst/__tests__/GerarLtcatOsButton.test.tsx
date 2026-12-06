@@ -4,9 +4,10 @@ import userEvent from '@testing-library/user-event';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { GerarLtcatOsButton } from '../GerarLtcatOsButton';
 
-const { invoke, toastError, RISCO } = vi.hoisted(() => ({
+const { invoke, toastError, toastSuccess, RISCO } = vi.hoisted(() => ({
   invoke: vi.fn(),
   toastError: vi.fn(),
+  toastSuccess: vi.fn(),
   RISCO: {
     id: 'risco-1',
     empresa_id: 'empresa-1',
@@ -20,7 +21,7 @@ const { invoke, toastError, RISCO } = vi.hoisted(() => ({
   },
 }));
 
-vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: toastError } }));
+vi.mock('sonner', () => ({ toast: { success: toastSuccess, error: toastError } }));
 
 vi.mock('@/integrations/supabase/client', () => ({
   supabase: { functions: { invoke } },
@@ -137,6 +138,7 @@ describe('GerarLtcatOsButton', () => {
       epis_obrigatorios: ['Luva nitrílica (CA 12345)'],
     });
     expect(opcoes.body.cargo_id).toMatch(/^cargo-7$/);
+    await waitFor(() => expect(toastSuccess).toHaveBeenCalledWith('Ordem de Serviço gerado — v1'));
   });
 
   it('LTCAT leva os agentes nocivos com medição e técnica do cadastro', async () => {
