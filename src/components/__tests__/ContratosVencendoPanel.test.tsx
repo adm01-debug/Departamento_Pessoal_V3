@@ -10,11 +10,15 @@ vi.mock('@/hooks/useContratosVencendo', () => ({
     isError: false,
     refetch: vi.fn(),
     gerarLink: vi.fn(),
+    prorrogar: { mutate: vi.fn(), isPending: false },
   })),
 }));
 
 vi.mock('@/services/contratoTemplateService', () => ({
   TIPO_CONTRATO_LABELS: { clt: 'CLT', pj: 'PJ', estagio: 'Estágio' },
+  LIMITE_DIAS_CONTRATO: {},
+  duracaoDiasContrato: () => null,
+  motivoProrrogacaoInvalida: () => 'Nenhum contrato selecionado.',
 }));
 
 vi.mock('@/components/ui/card', () => ({
@@ -45,6 +49,8 @@ vi.mock('@/components/ui/button', () => ({
       {children}
     </button>
   ),
+  // O diálogo de prorrogação traz o DatePicker, que usa `buttonVariants`.
+  buttonVariants: () => '',
 }));
 
 vi.mock('@/components/ui/skeleton', () => ({
@@ -98,6 +104,7 @@ describe('ContratosVencendoPanel', () => {
       isError: false,
       refetch: vi.fn(),
       gerarLink: vi.fn(),
+      prorrogar: { mutate: vi.fn(), isPending: false },
     } as never);
     render(<ContratosVencendoPanel />);
     expect(screen.getAllByTestId('skeleton').length).toBeGreaterThanOrEqual(1);

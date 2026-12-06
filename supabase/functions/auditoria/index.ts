@@ -39,10 +39,15 @@ const ListarSchema = z.object({
   limit: z.number().int().min(1).max(500).optional().default(100),
 }).optional();
 
+const AlertasPiiSchema = z.object({
+  limit: z.number().int().min(1).max(200).optional().default(50),
+}).optional();
+
 const BodySchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('registrar'), empresaId: z.string().uuid(), data: DadosSchema }),
   z.object({ action: z.literal('listar'), empresaId: z.string().uuid(), data: ListarSchema }),
   z.object({ action: z.literal('resumo'), empresaId: z.string().uuid() }),
+  z.object({ action: z.literal('alertas_pii'), empresaId: z.string().uuid(), data: AlertasPiiSchema }),
 ]);
 
 function json(body: unknown, status = 200): Response {
@@ -143,6 +148,37 @@ serve(async (req: Request): Promise<Response> => {
       const { data: logs, error } = await q;
       if (error) throw error;
       return json({ logs });
+    }
+
+    if (body.action === 'alertas_pii') {
+      // `pii_access_alerts` está com RLS LIGADA e ZERO policies: nem admin lê
+      // pelo front. Só o service_role (que ignora RLS) alcança a tabela, por
+      // isso o alerta de exfiltração de dado pessoal passa por aqui, depois do
+      // requireRh acima — que já amarra papel E empresa.
+      const { data: alertas, error: erroAlertas } = await supabase
+        .from('pii_access_alerts')
+        .select('id, user_id, tabela, acao, janela, total_registros, created_at')
+        .eq('empresa_id', body.empresaId)
+        .order('janela', { ascending: false })
+        .limit(body.data?.limit ?? 50);
+      if (erroAlertas) throw erroAlertas;
+
+      // O alerta guarda só o user_id; sem o nome o DPO não sabe de quem falar.
+      const ids = [...new Set((alertas ?? []).map((a: { user_id: string }) => a.user_id))];
+      const nomes: Record<string, string> = {};
+      if (ids.length) {
+        const { data: perfis } = await supabase.from('profiles').select('id, nome').in('id', ids);
+        (perfis ?? []).forEach((p: { id: string; nome: string | null }) => {
+          if (p.nome) nomes[p.id] = p.nome;
+        });
+      }
+
+      return json({
+        alertas: (alertas ?? []).map((a: Record<string, unknown>) => ({
+          ...a,
+          usuario_nome: nomes[a.user_id as string] ?? null,
+        })),
+      });
     }
 
     // resumo

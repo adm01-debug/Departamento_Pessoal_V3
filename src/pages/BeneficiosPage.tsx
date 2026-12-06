@@ -1,6 +1,6 @@
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { DataTableToolbar } from '@/components/ui/data-table-toolbar';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -9,25 +9,54 @@ import { EmptyList } from '@/components/ui/empty-state';
 import { Spinner } from '@/components/ui/spinner';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { beneficioService } from '@/services';
 import { useEmpresas } from '@/hooks/useEmpresas';
-import { Edit, Gift, LayoutDashboard, List, History, Settings, ArrowRight } from 'lucide-react';
+import { Edit, Gift, LayoutDashboard, List, History, Settings, ArrowRight, Trash2, Users } from 'lucide-react';
+import { toast } from 'sonner';
+import { safeErrorMessage } from '@/utils/safeError';
 
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { BeneficiosDashboard } from '@/components/beneficios/BeneficiosDashboard';
+import { CustoBeneficiosPorTipo } from '@/components/beneficios/CustoBeneficiosPorTipo';
 import { BeneficioHistorico } from '@/components/beneficios/BeneficioHistorico';
+import { AdesoesBeneficioDialog, type BeneficioResumo } from '@/components/beneficios/AdesoesBeneficioDialog';
 
 export default function BeneficiosPage() {
   const [search, setSearch] = useState('');
+  const [adesoesDe, setAdesoesDe] = useState<BeneficioResumo | null>(null);
   const { empresaAtual } = useEmpresas();
   const navigate = useNavigate();
 
+  const queryClient = useQueryClient();
+  const empresaId = empresaAtual?.id;
+
   const { data: beneficios = [], isLoading } = useQuery({
-    queryKey: ['beneficios-full', empresaAtual?.id],
-    queryFn: () => beneficioService.listComAdesao(empresaAtual!.id),
-    enabled: !!empresaAtual?.id,
+    queryKey: ['beneficios-full', empresaId],
+    queryFn: () => beneficioService.listComAdesao(empresaId!),
+    enabled: !!empresaId,
+  });
+
+  const excluir = useMutation({
+    mutationFn: (id: string) => beneficioService.excluir(id, empresaId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['beneficios-full', empresaId] });
+      toast.success('Benefício excluído.');
+    },
+    onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao excluir benefício.')),
+  });
+
+  // Benefício com adesão não é apagado: `beneficios_colaboradores` guarda quem
+  // recebe o quê, e apagar o plano levaria esse histórico junto. A tela inativa.
+  const inativar = useMutation({
+    mutationFn: (id: string) => beneficioService.atualizar(id, { ativo: false }, empresaId!),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['beneficios-full', empresaId] });
+      toast.success('Benefício inativado. As adesões atuais continuam registradas.');
+    },
+    onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao inativar benefício.')),
   });
 
   const filtered = beneficios.filter((b) => !search || b.nome.toLowerCase().includes(search.toLowerCase()));
@@ -80,7 +109,13 @@ export default function BeneficiosPage() {
                 <Spinner size="lg" />
               </div>
             ) : (
-              <BeneficiosDashboard beneficios={beneficios} />
+              <>
+                <BeneficiosDashboard beneficios={beneficios} />
+                {/* O dashboard acima estima custo por `valor × adesões`; esta
+                    faixa traz o custo real da view, separando empresa de
+                    coparticipação do colaborador. */}
+                <CustoBeneficiosPorTipo empresaId={empresaId} />
+              </>
             )}
           </TabsContent>
 
@@ -108,13 +143,16 @@ export default function BeneficiosPage() {
                       <TableHead className="font-display font-semibold text-center">Adesões</TableHead>
                       <TableHead className="font-display font-semibold text-right">Custo Total</TableHead>
                       <TableHead className="font-display font-semibold">Status</TableHead>
-                      <TableHead className="w-[80px] font-display font-semibold text-right">Ações</TableHead>
+                      <TableHead className="w-[150px] font-display font-semibold text-right">Ações</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {filtered.map((b) => {
+                      // A chave é a do embed de `listComAdesao`
+                      // (`beneficios_colaboradores(count)`), no plural: no
+                      // singular o contador vinha sempre 0.
                       const adesoes =
-                        (b as { beneficios_colaborador?: { count: number }[] | null }).beneficios_colaborador?.[0]
+                        (b as { beneficios_colaboradores?: { count: number }[] | null }).beneficios_colaboradores?.[0]
                           ?.count || 0;
                       return (
                         <TableRow key={b.id} className="hover:bg-accent/30 transition-colors group">
@@ -150,6 +188,16 @@ export default function BeneficiosPage() {
                               <Button
                                 variant="ghost"
                                 size="icon"
+                                aria-label={`Adesões de ${b.nome}`}
+                                className="h-8 w-8 rounded-xl hover:bg-primary/10 transition-colors"
+                                title="Adesões"
+                                onClick={() => setAdesoesDe({ id: b.id, nome: b.nome, valor: b.valor })}
+                              >
+                                <Users className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
+                              </Button>
+                              <Button
+                                variant="ghost"
+                                size="icon"
                                 aria-label="Editar"
                                 className="h-8 w-8 rounded-xl hover:bg-primary/10 transition-colors"
                                 title="Editar"
@@ -157,6 +205,35 @@ export default function BeneficiosPage() {
                               >
                                 <Edit className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
                               </Button>
+                              {(adesoes === 0 || b.ativo) && (
+                                <ConfirmDialog
+                                  trigger={
+                                    <Button
+                                      variant="ghost"
+                                      size="icon"
+                                      aria-label={adesoes > 0 ? `Inativar ${b.nome}` : `Excluir ${b.nome}`}
+                                      className="h-8 w-8 rounded-xl hover:bg-destructive/10 transition-colors"
+                                      title={adesoes > 0 ? 'Inativar' : 'Excluir'}
+                                      data-testid={`acao-remover-${b.id}`}
+                                    >
+                                      <Trash2 className="h-4 w-4 text-muted-foreground group-hover:text-destructive" />
+                                    </Button>
+                                  }
+                                  titulo={adesoes > 0 ? `Inativar ${b.nome}?` : `Excluir ${b.nome}?`}
+                                  descricao={
+                                    adesoes > 0
+                                      ? `${adesoes} colaborador(es) recebem este benefício. Para não apagar esse histórico, ele será inativado: para de entrar em novos cálculos e em novas adesões, e as adesões atuais continuam registradas.`
+                                      : 'Nenhum colaborador recebe este benefício. A exclusão é definitiva.'
+                                  }
+                                  textoConfirmar={adesoes > 0 ? 'Inativar' : 'Excluir'}
+                                  reversivel={adesoes > 0}
+                                  pendente={excluir.isPending || inativar.isPending}
+                                  onConfirm={async () => {
+                                    if (adesoes > 0) await inativar.mutateAsync(b.id);
+                                    else await excluir.mutateAsync(b.id);
+                                  }}
+                                />
+                              )}
                             </div>
                           </TableCell>
                         </TableRow>
@@ -191,6 +268,15 @@ export default function BeneficiosPage() {
             </Card>
           </TabsContent>
         </Tabs>
+        <AdesoesBeneficioDialog
+          beneficio={adesoesDe}
+          empresaId={empresaId}
+          open={!!adesoesDe}
+          onOpenChange={(aberto) => {
+            if (!aberto) setAdesoesDe(null);
+          }}
+          onMudou={() => queryClient.invalidateQueries({ queryKey: ['beneficios-full', empresaId] })}
+        />
       </PageLayout>
     </>
   );

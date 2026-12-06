@@ -374,9 +374,14 @@ describe('avaliacaoService.criarCompetencia', () => {
 
   it('inserts and returns new competencia', async () => {
     const created = { id: 'co-new', nome: 'Comunicação' };
-    const { insertFn } = setupInsertChain(created);
-    const result = await avaliacaoService.criarCompetencia({ nome: 'Comunicação' });
+    setupInsertChain(created);
+    const result = await avaliacaoService.criarCompetencia({ empresa_id: EMPRESA_ID, nome: 'Comunicação' });
     expect(result).toEqual(created);
+  });
+
+  it('recusa cadastro sem empresa_id (isolamento de tenant)', async () => {
+    setupInsertChain({ id: 'co-new' });
+    await expect(avaliacaoService.criarCompetencia({ nome: 'Comunicação' })).rejects.toThrow(/empresa_id/);
   });
 });
 
@@ -385,9 +390,26 @@ describe('avaliacaoService.excluirCompetencia', () => {
     vi.clearAllMocks();
   });
 
+  // `excluirCompetencia` termina em `.select('id')` (sem `maybeSingle`) para
+  // conseguir distinguir "apagou" de "RLS recusou": o chain devolve as linhas.
+  function setupDeleteCompetenciaChain(data: { id: string }[] | null) {
+    const selectFn = vi.fn().mockResolvedValue({ data, error: null });
+    const chain: Record<string, unknown> = { select: selectFn };
+    const eqFn = vi.fn().mockReturnValue(chain);
+    chain.eq = eqFn;
+    mockFrom.mockReturnValue({ delete: vi.fn().mockReturnValue(chain) });
+    return { eqFn, selectFn };
+  }
+
   it('deletes competencia by id', async () => {
-    const { eqFn } = setupDeleteChain();
+    const { eqFn } = setupDeleteCompetenciaChain([{ id: 'co1' }]);
     await avaliacaoService.excluirCompetencia('co1', EMPRESA_ID);
     expect(eqFn).toHaveBeenCalledWith('id', 'co1');
+    expect(eqFn).toHaveBeenCalledWith('empresa_id', EMPRESA_ID);
+  });
+
+  it('avisa quando nada foi apagado (RLS recusou)', async () => {
+    setupDeleteCompetenciaChain([]);
+    await expect(avaliacaoService.excluirCompetencia('co1', EMPRESA_ID)).rejects.toThrow(/Nada foi apagado/);
   });
 });

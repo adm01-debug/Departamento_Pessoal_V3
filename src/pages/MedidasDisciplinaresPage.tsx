@@ -29,6 +29,7 @@ import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
 import type { MedidaFormState } from '@/components/medidas-disciplinares/medidaFormConstants';
 import { safeErrorMessage } from '@/utils/safeError';
+import { safeHref } from '@/utils/safeUrl';
 import { Plus, AlertTriangle } from 'lucide-react';
 
 const tipoOptions = Object.entries(tipoLabels).map(([value, label]) => ({ value, label }));
@@ -118,6 +119,19 @@ export default function MedidasDisciplinaresPage() {
       if (data.signed_url) window.open(data.signed_url, '_blank', 'noopener,noreferrer');
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Falha ao gerar documento.')),
+  });
+
+  // O documento fica no bucket privado `medidas-disciplinares`: a URL assinada
+  // devolvida na geração expira em 1h. Sem este caminho, reabrir a advertência
+  // de ontem só era possível regerando o arquivo — o que troca o
+  // `pdf_hash_sha256` da via que o colaborador assinou.
+  const abrirDocumento = useMutation({
+    mutationFn: (path: string) => medidasDisciplinaresService.obterSignedUrl(path),
+    onSuccess: (url) => {
+      if (!url) throw new Error('O banco não devolveu o link do documento.');
+      window.open(safeHref(url), '_blank', 'noopener,noreferrer');
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Falha ao abrir o documento da medida.')),
   });
 
   const marcarCiencia = useMutation({
@@ -246,6 +260,7 @@ export default function MedidasDisciplinaresPage() {
                 onMarcarCiencia={(id) => marcarCiencia.mutate(id)}
                 onExcluir={(id) => excluir.mutate(id)}
                 onGerarPDF={(id) => gerarPDF.mutate(id)}
+                onAbrirDocumento={(path) => abrirDocumento.mutate(path)}
                 onAbrirContestacao={(m) => setContestMedida(m)}
                 onGerarLinkCiencia={isRHOrAdmin ? (m) => setLinkMedida(m) : undefined}
                 onEditar={(m) => setEditarMedida(m)}
