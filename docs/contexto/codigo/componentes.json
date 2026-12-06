@@ -237,7 +237,7 @@
     "UnifiedAuditSection"
    ],
    "export_default": null,
-   "linhas": 132,
+   "linhas": 180,
    "dominio": "components/admin",
    "hooks_locais": [],
    "tabelas": [],

@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1734,
- "arestas": 7722,
+ "nos": 1735,
+ "arestas": 7724,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -73,11 +73,11 @@
    "importado_por": 90
   },
   {
-   "arquivo": "src/components/layout/index.ts",
-   "importado_por": 86
+   "arquivo": "src/utils/dateLocal.ts",
+   "importado_por": 87
   },
   {
-   "arquivo": "src/utils/dateLocal.ts",
+   "arquivo": "src/components/layout/index.ts",
    "importado_por": 86
   },
   {
@@ -319,7 +319,7 @@
   {
    "modulo": "utils",
    "depende_de": 5,
-   "importado_por": 43
+   "importado_por": 44
   },
   {
    "modulo": "integrations/supabase",

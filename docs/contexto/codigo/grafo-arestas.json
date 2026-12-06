@@ -260,6 +260,7 @@
    "src/hooks/useSystemHealthHistory.ts"
   ],
   "src/components/admin/UnifiedAuditSection.tsx": [
+   "src/components/admin/janelaAuditoria.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -267,6 +268,9 @@
    "src/components/ui/skeleton.tsx",
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts"
+  ],
+  "src/components/admin/janelaAuditoria.ts": [
+   "src/utils/dateLocal.ts"
   ],
   "src/components/admin/telemetry/TelemetryCharts.tsx": [
    "src/components/ui/card.tsx",

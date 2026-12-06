@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "0f3c20e9a867f5ded33a4db5efe16fd9bf1c0773",
+  "sha": "dee2ba1aed4c48515f4e8d51f535f916d4f430ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 08:30 UTC",
-  "files_total": 4902,
-  "code_files": 4208,
-  "code_lines": 622472
+  "generated_at": "2026-12-06 08:44 UTC",
+  "files_total": 4904,
+  "code_files": 4210,
+  "code_lines": 622694
  },
  "version": "1.3.2",
- "facts_hash": "cf027d6cc658fd8b",
+ "facts_hash": "4956a653d8fa8ae7",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -390,7 +390,7 @@
   "languages": {
    ".sql": 1454,
    ".tsx": 1229,
-   ".ts": 1224,
+   ".ts": 1226,
    ".mjs": 269,
    ".js": 15,
    ".cjs": 12,
@@ -92325,7 +92325,7 @@
      "log_frontend_error",
      "search_audit_unified"
     ],
-    "deps_count": 20
+    "deps_count": 21
    },
    {
     "path": "",
@@ -105792,7 +105792,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1245,
+  "components_count": 1247,
   "hooks": [
    {
     "name": "useContacts",
@@ -107573,8 +107573,8 @@
   },
   {
    "module": "src/components",
-   "files": 1245,
-   "lines": 241477,
+   "files": 1247,
+   "lines": 241699,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -107641,6 +107641,7 @@
     "BackupHealthSection.tsx: BackupRunRow, StaleBackupRow, BACKUP_RUNS_LIMIT, BackupHealthSection",
     "HealthTrendCard.tsx: HealthTrendCard",
     "UnifiedAuditSection.tsx: AuditRow, AUDIT_UNIFIED_LIMIT, UnifiedAuditSection",
+    "janelaAuditoria.ts: JANELA_PADRAO_DIAS, JanelaAuditoria, janelaPadrao, validarJanela, intervaloParaRpc",
     "TelemetryCharts.tsx: TelemetryCharts",
     "TelemetryFilters.tsx: TelemetryFilters",
     "TelemetryStatsCards.tsx: TelemetryStatsCards",
@@ -107669,8 +107670,7 @@
     "auditoriaDerivacoes.ts: EtapaAdmissao, StatusAuditoria, EventoAuditoria, ResumoAuditoria, resumoAuditoria, PeriodoAuditoria",
     "kanbanComum.ts: AdmissaoKanban, TomEtapa, TomKanban, TOM_KANBAN, ColunaKanban, COLUNAS_KANBAN",
     "onboardingComum.ts: MARCOS_ONBOARDING, PALETA_AVATAR, corAvatar, TOM_PRAZO, TOM_PRAZO_VEU",
-    "onboardingDerivacoes.ts: TarefaOnboarding, ColaboradorOnboarding, ProgressoOnboarding, progressoOnboarding, prazoDaTarefa, ordenarTarefas",
-    "AfastamentoDocumentManager.tsx: AfastamentoDocumentManager"
+    "onboardingDerivacoes.ts: TarefaOnboarding, ColaboradorOnboarding, ProgressoOnboarding, progressoOnboarding, prazoDaTarefa, ordenarTarefas"
    ],
    "docs": [
     "AdminRoute.tsx: Guarda de rota ADMIN — exige o papel `admin` E o MFA. RESPONSABILIDADES, AGORA SEPARADAS: este componente decide QUEM pode entrar (papel `admin`); o portao de MFA mora no `MfaGate`, compartilhado com o `PermissionRoute`. A maquina de estados e as telas do MFA foram movidas NA INTEGRA para la, entao …",
@@ -121451,6 +121451,14 @@
     "msg": "Bridge instável"
    },
    {
+    "file": "src/components/admin/UnifiedAuditSection.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/components/admin/UnifiedAuditSection.tsx",
+    "msg": "Período inválido."
+   },
+   {
     "file": "src/components/admissoes/AdmissoesKanban.tsx",
     "msg": "Empresa ativa não carregada."
    },
@@ -125853,6 +125861,10 @@
    {
     "file": "src/components/admin/UnifiedAuditSection.tsx",
     "text": "Limite máximo de eventos por chamada (espelha o teto da RPC search_audit_unified)."
+   },
+   {
+    "file": "src/components/admin/janelaAuditoria.ts",
+    "text": "janela é inválida — quem chama não deve consultar nesse caso."
    },
    {
     "file": "src/components/admissoes/AdmissoesDashboard.tsx",
@@ -156320,6 +156332,11 @@
     "value": "100"
    },
    {
+    "file": "src/components/admin/janelaAuditoria.ts",
+    "name": "JANELA_PADRAO_DIAS",
+    "value": "30"
+   },
+   {
     "file": "src/components/admissoes/AdmissoesDashboard.tsx",
     "name": "DIA_MS",
     "value": "24"
@@ -176302,6 +176319,12 @@
     "name": "calcular13Salario",
     "params": "salarioBase: number, mesesTrabalhados = 12, parcela: 1 | 2 = 2",
     "body": "const valorIntegral = (salarioBase / 12) * mesesTrabalhados; if (parcela === 1) { // 1ª Parcela é sempre 50% do valor de direito, sem descontos de INSS/IRRF return Math.trunc((valorIntegral / 2) * 100) / 100; } // 2ª Parcela é o valor integral (sobre o qual incidirão descontos no cálculo principal) return Math.trunc(valorIntegral * 100) / 100;"
+   },
+   {
+    "file": "src/components/admin/janelaAuditoria.ts",
+    "name": "validarJanela",
+    "params": "{ de, ate }: JanelaAuditoria",
+    "body": "const inicio = parseDateLocalISO(de); const fim = parseDateLocalISO(ate); if (!inicio) return 'Informe a data inicial.'; if (!fim) return 'Informe a data final.'; if (inicio.getTime() > fim.getTime()) return 'A data inicial não pode ser depois da final.'; return null;"
    },
    {
     "file": "src/components/admissoes/AdmissoesDashboard.tsx",
@@ -200162,6 +200185,66 @@
    {
     "file": "src/components/admin/__tests__/UnifiedAuditSection.test.tsx",
     "name": "nunca ultrapassa o teto de 100 mesmo se resultado exceder (defesa em camadas)"
+   },
+   {
+    "file": "src/components/admin/__tests__/UnifiedAuditSection.test.tsx",
+    "name": "UnifiedAuditSection — janela de datas"
+   },
+   {
+    "file": "src/components/admin/__tests__/UnifiedAuditSection.test.tsx",
+    "name": "envia o período escolhido para a RPC, cobrindo o dia final inteiro"
+   },
+   {
+    "file": "src/components/admin/__tests__/UnifiedAuditSection.test.tsx",
+    "name": "período invertido não consulta e diz o motivo"
+   },
+   {
+    "file": "src/components/admin/__tests__/UnifiedAuditSection.test.tsx",
+    "name": "lista cortada no teto avisa que há eventos antes — não finge estar completa"
+   },
+   {
+    "file": "src/components/admin/__tests__/UnifiedAuditSection.test.tsx",
+    "name": "abaixo do teto não mostra aviso de corte"
+   },
+   {
+    "file": "src/components/admin/__tests__/janelaAuditoria.test.ts",
+    "name": "janelaPadrao"
+   },
+   {
+    "file": "src/components/admin/__tests__/janelaAuditoria.test.ts",
+    "name": "preserva o comportamento anterior da tela: últimos 30 dias"
+   },
+   {
+    "file": "src/components/admin/__tests__/janelaAuditoria.test.ts",
+    "name": "atravessa virada de mês e de ano sem errar o dia"
+   },
+   {
+    "file": "src/components/admin/__tests__/janelaAuditoria.test.ts",
+    "name": "validarJanela"
+   },
+   {
+    "file": "src/components/admin/__tests__/janelaAuditoria.test.ts",
+    "name": "exige as duas datas"
+   },
+   {
+    "file": "src/components/admin/__tests__/janelaAuditoria.test.ts",
+    "name": "recusa período invertido"
+   },
+   {
+    "file": "src/components/admin/__tests__/janelaAuditoria.test.ts",
+    "name": "aceita um único dia"
+   },
+   {
+    "file": "src/components/admin/__tests__/janelaAuditoria.test.ts",
+    "name": "intervaloParaRpc"
+   },
+   {
+    "file": "src/components/admin/__tests__/janelaAuditoria.test.ts",
+    "name": "recorta em dia local, não em UTC — o dia escolhido entra inteiro"
+   },
+   {
+    "file": "src/components/admin/__tests__/janelaAuditoria.test.ts",
+    "name": "devolve null para janela inválida, em vez de consultar errado"
    },
    {
     "file": "src/components/banco-horas/__tests__/AlertaSaldoNegativoCard.test.tsx",
@@ -305305,7 +305388,7 @@
   },
   "src/components/admin/UnifiedAuditSection.tsx": {
    "path": "src/components/admin/UnifiedAuditSection.tsx",
-   "lines": 132,
+   "lines": 180,
    "exports": [
     "interface AuditRow",
     "const AUDIT_UNIFIED_LIMIT",
@@ -305313,6 +305396,10 @@
    ],
    "rpc": [
     "search_audit_unified"
+   ],
+   "errors": [
+    " className=",
+    "Período inválido."
    ],
    "params": [
     {
@@ -305322,6 +305409,33 @@
    ],
    "rule_comments": [
     "Limite máximo de eventos por chamada (espelha o teto da RPC search_audit_unified)."
+   ]
+  },
+  "src/components/admin/janelaAuditoria.ts": {
+   "path": "src/components/admin/janelaAuditoria.ts",
+   "lines": 48,
+   "exports": [
+    "const JANELA_PADRAO_DIAS",
+    "interface JanelaAuditoria",
+    "function janelaPadrao",
+    "function validarJanela",
+    "function intervaloParaRpc"
+   ],
+   "params": [
+    {
+     "name": "JANELA_PADRAO_DIAS",
+     "value": "30"
+    }
+   ],
+   "rule_comments": [
+    "janela é inválida — quem chama não deve consultar nesse caso."
+   ],
+   "calc_fns": [
+    {
+     "name": "validarJanela",
+     "params": "{ de, ate }: JanelaAuditoria",
+     "body": "const inicio = parseDateLocalISO(de); const fim = parseDateLocalISO(ate); if (!inicio) return 'Informe a data inicial.'; if (!fim) return 'Informe a data final.'; if (inicio.getTime() > fim.getTime()) return 'A data inicial não pode ser depois da final.'; return null;"
+    }
    ]
   },
   "src/components/admin/__tests__/BackupHealthSection.test.tsx": {
@@ -305340,11 +305454,12 @@
   },
   "src/components/admin/__tests__/UnifiedAuditSection.test.tsx": {
    "path": "src/components/admin/__tests__/UnifiedAuditSection.test.tsx",
-   "lines": 168,
+   "lines": 251,
    "is_test": true,
    "rule_comments": [
     "2. Limite fixo de 100 eventos por chamada (contrato da RPC).",
     "6. Permissão admin-only: erro da RPC exibe mensagem apropriada.",
+    "input. O mock devolve o contrato mínimo (value + onChange) para o teste",
     "Limite deve ser exatamente 100 — nada de listagens abertas",
     "Usuário sem role → erro. UI deve traduzir para \"requer admin\".",
     "O limite requisitado é sempre 100"
@@ -305358,7 +305473,29 @@
     "renderiza eventos retornados com badges de source_table e action",
     "exibe empty state quando RPC retorna array vazio",
     "permissão admin-only: erro da RPC mostra mensagem clara (não vaza dados)",
-    "nunca ultrapassa o teto de 100 mesmo se resultado exceder (defesa em camadas)"
+    "nunca ultrapassa o teto de 100 mesmo se resultado exceder (defesa em camadas)",
+    "UnifiedAuditSection — janela de datas",
+    "envia o período escolhido para a RPC, cobrindo o dia final inteiro",
+    "período invertido não consulta e diz o motivo",
+    "lista cortada no teto avisa que há eventos antes — não finge estar completa",
+    "abaixo do teto não mostra aviso de corte"
+   ]
+  },
+  "src/components/admin/__tests__/janelaAuditoria.test.ts": {
+   "path": "src/components/admin/__tests__/janelaAuditoria.test.ts",
+   "lines": 43,
+   "is_test": true,
+   "tests": [
+    "janelaPadrao",
+    "preserva o comportamento anterior da tela: últimos 30 dias",
+    "atravessa virada de mês e de ano sem errar o dia",
+    "validarJanela",
+    "exige as duas datas",
+    "recusa período invertido",
+    "aceita um único dia",
+    "intervaloParaRpc",
+    "recorta em dia local, não em UTC — o dia escolhido entra inteiro",
+    "devolve null para janela inválida, em vez de consultar errado"
    ]
   },
   "src/components/admin/telemetry/TelemetryCharts.tsx": {
@@ -378611,10 +378748,22 @@
   }
  },
  "git": {
-  "sha": "0f3c20e9a867f5ded33a4db5efe16fd9bf1c0773",
+  "sha": "dee2ba1aed4c48515f4e8d51f535f916d4f430ce",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "dee2ba1",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "fix(auditoria): permitir escolher o período do log unificado (#1016)",
+    "files": [
+     "src/components/admin/UnifiedAuditSection.tsx",
+     "src/components/admin/__tests__/UnifiedAuditSection.test.tsx",
+     "src/components/admin/__tests__/janelaAuditoria.test.ts",
+     "src/components/admin/janelaAuditoria.ts"
+    ]
+   },
    {
     "sha": "0f3c20e",
     "date": "2026-12-06",
@@ -379943,15 +380092,6 @@
      "supabase/functions/processar-ponto-offline/index.ts",
      "supabase/functions/processar-ponto-offline/janelaRetroativa.test.ts",
      "supabase/functions/processar-ponto-offline/janelaRetroativa.ts"
-    ]
-   },
-   {
-    "sha": "1433a6b",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "chore(ci): sincroniza action-pins.json com os bumps do Dependabot do grupo actions (#956)",
-    "files": [
-     "infra/github/action-pins.json"
     ]
    }
   ],

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0f3c20e9a867f5ded33a4db5efe16fd9bf1c0773",
+  "commit": "dee2ba1aed4c48515f4e8d51f535f916d4f430ce",
   "branch": "main",
-  "data_commit": "2026-12-06T05:28:03-03:00",
+  "data_commit": "2026-12-06T05:43:44-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "dee2ba1",
+    "data": "2026-12-06",
+    "assunto": "fix(auditoria): permitir escolher o período do log unificado (#1016)"
+   },
    {
     "sha": "0f3c20e",
     "data": "2026-12-06",
@@ -126,18 +131,13 @@
     "sha": "cf26d8d",
     "data": "2026-12-05",
     "assunto": "docs: reconferência das pendências dos docs contra main e banco (2026-12-05) (#970)"
-   },
-   {
-    "sha": "87a9ebb",
-    "data": "2026-12-05",
-    "assunto": "chore(ci): abre folga no orçamento de bundle (+1 KB) após etapas 309/310/313 e demais (#971)"
    }
   ],
-  "arquivos_mudados_7d": 1167,
+  "arquivos_mudados_7d": 1171,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 456
+    "mudancas": 455
    },
    {
     "pasta": "src/services/__tests__",
@@ -160,12 +160,12 @@
     "mudancas": 98
    },
    {
-    "pasta": "src/components/ponto",
+    "pasta": "src/components/recrutamento",
     "mudancas": 86
    },
    {
-    "pasta": "src/components/recrutamento",
-    "mudancas": 86
+    "pasta": "src/components/ponto",
+    "mudancas": 85
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4888,
-  "arquivos_codigo": 2756,
-  "linhas_codigo": 539531,
+  "arquivos_total": 4890,
+  "arquivos_codigo": 2758,
+  "linhas_codigo": 539753,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1024,
+  "testes": 1025,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1245,
-   "linhas": 241477
+   "arquivos": 1247,
+   "linhas": 241699
   },
   "src/constants": {
    "arquivos": 7,

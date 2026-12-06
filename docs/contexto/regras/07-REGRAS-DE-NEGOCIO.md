@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0f3c20e9a8` · branch `main` · 2026-12-06 08:30 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dee2ba1aed` · branch `main` · 2026-12-06 08:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2981,6 +2981,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const valorIntegral = (salarioBase / 12) * mesesTrabalhados; if (parcela === 1) { // 1ª Parcela é sempre 50% do valor de direito, sem descontos de INSS/IRRF return Math.trunc((valorIntegral / 2) * 100) / 100; } // 2ª Parcela é o valor integral (sobre o qual incidirão descontos no cálculo principal) return Math.trunc(valorIntegral * 100) / 100;
   ```
+- **validarJanela({ de, ate }: JanelaAuditoria)** — `src/components/admin/janelaAuditoria.ts`
+  ```
+  const inicio = parseDateLocalISO(de); const fim = parseDateLocalISO(ate); if (!inicio) return 'Informe a data inicial.'; if (!fim) return 'Informe a data final.'; if (inicio.getTime() > fim.getTime()) return 'A data inicial não pode ser depois da final.'; return null;
+  ```
 - **dataValida(valor?: string | null)** — `src/components/admissoes/AdmissoesDashboard.tsx`
   ```
   if (!valor) return null; const data = new Date(valor); return Number.isNaN(data.getTime()) ? null : data;
@@ -4861,6 +4865,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `BACKUP_RUNS_LIMIT` | `5` | `src/components/admin/BackupHealthSection.tsx` |
 | `KEEP` | `20` | `src/components/admin/HealthTrendCard.tsx` |
 | `AUDIT_UNIFIED_LIMIT` | `100` | `src/components/admin/UnifiedAuditSection.tsx` |
+| `JANELA_PADRAO_DIAS` | `30` | `src/components/admin/janelaAuditoria.ts` |
 | `DIA_MS` | `24` | `src/components/admissoes/AdmissoesDashboard.tsx` |
 | `ALTURA_WIDGET` | `'h-[256px]'` | `src/components/admissoes/AdmissoesDashboard.tsx` |
 | `ALTURA_LISTA_WIDGET` | `'h-[136px]'` | `src/components/admissoes/AdmissoesDashboard.tsx` |
@@ -5141,8 +5146,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DURACAO_MINI_S` | `0.3` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `ATRASO_PRIMEIRA_DESLIZE_S` | `0.35` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `PASSO_ETAPA_S` | `0.12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| `ATRASO_PRIMEIRO_MINI_S` | `0.95` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +354 linhas — lista completa em `context.json` | | |
+| … +355 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5643,6 +5647,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | [BOOT] Variáveis Supabase ausentes — inicialização abortada. | `src/main.tsx` |
 | Tabela ${imposto} não homologada para ${ano} | `src/calculators/impostos.ts` |
 | Bridge instável | `src/components/admin/HealthTrendCard.tsx` |
+|  className= | `src/components/admin/UnifiedAuditSection.tsx` |
+| Período inválido. | `src/components/admin/UnifiedAuditSection.tsx` |
 | Empresa ativa não carregada. | `src/components/admissoes/AdmissoesKanban.tsx` |
 | Arquivo maior que 10 MB. | `src/components/admissoes/ArquivosAdmissaoLista.tsx` |
 | Formato não aceito (pdf, jpg, png, webp). | `src/components/admissoes/ArquivosAdmissaoLista.tsx` |
@@ -5808,9 +5814,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | >       <p className= | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | Falha ao gerar novo token: ${mensagemErro(err)} | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | Falha ao gerar token: ${mensagemErro(err)} | `src/components/ponto/relogio/RelogiosPanel.tsx` |
-| Falha ao revogar: ${mensagemErro(err)} | `src/components/ponto/relogio/RelogiosPanel.tsx` |
-| Não foi possível copiar. Selecione o texto e copie manualmente. | `src/components/ponto/relogio/RelogiosPanel.tsx` |
-| … +821 linhas — lista completa em `context.json` | |
+| … +823 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5887,7 +5891,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11531 testes em 977 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11546 testes em 978 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6146,6 +6150,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/PontoAdjustmentRequests.test.tsx` | 13 | Central de Ajustes (PontoAdjustmentRequests) · renderiza o cabeçalho, a busca e o seletor de período · mostra os quatro KPIs do período · lista as solicitações na tabela com as colunas da referência … |
 | `src/components/__tests__/TrabalhoHierarquiaTab.test.tsx` | 13 | TrabalhoHierarquiaTab · shows cargo from the cargos join when cargo_id is set · falls back to the plain text cargo column when cargo_id is not set · does not invent a gestor direto when supervisor_id is not set … |
 | `src/components/__tests__/desligamento-badges.test.tsx` | 13 | StatusBadge · renders  · renders  · renders  … |
+| `src/components/admin/__tests__/UnifiedAuditSection.test.tsx` | 13 | UnifiedAuditSection — integração · não dispara a RPC no mount (lazy loading — evita custo por default) · ao clicar em Buscar sem filtro, chama RPC com _source_table=null e _limit=100 · propaga filtro por tabela para a RPC (_source_table) … |
 | `src/components/recrutamento/__tests__/PipelineBoard.test.tsx` | 13 | PipelineBoard — cinco etapas e cards ricos · renderiza as cinco colunas com a contagem e o card completo · abre o dossiê pelo card e pelo menu de ações · move a etapa pelo menu do card sem perder as opções … |
 | `src/components/treinamentos/__tests__/AgendaSemanal.test.tsx` | 13 | AgendaSemanal — minicards · renderiza o evento da semana como minicard com horário e local · mostra os dias sem turma com texto discreto e não cria navegação fictícia · abre o calendário no mês correspondente ao evento da semana exibida … |
 | `src/hooks/__tests__/useProximosEventos.test.ts` | 13 | useProximosEventos · returns an empty list when nothing is upcoming · includes a future ASO expiration and a future document expiration, sorted by date · ignores expired/past dates … |
@@ -6190,8 +6195,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
 | `src/utils/__tests__/rescisaoPDF.test.ts` | 12 | gerarPDFRescisao · carimba data, motor e assinatura do cálculo no TRCT · declara motor e assinatura ausentes em vez de omitir o carimbo · creates a jsPDF instance and saves the PDF … |
 | `src/utils/importacao/__tests__/excelDownload.test.ts` | 12 | XLSX_MIME · is the correct OOXML MIME type · downloadWorkbook · calls writeBuffer and creates object URL … |
-| `supabase/functions/_shared/webPush.test.ts` | 12 | cifrarPush: payload cifrado volta inteiro pelas chaves da assinatura · cifrarPush: salt e chave efemera mudam a cada chamada · cifrarPush: assinatura malformada falha em vez de gerar corpo invalido · criarVapidJwt: assinatura ES256 verificavel e claims corretos … |
-| … +677 linhas — lista completa em `context.json` | | |
+| … +678 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6308,6 +6312,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 'pending-challenge' = enrolled TOTP but session still at aal1 — TOTP required | `src/components/ProtectedRoute.tsx` |
 | * Tokens semânticos apenas — cores de status ficam confinadas ao sparkline | `src/components/admin/HealthTrendCard.tsx` |
 | Limite máximo de eventos por chamada (espelha o teto da RPC search_audit_unified). | `src/components/admin/UnifiedAuditSection.tsx` |
+| janela é inválida — quem chama não deve consultar nesse caso. | `src/components/admin/janelaAuditoria.ts` |
 | Regra única de "S-2200 já transmitido" — a mesma que o board do Kanban usa. | `src/components/admissoes/AdmissoesDashboard.tsx` |
 | * Registro mínimo que este dashboard lê (admissão real ou fictícia). */ | `src/components/admissoes/AdmissoesDashboard.tsx` |
 | regra: `status_esocial = 'enviado'`, protocolo ou data de transmissão) — aqui | `src/components/admissoes/AdmissoesDashboard.tsx` |
@@ -6565,5 +6570,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Por que a decisão NÃO pode ser executada (texto pronto; `null` = pode). */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | ─── Ações: UMA regra para lista, fila e modal ───────────────────────────── */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | * Por que não pode (texto exibido no `title` do controle). */ | `src/components/avaliacao/feedbackCanonico.ts` |
-| * Cancelado é SOMENTE LEITURA até reabertura administrativa. */ | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1316 linhas — lista completa em `context.json` | |
+| … +1317 linhas — lista completa em `context.json` | |
