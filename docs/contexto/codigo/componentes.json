@@ -4486,7 +4486,7 @@
     "CNABDialog"
    ],
    "export_default": null,
-   "linhas": 465,
+   "linhas": 510,
    "dominio": "components/folha",
    "hooks_locais": [
     "useEmpresas"

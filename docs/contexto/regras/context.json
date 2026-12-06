@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e0e7155823b5af048f0e60f724a668d1860a4ac2",
+  "sha": "b515dd6f01195a32f75abe0fb0de8d86150c3bd4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 14:24 UTC",
+  "generated_at": "2026-12-06 14:45 UTC",
   "files_total": 4936,
   "code_files": 4242,
-  "code_lines": 629410
+  "code_lines": 629522
  },
  "version": "1.3.2",
- "facts_hash": "2cf23e0aa4fe5084",
+ "facts_hash": "bdaf6f26bf9dfe0c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -107583,7 +107583,7 @@
   {
    "module": "src/components",
    "files": 1273,
-   "lines": 246739,
+   "lines": 246851,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -122100,6 +122100,10 @@
    {
     "file": "src/components/folha/CNABDialog.tsx",
     "msg": "A configuração da empresa atual ainda não foi carregada."
+   },
+   {
+    "file": "src/components/folha/CNABDialog.tsx",
+    "msg": "Esta folha já tem remessa CNAB 240 enviada neste banco: o sistema devolveu aquele arquivo, não um 400. Gere o 400 antes do 240 ou use outro banco."
    },
    {
     "file": "src/components/folha/CalculoFolhaWizard.tsx",
@@ -186755,6 +186759,18 @@
    {
     "file": "src/components/__tests__/CNABDialog.test.tsx",
     "name": "gera CNAB 240 com sucesso: baixa .rem, avisa e fecha o diálogo"
+   },
+   {
+    "file": "src/components/__tests__/CNABDialog.test.tsx",
+    "name": "gera CNAB 400 pelo botão do layout legado e baixa com o nome do layout"
+   },
+   {
+    "file": "src/components/__tests__/CNABDialog.test.tsx",
+    "name": "não baixa quando o serviço devolve a remessa 240 em cache no lugar do 400"
+   },
+   {
+    "file": "src/components/__tests__/CNABDialog.test.tsx",
+    "name": "com pagamento pelo servidor ligado, o 400 fica bloqueado e o 240 continua liberado"
    },
    {
     "file": "src/components/__tests__/CNABDialog.test.tsx",
@@ -300319,7 +300335,7 @@
   },
   "src/components/__tests__/CNABDialog.test.tsx": {
    "path": "src/components/__tests__/CNABDialog.test.tsx",
-   "lines": 388,
+   "lines": 455,
    "is_test": true,
    "errors": [
     ", async () => {\n    vi.mocked(cnabService.saveConfig).mockRejectedValue(new Error("
@@ -300338,6 +300354,9 @@
     "não baixa nem anuncia CNAB concluído se o tenant muda durante a geração",
     "bloqueia CNAB e PIX enquanto a configuração persistida está sendo salva",
     "gera CNAB 240 com sucesso: baixa .rem, avisa e fecha o diálogo",
+    "gera CNAB 400 pelo botão do layout legado e baixa com o nome do layout",
+    "não baixa quando o serviço devolve a remessa 240 em cache no lugar do 400",
+    "com pagamento pelo servidor ligado, o 400 fica bloqueado e o 240 continua liberado",
     "gera lote PIX com sucesso: baixa .csv e avisa",
     "erro na geração CNAB mostra toast.error e não baixa arquivo",
     "erro na geração PIX mostra toast.error e não baixa arquivo",
@@ -316599,7 +316618,7 @@
   },
   "src/components/folha/CNABDialog.tsx": {
    "path": "src/components/folha/CNABDialog.tsx",
-   "lines": 465,
+   "lines": 510,
    "exports": [
     "function CNABDialog"
    ],
@@ -316607,7 +316626,8 @@
     "VITE_PAGAMENTO_VIA_EDGE"
    ],
    "errors": [
-    "A configuração da empresa atual ainda não foi carregada."
+    "A configuração da empresa atual ainda não foi carregada.",
+    "Esta folha já tem remessa CNAB 240 enviada neste banco: o sistema devolveu aquele arquivo, não um 400. Gere o 400 antes do 240 ou use outro banco."
    ],
    "status_values": [
     {
@@ -380958,10 +380978,20 @@
   }
  },
  "git": {
-  "sha": "e0e7155823b5af048f0e60f724a668d1860a4ac2",
+  "sha": "b515dd6f01195a32f75abe0fb0de8d86150c3bd4",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b515dd6",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(folha): gera remessa CNAB 400 na tela de pagamento bancário (#1033)",
+    "files": [
+     "src/components/__tests__/CNABDialog.test.tsx",
+     "src/components/folha/CNABDialog.tsx"
+    ]
+   },
    {
     "sha": "e0e7155",
     "date": "2026-12-06",
@@ -381324,17 +381354,6 @@
      "package-lock.json",
      "package.json"
     ]
-   },
-   {
-    "sha": "b3467ce",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(tracing): resgata o hook useTracing e o tracedService da branch muri (#986)",
-    "files": [
-     "src/lib/__tests__/useTracing.test.ts",
-     "src/lib/tracedService.ts",
-     "src/lib/useTracing.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -381357,6 +381376,14 @@
    [
     "scripts/validate-canonical-db-url.mjs",
     2
+   ],
+   [
+    "src/components/__tests__/CNABDialog.test.tsx",
+    1
+   ],
+   [
+    "src/components/folha/CNABDialog.tsx",
+    1
    ],
    [
     "src/components/recrutamento/CandidatoDetalhesDialog.tsx",
@@ -381408,14 +381435,6 @@
    ],
    [
     "src/services/despesaService.ts",
-    1
-   ],
-   [
-    "src/components/__tests__/ContratosVencendoPanel.test.tsx",
-    1
-   ],
-   [
-    "src/components/contratos/ContratosVencendoPanel.tsx",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e0e7155823` · branch `main` · 2026-12-06 14:24 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b515dd6f01` · branch `main` · 2026-12-06 14:45 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5810,6 +5810,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 |  className= | `src/components/ferias/FeriasForm.tsx` |
 | ; import { History, CheckCircle2, AlertTriangle, ShieldAlert } from  | `src/components/ferias/FeriasReconciliacaoHistoricoCard.tsx` |
 | A configuração da empresa atual ainda não foi carregada. | `src/components/folha/CNABDialog.tsx` |
+| Esta folha já tem remessa CNAB 240 enviada neste banco: o sistema devolveu aquele arquivo, não um 400. Gere o 400 antes do 240 ou use outro banco. | `src/components/folha/CNABDialog.tsx` |
 | Existem ${rubricasInvalidas.length} rubricas com divergências eSocial. Corrija-as antes de calcular. | `src/components/folha/CalculoFolhaWizard.tsx` |
 | Feche a folha antes de distribuir: o colaborador só consegue abrir o holerite depois do fechamento. | `src/components/folha/DistribuirHoleritesButton.tsx` |
 | Folha não encontrada para essa competência | `src/components/folha/DistribuirHoleritesButton.tsx` |
@@ -5861,8 +5862,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Sessão expirada. Faça login novamente. | `src/components/ponto/GestaoRegistrosPonto.tsx` |
 | Arquivo excede 10MB | `src/components/ponto/ImportarAFDTDialog.tsx` |
 | Empresa não selecionada | `src/components/ponto/ImportarAFDTDialog.tsx` |
-| Selecione um arquivo .txt | `src/components/ponto/ImportarAFDTDialog.tsx` |
-| … +849 linhas — lista completa em `context.json` | |
+| … +850 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5939,7 +5939,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11713 testes em 996 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11716 testes em 996 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6028,6 +6028,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/batidasPontoService.test.ts` | 26 | batidasPontoService.listar · returns batidas for colaborador · returns empty array when data is null · filters by colaborador_id … |
 | `src/services/__tests__/edgeFunctionsService.test.ts` | 26 | edgeFunctionsService.dispararAlertasDP · calls invoke with  · uses genericBreaker · edgeFunctionsService.enviarRelatorioEmail … |
 | `src/services/__tests__/pontoOfflineService.test.ts` | 26 | pontoOfflineService.generateIntegrityHash · returns a non-empty string · is deterministic for the same input · differs for different inputs … |
+| `src/components/__tests__/CNABDialog.test.tsx` | 25 | CNABDialog · renders Exportar Bancário trigger button · renders Pagamento de Salários dialog title · renders Código do Banco label … |
 | `src/components/__tests__/CriacaoFeedbackIntegracao.test.ts` | 25 | textoOuNulo · apara e converte vazio em nulo · assinaturaFeedback (identifica a TENTATIVA) · é estável e ignora a ordem das chaves … |
 | `src/components/pesquisas/__tests__/CardPesquisa.test.tsx` | 25 | CardPesquisa — barra de adesão em degradê lime → verde · pinta o preenchimento com  · não voltou ao degradê chapado lime → lime ( · fecha o degradê no próprio raio da pílula ( … |
 | `src/services/__tests__/contratoService.test.ts` | 25 | contratoService.listar · returns all contratos without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
@@ -6049,7 +6050,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/banco-horas/__tests__/bancoHoras.regra.test.ts` | 23 | somarMeses · soma meses simples · vira o ano · usa o último dia do mês quando o dia não existe (31/01 + 1 mês = 28/02) … |
 | `src/hooks/__tests__/useEmpresas.test.ts` | 23 | useEmpresas · returns expected shape · returns loadingEmpresas=true initially · loads todasEmpresas when isAdmin=true … |
 | `src/components/__tests__/AuditoriaPonto.test.tsx` | 22 | AuditoriaPonto — cabeçalho e KPIs · mostra o título, o subtítulo e as duas ações do cabeçalho · deriva os quatro KPIs das linhas do período · AuditoriaPonto — timeline e painel … |
-| `src/components/__tests__/CNABDialog.test.tsx` | 22 | CNABDialog · renders Exportar Bancário trigger button · renders Pagamento de Salários dialog title · renders Código do Banco label … |
 | `src/components/__tests__/CalculoFolhaWizard.test.tsx` | 22 | CalculoFolhaWizard · renders Assistente de Cálculo trigger button · renders Assistente de Folha dialog title · renders competencia in dialog header … |
 | `src/hooks/__tests__/useBruteForceProtection.test.ts` | 22 | useBruteForceProtection · estado inicial · começa destravado e sem tentativas · superfície de rede … |
 | `src/lib/__tests__/utils.test.ts` | 22 | merges class names · deduplicates tailwind classes (tw-merge) · filters falsy values · truncate … |

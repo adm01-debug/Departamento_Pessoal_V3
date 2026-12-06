@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e0e7155823b5af048f0e60f724a668d1860a4ac2` (2026-12-06T11:21:09-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b515dd6f01195a32f75abe0fb0de8d86150c3bd4` (2026-12-06T11:43:11-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4922 |
 | arquivos_codigo | 2790 |
-| linhas_codigo | 546469 |
+| linhas_codigo | 546581 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
@@ -407,8 +407,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34457 nós · 77810 arestas · 3218 comunidades · grafo do commit `e0e71558`
-- comunidades maiores: @tanstack/react-query (686), lucide-react (610), cn (548), 20260831_corrected_public.sql (493), canonical_schema.sql (481), useEmpresas (403), ref_node_fs (351), contract.ts (321), vitest (298), PremiacoesPage.tsx (242), supabase/types.ts (224), nineBoxComum.ts (206)
+- 34460 nós · 77813 arestas · 3086 comunidades · grafo do commit `b515dd6f`
+- comunidades maiores: vitest (628), ref_node_fs (500), 20260831_corrected_public.sql (493), canonical_schema.sql (481), react (475), client.ts (469), lucide-react (414), useEmpresas (401), card.tsx (364), deepChain.ts (299), contract.ts (288), analyticsComum.ts (245)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -680,6 +680,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-06 `b515dd6` feat(folha): gera remessa CNAB 400 na tela de pagamento bancário (#1033)
 - 2026-12-06 `e0e7155` feat(recrutamento): registra entrevista, teste e anotação no histórico do candidato (#1032)
 - 2026-12-06 `13a6e37` fix: reabrir documento da medida disciplinar sem regerar o arquivo (#1029)
 - 2026-12-06 `9a0e0a4` feat: enviar despesa aprovada para a folha de pagamento (#1028)
@@ -694,7 +695,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `0d6d478` feat(obrigações): botão Gerar DCTFWeb na aba, chamando a edge existente (#1019)
 - 2026-12-06 `0eb3118` feat(treinamentos): editar turma a partir do detalhe (#1018)
 - 2026-12-06 `89fdd53` feat(segurança): tela das regressões de RLS da varredura diária (#1013)
-- 2026-12-06 `92edae0` feat(beneficios): excluir ou inativar plano e corrigir contador de adesões (#1017)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

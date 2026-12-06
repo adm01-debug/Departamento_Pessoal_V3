@@ -1368,13 +1368,13 @@
   {
    "arquivo": "src/components/__tests__/CNABDialog.test.tsx",
    "tipo": "unit",
-   "linhas": 388,
+   "linhas": 455,
    "testa": [
     "src/components/folha/CNABDialog.tsx",
     "src/services/cnabService.ts",
     "src/services/loggerService.ts"
    ],
-   "casos": 21
+   "casos": 24
   },
   {
    "arquivo": "src/components/__tests__/ColaboradorActiveFilterChips.test.tsx",

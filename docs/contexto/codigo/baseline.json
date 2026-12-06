@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e0e7155823b5af048f0e60f724a668d1860a4ac2",
+  "commit": "b515dd6f01195a32f75abe0fb0de8d86150c3bd4",
   "branch": "main",
-  "data_commit": "2026-12-06T11:21:09-03:00",
+  "data_commit": "2026-12-06T11:43:11-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b515dd6",
+    "data": "2026-12-06",
+    "assunto": "feat(folha): gera remessa CNAB 400 na tela de pagamento bancário (#1033)"
+   },
    {
     "sha": "e0e7155",
     "data": "2026-12-06",
@@ -126,18 +131,13 @@
     "sha": "1b7f2c4",
     "data": "2026-12-05",
     "assunto": "feat(seguranca): coletor de ponto entra por segredo de servico (etapa 306) (#987)"
-   },
-   {
-    "sha": "ef302a3",
-    "data": "2026-12-05",
-    "assunto": "feat(dashboard): resgata MetabaseEmbed e cria a Edge Function metabase-embed (#1001)"
    }
   ],
-  "arquivos_mudados_7d": 1222,
+  "arquivos_mudados_7d": 1223,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 459
+    "mudancas": 460
    },
    {
     "pasta": "src/services/__tests__",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4922,
   "arquivos_codigo": 2790,
-  "linhas_codigo": 546469,
+  "linhas_codigo": 546581,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -1288,7 +1288,7 @@
   },
   "src/components": {
    "arquivos": 1273,
-   "linhas": 246739
+   "linhas": 246851
   },
   "src/constants": {
    "arquivos": 7,
@@ -1507,7 +1507,7 @@
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 33,
-  "arquivos_acima_500_linhas": 149
+  "arquivos_acima_500_linhas": 150
  },
  "todos": [
   {
