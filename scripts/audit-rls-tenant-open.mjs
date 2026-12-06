@@ -119,6 +119,27 @@ const ALLOWLIST = new Map([
 ]);
 
 /**
+ * Exceções por POLÍTICA (não pela tabela), presas ao comando e ao predicado exatos: se o predicado mudar, a política
+ * volta a ser auditada; as outras políticas da tabela seguem auditadas. Mesma exceção de scripts/audit-rls-pii.mjs,
+ * aprovada pelo dono em 06/12/2026 — mesmo padrão de token por link de medidas_ciencia_tokens acima.
+ */
+const POLICY_EXCEPTIONS = new Map([
+  [
+    'admissao_tokens.anon_select_own_token_via_header',
+    {
+      cmd: 'SELECT',
+      predicado:
+        "(token_hash = encode(extensions.digest(COALESCE(((current_setting('request.headers'::text, true))::jsonb ->> " +
+        "'x-admissao-token'::text), ''::text), 'sha256'::text), 'hex'::text))",
+      motivo:
+        'Portal de admissão: candidato sem login (anon) vê só a linha cujo token_hash é o SHA-256 do token do link ' +
+        '(uso único, migration 20261203280000); sem o token o predicado é falso.',
+    },
+  ],
+]);
+const normalizaPredicado = (expr) => (expr ?? '').replace(/\s+/g, ' ').trim();
+
+/**
  * Escopo do gate = tabelas cujo conteúdo pertence a um tenant.
  *
  * Ter a coluna `empresa_id` é o caso fácil. O caso que escapou por muito tempo
@@ -252,6 +273,9 @@ function main() {
     if (papeis.length > 0 && papeis.every((r) => r === 'service_role')) continue;
     if (ALLOWLIST.has(tabela)) continue;
     avaliadas++;
+
+    const excecao = POLICY_EXCEPTIONS.get(`${tabela}.${politica}`);
+    if (excecao && excecao.cmd === cmd && normalizaPredicado(qual) === excecao.predicado) continue;
 
     // INSERT usa with_check; os demais usam qual. Para UPDATE/ALL sem
     // with_check o Postgres reaproveita o qual como check, então avaliar o
