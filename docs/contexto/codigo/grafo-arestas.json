@@ -4247,6 +4247,18 @@
    "src/components/ui/progress.tsx",
    "src/lib/utils.ts"
   ],
+  "src/components/portal/PortalPesquisasTab.tsx": [
+   "src/components/pesquisas/ResponderPesquisaDialog.tsx",
+   "src/components/pesquisas/pesquisasComum.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/lib/utils.ts",
+   "src/services/index.ts",
+   "src/utils/format.ts"
+  ],
   "src/components/portal/PortalRegimentoCard.tsx": [
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
@@ -8296,6 +8308,7 @@
    "src/components/portal/PortalFinanceiroTab.tsx",
    "src/components/portal/PortalMeusDadosTab.tsx",
    "src/components/portal/PortalOverviewTab.tsx",
+   "src/components/portal/PortalPesquisasTab.tsx",
    "src/components/portal/PortalRegimentoCard.tsx",
    "src/components/portal/PortalSkeleton.tsx",
    "src/components/ui/estado-erro-consulta.tsx",

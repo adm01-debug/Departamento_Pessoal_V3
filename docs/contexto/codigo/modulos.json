@@ -212,7 +212,7 @@
   {
    "modulo": "components/__tests__",
    "arquivos": 0,
-   "testes": 364,
+   "testes": 365,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -5262,6 +5262,7 @@
     "rpcs": []
    },
    "importado_por_outros_modulos": [
+    "components/portal",
     "pages"
    ],
    "depende_de_modulos": [
@@ -5782,18 +5783,21 @@
   },
   {
    "modulo": "components/portal",
-   "arquivos": 6,
+   "arquivos": 7,
    "testes": 0,
-   "linhas": 1402,
+   "linhas": 1547,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
-   "componentes": 6,
+   "componentes": 7,
    "hooks_locais": [
     "useAuth",
     "useColaboradorVinculo",
+    "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
+    "useNotificacoes",
+    "useNotification",
     "usePreferenciasNotificacao"
    ],
    "hooks_definidos": [],
@@ -5982,6 +5986,7 @@
    ],
    "flags": [],
    "papeis": [
+    "alert",
     "user"
    ],
    "diretos": {
@@ -6000,6 +6005,7 @@
     "pages"
    ],
    "depende_de_modulos": [
+    "components/pesquisas",
     "components/ui",
     "contexts",
     "hooks",
@@ -9952,7 +9958,7 @@
    "modulo": "pages",
    "arquivos": 117,
    "testes": 0,
-   "linhas": 49237,
+   "linhas": 49245,
    "itens_menu": [
     "Admissões",
     "Afastamentos",

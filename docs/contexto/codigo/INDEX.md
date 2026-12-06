@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e2bf37e98597792bf9e0c04702d6b6c1a6171844` (2026-12-06T09:35:07-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `7c46f24ca8b38f269f7c34d0604b3dc81f43b917` (2026-12-06T09:46:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2476), SQL (1454), Markdown (439), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
+- linguagens: TypeScript (2478), SQL (1454), Markdown (439), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4911 |
-| arquivos_codigo | 2779 |
-| linhas_codigo | 544070 |
+| arquivos_total | 4913 |
+| arquivos_codigo | 2781 |
+| linhas_codigo | 544328 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
 | itens_menu | 105 |
 | modulos | 95 |
-| componentes | 746 |
+| componentes | 747 |
 | hooks | 140 |
 | edge_functions | 71 |
 | tabelas | 441 |
 | migrations | 1377 |
 | cron_jobs | 43 |
-| testes | 1037 |
+| testes | 1038 |
 | workflows | 21 |
 | scripts | 296 |
 | docs_md | 439 |
 
 ## Onde ficam as coisas
 - telas: src/pages (111), src/components (1)
-- componentes: src/components (626), src/pages (112), src/contexts (3)
+- componentes: src/components (627), src/pages (112), src/contexts (3)
 - hooks: src/hooks (116), src/components (13), src/contexts (4)
 - servicos_logica: src/services (111), src/utils (47), src/schemas (26)
-- testes: co-localizado (__tests__) (864), co-localizado (*.test) (108), e2e/ (37)
+- testes: co-localizado (__tests__) (865), co-localizado (*.test) (108), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
@@ -95,7 +95,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/pcs | 0 | 0 | 6 | 9 | 0 | 9 |
 | components/pesquisas | 0 | 0 | 8 | 7 | 34 | 86 |
 | components/ponto | 0 | 0 | 58 | 159 | 43 | 146 |
-| components/portal | 0 | 0 | 6 | 5 | 34 | 91 |
+| components/portal | 0 | 0 | 7 | 8 | 34 | 91 |
 | components/premiacoes | 0 | 0 | 24 | 148 | 40 | 141 |
 | components/recrutamento | 0 | 0 | 41 | 5 | 0 | 6 |
 | components/settings | 0 | 0 | 12 | 150 | 40 | 178 |
@@ -407,8 +407,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34395 nós · 77525 arestas · 3144 comunidades · grafo do commit `e2bf37e9`
-- comunidades maiores: @tanstack/react-query (520), 20260831_corrected_public.sql (493), button.tsx (487), canonical_schema.sql (481), ref_node_fs (471), lucide-react (381), useEmpresas (352), App.tsx (331), cn (299), vitest (297), contract.ts (272), framer-motion (263)
+- 34404 nós · 77571 arestas · 3116 comunidades · grafo do commit `7c46f24c`
+- comunidades maiores: useEmpresas (776), lucide-react (636), button.tsx (520), ref_node_fs (495), 20260831_corrected_public.sql (493), canonical_schema.sql (481), cn (476), vitest (418), contract.ts (289), deepChain.ts (255), Insertable (236), ref_node_path (201)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -680,6 +680,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-06 `7c46f24` feat: aba Pesquisas no Portal do Colaborador (#1024)
 - 2026-12-06 `e2bf37e` feat: aba de alertas de acesso a PII no painel LGPD (#1025)
 - 2026-12-06 `f17d509` feat: ver e liberar contas travadas por erro de senha (#1023)
 - 2026-12-06 `cbdee34` feat: responder pesquisa de clima e resultados reais por pergunta (#1022)
@@ -694,7 +695,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `b2c21d9` feat(recrutamento): cadastro, edição e exclusão de candidato na aba Candidatos (#1014)
 - 2026-12-06 `431cd4b` feat(convenios): tela de empréstimo consignado chamando a edge function existente (#1012)
 - 2026-12-06 `c8da25a` fix(sst): Ordem de Serviço com cargo real e histórico de OS/LTCAT com download (#1009)
-- 2026-12-06 `f1b46f4` feat(ponto): histórico de AFD, AEJ e importações do relógio de ponto (#1008)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

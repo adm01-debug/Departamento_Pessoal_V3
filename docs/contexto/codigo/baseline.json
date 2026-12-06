@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e2bf37e98597792bf9e0c04702d6b6c1a6171844",
+  "commit": "7c46f24ca8b38f269f7c34d0604b3dc81f43b917",
   "branch": "main",
-  "data_commit": "2026-12-06T09:35:07-03:00",
+  "data_commit": "2026-12-06T09:46:59-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "7c46f24",
+    "data": "2026-12-06",
+    "assunto": "feat: aba Pesquisas no Portal do Colaborador (#1024)"
+   },
    {
     "sha": "e2bf37e",
     "data": "2026-12-06",
@@ -126,18 +131,13 @@
     "sha": "b3467ce",
     "data": "2026-12-05",
     "assunto": "feat(tracing): resgata o hook useTracing e o tracedService da branch muri (#986)"
-   },
-   {
-    "sha": "f5a3ce8",
-    "data": "2026-12-05",
-    "assunto": "perf(ponto): SHA-256 e AES nativos no lugar do crypto-js (resgate da perf-webcrypto-ponto) (#975)"
    }
   ],
-  "arquivos_mudados_7d": 1205,
+  "arquivos_mudados_7d": 1207,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 456
+    "mudancas": 457
    },
    {
     "pasta": "src/services/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 97
+    "mudancas": 96
    },
    {
     "pasta": "src/components/recrutamento",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4911,
-  "arquivos_codigo": 2779,
-  "linhas_codigo": 544070,
+  "arquivos_total": 4913,
+  "arquivos_codigo": 2781,
+  "linhas_codigo": 544328,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 95,
-  "componentes": 746,
+  "componentes": 747,
   "hooks": 140,
   "edge_functions": 71,
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1037,
+  "testes": 1038,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1264,
-   "linhas": 245060
+   "arquivos": 1266,
+   "linhas": 245310
   },
   "src/constants": {
    "arquivos": 7,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 165,
-   "linhas": 56525
+   "linhas": 56533
   },
   "src/providers": {
    "arquivos": 6,

@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1037,
+ "total": 1038,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 989
+  "unit": 990
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 864
+   "arquivos": 865
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3783,6 +3783,15 @@
     "src/components/portal/PortalOverviewTab.tsx"
    ],
    "casos": 8
+  },
+  {
+   "arquivo": "src/components/__tests__/PortalPesquisasTab.test.tsx",
+   "tipo": "unit",
+   "linhas": 105,
+   "testa": [
+    "src/components/portal/PortalPesquisasTab.tsx"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/components/__tests__/PortalRegimentoCard.test.tsx",
@@ -10021,6 +10030,7 @@
   "src/components/portal/PortalFinanceiroTab.tsx": 1,
   "src/components/portal/PortalMeusDadosTab.tsx": 1,
   "src/components/portal/PortalOverviewTab.tsx": 1,
+  "src/components/portal/PortalPesquisasTab.tsx": 1,
   "src/components/portal/PortalRegimentoCard.tsx": 1,
   "src/components/premiacoes/AuditoriaEventoDialog.tsx": 1,
   "src/components/premiacoes/AuditoriaTab.tsx": 2,
