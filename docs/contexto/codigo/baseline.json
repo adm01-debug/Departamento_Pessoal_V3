@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "cbdee34e98fe06119a57733f470bc24dd4794eb4",
+  "commit": "f17d509f1621b78d40e78d1dc4b85bc9898f17e6",
   "branch": "main",
-  "data_commit": "2026-12-06T08:59:43-03:00",
+  "data_commit": "2026-12-06T09:16:56-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "f17d509",
+    "data": "2026-12-06",
+    "assunto": "feat: ver e liberar contas travadas por erro de senha (#1023)"
+   },
    {
     "sha": "cbdee34",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "84fc79f",
     "data": "2026-12-05",
     "assunto": "test(colaborador): resgata os testes de DadosPessoaisTab e SSTResumoTab da branch muri (#985)"
-   },
-   {
-    "sha": "71688f3",
-    "data": "2026-12-05",
-    "assunto": "feat(desempenho): mock visual de progresso do PDI + progresso real lido (#983)"
    }
   ],
-  "arquivos_mudados_7d": 1200,
+  "arquivos_mudados_7d": 1202,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 63
+    "mudancas": 64
    },
    {
     "pasta": "src/components/layout",
@@ -262,6 +262,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/services/edgeFunctionsService.ts",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/services/pontoOfflineService.ts",
     "mudancas": 7
    },
@@ -292,10 +296,6 @@
    {
     "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/ponto/PontoClockRegister.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4907,
-  "arquivos_codigo": 2775,
-  "linhas_codigo": 543323,
+  "arquivos_total": 4909,
+  "arquivos_codigo": 2777,
+  "linhas_codigo": 543781,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 105,
-  "modulos": 94,
-  "componentes": 744,
+  "modulos": 95,
+  "componentes": 745,
   "hooks": 140,
   "edge_functions": 71,
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1035,
+  "testes": 1036,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1260,
-   "linhas": 244541
+   "arquivos": 1262,
+   "linhas": 244845
   },
   "src/constants": {
    "arquivos": 7,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 165,
-   "linhas": 56480
+   "linhas": 56514
   },
   "src/providers": {
    "arquivos": 6,
@@ -1336,7 +1336,7 @@
   },
   "src/services": {
    "arquivos": 229,
-   "linhas": 47953
+   "linhas": 47984
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1368,7 +1368,7 @@
   },
   "supabase/functions": {
    "arquivos": 259,
-   "linhas": 34891
+   "linhas": 34980
   },
   "supabase/tests": {
    "arquivos": 3,

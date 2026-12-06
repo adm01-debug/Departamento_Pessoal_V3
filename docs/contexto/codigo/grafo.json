@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1742,
- "arestas": 7792,
+ "nos": 1743,
+ "arestas": 7803,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 436
+   "importado_por": 437
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,7 +14,7 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 314
+   "importado_por": 315
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
@@ -22,7 +22,7 @@
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 258
+   "importado_por": 259
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -42,7 +42,7 @@
   },
   {
    "arquivo": "src/utils/safeError.ts",
-   "importado_por": 154
+   "importado_por": 155
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
@@ -50,11 +50,11 @@
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 130
+   "importado_por": 131
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 129
+   "importado_por": 130
   },
   {
    "arquivo": "src/schemas/validate.ts",
@@ -102,7 +102,7 @@
   },
   {
    "arquivo": "src/components/ui/confirm-dialog.tsx",
-   "importado_por": 59
+   "importado_por": 60
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
@@ -121,11 +121,11 @@
    "importado_por": 50
   },
   {
-   "arquivo": "src/components/dashboard/MetricCard.tsx",
-   "importado_por": 49
+   "arquivo": "src/utils/format.ts",
+   "importado_por": 50
   },
   {
-   "arquivo": "src/utils/format.ts",
+   "arquivo": "src/components/dashboard/MetricCard.tsx",
    "importado_por": 49
   },
   {
@@ -293,23 +293,23 @@
  "modulos_mais_acoplados": [
   {
    "modulo": "pages",
-   "depende_de": 63,
+   "depende_de": 64,
    "importado_por": 1
   },
   {
    "modulo": "components/ui",
    "depende_de": 7,
-   "importado_por": 55
+   "importado_por": 56
   },
   {
    "modulo": "utils",
    "depende_de": 5,
-   "importado_por": 50
+   "importado_por": 51
   },
   {
    "modulo": "services",
    "depende_de": 12,
-   "importado_por": 42
+   "importado_por": 43
   },
   {
    "modulo": "hooks",

@@ -7,7 +7,7 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (624)",
+   "src/components (625)",
    "src/pages (112)",
    "src/contexts (3)"
   ],
@@ -22,7 +22,7 @@
    "src/schemas (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (862)",
+   "co-localizado (__tests__) (863)",
    "co-localizado (*.test) (108)",
    "e2e/ (37)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 25,
  "extensao_componentes": [
-  ".tsx (744)"
+  ".tsx (745)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat: ver e liberar contas travadas por erro de senha (#1023)",
    "feat: responder pesquisa de clima e resultados reais por pergunta (#1022)",
    "feat(benefícios): tela das adesões do plano (incluir, encerrar, apagar) (#1021)",
    "feat(clínicas): serviços e horários da clínica parceira pela tela (#1020)",
-   "feat(obrigações): botão Gerar DCTFWeb na aba, chamando a edge existente (#1019)",
-   "feat(treinamentos): editar turma a partir do detalhe (#1018)"
+   "feat(obrigações): botão Gerar DCTFWeb na aba, chamando a edge existente (#1019)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

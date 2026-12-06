@@ -5862,6 +5862,18 @@
    "src/contexts/AuthContext.tsx",
    "src/utils/safeError.ts"
   ],
+  "src/components/usuarios/BloqueiosLoginCard.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/table.tsx",
+   "src/services/edgeFunctionsService.ts",
+   "src/utils/format.ts",
+   "src/utils/safeError.ts"
+  ],
   "src/components/workflows/NodeInspector.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
@@ -8588,6 +8600,7 @@
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
+   "src/components/usuarios/BloqueiosLoginCard.tsx",
    "src/contexts/EmpresaContext.tsx",
    "src/integrations/supabase/client.ts",
    "src/services/edgeFunctionsService.ts",

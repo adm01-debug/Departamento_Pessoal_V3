@@ -173,13 +173,14 @@
    "nome": "admin-usuarios",
    "entrada": "supabase/functions/admin-usuarios/index.ts",
    "arquivos": 1,
-   "linhas": 233,
+   "linhas": 322,
    "verify_jwt": true,
    "metodos": [
     "POST"
    ],
    "tabelas": [
     "audit_log",
+    "login_lockouts",
     "user_roles"
    ],
    "rpcs": [

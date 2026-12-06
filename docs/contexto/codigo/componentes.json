@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 744,
+ "total": 745,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -8906,7 +8906,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 258,
+   "usado_por": 259,
    "orfao": false
   },
   {
@@ -8921,7 +8921,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 435,
+   "usado_por": 436,
    "orfao": false
   },
   {
@@ -8956,7 +8956,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 314,
+   "usado_por": 315,
    "orfao": false
   },
   {
@@ -9097,7 +9097,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 58,
+   "usado_por": 59,
    "orfao": false
   },
   {
@@ -9278,7 +9278,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 17,
+   "usado_por": 18,
    "orfao": false
   },
   {
@@ -9749,7 +9749,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 130,
+   "usado_por": 131,
    "orfao": false
   },
   {
@@ -9827,7 +9827,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 129,
+   "usado_por": 130,
    "orfao": false
   },
   {
@@ -9975,6 +9975,20 @@
    "hooks_locais": [
     "useAuth"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/usuarios/BloqueiosLoginCard.tsx",
+   "exports": [
+    "BloqueiosLoginCard"
+   ],
+   "export_default": null,
+   "linhas": 169,
+   "dominio": "components/usuarios",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -12048,7 +12062,7 @@
     "UsuariosPage"
    ],
    "export_default": "UsuariosPage",
-   "linhas": 235,
+   "linhas": 240,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresa"

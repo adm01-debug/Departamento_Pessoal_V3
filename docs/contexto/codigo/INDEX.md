@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `cbdee34e98fe06119a57733f470bc24dd4794eb4` (2026-12-06T08:59:43-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `f17d509f1621b78d40e78d1dc4b85bc9898f17e6` (2026-12-06T09:16:56-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2472), SQL (1454), Markdown (439), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
+- linguagens: TypeScript (2474), SQL (1454), Markdown (439), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 4907 |
-| arquivos_codigo | 2775 |
-| linhas_codigo | 543323 |
+| arquivos_total | 4909 |
+| arquivos_codigo | 2777 |
+| linhas_codigo | 543781 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
 | itens_menu | 105 |
-| modulos | 94 |
-| componentes | 744 |
+| modulos | 95 |
+| componentes | 745 |
 | hooks | 140 |
 | edge_functions | 71 |
 | tabelas | 441 |
 | migrations | 1377 |
 | cron_jobs | 43 |
-| testes | 1035 |
+| testes | 1036 |
 | workflows | 21 |
 | scripts | 296 |
 | docs_md | 439 |
 
 ## Onde ficam as coisas
 - telas: src/pages (111), src/components (1)
-- componentes: src/components (624), src/pages (112), src/contexts (3)
+- componentes: src/components (625), src/pages (112), src/contexts (3)
 - hooks: src/hooks (116), src/components (13), src/contexts (4)
 - servicos_logica: src/services (111), src/utils (47), src/schemas (26)
-- testes: co-localizado (__tests__) (862), co-localizado (*.test) (108), e2e/ (37)
+- testes: co-localizado (__tests__) (863), co-localizado (*.test) (108), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
@@ -262,7 +262,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Edge functions
 - `OCR` — tabelas: admissoes, documentos; chamada por 1 arquivo(s) do front
 - `adiantamento-salarial` — tabelas: adiantamentos_salariais, auditoria, colaboradores, parametros_sistema; chamada por 1 arquivo(s) do front
-- `admin-usuarios` — tabelas: audit_log, user_roles; chamada por 1 arquivo(s) do front
+- `admin-usuarios` — tabelas: audit_log, login_lockouts, user_roles; chamada por 1 arquivo(s) do front
 - `admissao-publica` (verify_jwt=false) — tabelas: admissao_tokens; chamada por 1 arquivo(s) do front
 - `alertas-dp` — tabelas: asos, colaboradores, notificacoes, user_empresas, user_roles, v_login_anomalies; chamada por 1 arquivo(s) do front
 - `alertas-preditivos` — tabelas: afastamentos, colaboradores, desligamentos, faltas, notificacoes, registros_ponto; chamada por 1 arquivo(s) do front
@@ -407,8 +407,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34368 nós · 77419 arestas · 3083 comunidades · grafo do commit `cbdee34e`
-- comunidades maiores: cn (522), vitest (512), 20260831_corrected_public.sql (493), canonical_schema.sql (481), button.tsx (432), ref_node_fs (422), useEmpresas (394), validateTablePayload (390), @tanstack/react-query (385), react (339), lucide-react (332), deepChain.ts (268)
+- 34384 nós · 77480 arestas · 3147 comunidades · grafo do commit `f17d509f`
+- comunidades maiores: cn (554), button.tsx (532), 20260831_corrected_public.sql (493), canonical_schema.sql (481), useEmpresas (455), ref_node_fs (447), lucide-react (385), client.ts (381), contract.ts (318), vitest (261), ColaboradorDetalhesPage.tsx (204), useEmpresas.ts (188)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -680,6 +680,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-06 `f17d509` feat: ver e liberar contas travadas por erro de senha (#1023)
 - 2026-12-06 `cbdee34` feat: responder pesquisa de clima e resultados reais por pergunta (#1022)
 - 2026-12-06 `dcb6f8b` feat(benefícios): tela das adesões do plano (incluir, encerrar, apagar) (#1021)
 - 2026-12-06 `c55df07` feat(clínicas): serviços e horários da clínica parceira pela tela (#1020)
@@ -694,7 +695,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `c8da25a` fix(sst): Ordem de Serviço com cargo real e histórico de OS/LTCAT com download (#1009)
 - 2026-12-06 `f1b46f4` feat(ponto): histórico de AFD, AEJ e importações do relógio de ponto (#1008)
 - 2026-12-05 `735202e` fix(seguranca): remove do bundle a secret key do Metabase (#1004)
-- 2026-12-05 `5fd903e` fix(db): validador da SUPABASE_DB_URL normaliza a senha antes de checar o host (#1002)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

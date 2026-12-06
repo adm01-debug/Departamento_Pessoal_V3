@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "cbdee34e98fe06119a57733f470bc24dd4794eb4",
+  "sha": "f17d509f1621b78d40e78d1dc4b85bc9898f17e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 12:00 UTC",
-  "files_total": 4921,
-  "code_files": 4227,
-  "code_lines": 626264
+  "generated_at": "2026-12-06 12:19 UTC",
+  "files_total": 4923,
+  "code_files": 4229,
+  "code_lines": 626722
  },
  "version": "1.3.2",
- "facts_hash": "50782fe66b030d30",
+ "facts_hash": "5aef395dc2a8a595",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,7 +389,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1244,
+   ".tsx": 1246,
    ".ts": 1228,
    ".mjs": 269,
    ".js": 15,
@@ -101986,7 +101986,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 85
+    "deps_count": 87
    },
    {
     "path": "",
@@ -102702,6 +102702,7 @@
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
      "audit_log",
+     "login_lockouts",
      "user_roles"
     ],
     "env": [
@@ -105797,7 +105798,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1260,
+  "components_count": 1262,
   "hooks": [
    {
     "name": "useContacts",
@@ -107578,8 +107579,8 @@
   },
   {
    "module": "src/components",
-   "files": 1260,
-   "lines": 244541,
+   "files": 1262,
+   "lines": 244845,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108349,7 +108350,7 @@
   {
    "module": "src/pages",
    "files": 165,
-   "lines": 56480,
+   "lines": 56514,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -108731,7 +108732,7 @@
   {
    "module": "src/services",
    "files": 229,
-   "lines": 47953,
+   "lines": 47984,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -109446,7 +109447,7 @@
   {
    "module": "supabase/functions",
    "files": 259,
-   "lines": 34891,
+   "lines": 34980,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -109510,6 +109511,7 @@
     "jornadas_horarios",
     "log_envio_relatorios",
     "login_attempts",
+    "login_lockouts",
     "logs_integracoes",
     "medidas_disciplinares",
     "metricas_processamento",
@@ -111859,6 +111861,14 @@
     ],
     "delete": [
      "supabase/functions/limpeza/index.ts"
+    ]
+   },
+   "login_lockouts": {
+    "select": [
+     "supabase/functions/admin-usuarios/index.ts"
+    ],
+    "update": [
+     "supabase/functions/admin-usuarios/index.ts"
     ]
    },
    "logs_integracoes": {
@@ -114403,6 +114413,15 @@
     "mfa_required",
     "success",
     "user_agent"
+   ],
+   "login_lockouts": [
+    "attempts",
+    "id",
+    "identifier",
+    "identifier_type",
+    "is_locked",
+    "last_attempt",
+    "lockout_until"
    ],
    "lotacoes": [
     "codigo",
@@ -117775,7 +117794,6 @@
    "itens_folha",
    "lgpd_fila_limpeza",
    "lgpd_purge_log",
-   "login_lockouts",
    "login_rate_limits",
    "logs_sincronizacao",
    "logs_sistema",
@@ -118598,7 +118616,7 @@
     "file": "supabase/functions/admin-usuarios/index.ts",
     "name": "CorpoSchema",
     "kind": "discriminatedUnion",
-    "body": "'acao', [ z .object({ acao: z.literal('convidar'), email: z.string().email(), empresa_id: z.string().uuid(), role: z.enum(['admin', 'gestor', 'rh', 'supervisor', 'coordenador']).default('gestor'), }) .strict(), z .object({ acao: z.literal('desativar'), user_id: z.string().uuid(), }) .strict(), ]",
+    "body": "'acao', [ z .object({ acao: z.literal('convidar'), email: z.string().email(), empresa_id: z.string().uuid(), role: z.enum(['admin', 'gestor', 'rh', 'supervisor', 'coordenador']).default('gestor'), }) .strict(), z .object({ acao: z.literal('desativar'), user_id: z.string().uuid(), }) .strict(), z.object({ acao: z.literal('listar_bloqueios') }).strict(), z .object({ acao: z.literal('desbloquear'), identifier: z.string().trim().min(3).max(320), identifier_type: z.enum(IDENTIFICADOR_TIPOS).default('email'), }) .strict(), ]",
     "refines": [],
     "chain": []
    },
@@ -129069,6 +129087,10 @@
    {
     "file": "src/components/ui/timelineReveal.ts",
     "text": "pronto (`duration: 0`); o Framer Motion mantém apenas o fade (sem escala nem"
+   },
+   {
+    "file": "src/components/usuarios/BloqueiosLoginCard.tsx",
+    "text": "conta sozinha quando o prazo vence, então mostrar `is_locked` cru faria o"
    },
    {
     "file": "src/components/workflows/WorkflowDesigner.tsx",
@@ -205272,6 +205294,38 @@
     "name": "aponta para o e-mail de suporte"
    },
    {
+    "file": "src/components/usuarios/__tests__/BloqueiosLoginCard.test.tsx",
+    "name": "BloqueiosLoginCard"
+   },
+   {
+    "file": "src/components/usuarios/__tests__/BloqueiosLoginCard.test.tsx",
+    "name": "lista quem tem erro de senha e esconde quem nunca errou"
+   },
+   {
+    "file": "src/components/usuarios/__tests__/BloqueiosLoginCard.test.tsx",
+    "name": "conta como travada só a conta com prazo no futuro"
+   },
+   {
+    "file": "src/components/usuarios/__tests__/BloqueiosLoginCard.test.tsx",
+    "name": "libera a conta pelo identificador e tipo da linha"
+   },
+   {
+    "file": "src/components/usuarios/__tests__/BloqueiosLoginCard.test.tsx",
+    "name": "não chama o serviço se a confirmação for cancelada"
+   },
+   {
+    "file": "src/components/usuarios/__tests__/BloqueiosLoginCard.test.tsx",
+    "name": "avisa por toast quando o desbloqueio falha"
+   },
+   {
+    "file": "src/components/usuarios/__tests__/BloqueiosLoginCard.test.tsx",
+    "name": "mostra estado de erro quando a listagem falha"
+   },
+   {
+    "file": "src/components/usuarios/__tests__/BloqueiosLoginCard.test.tsx",
+    "name": "mostra vazio quando ninguém errou a senha"
+   },
+   {
     "file": "src/components/workflows/__tests__/WorkflowDesigner.test.tsx",
     "name": "WorkflowDesigner — conexões"
    },
@@ -212678,6 +212732,14 @@
    {
     "file": "src/pages/__tests__/UsuariosPage.test.tsx",
     "name": "desativa o acesso depois da confirmação"
+   },
+   {
+    "file": "src/pages/__tests__/UsuariosPage.test.tsx",
+    "name": "UsuariosPage — contas travadas por erro de senha"
+   },
+   {
+    "file": "src/pages/__tests__/UsuariosPage.test.tsx",
+    "name": "mostra a seção de bloqueios na própria tela de usuários"
    },
    {
     "file": "src/pages/__tests__/ValesPage.test.tsx",
@@ -256461,6 +256523,10 @@
     "limit": "1"
    },
    {
+    "file": "supabase/functions/admin-usuarios/index.ts",
+    "limit": "100"
+   },
+   {
     "file": "supabase/functions/alertas-dp/index.ts",
     "limit": "100"
    },
@@ -268797,12 +268863,14 @@
    "scripts/training-images-local/bootstrap.sql",
    "scripts/training-images-local/edge-http-test.mjs",
    "scripts/training-images-local/rls.test.sql",
+   "src/components/usuarios/BloqueiosLoginCard.tsx",
    "src/hooks/__tests__/useBruteForceProtection.test.ts",
    "src/hooks/useBruteForceProtection.ts",
    "src/hooks/useDocumentOCR.ts",
    "src/hooks/usePontoDashboard.ts",
    "src/pages/ContratacaoPage.tsx",
    "src/services/__tests__/rescisaoService.test.ts",
+   "src/services/edgeFunctionsService.ts",
    "src/services/esocialService.ts",
    "src/services/rescisaoService.ts",
    "src/services/trainingImages/__tests__/guardrails.test.ts",
@@ -327976,6 +328044,42 @@
     "function SignatureCanvas"
    ]
   },
+  "src/components/usuarios/BloqueiosLoginCard.tsx": {
+   "path": "src/components/usuarios/BloqueiosLoginCard.tsx",
+   "lines": 169,
+   "exports": [
+    "function BloqueiosLoginCard"
+   ],
+   "rule_comments": [
+    "conta sozinha quando o prazo vence, então mostrar `is_locked` cru faria o"
+   ],
+   "doc": "Contas travadas por erro de senha — ver e liberar. Até aqui o contador de `login_lockouts` travava a conta por tempo crescente (`record_login_attempt`, migration 20260912142506) e ninguém no sistema conseguia soltar: a tabela só tem policy para `service_role`, então nem o admin lê pelo front. O cami …",
+   "uses_service_role": true
+  },
+  "src/components/usuarios/__tests__/BloqueiosLoginCard.test.tsx": {
+   "path": "src/components/usuarios/__tests__/BloqueiosLoginCard.test.tsx",
+   "lines": 135,
+   "is_test": true,
+   "rule_comments": [
+    "* Prazo já vencido: a função de login solta a conta sozinha no próximo acesso. */",
+    "Prazo vencido aparece como liberada, para o admin não \"desbloquear\" quem já entra."
+   ],
+   "temporal": [
+    "const DAQUI_10_MIN = new Date(Date.now() + 10 * 60 * 1000).toISOString();",
+    "const HA_1_HORA = new Date(Date.now() - 60 * 60 * 1000).toISOString();",
+    "const HA_2_HORAS = new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString();"
+   ],
+   "tests": [
+    "BloqueiosLoginCard",
+    "lista quem tem erro de senha e esconde quem nunca errou",
+    "conta como travada só a conta com prazo no futuro",
+    "libera a conta pelo identificador e tipo da linha",
+    "não chama o serviço se a confirmação for cancelada",
+    "avisa por toast quando o desbloqueio falha",
+    "mostra estado de erro quando a listagem falha",
+    "mostra vazio quando ninguém errou a senha"
+   ]
+  },
   "src/components/workflows/NodeInspector.tsx": {
    "path": "src/components/workflows/NodeInspector.tsx",
    "lines": 193,
@@ -345745,7 +345849,7 @@
   },
   "src/pages/UsuariosPage.tsx": {
    "path": "src/pages/UsuariosPage.tsx",
-   "lines": 235,
+   "lines": 240,
    "exports": [
     "function UsuariosPage"
    ],
@@ -346825,7 +346929,7 @@
   },
   "src/pages/__tests__/UsuariosPage.test.tsx": {
    "path": "src/pages/__tests__/UsuariosPage.test.tsx",
-   "lines": 137,
+   "lines": 166,
    "is_test": true,
    "tests": [
     "UsuariosPage — convite e desativação",
@@ -346834,7 +346938,9 @@
     "convida com a empresa atual e o perfil escolhido",
     "mostra o erro do servidor quando o convite falha",
     "nada é desativado antes da confirmação",
-    "desativa o acesso depois da confirmação"
+    "desativa o acesso depois da confirmação",
+    "UsuariosPage — contas travadas por erro de senha",
+    "mostra a seção de bloqueios na própria tela de usuários"
    ]
   },
   "src/pages/__tests__/ValesPage.test.tsx": {
@@ -351343,7 +351449,7 @@
   },
   "src/services/edgeFunctionsService.ts": {
    "path": "src/services/edgeFunctionsService.ts",
-   "lines": 609,
+   "lines": 640,
    "exports": [
     "class EdgeFunctionInvokeError",
     "function isDefinitiveIdempotencyFailure",
@@ -351354,6 +351460,7 @@
     "interface PixLoteCriado",
     "interface PixLoteAprovacao",
     "function mensagemPagamento",
+    "type BloqueioLogin",
     "type PerfilConvidavel",
     "const edgeFunctionsService"
    ],
@@ -351401,7 +351508,8 @@
    ],
    "side_effects": [
     "invoke("
-   ]
+   ],
+   "uses_service_role": true
   },
   "src/services/empresaService.ts": {
    "path": "src/services/empresaService.ts",
@@ -364814,7 +364922,7 @@
   },
   "supabase/functions/admin-usuarios/index.ts": {
    "path": "supabase/functions/admin-usuarios/index.ts",
-   "lines": 233,
+   "lines": 322,
    "tables": [
     {
      "table": "audit_log",
@@ -364827,12 +364935,33 @@
     {
      "table": "audit_log",
      "op": "insert"
+    },
+    {
+     "table": "login_lockouts",
+     "op": "select"
+    },
+    {
+     "table": "login_lockouts",
+     "op": "select,update"
+    },
+    {
+     "table": "audit_log",
+     "op": "insert"
     }
    ],
    "table_cols": {
     "user_roles": [
      "role",
      "user_id"
+    ],
+    "login_lockouts": [
+     "attempts",
+     "id",
+     "identifier",
+     "identifier_type",
+     "is_locked",
+     "last_attempt",
+     "lockout_until"
     ]
    },
    "rpc": [
@@ -364848,7 +364977,7 @@
     {
      "name": "CorpoSchema",
      "kind": "discriminatedUnion",
-     "body": "'acao', [ z .object({ acao: z.literal('convidar'), email: z.string().email(), empresa_id: z.string().uuid(), role: z.enum(['admin', 'gestor', 'rh', 'supervisor', 'coordenador']).default('gestor'), }) .strict(), z .object({ acao: z.literal('desativar'), user_id: z.string().uuid(), }) .strict(), ]",
+     "body": "'acao', [ z .object({ acao: z.literal('convidar'), email: z.string().email(), empresa_id: z.string().uuid(), role: z.enum(['admin', 'gestor', 'rh', 'supervisor', 'coordenador']).default('gestor'), }) .strict(), z .object({ acao: z.literal('desativar'), user_id: z.string().uuid(), }) .strict(), z.object({ acao: z.literal('listar_bloqueios') }).strict(), z .object({ acao: z.literal('desbloquear'), identifier: z.string().trim().min(3).max(320), identifier_type: z.enum(IDENTIFICADOR_TIPOS).default('email'), }) .strict(), ]",
      "refines": [],
      "chain": []
     }
@@ -364862,6 +364991,9 @@
    "rule_comments": [
     "a chave de serviço e por isso não pode morar no front.",
     "* AUTORIZAÇÃO — a regra que importa aqui:"
+   ],
+   "pagination": [
+    "100"
    ],
    "uses_service_role": true
   },
@@ -379863,10 +379995,24 @@
   }
  },
  "git": {
-  "sha": "cbdee34e98fe06119a57733f470bc24dd4794eb4",
+  "sha": "f17d509f1621b78d40e78d1dc4b85bc9898f17e6",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "f17d509",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: ver e liberar contas travadas por erro de senha (#1023)",
+    "files": [
+     "src/components/usuarios/BloqueiosLoginCard.tsx",
+     "src/components/usuarios/__tests__/BloqueiosLoginCard.test.tsx",
+     "src/pages/UsuariosPage.tsx",
+     "src/pages/__tests__/UsuariosPage.test.tsx",
+     "src/services/edgeFunctionsService.ts",
+     "supabase/functions/admin-usuarios/index.ts"
+    ]
+   },
    {
     "sha": "cbdee34",
     "date": "2026-12-06",
@@ -380258,23 +380404,12 @@
      "src/services/pontoService.ts",
      "src/utils/hashSeguro.ts"
     ]
-   },
-   {
-    "sha": "6830812",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "fix(ui): ConfirmDialog unico cobre os tres modos de uso (resgate da etapa 001) (#979)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "src/components/ui/__tests__/confirm-dialog.test.tsx",
-     "src/components/ui/confirm-dialog.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/services/edgeFunctionsService.ts",
-    3
+    4
    ],
    [
     "src/pages/BeneficiosPage.tsx",
@@ -380295,6 +380430,26 @@
    [
     "supabase/functions/_shared/originSecurity.test.ts",
     2
+   ],
+   [
+    "src/components/usuarios/BloqueiosLoginCard.tsx",
+    1
+   ],
+   [
+    "src/components/usuarios/__tests__/BloqueiosLoginCard.test.tsx",
+    1
+   ],
+   [
+    "src/pages/UsuariosPage.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/UsuariosPage.test.tsx",
+    1
+   ],
+   [
+    "supabase/functions/admin-usuarios/index.ts",
+    1
    ],
    [
     "src/components/pesquisas/CardPesquisa.tsx",
@@ -380330,26 +380485,6 @@
    ],
    [
     "src/components/__tests__/AdesoesBeneficioDialog.test.tsx",
-    1
-   ],
-   [
-    "src/components/beneficios/AdesoesBeneficioDialog.tsx",
-    1
-   ],
-   [
-    "src/components/__tests__/ClinicaServicosHorariosDialog.test.tsx",
-    1
-   ],
-   [
-    "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
-    1
-   ],
-   [
-    "src/components/__tests__/GerarDctfWebDialog.test.tsx",
-    1
-   ],
-   [
-    "src/components/obrigacoes/GerarDctfWebDialog.tsx",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cbdee34e98` · branch `main` · 2026-12-06 12:00 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f17d509f16` · branch `main` · 2026-12-06 12:19 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 394 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 396 arquivo(s)
 
 - `docs/auditoria/sql-preservado/20260820000000_p0_fix_auditoria_rpc.sql`
 - `docs/auditoria/sql-preservado/FIX_APLICAR_REGISTRAR_AUDITORIA.sql`
@@ -354,12 +354,14 @@
 - `scripts/training-images-local/bootstrap.sql`
 - `scripts/training-images-local/edge-http-test.mjs`
 - `scripts/training-images-local/rls.test.sql`
+- `src/components/usuarios/BloqueiosLoginCard.tsx`
 - `src/hooks/__tests__/useBruteForceProtection.test.ts`
 - `src/hooks/useBruteForceProtection.ts`
 - `src/hooks/useDocumentOCR.ts`
 - `src/hooks/usePontoDashboard.ts`
 - `src/pages/ContratacaoPage.tsx`
 - `src/services/__tests__/rescisaoService.test.ts`
+- `src/services/edgeFunctionsService.ts`
 - `src/services/esocialService.ts`
 - `src/services/rescisaoService.ts`
 - `src/services/trainingImages/__tests__/guardrails.test.ts`
@@ -470,9 +472,7 @@
 - `supabase/migrations/20260712203121_8562a409-33b5-4785-ace8-f055d7993a92.sql`
 - `supabase/migrations/20260712205624_271b19b2-c825-4331-a42e-ee8ed3c9ed37.sql`
 - `supabase/migrations/20260712211719_e90f14f4-f5a0-4be9-b2f8-64cb6c4cec8c.sql`
-- `supabase/migrations/20260712211818_d725dfe0-bd03-404e-9fdf-f24b250680b2.sql`
-- `supabase/migrations/20260712212039_d00bd73d-5336-4dc3-add0-12032006ed54.sql`
-- … +244 (lista completa em `context.json`)
+- … +246 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 

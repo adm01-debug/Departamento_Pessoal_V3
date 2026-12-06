@@ -3318,6 +3318,7 @@
    "arquivo": "src/services/edgeFunctionsService.ts",
    "camada": "services",
    "exports": [
+    "BloqueioLogin",
     "CnabRemessaResult",
     "EdgeFunctionInvokeError",
     "ItemCnabRemessa",
@@ -3331,7 +3332,7 @@
     "mensagemPagamento"
    ],
    "export_default": null,
-   "linhas": 609,
+   "linhas": 640,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -3371,7 +3372,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "usado_por_modulos": [
     "components/convenios",
     "components/dashboard",
@@ -3379,6 +3380,7 @@
     "components/layout",
     "components/obrigacoes",
     "components/settings",
+    "components/usuarios",
     "hooks",
     "pages",
     "services"
@@ -6472,7 +6474,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 47,
+   "usado_por": 48,
    "usado_por_modulos": [
     "components/admissoes",
     "components/afastamentos",
@@ -6485,6 +6487,7 @@
     "components/premiacoes",
     "components/recrutamento",
     "components/seguranca",
+    "components/usuarios",
     "pages"
    ],
    "coberto_por_testes": 2,
@@ -7057,7 +7060,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 153,
+   "usado_por": 154,
    "usado_por_modulos": [
     "components/admissoes",
     "components/banco-horas",
@@ -7084,6 +7087,7 @@
     "components/sst",
     "components/turnos",
     "components/ui",
+    "components/usuarios",
     "hooks",
     "hooks/ferias",
     "lib",

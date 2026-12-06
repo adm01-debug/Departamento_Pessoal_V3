@@ -8007,6 +8007,7 @@
     "components/sst",
     "components/treinamentos",
     "components/turnos",
+    "components/usuarios",
     "components/workflows",
     "hooks",
     "pages",
@@ -8047,6 +8048,85 @@
     "react-hook-form",
     "react-router-dom",
     "recharts",
+    "sonner"
+   ]
+  },
+  {
+   "modulo": "components/usuarios",
+   "arquivos": 1,
+   "testes": 1,
+   "linhas": 169,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [
+    "OCR",
+    "adiantamento-salarial",
+    "admin-usuarios",
+    "alertas-dp",
+    "assinaturaDigital",
+    "backup-automatico",
+    "cache",
+    "calcular-ferias",
+    "calcular-folha",
+    "calcular-rescisao",
+    "cnab-remessa",
+    "criptografia",
+    "dctfweb",
+    "emprestimo-consignado",
+    "enviar-relatorio",
+    "exportacao",
+    "external-db-bridge",
+    "fgts-digital",
+    "gerar-guias",
+    "gerar-holerite",
+    "healthcheck",
+    "importacao",
+    "limpeza",
+    "metricas",
+    "notificacao",
+    "pix-lote",
+    "processar-agendamentos",
+    "processar-ponto",
+    "rateLimit",
+    "sincronizar-bitrix"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "log_frontend_error",
+    "registrar_auditoria"
+   ],
+   "buckets": [],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [
+    "alert"
+   ],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "services",
+    "utils"
+   ],
+   "pacotes_externos": [
+    "@tanstack/react-query",
+    "lucide-react",
     "sonner"
    ]
   },
@@ -9820,7 +9900,7 @@
    "modulo": "pages",
    "arquivos": 117,
    "testes": 0,
-   "linhas": 49221,
+   "linhas": 49226,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -11001,6 +11081,7 @@
     "components/treinamentos",
     "components/turnos",
     "components/ui",
+    "components/usuarios",
     "components/workflows",
     "contexts",
     "hooks",
@@ -11267,7 +11348,7 @@
    "modulo": "services",
    "arquivos": 85,
    "testes": 0,
-   "linhas": 17183,
+   "linhas": 17214,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -11876,6 +11957,7 @@
     "components/sst",
     "components/treinamentos",
     "components/turnos",
+    "components/usuarios",
     "contexts",
     "errors",
     "hooks",
@@ -12574,6 +12656,7 @@
     "components/sst",
     "components/turnos",
     "components/ui",
+    "components/usuarios",
     "contexts",
     "hooks",
     "hooks/ferias",
