@@ -6,18 +6,18 @@ import { motion } from 'framer-motion';
 import type { Tables } from '@/integrations/supabase/types';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 
-export type BeneficioComAdesao = Tables<'beneficios'> & { beneficios_colaborador?: { count: number }[] | null };
+export type BeneficioComAdesao = Tables<'beneficios'> & { beneficios_colaboradores?: { count: number }[] | null };
 
 export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAdesao[] }) {
   const stats = useMemo(() => {
     const totalCusto = beneficios.reduce(
-      (acc, b) => acc + (b.valor || 0) * (b.beneficios_colaborador?.[0]?.count || 0),
+      (acc, b) => acc + (b.valor || 0) * (b.beneficios_colaboradores?.[0]?.count || 0),
       0
     );
-    const totalAdesoes = beneficios.reduce((acc, b) => acc + (b.beneficios_colaborador?.[0]?.count || 0), 0);
+    const totalAdesoes = beneficios.reduce((acc, b) => acc + (b.beneficios_colaboradores?.[0]?.count || 0), 0);
     const tiposCount = beneficios.reduce<Record<string, number>>((acc, b) => {
       const tipo = b.tipo || 'Outros';
-      acc[tipo] = (acc[tipo] || 0) + (b.beneficios_colaborador?.[0]?.count || 0);
+      acc[tipo] = (acc[tipo] || 0) + (b.beneficios_colaboradores?.[0]?.count || 0);
       return acc;
     }, {});
 
@@ -25,7 +25,7 @@ export function BeneficiosDashboard({ beneficios }: { beneficios: BeneficioComAd
     const costData = beneficios
       .map((b) => ({
         name: b.nome,
-        custo: (b.valor || 0) * (b.beneficios_colaborador?.[0]?.count || 0),
+        custo: (b.valor || 0) * (b.beneficios_colaboradores?.[0]?.count || 0),
       }))
       .sort((a, b) => b.custo - a.custo)
       .slice(0, 5);
