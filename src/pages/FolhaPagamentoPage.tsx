@@ -302,7 +302,7 @@ export default function FolhaPagamentoPage() {
 
           <div className="space-y-6">
             <FolhaESocialSync competencia={competencia} />
-            <FolhaAuditTimeline competencia={competencia} />
+            <FolhaAuditTimeline competencia={competencia} empresaId={empresaAtual?.id} />
             <Card className="border border-border/30 rounded-2xl bg-primary/5">
               <CardContent className="p-4 flex items-center gap-3">
                 <Shield className="h-5 w-5 text-primary" />
