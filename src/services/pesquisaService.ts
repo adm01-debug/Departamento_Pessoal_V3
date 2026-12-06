@@ -95,6 +95,24 @@ export const pesquisaService = {
     return data;
   },
 
+  /**
+   * Grava as respostas de UMA pessoa a uma pesquisa — uma linha por pergunta,
+   * num único insert.
+   *
+   * Em lote de propósito: enviar pergunta por pergunta deixaria a pesquisa
+   * meio respondida se a rede caísse no meio, e a média por pergunta passaria
+   * a contar gente que não terminou.
+   */
+  async enviarRespostas(d: Insertable<'pesquisas_respostas'>[]): Promise<Tables<'pesquisas_respostas'>[]> {
+    if (!d.length) throw new Error('Nenhuma resposta para enviar.');
+    const { data, error } = await supabase
+      .from('pesquisas_respostas')
+      .insert(validateTablePayload('pesquisas_respostas', d, 'pesquisaService:enviarRespostas'))
+      .select();
+    if (error) throw error;
+    return data || [];
+  },
+
   async listarRespostas(pesquisaId: string): Promise<Tables<'pesquisas_respostas'>[]> {
     const { data, error } = await supabase.from('pesquisas_respostas').select('*').eq('pesquisa_id', pesquisaId);
     if (error) throw error;

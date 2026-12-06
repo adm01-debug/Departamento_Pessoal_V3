@@ -69,6 +69,19 @@ jobs:
             exit 1
           }
           node scripts/validate-canonical-db-url.mjs
+          # Senha com `@` (ou `/`, `:`, `#`, `?`) crua na connection string que o
+          # painel do Supabase gera: o libpq corta no PRIMEIRO `@` e tenta um
+          # socket Unix `@host/.s.PGSQL.5432` em vez do servidor. Reexporta a
+          # mesma conexão com a senha percent-encoded, que o libpq entende, sem
+          # exigir que ninguém reescreva o secret à mão. Mascarado antes de ir
+          # para o GITHUB_ENV; nenhum step imprime este valor.
+          normalized="$(node scripts/validate-canonical-db-url.mjs --emit-normalized)"
+          test -n "$normalized" || {
+            echo '::error::Normalização da SUPABASE_DB_URL devolveu vazio.'
+            exit 1
+          }
+          echo "::add-mask::$normalized"
+          printf 'SUPABASE_DB_URL=%s\n' "$normalized" >> "$GITHUB_ENV"
 
       - name: Instalar cliente PostgreSQL
         run: |

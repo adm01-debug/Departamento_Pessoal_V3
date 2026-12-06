@@ -8,6 +8,7 @@ import { usePiiMask } from '@/hooks/usePiiMask';
 import { cn } from '@/lib/utils';
 import type { CandidaturaComRelacoes } from '@/types/recrutamento';
 import { CandidatoTimeline } from './CandidatoTimeline';
+import { RegistrarEventoHistorico } from './RegistrarEventoHistorico';
 import { ETAPAS, etapaPorId, estiloAvatar, iniciaisDoNome } from './pipelineEtapas';
 import { TONS_PIPELINE } from './pipelineVisual';
 
@@ -219,6 +220,10 @@ export function CandidatoDetalhesDialog({ open, candidatura, onClose, onAvancar 
             data-modal-faixa="historico"
             className="min-h-0 overflow-y-auto px-5 py-4 sm:px-6"
           >
+            {/* A escrita do histórico (entrevista, teste, anotação) vive aqui:
+                é o único lugar da UI que grava nas tabelas que a linha do tempo
+                abaixo lê. */}
+            <RegistrarEventoHistorico candidaturaId={exibida.id} />
             <CandidatoTimeline candidaturaId={exibida.id} />
           </motion.div>
 

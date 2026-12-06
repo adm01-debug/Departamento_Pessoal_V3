@@ -4,30 +4,65 @@ import { pathToFileURL } from 'node:url';
 
 export const CANONICAL_PROJECT_REF = process.env.CANONICAL_SUPABASE_REF ?? 'frjbfeamybqsejlvmqbl';
 
+/**
+ * Reescreve a senha crua da autoridade como percent-encoded, para que o libpq
+ * leia o mesmo host que o parser do Node. Só trata `@`: `:` dentro da senha já
+ * falha no `new URL` (o Node rejeita porta inválida), e `/`/`?`/`#` fecham a
+ * autoridade antes da senha — esses casos continuam sendo recusados.
+ *
+ * `postgresql://postgres:pa@ss@host:5432/postgres`
+ *   → autoridade `postgres:pa@ss@host:5432`, último `@` em `ss|@host`
+ *   → parte à esquerda `postgres:pa@ss`, primeiro `:` em `postgres|:pa@ss`
+ *   → senha `pa@ss` → `pa%40ss`, usuário intacto.
+ */
+export function escaparSenhaCrua(raw) {
+  const esquema = raw.indexOf('://');
+  if (esquema < 0) return { value: raw, unescaped: false };
+  const inicio = esquema + 3;
+  const fim = raw.slice(inicio).search(/[/?#]/);
+  const fimAutoridade = fim < 0 ? raw.length : inicio + fim;
+  const autoridade = raw.slice(inicio, fimAutoridade);
+  const ultimoAt = autoridade.lastIndexOf('@');
+  if (ultimoAt < 0) return { value: raw, unescaped: false };
+  const credencial = autoridade.slice(0, ultimoAt);
+  const primeiroDoisPontos = credencial.indexOf(':');
+  if (primeiroDoisPontos < 0) return { value: raw, unescaped: false };
+  const senha = credencial.slice(primeiroDoisPontos + 1);
+  if (!senha.includes('@')) return { value: raw, unescaped: false };
+  const usuario = credencial.slice(0, primeiroDoisPontos);
+  const novaSenha = senha.replaceAll('@', '%40');
+  const value =
+    raw.slice(0, inicio) +
+    `${usuario}:${novaSenha}${autoridade.slice(ultimoAt)}` +
+    raw.slice(fimAutoridade);
+  return { value, unescaped: true };
+}
+
 export function validateCanonicalDbUrl(raw) {
   if (!raw || typeof raw !== 'string') throw new Error('SUPABASE_DB_URL ausente');
 
+  const { value: reescrita, unescaped } = escaparSenhaCrua(raw);
+
   let url;
   try {
-    url = new URL(raw);
+    url = new URL(reescrita);
   } catch {
     throw new Error('SUPABASE_DB_URL não é uma URI válida');
   }
   if (!['postgres:', 'postgresql:'].includes(url.protocol)) {
     throw new Error('SUPABASE_DB_URL deve usar postgresql://');
   }
-  // O libpq e o parser de URL do Node discordam quando a autoridade tem mais de
-  // um `@`: o Node corta no ULTIMO (a senha fica com o `@` dentro e a URL passa
-  // como válida), o libpq corta no PRIMEIRO e o resto da autoridade vira host.
-  // Um host que começa com `@` é lido pelo libpq como socket Unix abstrato, e o
-  // psql morre com "Connection refused" sem nunca sair da máquina. Foi o que
-  // aconteceu em produção: `SUPABASE_DB_URL` aprovada por este validador e
-  // recusada pelo psql em todo workflow de banco, de 26/11 a 01/12/2026. Este
-  // gate só é honesto se os dois parsers lerem o mesmo host.
+  // O libpq corta a autoridade no PRIMEIRO `@`; o Node corta no ÚLTIMO. Quando o
+  // `@` cru está DENTRO da senha (`user:pa@ss@host`), o escaparSenhaCrua acima
+  // reescreve tudo entre `user:` e o último `@` como senha percent-encoded, e os
+  // dois parsers leem o mesmo host. Sem isso o libpq leria `@host` como socket
+  // Unix abstrato e o psql morreria com "connection refused" — foi a falha de
+  // 26/11 a 01/12/2026. Se a forma da autoridade não permitir separar usuário de
+  // senha, cai no gate estrito abaixo.
   if (!raw.includes('://')) {
     throw new Error('SUPABASE_DB_URL deve ter autoridade (postgresql://usuario:senha@host:porta/postgres)');
   }
-  const autoridade = raw.slice(raw.indexOf('://') + 3).split(/[/?#]/, 1)[0];
+  const autoridade = reescrita.slice(reescrita.indexOf('://') + 3).split(/[/?#]/, 1)[0];
   const hostLibpq = autoridade.includes('@')
     ? autoridade.slice(autoridade.indexOf('@') + 1)
     : autoridade;
@@ -74,6 +109,14 @@ export function validateCanonicalDbUrl(raw) {
     role: url.username,
     hostFingerprint: createHash('sha256').update(safeTarget).digest('hex').slice(0, 16),
     tls: sslmode,
+    // URI com a senha percent-encoded (WHATWG). O painel do Supabase monta a
+    // connection string colando a senha crua: uma senha com `@` (ou `/`, `:`,
+    // `#`, `?`) vira `user:pa@ss@host`, e o libpq, que corta no PRIMEIRO `@`,
+    // lê host `@host` -- um socket Unix do namespace abstrato -- e falha com
+    // "connection to server on socket "@host/.s.PGSQL.5432"". O `new URL` acima
+    // corta no ÚLTIMO `@` e acerta; `href` devolve a mesma conexão escrita de
+    // um jeito que o libpq também entende. Nunca logar este valor.
+    normalizedUrl: url.href,
   };
 }
 
@@ -82,7 +125,15 @@ export function validateCanonicalDbUrl(raw) {
 if (process.argv[1] && import.meta.url === pathToFileURL(realpathSync(process.argv[1])).href) {
   try {
     const result = validateCanonicalDbUrl(process.env.SUPABASE_DB_URL);
-    process.stdout.write(`${JSON.stringify(result)}\n`);
+    // --emit-normalized: só a URI normalizada, para o workflow reexportar
+    // SUPABASE_DB_URL mascarada. O modo padrão continua imprimindo o JSON sem
+    // segredo (o normalizedUrl fica fora dele de propósito).
+    if (process.argv.includes('--emit-normalized')) {
+      process.stdout.write(`${result.normalizedUrl}\n`);
+    } else {
+      const { normalizedUrl: _omitido, ...semSegredo } = result;
+      process.stdout.write(`${JSON.stringify(semSegredo)}\n`);
+    }
   } catch (error) {
     process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
     process.exitCode = 1;

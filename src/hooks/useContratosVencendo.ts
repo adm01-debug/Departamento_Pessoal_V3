@@ -82,6 +82,18 @@ export function useContratosVencendo() {
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao gerar link.')),
   });
 
+  const prorrogar = useMutation({
+    mutationFn: (p: { contratoId: string; novaDataFim: string }) =>
+      contratoTemplateService.prorrogar({ ...p, empresaId: empresaId! }),
+    onSuccess: () => {
+      toast.success('Contrato prorrogado', {
+        description: 'A nova data de fim já vale para os alertas de vencimento.',
+      });
+      queryClient.invalidateQueries({ queryKey: ['contratos-vencendo'] });
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao prorrogar contrato.')),
+  });
+
   return {
     contratos: ordenados,
     resumo,
@@ -89,5 +101,6 @@ export function useContratosVencendo() {
     isError: query.isError,
     refetch: query.refetch,
     gerarLink,
+    prorrogar,
   };
 }
