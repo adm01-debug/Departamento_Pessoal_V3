@@ -26,8 +26,8 @@ import { BeneficiosDashboard } from '../beneficios/BeneficiosDashboard';
 import type { BeneficioComAdesao } from '../beneficios/BeneficiosDashboard';
 
 const BENEFICIOS = [
-  { nome: 'Plano de Saúde', tipo: 'saude', valor: 400, beneficios_colaborador: [{ count: 5 }] },
-  { nome: 'Vale Alimentação', tipo: 'alimentacao', valor: 600, beneficios_colaborador: [{ count: 10 }] },
+  { nome: 'Plano de Saúde', tipo: 'saude', valor: 400, beneficios_colaboradores: [{ count: 5 }] },
+  { nome: 'Vale Alimentação', tipo: 'alimentacao', valor: 600, beneficios_colaboradores: [{ count: 10 }] },
 ] as unknown as BeneficioComAdesao[];
 
 describe('BeneficiosDashboard', () => {
@@ -54,6 +54,13 @@ describe('BeneficiosDashboard', () => {
   it('renders beneficios count', () => {
     render(<BeneficiosDashboard beneficios={BENEFICIOS} />);
     expect(screen.getByText('2')).toBeInTheDocument();
+  });
+
+  it('soma custo e adesões pela chave do embed do banco', () => {
+    render(<BeneficiosDashboard beneficios={BENEFICIOS} />);
+    // 5 × R$ 400 + 10 × R$ 600. Com a chave errada os KPIs vinham zerados.
+    expect(screen.getByText(/8\.000,00/)).toBeInTheDocument();
+    expect(screen.getByText('15')).toBeInTheDocument();
   });
 
   it('renders without crash when empty', () => {
