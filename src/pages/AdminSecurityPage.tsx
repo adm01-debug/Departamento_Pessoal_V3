@@ -10,6 +10,7 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { AlertTriangle, CheckCircle2, RefreshCw, ShieldAlert } from 'lucide-react';
+import { RegressoesRlsPanel } from '@/components/seguranca/RegressoesRlsPanel';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 
@@ -162,6 +163,8 @@ export default function AdminSecurityPage() {
           Atualizar
         </Button>
       </div>
+
+      <RegressoesRlsPanel />
 
       {isLoading ? (
         <p className="text-muted-foreground">Carregando alertas...</p>
