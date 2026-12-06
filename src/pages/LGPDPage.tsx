@@ -18,6 +18,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { lgpdService } from '@/services/lgpdService';
 import { RetencaoLogsPanel } from '@/components/lgpd/RetencaoLogsPanel';
+import { AlertasPiiPanel } from '@/components/lgpd/AlertasPiiPanel';
 import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
@@ -34,6 +35,7 @@ import {
   Database,
   Eye,
   Clock,
+  ShieldAlert,
 } from 'lucide-react';
 
 const statusColors: Record<string, string> = {
@@ -328,6 +330,10 @@ export default function LGPDPage() {
             <TabsTrigger value="retencao" className="rounded-lg font-body">
               <Clock className="mr-1 h-4 w-4" />
               Retenção
+            </TabsTrigger>
+            <TabsTrigger value="alertas" className="rounded-lg font-body">
+              <ShieldAlert className="mr-1 h-4 w-4" />
+              Alertas de acesso
             </TabsTrigger>
           </TabsList>
 
@@ -628,6 +634,11 @@ export default function LGPDPage() {
           {/* Retenção de logs */}
           <TabsContent value="retencao">
             <RetencaoLogsPanel />
+          </TabsContent>
+
+          {/* Alertas de leitura em massa de dado pessoal */}
+          <TabsContent value="alertas">
+            <AlertasPiiPanel empresaId={empresaAtual?.id} />
           </TabsContent>
         </Tabs>
       </PageLayout>

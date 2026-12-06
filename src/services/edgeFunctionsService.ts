@@ -198,6 +198,18 @@ const GERAR_GUIAS_TIPO = {
   todos: 'TODAS',
 } as const;
 
+/** Alerta de leitura em massa de dado pessoal (`pii_access_alerts`). */
+export type AlertaPii = {
+  id: string;
+  user_id: string;
+  usuario_nome: string | null;
+  tabela: string;
+  acao: string;
+  janela: string;
+  total_registros: number;
+  created_at: string;
+};
+
 /** Linha de `login_lockouts` devolvida pela ação `listar_bloqueios`. */
 export type BloqueioLogin = {
   id: string;
@@ -249,6 +261,21 @@ export const edgeFunctionsService = {
         acao: 'desbloquear',
         identifier: params.identifier,
         identifier_type: params.identifierType ?? 'email',
+      },
+    }),
+
+  /**
+   * Alertas de leitura em massa de dado pessoal (LGPD art. 37).
+   * `pii_access_alerts` está com RLS ligada e ZERO policies — a tabela só é
+   * alcançável pelo service_role, dentro da função `auditoria` (que já exige
+   * papel de RH/admin na empresa).
+   */
+  listarAlertasPii: async (params: { empresaId: string; limit?: number }) =>
+    handleInvoke<{ alertas: AlertaPii[] }>('auditoria', {
+      body: {
+        action: 'alertas_pii',
+        empresaId: params.empresaId,
+        data: params.limit ? { limit: params.limit } : undefined,
       },
     }),
 
