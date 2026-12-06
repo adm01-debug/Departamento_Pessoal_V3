@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "debdb838d1b61b0861128c909256203018bd9471",
+  "commit": "6f4c8ba28f683fc709f23870c32c6a798a53c460",
   "branch": "main",
-  "data_commit": "2026-12-06T12:10:09-03:00",
+  "data_commit": "2026-12-06T16:39:00-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "6f4c8ba",
+    "data": "2026-12-06",
+    "assunto": "fix(cadastro): /ferias e relatorio quebrados por departamento_id; cargo_id nunca gravado (#1036)"
+   },
    {
     "sha": "debdb83",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "735202e",
     "data": "2026-12-05",
     "assunto": "fix(seguranca): remove do bundle a secret key do Metabase (#1004)"
-   },
-   {
-    "sha": "5fd903e",
-    "data": "2026-12-05",
-    "assunto": "fix(db): validador da SUPABASE_DB_URL normaliza a senha antes de checar o host (#1002)"
    }
   ],
-  "arquivos_mudados_7d": 1226,
+  "arquivos_mudados_7d": 1197,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 96
+    "mudancas": 95
    },
    {
     "pasta": "src/components/recrutamento",
@@ -206,11 +206,11 @@
     "mudancas": 21
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
+    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
+    "mudancas": 14
    },
    {
-    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 14
    },
    {
@@ -226,11 +226,11 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/schemas/tableColumns.ts",
-    "mudancas": 11
+    "arquivo": "docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md",
+    "mudancas": 10
    },
    {
-    "arquivo": "docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md",
+    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 10
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4924,
   "arquivos_codigo": 2792,
-  "linhas_codigo": 546843,
+  "linhas_codigo": 546866,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -1304,7 +1304,7 @@
   },
   "src/hooks": {
    "arquivos": 228,
-   "linhas": 26131
+   "linhas": 26134
   },
   "src/integrations": {
    "arquivos": 11,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 167,
-   "linhas": 56956
+   "linhas": 56976
   },
   "src/providers": {
    "arquivos": 6,
@@ -1507,7 +1507,7 @@
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 33,
-  "arquivos_acima_500_linhas": 150
+  "arquivos_acima_500_linhas": 151
  },
  "todos": [
   {

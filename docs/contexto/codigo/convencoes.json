@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(cadastro): /ferias e relatorio quebrados por departamento_id; cargo_id nunca gravado (#1036)",
    "feat(beneficios): custo real por tipo na tela de Benefícios (#1034)",
    "feat(folha): gera remessa CNAB 400 na tela de pagamento bancário (#1033)",
    "feat(recrutamento): registra entrevista, teste e anotação no histórico do candidato (#1032)",
-   "fix: reabrir documento da medida disciplinar sem regerar o arquivo (#1029)",
-   "feat: enviar despesa aprovada para a folha de pagamento (#1028)"
+   "fix: reabrir documento da medida disciplinar sem regerar o arquivo (#1029)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

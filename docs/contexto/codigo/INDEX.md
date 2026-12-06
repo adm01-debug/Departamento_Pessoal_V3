@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `debdb838d1b61b0861128c909256203018bd9471` (2026-12-06T12:10:09-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6f4c8ba28f683fc709f23870c32c6a798a53c460` (2026-12-06T16:39:00-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4924 |
 | arquivos_codigo | 2792 |
-| linhas_codigo | 546843 |
+| linhas_codigo | 546866 |
 | rotas | 117 |
 | rotas_http_backend | 17 |
 | vistas_por_id | 0 |
@@ -407,7 +407,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34472 nós · 77857 arestas · 3142 comunidades · grafo do commit `debdb838`
+- 34472 nós · 77857 arestas · 3142 comunidades · grafo do commit `6f4c8ba2`
 - comunidades maiores: @tanstack/react-query (647), 20260831_corrected_public.sql (493), canonical_schema.sql (481), button.tsx (445), lucide-react (433), ref_node_fs (388), table.tsx (316), vitest (288), contract.ts (273), cn (263), react (227), Tables (215)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -415,13 +415,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/canonical-migrations.yml (41)
 - scripts/canonical-invariants.sql (21)
-- src/integrations/supabase/types.ts (15)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
+- src/integrations/supabase/types.ts (14)
 - package-lock.json (13)
 - package.json (12)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
-- src/schemas/tableColumns.ts (11)
 - docs/auditoria/MIGRATIONS_ORFAS_MURI_2026-11-16.md (10)
+- src/schemas/tableColumns.ts (10)
 - src/pages/PontoPage.tsx (9)
 - scripts/automation.config.json (8)
 - src/pages/CalculadoraRescisaoPage.tsx (8)
@@ -680,6 +680,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-06 `6f4c8ba` fix(cadastro): /ferias e relatorio quebrados por departamento_id; cargo_id nunca gravado (#1036)
 - 2026-12-06 `debdb83` feat(beneficios): custo real por tipo na tela de Benefícios (#1034)
 - 2026-12-06 `b515dd6` feat(folha): gera remessa CNAB 400 na tela de pagamento bancário (#1033)
 - 2026-12-06 `e0e7155` feat(recrutamento): registra entrevista, teste e anotação no histórico do candidato (#1032)
@@ -694,7 +695,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-06 `dcb6f8b` feat(benefícios): tela das adesões do plano (incluir, encerrar, apagar) (#1021)
 - 2026-12-06 `c55df07` feat(clínicas): serviços e horários da clínica parceira pela tela (#1020)
 - 2026-12-06 `0d6d478` feat(obrigações): botão Gerar DCTFWeb na aba, chamando a edge existente (#1019)
-- 2026-12-06 `0eb3118` feat(treinamentos): editar turma a partir do detalhe (#1018)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

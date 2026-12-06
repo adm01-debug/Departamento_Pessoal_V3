@@ -9624,7 +9624,7 @@
    "modulo": "hooks/ferias",
    "arquivos": 6,
    "testes": 6,
-   "linhas": 531,
+   "linhas": 534,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10061,7 +10061,7 @@
    "modulo": "pages",
    "arquivos": 117,
    "testes": 0,
-   "linhas": 49328,
+   "linhas": 49348,
    "itens_menu": [
     "Admissões",
     "Afastamentos",

@@ -573,7 +573,7 @@
     "useProgramacaoFerias",
     "useProgramacaoMutations"
    ],
-   "linhas": 227,
+   "linhas": 230,
    "dominio": "hooks/ferias",
    "tabelas": [
     "ferias_programacao"

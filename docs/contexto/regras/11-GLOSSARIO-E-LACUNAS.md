@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `debdb838d1` · branch `main` · 2026-12-06 15:14 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6f4c8ba28f` · branch `main` · 2026-12-06 19:46 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -439,7 +439,6 @@
 | coluna | coluna `cei` usada no código não existe no schema de `empresas` |  |
 | coluna | coluna `endereco` usada no código não existe no schema de `empresas` |  |
 | coluna | coluna `nome` usada no código não existe no schema de `empresas` |  |
-| coluna | coluna `departamento_id` usada no código não existe no schema de `colaboradores` |  |
 | coluna | coluna `metadata` usada no código não existe no schema de `colaboradores` |  |
 | coluna | coluna `salario` usada no código não existe no schema de `colaboradores` |  |
 | coluna | coluna `ativo` usada no código não existe no schema de `integracoes` |  |
@@ -647,7 +646,8 @@
 | segurança | função `sec_audit_policies` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `solicitar_adiantamento_13_ferias` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sst_cat_dashboard` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +58 linhas — lista completa em `context.json` | | |
+| segurança | função `sst_dashboard_sla` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| … +57 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
