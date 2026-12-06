@@ -17,6 +17,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { lgpdService } from '@/services/lgpdService';
+import { RetencaoLogsPanel } from '@/components/lgpd/RetencaoLogsPanel';
 import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
@@ -324,6 +325,10 @@ export default function LGPDPage() {
               <Eye className="mr-1 h-4 w-4" />
               Conformidade
             </TabsTrigger>
+            <TabsTrigger value="retencao" className="rounded-lg font-body">
+              <Clock className="mr-1 h-4 w-4" />
+              Retenção
+            </TabsTrigger>
           </TabsList>
 
           {/* Consentimentos */}
@@ -618,6 +623,11 @@ export default function LGPDPage() {
                 </CardContent>
               </Card>
             </div>
+          </TabsContent>
+
+          {/* Retenção de logs */}
+          <TabsContent value="retencao">
+            <RetencaoLogsPanel />
           </TabsContent>
         </Tabs>
       </PageLayout>
