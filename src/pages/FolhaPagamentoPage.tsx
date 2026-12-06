@@ -53,6 +53,7 @@ import {
   FolhaESocialSync,
 } from '@/components/folha';
 import { buildFolhaResumo, type FolhaCabecalhoResumo, type FolhaResumo } from './folhaResumo';
+import { ReabrirFolhaDialog } from '@/components/folha/ReabrirFolhaDialog';
 
 /* ─── Helpers ─── */
 function gerarCompetencias(): string[] {
@@ -271,6 +272,9 @@ export default function FolhaPagamentoPage() {
                 </AlertDialogFooter>
               </AlertDialogContent>
             </AlertDialog>
+            {resumo?.id && resumo.status?.fechamento === 'fechado' && (
+              <ReabrirFolhaDialog folhaId={resumo.id} competencia={competencia} empresaId={empresaAtual?.id} />
+            )}
             {resumo?.id && <PagamentoBancarioWizard folhaId={resumo.id} />}
             {resumo?.id && <CNABDialog folhaId={resumo.id} />}
             {resumo?.id && <RelatorioContabilDialog folhaId={resumo.id} />}
