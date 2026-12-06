@@ -10,6 +10,7 @@ import { Edit2 } from 'lucide-react';
 import { toast } from 'sonner';
 import { usePeriodoExperiencia, useSalvarPeriodoExperiencia } from '@/hooks/useColaboradorDetalhes';
 import type { Tables } from '@/integrations/supabase/database.types';
+import { safeErrorMessage } from '@/utils/safeError';
 
 export function ExperienciaTab({
   colaboradorId,
@@ -35,12 +36,18 @@ export function ExperienciaTab({
       toast.error('Data de início é obrigatória');
       return;
     }
+    // admissao-o-0002: a mesma regra do schema (art. 445 da CLT), avisada aqui
+    // para o RH não receber um "Erro ao salvar" genérico.
+    if (Number(form.dias_total) > 90) {
+      toast.error('Contrato de experiência não pode passar de 90 dias (art. 445 da CLT).');
+      return;
+    }
     try {
       await salvar.mutateAsync({ colaboradorId, dados: form });
       toast.success('Período de experiência salvo');
       setEditing(false);
-    } catch {
-      toast.error('Erro ao salvar');
+    } catch (e) {
+      toast.error(safeErrorMessage(e, 'Erro ao salvar'));
     }
   };
 
