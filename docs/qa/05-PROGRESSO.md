@@ -866,10 +866,10 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 
 - [ ] **231** — Levantar no catálogo do Postgres a lista real de índices, FKs e duplicatas antes de qualquer migration de índice — onda 6 — alta — merge direto — depende de: —
   - evidência:
-- [ ] **232** — Criar índice apenas para as FKs que o catálogo mostrou sem índice — onda 6 — baixa — APROVAÇÃO DO DONO — depende de: 231
+- [x] **232** — Criar índice apenas para as FKs que o catálogo mostrou sem índice — onda 6 — baixa — APROVAÇÃO DO DONO — depende de: 231
+  - evidência: lista medida no catálogo do canônico (`pg_constraint` x `pg_index`), não nas migrations. 31 `CREATE INDEX CONCURRENTLY IF NOT EXISTS` em `20261205100000_indices_fks_sem_indice.sql`, nome `idx_<tabela>_<coluna>_fk` (conferido: 0 índices com o sufixo já existem). Um comando por linha, sem `BEGIN`/`COMMIT`, porque `CONCURRENTLY` não roda em transação. Sidecar `.verify.sql` rodado contra produção antes do apply → `FALHOU: ainda ha FK de public sem indice na coluna guiada` (detecta o estado real). `actionlint` limpo. PR #1048 aberta, aguardando o dono (DDL em produção).
   - evidência:
 - [ ] **233** — Remover os índices equivalentes que o catálogo confirmou duplicados e que não são usados — onda 6 — média — APROVAÇÃO DO DONO — depende de: 231
-  - evidência:
 - [ ] **234** — Confirmar e corrigir purge_old_records, que conta linhas apagadas com EXECUTE ... INTO em vez de GET DIAGNOSTICS — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **235** — Levantar tamanho e volume reais das tabelas de log sem política de retenção — onda 6 — alta — merge direto — depende de: —
