@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1025,
+ "total": 1026,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 977
+  "unit": 978
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 852
+   "arquivos": 853
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1198,11 +1198,11 @@
   {
    "arquivo": "src/components/__tests__/BeneficiosDashboard.test.tsx",
    "tipo": "unit",
-   "linhas": 64,
+   "linhas": 71,
    "testa": [
     "src/components/beneficios/BeneficiosDashboard.tsx"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/components/__tests__/BeneficiosSettingsTab.test.tsx",
@@ -6748,6 +6748,16 @@
    "casos": 2
   },
   {
+   "arquivo": "src/pages/__tests__/BeneficiosPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 139,
+   "testa": [
+    "src/pages/BeneficiosPage.tsx",
+    "src/services/index.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/pages/__tests__/CalculadoraRescisaoHistorico.test.tsx",
    "tipo": "unit",
    "linhas": 112,
@@ -10180,6 +10190,7 @@
   "src/pages/AdmissoesPage.tsx": 1,
   "src/pages/AuditoriaPage.tsx": 1,
   "src/pages/BancoHorasPage.tsx": 1,
+  "src/pages/BeneficiosPage.tsx": 1,
   "src/pages/CalculadoraRescisaoPage.tsx": 2,
   "src/pages/CanalEticaPage.tsx": 1,
   "src/pages/CienciaMedidaPage.tsx": 1,
@@ -10280,7 +10291,7 @@
   "src/services/folhaService.ts": 1,
   "src/services/historicoContratoService.ts": 1,
   "src/services/horaExtraService.ts": 1,
-  "src/services/index.ts": 2,
+  "src/services/index.ts": 3,
   "src/services/integracaoService.ts": 1,
   "src/services/intervaloService.ts": 1,
   "src/services/jornadaHorariosService.ts": 1,
@@ -10470,7 +10481,6 @@
    "src/pages/AvaliacaoPage.tsx",
    "src/pages/BackupPage.tsx",
    "src/pages/BeneficioFormPage.tsx",
-   "src/pages/BeneficiosPage.tsx",
    "src/pages/CanalContabilidadePage.tsx",
    "src/pages/CargosPage.tsx",
    "src/pages/CentrosCustoPage.tsx",

@@ -6932,13 +6932,15 @@
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/card.tsx",
+   "src/components/ui/confirm-dialog.tsx",
    "src/components/ui/data-table-toolbar.tsx",
    "src/components/ui/empty-state.tsx",
    "src/components/ui/spinner.tsx",
    "src/components/ui/table.tsx",
    "src/components/ui/tabs.tsx",
    "src/hooks/useEmpresas.ts",
-   "src/services/index.ts"
+   "src/services/index.ts",
+   "src/utils/safeError.ts"
   ],
   "src/pages/CalculadoraRescisaoPage.tsx": [
    "src/components/PageTitle.tsx",

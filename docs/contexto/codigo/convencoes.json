@@ -22,7 +22,7 @@
    "src/schemas (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (852)",
+   "co-localizado (__tests__) (853)",
    "co-localizado (*.test) (108)",
    "e2e/ (37)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(beneficios): excluir ou inativar plano e corrigir contador de adesões (#1017)",
    "fix(auditoria): permitir escolher o período do log unificado (#1016)",
    "feat(lgpd): tela de prazos de expurgo de log na aba Retenção (#1015)",
    "feat(recrutamento): cadastro, edição e exclusão de candidato na aba Candidatos (#1014)",
-   "feat(convenios): tela de empréstimo consignado chamando a edge function existente (#1012)",
-   "fix(sst): Ordem de Serviço com cargo real e histórico de OS/LTCAT com download (#1009)"
+   "feat(convenios): tela de empréstimo consignado chamando a edge function existente (#1012)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

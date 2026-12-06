@@ -9000,7 +9000,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 55,
+   "usado_por": 56,
    "orfao": false
   },
   {
@@ -10439,7 +10439,7 @@
     "BeneficiosPage"
    ],
    "export_default": "BeneficiosPage",
-   "linhas": 198,
+   "linhas": 256,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"

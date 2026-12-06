@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dee2ba1aed4c48515f4e8d51f535f916d4f430ce",
+  "commit": "92edae037285a235a63bc3555307ed81f2e8f564",
   "branch": "main",
-  "data_commit": "2026-12-06T05:43:44-03:00",
+  "data_commit": "2026-12-06T05:58:36-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "92edae0",
+    "data": "2026-12-06",
+    "assunto": "feat(beneficios): excluir ou inativar plano e corrigir contador de adesões (#1017)"
+   },
    {
     "sha": "dee2ba1",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "9209aea",
     "data": "2026-12-05",
     "assunto": "feat(ui): confirmacao de exclusao em 33 pontos e progresso do QA (etapas 001-004, 015, 041, 049, 079, 309) (#965)"
-   },
-   {
-    "sha": "cf26d8d",
-    "data": "2026-12-05",
-    "assunto": "docs: reconferência das pendências dos docs contra main e banco (2026-12-05) (#970)"
    }
   ],
-  "arquivos_mudados_7d": 1171,
+  "arquivos_mudados_7d": 1174,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 98
+    "mudancas": 97
    },
    {
     "pasta": "src/components/recrutamento",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 60
+    "mudancas": 61
    },
    {
     "pasta": "src/components/layout",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4890,
-  "arquivos_codigo": 2758,
-  "linhas_codigo": 539753,
+  "arquivos_total": 4891,
+  "arquivos_codigo": 2759,
+  "linhas_codigo": 539957,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1025,
+  "testes": 1026,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1288,7 +1288,7 @@
   },
   "src/components": {
    "arquivos": 1247,
-   "linhas": 241699
+   "linhas": 241706
   },
   "src/constants": {
    "arquivos": 7,
@@ -1323,8 +1323,8 @@
    "linhas": 15242
   },
   "src/pages": {
-   "arquivos": 163,
-   "linhas": 56012
+   "arquivos": 164,
+   "linhas": 56209
   },
   "src/providers": {
    "arquivos": 6,
