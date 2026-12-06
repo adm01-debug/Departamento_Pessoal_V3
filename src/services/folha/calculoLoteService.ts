@@ -24,6 +24,16 @@ interface EventoFolha {
   valor: number;
 }
 
+interface RegistroPontoFolha {
+  colaborador_id: string;
+  horas_extras: string | null;
+  horas_extras_50: string | null;
+  horas_extras_100: string | null;
+  horas_noturnas: string | null;
+  he_banco_horas: string | null;
+  horas_falta: string | null;
+}
+
 interface ColaboradorFolha {
   id: string;
   nome_completo: string;
@@ -248,6 +258,26 @@ export const calculoLoteService = {
         adiantamentosPorColaborador.set(a.colaborador_id, lista);
       }
 
+      const idsColaboradores = colaboradores.map((c) => c.id);
+      // folha-paga-0328: uma única query de ponto para a competência inteira.
+      // Antes era uma query por colaborador dentro do laço (N+1).
+      const { data: pontoRows } = await supabase
+        .from('registros_ponto')
+        .select(
+          'colaborador_id, horas_extras, horas_extras_50, horas_extras_100, horas_noturnas, he_banco_horas, horas_falta'
+        )
+        .in('colaborador_id', idsColaboradores)
+        .eq('aprovado', true)
+        .gte('data', dataInicio)
+        .lte('data', dataFim);
+
+      const pontoPorColaborador = new Map<string, RegistroPontoFolha[]>();
+      for (const r of (pontoRows ?? []) as unknown as RegistroPontoFolha[]) {
+        const lista = pontoPorColaborador.get(r.colaborador_id) ?? [];
+        lista.push(r);
+        pontoPorColaborador.set(r.colaborador_id, lista);
+      }
+
       const progress: BatchProgress = {
         total: colaboradores.length,
         current: 0,
@@ -283,20 +313,14 @@ export const calculoLoteService = {
           const jornada = Number.isFinite(jornadaInformada) && jornadaInformada > 0 ? jornadaInformada : 220;
 
           // 3.1 Integrar dados de PONTO ELETRÔNICO (Horas Extras e Faltas Aprovadas)
-          const { data: registrosPonto } = await supabase
-            .from('registros_ponto')
-            .select('horas_extras, horas_extras_50, horas_extras_100, horas_noturnas, he_banco_horas, horas_falta')
-            .eq('colaborador_id', colab.id)
-            .eq('aprovado', true)
-            .gte('data', dataInicio)
-            .lte('data', dataFim);
+          const registrosPonto = pontoPorColaborador.get(colab.id) ?? [];
 
           let totalHE = 0;
           let totalHE100 = 0;
           let totalNoturno = 0;
           let totalFaltas = 0;
 
-          if (registrosPonto) {
+          {
             registrosPonto.forEach((r) => {
               // Legado = colunas novas NULL (escritas antes da onda 5): o total
               // vira HE 50% como antes. Registro novo sempre grava '00:00' nas

@@ -96,6 +96,9 @@ function buildSupabaseChain(overrides: Record<string, unknown> = {}) {
         : vi.fn();
     const gte = vi.fn().mockReturnValue({ lte: vi.fn().mockResolvedValue(result) });
     const lte = vi.fn().mockResolvedValue(result);
+    // folha-paga-0328: `.in(...)` continua o filtro (`.eq('aprovado')`,
+    // `.gte('data')`, `.lte('data')`), então devolve o mesmo encadeamento do eq.
+    const chain: Record<string, unknown> = {};
     const eq = vi.fn().mockReturnValue({
       eq: vi.fn().mockReturnValue({
         eq: vi.fn().mockReturnValue({ maybeSingle }),
@@ -105,13 +108,23 @@ function buildSupabaseChain(overrides: Record<string, unknown> = {}) {
       }),
       maybeSingle,
       gte,
-      in: mockIn.mockResolvedValue(result),
+      in: mockIn.mockReturnValue(chain),
+      then: (fn: (v?: unknown) => unknown) => Promise.resolve(result).then(fn),
+    });
+    // folha-paga-0328: o lote passou a buscar o ponto de todos os
+    // colaboradores numa única query (`.in(...)`), fora do laço.
+    Object.assign(chain, {
+      eq: vi.fn(() => chain),
+      gte: vi.fn(() => chain),
+      lte: vi.fn().mockResolvedValue(result),
+      order: vi.fn(() => Promise.resolve(result)),
       then: (fn: (v?: unknown) => unknown) => Promise.resolve(result).then(fn),
     });
     const select = vi.fn().mockReturnValue({
       eq,
       gte,
       lte,
+      in: mockIn.mockReturnValue(chain),
       then: (fn: (v?: unknown) => unknown) => Promise.resolve(result).then(fn),
     });
     return { select, upsert, insert, update, eq };
