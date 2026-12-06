@@ -44,6 +44,11 @@ export interface AuthContextType {
   rolesError: string | null;
   signIn: (email: string, password: string) => Promise<void>;
   signOut: () => Promise<void>;
+  /**
+   * seguranca--0056: encerra as OUTRAS sessoes do usuario (outros
+   * dispositivos/navegadores), mantendo a atual.
+   */
+  signOutOutrasSessoes: () => Promise<void>;
   signUp: (email: string, password: string, name: string) => Promise<void>;
   resetPassword: (email: string) => Promise<void>;
 }
@@ -373,6 +378,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const signOutOutrasSessoes = useCallback(async () => {
+    const { error } = await supabase.auth.signOut({ scope: 'others' });
+    if (error) {
+      loggerService.error('Sign out others error', {}, error as Error);
+      throw error;
+    }
+    loggerService.info('Other sessions signed out');
+  }, []);
+
   const signUp = useCallback(async (email: string, password: string, name: string) => {
     const pwCheck = await validatePasswordFull(password);
     if (!pwCheck.valid) {
@@ -424,10 +438,25 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       rolesError,
       signIn,
       signOut,
+      signOutOutrasSessoes,
       signUp,
       resetPassword,
     }),
-    [user, session, loading, isReady, isAdmin, hasRole, rolesStatus, rolesError, signIn, signOut, signUp, resetPassword]
+    [
+      user,
+      session,
+      loading,
+      isReady,
+      isAdmin,
+      hasRole,
+      rolesStatus,
+      rolesError,
+      signIn,
+      signOut,
+      signOutOutrasSessoes,
+      signUp,
+      resetPassword,
+    ]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
