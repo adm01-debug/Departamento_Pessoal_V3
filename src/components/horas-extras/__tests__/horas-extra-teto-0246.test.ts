@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { erroHorasSolicitadas, HORAS_MAXIMAS_POR_DIA } from '../NovaSolicitacaoDialog';
+import { erroHorasSolicitadas, HORAS_MAXIMAS_POR_DIA } from '../validacaoHoras';
 
 // Item ponto-jorn-0246: o formulário só exigia horas > 0 — dava para lançar
 // 30h num único dia sem nenhum aviso.
