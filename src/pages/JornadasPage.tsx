@@ -1,6 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
-import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -12,14 +11,12 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import { supabase } from '@/integrations/supabase/client';
-import { useEmpresas } from '@/hooks';
+import { useJornadas } from '@/hooks/useJornadas';
 import { useJornadaHorarios, useSalvarGradeHorarios } from '@/hooks/useNovasTabelas';
 import type { TablesInsert } from '@/integrations/supabase/types';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Trash2, CalendarClock, Pencil } from 'lucide-react';
-import { validateTablePayload } from '@/schemas/validate';
 
 const DIAS_SEMANA = [
   { value: 0, label: 'Dom' },
@@ -115,8 +112,7 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
 }
 
 export default function JornadasPage() {
-  const { empresaAtual } = useEmpresas();
-  const qc = useQueryClient();
+  const { jornadas, isLoading, criar, atualizar, excluir } = useJornadas();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({
     nome: '',
@@ -128,104 +124,15 @@ export default function JornadasPage() {
   });
   const [editandoId, setEditandoId] = useState<string | null>(null);
 
-  const { data: jornadas = [], isLoading } = useQuery({
-    queryKey: ['jornadas', empresaAtual?.id],
-    queryFn: async () => {
-      let q = supabase.from('jornadas').select('*').order('nome');
-      if (empresaAtual?.id) q = q.eq('empresa_id', empresaAtual.id);
-      const { data, error } = await q;
-      if (error) throw error;
-      return data || [];
-    },
-    enabled: !!empresaAtual?.id,
-  });
-
-  const criar = useMutation({
-    mutationFn: async (d: {
-      nome: string;
-      tipo: string;
-      carga_horaria_semanal: string;
-      horario_entrada: string;
-      horario_saida: string;
-      intervalo_minutos: string;
-    }) => {
-      const { data, error } = await supabase
-        .from('jornadas')
-        .insert(
-          validateTablePayload(
-            'jornadas',
-            {
-              ...d,
-              empresa_id: empresaAtual?.id,
-              carga_horaria_semanal: Number(d.carga_horaria_semanal),
-              intervalo_minutos: Number(d.intervalo_minutos),
-            },
-            'JornadasPage:jornadas'
-          )
-        )
-        .select()
-        .maybeSingle();
-      if (error) throw error;
-      return data;
-    },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['jornadas'] });
-      setOpen(false);
-      toast.success('Jornada criada!');
-    },
-    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar jornada.')),
-  });
-
-  const atualizar = useMutation({
-    mutationFn: async ({ id, ...d }: typeof form & { id: string }) => {
-      const { data, error } = await supabase
-        .from('jornadas')
-        .update(
-          validateTablePayload(
-            'jornadas',
-            {
-              ...d,
-              carga_horaria_semanal: Number(d.carga_horaria_semanal),
-              intervalo_minutos: Number(d.intervalo_minutos),
-            },
-            'JornadasPage:jornadas'
-          )
-        )
-        .eq('id', id)
-        .eq('empresa_id', empresaAtual!.id)
-        .select('id')
-        .maybeSingle();
-      if (error) throw error;
-      if (!data) throw new Error('Jornada não encontrada ou sem permissão para editar.');
-    },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['jornadas'] });
-      setOpen(false);
-      setEditandoId(null);
-      setForm({
-        nome: '',
-        tipo: 'padrao',
-        carga_horaria_semanal: '44',
-        horario_entrada: '08:00',
-        horario_saida: '17:00',
-        intervalo_minutos: '60',
-      });
-      toast.success('Jornada atualizada!');
-    },
-    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao atualizar jornada.')),
-  });
-
-  const excluir = useMutation({
-    mutationFn: async (id: string) => {
-      const { error } = await supabase.from('jornadas').delete().eq('id', id).eq('empresa_id', empresaAtual!.id);
-      if (error) throw error;
-    },
-    onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['jornadas'] });
-      toast.success('Jornada excluída!');
-    },
-    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir jornada.')),
-  });
+  // O formulário guarda tudo como texto; o hook/serviço recebem os números.
+  const formPayload = {
+    nome: form.nome,
+    tipo: form.tipo,
+    carga_horaria_semanal: Number(form.carga_horaria_semanal),
+    horario_entrada: form.horario_entrada,
+    horario_saida: form.horario_saida,
+    intervalo_minutos: Number(form.intervalo_minutos),
+  };
 
   const handleOpenChange = (o: boolean) => {
     setOpen(o);
@@ -329,8 +236,12 @@ export default function JornadasPage() {
                     </div>
                     <Button
                       className="w-full"
-                      onClick={() => (editandoId ? atualizar.mutate({ ...form, id: editandoId }) : criar.mutate(form))}
-                      disabled={!form.nome || atualizar.isPending}
+                      onClick={() =>
+                        editandoId
+                          ? atualizar.mutate({ id: editandoId, ...formPayload }, { onSuccess: () => setOpen(false) })
+                          : criar.mutate(formPayload, { onSuccess: () => setOpen(false) })
+                      }
+                      disabled={!form.nome || atualizar.isPending || criar.isPending}
                     >
                       Salvar
                     </Button>
