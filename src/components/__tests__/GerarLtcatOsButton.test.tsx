@@ -85,21 +85,31 @@ vi.mock('@/components/ui/select', () => ({
 
 vi.mock('lucide-react', () => ({ FileText: () => <span />, Loader2: () => <span /> }));
 
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { GerarLtcatOsButton } from '../sst/GerarLtcatOsButton';
+
+// O componente lê cargos/colaboradores/riscos/EPIs com useQuery e invalida o
+// histórico de OS/LTCAT com useQueryClient: sem provider o render quebra.
+const renderBotao = () =>
+  render(
+    <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+      <GerarLtcatOsButton />
+    </QueryClientProvider>
+  );
 
 describe('GerarLtcatOsButton', () => {
   it('renders trigger button with "Gerar LTCAT / OS" text', () => {
-    render(<GerarLtcatOsButton />);
+    renderBotao();
     expect(screen.getByText('Gerar LTCAT / OS')).toBeTruthy();
   });
 
   it('renders dialog title', () => {
-    render(<GerarLtcatOsButton />);
+    renderBotao();
     expect(screen.getByText('Gerar Documento Técnico SST')).toBeTruthy();
   });
 
   it('shows LTCAT description text', () => {
-    render(<GerarLtcatOsButton />);
+    renderBotao();
     // O termo aparece também na opção do select; ancoramos no texto descritivo.
     expect(
       screen.getByText(/Ordem de Serviço \(NR-01\) ou Laudo Técnico das Condições Ambientais do Trabalho/)
@@ -107,42 +117,27 @@ describe('GerarLtcatOsButton', () => {
   });
 
   it('renders Gerar button initially not loading', () => {
-    render(<GerarLtcatOsButton />);
+    renderBotao();
     expect(screen.getByText('Gerar e assinar documento')).toBeTruthy();
   });
 
   it('shows toast error when titulo is empty on submit', async () => {
     const { toast } = await import('sonner');
-    render(<GerarLtcatOsButton />);
+    renderBotao();
     const btn = screen.getByText('Gerar e assinar documento').closest('button')!;
     fireEvent.click(btn);
     await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Preencha título e responsável técnico'));
   });
 
-  it('invokes supabase function when form is valid', async () => {
+  // Antes do fix a OS era emitida só com título e responsável, e o alvo ia
+  // como `cargo_id: crypto.randomUUID()` — UUID inventado que quebrava a FK na
+  // edge. Agora o envio é bloqueado até haver um cargo real da empresa. O
+  // caminho de sucesso (cargo real, riscos, EPIs e toast) está em
+  // src/components/sst/__tests__/GerarLtcatOsButton.test.tsx.
+  it('não invoca a edge sem cargo escolhido', async () => {
     const { supabase } = await import('@/integrations/supabase/client');
-    render(<GerarLtcatOsButton />);
-
-    const inputs = screen.getAllByTestId('input');
-    // First input is titulo
-    fireEvent.change(inputs[0], { target: { value: 'OS Teste' } });
-    // Second input is responsavel_nome
-    fireEvent.change(inputs[1], { target: { value: 'Dr. João' } });
-
-    const btn = screen.getByText('Gerar e assinar documento').closest('button')!;
-    fireEvent.click(btn);
-
-    await waitFor(() =>
-      expect(supabase.functions.invoke).toHaveBeenCalledWith(
-        'gerar-ltcat-os',
-        expect.objectContaining({ body: expect.objectContaining({ tipo: 'os' }) })
-      )
-    );
-  });
-
-  it('shows success toast after successful generation', async () => {
     const { toast } = await import('sonner');
-    render(<GerarLtcatOsButton />);
+    renderBotao();
 
     const inputs = screen.getAllByTestId('input');
     fireEvent.change(inputs[0], { target: { value: 'OS Teste' } });
@@ -150,6 +145,8 @@ describe('GerarLtcatOsButton', () => {
 
     fireEvent.click(screen.getByText('Gerar e assinar documento').closest('button')!);
 
-    await waitFor(() => expect(toast.success).toHaveBeenCalled());
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Escolha o cargo da Ordem de Serviço'));
+    expect(supabase.functions.invoke).not.toHaveBeenCalled();
+    expect(toast.success).not.toHaveBeenCalled();
   });
 });
