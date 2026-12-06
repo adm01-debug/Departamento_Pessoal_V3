@@ -1267,7 +1267,7 @@
       "triggers": [
         "manual"
       ],
-      "reason": "Teste em PostgreSQL descartável da fila de saída de colaborador (RB-006, migrations 20261207130000 e 20261207130100); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher não executa esta operação."
+      "reason": "Teste em PostgreSQL descartável da fila de saída de colaborador e de calendario.feriado.* (RB-006/RB-005, migrations 20261207130000, 20261207130100 e 20261207130200); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-check-promo-tarefas",

@@ -10,11 +10,13 @@ KIT="$REPO_ROOT/supabase/migrations/20261207130000_promo_eventos_kit.sql"
 KIT_VERIFY="$REPO_ROOT/supabase/migrations/20261207130000_promo_eventos_kit.verify.sql"
 MIGRATION="$REPO_ROOT/supabase/migrations/20261207130100_colaborador_eventos_e_leitura.sql"
 VERIFY="$REPO_ROOT/supabase/migrations/20261207130100_colaborador_eventos_e_leitura.verify.sql"
+FERIADOS="$REPO_ROOT/supabase/migrations/20261207130200_calendario_feriado_eventos.sql"
+FERIADOS_VERIFY="$REPO_ROOT/supabase/migrations/20261207130200_calendario_feriado_eventos.verify.sql"
 IMAGE="${MIGTEST_IMAGE:-postgres:17-alpine@sha256:b0f9560a2de083e2cc7382e75f808c7381a32852a7ec49117deedb300e552b24}"
 NAME="dp-colaborador-eventos-$$"
 
 command -v docker >/dev/null || { echo "docker is required" >&2; exit 1; }
-for f in "$KIT" "$KIT_VERIFY" "$MIGRATION" "$VERIFY"; do
+for f in "$KIT" "$KIT_VERIFY" "$MIGRATION" "$VERIFY" "$FERIADOS" "$FERIADOS_VERIFY"; do
   test -f "$f" || { echo "arquivo não encontrado: $f" >&2; exit 1; }
 done
 
@@ -83,6 +85,12 @@ BEGIN NEW.updated_at := clock_timestamp(); RETURN NEW; END $$;
 CREATE TRIGGER update_colaboradores_updated_at BEFORE UPDATE ON public.colaboradores
   FOR EACH ROW EXECUTE FUNCTION public.toca_updated_at();
 GRANT SELECT, INSERT, UPDATE ON public.colaboradores TO authenticated;
+-- feriados: colunas vivas (20251216170303)
+CREATE TABLE public.feriados (
+  id uuid NOT NULL DEFAULT gen_random_uuid() PRIMARY KEY, data date NOT NULL, descricao varchar(100) NOT NULL,
+  tipo varchar(20) DEFAULT 'nacional', uf varchar(2), cidade varchar(100),
+  created_at timestamptz NOT NULL DEFAULT now(), empresa_id uuid
+);
 
 INSERT INTO public.departamentos (id, nome, empresa_id, responsavel_id) VALUES
   ('dddddddd-0000-0000-0000-000000000001', 'Comercial', 'aaaaaaaa-0000-0000-0000-000000000001', 'cccccccc-0000-0000-0000-000000000009'),
@@ -95,13 +103,17 @@ docker cp "$KIT" "$NAME":/tmp/kit.sql
 docker cp "$KIT_VERIFY" "$NAME":/tmp/kit.verify.sql
 docker cp "$MIGRATION" "$NAME":/tmp/colab.sql
 docker cp "$VERIFY" "$NAME":/tmp/colab.verify.sql
+docker cp "$FERIADOS" "$NAME":/tmp/feriados.sql
+docker cp "$FERIADOS_VERIFY" "$NAME":/tmp/feriados.verify.sql
 for pass in 1 2; do
   run_psql -f /tmp/kit.sql >/dev/null
   run_psql -f /tmp/colab.sql >/dev/null
+  run_psql -f /tmp/feriados.sql >/dev/null
   echo "ok: migrations aplicadas (passada $pass, idempotentes)"
 done
 run_psql -f /tmp/kit.verify.sql >/dev/null
 run_psql -f /tmp/colab.verify.sql >/dev/null
+run_psql -f /tmp/feriados.verify.sql >/dev/null
 echo "ok: sidecars .verify.sql passam"
 
 # Destino de teste (o "projeto de teste" do cartão) assina só colaborador.*.
@@ -183,5 +195,36 @@ check "departamentos por empresa" \
 check "authenticated não lê outbox nem chama leitura/publicar" \
   "SELECT has_table_privilege('authenticated', 'public.outbox', 'SELECT')::text || '|' || has_function_privilege('authenticated', 'public.colaboradores_leitura(uuid, timestamptz, uuid, integer, uuid[], boolean)', 'EXECUTE')::text || '|' || has_function_privilege('anon', 'public.eventos_publicar(text, text, jsonb, jsonb, text)', 'EXECUTE')::text" \
   "false|false|false"
+
+# calendario.feriado.* na MESMA fila (RB-005): criado, alterado, removido, com a versão da lista.
+run_psql -c "INSERT INTO public.evento_destinos (nome, url, tipos, segredo_env) VALUES
+  ('teste.calendario', 'https://teste.invalid/functions/v1/eventos-inbox',
+   ARRAY['calendario.feriado.criado','calendario.feriado.alterado','calendario.feriado.removido'], 'PROMO_EVENTOS_CAL')" >/dev/null
+V0="$(run_psql -Atc "SELECT public.calendario_versao_lista('aaaaaaaa-0000-0000-0000-000000000001')")"
+run_psql -c "INSERT INTO public.feriados (id, data, descricao, tipo, uf, cidade, empresa_id) VALUES
+  ('ffffffff-0000-0000-0000-000000000001', '2026-01-25', 'Aniversário de São Paulo', 'municipal', 'SP', 'São Paulo', 'aaaaaaaa-0000-0000-0000-000000000001')" >/dev/null
+V1="$(run_psql -Atc "SELECT public.calendario_versao_lista('aaaaaaaa-0000-0000-0000-000000000001')")"
+[ "$V0" != "$V1" ] || { echo "FALHOU: versão da lista não mudou ao criar feriado" >&2; exit 1; }
+check "criar feriado publica calendario.feriado.criado com empresa, data e versão atual da lista" \
+  "SELECT concat_ws('|', o.tipo, o.dados->>'empresa_id', o.dados->>'data', o.dados->>'versao' = '$V1', o.ids->>'dp_empresa_id', e.destino) FROM public.outbox o JOIN public.outbox_entregas e USING (evento_id) WHERE o.tipo LIKE 'calendario.%'" \
+  "calendario.feriado.criado|aaaaaaaa-0000-0000-0000-000000000001|2026-01-25|t|aaaaaaaa-0000-0000-0000-000000000001|teste.calendario"
+check "colaborador.* não vai ao destino do calendário e vice-versa" \
+  "SELECT count(*) FROM public.outbox o JOIN public.outbox_entregas e USING (evento_id) WHERE (o.tipo LIKE 'colaborador.%' AND e.destino = 'teste.calendario') OR (o.tipo LIKE 'calendario.%' AND e.destino = 'teste.acessos')" "0"
+run_psql -c "UPDATE public.feriados SET empresa_id = empresa_id WHERE id = 'ffffffff-0000-0000-0000-000000000001'" >/dev/null
+check "UPDATE sem mudança não publica" "SELECT count(*) FROM public.outbox WHERE tipo LIKE 'calendario.%'" "1"
+run_psql -c "UPDATE public.feriados SET data = '2026-01-26' WHERE id = 'ffffffff-0000-0000-0000-000000000001'" >/dev/null
+check "mudar a data publica calendario.feriado.alterado com data_anterior" \
+  "SELECT concat_ws('|', dados->>'data', dados->>'data_anterior', dados->>'versao' <> '$V1') FROM public.outbox WHERE tipo = 'calendario.feriado.alterado'" \
+  "2026-01-26|2026-01-25|t"
+run_psql -c "DELETE FROM public.feriados WHERE id = 'ffffffff-0000-0000-0000-000000000001'" >/dev/null
+check "remover publica calendario.feriado.removido e a versão volta à da lista sem ele" \
+  "SELECT concat_ws('|', tipo, dados->>'versao' = '$V0') FROM public.outbox WHERE tipo = 'calendario.feriado.removido'" \
+  "calendario.feriado.removido|t"
+run_psql -c "INSERT INTO public.feriados (data, descricao, tipo) VALUES ('2026-12-24', 'Véspera de Natal', 'facultativo')" >/dev/null
+check "feriado global sai com global=true, sem dp_empresa_id e muda a versão de todas as empresas" \
+  "SELECT concat_ws('|', dados->>'global', coalesce(ids->>'dp_empresa_id', 'sem'), public.calendario_versao_lista('aaaaaaaa-0000-0000-0000-000000000001') <> '$V0') FROM public.outbox WHERE tipo = 'calendario.feriado.criado' AND dados->>'empresa_id' IS NULL" \
+  "true|sem|t"
+check "authenticated não executa calendario_versao_lista" \
+  "SELECT has_function_privilege('authenticated', 'public.calendario_versao_lista(uuid)', 'EXECUTE')::text" "false"
 
 echo "RB-006: todas as verificações passaram"
