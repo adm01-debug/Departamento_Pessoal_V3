@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { mensagemDeEntrega } from '../MorningBriefing';
+import { mensagemDeEntrega } from '../mensagemEntrega';
 
 // Item edge-funct-0578: a UI mostrava "O provedor confirmou a entrega" mesmo
 // quando a edge devolvia not_needed / no_recipients / not_configured.

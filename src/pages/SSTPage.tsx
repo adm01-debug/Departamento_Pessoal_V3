@@ -13,6 +13,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth, useEmpresa } from '@/contexts';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
+import { formatDateLocalISO } from '@/utils/dateLocal';
 import { validateTablePayload } from '@/schemas/validate';
 import { Shield, Plus } from 'lucide-react';
 import {
@@ -121,8 +122,13 @@ export default function SSTPage() {
     },
   });
 
+  // testes-qua-1285: `new Date()` dentro do useMemo com deps [asos] congelava o
+  // "hoje" na primeira renderização — com a aba aberta, um ASO que vencia no dia
+  // continuava "válido" e um que venceu não aparecia em "vencidos". O dia entra
+  // nas dependências para o cálculo reagir à meia-noite.
+  const diaDeHoje = formatDateLocalISO(new Date());
   const stats = useMemo(() => {
-    const hoje = new Date();
+    const hoje = new Date(`${diaDeHoje}T00:00:00`);
     const em30dias = new Date(hoje.getTime() + 30 * 24 * 60 * 60 * 1000);
     const vencidos = asos.filter((a) => a.data_validade && new Date(a.data_validade) < hoje).length;
     const vencendo = asos.filter((a) => {
@@ -141,7 +147,7 @@ export default function SSTPage() {
     });
     const porDepartamento = Array.from(deptMap.entries()).map(([name, value]) => ({ name, value }));
     return { vencidos, vencendo, validos, porTipo, porDepartamento };
-  }, [asos]);
+  }, [asos, diaDeHoje]);
 
   return (
     <>
