@@ -61,42 +61,55 @@ const EVENTO = {
 describe('trilhaAcessoPiiService', () => {
   beforeEach(() => vi.clearAllMocks());
 
-  it('lê a trilha da empresa, mais recentes primeiro e com teto de linhas', async () => {
-    const chamadas = setupQuery([EVENTO]);
+  // A tabela está na TABLE_DENYLIST do gateway: a leitura tem de sair por RPC
+  // dedicada, nunca por .from('pii_access_logs').
+  it('lê a trilha pela RPC dedicada, com empresa e teto de linhas', async () => {
+    mockRpc.mockResolvedValue({ data: [EVENTO], error: null });
     await expect(listarAcessosPii('empresa-1')).resolves.toEqual([EVENTO]);
-    expect(mockFrom).toHaveBeenCalledWith('pii_access_logs');
-    expect(chamadas).toContainEqual({ metodo: 'eq', args: ['empresa_id', 'empresa-1'] });
-    expect(chamadas).toContainEqual({ metodo: 'order', args: ['created_at', { ascending: false }] });
-    expect(chamadas).toContainEqual({ metodo: 'limit', args: [LIMITE_TRILHA] });
+    expect(mockFrom).not.toHaveBeenCalled();
+    expect(mockRpc).toHaveBeenCalledWith('admin_list_pii_access', {
+      _empresa_id: 'empresa-1',
+      _de: undefined,
+      _ate: undefined,
+      _acao: undefined,
+      _tabela: undefined,
+      _user_id: undefined,
+      _limite: LIMITE_TRILHA,
+    });
   });
 
   it('traduz o período para o intervalo fechado do dia', async () => {
-    const chamadas = setupQuery([]);
+    mockRpc.mockResolvedValue({ data: [], error: null });
     await listarAcessosPii('empresa-1', { de: '2026-11-01', ate: '2026-11-30' });
-    expect(chamadas).toContainEqual({ metodo: 'gte', args: ['created_at', '2026-11-01T00:00:00.000Z'] });
-    expect(chamadas).toContainEqual({ metodo: 'lte', args: ['created_at', '2026-11-30T23:59:59.999Z'] });
+    expect(mockRpc).toHaveBeenCalledWith(
+      'admin_list_pii_access',
+      expect.objectContaining({ _de: '2026-11-01T00:00:00.000Z', _ate: '2026-11-30T23:59:59.999Z' })
+    );
   });
 
   it('aplica ação, tabela e operador quando informados', async () => {
-    const chamadas = setupQuery([]);
+    mockRpc.mockResolvedValue({ data: [], error: null });
     await listarAcessosPii('empresa-1', { acao: 'export', tabela: 'colaboradores', userId: 'user-1' });
-    expect(chamadas).toContainEqual({ metodo: 'eq', args: ['acao', 'export'] });
-    expect(chamadas).toContainEqual({ metodo: 'eq', args: ['tabela', 'colaboradores'] });
-    expect(chamadas).toContainEqual({ metodo: 'eq', args: ['user_id', 'user-1'] });
+    expect(mockRpc).toHaveBeenCalledWith(
+      'admin_list_pii_access',
+      expect.objectContaining({ _acao: 'export', _tabela: 'colaboradores', _user_id: 'user-1' })
+    );
   });
 
-  it('filtro vazio não vira eq(undefined)', async () => {
-    const chamadas = setupQuery([]);
-    await listarAcessosPii('empresa-1', {});
-    const eqs = chamadas.filter((c) => c.metodo === 'eq');
-    expect(eqs).toEqual([{ metodo: 'eq', args: ['empresa_id', 'empresa-1'] }]);
-    expect(chamadas.some((c) => c.metodo === 'gte' || c.metodo === 'lte')).toBe(false);
+  // String vazia do <select> viraria filtro `acao = ''` e zeraria a trilha.
+  it('filtro vazio não chega ao banco como string vazia', async () => {
+    mockRpc.mockResolvedValue({ data: [], error: null });
+    await listarAcessosPii('empresa-1', { acao: '', tabela: '', userId: '' });
+    expect(mockRpc).toHaveBeenCalledWith(
+      'admin_list_pii_access',
+      expect.objectContaining({ _acao: undefined, _tabela: undefined, _user_id: undefined })
+    );
   });
 
-  // Sem isso, "permission denied" da policy de admin viraria "nenhum acesso".
+  // Sem isso, o 42501 da RPC (não é admin nem gestor) viraria "nenhum acesso".
   it('propaga erro de leitura em vez de devolver lista vazia', async () => {
-    setupQuery(null, { message: 'permission denied for table pii_access_logs' });
-    await expect(listarAcessosPii('empresa-1')).rejects.toMatchObject({ message: /permission denied/ });
+    mockRpc.mockResolvedValue({ data: null, error: { message: 'TENANT_FORBIDDEN' } });
+    await expect(listarAcessosPii('empresa-1')).rejects.toMatchObject({ message: /TENANT_FORBIDDEN/ });
   });
 
   it('lê as janelas suspeitas da view, maior volume primeiro', async () => {

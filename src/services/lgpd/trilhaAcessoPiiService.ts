@@ -30,24 +30,26 @@ export interface FiltroTrilhaPii {
 /**
  * Eventos da trilha da empresa, mais recentes primeiro.
  *
- * A policy `pii_access_logs_select_admin` só libera leitura para `admin` ou
- * gestor do tenant; para os demais o PostgREST devolve lista vazia, e é por
- * isso que a tela precisa diferenciar "sem permissão" de "sem eventos".
+ * Lê pela RPC `admin_list_pii_access`, não pela tabela: `pii_access_logs` está
+ * na `TABLE_DENYLIST` do gateway genérico, que muta com service client. A RPC
+ * repete a autorização da policy `pii_access_logs_select_admin` (admin global
+ * ou gestor do tenant) e **nega com erro** em vez de devolver lista vazia —
+ * "sem permissão" e "sem eventos" são respostas diferentes para o encarregado.
  */
 export async function listarAcessosPii(
   empresaId: string,
   filtro: FiltroTrilhaPii = {},
   limite = LIMITE_TRILHA
 ): Promise<AcessoPii[]> {
-  let q = supabase.from('pii_access_logs').select('*').eq('empresa_id', empresaId);
-
-  if (filtro.de) q = q.gte('created_at', `${filtro.de}T00:00:00.000Z`);
-  if (filtro.ate) q = q.lte('created_at', `${filtro.ate}T23:59:59.999Z`);
-  if (filtro.acao) q = q.eq('acao', filtro.acao);
-  if (filtro.tabela) q = q.eq('tabela', filtro.tabela);
-  if (filtro.userId) q = q.eq('user_id', filtro.userId);
-
-  const { data, error } = await q.order('created_at', { ascending: false }).limit(limite);
+  const { data, error } = await supabase.rpc('admin_list_pii_access', {
+    _empresa_id: empresaId,
+    _de: filtro.de ? `${filtro.de}T00:00:00.000Z` : undefined,
+    _ate: filtro.ate ? `${filtro.ate}T23:59:59.999Z` : undefined,
+    _acao: filtro.acao || undefined,
+    _tabela: filtro.tabela || undefined,
+    _user_id: filtro.userId || undefined,
+    _limite: limite,
+  });
   if (error) throw error;
   return data ?? [];
 }
