@@ -1255,6 +1255,36 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-colaborador-eventos",
+      "kind": "legacy",
+      "files": [
+        "scripts/tests/migrations-p1-colaborador-eventos.sh"
+      ],
+      "manual": [
+        "bash",
+        "scripts/tests/migrations-p1-colaborador-eventos.sh"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Teste em PostgreSQL descartável da fila de saída de colaborador (RB-006, migrations 20261207130000 e 20261207130100); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-check-promo-tarefas",
+      "kind": "legacy",
+      "files": [
+        "scripts/check-promo-tarefas.mjs"
+      ],
+      "manual": [
+        "node",
+        "scripts/check-promo-tarefas.mjs"
+      ],
+      "triggers": [
+        "manual"
+      ],
+      "reason": "Cópia do adm01-debug/promo-tarefas (vendor-sync): reprova edição local de supabase/functions/_shared/promo-tarefas, eventos-despachante e supabase/promo-tarefas. Roda no CI pelo npm run lint:edge (package.json:scripts). O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-687411b2bd5f7467",
       "kind": "legacy",
       "files": ["scripts/tests/migrations-p1-security-cron-contract.sh"],
