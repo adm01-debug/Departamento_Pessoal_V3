@@ -5,7 +5,7 @@ import { PageLayout } from '@/components/layout';
 import { ImportarAFDTDialog } from '@/components/ponto/ImportarAFDTDialog';
 import { GerarAEJDialog } from '@/components/ponto/GerarAEJDialog';
 import { GerarAFDDialog } from '@/components/ponto/GerarAFDDialog';
-import { AssinarEspelhoDialog } from '@/components/ponto/AssinarEspelhoDialog';
+import { EspelhosAssinadosPanel } from '@/components/ponto/EspelhosAssinadosPanel';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
@@ -745,6 +745,9 @@ export default function PontoPage() {
                   <TabsTrigger value="arquivos-fiscais" className="gap-2">
                     <FileDigit className="h-4 w-4" /> Arquivos fiscais
                   </TabsTrigger>
+                  <TabsTrigger value="espelhos-assinados" className="gap-2">
+                    <ShieldCheck className="h-4 w-4" /> Espelhos assinados
+                  </TabsTrigger>
                 </TabsList>
 
                 <TabsContent value="overview">
@@ -778,6 +781,14 @@ export default function PontoPage() {
                 <TabsContent value="arquivos-fiscais">
                   {empresaAtual ? (
                     <ArquivosFiscaisPanel empresaId={empresaAtual.id} />
+                  ) : (
+                    <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>
+                  )}
+                </TabsContent>
+
+                <TabsContent value="espelhos-assinados">
+                  {empresaAtual ? (
+                    <EspelhosAssinadosPanel empresaId={empresaAtual.id} />
                   ) : (
                     <p className="text-sm text-muted-foreground">Selecione uma empresa.</p>
                   )}
