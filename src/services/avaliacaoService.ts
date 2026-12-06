@@ -3,6 +3,10 @@ import { supabase } from '@/integrations/supabase/client';
 // demonstração em TODA escrita operacional — a flag da matriz não basta.
 import { exigirEscritaOperacional } from '@/components/avaliacao/escritaOperacional';
 import { validateTablePayload } from '@/schemas/validate';
+import type { Insertable } from '@/integrations/supabase/database.types';
+
+/** Payload de cadastro de competência (`competencias_config`). */
+export type CompetenciaNova = Insertable<'competencias_config'>;
 
 /**
  * Confirmação de operação de escrita: uma resposta sem `ok:true` NÃO é sucesso.
@@ -618,14 +622,38 @@ export const avaliacaoService = {
     if (error) throw error;
     return data || [];
   },
-  async criarCompetencia(d: any) {
-    const { data, error } = await supabase.from('competencias_config').insert(d).select().maybeSingle();
+  /**
+   * Cadastra uma competência da empresa.
+   *
+   * Tipado e validado agora que existe tela (antes era `d: any` sem chamador):
+   * `validateTablePayload` recusa coluna inexistente antes de o PostgREST
+   * devolver 400, e `exigirEscritaOperacional` barra gravação no ambiente de
+   * demonstração.
+   */
+  async criarCompetencia(d: CompetenciaNova) {
+    if (!d.empresa_id) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    exigirEscritaOperacional('Criar competência', { empresaId: d.empresa_id });
+    const { data, error } = await supabase
+      .from('competencias_config')
+      .insert(validateTablePayload('competencias_config', d, 'avaliacaoService:criarCompetencia'))
+      .select()
+      .maybeSingle();
     if (error) throw error;
+    if (!data) throw new Error('O banco não confirmou a criação da competência.');
     return data;
   },
   async excluirCompetencia(id: string, empresaId: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    const { error } = await supabase.from('competencias_config').delete().eq('id', id).eq('empresa_id', empresaId);
+    exigirEscritaOperacional('Excluir competência', { id, empresaId });
+    // `.select('id')` prova a exclusão: sem ele, uma linha barrada pela policy
+    // devolveria sucesso e a tela diria "excluída" com o registro no lugar.
+    const { data, error } = await supabase
+      .from('competencias_config')
+      .delete()
+      .eq('id', id)
+      .eq('empresa_id', empresaId)
+      .select('id');
     if (error) throw error;
+    if (!data?.length) throw new Error('Nada foi apagado: sem permissão de escrita nesta competência.');
   },
 };
