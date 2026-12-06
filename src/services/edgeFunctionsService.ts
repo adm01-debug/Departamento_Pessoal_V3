@@ -221,6 +221,39 @@ export const edgeFunctionsService = {
       body: { acao: 'desativar', user_id: params.userId },
     }),
 
+  /**
+   * Contrata um empréstimo consignado. O valor da parcela e o teto de margem
+   * (35% do salário) são calculados no servidor, em centavos inteiros — a tela
+   * nunca manda parcela nem valor total, só o principal, a taxa e o prazo.
+   */
+  contratarConsignado: async (params: {
+    empresaId: string;
+    colaboradorId: string;
+    convenioId?: string | null;
+    instituicaoFinanceira: string;
+    valorPrincipalCentavos: number;
+    taxaJurosMensal: number;
+    prazoMeses: number;
+    observacoes?: string;
+  }) =>
+    handleInvoke<{
+      success: boolean;
+      id: string;
+      parcela_centavos: number;
+      valor_total_centavos: number;
+    }>('emprestimo-consignado', {
+      body: {
+        empresa_id: params.empresaId,
+        colaborador_id: params.colaboradorId,
+        convenio_id: params.convenioId ?? null,
+        instituicao_financeira: params.instituicaoFinanceira,
+        valor_principal_centavos: params.valorPrincipalCentavos,
+        taxa_juros_mensal: params.taxaJurosMensal,
+        prazo_meses: params.prazoMeses,
+        ...(params.observacoes ? { observacoes: params.observacoes } : {}),
+      },
+    }),
+
   /** Dispara alertas automáticos no tenant selecionado. */
   dispararAlertasDP: async (empresaId: string) =>
     handleInvoke<{
