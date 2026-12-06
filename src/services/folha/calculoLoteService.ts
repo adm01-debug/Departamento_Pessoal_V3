@@ -11,6 +11,7 @@ import { formatDateLocalISO } from '@/utils/dateLocal';
 import { loggerService } from '../loggerService';
 import { folhaSchema } from '@/schemas/folha';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
+import { feriadoService } from '@/services/feriadoService';
 
 export interface BatchProgress {
   total: number;
@@ -199,16 +200,11 @@ export const calculoLoteService = {
       // DSR real da competência: domingos + feriados (empresa ou nacionais)
       // dentro do mês — antes era a constante 26/4 para qualquer mês.
       // Sem .or(): o bridge não aceita — filtra empresa/global no cliente.
-      const { data: feriadosMes } = await supabase
-        .from('feriados')
-        .select('data, empresa_id')
-        .gte('data', dataInicio)
-        .lte('data', dataFim);
+      // ponto-jorn-0023: mesma regra da tela de feriados, agora num serviço só.
+      const feriadosMes = await feriadoService.listarNoPeriodo(empresaId, dataInicio, dataFim);
       const diasNoMes = Number(dataFim.slice(8, 10));
       // Set único de datas DSR — feriado em domingo conta uma vez só.
-      const dsrDatas = new Set<string>(
-        (feriadosMes ?? []).filter((f) => f.empresa_id === null || f.empresa_id === empresaId).map((f) => f.data)
-      );
+      const dsrDatas = new Set<string>(feriadosMes);
       for (let d = 1; d <= diasNoMes; d++) {
         const dt = new Date(Number(ano), Number(mes) - 1, d);
         if (dt.getDay() === 0) dsrDatas.add(formatDateLocalISO(dt));
