@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "89fdd53b8ba2cc8f76bd79ac88e24e40c6ef9c02",
+  "commit": "0eb31183d6e6f93deb03cc636a4b275b3b8b08bb",
   "branch": "main",
-  "data_commit": "2026-12-06T06:14:14-03:00",
+  "data_commit": "2026-12-06T06:28:31-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "0eb3118",
+    "data": "2026-12-06",
+    "assunto": "feat(treinamentos): editar turma a partir do detalhe (#1018)"
+   },
    {
     "sha": "89fdd53",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "3d24b21",
     "data": "2026-12-05",
     "assunto": "feat(ponto): auditoria central e integridade via WebCrypto (resgate da PR 972) (#976)"
-   },
-   {
-    "sha": "6830812",
-    "data": "2026-12-05",
-    "assunto": "fix(ui): ConfirmDialog unico cobre os tres modos de uso (resgate da etapa 001) (#979)"
    }
   ],
-  "arquivos_mudados_7d": 1179,
+  "arquivos_mudados_7d": 1186,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/treinamentos",
-    "mudancas": 69
+    "mudancas": 75
    },
    {
     "pasta": "src/pages/__tests__",
@@ -193,7 +193,7 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 43
+    "mudancas": 42
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -234,15 +234,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
-    "mudancas": 9
-   },
-   {
     "arquivo": "src/pages/PontoPage.tsx",
     "mudancas": 9
    },
    {
     "arquivo": "scripts/automation.config.json",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
     "mudancas": 8
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4895,
-  "arquivos_codigo": 2763,
-  "linhas_codigo": 540477,
+  "arquivos_total": 4896,
+  "arquivos_codigo": 2764,
+  "linhas_codigo": 540714,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1028,
+  "testes": 1029,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1249,
-   "linhas": 242019
+   "arquivos": 1250,
+   "linhas": 242209
   },
   "src/constants": {
    "arquivos": 7,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 164,
-   "linhas": 56212
+   "linhas": 56259
   },
   "src/providers": {
    "arquivos": 6,
@@ -1457,16 +1457,16 @@
    "linhas": 1406
   },
   {
+   "arquivo": "src/pages/TreinamentosPage.tsx",
+   "linhas": 1346
+  },
+  {
    "arquivo": "src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx",
    "linhas": 1342
   },
   {
    "arquivo": "src/components/recrutamento/NovaVagaDialog.tsx",
    "linhas": 1325
-  },
-  {
-   "arquivo": "src/pages/TreinamentosPage.tsx",
-   "linhas": 1299
   },
   {
    "arquivo": "src/mocks/admissoesMock.ts",

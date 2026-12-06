@@ -6912,8 +6912,8 @@
   {
    "modulo": "components/treinamentos",
    "arquivos": 47,
-   "testes": 19,
-   "linhas": 10347,
+   "testes": 20,
+   "linhas": 10416,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -9513,7 +9513,7 @@
    "modulo": "pages",
    "arquivos": 117,
    "testes": 0,
-   "linhas": 49084,
+   "linhas": 49131,
    "itens_menu": [
     "Admissões",
     "Afastamentos",

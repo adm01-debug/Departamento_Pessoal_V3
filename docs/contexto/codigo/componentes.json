@@ -8054,10 +8054,11 @@
    "exports": [
     "NovaTurmaDialog",
     "NovaTurmaDialogProps",
-    "NovaTurmaPayload"
+    "NovaTurmaPayload",
+    "TurmaInicial"
    ],
    "export_default": null,
-   "linhas": 231,
+   "linhas": 270,
    "dominio": "components/treinamentos",
    "hooks_locais": [],
    "tabelas": [],
@@ -8402,7 +8403,7 @@
     "TurmaDetalheDialogProps"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 142,
    "dominio": "components/treinamentos",
    "hooks_locais": [],
    "tabelas": [],
@@ -8447,7 +8448,7 @@
     "TurmasPainelProps"
    ],
    "export_default": null,
-   "linhas": 457,
+   "linhas": 470,
    "dominio": "components/treinamentos",
    "hooks_locais": [],
    "tabelas": [],
@@ -8838,7 +8839,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 430,
+   "usado_por": 431,
    "orfao": false
   },
   {
@@ -11931,7 +11932,7 @@
     "TreinamentosPage"
    ],
    "export_default": "TreinamentosPage",
-   "linhas": 1299,
+   "linhas": 1346,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",

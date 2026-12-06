@@ -22,7 +22,7 @@
    "src/schemas (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (855)",
+   "co-localizado (__tests__) (856)",
    "co-localizado (*.test) (108)",
    "e2e/ (37)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(treinamentos): editar turma a partir do detalhe (#1018)",
    "feat(segurança): tela das regressões de RLS da varredura diária (#1013)",
    "feat(beneficios): excluir ou inativar plano e corrigir contador de adesões (#1017)",
    "fix(auditoria): permitir escolher o período do log unificado (#1016)",
-   "feat(lgpd): tela de prazos de expurgo de log na aba Retenção (#1015)",
-   "feat(recrutamento): cadastro, edição e exclusão de candidato na aba Candidatos (#1014)"
+   "feat(lgpd): tela de prazos de expurgo de log na aba Retenção (#1015)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

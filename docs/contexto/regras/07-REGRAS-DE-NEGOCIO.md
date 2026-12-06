@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `89fdd53b8b` · branch `main` · 2026-12-06 09:15 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0eb31183d6` · branch `main` · 2026-12-06 09:32 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5818,7 +5818,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | >       <p className= | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | Falha ao gerar novo token: ${mensagemErro(err)} | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | Falha ao gerar token: ${mensagemErro(err)} | `src/components/ponto/relogio/RelogiosPanel.tsx` |
-| … +823 linhas — lista completa em `context.json` | |
+| … +825 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5895,7 +5895,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11569 testes em 981 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11576 testes em 982 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6199,7 +6199,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
 | `src/utils/__tests__/rescisaoPDF.test.ts` | 12 | gerarPDFRescisao · carimba data, motor e assinatura do cálculo no TRCT · declara motor e assinatura ausentes em vez de omitir o carimbo · creates a jsPDF instance and saves the PDF … |
 | `src/utils/importacao/__tests__/excelDownload.test.ts` | 12 | XLSX_MIME · is the correct OOXML MIME type · downloadWorkbook · calls writeBuffer and creates object URL … |
-| … +681 linhas — lista completa em `context.json` | | |
+| … +682 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6574,4 +6574,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | * Por que a decisão NÃO pode ser executada (texto pronto; `null` = pode). */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | ─── Ações: UMA regra para lista, fila e modal ───────────────────────────── */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | * Por que não pode (texto exibido no `title` do controle). */ | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1317 linhas — lista completa em `context.json` | |
+| … +1316 linhas — lista completa em `context.json` | |

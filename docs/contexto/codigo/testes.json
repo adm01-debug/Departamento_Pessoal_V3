@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1028,
+ "total": 1029,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 980
+  "unit": 981
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 855
+   "arquivos": 856
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -5110,13 +5110,13 @@
   {
    "arquivo": "src/components/treinamentos/__tests__/NovaTurmaDialog.test.tsx",
    "tipo": "unit",
-   "linhas": 80,
+   "linhas": 121,
    "testa": [
     "src/components/treinamentos/NovaTurmaDialog.tsx",
     "src/components/treinamentos/turmasDerivacoes.ts",
     "src/utils/dateLocal.ts"
    ],
-   "casos": 4
+   "casos": 6
   },
   {
    "arquivo": "src/components/treinamentos/__tests__/TrainingCover.test.tsx",
@@ -5194,6 +5194,16 @@
    "casos": 10
   },
   {
+   "arquivo": "src/components/treinamentos/__tests__/TurmaDetalheDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "src/components/treinamentos/TurmaDetalheDialog.tsx",
+    "src/components/treinamentos/turmasDerivacoes.ts"
+   ],
+   "casos": 2
+  },
+  {
    "arquivo": "src/components/treinamentos/__tests__/turmasDerivacoes.test.ts",
    "tipo": "unit",
    "linhas": 294,
@@ -5205,12 +5215,12 @@
   {
    "arquivo": "src/components/treinamentos/__tests__/TurmasPainel.test.tsx",
    "tipo": "unit",
-   "linhas": 219,
+   "linhas": 245,
    "testa": [
     "src/components/treinamentos/TurmasPainel.tsx",
     "src/components/treinamentos/turmasDerivacoes.ts"
    ],
-   "casos": 6
+   "casos": 7
   },
   {
    "arquivo": "src/components/turnos/__tests__/CalendarioMensal.test.tsx",
@@ -10015,12 +10025,13 @@
   "src/components/treinamentos/TrilhaBanner.tsx": 1,
   "src/components/treinamentos/TrilhaSequencia.tsx": 1,
   "src/components/treinamentos/TurmaCard.tsx": 2,
+  "src/components/treinamentos/TurmaDetalheDialog.tsx": 1,
   "src/components/treinamentos/TurmasPainel.tsx": 2,
   "src/components/treinamentos/certificadosDerivacoes.ts": 5,
   "src/components/treinamentos/inscricoesDerivacoes.ts": 2,
   "src/components/treinamentos/treinamentosDerivacoes.ts": 4,
   "src/components/treinamentos/trilhasDerivacoes.ts": 2,
-  "src/components/treinamentos/turmasDerivacoes.ts": 8,
+  "src/components/treinamentos/turmasDerivacoes.ts": 9,
   "src/components/turnos/CalendarioMensal.tsx": 1,
   "src/components/turnos/CalendarioSemanal.tsx": 1,
   "src/components/turnos/ListaEscalas.tsx": 1,

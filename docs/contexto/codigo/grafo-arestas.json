@@ -5259,6 +5259,7 @@
    "src/components/treinamentos/treinamentosDerivacoes.ts",
    "src/components/treinamentos/turmasDerivacoes.ts",
    "src/components/ui/avatar.tsx",
+   "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/lib/utils.ts"
   ],
@@ -8482,6 +8483,7 @@
    "src/components/treinamentos/certificadosDerivacoes.ts",
    "src/components/treinamentos/treinamentosDerivacoes.ts",
    "src/components/treinamentos/trilhasDerivacoes.ts",
+   "src/components/treinamentos/turmasDerivacoes.ts",
    "src/components/ui/app-pagination.tsx",
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -8503,7 +8505,8 @@
    "src/services/catalogoCursoService.ts",
    "src/services/index.ts",
    "src/services/piiAccessLogService.ts",
-   "src/services/trainingImages/index.ts"
+   "src/services/trainingImages/index.ts",
+   "src/utils/dateLocal.ts"
   ],
   "src/pages/TurnosPage.tsx": [
    "src/components/PageTitle.tsx",
