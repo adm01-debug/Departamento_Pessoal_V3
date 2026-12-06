@@ -6,6 +6,7 @@ import {
   gerarComunicadoSindicato,
   type ComunicadoColetivasInput,
 } from '@/utils/comunicadoFeriasColetivasPDF';
+import { safeErrorMessage } from '@/utils/safeError';
 
 const BUCKET = 'ferias-coletivas-comunicados';
 
@@ -82,7 +83,7 @@ export function useGerarComunicadoColetivas() {
       qc.invalidateQueries({ queryKey: ['ferias_coletivas'] });
     },
     onError: (err) => {
-      toast.error(`Falha ao gerar comunicados: ${err.message ?? err}`);
+      toast.error(safeErrorMessage(err, 'Falha ao gerar comunicados.'));
     },
   });
 }
