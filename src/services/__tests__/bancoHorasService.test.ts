@@ -246,48 +246,28 @@ describe('bancoHorasConfigService', () => {
   });
 
   describe('salvar', () => {
-    it('calls UPDATE when config already exists for empresa_id', async () => {
-      const existing = { id: 'cfg-1', empresa_id: 'emp-1' };
-      const updateMaybeSingle = vi.fn().mockResolvedValue({ data: { ...existing, nome: 'updated' }, error: null });
-      const updateEq = vi.fn();
-      updateEq.mockReturnValue({ eq: updateEq, select: vi.fn().mockReturnValue({ maybeSingle: updateMaybeSingle }) });
-      const update = vi.fn().mockReturnValue({ eq: updateEq });
-
-      const selectMaybeSingle = vi.fn().mockResolvedValue({ data: existing, error: null });
-      const selectEq = vi.fn().mockReturnValue({ maybeSingle: selectMaybeSingle });
-      const select = vi.fn().mockReturnValue({ eq: selectEq });
-
-      // First call (buscar) → select chain; second call (update) → update chain
-      let callCount = 0;
-      mockFrom.mockImplementation(() => {
-        callCount++;
-        return callCount === 1 ? { select } : { update };
-      });
+    // Item ponto-jorn-0271: o salvar virou upsert unico com onConflict
+    // 'empresa_id' (a UNIQUE vem da migration 20261206230000) — nao ha mais
+    // leitura previa nem caminho separado de update/insert.
+    it('faz UPSERT com onConflict empresa_id', async () => {
+      const saved = { id: 'cfg-1', empresa_id: 'emp-1', acordo_tipo: 'mensal' };
+      const upsertMaybeSingle = vi.fn().mockResolvedValue({ data: saved, error: null });
+      const upsertSelect = vi.fn().mockReturnValue({ maybeSingle: upsertMaybeSingle });
+      const upsert = vi.fn().mockReturnValue({ select: upsertSelect });
+      mockFrom.mockReturnValue({ upsert });
 
       await bancoHorasConfigService.salvar({ empresa_id: 'emp-1', acordo_tipo: 'mensal' });
-      expect(update).toHaveBeenCalledWith({ empresa_id: 'emp-1', acordo_tipo: 'mensal' });
-      expect(updateEq).toHaveBeenCalledWith('id', existing.id);
+      expect(upsert).toHaveBeenCalledWith({ empresa_id: 'emp-1', acordo_tipo: 'mensal' }, { onConflict: 'empresa_id' });
+      expect(mockFrom).toHaveBeenCalledTimes(1);
     });
 
-    it('calls INSERT when no config exists', async () => {
-      const inserted = { id: 'cfg-new', empresa_id: 'emp-2' };
-      const insertMaybeSingle = vi.fn().mockResolvedValue({ data: inserted, error: null });
-      const insertSelect = vi.fn().mockReturnValue({ maybeSingle: insertMaybeSingle });
-      const insert = vi.fn().mockReturnValue({ select: insertSelect });
+    it('propaga o erro do banco no upsert', async () => {
+      const upsertMaybeSingle = vi.fn().mockResolvedValue({ data: null, error: { message: 'Err' } });
+      const upsertSelect = vi.fn().mockReturnValue({ maybeSingle: upsertMaybeSingle });
+      const upsert = vi.fn().mockReturnValue({ select: upsertSelect });
+      mockFrom.mockReturnValue({ upsert });
 
-      const selectMaybeSingle = vi.fn().mockResolvedValue({ data: null, error: null });
-      const selectEq = vi.fn().mockReturnValue({ maybeSingle: selectMaybeSingle });
-      const select = vi.fn().mockReturnValue({ eq: selectEq });
-
-      let callCount = 0;
-      mockFrom.mockImplementation(() => {
-        callCount++;
-        return callCount === 1 ? { select } : { insert };
-      });
-
-      const result = await bancoHorasConfigService.salvar({ empresa_id: 'emp-2', acordo_tipo: 'semanal' });
-      expect(insert).toHaveBeenCalledWith({ empresa_id: 'emp-2', acordo_tipo: 'semanal' });
-      expect(result).toEqual(inserted);
+      await expect(bancoHorasConfigService.salvar({ empresa_id: 'emp-2' })).rejects.toBeDefined();
     });
   });
 });

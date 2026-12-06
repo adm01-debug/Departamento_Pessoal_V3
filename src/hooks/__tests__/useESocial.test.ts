@@ -128,7 +128,11 @@ describe('useESocial', () => {
   // entrar em algum flag (antes não entrava em nenhum).
   it('expoe o id do evento em envio e nao confunde com a geracao', async () => {
     let resolver: (v: unknown) => void = () => {};
-    mockEnviarEvento.mockReturnValue(new Promise((r) => { resolver = r; }));
+    mockEnviarEvento.mockReturnValue(
+      new Promise((r) => {
+        resolver = r;
+      })
+    );
     const { result } = renderHook(() => useESocial(), { wrapper });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
 
@@ -145,7 +149,11 @@ describe('useESocial', () => {
 
   it('enviandoLote fica verdadeiro durante o lote', async () => {
     let resolver: (v: unknown) => void = () => {};
-    mockEnviarEvento.mockReturnValue(new Promise((r) => { resolver = r; }));
+    mockEnviarEvento.mockReturnValue(
+      new Promise((r) => {
+        resolver = r;
+      })
+    );
     const { result } = renderHook(() => useESocial(), { wrapper });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
 

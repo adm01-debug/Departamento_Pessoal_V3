@@ -35,8 +35,7 @@ export interface AliquotasPatronais {
 const INSS_PATRONAL_PADRAO = 0.2;
 const RAT_PADRAO = 0.02;
 
-const num = (v: number | null | undefined, padrao = 0) =>
-  typeof v === 'number' && Number.isFinite(v) ? v : padrao;
+const num = (v: number | null | undefined, padrao = 0) => (typeof v === 'number' && Number.isFinite(v) ? v : padrao);
 
 export function aliquotasPatronais(empresa: EncargosEmpresa | null | undefined): AliquotasPatronais {
   if (!empresa) return { inssPatronal: 0, rat: 0, terceiros: 0, total: 0, efetiva: false };

@@ -125,8 +125,7 @@ export function usePontoMelhorado(empresaId?: string, colaboradorId?: string) {
           validateTablePayload(
             'solicitacoes_ajuste_ponto',
             {
-              status:
-                status === 'aprovado' ? 'aprovada' : status === 'recusado' ? 'rejeitada' : status,
+              status: status === 'aprovado' ? 'aprovada' : status === 'recusado' ? 'rejeitada' : status,
               observacoes_gestor: observacoes,
               analisado_por: user?.id,
               data_analise: new Date().toISOString(),
