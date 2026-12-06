@@ -2541,6 +2541,15 @@
   "src/components/desligamentos/trilhaReveal.ts": [
    "src/components/organograma/organogramaReveal.ts"
   ],
+  "src/components/despesas/EnviarParaFolhaDialog.tsx": [
+   "src/components/ui/button.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/services/despesaService.ts",
+   "src/utils/format.ts"
+  ],
   "src/components/documents/DocumentoPreview.tsx": [
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
@@ -7520,6 +7529,7 @@
   ],
   "src/pages/DespesasPage.tsx": [
    "src/components/PageTitle.tsx",
+   "src/components/despesas/EnviarParaFolhaDialog.tsx",
    "src/components/layout/index.ts",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",

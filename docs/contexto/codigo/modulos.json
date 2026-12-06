@@ -2524,6 +2524,55 @@
    ]
   },
   {
+   "modulo": "components/despesas",
+   "arquivos": 1,
+   "testes": 0,
+   "linhas": 128,
+   "itens_menu": [],
+   "telas": [],
+   "rotas_http": [],
+   "componentes": 1,
+   "hooks_locais": [],
+   "hooks_definidos": [],
+   "edges": [],
+   "tabelas": [
+    "despesas",
+    "despesas_aprovacoes_log",
+    "folhas_pagamento"
+   ],
+   "rpcs": [
+    "aprovar_despesa",
+    "log_frontend_error",
+    "rejeitar_despesa"
+   ],
+   "buckets": [
+    "comprovantes-despesas"
+   ],
+   "canais_realtime": [],
+   "env": [
+    "DEV",
+    "VITE_SUPABASE_FUNCTIONS_BASE",
+    "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "VITE_SUPABASE_URL"
+   ],
+   "flags": [],
+   "papeis": [],
+   "diretos": {
+    "edges": [],
+    "tabelas": [],
+    "rpcs": []
+   },
+   "importado_por_outros_modulos": [
+    "pages"
+   ],
+   "depende_de_modulos": [
+    "components/ui",
+    "services",
+    "utils"
+   ],
+   "pacotes_externos": []
+  },
+  {
    "modulo": "components/documents",
    "arquivos": 2,
    "testes": 0,
@@ -8033,6 +8082,7 @@
     "components/departamentos",
     "components/descontos",
     "components/desligamentos",
+    "components/despesas",
     "components/documents",
     "components/empresa",
     "components/epis",
@@ -9959,7 +10009,7 @@
    "modulo": "pages",
    "arquivos": 117,
    "testes": 0,
-   "linhas": 49253,
+   "linhas": 49306,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -11112,6 +11162,7 @@
     "components/departamentos",
     "components/descontos",
     "components/desligamentos",
+    "components/despesas",
     "components/documents",
     "components/epis",
     "components/esocial",
@@ -11177,7 +11228,7 @@
   {
    "modulo": "pages/__tests__",
    "arquivos": 0,
-   "testes": 48,
+   "testes": 49,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -11408,7 +11459,7 @@
    "modulo": "services",
    "arquivos": 85,
    "testes": 0,
-   "linhas": 17353,
+   "linhas": 17372,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12001,6 +12052,7 @@
     "components/dashboard",
     "components/departamentos",
     "components/desligamentos",
+    "components/despesas",
     "components/documents",
     "components/esocial",
     "components/ferias",
@@ -12696,6 +12748,7 @@
     "components/departamentos",
     "components/descontos",
     "components/desligamentos",
+    "components/despesas",
     "components/documents",
     "components/esocial",
     "components/ferias",

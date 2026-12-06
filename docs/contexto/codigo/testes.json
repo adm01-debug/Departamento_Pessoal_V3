@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1040,
+ "total": 1041,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 992
+  "unit": 993
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 867
+   "arquivos": 868
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -7000,6 +7000,15 @@
    "casos": 3
   },
   {
+   "arquivo": "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
+   "tipo": "unit",
+   "linhas": 170,
+   "testa": [
+    "src/pages/DespesasPage.tsx"
+   ],
+   "casos": 6
+  },
+  {
    "arquivo": "src/pages/__tests__/EmpresaFormPage.test.tsx",
    "tipo": "unit",
    "linhas": 34,
@@ -7746,12 +7755,12 @@
   {
    "arquivo": "src/services/__tests__/despesaService.test.ts",
    "tipo": "unit",
-   "linhas": 266,
+   "linhas": 291,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/despesaService.ts"
    ],
-   "casos": 27
+   "casos": 31
   },
   {
    "arquivo": "src/services/__tests__/documentoService.test.ts",
@@ -10347,6 +10356,7 @@
   "src/pages/DashboardExecutivoPage.tsx": 2,
   "src/pages/DashboardPage.tsx": 1,
   "src/pages/DepartamentosPage.tsx": 1,
+  "src/pages/DespesasPage.tsx": 1,
   "src/pages/FeriadosPage.tsx": 1,
   "src/pages/FolhaPage.tsx": 1,
   "src/pages/HoleritesPage.tsx": 1,
@@ -10637,7 +10647,6 @@
    "src/pages/DescontosPage.tsx",
    "src/pages/DesignSystemPage.tsx",
    "src/pages/DesligamentosPage.tsx",
-   "src/pages/DespesasPage.tsx",
    "src/pages/DocumentosPage.tsx",
    "src/pages/EPIsPage.tsx",
    "src/pages/ESocialPage.tsx",

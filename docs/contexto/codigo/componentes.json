@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 749,
+ "total": 750,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -3674,6 +3674,22 @@
    "hooks_locais": [
     "useMovimentoReduzido"
    ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/despesas/EnviarParaFolhaDialog.tsx",
+   "exports": [
+    "DespesaParaFolha",
+    "EnviarParaFolhaDialog",
+    "FolhaOpcao"
+   ],
+   "export_default": null,
+   "linhas": 128,
+   "dominio": "components/despesas",
+   "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 1,
@@ -8977,7 +8993,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 439,
+   "usado_por": 440,
    "orfao": false
   },
   {
@@ -9261,7 +9277,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 180,
+   "usado_por": 181,
    "orfao": false
   },
   {
@@ -9432,7 +9448,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 179,
+   "usado_por": 180,
    "orfao": false
   },
   {
@@ -9641,7 +9657,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 157,
+   "usado_por": 158,
    "orfao": false
   },
   {
@@ -9805,7 +9821,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 134,
+   "usado_por": 135,
    "orfao": false
   },
   {
@@ -11059,7 +11075,7 @@
     "DespesasPage"
    ],
    "export_default": "DespesasPage",
-   "linhas": 477,
+   "linhas": 530,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"

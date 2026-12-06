@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "726179e7ae3c2ade30417d0d9e5f1c9413c7ba86",
+  "sha": "9a0e0a408260bc6be64ac1a2c932d86d6106f0d1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 13:18 UTC",
-  "files_total": 4931,
-  "code_files": 4237,
-  "code_lines": 628299
+  "generated_at": "2026-12-06 13:45 UTC",
+  "files_total": 4933,
+  "code_files": 4239,
+  "code_lines": 628694
  },
  "version": "1.3.2",
- "facts_hash": "c83693811647461e",
+ "facts_hash": "fb8aadae6a21522b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,7 +389,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1254,
+   ".tsx": 1256,
    ".ts": 1228,
    ".mjs": 269,
    ".js": 15,
@@ -96020,7 +96020,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 221
+    "deps_count": 222
    },
    {
     "path": "",
@@ -105801,7 +105801,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1270,
+  "components_count": 1271,
   "hooks": [
    {
     "name": "useContacts",
@@ -107582,8 +107582,8 @@
   },
   {
    "module": "src/components",
-   "files": 1270,
-   "lines": 246080,
+   "files": 1271,
+   "lines": 246208,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108352,8 +108352,8 @@
   },
   {
    "module": "src/pages",
-   "files": 165,
-   "lines": 56541,
+   "files": 166,
+   "lines": 56764,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -108735,7 +108735,7 @@
   {
    "module": "src/services",
    "files": 229,
-   "lines": 48250,
+   "lines": 48294,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -108994,7 +108994,7 @@
     "controleAcessoService.ts: ControleAcessoComColaborador, controleAcessoService",
     "departamentoService.ts: departamentoService",
     "desligamentoService.ts: DesligamentoComColaborador, desligamentoService",
-    "despesaService.ts: DespesaStatus, DespesaTipo, DespesaComColaborador, despesaService",
+    "despesaService.ts: DespesaStatus, DespesaTipo, DespesaComColaborador, STATUS_FOLHA_ACEITA_DESPESA, StatusFolhaAceita, despesaService",
     "documentUploadService.ts: UploadedFileMeta, uploadDocumentFile, removeDocumentFile, getDocumentSignedUrl, resolveDocumentUrl",
     "documentoService.ts: DocumentoListItem, documentoService",
     "dominioAlterdataService.ts: DominioConfig, AlterdataConfig, SyncResult, SyncError, dominioService, alterdataService",
@@ -111537,6 +111537,7 @@
      "src/pages/RelatoriosPage.tsx",
      "src/services/cnabService.ts",
      "src/services/contabilidadeService.ts",
+     "src/services/despesaService.ts",
      "src/services/folha/calculoLoteService.ts",
      "src/services/folhaPagamentoService.ts",
      "supabase/functions/calcular-folha/index.ts",
@@ -120887,6 +120888,11 @@
     "values": "reembolso | adiantamento | despesa_viagem | material | alimentacao | transporte | outro"
    },
    {
+    "file": "src/services/despesaService.ts",
+    "name": "STATUS_FOLHA_ACEITA_DESPESA",
+    "values": "'aberta', 'calculada'"
+   },
+   {
     "file": "src/services/dominioService.ts",
     "name": "DomainType",
     "values": "cbo | cnae | irrf | inss | feriados | rubricas"
@@ -124164,7 +124170,19 @@
    },
    {
     "file": "src/services/despesaService.ts",
+    "msg": "Esta folha já está fechada: escolha uma folha aberta ou calculada."
+   },
+   {
+    "file": "src/services/despesaService.ts",
+    "msg": "Folha não encontrada ou sem permissão"
+   },
+   {
+    "file": "src/services/despesaService.ts",
     "msg": "Informe o motivo da rejeição (mínimo 3 caracteres)."
+   },
+   {
+    "file": "src/services/despesaService.ts",
+    "msg": "Nada foi integrado: a despesa não está mais aprovada ou você não tem permissão sobre ela."
    },
    {
     "file": "src/services/despesaService.ts",
@@ -128087,6 +128105,10 @@
     "text": "Limite superior EXCLUSIVO, na meia-noite local do dia seguinte. Somar"
    },
    {
+    "file": "src/components/despesas/EnviarParaFolhaDialog.tsx",
+    "text": "Nenhuma tela escrevia essas colunas: o reembolso aprovado só podia ser"
+   },
+   {
     "file": "src/components/esocial/tabs.tsx",
     "text": "Nenhuma lógica alterada — apenas movimentação estrutural."
    },
@@ -130007,6 +130029,10 @@
     "text": "Criar/editar/inativar departamento é atribuição do RH/admin (mesma regra do #514)."
    },
    {
+    "file": "src/pages/DespesasPage.tsx",
+    "text": "o reembolso já integrado vai ser pago."
+   },
+   {
     "file": "src/pages/FeriasPage.tsx",
     "text": "limit + 1}</span> a{' '}"
    },
@@ -130413,6 +130439,14 @@
    {
     "file": "src/services/contratoTemplateService.ts",
     "text": "* Prorroga UMA vez o contrato com prazo: estende `data_fim` e marca"
+   },
+   {
+    "file": "src/services/despesaService.ts",
+    "text": "* Status de folha que ainda aceitam lançamento de reembolso. */"
+   },
+   {
+    "file": "src/services/despesaService.ts",
+    "text": "Folha fechada ou paga não pode receber reembolso novo: o valor entraria"
    },
    {
     "file": "src/services/dominioAlterdataService.ts",
@@ -171660,6 +171694,12 @@
    {
     "file": "src/pages/DespesasPage.tsx",
     "field": "status",
+    "value": "integrado_folha",
+    "kind": "compara"
+   },
+   {
+    "file": "src/pages/DespesasPage.tsx",
+    "field": "status",
     "value": "pendente",
     "kind": "compara"
    },
@@ -212238,6 +212278,34 @@
     "name": "admin vê Novo e DETALHES"
    },
    {
+    "file": "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
+    "name": "Enviar despesa aprovada para a folha"
+   },
+   {
+    "file": "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
+    "name": "oferece o envio para a folha em despesa aprovada"
+   },
+   {
+    "file": "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
+    "name": "não oferece o envio em despesa já integrada"
+   },
+   {
+    "file": "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
+    "name": "mostra a competência da folha na despesa já integrada"
+   },
+   {
+    "file": "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
+    "name": "grava na folha escolhida"
+   },
+   {
+    "file": "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
+    "name": "não lista folha fechada e bloqueia o envio sem escolha"
+   },
+   {
+    "file": "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
+    "name": "avisa quando não há folha aberta na empresa"
+   },
+   {
     "file": "src/pages/__tests__/EmpresaFormPage.test.tsx",
     "name": "EmpresaFormPage — "
    },
@@ -217983,7 +218051,23 @@
    },
    {
     "file": "src/services/__tests__/despesaService.test.ts",
-    "name": "integrarFolha: retorna null quando status não é aprovado (update sem match)"
+    "name": "integrarFolha: grava folha_id quando a folha está aberta"
+   },
+   {
+    "file": "src/services/__tests__/despesaService.test.ts",
+    "name": "integrarFolha: recusa folha fechada"
+   },
+   {
+    "file": "src/services/__tests__/despesaService.test.ts",
+    "name": "integrarFolha: recusa folha de outra empresa (sem match na pré-checagem)"
+   },
+   {
+    "file": "src/services/__tests__/despesaService.test.ts",
+    "name": "integrarFolha: lança quando a despesa não está mais aprovada (update sem match)"
+   },
+   {
+    "file": "src/services/__tests__/despesaService.test.ts",
+    "name": "integrarFolha: exige empresa_id"
    },
    {
     "file": "src/services/__tests__/despesaService.test.ts",
@@ -261012,6 +261096,10 @@
      "Rejeitados": [
       "escreve:src/pages/DashboardPage.tsx"
      ],
+     "integrado_folha": [
+      "compara:src/pages/DespesasPage.tsx",
+      "escreve:src/services/despesaService.ts"
+     ],
      "descontada": [
       "escreve:src/pages/FaltasPage.tsx"
      ],
@@ -261061,9 +261149,6 @@
      "fechado": [
       "escreve:src/services/batidasPontoService.ts",
       "escreve:src/services/tabelas/pontoService.ts"
-     ],
-     "integrado_folha": [
-      "escreve:src/services/despesaService.ts"
      ],
      "calculada": [
       "compara:src/services/folha/calculoLoteService.ts",
@@ -315350,6 +315435,18 @@
     }
    ]
   },
+  "src/components/despesas/EnviarParaFolhaDialog.tsx": {
+   "path": "src/components/despesas/EnviarParaFolhaDialog.tsx",
+   "lines": 128,
+   "exports": [
+    "interface FolhaOpcao",
+    "interface DespesaParaFolha",
+    "function EnviarParaFolhaDialog"
+   ],
+   "rule_comments": [
+    "Nenhuma tela escrevia essas colunas: o reembolso aprovado só podia ser"
+   ]
+  },
   "src/components/documents/DocumentoPreview.tsx": {
    "path": "src/components/documents/DocumentoPreview.tsx",
    "lines": 116,
@@ -343420,7 +343517,7 @@
   },
   "src/pages/DespesasPage.tsx": {
    "path": "src/pages/DespesasPage.tsx",
-   "lines": 477,
+   "lines": 530,
    "exports": [
     "function DespesasPage"
    ],
@@ -343445,6 +343542,11 @@
     },
     {
      "field": "status",
+     "value": "integrado_folha",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
      "value": "pendente",
      "kind": "compara"
     },
@@ -343453,6 +343555,9 @@
      "value": "aprovado",
      "kind": "compara"
     }
+   ],
+   "rule_comments": [
+    "o reembolso já integrado vai ser pago."
    ]
   },
   "src/pages/DocumentosPage.tsx": {
@@ -347001,6 +347106,23 @@
     "colaborador comum não vê Novo nem DETALHES (editar/inativar)",
     "RH vê Novo e DETALHES",
     "admin vê Novo e DETALHES"
+   ]
+  },
+  "src/pages/__tests__/DespesasEnviarFolha.test.tsx": {
+   "path": "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
+   "lines": 170,
+   "is_test": true,
+   "rule_comments": [
+    "O botão de confirmação do diálogo tem nome parecido: o que não pode"
+   ],
+   "tests": [
+    "Enviar despesa aprovada para a folha",
+    "oferece o envio para a folha em despesa aprovada",
+    "não oferece o envio em despesa já integrada",
+    "mostra a competência da folha na despesa já integrada",
+    "grava na folha escolhida",
+    "não lista folha fechada e bloqueia o envio sem escolha",
+    "avisa quando não há folha aberta na empresa"
    ]
   },
   "src/pages/__tests__/EmpresaFormPage.test.tsx": {
@@ -351703,11 +351825,13 @@
   },
   "src/services/despesaService.ts": {
    "path": "src/services/despesaService.ts",
-   "lines": 172,
+   "lines": 191,
    "exports": [
     "type DespesaStatus",
     "type DespesaTipo",
     "type DespesaComColaborador",
+    "const STATUS_FOLHA_ACEITA_DESPESA",
+    "type StatusFolhaAceita",
     "const despesaService"
    ],
    "tables": [
@@ -351732,6 +351856,10 @@
      "op": "ref"
     },
     {
+     "table": "folhas_pagamento",
+     "op": "select"
+    },
+    {
      "table": "despesas",
      "op": "ref"
     },
@@ -351753,6 +351881,11 @@
      "empresa_id",
      "id"
     ],
+    "folhas_pagamento": [
+     "empresa_id",
+     "id",
+     "status"
+    ],
     "despesas_aprovacoes_log": [
      "despesa_id"
     ]
@@ -351766,7 +351899,10 @@
    ],
    "errors": [
     "Despesa não encontrada ou sem permissão",
+    "Esta folha já está fechada: escolha uma folha aberta ou calculada.",
+    "Folha não encontrada ou sem permissão",
     "Informe o motivo da rejeição (mínimo 3 caracteres).",
+    "Nada foi integrado: a despesa não está mais aprovada ou você não tem permissão sobre ela.",
     "Nenhum registro de despesa foi retornado.",
     "empresaId é obrigatório para listar despesas (multi-tenant).",
     "empresa_id obrigatório para isolamento de tenant"
@@ -351779,6 +351915,10 @@
     {
      "name": "DespesaTipo",
      "values": "reembolso | adiantamento | despesa_viagem | material | alimentacao | transporte | outro"
+    },
+    {
+     "name": "STATUS_FOLHA_ACEITA_DESPESA",
+     "values": "'aberta', 'calculada'"
     }
    ],
    "status_values": [
@@ -351797,6 +351937,10 @@
      "value": "aprovado",
      "kind": "filtra"
     }
+   ],
+   "rule_comments": [
+    "* Status de folha que ainda aceitam lançamento de reembolso. */",
+    "Folha fechada ou paga não pode receber reembolso novo: o valor entraria"
    ]
   },
   "src/services/documentUploadService.ts": {
@@ -356283,9 +356427,10 @@
   },
   "src/services/__tests__/despesaService.test.ts": {
    "path": "src/services/__tests__/despesaService.test.ts",
-   "lines": 266,
+   "lines": 291,
    "is_test": true,
    "rule_comments": [
+    "reembolso) e depois exige que o UPDATE case com uma despesa aprovada.",
     "Nenhuma query deve ter sido disparada"
    ],
    "doc": "Testes de regressão multi-tenant para despesaService. Regras críticas cobertas: 1. empresaId é OBRIGATÓRIO — chamadas sem ele lançam antes de qualquer query. 2. Toda listagem filtra por empresa_id (defesa em profundidade sobre a RLS). 3. Paginação é aplicada por padrão em .range(0, 499) — nenhuma li …",
@@ -356299,7 +356444,11 @@
     "rejeitar: exige motivo com 3+ caracteres",
     "rejeitar: chama RPC rejeitar_despesa",
     "marcarPago: atualiza status para pago e retorna a linha",
-    "integrarFolha: retorna null quando status não é aprovado (update sem match)",
+    "integrarFolha: grava folha_id quando a folha está aberta",
+    "integrarFolha: recusa folha fechada",
+    "integrarFolha: recusa folha de outra empresa (sem match na pré-checagem)",
+    "integrarFolha: lança quando a despesa não está mais aprovada (update sem match)",
+    "integrarFolha: exige empresa_id",
     "excluir: propaga erro do delete",
     "uploadComprovante: envia para o bucket e grava comprovante_url",
     "uploadComprovante: propaga erro do upload sem gravar no banco",
@@ -380548,10 +380697,23 @@
   }
  },
  "git": {
-  "sha": "726179e7ae3c2ade30417d0d9e5f1c9413c7ba86",
+  "sha": "9a0e0a408260bc6be64ac1a2c932d86d6106f0d1",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "9a0e0a4",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: enviar despesa aprovada para a folha de pagamento (#1028)",
+    "files": [
+     "src/components/despesas/EnviarParaFolhaDialog.tsx",
+     "src/pages/DespesasPage.tsx",
+     "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
+     "src/services/__tests__/despesaService.test.ts",
+     "src/services/despesaService.ts"
+    ]
+   },
    {
     "sha": "726179e",
     "date": "2026-12-06",
@@ -380906,19 +381068,6 @@
      "src/components/__tests__/SSTResumoTab.test.tsx",
      "src/validators/esocialValidators.ts"
     ]
-   },
-   {
-    "sha": "71688f3",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(desempenho): mock visual de progresso do PDI + progresso real lido (#983)",
-    "files": [
-     "src/components/__tests__/PdiDerivacoes.test.tsx",
-     "src/components/__tests__/PdiProgressoMock.test.tsx",
-     "src/components/avaliacao/PdiCard.tsx",
-     "src/components/avaliacao/pdiComum.ts",
-     "src/components/avaliacao/pdiProgressoMock.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -380941,6 +381090,26 @@
    [
     "scripts/validate-canonical-db-url.mjs",
     2
+   ],
+   [
+    "src/components/despesas/EnviarParaFolhaDialog.tsx",
+    1
+   ],
+   [
+    "src/pages/DespesasPage.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/DespesasEnviarFolha.test.tsx",
+    1
+   ],
+   [
+    "src/services/__tests__/despesaService.test.ts",
+    1
+   ],
+   [
+    "src/services/despesaService.ts",
+    1
    ],
    [
     "src/components/__tests__/ContratosVencendoPanel.test.tsx",
@@ -380980,26 +381149,6 @@
    ],
    [
     "src/pages/AvaliacaoPage.tsx",
-    1
-   ],
-   [
-    "src/services/__tests__/avaliacaoService.test.ts",
-    1
-   ],
-   [
-    "src/services/avaliacaoService.ts",
-    1
-   ],
-   [
-    "src/components/__tests__/PortalPesquisasTab.test.tsx",
-    1
-   ],
-   [
-    "src/components/portal/PortalPesquisasTab.tsx",
-    1
-   ],
-   [
-    "src/pages/PortalPage.tsx",
     1
    ]
   ]

@@ -3166,13 +3166,16 @@
     "DespesaComColaborador",
     "DespesaStatus",
     "DespesaTipo",
+    "STATUS_FOLHA_ACEITA_DESPESA",
+    "StatusFolhaAceita",
     "despesaService"
    ],
    "export_default": null,
-   "linhas": 172,
+   "linhas": 191,
    "tabelas": [
     "despesas",
-    "despesas_aprovacoes_log"
+    "despesas_aprovacoes_log",
+    "folhas_pagamento"
    ],
    "rpcs": [
     "aprovar_despesa",
@@ -3184,8 +3187,9 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
+    "components/despesas",
     "pages",
     "services"
    ],
@@ -6481,13 +6485,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 50,
+   "usado_por": 51,
    "usado_por_modulos": [
     "components/admissoes",
     "components/afastamentos",
     "components/colaborador-detalhes",
     "components/convenios",
     "components/desligamentos",
+    "components/despesas",
     "components/esocial",
     "components/folha",
     "components/horas-extras",

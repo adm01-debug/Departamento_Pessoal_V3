@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "726179e7ae3c2ade30417d0d9e5f1c9413c7ba86",
+  "commit": "9a0e0a408260bc6be64ac1a2c932d86d6106f0d1",
   "branch": "main",
-  "data_commit": "2026-12-06T10:17:15-03:00",
+  "data_commit": "2026-12-06T10:44:00-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9a0e0a4",
+    "data": "2026-12-06",
+    "assunto": "feat: enviar despesa aprovada para a folha de pagamento (#1028)"
+   },
    {
     "sha": "726179e",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "bc69507",
     "data": "2026-12-05",
     "assunto": "fix(e2e): smoke distingue sondas do diagnóstico de falhas reais + flakes TOTP/recover (#990)"
-   },
-   {
-    "sha": "182922c",
-    "data": "2026-12-05",
-    "assunto": "fix: aceita senha com @ na SUPABASE_DB_URL sem reescrever o secret (#991)"
    }
   ],
-  "arquivos_mudados_7d": 1217,
+  "arquivos_mudados_7d": 1219,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 137
+    "mudancas": 138
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 64
+    "mudancas": 65
    },
    {
     "pasta": "src/components/layout",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "pasta": "src/utils/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 43
+    "mudancas": 42
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
-    "mudancas": 23
+    "mudancas": 22
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4917,
-  "arquivos_codigo": 2785,
-  "linhas_codigo": 545358,
+  "arquivos_total": 4919,
+  "arquivos_codigo": 2787,
+  "linhas_codigo": 545753,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 105,
-  "modulos": 95,
-  "componentes": 749,
+  "modulos": 96,
+  "componentes": 750,
   "hooks": 140,
   "edge_functions": 71,
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1040,
+  "testes": 1041,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1270,
-   "linhas": 246080
+   "arquivos": 1271,
+   "linhas": 246208
   },
   "src/constants": {
    "arquivos": 7,
@@ -1323,8 +1323,8 @@
    "linhas": 15242
   },
   "src/pages": {
-   "arquivos": 165,
-   "linhas": 56541
+   "arquivos": 166,
+   "linhas": 56764
   },
   "src/providers": {
    "arquivos": 6,
@@ -1336,7 +1336,7 @@
   },
   "src/services": {
    "arquivos": 229,
-   "linhas": 48250
+   "linhas": 48294
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1507,7 +1507,7 @@
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 33,
-  "arquivos_acima_500_linhas": 148
+  "arquivos_acima_500_linhas": 149
  },
  "todos": [
   {
