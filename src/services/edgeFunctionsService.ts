@@ -210,6 +210,17 @@ export type AlertaPii = {
   created_at: string;
 };
 
+/** Linha de `login_lockouts` devolvida pela ação `listar_bloqueios`. */
+export type BloqueioLogin = {
+  id: string;
+  identifier: string;
+  identifier_type: string;
+  attempts: number;
+  is_locked: boolean;
+  lockout_until: string | null;
+  last_attempt: string;
+};
+
 /** Perfis que a tela de Usuários pode conceder no convite. */
 export type PerfilConvidavel = 'admin' | 'gestor' | 'rh' | 'supervisor' | 'coordenador';
 
@@ -231,6 +242,26 @@ export const edgeFunctionsService = {
   desativarUsuario: async (params: { userId: string }) =>
     handleInvoke<{ user_id: string; bloqueado: boolean; papeis_removidos: string[] }>('admin-usuarios', {
       body: { acao: 'desativar', user_id: params.userId },
+    }),
+
+  /**
+   * Contas travadas pelo contador de erro de senha. `login_lockouts` só tem
+   * policy para service_role, então a tela não lê a tabela direto — nem com o
+   * JWT de admin.
+   */
+  listarBloqueiosLogin: async () =>
+    handleInvoke<{ bloqueios: BloqueioLogin[] }>('admin-usuarios', {
+      body: { acao: 'listar_bloqueios' },
+    }),
+
+  /** Zera o contador e solta a conta na hora. */
+  desbloquearLogin: async (params: { identifier: string; identifierType?: 'email' | 'ip' }) =>
+    handleInvoke<{ identifier: string; desbloqueado: boolean }>('admin-usuarios', {
+      body: {
+        acao: 'desbloquear',
+        identifier: params.identifier,
+        identifier_type: params.identifierType ?? 'email',
+      },
     }),
 
   /**
