@@ -48,6 +48,7 @@ import { normalizarTipoRescisao } from '@/utils/rescisaoCalc';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import { entradaCard, EntradaPresenca } from './entradaCards';
+import { AssinaturaRescisao } from './AssinaturaRescisao';
 
 /**
  * ============================================================================
@@ -889,6 +890,14 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                   Aprovar conferência {etapaHomologacao ? rotuloEtapaHomologacao(etapaHomologacao) : 'da próxima etapa'}
                 </Button>
                 {homologacaoFinalizada && !pagamentoRegistrado && (
+                  <AssinaturaRescisao
+                    desligamentoId={d.id}
+                    empresaId={d.empresa_id ?? ''}
+                    assinadoEmpresa={Boolean(d.assinado_empresa)}
+                    assinadoColaborador={Boolean(d.assinado_colaborador)}
+                  />
+                )}
+                {homologacaoFinalizada && !pagamentoRegistrado && d.assinado_empresa && d.assinado_colaborador && (
                   <div className="space-y-2 rounded-md border border-border/60 p-2.5">
                     <Label htmlFor="comprovante-pagamento" className="text-[11px] font-body">
                       Comprovante do pagamento (opcional)
