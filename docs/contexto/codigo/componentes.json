@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 742,
+ "total": 744,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -5814,7 +5814,7 @@
     "CardPesquisaProps"
    ],
    "export_default": null,
-   "linhas": 347,
+   "linhas": 359,
    "dominio": "components/pesquisas",
    "hooks_locais": [],
    "tabelas": [],
@@ -5845,6 +5845,39 @@
    ],
    "export_default": null,
    "linhas": 76,
+   "dominio": "components/pesquisas",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/pesquisas/ResponderPesquisaDialog.tsx",
+   "exports": [
+    "ResponderPesquisaDialog"
+   ],
+   "export_default": null,
+   "linhas": 238,
+   "dominio": "components/pesquisas",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [
+    "pesquisas_respostas",
+    "v_colaboradores_pii_projetada"
+   ],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/pesquisas/ResultadosPesquisa.tsx",
+   "exports": [
+    "ResultadosPesquisa"
+   ],
+   "export_default": null,
+   "linhas": 131,
    "dominio": "components/pesquisas",
    "hooks_locais": [],
    "tabelas": [],
@@ -8888,7 +8921,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 434,
+   "usado_por": 435,
    "orfao": false
   },
   {
@@ -9172,7 +9205,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 177,
+   "usado_por": 178,
    "orfao": false
   },
   {
@@ -9343,7 +9376,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 176,
+   "usado_por": 177,
    "orfao": false
   },
   {
@@ -9716,7 +9749,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 128,
+   "usado_por": 130,
    "orfao": false
   },
   {
@@ -9826,7 +9859,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 58,
+   "usado_por": 59,
    "orfao": false
   },
   {
@@ -11648,7 +11681,7 @@
     "PesquisasClimaPage"
    ],
    "export_default": "PesquisasClimaPage",
-   "linhas": 957,
+   "linhas": 981,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"

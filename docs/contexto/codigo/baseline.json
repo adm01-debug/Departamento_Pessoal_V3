@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "dcb6f8bd722b4ad78edd507faf46b8e79d5d1a1f",
+  "commit": "cbdee34e98fe06119a57733f470bc24dd4794eb4",
   "branch": "main",
-  "data_commit": "2026-12-06T07:35:36-03:00",
+  "data_commit": "2026-12-06T08:59:43-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "cbdee34",
+    "data": "2026-12-06",
+    "assunto": "feat: responder pesquisa de clima e resultados reais por pergunta (#1022)"
+   },
    {
     "sha": "dcb6f8b",
     "data": "2026-12-06",
@@ -126,18 +131,13 @@
     "sha": "71688f3",
     "data": "2026-12-05",
     "assunto": "feat(desempenho): mock visual de progresso do PDI + progresso real lido (#983)"
-   },
-   {
-    "sha": "38eb2a2",
-    "data": "2026-12-05",
-    "assunto": "fix(seguranca): reaplica a etapa 305 (CSRF de duplo envio) sobre a main atual (#984)"
    }
   ],
-  "arquivos_mudados_7d": 1193,
+  "arquivos_mudados_7d": 1200,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 457
+    "mudancas": 456
    },
    {
     "pasta": "src/services/__tests__",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4903,
-  "arquivos_codigo": 2771,
-  "linhas_codigo": 542566,
+  "arquivos_total": 4907,
+  "arquivos_codigo": 2775,
+  "linhas_codigo": 543323,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 94,
-  "componentes": 742,
+  "componentes": 744,
   "hooks": 140,
   "edge_functions": 71,
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1033,
+  "testes": 1035,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1256,
-   "linhas": 243826
+   "arquivos": 1260,
+   "linhas": 244541
   },
   "src/constants": {
    "arquivos": 7,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 165,
-   "linhas": 56456
+   "linhas": 56480
   },
   "src/providers": {
    "arquivos": 6,
@@ -1336,7 +1336,7 @@
   },
   "src/services": {
    "arquivos": 229,
-   "linhas": 47935
+   "linhas": 47953
   },
   "src/setupTests.ts": {
    "arquivos": 1,

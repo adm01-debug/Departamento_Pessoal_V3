@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `dcb6f8bd72` · branch `main` · 2026-12-06 10:36 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `cbdee34e98` · branch `main` · 2026-12-06 12:00 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1727,7 +1727,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `risco` | escreve | `src/components/avaliacao/nineBoxComum.ts` |
 | `tipo` | `rotacionar` | compara, escreve | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | `tipo` | `saida` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`src/mocks/pontoAuditoriaMock.ts`<br>`src/pages/ControleAcessoPage.tsx`<br>`src/utils/pontoEquipe.ts`<br>… +2 |
-| … +328 linhas — lista completa em `context.json` | | | |
+| … +330 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -5440,6 +5440,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 20 | `src/components/folha/FolhaAuditTimeline.tsx` |
 | 6 | `src/components/folha/FolhaDashboard.tsx` |
 | 500 | `src/components/pcs/PcsAvaliacaoTab.tsx` |
+| 1 | `src/components/pesquisas/ResponderPesquisaDialog.tsx` |
 | 1 | `src/components/ponto/PontoClockRegister.tsx` |
 | 1 | `src/components/portal/PortalDocumentosTab.tsx` |
 | 1 | `src/components/portal/PortalRegimentoCard.tsx` |
@@ -5825,6 +5826,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Informe pelo menos um débito com código de receita, descrição e valor. | `src/components/obrigacoes/GerarDctfWebDialog.tsx` |
 | Selecione uma empresa | `src/components/obrigacoes/GerarDctfWebDialog.tsx` |
 | Nada a exportar — gere a matriz salarial primeiro. | `src/components/pcs/PcsEquidadeTab.tsx` |
+| Esta pesquisa é identificada e o seu login não está ligado a um colaborador. | `src/components/pesquisas/ResponderPesquisaDialog.tsx` |
+| Nenhuma pesquisa selecionada. | `src/components/pesquisas/ResponderPesquisaDialog.tsx` |
+| Responda pelo menos uma pergunta. | `src/components/pesquisas/ResponderPesquisaDialog.tsx` |
 | ; import { Badge } from  | `src/components/ponto/AssinarEspelhoDialog.tsx` |
 | Divergência detectada: hash não bate | `src/components/ponto/AssinarEspelhoDialog.tsx` |
 | O navegador bloqueou a cópia. Selecione o texto manualmente. | `src/components/ponto/CentralAuditoriaDetalhes.tsx` |
@@ -5847,10 +5851,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Arquivo excede 10MB | `src/components/ponto/ImportarAFDTDialog.tsx` |
 | Empresa não selecionada | `src/components/ponto/ImportarAFDTDialog.tsx` |
 | Selecione um arquivo .txt | `src/components/ponto/ImportarAFDTDialog.tsx` |
-| Acesso à câmera é obrigatório para biometria. | `src/components/ponto/PontoClockRegister.tsx` |
-| Colaborador ou empresa não identificados localmente | `src/components/ponto/PontoClockRegister.tsx` |
-| Colaborador ou empresa não identificados para o upload biométrico | `src/components/ponto/PontoClockRegister.tsx` |
-| … +836 linhas — lista completa em `context.json` | |
+| … +840 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5927,7 +5928,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11606 testes em 986 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11627 testes em 988 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6016,6 +6017,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/edgeFunctionsService.test.ts` | 26 | edgeFunctionsService.dispararAlertasDP · calls invoke with  · uses genericBreaker · edgeFunctionsService.enviarRelatorioEmail … |
 | `src/services/__tests__/pontoOfflineService.test.ts` | 26 | pontoOfflineService.generateIntegrityHash · returns a non-empty string · is deterministic for the same input · differs for different inputs … |
 | `src/components/__tests__/CriacaoFeedbackIntegracao.test.ts` | 25 | textoOuNulo · apara e converte vazio em nulo · assinaturaFeedback (identifica a TENTATIVA) · é estável e ignora a ordem das chaves … |
+| `src/components/pesquisas/__tests__/CardPesquisa.test.tsx` | 25 | CardPesquisa — barra de adesão em degradê lime → verde · pinta o preenchimento com  · não voltou ao degradê chapado lime → lime ( · fecha o degradê no próprio raio da pílula ( … |
 | `src/services/__tests__/contratoService.test.ts` | 25 | contratoService.listar · returns all contratos without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/contratoTemplateService.test.ts` | 25 | contratoTemplateService.listar · returns templates list · returns empty array when data is null · throws on DB error … |
 | `src/services/__tests__/horaExtraService.test.ts` | 25 | horaExtraService.listar · returns records without empresa filter · returns empty array when data is null · applies empresa_id filter when provided … |
@@ -6048,7 +6050,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/uploadValidation.test.ts` | 22 | validateUploadFile · accepts a valid PDF file · accepts a valid JPEG image · throws when file exceeds size limit … |
 | `scripts/autofix/regras/dados.test.mjs` | 21 | tokenizador: comentário de bloco aninhado e dollar-quote aninhado · tokenizador: em E · CREATE POLICY  · DO que só VERIFICA (cita pg_class e  … |
 | `src/components/__tests__/PontoClockRegister.test.tsx` | 21 | PontoClockRegister · renders Registrar Ponto title · renders Entrada button · renders Saída Almoço button … |
-| `src/components/pesquisas/__tests__/CardPesquisa.test.tsx` | 21 | CardPesquisa — barra de adesão em degradê lime → verde · pinta o preenchimento com  · não voltou ao degradê chapado lime → lime ( · fecha o degradê no próprio raio da pílula ( … |
 | `src/components/recrutamento/__tests__/desempenhoVagasModal.test.tsx` | 21 | filtros da tabela de desempenho · busca por vaga, departamento e situação, sem acento e sem caixa · recorta por situação e ordena pelas quatro opções · só considera filtro ativo o que sai do padrão … |
 | `src/components/treinamentos/__tests__/turmasDerivacoes.test.ts` | 21 | turmasDerivacoes — datas · lê YYYY-MM-DD no fuso local sem recuar um dia · expõe horário apenas quando o timestamp tem hora · inicia a semana na segunda-feira e formata o intervalo … |
 | `src/hooks/__tests__/useExecutiveDashboard.test.ts` | 21 | useExecutiveKPIs · is disabled when no empresaId · returns data when empresaId provided · returns totalAtivos=0 when no employees … |
@@ -6231,7 +6232,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
 | `src/utils/__tests__/rescisaoPDF.test.ts` | 12 | gerarPDFRescisao · carimba data, motor e assinatura do cálculo no TRCT · declara motor e assinatura ausentes em vez de omitir o carimbo · creates a jsPDF instance and saves the PDF … |
 | `src/utils/importacao/__tests__/excelDownload.test.ts` | 12 | XLSX_MIME · is the correct OOXML MIME type · downloadWorkbook · calls writeBuffer and creates object URL … |
-| … +686 linhas — lista completa em `context.json` | | |
+| … +688 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

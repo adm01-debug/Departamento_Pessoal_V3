@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1033,
+ "total": 1035,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 985
+  "unit": 987
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 860
+   "arquivos": 862
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4683,12 +4683,12 @@
   {
    "arquivo": "src/components/pesquisas/__tests__/CardPesquisa.test.tsx",
    "tipo": "unit",
-   "linhas": 358,
+   "linhas": 394,
    "testa": [
     "src/components/pesquisas/CardPesquisa.tsx",
     "src/components/pesquisas/pesquisasComum.ts"
    ],
-   "casos": 21
+   "casos": 24
   },
   {
    "arquivo": "src/components/pesquisas/__tests__/pesquisasComum.test.ts",
@@ -4708,6 +4708,25 @@
     "src/components/pesquisas/PilulaFiltroPesquisa.tsx"
    ],
    "casos": 6
+  },
+  {
+   "arquivo": "src/components/pesquisas/__tests__/ResponderPesquisaDialog.test.tsx",
+   "tipo": "unit",
+   "linhas": 216,
+   "testa": [
+    "src/components/pesquisas/ResponderPesquisaDialog.tsx",
+    "src/services/index.ts"
+   ],
+   "casos": 8
+  },
+  {
+   "arquivo": "src/components/pesquisas/__tests__/ResultadosPesquisa.test.tsx",
+   "tipo": "unit",
+   "linhas": 82,
+   "testa": [
+    "src/components/pesquisas/ResultadosPesquisa.tsx"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/components/ponto/__tests__/ArquivosFiscaisPanel.test.tsx",
@@ -9935,6 +9954,8 @@
   "src/components/pesquisas/CardPesquisa.tsx": 1,
   "src/components/pesquisas/IndicadorPesquisa.tsx": 1,
   "src/components/pesquisas/PilulaFiltroPesquisa.tsx": 1,
+  "src/components/pesquisas/ResponderPesquisaDialog.tsx": 1,
+  "src/components/pesquisas/ResultadosPesquisa.tsx": 1,
   "src/components/pesquisas/barraAdesaoAnim.ts": 1,
   "src/components/pesquisas/pesquisasComum.ts": 2,
   "src/components/ponto/ArquivosFiscaisPanel.tsx": 1,
@@ -10364,7 +10385,7 @@
   "src/services/folhaService.ts": 1,
   "src/services/historicoContratoService.ts": 1,
   "src/services/horaExtraService.ts": 1,
-  "src/services/index.ts": 3,
+  "src/services/index.ts": 4,
   "src/services/integracaoService.ts": 1,
   "src/services/intervaloService.ts": 1,
   "src/services/jornadaHorariosService.ts": 1,

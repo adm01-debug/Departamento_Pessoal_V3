@@ -263,10 +263,11 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 31,
+   "usado_por": 32,
    "usado_por_modulos": [
     "components/ferias",
     "components/integracoes",
+    "components/pesquisas",
     "components/ponto",
     "components/sst",
     "components/ui",
@@ -351,7 +352,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 271,
+   "usado_por": 272,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -372,6 +373,7 @@
     "components/medidas-disciplinares",
     "components/metabase",
     "components/pcs",
+    "components/pesquisas",
     "components/ponto",
     "components/portal",
     "components/recrutamento",
@@ -1252,7 +1254,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 342,
+   "usado_por": 343,
    "usado_por_modulos": [
     "components/admissao",
     "components/admissoes",
@@ -3874,17 +3876,18 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 38,
+   "usado_por": 40,
    "usado_por_modulos": [
     "components/colaborador-detalhes",
     "components/ferias",
     "components/medidas-disciplinares",
+    "components/pesquisas",
     "components/portal",
     "components/treinamentos",
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {
@@ -4262,7 +4265,7 @@
     "pesquisaService"
    ],
    "export_default": null,
-   "linhas": 104,
+   "linhas": 122,
    "tabelas": [
     "pesquisas",
     "pesquisas_perguntas",
@@ -7054,7 +7057,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 152,
+   "usado_por": 153,
    "usado_por_modulos": [
     "components/admissoes",
     "components/banco-horas",
@@ -7072,6 +7075,7 @@
     "components/lgpd",
     "components/medidas-disciplinares",
     "components/obrigacoes",
+    "components/pesquisas",
     "components/ponto",
     "components/portal",
     "components/premiacoes",
