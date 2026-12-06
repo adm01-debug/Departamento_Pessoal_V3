@@ -3037,6 +3037,18 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'valor_numerico',
     'valor_texto',
   ],
+  pii_access_logs: [
+    'acao',
+    'created_at',
+    'empresa_id',
+    'id',
+    'ip',
+    'registro_count',
+    'registro_id',
+    'tabela',
+    'user_agent',
+    'user_id',
+  ],
   pix_itens: [
     'chave_pix',
     'colaborador_id',
