@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "735202eec3245fb48e72ffc1019de7a5ddc4836a",
+  "sha": "f1b46f4cf301f59f65c95443f29749b7f428d2e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-05 23:18 UTC",
-  "files_total": 4883,
-  "code_files": 4189,
-  "code_lines": 618604
+  "generated_at": "2026-12-06 04:22 UTC",
+  "files_total": 4887,
+  "code_files": 4193,
+  "code_lines": 619210
  },
  "version": "1.3.2",
- "facts_hash": "49aa67c9bc9e2c42",
+ "facts_hash": "99814021dc017e0e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,8 +389,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1218,
-   ".ts": 1216,
+   ".tsx": 1220,
+   ".ts": 1218,
    ".mjs": 269,
    ".js": 15,
    ".cjs": 12,
@@ -99815,7 +99815,10 @@
     "tables_transitive": [
      "admissao_tokens",
      "admissoes",
+     "aej_geracoes",
      "afastamentos",
+     "afd_geracoes",
+     "afdt_importacoes",
      "anotacoes_colaborador",
      "asos",
      "auditoria",
@@ -99999,7 +100002,7 @@
      "validar_potencial_avaliacao",
      "verificar_espelho_ponto"
     ],
-    "deps_count": 309
+    "deps_count": 311
    },
    {
     "path": "",
@@ -105739,7 +105742,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1232,
+  "components_count": 1234,
   "hooks": [
    {
     "name": "useContacts",
@@ -107520,8 +107523,8 @@
   },
   {
    "module": "src/components",
-   "files": 1232,
-   "lines": 238606,
+   "files": 1234,
+   "lines": 239019,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108287,7 +108290,7 @@
   {
    "module": "src/pages",
    "files": 163,
-   "lines": 55856,
+   "lines": 55869,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -108580,7 +108583,7 @@
   {
    "module": "src/schemas",
    "files": 36,
-   "lines": 9153,
+   "lines": 9168,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -108668,13 +108671,16 @@
   },
   {
    "module": "src/services",
-   "files": 221,
-   "lines": 46867,
+   "files": 223,
+   "lines": 47032,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
     "admissoes",
+    "aej_geracoes",
     "afastamentos",
+    "afd_geracoes",
+    "afdt_importacoes",
     "ajustes_ponto",
     "anotacoes_colaborador",
     "asos",
@@ -109906,6 +109912,7 @@
    },
    "aej_geracoes": {
     "select": [
+     "src/services/relogio/arquivosFiscaisService.ts",
      "supabase/functions/gerar-aej/index.ts"
     ],
     "upsert": [
@@ -109928,6 +109935,7 @@
    },
    "afd_geracoes": {
     "select": [
+     "src/services/relogio/arquivosFiscaisService.ts",
      "supabase/functions/gerar-afd/index.ts"
     ],
     "upsert": [
@@ -109941,6 +109949,7 @@
    },
    "afdt_importacoes": {
     "select": [
+     "src/services/relogio/arquivosFiscaisService.ts",
      "supabase/functions/parse-afdt/index.ts"
     ],
     "insert": [
@@ -113411,6 +113420,9 @@
     "nome",
     "user_id"
    ],
+   "aej_geracoes": [
+    "empresa_id"
+   ],
    "afastamentos": [
     "colaborador_id",
     "data_fim",
@@ -113421,6 +113433,9 @@
     "id",
     "status",
     "tipo"
+   ],
+   "afd_geracoes": [
+    "empresa_id"
    ],
    "afdt_divergencias": [
     "empresa_id"
@@ -158414,6 +158429,11 @@
     "value": "1"
    },
    {
+    "file": "src/services/relogio/arquivosFiscaisService.ts",
+    "name": "LIMITE_HISTORICO",
+    "value": "50"
+   },
+   {
     "file": "src/services/relogio/coletoresService.ts",
     "name": "LIMITE_LOTES",
     "value": "50"
@@ -201350,6 +201370,26 @@
     "name": "status desconhecido continua caindo em "
    },
    {
+    "file": "src/components/ponto/__tests__/ArquivosFiscaisPanel.test.tsx",
+    "name": "ArquivosFiscaisPanel"
+   },
+   {
+    "file": "src/components/ponto/__tests__/ArquivosFiscaisPanel.test.tsx",
+    "name": "lê as três tabelas da empresa selecionada"
+   },
+   {
+    "file": "src/components/ponto/__tests__/ArquivosFiscaisPanel.test.tsx",
+    "name": "mostra período, hash e responsável do AFD emitido"
+   },
+   {
+    "file": "src/components/ponto/__tests__/ArquivosFiscaisPanel.test.tsx",
+    "name": "não afirma "
+   },
+   {
+    "file": "src/components/ponto/__tests__/ArquivosFiscaisPanel.test.tsx",
+    "name": "informa lista vazia quando a empresa não emitiu AFD"
+   },
+   {
     "file": "src/components/ponto/__tests__/EditarEscalaDialog.test.tsx",
     "name": "EditarEscalaDialog"
    },
@@ -213032,6 +213072,46 @@
    {
     "file": "src/services/__tests__/afastamentoService.test.ts",
     "name": "embrulha falhas da listagem"
+   },
+   {
+    "file": "src/services/__tests__/arquivosFiscaisService.test.ts",
+    "name": "arquivosFiscaisService"
+   },
+   {
+    "file": "src/services/__tests__/arquivosFiscaisService.test.ts",
+    "name": "lista AFD da empresa, do mais recente para o mais antigo"
+   },
+   {
+    "file": "src/services/__tests__/arquivosFiscaisService.test.ts",
+    "name": "lista AEJ da empresa"
+   },
+   {
+    "file": "src/services/__tests__/arquivosFiscaisService.test.ts",
+    "name": "lista importações do relógio"
+   },
+   {
+    "file": "src/services/__tests__/arquivosFiscaisService.test.ts",
+    "name": "propaga erro do PostgREST em vez de devolver lista vazia"
+   },
+   {
+    "file": "src/services/__tests__/arquivosFiscaisService.test.ts",
+    "name": "tomDoStatus"
+   },
+   {
+    "file": "src/services/__tests__/arquivosFiscaisService.test.ts",
+    "name": "mapeia o domínio real das três tabelas"
+   },
+   {
+    "file": "src/services/__tests__/arquivosFiscaisService.test.ts",
+    "name": "formatarBytes"
+   },
+   {
+    "file": "src/services/__tests__/arquivosFiscaisService.test.ts",
+    "name": "não inventa tamanho quando a coluna é nula"
+   },
+   {
+    "file": "src/services/__tests__/arquivosFiscaisService.test.ts",
+    "name": "escala B, KB e MB"
    },
    {
     "file": "src/services/__tests__/assistenteIAService.test.ts",
@@ -316711,6 +316791,13 @@
     "status desconhecido continua caindo em "
    ]
   },
+  "src/components/ponto/ArquivosFiscaisPanel.tsx": {
+   "path": "src/components/ponto/ArquivosFiscaisPanel.tsx",
+   "lines": 323,
+   "exports": [
+    "function ArquivosFiscaisPanel"
+   ]
+  },
   "src/components/ponto/AssinarEspelhoDialog.tsx": {
    "path": "src/components/ponto/AssinarEspelhoDialog.tsx",
    "lines": 177,
@@ -318098,6 +318185,18 @@
      "name": "VERMELHO_BORDA_SUAVE",
      "value": "'border-[rgba(239,68,68,0.32)]'"
     }
+   ]
+  },
+  "src/components/ponto/__tests__/ArquivosFiscaisPanel.test.tsx": {
+   "path": "src/components/ponto/__tests__/ArquivosFiscaisPanel.test.tsx",
+   "lines": 90,
+   "is_test": true,
+   "tests": [
+    "ArquivosFiscaisPanel",
+    "lê as três tabelas da empresa selecionada",
+    "mostra período, hash e responsável do AFD emitido",
+    "não afirma ",
+    "informa lista vazia quando a empresa não emitiu AFD"
    ]
   },
   "src/components/ponto/__tests__/EditarEscalaDialog.test.tsx": {
@@ -342538,7 +342637,7 @@
   },
   "src/pages/PontoPage.tsx": {
    "path": "src/pages/PontoPage.tsx",
-   "lines": 826,
+   "lines": 839,
    "exports": [
     "function PontoPage"
    ],
@@ -345290,7 +345389,7 @@
   },
   "src/schemas/tableColumns.ts": {
    "path": "src/schemas/tableColumns.ts",
-   "lines": 4328,
+   "lines": 4343,
    "exports": [
     "const TABLE_COLUMNS"
    ],
@@ -352086,6 +352185,27 @@
     "embrulha falhas da listagem"
    ]
   },
+  "src/services/__tests__/arquivosFiscaisService.test.ts": {
+   "path": "src/services/__tests__/arquivosFiscaisService.test.ts",
+   "lines": 87,
+   "is_test": true,
+   "rule_comments": [
+    "* Encadeamento real usado pelo service: from().select().eq().order().limit(). */",
+    "Erro de leitura não pode virar lista vazia: a tela mostraria \"nenhum AFD"
+   ],
+   "tests": [
+    "arquivosFiscaisService",
+    "lista AFD da empresa, do mais recente para o mais antigo",
+    "lista AEJ da empresa",
+    "lista importações do relógio",
+    "propaga erro do PostgREST em vez de devolver lista vazia",
+    "tomDoStatus",
+    "mapeia o domínio real das três tabelas",
+    "formatarBytes",
+    "não inventa tamanho quando a coluna é nula",
+    "escala B, KB e MB"
+   ]
+  },
   "src/services/__tests__/assistenteIAService.test.ts": {
    "path": "src/services/__tests__/assistenteIAService.test.ts",
    "lines": 112,
@@ -355289,6 +355409,52 @@
     "upserts correct provisão values for a 3000 salary",
     "queries colaboradores via RPC de RH with empresa_id",
     "handles colaborador with no salario_base (defaults to 0)"
+   ]
+  },
+  "src/services/relogio/arquivosFiscaisService.ts": {
+   "path": "src/services/relogio/arquivosFiscaisService.ts",
+   "lines": 78,
+   "exports": [
+    "type AfdGeracao",
+    "type AejGeracao",
+    "type AfdtImportacao",
+    "const LIMITE_HISTORICO",
+    "function listarGeracoesAfd",
+    "function listarGeracoesAej",
+    "function listarImportacoesAfdt",
+    "function formatarBytes",
+    "function tomDoStatus"
+   ],
+   "tables": [
+    {
+     "table": "afd_geracoes",
+     "op": "select"
+    },
+    {
+     "table": "aej_geracoes",
+     "op": "select"
+    },
+    {
+     "table": "afdt_importacoes",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "afd_geracoes": [
+     "empresa_id"
+    ],
+    "aej_geracoes": [
+     "empresa_id"
+    ],
+    "afdt_importacoes": [
+     "empresa_id"
+    ]
+   },
+   "params": [
+    {
+     "name": "LIMITE_HISTORICO",
+     "value": "50"
+    }
    ]
   },
   "src/services/relogio/coletoresService.ts": {
@@ -377155,10 +377321,26 @@
   }
  },
  "git": {
-  "sha": "735202eec3245fb48e72ffc1019de7a5ddc4836a",
+  "sha": "f1b46f4cf301f59f65c95443f29749b7f428d2e2",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "f1b46f4",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(ponto): histórico de AFD, AEJ e importações do relógio de ponto (#1008)",
+    "files": [
+     "scripts/.types-drift-baseline.json",
+     "src/components/ponto/ArquivosFiscaisPanel.tsx",
+     "src/components/ponto/__tests__/ArquivosFiscaisPanel.test.tsx",
+     "src/integrations/supabase/types.ts",
+     "src/pages/PontoPage.tsx",
+     "src/schemas/tableColumns.ts",
+     "src/services/__tests__/arquivosFiscaisService.test.ts",
+     "src/services/relogio/arquivosFiscaisService.ts"
+    ]
+   },
    {
     "sha": "735202e",
     "date": "2026-12-05",
@@ -378493,35 +378675,6 @@
      "Dockerfile",
      "Dockerfile.prod"
     ]
-   },
-   {
-    "sha": "61d2253",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "feat: regras de ponto com efeito real e folha automatica lendo os parametros da tela (#916)",
-    "files": [
-     ".github/workflows/canonical-migrations.yml",
-     "scripts/audit-security-config.mjs",
-     "scripts/canonical-invariants.sql",
-     "src/components/integracoes/ConfigPanels.tsx",
-     "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
-     "src/components/workflows/__tests__/WorkflowDesigner.test.tsx",
-     "src/pages/DashboardPage.tsx",
-     "src/services/__tests__/pontoConfigConsumida.test.ts",
-     "src/services/integracaoService.ts",
-     "supabase/config.toml",
-     "supabase/functions/calcular-folha/holerites.test.ts",
-     "supabase/functions/calcular-folha/index.ts",
-     "supabase/functions/disparo-webhooks/index.ts",
-     "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts",
-     "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
-     "supabase/functions/processar-agendamentos/index.ts",
-     "supabase/functions/processar-ponto/index.ts",
-     "supabase/migrations/20261128130000_ponto_compliance_usa_config.sql",
-     "supabase/migrations/20261128130000_ponto_compliance_usa_config.verify.sql",
-     "supabase/migrations/20261128140000_folha_automatica_parametros.sql",
-     "supabase/migrations/20261128140000_folha_automatica_parametros.verify.sql"
-    ]
    }
   ],
   "hot_files": [
@@ -378550,19 +378703,7 @@
     3
    ],
    [
-    "src/pages/DashboardPage.tsx",
-    3
-   ],
-   [
-    ".github/workflows/canonical-migrations.yml",
-    3
-   ],
-   [
     "package.json",
-    3
-   ],
-   [
-    "supabase/config.toml",
     3
    ],
    [
@@ -378590,12 +378731,20 @@
     3
    ],
    [
-    "src/components/integracoes/ConfigPanels.tsx",
-    3
+    "scripts/.types-drift-baseline.json",
+    2
    ],
    [
-    "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
-    3
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "src/pages/PontoPage.tsx",
+    2
+   ],
+   [
+    "src/schemas/tableColumns.ts",
+    2
    ],
    [
     "scripts/validate-canonical-db-url.mjs",
@@ -378603,6 +378752,10 @@
    ],
    [
     "supabase/functions/_shared/originSecurity.test.ts",
+    2
+   ],
+   [
+    "src/pages/DashboardPage.tsx",
     2
    ]
   ]

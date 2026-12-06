@@ -430,11 +430,12 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "usado_por_arquivos": [
     "src/components/ferias/FeriasActions.tsx",
     "src/components/ferias/FeriasTable.tsx",
     "src/components/integracoes/ConfigPanels.tsx",
+    "src/components/ponto/ArquivosFiscaisPanel.tsx",
     "src/components/ponto/GestaoRegistrosPonto.tsx",
     "src/components/ponto/PontoCharts.tsx",
     "src/components/ponto/PontoClockRegister.tsx",
@@ -460,8 +461,7 @@
     "src/pages/GeradorDocumentosPage.tsx",
     "src/pages/PensoesPage.tsx",
     "src/pages/PontoPage.tsx",
-    "src/pages/SSTPage.tsx",
-    "src/pages/SegurosVidaPage.tsx"
+    "src/pages/SSTPage.tsx"
    ],
    "coberto_por_testes": 0
   },

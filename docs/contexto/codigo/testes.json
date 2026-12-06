@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1015,
+ "total": 1017,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 967
+  "unit": 969
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 842
+   "arquivos": 844
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4652,6 +4652,16 @@
    "casos": 6
   },
   {
+   "arquivo": "src/components/ponto/__tests__/ArquivosFiscaisPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 90,
+   "testa": [
+    "src/components/ponto/ArquivosFiscaisPanel.tsx",
+    "src/services/relogio/arquivosFiscaisService.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "src/components/ponto/__tests__/EditarEscalaDialog.test.tsx",
    "tipo": "unit",
    "linhas": 148,
@@ -7184,6 +7194,15 @@
     "src/types/afastamentos.ts"
    ],
    "casos": 50
+  },
+  {
+   "arquivo": "src/services/__tests__/arquivosFiscaisService.test.ts",
+   "tipo": "unit",
+   "linhas": 87,
+   "testa": [
+    "src/services/relogio/arquivosFiscaisService.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/services/__tests__/assistenteIAService.test.ts",
@@ -9754,6 +9773,7 @@
   "src/components/pesquisas/PilulaFiltroPesquisa.tsx": 1,
   "src/components/pesquisas/barraAdesaoAnim.ts": 1,
   "src/components/pesquisas/pesquisasComum.ts": 2,
+  "src/components/ponto/ArquivosFiscaisPanel.tsx": 1,
   "src/components/ponto/AssinarEspelhoDialog.tsx": 1,
   "src/components/ponto/AuditoriaPonto.tsx": 1,
   "src/components/ponto/CentralAjustesFiltros.tsx": 1,
@@ -10196,6 +10216,7 @@
   "src/services/provisaoService.ts": 1,
   "src/services/pushNotificationService.ts": 1,
   "src/services/recrutamentoService.ts": 1,
+  "src/services/relogio/arquivosFiscaisService.ts": 2,
   "src/services/rescisaoService.ts": 3,
   "src/services/securityService.ts": 1,
   "src/services/tabelas/adminService.ts": 1,

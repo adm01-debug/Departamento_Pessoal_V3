@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 733,
+ "total": 734,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -5774,6 +5774,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/ponto/ArquivosFiscaisPanel.tsx",
+   "exports": [
+    "ArquivosFiscaisPanel"
+   ],
+   "export_default": null,
+   "linhas": 323,
+   "dominio": "components/ponto",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/ponto/AssinarEspelhoDialog.tsx",
    "exports": [
     "AssinarEspelhoDialog"
@@ -8733,7 +8749,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 251,
+   "usado_por": 252,
    "orfao": false
   },
   {
@@ -8748,7 +8764,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 424,
+   "usado_por": 425,
    "orfao": false
   },
   {
@@ -8783,7 +8799,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 309,
+   "usado_por": 310,
    "orfao": false
   },
   {
@@ -9105,7 +9121,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "orfao": false
   },
   {
@@ -9576,7 +9592,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 123,
+   "usado_por": 124,
    "orfao": false
   },
   {
@@ -9654,7 +9670,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 122,
+   "usado_por": 123,
    "orfao": false
   },
   {
@@ -9671,7 +9687,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 50,
+   "usado_por": 51,
    "orfao": false
   },
   {
@@ -11579,7 +11595,7 @@
     "PontoPage"
    ],
    "export_default": "PontoPage",
-   "linhas": 826,
+   "linhas": 839,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

@@ -25912,7 +25912,10 @@
    "tabelas": [
     "admissao_tokens",
     "admissoes",
+    "aej_geracoes",
     "afastamentos",
+    "afd_geracoes",
+    "afdt_importacoes",
     "anotacoes_colaborador",
     "asos",
     "auditoria",
@@ -26160,7 +26163,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 322
+   "arquivos_puxados": 324
   },
   {
    "protegida": true,

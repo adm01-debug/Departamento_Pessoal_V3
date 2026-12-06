@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 219,
+ "total": 220,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
@@ -9,7 +9,7 @@
   "providers": 1,
   "python": 5,
   "schemas": 26,
-  "services": 107,
+  "services": 108,
   "utils": 47,
   "validators": 1
  },
@@ -263,7 +263,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "usado_por_modulos": [
     "components/ferias",
     "components/integracoes",
@@ -351,7 +351,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 265,
+   "usado_por": 266,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -503,7 +503,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 26001,
+   "linhas": 26057,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -512,7 +512,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 89,
+   "usado_por": 90,
    "usado_por_modulos": [
     "components/admin",
     "components/admissoes",
@@ -2015,7 +2015,7 @@
     "TABLE_COLUMNS"
    ],
    "export_default": null,
-   "linhas": 4328,
+   "linhas": 4343,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4561,6 +4561,41 @@
     "pages"
    ],
    "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/relogio/arquivosFiscaisService.ts",
+   "camada": "services",
+   "exports": [
+    "AejGeracao",
+    "AfdGeracao",
+    "AfdtImportacao",
+    "LIMITE_HISTORICO",
+    "formatarBytes",
+    "listarGeracoesAej",
+    "listarGeracoesAfd",
+    "listarImportacoesAfdt",
+    "tomDoStatus"
+   ],
+   "export_default": null,
+   "linhas": 78,
+   "tabelas": [
+    "aej_geracoes",
+    "afd_geracoes",
+    "afdt_importacoes"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/ponto"
+   ],
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {

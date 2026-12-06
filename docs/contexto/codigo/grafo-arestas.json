@@ -3616,6 +3616,17 @@
   "src/components/pesquisas/barraAdesaoAnim.ts": [
    "src/components/ui/progressMotion.ts"
   ],
+  "src/components/ponto/ArquivosFiscaisPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/table.tsx",
+   "src/components/ui/tabs.tsx",
+   "src/contexts/index.ts",
+   "src/services/relogio/arquivosFiscaisService.ts"
+  ],
   "src/components/ponto/AssinarEspelhoDialog.tsx": [
    "src/components/ui/alert.tsx",
    "src/components/ui/badge.tsx",
@@ -8071,6 +8082,7 @@
   "src/pages/PontoPage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
+   "src/components/ponto/ArquivosFiscaisPanel.tsx",
    "src/components/ponto/AssinarEspelhoDialog.tsx",
    "src/components/ponto/AuditoriaPonto.tsx",
    "src/components/ponto/EspelhosPapelPanel.tsx",
@@ -9109,6 +9121,10 @@
    "src/schemas/recrutamento.ts",
    "src/schemas/validate.ts",
    "src/types/recrutamento.ts"
+  ],
+  "src/services/relogio/arquivosFiscaisService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
   ],
   "src/services/relogio/coletoresService.ts": [
    "src/integrations/supabase/client.ts",

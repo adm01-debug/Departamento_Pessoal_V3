@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "735202eec3245fb48e72ffc1019de7a5ddc4836a",
+  "commit": "f1b46f4cf301f59f65c95443f29749b7f428d2e2",
   "branch": "main",
-  "data_commit": "2026-12-05T20:16:09-03:00",
+  "data_commit": "2026-12-06T01:18:49-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "f1b46f4",
+    "data": "2026-12-06",
+    "assunto": "feat(ponto): histórico de AFD, AEJ e importações do relógio de ponto (#1008)"
+   },
    {
     "sha": "735202e",
     "data": "2026-12-05",
@@ -126,22 +131,17 @@
     "sha": "e54469d",
     "data": "2026-12-04",
     "assunto": "feat(ponto): janela de retroatividade da batida offline (etapa 313) (#963)"
-   },
-   {
-    "sha": "1433a6b",
-    "data": "2026-12-03",
-    "assunto": "chore(ci): sincroniza action-pins.json com os bumps do Dependabot do grupo actions (#956)"
    }
   ],
-  "arquivos_mudados_7d": 1144,
+  "arquivos_mudados_7d": 1147,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 462
+    "mudancas": 460
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 130
+    "mudancas": 131
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -157,11 +157,11 @@
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 103
+    "mudancas": 99
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 84
+    "mudancas": 86
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -238,11 +238,11 @@
     "mudancas": 9
    },
    {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 8
+    "arquivo": "src/pages/PontoPage.tsx",
+    "mudancas": 9
    },
    {
-    "arquivo": "src/pages/PontoPage.tsx",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 8
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4869,
-  "arquivos_codigo": 2737,
-  "linhas_codigo": 535607,
+  "arquivos_total": 4873,
+  "arquivos_codigo": 2741,
+  "linhas_codigo": 536269,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 89,
-  "componentes": 733,
+  "componentes": 734,
   "hooks": 140,
   "edge_functions": 71,
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1015,
+  "testes": 1017,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1232,
-   "linhas": 238606
+   "arquivos": 1234,
+   "linhas": 239019
   },
   "src/constants": {
    "arquivos": 7,
@@ -1308,7 +1308,7 @@
   },
   "src/integrations": {
    "arquivos": 11,
-   "linhas": 27169
+   "linhas": 27225
   },
   "src/lib": {
    "arquivos": 40,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 55856
+   "linhas": 55869
   },
   "src/providers": {
    "arquivos": 6,
@@ -1332,11 +1332,11 @@
   },
   "src/schemas": {
    "arquivos": 36,
-   "linhas": 9153
+   "linhas": 9168
   },
   "src/services": {
-   "arquivos": 221,
-   "linhas": 46867
+   "arquivos": 223,
+   "linhas": 47032
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1402,11 +1402,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 26001
+   "linhas": 26057
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4328
+   "linhas": 4343
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
