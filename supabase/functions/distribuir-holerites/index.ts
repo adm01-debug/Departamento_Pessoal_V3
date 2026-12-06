@@ -11,6 +11,7 @@ import { avaliarDistribuicao } from './distribuicao.ts';
 import { emLotes, lerTodasAsPaginas, TAMANHO_PAGINA } from './lote.ts';
 import { sendEmailResend, sendWhatsappEvolution } from '../_shared/outboundDelivery.ts';
 import { limiteLease, podeReivindicar, type LinhaClaimavel } from './claim.ts';
+import { deveRetentar, erroComTentativa, motivoOriginal } from './retentativa.ts';
 import {
   beginIdempotency,
   completeIdempotency,
@@ -201,7 +202,7 @@ serve(async (req: Request): Promise<Response> => {
   // Já distribuídos (idempotência)
   const { data: jaDist } = await admin
     .from('holerite_distribuicoes')
-    .select('id, holerite_id, colaborador_id, canal, status')
+    .select('id, holerite_id, colaborador_id, canal, status, erro')
     .eq('folha_id', folhaId)
     .in('canal', canais);
 
@@ -285,9 +286,15 @@ serve(async (req: Request): Promise<Response> => {
   // enviado/falhou/enfileirado (nao existe 'enviando'), entao o lease e
   // `updated_at`: o claim toca `updated_at` (trigger `...updated_at_column`)
   // e tira a linha da janela de quem chegar depois.
-  const pendentes: Array<{ id: string; canal: string; colaborador_id: string; holerite_id: string }> = [
+  const pendentes: Array<{ id: string; canal: string; colaborador_id: string; holerite_id: string; erro?: string | null; retentativa?: boolean }> = [
     ...(distIns ?? []).filter((d) => d.canal !== 'portal'),
     ...(jaDist ?? []).filter((d) => d.status === 'enfileirado' && d.canal !== 'portal'),
+    // QA-240 (TR-21): as que falharam voltam para a fila até o teto de
+    // tentativas. Antes, `falhou` nunca era retentada e o colaborador ficava
+    // sem o holerite para sempre.
+    ...(jaDist ?? [])
+      .filter((d) => deveRetentar(d))
+      .map((d) => ({ ...d, retentativa: true })),
   ];
 
   const entregas: Record<string, { enviados: number; falhas: number }> = {};
@@ -309,6 +316,20 @@ serve(async (req: Request): Promise<Response> => {
     };
 
     await emLotes(pendentes, async (p) => {
+      // QA-240: linha `falhou` volta para `enfileirado` com a tentativa contada
+      // no próprio `erro` (não existe coluna de tentativas). O motivo anterior
+      // é preservado até o próximo envio sobrescrevê-lo.
+      if (p.retentativa) {
+        const { error: reErr } = await admin
+          .from('holerite_distribuicoes')
+          .update({ status: 'enfileirado', erro: erroComTentativa(p.erro) })
+          .eq('id', p.id)
+          .eq('status', 'falhou');
+        if (reErr) {
+          captureException(reErr, { fn: 'distribuir-holerites:retentativa', id: p.id });
+          return;
+        }
+      }
       // Claim atomico: so segue quem conseguiu reivindicar a linha.
       if (!(await reivindicarDistribuicao(admin, p.id))) return;
 
@@ -358,7 +379,12 @@ serve(async (req: Request): Promise<Response> => {
 
       const { error: upErr } = await admin
         .from('holerite_distribuicoes')
-        .update({ status, erro })
+        .update({
+          status,
+          // QA-240: `enviado` limpa o motivo; `falhou` mantém a contagem de
+          // tentativas para o próximo ciclo não recomeçar do zero.
+          erro: status === 'enviado' ? null : erroComTentativa(erro ?? p.erro),
+        })
         .eq('id', p.id);
       if (upErr) {
         captureException(upErr, { fn: 'distribuir-holerites:update', canal: p.canal });

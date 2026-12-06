@@ -882,7 +882,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **239** — Paginar e fatiar o laço dias × colaboradores de processar-ponto — onda 6 — alta — merge direto — depende de: 238
   - evidência:
-- [ ] **240** — Limitar a concorrência e permitir reprocessar falhas em distribuir-holerites — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 238
+- [x] **240** — Limitar a concorrência e permitir reprocessar falhas em distribuir-holerites — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 238
+  - evidência: `emLotes` (concorrência 5) e claim atômico por `updated_at` com lease de 15 min já existiam desde as etapas 192/193 (`lote.ts`, `claim.ts`). O que faltava era reenfileirar `falhou`: novo `retentativa.ts` guarda a contagem no próprio texto de `erro` (`retry:<n>:<motivo>`), `MAX_TENTATIVAS = 5`, e `deveRetentar` exclui `canal = 'portal'` (onde quem reenvia é o colaborador). `index.ts` seleciona `falhou` retentável, promove para `enfileirado` antes do claim e grava o motivo com a tentativa. `holerite_distribuicoes` tinha 0 linhas em produção, sem dado legado a migrar. `retentativa.test.ts` com 7 casos; 23 passed no diretório, `deno check` e `lint:edge` limpos.
   - evidência:
 - [ ] **241** — Fatiar a gravação dos itens de folha e enxugar o corpo de resposta de calcular-folha — onda 6 — média — merge direto — depende de: —
   - evidência:
