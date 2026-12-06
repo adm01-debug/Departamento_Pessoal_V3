@@ -365,9 +365,10 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "usado_por_arquivos": [
     "src/components/layout/MainLayout.tsx",
+    "src/components/lgpd/RetencaoLogsPanel.tsx",
     "src/components/portal/PortalRegimentoCard.tsx",
     "src/components/premiacoes/AuditoriaTab.tsx",
     "src/components/settings/InlineTabs.tsx",

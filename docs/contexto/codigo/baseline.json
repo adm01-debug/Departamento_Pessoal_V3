@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b2c21d92ccb795f6d7ae0b972c63c49ec2808b7d",
+  "commit": "0f3c20e9a867f5ded33a4db5efe16fd9bf1c0773",
   "branch": "main",
-  "data_commit": "2026-12-06T05:12:56-03:00",
+  "data_commit": "2026-12-06T05:28:03-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "0f3c20e",
+    "data": "2026-12-06",
+    "assunto": "feat(lgpd): tela de prazos de expurgo de log na aba Retenção (#1015)"
+   },
    {
     "sha": "b2c21d9",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "87a9ebb",
     "data": "2026-12-05",
     "assunto": "chore(ci): abre folga no orçamento de bundle (+1 KB) após etapas 309/310/313 e demais (#971)"
-   },
-   {
-    "sha": "dbc06fb",
-    "data": "2026-12-05",
-    "assunto": "chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#942)"
    }
   ],
-  "arquivos_mudados_7d": 1162,
+  "arquivos_mudados_7d": 1167,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 133
+    "mudancas": 134
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4885,
-  "arquivos_codigo": 2753,
-  "linhas_codigo": 538927,
+  "arquivos_total": 4888,
+  "arquivos_codigo": 2756,
+  "linhas_codigo": 539531,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 105,
-  "modulos": 91,
-  "componentes": 737,
+  "modulos": 92,
+  "componentes": 738,
   "hooks": 140,
   "edge_functions": 71,
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1023,
+  "testes": 1024,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1242,
-   "linhas": 240974
+   "arquivos": 1245,
+   "linhas": 241477
   },
   "src/constants": {
    "arquivos": 7,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 163,
-   "linhas": 56002
+   "linhas": 56012
   },
   "src/providers": {
    "arquivos": 6,
@@ -1336,7 +1336,7 @@
   },
   "src/services": {
    "arquivos": 227,
-   "linhas": 47602
+   "linhas": 47693
   },
   "src/setupTests.ts": {
    "arquivos": 1,

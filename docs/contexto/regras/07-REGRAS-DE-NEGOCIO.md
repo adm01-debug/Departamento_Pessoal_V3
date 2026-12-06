@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b2c21d92cc` · branch `main` · 2026-12-06 08:21 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `0f3c20e9a8` · branch `main` · 2026-12-06 08:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2688,6 +2688,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `webhook-secret` | type=password | `src/components/integracoes/ConfigPanels.tsx` |
 | `whatsapp-api-key` | readOnly, disabled | `src/components/integracoes/ConfigPanels.tsx` |
 | `whatsapp-api-key` | type=password | `src/components/integracoes/ConfigPanels.tsx` |
+| `regra-dias` | type=number, min=1, max=DIAS_MAXIMO | `src/components/lgpd/RetencaoLogsPanel.tsx` |
+| `regra-observacao` | max | `src/components/lgpd/RetencaoLogsPanel.tsx` |
 | `pcs-encargos` | type=number, min=0, max=200 | `src/components/pcs/PcsEquidadeTab.tsx` |
 | `pcs-grades-n` | type=number, min=2, max=30 | `src/components/pcs/PcsGradesTab.tsx` |
 | `pcs-grades-base` | type=number, min=0 | `src/components/pcs/PcsGradesTab.tsx` |
@@ -3322,6 +3324,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 - **descricaoTaxaAprovacao(resumo: ResumoDecisoes)** — `src/components/horas-extras/horasExtrasComum.ts`
   ```
   if (resumo.decididas === 0) return 'Nenhuma decisão no período'; const sufixo = resumo.decididas === 1 ? 'solicitação decidida' : 'solicitações decididas'; return `${resumo.aprovadas} de ${resumo.decididas} ${sufixo}`;
+  ```
+- **validarRegraRetencao(v: RegraRetencaoValores)** — `src/components/lgpd/retencaoRegra.ts`
+  ```
+  if (!Number.isInteger(v.dias)) return 'O prazo precisa ser um número inteiro de dias.'; if (v.dias < 1) return 'O prazo precisa ser de pelo menos 1 dia.'; if (v.dias > DIAS_MAXIMO) return `O prazo não pode passar de ${DIAS_MAXIMO} dias (10 anos).`; if (v.observacao !== null && v.observacao.length > 500) return 'A observação passa de 500 caracteres.'; return null;
   ```
 - **GerarLinkCienciaDialog({ medidaId, colaboradorNome, open, onOpenChange, }: GerarLinkCienciaDialogProps)** — `src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx`
   ```
@@ -5037,6 +5043,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `PASSO_COLUNA_MS` | `180` | `src/components/kanban/entradaKanban.ts` |
 | `MAX_CARDS_ESCALONADOS` | `8` | `src/components/kanban/entradaKanban.ts` |
 | `PASSO_COLUNA_REDUZIDO_MS` | `80` | `src/components/kanban/entradaKanban.ts` |
+| `DIAS_MAXIMO` | `3650` | `src/components/lgpd/retencaoRegra.ts` |
 | `CASCADE_STEP` | `0.1` | `src/components/organograma/organogramaCascade.ts` |
 | `CASCADE_DURATION` | `0.7` | `src/components/organograma/organogramaCascade.ts` |
 | `CASCADE_EXIT_DURATION` | `0.22` | `src/components/organograma/organogramaCascade.ts` |
@@ -5135,8 +5142,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `ATRASO_PRIMEIRA_DESLIZE_S` | `0.35` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `PASSO_ETAPA_S` | `0.12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `ATRASO_PRIMEIRO_MINI_S` | `0.95` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| `PASSO_MINI_S` | `0.1` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +353 linhas — lista completa em `context.json` | | |
+| … +354 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5757,6 +5763,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | URL do webhook deve usar https. | `src/components/integracoes/ConfigPanels.tsx` |
 | URL do webhook inválida. | `src/components/integracoes/ConfigPanels.tsx` |
 | URL do webhook não pode apontar para host local. | `src/components/integracoes/ConfigPanels.tsx` |
+|  className= | `src/components/lgpd/RetencaoLogsPanel.tsx` |
 | ; import { Copy, Check, ShieldCheck, Loader2 } from  | `src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx` |
 | Não foi possível copiar automaticamente. Selecione e copie o link. | `src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx` |
 | Não foi possível gerar o link. | `src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx` |
@@ -5803,8 +5810,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Falha ao gerar token: ${mensagemErro(err)} | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | Falha ao revogar: ${mensagemErro(err)} | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | Não foi possível copiar. Selecione o texto e copie manualmente. | `src/components/ponto/relogio/RelogiosPanel.tsx` |
-| >         <p className= | `src/components/ponto/relogio/VinculosRelogioTab.tsx` |
-| … +819 linhas — lista completa em `context.json` | |
+| … +821 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5881,7 +5887,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11507 testes em 976 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11531 testes em 977 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -5923,6 +5929,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/turnoService.test.ts` | 39 | turnoService.listarTurnos · returns all turnos without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/trainingImages/__tests__/trainingImages.test.ts` | 39 | caminhos do bucket training-images · monta o caminho canônico por tipos de conteúdo · recusa identificadores que quebrariam o escopo do tenant · valida o caminho contra a empresa (isolamento multiempresa) … |
 | `src/lib/__tests__/organogramaTree.test.ts` | 37 | normalizeText · lowercases and strips accents · countTree · counts departamentos and colaboradores recursively … |
+| `src/services/__tests__/lgpdService.test.ts` | 37 | lgpdService.listarConsentimentos · returns consentimentos without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/components/__tests__/AprovacaoLocal.test.ts` | 35 | chaveLocal / estado vazio · normaliza ids nulos e monta a chave colaborador x ciclo · estadoLocalVazio nao traz decisao nem historico · ler/gravar/limpar … |
 | `src/components/__tests__/Motor360.test.tsx` | 35 | 360 · pesos aprovados · são exatamente Gestor 60 · Pares 25 · Auto 10 · Subordinados 5 · somam 100% e estão centralizados (nenhum número solto no motor) · 360 · cálculo ponderado … |
 | `src/components/turnos/__tests__/turnosMetricas.test.ts` | 35 | turnosMetricas · horários · converte HH:MM em minutos e rejeita valor inválido · faz o turno virar o dia quando a saída é menor que a entrada · desconta o intervalo da duração líquida … |
@@ -5951,7 +5958,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `supabase/functions/external-db-bridge/validation.test.ts` | 30 | tabela: injeção rejeitada · tabela: nomes legítimos aceitos · denylist: tabelas sensíveis presentes · colunas: injeção/subquery rejeitada … |
 | `src/components/__tests__/GestaoCandidatos.test.tsx` | 29 | GestaoCandidatos · renderiza os quatro KPIs sem mini gráfico lateral · abre na visão de TABELA (padrão) com o cabeçalho completo · lista os candidatos com nome, cargo e o selo de etapa … |
 | `src/services/__tests__/despesaService.test.ts` | 29 | despesaService — escritas e storage · criar: aplica defaults de status/tipo e retorna o registro · criar: lança quando insert não retorna registro · aprovar: exige empresaId … |
-| `src/services/__tests__/lgpdService.test.ts` | 29 | lgpdService.listarConsentimentos · returns consentimentos without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/pesquisaService.test.ts` | 29 | pesquisaService.listar · returns pesquisas without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/services/__tests__/pushNotificationService.test.ts` | 28 | pushNotificationService.isSupported · returns false when serviceWorker is absent · returns false when PushManager is absent · pushNotificationService.getSubscription … |
 | `src/services/__tests__/rescisaoService.test.ts` | 28 | rescisaoService · validarTransicao · should block jumping more than one stage · bloqueia a homologação quando a etapa anterior não foi concluída … |
@@ -6076,6 +6082,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/TooltipGraficoRegua.test.tsx` | 16 | tooltip dos gráficos — posição direta, entrada só por opacidade · o componente compartilhado desliga a animação de posição do Recharts · as props do gráfico continuam chegando ao Recharts (nada é engolido) · conteúdo próprio do gráfico continua sendo usado, sem troca silenciosa … |
 | `src/components/colaborador-detalhes/__tests__/EditarJornadaDialog.test.tsx` | 16 | EditarJornadaDialog — escala do dia · não renderiza a seção de escala sem colaboradorId · mostra carregando antes da escala do dia chegar · em falha de consulta mostra erro honesto, não  … |
 | `src/components/colaboradores/__tests__/RecontratarColaboradorDialog.test.tsx` | 16 | RecontratarColaboradorDialog · mostra skeleton enquanto o resumo de vínculos carrega · não inventa  · mostra estado vazio honesto quando não há vínculo anterior … |
+| `src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx` | 16 | formatarPrazo · traduz o prazo para a unidade que o negócio usa · validarRegraRetencao · recusa prazo zerado ou negativo … |
 | `src/hooks/__tests__/useGenericCrudHooks.test.ts` | 16 | useCargos · passes cargoService to useGenericCrud · exposes cargos as alias for items · criar injects empresa_id from empresaAtual … |
 | `src/hooks/__tests__/useToast.test.ts` | 16 | useToast reducer · ADD_TOAST · adds a toast to an empty state · prepends the newest toast (newest first) … |
 | `src/lib/detectorReactDuplicado.test.ts` | 16 | nomeDoModuloReact · reconhece os arquivos servidos pelo Vite para React e ReactDOM · funciona sem query string (URL limpa) · ignora URLs que não são módulos do React … |
@@ -6184,8 +6191,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/rescisaoPDF.test.ts` | 12 | gerarPDFRescisao · carimba data, motor e assinatura do cálculo no TRCT · declara motor e assinatura ausentes em vez de omitir o carimbo · creates a jsPDF instance and saves the PDF … |
 | `src/utils/importacao/__tests__/excelDownload.test.ts` | 12 | XLSX_MIME · is the correct OOXML MIME type · downloadWorkbook · calls writeBuffer and creates object URL … |
 | `supabase/functions/_shared/webPush.test.ts` | 12 | cifrarPush: payload cifrado volta inteiro pelas chaves da assinatura · cifrarPush: salt e chave efemera mudam a cada chamada · cifrarPush: assinatura malformada falha em vez de gerar corpo invalido · criarVapidJwt: assinatura ES256 verificavel e claims corretos … |
-| `e2e/authenticated/recrutamento-pipeline.spec.ts` | 11 | Pipeline — estrutura e scroll no padrão de Admissão · 5 colunas de 272px, mesma altura, rodapés alinhados e scroll horizontal · A/B/C — lista rola, encadeia para a página; cabeçalho/espaço vazio rolam direto · D — arrasta de Triagem para Entrevista sem duplicar e atualiza contadores … |
-| … +676 linhas — lista completa em `context.json` | | |
+| … +677 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6560,4 +6566,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ─── Ações: UMA regra para lista, fila e modal ───────────────────────────── */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | * Por que não pode (texto exibido no `title` do controle). */ | `src/components/avaliacao/feedbackCanonico.ts` |
 | * Cancelado é SOMENTE LEITURA até reabertura administrativa. */ | `src/components/avaliacao/feedbackCanonico.ts` |
-| … +1309 linhas — lista completa em `context.json` | |
+| … +1316 linhas — lista completa em `context.json` | |

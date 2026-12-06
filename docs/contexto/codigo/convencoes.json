@@ -7,7 +7,7 @@
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (617)",
+   "src/components (618)",
    "src/pages (112)",
    "src/contexts (3)"
   ],
@@ -22,7 +22,7 @@
    "src/schemas (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (850)",
+   "co-localizado (__tests__) (851)",
    "co-localizado (*.test) (108)",
    "e2e/ (37)"
   ],
@@ -48,7 +48,7 @@
  },
  "barrels_index": 25,
  "extensao_componentes": [
-  ".tsx (737)"
+  ".tsx (738)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(lgpd): tela de prazos de expurgo de log na aba Retenção (#1015)",
    "feat(recrutamento): cadastro, edição e exclusão de candidato na aba Candidatos (#1014)",
    "feat(convenios): tela de empréstimo consignado chamando a edge function existente (#1012)",
    "fix(sst): Ordem de Serviço com cargo real e histórico de OS/LTCAT com download (#1009)",
-   "feat(ponto): histórico de AFD, AEJ e importações do relógio de ponto (#1008)",
-   "fix(seguranca): remove do bundle a secret key do Metabase (#1004)"
+   "feat(ponto): histórico de AFD, AEJ e importações do relógio de ponto (#1008)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

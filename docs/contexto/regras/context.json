@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b2c21d92ccb795f6d7ae0b972c63c49ec2808b7d",
+  "sha": "0f3c20e9a867f5ded33a4db5efe16fd9bf1c0773",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 08:21 UTC",
-  "files_total": 4899,
-  "code_files": 4205,
-  "code_lines": 621868
+  "generated_at": "2026-12-06 08:30 UTC",
+  "files_total": 4902,
+  "code_files": 4208,
+  "code_lines": 622472
  },
  "version": "1.3.2",
- "facts_hash": "d7672b2e3261a560",
+ "facts_hash": "cf027d6cc658fd8b",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,8 +389,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1227,
-   ".ts": 1223,
+   ".tsx": 1229,
+   ".ts": 1224,
    ".mjs": 269,
    ".js": 15,
    ".cjs": 12,
@@ -92502,6 +92502,7 @@
      "lancamentos_contabeis",
      "lancamentos_folha",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "log_envio_relatorios",
@@ -92757,6 +92758,7 @@
      "lancamentos_contabeis",
      "lancamentos_folha",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "log_envio_relatorios",
@@ -93013,6 +93015,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -93229,6 +93232,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -93419,6 +93423,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "medidas_disciplinares",
      "medidas_disciplinares_contestacao_anexos",
@@ -93614,6 +93619,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -93800,6 +93806,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -94011,6 +94018,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -94200,6 +94208,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "lotacoes",
@@ -94393,6 +94402,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -94607,6 +94617,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -94966,6 +94977,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "medidas_disciplinares",
      "medidas_disciplinares_contestacao_anexos",
@@ -95217,6 +95229,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -95405,6 +95418,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -95662,6 +95676,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -95895,6 +95910,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -96055,6 +96071,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "medidas_disciplinares",
      "medidas_disciplinares_contestacao_anexos",
@@ -96216,6 +96233,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -96414,6 +96432,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "medidas_disciplinares",
      "medidas_disciplinares_contestacao_anexos",
@@ -96601,6 +96620,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -96788,6 +96808,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -96975,6 +96996,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -97167,6 +97189,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "medidas_disciplinares",
      "medidas_disciplinares_contestacao_anexos",
@@ -97338,6 +97361,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "medidas_disciplinares",
      "medidas_disciplinares_contestacao_anexos",
@@ -97903,6 +97927,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -98089,6 +98114,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -98193,7 +98219,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 217
+    "deps_count": 224
    },
    {
     "path": "",
@@ -98301,6 +98327,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -98488,6 +98515,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -98674,6 +98702,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -98929,6 +98958,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -99204,6 +99234,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -99419,6 +99450,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -99656,6 +99688,7 @@
      "lancamentos_contabeis",
      "lancamentos_folha",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "log_envio_relatorios",
@@ -99891,6 +99924,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -100056,6 +100090,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "medidas_disciplinares",
      "medidas_disciplinares_contestacao_anexos",
@@ -100220,6 +100255,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -100412,6 +100448,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "medidas_disciplinares",
      "medidas_disciplinares_contestacao_anexos",
@@ -100574,6 +100611,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -100797,6 +100835,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -101069,6 +101108,7 @@
      "lancamentos_contabeis",
      "lancamentos_folha",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "log_envio_relatorios",
@@ -101276,6 +101316,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -101463,6 +101504,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -101649,6 +101691,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -102021,6 +102064,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -102245,6 +102289,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "linhas_transporte",
      "medidas_disciplinares",
@@ -102428,6 +102473,7 @@
      "jornadas_horarios",
      "lancamentos_contabeis",
      "lgpd_consentimentos",
+     "lgpd_retencao_logs",
      "lgpd_solicitacoes",
      "lotacoes",
      "medidas_disciplinares",
@@ -105746,7 +105792,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1242,
+  "components_count": 1245,
   "hooks": [
    {
     "name": "useContacts",
@@ -107527,8 +107573,8 @@
   },
   {
    "module": "src/components",
-   "files": 1242,
-   "lines": 240974,
+   "files": 1245,
+   "lines": 241477,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108294,7 +108340,7 @@
   {
    "module": "src/pages",
    "files": 163,
-   "lines": 56002,
+   "lines": 56012,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -108676,7 +108722,7 @@
   {
    "module": "src/services",
    "files": 227,
-   "lines": 47602,
+   "lines": 47693,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -108787,6 +108833,7 @@
     "lancamentos_contabeis",
     "lancamentos_folha",
     "lgpd_consentimentos",
+    "lgpd_retencao_logs",
     "lgpd_solicitacoes",
     "linhas_transporte",
     "log_envio_relatorios",
@@ -111709,6 +111756,14 @@
      "src/pages/LGPDPage.tsx"
     ]
    },
+   "lgpd_retencao_logs": {
+    "select": [
+     "src/services/lgpdService.ts"
+    ],
+    "update": [
+     "src/services/lgpdService.ts"
+    ]
+   },
    "lgpd_solicitacoes": {
     "select": [
      "src/services/lgpdService.ts"
@@ -114233,6 +114288,9 @@
    ],
    "lancamentos_folha": [
     "holerite_id"
+   ],
+   "lgpd_retencao_logs": [
+    "id"
    ],
    "lgpd_solicitacoes": [
     "empresa_id",
@@ -117632,7 +117690,6 @@
    "itens_folha",
    "lgpd_fila_limpeza",
    "lgpd_purge_log",
-   "lgpd_retencao_logs",
    "login_lockouts",
    "login_rate_limits",
    "logs_sincronizacao",
@@ -119221,6 +119278,16 @@
     "file": "src/components/integracoes/ConfigPanels.tsx",
     "field": "whatsapp-api-key",
     "rules": "type=password"
+   },
+   {
+    "file": "src/components/lgpd/RetencaoLogsPanel.tsx",
+    "field": "regra-dias",
+    "rules": "type=number, min=1, max=DIAS_MAXIMO"
+   },
+   {
+    "file": "src/components/lgpd/RetencaoLogsPanel.tsx",
+    "field": "regra-observacao",
+    "rules": "max"
    },
    {
     "file": "src/components/pcs/PcsEquidadeTab.tsx",
@@ -121864,6 +121931,10 @@
     "msg": "URL do webhook não pode apontar para host local."
    },
    {
+    "file": "src/components/lgpd/RetencaoLogsPanel.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx",
     "msg": ";\nimport { Copy, Check, ShieldCheck, Loader2 } from "
    },
@@ -124042,6 +124113,10 @@
    {
     "file": "src/services/jornadaService.ts",
     "msg": "empresa_id obrigatório para isolamento de tenant"
+   },
+   {
+    "file": "src/services/lgpdService.ts",
+    "msg": "A regra de retenção não foi atualizada — exige perfil de administrador."
    },
    {
     "file": "src/services/lgpdService.ts",
@@ -127872,6 +127947,30 @@
     "text": "Performance: usa apenas `transform` + `opacity` (GPU-accelerated)"
    },
    {
+    "file": "src/components/lgpd/RetencaoLogsPanel.tsx",
+    "text": "conseguia ver quais tabelas seriam apagadas, nem esticar um prazo exigido por"
+   },
+   {
+    "file": "src/components/lgpd/RetencaoLogsPanel.tsx",
+    "text": "lei, nem desligar uma regra antes de clicar. Escrita é de admin pela policy"
+   },
+   {
+    "file": "src/components/lgpd/retencaoRegra.ts",
+    "text": "do sistema. Cada linha ativa apaga, em lotes, tudo que passou do prazo —"
+   },
+   {
+    "file": "src/components/lgpd/retencaoRegra.ts",
+    "text": "sem volta. O prazo é mostrado em meses/anos porque quem decide retenção não"
+   },
+   {
+    "file": "src/components/lgpd/retencaoRegra.ts",
+    "text": "* Teto de 10 anos: acima disso a regra deixa de ser retenção e vira \"nunca apaga\". */"
+   },
+   {
+    "file": "src/components/lgpd/retencaoRegra.ts",
+    "text": "* Prazo em linguagem de negócio: 730 → \"2 anos\"; 180 → \"6 meses\"; 45 → \"45 dias\". */"
+   },
+   {
     "file": "src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx",
     "text": "apenas o hash, portanto não há como recuperá-lo depois. Ao fechar o diálogo o"
    },
@@ -130094,6 +130193,10 @@
    {
     "file": "src/services/folhaService.ts",
     "text": "').order('competencia', { ascending: false }).limit(500);"
+   },
+   {
+    "file": "src/services/lgpdService.ts",
+    "text": "* Regra de expurgo de log lida por `run_lgpd_purge`. Configuração global (sem"
    },
    {
     "file": "src/services/loggerService.ts",
@@ -157127,6 +157230,11 @@
     "value": "80"
    },
    {
+    "file": "src/components/lgpd/retencaoRegra.ts",
+    "name": "DIAS_MAXIMO",
+    "value": "3650"
+   },
+   {
     "file": "src/components/organograma/organogramaCascade.ts",
     "name": "CASCADE_STEP",
     "value": "0.1"
@@ -176710,6 +176818,12 @@
     "name": "descricaoTaxaAprovacao",
     "params": "resumo: ResumoDecisoes",
     "body": "if (resumo.decididas === 0) return 'Nenhuma decisão no período'; const sufixo = resumo.decididas === 1 ? 'solicitação decidida' : 'solicitações decididas'; return `${resumo.aprovadas} de ${resumo.decididas} ${sufixo}`;"
+   },
+   {
+    "file": "src/components/lgpd/retencaoRegra.ts",
+    "name": "validarRegraRetencao",
+    "params": "v: RegraRetencaoValores",
+    "body": "if (!Number.isInteger(v.dias)) return 'O prazo precisa ser um número inteiro de dias.'; if (v.dias < 1) return 'O prazo precisa ser de pelo menos 1 dia.'; if (v.dias > DIAS_MAXIMO) return `O prazo não pode passar de ${DIAS_MAXIMO} dias (10 anos).`; if (v.observacao !== null && v.observacao.length > 500) return 'A observação passa de 500 caracteres.'; return null;"
    },
    {
     "file": "src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx",
@@ -201370,6 +201484,70 @@
     "name": "mantém o disclosure INLINE que empurra o conteúdo"
    },
    {
+    "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+    "name": "formatarPrazo"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+    "name": "traduz o prazo para a unidade que o negócio usa"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+    "name": "validarRegraRetencao"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+    "name": "recusa prazo zerado ou negativo"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+    "name": "recusa prazo acima de 10 anos"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+    "name": "recusa prazo fracionado"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+    "name": "recusa observação longa demais"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+    "name": "aceita o caso comum"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+    "name": "RetencaoLogsPanel"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+    "name": "lista as regras com prazo legível e o aviso de exclusão definitiva"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+    "name": "edita o prazo e manda prazo, situação e observação ao serviço"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+    "name": "não envia prazo inválido e diz o motivo"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+    "name": "desliga a regra pelo interruptor preservando o prazo configurado"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+    "name": "leitura que falhou aparece como erro, nunca como "
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+    "name": "sem nenhuma regra, diz que nada é apagado por prazo"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+    "name": "quem não é admin vê o motivo e nenhuma consulta é disparada"
+   },
+   {
     "file": "src/components/medidas-disciplinares/__tests__/medidaEdicao.test.ts",
     "name": "podeEditarMedida (QA 172)"
    },
@@ -218696,6 +218874,38 @@
    {
     "file": "src/services/__tests__/lgpdService.test.ts",
     "name": "throws on DB error"
+   },
+   {
+    "file": "src/services/__tests__/lgpdService.test.ts",
+    "name": "lgpdService.listarRegrasRetencao"
+   },
+   {
+    "file": "src/services/__tests__/lgpdService.test.ts",
+    "name": "ordena por ligadas primeiro e depois por tabela"
+   },
+   {
+    "file": "src/services/__tests__/lgpdService.test.ts",
+    "name": "devolve lista vazia quando data é null"
+   },
+   {
+    "file": "src/services/__tests__/lgpdService.test.ts",
+    "name": "propaga erro do banco em vez de devolver lista vazia"
+   },
+   {
+    "file": "src/services/__tests__/lgpdService.test.ts",
+    "name": "lgpdService.atualizarRegraRetencao"
+   },
+   {
+    "file": "src/services/__tests__/lgpdService.test.ts",
+    "name": "envia só prazo, situação e observação, sem updated_at"
+   },
+   {
+    "file": "src/services/__tests__/lgpdService.test.ts",
+    "name": "avisa que exige admin quando a policy devolve nenhuma linha"
+   },
+   {
+    "file": "src/services/__tests__/lgpdService.test.ts",
+    "name": "propaga erro do banco"
    },
    {
     "file": "src/services/__tests__/localTrabalhoService.test.ts",
@@ -316314,6 +316524,89 @@
     "mantém o disclosure INLINE que empurra o conteúdo"
    ]
   },
+  "src/components/lgpd/RetencaoLogsPanel.tsx": {
+   "path": "src/components/lgpd/RetencaoLogsPanel.tsx",
+   "lines": 278,
+   "exports": [
+    "function RetencaoLogsPanel"
+   ],
+   "errors": [
+    " className="
+   ],
+   "html_constraints": [
+    {
+     "field": "regra-dias",
+     "rules": "type=number, min=1, max=DIAS_MAXIMO"
+    },
+    {
+     "field": "regra-observacao",
+     "rules": "max"
+    }
+   ],
+   "rule_comments": [
+    "conseguia ver quais tabelas seriam apagadas, nem esticar um prazo exigido por",
+    "lei, nem desligar uma regra antes de clicar. Escrita é de admin pela policy"
+   ]
+  },
+  "src/components/lgpd/retencaoRegra.ts": {
+   "path": "src/components/lgpd/retencaoRegra.ts",
+   "lines": 40,
+   "exports": [
+    "interface RegraRetencaoValores",
+    "const DIAS_MAXIMO",
+    "function validarRegraRetencao",
+    "function formatarPrazo"
+   ],
+   "params": [
+    {
+     "name": "DIAS_MAXIMO",
+     "value": "3650"
+    }
+   ],
+   "rule_comments": [
+    "do sistema. Cada linha ativa apaga, em lotes, tudo que passou do prazo —",
+    "sem volta. O prazo é mostrado em meses/anos porque quem decide retenção não",
+    "* Teto de 10 anos: acima disso a regra deixa de ser retenção e vira \"nunca apaga\". */",
+    "* Prazo em linguagem de negócio: 730 → \"2 anos\"; 180 → \"6 meses\"; 45 → \"45 dias\". */"
+   ],
+   "doc": "REGRAS DE RETENÇÃO DE LOGS (LGPD art. 16) — apoio da tela. `lgpd_retencao_logs` é a configuração lida por `run_lgpd_purge` (SECURITY DEFINER), chamada pela edge `limpeza` (supabase/functions/limpeza/index.ts:143) quando um admin dispara a limpeza do sistema. Cada linha ativa apaga, em lotes, tudo qu …",
+   "calc_fns": [
+    {
+     "name": "validarRegraRetencao",
+     "params": "v: RegraRetencaoValores",
+     "body": "if (!Number.isInteger(v.dias)) return 'O prazo precisa ser um número inteiro de dias.'; if (v.dias < 1) return 'O prazo precisa ser de pelo menos 1 dia.'; if (v.dias > DIAS_MAXIMO) return `O prazo não pode passar de ${DIAS_MAXIMO} dias (10 anos).`; if (v.observacao !== null && v.observacao.length > 500) return 'A observação passa de 500 caracteres.'; return null;"
+    }
+   ]
+  },
+  "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx": {
+   "path": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+   "lines": 185,
+   "is_test": true,
+   "rule_comments": [
+    "* Cobre: formatação e validação do prazo; a lista com o aviso de que o expurgo",
+    "regra; erro de leitura que NÃO pode virar \"nenhuma regra\"; e a tela de quem",
+    "não é admin, que também não pode parecer lista vazia."
+   ],
+   "doc": "Testes da tela de prazos de expurgo de log. Cobre: formatação e validação do prazo; a lista com o aviso de que o expurgo é definitivo; a edição que chega ao serviço; o interruptor que liga/desliga a regra; erro de leitura que NÃO pode virar \"nenhuma regra\"; e a tela de quem não é admin, que também n …",
+   "tests": [
+    "formatarPrazo",
+    "traduz o prazo para a unidade que o negócio usa",
+    "validarRegraRetencao",
+    "recusa prazo zerado ou negativo",
+    "recusa prazo acima de 10 anos",
+    "recusa prazo fracionado",
+    "recusa observação longa demais",
+    "aceita o caso comum",
+    "RetencaoLogsPanel",
+    "lista as regras com prazo legível e o aviso de exclusão definitiva",
+    "edita o prazo e manda prazo, situação e observação ao serviço",
+    "não envia prazo inválido e diz o motivo",
+    "desliga a regra pelo interruptor preservando o prazo configurado",
+    "leitura que falhou aparece como erro, nunca como ",
+    "sem nenhuma regra, diz que nada é apagado por prazo",
+    "quem não é admin vê o motivo e nenhuma consulta é disparada"
+   ]
+  },
   "src/components/login/LockoutMessage.tsx": {
    "path": "src/components/login/LockoutMessage.tsx",
    "lines": 44,
@@ -342189,7 +342482,7 @@
   },
   "src/pages/LGPDPage.tsx": {
    "path": "src/pages/LGPDPage.tsx",
-   "lines": 627,
+   "lines": 637,
    "exports": [
     "function LGPDPage"
    ],
@@ -350783,10 +351076,11 @@
   },
   "src/services/lgpdService.ts": {
    "path": "src/services/lgpdService.ts",
-   "lines": 102,
+   "lines": 134,
    "exports": [
     "type LgpdConsentimentoComColaborador",
     "type LgpdSolicitacaoComColaborador",
+    "type LgpdRegraRetencao",
     "const lgpdService"
    ],
    "tables": [
@@ -350811,20 +351105,35 @@
      "op": "insert,select"
     },
     {
+     "table": "lgpd_retencao_logs",
+     "op": "select"
+    },
+    {
+     "table": "lgpd_retencao_logs",
+     "op": "select,update"
+    },
+    {
      "table": "lgpd_solicitacoes",
      "op": "select,update"
     }
    ],
    "table_cols": {
+    "lgpd_retencao_logs": [
+     "id"
+    ],
     "lgpd_solicitacoes": [
      "empresa_id",
      "id"
     ]
    },
    "errors": [
+    "A regra de retenção não foi atualizada — exige perfil de administrador.",
     "Nenhum registro de consentimento foi retornado.",
     "Nenhum registro de solicitação LGPD foi retornado.",
     "empresa_id obrigatório para isolamento de tenant"
+   ],
+   "rule_comments": [
+    "* Regra de expurgo de log lida por `run_lgpd_purge`. Configuração global (sem"
    ]
   },
   "src/services/localTrabalhoService.ts": {
@@ -354784,7 +355093,7 @@
   },
   "src/services/__tests__/lgpdService.test.ts": {
    "path": "src/services/__tests__/lgpdService.test.ts",
-   "lines": 242,
+   "lines": 301,
    "is_test": true,
    "tests": [
     "lgpdService.listarConsentimentos",
@@ -354815,7 +355124,15 @@
     "lgpdService.atualizarSolicitacao",
     "updates and returns the updated solicitacao",
     "throws when data is null",
-    "throws on DB error"
+    "throws on DB error",
+    "lgpdService.listarRegrasRetencao",
+    "ordena por ligadas primeiro e depois por tabela",
+    "devolve lista vazia quando data é null",
+    "propaga erro do banco em vez de devolver lista vazia",
+    "lgpdService.atualizarRegraRetencao",
+    "envia só prazo, situação e observação, sem updated_at",
+    "avisa que exige admin quando a policy devolve nenhuma linha",
+    "propaga erro do banco"
    ]
   },
   "src/services/__tests__/localTrabalhoService.test.ts": {
@@ -378294,10 +378611,24 @@
   }
  },
  "git": {
-  "sha": "b2c21d92ccb795f6d7ae0b972c63c49ec2808b7d",
+  "sha": "0f3c20e9a867f5ded33a4db5efe16fd9bf1c0773",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "0f3c20e",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat(lgpd): tela de prazos de expurgo de log na aba Retenção (#1015)",
+    "files": [
+     "src/components/lgpd/RetencaoLogsPanel.tsx",
+     "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+     "src/components/lgpd/retencaoRegra.ts",
+     "src/pages/LGPDPage.tsx",
+     "src/services/__tests__/lgpdService.test.ts",
+     "src/services/lgpdService.ts"
+    ]
+   },
    {
     "sha": "b2c21d9",
     "date": "2026-12-06",
@@ -379622,37 +379953,6 @@
     "files": [
      "infra/github/action-pins.json"
     ]
-   },
-   {
-    "sha": "a5561dc",
-    "date": "2026-12-03",
-    "author": "adm01-debug",
-    "subject": "fix: etapas 015, 041, 049 e 079 resgatadas de worktree local (#962)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "src/components/__tests__/DesempenhoBarrasProgresso.test.tsx",
-     "src/components/__tests__/PortalDocumentosTab.test.tsx",
-     "src/components/avaliacao/CicloAtivoPanel.tsx",
-     "src/components/documents/DocumentoPreview.tsx",
-     "src/components/integracoes/ConfigPanels.tsx",
-     "src/components/integracoes/__tests__/ConfigPanels.test.tsx",
-     "src/components/portal/PortalDocumentosTab.tsx",
-     "src/pages/AdminRegimentoInternoPage.tsx",
-     "src/pages/AdminTelemetriaPage.tsx",
-     "src/pages/ContratosGeradosPage.tsx",
-     "src/pages/DocumentosPage.tsx",
-     "src/pages/FolhaCompliancePage.tsx",
-     "src/pages/RelatoriosPage.tsx",
-     "src/pages/VerificarContratoPage.tsx",
-     "src/services/__tests__/afastamentoService.test.ts",
-     "src/services/__tests__/exportService.test.ts",
-     "src/services/afastamentoService.ts",
-     "src/services/backupService.ts",
-     "src/services/exportService.ts",
-     "src/services/whatsappService.ts",
-     "src/utils/__tests__/csv.test.ts",
-     "src/utils/csv.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -379701,8 +380001,8 @@
     3
    ],
    [
-    ".impeccable/hook.cache.json",
-    3
+    "src/pages/LGPDPage.tsx",
+    2
    ],
    [
     "src/pages/RecrutamentoPage.tsx",

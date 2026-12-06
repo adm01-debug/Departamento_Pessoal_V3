@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1023,
+ "total": 1024,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 975
+  "unit": 976
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 850
+   "arquivos": 851
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -4596,6 +4596,17 @@
    "casos": 5
   },
   {
+   "arquivo": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 185,
+   "testa": [
+    "src/components/lgpd/RetencaoLogsPanel.tsx",
+    "src/components/lgpd/retencaoRegra.ts",
+    "src/services/lgpdService.ts"
+   ],
+   "casos": 13
+  },
+  {
    "arquivo": "src/components/medidas-disciplinares/__tests__/medidaEdicao.test.ts",
    "tipo": "unit",
    "linhas": 76,
@@ -7780,12 +7791,12 @@
   {
    "arquivo": "src/services/__tests__/lgpdService.test.ts",
    "tipo": "unit",
-   "linhas": 242,
+   "linhas": 301,
    "testa": [
     "src/integrations/supabase/database.types.ts",
     "src/services/lgpdService.ts"
    ],
-   "casos": 23
+   "casos": 29
   },
   {
    "arquivo": "src/services/__tests__/localTrabalhoService.test.ts",
@@ -9800,6 +9811,8 @@
   "src/components/layout/PageHeader.tsx": 1,
   "src/components/layout/PageLayout.tsx": 1,
   "src/components/layout/index.ts": 1,
+  "src/components/lgpd/RetencaoLogsPanel.tsx": 1,
+  "src/components/lgpd/retencaoRegra.ts": 1,
   "src/components/login/LockoutMessage.tsx": 1,
   "src/components/medidas-disciplinares/MedidaContestacaoDialog.tsx": 1,
   "src/components/medidas-disciplinares/MedidaWorkflowTimeline.tsx": 1,
@@ -10261,7 +10274,7 @@
   "src/services/integracaoService.ts": 1,
   "src/services/intervaloService.ts": 1,
   "src/services/jornadaHorariosService.ts": 1,
-  "src/services/lgpdService.ts": 1,
+  "src/services/lgpdService.ts": 2,
   "src/services/localTrabalhoService.ts": 2,
   "src/services/loggerService.ts": 5,
   "src/services/medidasDisciplinaresService.ts": 1,

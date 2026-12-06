@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 737,
+ "total": 738,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -5150,6 +5150,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lgpd/RetencaoLogsPanel.tsx",
+   "exports": [
+    "RetencaoLogsPanel"
+   ],
+   "export_default": null,
+   "linhas": 278,
+   "dominio": "components/lgpd",
+   "hooks_locais": [
+    "useAuth"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/login/LockoutMessage.tsx",
    "exports": [
     "LockoutMessage"
@@ -8793,7 +8809,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 254,
+   "usado_por": 255,
    "orfao": false
   },
   {
@@ -8808,7 +8824,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 428,
+   "usado_por": 429,
    "orfao": false
   },
   {
@@ -8843,7 +8859,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 312,
+   "usado_por": 313,
    "orfao": false
   },
   {
@@ -9092,7 +9108,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 173,
+   "usado_por": 174,
    "orfao": false
   },
   {
@@ -9165,7 +9181,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 15,
+   "usado_por": 16,
    "orfao": false
   },
   {
@@ -9249,7 +9265,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 196,
+   "usado_por": 197,
    "orfao": false
   },
   {
@@ -9263,7 +9279,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 172,
+   "usado_por": 173,
    "orfao": false
   },
   {
@@ -9636,7 +9652,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 126,
+   "usado_por": 127,
    "orfao": false
   },
   {
@@ -9680,7 +9696,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 19,
+   "usado_por": 20,
    "orfao": false
   },
   {
@@ -9714,7 +9730,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 125,
+   "usado_por": 126,
    "orfao": false
   },
   {
@@ -9746,7 +9762,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 57,
+   "usado_por": 58,
    "orfao": false
   },
   {
@@ -9920,7 +9936,7 @@
     "v_colaboradores_pii_projetada"
    ],
    "edges": [],
-   "usado_por": 20,
+   "usado_por": 21,
    "orfao": false
   },
   {
@@ -11285,7 +11301,7 @@
     "LGPDPage"
    ],
    "export_default": "LGPDPage",
-   "linhas": 627,
+   "linhas": 637,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",

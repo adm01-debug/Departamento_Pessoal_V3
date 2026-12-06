@@ -3993,13 +3993,15 @@
    "camada": "services",
    "exports": [
     "LgpdConsentimentoComColaborador",
+    "LgpdRegraRetencao",
     "LgpdSolicitacaoComColaborador",
     "lgpdService"
    ],
    "export_default": null,
-   "linhas": 102,
+   "linhas": 134,
    "tabelas": [
     "lgpd_consentimentos",
+    "lgpd_retencao_logs",
     "lgpd_solicitacoes"
    ],
    "rpcs": [],
@@ -4009,13 +4011,14 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
+    "components/lgpd",
     "hooks",
     "pages",
     "services"
    ],
-   "coberto_por_testes": 1,
+   "coberto_por_testes": 2,
    "orfao": false
   },
   {
@@ -7006,7 +7009,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 147,
+   "usado_por": 148,
    "usado_por_modulos": [
     "components/admissoes",
     "components/banco-horas",
@@ -7019,6 +7022,7 @@
     "components/folha",
     "components/integracoes",
     "components/layout",
+    "components/lgpd",
     "components/medidas-disciplinares",
     "components/ponto",
     "components/portal",
