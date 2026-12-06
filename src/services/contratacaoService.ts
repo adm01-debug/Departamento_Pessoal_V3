@@ -127,6 +127,21 @@ export const contratacaoService = {
     }
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     try {
+      // Item admissao-o-0085: metadata é jsonb e o UPDATE substituía o objeto
+      // inteiro, apagando chaves como `endereco` (usado no contrato, :65).
+      // Lê o atual e faz merge antes de gravar.
+      const { data: atual, error: erroLeitura } = await supabase
+        .from('admissoes')
+        .select('metadata')
+        .eq('id', admissaoId)
+        .eq('empresa_id', empresaId)
+        .maybeSingle();
+      if (erroLeitura) throw erroLeitura;
+      const metadataAtual =
+        atual?.metadata && typeof atual.metadata === 'object' && !Array.isArray(atual.metadata)
+          ? (atual.metadata as Record<string, unknown>)
+          : {};
+
       const { error } = await supabase
         .from('admissoes')
         .update(
@@ -135,6 +150,7 @@ export const contratacaoService = {
             {
               ...checklistUpdate,
               metadata: {
+                ...metadataAtual,
                 obs: observacao,
                 last_validation: new Date().toISOString(),
               },

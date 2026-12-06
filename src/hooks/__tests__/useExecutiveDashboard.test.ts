@@ -163,6 +163,21 @@ describe('useExecutiveKPIs', () => {
     expect(result.current.data?.departamentos).toEqual([{ nome: 'RH', value: 1, custo: 1001 }]);
   });
 
+  // Item relatorios-0291: com Promise.all uma query com erro rejeitava a
+  // promise e o painel inteiro mostrava erro.
+  it('abre o painel com dados parciais e registra avisos quando uma query falha', async () => {
+    mockFrom.mockImplementation((table: string) =>
+      table === 'ferias'
+        ? makeChain({ data: null, error: { message: 'timeout em ferias' } })
+        : makeChain({ data: [], count: 0, error: null })
+    );
+    const { result } = renderHook(() => useExecutiveKPIs('emp-1'), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+    expect(result.current.isError).toBe(false);
+    expect(result.current.data).toBeDefined();
+    expect((result.current.data as { avisos: string[] }).avisos).toContain('timeout em ferias');
+  });
+
   it('computes variacaoFolha=0 when no previous payroll data', async () => {
     const { result } = renderHook(() => useExecutiveKPIs('emp-1'), { wrapper });
     await waitFor(() => expect(result.current.isLoading).toBe(false));
