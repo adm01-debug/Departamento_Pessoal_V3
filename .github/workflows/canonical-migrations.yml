@@ -395,7 +395,7 @@ jobs:
           #    storage_path_admissao_id para os dois formatos e recria a policy
           #    documentos_select_admissao_tenant. Reafirma
           #    admissao_registrar_documento com o path novo + empresa.
-          #  - 20261203160100_admissao_documento_upload_rh: RPC
+          #  - 20261203160001_admissao_documento_upload_rh: RPC
           #    admissao_anexar_documento_rh para o RH anexar documento que
           #    chegou por fora do portal (SECURITY DEFINER, search_path fixo,
           #    exige user_belongs_to_empresa e valida o path).
@@ -451,7 +451,7 @@ jobs:
           for migration in \
                       20261203150000_storage_drop_policies_sem_escopo.sql \
                       20261203160000_admissao_documento_path_por_empresa.sql \
-                      20261203160100_admissao_documento_upload_rh.sql \
+                      20261203160001_admissao_documento_upload_rh.sql \
                       20261203170000_storage_ponto_biometria_escopo.sql \
                       20261203180000_storage_reconciliar_policies_documentos.sql \
                       20261203190000_storage_contratacao_curriculos_escopo.sql \
