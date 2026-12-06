@@ -18,6 +18,8 @@ import {
   X,
   Briefcase,
   Users,
+  Pencil,
+  Trash2,
   BarChart3,
   LayoutGrid,
   ListChecks,
@@ -51,6 +53,8 @@ import { EntradaPresenca } from '@/components/ui/entrada-cards';
 import { AnalyticsRecrutamento } from '@/components/recrutamento/AnalyticsRecrutamento';
 import { CandidatoDetalhesDialog } from '@/components/recrutamento/CandidatoDetalhesDialog';
 import { CandidatosPainel } from '@/components/recrutamento/CandidatosPainel';
+import { CandidatoFormDialog } from '@/components/recrutamento/CandidatoFormDialog';
+import type { CandidatoFormValores } from '@/components/recrutamento/candidatoForm';
 import { PipelineBoard } from '@/components/recrutamento/PipelineBoard';
 import { VagasPainel } from '@/components/recrutamento/VagasPainel';
 import { ETAPAS, filtrarCandidaturas, normalizarEtapa } from '@/components/recrutamento/pipelineEtapas';
@@ -121,6 +125,9 @@ export default function RecrutamentoPage() {
   const [vagaForm, setVagaForm] = useState(VAGA_FORM_VAZIO);
   const [vagaParaExcluir, setVagaParaExcluir] = useState<VagaRow | null>(null);
   const [candidatoParaVaga, setCandidatoParaVaga] = useState<CandidatoRow | null>(null);
+  const [formCandidatoAberto, setFormCandidatoAberto] = useState(false);
+  const [candidatoEditando, setCandidatoEditando] = useState<CandidatoRow | null>(null);
+  const [candidatoParaExcluir, setCandidatoParaExcluir] = useState<CandidatoRow | null>(null);
   const [vagaDaCandidatura, setVagaDaCandidatura] = useState('');
 
   const {
@@ -287,6 +294,34 @@ export default function RecrutamentoPage() {
       setVagaParaExcluir(null);
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir vaga.')),
+  });
+
+  const salvarCandidato = useMutation({
+    mutationFn: (valores: CandidatoFormValores) =>
+      candidatoEditando
+        ? recrutamentoService.atualizarCandidato(candidatoEditando.id, { ...valores }, empresaAtual!.id)
+        : recrutamentoService.criarCandidato({ ...valores, empresa_id: empresaAtual!.id }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['candidatos', empresaAtual?.id] });
+      qc.invalidateQueries({ queryKey: ['candidaturas', empresaAtual?.id] });
+      qc.invalidateQueries({ queryKey: ['candidaturas-todas', empresaAtual?.id] });
+      toast.success(candidatoEditando ? 'Candidato atualizado!' : 'Candidato cadastrado!');
+      setFormCandidatoAberto(false);
+      setCandidatoEditando(null);
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar candidato.')),
+  });
+
+  const excluirCandidato = useMutation({
+    mutationFn: (id: string) => recrutamentoService.excluirCandidato(id, empresaAtual!.id),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['candidatos', empresaAtual?.id] });
+      qc.invalidateQueries({ queryKey: ['candidaturas', empresaAtual?.id] });
+      qc.invalidateQueries({ queryKey: ['candidaturas-todas', empresaAtual?.id] });
+      toast.success('Candidato excluído!');
+      setCandidatoParaExcluir(null);
+    },
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir candidato.')),
   });
 
   const adicionarAVaga = useMutation({
@@ -660,7 +695,21 @@ export default function RecrutamentoPage() {
                 </TabsContent>
 
                 {/* CANDIDATOS */}
-                <TabsContent value="candidatos" className="mt-0">
+                <TabsContent value="candidatos" className="mt-0 space-y-3">
+                  <div className="flex justify-end">
+                    <Button
+                      size="sm"
+                      className="rounded-xl"
+                      data-testid="novo-candidato"
+                      onClick={() => {
+                        setCandidatoEditando(null);
+                        setFormCandidatoAberto(true);
+                      }}
+                    >
+                      <Plus className="mr-1 h-4 w-4" aria-hidden />
+                      Novo candidato
+                    </Button>
+                  </div>
                   <Card className="rounded-3xl border-border/40 overflow-hidden shadow-xs">
                     <CardContent className="p-0">
                       <div className="overflow-x-auto">
@@ -721,19 +770,44 @@ export default function RecrutamentoPage() {
                                     : 'N/D'}
                                 </td>
                                 <td className="px-6 py-4 text-right">
-                                  <Button
-                                    variant="ghost"
-                                    size="icon"
-                                    aria-label="Adicionar"
-                                    disabled={vagas.length === 0}
-                                    onClick={() => {
-                                      setVagaDaCandidatura('');
-                                      setCandidatoParaVaga(cand);
-                                    }}
-                                    className="rounded-xl hover:bg-primary/10 text-primary opacity-0 group-hover:opacity-100 transition-all"
-                                  >
-                                    <Plus className="h-4 w-4" />
-                                  </Button>
+                                  <div className="flex items-center justify-end gap-1">
+                                    <Button
+                                      variant="ghost"
+                                      size="icon"
+                                      aria-label="Adicionar"
+                                      disabled={vagas.length === 0}
+                                      onClick={() => {
+                                        setVagaDaCandidatura('');
+                                        setCandidatoParaVaga(cand);
+                                      }}
+                                      className="rounded-xl hover:bg-primary/10 text-primary opacity-0 group-hover:opacity-100 transition-all"
+                                    >
+                                      <Plus className="h-4 w-4" />
+                                    </Button>
+                                    <Button
+                                      variant="ghost"
+                                      size="icon"
+                                      aria-label={`Editar ${cand.nome}`}
+                                      data-testid={`editar-candidato-${cand.id}`}
+                                      onClick={() => {
+                                        setCandidatoEditando(cand);
+                                        setFormCandidatoAberto(true);
+                                      }}
+                                      className="rounded-xl hover:bg-primary/10 text-primary opacity-0 group-hover:opacity-100 transition-all"
+                                    >
+                                      <Pencil className="h-4 w-4" />
+                                    </Button>
+                                    <Button
+                                      variant="ghost"
+                                      size="icon"
+                                      aria-label={`Excluir ${cand.nome}`}
+                                      data-testid={`excluir-candidato-${cand.id}`}
+                                      onClick={() => setCandidatoParaExcluir(cand)}
+                                      className="rounded-xl hover:bg-destructive/10 text-destructive opacity-0 group-hover:opacity-100 transition-all"
+                                    >
+                                      <Trash2 className="h-4 w-4" />
+                                    </Button>
+                                  </div>
                                 </td>
                               </tr>
                             ))}
@@ -782,6 +856,48 @@ export default function RecrutamentoPage() {
           onClose={() => setDetalhesAbertos(false)}
           onAvancar={avancarEtapa}
         />
+
+        {/* Cadastro e edição de candidato */}
+        <CandidatoFormDialog
+          aberto={formCandidatoAberto}
+          candidato={candidatoEditando}
+          salvando={salvarCandidato.isPending}
+          onFechar={() => {
+            setFormCandidatoAberto(false);
+            setCandidatoEditando(null);
+          }}
+          onSalvar={(valores) => salvarCandidato.mutate(valores)}
+        />
+
+        {/* Confirmação de exclusão de candidato */}
+        <AlertDialog
+          open={!!candidatoParaExcluir}
+          onOpenChange={(o) => {
+            if (!o) setCandidatoParaExcluir(null);
+          }}
+        >
+          <AlertDialogContent data-testid="confirmar-exclusao-candidato">
+            <AlertDialogHeader>
+              <AlertDialogTitle>Excluir o candidato "{candidatoParaExcluir?.nome}"?</AlertDialogTitle>
+              <AlertDialogDescription>
+                As candidaturas e os currículos deste candidato também serão apagados. Esta ação não pode ser desfeita —
+                use para atender pedido de exclusão de dados (LGPD).
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel disabled={excluirCandidato.isPending}>Cancelar</AlertDialogCancel>
+              <AlertDialogAction
+                disabled={excluirCandidato.isPending}
+                onClick={(e) => {
+                  e.preventDefault();
+                  if (candidatoParaExcluir) excluirCandidato.mutate(candidatoParaExcluir.id);
+                }}
+              >
+                {excluirCandidato.isPending ? 'Excluindo...' : 'Excluir candidato'}
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
 
         {/* Confirmação de exclusão de vaga */}
         <AlertDialog
