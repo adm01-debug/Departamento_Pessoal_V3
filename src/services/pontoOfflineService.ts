@@ -67,6 +67,14 @@ export function separarExpirados(
   return { validos, expirados };
 }
 
+/**
+ * Item ponto-jorn-0278: teto de registros na fila local. Sem limite, um aparelho
+ * que nunca sincroniza enche o localStorage e o `setItem` passa a lançar
+ * QuotaExceededError, perdendo a batida silenciosamente. Ao estourar, os mais
+ * antigos saem (a retenção de 7 dias já os descartaria) e o descarte é logado.
+ */
+export const FILA_MAX_REGISTROS = 500;
+
 const PONTO_OFFLINE_QUARENTENA_PREFIX = 'ponto_offline_queue_corrompida_';
 const QUARENTENA_MAX = 3;
 
@@ -101,6 +109,7 @@ function preservarFilaIlegivel(blob: string) {
 }
 
 const PONTO_OFFLINE_LOCK_KEY = 'ponto_offline_sync_lock';
+const PONTO_OFFLINE_WEB_LOCK = 'ponto-offline-sync';
 const LOCK_LEASE_MS = 60_000;
 const LOCK_OWNER = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 let syncEmAndamento = false;
@@ -489,8 +498,29 @@ export const pontoOfflineService = {
     }
 
     queue.push(entryWithId);
+    if (queue.length > FILA_MAX_REGISTROS) {
+      const descartados = queue.length - FILA_MAX_REGISTROS;
+      queue = queue.slice(descartados);
+      loggerService.error(
+        '[OfflineSync] Fila local acima do teto; registros mais antigos descartados',
+        { descartados, teto: FILA_MAX_REGISTROS },
+        new Error('ponto_offline_queue: teto de registros')
+      );
+    }
     const encrypted = await encryptQueue(queue);
-    localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, encrypted);
+    try {
+      localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, encrypted);
+    } catch (e) {
+      // Cota esgotada: reduz a fila pela metade, tenta de novo e, se ainda
+      // falhar, devolve erro ao chamador em vez de fingir que salvou.
+      loggerService.error(
+        '[OfflineSync] localStorage sem cota ao gravar a fila',
+        { registros: queue.length },
+        e instanceof Error ? e : new Error(String(e))
+      );
+      const reduzida = queue.slice(-Math.max(1, Math.floor(FILA_MAX_REGISTROS / 2)));
+      localStorage.setItem(PONTO_OFFLINE_STORAGE_KEY, await encryptQueue(reduzida));
+    }
 
     // Disparar evento customizado para notificar abas
     window.dispatchEvent(new Event('ponto-offline-updated'));
@@ -512,18 +542,26 @@ export const pontoOfflineService = {
     if (syncEmAndamento)
       return { synced: 0, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0, ignorado: true };
     syncEmAndamento = true;
-    try {
+    const executarComLockDeOrigem = async () => {
       // Outra aba já está sincronizando a mesma fila (localStorage compartilhado).
       if (!adquirirLock())
         return { synced: 0, errors: 0, recusadasRelogio: 0, foraDaJanela: 0, retroativas: 0, ignorado: true };
-    } catch (e) {
-      syncEmAndamento = false;
-      throw e;
-    }
+      try {
+        return await executarSync();
+      } finally {
+        liberarLock();
+      }
+    };
     try {
-      return await executarSync();
+      // Item ponto-jorn-0285: navigator.locks serializa as abas de verdade
+      // (o lock em localStorage só reduz a corrida). Navegador sem a API cai
+      // no lock de origem.
+      const locks = typeof navigator !== 'undefined' ? navigator.locks : undefined;
+      if (locks?.request) {
+        return await locks.request(PONTO_OFFLINE_WEB_LOCK, executarComLockDeOrigem);
+      }
+      return await executarComLockDeOrigem();
     } finally {
-      liberarLock();
       syncEmAndamento = false;
     }
   },

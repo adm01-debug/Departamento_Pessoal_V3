@@ -48,11 +48,15 @@ describe('contratacaoService.validarDocumento', () => {
     mockLog.mockResolvedValue(undefined);
   });
 
-  function setupUpdateEqChain(error: { message: string; code?: string } | null = null) {
+  function setupUpdateEqChain(error: { message: string; code?: string } | null = null, metadataAtual: unknown = null) {
     const eqFn = vi.fn().mockResolvedValue({ error });
     const updateFn = vi.fn().mockReturnValue({ eq: eqFn });
-    mockFrom.mockReturnValue({ update: updateFn });
-    return { updateFn, eqFn };
+    const leituraEqFn = vi.fn().mockReturnValue({
+      maybeSingle: vi.fn().mockResolvedValue({ data: { metadata: metadataAtual }, error: null }),
+    });
+    const selectFn = vi.fn().mockReturnValue({ eq: leituraEqFn });
+    mockFrom.mockReturnValue({ update: updateFn, select: selectFn });
+    return { updateFn, eqFn, selectFn, leituraEqFn };
   }
 
   // Os 5 tipos abaixo são os únicos que o checklist real de admissão
@@ -87,6 +91,20 @@ describe('contratacaoService.validarDocumento', () => {
         checklist_contrato_assinado: false,
       })
     );
+  });
+
+  // Item admissao-o-0085: o UPDATE de metadata apagava chaves já existentes
+  // (ex.: endereco), que o contrato lê em gerarTemplateContrato.
+  it('preserva as chaves existentes do metadata ao gravar observacao', async () => {
+    const { updateFn } = setupUpdateEqChain(null, { endereco: 'Rua A, 10', origem: 'portal' });
+    await contratacaoService.validarDocumento('adm-1', 'documentos_pessoais', 'validado', 'Ok', EMPRESA_ID);
+    const payload = updateFn.mock.calls[0][0] as { metadata: Record<string, unknown> };
+    expect(payload.metadata).toMatchObject({
+      endereco: 'Rua A, 10',
+      origem: 'portal',
+      obs: 'Ok',
+    });
+    expect(payload.metadata.last_validation).toEqual(expect.any(String));
   });
 
   it('throws for a document type the admission checklist does not send', async () => {
