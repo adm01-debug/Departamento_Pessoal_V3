@@ -239,3 +239,62 @@ describe('lgpdService.atualizarSolicitacao', () => {
     await expect(lgpdService.atualizarSolicitacao('lgs-1', {}, EMPRESA_ID)).rejects.toBeDefined();
   });
 });
+
+// ─── regras de retenção de log ────────────────────────────────────────────────
+
+describe('lgpdService.listarRegrasRetencao', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('ordena por ligadas primeiro e depois por tabela', async () => {
+    const { chain } = setupListChain([{ id: 'r-1', tabela: 'audit_log', dias: 730, ativo: true }]);
+    const result = await lgpdService.listarRegrasRetencao();
+    expect(chain.order).toHaveBeenCalledWith('ativo', { ascending: false });
+    expect(chain.order).toHaveBeenCalledWith('tabela', { ascending: true });
+    expect(result).toHaveLength(1);
+  });
+
+  it('devolve lista vazia quando data é null', async () => {
+    setupListChain(null as never);
+    await expect(lgpdService.listarRegrasRetencao()).resolves.toEqual([]);
+  });
+
+  it('propaga erro do banco em vez de devolver lista vazia', async () => {
+    setupListChain(null as never, { message: 'permission denied' });
+    await expect(lgpdService.listarRegrasRetencao()).rejects.toBeDefined();
+  });
+});
+
+describe('lgpdService.atualizarRegraRetencao', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  it('envia só prazo, situação e observação, sem updated_at', async () => {
+    const atualizada = { id: 'r-1', dias: 1095, ativo: true, observacao: 'Exigência fiscal' };
+    const { updateFn, eqFn } = setupUpdateChain(atualizada);
+    const result = await lgpdService.atualizarRegraRetencao('r-1', {
+      dias: 1095,
+      ativo: true,
+      observacao: 'Exigência fiscal',
+    });
+    expect(updateFn).toHaveBeenCalledWith({ dias: 1095, ativo: true, observacao: 'Exigência fiscal' });
+    expect(eqFn).toHaveBeenCalledWith('id', 'r-1');
+    expect(result).toEqual(atualizada);
+  });
+
+  it('avisa que exige admin quando a policy devolve nenhuma linha', async () => {
+    setupUpdateChain(null);
+    await expect(
+      lgpdService.atualizarRegraRetencao('r-1', { dias: 30, ativo: true, observacao: null })
+    ).rejects.toThrow(/administrador/i);
+  });
+
+  it('propaga erro do banco', async () => {
+    setupUpdateChain(null, { message: 'fail' });
+    await expect(
+      lgpdService.atualizarRegraRetencao('r-1', { dias: 30, ativo: false, observacao: null })
+    ).rejects.toBeDefined();
+  });
+});
