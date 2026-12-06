@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { supabase } from '@/integrations/supabase/client';
 import { parsePgIntervalToHours } from '@/utils/pgInterval';
 import type { Tables, Insertable } from '@/integrations/supabase/database.types';
@@ -11,6 +12,28 @@ import { validateTablePayload } from '@/schemas/validate';
 export type RegistroBancoHorasDaEmpresa = Tables<'banco_horas'> & {
   colaborador: Pick<Tables<'colaboradores'>, 'nome_completo' | 'departamento' | 'cargo' | 'foto_url'> | null;
 };
+
+/**
+ * Item ponto-jorn-0247: `registrar` só filtrava colunas e checava empresa_id.
+ * Datas inválidas, horas <= 0 (ou > 24) e tipos fora de crédito/débito
+ * entravam no saldo e corrompiam o extrato do banco de horas.
+ */
+export const esquemaLancamentoBancoHoras = z.object({
+  empresa_id: z.string().min(1, 'empresa_id obrigatório'),
+  colaborador_id: z.string().min(1, 'colaborador_id obrigatório'),
+  data: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, 'data deve estar no formato AAAA-MM-DD')
+    .refine((v) => !Number.isNaN(Date.parse(`${v}T00:00:00Z`)), 'data inválida'),
+  tipo: z.enum(['credito', 'debito'], { message: 'tipo deve ser credito ou debito' }),
+  horas: z
+    .string()
+    .regex(/^\d{1,2}:\d{2}(:\d{2})?$/, 'horas deve estar no formato HH:MM')
+    .refine((v) => {
+      const [h, m] = v.split(':').map(Number);
+      return h < 24 && m < 60 && h * 60 + m > 0;
+    }, 'horas deve ser maior que zero e menor que 24h'),
+});
 
 export const bancoHorasService = {
   async listarPorColaborador(colaboradorId: string, empresaId: string): Promise<Tables<'banco_horas'>[]> {
@@ -68,6 +91,12 @@ export const bancoHorasService = {
 
   async registrar(d: Insertable<'banco_horas'>): Promise<Tables<'banco_horas'> | null> {
     if (!d.empresa_id) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    const validado = esquemaLancamentoBancoHoras.safeParse(d);
+    if (!validado.success) {
+      throw new Error(
+        `Lançamento de banco de horas inválido: ${validado.error.issues[0]?.message ?? 'dados inválidos'}`
+      );
+    }
     const { data, error } = await supabase
       .from('banco_horas')
       .insert(validateTablePayload('banco_horas', d, 'bancoHorasService:banco_horas'))

@@ -191,6 +191,33 @@ describe('bancoHorasService', () => {
       expect(result).toEqual(inserted);
     });
 
+    // Item ponto-jorn-0247: registrar só filtrava colunas e checava empresa_id.
+    // Horas inválidas entravam no saldo e corrompiam o extrato.
+    const base = { empresa_id: EMPRESA_ID, colaborador_id: 'colab-1', data: '2026-01-01' };
+
+    it.each([
+      ['horas zero', { ...base, tipo: 'credito', horas: '00:00' }],
+      ['horas acima de 24', { ...base, tipo: 'credito', horas: '30:00' }],
+      ['minutos inválidos', { ...base, tipo: 'credito', horas: '08:75' }],
+      ['formato de horas errado', { ...base, tipo: 'credito', horas: '8h' }],
+      ['tipo fora de crédito/débito', { ...base, tipo: 'estorno', horas: '01:00' }],
+      ['data inexistente', { ...base, tipo: 'debito', horas: '01:00', data: '2026-13-45' }],
+      ['data em formato errado', { ...base, tipo: 'debito', horas: '01:00', data: '01/01/2026' }],
+    ])('rejeita lançamento com %s antes de tocar no banco', async (_rotulo, payload) => {
+      const insert = vi.fn();
+      mockFrom.mockReturnValue({ insert });
+      // try/catch: `rejects.toThrow` devolve mensagem vazia nesta suíte.
+      let capturado: Error | null = null;
+      try {
+        await bancoHorasService.registrar(payload as Parameters<typeof bancoHorasService.registrar>[0]);
+      } catch (e) {
+        capturado = e as Error;
+      }
+      expect(capturado).not.toBeNull();
+      expect(capturado?.message).toContain('inválido');
+      expect(insert).not.toHaveBeenCalled();
+    });
+
     it('throws on DB error', async () => {
       const maybeSingle = vi.fn().mockResolvedValue({ data: null, error: { message: 'Fail' } });
       const select = vi.fn().mockReturnValue({ maybeSingle });

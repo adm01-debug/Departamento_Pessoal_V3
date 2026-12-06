@@ -58,6 +58,19 @@ export interface NovaSolicitacaoDialogProps {
 
 const RASCUNHO_VAZIO = { colaborador_id: '', data: '', horas_solicitadas: '', motivo: '' };
 
+/** Item ponto-jorn-0246: um lançamento de hora extra não pode passar de 24h. */
+export const HORAS_MAXIMAS_POR_DIA = 24;
+
+/** Devolve a mensagem de erro do campo de horas, ou null quando está válido. */
+export function erroHorasSolicitadas(valor: string): string | null {
+  if (valor.trim() === '') return null;
+  const horas = Number(valor.replace(',', '.'));
+  if (!Number.isFinite(horas)) return 'Informe um número de horas.';
+  if (horas <= 0) return 'As horas devem ser maiores que zero.';
+  if (horas > HORAS_MAXIMAS_POR_DIA) return `No máximo ${HORAS_MAXIMAS_POR_DIA}h por solicitação.`;
+  return null;
+}
+
 /**
  * Blocos que cascateiam na abertura/fechamento: o cabeçalho (título +
  * descrição) e o formulário. É a contagem que define quando a casca começa a
@@ -93,12 +106,15 @@ export function NovaSolicitacaoDialog({ open, onOpenChange, colaboradores, onCri
   }
 
   const horas = Number(rascunho.horas_solicitadas.replace(',', '.'));
+  const erroHoras = erroHorasSolicitadas(rascunho.horas_solicitadas);
   const preenchido =
     rascunho.colaborador_id !== '' &&
     rascunho.data !== '' &&
     rascunho.motivo.trim() !== '' &&
     Number.isFinite(horas) &&
-    horas > 0;
+    horas > 0 &&
+    // Item ponto-jorn-0246: nada impedia 30h num único dia.
+    horas <= HORAS_MAXIMAS_POR_DIA;
 
   const handleSubmit = async (evento: FormEvent<HTMLFormElement>) => {
     evento.preventDefault();
@@ -192,12 +208,16 @@ export function NovaSolicitacaoDialog({ open, onOpenChange, colaboradores, onCri
                 inputMode="decimal"
                 step="0.5"
                 min="0.5"
+                max={HORAS_MAXIMAS_POR_DIA}
+                aria-invalid={erroHoras !== null}
+                aria-describedby="he-horas-ajuda"
                 placeholder="2.5"
                 value={rascunho.horas_solicitadas}
                 onChange={(e) => setRascunho((r) => ({ ...r, horas_solicitadas: e.target.value }))}
               />
-              <p className="text-[11px] text-muted-foreground">
-                {horas > 0 ? `Equivale a ${formatarHoras(horas)}` : 'Passo de meia hora (ex.: 2.5 = 2h30)'}
+              <p id="he-horas-ajuda" className="text-[11px] text-muted-foreground" aria-live="polite">
+                {erroHoras ??
+                  (horas > 0 ? `Equivale a ${formatarHoras(horas)}` : 'Passo de meia hora (ex.: 2.5 = 2h30)')}
               </p>
             </div>
           </div>
