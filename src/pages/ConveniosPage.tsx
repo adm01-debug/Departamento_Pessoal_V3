@@ -29,6 +29,7 @@ import { useEmpresas } from '@/hooks';
 import { useAuth } from '@/contexts';
 import { toast } from 'sonner';
 import { Plus, Handshake, Trash2, Pencil } from 'lucide-react';
+import { ConsignadosPanel } from '@/components/convenios/ConsignadosPanel';
 import { validateTablePayload } from '@/schemas/validate';
 import { safeErrorMessage } from '@/utils/safeError';
 
@@ -218,6 +219,7 @@ export default function ConveniosPage() {
           <TabsList className="mb-4">
             <TabsTrigger value="convenios">Convênios</TabsTrigger>
             <TabsTrigger value="colaboradores">Colaboradores Vinculados</TabsTrigger>
+            <TabsTrigger value="consignados">Consignados</TabsTrigger>
           </TabsList>
 
           <TabsContent value="convenios">
@@ -484,6 +486,14 @@ export default function ConveniosPage() {
                 )}
               </CardContent>
             </Card>
+          </TabsContent>
+
+          <TabsContent value="consignados">
+            {empresaAtual ? (
+              <ConsignadosPanel empresaId={empresaAtual.id} podeGerir={podeGerir} />
+            ) : (
+              <p className="text-sm text-muted-foreground">Selecione uma empresa para ver os consignados.</p>
+            )}
           </TabsContent>
         </Tabs>
         <AlertDialog open={!!excluirAlvo} onOpenChange={(v) => !v && setExcluirAlvo(null)}>
