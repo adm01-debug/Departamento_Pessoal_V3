@@ -1,4 +1,4 @@
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { TurmasPainel } from '../TurmasPainel';
@@ -214,5 +214,31 @@ describe('TurmasPainel — B-01 — agenda acompanha os filtros', () => {
     const dialogo = await screen.findByRole('dialog');
     expect(dialogo).toHaveTextContent('Liderança e Gestão de Equipes');
     expect(dialogo).toHaveTextContent('15/09/2026');
+  });
+  it('encaminha a turma do detalhe para a edição e fecha o detalhe', async () => {
+    const editar = vi.fn();
+    const instancias: TurmaRegistro[] = [
+      { id: 'a', curso_id: 'c2', data_inicio: '2026-09-15T12:00:00Z', status: 'planejado' },
+      { id: 'b', curso_id: 'c3', data_inicio: '2026-09-15T13:00:00Z', status: 'em_curso' },
+      { id: 'c', curso_id: 'c4', data_inicio: '2026-09-15T14:00:00Z', status: 'planejado' },
+    ];
+    render(
+      <TurmasPainel
+        instancias={instancias}
+        cursos={CURSOS}
+        colaboradores={COLABORADORES}
+        referencia={REFERENCIA}
+        onEditarTurma={editar}
+      />
+    );
+
+    await userEvent.click(screen.getByRole('button', { name: /\+1 outra turma/i }));
+    await waitFor(() => expect(document.querySelectorAll('[data-dia-popover-turma]')).toHaveLength(3));
+    await userEvent.click(document.querySelector('[data-dia-popover-turma="c"]') as HTMLElement);
+
+    await userEvent.click(await screen.findByTestId('editar-turma'));
+
+    expect(editar).toHaveBeenCalledTimes(1);
+    expect(editar.mock.calls[0][0]).toMatchObject({ id: 'c', cursoId: 'c4', hora: '14:00' });
   });
 });
