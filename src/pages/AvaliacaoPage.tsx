@@ -11,7 +11,7 @@ import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
-import { Target, Users, TrendingUp, LayoutGrid, History, BarChart2, Calendar, Trash2 } from 'lucide-react';
+import { Target, Users, TrendingUp, LayoutGrid, History, BarChart2, Calendar, Trash2, Award } from 'lucide-react';
 import {
   AlertDialog,
   AlertDialogAction,
@@ -62,6 +62,7 @@ import {
   type ChaveIdempotente,
 } from '@/components/avaliacao/criacaoFeedback';
 import { PerformanceAuditTimeline } from '@/components/avaliacao/PerformanceAuditTimeline';
+import { CompetenciasTab } from '@/components/avaliacao/CompetenciasTab';
 import { EntradaPresenca } from '@/components/avaliacao/entradaCards';
 import { FeedbacksTab } from '@/components/avaliacao/FeedbacksTab';
 import { OrigemHomologacao } from '@/components/avaliacao/OrigemHomologacao';
@@ -93,6 +94,7 @@ const ABAS = [
   { valor: 'feedbacks', rotulo: 'Feedbacks', icone: Users },
   { valor: 'pdis', rotulo: 'PDI', icone: TrendingUp },
   { valor: 'ninebox', rotulo: 'Nine-Box', icone: LayoutGrid },
+  { valor: 'competencias', rotulo: 'Competências', icone: Award },
   { valor: 'auditoria', rotulo: 'Auditoria', icone: History },
 ] as const;
 
@@ -1187,7 +1189,7 @@ export default function AvaliacaoPage() {
                   onValueChange={setTab}
                   containerClassName="h-11 w-full rounded-xl border border-border/30 bg-card/50 p-1 overflow-x-auto lg:min-w-0 lg:flex-1 lg:overflow-visible"
                   highlightClassName="rounded-lg bg-background shadow-xs"
-                  listClassName="flex h-full w-full items-center justify-start gap-1 text-muted-foreground lg:grid lg:grid-cols-6"
+                  listClassName="flex h-full w-full items-center justify-start gap-1 text-muted-foreground lg:grid lg:grid-cols-7"
                 >
                   {ABAS.map(({ valor, rotulo, icone: Icone }) => (
                     <AnimatedTabsTrigger key={valor} value={valor} className={CLASSE_ABA}>
@@ -1586,6 +1588,12 @@ export default function AvaliacaoPage() {
                 aprovacoesGestor={aprovacoesEfetivas}
                 consolidacoes={consolidacoes}
               />
+            </TabsContent>
+
+            <TabsContent value="competencias" className="space-y-6">
+              {/* Cadastro de `competencias_config`: o serviço existia sem tela
+                  (0 linhas em produção) e é a régua da avaliação. */}
+              <CompetenciasTab empresaId={empresaAtual?.id} />
             </TabsContent>
 
             <TabsContent value="auditoria" className="space-y-6">
