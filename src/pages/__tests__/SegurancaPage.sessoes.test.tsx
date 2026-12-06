@@ -10,7 +10,9 @@ const { signOutOutrasSessoes, toastSuccess, toastError } = vi.hoisted(() => ({
   toastError: vi.fn(),
 }));
 
-vi.mock('@/contexts/AuthContext', () => ({ useAuth: () => ({ signOutOutrasSessoes }) }));
+vi.mock('@/contexts/AuthContext', () => ({
+  useAuth: () => ({ signOutOutrasSessoes, user: { id: 'user-1' } }),
+}));
 vi.mock('@/contexts/EmpresaContext', () => ({ useEmpresa: () => ({ empresaAtualId: 'emp-1' }) }));
 vi.mock('sonner', () => ({ toast: { success: toastSuccess, error: toastError } }));
 vi.mock('@/components/seguranca/PolicyAuditPanel', () => ({ PolicyAuditPanel: () => null }));
@@ -33,6 +35,22 @@ const renderPage = () =>
     </QueryClientProvider>
   );
 
+const { listaSessoes } = vi.hoisted(() => ({ listaSessoes: vi.fn() }));
+
+vi.mock('@/integrations/supabase/client', () => ({
+  supabase: {
+    from: (tabela: string) => {
+      const cadeia = {
+        select: () => cadeia,
+        eq: () => cadeia,
+        order: () => cadeia,
+        limit: () => (tabela === 'user_sessions' ? listaSessoes() : Promise.resolve({ data: [], error: null })),
+      };
+      return cadeia;
+    },
+  },
+}));
+
 vi.mock('@/services/securityService', () => ({
   securityService: {
     listAlerts: vi.fn().mockResolvedValue([]),
@@ -54,6 +72,18 @@ describe('SegurancaPage — sessões em outros dispositivos (seguranca--0056)', 
 
     await waitFor(() => expect(signOutOutrasSessoes).toHaveBeenCalledTimes(1));
     await waitFor(() => expect(toastSuccess).toHaveBeenCalled());
+  });
+
+  it('lista as sessões ativas do usuário (seguranca--0081)', async () => {
+    listaSessoes.mockResolvedValue({
+      data: [{ id: 's1', user_agent: 'Chrome no Windows', ip_address: '203.0.113.7', last_activity: null }],
+      error: null,
+    });
+    renderPage();
+
+    const lista = await screen.findByLabelText('Sessões ativas');
+    expect(lista).toHaveTextContent('Chrome no Windows');
+    expect(lista).toHaveTextContent('203.0.113.7');
   });
 
   it('avisa quando a operação falha', async () => {
