@@ -17,9 +17,13 @@ export const feriadoService = {
   /** Feriados da empresa somados aos nacionais, em ordem de data. */
   async listar(empresaId: string | null): Promise<Feriado[]> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    const { data, error } = await supabase.from('feriados').select('*').order('data');
+    const { data, error } = await supabase
+      .from('feriados')
+      .select('*')
+      .or(`empresa_id.eq.${empresaId},empresa_id.is.null`)
+      .order('data');
     if (error) throw error;
-    return (data ?? []).filter(ehDoEscopo(empresaId));
+    return data ?? [];
   },
 
   /** Só as datas do período, para DSR/calendário. `empresaId` nulo = só nacionais. */

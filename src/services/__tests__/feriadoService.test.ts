@@ -9,6 +9,7 @@ function chain(result: { data?: unknown; error?: unknown }) {
   const c: Record<string, unknown> = {
     select: () => c,
     order: () => c,
+    or: () => c,
     gte: () => c,
     lte: () => c,
     eq: () => c,
@@ -26,17 +27,18 @@ describe('feriadoService', () => {
     mockFrom.mockReturnValue(chain({ error: null }));
   });
 
-  it('listar devolve os feriados próprios e os nacionais, ignorando os de outra empresa', async () => {
-    mockFrom.mockReturnValueOnce(
-      chain({
-        data: [
-          { id: '1', data: '2026-01-01', empresa_id: null },
-          { id: '2', data: '2026-02-17', empresa_id: 'emp-1' },
-          { id: '3', data: '2026-03-01', empresa_id: 'emp-2' },
-        ],
-      })
-    );
+  it('listar filtra no banco por próprios + nacionais e não devolve os de outra empresa', async () => {
+    const c = chain({
+      data: [
+        { id: '1', data: '2026-01-01', empresa_id: null },
+        { id: '2', data: '2026-02-17', empresa_id: 'emp-1' },
+      ],
+    });
+    const orSpy = vi.fn(() => c);
+    (c as Record<string, unknown>).or = orSpy;
+    mockFrom.mockReturnValueOnce(c);
     const r = await feriadoService.listar('emp-1');
+    expect(orSpy).toHaveBeenCalledWith('empresa_id.eq.emp-1,empresa_id.is.null');
     expect(r.map((f) => f.id)).toEqual(['1', '2']);
   });
 

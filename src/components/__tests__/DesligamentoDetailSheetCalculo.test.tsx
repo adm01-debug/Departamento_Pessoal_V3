@@ -343,7 +343,13 @@ describe('DesligamentoDetailSheet — pagamento da rescisão', () => {
     const user = userEvent.setup();
     render(
       <DesligamentoDetailSheet
-        desligamento={registro({ status: 'homologado', etapa: 'pagamento', valor_liquido: 5000 })}
+        desligamento={registro({
+          status: 'homologado',
+          etapa: 'pagamento',
+          valor_liquido: 5000,
+          assinado_empresa: true,
+          assinado_colaborador: true,
+        })}
         open
         onClose={vi.fn()}
       />
