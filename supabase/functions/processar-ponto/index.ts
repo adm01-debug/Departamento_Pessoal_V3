@@ -13,8 +13,21 @@ import { mustWrite } from '../_shared/db-write.ts';
 import { acaoBancoHoras, ErroBancoHoras } from './banco-horas.ts';
 import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { ehDataISO } from '../_shared/timestamp.ts';
+import { paginar } from '../_shared/paginar.ts';
 import { apurarDia, fmt, minutosNoturnos, timeToMin } from './logica.ts';
+import { cabeProximoBloco, diaInicial as calcularDiaInicial, filaDoDia } from './fatiamento.ts';
 import type { BatidaDia, JornadaDia, ResultadoDia } from './logica.ts';
+
+// QA-239 (ER-06): o lote rodava dia × colaborador em série numa única
+// invocação — ~15.500 consultas com 100 colaboradores em 31 dias, estourando o
+// tempo limite e deixando a apuração gravada pela metade sem dizer onde parou.
+// Agora cada invocação faz no máximo CHUNK_SIZE pares (dia, colaborador) e
+// devolve `proximo` para o chamador retomar dali.
+const CHUNK_SIZE = 200;
+// Tetos de concorrência: `Promise.all` sem limite troca estouro de tempo por
+// esgotamento do pool de conexões.
+const CONCORRENCIA_COLABORADOR = 5;
+const CONCORRENCIA_DIA = 2;
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -233,6 +246,11 @@ serve(async (req) => {
     // {empresaId, dataInicio, dataFim} (botão "Processar Servidor").
     const { colaboradorId, empresaId, data: dataRegistro, dataInicio, dataFim } = body ?? {};
     const lote = !colaboradorId && dataInicio && dataFim;
+    // QA-239: retomada do lote. `cursor` = último colaborador_id já processado
+    // no dia `dataRef`; `dataRef` = dia onde a fatia anterior parou. Ausentes na
+    // primeira invocação (comportamento antigo quando tudo cabe numa fatia).
+    const cursor = typeof body?.cursor === 'string' && UUID_RE.test(body.cursor) ? body.cursor : null;
+    const dataRetomada = typeof body?.dataRef === 'string' && ehDataISO(body.dataRef) ? body.dataRef : null;
     // QA-206: data solta chegava ao `new Date(`<valor>T00:00:00`)` e ao filtro de
     // dias — valor não-ISO virava `Invalid Date` e o lote respondia 500 em vez de
     // 400. Validar o formato aqui devolve recusa clara.
@@ -550,21 +568,51 @@ serve(async (req) => {
           await failIdempotency(supabase, idem.id);
           return createErrorResponse('Período inválido (máx. 31 dias)', 400, 'BAD_REQUEST', undefined, req);
         }
+        const dataDoDia = (d: number): string => {
+          const dt = new Date(ini.getTime() + d * 86400000);
+          return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        };
+        // QA-239: dia inicial = o que a fatia anterior indicou, senão o começo
+        // do período. Só aceita um dia dentro do período pedido.
+        const diaInicial = calcularDiaInicial(dataInicio, dataRetomada, dias);
 
-        const { data: colabs, error: cErr } = await supabase
-          .from('colaboradores')
-          .select('id')
-          .eq('empresa_id', empresaId)
-          .eq('status', 'ativo');
-        if (cErr) throw cErr;
+        const colabs = await paginar<{ id: string }>(
+          (inicio, limite) =>
+            supabase
+              .from('colaboradores')
+              .select('id')
+              .eq('empresa_id', empresaId)
+              .eq('status', 'ativo')
+              .order('id')
+              .range(inicio, limite),
+          'colaboradores do lote de ponto',
+        );
 
         const diasProcessados: Array<Record<string, unknown>> = [];
-        for (let d = 0; d < dias; d++) {
-          const dt = new Date(ini.getTime() + d * 86400000);
-          const dataRef = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-          for (const c of colabs ?? []) {
-            const r = await processarColaboradorDia(c.id, dataRef);
-            if (r.status !== 'sem_registro') diasProcessados.push(r);
+        let paresFeitos = 0;
+        let proximo: { dataRef: string; cursor: string } | null = null;
+
+        for (let d = diaInicial; d < dias && !proximo; d++) {
+          const dataRef = dataDoDia(d);
+          // Retomada no meio do dia: só os colaboradores depois do cursor.
+          const fila = filaDoDia(colabs, d === diaInicial, cursor);
+          let i = 0;
+          while (i < fila.length) {
+            const loteAtual = fila.slice(i, i + CONCORRENCIA_COLABORADOR);
+            // Chega à fronteira da fatia com trabalho feito → para aqui e devolve
+            // o par (dia, cursor) para a próxima invocação retomar neste ponto.
+            if (!cabeProximoBloco(paresFeitos, loteAtual.length, CHUNK_SIZE)) {
+              proximo = { dataRef, cursor: fila[i - 1].id };
+              break;
+            }
+            const resultados = await Promise.all(
+              loteAtual.map((c) => processarColaboradorDia(c.id, dataRef)),
+            );
+            for (const r of resultados) {
+              if (r.status !== 'sem_registro') diasProcessados.push(r);
+            }
+            paresFeitos += loteAtual.length;
+            i += CONCORRENCIA_COLABORADOR;
           }
         }
 
@@ -573,9 +621,12 @@ serve(async (req) => {
           mode: 'lote',
           data_inicio: dataInicio,
           data_fim: dataFim,
-          colaboradores: colabs?.length ?? 0,
+          colaboradores: colabs.length,
           dias_processados: diasProcessados.length,
-          integrity_hash: await integrityHash({ empresaId, dataInicio, dataFim, dias: diasProcessados.length }),
+          pares_processados: paresFeitos,
+          concluido: proximo === null,
+          ...(proximo ? { proximo } : {}),
+          integrity_hash: await integrityHash({ empresaId, dataInicio, dataFim, dias: diasProcessados.length, pares: paresFeitos }),
         };
       } else {
         const dataRef = dataRegistro || hojeISO;
