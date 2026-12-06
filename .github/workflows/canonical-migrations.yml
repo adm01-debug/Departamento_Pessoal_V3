@@ -486,6 +486,8 @@ jobs:
                       20261205090000_pdi_progresso.sql \
                       20261205091000_medida_ciencia_ip_do_gateway.sql \
                       20261205100000_indices_fks_sem_indice.sql \
+                      20261205100100_drop_indices_duplicados_ponto.sql \
+                      20261205100200_drop_indices_duplicados_folha.sql \
                       20261205100300_drop_indices_duplicados_cadastro.sql
           do
             version="${migration%%_*}"
