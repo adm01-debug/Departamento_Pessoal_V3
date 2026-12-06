@@ -10,6 +10,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Spinner } from '@/components/ui/spinner';
 import { securityService } from '@/services/securityService';
+import { supabase } from '@/integrations/supabase/client';
 import { PolicyAuditPanel } from '@/components/seguranca/PolicyAuditPanel';
 import { useEmpresa } from '@/contexts/EmpresaContext';
 import { useAuth } from '@/contexts/AuthContext';
@@ -47,6 +48,26 @@ export default function SegurancaPage() {
   const [activeTab, setActiveTab] = useState('overview');
   const { signOutOutrasSessoes } = useAuth();
   const [encerrandoOutras, setEncerrandoOutras] = useState(false);
+  // seguranca--0081: listar as sessões ativas do próprio usuário
+  const { user } = useAuth();
+  const { data: sessoesAtivas = [] } = useQuery({
+    queryKey: ['user_sessions', user?.id],
+    enabled: !!user?.id,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('user_sessions')
+        .select('id, ip_address, user_agent, last_activity, created_at')
+        .eq('user_id', user!.id)
+        .eq('is_active', true)
+        .order('last_activity', { ascending: false })
+        .limit(10);
+      if (error) {
+        if (error.code === '42P01') return [];
+        throw error;
+      }
+      return data ?? [];
+    },
+  });
 
   // Chaves com o id da empresa: sem o discriminador o cache servia a tela de
   // uma empresa com os alertas/IPs tentativas da anterior.
@@ -269,6 +290,28 @@ export default function SegurancaPage() {
                     Sair dos outros dispositivos
                   </Button>
                 </CardContent>
+                {sessoesAtivas.length > 0 && (
+                  <CardContent className="pt-0">
+                    <ul className="space-y-2" aria-label="Sessões ativas">
+                      {sessoesAtivas.map((sessao) => (
+                        <li
+                          key={sessao.id}
+                          className="flex flex-col gap-1 rounded-lg border border-border/20 px-3 py-2 text-xs font-body sm:flex-row sm:items-center sm:justify-between"
+                        >
+                          <span className="truncate text-muted-foreground">
+                            {sessao.user_agent || 'Dispositivo desconhecido'}
+                          </span>
+                          <span className="shrink-0 text-muted-foreground">
+                            {sessao.ip_address || 'IP não registrado'} ·{' '}
+                            {sessao.last_activity
+                              ? new Date(sessao.last_activity).toLocaleString('pt-BR')
+                              : 'sem atividade registrada'}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                )}
               </Card>
 
               <Card className="border-border/30 shadow-none">
