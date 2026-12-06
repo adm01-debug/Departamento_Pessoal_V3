@@ -123,3 +123,30 @@ describe('useServerValidation', () => {
     expect(handled).toBe(false);
   });
 });
+
+describe('useServerValidation — erro de edge function', () => {
+  beforeEach(() => vi.clearAllMocks());
+
+  it('mapeia 422 de FunctionsHttpError para setError de cada campo', () => {
+    const { result } = renderHook(() => useServerValidation());
+    const setError = vi.fn();
+    const err = new Error('Edge Function returned a non-2xx status code');
+    Object.assign(err, {
+      context: {
+        status: 422,
+        body: JSON.stringify({
+          error: { code: 'VALIDATION_ERROR', message: 'Dados inválidos', fields: [{ field: 'nome', message: 'obrigatório' }] },
+        }),
+      },
+    });
+    expect(result.current.handleServerError(err, setError as never)).toBe(true);
+    expect(setError).toHaveBeenCalledWith('nome', { type: 'server', message: 'obrigatório' });
+  });
+
+  it('trata 504 pelo status do context', () => {
+    const { result } = renderHook(() => useServerValidation());
+    const err = Object.assign(new Error('x'), { context: { status: 504, body: '' } });
+    expect(result.current.handleServerError(err)).toBe(true);
+    expect(toast.error).toHaveBeenCalledWith(expect.stringMatching(/demorou muito/i));
+  });
+});

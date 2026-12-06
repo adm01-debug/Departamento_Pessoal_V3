@@ -52,3 +52,27 @@ describe('safeErrorMessage', () => {
     expect(safeErrorMessage('simple string error', 'fallback')).toBe('simple string error');
   });
 });
+
+describe('safeErrorMessage — corpo de erro de edge function (ui-ux-desi-0004)', () => {
+  it('lê a mensagem real embutida em context.body de FunctionsHttpError', () => {
+    const err = new Error('Edge Function returned a non-2xx status code');
+    Object.assign(err, {
+      context: { status: 422, body: JSON.stringify({ error: { code: 'VALIDATION_ERROR', message: 'Competência inválida' } }) },
+    });
+    expect(safeErrorMessage(err)).toBe('Competência inválida');
+  });
+
+  it('lê o corpo quando context.body já vem parseado', () => {
+    const err = new Error('Edge Function returned a non-2xx status code');
+    Object.assign(err, { context: { status: 400, body: { error: { message: 'Empresa sem colaboradores ativos' } } } });
+    expect(safeErrorMessage(err)).toBe('Empresa sem colaboradores ativos');
+  });
+
+  it('não vaza corpo interno do banco', () => {
+    const err = new Error('Edge Function returned a non-2xx status code');
+    Object.assign(err, {
+      context: { status: 500, body: JSON.stringify({ error: { message: 'violates foreign key constraint "fk_x"' } }) },
+    });
+    expect(safeErrorMessage(err, 'Falha ao calcular')).toBe('Falha ao calcular');
+  });
+});
