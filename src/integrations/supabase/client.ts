@@ -4,9 +4,25 @@ import { toast } from 'sonner';
 import type { Database } from './types';
 import { brokeredPreviewStorage } from './previewAuthStorage';
 import { secureJsonParse } from '@/utils/secureJson';
-import { loggerService } from '@/services/loggerService';
 import { withTraceId } from '@/lib/tracing';
 import { csrfHeaders } from '@/lib/csrf';
+
+// Item outros-0451: o import estatico de `loggerService` fechava ciclo de
+// runtime (loggerService importa `supabase` daqui). O import dinamico resolve o
+// modulo so no instante do log — que e caminho de erro, nao de hot path — e o
+// `.catch` garante que falha de log nunca esconde o erro original.
+const logSeguro = {
+  error: (msg: string, ctx?: Record<string, unknown>, err?: Error) => {
+    void import('@/services/loggerService')
+      .then(({ loggerService }) => loggerService.error(msg, ctx, err))
+      .catch(() => undefined);
+  },
+  warn: (msg: string, ctx?: Record<string, unknown>) => {
+    void import('@/services/loggerService')
+      .then(({ loggerService }) => loggerService.warn(msg, ctx))
+      .catch(() => undefined);
+  },
+};
 
 // Projeto ativo: variáveis de ambiente são obrigatórias (P0-008).
 // Chave canônica única: VITE_SUPABASE_PUBLISHABLE_KEY (sem fallback legado).
@@ -233,7 +249,7 @@ const callBridge = async <T = unknown>(
       const rawErr = json.error;
       const errorMsg =
         typeof rawErr === 'string' ? rawErr : (rawErr?.message ?? rawErr?.code ?? `Erro HTTP ${res.status}`);
-      loggerService.error('BRIDGE_SCHEMA_ERROR', { action, target, errorMsg });
+      logSeguro.error('BRIDGE_SCHEMA_ERROR', { action, target, errorMsg });
 
       // Erros de função/tabela/coluna ausente NÃO devem poluir a UI com toast.
       // Apenas propagamos o erro para quem chamou tratar (ou ignorar).
@@ -251,7 +267,7 @@ const callBridge = async <T = unknown>(
     if (payload.single || payload.maybeSingle) data = Array.isArray(data) ? ((data as unknown[])[0] ?? null) : data;
 
     if (json.duration_ms && json.duration_ms > 1000) {
-      loggerService.warn(`[BRIDGE_SLOW_QUERY] ${action} em ${target} demorou ${json.duration_ms}ms`, {
+      logSeguro.warn(`[BRIDGE_SLOW_QUERY] ${action} em ${target} demorou ${json.duration_ms}ms`, {
         action,
         target,
         duration_ms: json.duration_ms,
@@ -267,7 +283,7 @@ const callBridge = async <T = unknown>(
         ? err.message
         : 'Erro desconhecido';
 
-    loggerService.error('BRIDGE_FATAL_ERROR', { isNetworkError }, err instanceof Error ? err : undefined);
+    logSeguro.error('BRIDGE_FATAL_ERROR', { isNetworkError }, err instanceof Error ? err : undefined);
 
     if (isNetworkError) {
       toast.error(errorMsg, { duration: 5000 });
