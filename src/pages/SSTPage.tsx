@@ -23,6 +23,7 @@ import {
   SSTRiscosTab,
   SSTNRsTab,
   SSTIncidentesTab,
+  SSTDocumentosTecnicosTab,
 } from '@/components/sst';
 import { GerarPgrButton } from '@/components/sst/GerarPgrButton';
 import { GerarLtcatOsButton } from '@/components/sst/GerarLtcatOsButton';
@@ -261,6 +262,9 @@ export default function SSTPage() {
             <TabsTrigger value="nrs" className="rounded-lg font-body">
               📑 NRs
             </TabsTrigger>
+            <TabsTrigger value="documentos" className="rounded-lg font-body">
+              📄 OS e LTCAT
+            </TabsTrigger>
             <TabsTrigger value="incidentes" className="rounded-lg font-body">
               🚨 Incidentes
             </TabsTrigger>
@@ -284,6 +288,9 @@ export default function SSTPage() {
           </TabsContent>
           <TabsContent value="nrs">
             <SSTNRsTab />
+          </TabsContent>
+          <TabsContent value="documentos">
+            <SSTDocumentosTecnicosTab />
           </TabsContent>
           <TabsContent value="incidentes">
             <SSTIncidentesTab />
