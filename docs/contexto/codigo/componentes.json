@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 745,
+ "total": 746,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -5185,6 +5185,20 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/lgpd/AlertasPiiPanel.tsx",
+   "exports": [
+    "AlertasPiiPanel"
+   ],
+   "export_default": null,
+   "linhas": 122,
+   "dominio": "components/lgpd",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/lgpd/RetencaoLogsPanel.tsx",
    "exports": [
     "RetencaoLogsPanel"
@@ -8906,7 +8920,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 259,
+   "usado_por": 260,
    "orfao": false
   },
   {
@@ -8956,7 +8970,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 315,
+   "usado_por": 316,
    "orfao": false
   },
   {
@@ -9278,7 +9292,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 18,
+   "usado_por": 19,
    "orfao": false
   },
   {
@@ -9749,7 +9763,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 131,
+   "usado_por": 132,
    "orfao": false
   },
   {
@@ -9827,7 +9841,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 130,
+   "usado_por": 131,
    "orfao": false
   },
   {
@@ -11412,7 +11426,7 @@
     "LGPDPage"
    ],
    "export_default": "LGPDPage",
-   "linhas": 637,
+   "linhas": 648,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",

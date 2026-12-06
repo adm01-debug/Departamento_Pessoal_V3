@@ -3318,6 +3318,7 @@
    "arquivo": "src/services/edgeFunctionsService.ts",
    "camada": "services",
    "exports": [
+    "AlertaPii",
     "BloqueioLogin",
     "CnabRemessaResult",
     "EdgeFunctionInvokeError",
@@ -3332,7 +3333,7 @@
     "mensagemPagamento"
    ],
    "export_default": null,
-   "linhas": 640,
+   "linhas": 667,
    "tabelas": [],
    "rpcs": [],
    "edges": [
@@ -3341,6 +3342,7 @@
     "admin-usuarios",
     "alertas-dp",
     "assinaturaDigital",
+    "auditoria",
     "backup-automatico",
     "cache",
     "calcular-ferias",
@@ -3372,12 +3374,13 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 21,
+   "usado_por": 22,
    "usado_por_modulos": [
     "components/convenios",
     "components/dashboard",
     "components/folha",
     "components/layout",
+    "components/lgpd",
     "components/obrigacoes",
     "components/settings",
     "components/usuarios",
@@ -6474,7 +6477,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 48,
+   "usado_por": 49,
    "usado_por_modulos": [
     "components/admissoes",
     "components/afastamentos",
@@ -6484,6 +6487,7 @@
     "components/esocial",
     "components/folha",
     "components/horas-extras",
+    "components/lgpd",
     "components/premiacoes",
     "components/recrutamento",
     "components/seguranca",

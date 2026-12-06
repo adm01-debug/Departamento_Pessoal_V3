@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f17d509f16` · branch `main` · 2026-12-06 12:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e2bf37e985` · branch `main` · 2026-12-06 12:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2399,9 +2399,13 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```ts
   { entidade: z.string().max(64).regex(/^[a-z0-9_]+$/).optional(), data_inicio: z.string().datetime().optional(), data_fim: z.string().datetime().optional(), limit: z.number().int().min(1).max(500).optional().default(100), }
   ```
+- **AlertasPiiSchema** (`supabase/functions/auditoria/index.ts`, z.object, encadeia optional):
+  ```ts
+  { limit: z.number().int().min(1).max(200).optional().default(50), }
+  ```
 - **BodySchema** (`supabase/functions/auditoria/index.ts`, z.discriminatedUnion):
   ```ts
-  'action', [ z.object({ action: z.literal('registrar'), empresaId: z.string().uuid(), data: DadosSchema }), z.object({ action: z.literal('listar'), empresaId: z.string().uuid(), data: ListarSchema }), z.object({ action: z.literal('resumo'), empresaId: z.string().uuid() }), ]
+  'action', [ z.object({ action: z.literal('registrar'), empresaId: z.string().uuid(), data: DadosSchema }), z.object({ action: z.literal('listar'), empresaId: z.string().uuid(), data: ListarSchema }), z.object({ action: z.literal('resumo'), empresaId: z.string().uuid() }), z.object({ action: z.literal('alertas_pii'), empresaId: z.string().uuid(), data: AlertasPiiSchema }), ]
   ```
 - **BodySchema** (`supabase/functions/auth-gov-br/index.ts`, z.discriminatedUnion):
   ```ts
@@ -5929,7 +5933,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11637 testes em 989 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11645 testes em 990 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6233,7 +6237,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
 | `src/utils/__tests__/rescisaoPDF.test.ts` | 12 | gerarPDFRescisao · carimba data, motor e assinatura do cálculo no TRCT · declara motor e assinatura ausentes em vez de omitir o carimbo · creates a jsPDF instance and saves the PDF … |
 | `src/utils/importacao/__tests__/excelDownload.test.ts` | 12 | XLSX_MIME · is the correct OOXML MIME type · downloadWorkbook · calls writeBuffer and creates object URL … |
-| … +689 linhas — lista completa em `context.json` | | |
+| … +690 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6242,6 +6246,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `close` | `public/sw-custom.js` |
 | `assinar` | `supabase/functions/assinaturaDigital/index.ts` |
 | `verificar` | `supabase/functions/assinaturaDigital/index.ts` |
+| `alertas_pii` | `supabase/functions/auditoria/index.ts` |
 | `listar` | `supabase/functions/auditoria/index.ts` |
 | `registrar` | `supabase/functions/auditoria/index.ts` |
 | `callback` | `supabase/functions/auth-gov-br/index.ts` |

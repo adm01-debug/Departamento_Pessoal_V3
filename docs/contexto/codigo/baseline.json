@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "f17d509f1621b78d40e78d1dc4b85bc9898f17e6",
+  "commit": "e2bf37e98597792bf9e0c04702d6b6c1a6171844",
   "branch": "main",
-  "data_commit": "2026-12-06T09:16:56-03:00",
+  "data_commit": "2026-12-06T09:35:07-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "e2bf37e",
+    "data": "2026-12-06",
+    "assunto": "feat: aba de alertas de acesso a PII no painel LGPD (#1025)"
+   },
    {
     "sha": "f17d509",
     "data": "2026-12-06",
@@ -126,14 +131,9 @@
     "sha": "f5a3ce8",
     "data": "2026-12-05",
     "assunto": "perf(ponto): SHA-256 e AES nativos no lugar do crypto-js (resgate da perf-webcrypto-ponto) (#975)"
-   },
-   {
-    "sha": "84fc79f",
-    "data": "2026-12-05",
-    "assunto": "test(colaborador): resgata os testes de DadosPessoaisTab e SSTResumoTab da branch muri (#985)"
    }
   ],
-  "arquivos_mudados_7d": 1202,
+  "arquivos_mudados_7d": 1205,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -246,6 +246,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/services/edgeFunctionsService.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 7
    },
@@ -259,10 +263,6 @@
    },
    {
     "arquivo": "src/pages/PontoKioskPage.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 7
    },
    {
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4909,
-  "arquivos_codigo": 2777,
-  "linhas_codigo": 543781,
+  "arquivos_total": 4911,
+  "arquivos_codigo": 2779,
+  "linhas_codigo": 544070,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 95,
-  "componentes": 745,
+  "componentes": 746,
   "hooks": 140,
   "edge_functions": 71,
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1036,
+  "testes": 1037,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1287,8 +1287,8 @@
    "linhas": 2484
   },
   "src/components": {
-   "arquivos": 1262,
-   "linhas": 244845
+   "arquivos": 1264,
+   "linhas": 245060
   },
   "src/constants": {
    "arquivos": 7,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 165,
-   "linhas": 56514
+   "linhas": 56525
   },
   "src/providers": {
    "arquivos": 6,
@@ -1336,7 +1336,7 @@
   },
   "src/services": {
    "arquivos": 229,
-   "linhas": 47984
+   "linhas": 48011
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1368,7 +1368,7 @@
   },
   "supabase/functions": {
    "arquivos": 259,
-   "linhas": 34980
+   "linhas": 35016
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1717,7 +1717,6 @@
   ],
   "edges_orfas": [
    "assistente-ia",
-   "auditoria",
    "backup",
    "folha-metrics",
    "integracao",

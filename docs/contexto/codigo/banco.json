@@ -45154,10 +45154,12 @@
    "fks": [],
    "criada_em": "20260830000002_plano100_e036_pii_access_logs.sql",
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "auditoria"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "pii_access_logs": {
    "colunas": {
@@ -49647,6 +49649,7 @@
    },
    "usada_no_front": 5,
    "usada_em_edges": [
+    "auditoria",
     "auth-gov-br"
    ],
    "triggers": [

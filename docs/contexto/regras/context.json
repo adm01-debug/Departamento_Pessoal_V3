@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "f17d509f1621b78d40e78d1dc4b85bc9898f17e6",
+  "sha": "e2bf37e98597792bf9e0c04702d6b6c1a6171844",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 12:19 UTC",
-  "files_total": 4923,
-  "code_files": 4229,
-  "code_lines": 626722
+  "generated_at": "2026-12-06 12:37 UTC",
+  "files_total": 4925,
+  "code_files": 4231,
+  "code_lines": 627011
  },
  "version": "1.3.2",
- "facts_hash": "5aef395dc2a8a595",
+ "facts_hash": "b7d55a8ce5c87f38",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,7 +389,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1454,
-   ".tsx": 1246,
+   ".tsx": 1248,
    ".ts": 1228,
    ".mjs": 269,
    ".js": 15,
@@ -98224,7 +98224,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 224
+    "deps_count": 228
    },
    {
     "path": "",
@@ -102864,7 +102864,9 @@
     ],
     "auth": "service_role (ignora RLS) + valida JWT do usuário",
     "tables": [
-     "auditoria"
+     "auditoria",
+     "pii_access_alerts",
+     "profiles"
     ],
     "env": [
      "SUPABASE_ANON_KEY",
@@ -102877,6 +102879,7 @@
     "errors": [],
     "side_effects": [],
     "webhook_events": [
+     "alertas_pii",
      "listar",
      "registrar"
     ],
@@ -105798,7 +105801,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1262,
+  "components_count": 1264,
   "hooks": [
    {
     "name": "useContacts",
@@ -107579,8 +107582,8 @@
   },
   {
    "module": "src/components",
-   "files": 1262,
-   "lines": 244845,
+   "files": 1264,
+   "lines": 245060,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108350,7 +108353,7 @@
   {
    "module": "src/pages",
    "files": 165,
-   "lines": 56514,
+   "lines": 56525,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -108732,7 +108735,7 @@
   {
    "module": "src/services",
    "files": 229,
-   "lines": 47984,
+   "lines": 48011,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -109447,7 +109450,7 @@
   {
    "module": "supabase/functions",
    "files": 259,
-   "lines": 34980,
+   "lines": 35016,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -109522,6 +109525,7 @@
     "parametros_sistema",
     "pensoes",
     "periodos_aquisitivos",
+    "pii_access_alerts",
     "pii_access_logs",
     "pix_itens",
     "pix_lotes",
@@ -112233,6 +112237,11 @@
      "src/services/pesquisaService.ts"
     ]
    },
+   "pii_access_alerts": {
+    "select": [
+     "supabase/functions/auditoria/index.ts"
+    ]
+   },
    "pii_access_logs": {
     "insert": [
      "supabase/functions/gerar-aej/index.ts",
@@ -112444,6 +112453,7 @@
      "src/pages/PerfilPage.tsx",
      "src/pages/PortalPage.tsx",
      "src/services/onboardingJornadaService.ts",
+     "supabase/functions/auditoria/index.ts",
      "supabase/functions/auth-gov-br/index.ts",
      "supabase/migrations/20261005140000_admin_list_profiles_rpc.sql"
     ]
@@ -114568,6 +114578,16 @@
     "colaborador_id",
     "id",
     "pesquisa_id"
+   ],
+   "pii_access_alerts": [
+    "acao",
+    "created_at",
+    "empresa_id",
+    "id",
+    "janela",
+    "tabela",
+    "total_registros",
+    "user_id"
    ],
    "pix_itens": [
     "id",
@@ -117825,7 +117845,6 @@
    "pdis",
    "permissao_perfis",
    "permissao_recursos",
-   "pii_access_alerts",
    "ponto_ajustes",
    "ponto_auditoria_fraude",
    "ponto_banco_horas",
@@ -118676,9 +118695,19 @@
    },
    {
     "file": "supabase/functions/auditoria/index.ts",
+    "name": "AlertasPiiSchema",
+    "kind": "object",
+    "body": "{ limit: z.number().int().min(1).max(200).optional().default(50), }",
+    "refines": [],
+    "chain": [
+     "optional"
+    ]
+   },
+   {
+    "file": "supabase/functions/auditoria/index.ts",
     "name": "BodySchema",
     "kind": "discriminatedUnion",
-    "body": "'action', [ z.object({ action: z.literal('registrar'), empresaId: z.string().uuid(), data: DadosSchema }), z.object({ action: z.literal('listar'), empresaId: z.string().uuid(), data: ListarSchema }), z.object({ action: z.literal('resumo'), empresaId: z.string().uuid() }), ]",
+    "body": "'action', [ z.object({ action: z.literal('registrar'), empresaId: z.string().uuid(), data: DadosSchema }), z.object({ action: z.literal('listar'), empresaId: z.string().uuid(), data: ListarSchema }), z.object({ action: z.literal('resumo'), empresaId: z.string().uuid() }), z.object({ action: z.literal('alertas_pii'), empresaId: z.string().uuid(), data: AlertasPiiSchema }), ]",
     "refines": [],
     "chain": []
    },
@@ -201974,6 +202003,38 @@
     "name": "mantém o disclosure INLINE que empurra o conteúdo"
    },
    {
+    "file": "src/components/lgpd/__tests__/AlertasPiiPanel.test.tsx",
+    "name": "AlertasPiiPanel"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/AlertasPiiPanel.test.tsx",
+    "name": "lista os alertas da empresa ativa"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/AlertasPiiPanel.test.tsx",
+    "name": "traduz a ação gravada e destaca exportação"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/AlertasPiiPanel.test.tsx",
+    "name": "conta as exportações no resumo"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/AlertasPiiPanel.test.tsx",
+    "name": "cai no user_id quando o perfil não tem nome"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/AlertasPiiPanel.test.tsx",
+    "name": "avisa quando não há alerta"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/AlertasPiiPanel.test.tsx",
+    "name": "mostra estado de erro quando a função falha"
+   },
+   {
+    "file": "src/components/lgpd/__tests__/AlertasPiiPanel.test.tsx",
+    "name": "sem empresa ativa não chama a função"
+   },
+   {
     "file": "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx",
     "name": "formatarPrazo"
    },
@@ -228366,6 +228427,10 @@
    {
     "file": "supabase/functions/assinaturaDigital/index.ts",
     "event": "verificar"
+   },
+   {
+    "file": "supabase/functions/auditoria/index.ts",
+    "event": "alertas_pii"
    },
    {
     "file": "supabase/functions/auditoria/index.ts",
@@ -268763,6 +268828,11 @@
     ]
    },
    {
+    "table": "pii_access_alerts",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": []
+   },
+   {
     "table": "ponto_espelhos_papel",
     "issue": "RLS ligado sem nenhuma política → só service_role acessa",
     "files": [
@@ -268863,6 +268933,7 @@
    "scripts/training-images-local/bootstrap.sql",
    "scripts/training-images-local/edge-http-test.mjs",
    "scripts/training-images-local/rls.test.sql",
+   "src/components/lgpd/AlertasPiiPanel.tsx",
    "src/components/usuarios/BloqueiosLoginCard.tsx",
    "src/hooks/__tests__/useBruteForceProtection.test.ts",
    "src/hooks/useBruteForceProtection.ts",
@@ -287469,6 +287540,11 @@
     "where": [
      "src/services/pcsService.ts"
     ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`pii_access_alerts`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": []
    },
    {
     "kind": "rls",
@@ -317564,6 +317640,14 @@
     "mantém o disclosure INLINE que empurra o conteúdo"
    ]
   },
+  "src/components/lgpd/AlertasPiiPanel.tsx": {
+   "path": "src/components/lgpd/AlertasPiiPanel.tsx",
+   "lines": 122,
+   "exports": [
+    "function AlertasPiiPanel"
+   ],
+   "uses_service_role": true
+  },
   "src/components/lgpd/RetencaoLogsPanel.tsx": {
    "path": "src/components/lgpd/RetencaoLogsPanel.tsx",
    "lines": 278,
@@ -317616,6 +317700,27 @@
      "params": "v: RegraRetencaoValores",
      "body": "if (!Number.isInteger(v.dias)) return 'O prazo precisa ser um número inteiro de dias.'; if (v.dias < 1) return 'O prazo precisa ser de pelo menos 1 dia.'; if (v.dias > DIAS_MAXIMO) return `O prazo não pode passar de ${DIAS_MAXIMO} dias (10 anos).`; if (v.observacao !== null && v.observacao.length > 500) return 'A observação passa de 500 caracteres.'; return null;"
     }
+   ]
+  },
+  "src/components/lgpd/__tests__/AlertasPiiPanel.test.tsx": {
+   "path": "src/components/lgpd/__tests__/AlertasPiiPanel.test.tsx",
+   "lines": 93,
+   "is_test": true,
+   "params": [
+    {
+     "name": "EMPRESA",
+     "value": "'61e7d382-549f-4b17-afa4-4578ebc919f3'"
+    }
+   ],
+   "tests": [
+    "AlertasPiiPanel",
+    "lista os alertas da empresa ativa",
+    "traduz a ação gravada e destaca exportação",
+    "conta as exportações no resumo",
+    "cai no user_id quando o perfil não tem nome",
+    "avisa quando não há alerta",
+    "mostra estado de erro quando a função falha",
+    "sem empresa ativa não chama a função"
    ]
   },
   "src/components/lgpd/__tests__/RetencaoLogsPanel.test.tsx": {
@@ -343758,7 +343863,7 @@
   },
   "src/pages/LGPDPage.tsx": {
    "path": "src/pages/LGPDPage.tsx",
-   "lines": 637,
+   "lines": 648,
    "exports": [
     "function LGPDPage"
    ],
@@ -351449,7 +351554,7 @@
   },
   "src/services/edgeFunctionsService.ts": {
    "path": "src/services/edgeFunctionsService.ts",
-   "lines": 640,
+   "lines": 667,
    "exports": [
     "class EdgeFunctionInvokeError",
     "function isDefinitiveIdempotencyFailure",
@@ -351460,6 +351565,7 @@
     "interface PixLoteCriado",
     "interface PixLoteAprovacao",
     "function mensagemPagamento",
+    "type AlertaPii",
     "type BloqueioLogin",
     "type PerfilConvidavel",
     "const edgeFunctionsService"
@@ -365506,7 +365612,7 @@
   },
   "supabase/functions/auditoria/index.ts": {
    "path": "supabase/functions/auditoria/index.ts",
-   "lines": 163,
+   "lines": 199,
    "tables": [
     {
      "table": "auditoria",
@@ -365514,6 +365620,14 @@
     },
     {
      "table": "auditoria",
+     "op": "select"
+    },
+    {
+     "table": "pii_access_alerts",
+     "op": "select"
+    },
+    {
+     "table": "profiles",
      "op": "select"
     },
     {
@@ -365531,6 +365645,20 @@
      "entidade_id",
      "id",
      "usuario_nome"
+    ],
+    "pii_access_alerts": [
+     "acao",
+     "created_at",
+     "empresa_id",
+     "id",
+     "janela",
+     "tabela",
+     "total_registros",
+     "user_id"
+    ],
+    "profiles": [
+     "id",
+     "nome"
     ]
    },
    "env": [
@@ -365560,9 +365688,18 @@
      ]
     },
     {
+     "name": "AlertasPiiSchema",
+     "kind": "object",
+     "body": "{ limit: z.number().int().min(1).max(200).optional().default(50), }",
+     "refines": [],
+     "chain": [
+      "optional"
+     ]
+    },
+    {
      "name": "BodySchema",
      "kind": "discriminatedUnion",
-     "body": "'action', [ z.object({ action: z.literal('registrar'), empresaId: z.string().uuid(), data: DadosSchema }), z.object({ action: z.literal('listar'), empresaId: z.string().uuid(), data: ListarSchema }), z.object({ action: z.literal('resumo'), empresaId: z.string().uuid() }), ]",
+     "body": "'action', [ z.object({ action: z.literal('registrar'), empresaId: z.string().uuid(), data: DadosSchema }), z.object({ action: z.literal('listar'), empresaId: z.string().uuid(), data: ListarSchema }), z.object({ action: z.literal('resumo'), empresaId: z.string().uuid() }), z.object({ action: z.literal('alertas_pii'), empresaId: z.string().uuid(), data: AlertasPiiSchema }), ]",
      "refines": [],
      "chain": []
     }
@@ -365579,6 +365716,7 @@
    ],
    "doc": "Onda 35 — Hardening crítico: • JWT via getUser() + CSRF fail-closed • Ignora usuario_id/ip vindos do cliente (fraude); usa claims + IP real do request • Tenant scope obrigatório para empresa_id em todas as ações • Cap de payload em campos JSON (dados_anteriores/novos ≤ 64KB serializado) • Filtros re …",
    "webhook_events": [
+    "alertas_pii",
     "listar",
     "registrar"
    ],
@@ -379995,10 +380133,23 @@
   }
  },
  "git": {
-  "sha": "f17d509f1621b78d40e78d1dc4b85bc9898f17e6",
+  "sha": "e2bf37e98597792bf9e0c04702d6b6c1a6171844",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "e2bf37e",
+    "date": "2026-12-06",
+    "author": "adm01-debug",
+    "subject": "feat: aba de alertas de acesso a PII no painel LGPD (#1025)",
+    "files": [
+     "src/components/lgpd/AlertasPiiPanel.tsx",
+     "src/components/lgpd/__tests__/AlertasPiiPanel.test.tsx",
+     "src/pages/LGPDPage.tsx",
+     "src/services/edgeFunctionsService.ts",
+     "supabase/functions/auditoria/index.ts"
+    ]
+   },
    {
     "sha": "f17d509",
     "date": "2026-12-06",
@@ -380385,31 +380536,16 @@
      "src/utils/cofreLocal.ts",
      "src/utils/md5Legado.ts"
     ]
-   },
-   {
-    "sha": "3d24b21",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "feat(ponto): auditoria central e integridade via WebCrypto (resgate da PR 972) (#976)",
-    "files": [
-     "src/components/__tests__/AuditoriaPonto.test.tsx",
-     "src/components/__tests__/centralAuditoria.test.ts",
-     "src/components/__tests__/pontoAuditoriaMock.test.ts",
-     "src/components/ponto/AuditoriaPonto.tsx",
-     "src/components/ponto/CentralAuditoriaDetalhes.tsx",
-     "src/components/ponto/CentralAuditoriaTimeline.tsx",
-     "src/components/ponto/centralAuditoria.ts",
-     "src/hooks/usePontoMelhorado.ts",
-     "src/mocks/pontoAuditoriaMock.ts",
-     "src/services/pontoService.ts",
-     "src/utils/hashSeguro.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "src/services/edgeFunctionsService.ts",
-    4
+    5
+   ],
+   [
+    "src/pages/LGPDPage.tsx",
+    2
    ],
    [
     "src/pages/BeneficiosPage.tsx",
@@ -380430,6 +380566,18 @@
    [
     "supabase/functions/_shared/originSecurity.test.ts",
     2
+   ],
+   [
+    "src/components/lgpd/AlertasPiiPanel.tsx",
+    1
+   ],
+   [
+    "src/components/lgpd/__tests__/AlertasPiiPanel.test.tsx",
+    1
+   ],
+   [
+    "supabase/functions/auditoria/index.ts",
+    1
    ],
    [
     "src/components/usuarios/BloqueiosLoginCard.tsx",
@@ -380469,22 +380617,6 @@
    ],
    [
     "src/components/pesquisas/__tests__/ResponderPesquisaDialog.test.tsx",
-    1
-   ],
-   [
-    "src/components/pesquisas/__tests__/ResultadosPesquisa.test.tsx",
-    1
-   ],
-   [
-    "src/pages/PesquisasClimaPage.tsx",
-    1
-   ],
-   [
-    "src/services/pesquisaService.ts",
-    1
-   ],
-   [
-    "src/components/__tests__/AdesoesBeneficioDialog.test.tsx",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f17d509f16` · branch `main` · 2026-12-06 12:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e2bf37e985` · branch `main` · 2026-12-06 12:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 396 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 397 arquivo(s)
 
 - `docs/auditoria/sql-preservado/20260820000000_p0_fix_auditoria_rpc.sql`
 - `docs/auditoria/sql-preservado/FIX_APLICAR_REGISTRAR_AUDITORIA.sql`
@@ -354,6 +354,7 @@
 - `scripts/training-images-local/bootstrap.sql`
 - `scripts/training-images-local/edge-http-test.mjs`
 - `scripts/training-images-local/rls.test.sql`
+- `src/components/lgpd/AlertasPiiPanel.tsx`
 - `src/components/usuarios/BloqueiosLoginCard.tsx`
 - `src/hooks/__tests__/useBruteForceProtection.test.ts`
 - `src/hooks/useBruteForceProtection.ts`
@@ -471,8 +472,7 @@
 - `supabase/migrations/20260712202725_b309f560-f8b7-4061-866d-e8fb64779274.sql`
 - `supabase/migrations/20260712203121_8562a409-33b5-4785-ace8-f055d7993a92.sql`
 - `supabase/migrations/20260712205624_271b19b2-c825-4331-a42e-ee8ed3c9ed37.sql`
-- `supabase/migrations/20260712211719_e90f14f4-f5a0-4be9-b2f8-64cb6c4cec8c.sql`
-- … +246 (lista completa em `context.json`)
+- … +247 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -947,6 +947,7 @@ Middleware matcher (Next.js): nenhum
 | `pcs_avaliacoes_cargo` | RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
 | `pcs_fatores` | RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
 | `pcs_grades` | RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
+| `pii_access_alerts` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `ponto_espelhos_papel` | RLS ligado sem nenhuma política → só service_role acessa | `src/services/relogio/espelhosPapelService.ts` |
 | `ponto_rep_dias` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `ponto_rep_dispositivos` | RLS ligado sem nenhuma política → só service_role acessa | `src/services/relogio/coletoresService.ts` |

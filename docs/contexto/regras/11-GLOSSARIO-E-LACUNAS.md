@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `f17d509f16` · branch `main` · 2026-12-06 12:19 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `e2bf37e985` · branch `main` · 2026-12-06 12:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -451,6 +451,7 @@
 | rls | `pcs_avaliacoes_cargo`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
 | rls | `pcs_fatores`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
 | rls | `pcs_grades`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
+| rls | `pii_access_alerts`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `ponto_espelhos_papel`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/relogio/espelhosPapelService.ts` |
 | rls | `ponto_rep_dias`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `ponto_rep_dispositivos`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/relogio/coletoresService.ts` |
@@ -646,8 +647,7 @@
 | segurança | função `sec_audit_policies` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `solicitar_adiantamento_13_ferias` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sst_cat_dashboard` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `sst_dashboard_sla` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +57 linhas — lista completa em `context.json` | | |
+| … +58 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

@@ -3369,6 +3369,15 @@
    "src/components/layout/MainLayout.tsx",
    "src/components/layout/PageLayout.tsx"
   ],
+  "src/components/lgpd/AlertasPiiPanel.tsx": [
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/table.tsx",
+   "src/services/edgeFunctionsService.ts",
+   "src/utils/format.ts"
+  ],
   "src/components/lgpd/RetencaoLogsPanel.tsx": [
    "src/components/lgpd/retencaoRegra.ts",
    "src/components/ui/badge.tsx",
@@ -7901,6 +7910,7 @@
   "src/pages/LGPDPage.tsx": [
    "src/components/PageTitle.tsx",
    "src/components/layout/index.ts",
+   "src/components/lgpd/AlertasPiiPanel.tsx",
    "src/components/lgpd/RetencaoLogsPanel.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/button.tsx",
