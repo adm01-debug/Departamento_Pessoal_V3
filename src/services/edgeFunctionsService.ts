@@ -465,13 +465,13 @@ export const edgeFunctionsService = {
     // a função está devolvendo cursor inválido e parar é melhor que girar.
     for (let fatia = 0; fatia < 8000; fatia++) {
       const chaveFatia = `${idemKey}:${fatia}`;
-      const r = await retryWithIdempotency({
+      const r = (await retryWithIdempotency({
         fn: () =>
           handleInvoke('processar-ponto', {
             body: { ...params, ...proximo, idempotency_key: chaveFatia },
           }),
         idempotencyKey: chaveFatia,
-      }) as { concluido?: boolean; proximo?: { dataRef: string; cursor: string } } | null;
+      })) as { concluido?: boolean; proximo?: { dataRef: string; cursor: string } } | null;
       if (!r) throw new Error('processar-ponto: resposta vazia na retomada do lote');
       acumulado = { ...acumulado, ...r };
       if (r.concluido !== false || !r.proximo) return acumulado;
