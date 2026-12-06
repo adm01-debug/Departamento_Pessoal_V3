@@ -24102,6 +24102,29 @@ export type Database = {
       }
       _purge_audit_log_internal: { Args: { _dias?: number }; Returns: number }
       _scan_status_anomalies_global: { Args: never; Returns: number }
+      admin_list_pii_access: {
+        Args: {
+          _empresa_id: string
+          _de?: string
+          _ate?: string
+          _acao?: string
+          _tabela?: string
+          _user_id?: string
+          _limite?: number
+        }
+        Returns: {
+          acao: string
+          created_at: string
+          empresa_id: string
+          id: string
+          ip: string | null
+          registro_count: number
+          registro_id: string | null
+          tabela: string
+          user_agent: string | null
+          user_id: string
+        }[]
+      }
       admin_list_profiles: {
         Args: never
         Returns: {
