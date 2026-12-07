@@ -973,8 +973,9 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **279** — Fazer o mock global do Supabase recusar tabela e coluna que não existem — onda 8 — média — merge direto — depende de: —
   - evidência:
-- [ ] **280** — Dar asserção aos testes que não verificam nada (4 arquivos) — onda 8 — média — merge direto — depende de: —
-  - evidência:
+- [x] **280** — Dar asserção aos testes que não verificam nada (4 arquivos) — onda 8 — média — merge direto — depende de: —
+  - evidência: já incorporado pela PR #1126 (commit 767288f8ba). Conferido na main em 07/12/2026: `src/services/__tests__/rescisaoSecurity.test.ts` não existe mais (`ls` → No such file), `UnifiedAuditSection.test.tsx:88-119` passou a asserir `Nenhum evento no período`, `Falha ao carregar log unificado` e a ausência do estado vazio, `FeriasColetivasTab.test.tsx` e `CalculoFolhaWizard.test.tsx` asserem o efeito (`.animate-spin` no loading, `queryByRole('dialog')` fora da tela após Cancelar/Concluir). `npx vitest run` nos 4 caminhos → `4 files / 60 testes passed`. Resta a 281 (ratchet), que depende desta.
+  - PR: —
 - [ ] **281** — Criar o ratchet de asserção fraca (`toHaveBeenCalled()` nu) e corrigir os casos citados — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 280
   - evidência:
 - [ ] **282** — Exercitar o portão de MFA pelo menos uma vez no E2E — onda 8 — média — APROVAÇÃO DO DONO — depende de: 269
