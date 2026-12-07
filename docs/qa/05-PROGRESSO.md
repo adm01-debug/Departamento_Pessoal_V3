@@ -966,8 +966,9 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **276** — Executar o diretório `supabase/tests/`, que nenhum runner conhece — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 275
   - evidência:
-- [ ] **277** — Criar o teste de contrato da única Edge Function pública sem JWT e sem teste (`admissao-publica`) — onda 8 — alta — merge direto — depende de: —
-  - evidência:
+- [x] **277** — Criar o teste de contrato da única Edge Function pública sem JWT e sem teste (`admissao-publica`) — onda 8 — alta — merge direto — depende de: —
+  - evidência: `supabase/functions/admissao-publica/contract_test.ts` (novo, 8 casos) exercita o handler sem `fetch`: preflight 204 com CORS ecoado e 403 na origem proibida (`_shared/contract.ts:122-129`), `FORBIDDEN_ORIGIN` (`:106-118`), CSRF sem Origin/Referer e `CSRF_TOKEN_MISSING` com `CSRF_DOUBLE_SUBMIT=enforce` (`_shared/csrf.ts:74-129`), divergência cookie×header e `METHOD_NOT_ALLOWED` no GET. Todas as respostas de contrato são >= 403, nenhuma vira 200. Para o handler ser importável, `index.ts:33` extraiu `export async function handler(req)` do `serve(...)` e fechou com `if (import.meta.main) serve(handler)` (`:194`) — mesmo padrão já em produção em `metabase-embed/index.ts:140` (commit ef302a3853), zero mudança de comportamento. `deno test --no-lock --allow-env --allow-read supabase/functions/admissao-publica/` → `ok | 8 passed | 0 failed`, `ignored: 0`; `deno check` dos dois arquivos → 0 erros; `npx eslint admissao-publica/index.ts --max-warnings=0` → 0. `supabase/config.toml:55-56` não foi tocado (verify_jwt segue false, que é o propósito do portal).
+  - PR: #1135
 - [ ] **278** — Criar o ratchet que impede nascer Edge Function sem teste — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 277
   - evidência:
 - [ ] **279** — Fazer o mock global do Supabase recusar tabela e coluna que não existem — onda 8 — média — merge direto — depende de: —
