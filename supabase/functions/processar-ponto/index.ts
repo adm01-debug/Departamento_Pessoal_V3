@@ -13,7 +13,7 @@ import { mustWrite } from '../_shared/db-write.ts';
 import { acaoBancoHoras, ErroBancoHoras } from './banco-horas.ts';
 import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { ehDataISO } from '../_shared/timestamp.ts';
-import { apurarDia, fmt, minutosNoturnos, timeToMin } from './logica.ts';
+import { apurarDia, deficitInterjornada, deficitIntrajornada, fmt, intervaloIntrajornada, minutosNoturnos, timeToMin } from './logica.ts';
 import type { BatidaDia, JornadaDia, ResultadoDia } from './logica.ts';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -424,6 +424,19 @@ serve(async (req) => {
       const ehDsr = diaSemana === 0 || feriados.has(dataRef) || jornada.folga === true;
       const r = apurarDia(batidas, dataRef, jornada, ehDsr, dataRef === hojeISO);
 
+      // ponto-jorn-0219: violações de jornada que a apuração de horas não
+      // mostra. Intrajornada (art. 71) sai do próprio dia; interjornada
+      // (art. 66) compara a primeira entrada de hoje com a última saída de
+      // ontem (relativa à meia-noite de hoje, por isso o -1440).
+      const deficitIntraMin = deficitIntrajornada(r.totalMin, intervaloIntrajornada(r.slots));
+      const ultimaSaidaOntem = (prevDia ?? [])
+        .filter((b: any) => b.tipo !== 'entrada')
+        .reduce<string | null>((ult, b: any) => (!ult || b.hora > ult ? b.hora : ult), null);
+      const deficitInterMin = deficitInterjornada(
+        ultimaSaidaOntem ? timeToMin(ultimaSaidaOntem) - 1440 : null,
+        r.slots[0]?.entrada?.hora ? timeToMin(r.slots[0].entrada.hora) : 0,
+      );
+
       const extraTotalMin = r.extra50Min + r.extra100Min;
       let heBancoMin = 0;
       // Compensação: extras vão ao banco quando a empresa tem acordo ativo —
@@ -459,15 +472,19 @@ serve(async (req) => {
         he_banco_horas: fmt(heBancoMin),
         horas_falta: fmt(r.faltaMin),
         atraso_minutos: r.atrasoMin,
-        // Sem nenhum turno do dia (ex.: a única batida fechou o turno de
-        // ontem) o registro não é 'completo' — é ausência de jornada própria.
-        // Overflow de turnos (>3 slots) também marca 'incompleto': as colunas
-        // não representam todas as batidas — sinaliza revisão manual em vez de
-        // omitir silenciosamente um turno fechado (horas seguem contadas).
-        status: s.length === 0
-          ? 'sem_registro'
-          : (r.incompleto || r.slots.length > 3 ? 'incompleto' : 'completo'),
+        // Item ponto-jorn-0318: este objeto vai direto para o upsert de
+        // `registros_ponto`, que NAO tem coluna `status` — o campo fazia o
+        // PostgREST recusar a escrita inteira e o espelho do dia nunca era
+        // gravado. O estado de completude fica so no retorno HTTP (abaixo),
+        // para quem chama decidir; o banco guarda as horas.
       };
+
+      // Classificacao do dia devolvida ao chamador (nao persistida): sem turno
+      // proprio (a unica batida fechou o turno de ontem) = 'sem_registro';
+      // overflow de turnos (>3 slots) = 'incompleto', sinalizando revisao
+      // manual em vez de omitir silenciosamente um turno fechado.
+      const statusDia: 'sem_registro' | 'incompleto' | 'completo' =
+        s.length === 0 ? 'sem_registro' : r.incompleto || r.slots.length > 3 ? 'incompleto' : 'completo';
 
       const { data: regRow, error: uErr } = await supabase
         .from('registros_ponto')
@@ -533,7 +550,11 @@ serve(async (req) => {
         he_banco_horas: registro.he_banco_horas,
         horas_falta: registro.horas_falta,
         atraso_minutos: r.atrasoMin,
-        status: registro.status,
+        // Vem do calculo do dia, nao do payload do upsert (ver statusDia).
+        status: statusDia,
+        // Minutos de intervalo faltantes por exigencia legal (art. 71 e 66).
+        deficit_intrajornada_min: deficitIntraMin,
+        deficit_interjornada_min: deficitInterMin,
       };
     };
 
@@ -564,7 +585,9 @@ serve(async (req) => {
           const dataRef = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
           for (const c of colabs ?? []) {
             const r = await processarColaboradorDia(c.id, dataRef);
-            if (r.status !== 'sem_registro') diasProcessados.push(r);
+            // O dia sem batida nao tem espelho gravado nem horas a somar; a
+          // classificacao continua valida para o chamador.
+          if (r.status !== 'sem_registro') diasProcessados.push(r);
           }
         }
 

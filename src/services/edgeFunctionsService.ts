@@ -500,9 +500,17 @@ export const edgeFunctionsService = {
     indenizacao_art_480_prejuizo?: number;
   }) => handleInvoke<{ resultado?: RescisaoResult }>('calcular-rescisao', { body: params }),
 
-  /** Exportação server-side */
-  exportarDados: async (params: { tabela: string; formato: 'csv' | 'json'; filtros?: Record<string, unknown> }) =>
-    handleInvoke('exportacao', { body: params }),
+  /**
+   * Exportação server-side. O contrato da edge é `{ action, format, empresaId,
+   * filters }` (supabase/functions/exportacao/index.ts:14-23); o payload antigo
+   * em português era rejeitado com 400 e nenhuma tela chegava a chamar.
+   */
+  exportarDados: async (params: {
+    action: 'colaboradores' | 'folha';
+    format?: 'csv' | 'json';
+    empresaId?: string;
+    filters?: { status?: string; competencia?: string };
+  }) => handleInvoke('exportacao', { body: params }),
 
   /** Health check do sistema */
   healthcheck: async () => handleInvoke('healthcheck', { body: {} }),

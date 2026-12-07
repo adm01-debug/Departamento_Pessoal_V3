@@ -28,10 +28,32 @@ const USER_FRIENDLY_MESSAGES: Record<string, string> = {
  * Usar `String(obj)` nesses casos produzia o inútil "[object Object]".
  */
 function extractMessage(error: unknown): string {
-  if (error instanceof Error) return error.message;
   if (typeof error === 'string') return error;
   if (error !== null && typeof error === 'object') {
     const candidate = error as Record<string, unknown>;
+    // ui-ux-desi-0004: `supabase.functions.invoke` rejeita com FunctionsHttpError,
+    // cuja `message` é sempre "Edge Function returned a non-2xx status code" — o
+    // corpo real ({ error: { code, message, fields } }) fica em `context`. Sem isto
+    // toda edge que retorna 400/422/504 vira mensagem genérica. Por isso `context`
+    // é lido antes da `message` do próprio Error.
+    const ctx = candidate.context;
+    if (ctx && typeof ctx === 'object') {
+      const body = (ctx as { body?: unknown }).body;
+      if (typeof body === 'string' && body.trim()) {
+        try {
+          const parsed = extractMessage(JSON.parse(body));
+          if (parsed) return parsed;
+        } catch {
+          // corpo não-JSON: tratado como texto plano abaixo
+        }
+        return body;
+      }
+      if (body && typeof body === 'object') {
+        const fromBody = extractMessage(body);
+        if (fromBody) return fromBody;
+      }
+    }
+    if (error instanceof Error) return error.message;
     for (const key of ['message', 'error_description', 'error', 'details', 'hint'] as const) {
       const value = candidate[key];
       if (typeof value === 'string' && value.trim()) return value;

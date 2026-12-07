@@ -153,6 +153,15 @@ describe('beneficioService.listComAdesao', () => {
     expect(result).toEqual(records);
   });
 
+  it('conta a adesao na tabela que o servico realmente grava (beneficios-0004)', async () => {
+    // `vincularColaborador` grava em `beneficios_colaborador` (singular, ligada
+    // por tipo_beneficio_id). Contar `beneficios_colaboradores` devolvia 0 sempre.
+    const { selectFn } = setupListComAdesaoChain([]);
+    await beneficioService.listComAdesao('emp-1');
+    expect(selectFn).toHaveBeenCalledWith('*, beneficios_colaborador(count)');
+    expect(selectFn).not.toHaveBeenCalledWith('*, beneficios_colaboradores(count)');
+  });
+
   it('returns empty array when data is null', async () => {
     setupListComAdesaoChain(null as never);
     const result = await beneficioService.listComAdesao('emp-1');

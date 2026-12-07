@@ -96,6 +96,9 @@ function buildSupabaseChain(overrides: Record<string, unknown> = {}) {
         : vi.fn();
     const gte = vi.fn().mockReturnValue({ lte: vi.fn().mockResolvedValue(result) });
     const lte = vi.fn().mockResolvedValue(result);
+    // folha-paga-0328: `.in(...)` continua o filtro (`.eq('aprovado')`,
+    // `.gte('data')`, `.lte('data')`), então devolve o mesmo encadeamento do eq.
+    const chain: Record<string, unknown> = {};
     const eq = vi.fn().mockReturnValue({
       eq: vi.fn().mockReturnValue({
         eq: vi.fn().mockReturnValue({ maybeSingle }),
@@ -105,13 +108,23 @@ function buildSupabaseChain(overrides: Record<string, unknown> = {}) {
       }),
       maybeSingle,
       gte,
-      in: mockIn.mockResolvedValue(result),
+      in: mockIn.mockReturnValue(chain),
+      then: (fn: (v?: unknown) => unknown) => Promise.resolve(result).then(fn),
+    });
+    // folha-paga-0328: o lote passou a buscar o ponto de todos os
+    // colaboradores numa única query (`.in(...)`), fora do laço.
+    Object.assign(chain, {
+      eq: vi.fn(() => chain),
+      gte: vi.fn(() => chain),
+      lte: vi.fn().mockResolvedValue(result),
+      order: vi.fn(() => Promise.resolve(result)),
       then: (fn: (v?: unknown) => unknown) => Promise.resolve(result).then(fn),
     });
     const select = vi.fn().mockReturnValue({
       eq,
       gte,
       lte,
+      in: mockIn.mockReturnValue(chain),
       then: (fn: (v?: unknown) => unknown) => Promise.resolve(result).then(fn),
     });
     return { select, upsert, insert, update, eq };
@@ -128,6 +141,43 @@ const erroDoLote = async (): Promise<unknown> =>
 describe('calculoLoteService.processarLote', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+  });
+
+  it('solicitacao de hora extra aprovada entra na base da folha (ponto-jorn-0021)', async () => {
+    const { folhaCalc } = await import('@/utils/folhaCalc');
+    mockFrom.mockImplementation(
+      buildSupabaseChain({
+        v_colaboradores_pii_projetada: { data: [colaboradoresMock[0]], error: null },
+        solicitacoes_hora_extra: {
+          data: [{ colaborador_id: 'c1', data: '2024-07-10', horas_solicitadas: 2 }],
+          error: null,
+        },
+        registros_ponto: {
+          data: [
+            {
+              colaborador_id: 'c1',
+              data: '2024-07-10',
+              horas_extras: '00:00',
+              horas_extras_50: '00:00',
+              horas_extras_100: '00:00',
+              horas_noturnas: '00:00',
+              he_banco_horas: '00:00',
+              horas_falta: '01:00',
+            },
+          ],
+          error: null,
+        },
+      })
+    );
+
+    await calculoLoteService.processarLote('emp-1', '2024-07');
+
+    expect(mockFrom).toHaveBeenCalledWith('solicitacoes_hora_extra');
+    // 2h aprovadas no dia: viram 2h de HE 50% na base do cálculo.
+    expect(folhaCalc.processar).toHaveBeenCalledWith(
+      3000,
+      expect.objectContaining({ horasExtras50: 2, horasExtras100: 0 })
+    );
   });
 
   it('usa somente relações existentes e lê jornada do colaborador canônico', () => {

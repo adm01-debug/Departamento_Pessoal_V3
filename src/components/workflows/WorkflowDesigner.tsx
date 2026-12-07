@@ -40,23 +40,10 @@ import { toast } from 'sonner';
 import { NodeInspector } from './NodeInspector';
 
 // ── Types ───────────────────────────────────────────────────────
-export interface WfNode {
-  id: string;
-  type: WfNodeType;
-  x: number;
-  y: number;
-  label: string;
-  config: Record<string, unknown>;
-}
-
-export type WfNodeType = 'start' | 'end' | 'aprovador' | 'gateway_xor' | 'gateway_and' | 'email' | 'delay' | 'webhook';
-
-export interface WfConnection {
-  id: string;
-  from: string;
-  to: string;
-  label?: string;
-}
+// Definidos em `workflowTypes.ts` (item outros-0451: evita o ciclo com o
+// NodeInspector) e reexportados aqui para não quebrar quem já importava daqui.
+export type { WfConnection, WfNode, WfNodeType } from './workflowTypes';
+import type { WfConnection, WfNode, WfNodeType } from './workflowTypes';
 
 export interface WfDesignerProps {
   initialNodes?: WfNode[];

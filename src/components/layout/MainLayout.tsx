@@ -2,7 +2,9 @@
 import { useState, type ReactNode, memo, useMemo } from 'react';
 import { Outlet } from 'react-router-dom';
 import { cn } from '@/lib/utils';
-import { Sidebar } from './index';
+// Item outros-0451: importar de './index' criava ciclo (index reexporta
+// MainLayout). Aponta direto para o modulo da Sidebar.
+import { AppSidebar as Sidebar } from './AppSidebar';
 import { Header } from './Header';
 import { MobileBottomNav } from './MobileBottomNav';
 import { PageTransition } from './PageTransition';

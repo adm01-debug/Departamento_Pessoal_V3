@@ -145,6 +145,13 @@ describe('calcularPensaoAlimenticia', () => {
     expect(calcularPensaoAlimenticia(3000, 30)).toBeCloseTo(900, 1);
     expect(calcularPensaoAlimenticia(3000, 15)).toBeCloseTo(450, 1);
   });
+
+  // Item beneficios-0156: percentual sem limite descontava mais que o salário.
+  it('limita o percentual a 0..100', () => {
+    expect(calcularPensaoAlimenticia(3000, 1100)).toBe(3000);
+    expect(calcularPensaoAlimenticia(3000, -50)).toBe(0);
+    expect(calcularPensaoAlimenticia(3000, Number.NaN)).toBe(0);
+  });
 });
 
 describe('calcularSalarioMaternidade', () => {

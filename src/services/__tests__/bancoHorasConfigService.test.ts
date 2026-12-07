@@ -68,88 +68,61 @@ describe('bancoHorasConfigService.buscar', () => {
   });
 });
 
-// ─── salvar (new) ─────────────────────────────────────────────────────────────
+// ─── salvar (upsert) ──────────────────────────────────────────────────────────
+//
+// Item ponto-jorn-0271: o salvar era read-then-write e, sem UNIQUE(empresa_id),
+// duas abas criavam configuracoes duplicadas (e o maybeSingle do buscar passava
+// a estourar). Agora e um upsert unico com onConflict empresa_id.
 
-describe('bancoHorasConfigService.salvar (no existing config)', () => {
+describe('bancoHorasConfigService.salvar (upsert)', () => {
+  const setupUpsertChain = (data: unknown, error: unknown = null, opts: { omitData?: boolean } = {}) => {
+    const maybeSingle = vi.fn().mockResolvedValue({ data, error });
+    const select = vi.fn().mockReturnValue({ maybeSingle });
+    const upsert = vi.fn().mockReturnValue({ select });
+    mockFrom.mockReturnValue({ upsert });
+    return { upsert, select, maybeSingle, ...opts };
+  };
+
   beforeEach(() => {
     vi.clearAllMocks();
   });
 
-  it('inserts when no existing config found', async () => {
-    const created = { id: 'bhc-new', empresa_id: 'emp-1' };
-    // buscar returns null (no existing), then insert returns created
-    const maybeSingleBuscar = vi.fn().mockResolvedValue({ data: null, error: null });
-    const eqBuscar = vi.fn().mockReturnValue({ maybeSingle: maybeSingleBuscar });
-    const selectBuscar = vi.fn().mockReturnValue({ eq: eqBuscar });
-
-    const maybeSingleInsert = vi.fn().mockResolvedValue({ data: created, error: null });
-    const selectInsert = vi.fn().mockReturnValue({ maybeSingle: maybeSingleInsert });
-    const insertFn = vi.fn().mockReturnValue({ select: selectInsert });
-
-    mockFrom.mockReturnValueOnce({ select: selectBuscar }).mockReturnValueOnce({ insert: insertFn });
-
-    const result = await bancoHorasConfigService.salvar({ empresa_id: 'emp-1' });
-    expect(insertFn).toHaveBeenCalledWith({ empresa_id: 'emp-1' });
-    expect(result).toEqual(created);
-  });
-
-  it('throws when insert returns null data', async () => {
-    const maybeSingleBuscar = vi.fn().mockResolvedValue({ data: null, error: null });
-    const eqBuscar = vi.fn().mockReturnValue({ maybeSingle: maybeSingleBuscar });
-    const selectBuscar = vi.fn().mockReturnValue({ eq: eqBuscar });
-
-    const maybeSingleInsert = vi.fn().mockResolvedValue({ data: null, error: null });
-    const selectInsert = vi.fn().mockReturnValue({ maybeSingle: maybeSingleInsert });
-    const insertFn = vi.fn().mockReturnValue({ select: selectInsert });
-
-    mockFrom.mockReturnValueOnce({ select: selectBuscar }).mockReturnValueOnce({ insert: insertFn });
-
-    await expect(bancoHorasConfigService.salvar({ empresa_id: 'emp-1' })).rejects.toThrow();
-  });
-});
-
-// ─── salvar (update) ──────────────────────────────────────────────────────────
-
-describe('bancoHorasConfigService.salvar (existing config)', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-  });
-
-  it('updates when existing config found', async () => {
-    const existing = { id: 'bhc-1', empresa_id: 'emp-1' };
-    const updated = { id: 'bhc-1', empresa_id: 'emp-1', saldo_maximo_horas: 60 };
-
-    const maybeSingleBuscar = vi.fn().mockResolvedValue({ data: existing, error: null });
-    const eqBuscar = vi.fn().mockReturnValue({ maybeSingle: maybeSingleBuscar });
-    const selectBuscar = vi.fn().mockReturnValue({ eq: eqBuscar });
-
-    const maybeSingleUpdate = vi.fn().mockResolvedValue({ data: updated, error: null });
-    const selectUpdate = vi.fn().mockReturnValue({ maybeSingle: maybeSingleUpdate });
-    const eqUpdate = vi.fn().mockReturnValue({ select: selectUpdate });
-    const updateFn = vi.fn().mockReturnValue({ eq: eqUpdate });
-
-    mockFrom.mockReturnValueOnce({ select: selectBuscar }).mockReturnValueOnce({ update: updateFn });
+  it('faz upsert com onConflict empresa_id e devolve o registro', async () => {
+    const saved = { id: 'bhc-1', empresa_id: 'emp-1', saldo_maximo_horas: 60 };
+    const { upsert } = setupUpsertChain(saved);
 
     const result = await bancoHorasConfigService.salvar({ empresa_id: 'emp-1', saldo_maximo_horas: 60 });
-    expect(updateFn).toHaveBeenCalledWith({ empresa_id: 'emp-1', saldo_maximo_horas: 60 });
-    expect(eqUpdate).toHaveBeenCalledWith('id', 'bhc-1');
-    expect(result).toEqual(updated);
+
+    expect(mockFrom).toHaveBeenCalledWith('banco_horas_config');
+    expect(upsert).toHaveBeenCalledWith({ empresa_id: 'emp-1', saldo_maximo_horas: 60 }, { onConflict: 'empresa_id' });
+    expect(result).toEqual(saved);
   });
 
-  it('throws when update returns null data', async () => {
-    const existing = { id: 'bhc-1', empresa_id: 'emp-1' };
+  it('nao faz leitura previa: chama from uma unica vez', async () => {
+    setupUpsertChain({ id: 'bhc-1', empresa_id: 'emp-1' });
+    await bancoHorasConfigService.salvar({ empresa_id: 'emp-1' });
+    expect(mockFrom).toHaveBeenCalledTimes(1);
+  });
 
-    const maybeSingleBuscar = vi.fn().mockResolvedValue({ data: existing, error: null });
-    const eqBuscar = vi.fn().mockReturnValue({ maybeSingle: maybeSingleBuscar });
-    const selectBuscar = vi.fn().mockReturnValue({ eq: eqBuscar });
+  it('lanca erro quando o banco recusa o upsert', async () => {
+    setupUpsertChain(null, { message: 'duplicate key value violates unique constraint' });
+    await expect(bancoHorasConfigService.salvar({ empresa_id: 'emp-1' })).rejects.toBeDefined();
+  });
 
-    const maybeSingleUpdate = vi.fn().mockResolvedValue({ data: null, error: null });
-    const selectUpdate = vi.fn().mockReturnValue({ maybeSingle: maybeSingleUpdate });
-    const eqUpdate = vi.fn().mockReturnValue({ select: selectUpdate });
-    const updateFn = vi.fn().mockReturnValue({ eq: eqUpdate });
-
-    mockFrom.mockReturnValueOnce({ select: selectBuscar }).mockReturnValueOnce({ update: updateFn });
-
+  it('lanca erro quando o upsert nao devolve registro', async () => {
+    setupUpsertChain(null);
     await expect(bancoHorasConfigService.salvar({ empresa_id: 'emp-1' })).rejects.toThrow();
+  });
+
+  it('exige empresa_id antes de ir ao banco', async () => {
+    const { upsert } = setupUpsertChain({ id: 'bhc-1' });
+    let mensagem = '';
+    try {
+      await bancoHorasConfigService.salvar({ empresa_id: '' as unknown as string });
+    } catch (e) {
+      mensagem = (e as Error).message;
+    }
+    expect(mensagem).toContain('empresa_id é obrigatório');
+    expect(upsert).not.toHaveBeenCalled();
   });
 });
