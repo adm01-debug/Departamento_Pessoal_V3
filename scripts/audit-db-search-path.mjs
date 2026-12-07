@@ -87,8 +87,19 @@ function runQuery(sql = QUERY) {
   return execFileSync('psql', args, { encoding: 'utf8' });
 }
 
+/**
+ * Etapa 031: com --require-db o gate NAO pode aprovar sem auditar o banco.
+ */
+const REQUIRE_DB = process.argv.includes('--require-db');
+
 function main() {
   if (!hasDatabase()) {
+    if (REQUIRE_DB) {
+      console.error(
+        '[audit-db-search-path] ::error::Banco indisponivel e --require-db foi passado: gate reprovado sem auditar o banco.'
+      );
+      return 1;
+    }
     console.warn('[search-path] Banco indisponível neste ambiente — verificação ignorada.');
     console.warn('[search-path] Defina PGHOST/PG* ou DATABASE_URL para habilitar o gate.');
     return 0;

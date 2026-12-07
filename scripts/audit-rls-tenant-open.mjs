@@ -228,8 +228,21 @@ function irrestrito(pred) {
   return !CORRELACIONADORES.some((r) => r.test(semLogin));
 }
 
+/**
+ * Etapa 031: com --require-db o gate NAO pode aprovar sem auditar o banco.
+ * Sem a flag o comportamento anterior (aviso e saida 0) e preservado, para
+ * nao quebrar execucao local sem credencial.
+ */
+const REQUIRE_DB = process.argv.includes('--require-db');
+
 function main() {
   if (!hasDatabase()) {
+    if (REQUIRE_DB) {
+      console.error(
+        '[rls-tenant-open] ::error::Banco indisponivel e --require-db foi passado: gate reprovado sem auditar o banco.'
+      );
+      return 1;
+    }
     console.warn('[rls-tenant-open] Banco indisponível neste ambiente — verificação ignorada.');
     console.warn('[rls-tenant-open] Defina PGHOST/PG* ou DATABASE_URL para habilitar o gate.');
     return 0;
@@ -254,7 +267,7 @@ function main() {
   if (linhas.length === 0) {
     console.error(
       '[rls-tenant-open] ERRO: consulta retornou 0 políticas em tabelas multi-tenant — ' +
-        'schema vazio ou sem permissão em pg_policies.',
+        'schema vazio ou sem permissão em pg_policies.'
     );
     return 1;
   }

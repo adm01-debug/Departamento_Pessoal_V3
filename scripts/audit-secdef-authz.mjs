@@ -151,8 +151,21 @@ function query(sql) {
   });
 }
 
+/**
+ * Etapa 031: com --require-db o gate NAO pode aprovar sem auditar o banco.
+ * Sem a flag o comportamento anterior (aviso e saida 0) e preservado, para
+ * nao quebrar execucao local sem credencial.
+ */
+const REQUIRE_DB = process.argv.includes('--require-db');
+
 function main() {
   if (!hasDb()) {
+    if (REQUIRE_DB) {
+      console.error(
+        '[secdef-authz] ::error::Banco indisponivel e --require-db foi passado: gate reprovado sem auditar o banco.'
+      );
+      return 1;
+    }
     console.warn('[secdef-authz] Defina PGHOST/PG* ou DATABASE_URL para habilitar o gate.');
     return 0;
   }
@@ -233,7 +246,9 @@ function main() {
   // Guard: se o banco respondeu mas devolveu zero funções, a consulta falhou
   // silenciosamente (permissão, schema errado) — reprovar em vez de dar OK vazio.
   if (fns.size === 0) {
-    console.error('[secdef-authz] ERRO: consulta retornou 0 funções — schema vazio ou sem permissão SELECT em pg_proc.');
+    console.error(
+      '[secdef-authz] ERRO: consulta retornou 0 funções — schema vazio ou sem permissão SELECT em pg_proc.'
+    );
     return 1;
   }
 

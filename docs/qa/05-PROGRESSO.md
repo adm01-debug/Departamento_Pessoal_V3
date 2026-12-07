@@ -135,7 +135,7 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
     `empresa_id` em `user_roles` (plano próprio) ou só o `REVOKE` do `GRANT SELECT` de `authenticated` em
     `audit_log_unified`. — PR #965
   - evidência:
-- [ ] **031** — Fazer os três auditores de RLS rodarem contra o banco no CI e fechar os privilégios das tabelas sem policy — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+- [~] **031** — Fazer os três auditores de RLS rodarem contra o banco no CI e fechar os privilégios das tabelas sem policy — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência: (b) implementado em `supabase/migrations/20261203250000_revoke_explicito_tabelas_sem_policy.sql` +
     `.verify.sql` (LOTE 8): `REVOKE ALL ... FROM PUBLIC, anon, authenticated` nas oito tabelas de RLS-08 e, por
     introspecção de `pg_inherits`, em todas as partições de `dp_audit_log`. Medido em Postgres 16 local (`qa031`):
@@ -153,7 +153,7 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
     `SUPABASE_DB_URL_READONLY` aponta para `db.<ref>.supabase.co`, que não responde do runner — enquanto o dono não
     trocar pelo pooler, nenhum dos quatro auditores roda de verdade no CI; `validate`/`apply`/`verify` do lote no
     canônico dependem do merge. — PR #965
-  - evidência:
+  - evidência: Fechado o falso-verde que restava: os sete auditores de banco agora aceitam `--require-db` e, chamados sem banco alcançável, reprovam (`return 1`, e `process.exit(1)` em `audit-embed-hints.mjs`) em vez de aprovar sem auditar — o CI usa a flag nas sete chamadas (`ci.yml:558,564,572,580,589,597,604`). Prova de contrato: `scripts/tests/db-audit-fail-closed.sh` passou a exigir reprovação também com `--require-db` e cobre os sete auditores (`bash scripts/tests/db-audit-fail-closed.sh` → "✅ Contrato fail-closed aprovado para 7 auditores de banco"). Medido localmente sem `PGHOST`/`DATABASE_URL`/`SUPABASE_DB_URL`: os sete dão `semflag=0 flag=1`. `actionlint .github/workflows/ci.yml` ✅, `prettier --check` ✅ nos 8 arquivos tocados. **Continua pendente fora de código:** o dono trocar o segredo `SUPABASE_DB_URL_READONLY` do host direto para o pooler e o merge/apply do LOTE 8 (migration de REVOKE).
 - [x] **032** — Fazer o OCR resolver o dono do documento no banco antes de assinar a URL — onda 1 — crítica — APROVAÇÃO DO DONO — depende de: —
   - evidência: `supabase/functions/OCR/authz.ts` resolve o dono no banco (`documentos.storage_path` / `admissoes.empresa_id`) e exige RH/admin da empresa ou o próprio candidato; fail-closed. `authz.test.ts` 11/11; `deno check` da edge OK.
   - evidência: `supabase/functions/OCR/authz.ts` (novo) resolve o dono NO BANCO antes de assinar — `documentos`: empresa = 1º

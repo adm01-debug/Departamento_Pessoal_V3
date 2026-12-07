@@ -59,8 +59,19 @@ function searchPathOf(config) {
   return match ? match[1] : null;
 }
 
+/**
+ * Etapa 031: com --require-db o gate NAO pode aprovar sem auditar o banco.
+ */
+const REQUIRE_DB = process.argv.includes('--require-db');
+
 function main() {
   if (!hasDatabase()) {
+    if (REQUIRE_DB) {
+      console.error(
+        '[smoke-hash-triggers] ::error::Banco indisponivel e --require-db foi passado: gate reprovado sem auditar o banco.'
+      );
+      return 1;
+    }
     console.warn('[selos] Banco indisponível neste ambiente — smoke test ignorado.');
     return 0;
   }
@@ -102,7 +113,7 @@ function main() {
     }
     if (!row.beforeWrite) {
       failures.push(
-        `${row.fn}: gatilho não é BEFORE INSERT/UPDATE por linha (ou está desabilitado) em alguma tabela — o hash não chegaria ao disco`,
+        `${row.fn}: gatilho não é BEFORE INSERT/UPDATE por linha (ou está desabilitado) em alguma tabela — o hash não chegaria ao disco`
       );
     }
 
@@ -114,16 +125,14 @@ function main() {
 
     // Prova de resolução: avalia digest() exatamente sob o search_path da função.
     try {
-      const value = psql(
-        `SET LOCAL search_path = ${searchPath}; SELECT encode(digest('smoke', 'sha256'), 'hex');`,
-      );
+      const value = psql(`SET LOCAL search_path = ${searchPath}; SELECT encode(digest('smoke', 'sha256'), 'hex');`);
       if (!/^[0-9a-f]{64}$/.test(value.split('\n').pop().trim())) {
         failures.push(`${row.fn}: digest() retornou valor inesperado sob "${searchPath}"`);
       }
     } catch {
       failures.push(
         `${row.fn}: digest() NÃO resolve sob search_path "${searchPath}" — ` +
-          `gravações em ${row.tables.join(', ')} falhariam`,
+          `gravações em ${row.tables.join(', ')} falhariam`
       );
     }
   }

@@ -117,6 +117,11 @@ function collectHints() {
   return hits;
 }
 
+/**
+ * Etapa 031: com --require-db o gate NAO pode aprovar sem auditar o banco.
+ */
+const REQUIRE_DB = process.argv.includes('--require-db');
+
 function main() {
   const hints = collectHints();
 
@@ -130,6 +135,12 @@ function main() {
   }
 
   if (!hasDatabase()) {
+    if (REQUIRE_DB) {
+      console.error(
+        '[embed-hints] ::error::Banco indisponível e --require-db foi passado: gate reprovado sem auditar o banco.'
+      );
+      process.exit(1);
+    }
     console.warn(
       `[embed-hints] AVISO — banco inacessível (sem PGHOST/DATABASE_URL). ` +
         `${hints.length} dica(s) de relacionamento NÃO foram verificadas.`

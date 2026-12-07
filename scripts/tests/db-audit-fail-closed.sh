@@ -24,6 +24,13 @@ for script in "${scripts[@]}"; do
     exit 1
   fi
 
+  # Etapa 031: --require-db tira o caminho "aviso e sai 0" — o CI usa a flag
+  # para que um passo que rode sem credencial reprove em vez de aprovar vazio.
+  if env -u PGHOST -u DATABASE_URL -u SUPABASE_DB_URL node "$script" --require-db >/dev/null 2>&1; then
+    echo "❌ $script aprovou sem alvo mesmo com --require-db" >&2
+    exit 1
+  fi
+
   # PGHOST/SUPABASE_DB_URL herdados do ambiente venceriam a URL inalcançável.
   if env -u PGHOST -u SUPABASE_DB_URL DATABASE_URL='postgresql://127.0.0.1:1/postgres?connect_timeout=1' \
     node "$script" >/dev/null 2>&1; then

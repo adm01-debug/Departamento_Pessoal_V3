@@ -121,7 +121,11 @@ const POLICY_EXCEPTIONS = new Map([
 ]);
 
 /** Predicado como sai da query (`qual | with_check`), sem espaços repetidos e sem o ` |` final de with_check vazio. */
-const normalizaPredicado = (expr) => expr.replace(/\s+/g, ' ').trim().replace(/\s*\|\s*$/, '');
+const normalizaPredicado = (expr) =>
+  expr
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\s*\|\s*$/, '');
 
 const QUERY = `
 -- Torna a decompilação de pg_policies determinística e mantém auth.uid()
@@ -218,8 +222,21 @@ function usesForgeableClaim(expression) {
   return FORGEABLE_CLAIM_RE.test(expression.replace(TRUSTED_CLAIM_RE, ''));
 }
 
+/**
+ * Etapa 031: com --require-db o gate NAO pode aprovar sem auditar o banco.
+ * Sem a flag o comportamento anterior (aviso e saida 0) e preservado, para
+ * nao quebrar execucao local sem credencial.
+ */
+const REQUIRE_DB = process.argv.includes('--require-db');
+
 function main() {
   if (!hasDatabase()) {
+    if (REQUIRE_DB) {
+      console.error(
+        '[rls-pii] ::error::Banco indisponivel e --require-db foi passado: gate reprovado sem auditar o banco.'
+      );
+      return 1;
+    }
     console.warn('[rls-pii] Banco indisponível neste ambiente — verificação ignorada.');
     console.warn('[rls-pii] Defina PGHOST/PG* ou DATABASE_URL para habilitar o gate.');
     return 0;
@@ -244,7 +261,9 @@ function main() {
   // Guard: banco respondeu mas sem nenhuma função pública → schema vazio ou
   // sem SELECT em pg_proc; o inlining fica cego e pode deixar passar violações.
   if (bodies.length === 0) {
-    console.warn('[rls-pii] Aviso: 0 funções públicas — inlining de predicados desativado. Verifique permissão em pg_proc.');
+    console.warn(
+      '[rls-pii] Aviso: 0 funções públicas — inlining de predicados desativado. Verifique permissão em pg_proc.'
+    );
   }
 
   /** Reprovam o build: a PII fica de fato acessível a quem não deveria. */
@@ -309,7 +328,7 @@ function main() {
   if (inspected === 0) {
     console.error(
       '[rls-pii] ERRO: 0 políticas sobre tabelas com PII auditadas — schema vazio ou alvo errado; ' +
-        'revise também a heurística PII_COLUMN_RE e o ALLOWLIST. Falso verde bloqueado.',
+        'revise também a heurística PII_COLUMN_RE e o ALLOWLIST. Falso verde bloqueado.'
     );
     return 1;
   }
