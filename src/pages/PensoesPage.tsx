@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -55,6 +55,16 @@ function toPayload(d: typeof FORM_VAZIO) {
 }
 
 export default function PensoesPage() {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
+  const idCampo8 = useId();
+  const idCampo9 = useId();
+
   const { empresaAtual } = useEmpresas();
   const pii = usePiiMask();
   // Editar/excluir só para RH/admin (mesmo critério do usePiiMask): o form de
@@ -179,12 +189,12 @@ export default function PensoesPage() {
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label>Colaborador</Label>
+                  <Label htmlFor={idCampo1}>Colaborador</Label>
                   <Select
                     value={form.colaborador_id}
                     onValueChange={(v) => setForm((p) => ({ ...p, colaborador_id: v }))}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id={idCampo1}>
                       <SelectValue placeholder="Selecione" />
                     </SelectTrigger>
                     <SelectContent>
@@ -197,23 +207,25 @@ export default function PensoesPage() {
                   </Select>
                 </div>
                 <div>
-                  <Label>Beneficiário</Label>
+                  <Label htmlFor={idCampo2}>Beneficiário</Label>
                   <Input
                     value={form.beneficiario}
                     onChange={(e) => setForm((p) => ({ ...p, beneficiario: e.target.value }))}
+                    id={idCampo2}
                   />
                 </div>
                 <div>
-                  <Label>CPF Beneficiário</Label>
+                  <Label htmlFor={idCampo3}>CPF Beneficiário</Label>
                   <Input
                     value={form.cpf_beneficiario}
                     onChange={(e) => setForm((p) => ({ ...p, cpf_beneficiario: e.target.value }))}
+                    id={idCampo3}
                   />
                 </div>
                 <div>
-                  <Label>Tipo</Label>
+                  <Label htmlFor={idCampo4}>Tipo</Label>
                   <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v }))}>
-                    <SelectTrigger>
+                    <SelectTrigger id={idCampo4}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -224,7 +236,7 @@ export default function PensoesPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label>Percentual (%)</Label>
+                    <Label htmlFor={idCampo5}>Percentual (%)</Label>
                     <Input
                       type="number"
                       min={0}
@@ -232,29 +244,43 @@ export default function PensoesPage() {
                       step="0.01"
                       value={form.percentual}
                       onChange={(e) => setForm((p) => ({ ...p, percentual: e.target.value }))}
+                      id={idCampo5}
                     />
                   </div>
                   <div>
-                    <Label>Valor Fixo (R$)</Label>
+                    <Label htmlFor={idCampo6}>Valor Fixo (R$)</Label>
                     <Input
                       type="number"
                       value={form.valor_fixo}
                       onChange={(e) => setForm((p) => ({ ...p, valor_fixo: e.target.value }))}
+                      id={idCampo6}
                     />
                   </div>
                 </div>
                 <div className="grid grid-cols-3 gap-4">
                   <div>
-                    <Label>Banco</Label>
-                    <Input value={form.banco} onChange={(e) => setForm((p) => ({ ...p, banco: e.target.value }))} />
+                    <Label htmlFor={idCampo7}>Banco</Label>
+                    <Input
+                      value={form.banco}
+                      onChange={(e) => setForm((p) => ({ ...p, banco: e.target.value }))}
+                      id={idCampo7}
+                    />
                   </div>
                   <div>
-                    <Label>Agência</Label>
-                    <Input value={form.agencia} onChange={(e) => setForm((p) => ({ ...p, agencia: e.target.value }))} />
+                    <Label htmlFor={idCampo8}>Agência</Label>
+                    <Input
+                      value={form.agencia}
+                      onChange={(e) => setForm((p) => ({ ...p, agencia: e.target.value }))}
+                      id={idCampo8}
+                    />
                   </div>
                   <div>
-                    <Label>Conta</Label>
-                    <Input value={form.conta} onChange={(e) => setForm((p) => ({ ...p, conta: e.target.value }))} />
+                    <Label htmlFor={idCampo9}>Conta</Label>
+                    <Input
+                      value={form.conta}
+                      onChange={(e) => setForm((p) => ({ ...p, conta: e.target.value }))}
+                      id={idCampo9}
+                    />
                   </div>
                 </div>
                 <Button

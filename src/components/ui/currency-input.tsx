@@ -15,6 +15,8 @@ interface CurrencyInputProps {
    */
   showPrefix?: boolean;
   inputMode?: 'numeric' | 'decimal';
+  /** Id do campo, para o `<Label htmlFor>` se associar a ele (UI-22). */
+  id?: string;
 }
 
 const formatCurrency = (value: number): string => {
@@ -33,6 +35,7 @@ export function CurrencyInput({
   className,
   disabled,
   inputMode = 'numeric',
+  id,
 }: CurrencyInputProps) {
   const [displayValue, setDisplayValue] = useState(
     controlledValue !== undefined ? formatCurrency(controlledValue) : ''
@@ -58,6 +61,7 @@ export function CurrencyInput({
       onChange={handleChange}
       placeholder={placeholder}
       inputMode={inputMode}
+      id={id}
       className={cn('text-right', className)}
       disabled={disabled}
     />

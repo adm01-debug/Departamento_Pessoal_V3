@@ -913,7 +913,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 
 - [x] **251** — Definir e documentar o padrão de rótulo acessível e aplicá-lo nos componentes de formulário base — onda 7 — média — merge direto — depende de: —
   - evidência:
-- [ ] **252** — Ligar rótulo e campo nas telas de folha, benefícios, financeiro e saúde — onda 7 — média — merge direto — depende de: 251
+- [x] **252** — Ligar rótulo e campo nas telas de folha, benefícios, financeiro e saúde — onda 7 — média — merge direto — depende de: 251
   - evidência:
 - [ ] **253** — Ligar rótulo e campo nas telas de SST, admin, pessoas e treinamento — onda 7 — média — merge direto — depende de: 251, 252
   - evidência:

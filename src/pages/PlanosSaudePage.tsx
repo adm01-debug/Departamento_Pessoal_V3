@@ -1,6 +1,6 @@
 import { todayLocalISO } from '@/utils/dateLocal';
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -25,6 +25,11 @@ import { validateTablePayload } from '@/schemas/validate';
 
 // ========== Beneficiários de um Plano ==========
 function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+
   const qc = useQueryClient();
   const pii = usePiiMask();
   const [open, setOpen] = useState(false);
@@ -83,25 +88,34 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
               </DialogHeader>
               <div className="space-y-3">
                 <div>
-                  <Label>Nome</Label>
-                  <Input value={form.nome} onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))} />
+                  <Label htmlFor={idCampo1}>Nome</Label>
+                  <Input
+                    value={form.nome}
+                    onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
+                    id={idCampo1}
+                  />
                 </div>
                 <div>
-                  <Label>CPF</Label>
-                  <Input value={form.cpf} onChange={(e) => setForm((p) => ({ ...p, cpf: e.target.value }))} />
+                  <Label htmlFor={idCampo2}>CPF</Label>
+                  <Input
+                    value={form.cpf}
+                    onChange={(e) => setForm((p) => ({ ...p, cpf: e.target.value }))}
+                    id={idCampo2}
+                  />
                 </div>
                 <div>
-                  <Label>Parentesco</Label>
+                  <Label htmlFor={idCampo3}>Parentesco</Label>
                   <Input
                     value={form.parentesco}
                     onChange={(e) => setForm((p) => ({ ...p, parentesco: e.target.value }))}
                     placeholder="E: Cônjuge, Filho(a)"
+                    id={idCampo3}
                   />
                 </div>
                 <div>
-                  <Label>Tipo</Label>
+                  <Label htmlFor={idCampo4}>Tipo</Label>
                   <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v }))}>
-                    <SelectTrigger>
+                    <SelectTrigger id={idCampo4}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -153,6 +167,18 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
 }
 
 export default function PlanosSaudePage() {
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
+  const idCampo8 = useId();
+  const idCampo9 = useId();
+  const idCampo10 = useId();
+  const idCampo11 = useId();
+  const idCampo12 = useId();
+  const idCampo13 = useId();
+  const idCampo14 = useId();
+  const idCampo15 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [openPlano, setOpenPlano] = useState(false);
@@ -380,31 +406,34 @@ export default function PlanosSaudePage() {
                     <div className="space-y-3">
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <Label>Operadora *</Label>
+                          <Label htmlFor={idCampo5}>Operadora *</Label>
                           <Input
                             value={formPlano.operadora}
                             onChange={(e) => setFormPlano((p) => ({ ...p, operadora: e.target.value }))}
+                            id={idCampo5}
                           />
                         </div>
                         <div>
-                          <Label>Nº Carteirinha</Label>
+                          <Label htmlFor={idCampo6}>Nº Carteirinha</Label>
                           <Input
                             value={formPlano.numero_carteirinha}
                             onChange={(e) => setFormPlano((p) => ({ ...p, numero_carteirinha: e.target.value }))}
+                            id={idCampo6}
                           />
                         </div>
                       </div>
                       <div>
-                        <Label>Registro ANS</Label>
+                        <Label htmlFor={idCampo7}>Registro ANS</Label>
                         <Input
                           value={formPlano.ans_registro}
                           onChange={(e) => setFormPlano((p) => ({ ...p, ans_registro: e.target.value }))}
+                          id={idCampo7}
                         />
                       </div>
                       <div>
-                        <Label>Tipo</Label>
+                        <Label htmlFor={idCampo8}>Tipo</Label>
                         <Select value={formPlano.tipo} onValueChange={(v) => setFormPlano((p) => ({ ...p, tipo: v }))}>
-                          <SelectTrigger>
+                          <SelectTrigger id={idCampo8}>
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -415,19 +444,21 @@ export default function PlanosSaudePage() {
                       </div>
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <Label>Valor Mensal</Label>
+                          <Label htmlFor={idCampo9}>Valor Mensal</Label>
                           <Input
                             type="number"
                             value={formPlano.valor_mensal}
                             onChange={(e) => setFormPlano((p) => ({ ...p, valor_mensal: e.target.value }))}
+                            id={idCampo9}
                           />
                         </div>
                         <div>
-                          <Label>Coparticipação %</Label>
+                          <Label htmlFor={idCampo10}>Coparticipação %</Label>
                           <Input
                             type="number"
                             value={formPlano.coparticipacao}
                             onChange={(e) => setFormPlano((p) => ({ ...p, coparticipacao: e.target.value }))}
+                            id={idCampo10}
                           />
                         </div>
                       </div>
@@ -559,43 +590,48 @@ export default function PlanosSaudePage() {
                     <div className="space-y-3">
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <Label>Seguradora *</Label>
+                          <Label htmlFor={idCampo11}>Seguradora *</Label>
                           <Input
                             value={formSeguro.seguradora}
                             onChange={(e) => setFormSeguro((p) => ({ ...p, seguradora: e.target.value }))}
+                            id={idCampo11}
                           />
                         </div>
                         <div>
-                          <Label>Nº Apólice</Label>
+                          <Label htmlFor={idCampo12}>Nº Apólice</Label>
                           <Input
                             value={formSeguro.apolice_numero}
                             onChange={(e) => setFormSeguro((p) => ({ ...p, apolice_numero: e.target.value }))}
+                            id={idCampo12}
                           />
                         </div>
                       </div>
                       <div>
-                        <Label>Vencimento Apólice</Label>
+                        <Label htmlFor={idCampo13}>Vencimento Apólice</Label>
                         <Input
                           type="date"
                           value={formSeguro.data_vencimento_apolice}
                           onChange={(e) => setFormSeguro((p) => ({ ...p, data_vencimento_apolice: e.target.value }))}
+                          id={idCampo13}
                         />
                       </div>
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <Label>Valor Mensal</Label>
+                          <Label htmlFor={idCampo14}>Valor Mensal</Label>
                           <Input
                             type="number"
                             value={formSeguro.valor_mensal}
                             onChange={(e) => setFormSeguro((p) => ({ ...p, valor_mensal: e.target.value }))}
+                            id={idCampo14}
                           />
                         </div>
                         <div>
-                          <Label>Capital Segurado</Label>
+                          <Label htmlFor={idCampo15}>Capital Segurado</Label>
                           <Input
                             type="number"
                             value={formSeguro.capital_segurado}
                             onChange={(e) => setFormSeguro((p) => ({ ...p, capital_segurado: e.target.value }))}
+                            id={idCampo15}
                           />
                         </div>
                       </div>
