@@ -998,8 +998,9 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **290** — Tornar visível se as rotinas agendadas do banco estão mesmo rodando — onda 8 — média — APROVAÇÃO DO DONO — depende de: 289
   - evidência:
-- [ ] **291** — Fechar o buraco real do scanner de segredos (padrões não-provedor) e tornar o gitleaks obrigatório — onda 8 — média — APROVAÇÃO DO DONO — depende de: 267
-  - evidência:
+- [x] **291** — Fechar o buraco real do scanner de segredos (padrões não-provedor) e tornar o gitleaks obrigatório — onda 8 — média — APROVAÇÃO DO DONO — depende de: 267
+  - evidência: `Secret scanning (gitleaks)` entrou no baseline `infra/github/ruleset-main.json` e no ruleset vivo 21934736 no mesmo trabalho — vivo 11 → **12 contexts**, com gitleaks na posição 8 (antes de `CodeQL & Audit`). `audit-required-checks.mjs` offline e `--full` → `✅ W17: baseline em sincronia com ruleset vivo (12 checks)`, os 12 com job correspondente, EXIT=0 nos dois. Provado que promover não trava PR: o `gitleaks-action` pinado monta `--log-opts=--no-merges --first-parent ${baseRef}^..${headRef}` (lido em `dist/index.js` do commit `e0c47f4f`), ou seja só os commits do evento; rodado o mesmo range com gitleaks v8.30.1 em Docker nas PRs 297/298/299/267 → 0 leaks em todas. Histórico completo (fora do alcance do gate) tem 65 achados: anon/publishable keys do Supabase, fixtures e `cipher-algo=aes256`. `secret_scanning_non_provider_patterns` **não liga**: PATCH `/repos` devolve HTTP 200 e o campo continua `disabled` (exige GHAS; dono é conta pessoal) — sem efeito prático, o gitleaks cobre esses padrões. prettier limpo; `node --test "scripts/tests/*.test.mjs"` → 185/185.
+  - PR: #1160
 - [ ] **292** — Pôr dono no lockfile e na lista de exceções do scanner de segredos — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **293** — Enxergar quem pode furar a proteção da `main` e conferir o perímetro todo dia — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
