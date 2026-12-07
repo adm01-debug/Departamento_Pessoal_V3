@@ -9,6 +9,7 @@ import { ArquivoBody, DIAS_MAXIMOS_ARQUIVO, diasDoPeriodo } from '../_shared/arq
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
+import { lerTodasAsPaginas } from '../_shared/paginar.ts';
 
 const TZ = "America/Sao_Paulo";
 const CRLF = "\r\n";
@@ -147,17 +148,26 @@ Deno.serve(async (req) => {
     const cnpj = onlyDigits((empresa as any).cnpj);
     if (cnpj.length !== 14) throw new Error("CNPJ da empresa inválido");
 
-    // Colaboradores ativos com PIS
-    const { data: colabs } = await admin
-      .from("colaboradores")
-      .select("id,nome_completo,pis_pasep,cpf,data_admissao,matricula")
-      .eq("empresa_id", empresa_id)
-      .in("status", ["ativo", "afastado"]);
-
-    const colabList = (colabs ?? []) as Array<{
+    // Colaboradores ativos com PIS — lidos até o fim, não até o teto do
+    // PostgREST (1000). Sem paginação, a empresa que passasse de 1000
+    // colaboradores receberia o arquivo legal faltando gente, com o trailer
+    // declarando total completo. Falhas de leitura aqui abortam a geração:
+    // arquivo incompleto é pior que arquivo não gerado. O ORDER BY por id é o
+    // desempate exigido pela paginação por offset.
+    const colabList = await lerTodasAsPaginas<{
       id: string; nome_completo: string; pis_pasep: string | null;
       cpf: string | null; data_admissao: string | null; matricula: string | null;
-    }>;
+    }>(
+      (inicio, fim) => admin
+        .from("colaboradores")
+        .select("id,nome_completo,pis_pasep,cpf,data_admissao,matricula", { count: "exact" })
+        .eq("empresa_id", empresa_id)
+        .in("status", ["ativo", "afastado"])
+        .order("id", { ascending: true })
+        .range(inicio, fim),
+      "colaboradores do AFD/AEJ",
+    );
+
     const colabById = new Map(colabList.map(c => [c.id, c]));
     const semPis = colabList.filter(c => onlyDigits(c.pis_pasep).length !== 11).length;
     const colabValidos = colabList.filter(c => onlyDigits(c.pis_pasep).length === 11);
