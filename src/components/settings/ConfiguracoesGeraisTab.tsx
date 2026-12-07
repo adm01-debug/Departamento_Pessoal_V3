@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -17,6 +17,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 
 export function ConfiguracoesGeraisTab() {
+  const uid = useId().replace(/:/g, ''); // QA 254 (UI-22)
   const qc = useQueryClient();
   const [openNew, setOpenNew] = useState(false);
   const [form, setForm] = useState({ chave: '', valor: '' });
@@ -98,21 +99,33 @@ export function ConfiguracoesGeraisTab() {
                 </DialogHeader>
                 <div className="space-y-4 pt-4">
                   <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Chave</Label>
+                    <Label
+                      className="text-xs font-bold uppercase tracking-widest text-muted-foreground"
+                      htmlFor={`chave-label-${uid}`}
+                    >
+                      Chave
+                    </Label>
                     <Input
                       value={form.chave}
                       onChange={(e) => setForm((p) => ({ ...p, chave: e.target.value }))}
                       placeholder="E: app.timezone"
                       className="rounded-xl border-border/40"
+                      id={`chave-label-${uid}`}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Valor</Label>
+                    <Label
+                      className="text-xs font-bold uppercase tracking-widest text-muted-foreground"
+                      htmlFor={`valor-label-${uid}`}
+                    >
+                      Valor
+                    </Label>
                     <Input
                       value={form.valor}
                       onChange={(e) => setForm((p) => ({ ...p, valor: e.target.value }))}
                       placeholder="E: America/Sao_Paulo"
                       className="rounded-xl border-border/40"
+                      id={`valor-label-${uid}`}
                     />
                   </div>
                   <Button
