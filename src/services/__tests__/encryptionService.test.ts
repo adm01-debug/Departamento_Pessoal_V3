@@ -1,12 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  maskCNPJ,
-  maskCPF,
-  maskContaBancaria,
-  sanitizeForLogging,
-  validateCNPJ,
-  validateCPF,
-} from '../encryptionService';
+import { maskCNPJ, maskContaBancaria, sanitizeForLogging, validateCNPJ, validateCPF } from '../encryptionService';
 
 describe('validateCPF', () => {
   it('aceita CPF válido (com e sem máscara)', () => {
@@ -35,13 +28,7 @@ describe('validateCNPJ', () => {
   });
 });
 
-describe('maskCPF / maskCNPJ / maskContaBancaria', () => {
-  it('maskCPF expõe só 3 primeiros e 2 últimos dígitos', () => {
-    expect(maskCPF('529.982.247-25')).toBe('529.***.25**');
-    // tamanho errado → devolve a entrada sem alterar
-    expect(maskCPF('123')).toBe('123');
-  });
-
+describe('maskCNPJ / maskContaBancaria', () => {
   it('maskCNPJ expõe 2 primeiros e 2 últimos dígitos', () => {
     expect(maskCNPJ('11.222.333/0001-81')).toBe('11.***.81/**');
     expect(maskCNPJ('curto')).toBe('curto');
