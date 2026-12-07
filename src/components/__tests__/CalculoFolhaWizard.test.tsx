@@ -143,10 +143,6 @@ vi.mock('@/utils/safeUrl', () => ({
   safeHref: vi.fn((url: string) => url),
 }));
 
-vi.mock('@/utils/safeError', () => ({
-  safeErrorMessage: vi.fn((e: unknown, d?: string) => d ?? String(e)),
-}));
-
 import { toast } from 'sonner';
 import { CalculoFolhaWizard } from '../folha/CalculoFolhaWizard';
 
@@ -291,7 +287,9 @@ describe('CalculoFolhaWizard', () => {
     renderWizard();
     await goToStep3();
     fireEvent.click(screen.getByRole('button', { name: /Confirmar e Calcular/i }));
-    await waitFor(() => expect(toast.error).toHaveBeenCalled());
+    await waitFor(() =>
+      expect(toast.error).toHaveBeenCalledWith(expect.stringMatching(/rubricas com divergências eSocial/i))
+    );
     expect(state.lote).not.toHaveBeenCalled();
     expect(screen.getByText('Pronto para calcular?')).toBeInTheDocument();
   });
@@ -301,7 +299,7 @@ describe('CalculoFolhaWizard', () => {
     renderWizard();
     await goToStep3();
     fireEvent.click(screen.getByRole('button', { name: /Confirmar e Calcular/i }));
-    await waitFor(() => expect(toast.error).toHaveBeenCalled());
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('edge down'));
     expect(screen.queryByText('Cálculo Finalizado!')).not.toBeInTheDocument();
   });
 
@@ -330,7 +328,7 @@ describe('CalculoFolhaWizard', () => {
     renderWizard();
     await calculate();
     fireEvent.click(screen.getByRole('button', { name: /Holerites \(PDF\)/i }));
-    await waitFor(() => expect(toast.error).toHaveBeenCalled());
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('pdf fail'));
   });
 
   it('botão Arquivo CNAB gera e baixa o arquivo', async () => {
@@ -347,7 +345,7 @@ describe('CalculoFolhaWizard', () => {
     renderWizard();
     await calculate();
     fireEvent.click(screen.getByRole('button', { name: /Arquivo CNAB/i }));
-    await waitFor(() => expect(toast.error).toHaveBeenCalled());
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('cnab fail'));
   });
 
   it('durante o processamento exibe spinner e progresso do lote', async () => {
