@@ -59,7 +59,7 @@ export default function ExamesPage() {
             .order('data_exame', { ascending: false })
             .order('id')
             .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<ExameRow>>,
-        'exames',
+        'exames'
       ),
   });
 

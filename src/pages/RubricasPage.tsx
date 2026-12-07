@@ -80,7 +80,7 @@ export default function RubricasPage() {
             .order('codigo')
             .order('id')
             .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<Rubrica>>,
-        'rubricas da folha',
+        'rubricas da folha'
       ),
     enabled: !!empresaAtual?.id,
   });
