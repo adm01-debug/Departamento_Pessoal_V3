@@ -1,6 +1,6 @@
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { PageLayout } from '@/components/layout';
 import { DataTableToolbar } from '@/components/ui/data-table-toolbar';
 import { EmptyList } from '@/components/ui/empty-state';
@@ -185,9 +185,10 @@ export default function FeriasPage() {
               </>
             )}
             <Button size="sm" variant="outline" className="rounded-xl gap-1.5 font-body" asChild>
-              <a href="/ferias/programacao">
+              {/* UI-29: Link do react-router — <a href> recarregava o app inteiro e perdia o estado */}
+              <Link to="/ferias/programacao">
                 <CalendarDays className="h-4 w-4" /> Programação Anual
-              </a>
+              </Link>
             </Button>
             <Button
               size="sm"
