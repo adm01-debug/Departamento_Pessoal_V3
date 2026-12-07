@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useId} from 'react';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -80,6 +80,8 @@ const CAMPO_BUSCA_COLABORADOR =
   '[&_[cmdk-input-wrapper]:focus-within]:ring-primary';
 
 export default function CalculadoraRescisaoPage() {
+  // QA 252 (UI-22): ids únicos para ligar rótulo e campo.
+  const uid = useId().replace(/:/g, '');
   const { user } = useAuth();
   const { empresaAtual } = useEmpresas();
   const [loadingColab, setLoadingColab] = useState(false);
@@ -442,7 +444,7 @@ export default function CalculadoraRescisaoPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-1.5">
-                <Label className="font-body text-xs">Importar Colaborador Ativo</Label>
+                <Label className="font-body text-xs" htmlFor={`importar-colaborador-ativo-${uid}`}>Importar Colaborador Ativo</Label>
                 {/* Combobox com busca digitável, resgatado da PR #546
                     (FormularioRescisao.tsx:274-335). Com muitos ativos, o
                     `Select` simples obrigava a rolar a lista inteira. O `X`
@@ -456,7 +458,7 @@ export default function CalculadoraRescisaoPage() {
                         aria-expanded={seletorAberto}
                         disabled={loadingColab}
                         className="flex-1 justify-between rounded-xl font-body font-normal"
-                      >
+                       id={`importar-colaborador-ativo-${uid}`}>
                         <span className="truncate">
                           {colaboradorSelecionado?.nome_completo ?? 'Selecione para preencher automaticamente'}
                         </span>
@@ -552,64 +554,64 @@ export default function CalculadoraRescisaoPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label className="font-body text-xs">Nome do Colaborador</Label>
+                  <Label className="font-body text-xs" htmlFor={`nome-do-colaborador-${uid}`}>Nome do Colaborador</Label>
                   <Input
                     value={form.nomeColaborador}
                     onChange={(e) => set('nomeColaborador', e.target.value)}
                     className="rounded-xl"
                     placeholder="Nome completo"
-                  />
+                   id={`nome-do-colaborador-${uid}`}/>
                 </div>
                 <div>
-                  <Label className="font-body text-xs">CPF</Label>
+                  <Label className="font-body text-xs" htmlFor={`cpf-${uid}`}>CPF</Label>
                   <Input
                     value={form.cpf}
                     onChange={(e) => set('cpf', e.target.value)}
                     className="rounded-xl"
                     placeholder="000.000.000-00"
-                  />
+                   id={`cpf-${uid}`}/>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label className="font-body text-xs">Cargo</Label>
-                  <Input value={form.cargo} onChange={(e) => set('cargo', e.target.value)} className="rounded-xl" />
+                  <Label className="font-body text-xs" htmlFor={`cargo-${uid}`}>Cargo</Label>
+                  <Input value={form.cargo} onChange={(e) => set('cargo', e.target.value)} className="rounded-xl"  id={`cargo-${uid}`}/>
                 </div>
                 <div>
-                  <Label className="font-body text-xs">Salário Base (R$)</Label>
+                  <Label className="font-body text-xs" htmlFor={`sal-rio-base-r-${uid}`}>Salário Base (R$)</Label>
                   <CurrencyInput
                     value={form.salario ? Number(form.salario) : undefined}
                     onChange={(v) => set('salario', v ? String(v) : '')}
                     className="rounded-xl"
-                  />
+                   id={`sal-rio-base-r-${uid}`}/>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label className="font-body text-xs">Data Admissão</Label>
+                  <Label className="font-body text-xs" htmlFor={`data-admiss-o-${uid}`}>Data Admissão</Label>
                   <Input
                     type="date"
                     aria-label="Data Admissão"
                     value={form.dataAdmissao}
                     onChange={(e) => set('dataAdmissao', e.target.value)}
                     className="rounded-xl"
-                  />
+                   id={`data-admiss-o-${uid}`}/>
                 </div>
                 <div>
-                  <Label className="font-body text-xs">Data Desligamento</Label>
+                  <Label className="font-body text-xs" htmlFor={`data-desligamento-${uid}`}>Data Desligamento</Label>
                   <Input
                     type="date"
                     aria-label="Data Desligamento"
                     value={form.dataDesligamento}
                     onChange={(e) => set('dataDesligamento', e.target.value)}
                     className="rounded-xl"
-                  />
+                   id={`data-desligamento-${uid}`}/>
                 </div>
               </div>
               <div>
-                <Label className="font-body text-xs">Tipo de Rescisão</Label>
+                <Label className="font-body text-xs" htmlFor={`tipo-de-rescis-o-${uid}`}>Tipo de Rescisão</Label>
                 <Select value={form.tipo} onValueChange={(v) => set('tipo', v)}>
-                  <SelectTrigger className="rounded-xl">
+                  <SelectTrigger className="rounded-xl" id={`tipo-de-rescis-o-${uid}`}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -626,7 +628,7 @@ export default function CalculadoraRescisaoPage() {
               {form.tipo === 'termino_contrato' && (
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label className="font-body text-xs">
+                    <Label className="font-body text-xs" htmlFor={`fim-previsto-do-contrato-${uid}`}>
                       Fim previsto do contrato{form.terminoIniciativa !== 'natural' ? ' *' : ''}
                     </Label>
                     <Input
@@ -634,12 +636,12 @@ export default function CalculadoraRescisaoPage() {
                       value={form.dataFimContrato}
                       onChange={(e) => set('dataFimContrato', e.target.value)}
                       className="rounded-xl"
-                    />
+                     id={`fim-previsto-do-contrato-${uid}`}/>
                   </div>
                   <div>
-                    <Label className="font-body text-xs">Quem antecipou o término?</Label>
+                    <Label className="font-body text-xs" htmlFor={`quem-antecipou-o-t-rmino-${uid}`}>Quem antecipou o término?</Label>
                     <Select value={form.terminoIniciativa} onValueChange={(v) => set('terminoIniciativa', v)}>
-                      <SelectTrigger className="rounded-xl">
+                      <SelectTrigger className="rounded-xl" id={`quem-antecipou-o-t-rmino-${uid}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -653,7 +655,7 @@ export default function CalculadoraRescisaoPage() {
               )}
               {form.tipo === 'termino_contrato' && form.terminoIniciativa === 'empregado' && (
                 <div>
-                  <Label className="font-body text-xs">Perdas apuradas do empregador — Art. 480 (opcional)</Label>
+                  <Label className="font-body text-xs" htmlFor={`perdas-apuradas-do-empregador-art-480-${uid}`}>Perdas apuradas do empregador — Art. 480 (opcional)</Label>
                   {/* Era `Input type="number"`, o único campo de dinheiro da tela
                       sem máscara: aceitava 1500 e 1500.00 sem formatar, enquanto
                       salário e os demais já usam CurrencyInput. */}
@@ -662,12 +664,12 @@ export default function CalculadoraRescisaoPage() {
                     onChange={(v) => set('indenizacaoArt480Prejuizo', v ? String(v) : '')}
                     className="rounded-xl"
                     placeholder="Em branco: teto legal (50% dos dias restantes)"
-                  />
+                   id={`perdas-apuradas-do-empregador-art-480-${uid}`}/>
                 </div>
               )}
               {form.tipo === 'pedido_demissao' && !form.avisoTrabalhado && (
                 <div>
-                  <Label className="font-body text-xs">Dias de aviso não cumpridos (Art. 487 §2º)</Label>
+                  <Label className="font-body text-xs" htmlFor={`dias-de-aviso-n-o-cumpridos-art-487-2-${uid}`}>Dias de aviso não cumpridos (Art. 487 §2º)</Label>
                   <Input
                     type="number"
                     min={0}
@@ -676,36 +678,36 @@ export default function CalculadoraRescisaoPage() {
                     onChange={(e) => set('diasAvisoNaoCumpridos', e.target.value)}
                     className="rounded-xl"
                     placeholder="30"
-                  />
+                   id={`dias-de-aviso-n-o-cumpridos-art-487-2-${uid}`}/>
                 </div>
               )}
               <div>
-                <Label className="font-body text-xs">Data do pagamento das verbas (opcional)</Label>
+                <Label className="font-body text-xs" htmlFor={`data-do-pagamento-das-verbas-${uid}`}>Data do pagamento das verbas (opcional)</Label>
                 <Input
                   type="date"
                   value={form.dataPagamento}
                   onChange={(e) => set('dataPagamento', e.target.value)}
                   className="rounded-xl"
-                />
+                 id={`data-do-pagamento-das-verbas-${uid}`}/>
                 <p className="text-[11px] text-muted-foreground font-body">
                   Após 10 dias corridos do desligamento aplica-se a multa do art. 477 §8º (1 salário).
                 </p>
               </div>
               <div>
-                <Label className="font-body text-xs">Saldo FGTS (R$)</Label>
+                <Label className="font-body text-xs" htmlFor={`saldo-fgts-r-${uid}`}>Saldo FGTS (R$)</Label>
                 <CurrencyInput
                   value={form.saldoFGTS ? Number(form.saldoFGTS) : undefined}
                   onChange={(v) => set('saldoFGTS', v ? String(v) : '')}
                   className="rounded-xl"
-                />
+                 id={`saldo-fgts-r-${uid}`}/>
               </div>
               <div className="flex items-center justify-between">
-                <Label className="font-body text-xs">Aviso prévio trabalhado?</Label>
-                <Switch checked={form.avisoTrabalhado} onCheckedChange={(v) => set('avisoTrabalhado', v)} />
+                <Label className="font-body text-xs" htmlFor={`aviso-pr-vio-trabalhado-${uid}`}>Aviso prévio trabalhado?</Label>
+                <Switch checked={form.avisoTrabalhado} onCheckedChange={(v) => set('avisoTrabalhado', v)}  id={`aviso-pr-vio-trabalhado-${uid}`}/>
               </div>
               <div className="flex items-center justify-between">
-                <Label className="font-body text-xs">Possui férias vencidas?</Label>
-                <Switch checked={form.feriasVencidas} onCheckedChange={(v) => set('feriasVencidas', v)} />
+                <Label className="font-body text-xs" htmlFor={`possui-f-rias-vencidas-${uid}`}>Possui férias vencidas?</Label>
+                <Switch checked={form.feriasVencidas} onCheckedChange={(v) => set('feriasVencidas', v)}  id={`possui-f-rias-vencidas-${uid}`}/>
               </div>
 
               <div className="grid grid-cols-2 gap-3">

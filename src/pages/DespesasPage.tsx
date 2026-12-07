@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId} from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -74,6 +74,8 @@ const emptyForm = {
 };
 
 export default function DespesasPage() {
+  // QA 252 (UI-22): ids únicos para ligar rótulo e campo.
+  const uid = useId().replace(/:/g, '');
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -238,12 +240,12 @@ export default function DespesasPage() {
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label>Colaborador</Label>
+                  <Label htmlFor={`colaborador-${uid}`}>Colaborador</Label>
                   <Select
                     value={form.colaborador_id}
                     onValueChange={(v) => setForm((p) => ({ ...p, colaborador_id: v }))}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id={`colaborador-${uid}`}>
                       <SelectValue placeholder="Selecione" />
                     </SelectTrigger>
                     <SelectContent>
@@ -257,9 +259,9 @@ export default function DespesasPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label>Tipo</Label>
+                    <Label htmlFor={`tipo-${uid}`}>Tipo</Label>
                     <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v as DespesaTipo }))}>
-                      <SelectTrigger>
+                      <SelectTrigger id={`tipo-${uid}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -272,9 +274,9 @@ export default function DespesasPage() {
                     </Select>
                   </div>
                   <div>
-                    <Label>Categoria</Label>
+                    <Label htmlFor={`categoria-${uid}`}>Categoria</Label>
                     <Select value={form.categoria} onValueChange={(v) => setForm((p) => ({ ...p, categoria: v }))}>
-                      <SelectTrigger>
+                      <SelectTrigger id={`categoria-${uid}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -288,39 +290,39 @@ export default function DespesasPage() {
                   </div>
                 </div>
                 <div>
-                  <Label>Descrição</Label>
+                  <Label htmlFor={`descri-o-${uid}`}>Descrição</Label>
                   <Textarea
                     value={form.descricao}
                     onChange={(e) => setForm((p) => ({ ...p, descricao: e.target.value }))}
-                  />
+                   id={`descri-o-${uid}`}/>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label>Valor (R$)</Label>
+                    <Label htmlFor={`valor-r-${uid}`}>Valor (R$)</Label>
                     <Input
                       type="number"
                       step="0.01"
                       min="0.01"
                       value={form.valor}
                       onChange={(e) => setForm((p) => ({ ...p, valor: e.target.value }))}
-                    />
+                     id={`valor-r-${uid}`}/>
                   </div>
                   <div>
-                    <Label>Data</Label>
+                    <Label htmlFor={`data-${uid}`}>Data</Label>
                     <Input
                       type="date"
                       value={form.data_despesa}
                       onChange={(e) => setForm((p) => ({ ...p, data_despesa: e.target.value }))}
-                    />
+                     id={`data-${uid}`}/>
                   </div>
                 </div>
                 <div>
-                  <Label>Comprovante (opcional)</Label>
+                  <Label htmlFor={`comprovante-${uid}`}>Comprovante (opcional)</Label>
                   <Input
                     type="file"
                     accept="image/*,application/pdf"
                     onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-                  />
+                   id={`comprovante-${uid}`}/>
                   {file && (
                     <p className="text-xs text-muted-foreground mt-1">
                       {file.name} ({(file.size / 1024).toFixed(0)} KB)
@@ -482,13 +484,13 @@ export default function DespesasPage() {
               <DialogTitle>Rejeitar despesa</DialogTitle>
             </DialogHeader>
             <div className="space-y-3">
-              <Label>Motivo da rejeição *</Label>
+              <Label htmlFor={`motivo-da-rejei-o-${uid}`}>Motivo da rejeição *</Label>
               <Textarea
                 rows={4}
                 placeholder="Descreva o motivo (mínimo 3 caracteres)"
                 value={rejectMotivo}
                 onChange={(e) => setRejectMotivo(e.target.value)}
-              />
+               id={`motivo-da-rejei-o-${uid}`}/>
             </div>
             <DialogFooter>
               <Button

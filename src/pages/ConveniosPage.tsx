@@ -1,6 +1,6 @@
 import { lerTodasAsPaginas } from '@/lib/paginacao';
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId} from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -35,6 +35,8 @@ import { validateTablePayload } from '@/schemas/validate';
 import { safeErrorMessage } from '@/utils/safeError';
 
 export default function ConveniosPage() {
+  // QA 252 (UI-22): ids únicos para ligar rótulo e campo.
+  const uid = useId().replace(/:/g, '');
   const { empresaAtual } = useEmpresas();
   const { isAdmin, hasRole } = useAuth();
   const podeGerir = isAdmin || hasRole('rh');
@@ -248,13 +250,13 @@ export default function ConveniosPage() {
                   </DialogHeader>
                   <div className="space-y-4">
                     <div>
-                      <Label>Nome</Label>
-                      <Input value={form.nome} onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))} />
+                      <Label htmlFor={`nome-${uid}`}>Nome</Label>
+                      <Input value={form.nome} onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}  id={`nome-${uid}`}/>
                     </div>
                     <div>
-                      <Label>Tipo</Label>
+                      <Label htmlFor={`tipo-${uid}`}>Tipo</Label>
                       <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v }))}>
-                        <SelectTrigger>
+                        <SelectTrigger id={`tipo-${uid}`}>
                           <SelectValue placeholder="Selecione" />
                         </SelectTrigger>
                         <SelectContent>
@@ -267,12 +269,12 @@ export default function ConveniosPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label>Limite Global (R$)</Label>
+                      <Label htmlFor={`limite-global-r-${uid}`}>Limite Global (R$)</Label>
                       <Input
                         type="number"
                         value={form.limite_global}
                         onChange={(e) => setForm((p) => ({ ...p, limite_global: e.target.value }))}
-                      />
+                       id={`limite-global-r-${uid}`}/>
                     </div>
                     {editId && (
                       <div className="flex items-center gap-2">
@@ -383,12 +385,12 @@ export default function ConveniosPage() {
                   </DialogHeader>
                   <div className="space-y-4">
                     <div>
-                      <Label>Convênio</Label>
+                      <Label htmlFor={`conv-nio-${uid}`}>Convênio</Label>
                       <Select
                         value={vincForm.convenio_id}
                         onValueChange={(v) => setVincForm((p) => ({ ...p, convenio_id: v }))}
                       >
-                        <SelectTrigger>
+                        <SelectTrigger id={`conv-nio-${uid}`}>
                           <SelectValue placeholder="Selecione" />
                         </SelectTrigger>
                         <SelectContent>
@@ -403,12 +405,12 @@ export default function ConveniosPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label>Colaborador</Label>
+                      <Label htmlFor={`colaborador-${uid}`}>Colaborador</Label>
                       <Select
                         value={vincForm.colaborador_id}
                         onValueChange={(v) => setVincForm((p) => ({ ...p, colaborador_id: v }))}
                       >
-                        <SelectTrigger>
+                        <SelectTrigger id={`colaborador-${uid}`}>
                           <SelectValue placeholder="Selecione" />
                         </SelectTrigger>
                         <SelectContent>
@@ -421,12 +423,12 @@ export default function ConveniosPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label>Limite Individual (R$)</Label>
+                      <Label htmlFor={`limite-individual-r-${uid}`}>Limite Individual (R$)</Label>
                       <Input
                         type="number"
                         value={vincForm.limite_individual}
                         onChange={(e) => setVincForm((p) => ({ ...p, limite_individual: e.target.value }))}
-                      />
+                       id={`limite-individual-r-${uid}`}/>
                     </div>
                     <Button
                       onClick={() => criarVinculo.mutate(vincForm)}

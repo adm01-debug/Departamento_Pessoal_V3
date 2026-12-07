@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId} from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -63,6 +63,8 @@ const initialFormPromo = {
 };
 
 export default function MovimentacoesPage() {
+  // QA 252 (UI-22): ids únicos para ligar rótulo e campo.
+  const uid = useId().replace(/:/g, '');
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [openTransf, setOpenTransf] = useState(false);
@@ -488,12 +490,12 @@ export default function MovimentacoesPage() {
                       </DialogHeader>
                       <div className="space-y-3">
                         <div>
-                          <Label>Colaborador *</Label>
+                          <Label htmlFor={`colaborador-${uid}`}>Colaborador *</Label>
                           <Select
                             value={formTransf.colaborador_id}
                             onValueChange={(v) => setFormTransf((p) => ({ ...p, colaborador_id: v }))}
                           >
-                            <SelectTrigger>
+                            <SelectTrigger id={`colaborador-${uid}`}>
                               <SelectValue placeholder="Selecione" />
                             </SelectTrigger>
                             <SelectContent>
@@ -507,12 +509,12 @@ export default function MovimentacoesPage() {
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                           <div>
-                            <Label>Departamento Anterior</Label>
+                            <Label htmlFor={`departamento-anterior-${uid}`}>Departamento Anterior</Label>
                             <Select
                               value={formTransf.departamento_anterior_id}
                               onValueChange={(v) => setFormTransf((p) => ({ ...p, departamento_anterior_id: v }))}
                             >
-                              <SelectTrigger>
+                              <SelectTrigger id={`departamento-anterior-${uid}`}>
                                 <SelectValue placeholder="Selecione" />
                               </SelectTrigger>
                               <SelectContent>
@@ -525,12 +527,12 @@ export default function MovimentacoesPage() {
                             </Select>
                           </div>
                           <div>
-                            <Label>Departamento Novo</Label>
+                            <Label htmlFor={`departamento-novo-${uid}`}>Departamento Novo</Label>
                             <Select
                               value={formTransf.departamento_novo_id}
                               onValueChange={(v) => setFormTransf((p) => ({ ...p, departamento_novo_id: v }))}
                             >
-                              <SelectTrigger>
+                              <SelectTrigger id={`departamento-novo-${uid}`}>
                                 <SelectValue placeholder="Selecione" />
                               </SelectTrigger>
                               <SelectContent>
@@ -544,19 +546,19 @@ export default function MovimentacoesPage() {
                           </div>
                         </div>
                         <div>
-                          <Label>Data de Vigência *</Label>
+                          <Label htmlFor={`data-de-vig-ncia-${uid}`}>Data de Vigência *</Label>
                           <Input
                             type="date"
                             value={formTransf.data_vigencia}
                             onChange={(e) => setFormTransf((p) => ({ ...p, data_vigencia: e.target.value }))}
-                          />
+                           id={`data-de-vig-ncia-${uid}`}/>
                         </div>
                         <div>
-                          <Label>Motivo</Label>
+                          <Label htmlFor={`motivo-${uid}`}>Motivo</Label>
                           <Textarea
                             value={formTransf.motivo}
                             onChange={(e) => setFormTransf((p) => ({ ...p, motivo: e.target.value }))}
-                          />
+                           id={`motivo-${uid}`}/>
                         </div>
                         <Button
                           className="w-full"
@@ -643,12 +645,12 @@ export default function MovimentacoesPage() {
                       </DialogHeader>
                       <div className="space-y-3">
                         <div>
-                          <Label>Colaborador *</Label>
+                          <Label htmlFor={`colaborador-${uid}`}>Colaborador *</Label>
                           <Select
                             value={formPromo.colaborador_id}
                             onValueChange={(v) => setFormPromo((p) => ({ ...p, colaborador_id: v }))}
                           >
-                            <SelectTrigger>
+                            <SelectTrigger id={`colaborador-${uid}`}>
                               <SelectValue placeholder="Selecione" />
                             </SelectTrigger>
                             <SelectContent>
@@ -662,12 +664,12 @@ export default function MovimentacoesPage() {
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                           <div>
-                            <Label>Cargo Anterior</Label>
+                            <Label htmlFor={`cargo-anterior-${uid}`}>Cargo Anterior</Label>
                             <Select
                               value={formPromo.cargo_anterior_id}
                               onValueChange={(v) => setFormPromo((p) => ({ ...p, cargo_anterior_id: v }))}
                             >
-                              <SelectTrigger>
+                              <SelectTrigger id={`cargo-anterior-${uid}`}>
                                 <SelectValue placeholder="Selecione" />
                               </SelectTrigger>
                               <SelectContent>
@@ -680,12 +682,12 @@ export default function MovimentacoesPage() {
                             </Select>
                           </div>
                           <div>
-                            <Label>Cargo Novo</Label>
+                            <Label htmlFor={`cargo-novo-${uid}`}>Cargo Novo</Label>
                             <Select
                               value={formPromo.cargo_novo_id}
                               onValueChange={(v) => setFormPromo((p) => ({ ...p, cargo_novo_id: v }))}
                             >
-                              <SelectTrigger>
+                              <SelectTrigger id={`cargo-novo-${uid}`}>
                                 <SelectValue placeholder="Selecione" />
                               </SelectTrigger>
                               <SelectContent>
@@ -700,36 +702,36 @@ export default function MovimentacoesPage() {
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                           <div>
-                            <Label>Salário Anterior</Label>
+                            <Label htmlFor={`sal-rio-anterior-${uid}`}>Salário Anterior</Label>
                             <Input
                               type="number"
                               value={formPromo.salario_anterior}
                               onChange={(e) => setFormPromo((p) => ({ ...p, salario_anterior: e.target.value }))}
-                            />
+                             id={`sal-rio-anterior-${uid}`}/>
                           </div>
                           <div>
-                            <Label>Novo Salário</Label>
+                            <Label htmlFor={`novo-sal-rio-${uid}`}>Novo Salário</Label>
                             <Input
                               type="number"
                               value={formPromo.salario_novo}
                               onChange={(e) => setFormPromo((p) => ({ ...p, salario_novo: e.target.value }))}
-                            />
+                             id={`novo-sal-rio-${uid}`}/>
                           </div>
                         </div>
                         <div>
-                          <Label>Data de Vigência *</Label>
+                          <Label htmlFor={`data-de-vig-ncia-${uid}`}>Data de Vigência *</Label>
                           <Input
                             type="date"
                             value={formPromo.data_vigencia}
                             onChange={(e) => setFormPromo((p) => ({ ...p, data_vigencia: e.target.value }))}
-                          />
+                           id={`data-de-vig-ncia-${uid}`}/>
                         </div>
                         <div>
-                          <Label>Motivo</Label>
+                          <Label htmlFor={`motivo-${uid}`}>Motivo</Label>
                           <Textarea
                             value={formPromo.motivo}
                             onChange={(e) => setFormPromo((p) => ({ ...p, motivo: e.target.value }))}
-                          />
+                           id={`motivo-${uid}`}/>
                         </div>
                         <Button
                           className="w-full"
