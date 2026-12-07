@@ -137,6 +137,12 @@ jobs:
         # baseline por diretório (scripts/.weak-assertions-baseline.json):
         # nenhum diretório pode subir a contagem.
         run: npm run audit:ratchet-weak
+      - name: Função Edge sem teste (etapa 278)
+        # 31 funções ainda não têm teste. Escrever todas de uma vez não cabe
+        # numa PR; sem limite o número só sobe. Baseline versionado
+        # (scripts/.edge-tests-baseline.json): função nova sem `*_test.ts`
+        # reprova o PR citando o nome dela.
+        run: npm run audit:edge-tests
       - name: Drift de tipos × migrations
         # Tabela criada por migration sem entrada em types.ts abre janela para
         # queries untyped. Ratchet: baseline lista divergências conhecidas,
