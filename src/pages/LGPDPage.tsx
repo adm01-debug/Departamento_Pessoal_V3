@@ -134,12 +134,10 @@ export default function LGPDPage() {
     queryFn: () =>
       lerTodasAsPaginas<Tables<'lgpd_politicas_retencao'>>(
         (inicio, fim) =>
-          supabase
-            .from('lgpd_politicas_retencao')
-            .select('*')
-            .order('id')
-            .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<Tables<'lgpd_politicas_retencao'>>>,
-        'políticas de retenção LGPD',
+          supabase.from('lgpd_politicas_retencao').select('*').order('id').range(inicio, fim) as unknown as PromiseLike<
+            RespostaPagina<Tables<'lgpd_politicas_retencao'>>
+          >,
+        'políticas de retenção LGPD'
       ),
   });
   const { data: docsLgpd = [] } = useQuery({

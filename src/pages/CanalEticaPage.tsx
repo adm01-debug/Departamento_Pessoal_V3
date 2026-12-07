@@ -53,7 +53,7 @@ export default function CanalEticaPage() {
             .order('created_at', { ascending: false })
             .order('id', { ascending: false })
             .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<Tables<'canal_etica'>>>,
-        'canal de etica',
+        'canal de etica'
       ),
     enabled: !!empresaAtual?.id,
   });
