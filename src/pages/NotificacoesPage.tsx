@@ -366,6 +366,7 @@ export default function NotificacoesPage() {
                             <div className="flex gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
                               {!n.lida && (
                                 <Button
+                                  aria-label={`Marcar notificação ${n.titulo} como lida`}
                                   variant="ghost"
                                   size="icon"
                                   className="rounded-lg h-8 w-8"

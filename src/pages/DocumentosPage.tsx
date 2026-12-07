@@ -395,6 +395,7 @@ export default function DocumentosPage() {
                     <TableCell className="text-right">
                       <div className="flex gap-1">
                         <Button
+                          aria-label={`Analisar ${doc.nome || doc.nome_arquivo || 'documento'} com IA`}
                           variant="ghost"
                           size="icon"
                           className="rounded-xl hover:bg-primary/10 text-primary"
@@ -404,6 +405,7 @@ export default function DocumentosPage() {
                           <Sparkles className="h-4 w-4" />
                         </Button>
                         <Button
+                          aria-label={`Visualizar ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
                           size="icon"
                           className="rounded-xl hover:bg-info/10"
@@ -413,6 +415,7 @@ export default function DocumentosPage() {
                           <Eye className="h-4 w-4" />
                         </Button>
                         <Button
+                          aria-label={`Abrir arquivo ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
                           size="icon"
                           className="rounded-xl hover:bg-info/10"
@@ -422,6 +425,7 @@ export default function DocumentosPage() {
                           <ExternalLink className="h-4 w-4" />
                         </Button>
                         <Button
+                          aria-label={`Ver histórico de ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
                           size="icon"
                           className="rounded-xl hover:bg-success/10"
@@ -431,6 +435,7 @@ export default function DocumentosPage() {
                           <History className="h-4 w-4" />
                         </Button>
                         <Button
+                          aria-label={`Baixar ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
                           size="icon"
                           className="rounded-xl hover:bg-success/10"
