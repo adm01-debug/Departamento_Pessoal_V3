@@ -13,6 +13,11 @@ import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Stethoscope } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
+import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
+
+type ExameRow = Tables<'exames'> & {
+  colaborador: Pick<Tables<'colaboradores'>, 'nome_completo'> | null;
+};
 
 const tipoOptions = [
   { value: 'admissional', label: 'Admissional' },
@@ -36,16 +41,26 @@ export default function ExamesPage() {
   const [resultadoFilter, setResultadoFilter] = useState('');
   const [editando, setEditando] = useState<Tables<'exames'> | null>(null);
 
+  // Chave por empresa (etapa 249): antes era ['exames'] global, então usuário
+  // multiempresa via exame de outra empresa na primeira pintura. `exames` não
+  // tem empresa_id — o filtro vai pelo vínculo com o colaborador.
   const { data: exames = [], isLoading } = useQuery({
-    queryKey: ['exames'],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('exames')
-        .select('*, colaborador:colaboradores(nome_completo)')
-        .order('data_exame', { ascending: false });
-      if (error) throw error;
-      return data || [];
-    },
+    queryKey: ['exames', empresaAtual?.id],
+    enabled: !!empresaAtual?.id,
+    queryFn: () =>
+      // Paginado: sem range a lista parava no teto de 1000 do PostgREST sem
+      // erro; `id` desempata — data_exame se repete.
+      lerTodasAsPaginas<ExameRow>(
+        (inicio, fim) =>
+          supabase
+            .from('exames')
+            .select('*, colaborador:colaboradores!inner(nome_completo, empresa_id)')
+            .eq('colaborador.empresa_id', empresaAtual!.id)
+            .order('data_exame', { ascending: false })
+            .order('id')
+            .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<ExameRow>>,
+        'exames',
+      ),
   });
 
   const { data: colaboradores = [] } = useQuery({
@@ -82,7 +97,7 @@ export default function ExamesPage() {
       if (error) throw error;
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['exames'] });
+      qc.invalidateQueries({ queryKey: ['exames', empresaAtual?.id] });
       toast.success('Exame registrado com sucesso!');
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar exame.')),
@@ -125,7 +140,7 @@ export default function ExamesPage() {
       if (error) throw error;
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['exames'] });
+      qc.invalidateQueries({ queryKey: ['exames', empresaAtual?.id] });
       toast.success('Exame atualizado com sucesso!');
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao atualizar exame.')),
@@ -137,7 +152,7 @@ export default function ExamesPage() {
       if (error) throw error;
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ['exames'] });
+      qc.invalidateQueries({ queryKey: ['exames', empresaAtual?.id] });
       toast.success('Exame excluído!');
     },
   });
