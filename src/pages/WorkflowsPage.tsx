@@ -22,6 +22,7 @@ import { ordenarNosPorConexoes } from '@/components/workflows/ordenarEtapas';
 import { lerLogExecucao } from '@/components/workflows/logExecucao';
 import { useEmpresas } from '@/hooks';
 import { formatDateTime } from '@/utils/format';
+import { safeErrorMessage } from '@/utils/safeError';
 import { toast } from 'sonner';
 import {
   Plus,
@@ -611,7 +612,7 @@ export default function WorkflowsPage() {
                 try {
                   ordenados = ordenarNosPorConexoes(nodes, connections);
                 } catch (e: unknown) {
-                  toast.error(e instanceof Error ? e.message : 'Fluxo inválido');
+                  toast.error(safeErrorMessage(e, 'Fluxo inválido.'));
                   return;
                 }
                 const etapas = ordenados
