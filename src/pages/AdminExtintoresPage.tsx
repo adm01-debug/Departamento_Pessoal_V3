@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useId } from 'react';
 import { useMutation, useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -96,6 +96,7 @@ const statusVariant = (s: string) =>
   s === 'ATIVO' ? 'default' : s === 'VENCIDO' ? 'destructive' : s === 'MANUTENCAO' ? 'secondary' : 'outline';
 
 export default function AdminExtintoresPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const [openNovo, setOpenNovo] = useState(false);
   const [openInsp, setOpenInsp] = useState<Extintor | null>(null);
@@ -335,17 +336,18 @@ export default function AdminExtintoresPage() {
             </DialogHeader>
             <div className="space-y-3">
               <div>
-                <Label>Código de patrimônio</Label>
+                <Label htmlFor={`c-digo-de-patrim-nio-label-${uid}`}>Código de patrimônio</Label>
                 <Input
                   value={form.codigo_patrimonio}
                   onChange={(e) => setForm({ ...form, codigo_patrimonio: e.target.value })}
+                  id={`c-digo-de-patrim-nio-label-${uid}`}
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label>Tipo</Label>
+                  <Label htmlFor={`tipo-label-${uid}`}>Tipo</Label>
                   <Select value={form.tipo} onValueChange={(v) => setForm({ ...form, tipo: v })}>
-                    <SelectTrigger>
+                    <SelectTrigger id={`tipo-label-${uid}`}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -358,42 +360,49 @@ export default function AdminExtintoresPage() {
                   </Select>
                 </div>
                 <div>
-                  <Label>Capacidade (kg)</Label>
+                  <Label htmlFor={`capacidade-kg-label-${uid}`}>Capacidade (kg)</Label>
                   <Input
                     type="number"
                     step="0.5"
                     value={form.capacidade_kg}
                     onChange={(e) => setForm({ ...form, capacidade_kg: Number(e.target.value) })}
+                    id={`capacidade-kg-label-${uid}`}
                   />
                 </div>
               </div>
               <div>
-                <Label>Localização</Label>
-                <Input value={form.localizacao} onChange={(e) => setForm({ ...form, localizacao: e.target.value })} />
+                <Label htmlFor={`localiza-o-label-${uid}`}>Localização</Label>
+                <Input
+                  value={form.localizacao}
+                  onChange={(e) => setForm({ ...form, localizacao: e.target.value })}
+                  id={`localiza-o-label-${uid}`}
+                />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label>Próxima recarga</Label>
+                  <Label htmlFor={`pr-xima-recarga-label-${uid}`}>Próxima recarga</Label>
                   <Input
                     type="date"
                     value={form.data_proxima_recarga}
                     onChange={(e) => setForm({ ...form, data_proxima_recarga: e.target.value })}
+                    id={`pr-xima-recarga-label-${uid}`}
                   />
                 </div>
                 <div>
-                  <Label>Próximo hidrostático</Label>
+                  <Label htmlFor={`pr-ximo-hidrost-tico-label-${uid}`}>Próximo hidrostático</Label>
                   <Input
                     type="date"
                     value={form.data_proximo_teste_hidrostatico}
                     onChange={(e) => setForm({ ...form, data_proximo_teste_hidrostatico: e.target.value })}
+                    id={`pr-ximo-hidrost-tico-label-${uid}`}
                   />
                 </div>
               </div>
               {editId && (
                 <div>
-                  <Label>Status</Label>
+                  <Label htmlFor={`status-label-${uid}`}>Status</Label>
                   <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
-                    <SelectTrigger>
+                    <SelectTrigger id={`status-label-${uid}`}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -531,8 +540,12 @@ export default function AdminExtintoresPage() {
               </label>
             ))}
             <div>
-              <Label>Observações</Label>
-              <Textarea value={insp.observacoes} onChange={(e) => setInsp({ ...insp, observacoes: e.target.value })} />
+              <Label htmlFor={`observa-es-label-${uid}`}>Observações</Label>
+              <Textarea
+                value={insp.observacoes}
+                onChange={(e) => setInsp({ ...insp, observacoes: e.target.value })}
+                id={`observa-es-label-${uid}`}
+              />
             </div>
           </div>
           <DialogFooter>

@@ -1,7 +1,7 @@
 import { todayLocalISO } from '@/utils/dateLocal';
 import type { Tables, TablesInsert } from '@/integrations/supabase/types';
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { DataTableToolbar } from '@/components/ui/data-table-toolbar';
@@ -46,6 +46,7 @@ const FORM_EPI_VAZIO = {
 };
 
 export default function EPIsPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [openEpi, setOpenEpi] = useState(false);
@@ -277,44 +278,48 @@ export default function EPIsPage() {
                       <div className="space-y-3">
                         <div className="grid grid-cols-2 gap-3">
                           <div className="col-span-2">
-                            <Label>Nome *</Label>
+                            <Label htmlFor={`nome-label-${uid}`}>Nome *</Label>
                             <Input
                               value={formEpi.nome}
                               onChange={(e) => setFormEpi((p) => ({ ...p, nome: e.target.value }))}
                               placeholder="Ex.: Capacete de segurança"
+                              id={`nome-label-${uid}`}
                             />
                           </div>
                           <div>
-                            <Label>CA</Label>
+                            <Label htmlFor={`ca-label-${uid}`}>CA</Label>
                             <Input
                               value={formEpi.ca}
                               onChange={(e) => setFormEpi((p) => ({ ...p, ca: e.target.value }))}
                               placeholder="Ex.: 12345"
+                              id={`ca-label-${uid}`}
                             />
                           </div>
                           <div>
-                            <Label>Validade CA</Label>
+                            <Label htmlFor={`validade-ca-label-${uid}`}>Validade CA</Label>
                             <Input
                               type="date"
                               value={formEpi.validade_ca}
                               onChange={(e) => setFormEpi((p) => ({ ...p, validade_ca: e.target.value }))}
+                              id={`validade-ca-label-${uid}`}
                             />
                           </div>
                           <div className="col-span-2">
-                            <Label>Fabricante</Label>
+                            <Label htmlFor={`fabricante-label-${uid}`}>Fabricante</Label>
                             <Input
                               value={formEpi.fabricante}
                               onChange={(e) => setFormEpi((p) => ({ ...p, fabricante: e.target.value }))}
                               placeholder="Ex.: 3M Brasil"
+                              id={`fabricante-label-${uid}`}
                             />
                           </div>
                           <div>
-                            <Label>Categoria</Label>
+                            <Label htmlFor={`categoria-label-${uid}`}>Categoria</Label>
                             <Select
                               value={formEpi.categoria}
                               onValueChange={(v) => setFormEpi((p) => ({ ...p, categoria: v }))}
                             >
-                              <SelectTrigger>
+                              <SelectTrigger id={`categoria-label-${uid}`}>
                                 <SelectValue />
                               </SelectTrigger>
                               <SelectContent>
@@ -327,21 +332,23 @@ export default function EPIsPage() {
                             </Select>
                           </div>
                           <div>
-                            <Label>Estoque Atual</Label>
+                            <Label htmlFor={`estoque-atual-label-${uid}`}>Estoque Atual</Label>
                             <Input
                               type="number"
                               min={0}
                               value={formEpi.estoque_atual}
                               onChange={(e) => setFormEpi((p) => ({ ...p, estoque_atual: e.target.value }))}
+                              id={`estoque-atual-label-${uid}`}
                             />
                           </div>
                           <div>
-                            <Label>Estoque Mínimo</Label>
+                            <Label htmlFor={`estoque-m-nimo-label-${uid}`}>Estoque Mínimo</Label>
                             <Input
                               type="number"
                               min={0}
                               value={formEpi.estoque_minimo}
                               onChange={(e) => setFormEpi((p) => ({ ...p, estoque_minimo: e.target.value }))}
+                              id={`estoque-m-nimo-label-${uid}`}
                             />
                           </div>
                         </div>
@@ -396,12 +403,12 @@ export default function EPIsPage() {
                   </DialogHeader>
                   <div className="space-y-3">
                     <div>
-                      <Label>EPI *</Label>
+                      <Label htmlFor={`epi-label-${uid}`}>EPI *</Label>
                       <Select
                         value={formEntrega.epi_id}
                         onValueChange={(v) => setFormEntrega((p) => ({ ...p, epi_id: v }))}
                       >
-                        <SelectTrigger>
+                        <SelectTrigger id={`epi-label-${uid}`}>
                           <SelectValue placeholder="Selecione o EPI" />
                         </SelectTrigger>
                         <SelectContent>
@@ -415,12 +422,12 @@ export default function EPIsPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label>Colaborador *</Label>
+                      <Label htmlFor={`colaborador-label-${uid}`}>Colaborador *</Label>
                       <Select
                         value={formEntrega.colaborador_id}
                         onValueChange={(v) => setFormEntrega((p) => ({ ...p, colaborador_id: v }))}
                       >
-                        <SelectTrigger>
+                        <SelectTrigger id={`colaborador-label-${uid}`}>
                           <SelectValue placeholder="Selecione o colaborador" />
                         </SelectTrigger>
                         <SelectContent>
@@ -433,20 +440,22 @@ export default function EPIsPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label>Data Entrega *</Label>
+                      <Label htmlFor={`data-entrega-label-${uid}`}>Data Entrega *</Label>
                       <Input
                         type="date"
                         value={formEntrega.data_entrega}
                         onChange={(e) => setFormEntrega((p) => ({ ...p, data_entrega: e.target.value }))}
+                        id={`data-entrega-label-${uid}`}
                       />
                     </div>
                     <div>
-                      <Label>Quantidade</Label>
+                      <Label htmlFor={`quantidade-label-${uid}`}>Quantidade</Label>
                       <Input
                         type="number"
                         min={1}
                         value={formEntrega.quantidade}
                         onChange={(e) => setFormEntrega((p) => ({ ...p, quantidade: e.target.value }))}
+                        id={`quantidade-label-${uid}`}
                       />
                     </div>
                     <Button

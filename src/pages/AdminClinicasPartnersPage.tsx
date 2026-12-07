@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/database.types';
@@ -35,6 +35,7 @@ const EMPTY_FORM: FormState = {
 };
 
 export default function AdminClinicasPartnersPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [search, setSearch] = useState('');
@@ -250,115 +251,146 @@ export default function AdminClinicasPartnersPage() {
                 </DialogHeader>
                 <div className="grid gap-4 md:grid-cols-2">
                   <div className="md:col-span-2">
-                    <Label>Razão social *</Label>
+                    <Label htmlFor={`raz-o-social-label-${uid}`}>Razão social *</Label>
                     <Input
                       value={form.razao_social ?? ''}
                       onChange={(e) => setForm({ ...form, razao_social: e.target.value })}
+                      id={`raz-o-social-label-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label>Nome fantasia</Label>
+                    <Label htmlFor={`nome-fantasia-label-${uid}`}>Nome fantasia</Label>
                     <Input
                       value={form.nome_fantasia ?? ''}
                       onChange={(e) => setForm({ ...form, nome_fantasia: e.target.value })}
+                      id={`nome-fantasia-label-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label>CNPJ *</Label>
-                    <Input value={form.cnpj ?? ''} onChange={(e) => setForm({ ...form, cnpj: e.target.value })} />
+                    <Label htmlFor={`cnpj-label-${uid}`}>CNPJ *</Label>
+                    <Input
+                      value={form.cnpj ?? ''}
+                      onChange={(e) => setForm({ ...form, cnpj: e.target.value })}
+                      id={`cnpj-label-${uid}`}
+                    />
                   </div>
                   <div>
-                    <Label>E-mail</Label>
+                    <Label htmlFor={`e-mail-label-${uid}`}>E-mail</Label>
                     <Input
                       type="email"
                       value={form.email ?? ''}
                       onChange={(e) => setForm({ ...form, email: e.target.value })}
+                      id={`e-mail-label-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label>Telefone</Label>
+                    <Label htmlFor={`telefone-label-${uid}`}>Telefone</Label>
                     <Input
                       value={form.telefone ?? ''}
                       onChange={(e) => setForm({ ...form, telefone: e.target.value })}
+                      id={`telefone-label-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label>Responsável técnico</Label>
+                    <Label htmlFor={`respons-vel-t-cnico-label-${uid}`}>Responsável técnico</Label>
                     <Input
                       value={form.responsavel_tecnico ?? ''}
                       onChange={(e) => setForm({ ...form, responsavel_tecnico: e.target.value })}
+                      id={`respons-vel-t-cnico-label-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label>CRM responsável</Label>
+                    <Label htmlFor={`crm-respons-vel-label-${uid}`}>CRM responsável</Label>
                     <Input
                       value={form.crm_responsavel ?? ''}
                       onChange={(e) => setForm({ ...form, crm_responsavel: e.target.value })}
+                      id={`crm-respons-vel-label-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label>CEP</Label>
-                    <Input value={form.cep ?? ''} onChange={(e) => setForm({ ...form, cep: e.target.value })} />
+                    <Label htmlFor={`cep-label-${uid}`}>CEP</Label>
+                    <Input
+                      value={form.cep ?? ''}
+                      onChange={(e) => setForm({ ...form, cep: e.target.value })}
+                      id={`cep-label-${uid}`}
+                    />
                   </div>
                   <div className="md:col-span-2">
-                    <Label>Logradouro</Label>
+                    <Label htmlFor={`logradouro-label-${uid}`}>Logradouro</Label>
                     <Input
                       value={form.logradouro ?? ''}
                       onChange={(e) => setForm({ ...form, logradouro: e.target.value })}
+                      id={`logradouro-label-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label>Número</Label>
-                    <Input value={form.numero ?? ''} onChange={(e) => setForm({ ...form, numero: e.target.value })} />
+                    <Label htmlFor={`n-mero-label-${uid}`}>Número</Label>
+                    <Input
+                      value={form.numero ?? ''}
+                      onChange={(e) => setForm({ ...form, numero: e.target.value })}
+                      id={`n-mero-label-${uid}`}
+                    />
                   </div>
                   <div>
-                    <Label>Bairro</Label>
-                    <Input value={form.bairro ?? ''} onChange={(e) => setForm({ ...form, bairro: e.target.value })} />
+                    <Label htmlFor={`bairro-label-${uid}`}>Bairro</Label>
+                    <Input
+                      value={form.bairro ?? ''}
+                      onChange={(e) => setForm({ ...form, bairro: e.target.value })}
+                      id={`bairro-label-${uid}`}
+                    />
                   </div>
                   <div>
-                    <Label>Cidade</Label>
-                    <Input value={form.cidade ?? ''} onChange={(e) => setForm({ ...form, cidade: e.target.value })} />
+                    <Label htmlFor={`cidade-label-${uid}`}>Cidade</Label>
+                    <Input
+                      value={form.cidade ?? ''}
+                      onChange={(e) => setForm({ ...form, cidade: e.target.value })}
+                      id={`cidade-label-${uid}`}
+                    />
                   </div>
                   <div>
-                    <Label>UF</Label>
+                    <Label htmlFor={`uf-label-${uid}`}>UF</Label>
                     <Input
                       maxLength={2}
                       value={form.uf ?? ''}
                       onChange={(e) => setForm({ ...form, uf: e.target.value })}
+                      id={`uf-label-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label>Latitude</Label>
+                    <Label htmlFor={`latitude-label-${uid}`}>Latitude</Label>
                     <Input
                       type="number"
                       step="0.0000001"
                       value={form.geo_lat ?? ''}
                       onChange={(e) => setForm({ ...form, geo_lat: e.target.value ? Number(e.target.value) : null })}
+                      id={`latitude-label-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label>Longitude</Label>
+                    <Label htmlFor={`longitude-label-${uid}`}>Longitude</Label>
                     <Input
                       type="number"
                       step="0.0000001"
                       value={form.geo_lng ?? ''}
                       onChange={(e) => setForm({ ...form, geo_lng: e.target.value ? Number(e.target.value) : null })}
+                      id={`longitude-label-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label>SLA médio (min)</Label>
+                    <Label htmlFor={`sla-m-dio-min-label-${uid}`}>SLA médio (min)</Label>
                     <Input
                       type="number"
                       value={form.sla_medio_min ?? ''}
                       onChange={(e) =>
                         setForm({ ...form, sla_medio_min: e.target.value ? Number(e.target.value) : null })
                       }
+                      id={`sla-m-dio-min-label-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label>Status</Label>
+                    <Label htmlFor={`status-label-${uid}`}>Status</Label>
                     <Select value={form.status ?? 'ativo'} onValueChange={(v) => setForm({ ...form, status: v })}>
-                      <SelectTrigger>
+                      <SelectTrigger id={`status-label-${uid}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -369,26 +401,33 @@ export default function AdminClinicasPartnersPage() {
                     </Select>
                   </div>
                   <div className="md:col-span-2">
-                    <Label>Especialidades (separadas por vírgula)</Label>
+                    <Label htmlFor={`especialidades-separadas-por-v-rgula-label-${uid}`}>
+                      Especialidades (separadas por vírgula)
+                    </Label>
                     <Input
                       placeholder="Cardiologia, Ortopedia, Oftalmologia"
                       value={form.especialidades_str ?? ''}
                       onChange={(e) => setForm({ ...form, especialidades_str: e.target.value })}
+                      id={`especialidades-separadas-por-v-rgula-label-${uid}`}
                     />
                   </div>
                   <div className="md:col-span-2">
-                    <Label>Tipos de exame (separados por vírgula)</Label>
+                    <Label htmlFor={`tipos-de-exame-separados-por-v-rgula-label-${uid}`}>
+                      Tipos de exame (separados por vírgula)
+                    </Label>
                     <Input
                       placeholder="Admissional, Periódico, Demissional, Mudança de função"
                       value={form.tipos_exame_str ?? ''}
                       onChange={(e) => setForm({ ...form, tipos_exame_str: e.target.value })}
+                      id={`tipos-de-exame-separados-por-v-rgula-label-${uid}`}
                     />
                   </div>
                   <div className="md:col-span-2">
-                    <Label>Observações</Label>
+                    <Label htmlFor={`observa-es-label-${uid}`}>Observações</Label>
                     <Textarea
                       value={form.observacoes ?? ''}
                       onChange={(e) => setForm({ ...form, observacoes: e.target.value })}
+                      id={`observa-es-label-${uid}`}
                     />
                   </div>
                 </div>

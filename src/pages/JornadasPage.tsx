@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -35,6 +35,7 @@ const DIAS_SEMANA = [
 // do processar-ponto (dia_util=false = folga configurada → HE 100%). Antes
 // a grade só podia ser escrita via SQL; serviço/hook já existiam sem UI.
 function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: string }) {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const [open, setOpen] = useState(false);
   const { data: horarios = [] } = useJornadaHorarios(open ? jornadaId : '');
   const salvarGrade = useSalvarGradeHorarios();
@@ -79,12 +80,15 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
             const l = linha(value);
             return (
               <div key={value} className="grid grid-cols-[3rem_1fr_1fr_auto] items-center gap-2">
-                <Label className="font-medium">{label}</Label>
+                <Label className="font-medium" htmlFor={`label-label-${uid}`}>
+                  {label}
+                </Label>
                 <Input
                   type="time"
                   value={l.entrada}
                   disabled={!l.dia_util}
                   onChange={(e) => setDraft((d) => ({ ...d, [value]: { ...linha(value), entrada: e.target.value } }))}
+                  id={`label-label-${uid}`}
                 />
                 <Input
                   type="time"
@@ -115,6 +119,7 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
 }
 
 export default function JornadasPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -270,17 +275,18 @@ export default function JornadasPage() {
                   </DialogHeader>
                   <div className="space-y-3">
                     <div>
-                      <Label>Nome *</Label>
+                      <Label htmlFor={`nome-label-${uid}`}>Nome *</Label>
                       <Input
                         value={form.nome}
                         onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
                         placeholder="E: Comercial 44h"
+                        id={`nome-label-${uid}`}
                       />
                     </div>
                     <div>
-                      <Label>Tipo</Label>
+                      <Label htmlFor={`tipo-label-${uid}`}>Tipo</Label>
                       <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v }))}>
-                        <SelectTrigger>
+                        <SelectTrigger id={`tipo-label-${uid}`}>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -293,37 +299,41 @@ export default function JornadasPage() {
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <Label>Entrada</Label>
+                        <Label htmlFor={`entrada-label-${uid}`}>Entrada</Label>
                         <Input
                           type="time"
                           value={form.horario_entrada}
                           onChange={(e) => setForm((p) => ({ ...p, horario_entrada: e.target.value }))}
+                          id={`entrada-label-${uid}`}
                         />
                       </div>
                       <div>
-                        <Label>Saída</Label>
+                        <Label htmlFor={`sa-da-label-${uid}`}>Saída</Label>
                         <Input
                           type="time"
                           value={form.horario_saida}
                           onChange={(e) => setForm((p) => ({ ...p, horario_saida: e.target.value }))}
+                          id={`sa-da-label-${uid}`}
                         />
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <Label>Carga Semanal (h)</Label>
+                        <Label htmlFor={`carga-semanal-h-label-${uid}`}>Carga Semanal (h)</Label>
                         <Input
                           type="number"
                           value={form.carga_horaria_semanal}
                           onChange={(e) => setForm((p) => ({ ...p, carga_horaria_semanal: e.target.value }))}
+                          id={`carga-semanal-h-label-${uid}`}
                         />
                       </div>
                       <div>
-                        <Label>Intervalo (min)</Label>
+                        <Label htmlFor={`intervalo-min-label-${uid}`}>Intervalo (min)</Label>
                         <Input
                           type="number"
                           value={form.intervalo_minutos}
                           onChange={(e) => setForm((p) => ({ ...p, intervalo_minutos: e.target.value }))}
+                          id={`intervalo-min-label-${uid}`}
                         />
                       </div>
                     </div>

@@ -1,6 +1,6 @@
 import { PageTitle } from '@/components/PageTitle';
 import { sanitizeContractHtml } from '@/utils/sanitizeHtml';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -49,6 +49,7 @@ const STEPS = [
 ] as const;
 
 function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInvalidToken: () => void }) {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const [step, setStep] = useState(0);
   const queryClient = useQueryClient();
   const [formData, setFormData] = useState({
@@ -342,10 +343,11 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2 md:col-span-2">
-                        <Label className="font-bold flex items-center gap-2">
+                        <Label className="font-bold flex items-center gap-2" htmlFor={`nome-completo-${uid}`}>
                           <Fingerprint className="w-4 h-4 text-muted-foreground" /> Nome Completo
                         </Label>
                         <Input
+                          id={`nome-completo-${uid}`}
                           value={formData.nome_completo}
                           onChange={(e) => setFormData((p) => ({ ...p, nome_completo: e.target.value }))}
                           className="h-12 rounded-xl"
@@ -353,10 +355,11 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       </div>
 
                       <div className="space-y-2">
-                        <Label className="font-bold flex items-center gap-2">
+                        <Label className="font-bold flex items-center gap-2" htmlFor={`cpf-${uid}`}>
                           <Fingerprint className="w-4 h-4 text-muted-foreground" /> CPF
                         </Label>
                         <CPFInput
+                          id={`cpf-${uid}`}
                           value={formData.cpf}
                           onChange={(v) => setFormData((p) => ({ ...p, cpf: v }))}
                           className="h-12 rounded-xl"
@@ -364,10 +367,11 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       </div>
 
                       <div className="space-y-2">
-                        <Label className="font-bold flex items-center gap-2">
+                        <Label className="font-bold flex items-center gap-2" htmlFor={`data-nascimento-${uid}`}>
                           <Calendar className="w-4 h-4 text-muted-foreground" /> Data de Nascimento
                         </Label>
                         <Input
+                          id={`data-nascimento-${uid}`}
                           type="date"
                           value={formData.data_nascimento}
                           onChange={(e) => setFormData((p) => ({ ...p, data_nascimento: e.target.value }))}
@@ -376,10 +380,11 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       </div>
 
                       <div className="space-y-2">
-                        <Label className="font-bold flex items-center gap-2">
+                        <Label className="font-bold flex items-center gap-2" htmlFor={`email-${uid}`}>
                           <Mail className="w-4 h-4 text-muted-foreground" /> E-mail
                         </Label>
                         <Input
+                          id={`email-${uid}`}
                           type="email"
                           value={formData.email}
                           onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
@@ -388,10 +393,11 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       </div>
 
                       <div className="space-y-2">
-                        <Label className="font-bold flex items-center gap-2">
+                        <Label className="font-bold flex items-center gap-2" htmlFor={`celular-${uid}`}>
                           <Phone className="w-4 h-4 text-muted-foreground" /> Celular
                         </Label>
                         <PhoneInput
+                          id={`celular-${uid}`}
                           value={formData.telefone}
                           onChange={(v) => setFormData((p) => ({ ...p, telefone: v }))}
                           className="h-12 rounded-xl"
@@ -400,10 +406,11 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
 
                       <div className="space-y-2 md:col-span-2">
                         <div className="h-px bg-slate-100 my-2" />
-                        <Label className="font-bold flex items-center gap-2">
+                        <Label className="font-bold flex items-center gap-2" htmlFor={`cep-${uid}`}>
                           <MapPin className="w-4 h-4 text-muted-foreground" /> CEP para busca de Endereço
                         </Label>
                         <CEPInput
+                          id={`cep-${uid}`}
                           value={formData.cep}
                           onChange={(v) => setFormData((p) => ({ ...p, cep: v }))}
                           onAddressFound={handleAddressFound}
@@ -414,12 +421,22 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                       {formData.logradouro && (
                         <>
                           <div className="space-y-2 md:col-span-2">
-                            <Label className="font-bold">Logradouro</Label>
-                            <Input value={formData.logradouro} readOnly className="h-12 rounded-xl bg-slate-50" />
+                            <Label className="font-bold" htmlFor={`logradouro-${uid}`}>
+                              Logradouro
+                            </Label>
+                            <Input
+                              id={`logradouro-${uid}`}
+                              value={formData.logradouro}
+                              readOnly
+                              className="h-12 rounded-xl bg-slate-50"
+                            />
                           </div>
                           <div className="space-y-2">
-                            <Label className="font-bold text-primary">Número *</Label>
+                            <Label className="font-bold text-primary" htmlFor={`numero-${uid}`}>
+                              Número *
+                            </Label>
                             <Input
+                              id={`numero-${uid}`}
                               value={formData.numero}
                               onChange={(e) => setFormData((p) => ({ ...p, numero: e.target.value }))}
                               placeholder="Digite o número"
@@ -427,8 +444,11 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label className="font-bold">Cidade / UF</Label>
+                            <Label className="font-bold" htmlFor={`cidade-uf-${uid}`}>
+                              Cidade / UF
+                            </Label>
                             <Input
+                              id={`cidade-uf-${uid}`}
                               value={`${formData.cidade} - ${formData.uf}`}
                               readOnly
                               className="h-12 rounded-xl bg-slate-50"
@@ -721,6 +741,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
 }
 
 export default function ContratacaoPage(): React.ReactElement {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const [searchParams] = useSearchParams();
   const tokenFromUrl = searchParams.get('token');
   const [validToken, setValidToken] = useState<string | null>(tokenFromUrl);
