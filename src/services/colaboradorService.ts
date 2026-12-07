@@ -1,4 +1,5 @@
 import type { ListOptions, ListResponse } from './baseService';
+import { sanitizeOrTerm, orIlike } from '@/utils/postgrestSearch';
 import { BaseService } from './baseService';
 import type { Colaborador } from '@/types/entities';
 import { colaboradorSchema } from '@/schemas/colaborador';
@@ -54,7 +55,7 @@ class ColaboradorService extends BaseService<Colaborador> {
       // então a busca por CPF precisa remover TODA formatação (inclusive "-"),
       // enquanto os demais campos usam a sanitização genérica (que protege o
       // ilike/or contra os caracteres especiais % _ . , ( ) ).
-      const s = search.replace(/[%_.,()]/g, '');
+      const s = sanitizeOrTerm(search);
       // Clausula de CPF so quando o termo e mesmo um numero formatado: buscar a
       // matricula 'A12' viraria `cpf.ilike.%12%` e traria todo colaborador cujo
       // CPF contenha 12, sem nenhum campo casando com o que foi digitado. E CPF
