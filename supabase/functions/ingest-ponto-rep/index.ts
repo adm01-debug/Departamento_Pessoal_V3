@@ -5,24 +5,11 @@ import { captureException } from '../_shared/sentry.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import { type ColaboradorChave, classificaErroVinculo, codigosRemovidos, diasAlterados, paresRemovidos, podeReconciliar, envioSchema, sha256Hex, tokenPlausivel, trazCatalogo, vincular } from './logica.ts';
+import { lerTodasAsPaginas } from '../_shared/paginar.ts';
 
-/** Lê o catálogo gravado inteiro, página por página: `.limit()` sozinho
- * deixaria de ver linhas num catálogo grande e a reconciliação apagaria o que
- * só não coube na consulta. */
-async function lerCatalogo<T>(
-  consultar: (inicio: number, fim: number) => PromiseLike<{ data: T[] | null; error: { code?: string } | null }>,
-  rotulo: string,
-): Promise<T[]> {
-  const PAGINA = 1000;
-  const linhas: T[] = [];
-  for (let inicio = 0; ; inicio += PAGINA) {
-    const { data, error } = await consultar(inicio, inicio + PAGINA - 1);
-    if (error) throw new Error(`${rotulo} gravados: ${error.code ?? 'erro'}`);
-    linhas.push(...(data ?? []));
-    if (!data || data.length < PAGINA) break;
-  }
-  return linhas;
-}
+/** Tamanho do lote do `upsert` de vínculo (etapa 243 do QA, ER-20): antes era
+ * um UPDATE por funcionário dentro do laço. */
+const LOTE_VINCULO = 500;
 
 /**
  * ingest-ponto-rep — recebe o envio do coletor do Ponto AtecSoft (um por
@@ -133,7 +120,7 @@ serve(async (req: Request): Promise<Response> => {
           if (error) throw new Error(`feriados: ${error.code ?? 'erro'}`);
         }
         if (podeReconciliar(envio.versao_coletor, body, 'feriados')) {
-          const gravados = await lerCatalogo<{ codigo: number }>(
+          const gravados = await lerTodasAsPaginas<{ codigo: number }>(
             (inicio, fim) => admin.from('ponto_rep_feriados').select('codigo')
               .eq('dispositivo_id', dispositivoId).order('id').range(inicio, fim),
             'feriados',
@@ -155,7 +142,7 @@ serve(async (req: Request): Promise<Response> => {
           if (error) throw new Error(`horarios: ${error.code ?? 'erro'}`);
         }
         if (podeReconciliar(envio.versao_coletor, body, 'horarios')) {
-          const gravados = await lerCatalogo<{ codigo: number; dia_semana: number }>(
+          const gravados = await lerTodasAsPaginas<{ codigo: number; dia_semana: number }>(
             (inicio, fim) => admin.from('ponto_rep_horarios').select('codigo, dia_semana')
               .eq('dispositivo_id', dispositivoId).order('id').range(inicio, fim),
             'horarios',
@@ -169,29 +156,73 @@ serve(async (req: Request): Promise<Response> => {
       }
 
       // Vínculo automático só de quem ainda não tem.
-      const { data: semVinculo, error: erroSem } = await admin.from('ponto_rep_funcionarios')
-        .select('id, codigo, nome, matricula, cpf, pis, situacao, empresa_codigo, horario_codigo, data_admissao, data_desligamento')
-        .eq('dispositivo_id', dispositivoId).is('colaborador_id', null);
-      if (erroSem) throw new Error(`pendentes: ${erroSem.code ?? 'erro'}`);
-      let pendentesVinculo = semVinculo?.length ?? 0;
+      const semVinculo = await lerTodasAsPaginas<{
+        id: string;
+        codigo: number;
+        nome: string;
+        matricula: string | null;
+        cpf: string | null;
+        pis: string | null;
+        situacao: string | null;
+        empresa_codigo: number | null;
+        horario_codigo: number | null;
+        data_admissao: string | null;
+        data_desligamento: string | null;
+      }>(
+        (inicio, fim) => admin.from('ponto_rep_funcionarios')
+          .select('id, codigo, nome, matricula, cpf, pis, situacao, empresa_codigo, horario_codigo, data_admissao, data_desligamento', { count: 'exact' })
+          .eq('dispositivo_id', dispositivoId).is('colaborador_id', null).order('id').range(inicio, fim),
+        'pendentes de vinculo',
+      );
+      let pendentesVinculo = semVinculo.length;
       if (pendentesVinculo > 0) {
-        const { data: colaboradores, error: erroColab } = await admin.from('colaboradores')
-          .select('id, cpf, pis_pasep, matricula').eq('empresa_id', empresaId);
-        if (erroColab) throw new Error(`colaboradores: ${erroColab.code ?? 'erro'}`);
-        for (const { id, ...func } of semVinculo ?? []) {
-          const achado = vincular(func, (colaboradores ?? []) as ColaboradorChave[]);
-          if (!achado) continue;
+        const colaboradores = await lerTodasAsPaginas<ColaboradorChave>(
+          (inicio, fim) => admin.from('colaboradores')
+            .select('id, cpf, pis_pasep, matricula', { count: 'exact' })
+            .eq('empresa_id', empresaId).order('id').range(inicio, fim),
+          'colaboradores',
+        );
+        // Um upsert por lote de LOTE_VINCULO em vez de um UPDATE por
+        // funcionário: o vínculo é idempotente (recalcular o mesmo par dá o
+        // mesmo resultado), então gravar em bloco não perde nada.
+        let lote: Array<{ id: string; colaborador_id: string; vinculo_metodo: string; vinculado_em: string }> = [];
+        const gravarLote = async () => {
+          if (!lote.length) return;
           const { error } = await admin.from('ponto_rep_funcionarios')
-            .update({ colaborador_id: achado.colaborador_id, vinculo_metodo: achado.metodo, vinculado_em: agora })
-            .eq('id', id).is('colaborador_id', null);
+            .upsert(lote, { onConflict: 'id' });
           // 23505 = colaborador já vinculado a outro funcionario_codigo
           // (ux_ponto_rep_funcionarios_colaborador_por_empresa, dentro do
           // próprio lote ou de um anterior): fica pendente, não aborta o
           // lote -- é ambiguidade real (código reaproveitado), não erro.
-          if (classificaErroVinculo(error) === 'ambiguidade') continue;
+          if (classificaErroVinculo(error) === 'ambiguidade') {
+            // O lote inteiro pode ter caído por causa de um par ambíguo;
+            // regrava um a um para isolar quem colidiu.
+            for (const um of lote) {
+              const { error: erroUm } = await admin.from('ponto_rep_funcionarios')
+                .upsert([um], { onConflict: 'id' });
+              if (classificaErroVinculo(erroUm) === 'ambiguidade') continue;
+              if (erroUm) throw new Error(`vinculo: ${erroUm.code ?? 'erro'}`);
+              pendentesVinculo -= 1;
+            }
+            lote = [];
+            return;
+          }
           if (error) throw new Error(`vinculo: ${error.code ?? 'erro'}`);
-          pendentesVinculo -= 1;
+          pendentesVinculo -= lote.length;
+          lote = [];
+        };
+        for (const { id, ...func } of semVinculo) {
+          const achado = vincular(func, colaboradores);
+          if (!achado) continue;
+          lote.push({
+            id,
+            colaborador_id: achado.colaborador_id,
+            vinculo_metodo: achado.metodo,
+            vinculado_em: agora,
+          });
+          if (lote.length >= LOTE_VINCULO) await gravarLote();
         }
+        await gravarLote();
       }
 
       // Dias: só grava o que mudou. Dia alterado volta a ficar pendente de processamento.
