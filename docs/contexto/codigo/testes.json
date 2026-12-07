@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1045,
+ "total": 1044,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 997
+  "unit": 996
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 871
+   "arquivos": 870
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1255,11 +1255,11 @@
   {
    "arquivo": "src/components/__tests__/CalculoFolhaWizard.test.tsx",
    "tipo": "unit",
-   "linhas": 339,
+   "linhas": 366,
    "testa": [
     "src/components/folha/CalculoFolhaWizard.tsx"
    ],
-   "casos": 21
+   "casos": 22
   },
   {
    "arquivo": "src/components/__tests__/CalendarioFerias.test.tsx",
@@ -2360,7 +2360,7 @@
   {
    "arquivo": "src/components/__tests__/FeriasColetivasTab.test.tsx",
    "tipo": "unit",
-   "linhas": 210,
+   "linhas": 211,
    "testa": [
     "src/components/ferias/FeriasColetivasTab.tsx"
    ],
@@ -4242,7 +4242,7 @@
   {
    "arquivo": "src/components/__tests__/UnifiedAuditSection.test.tsx",
    "tipo": "unit",
-   "linhas": 127,
+   "linhas": 122,
    "testa": [
     "src/components/admin/UnifiedAuditSection.tsx"
    ],
@@ -8224,15 +8224,6 @@
    "casos": 8
   },
   {
-   "arquivo": "src/services/__tests__/rescisaoSecurity.test.ts",
-   "tipo": "unit",
-   "linhas": 78,
-   "testa": [
-    "src/integrations/supabase/client.ts"
-   ],
-   "casos": 4
-  },
-  {
    "arquivo": "src/services/__tests__/rescisaoService.etapas.test.ts",
    "tipo": "unit",
    "linhas": 128,
@@ -10347,7 +10338,7 @@
   "src/hooks/useWebhooksAvancados.ts": 2,
   "src/hooks/validators.ts": 1,
   "src/integrations/lovable/index.ts": 1,
-  "src/integrations/supabase/client.ts": 31,
+  "src/integrations/supabase/client.ts": 30,
   "src/integrations/supabase/database.types.ts": 13,
   "src/integrations/supabase/previewAuthStorage.ts": 1,
   "src/integrations/supabase/types.ts": 13,

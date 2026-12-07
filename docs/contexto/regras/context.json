@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "7015b6d7c277543ec7f97d215446d7bcbe2055ee",
+  "sha": "767288f8ba25401d516490ee02d2ae52932e04a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-06 22:31 UTC",
-  "files_total": 4940,
-  "code_files": 4246,
-  "code_lines": 629865
+  "generated_at": "2026-12-07 12:25 UTC",
+  "files_total": 4939,
+  "code_files": 4245,
+  "code_lines": 629810
  },
  "version": "1.3.2",
- "facts_hash": "1124151e016fda72",
+ "facts_hash": "f5a64731752e08f1",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -390,7 +390,7 @@
   "languages": {
    ".sql": 1454,
    ".tsx": 1261,
-   ".ts": 1230,
+   ".ts": 1229,
    ".mjs": 269,
    ".js": 15,
    ".cjs": 12,
@@ -107626,7 +107626,7 @@
   {
    "module": "src/components",
    "files": 1275,
-   "lines": 247098,
+   "lines": 247121,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108777,8 +108777,8 @@
   },
   {
    "module": "src/services",
-   "files": 229,
-   "lines": 48302,
+   "files": 228,
+   "lines": 48224,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -111011,7 +111011,6 @@
      "src/hooks/useExecutiveDashboard.ts",
      "src/pages/DashboardPage.tsx",
      "src/pages/RelatoriosPage.tsx",
-     "src/services/__tests__/rescisaoSecurity.test.ts",
      "src/services/rescisaoService.ts",
      "src/services/timelineService.ts",
      "supabase/functions/alertas-preditivos/index.ts",
@@ -186967,7 +186966,11 @@
    },
    {
     "file": "src/components/__tests__/CalculoFolhaWizard.test.tsx",
-    "name": "botões Cancelar/Concluir fecham o wizard"
+    "name": "Cancelar fecha o wizard"
+   },
+   {
+    "file": "src/components/__tests__/CalculoFolhaWizard.test.tsx",
+    "name": "Concluir fecha o wizard após o cálculo"
    },
    {
     "file": "src/components/__tests__/CalculoFolhaWizard.test.tsx",
@@ -221828,26 +221831,6 @@
    {
     "file": "src/services/__tests__/regressoesRlsService.test.ts",
     "name": "exporta CSV com cabeçalho e ponto e vírgula"
-   },
-   {
-    "file": "src/services/__tests__/rescisaoSecurity.test.ts",
-    "name": "Rescisão Module — Security and RLS Scenarios"
-   },
-   {
-    "file": "src/services/__tests__/rescisaoSecurity.test.ts",
-    "name": "should verify that termination data is filtered by empresa_id (Tenant Isolation)"
-   },
-   {
-    "file": "src/services/__tests__/rescisaoSecurity.test.ts",
-    "name": "should ensure that only authenticated users can access termination records"
-   },
-   {
-    "file": "src/services/__tests__/rescisaoSecurity.test.ts",
-    "name": "should validate that sensitive payroll data is not leaked in basic listing"
-   },
-   {
-    "file": "src/services/__tests__/rescisaoSecurity.test.ts",
-    "name": "should verify audit trail recording on critical operations"
    },
    {
     "file": "src/services/__tests__/rescisaoService.etapas.test.ts",
@@ -300502,7 +300485,7 @@
   },
   "src/components/__tests__/CalculoFolhaWizard.test.tsx": {
    "path": "src/components/__tests__/CalculoFolhaWizard.test.tsx",
-   "lines": 339,
+   "lines": 366,
    "is_test": true,
    "errors": [
     ", async () => {\n    state.cnab.mockRejectedValueOnce(new Error(",
@@ -300535,7 +300518,8 @@
     "step 1 mostra aprovação ok sem pendências e alerta com pendências",
     "queryFn de pending-points consulta registros_ponto e retorna count",
     "navega step1 → step2 → step3 e volta",
-    "botões Cancelar/Concluir fecham o wizard",
+    "Cancelar fecha o wizard",
+    "Concluir fecha o wizard após o cálculo",
     "cálculo com sucesso chama lote, audita folha e vai para Conclusão",
     "rubrica inválida aborta com toast.error e não chama o lote",
     "falha do lote mostra toast.error",
@@ -302518,7 +302502,7 @@
   },
   "src/components/__tests__/FeriasColetivasTab.test.tsx": {
    "path": "src/components/__tests__/FeriasColetivasTab.test.tsx",
-   "lines": 210,
+   "lines": 211,
    "is_test": true,
    "tests": [
     "FeriasColetivasTab",
@@ -306310,7 +306294,7 @@
   },
   "src/components/__tests__/UnifiedAuditSection.test.tsx": {
    "path": "src/components/__tests__/UnifiedAuditSection.test.tsx",
-   "lines": 127,
+   "lines": 122,
    "is_test": true,
    "tests": [
     "UnifiedAuditSection",
@@ -358155,36 +358139,6 @@
     "exporta CSV com cabeçalho e ponto e vírgula"
    ]
   },
-  "src/services/__tests__/rescisaoSecurity.test.ts": {
-   "path": "src/services/__tests__/rescisaoSecurity.test.ts",
-   "lines": 78,
-   "is_test": true,
-   "tables": [
-    {
-     "table": "desligamentos",
-     "op": "select"
-    },
-    {
-     "table": "desligamentos",
-     "op": "select"
-    }
-   ],
-   "table_cols": {
-    "desligamentos": [
-     "colaborador_id",
-     "data_desligamento",
-     "empresa_id",
-     "id"
-    ]
-   },
-   "tests": [
-    "Rescisão Module — Security and RLS Scenarios",
-    "should verify that termination data is filtered by empresa_id (Tenant Isolation)",
-    "should ensure that only authenticated users can access termination records",
-    "should validate that sensitive payroll data is not leaked in basic listing",
-    "should verify audit trail recording on critical operations"
-   ]
-  },
   "src/services/__tests__/rescisaoService.etapas.test.ts": {
    "path": "src/services/__tests__/rescisaoService.etapas.test.ts",
    "lines": 128,
@@ -381162,10 +381116,22 @@
   }
  },
  "git": {
-  "sha": "7015b6d7c277543ec7f97d215446d7bcbe2055ee",
+  "sha": "767288f8ba25401d516490ee02d2ae52932e04a7",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "767288f",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "test(qa): asserções fracas viram verificação real (etapa 280) (#1126)",
+    "files": [
+     "src/components/__tests__/CalculoFolhaWizard.test.tsx",
+     "src/components/__tests__/FeriasColetivasTab.test.tsx",
+     "src/components/__tests__/UnifiedAuditSection.test.tsx",
+     "src/services/__tests__/rescisaoSecurity.test.ts"
+    ]
+   },
    {
     "sha": "7015b6d",
     "date": "2026-12-06",
@@ -381535,15 +381501,6 @@
      "supabase/functions/metabase-embed/contract_test.ts",
      "supabase/functions/metabase-embed/index.ts"
     ]
-   },
-   {
-    "sha": "dbbe061",
-    "date": "2026-12-05",
-    "author": "adm01-debug",
-    "subject": "test(metricas): resgata contrato de entrada de /functions/v1/metricas (#1000)",
-    "files": [
-     "supabase/functions/metricas/contract_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -381562,6 +381519,22 @@
    [
     "src/pages/__tests__/BeneficiosPage.test.tsx",
     2
+   ],
+   [
+    "src/components/__tests__/CalculoFolhaWizard.test.tsx",
+    1
+   ],
+   [
+    "src/components/__tests__/FeriasColetivasTab.test.tsx",
+    1
+   ],
+   [
+    "src/components/__tests__/UnifiedAuditSection.test.tsx",
+    1
+   ],
+   [
+    "src/services/__tests__/rescisaoSecurity.test.ts",
+    1
    ],
    [
     "supabase/functions/adiantamento-salarial/index.ts",
@@ -381609,22 +381582,6 @@
    ],
    [
     "src/components/folha/CNABDialog.tsx",
-    1
-   ],
-   [
-    "src/components/recrutamento/CandidatoDetalhesDialog.tsx",
-    1
-   ],
-   [
-    "src/components/recrutamento/RegistrarEventoHistorico.tsx",
-    1
-   ],
-   [
-    "src/components/recrutamento/__tests__/CandidatoDetalhesDialog.test.tsx",
-    1
-   ],
-   [
-    "src/components/recrutamento/__tests__/RegistrarEventoHistorico.test.tsx",
     1
    ]
   ]

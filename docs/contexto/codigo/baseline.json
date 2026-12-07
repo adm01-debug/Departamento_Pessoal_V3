@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "7015b6d7c277543ec7f97d215446d7bcbe2055ee",
+  "commit": "767288f8ba25401d516490ee02d2ae52932e04a7",
   "branch": "main",
-  "data_commit": "2026-12-06T19:28:12-03:00",
+  "data_commit": "2026-12-07T09:15:27-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "767288f",
+    "data": "2026-12-07",
+    "assunto": "test(qa): asserções fracas viram verificação real (etapa 280) (#1126)"
+   },
    {
     "sha": "7015b6d",
     "data": "2026-12-06",
@@ -126,22 +131,17 @@
     "sha": "c8da25a",
     "data": "2026-12-06",
     "assunto": "fix(sst): Ordem de Serviço com cargo real e histórico de OS/LTCAT com download (#1009)"
-   },
-   {
-    "sha": "f1b46f4",
-    "data": "2026-12-06",
-    "assunto": "feat(ponto): histórico de AFD, AEJ e importações do relógio de ponto (#1008)"
    }
   ],
-  "arquivos_mudados_7d": 1199,
+  "arquivos_mudados_7d": 1203,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 460
+    "mudancas": 463
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 138
+    "mudancas": 139
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4926,
-  "arquivos_codigo": 2794,
-  "linhas_codigo": 546924,
+  "arquivos_total": 4925,
+  "arquivos_codigo": 2793,
+  "linhas_codigo": 546869,
   "rotas": 117,
   "rotas_http_backend": 17,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1377,
   "cron_jobs": 43,
-  "testes": 1045,
+  "testes": 1044,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 439
@@ -1288,7 +1288,7 @@
   },
   "src/components": {
    "arquivos": 1275,
-   "linhas": 247098
+   "linhas": 247121
   },
   "src/constants": {
    "arquivos": 7,
@@ -1335,8 +1335,8 @@
    "linhas": 9168
   },
   "src/services": {
-   "arquivos": 229,
-   "linhas": 48302
+   "arquivos": 228,
+   "linhas": 48224
   },
   "src/setupTests.ts": {
    "arquivos": 1,
