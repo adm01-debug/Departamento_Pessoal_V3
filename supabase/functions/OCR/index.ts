@@ -1,8 +1,13 @@
 // Remediação de auditoria (achado E3 / CRÍTICO):
 // • JWT obrigatório (antes: sem autenticação alguma, service_role exposto)
 // • Bucket restrito a uma allowlist de documentos (antes: qualquer bucket)
-// • Remove o parâmetro `fileUrl` livre (antes: SSRF — URL arbitrária
-//   repassada como image_url para o gateway de IA)
+// • `fileUrl` NÃO foi removido: continua aceito, mas restrito por allowlist ao
+//   host do projeto Supabase + `/storage/v1/` (antes: SSRF — qualquer URL era
+//   repassada como image_url para o gateway de IA). A validação está em
+//   `isAllowedFileUrl` (linhas 27-45) e no refine do schema (linha 56).
+//   TODO(SSRF): este `isAllowedFileUrl` é uma cópia local; a mesma função existe
+//   em `_shared/ocr.ts` (usada por `process-document-ocr`). Migrar para o
+//   compartilhado é mudança de comportamento, fora do escopo desta correção.
 // • Erros genéricos ao cliente (antes: error.message podia vazar detalhes)
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
