@@ -1010,8 +1010,9 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **296** — Fazer os auditores de banco falharem fechados também fora do CI — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 267
   - evidência:
-- [ ] **297** — Remover os dois jobs de CI duplicados (npm audit de produção e OSSF Scorecard) — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 295
-  - evidência:
+- [x] **297** — Remover os dois jobs de CI duplicados (npm audit de produção e OSSF Scorecard) — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 295
+  - evidência: `scorecard.yml` removido de `security.yml` (o workflow dedicado `ossf-scorecard.yml` já cobre o cron); `npm-audit` do `ci.yml` **mantido** porque a etapa 295 o tornou não redundante (audita devDeps com `--audit-level=high` bloqueante, o que `security.yml:44` não faz). Provas: `actionlint security.yml` ok; `yaml.safe_load` → jobs `['security','sbom']`; `grep -c scorecard-action .github/workflows/*.yml` → só `ossf-scorecard.yml`; `node scripts/audit-required-checks.mjs --full` → 10/10, EXIT=0; `node --test "scripts/tests/*.test.mjs"` → 185/185; `prettier --check` limpo
+  - PR: #1155
 - [ ] **298** — Tirar o bloco `builds` legado do `vercel.json` — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **299** — Resolver o caminho Docker, que está quebrado e não é usado por nada — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
