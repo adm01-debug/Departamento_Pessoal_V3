@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -29,6 +29,10 @@ import { beneficioSchema } from '@/schemas/beneficio';
 import { useEmpresas } from '@/hooks/useEmpresas';
 
 export function BeneficiosSettingsTab() {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+
   const qc = useQueryClient();
   const { empresaAtual } = useEmpresas();
   const [openNew, setOpenNew] = useState(false);
@@ -153,28 +157,31 @@ export function BeneficiosSettingsTab() {
                 </DialogHeader>
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <Label>Nome do Plano</Label>
+                    <Label htmlFor={idCampo1}>Nome do Plano</Label>
                     <Input
                       value={form.nome}
                       onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
                       placeholder="E: VR Master"
+                      id={idCampo1}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Tipo</Label>
+                    <Label htmlFor={idCampo2}>Tipo</Label>
                     <Input
                       value={form.tipo}
                       onChange={(e) => setForm((p) => ({ ...p, tipo: e.target.value }))}
                       placeholder="E: Alimentação"
+                      id={idCampo2}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Valor Mensal (R$)</Label>
+                    <Label htmlFor={idCampo3}>Valor Mensal (R$)</Label>
                     <Input
                       type="number"
                       value={form.valor}
                       onChange={(e) => setForm((p) => ({ ...p, valor: e.target.value }))}
                       placeholder="0.00"
+                      id={idCampo3}
                     />
                   </div>
                   <Button
