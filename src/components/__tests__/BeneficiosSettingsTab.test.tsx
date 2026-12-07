@@ -114,7 +114,8 @@ describe('BeneficiosSettingsTab', () => {
     vi.mocked(useQuery).mockReturnValue({ data: MOCK_REGRAS, isLoading: false } as never);
     render(<BeneficiosSettingsTab />);
 
-    await user.click(screen.getAllByRole('button', { name: 'Excluir' })[0]);
+    // Botão de linha é icon-only: o nome acessível vem do aria-label com o plano.
+    await user.click(screen.getByRole('button', { name: 'Excluir plano VR Master' }));
     expect(screen.getByText('Excluir o plano VR Master?')).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Excluir' }));
     expect(mutate).toHaveBeenCalledWith('b1');
@@ -146,7 +147,7 @@ describe('BeneficiosSettingsTab', () => {
       isLoading: false,
     } as never);
     render(<BeneficiosSettingsTab />);
-    const btn = screen.getByRole('button', { name: 'Excluir' });
+    const btn = screen.getByRole('button', { name: 'Excluir plano Vale-Transporte' });
     expect(btn).toBeDisabled();
     expect(btn.parentElement).toHaveAttribute('title', 'Benefício obrigatório por lei não pode ser excluído');
   });

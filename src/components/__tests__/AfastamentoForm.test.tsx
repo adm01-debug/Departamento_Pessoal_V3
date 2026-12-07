@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
 import { describe, it, expect, vi } from 'vitest';
+import type { ReactElement } from 'react';
 import { render, screen } from '@testing-library/react';
+import { wrapper as queryWrapper } from '@/test/queryWrapper';
 
 vi.mock('@/hooks/useAfastamentos', () => ({
   useAfastamentos: vi.fn(() => ({
@@ -58,6 +60,10 @@ vi.mock('@/components/ui/command', () => ({
   CommandSeparator: () => null,
 }));
 
+// HK-12: o histórico recente vem de useQuery — sem provider o render estoura
+// "No QueryClient set" e o teste mede nada.
+const renderForm = (ui: ReactElement) => render(ui, { wrapper: queryWrapper });
+
 vi.mock('@/components/ui/select', () => ({
   Select: ({
     children,
@@ -110,7 +116,9 @@ vi.mock('@/components/ui/input', () => ({
 }));
 
 vi.mock('@/components/ui/label', () => ({
-  Label: ({ children, htmlFor }: { children?: ReactNode; htmlFor?: string }) => <label htmlFor={htmlFor}>{children}</label>,
+  Label: ({ children, htmlFor }: { children?: ReactNode; htmlFor?: string }) => (
+    <label htmlFor={htmlFor}>{children}</label>
+  ),
 }));
 
 vi.mock('@/components/ui/textarea', () => ({
@@ -125,67 +133,67 @@ import { AfastamentoForm } from '../afastamentos/AfastamentoForm';
 
 describe('AfastamentoForm', () => {
   it('renders Colaborador label', () => {
-    render(<AfastamentoForm onSuccess={vi.fn()} />);
+    renderForm(<AfastamentoForm onSuccess={vi.fn()} />);
     expect(screen.getByText('Colaborador')).toBeInTheDocument();
   });
 
   it('renders Motivo do Afastamento label', () => {
-    render(<AfastamentoForm onSuccess={vi.fn()} />);
+    renderForm(<AfastamentoForm onSuccess={vi.fn()} />);
     expect(screen.getByText('Motivo do Afastamento')).toBeInTheDocument();
   });
 
   it('renders Data de Início label', () => {
-    render(<AfastamentoForm onSuccess={vi.fn()} />);
+    renderForm(<AfastamentoForm onSuccess={vi.fn()} />);
     expect(screen.getByText('Data de Início')).toBeInTheDocument();
   });
 
   it('renders Data de Fim Prevista label', () => {
-    render(<AfastamentoForm onSuccess={vi.fn()} />);
+    renderForm(<AfastamentoForm onSuccess={vi.fn()} />);
     expect(screen.getByText('Data de Fim Prevista')).toBeInTheDocument();
   });
 
   it('renders Dados Médicos section heading', () => {
-    render(<AfastamentoForm onSuccess={vi.fn()} />);
+    renderForm(<AfastamentoForm onSuccess={vi.fn()} />);
     expect(screen.getByText('Dados Médicos')).toBeInTheDocument();
   });
 
   it('renders CID-10 label', () => {
-    render(<AfastamentoForm onSuccess={vi.fn()} />);
+    renderForm(<AfastamentoForm onSuccess={vi.fn()} />);
     expect(screen.getByText('CID-10')).toBeInTheDocument();
   });
 
   it('renders Nome do Médico label', () => {
-    render(<AfastamentoForm onSuccess={vi.fn()} />);
+    renderForm(<AfastamentoForm onSuccess={vi.fn()} />);
     expect(screen.getByText('Nome do Médico')).toBeInTheDocument();
   });
 
   it('renders Observações Internas label', () => {
-    render(<AfastamentoForm onSuccess={vi.fn()} />);
+    renderForm(<AfastamentoForm onSuccess={vi.fn()} />);
     expect(screen.getByText('Observações Internas')).toBeInTheDocument();
   });
 
   it('renders Concluir Registro submit button when no initialData', () => {
-    render(<AfastamentoForm onSuccess={vi.fn()} />);
+    renderForm(<AfastamentoForm onSuccess={vi.fn()} />);
     expect(screen.getByText('Concluir Registro')).toBeInTheDocument();
   });
 
   it('renders Salvar Alterações button when initialData provided', () => {
-    render(<AfastamentoForm onSuccess={vi.fn()} initialData={{ id: 'af-1', tipo: 'doenca' }} />);
+    renderForm(<AfastamentoForm onSuccess={vi.fn()} initialData={{ id: 'af-1', tipo: 'doenca' }} />);
     expect(screen.getByText('Salvar Alterações')).toBeInTheDocument();
   });
 
   it('renders Doença option in tipo select', () => {
-    render(<AfastamentoForm onSuccess={vi.fn()} />);
+    renderForm(<AfastamentoForm onSuccess={vi.fn()} />);
     expect(screen.getByText('Doença')).toBeInTheDocument();
   });
 
   it('renders Acidente de Trabalho option in tipo select', () => {
-    render(<AfastamentoForm onSuccess={vi.fn()} />);
+    renderForm(<AfastamentoForm onSuccess={vi.fn()} />);
     expect(screen.getByText('Acidente de Trabalho')).toBeInTheDocument();
   });
 
   it('renders CIDs Frequentes heading', () => {
-    render(<AfastamentoForm onSuccess={vi.fn()} />);
+    renderForm(<AfastamentoForm onSuccess={vi.fn()} />);
     expect(screen.getByText('CIDs Frequentes')).toBeInTheDocument();
   });
 });
@@ -203,7 +211,7 @@ describe('AfastamentoForm — rótulo acessível (etapa 251)', () => {
   ];
 
   it.each(campos)('"%s" tem htmlFor casando com o id do campo', (rotulo, tag) => {
-    const { container } = render(<AfastamentoForm onSuccess={vi.fn()} />);
+    const { container } = renderForm(<AfastamentoForm onSuccess={vi.fn()} />);
     const label = Array.from(container.querySelectorAll('label')).find((l) => l.textContent === rotulo);
     expect(label).toBeTruthy();
     const htmlFor = label!.getAttribute('for');
@@ -213,13 +221,16 @@ describe('AfastamentoForm — rótulo acessível (etapa 251)', () => {
   });
 
   it('não gera id repetido quando o formulário aparece duas vezes na tela', () => {
-    const { container } = render(
+    const { container } = renderForm(
       <>
         <AfastamentoForm onSuccess={vi.fn()} />
         <AfastamentoForm onSuccess={vi.fn()} />
-      </>,
+      </>
     );
-    const ids = Array.from(container.querySelectorAll('[id^="afast-"]')).map((e) => e.id);
+    // Os ids vêm de `useId()` do React: o prefixo antigo `afast-` não existe
+    // mais. O que o teste precisa garantir é que dois formulários na mesma tela
+    // não compartilham id — então medimos os `for` dos rótulos.
+    const ids = Array.from(container.querySelectorAll('label[for]')).map((e) => e.getAttribute('for')!);
     expect(ids.length).toBeGreaterThan(0);
     expect(new Set(ids).size).toBe(ids.length);
   });
