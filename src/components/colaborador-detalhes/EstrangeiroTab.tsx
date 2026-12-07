@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -18,6 +18,7 @@ interface EstrangeiroData {
 }
 
 export function EstrangeiroTab({ colaboradorId }: { colaboradorId: string }) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const { data, isLoading } = useDadosEstrangeiro(colaboradorId);
   const salvar = useSalvarDadosEstrangeiro();
   const [editing, setEditing] = useState(false);
@@ -66,51 +67,72 @@ export function EstrangeiroTab({ colaboradorId }: { colaboradorId: string }) {
         {!showForm && data ? (
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             <div>
-              <Label className="text-xs text-muted-foreground">País de Origem</Label>
-              <p className="font-medium">{data.pais_origem || '-'}</p>
+              <Label className="text-xs text-muted-foreground" htmlFor={`pa-s-de-origem-label-${uid}`}>
+                País de Origem
+              </Label>
+              <p className="font-medium" id={`pa-s-de-origem-label-${uid}`}>
+                {data.pais_origem || '-'}
+              </p>
             </div>
             <div>
-              <Label className="text-xs text-muted-foreground">Tipo de Visto</Label>
-              <p className="font-medium">{data.tipo_visto || '-'}</p>
+              <Label className="text-xs text-muted-foreground" htmlFor={`tipo-de-visto-label-${uid}`}>
+                Tipo de Visto
+              </Label>
+              <p className="font-medium" id={`tipo-de-visto-label-${uid}`}>
+                {data.tipo_visto || '-'}
+              </p>
             </div>
             <div>
-              <Label className="text-xs text-muted-foreground">Data Chegada</Label>
-              <p className="font-medium">{data.data_chegada || '-'}</p>
+              <Label className="text-xs text-muted-foreground" htmlFor={`data-chegada-label-${uid}`}>
+                Data Chegada
+              </Label>
+              <p className="font-medium" id={`data-chegada-label-${uid}`}>
+                {data.data_chegada || '-'}
+              </p>
             </div>
             <div>
-              <Label className="text-xs text-muted-foreground">Reside no Brasil</Label>
-              <Badge>{data.reside_brasil ? 'Sim' : 'Não'}</Badge>
+              <Label className="text-xs text-muted-foreground" htmlFor={`reside-no-brasil-label-${uid}`}>
+                Reside no Brasil
+              </Label>
+              <Badge id={`reside-no-brasil-label-${uid}`}>{data.reside_brasil ? 'Sim' : 'Não'}</Badge>
             </div>
           </div>
         ) : (
           <div className="grid gap-3 max-w-md">
             {!data && <p className="text-sm text-muted-foreground mb-2">Nenhum dado cadastrado.</p>}
             <div>
-              <Label>País de Origem *</Label>
+              <Label htmlFor={`pa-s-de-origem-label-2-${uid}`}>País de Origem *</Label>
               <Input
                 value={form.pais_origem}
                 onChange={(e) => setForm((f) => ({ ...f, pais_origem: e.target.value }))}
+                id={`pa-s-de-origem-label-2-${uid}`}
               />
             </div>
             <div>
-              <Label>Tipo de Visto</Label>
-              <Input value={form.tipo_visto} onChange={(e) => setForm((f) => ({ ...f, tipo_visto: e.target.value }))} />
+              <Label htmlFor={`tipo-de-visto-label-2-${uid}`}>Tipo de Visto</Label>
+              <Input
+                value={form.tipo_visto}
+                onChange={(e) => setForm((f) => ({ ...f, tipo_visto: e.target.value }))}
+                id={`tipo-de-visto-label-2-${uid}`}
+              />
             </div>
             <div>
-              <Label>Data Chegada</Label>
+              <Label htmlFor={`data-chegada-label-2-${uid}`}>Data Chegada</Label>
               <Input
                 type="date"
                 value={form.data_chegada}
                 onChange={(e) => setForm((f) => ({ ...f, data_chegada: e.target.value }))}
+                id={`data-chegada-label-2-${uid}`}
               />
             </div>
             <div className="flex items-center gap-2">
               <input
                 type="checkbox"
+                id={`reside-no-brasil-${uid}`}
                 checked={form.reside_brasil}
                 onChange={(e) => setForm((f) => ({ ...f, reside_brasil: e.target.checked }))}
               />
-              <Label>Reside no Brasil</Label>
+              <Label htmlFor={`reside-no-brasil-${uid}`}>Reside no Brasil</Label>
             </div>
             <div className="flex gap-2">
               <Button onClick={handleSave} disabled={salvar.isPending}>

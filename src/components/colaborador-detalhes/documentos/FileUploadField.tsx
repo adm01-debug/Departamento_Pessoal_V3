@@ -17,6 +17,8 @@ interface FileUploadFieldProps {
    * expõe progresso real, então não simulamos percentual falso. */
   uploading?: boolean;
   className?: string;
+  /** QA 254c (UI-22): liga o rotulo externo ao input de arquivo. */
+  id?: string;
 }
 
 function formatSize(bytes: number): string {
@@ -39,6 +41,7 @@ export function FileUploadField({
   disabled,
   uploading,
   className,
+  id,
 }: FileUploadFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragActive, setDragActive] = useState(false);
@@ -126,6 +129,7 @@ export function FileUploadField({
         <p className="text-[11px] text-muted-foreground">ou selecione do computador</p>
         <p className="text-[10px] text-muted-foreground mt-2">PDF, JPG, PNG, DOCX, XLSX • até {maxSizeMB}MB</p>
         <input
+          id={id}
           ref={inputRef}
           type="file"
           accept={accept}

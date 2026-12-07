@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -24,6 +24,7 @@ const PARENTESCOS = ['Pai/Mãe', 'Cônjuge', 'Irmão/Irmã', 'Filho(a)', 'Amigo(
 const initialForm = { nome: '', parentesco: '', telefone: '', celular: '', email: '' };
 
 export function EmergenciaTab({ colaboradorId }: { colaboradorId: string }) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const { data, isLoading, isError } = useContatosEmergencia(colaboradorId);
   const criar = useCriarContatoEmergencia();
   const atualizar = useAtualizarContatoEmergencia(colaboradorId);
@@ -122,13 +123,17 @@ export function EmergenciaTab({ colaboradorId }: { colaboradorId: string }) {
             </DialogHeader>
             <div className="grid gap-3">
               <div>
-                <Label>Nome *</Label>
-                <Input value={form.nome} onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))} />
+                <Label htmlFor={`nome-label-${uid}`}>Nome *</Label>
+                <Input
+                  value={form.nome}
+                  onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))}
+                  id={`nome-label-${uid}`}
+                />
               </div>
               <div>
-                <Label>Parentesco</Label>
+                <Label htmlFor={`parentesco-label-${uid}`}>Parentesco</Label>
                 <Select value={form.parentesco} onValueChange={(v) => setForm((f) => ({ ...f, parentesco: v }))}>
-                  <SelectTrigger>
+                  <SelectTrigger id={`parentesco-label-${uid}`}>
                     <SelectValue placeholder="Selecione" />
                   </SelectTrigger>
                   <SelectContent>
@@ -141,19 +146,28 @@ export function EmergenciaTab({ colaboradorId }: { colaboradorId: string }) {
                 </Select>
               </div>
               <div>
-                <Label>Telefone</Label>
-                <Input value={form.telefone} onChange={(e) => setForm((f) => ({ ...f, telefone: e.target.value }))} />
+                <Label htmlFor={`telefone-label-${uid}`}>Telefone</Label>
+                <Input
+                  value={form.telefone}
+                  onChange={(e) => setForm((f) => ({ ...f, telefone: e.target.value }))}
+                  id={`telefone-label-${uid}`}
+                />
               </div>
               <div>
-                <Label>Celular</Label>
-                <Input value={form.celular} onChange={(e) => setForm((f) => ({ ...f, celular: e.target.value }))} />
+                <Label htmlFor={`celular-label-${uid}`}>Celular</Label>
+                <Input
+                  value={form.celular}
+                  onChange={(e) => setForm((f) => ({ ...f, celular: e.target.value }))}
+                  id={`celular-label-${uid}`}
+                />
               </div>
               <div>
-                <Label>Email</Label>
+                <Label htmlFor={`email-label-${uid}`}>Email</Label>
                 <Input
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                  id={`email-label-${uid}`}
                 />
               </div>
               <Button onClick={handleSubmit} disabled={criar.isPending || atualizar.isPending}>

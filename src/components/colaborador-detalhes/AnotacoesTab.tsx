@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -16,6 +16,7 @@ import { useAnotacoes, useCriarAnotacao, useExcluirAnotacao } from '@/hooks/useC
 const TIPOS = ['geral', 'advertencia', 'elogio', 'feedback', 'disciplinar', 'outro'];
 
 export function AnotacoesTab({ colaboradorId }: { colaboradorId: string }) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const { data, isLoading } = useAnotacoes(colaboradorId);
   const criar = useCriarAnotacao();
   const excluir = useExcluirAnotacao(colaboradorId);
@@ -54,13 +55,17 @@ export function AnotacoesTab({ colaboradorId }: { colaboradorId: string }) {
             </DialogHeader>
             <div className="grid gap-3">
               <div>
-                <Label>Título *</Label>
-                <Input value={form.titulo} onChange={(e) => setForm((f) => ({ ...f, titulo: e.target.value }))} />
+                <Label htmlFor={`t-tulo-label-${uid}`}>Título *</Label>
+                <Input
+                  value={form.titulo}
+                  onChange={(e) => setForm((f) => ({ ...f, titulo: e.target.value }))}
+                  id={`t-tulo-label-${uid}`}
+                />
               </div>
               <div>
-                <Label>Tipo</Label>
+                <Label htmlFor={`tipo-label-${uid}`}>Tipo</Label>
                 <Select value={form.tipo} onValueChange={(v) => setForm((f) => ({ ...f, tipo: v }))}>
-                  <SelectTrigger>
+                  <SelectTrigger id={`tipo-label-${uid}`}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -73,11 +78,12 @@ export function AnotacoesTab({ colaboradorId }: { colaboradorId: string }) {
                 </Select>
               </div>
               <div>
-                <Label>Conteúdo</Label>
+                <Label htmlFor={`conte-do-label-${uid}`}>Conteúdo</Label>
                 <Textarea
                   rows={4}
                   value={form.conteudo}
                   onChange={(e) => setForm((f) => ({ ...f, conteudo: e.target.value }))}
+                  id={`conte-do-label-${uid}`}
                 />
               </div>
               <Button onClick={handleSubmit} disabled={criar.isPending}>

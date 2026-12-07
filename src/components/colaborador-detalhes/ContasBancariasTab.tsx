@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -69,6 +69,7 @@ function BancoLogo({ codigo, nome }: { codigo?: string | null; nome?: string | n
 }
 
 export function ContasBancariasTab({ colaboradorId }: { colaboradorId: string }) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const pii = usePiiMask();
   const { data, isLoading } = useContasBancarias(colaboradorId);
   const criar = useCriarContaBancaria();
@@ -134,35 +135,45 @@ export function ContasBancariasTab({ colaboradorId }: { colaboradorId: string })
             <div className="grid gap-3">
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label>Código Banco</Label>
+                  <Label htmlFor={`c-digo-banco-label-${uid}`}>Código Banco</Label>
                   <Input
                     value={form.banco_codigo}
                     onChange={(e) => setForm((f) => ({ ...f, banco_codigo: e.target.value }))}
                     placeholder="001"
+                    id={`c-digo-banco-label-${uid}`}
                   />
                 </div>
                 <div>
-                  <Label>Nome Banco *</Label>
+                  <Label htmlFor={`nome-banco-label-${uid}`}>Nome Banco *</Label>
                   <Input
                     value={form.banco_nome}
                     onChange={(e) => setForm((f) => ({ ...f, banco_nome: e.target.value }))}
+                    id={`nome-banco-label-${uid}`}
                   />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label>Agência *</Label>
-                  <Input value={form.agencia} onChange={(e) => setForm((f) => ({ ...f, agencia: e.target.value }))} />
+                  <Label htmlFor={`ag-ncia-label-${uid}`}>Agência *</Label>
+                  <Input
+                    value={form.agencia}
+                    onChange={(e) => setForm((f) => ({ ...f, agencia: e.target.value }))}
+                    id={`ag-ncia-label-${uid}`}
+                  />
                 </div>
                 <div>
-                  <Label>Conta *</Label>
-                  <Input value={form.conta} onChange={(e) => setForm((f) => ({ ...f, conta: e.target.value }))} />
+                  <Label htmlFor={`conta-label-${uid}`}>Conta *</Label>
+                  <Input
+                    value={form.conta}
+                    onChange={(e) => setForm((f) => ({ ...f, conta: e.target.value }))}
+                    id={`conta-label-${uid}`}
+                  />
                 </div>
               </div>
               <div>
-                <Label>Tipo de Conta</Label>
+                <Label htmlFor={`tipo-de-conta-label-${uid}`}>Tipo de Conta</Label>
                 <Select value={form.tipo_conta} onValueChange={(v) => setForm((f) => ({ ...f, tipo_conta: v }))}>
-                  <SelectTrigger>
+                  <SelectTrigger id={`tipo-de-conta-label-${uid}`}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -175,9 +186,9 @@ export function ContasBancariasTab({ colaboradorId }: { colaboradorId: string })
                 </Select>
               </div>
               <div>
-                <Label>Tipo PIX</Label>
+                <Label htmlFor={`tipo-pix-label-${uid}`}>Tipo PIX</Label>
                 <Select value={form.pix_tipo} onValueChange={(v) => setForm((f) => ({ ...f, pix_tipo: v }))}>
-                  <SelectTrigger>
+                  <SelectTrigger id={`tipo-pix-label-${uid}`}>
                     <SelectValue placeholder="Selecione (opcional)" />
                   </SelectTrigger>
                   <SelectContent>
@@ -191,10 +202,11 @@ export function ContasBancariasTab({ colaboradorId }: { colaboradorId: string })
               </div>
               {form.pix_tipo && (
                 <div>
-                  <Label>Chave PIX</Label>
+                  <Label htmlFor={`chave-pix-label-${uid}`}>Chave PIX</Label>
                   <Input
                     value={form.pix_chave}
                     onChange={(e) => setForm((f) => ({ ...f, pix_chave: e.target.value }))}
+                    id={`chave-pix-label-${uid}`}
                   />
                 </div>
               )}

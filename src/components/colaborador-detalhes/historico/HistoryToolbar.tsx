@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Search, ListFilter, Plus, ArrowDownAZ, ArrowUpAZ } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -44,6 +45,7 @@ export function HistoryToolbar({
   onCreateSalario,
   onCreateContrato,
 }: HistoryToolbarProps) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const filtersActive = activeTypes.size < availableTypes.length;
 
   return (
@@ -83,9 +85,14 @@ export function HistoryToolbar({
               {availableTypes.map((type) => (
                 <Label
                   key={type}
+                  htmlFor={`tipo-evento-${type}-${uid}`}
                   className="flex items-center gap-2 rounded-md px-1.5 py-1 text-sm font-normal cursor-pointer hover:bg-muted/50"
                 >
-                  <Checkbox checked={activeTypes.has(type)} onCheckedChange={() => onToggleType(type)} />
+                  <Checkbox
+                    id={`tipo-evento-${type}-${uid}`}
+                    checked={activeTypes.has(type)}
+                    onCheckedChange={() => onToggleType(type)}
+                  />
                   {EVENT_TYPE_CONFIG[type].label}
                 </Label>
               ))}
