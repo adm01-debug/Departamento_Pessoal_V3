@@ -1,19 +1,25 @@
-# QA-059: exceções POR CAMINHO, sem commit e sem número de linha.
+# Exceções do scanner de segredos.
 #
-# Antes havia fingerprint `commit:pasta/arquivo:regra:linha`. Ele envelhece: qualquer
-# edição no arquivo muda o offset e a exceção deixa de casar; qualquer rebase ou squash
-# muda o commit. O resultado observado em auditoria foi o oposto do pretendido — a
-# exceção morria em silêncio e a ocorrência voltava a aparecer como vazamento real.
+# FORMATO: `commit:arquivo:regra:linha` — é o único fingerprint que o gitleaks
+# reconhece neste arquivo. Qualquer outra coisa é descartada com
+# `WRN Invalid .gitleaksignore entry fingerprint=...` e a exceção deixa de valer
+# (foi o que aconteceu com as três entradas de caminho puro que existiam aqui).
 #
-# Os dois casos abaixo são fixtures sintéticos de teste, não credenciais:
-#   - supabase_snapshot: strings montadas para exercitar o parser de headers (:361 e :380)
-#   - grafo-graphify.json: saída gerada de ferramenta de inventário, não versionada por código
+# CONSEQUÊNCIA: a exceção vale para ESTE commit e ESTA linha. Se o arquivo for
+# editado, a linha muda de offset e o achado volta — o que é o comportamento
+# correto: significa que alguém mexeu no trecho e vale olhar de novo. Se a
+# ocorrência voltar, não cole o fingerprint novo no automático: confira que o
+# valor ainda é falso antes.
 #
-# Escopo por caminho vale para todo o histórico do arquivo e não muda com o offset.
-supabase_snapshot/test_snapshot.py
-inventario/ia/grafo-graphify.json
-#
-# .promo-tarefas.lock: manifesto do vendor-sync do promo-tarefas. Só contém hashes
-# SHA-256 do conteúdo dos arquivos copiados (64 hex), que a regra generic-api-key
-# confunde com chave. Não há credencial nesse arquivo por construção.
-.promo-tarefas.lock
+# REGRA DE OURO: só valor comprovadamente FALSO — fixture de teste que constrói
+# credencial de mentira de propósito. Nunca token, senha ou chave real. Não
+# escreva o literal falso neste comentário: o próprio arquivo passa pelo scanner.
+
+# `scripts/supabase_snapshot/test_snapshot.py` monta Bearer e chave falsos para
+# provar que o scrubber redige antes de publicar (fixture de teste).
+2d6010b679a6a6b7d9d7b0f97b22c6d03126a221:scripts/supabase_snapshot/test_snapshot.py:jwt:431
+2d6010b679a6a6b7d9d7b0f97b22c6d03126a221:scripts/supabase_snapshot/test_snapshot.py:generic-api-key:412
+
+# `inventario/ia/grafo-graphify.json` é saída gerada por ferramenta de
+# inventário, regerada a cada rodada — não é código escrito à mão.
+0e4f470a9a0cff26f683b4799dfbafb126a042ab:inventario/ia/grafo-graphify.json:generic-api-key:4457
