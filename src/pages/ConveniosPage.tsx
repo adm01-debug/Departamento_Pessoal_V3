@@ -1,6 +1,6 @@
 import { lerTodasAsPaginas } from '@/lib/paginacao';
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useId} from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -161,7 +161,7 @@ export default function ConveniosPage() {
             .eq('empresa_id', empresaAtual!.id)
             .order('nome_completo')
             .range(inicio, fim),
-        'colaboradores do convênio',
+        'colaboradores do convênio'
       );
     },
     enabled: !!empresaAtual?.id,
@@ -251,7 +251,11 @@ export default function ConveniosPage() {
                   <div className="space-y-4">
                     <div>
                       <Label htmlFor={`nome-${uid}`}>Nome</Label>
-                      <Input value={form.nome} onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}  id={`nome-${uid}`}/>
+                      <Input
+                        value={form.nome}
+                        onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
+                        id={`nome-${uid}`}
+                      />
                     </div>
                     <div>
                       <Label htmlFor={`tipo-${uid}`}>Tipo</Label>
@@ -274,7 +278,8 @@ export default function ConveniosPage() {
                         type="number"
                         value={form.limite_global}
                         onChange={(e) => setForm((p) => ({ ...p, limite_global: e.target.value }))}
-                       id={`limite-global-r-${uid}`}/>
+                        id={`limite-global-r-${uid}`}
+                      />
                     </div>
                     {editId && (
                       <div className="flex items-center gap-2">
@@ -428,7 +433,8 @@ export default function ConveniosPage() {
                         type="number"
                         value={vincForm.limite_individual}
                         onChange={(e) => setVincForm((p) => ({ ...p, limite_individual: e.target.value }))}
-                       id={`limite-individual-r-${uid}`}/>
+                        id={`limite-individual-r-${uid}`}
+                      />
                     </div>
                     <Button
                       onClick={() => criarVinculo.mutate(vincForm)}

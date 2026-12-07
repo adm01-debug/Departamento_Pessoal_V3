@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useId} from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -294,7 +294,8 @@ export default function DespesasPage() {
                   <Textarea
                     value={form.descricao}
                     onChange={(e) => setForm((p) => ({ ...p, descricao: e.target.value }))}
-                   id={`descri-o-${uid}`}/>
+                    id={`descri-o-${uid}`}
+                  />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
@@ -305,7 +306,8 @@ export default function DespesasPage() {
                       min="0.01"
                       value={form.valor}
                       onChange={(e) => setForm((p) => ({ ...p, valor: e.target.value }))}
-                     id={`valor-r-${uid}`}/>
+                      id={`valor-r-${uid}`}
+                    />
                   </div>
                   <div>
                     <Label htmlFor={`data-${uid}`}>Data</Label>
@@ -313,7 +315,8 @@ export default function DespesasPage() {
                       type="date"
                       value={form.data_despesa}
                       onChange={(e) => setForm((p) => ({ ...p, data_despesa: e.target.value }))}
-                     id={`data-${uid}`}/>
+                      id={`data-${uid}`}
+                    />
                   </div>
                 </div>
                 <div>
@@ -322,7 +325,8 @@ export default function DespesasPage() {
                     type="file"
                     accept="image/*,application/pdf"
                     onChange={(e) => setFile(e.target.files?.[0] ?? null)}
-                   id={`comprovante-${uid}`}/>
+                    id={`comprovante-${uid}`}
+                  />
                   {file && (
                     <p className="text-xs text-muted-foreground mt-1">
                       {file.name} ({(file.size / 1024).toFixed(0)} KB)
@@ -490,7 +494,8 @@ export default function DespesasPage() {
                 placeholder="Descreva o motivo (mínimo 3 caracteres)"
                 value={rejectMotivo}
                 onChange={(e) => setRejectMotivo(e.target.value)}
-               id={`motivo-da-rejei-o-${uid}`}/>
+                id={`motivo-da-rejei-o-${uid}`}
+              />
             </div>
             <DialogFooter>
               <Button

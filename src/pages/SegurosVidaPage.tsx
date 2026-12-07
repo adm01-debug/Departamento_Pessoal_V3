@@ -1,6 +1,6 @@
 import { lerTodasAsPaginas } from '@/lib/paginacao';
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useId} from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -91,18 +91,27 @@ function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
               <div className="space-y-3">
                 <div>
                   <Label htmlFor={`nome-${uid}`}>Nome *</Label>
-                  <Input value={form.nome} onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}  id={`nome-${uid}`}/>
+                  <Input
+                    value={form.nome}
+                    onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
+                    id={`nome-${uid}`}
+                  />
                 </div>
                 <div>
                   <Label htmlFor={`cpf-${uid}`}>CPF</Label>
-                  <Input value={form.cpf} onChange={(e) => setForm((p) => ({ ...p, cpf: e.target.value }))}  id={`cpf-${uid}`}/>
+                  <Input
+                    value={form.cpf}
+                    onChange={(e) => setForm((p) => ({ ...p, cpf: e.target.value }))}
+                    id={`cpf-${uid}`}
+                  />
                 </div>
                 <div>
                   <Label htmlFor={`parentesco-${uid}`}>Parentesco</Label>
                   <Input
                     value={form.parentesco}
                     onChange={(e) => setForm((p) => ({ ...p, parentesco: e.target.value }))}
-                   id={`parentesco-${uid}`}/>
+                    id={`parentesco-${uid}`}
+                  />
                 </div>
                 <div>
                   <Label htmlFor={`do-capital-${uid}`}>% do Capital</Label>
@@ -110,7 +119,8 @@ function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
                     type="number"
                     value={form.percentual}
                     onChange={(e) => setForm((p) => ({ ...p, percentual: e.target.value }))}
-                   id={`do-capital-${uid}`}/>
+                    id={`do-capital-${uid}`}
+                  />
                 </div>
                 <Button onClick={() => criar.mutate()} disabled={!form.nome}>
                   Incluir
@@ -307,7 +317,7 @@ export default function SegurosVidaPage() {
             .eq('empresa_id', empresaAtual!.id)
             .order('nome_completo')
             .range(inicio, fim),
-        'colaboradores do seguro',
+        'colaboradores do seguro'
       );
     },
     enabled: !!empresaAtual?.id,
@@ -424,14 +434,16 @@ export default function SegurosVidaPage() {
                     <Input
                       value={form.seguradora}
                       onChange={(e) => setForm((p) => ({ ...p, seguradora: e.target.value }))}
-                     id={`seguradora-${uid}`}/>
+                      id={`seguradora-${uid}`}
+                    />
                   </div>
                   <div>
                     <Label htmlFor={`n-ap-lice-${uid}`}>Nº Apólice</Label>
                     <Input
                       value={form.numero_apolice}
                       onChange={(e) => setForm((p) => ({ ...p, numero_apolice: e.target.value }))}
-                     id={`n-ap-lice-${uid}`}/>
+                      id={`n-ap-lice-${uid}`}
+                    />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
@@ -440,7 +452,8 @@ export default function SegurosVidaPage() {
                         type="number"
                         value={form.capital_segurado}
                         onChange={(e) => setForm((p) => ({ ...p, capital_segurado: e.target.value }))}
-                       id={`capital-segurado-${uid}`}/>
+                        id={`capital-segurado-${uid}`}
+                      />
                     </div>
                     <div>
                       <Label htmlFor={`pr-mio-mensal-${uid}`}>Prêmio Mensal</Label>
@@ -448,7 +461,8 @@ export default function SegurosVidaPage() {
                         type="number"
                         value={form.premio_mensal}
                         onChange={(e) => setForm((p) => ({ ...p, premio_mensal: e.target.value }))}
-                       id={`pr-mio-mensal-${uid}`}/>
+                        id={`pr-mio-mensal-${uid}`}
+                      />
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
@@ -458,7 +472,8 @@ export default function SegurosVidaPage() {
                         type="date"
                         value={form.data_inicio}
                         onChange={(e) => setForm((p) => ({ ...p, data_inicio: e.target.value }))}
-                       id={`in-cio-${uid}`}/>
+                        id={`in-cio-${uid}`}
+                      />
                     </div>
                     <div>
                       <Label htmlFor={`fim-${uid}`}>Fim</Label>
@@ -466,7 +481,8 @@ export default function SegurosVidaPage() {
                         type="date"
                         value={form.data_fim}
                         onChange={(e) => setForm((p) => ({ ...p, data_fim: e.target.value }))}
-                       id={`fim-${uid}`}/>
+                        id={`fim-${uid}`}
+                      />
                     </div>
                   </div>
                   <Button
@@ -762,7 +778,8 @@ export default function SegurosVidaPage() {
                         type="date"
                         value={sinForm.data_sinistro}
                         onChange={(e) => setSinForm((p) => ({ ...p, data_sinistro: e.target.value }))}
-                       id={`data-${uid}`}/>
+                        id={`data-${uid}`}
+                      />
                     </div>
                   </div>
                   <div>
@@ -770,7 +787,8 @@ export default function SegurosVidaPage() {
                     <Textarea
                       value={sinForm.descricao}
                       onChange={(e) => setSinForm((p) => ({ ...p, descricao: e.target.value }))}
-                     id={`descri-o-${uid}`}/>
+                      id={`descri-o-${uid}`}
+                    />
                   </div>
                   <Button
                     onClick={() => criarSinistro.mutate(sinForm)}
