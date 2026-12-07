@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useCallback } from 'react';
+import { useCallback, useId, useState } from 'react';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -80,6 +80,23 @@ const CAMPO_BUSCA_COLABORADOR =
   '[&_[cmdk-input-wrapper]:focus-within]:ring-primary';
 
 export default function CalculadoraRescisaoPage() {
+  const idCampo16 = useId();
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
+  const idCampo8 = useId();
+  const idCampo9 = useId();
+  const idCampo10 = useId();
+  const idCampo11 = useId();
+  const idCampo12 = useId();
+  const idCampo13 = useId();
+  const idCampo14 = useId();
+  const idCampo15 = useId();
+
   const { user } = useAuth();
   const { empresaAtual } = useEmpresas();
   const [loadingColab, setLoadingColab] = useState(false);
@@ -442,7 +459,9 @@ export default function CalculadoraRescisaoPage() {
             </CardHeader>
             <CardContent className="space-y-4">
               <div className="space-y-1.5">
-                <Label className="font-body text-xs">Importar Colaborador Ativo</Label>
+                <Label className="font-body text-xs" htmlFor={idCampo16}>
+                  Importar Colaborador Ativo
+                </Label>
                 {/* Combobox com busca digitável, resgatado da PR #546
                     (FormularioRescisao.tsx:274-335). Com muitos ativos, o
                     `Select` simples obrigava a rolar a lista inteira. O `X`
@@ -453,6 +472,7 @@ export default function CalculadoraRescisaoPage() {
                       <Button
                         variant="outline"
                         role="combobox"
+                        id={idCampo16}
                         aria-expanded={seletorAberto}
                         disabled={loadingColab}
                         className="flex-1 justify-between rounded-xl font-body font-normal"
@@ -552,64 +572,88 @@ export default function CalculadoraRescisaoPage() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label className="font-body text-xs">Nome do Colaborador</Label>
+                  <Label htmlFor={idCampo1} className="font-body text-xs">
+                    Nome do Colaborador
+                  </Label>
                   <Input
                     value={form.nomeColaborador}
                     onChange={(e) => set('nomeColaborador', e.target.value)}
                     className="rounded-xl"
                     placeholder="Nome completo"
+                    id={idCampo1}
                   />
                 </div>
                 <div>
-                  <Label className="font-body text-xs">CPF</Label>
+                  <Label htmlFor={idCampo2} className="font-body text-xs">
+                    CPF
+                  </Label>
                   <Input
                     value={form.cpf}
                     onChange={(e) => set('cpf', e.target.value)}
                     className="rounded-xl"
                     placeholder="000.000.000-00"
+                    id={idCampo2}
                   />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label className="font-body text-xs">Cargo</Label>
-                  <Input value={form.cargo} onChange={(e) => set('cargo', e.target.value)} className="rounded-xl" />
+                  <Label htmlFor={idCampo3} className="font-body text-xs">
+                    Cargo
+                  </Label>
+                  <Input
+                    value={form.cargo}
+                    onChange={(e) => set('cargo', e.target.value)}
+                    className="rounded-xl"
+                    id={idCampo3}
+                  />
                 </div>
                 <div>
-                  <Label className="font-body text-xs">Salário Base (R$)</Label>
+                  <Label htmlFor={idCampo4} className="font-body text-xs">
+                    Salário Base (R$)
+                  </Label>
                   <CurrencyInput
                     value={form.salario ? Number(form.salario) : undefined}
                     onChange={(v) => set('salario', v ? String(v) : '')}
                     className="rounded-xl"
+                    id={idCampo4}
                   />
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label className="font-body text-xs">Data Admissão</Label>
+                  <Label htmlFor={idCampo5} className="font-body text-xs">
+                    Data Admissão
+                  </Label>
                   <Input
                     type="date"
                     aria-label="Data Admissão"
                     value={form.dataAdmissao}
                     onChange={(e) => set('dataAdmissao', e.target.value)}
                     className="rounded-xl"
+                    id={idCampo5}
                   />
                 </div>
                 <div>
-                  <Label className="font-body text-xs">Data Desligamento</Label>
+                  <Label htmlFor={idCampo6} className="font-body text-xs">
+                    Data Desligamento
+                  </Label>
                   <Input
                     type="date"
                     aria-label="Data Desligamento"
                     value={form.dataDesligamento}
                     onChange={(e) => set('dataDesligamento', e.target.value)}
                     className="rounded-xl"
+                    id={idCampo6}
                   />
                 </div>
               </div>
               <div>
-                <Label className="font-body text-xs">Tipo de Rescisão</Label>
+                <Label htmlFor={idCampo7} className="font-body text-xs">
+                  Tipo de Rescisão
+                </Label>
                 <Select value={form.tipo} onValueChange={(v) => set('tipo', v)}>
-                  <SelectTrigger className="rounded-xl">
+                  <SelectTrigger className="rounded-xl" id={idCampo7}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -626,7 +670,7 @@ export default function CalculadoraRescisaoPage() {
               {form.tipo === 'termino_contrato' && (
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label className="font-body text-xs">
+                    <Label htmlFor={idCampo8} className="font-body text-xs">
                       Fim previsto do contrato{form.terminoIniciativa !== 'natural' ? ' *' : ''}
                     </Label>
                     <Input
@@ -634,12 +678,15 @@ export default function CalculadoraRescisaoPage() {
                       value={form.dataFimContrato}
                       onChange={(e) => set('dataFimContrato', e.target.value)}
                       className="rounded-xl"
+                      id={idCampo8}
                     />
                   </div>
                   <div>
-                    <Label className="font-body text-xs">Quem antecipou o término?</Label>
+                    <Label htmlFor={idCampo9} className="font-body text-xs">
+                      Quem antecipou o término?
+                    </Label>
                     <Select value={form.terminoIniciativa} onValueChange={(v) => set('terminoIniciativa', v)}>
-                      <SelectTrigger className="rounded-xl">
+                      <SelectTrigger className="rounded-xl" id={idCampo9}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -653,7 +700,9 @@ export default function CalculadoraRescisaoPage() {
               )}
               {form.tipo === 'termino_contrato' && form.terminoIniciativa === 'empregado' && (
                 <div>
-                  <Label className="font-body text-xs">Perdas apuradas do empregador — Art. 480 (opcional)</Label>
+                  <Label htmlFor={idCampo10} className="font-body text-xs">
+                    Perdas apuradas do empregador — Art. 480 (opcional)
+                  </Label>
                   {/* Era `Input type="number"`, o único campo de dinheiro da tela
                       sem máscara: aceitava 1500 e 1500.00 sem formatar, enquanto
                       salário e os demais já usam CurrencyInput. */}
@@ -662,12 +711,15 @@ export default function CalculadoraRescisaoPage() {
                     onChange={(v) => set('indenizacaoArt480Prejuizo', v ? String(v) : '')}
                     className="rounded-xl"
                     placeholder="Em branco: teto legal (50% dos dias restantes)"
+                    id={idCampo10}
                   />
                 </div>
               )}
               {form.tipo === 'pedido_demissao' && !form.avisoTrabalhado && (
                 <div>
-                  <Label className="font-body text-xs">Dias de aviso não cumpridos (Art. 487 §2º)</Label>
+                  <Label htmlFor={idCampo11} className="font-body text-xs">
+                    Dias de aviso não cumpridos (Art. 487 §2º)
+                  </Label>
                   <Input
                     type="number"
                     min={0}
@@ -676,36 +728,55 @@ export default function CalculadoraRescisaoPage() {
                     onChange={(e) => set('diasAvisoNaoCumpridos', e.target.value)}
                     className="rounded-xl"
                     placeholder="30"
+                    id={idCampo11}
                   />
                 </div>
               )}
               <div>
-                <Label className="font-body text-xs">Data do pagamento das verbas (opcional)</Label>
+                <Label htmlFor={idCampo12} className="font-body text-xs">
+                  Data do pagamento das verbas (opcional)
+                </Label>
                 <Input
                   type="date"
                   value={form.dataPagamento}
                   onChange={(e) => set('dataPagamento', e.target.value)}
                   className="rounded-xl"
+                  id={idCampo12}
                 />
                 <p className="text-[11px] text-muted-foreground font-body">
                   Após 10 dias corridos do desligamento aplica-se a multa do art. 477 §8º (1 salário).
                 </p>
               </div>
               <div>
-                <Label className="font-body text-xs">Saldo FGTS (R$)</Label>
+                <Label htmlFor={idCampo13} className="font-body text-xs">
+                  Saldo FGTS (R$)
+                </Label>
                 <CurrencyInput
                   value={form.saldoFGTS ? Number(form.saldoFGTS) : undefined}
                   onChange={(v) => set('saldoFGTS', v ? String(v) : '')}
                   className="rounded-xl"
+                  id={idCampo13}
                 />
               </div>
               <div className="flex items-center justify-between">
-                <Label className="font-body text-xs">Aviso prévio trabalhado?</Label>
-                <Switch checked={form.avisoTrabalhado} onCheckedChange={(v) => set('avisoTrabalhado', v)} />
+                <Label htmlFor={idCampo14} className="font-body text-xs">
+                  Aviso prévio trabalhado?
+                </Label>
+                <Switch
+                  checked={form.avisoTrabalhado}
+                  onCheckedChange={(v) => set('avisoTrabalhado', v)}
+                  id={idCampo14}
+                />
               </div>
               <div className="flex items-center justify-between">
-                <Label className="font-body text-xs">Possui férias vencidas?</Label>
-                <Switch checked={form.feriasVencidas} onCheckedChange={(v) => set('feriasVencidas', v)} />
+                <Label htmlFor={idCampo15} className="font-body text-xs">
+                  Possui férias vencidas?
+                </Label>
+                <Switch
+                  checked={form.feriasVencidas}
+                  onCheckedChange={(v) => set('feriasVencidas', v)}
+                  id={idCampo15}
+                />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
