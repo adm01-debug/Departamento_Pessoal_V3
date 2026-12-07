@@ -10,6 +10,7 @@ import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { logRpcError } from '../_shared/rpc-error-logging.ts';
+import { escapeHtml as esc } from '../_shared/escape.ts';
 
 const BodySchema = z.object({
   admissao_id: z.string().uuid(),
@@ -18,11 +19,6 @@ const BodySchema = z.object({
 
 const PLACEHOLDER_RE = /\{\{\s*([a-zA-Z0-9_.]+)\s*\}\}/g;
 const COND_RE = /^([a-zA-Z0-9_.]+)\s*(==|!=)\s*(.+)$/;
-
-function esc(s: unknown): string {
-  if (s === null || s === undefined) return '';
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-}
 
 function get(obj: unknown, path: string): unknown {
   return path.split('.').reduce<unknown>((acc, k) => {
