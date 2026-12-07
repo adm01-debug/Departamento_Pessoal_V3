@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a257432c25d06742fd52dab3b3717d67ab2b890c",
+  "commit": "05db1b8acfdf2ce645c678843213c5ad3088c929",
   "branch": "main",
-  "data_commit": "2026-12-07T10:53:54-03:00",
+  "data_commit": "2026-12-07T11:05:12-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "05db1b8",
+    "data": "2026-12-07",
+    "assunto": "feat(testes): contrato da Edge Function pública admissao-publica (etapa 277) (#1135)"
+   },
    {
     "sha": "a257432",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "99aa81b",
     "data": "2026-12-07",
     "assunto": "fix: troca o AlertDialog solto de benefícios pela confirmação única (etapa 257) (#1068)"
-   },
-   {
-    "sha": "43b53d3",
-    "data": "2026-12-07",
-    "assunto": "fix: liga rótulo e campo na ficha do colaborador (etapa 254c) (#1067)"
    }
   ],
-  "arquivos_mudados_7d": 1423,
+  "arquivos_mudados_7d": 1424,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -198,16 +198,16 @@
   ],
   "arquivos_mais_mudados_90d": [
    {
-    "arquivo": ".github/workflows/canonical-migrations.yml",
+    "arquivo": "docs/qa/05-PROGRESSO.md",
     "mudancas": 33
    },
    {
-    "arquivo": "docs/qa/05-PROGRESSO.md",
+    "arquivo": ".github/workflows/canonical-migrations.yml",
     "mudancas": 32
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
-    "mudancas": 16
+    "mudancas": 15
    },
    {
     "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5006,
-  "arquivos_codigo": 2867,
-  "linhas_codigo": 555646,
+  "arquivos_total": 5007,
+  "arquivos_codigo": 2868,
+  "linhas_codigo": 555745,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1367,8 +1367,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 287,
-   "linhas": 36510
+   "arquivos": 288,
+   "linhas": 36609
   },
   "supabase/tests": {
    "arquivos": 3,

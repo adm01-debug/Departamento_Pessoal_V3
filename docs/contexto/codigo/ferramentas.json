@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2564)",
+   "TypeScript (2565)",
    "SQL (1456)",
    "Markdown (444)",
    "JavaScript (296)",
@@ -1981,7 +1981,7 @@
   "hosts_externos": [
    {
     "host": "departamento-pessoal-v3.vercel.app",
-    "arquivos": 9
+    "arquivos": 10
    },
    {
     "host": "example.test",
@@ -2012,6 +2012,10 @@
     "arquivos": 3
    },
    {
+    "host": "frjbfeamybqsejlvmqbl.supabase.co",
+    "arquivos": 3
+   },
+   {
     "host": "hooks.test",
     "arquivos": 3
    },
@@ -2033,10 +2037,6 @@
    },
    {
     "host": "fcm.googleapis.com",
-    "arquivos": 2
-   },
-   {
-    "host": "frjbfeamybqsejlvmqbl.supabase.co",
     "arquivos": 2
    },
    {
@@ -2097,6 +2097,10 @@
    },
    {
     "host": "app.test",
+    "arquivos": 1
+   },
+   {
+    "host": "atacante.exemplo.com",
     "arquivos": 1
    },
    {

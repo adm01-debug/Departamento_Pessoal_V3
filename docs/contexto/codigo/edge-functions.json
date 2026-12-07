@@ -218,8 +218,8 @@
   {
    "nome": "admissao-publica",
    "entrada": "supabase/functions/admissao-publica/index.ts",
-   "arquivos": 1,
-   "linhas": 196,
+   "arquivos": 2,
+   "linhas": 295,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -236,7 +236,10 @@
    ],
    "buckets": [],
    "chama_edges": [],
-   "hosts_externos": [],
+   "hosts_externos": [
+    "atacante.exemplo.com",
+    "departamento-pessoal-v3.vercel.app"
+   ],
    "usa_shared": [
     "clientIp.ts",
     "contract.ts",

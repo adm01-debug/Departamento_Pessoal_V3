@@ -9878,6 +9878,9 @@
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts"
   ],
+  "supabase/functions/admissao-publica/contract_test.ts": [
+   "supabase/functions/admissao-publica/index.ts"
+  ],
   "supabase/functions/admissao-publica/index.ts": [
    "supabase/functions/_shared/clientIp.ts",
    "supabase/functions/_shared/contract.ts",

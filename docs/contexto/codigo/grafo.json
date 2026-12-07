@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1780,
- "arestas": 7990,
+ "nos": 1781,
+ "arestas": 7991,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -249,6 +249,7 @@
   "src/utils/esocialEventosPeriodicos.ts",
   "src/utils/esocialEventosSST.ts",
   "src/validators/esocialValidators.ts",
+  "supabase/functions/admissao-publica/contract_test.ts",
   "supabase/functions/backup-automatico/config.ts",
   "supabase/functions/backup/backup_099_test.ts",
   "supabase/functions/calcular-13-salario/avos_110_test.ts",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a257432c25d06742fd52dab3b3717d67ab2b890c",
+  "sha": "05db1b8acfdf2ce645c678843213c5ad3088c929",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-07 13:55 UTC",
-  "files_total": 5020,
-  "code_files": 4321,
-  "code_lines": 638671
+  "generated_at": "2026-12-07 14:08 UTC",
+  "files_total": 5021,
+  "code_files": 4322,
+  "code_lines": 638770
  },
  "version": "1.3.2",
- "facts_hash": "7ceae0b654efeba8",
+ "facts_hash": "1032995b86fd5d15",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,7 +389,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1456,
-   ".ts": 1286,
+   ".ts": 1287,
    ".tsx": 1278,
    ".mjs": 269,
    ".js": 15,
@@ -109410,8 +109410,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 287,
-   "lines": 36510,
+   "files": 288,
+   "lines": 36609,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -131769,6 +131769,10 @@
    {
     "file": "supabase/functions/admissao-publica/index.ts",
     "text": "falha de OCR (provedor fora do ar, arquivo ilegível) não pode derrubar o"
+   },
+   {
+    "file": "supabase/functions/admissao-publica/index.ts",
+    "text": "o módulo num teste não deve abrir porta. Mesmo padrão de metabase-embed."
    },
    {
     "file": "supabase/functions/alertas-dp/deliveryStatus.ts",
@@ -159846,6 +159850,16 @@
     "file": "supabase/functions/admin-usuarios/index.ts",
     "name": "BAN_INFINITO",
     "value": "'876000h'"
+   },
+   {
+    "file": "supabase/functions/admissao-publica/contract_test.ts",
+    "name": "ORIGEM_PERMITIDA",
+    "value": "\"https://departamento-pessoal-v3.vercel.app\""
+   },
+   {
+    "file": "supabase/functions/admissao-publica/contract_test.ts",
+    "name": "ORIGEM_PROIBIDA",
+    "value": "\"https://atacante.exemplo.com\""
    },
    {
     "file": "supabase/functions/admissao-publica/index.ts",
@@ -368764,9 +368778,26 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/admissao-publica/contract_test.ts": {
+   "path": "supabase/functions/admissao-publica/contract_test.ts",
+   "lines": 95,
+   "params": [
+    {
+     "name": "ORIGEM_PERMITIDA",
+     "value": "\"https://departamento-pessoal-v3.vercel.app\""
+    },
+    {
+     "name": "ORIGEM_PROIBIDA",
+     "value": "\"https://atacante.exemplo.com\""
+    }
+   ]
+  },
   "supabase/functions/admissao-publica/index.ts": {
    "path": "supabase/functions/admissao-publica/index.ts",
-   "lines": 196,
+   "lines": 200,
+   "exports": [
+    "function handler"
+   ],
    "tables": [
     {
      "table": "admissao_tokens",
@@ -368822,7 +368853,8 @@
     }
    ],
    "rule_comments": [
-    "falha de OCR (provedor fora do ar, arquivo ilegível) não pode derrubar o"
+    "falha de OCR (provedor fora do ar, arquivo ilegível) não pode derrubar o",
+    "o módulo num teste não deve abrir porta. Mesmo padrão de metabase-embed."
    ],
    "uses_service_role": true
   },
@@ -384210,10 +384242,21 @@
   }
  },
  "git": {
-  "sha": "a257432c25d06742fd52dab3b3717d67ab2b890c",
+  "sha": "05db1b8acfdf2ce645c678843213c5ad3088c929",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "05db1b8",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(testes): contrato da Edge Function pública admissao-publica (etapa 277) (#1135)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "supabase/functions/admissao-publica/contract_test.ts",
+     "supabase/functions/admissao-publica/index.ts"
+    ]
+   },
    {
     "sha": "a257432",
     "date": "2026-12-07",
@@ -384682,17 +384725,6 @@
      "src/components/layout/MobileQuickActions.tsx",
      "src/components/ui/command-palette.tsx",
      "src/pages/DashboardPage.tsx"
-    ]
-   },
-   {
-    "sha": "7b28590",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(qa-259): deixa de devolver mensagem interna de erro ao cliente (#1060)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/integracao/index.ts",
-     "supabase/functions/sincronizar-bitrix/index.ts"
     ]
    }
   ],
