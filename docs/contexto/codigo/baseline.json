@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a61a0cbad6f13a9e066d2d2e0f5b9d832fe8755b",
+  "commit": "234f942811fa0f0a4714827673234b4db0ff0caa",
   "branch": "main",
-  "data_commit": "2026-12-07T19:59:22-03:00",
+  "data_commit": "2026-12-07T20:29:53-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "234f942",
+    "data": "2026-12-07",
+    "assunto": "fix(ui): paginar e filtrar no servidor as listas de Exames, Rubricas, Canal de Etica, LGPD e Promo Brindes (etapas 249 e"
+   },
    {
     "sha": "a61a0cb",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "5431a70",
     "data": "2026-12-07",
     "assunto": "refactor(search): unificar sanitizacao do filtro .or() num helper com teste (TR-17) (#1080)"
-   },
-   {
-    "sha": "5ddb14d",
-    "data": "2026-12-07",
-    "assunto": "fix(hooks): dependencias reais nos useMemo e fim das supressoes (HK-22) (#1077)"
    }
   ],
-  "arquivos_mudados_7d": 1433,
+  "arquivos_mudados_7d": 1434,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -193,17 +193,17 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 38
+    "mudancas": 39
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 38
+    "mudancas": 39
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 31
+    "mudancas": 30
    },
    {
     "arquivo": "package.json",
@@ -214,15 +214,15 @@
     "mudancas": 14
    },
    {
-    "arquivo": "scripts/canonical-invariants.sql",
-    "mudancas": 14
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 14
    },
    {
     "arquivo": "package-lock.json",
+    "mudancas": 13
+   },
+   {
+    "arquivo": "scripts/canonical-invariants.sql",
     "mudancas": 13
    },
    {
@@ -258,6 +258,14 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/pages/LGPDPage.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/RubricasPage.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/services/pontoOfflineService.ts",
     "mudancas": 8
    },
@@ -278,15 +286,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/LGPDPage.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/PontoKioskPage.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/RubricasPage.tsx",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5012,
   "arquivos_codigo": 2873,
-  "linhas_codigo": 556395,
+  "linhas_codigo": 556668,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1292,7 +1292,7 @@
   },
   "src/components": {
    "arquivos": 1293,
-   "linhas": 249933
+   "linhas": 249934
   },
   "src/constants": {
    "arquivos": 7,
@@ -1328,7 +1328,7 @@
   },
   "src/pages": {
    "arquivos": 173,
-   "linhas": 58686
+   "linhas": 58891
   },
   "src/providers": {
    "arquivos": 6,
@@ -1340,7 +1340,7 @@
   },
   "src/services": {
    "arquivos": 236,
-   "linhas": 49365
+   "linhas": 49432
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1511,7 +1511,7 @@
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 34,
-  "arquivos_acima_500_linhas": 154
+  "arquivos_acima_500_linhas": 155
  },
  "todos": [
   {

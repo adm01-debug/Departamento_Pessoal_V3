@@ -814,7 +814,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 60,
+   "usado_por": 61,
    "usado_por_arquivos": [
     "scripts/ai-context/cenarios.mjs",
     "src/components/admissoes/AuditoriaAdmissoesContent.tsx",

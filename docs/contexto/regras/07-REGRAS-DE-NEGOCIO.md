@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a61a0cbad6` · branch `main` · 2026-12-07 23:12 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `234f942811` · branch `main` · 2026-12-07 23:37 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1607,7 +1607,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `data` | compara | `src/components/colaborador-detalhes/CamposCustomizadosTab.tsx`<br>`src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `debito` | compara, escreve | `src/components/banco-horas/ExtratoBancoHoras.tsx`<br>`src/mocks/layoutMock/dados.ts` |
 | `tipo` | `dependente` | escreve | `src/pages/PlanosSaudePage.tsx` |
-| `tipo` | `desconto` | compara, escreve | `src/calculators/folhaCompleta.ts`<br>`src/components/desligamentos/DesligamentoDetailSheet.tsx`<br>`src/components/folha/LancamentosDialog.tsx`<br>`src/constants/rubricas.ts`<br>`src/mocks/gestaoMock/dados.ts`<br>… +7 |
+| `tipo` | `desconto` | compara, escreve | `src/calculators/folhaCompleta.ts`<br>`src/components/desligamentos/DesligamentoDetailSheet.tsx`<br>`src/components/folha/LancamentosDialog.tsx`<br>`src/constants/rubricas.ts`<br>`src/mocks/gestaoMock/dados.ts`<br>… +6 |
 | `tipo` | `desconto_excessivo` | escreve | `src/utils/folha/validadorFolha.ts` |
 | `tipo` | `desistencia` | escreve | `src/components/recrutamento/analyticsComum.ts` |
 | `tipo` | `despesa` | escreve | `src/mocks/gestaoMock/dados.ts` |
@@ -1663,7 +1663,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `individual` | escreve | `src/mocks/desempenhoMock.ts` |
 | `tipo` | `info` | escreve | `src/services/automacaoService.ts` |
 | `tipo` | `informativa` | compara, escreve | `src/components/folha/RubricasDialog.tsx`<br>`src/constants/rubricas.ts`<br>`src/schemas/esocial/rubricaValidator.ts` |
-| `tipo` | `informativo` | compara | `src/pages/RubricasPage.tsx` |
 | `tipo` | `injustificada` | compara, escreve | `src/pages/FaltasPage.tsx` |
 | `tipo` | `inss` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `integer` | escreve | `src/components/premiacoes/RewardsSimulator.tsx` |
@@ -1727,7 +1726,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `remoto` | compara, escreve | `src/components/recrutamento/CandidatoTimeline.tsx`<br>`src/mocks/recrutamentoMock.ts` |
 | `tipo` | `retorno_almoco` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`supabase/functions/processar-ponto-offline/index.ts` |
 | `tipo` | `revogar` | compara, escreve | `src/components/ponto/relogio/RelogiosPanel.tsx` |
-| … +335 linhas — lista completa em `context.json` | | | |
+| `tipo` | `rg` | escreve | `src/mocks/gestaoMock/dados.ts` |
+| … +334 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -5238,7 +5238,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_MINI_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DURACAO_TRIAGEM_S` | `0.45` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +388 linhas — lista completa em `context.json` | | |
+| … +393 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5333,7 +5333,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `return isBefore(venc, addMonths(now, 1)) && !isBefore(venc, now);` | `src/pages/EPIsPage.tsx` |
 | `staleTime: 2 * 60 * 1000,` | `src/pages/FolhaPagamentoPage.tsx` |
 | `(new Date(s.prazo_legal).getTime() - now) / (1000 * 60 * 60 * 24) <= 5;` | `src/pages/LGPDPage.tsx` |
-| `const diff = (prazo.getTime() - now) / (1000 * 60 * 60 * 24);` | `src/pages/LGPDPage.tsx` |
 | `? `${format(addMonths(new Date(ultFim), 1), 'MMM/yy', { locale: ptBR })} → ${format(vencimento, 'MMM/yy', { locale: ptBR })}`` | `src/pages/PassivoTrabalhistaPage.tsx` |
 | `const vencimento = addMonths(periodoInicio, 12);` | `src/pages/PassivoTrabalhistaPage.tsx` |
 | `setTimeout(() => { setStep('pin'); setPin(''); setPinSeguranca(''); setSelectedColab(null); }, 3000);` | `src/pages/PontoKioskPage.tsx` |
@@ -6667,4 +6666,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1383 linhas — lista completa em `context.json` | |
+| … +1384 linhas — lista completa em `context.json` | |

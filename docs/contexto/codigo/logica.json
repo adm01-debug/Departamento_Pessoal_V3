@@ -1033,7 +1033,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 12,
+   "usado_por": 9,
    "usado_por_modulos": [
     "hooks",
     "pages",
@@ -4138,7 +4138,7 @@
     "lgpdService"
    ],
    "export_default": null,
-   "linhas": 141,
+   "linhas": 208,
    "tabelas": [
     "lgpd_consentimentos",
     "lgpd_retencao_logs",

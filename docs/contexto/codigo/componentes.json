@@ -4132,7 +4132,7 @@
     "ExameKPIs"
    ],
    "export_default": null,
-   "linhas": 165,
+   "linhas": 166,
    "dominio": "components/exames",
    "hooks_locais": [],
    "tabelas": [],
@@ -9280,7 +9280,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 2,
+   "usado_por": 7,
    "orfao": false
   },
   {
@@ -10744,7 +10744,7 @@
     "CanalEticaPage"
    ],
    "export_default": "CanalEticaPage",
-   "linhas": 293,
+   "linhas": 313,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -11261,9 +11261,10 @@
     "ExamesPage"
    ],
    "export_default": "ExamesPage",
-   "linhas": 243,
+   "linhas": 298,
    "dominio": "pages",
    "hooks_locais": [
+    "useDebounce",
     "useEmpresas"
    ],
    "tabelas": [
@@ -11547,7 +11548,7 @@
     "LGPDPage"
    ],
    "export_default": "LGPDPage",
-   "linhas": 722,
+   "linhas": 775,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",
@@ -11975,9 +11976,11 @@
     "PromoBrindesPage"
    ],
    "export_default": "PromoBrindesPage",
-   "linhas": 294,
+   "linhas": 315,
    "dominio": "pages",
-   "hooks_locais": [],
+   "hooks_locais": [
+    "useDebounce"
+   ],
    "tabelas": [
     "promo_brindes"
    ],
@@ -12066,7 +12069,7 @@
     "RubricasPage"
    ],
    "export_default": "RubricasPage",
-   "linhas": 488,
+   "linhas": 544,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"

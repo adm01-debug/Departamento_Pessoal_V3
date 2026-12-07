@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a61a0cbad6f13a9e066d2d2e0f5b9d832fe8755b",
+  "sha": "234f942811fa0f0a4714827673234b4db0ff0caa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-07 23:12 UTC",
+  "generated_at": "2026-12-07 23:37 UTC",
   "files_total": 5027,
   "code_files": 4327,
-  "code_lines": 639420
+  "code_lines": 639693
  },
  "version": "1.3.2",
- "facts_hash": "f94b0176eabef5ed",
+ "facts_hash": "c07988ac501cef3c",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -96966,7 +96966,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 227
+    "deps_count": 228
    },
    {
     "path": "",
@@ -98143,7 +98143,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 231
+    "deps_count": 232
    },
    {
     "path": "",
@@ -100296,28 +100296,188 @@
     "file": "src/pages/PromoBrindesPage.tsx",
     "component": "PromoBrindesPage",
     "tables_transitive": [
+     "admissao_tokens",
+     "admissoes",
+     "afastamentos",
+     "anotacoes_colaborador",
+     "asos",
+     "auditoria",
+     "banco_horas",
+     "banco_horas_config",
+     "batidas_ponto",
+     "beneficiarios_plano",
+     "beneficios",
+     "beneficios_colaborador",
+     "campos_customizados",
+     "canal_etica",
+     "catalogo_cursos",
+     "centros_custo",
+     "certificados_digitais",
+     "ciclos_avaliacao",
+     "cid10",
+     "cnab_configuracoes",
+     "cnab_itens",
+     "cnab_remessas",
+     "colaboradores",
+     "competencias_config",
+     "comunicados",
+     "comunicados_leituras",
+     "config_afastamentos",
+     "configuracoes_esocial",
+     "configuracoes_intervalo",
+     "configuracoes_ponto",
+     "contas_bancarias",
+     "contatos_emergencia",
+     "contratos",
+     "controle_acesso",
+     "dados_estagiario",
+     "dados_estrangeiro",
+     "deficiencias",
+     "dependentes",
+     "dependentes_beneficios",
+     "despesas",
+     "despesas_aprovacoes_log",
+     "documentos",
+     "documentos_afastamento",
+     "documentos_pessoais_arquivos",
      "empresas",
+     "epis",
+     "epis_entregas",
+     "escalas_trabalho",
+     "esocial_eventos",
+     "esocial_transmissao_logs",
+     "etnias",
+     "faltas",
+     "feedbacks_360",
+     "feedbacks_360_aprovacoes_gestor",
+     "feedbacks_360_consolidacoes",
+     "feedbacks_360_validacoes_potencial",
      "ferias",
+     "ferias_aprovacoes",
+     "ferias_aprovacoes_log",
+     "ferias_arquivos",
+     "ferias_coletivas",
+     "ferias_solicitacoes",
+     "folha_itens",
+     "folhas_pagamento",
+     "formacoes_academicas",
+     "historico_cargo",
+     "historico_contratos",
+     "historico_ferias",
+     "historico_salarial",
+     "holerites",
+     "identidades_genero",
+     "inscricoes_cursos",
+     "jornadas",
+     "jornadas_horarios",
+     "lancamentos_contabeis",
+     "lgpd_consentimentos",
+     "lgpd_retencao_logs",
+     "lgpd_solicitacoes",
+     "linhas_transporte",
+     "medidas_disciplinares",
+     "medidas_disciplinares_contestacao_anexos",
+     "medidas_disciplinares_integracao",
+     "medidas_disciplinares_workflow_log",
+     "metas_okrs",
      "notificacoes",
+     "notificacoes_admissao",
+     "onboarding_colaborador",
+     "onboarding_kits",
+     "onboarding_tarefas",
+     "onboarding_template_tarefas",
+     "onboarding_templates",
+     "pdi_plano_desenvolvimento",
      "periodos_aquisitivos",
+     "periodos_experiencia",
+     "periodos_ponto",
+     "pesquisas",
+     "pesquisas_perguntas",
+     "pesquisas_respostas",
+     "pix_itens",
+     "pix_lotes",
+     "plano_contas",
+     "ponto_auditoria",
+     "pontos_abertos",
+     "profiles",
+     "prorrogacoes_afastamento",
+     "provisoes_mensais",
      "push_subscriptions",
+     "recargas_vale",
+     "registros_ponto",
+     "solicitacoes_hora_extra",
+     "sst_cat",
+     "sst_exposicao_riscos",
+     "sst_incidentes",
+     "tarefas_onboarding",
+     "times",
+     "tipos_admissao",
+     "tipos_estabilidade",
+     "treinamento_certificados",
+     "treinamento_feedback",
+     "treinamento_instancias",
+     "treinamento_participantes",
+     "trilhas_aprendizado",
+     "trilhas_cursos",
+     "turnos",
      "v_colaboradores_pii_projetada",
-     "versao_banco"
+     "valores_campos_customizados",
+     "versao_banco",
+     "vw_feedbacks_360_versao",
+     "webhook_logs",
+     "webhooks_config",
+     "workflows_definicoes",
+     "workflows_etapas",
+     "workflows_execucoes",
+     "workflows_historico"
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "enviar-email-admissao",
+     "enviar-esocial",
+     "metricas",
+     "processar-ponto-offline",
+     "upload-certificado"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
+     "aplicar_medida_folha_ponto",
+     "aprovar_despesa",
+     "claim_admission_esocial_event",
+     "complete_admission_esocial_event",
+     "criar_feedback_seguro",
+     "decidir_aprovacao_gestor",
+     "editar_feedback_seguro",
+     "enviar_avaliacao_ao_gestor",
+     "fail_admission_esocial_event",
+     "finalizar_feedback",
+     "get_audit_trail",
+     "get_empresa_admin_ids",
      "get_my_user_empresas",
      "get_security_alerts_summary",
      "get_user_roles",
+     "listar_auditoria",
+     "listar_historico_feedback",
      "log_frontend_error",
+     "medida_aprovar",
+     "medida_arquivar",
+     "medida_contestar",
+     "medida_enviar_aprovacao",
+     "medida_rejeitar",
+     "medida_responder_contestacao",
+     "next_cnab_sequencial",
+     "pode_aprovar_colaborador",
+     "pode_gerir_avaliacoes",
+     "record_pii_access",
+     "registrar_auditoria",
+     "registrar_batida_ponto",
+     "rejeitar_despesa",
      "rpc_colaboradores_rh",
-     "set_own_default_empresa"
+     "set_own_default_empresa",
+     "sugerir_proxima_medida",
+     "validar_potencial_avaliacao"
     ],
-    "deps_count": 80
+    "deps_count": 209
    },
    {
     "path": "",
@@ -107540,7 +107700,7 @@
   {
    "module": "src/components",
    "files": 1293,
-   "lines": 249933,
+   "lines": 249934,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108314,7 +108474,7 @@
   {
    "module": "src/pages",
    "files": 173,
-   "lines": 58686,
+   "lines": 58891,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -108697,7 +108857,7 @@
   {
    "module": "src/services",
    "files": 236,
-   "lines": 49365,
+   "lines": 49432,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -113727,8 +113887,15 @@
     "id"
    ],
    "canal_etica": [
+    "anonimo",
+    "categoria",
+    "created_at",
     "empresa_id",
-    "id"
+    "id",
+    "prioridade",
+    "protocolo",
+    "resposta",
+    "status"
    ],
    "candidatos": [
     "cpf",
@@ -114116,8 +114283,13 @@
     "valor"
    ],
    "exames": [
+    "colaborador_id",
+    "crm",
+    "data_exame",
     "data_validade",
     "id",
+    "medico",
+    "resultado",
     "tipo"
    ],
    "exames_agendamentos": [
@@ -114388,7 +114560,8 @@
     "holerite_id"
    ],
    "lgpd_consentimentos": [
-    "empresa_id"
+    "empresa_id",
+    "id"
    ],
    "lgpd_retencao_logs": [
     "id"
@@ -114689,9 +114862,12 @@
     "user_id"
    ],
    "promo_brindes": [
+    "categoria",
+    "descricao",
     "estoque",
     "id",
-    "nome"
+    "nome",
+    "preco"
    ],
    "promocoes": [
     "colaborador_id",
@@ -114803,9 +114979,17 @@
     "total_registros"
    ],
    "rubricas_folha": [
+    "ativo",
+    "automatico",
     "codigo",
+    "descricao",
     "empresa_id",
-    "id"
+    "formula",
+    "id",
+    "incide_fgts",
+    "incide_inss",
+    "incide_irrf",
+    "tipo"
    ],
    "saved_filters": [
     "id",
@@ -130878,6 +131062,10 @@
    {
     "file": "src/services/lgpdService.ts",
     "text": "* Regra de expurgo de log lida por `run_lgpd_purge`. Configuração global (sem"
+   },
+   {
+    "file": "src/services/lgpdService.ts",
+    "text": "* Contagem de solicitações, opcionalmente por status e janela de prazo. */"
    },
    {
     "file": "src/services/loggerService.ts",
@@ -159277,6 +159465,11 @@
     "value": "'[&_[cmdk-input-wrapper]:focus-within]:ring-1 '"
    },
    {
+    "file": "src/pages/CanalEticaPage.tsx",
+    "name": "PAGE_SIZE",
+    "value": "25"
+   },
+   {
     "file": "src/pages/CienciaMedidaPage.tsx",
     "name": "MOTIVO_MIN",
     "value": "10"
@@ -159292,9 +159485,19 @@
     "value": "'documentos'"
    },
    {
+    "file": "src/pages/ExamesPage.tsx",
+    "name": "PAGE_SIZE",
+    "value": "25"
+   },
+   {
     "file": "src/pages/FaltasPage.tsx",
     "name": "STATUS_PENDENTE",
     "value": "'pendente'"
+   },
+   {
+    "file": "src/pages/LGPDPage.tsx",
+    "name": "PAGE_SIZE",
+    "value": "25"
    },
    {
     "file": "src/pages/OnboardingPage.tsx",
@@ -159357,9 +159560,19 @@
     "value": "8"
    },
    {
+    "file": "src/pages/PromoBrindesPage.tsx",
+    "name": "PAGE_SIZE",
+    "value": "25"
+   },
+   {
     "file": "src/pages/RecrutamentoPage.tsx",
     "name": "TIPO_CONTRATO_NAO_INFORMADO",
     "value": "'nao-informado'"
+   },
+   {
+    "file": "src/pages/RubricasPage.tsx",
+    "name": "PAGE_SIZE",
+    "value": "25"
    },
    {
     "file": "src/schemas/colaboradorDetalhes.ts",
@@ -172678,6 +172891,18 @@
    },
    {
     "file": "src/pages/LGPDPage.tsx",
+    "field": "status",
+    "value": "pendente",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/LGPDPage.tsx",
+    "field": "status",
+    "value": "pendente",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/pages/LGPDPage.tsx",
     "field": "tipo",
     "value": "acesso",
     "kind": "escreve"
@@ -172687,18 +172912,6 @@
     "field": "status",
     "value": "concluida",
     "kind": "escreve"
-   },
-   {
-    "file": "src/pages/LGPDPage.tsx",
-    "field": "status",
-    "value": "pendente",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/LGPDPage.tsx",
-    "field": "status",
-    "value": "pendente",
-    "kind": "compara"
    },
    {
     "file": "src/pages/LGPDPage.tsx",
@@ -173143,24 +173356,6 @@
     "field": "tipo",
     "value": "provento",
     "kind": "escreve"
-   },
-   {
-    "file": "src/pages/RubricasPage.tsx",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/RubricasPage.tsx",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "compara"
-   },
-   {
-    "file": "src/pages/RubricasPage.tsx",
-    "field": "tipo",
-    "value": "informativo",
-    "kind": "compara"
    },
    {
     "file": "src/pages/SSTPage.tsx",
@@ -180205,10 +180400,6 @@
    {
     "file": "src/pages/LGPDPage.tsx",
     "line": "(new Date(s.prazo_legal).getTime() - now) / (1000 * 60 * 60 * 24) <= 5;"
-   },
-   {
-    "file": "src/pages/LGPDPage.tsx",
-    "line": "const diff = (prazo.getTime() - now) / (1000 * 60 * 60 * 24);"
    },
    {
     "file": "src/pages/PassivoTrabalhistaPage.tsx",
@@ -261089,7 +261280,6 @@
       "compara:src/components/desligamentos/DesligamentoDetailSheet.tsx",
       "compara:src/components/folha/RelatorioContabilDialog.tsx",
       "compara:src/components/folha/RubricasDialog.tsx",
-      "compara:src/pages/RubricasPage.tsx",
       "compara:src/services/folha/calculoLoteService.ts",
       "compara:src/services/folhaPagamentoService.ts",
       "compara:src/utils/folhaCalc.ts",
@@ -261109,7 +261299,6 @@
      "desconto": [
       "compara:src/components/desligamentos/DesligamentoDetailSheet.tsx",
       "compara:src/components/folha/LancamentosDialog.tsx",
-      "compara:src/pages/RubricasPage.tsx",
       "compara:src/services/folha/calculoLoteService.ts",
       "compara:src/services/folhaPagamentoService.ts",
       "compara:src/services/rescisaoService.ts",
@@ -261964,9 +262153,6 @@
      "dependente": [
       "escreve:src/pages/PlanosSaudePage.tsx"
      ],
-     "informativo": [
-      "compara:src/pages/RubricasPage.tsx"
-     ],
      "VA": [
       "escreve:src/pages/ValesPage.tsx"
      ],
@@ -262192,6 +262378,7 @@
       "escreve:src/pages/AdminEpisFichasPage.tsx",
       "escreve:src/pages/AvaliacaoPage.tsx",
       "escreve:src/pages/CalculadoraRescisaoPage.tsx",
+      "escreve:src/pages/LGPDPage.tsx",
       "escreve:src/pages/NineBoxPreviewPage.tsx",
       "escreve:src/pages/WorkflowsPage.tsx",
       "escreve:src/services/cnabService.ts",
@@ -318281,7 +318468,7 @@
   },
   "src/components/exames/ExameKPIs.tsx": {
    "path": "src/components/exames/ExameKPIs.tsx",
-   "lines": 165,
+   "lines": 166,
    "exports": [
     "function ExameKPIs"
    ],
@@ -345268,7 +345455,7 @@
   },
   "src/pages/CanalEticaPage.tsx": {
    "path": "src/pages/CanalEticaPage.tsx",
-   "lines": 293,
+   "lines": 313,
    "exports": [
     "function CanalEticaPage"
    ],
@@ -345284,11 +345471,25 @@
    ],
    "table_cols": {
     "canal_etica": [
-     "empresa_id"
+     "anonimo",
+     "categoria",
+     "created_at",
+     "empresa_id",
+     "id",
+     "prioridade",
+     "protocolo",
+     "resposta",
+     "status"
     ]
    },
    "errors": [
     "Denúncia ou empresa não selecionada"
+   ],
+   "params": [
+    {
+     "name": "PAGE_SIZE",
+     "value": "25"
+    }
    ],
    "status_values": [
     {
@@ -346481,11 +346682,15 @@
   },
   "src/pages/ExamesPage.tsx": {
    "path": "src/pages/ExamesPage.tsx",
-   "lines": 243,
+   "lines": 298,
    "exports": [
     "function ExamesPage"
    ],
    "tables": [
+    {
+     "table": "exames",
+     "op": "select"
+    },
     {
      "table": "exames",
      "op": "select"
@@ -346505,9 +346710,22 @@
    ],
    "table_cols": {
     "exames": [
-     "id"
+     "colaborador_id",
+     "crm",
+     "data_exame",
+     "data_validade",
+     "id",
+     "medico",
+     "resultado",
+     "tipo"
     ]
-   }
+   },
+   "params": [
+    {
+     "name": "PAGE_SIZE",
+     "value": "25"
+    }
+   ]
   },
   "src/pages/FaltasPage.tsx": {
    "path": "src/pages/FaltasPage.tsx",
@@ -347061,7 +347279,7 @@
   },
   "src/pages/LGPDPage.tsx": {
    "path": "src/pages/LGPDPage.tsx",
-   "lines": 722,
+   "lines": 775,
    "exports": [
     "function LGPDPage"
    ],
@@ -347086,10 +347304,26 @@
    "errors": [
     "Erro ao registrar"
    ],
+   "params": [
+    {
+     "name": "PAGE_SIZE",
+     "value": "25"
+    }
+   ],
    "status_values": [
     {
      "field": "tipo",
      "value": "acesso",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
      "kind": "escreve"
     },
     {
@@ -347111,21 +347345,10 @@
      "field": "status",
      "value": "pendente",
      "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "pendente",
-     "kind": "compara"
-    },
-    {
-     "field": "status",
-     "value": "pendente",
-     "kind": "compara"
     }
    ],
    "temporal": [
-    "(new Date(s.prazo_legal).getTime() - now) / (1000 * 60 * 60 * 24) <= 5;",
-    "const diff = (prazo.getTime() - now) / (1000 * 60 * 60 * 24);"
+    "(new Date(s.prazo_legal).getTime() - now) / (1000 * 60 * 60 * 24) <= 5;"
    ],
    "percents": [
     "transition={{ delay: i * 0.05 }}",
@@ -348477,7 +348700,7 @@
   },
   "src/pages/PromoBrindesPage.tsx": {
    "path": "src/pages/PromoBrindesPage.tsx",
-   "lines": 294,
+   "lines": 315,
    "exports": [
     "function PromoBrindesPage"
    ],
@@ -348501,7 +348724,12 @@
    ],
    "table_cols": {
     "promo_brindes": [
-     "id"
+     "categoria",
+     "descricao",
+     "estoque",
+     "id",
+     "nome",
+     "preco"
     ]
    },
    "html_constraints": [
@@ -348512,6 +348740,12 @@
     {
      "field": "preco",
      "rules": "type=number, step=0.01"
+    }
+   ],
+   "params": [
+    {
+     "name": "PAGE_SIZE",
+     "value": "25"
     }
    ]
   },
@@ -348794,11 +349028,15 @@
   },
   "src/pages/RubricasPage.tsx": {
    "path": "src/pages/RubricasPage.tsx",
-   "lines": 488,
+   "lines": 544,
    "exports": [
     "function RubricasPage"
    ],
    "tables": [
+    {
+     "table": "rubricas_folha",
+     "op": "select"
+    },
     {
      "table": "rubricas_folha",
      "op": "select"
@@ -348822,33 +349060,33 @@
    ],
    "table_cols": {
     "rubricas_folha": [
+     "ativo",
+     "automatico",
+     "codigo",
+     "descricao",
      "empresa_id",
-     "id"
+     "formula",
+     "id",
+     "incide_fgts",
+     "incide_inss",
+     "incide_irrf",
+     "tipo"
     ]
    },
    "errors": [
     "Erro: rubrica pode estar em uso"
+   ],
+   "params": [
+    {
+     "name": "PAGE_SIZE",
+     "value": "25"
+    }
    ],
    "status_values": [
     {
      "field": "tipo",
      "value": "provento",
      "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "compara"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "compara"
-    },
-    {
-     "field": "tipo",
-     "value": "informativo",
-     "kind": "compara"
     }
    ],
    "percents": [
@@ -355989,7 +356227,7 @@
   },
   "src/services/lgpdService.ts": {
    "path": "src/services/lgpdService.ts",
-   "lines": 141,
+   "lines": 208,
    "exports": [
     "type LgpdConsentimentoComColaborador",
     "type LgpdSolicitacaoComColaborador",
@@ -356003,11 +356241,27 @@
     },
     {
      "table": "lgpd_consentimentos",
+     "op": "select"
+    },
+    {
+     "table": "lgpd_consentimentos",
+     "op": "select"
+    },
+    {
+     "table": "lgpd_consentimentos",
      "op": "insert,select"
     },
     {
      "table": "lgpd_consentimentos",
      "op": "ref"
+    },
+    {
+     "table": "lgpd_solicitacoes",
+     "op": "select"
+    },
+    {
+     "table": "lgpd_solicitacoes",
+     "op": "select"
     },
     {
      "table": "lgpd_solicitacoes",
@@ -356032,7 +356286,8 @@
    ],
    "table_cols": {
     "lgpd_consentimentos": [
-     "empresa_id"
+     "empresa_id",
+     "id"
     ],
     "lgpd_solicitacoes": [
      "empresa_id",
@@ -356049,7 +356304,8 @@
     "empresa_id obrigatório para isolamento de tenant"
    ],
    "rule_comments": [
-    "* Regra de expurgo de log lida por `run_lgpd_purge`. Configuração global (sem"
+    "* Regra de expurgo de log lida por `run_lgpd_purge`. Configuração global (sem",
+    "* Contagem de solicitações, opcionalmente por status e janela de prazo. */"
    ]
   },
   "src/services/localTrabalhoService.ts": {
@@ -384493,10 +384749,27 @@
   }
  },
  "git": {
-  "sha": "a61a0cbad6f13a9e066d2d2e0f5b9d832fe8755b",
+  "sha": "234f942811fa0f0a4714827673234b4db0ff0caa",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "234f942",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(ui): paginar e filtrar no servidor as listas de Exames, Rubricas, Canal de Etica, LGPD e Promo Brindes (etapas 249 e 250) (#1181)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/exames/ExameKPIs.tsx",
+     "src/components/exames/ExameTipoChart.tsx",
+     "src/pages/CanalEticaPage.tsx",
+     "src/pages/ExamesPage.tsx",
+     "src/pages/LGPDPage.tsx",
+     "src/pages/PromoBrindesPage.tsx",
+     "src/pages/RubricasPage.tsx",
+     "src/services/lgpdService.ts"
+    ]
+   },
    {
     "sha": "a61a0cb",
     "date": "2026-12-07",
@@ -384942,22 +385215,6 @@
      "docs/qa/05-PROGRESSO.md",
      "package.json"
     ]
-   },
-   {
-    "sha": "392217d",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "chore: centraliza o escape de HTML e CSV em _shared/escape.ts (etapa 263) (#1069)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/_shared/escape.test.ts",
-     "supabase/functions/_shared/escape.ts",
-     "supabase/functions/alertas-dp/index.ts",
-     "supabase/functions/enviar-email-admissao/index.ts",
-     "supabase/functions/gerar-contrato-pdf/index.ts",
-     "supabase/functions/gerar-medida-disciplinar-pdf/index.ts",
-     "supabase/functions/relatorio/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -384966,12 +385223,36 @@
     16
    ],
    [
+    "src/pages/CanalEticaPage.tsx",
+    3
+   ],
+   [
+    "src/pages/LGPDPage.tsx",
+    3
+   ],
+   [
+    "src/pages/RubricasPage.tsx",
+    3
+   ],
+   [
     "package.json",
     3
    ],
    [
     "src/pages/NotificacoesPage.tsx",
     3
+   ],
+   [
+    "src/pages/ExamesPage.tsx",
+    2
+   ],
+   [
+    "src/pages/PromoBrindesPage.tsx",
+    2
+   ],
+   [
+    "src/services/lgpdService.ts",
+    2
    ],
    [
     "src/components/__tests__/AfastamentoForm.test.tsx",
@@ -385015,30 +385296,6 @@
    ],
    [
     "src/pages/AdminAsoWorkflowPage.tsx",
-    2
-   ],
-   [
-    "src/pages/CanalContabilidadePage.tsx",
-    2
-   ],
-   [
-    "src/pages/CanalEticaPage.tsx",
-    2
-   ],
-   [
-    "src/pages/ComunicacaoInternaPage.tsx",
-    2
-   ],
-   [
-    "src/pages/ContratacaoPage.tsx",
-    2
-   ],
-   [
-    "src/pages/LGPDPage.tsx",
-    2
-   ],
-   [
-    "src/pages/RelatoriosPage.tsx",
     2
    ]
   ]
