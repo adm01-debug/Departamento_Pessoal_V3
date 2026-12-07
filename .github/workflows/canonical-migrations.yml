@@ -38,6 +38,11 @@ jobs:
       # interpolating it into the shell program below.
       CONFIRM_PROJECT_REF: ${{ inputs.confirm_project_ref }}
       MIGRATION_FILES: ${{ inputs.migration_files }}
+      # Etapa 288: corte do passivo de sidecar. Migration com carimbo >= este
+      # NAO entra no lote sem o par `.verify.sql`. As anteriores ficam de fora
+      # porque um sidecar escrito hoje afirmaria um estado que nao se pode
+      # provar. Mesmo valor de CORTE_PADRAO em scripts/audit-migration-sidecar.mjs.
+      SIDECAR_DESDE: '20261208000000'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -473,7 +478,6 @@ jobs:
                       20261203280000_admissao_tokens_hash_uso_unico.sql \
                       20261203290000_whatsapp_config_api_key_cifrada.sql \
                       20261201143000_ferias_status_ciclo_de_vida_coerente.sql \
-                      20261128120000_ferias_status_ciclo_de_vida.sql \
                       20261128130000_ponto_compliance_usa_config.sql \
                       20261128140000_folha_automatica_parametros.sql \
                       20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql \
@@ -492,10 +496,19 @@ jobs:
               continue
             fi
             cp "supabase/migrations/$migration" "$stage_dir/supabase/migrations/$migration"
-            # sidecar de verificação (<nome>.verify.sql) acompanha a migration
+            # sidecar de verificação (<nome>.verify.sql) acompanha a migration.
+            # Etapa 288: ausencia NAO segue adiante. Antes o `if [ -f ]` pulava
+            # em silencio e o lote entrava sem prova de que o objeto declarado
+            # foi criado. O passivo anterior ao corte nao e cobrado: um sidecar
+            # escrito hoje afirmaria um estado que nao se pode provar.
             sidecar="${migration%.sql}.verify.sql"
             if [ -f "supabase/migrations/$sidecar" ]; then
               cp "supabase/migrations/$sidecar" "$stage_dir/supabase/migrations/$sidecar"
+            elif [ -n "${SIDECAR_DESDE:-}" ] && [ "$version" -ge "$SIDECAR_DESDE" ]; then
+              echo "::error::migration $migration sem sidecar $sidecar — o lote nao roda sem prova de verificacao"
+              exit 1
+            else
+              echo "aviso: $migration sem sidecar $sidecar (anterior ao corte $SIDECAR_DESDE)"
             fi
           done
           echo "dir=$stage_dir" >> "$GITHUB_OUTPUT"

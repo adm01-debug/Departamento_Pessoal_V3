@@ -165,6 +165,11 @@ jobs:
         # mapa não for regerado, o validador estrutural valida contra colunas
         # desatualizadas. Regenerar com: npm run gen:table-columns
         run: npm run gen:table-columns -- --check
+      - name: Migration nova exige sidecar .verify.sql (etapa 288)
+        # "A migration rodou" e tudo que se sabia: sem o par `.verify.sql` nao
+        # ha prova de que o objeto declarado existe no banco. O passivo antigo
+        # nao ganha sidecar retroativo -- ver SIDECAR_DESDE no script.
+        run: npm run audit:sidecar
       - name: Lint Edge Functions
         run: npm run lint:edge
       - name: Format changed source files
