@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -39,6 +39,7 @@ const RISCO_LEVELS = [
 ];
 
 export default function SSTPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresa();
   // PGR e OS/LTCAT passam a ser gravados só por RH/admin no servidor
   // (supabase/functions/_shared/authz.ts); esconder de quem levaria 403.
@@ -178,12 +179,14 @@ export default function SSTPage() {
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
-                    <Label className="font-body">Tipo</Label>
+                    <Label className="font-body" htmlFor={`tipo-label-${uid}`}>
+                      Tipo
+                    </Label>
                     <Select
                       value={incidenteForm.tipo}
                       onValueChange={(v) => setIncidenteForm((p) => ({ ...p, tipo: v }))}
                     >
-                      <SelectTrigger className="rounded-xl">
+                      <SelectTrigger className="rounded-xl" id={`tipo-label-${uid}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -195,21 +198,26 @@ export default function SSTPage() {
                     </Select>
                   </div>
                   <div>
-                    <Label className="font-body">Local</Label>
+                    <Label className="font-body" htmlFor={`local-label-${uid}`}>
+                      Local
+                    </Label>
                     <Input
                       value={incidenteForm.local}
                       onChange={(e) => setIncidenteForm((p) => ({ ...p, local: e.target.value }))}
                       placeholder="Ex: Galpão 2, Setor B"
                       className="rounded-xl"
+                      id={`local-label-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label className="font-body">Gravidade (1-5)</Label>
+                    <Label className="font-body" htmlFor={`gravidade-1-5-label-${uid}`}>
+                      Gravidade (1-5)
+                    </Label>
                     <Select
                       value={incidenteForm.gravidade}
                       onValueChange={(v) => setIncidenteForm((p) => ({ ...p, gravidade: v }))}
                     >
-                      <SelectTrigger className="rounded-xl">
+                      <SelectTrigger className="rounded-xl" id={`gravidade-1-5-label-${uid}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -222,12 +230,15 @@ export default function SSTPage() {
                     </Select>
                   </div>
                   <div>
-                    <Label className="font-body">Descrição detalhada</Label>
+                    <Label className="font-body" htmlFor={`descri-o-detalhada-label-${uid}`}>
+                      Descrição detalhada
+                    </Label>
                     <Textarea
                       value={incidenteForm.descricao}
                       onChange={(e) => setIncidenteForm((p) => ({ ...p, descricao: e.target.value }))}
                       className="rounded-xl"
                       rows={4}
+                      id={`descri-o-detalhada-label-${uid}`}
                     />
                   </div>
                   <Button

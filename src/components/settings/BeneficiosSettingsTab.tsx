@@ -223,7 +223,7 @@ export function BeneficiosSettingsTab() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            aria-label="Excluir"
+                            aria-label={`Excluir plano ${regra.nome}`}
                             className="h-8 w-8 rounded-xl"
                             disabled
                           >
@@ -236,7 +236,7 @@ export function BeneficiosSettingsTab() {
                             <Button
                               variant="ghost"
                               size="icon"
-                              aria-label="Excluir"
+                              aria-label={`Excluir plano ${regra.nome}`}
                               className="h-8 w-8 rounded-xl"
                               disabled={excluir.isPending}
                             >

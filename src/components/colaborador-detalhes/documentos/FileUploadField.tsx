@@ -129,11 +129,11 @@ export function FileUploadField({
         <p className="text-[11px] text-muted-foreground">ou selecione do computador</p>
         <p className="text-[10px] text-muted-foreground mt-2">PDF, JPG, PNG, DOCX, XLSX • até {maxSizeMB}MB</p>
         <input
+          id={id}
           ref={inputRef}
           type="file"
           accept={accept}
           className="hidden"
-          id={id}
           onChange={handleInputChange}
           disabled={disabled}
         />

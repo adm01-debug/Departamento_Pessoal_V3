@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -11,7 +12,6 @@ import { motion } from 'framer-motion';
 import { Building2, Save } from 'lucide-react';
 import { REGIMES_OPTIONS, type RegimeTributario } from '@/constants/regimes';
 import { toast } from 'sonner';
-import { useId } from 'react';
 
 const percentToFraction = (value: number) => Number((value / 100).toFixed(8));
 

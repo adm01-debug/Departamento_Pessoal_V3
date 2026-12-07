@@ -12,6 +12,7 @@ import { toast } from 'sonner';
 import { QRCodeSVG } from 'qrcode.react';
 import { loggerService } from '@/services/loggerService';
 import { useNoReferrer } from '@/hooks/useNoReferrer';
+import { formatarCpfDigitacao } from '@/lib/masks';
 
 interface ContratoInfo {
   contrato_id: string;
@@ -23,16 +24,6 @@ interface ContratoInfo {
   expira_em: string;
 }
 
-// Mascara de digitacao (parcial, conforme o usuario digita). Nao trocar por
-// `formatCPF` de `@/utils/format`: ela completa com zeros ate 11 digitos, o que
-// no meio da digitacao produziria lixo no campo (etapa 262).
-function formatarCpfDigitacao(v: string) {
-  const d = v.replace(/\D/g, '').slice(0, 11);
-  return d
-    .replace(/(\d{3})(\d)/, '$1.$2')
-    .replace(/(\d{3})(\d)/, '$1.$2')
-    .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
-}
 
 export default function AssinarContratoPage() {
   const params = useParams<{ token: string }>();

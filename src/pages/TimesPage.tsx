@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -19,6 +19,7 @@ import { Plus, Trash2, Edit2 } from 'lucide-react';
 import type { LooseRow } from '@/types/db';
 import { validateTablePayload } from '@/schemas/validate';
 export default function TimesPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -115,14 +116,19 @@ export default function TimesPage() {
                   </DialogHeader>
                   <div className="space-y-3">
                     <div>
-                      <Label>Nome *</Label>
-                      <Input value={form.nome} onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))} />
+                      <Label htmlFor={`nome-label-${uid}`}>Nome *</Label>
+                      <Input
+                        value={form.nome}
+                        onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
+                        id={`nome-label-${uid}`}
+                      />
                     </div>
                     <div>
-                      <Label>Descrição</Label>
+                      <Label htmlFor={`descri-o-label-${uid}`}>Descrição</Label>
                       <Textarea
                         value={form.descricao}
                         onChange={(e) => setForm((p) => ({ ...p, descricao: e.target.value }))}
+                        id={`descri-o-label-${uid}`}
                       />
                     </div>
                     <Button

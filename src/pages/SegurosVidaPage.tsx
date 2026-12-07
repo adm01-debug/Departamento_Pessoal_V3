@@ -697,6 +697,8 @@ export default function SegurosVidaPage() {
                           <Button
                             variant="ghost"
                             size="icon"
+                            aria-label={`Desvincular seguro de vida de ${v.colaborador?.nome_completo || 'colaborador'}`}
+                            title="Desvincular seguro de vida"
                             onClick={() =>
                               v.seguro_vida_id && desvincular.mutate({ id: v.id, seguroVidaId: v.seguro_vida_id })
                             }

@@ -34,6 +34,7 @@ export function FormSelect({
   className,
 }: FormSelectProps) {
   const triggerId = useId();
+  const errorId = `${triggerId}-erro`;
   return (
     <div className="space-y-2">
       {label && (
@@ -54,7 +55,7 @@ export function FormSelect({
         </SelectContent>
       </Select>
       {description && !error && <p className="text-sm text-muted-foreground">{description}</p>}
-      {error && <p className="text-sm text-destructive">{error}</p>}
+      {error && <p id={errorId} className="text-sm text-destructive">{error}</p>}
     </div>
   );
 }

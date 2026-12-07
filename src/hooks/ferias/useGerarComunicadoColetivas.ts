@@ -1,12 +1,12 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { safeErrorMessage } from '@/utils/safeError';
 import {
   gerarComunicadoMTE,
   gerarComunicadoSindicato,
   type ComunicadoColetivasInput,
 } from '@/utils/comunicadoFeriasColetivasPDF';
-import { safeErrorMessage } from '@/utils/safeError';
 
 const BUCKET = 'ferias-coletivas-comunicados';
 

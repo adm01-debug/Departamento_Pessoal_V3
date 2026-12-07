@@ -35,10 +35,10 @@ sem sessão, edite a tarefa no Agendador e marque "Executar estando o usuário c
 
 ## Comandos
 
-| Comando | O que faz |
-| --- | --- |
-| `python coletor.py` | Lê e envia a janela. É o que a tarefa agendada chama |
-| `python coletor.py --configurar` | Regrava URL, banco, usuário, senha e token |
+| Comando                           | O que faz                                                        |
+| --------------------------------- | ---------------------------------------------------------------- |
+| `python coletor.py`               | Lê e envia a janela. É o que a tarefa agendada chama             |
+| `python coletor.py --configurar`  | Regrava URL, banco, usuário, senha e token                       |
 | `python coletor.py --diagnostico` | Testa Python 32 bits, DLL, banco, token e servidor, um por linha |
 
 ## Onde ficam os segredos
@@ -61,26 +61,65 @@ Nenhum desses arquivos é versionado (`.gitignore` desta pasta).
   "parte": 1,
   "partes": 1,
   "funcionarios": [
-    { "codigo": 7, "nome": "...", "matricula": "...", "cpf": "...", "pis": "...", "situacao": "ATIVO",
-      "empresa_codigo": 1, "horario_codigo": 2, "data_admissao": "2021-03-01", "data_desligamento": null }
+    {
+      "codigo": 7,
+      "nome": "...",
+      "matricula": "...",
+      "cpf": "...",
+      "pis": "...",
+      "situacao": "ATIVO",
+      "empresa_codigo": 1,
+      "horario_codigo": 2,
+      "data_admissao": "2021-03-01",
+      "data_desligamento": null
+    }
   ],
   "justificativas": [{ "codigo": 1, "nome": "Atestado", "considera_normal": true, "considera_falta": false }],
   "feriados": [
-    { "codigo": 3, "nome": "Natal", "data": "2026-12-25", "nao_computa_banco_horas": false,
-      "vinculo_cidade": null, "vinculo_departamento": null, "vinculo_empresa": null }
+    {
+      "codigo": 3,
+      "nome": "Natal",
+      "data": "2026-12-25",
+      "nao_computa_banco_horas": false,
+      "vinculo_cidade": null,
+      "vinculo_departamento": null,
+      "vinculo_empresa": null
+    }
   ],
   "horarios": [
-    { "codigo": 2, "ident": 1, "dia_semana": 2,
-      "pares": [{ "entrada": "08:00:00", "saida": "12:00:00" }, { "entrada": "14:00:00", "saida": "18:00:00" }],
-      "tipo_calculo": 2, "tolerancia_falta": "00:10:00", "tolerancia_extra": "00:10:00",
-      "neutro": false, "fecha": false, "ajuste": false, "folga": false, "extra": false }
+    {
+      "codigo": 2,
+      "ident": 1,
+      "dia_semana": 2,
+      "pares": [
+        { "entrada": "08:00:00", "saida": "12:00:00" },
+        { "entrada": "14:00:00", "saida": "18:00:00" }
+      ],
+      "tipo_calculo": 2,
+      "tolerancia_falta": "00:10:00",
+      "tolerancia_extra": "00:10:00",
+      "neutro": false,
+      "fecha": false,
+      "ajuste": false,
+      "folga": false,
+      "extra": false
+    }
   ],
   "dias": [
-    { "funcionario_codigo": 7, "data": "2026-11-20",
-      "marcacoes": [{ "pos": "E1", "hora": "07:58:00", "data": null, "ref": null, "obs": null,
-                      "justificativa": null, "equip": 4 }],
-      "abono": null, "abono_negativo": null, "folga": false, "neutro": false,
-      "justificativa_abono": null, "horario_codigo": 2, "hash": "<sha256 do dia>" }
+    {
+      "funcionario_codigo": 7,
+      "data": "2026-11-20",
+      "marcacoes": [
+        { "pos": "E1", "hora": "07:58:00", "data": null, "ref": null, "obs": null, "justificativa": null, "equip": 4 }
+      ],
+      "abono": null,
+      "abono_negativo": null,
+      "folga": false,
+      "neutro": false,
+      "justificativa_abono": null,
+      "horario_codigo": 2,
+      "hash": "<sha256 do dia>"
+    }
   ]
 }
 ```

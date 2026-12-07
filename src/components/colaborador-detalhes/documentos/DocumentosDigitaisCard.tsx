@@ -51,6 +51,7 @@ const TIPOS = [
  * aplicadas em produção em 17/11/2026; linha antiga com `url` continua
  * abrindo pelo caminho legado (ver `resolveDocumentUrl`). */
 export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: string }) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();

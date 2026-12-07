@@ -24,6 +24,7 @@ import { uploadDocumentFile, removeDocumentFile, resolveDocumentUrl } from '@/se
 const BUCKET = 'documentos';
 
 export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string }) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();

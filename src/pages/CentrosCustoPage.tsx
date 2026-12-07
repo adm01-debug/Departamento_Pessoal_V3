@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -21,6 +21,7 @@ import { validateTablePayload } from '@/schemas/validate';
 import { atualizarCentroCusto } from '@/services/tabelasReferenciaService';
 
 export default function CentrosCustoPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -124,22 +125,28 @@ export default function CentrosCustoPage() {
                   </DialogHeader>
                   <div className="space-y-3">
                     <div>
-                      <Label>Nome *</Label>
-                      <Input value={form.nome} onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))} />
+                      <Label htmlFor={`nome-label-${uid}`}>Nome *</Label>
+                      <Input
+                        value={form.nome}
+                        onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
+                        id={`nome-label-${uid}`}
+                      />
                     </div>
                     <div>
-                      <Label>Código</Label>
+                      <Label htmlFor={`c-digo-label-${uid}`}>Código</Label>
                       <Input
                         value={form.codigo}
                         onChange={(e) => setForm((p) => ({ ...p, codigo: e.target.value }))}
                         placeholder="E: CC-001"
+                        id={`c-digo-label-${uid}`}
                       />
                     </div>
                     <div>
-                      <Label>Descrição</Label>
+                      <Label htmlFor={`descri-o-label-${uid}`}>Descrição</Label>
                       <Textarea
                         value={form.descricao}
                         onChange={(e) => setForm((p) => ({ ...p, descricao: e.target.value }))}
+                        id={`descri-o-label-${uid}`}
                       />
                     </div>
                     <Button

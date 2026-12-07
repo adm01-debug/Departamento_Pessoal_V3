@@ -3,8 +3,8 @@
 // Não recrie `useFeriados`: existiu sem consumidor e foi removido na QA 182.
 import { PageTitle } from '@/components/PageTitle';
 import type { TablesInsert } from '@/integrations/supabase/types';
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useState, useId } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { EmptyList } from '@/components/ui/empty-state';
@@ -22,9 +22,9 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 export default function FeriadosPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresa();
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -118,17 +118,34 @@ export default function FeriadosPage() {
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label className="font-body">Nome</Label>
-                  <Input value={nome} onChange={(e) => setNome(e.target.value)} className="rounded-xl" />
+                  <Label className="font-body" htmlFor={`nome-label-${uid}`}>
+                    Nome
+                  </Label>
+                  <Input
+                    value={nome}
+                    onChange={(e) => setNome(e.target.value)}
+                    className="rounded-xl"
+                    id={`nome-label-${uid}`}
+                  />
                 </div>
                 <div>
-                  <Label className="font-body">Data</Label>
-                  <Input type="date" value={data} onChange={(e) => setData(e.target.value)} className="rounded-xl" />
+                  <Label className="font-body" htmlFor={`data-label-${uid}`}>
+                    Data
+                  </Label>
+                  <Input
+                    type="date"
+                    value={data}
+                    onChange={(e) => setData(e.target.value)}
+                    className="rounded-xl"
+                    id={`data-label-${uid}`}
+                  />
                 </div>
                 <div>
-                  <Label className="font-body">Tipo</Label>
+                  <Label className="font-body" htmlFor={`tipo-label-${uid}`}>
+                    Tipo
+                  </Label>
                   <Select value={tipo} onValueChange={setTipo}>
-                    <SelectTrigger className="rounded-xl">
+                    <SelectTrigger className="rounded-xl" id={`tipo-label-${uid}`}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

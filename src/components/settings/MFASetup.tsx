@@ -21,6 +21,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 
 export function MFASetup() {
+  const uid = useId().replace(/:/g, ''); // QA 254 (UI-22)
   const idCampo1 = useId();
 
   const { user } = useAuth();
@@ -315,8 +316,13 @@ export function MFASetup() {
 
               {/* Manual Secret */}
               <div className="space-y-1">
-                <Label className="font-body text-xs text-muted-foreground">Ou insira manualmente:</Label>
-                <div className="flex items-center gap-2">
+                <Label
+                  className="font-body text-xs text-muted-foreground"
+                  htmlFor={`ou-insira-manualmente-label-${uid}`}
+                >
+                  Ou insira manualmente:
+                </Label>
+                <div className="flex items-center gap-2" id={`ou-insira-manualmente-label-${uid}`}>
                   <code className="flex-1 p-2 bg-muted/50 rounded-lg text-xs font-mono break-all select-all">
                     {enrollData.secret}
                   </code>

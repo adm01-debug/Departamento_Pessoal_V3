@@ -49,6 +49,7 @@ const STEPS = [
 ] as const;
 
 function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInvalidToken: () => void }) {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
@@ -750,6 +751,7 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
 }
 
 export default function ContratacaoPage(): React.ReactElement {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const [searchParams] = useSearchParams();
   const tokenFromUrl = searchParams.get('token');
   const [validToken, setValidToken] = useState<string | null>(tokenFromUrl);

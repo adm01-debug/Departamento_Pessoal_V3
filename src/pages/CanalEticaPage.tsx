@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -29,6 +29,7 @@ const STATUS_DENUNCIA = [
 ];
 
 export default function CanalEticaPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -127,9 +128,9 @@ export default function CanalEticaPage() {
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label>Categoria</Label>
+                  <Label htmlFor={`categoria-label-${uid}`}>Categoria</Label>
                   <Select value={form.categoria} onValueChange={(v) => setForm((p) => ({ ...p, categoria: v }))}>
-                    <SelectTrigger>
+                    <SelectTrigger id={`categoria-label-${uid}`}>
                       <SelectValue placeholder="Selecione" />
                     </SelectTrigger>
                     <SelectContent>
@@ -142,16 +143,17 @@ export default function CanalEticaPage() {
                   </Select>
                 </div>
                 <div>
-                  <Label>Descrição</Label>
+                  <Label htmlFor={`descri-o-label-${uid}`}>Descrição</Label>
                   <Textarea
                     value={form.descricao}
                     onChange={(e) => setForm((p) => ({ ...p, descricao: e.target.value }))}
+                    id={`descri-o-label-${uid}`}
                   />
                 </div>
                 <div>
-                  <Label>Prioridade</Label>
+                  <Label htmlFor={`prioridade-label-${uid}`}>Prioridade</Label>
                   <Select value={form.prioridade} onValueChange={(v) => setForm((p) => ({ ...p, prioridade: v }))}>
-                    <SelectTrigger>
+                    <SelectTrigger id={`prioridade-label-${uid}`}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -167,8 +169,9 @@ export default function CanalEticaPage() {
                     type="checkbox"
                     checked={form.anonimo}
                     onChange={(e) => setForm((p) => ({ ...p, anonimo: e.target.checked }))}
+                    id={`denuncia-anonima-${uid}`}
                   />
-                  <Label>Denúncia anônima</Label>
+                  <Label htmlFor={`denuncia-anonima-${uid}`}>Denúncia anônima</Label>
                 </div>
                 <Button
                   onClick={() => criar.mutate(form)}
@@ -248,13 +251,15 @@ export default function CanalEticaPage() {
                   {selecionada.anonimo ? 'anônima' : 'não anônima (identidade não registrada)'}
                 </div>
                 <div>
-                  <Label>Descrição</Label>
-                  <p className="mt-1 whitespace-pre-wrap rounded-md border p-3 text-sm">{selecionada.descricao}</p>
+                  <Label htmlFor={`descri-o-label-2-${uid}`}>Descrição</Label>
+                  <p className="mt-1 whitespace-pre-wrap rounded-md border p-3 text-sm" id={`descri-o-label-2-${uid}`}>
+                    {selecionada.descricao}
+                  </p>
                 </div>
                 <div>
-                  <Label>Status</Label>
+                  <Label htmlFor={`status-label-${uid}`}>Status</Label>
                   <Select value={tratamento.status} onValueChange={(v) => setTratamento((p) => ({ ...p, status: v }))}>
-                    <SelectTrigger aria-label="Status">
+                    <SelectTrigger aria-label="Status" id={`status-label-${uid}`}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

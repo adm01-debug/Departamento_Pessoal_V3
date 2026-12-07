@@ -21,6 +21,7 @@ interface PCDData {
 const TIPOS = ['Física', 'Auditiva', 'Visual', 'Mental', 'Intelectual', 'Múltipla', 'Reabilitado'];
 
 export function PCDTab({ colaboradorId }: { colaboradorId: string }) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
@@ -74,20 +75,32 @@ export function PCDTab({ colaboradorId }: { colaboradorId: string }) {
         {!showForm && data ? (
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label className="text-xs text-muted-foreground">Tipo</Label>
-              <p className="font-medium">{data.tipo}</p>
+              <Label className="text-xs text-muted-foreground" htmlFor={`tipo-label-${uid}`}>
+                Tipo
+              </Label>
+              <p className="font-medium" id={`tipo-label-${uid}`}>
+                {data.tipo}
+              </p>
             </div>
             <div>
-              <Label className="text-xs text-muted-foreground">CID</Label>
-              <p className="font-medium">{data.cid || '-'}</p>
+              <Label className="text-xs text-muted-foreground" htmlFor={`cid-label-${uid}`}>
+                CID
+              </Label>
+              <p className="font-medium" id={`cid-label-${uid}`}>
+                {data.cid || '-'}
+              </p>
             </div>
             <div className="col-span-2">
-              <Label className="text-xs text-muted-foreground">Descrição</Label>
-              <p>{data.descricao || '-'}</p>
+              <Label className="text-xs text-muted-foreground" htmlFor={`descri-o-label-${uid}`}>
+                Descrição
+              </Label>
+              <p id={`descri-o-label-${uid}`}>{data.descricao || '-'}</p>
             </div>
             <div className="col-span-2">
-              <Label className="text-xs text-muted-foreground">Observações</Label>
-              <p>{data.observacoes || '-'}</p>
+              <Label className="text-xs text-muted-foreground" htmlFor={`observa-es-label-${uid}`}>
+                Observações
+              </Label>
+              <p id={`observa-es-label-${uid}`}>{data.observacoes || '-'}</p>
             </div>
           </div>
         ) : (

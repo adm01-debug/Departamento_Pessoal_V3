@@ -73,6 +73,9 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
   const { criar, atualizar, configs, isCriando, isAtualizando } = useAfastamentos();
   const { colaboradores } = useColaboradores();
   const { empresaAtual } = useEmpresas();
+  // QA 251 (UI-22): id único por instância — o mesmo formulário pode aparecer
+  // em diálogo e painel ao mesmo tempo, e id repetido quebra o rótulo.
+  const uid = useId().replace(/:/g, '');
   const [diasInfo, setDiasInfo] = useState({ total: 0, empresa: 0, inss: 0 });
   const [cidSearch, setCidSearch] = useState('');
   interface CidItem {

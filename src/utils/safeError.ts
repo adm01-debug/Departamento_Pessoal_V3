@@ -83,6 +83,11 @@ export function safeErrorMessage(error: unknown, fallback = 'Ocorreu um erro. Te
   if (/duplicate key/i.test(msg)) return USER_FRIENDLY_MESSAGES.duplicate;
   if (/permission denied/i.test(msg)) return USER_FRIENDLY_MESSAGES.permission;
   if (/row-level security/i.test(msg)) return USER_FRIENDLY_MESSAGES.rls;
+  if (/violates not-null constraint/i.test(msg)) return USER_FRIENDLY_MESSAGES.not_null;
+  if (/violates check constraint/i.test(msg)) return USER_FRIENDLY_MESSAGES.check;
+  if (/violates foreign key constraint/i.test(msg)) return USER_FRIENDLY_MESSAGES.foreign_key;
+  if (/could not serialize access|deadlock detected/i.test(msg)) return USER_FRIENDLY_MESSAGES.concurrency;
+  if (/statement timeout|canceling statement due to/i.test(msg)) return USER_FRIENDLY_MESSAGES.timeout;
 
   // Tradução por família. `check` e `foreign key` são justamente o que o
   // `INTERNAL_PATTERNS` filtra, então precisam vir ANTES: o usuário de RH
