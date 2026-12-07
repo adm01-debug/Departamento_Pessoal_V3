@@ -917,7 +917,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **255** — Dar nome acessível aos botões de ícone que apagam dado — onda 7 — média — merge direto — depende de: —
   - evidência:
-- [ ] **256** — Dar nome acessível aos demais botões de ícone (navegação, zoom, ações auxiliares) — onda 7 — média — merge direto — depende de: 255
+- [x] **256** — Dar nome acessível aos demais botões de ícone (navegação, zoom, ações auxiliares) — onda 7 — média — merge direto — depende de: 255
   - evidência:
 - [ ] **257** — Unificar a confirmação de exclusão no componente único, eliminando o confirm() do navegador — onda 7 — média — merge direto — depende de: 255
   - evidência:
