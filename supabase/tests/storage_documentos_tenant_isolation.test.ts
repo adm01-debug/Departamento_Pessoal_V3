@@ -34,14 +34,27 @@
 //
 // Todos os testes são IGNORADOS quando as envs não estão presentes — não quebra CI padrão.
 
-import { assert, assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { createClient, type SupabaseClient } from "https://esm.sh/@supabase/supabase-js@2.45.4";
+import { assert, assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
+import { createClient, type SupabaseClient } from 'https://esm.sh/@supabase/supabase-js@2.45.4';
 
-const url = Deno.env.get("TEST_SUPABASE_URL");
-const anonKey = Deno.env.get("TEST_ANON_KEY");
-const serviceKey = Deno.env.get("TEST_SERVICE_ROLE_KEY");
+const url = Deno.env.get('TEST_SUPABASE_URL');
+const anonKey = Deno.env.get('TEST_ANON_KEY');
+const serviceKey = Deno.env.get('TEST_SERVICE_ROLE_KEY');
 
 const canRun = Boolean(url && anonKey && serviceKey);
+
+// QA-062 (TS-02): `ignore: !canRun` tinha o efeito colateral exato do defeito que
+// esta etapa conserta — o CI "passava" sem testar nada. O job `rls-pre-merge`
+// define REQUIRE_LIVE_TENANT=1 e o teste passa a recusar rodar sem credencial em
+// vez de se declarar ignorado. Em máquina local continua pulando normalmente.
+const requireLive = Deno.env.get('REQUIRE_LIVE_TENANT') === '1';
+if (requireLive && !canRun) {
+  throw new Error(
+    'QA-062: REQUIRE_LIVE_TENANT=1 exige TEST_SUPABASE_URL, TEST_ANON_KEY e ' +
+      'TEST_SERVICE_ROLE_KEY — sem elas o teste de isolamento seria ignorado ' +
+      'em silêncio, que é justamente o defeito que ele existe para evitar.'
+  );
+}
 
 function admin(): SupabaseClient {
   return createClient(url!, serviceKey!, { auth: { persistSession: false } });
@@ -51,7 +64,7 @@ function anonClient(): SupabaseClient {
   return createClient(url!, anonKey!, { auth: { persistSession: false } });
 }
 
-const BUCKETS = ["documentos", "documentos-colaboradores"] as const;
+const BUCKETS = ['documentos', 'documentos-colaboradores'] as const;
 const PDF_BYTES = new Uint8Array([0x25, 0x50, 0x44, 0x46, 0x2d, 0x31, 0x2e, 0x34]); // "%PDF-1.4"
 
 /** Cria empresa A, empresa B, e o usuário de teste (na empresa A, role 'rh'),
@@ -63,34 +76,40 @@ async function setupTenantScenario() {
   // cnpj é CHAR(14) UNIQUE NOT NULL — gera um valor numérico único fictício
   // (não precisa ser um CNPJ válido de verdade, só preencher a constraint;
   // usa dígitos de um uuid pra evitar colisão entre as duas chamadas).
-  const fakeCnpj = () => crypto.randomUUID().replace(/\D/g, "").padEnd(14, "0").slice(0, 14);
+  const fakeCnpj = () => crypto.randomUUID().replace(/\D/g, '').padEnd(14, '0').slice(0, 14);
 
-  const { data: empresaA, error: eaErr } = await db.from("empresas")
+  const { data: empresaA, error: eaErr } = await db
+    .from('empresas')
     .insert({ razao_social: `Teste Tenant A ${suffix}`, cnpj: fakeCnpj() })
-    .select("id").single();
+    .select('id')
+    .single();
   assertEquals(eaErr, null, `falha ao criar empresa A: ${eaErr?.message}`);
 
-  const { data: empresaB, error: ebErr } = await db.from("empresas")
+  const { data: empresaB, error: ebErr } = await db
+    .from('empresas')
     .insert({ razao_social: `Teste Tenant B ${suffix}`, cnpj: fakeCnpj() })
-    .select("id").single();
+    .select('id')
+    .single();
   assertEquals(ebErr, null, `falha ao criar empresa B: ${ebErr?.message}`);
 
   const email = `rls-test-${suffix}@example.test`;
   const password = `Test-${crypto.randomUUID()}!`;
   const { data: created, error: userErr } = await db.auth.admin.createUser({
-    email, password, email_confirm: true,
+    email,
+    password,
+    email_confirm: true,
   });
   assertEquals(userErr, null, `falha ao criar usuário de teste: ${userErr?.message}`);
   const userId = created!.user!.id;
 
   // Vínculo SOMENTE com a empresa A (é exatamente isso que a policy de
   // DELETE precisa negar quando o path aponta pra empresa B).
-  const { error: ueErr } = await db.from("user_empresas")
+  const { error: ueErr } = await db
+    .from('user_empresas')
     .insert({ user_id: userId, empresa_id: empresaA!.id, is_default: true });
   assertEquals(ueErr, null, `falha ao vincular usuário à empresa A: ${ueErr?.message}`);
 
-  const { error: roleErr } = await db.from("user_roles")
-    .insert({ user_id: userId, role: "rh" });
+  const { error: roleErr } = await db.from('user_roles').insert({ user_id: userId, role: 'rh' });
   assertEquals(roleErr, null, `falha ao conceder role rh: ${roleErr?.message}`);
 
   const userClient = anonClient();
@@ -99,8 +118,16 @@ async function setupTenantScenario() {
 
   const cleanup = async () => {
     await db.auth.admin.deleteUser(userId).catch(() => {});
-    await db.from("empresas").delete().eq("id", empresaA!.id).catch(() => {});
-    await db.from("empresas").delete().eq("id", empresaB!.id).catch(() => {});
+    await db
+      .from('empresas')
+      .delete()
+      .eq('id', empresaA!.id)
+      .catch(() => {});
+    await db
+      .from('empresas')
+      .delete()
+      .eq('id', empresaB!.id)
+      .catch(() => {});
   };
 
   return { db, userClient, empresaAId: empresaA!.id as string, empresaBId: empresaB!.id as string, cleanup };
@@ -114,7 +141,7 @@ for (const bucket of BUCKETS) {
       const { db, userClient, empresaAId, cleanup } = await setupTenantScenario();
       const pathA = `${empresaAId}/colab-teste/categoria/${crypto.randomUUID()}.pdf`;
       try {
-        const up = await userClient.storage.from(bucket).upload(pathA, PDF_BYTES, { contentType: "application/pdf" });
+        const up = await userClient.storage.from(bucket).upload(pathA, PDF_BYTES, { contentType: 'application/pdf' });
         assertEquals(up.error, null, `upload na própria empresa deveria funcionar: ${up.error?.message}`);
 
         const dl = await userClient.storage.from(bucket).download(pathA);
@@ -122,9 +149,12 @@ for (const bucket of BUCKETS) {
 
         const signed = await userClient.storage.from(bucket).createSignedUrl(pathA, 60);
         assertEquals(signed.error, null, `signed URL na própria empresa deveria funcionar: ${signed.error?.message}`);
-        assert(signed.data?.signedUrl, "signed URL deveria vir preenchida");
+        assert(signed.data?.signedUrl, 'signed URL deveria vir preenchida');
       } finally {
-        await db.storage.from(bucket).remove([pathA]).catch(() => {});
+        await db.storage
+          .from(bucket)
+          .remove([pathA])
+          .catch(() => {});
         await cleanup();
       }
     },
@@ -138,16 +168,19 @@ for (const bucket of BUCKETS) {
       const pathB = `${empresaBId}/colab-outro/categoria/${crypto.randomUUID()}.pdf`;
       try {
         // Seed do objeto da empresa B via service_role (bypassa RLS de propósito, é setup).
-        const seed = await db.storage.from(bucket).upload(pathB, PDF_BYTES, { contentType: "application/pdf" });
+        const seed = await db.storage.from(bucket).upload(pathB, PDF_BYTES, { contentType: 'application/pdf' });
         assertEquals(seed.error, null, `seed do objeto da empresa B falhou: ${seed.error?.message}`);
 
         const dl = await userClient.storage.from(bucket).download(pathB);
-        assert(dl.error !== null, "download de arquivo de outra empresa deveria ser NEGADO");
+        assert(dl.error !== null, 'download de arquivo de outra empresa deveria ser NEGADO');
 
         const signed = await userClient.storage.from(bucket).createSignedUrl(pathB, 60);
-        assert(signed.error !== null || !signed.data?.signedUrl, "signed URL de outra empresa deveria ser NEGADA");
+        assert(signed.error !== null || !signed.data?.signedUrl, 'signed URL de outra empresa deveria ser NEGADA');
       } finally {
-        await db.storage.from(bucket).remove([pathB]).catch(() => {});
+        await db.storage
+          .from(bucket)
+          .remove([pathB])
+          .catch(() => {});
         await cleanup();
       }
     },
@@ -160,8 +193,8 @@ for (const bucket of BUCKETS) {
       const { userClient, empresaBId, cleanup } = await setupTenantScenario();
       const pathB = `${empresaBId}/colab-outro/categoria/${crypto.randomUUID()}.pdf`;
       try {
-        const up = await userClient.storage.from(bucket).upload(pathB, PDF_BYTES, { contentType: "application/pdf" });
-        assert(up.error !== null, "upload gravando dentro do diretório de outra empresa deveria ser NEGADO");
+        const up = await userClient.storage.from(bucket).upload(pathB, PDF_BYTES, { contentType: 'application/pdf' });
+        assert(up.error !== null, 'upload gravando dentro do diretório de outra empresa deveria ser NEGADO');
       } finally {
         await cleanup();
       }
@@ -175,13 +208,16 @@ for (const bucket of BUCKETS) {
       const { db, userClient, empresaBId, cleanup } = await setupTenantScenario();
       const pathB = `${empresaBId}/colab-outro/categoria/${crypto.randomUUID()}.pdf`;
       try {
-        const seed = await db.storage.from(bucket).upload(pathB, PDF_BYTES, { contentType: "application/pdf" });
+        const seed = await db.storage.from(bucket).upload(pathB, PDF_BYTES, { contentType: 'application/pdf' });
         assertEquals(seed.error, null, `seed do objeto da empresa B falhou: ${seed.error?.message}`);
 
-        const upd = await userClient.storage.from(bucket).update(pathB, PDF_BYTES, { contentType: "application/pdf" });
-        assert(upd.error !== null, "update de arquivo de outra empresa deveria ser NEGADO");
+        const upd = await userClient.storage.from(bucket).update(pathB, PDF_BYTES, { contentType: 'application/pdf' });
+        assert(upd.error !== null, 'update de arquivo de outra empresa deveria ser NEGADO');
       } finally {
-        await db.storage.from(bucket).remove([pathB]).catch(() => {});
+        await db.storage
+          .from(bucket)
+          .remove([pathB])
+          .catch(() => {});
         await cleanup();
       }
     },
@@ -195,25 +231,32 @@ for (const bucket of BUCKETS) {
       const pathA = `${empresaAId}/colab-teste/categoria/${crypto.randomUUID()}.pdf`;
       const pathB = `${empresaBId}/colab-outro/categoria/${crypto.randomUUID()}.pdf`;
       try {
-        const seedA = await db.storage.from(bucket).upload(pathA, PDF_BYTES, { contentType: "application/pdf" });
+        const seedA = await db.storage.from(bucket).upload(pathA, PDF_BYTES, { contentType: 'application/pdf' });
         assertEquals(seedA.error, null, `seed do objeto da empresa A falhou: ${seedA.error?.message}`);
-        const seedB = await db.storage.from(bucket).upload(pathB, PDF_BYTES, { contentType: "application/pdf" });
+        const seedB = await db.storage.from(bucket).upload(pathB, PDF_BYTES, { contentType: 'application/pdf' });
         assertEquals(seedB.error, null, `seed do objeto da empresa B falhou: ${seedB.error?.message}`);
 
         // Regra a preservar: role rh/admin pode apagar — mas SÓ dentro da própria empresa.
         const delA = await userClient.storage.from(bucket).remove([pathA]);
         assertEquals(delA.error, null, `delete na própria empresa (role rh) deveria funcionar: ${delA.error?.message}`);
         const stillThereA = await db.storage.from(bucket).download(pathA);
-        assert(stillThereA.error !== null, "objeto da empresa A deveria ter sido removido de fato");
+        assert(stillThereA.error !== null, 'objeto da empresa A deveria ter sido removido de fato');
 
         // O gap que esta migration fecha: mesmo com role rh, sem vínculo com
         // a empresa B, o delete tem que ser negado.
         const delB = await userClient.storage.from(bucket).remove([pathB]);
         const stillThereB = await db.storage.from(bucket).download(pathB);
-        assertEquals(stillThereB.error, null, "delete cross-tenant NÃO pode ter apagado o objeto da empresa B — se isto falhar, a policy de DELETE ainda não está tenant-scoped");
+        assertEquals(
+          stillThereB.error,
+          null,
+          'delete cross-tenant NÃO pode ter apagado o objeto da empresa B — se isto falhar, a policy de DELETE ainda não está tenant-scoped'
+        );
         void delB; // o SDK do Storage pode devolver 200 com 0 arquivos removidos em vez de erro — a prova real é o objeto continuar existindo (linha acima).
       } finally {
-        await db.storage.from(bucket).remove([pathA, pathB]).catch(() => {});
+        await db.storage
+          .from(bucket)
+          .remove([pathA, pathB])
+          .catch(() => {});
         await cleanup();
       }
     },
