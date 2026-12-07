@@ -1000,7 +1000,9 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **291** — Fechar o buraco real do scanner de segredos (padrões não-provedor) e tornar o gitleaks obrigatório — onda 8 — média — APROVAÇÃO DO DONO — depende de: 267
   - evidência:
-- [ ] **292** — Pôr dono no lockfile e na lista de exceções do scanner de segredos — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+- [x] **292** — Pôr dono no lockfile e na lista de exceções do scanner de segredos — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: `.github/CODEOWNERS` não listava `package.json`, `package-lock.json` nem `.gitleaksignore` e não tem regra `*` (diz isso na própria linha 3), então com `required_approving_review_count: 0` uma PR que só acrescentasse dependência nova ou exceção no detector de segredos entrava com os checks verdes e zero humano envolvido. Acrescentado bloco de supply chain com os três caminhos; `/.npmrc` conferido e não duplicado. Não foi adicionada regra `*` nem `/src/` (cada PR de front passaria a esperar o dono). `gh api repos/adm01-debug/Departamento_Pessoal_V3/codeowners/errors` → `0`; `node --test "scripts/tests/*.test.mjs"` → 184/185 (falha herdada de `audit-edge-audit-log-contract`, que exige `node_modules` ausente na worktree).
+  - PR: #1153
   - evidência:
 - [ ] **293** — Enxergar quem pode furar a proteção da `main` e conferir o perímetro todo dia — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
