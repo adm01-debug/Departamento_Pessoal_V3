@@ -27,6 +27,7 @@ import { formatDate, formatDateTime } from '@/utils/format';
 import { toast } from 'sonner';
 import { ESocialEventViewer } from '@/components/esocial/ESocialEventViewer';
 import type { ESocialEvento, ESocialConfig } from '@/services/esocialService';
+import { useId } from 'react';
 
 type AdicionarCertificadoPayload = Parameters<typeof import('@/services/esocialService').adicionarCertificado>[0];
 
@@ -163,6 +164,13 @@ export function ESocialConfigTab({
   salvarConfig,
   adicionarCertificado,
 }: ESocialConfigTabProps) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <Card className="border border-border/30 rounded-2xl overflow-hidden">
@@ -268,30 +276,37 @@ export function ESocialConfigTab({
                 className="space-y-4"
               >
                 <div className="space-y-2">
-                  <Label>Arquivo (.pfx / .p12)</Label>
-                  <Input name="file" type="file" accept=".pfx,.p12" required />
+                  <Label htmlFor={idCampo1}>Arquivo (.pfx / .p12)</Label>
+                  <Input name="file" type="file" accept=".pfx,.p12" required id={idCampo1} />
                 </div>
                 <div className="space-y-2">
-                  <Label>Senha do Certificado</Label>
-                  <Input name="password" type="password" autoComplete="off" placeholder="Sua senha" required />
+                  <Label htmlFor={idCampo2}>Senha do Certificado</Label>
+                  <Input
+                    name="password"
+                    type="password"
+                    autoComplete="off"
+                    placeholder="Sua senha"
+                    required
+                    id={idCampo2}
+                  />
                 </div>
                 <div className="space-y-2">
-                  <Label>Emissor (ex.: AC Certisign)</Label>
-                  <Input name="issuer" placeholder="Autoridade certificadora" required />
+                  <Label htmlFor={idCampo3}>Emissor (ex.: AC Certisign)</Label>
+                  <Input name="issuer" placeholder="Autoridade certificadora" required id={idCampo3} />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-2">
-                    <Label>Válido de</Label>
-                    <Input name="valid_from" type="date" required />
+                    <Label htmlFor={idCampo4}>Válido de</Label>
+                    <Input name="valid_from" type="date" required id={idCampo4} />
                   </div>
                   <div className="space-y-2">
-                    <Label>Válido até</Label>
-                    <Input name="valid_to" type="date" required />
+                    <Label htmlFor={idCampo5}>Válido até</Label>
+                    <Input name="valid_to" type="date" required id={idCampo5} />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label>Identificação (Ex: e-CNPJ Empresa)</Label>
-                  <Input name="subject" placeholder="Nome para o certificado" required />
+                  <Label htmlFor={idCampo6}>Identificação (Ex: e-CNPJ Empresa)</Label>
+                  <Input name="subject" placeholder="Nome para o certificado" required id={idCampo6} />
                 </div>
                 <Button type="submit" className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow">
                   Salvar Certificado
