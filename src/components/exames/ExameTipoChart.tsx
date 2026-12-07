@@ -21,7 +21,7 @@ const tipoColors: Record<string, string> = {
 };
 
 interface ExameTipoChartProps {
-  data: Tables<'exames'>[];
+  data: Pick<Tables<'exames'>, 'tipo'>[];
 }
 
 export function ExameTipoChart({ data }: ExameTipoChartProps) {
