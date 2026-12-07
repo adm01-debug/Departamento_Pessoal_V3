@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1089,
+ "total": 1090,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1041
+  "unit": 1042
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 122
+   "arquivos": 123
   },
   {
    "padrao": "e2e/",
@@ -230,7 +230,7 @@
   {
    "arquivo": "e2e/cleanup/seed-cleanup.spec.ts",
    "tipo": "e2e",
-   "linhas": 88,
+   "linhas": 93,
    "testa": [],
    "casos": 1
   },
@@ -8825,6 +8825,13 @@
    "linhas": 151,
    "testa": [],
    "casos": 0
+  },
+  {
+   "arquivo": "src/tests/e2e-seed-guards.test.ts",
+   "tipo": "unit",
+   "linhas": 75,
+   "testa": [],
+   "casos": 4
   },
   {
    "arquivo": "src/tests/error-handling.test.ts",

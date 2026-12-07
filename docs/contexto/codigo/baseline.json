@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "05db1b8acfdf2ce645c678843213c5ad3088c929",
+  "commit": "5a3c7793180c03257198cf9db05319e3ac88605d",
   "branch": "main",
-  "data_commit": "2026-12-07T11:05:12-03:00",
+  "data_commit": "2026-12-07T11:08:54-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "5a3c779",
+    "data": "2026-12-07",
+    "assunto": "feat(testes): trava as barreiras do seed E2E em producao (etapa 286) (#1136)"
+   },
    {
     "sha": "05db1b8",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "392217d",
     "data": "2026-12-07",
     "assunto": "chore: centraliza o escape de HTML e CSV em _shared/escape.ts (etapa 263) (#1069)"
-   },
-   {
-    "sha": "99aa81b",
-    "data": "2026-12-07",
-    "assunto": "fix: troca o AlertDialog solto de benefícios pela confirmação única (etapa 257) (#1068)"
    }
   ],
-  "arquivos_mudados_7d": 1424,
+  "arquivos_mudados_7d": 1426,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 33
+    "mudancas": 34
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5007,
-  "arquivos_codigo": 2868,
-  "linhas_codigo": 555745,
+  "arquivos_total": 5008,
+  "arquivos_codigo": 2869,
+  "linhas_codigo": 555825,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1379,
   "cron_jobs": 43,
-  "testes": 1089,
+  "testes": 1090,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 444
@@ -364,7 +364,7 @@
   },
   "e2e/cleanup": {
    "arquivos": 2,
-   "linhas": 130
+   "linhas": 135
   },
   "e2e/fuzz-testing.spec.ts": {
    "arquivos": 1,
@@ -1347,8 +1347,8 @@
    "linhas": 501
   },
   "src/tests": {
-   "arquivos": 4,
-   "linhas": 275
+   "arquivos": 5,
+   "linhas": 350
   },
   "src/types": {
    "arquivos": 14,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "05db1b8acfdf2ce645c678843213c5ad3088c929",
+  "sha": "5a3c7793180c03257198cf9db05319e3ac88605d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-07 14:08 UTC",
-  "files_total": 5021,
-  "code_files": 4322,
-  "code_lines": 638770
+  "generated_at": "2026-12-07 14:11 UTC",
+  "files_total": 5022,
+  "code_files": 4323,
+  "code_lines": 638850
  },
  "version": "1.3.2",
- "facts_hash": "1032995b86fd5d15",
+ "facts_hash": "fbf89a489b952353",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,7 +389,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1456,
-   ".ts": 1287,
+   ".ts": 1288,
    ".tsx": 1278,
    ".mjs": 269,
    ".js": 15,
@@ -107133,7 +107133,7 @@
   {
    "module": "e2e",
    "files": 37,
-   "lines": 3402,
+   "lines": 3407,
    "tables": [
     "colaboradores",
     "empresas",
@@ -109118,8 +109118,8 @@
   },
   {
    "module": "src/tests",
-   "files": 4,
-   "lines": 275,
+   "files": 5,
+   "lines": 350,
    "tables": [],
    "exports": [],
    "docs": [
@@ -109136,6 +109136,7 @@
     "src/errors"
    ],
    "file_list": [
+    "src/tests/e2e-seed-guards.test.ts",
     "src/tests/error-handling.test.ts",
     "src/tests/estado-erro-varredura.test.ts",
     "src/tests/rpc-permissions.test.ts",
@@ -225906,6 +225907,26 @@
     "name": "nginx.conf serve /assets/ com a mesma regra"
    },
    {
+    "file": "src/tests/e2e-seed-guards.test.ts",
+    "name": "barreiras do seed E2E"
+   },
+   {
+    "file": "src/tests/e2e-seed-guards.test.ts",
+    "name": "mantém o CNPJ reservado da empresa sintética nos dois arquivos"
+   },
+   {
+    "file": "src/tests/e2e-seed-guards.test.ts",
+    "name": "nunca usa service_role: o cleanup roda anon sob RLS"
+   },
+   {
+    "file": "src/tests/e2e-seed-guards.test.ts",
+    "name": "filtra todo delete do cleanup por empresa_id da empresa sintética"
+   },
+   {
+    "file": "src/tests/e2e-seed-guards.test.ts",
+    "name": "só deleta depois de resolver a empresa pelo CNPJ reservado"
+   },
+   {
     "file": "src/tests/error-handling.test.ts",
     "name": "Error Handling Suite"
    },
@@ -271227,6 +271248,7 @@
    "src/services/rescisaoService.ts",
    "src/services/trainingImages/__tests__/guardrails.test.ts",
    "src/services/trainingImages/__tests__/migration.test.ts",
+   "src/tests/e2e-seed-guards.test.ts",
    "src/tests/rpc-permissions.test.ts",
    "supabase/FIX_APLICAR_REGISTRAR_AUDITORIA.sql",
    "supabase/baseline/20260831_canonical/canonical_auth_schema.sql",
@@ -292579,7 +292601,7 @@
   },
   "e2e/cleanup/seed-cleanup.spec.ts": {
    "path": "e2e/cleanup/seed-cleanup.spec.ts",
-   "lines": 88,
+   "lines": 93,
    "is_test": true,
    "tables": [
     {
@@ -363361,6 +363383,33 @@
     "porque cada teste montava seu próprio mock ad-hoc, cobrindo apenas o"
    ]
   },
+  "src/tests/e2e-seed-guards.test.ts": {
+   "path": "src/tests/e2e-seed-guards.test.ts",
+   "lines": 75,
+   "is_test": true,
+   "params": [
+    {
+     "name": "CNPJ_RESERVADO",
+     "value": "'00000000000191'"
+    },
+    {
+     "name": "CLEANUP",
+     "value": "'e2e/cleanup/seed-cleanup.spec.ts'"
+    },
+    {
+     "name": "FIXTURES",
+     "value": "'scripts/e2e/ensure-fixtures.mjs'"
+    }
+   ],
+   "tests": [
+    "barreiras do seed E2E",
+    "mantém o CNPJ reservado da empresa sintética nos dois arquivos",
+    "nunca usa service_role: o cleanup roda anon sob RLS",
+    "filtra todo delete do cleanup por empresa_id da empresa sintética",
+    "só deleta depois de resolver a empresa pelo CNPJ reservado"
+   ],
+   "uses_service_role": true
+  },
   "src/tests/error-handling.test.ts": {
    "path": "src/tests/error-handling.test.ts",
    "lines": 37,
@@ -384242,10 +384291,21 @@
   }
  },
  "git": {
-  "sha": "05db1b8acfdf2ce645c678843213c5ad3088c929",
+  "sha": "5a3c7793180c03257198cf9db05319e3ac88605d",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "5a3c779",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(testes): trava as barreiras do seed E2E em producao (etapa 286) (#1136)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "e2e/cleanup/seed-cleanup.spec.ts",
+     "src/tests/e2e-seed-guards.test.ts"
+    ]
+   },
    {
     "sha": "05db1b8",
     "date": "2026-12-07",
@@ -384713,19 +384773,6 @@
      "docs/qa/05-PROGRESSO.md",
      "src/pages/FeriasPage.tsx"
     ]
-   },
-   {
-    "sha": "0f2695b",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(qa-260): vocabulario padronizado como colaborador nos atalhos (#1061)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/dashboard/QuickActionsGrid.tsx",
-     "src/components/layout/MobileQuickActions.tsx",
-     "src/components/ui/command-palette.tsx",
-     "src/pages/DashboardPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -384755,10 +384802,6 @@
    ],
    [
     "src/pages/SegurosVidaPage.tsx",
-    3
-   ],
-   [
-    "src/components/ui/command-palette.tsx",
     3
    ],
    [
@@ -384807,6 +384850,10 @@
    ],
    [
     "src/components/settings/MFASetup.tsx",
+    2
+   ],
+   [
+    "src/components/ui/currency-input.tsx",
     2
    ]
   ]
