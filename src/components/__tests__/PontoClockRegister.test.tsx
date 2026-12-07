@@ -86,7 +86,17 @@ const onRegistrar = vi.fn().mockResolvedValue({ biometriaPendente: true });
 
 function renderClock(props: Partial<Parameters<typeof PontoClockRegister>[0]> = {}) {
   return render(
-    <PontoClockRegister time={MOCK_TIME} loading={null} geoStatus="idle" onRegistrar={onRegistrar} {...props} />
+    <PontoClockRegister
+      time={MOCK_TIME}
+      loading={null}
+      geoStatus="idle"
+      onRegistrar={onRegistrar}
+      // HK-11: colaborador e empresa chegam resolvidos pela página; sem eles o
+      // registro offline não tem a que amarrar a batida.
+      colaboradorId="col-1"
+      empresaId="emp-1"
+      {...props}
+    />
   );
 }
 
@@ -249,7 +259,7 @@ describe('PontoClockRegister', () => {
   it('offline sem colaborador identificado mostra toast.error', async () => {
     state.onLine = false;
     state.colabChain = { data: null, error: null };
-    renderClock();
+    renderClock({ colaboradorId: null, empresaId: null });
     fireEvent.click(screen.getByRole('button', { name: /Entrada/i }));
     await waitFor(() => expect(toast.error).toHaveBeenCalled(), { timeout: 5000 });
     expect(pontoOfflineService.queueRegistro).not.toHaveBeenCalled();
