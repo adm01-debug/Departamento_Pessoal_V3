@@ -21,3 +21,9 @@
 /nginx.conf @adm01-debug
 /vercel.json @adm01-debug
 /.npmrc @adm01-debug
+
+# Supply chain: dependência nova e exceção do detector de segredos não podem
+# entrar com os checks verdes e zero humano envolvido (etapa 292 / achado CI-10).
+/package.json @adm01-debug
+/package-lock.json @adm01-debug
+/.gitleaksignore @adm01-debug
