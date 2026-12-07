@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -60,6 +60,9 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
   const { criar, atualizar, configs, isCriando, isAtualizando } = useAfastamentos();
   const { colaboradores } = useColaboradores();
   const { empresaAtual } = useEmpresas();
+  // QA 251 (UI-22): id único por instância — o mesmo formulário pode aparecer
+  // em diálogo e painel ao mesmo tempo, e id repetido quebra o rótulo.
+  const uid = useId().replace(/:/g, '');
   const [diasInfo, setDiasInfo] = useState({ total: 0, empresa: 0, inss: 0 });
   const [cidSearch, setCidSearch] = useState('');
   interface CidItem {
@@ -176,10 +179,10 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 max-h-[80vh] overflow-y-auto px-1">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label>Colaborador</Label>
+          <Label htmlFor="afast-colaborador">Colaborador</Label>
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" role="combobox" className="w-full justify-between">
+              <Button variant="outline" role="combobox" aria-controls="afast-colaborador" className="w-full justify-between">
                 {(() => {
                   const currentId = watch('colaborador_id');
                   return currentId && Array.isArray(colaboradores)
@@ -238,12 +241,12 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
         </div>
 
         <div className="space-y-2">
-          <Label>Motivo do Afastamento</Label>
+          <Label htmlFor={`afast-tipo-${uid}`}>Motivo do Afastamento</Label>
           <Select
             defaultValue={initialData?.tipo || 'doenca'}
             onValueChange={(val) => setValue('tipo', val as z.infer<typeof schema>['tipo'])}
           >
-            <SelectTrigger>
+            <SelectTrigger id={`afast-tipo-${uid}`}>
               <SelectValue placeholder="Selecione o motivo" />
             </SelectTrigger>
             <SelectContent>
@@ -267,14 +270,14 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label>Data de Início</Label>
-          <Input type="date" {...register('data_inicio')} />
+          <Label htmlFor={`afast-inicio-${uid}`}>Data de Início</Label>
+          <Input id={`afast-inicio-${uid}`} type="date" {...register('data_inicio')} />
           {errors.data_inicio && <p className="text-xs text-destructive">{errors.data_inicio.message as string}</p>}
         </div>
 
         <div className="space-y-2">
-          <Label>Data de Fim Prevista</Label>
-          <Input type="date" {...register('data_fim_prevista')} />
+          <Label htmlFor={`afast-fim-${uid}`}>Data de Fim Prevista</Label>
+          <Input id={`afast-fim-${uid}`} type="date" {...register('data_fim_prevista')} />
           {errors.data_fim_prevista && (
             <p className="text-xs text-destructive">{errors.data_fim_prevista.message as string}</p>
           )}
@@ -324,10 +327,14 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
         </div>
 
         <div className="space-y-2">
-          <Label>CID-10</Label>
+          <Label htmlFor={`afast-cid-${uid}`}>CID-10</Label>
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" className="w-full justify-between font-normal h-auto py-2.5">
+              <Button
+                id={`afast-cid-${uid}`}
+                variant="outline"
+                className="w-full justify-between font-normal h-auto py-2.5"
+              >
                 {selectedCid ? (
                   <div className="flex flex-col items-start">
                     <span className="font-bold text-primary">{selectedCid.codigo}</span>
@@ -399,12 +406,12 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <Label>Nome do Médico</Label>
-            <Input placeholder="Dr(a)..." {...register('nome_medico')} />
+            <Label htmlFor={`afast-medico-${uid}`}>Nome do Médico</Label>
+            <Input id={`afast-medico-${uid}`} placeholder="Dr(a)..." {...register('nome_medico')} />
           </div>
           <div className="space-y-2">
-            <Label>CRM / UF</Label>
-            <Input placeholder="000000/UF" {...register('crm_medico')} />
+            <Label htmlFor={`afast-crm-${uid}`}>CRM / UF</Label>
+            <Input id={`afast-crm-${uid}`} placeholder="000000/UF" {...register('crm_medico')} />
           </div>
         </div>
       </div>
@@ -418,24 +425,36 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Data da Perícia</Label>
-              <Input type="datetime-local" {...register('data_pericia')} />
+              <Label htmlFor={`afast-pericia-${uid}`}>Data da Perícia</Label>
+              <Input id={`afast-pericia-${uid}`} type="datetime-local" {...register('data_pericia')} />
             </div>
             <div className="space-y-2">
-              <Label>Protocolo INSS</Label>
-              <Input placeholder="Número do benefício/protocolo" {...register('numero_beneficio')} />
+              <Label htmlFor={`afast-protocolo-${uid}`}>Protocolo INSS</Label>
+              <Input
+                id={`afast-protocolo-${uid}`}
+                placeholder="Número do benefício/protocolo"
+                {...register('numero_beneficio')}
+              />
             </div>
           </div>
           <div className="space-y-2">
-            <Label>Local da Perícia</Label>
-            <Input placeholder="Endereço da agência da Previdência" {...register('local_pericia')} />
+            <Label htmlFor={`afast-local-${uid}`}>Local da Perícia</Label>
+            <Input
+              id={`afast-local-${uid}`}
+              placeholder="Endereço da agência da Previdência"
+              {...register('local_pericia')}
+            />
           </div>
         </div>
       )}
 
       <div className="space-y-2">
-        <Label>Observações Internas</Label>
-        <Textarea placeholder="Histórico, observações importantes..." {...register('observacoes')} />
+        <Label htmlFor={`afast-observacoes-${uid}`}>Observações Internas</Label>
+        <Textarea
+          id={`afast-observacoes-${uid}`}
+          placeholder="Histórico, observações importantes..."
+          {...register('observacoes')}
+        />
       </div>
 
       <div className="sticky bottom-0 bg-background pt-2 border-t">

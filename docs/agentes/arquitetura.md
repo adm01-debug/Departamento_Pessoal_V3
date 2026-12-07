@@ -105,6 +105,30 @@ Código: `supabase/functions/external-db-bridge/index.ts` + `_shared/validation.
 CSP, HSTS, COOP/CORP, Permissions-Policy e `X-Robots-Tag: noindex` em `vercel.json`; equivalente para Docker
 em `nginx.conf`. Mudanças nesses arquivos exigem code owner.
 
+## Rótulo de campo acessível
+
+Padrão único para todo campo de formulário do projeto (etapa 251, achado UI-22):
+
+```tsx
+const uid = useId();
+
+<Label htmlFor={`campo-${uid}`}>Data de Início</Label>
+<Input id={`campo-${uid}`} type="date" {...register('data_inicio')} />
+```
+
+- **`useId()` do React**, nunca id literal: o mesmo formulário pode aparecer duas vezes na
+  tela (diálogo + painel) e id repetido quebra a associação. O `useId` devolve `:r0:` — remova os
+  dois-pontos (`useId().replace(/:/g, '')`) quando o id entra em seletor CSS ou em `aria-controls`.
+- **Campo sem rótulo visível** (busca, filtro, ícone de ação): `aria-label` descritivo.
+- **Componentes de `src/components/forms/`** já resolvem o par sozinhos (`FormField`, `FormSelect`,
+  `FormSwitch`). São o caminho preferido para campo novo.
+- **Erro de validação**: além do texto em vermelho, `aria-invalid` no campo e `aria-describedby`
+  apontando para o `<p>` do erro, com `id`.
+- **Não** troque o `<Label>` do Radix por `<label>` nativo — o Radix já trata o foco no clique.
+- A regra `jsx-a11y/label-has-associated-control` do ESLint **só** pode ser ligada depois que
+  todos os formulários estiverem migrados (etapas 251–254); ligar antes reprova o `lint:ci`, que
+  hoje tolera 1 warning.
+
 ## Comandos úteis
 
 ```bash
