@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
@@ -65,6 +65,16 @@ const statusLabels: Record<ThreadStatus, string> = {
 };
 
 export default function CanalContabilidadePage() {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
+  const idCampo8 = useId();
+  const idCampo9 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [activeThread, setActiveThread] = useState<string | null>(null);
@@ -199,20 +209,21 @@ export default function CanalContabilidadePage() {
                         </DialogHeader>
                         <div className="space-y-3">
                           <div>
-                            <Label>Assunto</Label>
+                            <Label htmlFor={idCampo1}>Assunto</Label>
                             <Input
                               value={threadForm.assunto}
                               onChange={(e) => setThreadForm((p) => ({ ...p, assunto: e.target.value }))}
+                              id={idCampo1}
                             />
                           </div>
                           <div className="grid grid-cols-2 gap-3">
                             <div>
-                              <Label>Categoria</Label>
+                              <Label htmlFor={idCampo2}>Categoria</Label>
                               <Select
                                 value={threadForm.categoria}
                                 onValueChange={(v) => setThreadForm((p) => ({ ...p, categoria: v as ThreadCategoria }))}
                               >
-                                <SelectTrigger>
+                                <SelectTrigger id={idCampo2}>
                                   <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -225,14 +236,14 @@ export default function CanalContabilidadePage() {
                               </Select>
                             </div>
                             <div>
-                              <Label>Prioridade</Label>
+                              <Label htmlFor={idCampo3}>Prioridade</Label>
                               <Select
                                 value={threadForm.prioridade}
                                 onValueChange={(v) =>
                                   setThreadForm((p) => ({ ...p, prioridade: v as ThreadPrioridade }))
                                 }
                               >
-                                <SelectTrigger>
+                                <SelectTrigger id={idCampo3}>
                                   <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -246,12 +257,12 @@ export default function CanalContabilidadePage() {
                             </div>
                           </div>
                           <div>
-                            <Label>Contato (opcional)</Label>
+                            <Label htmlFor={idCampo4}>Contato (opcional)</Label>
                             <Select
                               value={threadForm.contato_id}
                               onValueChange={(v) => setThreadForm((p) => ({ ...p, contato_id: v }))}
                             >
-                              <SelectTrigger>
+                              <SelectTrigger id={idCampo4}>
                                 <SelectValue placeholder="Nenhum" />
                               </SelectTrigger>
                               <SelectContent>
@@ -264,11 +275,12 @@ export default function CanalContabilidadePage() {
                             </Select>
                           </div>
                           <div>
-                            <Label>Mensagem</Label>
+                            <Label htmlFor={idCampo5}>Mensagem</Label>
                             <Textarea
                               rows={5}
                               value={threadForm.mensagemInicial}
                               onChange={(e) => setThreadForm((p) => ({ ...p, mensagemInicial: e.target.value }))}
+                              id={idCampo5}
                             />
                           </div>
                           <Button
@@ -437,32 +449,36 @@ export default function CanalContabilidadePage() {
                   </DialogHeader>
                   <div className="space-y-3">
                     <div>
-                      <Label>Nome *</Label>
+                      <Label htmlFor={idCampo6}>Nome *</Label>
                       <Input
                         value={contatoForm.nome}
                         onChange={(e) => setContatoForm((p) => ({ ...p, nome: e.target.value }))}
+                        id={idCampo6}
                       />
                     </div>
                     <div>
-                      <Label>Email *</Label>
+                      <Label htmlFor={idCampo7}>Email *</Label>
                       <Input
                         type="email"
                         value={contatoForm.email}
                         onChange={(e) => setContatoForm((p) => ({ ...p, email: e.target.value }))}
+                        id={idCampo7}
                       />
                     </div>
                     <div>
-                      <Label>Telefone</Label>
+                      <Label htmlFor={idCampo8}>Telefone</Label>
                       <Input
                         value={contatoForm.telefone}
                         onChange={(e) => setContatoForm((p) => ({ ...p, telefone: e.target.value }))}
+                        id={idCampo8}
                       />
                     </div>
                     <div>
-                      <Label>Escritório</Label>
+                      <Label htmlFor={idCampo9}>Escritório</Label>
                       <Input
                         value={contatoForm.escritorio}
                         onChange={(e) => setContatoForm((p) => ({ ...p, escritorio: e.target.value }))}
+                        id={idCampo9}
                       />
                     </div>
                   </div>

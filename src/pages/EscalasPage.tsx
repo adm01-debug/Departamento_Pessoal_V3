@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -20,6 +20,14 @@ import { Plus, CalendarRange, Trash2, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 
 export default function EscalasPage() {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -162,13 +170,17 @@ export default function EscalasPage() {
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label>Nome</Label>
-                  <Input value={form.nome} onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))} />
+                  <Label htmlFor={idCampo1}>Nome</Label>
+                  <Input
+                    value={form.nome}
+                    onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
+                    id={idCampo1}
+                  />
                 </div>
                 <div>
-                  <Label>Tipo</Label>
+                  <Label htmlFor={idCampo2}>Tipo</Label>
                   <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v }))}>
-                    <SelectTrigger>
+                    <SelectTrigger id={idCampo2}>
                       <SelectValue placeholder="Selecione" />
                     </SelectTrigger>
                     <SelectContent>
@@ -182,46 +194,51 @@ export default function EscalasPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label>Dias Trabalho</Label>
+                    <Label htmlFor={idCampo3}>Dias Trabalho</Label>
                     <Input
                       type="number"
                       value={form.dias_trabalho}
                       onChange={(e) => setForm((p) => ({ ...p, dias_trabalho: e.target.value }))}
+                      id={idCampo3}
                     />
                   </div>
                   <div>
-                    <Label>Dias Folga</Label>
+                    <Label htmlFor={idCampo4}>Dias Folga</Label>
                     <Input
                       type="number"
                       value={form.dias_folga}
                       onChange={(e) => setForm((p) => ({ ...p, dias_folga: e.target.value }))}
+                      id={idCampo4}
                     />
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label>Entrada</Label>
+                    <Label htmlFor={idCampo5}>Entrada</Label>
                     <Input
                       type="time"
                       value={form.horario_entrada}
                       onChange={(e) => setForm((p) => ({ ...p, horario_entrada: e.target.value }))}
+                      id={idCampo5}
                     />
                   </div>
                   <div>
-                    <Label>Saída</Label>
+                    <Label htmlFor={idCampo6}>Saída</Label>
                     <Input
                       type="time"
                       value={form.horario_saida}
                       onChange={(e) => setForm((p) => ({ ...p, horario_saida: e.target.value }))}
+                      id={idCampo6}
                     />
                   </div>
                 </div>
                 <div>
-                  <Label>Intervalo (min)</Label>
+                  <Label htmlFor={idCampo7}>Intervalo (min)</Label>
                   <Input
                     type="number"
                     value={form.intervalo_minutos}
                     onChange={(e) => setForm((p) => ({ ...p, intervalo_minutos: e.target.value }))}
+                    id={idCampo7}
                   />
                 </div>
                 <Button

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useForm, useWatch, type Resolver } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -67,6 +67,22 @@ type CatRow = {
 };
 
 export default function AdminCatPage() {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
+  const idCampo8 = useId();
+  const idCampo9 = useId();
+  const idCampo10 = useId();
+  const idCampo11 = useId();
+  const idCampo13 = useId();
+  const idCampo14 = useId();
+  const idCampo15 = useId();
+  const idCampo12 = useId();
+
   const { empresaAtual } = useEmpresas();
   const [open, setOpen] = useState(false);
   // CAT em correção (antes da transmissão); null = registrando nova.
@@ -264,9 +280,9 @@ export default function AdminCatPage() {
             >
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <Label>Colaborador *</Label>
+                  <Label htmlFor={idCampo1}>Colaborador *</Label>
                   <Select value={colaboradorSel ?? ''} onValueChange={(v) => form.setValue('colaborador_id', v)}>
-                    <SelectTrigger>
+                    <SelectTrigger id={idCampo1}>
                       <SelectValue placeholder="Selecione" />
                     </SelectTrigger>
                     <SelectContent>
@@ -282,9 +298,9 @@ export default function AdminCatPage() {
                   )}
                 </div>
                 <div>
-                  <Label>Tipo de CAT *</Label>
+                  <Label htmlFor={idCampo2}>Tipo de CAT *</Label>
                   <Select value={tipoCatSel} onValueChange={(v) => form.setValue('tipo_cat', v as CatForm['tipo_cat'])}>
-                    <SelectTrigger>
+                    <SelectTrigger id={idCampo2}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -295,18 +311,18 @@ export default function AdminCatPage() {
                   </Select>
                 </div>
                 <div>
-                  <Label>Data do acidente *</Label>
-                  <Input type="datetime-local" {...form.register('data_acidente')} />
+                  <Label htmlFor={idCampo3}>Data do acidente *</Label>
+                  <Input type="datetime-local" {...form.register('data_acidente')} id={idCampo3} />
                 </div>
                 <div>
-                  <Label>Tipo de acidente *</Label>
+                  <Label htmlFor={idCampo4}>Tipo de acidente *</Label>
                   <Select
                     value={tipoAcidenteSel ?? ''}
                     onValueChange={(v) =>
                       form.setValue('tipo_acidente', v as CatForm['tipo_acidente'], { shouldValidate: true })
                     }
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id={idCampo4}>
                       <SelectValue placeholder="Selecione" />
                     </SelectTrigger>
                     <SelectContent>
@@ -320,27 +336,27 @@ export default function AdminCatPage() {
                   )}
                 </div>
                 <div>
-                  <Label>CID Principal *</Label>
-                  <Input placeholder="E: S60.9" {...form.register('cid_principal')} />
+                  <Label htmlFor={idCampo5}>CID Principal *</Label>
+                  <Input placeholder="E: S60.9" {...form.register('cid_principal')} id={idCampo5} />
                   {form.formState.errors.cid_principal && (
                     <p className="text-xs text-destructive">{form.formState.errors.cid_principal.message}</p>
                   )}
                 </div>
                 <div>
-                  <Label>Parte do corpo atingida</Label>
-                  <Input {...form.register('parte_corpo_atingida')} />
+                  <Label htmlFor={idCampo6}>Parte do corpo atingida</Label>
+                  <Input {...form.register('parte_corpo_atingida')} id={idCampo6} />
                 </div>
                 <div>
-                  <Label>Agente causador</Label>
-                  <Input {...form.register('agente_causador')} />
+                  <Label htmlFor={idCampo7}>Agente causador</Label>
+                  <Input {...form.register('agente_causador')} id={idCampo7} />
                 </div>
                 <div>
-                  <Label>Tipo de local</Label>
+                  <Label htmlFor={idCampo8}>Tipo de local</Label>
                   <Select
                     value={tipoLocalSel ?? ''}
                     onValueChange={(v) => form.setValue('tipo_local', v as NonNullable<CatForm['tipo_local']>)}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id={idCampo8}>
                       <SelectValue placeholder="Selecione" />
                     </SelectTrigger>
                     <SelectContent>
@@ -352,30 +368,34 @@ export default function AdminCatPage() {
                   </Select>
                 </div>
                 <div className="col-span-2">
-                  <Label>Local do acidente</Label>
-                  <Input {...form.register('local_acidente')} />
+                  <Label htmlFor={idCampo9}>Local do acidente</Label>
+                  <Input {...form.register('local_acidente')} id={idCampo9} />
                 </div>
                 <div className="col-span-2">
-                  <Label>Situação geradora</Label>
-                  <Textarea rows={2} {...form.register('situacao_geradora')} />
+                  <Label htmlFor={idCampo10}>Situação geradora</Label>
+                  <Textarea rows={2} {...form.register('situacao_geradora')} id={idCampo10} />
                 </div>
                 <div className="flex items-center gap-2 pt-6">
-                  <input type="checkbox" {...form.register('houve_afastamento')} /> <Label>Houve afastamento</Label>
+                  <input type="checkbox" id={idCampo13} {...form.register('houve_afastamento')} />{' '}
+                  <Label htmlFor={idCampo13}>Houve afastamento</Label>
                 </div>
                 <div>
-                  <Label>Dias estimados</Label>
-                  <Input type="number" min={0} {...form.register('dias_afastamento_estimado')} />
+                  <Label htmlFor={idCampo11}>Dias estimados</Label>
+                  <Input type="number" min={0} {...form.register('dias_afastamento_estimado')} id={idCampo11} />
                 </div>
                 <div className="flex items-center gap-2">
-                  <input type="checkbox" {...form.register('houve_obito')} />{' '}
-                  <Label className="text-destructive">Óbito (prazo 24h)</Label>
+                  <input type="checkbox" id={idCampo14} {...form.register('houve_obito')} />{' '}
+                  <Label className="text-destructive" htmlFor={idCampo14}>
+                    Óbito (prazo 24h)
+                  </Label>
                 </div>
                 <div className="flex items-center gap-2">
-                  <input type="checkbox" {...form.register('houve_internacao')} /> <Label>Houve internação</Label>
+                  <input type="checkbox" id={idCampo15} {...form.register('houve_internacao')} />{' '}
+                  <Label htmlFor={idCampo15}>Houve internação</Label>
                 </div>
                 <div className="col-span-2">
-                  <Label>Observações</Label>
-                  <Textarea rows={2} {...form.register('observacoes')} />
+                  <Label htmlFor={idCampo12}>Observações</Label>
+                  <Textarea rows={2} {...form.register('observacoes')} id={idCampo12} />
                 </div>
               </div>
               <div className="flex justify-end gap-2">
