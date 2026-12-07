@@ -3,7 +3,7 @@
 #   prova: abre issue quando qualquer workflow critico falha na main
 #   falha: a falha do workflow original fica sem issue de acompanhamento
 #   avisa: equipe de operacao, por meio da issue criada no repositorio
-#   workflows monitorados: ci, canonical-edge-functions, canonical-migrations, canonical-probes, contexto, inventario-estado-semanal, healthcheck, post-deploy-smoke, security, ruleset-sync
+#   workflows monitorados: ci, canonical-edge-functions, canonical-migrations, canonical-probes, contexto, inventario-estado-semanal, healthcheck, post-deploy-smoke, security, ruleset-sync, e2e, gitleaks, deploy, workflow-lint, branch-hygiene-audit, workflows-report
 #   origem: pacote "scripts autônomos" do Zapp Web V2 (notifica-falha-main.yml), adaptado ao DP V3
 
 name: Notifica falha na main
@@ -21,6 +21,13 @@ on:
       - Post-deploy smoke
       - Security Scan & Code Quality
       - Ruleset sync
+      # Etapa 270: os seis que estavam fora da vigia.
+      - E2E Tests (Playwright)
+      - Gitleaks
+      - Manual & Preview Deploy
+      - Workflow lint (actionlint)
+      - Branch Hygiene Audit
+      - Workflows report
     branches: [main]
     types: [completed]
 
@@ -35,7 +42,10 @@ jobs:
     name: 🔔 Notificar falha
     runs-on: ubuntu-24.04
     timeout-minutes: 5
-    if: ${{ github.event.workflow_run.conclusion == 'failure' }}
+    # Etapa 270: run cancelado, expirado ou que exigiu acao sumia em silencio --
+    # o filtro era so 'failure'. 'skipped' continua de fora de proposito: e o
+    # caso legitimo de fork e de PR de Dependabot, e geraria issue todo dia.
+    if: ${{ contains(fromJSON('["failure","cancelled","timed_out","action_required"]'), github.event.workflow_run.conclusion) }}
     permissions:
       issues: write
     steps:
@@ -57,4 +67,5 @@ jobs:
           WF_SHA: ${{ github.event.workflow_run.head_sha }}
           WF_URL: ${{ github.event.workflow_run.html_url }}
           WF_AT: ${{ github.event.workflow_run.updated_at }}
+          WF_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
         run: node scripts/ci/notifica-falha.mjs

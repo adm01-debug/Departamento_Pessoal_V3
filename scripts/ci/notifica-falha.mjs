@@ -11,9 +11,23 @@ import { fileURLToPath } from 'node:url';
 import { abrirOuRotacionar } from './issue-rotativa.mjs';
 
 const [owner, repo] = (process.env.REPO ?? '').split('/');
-const titulo = `[falha-main] ${process.env.WF_NAME} falhou na main`;
+
+// Etapa 270: o run nem sempre "falhou" -- cancelado, expirado e "exigiu acao"
+// tambem somem do radar do dono. O rotulo entra no titulo para distinguir
+// "quebrou" de "nao rodou".
+const ROTULOS = {
+  failure: 'falhou',
+  cancelled: 'foi cancelado',
+  timed_out: 'expirou',
+  action_required: 'exigiu acao',
+};
+const conclusao = process.env.WF_CONCLUSION ?? 'failure';
+const rotulo = ROTULOS[conclusao] ?? `terminou como ${conclusao}`;
+
+const titulo = `[falha-main] ${process.env.WF_NAME} ${rotulo} na main`;
 const corpo = [
   `**Workflow:** ${process.env.WF_NAME}`,
+  `**Conclusao:** \`${conclusao}\` (${rotulo})`,
   `**Branch:** ${process.env.WF_BRANCH}`,
   `**Commit:** ${(process.env.WF_SHA ?? '').slice(0, 7)}`,
   `**Run:** ${process.env.WF_URL}`,

@@ -16,7 +16,12 @@ jobs:
     name: Smoke pós-deploy
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    # Etapa 272: o rotulo que a integracao Git da Vercel publica e 'production'
+    # (minusculo) -- medido em `gh api repos/.../deployments`: os ambientes reais
+    # sao 'production' e 'Preview'. Com a comparacao exata em 'Production' este
+    # canario NUNCA rodou: os runs apareciam como 'skipped'. Agora o filtro aceita
+    # os rotulos conhecidos sem transformar preview em producao.
+    if: github.event.deployment_status.state == 'success' && contains(fromJSON('["Production","production","Production – departamento-pessoal-v3"]'), github.event.deployment.environment)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
