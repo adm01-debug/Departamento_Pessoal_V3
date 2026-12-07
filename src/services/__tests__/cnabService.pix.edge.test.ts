@@ -47,7 +47,20 @@ describe('cnabService — fluxo criar/aprovar/liberar (QA-070)', () => {
 
   function builder(resultado: unknown) {
     const b: Record<string, unknown> = {};
-    for (const m of ['select', 'eq', 'in', 'update', 'insert', 'delete', 'limit', 'order', 'maybeSingle', 'single']) {
+    // `range` porque o serviço pagina as leituras (lerTodasAsPaginas).
+    for (const m of [
+      'select',
+      'eq',
+      'in',
+      'update',
+      'insert',
+      'delete',
+      'limit',
+      'order',
+      'range',
+      'maybeSingle',
+      'single',
+    ]) {
       b[m] = () => (m === 'maybeSingle' || m === 'single' ? Promise.resolve(resultado) : b);
     }
     b.then = (resolve: (v: unknown) => unknown) => Promise.resolve(resultado).then(resolve);

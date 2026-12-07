@@ -68,6 +68,7 @@
     "test:migrations:p0:auth": "bash scripts/tests/migrations-p0-auth-lockout.sh",
     "test:rebaseline": "node scripts/tests/rebaseline-artifact.test.mjs",
     "test:drift-gate": "node --test scripts/tests/audit-schema-drift-warn-only.test.mjs",
+    "test:rls-tenant-open": "node --test scripts/tests/audit-rls-tenant-open.test.mjs",
     "test:db-audit-contract": "bash scripts/tests/db-audit-fail-closed.sh",
     "test:canonical-db-url": "node scripts/tests/validate-canonical-db-url.test.mjs",
     "test:migrations:pcs": "bash scripts/tests/migrations-p1-pcs-contract.sh",

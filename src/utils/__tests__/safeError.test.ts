@@ -101,7 +101,7 @@ describe('safeErrorMessage', () => {
   it('returns user-friendly message for foreign key violation', () => {
     const err = new Error('insert or update on table "ferias" violates foreign key constraint "ferias_colaborador_fk"');
     expect(safeErrorMessage(err, 'fallback')).toBe(
-      'Este registro depende de outro que não existe mais. Recarregue a página.'
+      'Este registro depende de outro que não existe mais. Recarregue a página e tente de novo.'
     );
   });
 
@@ -112,7 +112,9 @@ describe('safeErrorMessage', () => {
   });
 
   it('returns user-friendly message for concurrency conflicts', () => {
-    const esperado = 'Outra pessoa alterou este registro ao mesmo tempo. Recarregue a página e tente de novo.';
+    // Texto canônico de edição concorrente (o mesmo que a tela usa hoje).
+    const esperado =
+      'Outra pessoa alterou este registro enquanto você editava. Recarregue a página e repita a alteração.';
     expect(safeErrorMessage(new Error('could not serialize access due to concurrent update'), 'fallback')).toBe(
       esperado
     );
