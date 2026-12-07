@@ -37,6 +37,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
+import { semAlvo } from './lib/audit-alvo.mjs';
 
 /** Profundidade máxima ao seguir chamadas função→função. */
 const MAX_DEPTH = 4;
@@ -153,8 +154,7 @@ function query(sql) {
 
 function main() {
   if (!hasDb()) {
-    console.warn('[secdef-authz] Defina PGHOST/PG* ou DATABASE_URL para habilitar o gate.');
-    return 0;
+    return semAlvo('secdef-authz');
   }
 
   let rows;
@@ -233,7 +233,9 @@ function main() {
   // Guard: se o banco respondeu mas devolveu zero funções, a consulta falhou
   // silenciosamente (permissão, schema errado) — reprovar em vez de dar OK vazio.
   if (fns.size === 0) {
-    console.error('[secdef-authz] ERRO: consulta retornou 0 funções — schema vazio ou sem permissão SELECT em pg_proc.');
+    console.error(
+      '[secdef-authz] ERRO: consulta retornou 0 funções — schema vazio ou sem permissão SELECT em pg_proc.'
+    );
     return 1;
   }
 
