@@ -958,7 +958,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **272** — Impedir que o canário pós-deploy pare de rodar em silêncio — onda 8 — média — APROVAÇÃO DO DONO — depende de: 270
   - evidência:
-- [ ] **273** — Apagar o teste de RLS que certifica o modelo de segurança abandonado — onda 8 — alta — merge direto — depende de: —
+- [x] **273** — Apagar o teste de RLS que certifica o modelo de segurança abandonado — onda 8 — alta — merge direto — depende de: —
   - evidência:
 - [ ] **274** — Fazer os E2E de contratos, eSocial e férias poderem reprovar — onda 8 — alta — merge direto — depende de: —
   - evidência:
