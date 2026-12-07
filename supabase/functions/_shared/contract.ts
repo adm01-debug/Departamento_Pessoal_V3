@@ -11,12 +11,53 @@ export type StandardErrorResponse = {
   };
 };
 
+// QA-057: o modo "dev local" exige sinal POSITIVO de ambiente. Antes ele ligava
+// com `!!Deno.env.get("EXTRA_ALLOWED_LOCAL_PORTS")` — bastava DEFINIR a variável
+// no projeto de produção para o CORS inteiro passar a aceitar
+// `http://localhost:<porta>`, porta de entrada para roubo de sessão. Agora só
+// vale quando a URL do Supabase aponta para localhost/127.0.0.1 ou quando
+// `DP_ENV=local`/`SUPABASE_ENV=local` está explícito.
+/**
+ * QA-057: regra pura, separada das constantes de módulo para poder ser testada
+ * sem `--allow-read` e sem recarregar o módulo. Antes o modo local ligava com
+ * `!!Deno.env.get("EXTRA_ALLOWED_LOCAL_PORTS")`; agora exige sinal POSITIVO.
+ */
+export function decidirAmbienteLocal(
+  supabaseUrl: string,
+  dpEnv?: string,
+  supabaseEnv?: string,
+): boolean {
+  return (
+    supabaseUrl.includes('localhost') ||
+    supabaseUrl.includes('127.0.0.1') ||
+    dpEnv === 'local' ||
+    supabaseEnv === 'local'
+  );
+}
+
+/**
+ * QA-057: `EXTRA_ALLOWED_ORIGINS` só vale em ambiente local. Em produção a
+ * allowlist é fechada — uma variável a mais não pode ampliar quem fala com as
+ * 68 funções.
+ */
+export function decidirOrigensExtras(local: boolean, valor?: string): string[] {
+  if (!local) return [];
+  return (valor ?? '')
+    .split(',')
+    .map((o) => o.trim())
+    .filter(Boolean);
+}
+
+const _supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
+const IS_LOCAL_DEV = decidirAmbienteLocal(
+  _supabaseUrl,
+  Deno.env.get('DP_ENV'),
+  Deno.env.get('SUPABASE_ENV'),
+);
+
 // EXTRA_ALLOWED_ORIGINS permite adicionar origens via env sem alterar código.
 // Formato: lista separada por vírgulas, ex: "https://app.exemplo.com,https://staging.exemplo.com"
-const _extraOrigins = (Deno.env.get('EXTRA_ALLOWED_ORIGINS') ?? '')
-  .split(',')
-  .map((o) => o.trim())
-  .filter(Boolean);
+const _extraOrigins = decidirOrigensExtras(IS_LOCAL_DEV, Deno.env.get('EXTRA_ALLOWED_ORIGINS'));
 
 const ALLOWED_ORIGINS = [
   // Origem canônica. Origens adicionais só entram por configuração explícita
@@ -25,13 +66,8 @@ const ALLOWED_ORIGINS = [
   ..._extraOrigins,
 ];
 
-// Localhost only allowed when running Supabase locally
-const _supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
-// Localhost: permite qualquer porta via EXTRA_ALLOWED_LOCAL_PORTS env (ex: "8081,5173")
-// Também permite quando SUPABASE_ENV=local ou quando Supabase URL é localhost
-const IS_LOCAL_DEV = _supabaseUrl.includes("localhost") || _supabaseUrl.includes("127.0.0.1") ||
-                     Deno.env.get("SUPABASE_ENV") === "local" ||
-                     !!Deno.env.get("EXTRA_ALLOWED_LOCAL_PORTS");
+// Localhost: permite qualquer porta via EXTRA_ALLOWED_LOCAL_PORTS env (ex: "8081,5173").
+// A variável só escolhe QUAIS portas valem; ela não liga o modo local (QA-057).
 
 const _extraLocalPorts = (Deno.env.get("EXTRA_ALLOWED_LOCAL_PORTS") ?? "")
   .split(",").map((p) => p.trim()).filter(Boolean);
