@@ -66,7 +66,7 @@ export default function HoleritesPage() {
             .order('created_at', { ascending: false })
             .order('id')
             .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<HoleriteRow>>,
-        'holerites',
+        'holerites'
       );
     },
   });
