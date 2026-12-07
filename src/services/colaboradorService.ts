@@ -316,9 +316,37 @@ class ColaboradorService extends BaseService<Colaborador> {
   }
 
   // Alias for backward compatibility
-  async list(empresaId: string, _semMock = false) {
+  /**
+   * Lista completa da empresa, para os seletores (falta, despesa, EPI,
+   * avaliação, férias). Antes devolvia **uma** página de 1.000 e o
+   * colaborador 1.001 sumia em silêncio (HK-14); agora pagina até o fim.
+   *
+   * Em empresa grande isso baixa mais: por isso aceita `busca`, que vai para
+   * o banco em vez de filtrar aqui — as telas que só precisam de uma pessoa
+   * devem migrar para ela (e para `useGenericCrud`) numa etapa futura.
+   */
+  async list(empresaId: string, _semMock = false, busca?: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    return (await this.listar({ filters: { empresaId }, pageSize: 1000 })).data;
+    const PAGINA = 1000;
+    const todos: Colaborador[] = [];
+    for (let page = 1; ; page += 1) {
+      const { data } = await this.listar({
+        filters: { empresaId },
+        pageSize: PAGINA,
+        page,
+        ...(busca ? { search: busca } : {}),
+      });
+      todos.push(...data);
+      if (data.length < PAGINA) break;
+      // Trava de sanidade: 200 páginas = 200.000 colaboradores. Sem isto, uma
+      // página que voltasse cheia para sempre consumiria a aba.
+      if (page >= 200) {
+        throw new Error(
+          `Lista de colaboradores excedeu ${page * PAGINA} registros. Use a busca para reduzir o conjunto.`,
+        );
+      }
+    }
+    return todos;
   }
 
   /**

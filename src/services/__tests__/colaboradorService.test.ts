@@ -317,6 +317,60 @@ describe('colaboradorService.list', () => {
   });
 });
 
+// HK-14: antes o 1.001 não aparecia em nenhum seletor e ninguém via erro.
+describe('colaboradorService.list — paginação até o fim', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  /** Mock que devolve `paginas` páginas de 1000 e uma última de `resto`. */
+  function paginasDe(paginas: number, resto: number) {
+    const ranges: Array<[number, number]> = [];
+    mockFrom.mockImplementation(() => {
+      const chain: Record<string, unknown> = {};
+      const rangeFn = vi.fn((from: number, to: number) => {
+        ranges.push([from, to]);
+        const indice = from / 1000;
+        const linhas = indice < paginas ? 1000 : resto;
+        const data = Array.from({ length: linhas }, (_, i) => ({ id: `c${from + i}` }));
+        return Promise.resolve({ data, count: paginas * 1000 + resto, error: null });
+      });
+      const orderFn = vi.fn().mockReturnValue({ range: rangeFn });
+      chain.order = orderFn;
+      chain.eq = vi.fn().mockReturnValue(chain);
+      chain.or = vi.fn().mockReturnValue(chain);
+      return { select: vi.fn().mockReturnValue(chain) };
+    });
+    return ranges;
+  }
+
+  it('junta as páginas em vez de parar na primeira', async () => {
+    const ranges = paginasDe(2, 37);
+    const result = await colaboradorService.list('emp-1');
+    expect(result).toHaveLength(2037);
+    expect(result[2036]).toEqual({ id: 'c2036' });
+    expect(ranges).toEqual([
+      [0, 999],
+      [1000, 1999],
+      [2000, 2999],
+    ]);
+  });
+
+  it('para na primeira página curta', async () => {
+    const ranges = paginasDe(0, 12);
+    const result = await colaboradorService.list('emp-1');
+    expect(result).toHaveLength(12);
+    expect(ranges).toHaveLength(1);
+  });
+
+  it('repassa a busca ao banco em vez de baixar tudo', async () => {
+    const { orFn } = setupListarChain([], 0);
+    await colaboradorService.list('emp-1', false, 'maria');
+    expect(orFn).toHaveBeenCalledTimes(1);
+    expect(String(orFn.mock.calls[0][0])).toContain('maria');
+  });
+});
+
 // ─── criar — mapeamento de duplicidade (E50-41) ────────────────────────────────
 
 function setupCriarChain(error: unknown) {
