@@ -4,7 +4,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Landmark, FileDown, History, Settings, CheckCircle, Loader2, Download, Plus, Upload } from 'lucide-react';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useId } from 'react';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import type { CNABConfig } from '@/services';
 import { cnabService, folhaService } from '@/services';
@@ -21,6 +21,8 @@ import { StatusBadge } from '@/components/ui/status-badge';
 import { todayLocalISO } from '@/utils/dateLocal';
 import { formatDate } from '@/utils/format';
 export default function FinanceiroBancarioPage() {
+  // QA 252 (UI-22): ids únicos para ligar rótulo e campo.
+  const uid = useId().replace(/:/g, '');
   const { empresaAtual } = useEmpresas();
   const [config, setConfig] = useState<CNABConfig | null>(null);
   /** Espelha `cnab_remessas` (campos opcionais = nem sempre selecionados) */
@@ -285,41 +287,77 @@ export default function FinanceiroBancarioPage() {
                   <form onSubmit={handleSaveConfig} className="space-y-4 pt-4">
                     <div className="grid grid-cols-2 gap-4">
                       <div className="space-y-2">
-                        <Label>Código do Banco (ex: 001)</Label>
-                        <Input name="banco_codigo" defaultValue={config?.banco_codigo} placeholder="001" required />
+                        <Label htmlFor={`c-digo-do-banco-ex-001-${uid}`}>Código do Banco (ex: 001)</Label>
+                        <Input
+                          name="banco_codigo"
+                          defaultValue={config?.banco_codigo}
+                          placeholder="001"
+                          required
+                          id={`c-digo-do-banco-ex-001-${uid}`}
+                        />
                       </div>
                       <div className="space-y-2">
-                        <Label>Código Convênio</Label>
-                        <Input name="convenio" defaultValue={config?.convenio} placeholder="123456" required />
+                        <Label htmlFor={`c-digo-conv-nio-${uid}`}>Código Convênio</Label>
+                        <Input
+                          name="convenio"
+                          defaultValue={config?.convenio}
+                          placeholder="123456"
+                          required
+                          id={`c-digo-conv-nio-${uid}`}
+                        />
                       </div>
                     </div>
                     <div className="grid grid-cols-3 gap-4">
                       <div className="space-y-2">
-                        <Label>Agência</Label>
-                        <Input name="agencia" defaultValue={config?.agencia} placeholder="0001" required />
+                        <Label htmlFor={`ag-ncia-${uid}`}>Agência</Label>
+                        <Input
+                          name="agencia"
+                          defaultValue={config?.agencia}
+                          placeholder="0001"
+                          required
+                          id={`ag-ncia-${uid}`}
+                        />
                       </div>
                       <div className="space-y-2">
-                        <Label>DV</Label>
-                        <Input name="agencia_digito" defaultValue={config?.agencia_digito} placeholder="0" />
+                        <Label htmlFor={`dv-${uid}`}>DV</Label>
+                        <Input
+                          name="agencia_digito"
+                          defaultValue={config?.agencia_digito}
+                          placeholder="0"
+                          id={`dv-${uid}`}
+                        />
                       </div>
                     </div>
                     <div className="grid grid-cols-3 gap-4">
                       <div className="space-y-2 col-span-2">
-                        <Label>Conta Corrente</Label>
-                        <Input name="conta" defaultValue={config?.conta} placeholder="12345" required />
+                        <Label htmlFor={`conta-corrente-${uid}`}>Conta Corrente</Label>
+                        <Input
+                          name="conta"
+                          defaultValue={config?.conta}
+                          placeholder="12345"
+                          required
+                          id={`conta-corrente-${uid}`}
+                        />
                       </div>
                       <div className="space-y-2">
-                        <Label>DV</Label>
-                        <Input name="conta_digito" defaultValue={config?.conta_digito} placeholder="0" required />
+                        <Label htmlFor={`dv-${uid}`}>DV</Label>
+                        <Input
+                          name="conta_digito"
+                          defaultValue={config?.conta_digito}
+                          placeholder="0"
+                          required
+                          id={`dv-${uid}`}
+                        />
                       </div>
                     </div>
                     <div className="space-y-2">
-                      <Label>Nome da Empresa (no Banco)</Label>
+                      <Label htmlFor={`nome-da-empresa-no-banco-${uid}`}>Nome da Empresa (no Banco)</Label>
                       <Input
                         name="nome_empresa"
                         defaultValue={config?.nome_empresa}
                         placeholder="EMPRESA LTDA"
                         required
+                        id={`nome-da-empresa-no-banco-${uid}`}
                       />
                     </div>
                     <DialogFooter>

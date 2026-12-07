@@ -1,6 +1,6 @@
 import { lerTodasAsPaginas } from '@/lib/paginacao';
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -36,6 +36,8 @@ import { safeErrorMessage } from '@/utils/safeError';
 
 // ========== Beneficiários de um Seguro ==========
 function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
+  // QA 252 (UI-22): ids únicos para ligar rótulo e campo.
+  const uid = useId().replace(/:/g, '');
   const qc = useQueryClient();
   const pii = usePiiMask();
   const [open, setOpen] = useState(false);
@@ -88,26 +90,36 @@ function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
               </DialogHeader>
               <div className="space-y-3">
                 <div>
-                  <Label>Nome *</Label>
-                  <Input value={form.nome} onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))} />
-                </div>
-                <div>
-                  <Label>CPF</Label>
-                  <Input value={form.cpf} onChange={(e) => setForm((p) => ({ ...p, cpf: e.target.value }))} />
-                </div>
-                <div>
-                  <Label>Parentesco</Label>
+                  <Label htmlFor={`nome-${uid}`}>Nome *</Label>
                   <Input
-                    value={form.parentesco}
-                    onChange={(e) => setForm((p) => ({ ...p, parentesco: e.target.value }))}
+                    value={form.nome}
+                    onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
+                    id={`nome-${uid}`}
                   />
                 </div>
                 <div>
-                  <Label>% do Capital</Label>
+                  <Label htmlFor={`cpf-${uid}`}>CPF</Label>
+                  <Input
+                    value={form.cpf}
+                    onChange={(e) => setForm((p) => ({ ...p, cpf: e.target.value }))}
+                    id={`cpf-${uid}`}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor={`parentesco-${uid}`}>Parentesco</Label>
+                  <Input
+                    value={form.parentesco}
+                    onChange={(e) => setForm((p) => ({ ...p, parentesco: e.target.value }))}
+                    id={`parentesco-${uid}`}
+                  />
+                </div>
+                <div>
+                  <Label htmlFor={`do-capital-${uid}`}>% do Capital</Label>
                   <Input
                     type="number"
                     value={form.percentual}
                     onChange={(e) => setForm((p) => ({ ...p, percentual: e.target.value }))}
+                    id={`do-capital-${uid}`}
                   />
                 </div>
                 <Button onClick={() => criar.mutate()} disabled={!form.nome}>
@@ -142,6 +154,8 @@ function BeneficiariosSeguroSection({ seguroId }: { seguroId: string }) {
 }
 
 export default function SegurosVidaPage() {
+  // QA 252 (UI-22): ids únicos para ligar rótulo e campo.
+  const uid = useId().replace(/:/g, '');
   const { empresaAtual } = useEmpresas();
   const { isAdmin, hasRole } = useAuth();
   const podeGerir = isAdmin || hasRole('rh');
@@ -303,7 +317,7 @@ export default function SegurosVidaPage() {
             .eq('empresa_id', empresaAtual!.id)
             .order('nome_completo')
             .range(inicio, fim),
-        'colaboradores do seguro',
+        'colaboradores do seguro'
       );
     },
     enabled: !!empresaAtual?.id,
@@ -416,52 +430,58 @@ export default function SegurosVidaPage() {
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
-                    <Label>Seguradora</Label>
+                    <Label htmlFor={`seguradora-${uid}`}>Seguradora</Label>
                     <Input
                       value={form.seguradora}
                       onChange={(e) => setForm((p) => ({ ...p, seguradora: e.target.value }))}
+                      id={`seguradora-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label>Nº Apólice</Label>
+                    <Label htmlFor={`n-ap-lice-${uid}`}>Nº Apólice</Label>
                     <Input
                       value={form.numero_apolice}
                       onChange={(e) => setForm((p) => ({ ...p, numero_apolice: e.target.value }))}
+                      id={`n-ap-lice-${uid}`}
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <Label>Capital Segurado</Label>
+                      <Label htmlFor={`capital-segurado-${uid}`}>Capital Segurado</Label>
                       <Input
                         type="number"
                         value={form.capital_segurado}
                         onChange={(e) => setForm((p) => ({ ...p, capital_segurado: e.target.value }))}
+                        id={`capital-segurado-${uid}`}
                       />
                     </div>
                     <div>
-                      <Label>Prêmio Mensal</Label>
+                      <Label htmlFor={`pr-mio-mensal-${uid}`}>Prêmio Mensal</Label>
                       <Input
                         type="number"
                         value={form.premio_mensal}
                         onChange={(e) => setForm((p) => ({ ...p, premio_mensal: e.target.value }))}
+                        id={`pr-mio-mensal-${uid}`}
                       />
                     </div>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <Label>Início</Label>
+                      <Label htmlFor={`in-cio-${uid}`}>Início</Label>
                       <Input
                         type="date"
                         value={form.data_inicio}
                         onChange={(e) => setForm((p) => ({ ...p, data_inicio: e.target.value }))}
+                        id={`in-cio-${uid}`}
                       />
                     </div>
                     <div>
-                      <Label>Fim</Label>
+                      <Label htmlFor={`fim-${uid}`}>Fim</Label>
                       <Input
                         type="date"
                         value={form.data_fim}
                         onChange={(e) => setForm((p) => ({ ...p, data_fim: e.target.value }))}
+                        id={`fim-${uid}`}
                       />
                     </div>
                   </div>
@@ -592,12 +612,12 @@ export default function SegurosVidaPage() {
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
-                    <Label>Seguro</Label>
+                    <Label htmlFor={`seguro-${uid}`}>Seguro</Label>
                     <Select
                       value={vincForm.seguro_vida_id}
                       onValueChange={(v) => setVincForm((p) => ({ ...p, seguro_vida_id: v }))}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger id={`seguro-${uid}`}>
                         <SelectValue placeholder="Selecione" />
                       </SelectTrigger>
                       <SelectContent>
@@ -610,12 +630,12 @@ export default function SegurosVidaPage() {
                     </Select>
                   </div>
                   <div>
-                    <Label>Colaborador</Label>
+                    <Label htmlFor={`colaborador-${uid}`}>Colaborador</Label>
                     <Select
                       value={vincForm.colaborador_id}
                       onValueChange={(v) => setVincForm((p) => ({ ...p, colaborador_id: v }))}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger id={`colaborador-${uid}`}>
                         <SelectValue placeholder="Selecione" />
                       </SelectTrigger>
                       <SelectContent>
@@ -701,12 +721,12 @@ export default function SegurosVidaPage() {
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
-                    <Label>Seguro</Label>
+                    <Label htmlFor={`seguro-${uid}`}>Seguro</Label>
                     <Select
                       value={sinForm.seguro_vida_id}
                       onValueChange={(v) => setSinForm((p) => ({ ...p, seguro_vida_id: v }))}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger id={`seguro-${uid}`}>
                         <SelectValue placeholder="Selecione a apólice" />
                       </SelectTrigger>
                       <SelectContent>
@@ -719,12 +739,12 @@ export default function SegurosVidaPage() {
                     </Select>
                   </div>
                   <div>
-                    <Label>Colaborador</Label>
+                    <Label htmlFor={`colaborador-${uid}`}>Colaborador</Label>
                     <Select
                       value={sinForm.colaborador_id}
                       onValueChange={(v) => setSinForm((p) => ({ ...p, colaborador_id: v }))}
                     >
-                      <SelectTrigger>
+                      <SelectTrigger id={`colaborador-${uid}`}>
                         <SelectValue placeholder="Selecione" />
                       </SelectTrigger>
                       <SelectContent>
@@ -738,9 +758,9 @@ export default function SegurosVidaPage() {
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <Label>Tipo</Label>
+                      <Label htmlFor={`tipo-${uid}`}>Tipo</Label>
                       <Select value={sinForm.tipo} onValueChange={(v) => setSinForm((p) => ({ ...p, tipo: v }))}>
-                        <SelectTrigger>
+                        <SelectTrigger id={`tipo-${uid}`}>
                           <SelectValue placeholder="Tipo" />
                         </SelectTrigger>
                         <SelectContent>
@@ -753,19 +773,21 @@ export default function SegurosVidaPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label>Data</Label>
+                      <Label htmlFor={`data-${uid}`}>Data</Label>
                       <Input
                         type="date"
                         value={sinForm.data_sinistro}
                         onChange={(e) => setSinForm((p) => ({ ...p, data_sinistro: e.target.value }))}
+                        id={`data-${uid}`}
                       />
                     </div>
                   </div>
                   <div>
-                    <Label>Descrição</Label>
+                    <Label htmlFor={`descri-o-${uid}`}>Descrição</Label>
                     <Textarea
                       value={sinForm.descricao}
                       onChange={(e) => setSinForm((p) => ({ ...p, descricao: e.target.value }))}
+                      id={`descri-o-${uid}`}
                     />
                   </div>
                   <Button
