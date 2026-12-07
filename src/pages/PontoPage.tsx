@@ -136,7 +136,14 @@ export default function PontoPage() {
       return data;
     },
     enabled: !!user?.email,
+    // HK-11: o vínculo e-mail -> colaborador não muda durante a sessão. Sem isso
+    // cada refetch de 30s das queries de ponto refazia esta busca.
+    staleTime: Infinity,
   });
+
+  // HK-11: fonte única do colaboradorId. As queries abaixo e o handler de
+  // registro consomem este valor em vez de resolver o e-mail de novo.
+  const colaboradorId = qMeuColaborador.data?.id ?? null;
 
   // D2: quem bate no relógio da unidade não registra pelo app. Erro na consulta
   // não bloqueia a tela — o banco recusa a batida de qualquer forma (gatilho).
@@ -151,25 +158,19 @@ export default function PontoPage() {
   });
 
   const qRegistroHoje = useQuery({
-    queryKey: ['registro-ponto-hoje', user?.id, today],
+    queryKey: ['registro-ponto-hoje', colaboradorId, today],
     queryFn: async () => {
-      if (!user?.id) return null;
-      const { data: colab } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('id')
-        .eq('email', user.email || '')
-        .maybeSingle();
-      if (!colab) return null;
+      if (!colaboradorId) return null;
       const { data, error } = await supabase
         .from('registros_ponto')
         .select('*')
-        .eq('colaborador_id', colab.id)
+        .eq('colaborador_id', colaboradorId)
         .eq('data', today)
         .maybeSingle();
       if (error) throw error;
       return data;
     },
-    enabled: !!user?.id,
+    enabled: !!colaboradorId,
     refetchInterval: 30000,
   });
 
@@ -181,45 +182,33 @@ export default function PontoPage() {
   });
 
   const qRegistrosSemana = useQuery({
-    queryKey: ['registros-semana', user?.id],
+    queryKey: ['registros-semana', colaboradorId],
     queryFn: async () => {
-      if (!user?.id) return [];
-      const { data: colab } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('id')
-        .eq('email', user.email || '')
-        .maybeSingle();
-      if (!colab) return [];
+      if (!colaboradorId) return [];
       const w = new Date();
       w.setDate(w.getDate() - 7);
       const { data, error } = await supabase
         .from('registros_ponto')
         .select('*')
-        .eq('colaborador_id', colab.id)
+        .eq('colaborador_id', colaboradorId)
         .gte('data', formatDateLocalISO(w))
         .order('data', { ascending: false });
       if (error) throw error;
       return data || [];
     },
-    enabled: !!user?.id,
+    enabled: !!colaboradorId,
   });
 
   // KPIs da aba Gestão calculados dos mesmos registros que alimentam GestaoPontoAnalytics.
   const qBancoResumo = useQuery({
-    queryKey: ['banco-horas-resumo', user?.id],
+    queryKey: ['banco-horas-resumo', colaboradorId],
     queryFn: async () => {
-      if (!user?.id) return null;
-      const { data: colab } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('id')
-        .eq('email', user.email || '')
-        .maybeSingle();
-      if (!colab) return null;
+      if (!colaboradorId) return null;
 
       const { data: bancoData } = await supabase
         .from('banco_horas')
         .select('horas, tipo')
-        .eq('colaborador_id', colab.id);
+        .eq('colaborador_id', colaboradorId);
 
       if (!bancoData) return { saldo: '00:00', saldoMinutos: 0, tipo: 'credito' } as BancoHorasResumo;
 
@@ -239,7 +228,7 @@ export default function PontoPage() {
         tipo: totalMinutos >= 0 ? 'credito' : 'debito',
       } as BancoHorasResumo;
     },
-    enabled: !!user?.id,
+    enabled: !!colaboradorId,
   });
   const bancoResumo = qBancoResumo.data;
   const registrosSemana = useMemo(() => qRegistrosSemana.data ?? [], [qRegistrosSemana.data]);
@@ -373,12 +362,9 @@ export default function PontoPage() {
         }
       }
 
-      const { data: colab } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('id')
-        .eq('email', user.email || '')
-        .maybeSingle();
-      if (!colab) throw new Error('Colaborador não encontrado');
+      // HK-11: reaproveita a resolução já feita por qMeuColaborador.
+      if (!colaboradorId) throw new Error('Colaborador não encontrado');
+      const colab = { id: colaboradorId };
 
       if (!navigator.onLine) {
         // Agora passando a foto para o modo offline (biometria real mesmo offline)
@@ -627,6 +613,8 @@ export default function PontoPage() {
                   ultimoRegistro={batidasHoje?.[0]}
                   exigeBiometria={pontoCfg?.exige_reconhecimento_facial ?? true}
                   usaRelogio={usaRelogio}
+                  colaboradorId={colaboradorId}
+                  empresaId={empresaAtual?.id}
                 />
                 <PontoTodayCard
                   registroHoje={registroHoje ?? null}
@@ -669,9 +657,9 @@ export default function PontoPage() {
                 />
               </div>
               <div className="mt-6">
-                <PontoStreakCard />
+                <PontoStreakCard colaboradorId={colaboradorId} />
               </div>
-              <PontoCharts />
+              <PontoCharts colaboradorId={colaboradorId} />
             </TabsContent>
 
             <TabsContent value="gestao" className="space-y-6">
