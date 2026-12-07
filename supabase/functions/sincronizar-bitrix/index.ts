@@ -3,7 +3,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
-import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
+import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { safeFetch } from '../_shared/safe-fetch.ts';
 import { assertPublicHttpsUrl, UnsafeUrlError } from '../_shared/ssrf-guard.ts';
 import { sanitizarErro } from '../_shared/sanitize.ts';
@@ -263,8 +263,15 @@ serve(async (req: Request): Promise<Response> => {
   } catch (error: unknown) {
     // A excecao crua carrega a URL do webhook (com o token) na mensagem e no
     // stack: o Sentry/console recebe uma versao ja saneada pelo mesmo motivo.
-    const message = error instanceof Error ? sanitizarErro(error.message) : 'Unknown error';
-    captureException(new Error(message), { fn: 'sincronizar-bitrix' });
-    return jsonResponse({ success: false, error: message }, 500);
+    const sanitized = error instanceof Error ? sanitizarErro(error.message) : 'Unknown error';
+    captureException(new Error(sanitized), { fn: 'sincronizar-bitrix' });
+    // IN-25: so a frase generica vai ao cliente; `sanitized` fica no Sentry.
+    return createErrorResponse(
+      'Erro interno na sincronizacao com o Bitrix24',
+      500,
+      'INTERNAL_ERROR',
+      undefined,
+      req,
+    );
   }
 });
