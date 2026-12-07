@@ -941,7 +941,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **265** — Fazer o schema declarado de audit_log bater com a produção e gerar os tipos das 4 tabelas usadas sem tipo — onda 7 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **266** — Acertar os textos e modelos que mentem: README do coletor, .env.example e o título de teste corrompido — onda 7 — média — merge direto — depende de: —
+- [x] **266** — Acertar os textos e modelos que mentem: README do coletor, .env.example e o título de teste corrompido — onda 7 — média — merge direto — depende de: —
   - evidência:
 
 ## Onda 8 — Higiene: código morto, CI e observabilidade · 34 etapas · 0C / 8A / 20M / 6B · 25 com aprovação do dono
