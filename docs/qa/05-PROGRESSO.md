@@ -946,8 +946,9 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 
 ## Onda 8 — Higiene: código morto, CI e observabilidade · 34 etapas · 0C / 8A / 20M / 6B · 25 com aprovação do dono
 
-- [ ] **267** — Tornar obrigatório o check que de fato audita o banco (RLS, PII, SECURITY DEFINER) — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **267** — Tornar obrigatório o check que de fato audita o banco (RLS, PII, SECURITY DEFINER) — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência: `Integridade do banco canônico (live)` (ci.yml:495) entrou no baseline `infra/github/ruleset-main.json` (posição 7, 10 → 11 contexts) **e** no ruleset vivo 21934736 no mesmo trabalho. Antes: API devolvia 10 contexts; depois do PUT: 11, com o novo check na posição correta. `node scripts/audit-required-checks.mjs` (offline) → `✅ W17: baseline em sincronia com ruleset vivo (11 checks)` EXIT=0; `--full` → os 11 contexts com job correspondente, EXIT=0. prettier limpo; `node --test "scripts/tests/*.test.mjs"` → 185/185.
+  - PR: #1159
 - [x] **268** — Fazer `ci:verify` rodar o mesmo conjunto de gates que o CI — onda 8 — média — merge direto — depende de: —
   - evidência:
 - [ ] **269** — Criar um projeto E2E autenticado somente-leitura e torná-lo check obrigatório de PR — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 267
