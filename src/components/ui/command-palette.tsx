@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { sanitizeOrTerm, orIlike } from '@/utils/postgrestSearch';
 import { useNavigate } from 'react-router-dom';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
@@ -428,7 +429,7 @@ export function CommandPalette({
         .eq('ativa', true)
         .limit(5);
 
-      const sq = q.replace(/[%_.,()]/g, '');
+      const sq = sanitizeOrTerm(q);
       if (/^\d+$/.test(sq)) {
         queryBuilder = queryBuilder.ilike('cnpj', `%${sq}%`);
       } else if (sq) {
