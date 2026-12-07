@@ -849,7 +849,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **224** — Invalidar também a lista de colaboradores elegíveis ao vincular funcionário do relógio — onda 5 — média — merge direto — depende de: 190
   - evidência:
-- [ ] **225** — Dar nome único aos canais realtime com nome fixo — onda 5 — baixa — merge direto — depende de: —
+- [x] **225** — Dar nome único aos canais realtime com nome fixo — onda 5 — baixa — merge direto — depende de: —
   - evidência:
 - [ ] **226** — Corrigir as dependências dos useMemo que congelam dado na tela — onda 5 — baixa — merge direto — depende de: —
   - evidência:
