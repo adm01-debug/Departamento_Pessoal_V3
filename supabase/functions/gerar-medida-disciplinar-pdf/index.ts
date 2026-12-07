@@ -11,6 +11,7 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { escapeHtml as esc } from '../_shared/escape.ts';
 
 const BodySchema = z.object({
   medida_id: z.string().uuid(),
@@ -36,11 +37,6 @@ const ARTIGOS_CLT: Record<string, string> = {
   art_482_j: 'Art. 482, j - Ofensas físicas ou morais',
   art_482_k: 'Art. 482, k - Prática constante de jogos de azar',
 };
-
-function esc(s: string | null | undefined): string {
-  if (!s) return '';
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-}
 
 async function sha256(text: string): Promise<string> {
   const buf = new TextEncoder().encode(text);

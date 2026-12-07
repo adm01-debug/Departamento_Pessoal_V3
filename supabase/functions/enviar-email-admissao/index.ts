@@ -2,6 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { validateRequest, getCorsHeaders, createErrorResponse } from '../_shared/contract.ts';
+import { escapeHtml } from '../_shared/escape.ts';
 import { uuidPg } from '../_shared/schemas/common.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh, type AdminClient } from '../_shared/authz.ts';
@@ -30,15 +31,6 @@ const bodySchema = z
     email: z.string().email().max(320).optional(),
   })
   .strict();
-
-function escapeHtml(v: unknown): string {
-  return String(v ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: getCorsHeaders(req) });
