@@ -441,20 +441,24 @@ export function CommandPalette({
     staleTime: 10_000,
   });
 
-  // ⌘K / Ctrl+K to toggle
+  // ⌘K / Ctrl+K to toggle. HK-22: handler memoizado com as deps reais —
+  // antes o efeito ficava preso ao `open` do primeiro render.
+  const alternarPalette = useCallback(() => {
+    setOpen(!open);
+    updateQuery('');
+    setSelectedIndex(0);
+  }, [open, setOpen, updateQuery]);
+
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
-        setOpen(!open);
-        updateQuery('');
-        setSelectedIndex(0);
+        alternarPalette();
       }
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [alternarPalette]);
 
   // Build dynamic items from DB results
   const dynamicItems = useMemo<CommandItem[]>(() => {

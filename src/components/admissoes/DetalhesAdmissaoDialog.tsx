@@ -576,7 +576,7 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
 
   const documentos = useMemo(() => documentosDaAdmissao(a), [a]);
   const progresso = useMemo(() => progressoDaAdmissao(a), [a]);
-  const historico = (workflow?.historico ?? []) as EventoHistorico[];
+  const historico = useMemo(() => (workflow?.historico ?? []) as EventoHistorico[], [workflow]);
 
   /**
    * Histórico COMPLETO do workflow, do mais recente para o mais antigo — a MESMA
@@ -586,16 +586,11 @@ export function DetalhesAdmissaoDialog({ admissao, open, onOpenChange }: Detalhe
    */
   const historicoCompleto = useMemo(
     () => [...historico].sort((x, y) => String(y.created_at).localeCompare(String(x.created_at))),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [workflow]
+    [historico]
   );
 
   // Data real de cada nó do stepper (7 etapas + "Concluída"); `''` quando não há.
-  const datasEtapas = useMemo(
-    () => datasDasEtapas(a, historico),
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [a, workflow]
-  );
+  const datasEtapas = useMemo(() => datasDasEtapas(a, historico), [a, historico]);
 
   // `a` só é nulo quando o pai não passou admissão — nada a mostrar.
   if (!a) return null;
