@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -24,6 +24,12 @@ const PARENTESCOS = ['Pai/Mãe', 'Cônjuge', 'Irmão/Irmã', 'Filho(a)', 'Amigo(
 const initialForm = { nome: '', parentesco: '', telefone: '', celular: '', email: '' };
 
 export function EmergenciaTab({ colaboradorId }: { colaboradorId: string }) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+
   const { data, isLoading, isError } = useContatosEmergencia(colaboradorId);
   const criar = useCriarContatoEmergencia();
   const atualizar = useAtualizarContatoEmergencia(colaboradorId);
@@ -122,13 +128,17 @@ export function EmergenciaTab({ colaboradorId }: { colaboradorId: string }) {
             </DialogHeader>
             <div className="grid gap-3">
               <div>
-                <Label>Nome *</Label>
-                <Input value={form.nome} onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))} />
+                <Label htmlFor={idCampo1}>Nome *</Label>
+                <Input
+                  value={form.nome}
+                  onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))}
+                  id={idCampo1}
+                />
               </div>
               <div>
-                <Label>Parentesco</Label>
+                <Label htmlFor={idCampo2}>Parentesco</Label>
                 <Select value={form.parentesco} onValueChange={(v) => setForm((f) => ({ ...f, parentesco: v }))}>
-                  <SelectTrigger>
+                  <SelectTrigger id={idCampo2}>
                     <SelectValue placeholder="Selecione" />
                   </SelectTrigger>
                   <SelectContent>
@@ -141,19 +151,28 @@ export function EmergenciaTab({ colaboradorId }: { colaboradorId: string }) {
                 </Select>
               </div>
               <div>
-                <Label>Telefone</Label>
-                <Input value={form.telefone} onChange={(e) => setForm((f) => ({ ...f, telefone: e.target.value }))} />
+                <Label htmlFor={idCampo3}>Telefone</Label>
+                <Input
+                  value={form.telefone}
+                  onChange={(e) => setForm((f) => ({ ...f, telefone: e.target.value }))}
+                  id={idCampo3}
+                />
               </div>
               <div>
-                <Label>Celular</Label>
-                <Input value={form.celular} onChange={(e) => setForm((f) => ({ ...f, celular: e.target.value }))} />
+                <Label htmlFor={idCampo4}>Celular</Label>
+                <Input
+                  value={form.celular}
+                  onChange={(e) => setForm((f) => ({ ...f, celular: e.target.value }))}
+                  id={idCampo4}
+                />
               </div>
               <div>
-                <Label>Email</Label>
+                <Label htmlFor={idCampo5}>Email</Label>
                 <Input
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm((f) => ({ ...f, email: e.target.value }))}
+                  id={idCampo5}
                 />
               </div>
               <Button onClick={handleSubmit} disabled={criar.isPending || atualizar.isPending}>

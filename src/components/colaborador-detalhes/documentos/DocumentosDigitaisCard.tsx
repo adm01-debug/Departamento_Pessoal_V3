@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Paperclip, Plus, Trash2, ExternalLink, Shield } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -50,6 +50,12 @@ const TIPOS = [
  * aplicadas em produção em 17/11/2026; linha antiga com `url` continua
  * abrindo pelo caminho legado (ver `resolveDocumentUrl`). */
 export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: string }) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo5 = useId();
+  const idCampo4 = useId();
+
   const { documentos, isLoading, criarDocumento, excluirDocumento } = useDocumentos(colaboradorId);
   const { empresaAtualId } = useEmpresas();
   // Meia-noite local: comparar com `new Date()` (agora) marcava como vencido
@@ -169,17 +175,18 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
           emptyMessage=""
           items={[
             <div key="nome" className="space-y-1">
-              <Label>Nome do Documento *</Label>
+              <Label htmlFor={idCampo1}>Nome do Documento *</Label>
               <Input
                 placeholder="Ex: Contrato de Trabalho 2024"
                 value={form.nome}
                 onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))}
+                id={idCampo1}
               />
             </div>,
             <div key="tipo" className="space-y-1">
-              <Label>Tipo de Documento</Label>
+              <Label htmlFor={idCampo2}>Tipo de Documento</Label>
               <Select value={form.tipo} onValueChange={(v) => setForm((f) => ({ ...f, tipo: v }))}>
-                <SelectTrigger>
+                <SelectTrigger id={idCampo2}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -192,16 +199,18 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
               </Select>
             </div>,
             <div key="validade" className="space-y-1">
-              <Label>Data de Validade (opcional)</Label>
+              <Label htmlFor={idCampo3}>Data de Validade (opcional)</Label>
               <Input
                 type="date"
                 value={form.data_validade}
                 onChange={(e) => setForm((f) => ({ ...f, data_validade: e.target.value }))}
+                id={idCampo3}
               />
             </div>,
             <div key="arquivo" className="space-y-1">
-              <Label>Arquivo (opcional)</Label>
+              <Label htmlFor={idCampo5}>Arquivo (opcional)</Label>
               <FileUploadField
+                id={idCampo5}
                 file={file}
                 onFileChange={setFile}
                 uploading={uploading}
@@ -209,11 +218,12 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
               />
             </div>,
             <div key="observacoes" className="space-y-1">
-              <Label>Observações</Label>
+              <Label htmlFor={idCampo4}>Observações</Label>
               <Input
                 placeholder="Notas internas..."
                 value={form.observacoes}
                 onChange={(e) => setForm((f) => ({ ...f, observacoes: e.target.value }))}
+                id={idCampo4}
               />
             </div>,
             <div key="salvar" className="flex justify-end pt-1">

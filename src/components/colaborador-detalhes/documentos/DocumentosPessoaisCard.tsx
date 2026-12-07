@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { motion } from 'framer-motion';
 import { FileText, Plus, Trash2, ExternalLink } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -52,6 +52,13 @@ const TIPOS = [
  * para um documento pessoal. Linha antiga com `arquivo_url` continua
  * abrindo pelo caminho legado (ver `resolveDocumentUrl`). */
 export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: string }) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo6 = useId();
+  const idCampo5 = useId();
+
   const { data, isLoading, isError } = useDocumentosPessoais(colaboradorId);
   const criar = useCriarDocumentoPessoal();
   const excluir = useExcluirDocumentoPessoal(colaboradorId);
@@ -194,9 +201,9 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
           emptyMessage=""
           items={[
             <div key="tipo" className="space-y-1">
-              <Label>Tipo *</Label>
+              <Label htmlFor={idCampo1}>Tipo *</Label>
               <Select value={form.tipo_documento} onValueChange={(v) => setForm((f) => ({ ...f, tipo_documento: v }))}>
-                <SelectTrigger>
+                <SelectTrigger id={idCampo1}>
                   <SelectValue placeholder="Selecione" />
                 </SelectTrigger>
                 <SelectContent>
@@ -209,37 +216,50 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
               </Select>
             </div>,
             <div key="numero" className="space-y-1">
-              <Label>Número</Label>
-              <Input value={form.numero} onChange={(e) => setForm((f) => ({ ...f, numero: e.target.value }))} />
+              <Label htmlFor={idCampo2}>Número</Label>
+              <Input
+                value={form.numero}
+                onChange={(e) => setForm((f) => ({ ...f, numero: e.target.value }))}
+                id={idCampo2}
+              />
             </div>,
             <div key="emissor" className="space-y-1">
-              <Label>Órgão Emissor</Label>
+              <Label htmlFor={idCampo3}>Órgão Emissor</Label>
               <Input
                 value={form.orgao_emissor}
                 onChange={(e) => setForm((f) => ({ ...f, orgao_emissor: e.target.value }))}
+                id={idCampo3}
               />
             </div>,
             <div key="datas" className="grid grid-cols-2 gap-3">
               <div>
-                <Label>Data Emissão</Label>
+                <Label htmlFor={idCampo4}>Data Emissão</Label>
                 <Input
                   type="date"
                   value={form.data_emissao}
                   onChange={(e) => setForm((f) => ({ ...f, data_emissao: e.target.value }))}
+                  id={idCampo4}
                 />
               </div>
               <div>
-                <Label>Data Validade</Label>
+                <Label htmlFor={idCampo5}>Data Validade</Label>
                 <Input
                   type="date"
                   value={form.data_validade}
                   onChange={(e) => setForm((f) => ({ ...f, data_validade: e.target.value }))}
+                  id={idCampo5}
                 />
               </div>
             </div>,
             <div key="arquivo" className="space-y-1">
-              <Label>Arquivo (opcional)</Label>
-              <FileUploadField file={file} onFileChange={setFile} uploading={uploading} disabled={criar.isPending} />
+              <Label htmlFor={idCampo6}>Arquivo (opcional)</Label>
+              <FileUploadField
+                id={idCampo6}
+                file={file}
+                onFileChange={setFile}
+                uploading={uploading}
+                disabled={criar.isPending}
+              />
             </div>,
             <div key="salvar" className="flex justify-end pt-1">
               <Button
