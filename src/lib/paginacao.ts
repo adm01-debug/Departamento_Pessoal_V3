@@ -24,14 +24,12 @@ export interface RespostaPagina<T> {
 /** Lê todas as páginas. `consultar` recebe o intervalo `[inicio, fim]`. */
 export async function lerTodasAsPaginas<T>(
   consultar: (inicio: number, fim: number) => PromiseLike<RespostaPagina<T>>,
-  rotulo: string,
+  rotulo: string
 ): Promise<T[]> {
   const linhas: T[] = [];
   for (let pagina = 0; ; pagina += 1) {
     if (pagina >= MAX_PAGINAS) {
-      throw new Error(
-        `Leitura de ${rotulo} excedeu ${MAX_PAGINAS * PAGINA} linhas. Reduza o conjunto com um filtro.`,
-      );
+      throw new Error(`Leitura de ${rotulo} excedeu ${MAX_PAGINAS * PAGINA} linhas. Reduza o conjunto com um filtro.`);
     }
     const inicio = pagina * PAGINA;
     const { data, error } = await consultar(inicio, inicio + PAGINA - 1);

@@ -420,16 +420,14 @@ export async function montarFavorecidosRemessa(folhaId: string, dataPagamento: s
         .eq('folha_id', folhaId)
         .order('id')
         .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<FolhaItemRecord>>,
-    'itens da folha',
+    'itens da folha'
   );
   if (!itens.length) throw new Error('Nenhum pagamento encontrado para gerar CNAB.');
 
   const typedItens = itens as FolhaItemRecord[];
   // Contas em lotes de ids: `.in()` com 1000+ valores estoura a URL do
   // PostgREST e volta truncado/sem erro (etapa 247/TR-20).
-  const typedContas = await lerContasPorColaborador(
-    typedItens.map((i) => i.colaborador_id),
-  );
+  const typedContas = await lerContasPorColaborador(typedItens.map((i) => i.colaborador_id));
 
   const favorecidos: FavorecidoRemessa[] = [];
   for (const item of typedItens) {
@@ -515,14 +513,12 @@ export async function montarItensPix(folhaId: string): Promise<FavorecidoPix[]> 
         .eq('folha_id', folhaId)
         .order('id')
         .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<FolhaItemRecord>>,
-    'itens da folha',
+    'itens da folha'
   );
   if (!itens.length) throw new Error('Nenhum pagamento encontrado para gerar lote PIX.');
 
   const typedItens = itens as FolhaItemRecord[];
-  const typedContas = await lerContasPorColaborador(
-    typedItens.map((i) => i.colaborador_id),
-  );
+  const typedContas = await lerContasPorColaborador(typedItens.map((i) => i.colaborador_id));
 
   const favorecidos: FavorecidoPix[] = [];
   for (const item of typedItens) {
@@ -664,9 +660,9 @@ export const cnabService = {
       `
           )
           .eq('folha_id', folhaId)
-        .order('id')
-        .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<FolhaItemRecord>>,
-      'itens da folha',
+          .order('id')
+          .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<FolhaItemRecord>>,
+      'itens da folha'
     );
 
     if (!itens.length) throw new Error('Nenhum pagamento encontrado para gerar CNAB.');
@@ -815,7 +811,6 @@ export const cnabService = {
       dateStr + // 223-230
       pad('', 10); // 231-240 uso FEBRABAN
     lines.push(lotHeader.padEnd(240, ' '));
-
 
     for (const item of typedItens) {
       const colab = item.colaborador;
@@ -1521,9 +1516,9 @@ export const cnabService = {
           .from('folha_itens')
           .select('*, colaborador:colaboradores(id, nome_completo, cpf)')
           .eq('folha_id', folhaId)
-        .order('id')
-        .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<FolhaItemRecord>>,
-      'itens da folha',
+          .order('id')
+          .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<FolhaItemRecord>>,
+      'itens da folha'
     );
 
     if (!itens.length) throw new Error('Nenhum pagamento encontrado.');

@@ -42,7 +42,7 @@ export function useOrganograma() {
             .eq('empresa_id', empresaId as string)
             .order('id')
             .range(inicio, fim),
-        'colaboradores do organograma',
+        'colaboradores do organograma'
       );
 
       // Montar estrutura hierárquica

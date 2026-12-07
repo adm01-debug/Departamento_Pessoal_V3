@@ -303,7 +303,7 @@ export default function SegurosVidaPage() {
             .eq('empresa_id', empresaAtual!.id)
             .order('nome_completo')
             .range(inicio, fim),
-        'colaboradores do seguro',
+        'colaboradores do seguro'
       );
     },
     enabled: !!empresaAtual?.id,

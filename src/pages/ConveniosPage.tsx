@@ -159,7 +159,7 @@ export default function ConveniosPage() {
             .eq('empresa_id', empresaAtual!.id)
             .order('nome_completo')
             .range(inicio, fim),
-        'colaboradores do convênio',
+        'colaboradores do convênio'
       );
     },
     enabled: !!empresaAtual?.id,

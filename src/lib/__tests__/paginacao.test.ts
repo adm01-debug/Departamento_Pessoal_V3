@@ -42,18 +42,16 @@ describe('lerTodasAsPaginas', () => {
     // ambiente compara contra uma mensagem vazia.
     const erro = await lerTodasAsPaginas(consultar, 'colaboradores').then(
       () => null,
-      (e: Error) => e,
+      (e: Error) => e
     );
     expect(erro?.message).toBe('colaboradores: permission denied');
   });
 
   it('tem trava de sanidade — não fica em laço infinito', async () => {
-    const consultar = vi.fn(() =>
-      Promise.resolve({ data: Array.from({ length: PAGINA }, () => ({})), error: null }),
-    );
+    const consultar = vi.fn(() => Promise.resolve({ data: Array.from({ length: PAGINA }, () => ({})), error: null }));
     const erro = await lerTodasAsPaginas(consultar, 'x').then(
       () => null,
-      (e: Error) => e,
+      (e: Error) => e
     );
     expect(erro?.message).toContain(`excedeu ${MAX_PAGINAS * PAGINA} linhas`);
   });
