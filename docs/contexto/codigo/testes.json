@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1091,
+ "total": 1092,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1043
+  "unit": 1044
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 123
+   "arquivos": 124
   },
   {
    "padrao": "e2e/",
@@ -8873,6 +8873,13 @@
    "linhas": 71,
    "testa": [],
    "casos": 0
+  },
+  {
+   "arquivo": "src/tests/xss-guards.test.ts",
+   "tipo": "unit",
+   "linhas": 99,
+   "testa": [],
+   "casos": 7
   },
   {
    "arquivo": "src/utils/__tests__/afastamentoPDF.test.ts",

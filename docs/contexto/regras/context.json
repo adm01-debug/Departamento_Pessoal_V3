@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "5a5d6c10009e62944eca4ab3f7f82a6ee300c702",
+  "sha": "032494e25e705475b4721af3ac5f329228b7cc6e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-07 14:41 UTC",
-  "files_total": 5025,
-  "code_files": 4325,
-  "code_lines": 639203
+  "generated_at": "2026-12-07 15:20 UTC",
+  "files_total": 5026,
+  "code_files": 4326,
+  "code_lines": 639305
  },
  "version": "1.3.2",
- "facts_hash": "cf480cda81390ce0",
+ "facts_hash": "36b7924c5dd060e3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -390,7 +390,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1456,
-   ".ts": 1289,
+   ".ts": 1290,
    ".tsx": 1278,
    ".mjs": 270,
    ".js": 15,
@@ -107051,7 +107051,7 @@
   {
    "module": "(raiz)",
    "files": 13,
-   "lines": 931,
+   "lines": 934,
    "tables": [],
    "exports": [
     "capacitor.config.ts: capacitorConfig",
@@ -109123,8 +109123,8 @@
   },
   {
    "module": "src/tests",
-   "files": 5,
-   "lines": 350,
+   "files": 6,
+   "lines": 449,
    "tables": [],
    "exports": [],
    "docs": [
@@ -109145,7 +109145,8 @@
     "src/tests/error-handling.test.ts",
     "src/tests/estado-erro-varredura.test.ts",
     "src/tests/rpc-permissions.test.ts",
-    "src/tests/validateBridgeContract.ts"
+    "src/tests/validateBridgeContract.ts",
+    "src/tests/xss-guards.test.ts"
    ]
   },
   {
@@ -126219,7 +126220,7 @@
    },
    {
     "file": "vitest.config.ts",
-    "text": "regra do time: só subir, nunca baixar (ratchet)."
+    "text": "nada: os `thresholds` são o piso real e a regra é ratchet — só sobem,"
    },
    {
     "file": "public/sw-custom.js",
@@ -226033,6 +226034,22 @@
     "name": "tabela %s retorna zero linhas para anon"
    },
    {
+    "file": "src/tests/xss-guards.test.ts",
+    "name": "guarda de XSS (etapa 300)"
+   },
+   {
+    "file": "src/tests/xss-guards.test.ts",
+    "name": "a varredura encontra os arquivos do src/ (não passa por vacuidade)"
+   },
+   {
+    "file": "src/tests/xss-guards.test.ts",
+    "name": "todo dangerouslySetInnerHTML passa por um sanitizador"
+   },
+   {
+    "file": "src/tests/xss-guards.test.ts",
+    "name": "nenhum innerHTML recebe valor dinâmico"
+   },
+   {
     "file": "src/utils/__tests__/afastamentoPDF.test.ts",
     "name": "gerarAfastamentosPDF"
    },
@@ -291969,12 +291986,12 @@
   },
   "vitest.config.ts": {
    "path": "vitest.config.ts",
-   "lines": 37,
+   "lines": 40,
    "exports": [
     "default defineConfig"
    ],
    "rule_comments": [
-    "regra do time: só subir, nunca baixar (ratchet)."
+    "nada: os `thresholds` são o piso real e a regra é ratchet — só sobem,"
    ],
    "doc": "/ <reference types=\"vitest\" />"
   },
@@ -363624,6 +363641,30 @@
     }
    ]
   },
+  "src/tests/xss-guards.test.ts": {
+   "path": "src/tests/xss-guards.test.ts",
+   "lines": 99,
+   "is_test": true,
+   "params": [
+    {
+     "name": "RAIZ",
+     "value": "'src'"
+    }
+   ],
+   "calc_fns": [
+    {
+     "name": "valorEhLiteralEstatico",
+     "params": "fonte: string, inicio: number",
+     "body": "const c = fonte[inicio]; if (c === '\"' || c === \"'\") return true; if (c !== '`') return false; const fim = fonte.indexOf('`', inicio + 1); return fim > 0 && !fonte.slice(inicio + 1, fim).includes('${');"
+    }
+   ],
+   "tests": [
+    "guarda de XSS (etapa 300)",
+    "a varredura encontra os arquivos do src/ (não passa por vacuidade)",
+    "todo dangerouslySetInnerHTML passa por um sanitizador",
+    "nenhum innerHTML recebe valor dinâmico"
+   ]
+  },
   "src/types/afastamentos.ts": {
    "path": "src/types/afastamentos.ts",
    "lines": 56,
@@ -384414,10 +384455,30 @@
   }
  },
  "git": {
-  "sha": "5a5d6c10009e62944eca4ab3f7f82a6ee300c702",
+  "sha": "032494e25e705475b4721af3ac5f329228b7cc6e",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "032494e",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "test(qa): gate de XSS para dangerouslySetInnerHTML e innerHTML (etapa 300) (#1149)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/tests/xss-guards.test.ts"
+    ]
+   },
+   {
+    "sha": "4758fa0",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "chore(qa): piso de cobertura documentado com o número medido (etapa 285) (#1147)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "vitest.config.ts"
+    ]
+   },
    {
     "sha": "5a5d6c1",
     "date": "2026-12-07",
@@ -384845,72 +384906,12 @@
      "docs/qa/05-PROGRESSO.md",
      "src/components/settings/BeneficiosSettingsTab.tsx"
     ]
-   },
-   {
-    "sha": "43b53d3",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix: liga rótulo e campo na ficha do colaborador (etapa 254c) (#1067)",
-    "files": [
-     "src/components/colaborador-detalhes/ASOTab.tsx",
-     "src/components/colaborador-detalhes/AnotacoesTab.tsx",
-     "src/components/colaborador-detalhes/CamposCustomizadosTab.tsx",
-     "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
-     "src/components/colaborador-detalhes/ContasBancariasTab.tsx",
-     "src/components/colaborador-detalhes/DependentesTab.tsx",
-     "src/components/colaborador-detalhes/DocumentosPessoaisTab.tsx",
-     "src/components/colaborador-detalhes/EditarJornadaDialog.tsx",
-     "src/components/colaborador-detalhes/EmergenciaTab.tsx",
-     "src/components/colaborador-detalhes/EstagiarioTab.tsx",
-     "src/components/colaborador-detalhes/EstrangeiroTab.tsx",
-     "src/components/colaborador-detalhes/ExperienciaTab.tsx",
-     "src/components/colaborador-detalhes/FormacaoTab.tsx",
-     "src/components/colaborador-detalhes/HistoricoContratosTab.tsx",
-     "src/components/colaborador-detalhes/HistoricoSalarialTab.tsx",
-     "src/components/colaborador-detalhes/PCDTab.tsx",
-     "src/components/colaborador-detalhes/desenvolvimento/FormacaoQualificacoesCard.tsx",
-     "src/components/colaborador-detalhes/desenvolvimento/TreinamentosCard.tsx",
-     "src/components/colaborador-detalhes/documentos/AnotacoesInternasCard.tsx",
-     "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
-     "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx",
-     "src/components/colaborador-detalhes/documentos/FileUploadField.tsx",
-     "src/components/colaborador-detalhes/historico/HistoryCreateContractDialog.tsx",
-     "src/components/colaborador-detalhes/historico/HistoryCreateSalaryDialog.tsx",
-     "src/components/colaborador-detalhes/historico/HistoryToolbar.tsx"
-    ]
-   },
-   {
-    "sha": "ba66a55",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix: liga rótulo e campo nas abas de configurações (etapa 254a) (#1065)",
-    "files": [
-     "src/components/settings/BeneficiosSettingsTab.tsx",
-     "src/components/settings/CamposCustomizadosTab.tsx",
-     "src/components/settings/ConfiguracoesGeraisTab.tsx",
-     "src/components/settings/EmpresaSettingsTab.tsx",
-     "src/components/settings/IPBlockingTab.tsx",
-     "src/components/settings/InlineTabs.tsx",
-     "src/components/settings/MFASetup.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    15
-   ],
-   [
-    "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
-    3
-   ],
-   [
-    "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
-    3
-   ],
-   [
-    "src/components/settings/BeneficiosSettingsTab.tsx",
-    3
+    17
    ],
    [
     "src/pages/NotificacoesPage.tsx",
@@ -384925,31 +384926,11 @@
     2
    ],
    [
-    "src/components/colaborador-detalhes/AnotacoesTab.tsx",
+    "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
     2
    ],
    [
-    "src/components/colaborador-detalhes/DependentesTab.tsx",
-    2
-   ],
-   [
-    "src/components/colaborador-detalhes/EstrangeiroTab.tsx",
-    2
-   ],
-   [
-    "src/components/colaborador-detalhes/ExperienciaTab.tsx",
-    2
-   ],
-   [
-    "src/components/colaborador-detalhes/PCDTab.tsx",
-    2
-   ],
-   [
-    "src/components/colaborador-detalhes/documentos/FileUploadField.tsx",
-    2
-   ],
-   [
-    "src/components/colaborador-detalhes/historico/HistoryToolbar.tsx",
+    "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
     2
    ],
    [
@@ -384961,11 +384942,7 @@
     2
    ],
    [
-    "src/components/settings/EmpresaSettingsTab.tsx",
-    2
-   ],
-   [
-    "src/components/settings/MFASetup.tsx",
+    "src/components/settings/BeneficiosSettingsTab.tsx",
     2
    ],
    [
@@ -384974,6 +384951,42 @@
    ],
    [
     "src/pages/CanalContabilidadePage.tsx",
+    2
+   ],
+   [
+    "src/pages/CanalEticaPage.tsx",
+    2
+   ],
+   [
+    "src/pages/ComunicacaoInternaPage.tsx",
+    2
+   ],
+   [
+    "src/pages/ContratacaoPage.tsx",
+    2
+   ],
+   [
+    "src/pages/LGPDPage.tsx",
+    2
+   ],
+   [
+    "src/pages/RelatoriosPage.tsx",
+    2
+   ],
+   [
+    "src/pages/RubricasPage.tsx",
+    2
+   ],
+   [
+    "src/pages/SegurosVidaPage.tsx",
+    2
+   ],
+   [
+    "supabase/functions/alertas-dp/index.ts",
+    2
+   ],
+   [
+    "supabase/functions/enviar-email-admissao/index.ts",
     2
    ]
   ]

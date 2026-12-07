@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5a5d6c1000` · branch `main` · 2026-12-07 14:41 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `032494e25e` · branch `main` · 2026-12-07 15:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5986,7 +5986,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11997 testes em 1044 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12001 testes em 1045 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6290,7 +6290,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/pontosService.test.ts` | 12 | pontosService facade · exposes registrar from pontoService · exposes getSettings from pontoService · exposes buscarRegistroHoje from pontoService … |
 | `src/services/__tests__/webhookService.test.ts` | 12 | webhookService · listar · returns paginated records when found · applies empresa_id filter when provided … |
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
-| … +744 linhas — lista completa em `context.json` | | |
+| … +745 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6374,7 +6374,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | sincronizam altura/medidas com ResizeObserver); a regra de primeira | `eslint.config.js` |
 | VITE_DEV_PORT         — porta do Vite local (default 4173; deve coincidir | `playwright.config.ts` |
 | Origin/Referer para o deployment Vercel canônico da allowlist (somente | `vite.config.ts` |
-| regra do time: só subir, nunca baixar (ratchet). | `vitest.config.ts` |
+| nada: os `thresholds` são o piso real e a regra é ratchet — só sobem, | `vitest.config.ts` |
 | Se ambos falharem retorna null → quem chamou deve handlear. | `public/sw-custom.js` |
 | // A navegação NÃO pode ser stale-while-revalidate: o HTML servido do cache | `public/sw-custom.js` |
 | responde antes dela. A regra `no-store` do vercel.json vale para | `public/sw-custom.js` |

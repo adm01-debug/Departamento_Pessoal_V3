@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `5a5d6c10009e62944eca4ab3f7f82a6ee300c702` (2026-12-07T11:38:16-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `032494e25e705475b4721af3ac5f329228b7cc6e` (2026-12-07T12:07:36-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2567), SQL (1456), Markdown (444), JavaScript (297), JSON (64), Shell (61), YAML (56), Python (8)
+- linguagens: TypeScript (2568), SQL (1456), Markdown (444), JavaScript (297), JSON (64), Shell (61), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5010 |
-| arquivos_codigo | 2871 |
-| linhas_codigo | 556178 |
+| arquivos_total | 5011 |
+| arquivos_codigo | 2872 |
+| linhas_codigo | 556280 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 441 |
 | migrations | 1379 |
 | cron_jobs | 43 |
-| testes | 1091 |
+| testes | 1092 |
 | workflows | 21 |
 | scripts | 297 |
 | docs_md | 444 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (635), src/pages (113), src/contexts (3)
 - hooks: src/hooks (119), src/components (13), src/contexts (4)
 - servicos_logica: src/services (113), src/utils (48), src/lib (26)
-- testes: co-localizado (__tests__) (903), co-localizado (*.test) (123), e2e/ (37)
+- testes: co-localizado (__tests__) (903), co-localizado (*.test) (124), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
@@ -413,13 +413,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34955 nós · 79038 arestas · 3228 comunidades · grafo do commit `5a5d6c10`
-- comunidades maiores: button.tsx (544), ref_node_fs (498), 20260831_corrected_public.sql (492), @tanstack/react-query (489), canonical_schema.sql (480), lucide-react (463), useEmpresas (442), vitest (355), contract.ts (323), App.tsx (235), bancoHorasComum.ts (217), ColaboradorDetalhesPage.tsx (205)
+- 34964 nós · 79050 arestas · 3236 comunidades · grafo do commit `032494e2`
+- comunidades maiores: lucide-react (639), @tanstack/react-query (583), button.tsx (515), 20260831_corrected_public.sql (492), canonical_schema.sql (480), client.ts (454), vitest (401), ref_node_fs (371), contract.ts (314), App.tsx (308), utils.ts (302), cn (247)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (36)
+- docs/qa/05-PROGRESSO.md (38)
 - .github/workflows/canonical-migrations.yml (31)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
 - package.json (14)
@@ -687,6 +687,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-07 `032494e` test(qa): gate de XSS para dangerouslySetInnerHTML e innerHTML (etapa 300) (#1149)
+- 2026-12-07 `4758fa0` chore(qa): piso de cobertura documentado com o número medido (etapa 285) (#1147)
 - 2026-12-07 `5a5d6c1` test(qa): mock do Supabase em modo strict recusa tabela e coluna inexistente (etapa 279) (#1146)
 - 2026-12-07 `bc27d21` chore(docs): etapa 280 ja esta na main, progresso atualizado (#1137)
 - 2026-12-07 `5a3c779` feat(testes): trava as barreiras do seed E2E em producao (etapa 286) (#1136)
@@ -700,8 +702,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `c95602d` fix(colaboradores): list() pagina ate o fim em vez de cortar em 1000 (etapa 245/HK-14) (#1128)
 - 2026-12-07 `df54ae0` fix(esocial): associa rótulo e campo no cadastro de certificado A1 (#1127)
 - 2026-12-07 `e258bfa` docs(qa-237): registra o teto real do PostgREST medido em producao (1000 linhas) (#1089)
-- 2026-12-07 `1a95d96` fix(backup): grava uma parte por tabela e para de montar o backup inteiro na memoria (etapa 242) (#1123)
-- 2026-12-07 `3d9d078` fix(seletores): paginar colaboradores do organograma, convênios e seguros (etapa 246) (#1097)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

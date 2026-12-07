@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5a5d6c10009e62944eca4ab3f7f82a6ee300c702",
+  "commit": "032494e25e705475b4721af3ac5f329228b7cc6e",
   "branch": "main",
-  "data_commit": "2026-12-07T11:38:16-03:00",
+  "data_commit": "2026-12-07T12:07:36-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "032494e",
+    "data": "2026-12-07",
+    "assunto": "test(qa): gate de XSS para dangerouslySetInnerHTML e innerHTML (etapa 300) (#1149)"
+   },
+   {
+    "sha": "4758fa0",
+    "data": "2026-12-07",
+    "assunto": "chore(qa): piso de cobertura documentado com o número medido (etapa 285) (#1147)"
+   },
    {
     "sha": "5a5d6c1",
     "data": "2026-12-07",
@@ -121,19 +131,9 @@
     "sha": "e4502ff",
     "data": "2026-12-07",
     "assunto": "fix(realtime): nome unico por montagem nos canais de nome fixo (HK-21) (#1076)"
-   },
-   {
-    "sha": "ffeb4f3",
-    "data": "2026-12-07",
-    "assunto": "fix(relogio): invalidar tambem a lista de colaboradores elegiveis (HK-17) (#1075)"
-   },
-   {
-    "sha": "38166cf",
-    "data": "2026-12-07",
-    "assunto": "fix(ponto): resolve o colaborador uma unica vez na tela de ponto (HK-11) (#1072)"
    }
   ],
-  "arquivos_mudados_7d": 1432,
+  "arquivos_mudados_7d": 1434,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -189,17 +189,17 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
-    "pasta": "src/components/folha",
+    "pasta": "docs/qa/05-PROGRESSO.md",
     "mudancas": 38
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 36
+    "mudancas": 38
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5010,
-  "arquivos_codigo": 2871,
-  "linhas_codigo": 556178,
+  "arquivos_total": 5011,
+  "arquivos_codigo": 2872,
+  "linhas_codigo": 556280,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1379,
   "cron_jobs": 43,
-  "testes": 1091,
+  "testes": 1092,
   "workflows": 21,
   "scripts": 297,
   "docs_md": 444
@@ -1351,8 +1351,8 @@
    "linhas": 598
   },
   "src/tests": {
-   "arquivos": 5,
-   "linhas": 350
+   "arquivos": 6,
+   "linhas": 449
   },
   "src/types": {
    "arquivos": 14,
@@ -1400,7 +1400,7 @@
   },
   "vitest.config.ts": {
    "arquivos": 1,
-   "linhas": 37
+   "linhas": 40
   }
  },
  "maiores_arquivos": [
