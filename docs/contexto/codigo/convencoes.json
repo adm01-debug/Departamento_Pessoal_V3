@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (903)",
-   "co-localizado (*.test) (124)",
+   "co-localizado (*.test) (125)",
    "e2e/ (37)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ci): destrava os três checks herdados da main (ratchet de any, gate de policy permissiva e registro da automação) (#1185)",
    "test(qa): gate de XSS para dangerouslySetInnerHTML e innerHTML (etapa 300) (#1149)",
    "chore(qa): piso de cobertura documentado com o número medido (etapa 285) (#1147)",
    "test(qa): mock do Supabase em modo strict recusa tabela e coluna inexistente (etapa 279) (#1146)",
-   "chore(docs): etapa 280 ja esta na main, progresso atualizado (#1137)",
-   "feat(testes): trava as barreiras do seed E2E em producao (etapa 286) (#1136)"
+   "chore(docs): etapa 280 ja esta na main, progresso atualizado (#1137)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

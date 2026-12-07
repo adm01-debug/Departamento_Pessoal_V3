@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1092,
+ "total": 1093,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1044
+  "unit": 1045
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 124
+   "arquivos": 125
   },
   {
    "padrao": "e2e/",
@@ -480,6 +480,15 @@
    "casos": 0
   },
   {
+   "arquivo": "scripts/tests/audit-rls-tenant-open.test.mjs",
+   "tipo": "unit",
+   "linhas": 38,
+   "testa": [
+    "scripts/audit-rls-tenant-open.mjs"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "scripts/tests/audit-schema-drift-warn-only.test.mjs",
    "tipo": "unit",
    "linhas": 92,
@@ -867,7 +876,7 @@
   {
    "arquivo": "src/components/__tests__/AfastamentoForm.test.tsx",
    "tipo": "unit",
-   "linhas": 227,
+   "linhas": 238,
    "testa": [
     "src/components/afastamentos/AfastamentoForm.tsx"
    ],
@@ -1246,7 +1255,7 @@
   {
    "arquivo": "src/components/__tests__/BeneficiosSettingsTab.test.tsx",
    "tipo": "unit",
-   "linhas": 162,
+   "linhas": 163,
    "testa": [
     "src/components/settings/BeneficiosSettingsTab.tsx",
     "src/integrations/supabase/client.ts"
@@ -3697,7 +3706,7 @@
   {
    "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
    "tipo": "unit",
-   "linhas": 284,
+   "linhas": 294,
    "testa": [
     "src/components/ponto/PontoClockRegister.tsx",
     "src/integrations/supabase/types.ts",
@@ -6399,7 +6408,7 @@
   {
    "arquivo": "src/hooks/__tests__/useOrganograma.test.ts",
    "tipo": "unit",
-   "linhas": 93,
+   "linhas": 96,
    "testa": [
     "src/hooks/useOrganograma.ts"
    ],
@@ -7853,7 +7862,7 @@
   {
    "arquivo": "src/services/__tests__/cnabService.edge.test.ts",
    "tipo": "unit",
-   "linhas": 147,
+   "linhas": 160,
    "testa": [
     "src/services/cnabService.ts"
    ],
@@ -7862,7 +7871,7 @@
   {
    "arquivo": "src/services/__tests__/cnabService.pix.edge.test.ts",
    "tipo": "unit",
-   "linhas": 159,
+   "linhas": 172,
    "testa": [
     "src/services/cnabService.ts"
    ],
@@ -7994,7 +8003,7 @@
   {
    "arquivo": "src/services/__tests__/departamentoService.strict.test.ts",
    "tipo": "unit",
-   "linhas": 73,
+   "linhas": 81,
    "testa": [
     "src/services/departamentoService.ts"
    ],
@@ -9186,7 +9195,7 @@
   {
    "arquivo": "src/utils/__tests__/safeError.test.ts",
    "tipo": "unit",
-   "linhas": 153,
+   "linhas": 155,
    "testa": [
     "src/utils/safeError.ts"
    ],
@@ -10133,6 +10142,7 @@
   "supabase/tests/plano100/20_asserts.sql"
  ],
  "cobertura_por_arquivo": {
+  "scripts/audit-rls-tenant-open.mjs": 1,
   "scripts/autofix/lib.mjs": 1,
   "scripts/autofix/regras/dados.mjs": 1,
   "scripts/automation.mjs": 1,

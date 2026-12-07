@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "032494e25e705475b4721af3ac5f329228b7cc6e",
+  "commit": "a61a0cbad6f13a9e066d2d2e0f5b9d832fe8755b",
   "branch": "main",
-  "data_commit": "2026-12-07T12:07:36-03:00",
+  "data_commit": "2026-12-07T19:59:22-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "a61a0cb",
+    "data": "2026-12-07",
+    "assunto": "fix(ci): destrava os três checks herdados da main (ratchet de any, gate de policy permissiva e registro da automação) (#"
+   },
    {
     "sha": "032494e",
     "data": "2026-12-07",
@@ -126,26 +131,21 @@
     "sha": "5ddb14d",
     "data": "2026-12-07",
     "assunto": "fix(hooks): dependencias reais nos useMemo e fim das supressoes (HK-22) (#1077)"
-   },
-   {
-    "sha": "e4502ff",
-    "data": "2026-12-07",
-    "assunto": "fix(realtime): nome unico por montagem nos canais de nome fixo (HK-21) (#1076)"
    }
   ],
-  "arquivos_mudados_7d": 1434,
+  "arquivos_mudados_7d": 1433,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 469
+    "mudancas": 472
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 156
+    "mudancas": 159
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 135
+    "mudancas": 136
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 72
+    "mudancas": 71
    },
    {
     "pasta": "src/components/layout",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -206,11 +206,11 @@
     "mudancas": 31
    },
    {
-    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
-    "mudancas": 14
+    "arquivo": "package.json",
+    "mudancas": 15
    },
    {
-    "arquivo": "package.json",
+    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
     "mudancas": 14
    },
    {
@@ -242,11 +242,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 9
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 8
    },
    {
@@ -263,6 +263,10 @@
    },
    {
     "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
     "mudancas": 7
    },
    {
@@ -292,10 +296,6 @@
    {
     "arquivo": "scripts/e2e/ensure-fixtures.mjs",
     "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
-    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5011,
-  "arquivos_codigo": 2872,
-  "linhas_codigo": 556280,
+  "arquivos_total": 5012,
+  "arquivos_codigo": 2873,
+  "linhas_codigo": 556395,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1379,
   "cron_jobs": 43,
-  "testes": 1092,
+  "testes": 1093,
   "workflows": 21,
   "scripts": 297,
   "docs_md": 444
@@ -1060,7 +1060,7 @@
   },
   "scripts/audit-rls-tenant-open.mjs": {
    "arquivos": 1,
-   "linhas": 327
+   "linhas": 342
   },
   "scripts/audit-schema-drift.mjs": {
    "arquivos": 1,
@@ -1243,8 +1243,8 @@
    "linhas": 320
   },
   "scripts/tests": {
-   "arquivos": 23,
-   "linhas": 2558
+   "arquivos": 24,
+   "linhas": 2596
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,
@@ -1292,7 +1292,7 @@
   },
   "src/components": {
    "arquivos": 1293,
-   "linhas": 249911
+   "linhas": 249933
   },
   "src/constants": {
    "arquivos": 7,
@@ -1308,7 +1308,7 @@
   },
   "src/hooks": {
    "arquivos": 234,
-   "linhas": 26901
+   "linhas": 26904
   },
   "src/integrations": {
    "arquivos": 11,
@@ -1340,7 +1340,7 @@
   },
   "src/services": {
    "arquivos": 236,
-   "linhas": 49325
+   "linhas": 49365
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1360,7 +1360,7 @@
   },
   "src/utils": {
    "arquivos": 95,
-   "linhas": 11530
+   "linhas": 11527
   },
   "src/validators": {
    "arquivos": 1,
@@ -1506,7 +1506,7 @@
   }
  ],
  "qualidade": {
-  "any": 289,
+  "any": 288,
   "console_log": 700,
   "ts_ignore": 1,
   "eslint_disable": 4,

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "032494e25e705475b4721af3ac5f329228b7cc6e",
+  "sha": "a61a0cbad6f13a9e066d2d2e0f5b9d832fe8755b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-07 15:20 UTC",
-  "files_total": 5026,
-  "code_files": 4326,
-  "code_lines": 639305
+  "generated_at": "2026-12-07 23:12 UTC",
+  "files_total": 5027,
+  "code_files": 4327,
+  "code_lines": 639420
  },
  "version": "1.3.2",
- "facts_hash": "36b7924c5dd060e3",
+ "facts_hash": "f94b0176eabef5ed",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -161,6 +161,7 @@
    "test:migrations:p0:auth": "bash scripts/tests/migrations-p0-auth-lockout.sh",
    "test:rebaseline": "node scripts/tests/rebaseline-artifact.test.mjs",
    "test:drift-gate": "node --test scripts/tests/audit-schema-drift-warn-only.test.mjs",
+   "test:rls-tenant-open": "node --test scripts/tests/audit-rls-tenant-open.test.mjs",
    "test:db-audit-contract": "bash scripts/tests/db-audit-fail-closed.sh",
    "test:canonical-db-url": "node scripts/tests/validate-canonical-db-url.test.mjs",
    "test:migrations:pcs": "bash scripts/tests/migrations-p1-pcs-contract.sh",
@@ -392,7 +393,7 @@
    ".sql": 1456,
    ".ts": 1290,
    ".tsx": 1278,
-   ".mjs": 270,
+   ".mjs": 271,
    ".js": 15,
    ".cjs": 12,
    ".py": 8
@@ -107204,8 +107205,8 @@
   },
   {
    "module": "scripts",
-   "files": 316,
-   "lines": 55639,
+   "files": 317,
+   "lines": 55692,
    "tables": [
     "a",
     "anexos",
@@ -107539,7 +107540,7 @@
   {
    "module": "src/components",
    "files": 1293,
-   "lines": 249911,
+   "lines": 249933,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -107879,7 +107880,7 @@
   {
    "module": "src/hooks",
    "files": 234,
-   "lines": 26901,
+   "lines": 26904,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108696,7 +108697,7 @@
   {
    "module": "src/services",
    "files": 236,
-   "lines": 49325,
+   "lines": 49365,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -109204,7 +109205,7 @@
   {
    "module": "src/utils",
    "files": 95,
-   "lines": 11530,
+   "lines": 11527,
    "tables": [
     "folha_itens",
     "rubricas_folha"
@@ -124184,6 +124185,10 @@
    },
    {
     "file": "src/services/colaboradorService.ts",
+    "msg": "Termo de busca muito longo. Use no máximo ${LIMITE_TERMO_BUSCA} caracteres."
+   },
+   {
+    "file": "src/services/colaboradorService.ts",
     "msg": "Termo de busca muito longo. Use no máximo 230 caracteres."
    },
    {
@@ -131389,10 +131394,6 @@
    {
     "file": "src/utils/rescisaoVerbas.ts",
     "text": "(`rescisaoCalc.ts:379-386`): INSS e IRRF incidem apenas sobre saldo de"
-   },
-   {
-    "file": "src/utils/safeError.ts",
-    "text": "continua caindo no fallback da tela (regra testada)."
    },
    {
     "file": "src/utils/sanitizeHtml.ts",
@@ -183348,6 +183349,26 @@
    {
     "file": "scripts/tests/audit-baseline-portabilidade.test.mjs",
     "name": "baseline do bridge usa apenas separador posix"
+   },
+   {
+    "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
+    "name": "claim app_metadata.empresa_id correlaciona com o solicitante"
+   },
+   {
+    "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
+    "name": "forma literal do template JWT tambem correla"
+   },
+   {
+    "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
+    "name": "claim user_metadata continua reprovada (editavel pelo usuario)"
+   },
+   {
+    "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
+    "name": "predicados que nao isolam continuam reprovados"
+   },
+   {
+    "file": "scripts/tests/audit-rls-tenant-open.test.mjs",
+    "name": "helpers canonicos continuam reconhecidos"
    },
    {
     "file": "scripts/tests/audit-schema-drift-warn-only.test.mjs",
@@ -295470,7 +295491,7 @@
   },
   "scripts/audit-rls-tenant-open.mjs": {
    "path": "scripts/audit-rls-tenant-open.mjs",
-   "lines": 327,
+   "lines": 342,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -295480,6 +295501,7 @@
     "— um gate que não pôde rodar não deve reprovar o build, mas também não deve",
     "apenas por `service_role`, portanto não forjável pelo titular do token).",
     "Este gate mede APENAS ausência de correlação. A discussão sobre a robustez",
+    "deriva o tenant direto de `app_metadata.empresa_id` (gravavel apenas por",
     "ao menos uma política. 0 linhas indica schema vazio ou permissão ausente."
    ],
    "doc": "!/usr/bin/env node",
@@ -298538,6 +298560,24 @@
    ],
    "doc": "!/usr/bin/env node"
   },
+  "scripts/tests/audit-rls-tenant-open.test.mjs": {
+   "path": "scripts/tests/audit-rls-tenant-open.test.mjs",
+   "lines": 38,
+   "is_test": true,
+   "params": [
+    {
+     "name": "LOGS_SISTEMA_INSERT",
+     "value": "\"((empresa_id = (((current_setting('"
+    }
+   ],
+   "tests": [
+    "claim app_metadata.empresa_id correlaciona com o solicitante",
+    "forma literal do template JWT tambem correla",
+    "claim user_metadata continua reprovada (editavel pelo usuario)",
+    "predicados que nao isolam continuam reprovados",
+    "helpers canonicos continuam reconhecidos"
+   ]
+  },
   "scripts/tests/audit-schema-drift-warn-only.test.mjs": {
    "path": "scripts/tests/audit-schema-drift-warn-only.test.mjs",
    "lines": 92,
@@ -301369,7 +301409,7 @@
   },
   "src/components/__tests__/AfastamentoForm.test.tsx": {
    "path": "src/components/__tests__/AfastamentoForm.test.tsx",
-   "lines": 227,
+   "lines": 238,
    "is_test": true,
    "tests": [
     "AfastamentoForm",
@@ -302242,7 +302282,7 @@
   },
   "src/components/__tests__/BeneficiosSettingsTab.test.tsx": {
    "path": "src/components/__tests__/BeneficiosSettingsTab.test.tsx",
-   "lines": 162,
+   "lines": 163,
    "is_test": true,
    "rule_comments": [
     "Plano de outra empresa (0 linhas afetadas) não pode virar \"Plano excluído\"."
@@ -307036,11 +307076,8 @@
   },
   "src/components/__tests__/PontoClockRegister.test.tsx": {
    "path": "src/components/__tests__/PontoClockRegister.test.tsx",
-   "lines": 284,
+   "lines": 294,
    "is_test": true,
-   "errors": [
-    ", async () => {\n    state.onLine = false;\n    state.colabChain = { data: null, error: null };\n    renderClock();\n    fireEvent.click(screen.getByRole("
-   ],
    "rule_comments": [
     "QA-043: a tela nao pode afirmar identidade confirmada — a foto vai"
    ],
@@ -336831,7 +336868,7 @@
   },
   "src/hooks/__tests__/useOrganograma.test.ts": {
    "path": "src/hooks/__tests__/useOrganograma.test.ts",
-   "lines": 93,
+   "lines": 96,
    "is_test": true,
    "tests": [
     "useOrganograma",
@@ -354017,7 +354054,7 @@
   },
   "src/services/colaboradorService.ts": {
    "path": "src/services/colaboradorService.ts",
-   "lines": 379,
+   "lines": 385,
    "exports": [
     "const colaboradorService"
    ],
@@ -354038,6 +354075,7 @@
     "Este colaborador não está desligado — recontratação disponível apenas para cadastro desligado.",
     "Nova data de admissão é obrigatória para recontratação",
     "Recontratação não aplicada: o cadastro deixou de estar desligado (outra recontratação aconteceu em paralelo). Recarregue a página.",
+    "Termo de busca muito longo. Use no máximo ${LIMITE_TERMO_BUSCA} caracteres.",
     "Termo de busca muito longo. Use no máximo 230 caracteres.",
     "empresa_id obrigatório para isolamento de tenant"
    ],
@@ -358824,7 +358862,7 @@
   },
   "src/services/__tests__/cnabService.edge.test.ts": {
    "path": "src/services/__tests__/cnabService.edge.test.ts",
-   "lines": 147,
+   "lines": 160,
    "is_test": true,
    "tests": [
     "formatarCnab240 (QA-069)",
@@ -358839,7 +358877,7 @@
   },
   "src/services/__tests__/cnabService.pix.edge.test.ts": {
    "path": "src/services/__tests__/cnabService.pix.edge.test.ts",
-   "lines": 159,
+   "lines": 172,
    "is_test": true,
    "tests": [
     "formatarCsvPixLote (QA-070)",
@@ -359350,7 +359388,7 @@
   },
   "src/services/__tests__/departamentoService.strict.test.ts": {
    "path": "src/services/__tests__/departamentoService.strict.test.ts",
-   "lines": 73,
+   "lines": 81,
    "is_test": true,
    "tables": [
     {
@@ -359394,6 +359432,9 @@
      "nome_xyz"
     ]
    },
+   "rule_comments": [
+    "continua `vi.fn`. O contrato mínimo abaixo cobre só os métodos exercitados,"
+   ],
    "tests": [
     "departamentoService (mock strict)",
     "lista departamentos com query aderente ao schema",
@@ -364977,12 +365018,9 @@
   },
   "src/utils/safeError.ts": {
    "path": "src/utils/safeError.ts",
-   "lines": 114,
+   "lines": 109,
    "exports": [
     "function safeErrorMessage"
-   ],
-   "rule_comments": [
-    "continua caindo no fallback da tela (regra testada)."
    ]
   },
   "src/utils/safeUrl.ts": {
@@ -365795,7 +365833,7 @@
   },
   "src/utils/__tests__/safeError.test.ts": {
    "path": "src/utils/__tests__/safeError.test.ts",
-   "lines": 153,
+   "lines": 155,
    "is_test": true,
    "tests": [
     "safeErrorMessage",
@@ -384455,10 +384493,34 @@
   }
  },
  "git": {
-  "sha": "032494e25e705475b4721af3ac5f329228b7cc6e",
+  "sha": "a61a0cbad6f13a9e066d2d2e0f5b9d832fe8755b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "a61a0cb",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(ci): destrava os três checks herdados da main (ratchet de any, gate de policy permissiva e registro da automação) (#1185)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "infra/github/ruleset-main.json",
+     "package.json",
+     "scripts/audit-rls-tenant-open.mjs",
+     "scripts/automation.config.json",
+     "scripts/tests/audit-rls-tenant-open.test.mjs",
+     "src/components/__tests__/AfastamentoForm.test.tsx",
+     "src/components/__tests__/BeneficiosSettingsTab.test.tsx",
+     "src/components/__tests__/PontoClockRegister.test.tsx",
+     "src/hooks/__tests__/useOrganograma.test.ts",
+     "src/services/__tests__/cnabService.edge.test.ts",
+     "src/services/__tests__/cnabService.pix.edge.test.ts",
+     "src/services/__tests__/departamentoService.strict.test.ts",
+     "src/services/colaboradorService.ts",
+     "src/utils/__tests__/safeError.test.ts",
+     "src/utils/safeError.ts"
+    ]
+   },
    {
     "sha": "032494e",
     "date": "2026-12-07",
@@ -384896,29 +384958,39 @@
      "supabase/functions/gerar-medida-disciplinar-pdf/index.ts",
      "supabase/functions/relatorio/index.ts"
     ]
-   },
-   {
-    "sha": "99aa81b",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix: troca o AlertDialog solto de benefícios pela confirmação única (etapa 257) (#1068)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/settings/BeneficiosSettingsTab.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    17
+    16
+   ],
+   [
+    "package.json",
+    3
    ],
    [
     "src/pages/NotificacoesPage.tsx",
     3
    ],
    [
-    "package.json",
+    "src/components/__tests__/AfastamentoForm.test.tsx",
+    2
+   ],
+   [
+    "src/services/__tests__/departamentoService.strict.test.ts",
+    2
+   ],
+   [
+    "src/services/colaboradorService.ts",
+    2
+   ],
+   [
+    "src/utils/__tests__/safeError.test.ts",
+    2
+   ],
+   [
+    "src/utils/safeError.ts",
     2
    ],
    [
@@ -384939,10 +385011,6 @@
    ],
    [
     "src/components/ponto/PontoClockRegister.tsx",
-    2
-   ],
-   [
-    "src/components/settings/BeneficiosSettingsTab.tsx",
     2
    ],
    [
@@ -384971,22 +385039,6 @@
    ],
    [
     "src/pages/RelatoriosPage.tsx",
-    2
-   ],
-   [
-    "src/pages/RubricasPage.tsx",
-    2
-   ],
-   [
-    "src/pages/SegurosVidaPage.tsx",
-    2
-   ],
-   [
-    "supabase/functions/alertas-dp/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/enviar-email-admissao/index.ts",
     2
    ]
   ]

@@ -2919,7 +2919,7 @@
     "colaboradorService"
    ],
    "export_default": null,
-   "linhas": 379,
+   "linhas": 385,
    "tabelas": [
     "v_colaboradores_pii_projetada"
    ],
@@ -7217,7 +7217,7 @@
     "safeErrorMessage"
    ],
    "export_default": null,
-   "linhas": 114,
+   "linhas": 109,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
