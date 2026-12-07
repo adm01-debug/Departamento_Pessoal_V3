@@ -18,6 +18,9 @@
  *   7. Bypass de MFA do E2E (QA-058 / CI-19) escapando da guarda de build de
  *      desenvolvimento — leitura direta da variável fora do helper ou guarda
  *      `import.meta.env.DEV` removida de `src/lib/e2eBypassMfa.ts`.
+ *   8. CORS afrouxado por variável de ambiente (QA-057 / CI-18):
+ *      `EXTRA_ALLOWED_LOCAL_PORTS` ligando o modo local só por existir, ou
+ *      `EXTRA_ALLOWED_ORIGINS` ampliando a allowlist fora de ambiente local.
  *
  * Uso: node scripts/audit-security-config.mjs   (exit 1 = reprovado)
  */
@@ -232,6 +235,73 @@ if (!existsSync(bypassHelperPath)) {
   }
   sectionClean(`bypass de MFA do E2E restrito a ${BYPASS_HELPER} (${leitores} leitor(es) externo(s))`);
 }
+
+// ── 8. CORS afrouxado por variável de ambiente (QA-057) ────────────────────
+section('8. CORS por variável de ambiente');
+// O furo: `IS_LOCAL_DEV = … || !!Deno.env.get("EXTRA_ALLOWED_LOCAL_PORTS")` —
+// bastava DEFINIR a variável no projeto de produção para o modo "dev local"
+// ligar inteiro e `http://localhost:<porta>` passar a ser origem aceita.
+// O conserto é o código deixar de confiar no `isset`; este gate impede a volta.
+// Contagem, não expressão regular de estrutura: cada variável tem UM único uso
+// legítimo (`_extraLocalPorts` escolhe portas, `_extraOrigins` lê as origens).
+// Se alguém a usar para ligar `IS_LOCAL_DEV`, a contagem vira 2 e o gate reprova.
+const SHARED_CONTRACT = 'supabase/functions/_shared/contract.ts';
+const SHARED_CSRF = 'supabase/functions/_shared/csrf.ts';
+const semComentarios = (src) =>
+  src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+const contar = (src, agulha) => semComentarios(src).split(agulha).length - 1;
+const declaracao = (src, nome) => {
+  const m = new RegExp(`(?:const|let|var)\\s+${nome}\\s*=\\s*([\\s\\S]*?);`).exec(src);
+  return m ? m[1] : null;
+};
+
+if (!existsSync(join(ROOT, SHARED_CONTRACT))) {
+  fail(`${SHARED_CONTRACT} não existe — o contrato CORS sumiu`);
+} else {
+  const src = readFileSync(join(ROOT, SHARED_CONTRACT), 'utf8');
+
+  const portas = contar(src, 'EXTRA_ALLOWED_LOCAL_PORTS');
+  if (portas > 1) {
+    fail(`${SHARED_CONTRACT} usa EXTRA_ALLOWED_LOCAL_PORTS ${portas}x — a variável só pode escolher portas, não ligar o modo local`);
+  }
+
+  const origens = contar(src, 'EXTRA_ALLOWED_ORIGINS');
+  if (origens > 1) {
+    fail(`${SHARED_CONTRACT} usa EXTRA_ALLOWED_ORIGINS ${origens}x — a allowlist extra não pode ganhar um segundo caminho`);
+  }
+
+  const extraOrigins = declaracao(src, '_extraOrigins');
+  if (extraOrigins === null) {
+    fail(`${SHARED_CONTRACT} não declara _extraOrigins — a allowlist extra foi para outro lugar, sem a trava`);
+  } else if (!/IS_LOCAL_DEV/.test(extraOrigins)) {
+    fail(`${SHARED_CONTRACT} aplica EXTRA_ALLOWED_ORIGINS sem a trava IS_LOCAL_DEV — amplia o CORS de produção`);
+  }
+
+  const localDev = declaracao(src, 'IS_LOCAL_DEV');
+  if (localDev === null && !/function\s+decidirAmbienteLocal/.test(src)) {
+    fail(`${SHARED_CONTRACT} não declara IS_LOCAL_DEV nem a regra pura — o modo local virou implícito`);
+  } else {
+    const regra = /function\s+decidirAmbienteLocal[\s\S]*?\n\}/.exec(src)?.[0] ?? localDev ?? '';
+    if (/EXTRA_ALLOWED/.test(regra)) {
+      fail(`${SHARED_CONTRACT} liga o modo local por EXTRA_ALLOWED* — a variável só pode escolher portas`);
+    }
+    if (!/localhost|127\.0\.0\.1|DP_ENV|SUPABASE_ENV/.test(regra)) {
+      fail(`${SHARED_CONTRACT} não tem sinal positivo de ambiente local na regra do modo local`);
+    }
+  }
+}
+
+if (existsSync(join(ROOT, SHARED_CSRF))) {
+  const src = readFileSync(join(ROOT, SHARED_CSRF), 'utf8');
+  if (contar(src, 'EXTRA_ALLOWED_ORIGINS') > 1) {
+    fail(`${SHARED_CSRF} usa EXTRA_ALLOWED_ORIGINS mais de uma vez — caminho paralelo à trava`);
+  }
+  const extra = declaracao(src, '_extraOrigins');
+  if (extra !== null && !/IS_LOCAL_DEV|decidirOrigensExtras/.test(extra)) {
+    fail(`${SHARED_CSRF} aplica EXTRA_ALLOWED_ORIGINS sem a trava IS_LOCAL_DEV`);
+  }
+}
+sectionClean('EXTRA_ALLOWED_* restritas a ambiente local');
 
 // ── Resultado ──────────────────────────────────────────────────────────────
 if (failures.length) {
