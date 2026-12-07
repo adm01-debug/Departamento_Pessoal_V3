@@ -80,6 +80,7 @@ const CAMPO_BUSCA_COLABORADOR =
   '[&_[cmdk-input-wrapper]:focus-within]:ring-primary';
 
 export default function CalculadoraRescisaoPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const idCampo16 = useId();
   const idCampo1 = useId();
   const idCampo2 = useId();
@@ -472,10 +473,10 @@ export default function CalculadoraRescisaoPage() {
                       <Button
                         variant="outline"
                         role="combobox"
-                        id={idCampo16}
                         aria-expanded={seletorAberto}
                         disabled={loadingColab}
                         className="flex-1 justify-between rounded-xl font-body font-normal"
+                        id={`importar-colaborador-ativo-${uid}`}
                       >
                         <span className="truncate">
                           {colaboradorSelecionado?.nome_completo ?? 'Selecione para preencher automaticamente'}

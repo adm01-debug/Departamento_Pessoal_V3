@@ -859,8 +859,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **229** — Levantar qual é a trilha de auditoria real e eleger a canônica — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **230** — Corrigir o cabeçalho de segurança do OCR, que afirma ter removido um parâmetro que continua existindo — onda 5 — baixa — merge direto — depende de: —
-  - evidência:
+- [x] **230** — Corrigir o cabeçalho de segurança do OCR, que afirma ter removido um parâmetro que continua existindo — onda 5 — baixa — merge direto — depende de: —
+  - evidência: PR #1082 — cabecalho do OCR corrigido (EA-15); so documentacao, sem mudanca de codigo
 
 ## Onda 6 — Performance · 20 etapas · 0C / 11A / 8M / 1B · 8 com aprovação do dono
 
@@ -912,13 +912,13 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 ## Onda 7 — Experiência de uso e consistência · 16 etapas · 0C / 0A / 12M / 4B · 1 com aprovação do dono
 
 - [x] **251** — Definir e documentar o padrão de rótulo acessível e aplicá-lo nos componentes de formulário base — onda 7 — média — merge direto — depende de: —
-  - evidência:
+  - evidência: lote da onda 7 reaplicado na PR #1134 (`claude/fix-qa-254-a11y-lote-261207`): padrão `useId()` + `htmlFor` nos componentes de formulário base (`forms/FormSelect.tsx`, `ui/currency-input.tsx`, `ui/cpf-input.tsx`, `ui/cep-input.tsx`) e em 87 arquivos de tela; `tsc --noEmit` = 0 erros.
 - [x] **252** — Ligar rótulo e campo nas telas de folha, benefícios, financeiro e saúde — onda 7 — média — merge direto — depende de: 251
   - evidência:
 - [x] **253** — Ligar rótulo e campo nas telas de SST, admin, pessoas e treinamento — onda 7 — média — merge direto — depende de: 251, 252
-  - evidência:
+  - evidência: mesmo lote da PR #1134 (a `claude/fix-onda7-253-261207` contém a 251 inteira): rótulo ligado ao campo nas telas de SST, admin, pessoas e treinamento — `AdminAsoWorkflowPage`, `AdminCatPage`, `ColaboradorDetalhesPage`, `ContratacaoPage`, `TreinamentosPage`, `EPIsPage`, `SSTPage` e demais. Regressão medida arquivo a arquivo: 0 arquivos com menos `htmlFor`/`aria-label`/`useId` que a `main`.
 - [ ] **254** — Ligar rótulo e campo nos componentes de dossiê, eSocial, configurações e avaliação — onda 7 — média — merge direto — depende de: 251
-  - evidência:
+  - evidência: PARCIAL: dossiê (`ColaboradorDocuments`, `EstrangeiroTab`, `PCDTab`, `ExperienciaTab`, `documentos/DocumentosDigitaisCard`, `documentos/FileUploadField`, `historico/HistoryToolbar`), eSocial (`components/esocial/tabs.tsx`) e configurações (`EmpresaSettingsTab`, `MFASetup`) ligados na PR #1134; FALTA a parte de avaliação (`src/components/avaliacao/`).
 - [x] **255** — Dar nome acessível aos botões de ícone que apagam dado — onda 7 — média — merge direto — depende de: —
   - evidência:
 - [x] **256** — Dar nome acessível aos demais botões de ícone (navegação, zoom, ações auxiliares) — onda 7 — média — merge direto — depende de: 255
@@ -928,7 +928,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **258** — Criar o mapa de mensagens de erro e aplicá-lo nos seis pontos que hoje mostram texto técnico do banco — onda 7 — média — merge direto — depende de: —
   - evidência:
 - [x] **259** — Parar de devolver a mensagem interna de erro em integracao e sincronizar-bitrix — onda 7 — média — merge direto — depende de: 258
-  - evidência:
+  - evidência: frases genéricas já na `main` (`supabase/functions/integracao/index.ts:158`, `supabase/functions/sincronizar-bitrix/index.ts:272`); os testes que provam isso entraram neste lote (`integracao/erro_259_test.ts`, `sincronizar-bitrix/erro_259_test.ts`) — `deno test`: 7 passed | 0 failed.
 - [x] **260** — Padronizar o vocabulário: a entidade é colaborador em todos os pontos de entrada — onda 7 — baixa — merge direto — depende de: —
   - evidência:
 - [x] **261** — Fechar a rota de vitrine do design system e corrigir o link que recarrega o aplicativo — onda 7 — baixa — merge direto — depende de: —

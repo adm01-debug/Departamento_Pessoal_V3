@@ -36,6 +36,7 @@ import { requireRh } from "../_shared/authz.ts";
 import { resendDeliveryId } from "../_shared/resendDelivery.ts";
 import { emailsEntregaveis } from "../_shared/outboundDelivery.ts";
 import { checkRateLimit, rateLimitResponse } from "../_shared/rateLimit.ts";
+import { escapeHtml } from "../_shared/escape.ts";
 import {
   ALERT_EMAIL_UNAVAILABLE_MESSAGE,
   alertDeliveryHttpStatus,

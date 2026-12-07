@@ -17,7 +17,14 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
     <Card className="w-64 flex-shrink-0 rounded-2xl border-border/30 overflow-hidden">
       <div className="bg-muted/30 px-3 py-2 border-b border-border/30 flex items-center justify-between">
         <p className="text-xs font-bold font-display text-muted-foreground uppercase tracking-wide">Propriedades</p>
-        <Button variant="ghost" size="sm" className="h-6 w-6 p-0 rounded-lg" onClick={onClose}>
+        <Button
+          aria-label="Fechar painel de propriedades"
+          title="Fechar painel de propriedades"
+          variant="ghost"
+          size="sm"
+          className="h-6 w-6 p-0 rounded-lg"
+          onClick={onClose}
+        >
           <X className="h-3 w-3" />
         </Button>
       </div>

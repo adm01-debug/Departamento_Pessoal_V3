@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Search, ListFilter, Plus, ArrowDownAZ, ArrowUpAZ } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -14,7 +15,6 @@ import {
 } from '@/components/ui/dropdown-menu';
 import type { TimelineEventType } from '@/types/timelineEvent';
 import { EVENT_TYPE_CONFIG } from './eventTypeConfig';
-import { useId } from 'react';
 
 interface HistoryToolbarProps {
   search: string;
@@ -45,6 +45,7 @@ export function HistoryToolbar({
   onCreateSalario,
   onCreateContrato,
 }: HistoryToolbarProps) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const idCampo1 = useId();
 
   const filtersActive = activeTypes.size < availableTypes.length;
@@ -85,11 +86,15 @@ export function HistoryToolbar({
             <div className="grid gap-1.5 max-h-72 overflow-y-auto">
               {availableTypes.map((type) => (
                 <Label
-                  htmlFor={idCampo1}
                   key={type}
+                  htmlFor={`tipo-evento-${type}-${uid}`}
                   className="flex items-center gap-2 rounded-md px-1.5 py-1 text-sm font-normal cursor-pointer hover:bg-muted/50"
                 >
-                  <Checkbox checked={activeTypes.has(type)} onCheckedChange={() => onToggleType(type)} />
+                  <Checkbox
+                    id={`tipo-evento-${type}-${uid}`}
+                    checked={activeTypes.has(type)}
+                    onCheckedChange={() => onToggleType(type)}
+                  />
                   {EVENT_TYPE_CONFIG[type].label}
                 </Label>
               ))}

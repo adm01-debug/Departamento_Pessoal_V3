@@ -20,6 +20,7 @@ export function ExperienciaTab({
   colaboradorId: string;
   hideHeader?: boolean;
 }) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
@@ -86,24 +87,42 @@ export function ExperienciaTab({
         {!showForm && data ? (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div>
-              <Label className="text-muted-foreground text-xs">Início</Label>
-              <p className="font-medium">{data.data_inicio}</p>
+              <Label className="text-muted-foreground text-xs" htmlFor={`in-cio-label-${uid}`}>
+                Início
+              </Label>
+              <p className="font-medium" id={`in-cio-label-${uid}`}>
+                {data.data_inicio}
+              </p>
             </div>
             <div>
-              <Label className="text-muted-foreground text-xs">1ª Etapa (fim)</Label>
-              <p className="font-medium">{data.primeira_etapa_fim || '-'}</p>
+              <Label className="text-muted-foreground text-xs" htmlFor={`1-etapa-fim-label-${uid}`}>
+                1ª Etapa (fim)
+              </Label>
+              <p className="font-medium" id={`1-etapa-fim-label-${uid}`}>
+                {data.primeira_etapa_fim || '-'}
+              </p>
             </div>
             <div>
-              <Label className="text-muted-foreground text-xs">2ª Etapa (fim)</Label>
-              <p className="font-medium">{data.segunda_etapa_fim || '-'}</p>
+              <Label className="text-muted-foreground text-xs" htmlFor={`2-etapa-fim-label-${uid}`}>
+                2ª Etapa (fim)
+              </Label>
+              <p className="font-medium" id={`2-etapa-fim-label-${uid}`}>
+                {data.segunda_etapa_fim || '-'}
+              </p>
             </div>
             <div>
-              <Label className="text-muted-foreground text-xs">Tipo</Label>
-              <p className="font-medium">{data.tipo}</p>
+              <Label className="text-muted-foreground text-xs" htmlFor={`tipo-label-${uid}`}>
+                Tipo
+              </Label>
+              <p className="font-medium" id={`tipo-label-${uid}`}>
+                {data.tipo}
+              </p>
             </div>
             <div>
-              <Label className="text-muted-foreground text-xs">Status</Label>
-              <Badge>{data.status}</Badge>
+              <Label className="text-muted-foreground text-xs" htmlFor={`status-label-${uid}`}>
+                Status
+              </Label>
+              <Badge id={`status-label-${uid}`}>{data.status}</Badge>
             </div>
           </div>
         ) : (

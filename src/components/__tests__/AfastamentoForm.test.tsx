@@ -68,7 +68,7 @@ vi.mock('@/components/ui/select', () => ({
     defaultValue?: string;
     onValueChange?: (value: string) => void;
   }) => <div data-value={defaultValue}>{children}</div>,
-  SelectTrigger: ({ children }: { children?: ReactNode }) => <button>{children}</button>,
+  SelectTrigger: ({ children, id }: { children?: ReactNode; id?: string }) => <button id={id}>{children}</button>,
   SelectValue: ({ placeholder }: { children?: ReactNode; placeholder?: string }) => <span>{placeholder}</span>,
   SelectContent: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
   SelectItem: ({ children, value }: { children?: ReactNode; value?: string }) => (
@@ -110,7 +110,7 @@ vi.mock('@/components/ui/input', () => ({
 }));
 
 vi.mock('@/components/ui/label', () => ({
-  Label: ({ children }: { children?: ReactNode }) => <label>{children}</label>,
+  Label: ({ children, htmlFor }: { children?: ReactNode; htmlFor?: string }) => <label htmlFor={htmlFor}>{children}</label>,
 }));
 
 vi.mock('@/components/ui/textarea', () => ({
@@ -187,5 +187,40 @@ describe('AfastamentoForm', () => {
   it('renders CIDs Frequentes heading', () => {
     render(<AfastamentoForm onSuccess={vi.fn()} />);
     expect(screen.getByText('CIDs Frequentes')).toBeInTheDocument();
+  });
+});
+
+// QA 251 (UI-22): rótulo tem que apontar para o campo. Sem o par htmlFor/id,
+// clicar no texto do rótulo não foca o campo e o leitor de tela não anuncia.
+describe('AfastamentoForm — rótulo acessível (etapa 251)', () => {
+  const campos: Array<[string, 'input' | 'textarea' | 'button']> = [
+    ['Motivo do Afastamento', 'button'],
+    ['Data de Início', 'input'],
+    ['Data de Fim Prevista', 'input'],
+    ['Nome do Médico', 'input'],
+    ['CRM / UF', 'input'],
+    ['Observações Internas', 'textarea'],
+  ];
+
+  it.each(campos)('"%s" tem htmlFor casando com o id do campo', (rotulo, tag) => {
+    const { container } = render(<AfastamentoForm onSuccess={vi.fn()} />);
+    const label = Array.from(container.querySelectorAll('label')).find((l) => l.textContent === rotulo);
+    expect(label).toBeTruthy();
+    const htmlFor = label!.getAttribute('for');
+    expect(htmlFor).toBeTruthy();
+    const campo = container.querySelector(`${tag}#${CSS.escape(htmlFor!)}`);
+    expect(campo).toBeTruthy();
+  });
+
+  it('não gera id repetido quando o formulário aparece duas vezes na tela', () => {
+    const { container } = render(
+      <>
+        <AfastamentoForm onSuccess={vi.fn()} />
+        <AfastamentoForm onSuccess={vi.fn()} />
+      </>,
+    );
+    const ids = Array.from(container.querySelectorAll('[id^="afast-"]')).map((e) => e.id);
+    expect(ids.length).toBeGreaterThan(0);
+    expect(new Set(ids).size).toBe(ids.length);
   });
 });

@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -293,6 +293,7 @@ function exportCSV(title: string, rows: Record<string, unknown>[], columns: stri
 }
 
 export default function RelatoriosPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const [generating, setGenerating] = useState<string | null>(null);
   const { exportarExcel } = useExcelExport();
@@ -529,13 +530,16 @@ export default function RelatoriosPage() {
             </DialogHeader>
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label className="font-body">Destinatário</Label>
+                <Label className="font-body" htmlFor={`destinat-rio-label-${uid}`}>
+                  Destinatário
+                </Label>
                 <Input
                   type="email"
                   placeholder="email@empresa.com"
                   value={emailTo}
                   onChange={(e) => setEmailTo(e.target.value)}
                   className="rounded-xl"
+                  id={`destinat-rio-label-${uid}`}
                 />
               </div>
               <p className="text-sm text-muted-foreground font-body">

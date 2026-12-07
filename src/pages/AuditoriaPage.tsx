@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useId } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { DataTableToolbar } from '@/components/ui/data-table-toolbar';
@@ -45,6 +45,7 @@ interface AuditLogRow {
 }
 
 export default function AuditoriaPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const [search, setSearch] = useState('');
   const [tabelaFilter, setTabelaFilter] = useState('todos');
   const [acaoFilter, setAcaoFilter] = useState('todos');
@@ -339,10 +340,16 @@ export default function AuditoriaPage() {
                 </div>
                 {selectedLog?.user_agent && (
                   <div>
-                    <Label className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1.5 block">
+                    <Label
+                      className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1.5 block"
+                      htmlFor={`user-agent-label-${uid}`}
+                    >
                       User Agent
                     </Label>
-                    <div className="text-[10px] p-2 bg-muted/30 rounded-lg text-muted-foreground font-mono break-all border border-border/20">
+                    <div
+                      className="text-[10px] p-2 bg-muted/30 rounded-lg text-muted-foreground font-mono break-all border border-border/20"
+                      id={`user-agent-label-${uid}`}
+                    >
                       {selectedLog.user_agent}
                     </div>
                   </div>

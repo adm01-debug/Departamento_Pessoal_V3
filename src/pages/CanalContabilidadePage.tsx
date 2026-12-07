@@ -373,7 +373,13 @@ export default function CanalContabilidadePage() {
                             </Button>
                           )}
                           {threadAtiva?.status !== 'arquivado' && (
-                            <Button size="sm" variant="ghost" onClick={() => mudarStatus.mutate('arquivado')}>
+                            <Button
+                              aria-label="Arquivar conversa"
+                              title="Arquivar conversa"
+                              size="sm"
+                              variant="ghost"
+                              onClick={() => mudarStatus.mutate('arquivado')}
+                            >
                               <Archive className="h-4 w-4" />
                             </Button>
                           )}

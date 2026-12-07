@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -19,6 +19,7 @@ import { toast } from 'sonner';
 import { Plus, MapPin, Fingerprint, LogIn, LogOut } from 'lucide-react';
 
 export default function ControleAcessoPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -111,12 +112,12 @@ export default function ControleAcessoPage() {
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label>Colaborador</Label>
+                  <Label htmlFor={`colaborador-label-${uid}`}>Colaborador</Label>
                   <Select
                     value={form.colaborador_id}
                     onValueChange={(v) => setForm((p) => ({ ...p, colaborador_id: v }))}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id={`colaborador-label-${uid}`}>
                       <SelectValue placeholder="Selecione" />
                     </SelectTrigger>
                     <SelectContent>
@@ -130,9 +131,9 @@ export default function ControleAcessoPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label>Tipo</Label>
+                    <Label htmlFor={`tipo-label-${uid}`}>Tipo</Label>
                     <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v }))}>
-                      <SelectTrigger>
+                      <SelectTrigger id={`tipo-label-${uid}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -142,9 +143,9 @@ export default function ControleAcessoPage() {
                     </Select>
                   </div>
                   <div>
-                    <Label>Método</Label>
+                    <Label htmlFor={`m-todo-label-${uid}`}>Método</Label>
                     <Select value={form.metodo} onValueChange={(v) => setForm((p) => ({ ...p, metodo: v }))}>
-                      <SelectTrigger>
+                      <SelectTrigger id={`m-todo-label-${uid}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -159,19 +160,21 @@ export default function ControleAcessoPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-4">
                   <div>
-                    <Label>Local</Label>
+                    <Label htmlFor={`local-label-${uid}`}>Local</Label>
                     <Input
                       value={form.local}
                       onChange={(e) => setForm((p) => ({ ...p, local: e.target.value }))}
                       placeholder="Ex: Sede"
+                      id={`local-label-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label>Área</Label>
+                    <Label htmlFor={`rea-label-${uid}`}>Área</Label>
                     <Input
                       value={form.area}
                       onChange={(e) => setForm((p) => ({ ...p, area: e.target.value }))}
                       placeholder="Ex: Recepção"
+                      id={`rea-label-${uid}`}
                     />
                   </div>
                 </div>

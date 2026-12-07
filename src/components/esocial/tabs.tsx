@@ -1,3 +1,4 @@
+import { useId, useState } from 'react';
 /**
  * Sub-componentes de abas do ESocialPage.
  *
@@ -5,7 +6,6 @@
  * reduzir tamanho, isolar responsabilidades e permitir testes/reuso.
  * Nenhuma lógica alterada — apenas movimentação estrutural.
  */
-import { useId, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';

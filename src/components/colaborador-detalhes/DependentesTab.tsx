@@ -190,7 +190,12 @@ export function DependentesTab({ colaboradorId }: { colaboradorId: string }) {
                   <TableCell>
                     <ConfirmDialog
                       trigger={
-                        <Button variant="ghost" size="sm" aria-label="Excluir dependente">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          aria-label={`Excluir dependente ${d.nome || ''}`.trim()}
+                          title="Excluir dependente"
+                        >
                           <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
                       }

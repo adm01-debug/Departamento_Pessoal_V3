@@ -57,6 +57,7 @@ const emptyForm = {
 };
 
 export default function RubricasPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const idCampo1 = useId();
   const idCampo2 = useId();
   const idCampo3 = useId();
@@ -259,7 +260,9 @@ export default function RubricasPage() {
                     </Select>
                   </div>
                   <div className="space-y-3 p-3 bg-muted/30 rounded-xl">
-                    <Label className="font-body text-xs text-muted-foreground">Incidências</Label>
+                    <Label className="font-body text-xs text-muted-foreground" htmlFor={`incid-ncias-${uid}`}>
+                      Incidências
+                    </Label>
                     <div className="flex items-center justify-between">
                       <Label htmlFor={idCampo4} className="font-body text-sm">
                         Incide INSS

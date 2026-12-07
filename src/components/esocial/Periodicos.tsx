@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent } from '@/components/ui/card';
@@ -9,6 +10,7 @@ type DmDev = { ideDmDev?: string; infoPerApur?: { ideEstabLot?: { detVerbas?: De
 type InfoPgto = { dtPgto?: string; tpPgto?: string };
 
 export function S1200Remuneracao({ dados }: { dados: Record<string, unknown> }) {
+  const uid = useId().replace(/:/g, ''); // QA 254 (UI-22)
   const pii = usePiiMask();
   const dmDev = (dados.dmDev || []) as DmDev[];
   const formatCurrency = (val: number) => {
@@ -22,8 +24,15 @@ export function S1200Remuneracao({ dados }: { dados: Record<string, unknown> }) 
           <CardContent className="p-3 flex items-center gap-3">
             <User className="h-4 w-4 text-primary" />
             <div>
-              <Label className="text-[9px] uppercase text-muted-foreground font-bold">Trabalhador</Label>
-              <p className="text-xs font-bold">CPF: {pii.cpf(dados.cpfTrab as string | undefined)}</p>
+              <Label
+                className="text-[9px] uppercase text-muted-foreground font-bold"
+                htmlFor={`trabalhador-label-${uid}`}
+              >
+                Trabalhador
+              </Label>
+              <p className="text-xs font-bold" id={`trabalhador-label-${uid}`}>
+                CPF: {pii.cpf(dados.cpfTrab as string | undefined)}
+              </p>
             </div>
           </CardContent>
         </Card>
@@ -31,8 +40,15 @@ export function S1200Remuneracao({ dados }: { dados: Record<string, unknown> }) 
           <CardContent className="p-3 flex items-center gap-3">
             <Calendar className="h-4 w-4 text-primary" />
             <div>
-              <Label className="text-[9px] uppercase text-muted-foreground font-bold">Período Apuração</Label>
-              <p className="text-xs font-bold">{dados.perApur as string}</p>
+              <Label
+                className="text-[9px] uppercase text-muted-foreground font-bold"
+                htmlFor={`per-odo-apura-o-label-${uid}`}
+              >
+                Período Apuração
+              </Label>
+              <p className="text-xs font-bold" id={`per-odo-apura-o-label-${uid}`}>
+                {dados.perApur as string}
+              </p>
             </div>
           </CardContent>
         </Card>
@@ -79,6 +95,7 @@ export function S1200Remuneracao({ dados }: { dados: Record<string, unknown> }) 
 }
 
 export function S1210Pagamentos({ dados }: { dados: Record<string, unknown> }) {
+  const uid = useId().replace(/:/g, ''); // QA 254 (UI-22)
   const pgtos = (dados.infoPgto || []) as InfoPgto[];
 
   return (
@@ -106,8 +123,13 @@ export function S1210Pagamentos({ dados }: { dados: Record<string, unknown> }) {
                 </div>
               </div>
               <div className="flex flex-col items-end border-t sm:border-t-0 pt-2 sm:pt-0 border-dashed border-border/50">
-                <Label className="text-[9px] uppercase text-muted-foreground font-bold">Competência Tributária</Label>
-                <div className="flex items-center gap-1.5 mt-0.5">
+                <Label
+                  className="text-[9px] uppercase text-muted-foreground font-bold"
+                  htmlFor={`compet-ncia-tribut-ria-label-${uid}`}
+                >
+                  Competência Tributária
+                </Label>
+                <div className="flex items-center gap-1.5 mt-0.5" id={`compet-ncia-tribut-ria-label-${uid}`}>
                   <FileText className="h-3.5 w-3.5 text-primary" />
                   <span className="text-sm font-display font-bold text-primary">{dados.perApur as string}</span>
                 </div>

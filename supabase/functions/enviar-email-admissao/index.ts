@@ -2,6 +2,7 @@ import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { validateRequest, getCorsHeaders, createErrorResponse } from '../_shared/contract.ts';
+import { escapeHtml } from '../_shared/escape.ts';
 import { uuidPg } from '../_shared/schemas/common.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh, type AdminClient } from '../_shared/authz.ts';
@@ -9,7 +10,6 @@ import { captureException } from '../_shared/sentry.ts';
 import { sendEmailResend } from '../_shared/outboundDelivery.ts';
 import { montarLinkAdmissao, normalizarEmail, validarToken } from './admissaoLink.ts';
 import type { Database } from '../../../src/integrations/supabase/types.ts';
-import { escapeHtml } from '../_shared/escape.ts';
 
 // Envio real do link de pré-admissão por e-mail via Resend
 // (https://resend.com), pelo mesmo helper das outras edges

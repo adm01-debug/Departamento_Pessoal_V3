@@ -11,8 +11,8 @@ import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { validateTablePayload } from '@/schemas/validate';
 import { criarNotificacao } from '@/services/notificacoesService';
-import { useAuth } from '@/contexts';
 import { safeErrorMessage } from '@/utils/safeError';
+import { useAuth } from '@/contexts';
 
 interface Inconsistency {
   id: string;

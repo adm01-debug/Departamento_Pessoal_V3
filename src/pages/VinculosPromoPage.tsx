@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -18,6 +18,7 @@ import { Link, Trash2, Plus, Users, Gift, ArrowRight } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 
 export default function VinculosPromoPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({
@@ -131,9 +132,9 @@ export default function VinculosPromoPage() {
                 </DialogHeader>
                 <div className="grid gap-4 py-4">
                   <div className="grid gap-2">
-                    <Label>Selecione o Time</Label>
+                    <Label htmlFor={`selecione-o-time-label-${uid}`}>Selecione o Time</Label>
                     <Select onValueChange={(v) => setForm((p) => ({ ...p, time_id: v }))}>
-                      <SelectTrigger>
+                      <SelectTrigger id={`selecione-o-time-label-${uid}`}>
                         <SelectValue placeholder="Selecione um time" />
                       </SelectTrigger>
                       <SelectContent>
@@ -146,9 +147,9 @@ export default function VinculosPromoPage() {
                     </Select>
                   </div>
                   <div className="grid gap-2">
-                    <Label>Selecione o Brinde</Label>
+                    <Label htmlFor={`selecione-o-brinde-label-${uid}`}>Selecione o Brinde</Label>
                     <Select onValueChange={(v) => setForm((p) => ({ ...p, brinde_id: v }))}>
-                      <SelectTrigger>
+                      <SelectTrigger id={`selecione-o-brinde-label-${uid}`}>
                         <SelectValue placeholder="Selecione um brinde" />
                       </SelectTrigger>
                       <SelectContent>
@@ -161,11 +162,12 @@ export default function VinculosPromoPage() {
                     </Select>
                   </div>
                   <div className="grid gap-2">
-                    <Label>Quantidade Alocada</Label>
+                    <Label htmlFor={`quantidade-alocada-label-${uid}`}>Quantidade Alocada</Label>
                     <Input
                       type="number"
                       value={form.quantidade}
                       onChange={(e) => setForm((p) => ({ ...p, quantidade: parseInt(e.target.value) || 0 }))}
+                      id={`quantidade-alocada-label-${uid}`}
                     />
                   </div>
                 </div>
