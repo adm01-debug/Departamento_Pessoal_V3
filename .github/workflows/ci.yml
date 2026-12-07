@@ -199,6 +199,52 @@ jobs:
             ' >> "$GITHUB_STEP_SUMMARY"
           fi
 
+  edge-integration:
+    name: Edge Functions (integração, pós-merge)
+    # QA-275: os 12 testes que dependem de credencial (`e2e_concorrencia`,
+    # `e2e_idempotencia`, `e2e_assinatura`, `external-db-bridge/timeout`) só
+    # podem rodar contra um projeto no ar. Eles ficam fora do gate de PR porque
+    # precisam de escrita; aqui, no SHA já integrado em `main`, rodam contra o
+    # projeto de TESTE — nunca o canônico.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.x
+      - name: Cache de módulos Deno (W36)
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.cache/deno
+          key: deno-${{ runner.os }}-${{ hashFiles('deno.lock') }}
+          restore-keys: deno-${{ runner.os }}-
+      - name: Testes de integração das Edge Functions
+        # QA-275: skip invisível é o problema — o job reprova se algum teste for
+        # pulado por falta de variável, em vez de terminar verde com 0 execuções.
+        env:
+          RUN_LOCAL_EDGE_TESTS: '1'
+          E2E_SUPABASE_URL: ${{ vars.RLS_TEST_SUPABASE_URL }}
+          E2E_ANON_KEY: ${{ secrets.RLS_TEST_ANON_KEY }}
+          E2E_JWT: ${{ secrets.RLS_TEST_JWT }}
+          E2E_EMPRESA_ID: ${{ vars.RLS_TEST_EMPRESA_ID }}
+          E2E_COLABORADOR_ID: ${{ vars.RLS_TEST_COLABORADOR_ID }}
+          E2E_FOLHA_ID: ${{ vars.RLS_TEST_FOLHA_ID }}
+          E2E_PONTO_HASH_SECRET: ${{ secrets.RLS_TEST_PONTO_HASH_SECRET }}
+          BRIDGE_URL: ${{ vars.RLS_TEST_BRIDGE_URL }}
+        run: |
+          set -o pipefail
+          deno test --allow-env --allow-read --allow-net --frozen --node-modules-dir=false \
+            supabase/functions/ supabase/tests/ 2>&1 | tee /tmp/edge.log
+          if grep -qE 'ignored: [1-9]' /tmp/edge.log; then
+            echo "::error::Há testes de integração pulados — falta variável de E2E_* ou BRIDGE_URL nos secrets/vars do repositório."
+            grep -E 'ignored \(' /tmp/edge.log | head -20
+            exit 1
+          fi
+
   rls-live:
     name: RLS live (pós-merge, não bloqueante)
     # E41: smoke real contra o banco canônico, isolado do gate de PR. Roda só
@@ -413,6 +459,19 @@ jobs:
         # `serve()` de topo das funções abre a porta e os contract_test do
         # webhook falam com localhost). Sem eles esses arquivos morriam com
         # NotCapable e derrubavam o job por motivo de permissão, não de código.
+        # QA-275: os testes que exigem credencial (`e2e_*.test.ts`,
+        # `external-db-bridge/timeout.test.ts`) apontam de propósito para o
+        # projeto de TESTE, nunca para o canônico: um `E2E_FOLHA_ID` real aqui
+        # fecharia a folha de uma empresa de verdade a partir de um PR.
+        env:
+          E2E_SUPABASE_URL: ${{ vars.RLS_TEST_SUPABASE_URL }}
+          E2E_ANON_KEY: ${{ secrets.RLS_TEST_ANON_KEY }}
+          E2E_JWT: ${{ secrets.RLS_TEST_JWT }}
+          E2E_EMPRESA_ID: ${{ vars.RLS_TEST_EMPRESA_ID }}
+          E2E_COLABORADOR_ID: ${{ vars.RLS_TEST_COLABORADOR_ID }}
+          E2E_FOLHA_ID: ${{ vars.RLS_TEST_FOLHA_ID }}
+          E2E_PONTO_HASH_SECRET: ${{ secrets.RLS_TEST_PONTO_HASH_SECRET }}
+          BRIDGE_URL: ${{ vars.RLS_TEST_BRIDGE_URL }}
         run: deno test --allow-env --allow-read --allow-net --frozen --node-modules-dir=false supabase/functions/
       - name: Sem mudanças em supabase/functions/** — sucesso explícito
         if: github.event_name == 'pull_request' && needs.changes.outputs.edge != 'true'
