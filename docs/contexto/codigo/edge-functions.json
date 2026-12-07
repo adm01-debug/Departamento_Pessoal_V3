@@ -258,7 +258,7 @@
    "nome": "alertas-dp",
    "entrada": "supabase/functions/alertas-dp/index.ts",
    "arquivos": 2,
-   "linhas": 538,
+   "linhas": 539,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -1992,8 +1992,8 @@
   {
    "nome": "integracao",
    "entrada": "supabase/functions/integracao/index.ts",
-   "arquivos": 2,
-   "linhas": 188,
+   "arquivos": 3,
+   "linhas": 209,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2650,8 +2650,8 @@
   {
    "nome": "sincronizar-bitrix",
    "entrada": "supabase/functions/sincronizar-bitrix/index.ts",
-   "arquivos": 2,
-   "linhas": 297,
+   "arquivos": 3,
+   "linhas": 319,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",

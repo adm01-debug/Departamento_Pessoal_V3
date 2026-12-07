@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3484404ebb` · branch `main` · 2026-12-07 13:18 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `a257432c25` · branch `main` · 2026-12-07 13:55 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2748,6 +2748,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `nova-escala-ocorrencias` | type=number, min=1, max=MAX_OCORRENCIAS_ESCALA | `src/components/turnos/DialogoNovaEscala.tsx` |
 | `turno-intervalo` | type=number, min=0 | `src/components/turnos/DialogoTurno.tsx` |
 | `id` | disabled=disabled, max | `src/components/ui/cep-input.tsx` |
+| `id` | disabled=disabled, max | `src/components/ui/cnpj-input.tsx` |
 | `id` | disabled=disabled, max | `src/components/ui/cpf-input.tsx` |
 | `id` | disabled=disabled | `src/components/ui/currency-input.tsx` |
 | `id` | disabled=disabled | `src/components/ui/phone-input.tsx` |
@@ -3826,7 +3827,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **CalculadoraRescisaoPage()** — `src/pages/CalculadoraRescisaoPage.tsx`
   ```
-  const idCampo16 = useId(); const idCampo1 = useId(); const idCampo2 = useId(); const idCampo3 = useId(); const idCampo4 = useId(); const idCampo5 = useId(); const idCampo6 = useId(); const idCampo7 = useId(); const idCampo8 = useId(); const idCampo9 = useId(); const idCampo10 = useId(); const idCampo11 = useId(); const idCampo12 = useId(); const idCampo13 = useId(); const idCampo14 = useId(); const idCampo15 = useId(); const { user } = useAuth(); const { empresaAtual } = useEmpresas(); const [lo …
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22) const idCampo16 = useId(); const idCampo1 = useId(); const idCampo2 = useId(); const idCampo3 = useId(); const idCampo4 = useId(); const idCampo5 = useId(); const idCampo6 = useId(); const idCampo7 = useId(); const idCampo8 = useId(); const idCampo9 = useId(); const idCampo10 = useId(); const idCampo11 = useId(); const idCampo12 = useId(); const idCampo13 = useId(); const idCampo14 = useId(); const idCampo15 = useId(); const { user } = use …
   ```
 - **formatCurrency(v: number | null)** — `src/pages/CargosPage.tsx`
   ```
@@ -5985,7 +5986,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11977 testes em 1042 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11985 testes em 1042 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6074,6 +6075,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/batidasPontoService.test.ts` | 26 | batidasPontoService.listar · returns batidas for colaborador · returns empty array when data is null · filters by colaborador_id … |
 | `src/services/__tests__/edgeFunctionsService.test.ts` | 26 | edgeFunctionsService.dispararAlertasDP · calls invoke with  · uses genericBreaker · edgeFunctionsService.enviarRelatorioEmail … |
 | `src/services/__tests__/pontoOfflineService.test.ts` | 26 | pontoOfflineService.generateIntegrityHash · returns a non-empty string · is deterministic for the same input · differs for different inputs … |
+| `src/utils/__tests__/safeError.test.ts` | 26 | safeErrorMessage · returns fallback for null/undefined error · returns custom fallback when specified · returns user-friendly message for duplicate key error … |
 | `src/components/__tests__/CNABDialog.test.tsx` | 25 | CNABDialog · renders Exportar Bancário trigger button · renders Pagamento de Salários dialog title · renders Código do Banco label … |
 | `src/components/__tests__/CriacaoFeedbackIntegracao.test.ts` | 25 | textoOuNulo · apara e converte vazio em nulo · assinaturaFeedback (identifica a TENTATIVA) · é estável e ignora a ordem das chaves … |
 | `src/components/pesquisas/__tests__/CardPesquisa.test.tsx` | 25 | CardPesquisa — barra de adesão em degradê lime → verde · pinta o preenchimento com  · não voltou ao degradê chapado lime → lime ( · fecha o degradê no próprio raio da pílula ( … |
@@ -6133,7 +6135,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/trainingImages/__tests__/guardrails.test.ts` | 20 | nenhuma conexão com a OpenAI nesta fase · não há endpoint, SDK ou chave da OpenAI no código do frontend · não há chamada de rede no módulo de provedor nem no serviço de solicitação · .env.example expõe apenas a flag de LEITURA, nunca uma chave de cliente … |
 | `src/services/trainingImages/__tests__/openaiProvider.test.ts` | 20 | configuração e chave · sem chave não se declara configurado e não chama fetch · recusa parâmetros fora do contrato antes de qualquer chamada · requisição e resposta … |
 | `src/utils/__tests__/pontoGeofencing.test.ts` | 20 | pontoGeofencing · distância e situação · mede a distância com a mesma fórmula do registro de ponto · descarta registros sem coordenada válida e recalcula a situação pelo raio atual · normaliza hora, iniciais e origem para os rótulos da tela … |
-| `src/utils/__tests__/safeError.test.ts` | 20 | safeErrorMessage · returns fallback for null/undefined error · returns custom fallback when specified · returns user-friendly message for duplicate key error … |
 | `src/calculators/__tests__/folhaCompleta.test.ts` | 19 | calcularFolhaCompleta · returns all top-level keys · proventos.totalProventos equals salarioBase when no extras · proventos.salarioBase is the original base … |
 | `src/components/__tests__/FeriasForm.test.tsx` | 19 | FeriasForm · não renderiza quando fechado · lista só colaboradores não desligados · envia a solicitação com datas e valores calculados e fecha o diálogo … |
 | `src/components/__tests__/PendenciasAprovacao.test.tsx` | 19 | fila de aprovação — controles padronizados por vínculo · registro REAL com vínculo provado: Ver, Devolver e Aprovar habilitados (nesta ordem) · registro REAL SEM o vínculo: os controles continuam VISÍVEIS, porém desabilitados · registro REAL com vínculo não avaliável ( … |
@@ -6181,6 +6182,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `supabase/functions/calcular-rescisao/motor.test.ts` | 17 | sem justa causa: multa FGTS fora do líquido (GRRF) · aviso proporcional Lei 12.506: 6 anos → 48 dias · termino_contrato empregador → indenização art. 479 (50% dos dias restantes) · termino_contrato empregado → indenização art. 480 nos descontos, sem multa … |
 | `supabase/functions/ingest-ponto-rep/logica.test.ts` | 17 | vincula por CPF mesmo com formatação diferente · CPF sem zero à esquerda casa com CPF completo · sem CPF cai para PIS e depois matrícula · chave ambígua não vincula e não tenta a próxima … |
 | `src/calculators/__tests__/trabalhista-base.test.ts` | 16 | calcularHorasExtras (trabalhista-base) · returns 0 for 0 hours · returns 0 for negative hours · 50% adicional: 1 hour = (salary/jornada) * 1.5 … |
+| `src/components/__tests__/AfastamentoForm.test.tsx` | 16 | AfastamentoForm · renders Colaborador label · renders Motivo do Afastamento label · renders Data de Início label … |
 | `src/components/__tests__/TooltipGraficoRegua.test.tsx` | 16 | tooltip dos gráficos — posição direta, entrada só por opacidade · o componente compartilhado desliga a animação de posição do Recharts · as props do gráfico continuam chegando ao Recharts (nada é engolido) · conteúdo próprio do gráfico continua sendo usado, sem troca silenciosa … |
 | `src/components/colaborador-detalhes/__tests__/EditarJornadaDialog.test.tsx` | 16 | EditarJornadaDialog — escala do dia · não renderiza a seção de escala sem colaboradorId · mostra carregando antes da escala do dia chegar · em falha de consulta mostra erro honesto, não  … |
 | `src/components/colaboradores/__tests__/RecontratarColaboradorDialog.test.tsx` | 16 | RecontratarColaboradorDialog · mostra skeleton enquanto o resumo de vínculos carrega · não inventa  · mostra estado vazio honesto quando não há vínculo anterior … |
@@ -6210,7 +6212,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/consignadoService.test.ts` | 15 | consignadoService · lista os consignados da empresa com o nome do colaborador · colaborador sem nome não esconde o contrato · propaga erro de leitura em vez de devolver lista vazia … |
 | `src/services/__tests__/documentosTecnicosService.test.ts` | 15 | documentosTecnicosService · lista OS da empresa, mais recentes primeiro · lista LTCAT da empresa · propaga erro de leitura em vez de devolver lista vazia … |
 | `src/utils/__tests__/sanitizeHtml.test.ts` | 15 | sanitizeHtml — baseline hardened profile · strips <script> entirely · preserves safe anchors (http, mailto, tel, hash) · forces rel= … |
-| `src/components/__tests__/AfastamentoForm.test.tsx` | 14 | AfastamentoForm · renders Colaborador label · renders Motivo do Afastamento label · renders Data de Início label … |
 | `src/components/__tests__/AlertasPreditivosWidget.test.tsx` | 14 | AlertasPreditivosWidget · nega a análise para quem não é RH nem admin · libera para admin mesmo sem o papel de rh · pede uma empresa específica quando está no modo consolidado … |
 | `src/components/__tests__/BancoHorasCabecalho.test.tsx` | 14 | cabeçalho de Banco de Horas — Exportar em lime · é a única ação preenchida: lime, texto escuro e ícone herdando a cor · hover realça o lime (token oficial) e acende o halo discreto; pressão reduz 2% · continua chamando a exportação da página … |
 | `src/components/__tests__/CampaignWizard.test.tsx` | 14 | CampaignWizard · renders dialog title · renders dialog description · renders Nome da Campanha label on step 1 … |
@@ -6666,4 +6667,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1381 linhas — lista completa em `context.json` | |
+| … +1383 linhas — lista completa em `context.json` | |

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3484404ebb51f45b1fdc01c6d6fe181802f1b416",
+  "commit": "a257432c25d06742fd52dab3b3717d67ab2b890c",
   "branch": "main",
-  "data_commit": "2026-12-07T10:15:46-03:00",
+  "data_commit": "2026-12-07T10:53:54-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "a257432",
+    "data": "2026-12-07",
+    "assunto": "fix: resgata o lote de acessibilidade da onda 7 (etapas 251, 253 e 259) (#1134)"
+   },
    {
     "sha": "3484404",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "43b53d3",
     "data": "2026-12-07",
     "assunto": "fix: liga rótulo e campo na ficha do colaborador (etapa 254c) (#1067)"
-   },
-   {
-    "sha": "ba66a55",
-    "data": "2026-12-07",
-    "assunto": "fix: liga rótulo e campo nas abas de configurações (etapa 254a) (#1065)"
    }
   ],
-  "arquivos_mudados_7d": 1401,
+  "arquivos_mudados_7d": 1423,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 466
+    "mudancas": 467
    },
    {
     "pasta": "src/services/__tests__",
@@ -149,11 +149,11 @@
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 124
+    "mudancas": 133
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 117
+    "mudancas": 121
    },
    {
     "pasta": "src/components/avaliacao",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 94
+    "mudancas": 96
    },
    {
     "pasta": "src/components/recrutamento",
@@ -181,15 +181,15 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 51
+    "mudancas": 52
    },
    {
     "pasta": "src/components/dashboard",
-    "mudancas": 49
+    "mudancas": 50
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "pasta": "src/components/folha",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 31
+    "mudancas": 32
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
@@ -246,6 +246,14 @@
     "mudancas": 8
    },
    {
+    "arquivo": "src/components/ponto/PontoClockRegister.tsx",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
+    "mudancas": 8
+   },
+   {
     "arquivo": "src/services/pontoOfflineService.ts",
     "mudancas": 8
    },
@@ -258,15 +266,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/ponto/PontoClockRegister.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/AvaliacaoPage.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
     "mudancas": 7
    },
    {
@@ -274,7 +274,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "src/pages/LGPDPage.tsx",
+    "mudancas": 7
+   },
+   {
     "arquivo": "src/pages/PontoKioskPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/RubricasPage.tsx",
     "mudancas": 7
    },
    {
@@ -287,14 +295,6 @@
    },
    {
     "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/hooks/useExecutiveDashboard.ts",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/index.css",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5004,
-  "arquivos_codigo": 2865,
-  "linhas_codigo": 554770,
+  "arquivos_total": 5006,
+  "arquivos_codigo": 2867,
+  "linhas_codigo": 555646,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1288,7 +1288,7 @@
   },
   "src/components": {
    "arquivos": 1293,
-   "linhas": 249415
+   "linhas": 249914
   },
   "src/constants": {
    "arquivos": 7,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 173,
-   "linhas": 58397
+   "linhas": 58686
   },
   "src/providers": {
    "arquivos": 6,
@@ -1356,7 +1356,7 @@
   },
   "src/utils": {
    "arquivos": 95,
-   "linhas": 11486
+   "linhas": 11530
   },
   "src/validators": {
    "arquivos": 1,
@@ -1367,8 +1367,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 285,
-   "linhas": 36466
+   "arquivos": 287,
+   "linhas": 36510
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1486,7 +1486,7 @@
   },
   {
    "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
-   "linhas": 1088
+   "linhas": 1089
   },
   {
    "arquivo": "src/components/avaliacao/aprovacaoGestor.ts",
@@ -1668,7 +1668,7 @@
   },
   {
    "arquivo": "src/pages/RecrutamentoPage.tsx",
-   "linha": 170,
+   "linha": 171,
    "tipo": "TODO",
    "texto": "o processo — sem esta leitura separada, filtrar o Pipeline mudava os"
   },
@@ -1904,26 +1904,7 @@
    "RUN_LIVE_RLS_TESTS",
    "SUPABASE_ANON_KEY",
    "SUPABASE_PUBLISHABLE_KEY",
-   "SUPABASE_URL",
-   "VITE_ADMISSOES_MOCK",
-   "VITE_AUDITORIA_MOCK",
-   "VITE_CALCULADORA_MOCK",
-   "VITE_COLABORADORES_MOCK",
-   "VITE_DASHBOARD_MOCK",
-   "VITE_DESEMPENHO_MOCK",
-   "VITE_DESLIGAMENTOS_MOCK",
-   "VITE_GESTAO_MOCK",
-   "VITE_HOMOLOG_ORIGEM",
-   "VITE_LAYOUT_MOCK",
-   "VITE_MOCK_TRILHA",
-   "VITE_NINEBOX_MODO_REAL",
-   "VITE_PDI_MOCK",
-   "VITE_PESQUISAS_MOCK",
-   "VITE_PONTO_MOCK",
-   "VITE_PREMIACOES_MOCK",
-   "VITE_RECRUTAMENTO_MOCK",
-   "VITE_TREINAMENTOS_MOCK",
-   "VITE_TREINAMENTOS_PREVIEW_PROGRESSO"
+   "SUPABASE_URL"
   ],
   "ciclos_de_import": 2,
   "possiveis_segredos_no_codigo": [

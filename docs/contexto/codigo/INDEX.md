@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `3484404ebb51f45b1fdc01c6d6fe181802f1b416` (2026-12-07T10:15:46-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `a257432c25d06742fd52dab3b3717d67ab2b890c` (2026-12-07T10:53:54-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2562), SQL (1456), Markdown (444), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
+- linguagens: TypeScript (2564), SQL (1456), Markdown (444), JavaScript (296), JSON (64), Shell (61), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5004 |
-| arquivos_codigo | 2865 |
-| linhas_codigo | 554770 |
+| arquivos_total | 5006 |
+| arquivos_codigo | 2867 |
+| linhas_codigo | 555646 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -387,7 +387,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - SDKs: Sentry, Supabase, react-query, zod
 - hosts mais citados: departamento-pessoal-v3.vercel.app, example.test, lovable.app, test.supabase.co, api.resend.com, unified-harmony-hub.lovable.app, api.openai.com, example.invalid, hooks.test, randomuser.me, tile.openstreetmap.org, api.deepseek.com, brasilapi.com.br, fcm.googleapis.com, frjbfeamybqsejlvmqbl.supabase.co
 - webhooks recebidos: admissao-publica, auth-gov-br, auth-login, disparo-webhooks, healthcheck, ingest-ponto-rep, metrics, webhook
-- env de integração (só nomes): AI_GATEWAY_API_KEY, CRON_SECRET, DEEPSEEK_API_KEY, E2E_PONTO_HASH_SECRET, GOVBR_CLIENT_ID, GOVBR_CLIENT_SECRET, METABASE_SECRET_KEY, OPENAI_API_KEY, POINT_COLLECTOR_SECRET, PONTO_HASH_SECRET, REPORT_SCHEDULER_SECRET, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE, SLACK_WEBHOOK_URL, TRAINING_IMAGE_DISPATCH_SECRET, TURNSTILE_SECRET_KEY, VITE_AUTH_GOOGLE_ENABLED, VITE_SENTRY_DSN, VITE_SENTRY_ORG, VITE_SENTRY_PROJECT, VITE_SENTRY_RELEASE, WEBHOOK_DISPATCH_KEY, WEBHOOK_REQUIRE_TIMESTAMP, WEBHOOK_SECRET
+- env de integração (só nomes): AI_GATEWAY_API_KEY, CRON_SECRET, DEEPSEEK_API_KEY, E2E_PONTO_HASH_SECRET, GOVBR_CLIENT_ID, GOVBR_CLIENT_SECRET, METABASE_SECRET_KEY, OPENAI_API_KEY, POINT_COLLECTOR_SECRET, PONTO_HASH_SECRET, REPORT_SCHEDULER_SECRET, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE, SLACK_WEBHOOK_URL, TRAINING_IMAGE_DISPATCH_SECRET, TURNSTILE_SECRET_KEY, VITE_AUTH_GOOGLE_ENABLED, VITE_METABASE_SECRET_KEY, VITE_SENTRY_DSN, VITE_SENTRY_ORG, VITE_SENTRY_PROJECT, VITE_SENTRY_RELEASE, WEBHOOK_DISPATCH_KEY, WEBHOOK_REQUIRE_TIMESTAMP, WEBHOOK_SECRET
 
 ## Permissões / papéis
 - papéis no código: dialog (65), tablist (36), alert (32), rh (32), status (28), admin (22), user (22), gestor (17), combobox (16), group (16), progressbar (10), tab (10), row (8), rowgroup (7), menuitem (6), option (6), alertdialog (5), switch (5), table (5), list (4), service_role (4), tooltip (4), cell (3), columnheader (3), img (3), system (3), tabpanel (3), assistant (2), checkbox (2), grid (2), listitem (2), agent (1), anon (1), authenticated (1), banner (1), button (1), ci_auditor (1), colaborador (1), coordenador (1), heading (1), main (1), radio (1), radiogroup (1), search (1), slider (1), sup (1), supabase_admin (1), supervisor (1)
@@ -408,19 +408,19 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes_orfaos: 22 — ex.: src/components/admissoes/ChipFiltroAuditoria.tsx, src/components/animate-ui/components/animate/tabs.tsx, src/components/calculadoraRescisao/FormularioRescisao.tsx
 - componentes_com_nome_duplicado: 23 — ex.: AlertasRHWidget, CadastroIncompletoWidget, CamposCustomizadosTab
 - scripts_orfaos: 0
-- env_usadas_nao_declaradas: 31 — ex.: CI, DEV, GITHUB_ACTIONS
+- env_usadas_nao_declaradas: 12 — ex.: CI, DEV, GITHUB_ACTIONS
 - ciclos_de_import: 2
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34928 nós · 78947 arestas · 3259 comunidades · grafo do commit `3484404e`
-- comunidades maiores: cn (668), button.tsx (589), vitest (515), 20260831_corrected_public.sql (492), canonical_schema.sql (480), @tanstack/react-query (462), client.ts (432), ref_node_fs (347), contract.ts (310), react (224), DetalhesAdmissaoDialog.tsx (209), ref_node_path (205)
+- 34929 nós · 78975 arestas · 3283 comunidades · grafo do commit `a257432c`
+- comunidades maiores: cn (811), button.tsx (678), useEmpresas (611), react (580), 20260831_corrected_public.sql (492), ref_node_fs (483), canonical_schema.sql (480), @tanstack/react-query (474), vitest (420), services/index.ts (328), contract.ts (266), @testing-library/user-event (192)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - .github/workflows/canonical-migrations.yml (33)
-- docs/qa/05-PROGRESSO.md (31)
+- docs/qa/05-PROGRESSO.md (32)
 - scripts/canonical-invariants.sql (16)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
 - src/integrations/supabase/types.ts (14)
@@ -431,9 +431,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/schemas/tableColumns.ts (10)
 - src/services/edgeFunctionsService.ts (10)
 - scripts/automation.config.json (8)
+- src/components/ponto/PontoClockRegister.tsx (8)
+- src/pages/CalculadoraRescisaoPage.tsx (8)
 - src/services/pontoOfflineService.ts (8)
-- .github/workflows/ci.yml (7)
-- inventario/estado/rotas.json (7)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -686,6 +686,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-07 `a257432` fix: resgata o lote de acessibilidade da onda 7 (etapas 251, 253 e 259) (#1134)
 - 2026-12-07 `3484404` feat(ponto): apuração do lote fatiada em 200 pares dia x colaborador (#1044/#1046) (#1133)
 - 2026-12-07 `2b2e546` fix: liga rótulo e campo nas telas de SST, admin, pessoas e treinamento (etapa 253) (#1132)
 - 2026-12-07 `9168aeb` fix(storage): registrar falha do rollback de arquivo orfao (HK-23) (#1131)
@@ -700,7 +701,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `2192abb` docs(qa-235): levantamento real de tabelas de log sem politica de retencao (#1087)
 - 2026-12-07 `11e003d` docs(banco): catalogo real de indices, FKs e duplicatas do projeto (DB-07, DB-08, TR-28) (#1083)
 - 2026-12-07 `cc2b468` docs(ocr): corrigir cabecalho que afirmava ter removido o fileUrl (EA-15) (#1082)
-- 2026-12-07 `a5047f1` chore(qa): marcar etapas 221 a 228 como concluidas no progresso (#1081)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

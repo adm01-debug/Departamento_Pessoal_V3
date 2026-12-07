@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1778,
- "arestas": 7989,
+ "nos": 1780,
+ "arestas": 7990,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -262,6 +262,7 @@
   "supabase/functions/external-db-bridge/debug-test.ts",
   "supabase/functions/gerar-guias/config.ts",
   "supabase/functions/gerar-holerite/config.ts",
+  "supabase/functions/integracao/erro_259_test.ts",
   "supabase/functions/integracao/sync_093_test.ts",
   "supabase/functions/metabase-embed/contract_test.ts",
   "supabase/functions/metricas/contract_test.ts",
@@ -269,6 +270,7 @@
   "supabase/functions/processar-ponto-offline/janelaRetroativa.ts",
   "supabase/functions/processar-ponto/config.ts",
   "supabase/functions/sincronizar-bitrix/config.ts",
+  "supabase/functions/sincronizar-bitrix/erro_259_test.ts",
   "supabase/functions/webhook/contract_test.ts",
   "supabase/functions/webhook/desfecho_083_085_test.ts",
   "supabase/functions/webhook/webhook_test.ts",

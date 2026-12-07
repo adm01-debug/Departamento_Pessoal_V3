@@ -867,11 +867,11 @@
   {
    "arquivo": "src/components/__tests__/AfastamentoForm.test.tsx",
    "tipo": "unit",
-   "linhas": 192,
+   "linhas": 227,
    "testa": [
     "src/components/afastamentos/AfastamentoForm.tsx"
    ],
-   "casos": 13
+   "casos": 15
   },
   {
    "arquivo": "src/components/__tests__/AfastamentosTab.test.tsx",
@@ -9161,11 +9161,11 @@
   {
    "arquivo": "src/utils/__tests__/safeError.test.ts",
    "tipo": "unit",
-   "linhas": 114,
+   "linhas": 153,
    "testa": [
     "src/utils/safeError.ts"
    ],
-   "casos": 18
+   "casos": 24
   },
   {
    "arquivo": "src/utils/__tests__/safeUrl.test.ts",

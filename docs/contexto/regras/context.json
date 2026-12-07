@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "3484404ebb51f45b1fdc01c6d6fe181802f1b416",
+  "sha": "a257432c25d06742fd52dab3b3717d67ab2b890c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-07 13:18 UTC",
-  "files_total": 5018,
-  "code_files": 4319,
-  "code_lines": 637795
+  "generated_at": "2026-12-07 13:55 UTC",
+  "files_total": 5020,
+  "code_files": 4321,
+  "code_lines": 638671
  },
  "version": "1.3.2",
- "facts_hash": "fb3b3f2667cc52bd",
+ "facts_hash": "7ceae0b654efeba8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,7 +389,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1456,
-   ".ts": 1284,
+   ".ts": 1286,
    ".tsx": 1278,
    ".mjs": 269,
    ".js": 15,
@@ -92686,7 +92686,7 @@
     "rpc_transitive": [
      "log_frontend_error"
     ],
-    "deps_count": 19
+    "deps_count": 20
    },
    {
     "path": "",
@@ -107538,7 +107538,7 @@
   {
    "module": "src/components",
    "files": 1293,
-   "lines": 249415,
+   "lines": 249914,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108312,7 +108312,7 @@
   {
    "module": "src/pages",
    "files": 173,
-   "lines": 58397,
+   "lines": 58686,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -109197,7 +109197,7 @@
   {
    "module": "src/utils",
    "files": 95,
-   "lines": 11486,
+   "lines": 11530,
    "tables": [
     "folha_itens",
     "rubricas_folha"
@@ -109410,8 +109410,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 285,
-   "lines": 36466,
+   "files": 287,
+   "lines": 36510,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -119653,6 +119653,11 @@
    },
    {
     "file": "src/components/ui/cep-input.tsx",
+    "field": "id",
+    "rules": "disabled=disabled, max"
+   },
+   {
+    "file": "src/components/ui/cnpj-input.tsx",
     "field": "id",
     "rules": "disabled=disabled, max"
    },
@@ -132454,6 +132459,10 @@
     "text": "1.0.0 nao envia estas chaves, e o lote dele nao pode depender das colunas"
    },
    {
+    "file": "supabase/functions/integracao/erro_259_test.ts",
+    "text": "Etapa 259 do QA: a rota nao pode devolver o texto do erro interno ao cliente."
+   },
+   {
     "file": "supabase/functions/integracao/index.ts",
     "text": "7. Ação `ping` funciona apenas para telemetria (não toca dados)."
    },
@@ -132700,6 +132709,10 @@
    {
     "file": "supabase/functions/relatorio/index.ts",
     "text": "6) Validação de janela temporal (quando aplicável)"
+   },
+   {
+    "file": "supabase/functions/sincronizar-bitrix/erro_259_test.ts",
+    "text": "Etapa 259 do QA: a rota nao pode devolver o texto do erro interno ao cliente."
    },
    {
     "file": "supabase/functions/sincronizar-bitrix/index.ts",
@@ -178600,7 +178613,7 @@
     "file": "src/pages/CalculadoraRescisaoPage.tsx",
     "name": "CalculadoraRescisaoPage",
     "params": "",
-    "body": "const idCampo16 = useId(); const idCampo1 = useId(); const idCampo2 = useId(); const idCampo3 = useId(); const idCampo4 = useId(); const idCampo5 = useId(); const idCampo6 = useId(); const idCampo7 = useId(); const idCampo8 = useId(); const idCampo9 = useId(); const idCampo10 = useId(); const idCampo11 = useId(); const idCampo12 = useId(); const idCampo13 = useId(); const idCampo14 = useId(); const idCampo15 = useId(); const { user } = useAuth(); const { empresaAtual } = useEmpresas(); const [lo …"
+    "body": "const uid = useId().replace(/:/g, ''); // QA 253 (UI-22) const idCampo16 = useId(); const idCampo1 = useId(); const idCampo2 = useId(); const idCampo3 = useId(); const idCampo4 = useId(); const idCampo5 = useId(); const idCampo6 = useId(); const idCampo7 = useId(); const idCampo8 = useId(); const idCampo9 = useId(); const idCampo10 = useId(); const idCampo11 = useId(); const idCampo12 = useId(); const idCampo13 = useId(); const idCampo14 = useId(); const idCampo15 = useId(); const { user } = use …"
    },
    {
     "file": "src/pages/CargosPage.tsx",
@@ -185409,6 +185422,14 @@
    {
     "file": "src/components/__tests__/AfastamentoForm.test.tsx",
     "name": "renders CIDs Frequentes heading"
+   },
+   {
+    "file": "src/components/__tests__/AfastamentoForm.test.tsx",
+    "name": "AfastamentoForm — rótulo acessível (etapa 251)"
+   },
+   {
+    "file": "src/components/__tests__/AfastamentoForm.test.tsx",
+    "name": "não gera id repetido quando o formulário aparece duas vezes na tela"
    },
    {
     "file": "src/components/__tests__/AfastamentoStats.test.tsx",
@@ -227853,6 +227874,30 @@
    {
     "file": "src/utils/__tests__/safeError.test.ts",
     "name": "handles non-Error objects via String()"
+   },
+   {
+    "file": "src/utils/__tests__/safeError.test.ts",
+    "name": "returns user-friendly message for CHECK constraint violation"
+   },
+   {
+    "file": "src/utils/__tests__/safeError.test.ts",
+    "name": "returns user-friendly message for not-null violation"
+   },
+   {
+    "file": "src/utils/__tests__/safeError.test.ts",
+    "name": "returns user-friendly message for foreign key violation"
+   },
+   {
+    "file": "src/utils/__tests__/safeError.test.ts",
+    "name": "returns user-friendly message for statement timeout"
+   },
+   {
+    "file": "src/utils/__tests__/safeError.test.ts",
+    "name": "returns user-friendly message for concurrency conflicts"
+   },
+   {
+    "file": "src/utils/__tests__/safeError.test.ts",
+    "name": "keeps the fallback for generic connection timeouts mentioning supabase"
    },
    {
     "file": "src/utils/__tests__/safeError.test.ts",
@@ -301210,7 +301255,7 @@
   },
   "src/components/__tests__/AfastamentoForm.test.tsx": {
    "path": "src/components/__tests__/AfastamentoForm.test.tsx",
-   "lines": 192,
+   "lines": 227,
    "is_test": true,
    "tests": [
     "AfastamentoForm",
@@ -301226,7 +301271,9 @@
     "renders Salvar Alterações button when initialData provided",
     "renders Doença option in tipo select",
     "renders Acidente de Trabalho option in tipo select",
-    "renders CIDs Frequentes heading"
+    "renders CIDs Frequentes heading",
+    "AfastamentoForm — rótulo acessível (etapa 251)",
+    "não gera id repetido quando o formulário aparece duas vezes na tela"
    ]
   },
   "src/components/__tests__/AfastamentoStats.test.tsx": {
@@ -310068,7 +310115,7 @@
   },
   "src/components/afastamentos/AfastamentoDocumentManager.tsx": {
    "path": "src/components/afastamentos/AfastamentoDocumentManager.tsx",
-   "lines": 230,
+   "lines": 236,
    "exports": [
     "function AfastamentoDocumentManager"
    ],
@@ -310106,7 +310153,7 @@
   },
   "src/components/afastamentos/AfastamentoForm.tsx": {
    "path": "src/components/afastamentos/AfastamentoForm.tsx",
-   "lines": 450,
+   "lines": 453,
    "exports": [
     "function AfastamentoForm"
    ],
@@ -314038,7 +314085,7 @@
   },
   "src/components/colaborador-detalhes/AnotacoesTab.tsx": {
    "path": "src/components/colaborador-detalhes/AnotacoesTab.tsx",
-   "lines": 137,
+   "lines": 142,
    "exports": [
     "function AnotacoesTab"
    ],
@@ -314169,7 +314216,7 @@
   },
   "src/components/colaborador-detalhes/ColaboradorDocuments.tsx": {
    "path": "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
-   "lines": 318,
+   "lines": 319,
    "exports": [
     "function ColaboradorDocuments"
    ],
@@ -314238,7 +314285,7 @@
   },
   "src/components/colaborador-detalhes/DependentesTab.tsx": {
    "path": "src/components/colaborador-detalhes/DependentesTab.tsx",
-   "lines": 212,
+   "lines": 217,
    "exports": [
     "function DependentesTab"
    ],
@@ -314332,7 +314379,7 @@
   },
   "src/components/colaborador-detalhes/EstrangeiroTab.tsx": {
    "path": "src/components/colaborador-detalhes/EstrangeiroTab.tsx",
-   "lines": 143,
+   "lines": 158,
    "exports": [
     "function EstrangeiroTab"
    ],
@@ -314343,7 +314390,7 @@
   },
   "src/components/colaborador-detalhes/ExperienciaTab.tsx": {
    "path": "src/components/colaborador-detalhes/ExperienciaTab.tsx",
-   "lines": 168,
+   "lines": 187,
    "exports": [
     "function ExperienciaTab"
    ],
@@ -314518,7 +314565,7 @@
   },
   "src/components/colaborador-detalhes/PCDTab.tsx": {
    "path": "src/components/colaborador-detalhes/PCDTab.tsx",
-   "lines": 147,
+   "lines": 160,
    "exports": [
     "function PCDTab"
    ],
@@ -314872,7 +314919,7 @@
   },
   "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx": {
    "path": "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
-   "lines": 338,
+   "lines": 339,
    "exports": [
     "function DocumentosDigitaisCard"
    ],
@@ -315112,7 +315159,7 @@
   },
   "src/components/colaborador-detalhes/historico/HistoryToolbar.tsx": {
    "path": "src/components/colaborador-detalhes/historico/HistoryToolbar.tsx",
-   "lines": 149,
+   "lines": 154,
    "exports": [
     "function HistoryToolbar"
    ]
@@ -316306,7 +316353,7 @@
   },
   "src/components/dashboard/analytics/PendenciasDetailDialog.tsx": {
    "path": "src/components/dashboard/analytics/PendenciasDetailDialog.tsx",
-   "lines": 550,
+   "lines": 554,
    "exports": [
     "type PendenciaListItem",
     "function PendenciasDetailDialog"
@@ -317878,7 +317925,7 @@
   },
   "src/components/esocial/NaoPeriodicos.tsx": {
    "path": "src/components/esocial/NaoPeriodicos.tsx",
-   "lines": 156,
+   "lines": 205,
    "exports": [
     "function S2200Admissao",
     "function S2230Afastamento"
@@ -317893,7 +317940,7 @@
   },
   "src/components/esocial/Periodicos.tsx": {
    "path": "src/components/esocial/Periodicos.tsx",
-   "lines": 128,
+   "lines": 150,
    "exports": [
     "function S1200Remuneracao",
     "function S1210Pagamentos"
@@ -317929,14 +317976,14 @@
   },
   "src/components/esocial/S2205AlteracaoCadastral.tsx": {
    "path": "src/components/esocial/S2205AlteracaoCadastral.tsx",
-   "lines": 91,
+   "lines": 118,
    "exports": [
     "function S2205AlteracaoCadastral"
    ]
   },
   "src/components/esocial/S2206AlteracaoContratual.tsx": {
    "path": "src/components/esocial/S2206AlteracaoContratual.tsx",
-   "lines": 89,
+   "lines": 116,
    "exports": [
     "function S2206AlteracaoContratual"
    ],
@@ -317950,7 +317997,7 @@
   },
   "src/components/esocial/S2210SST.tsx": {
    "path": "src/components/esocial/S2210SST.tsx",
-   "lines": 78,
+   "lines": 100,
    "exports": [
     "function S2210SST"
    ]
@@ -317964,42 +318011,42 @@
   },
   "src/components/esocial/S2299Desligamento.tsx": {
    "path": "src/components/esocial/S2299Desligamento.tsx",
-   "lines": 79,
+   "lines": 99,
    "exports": [
     "function S2299Desligamento"
    ]
   },
   "src/components/esocial/S2300TSVInicio.tsx": {
    "path": "src/components/esocial/S2300TSVInicio.tsx",
-   "lines": 67,
+   "lines": 83,
    "exports": [
     "function S2300TSVInicio"
    ]
   },
   "src/components/esocial/S2306TSVAlteracao.tsx": {
    "path": "src/components/esocial/S2306TSVAlteracao.tsx",
-   "lines": 72,
+   "lines": 90,
    "exports": [
     "function S2306TSVAlteracao"
    ]
   },
   "src/components/esocial/S2399TSVTermino.tsx": {
    "path": "src/components/esocial/S2399TSVTermino.tsx",
-   "lines": 60,
+   "lines": 82,
    "exports": [
     "function S2399TSVTermino"
    ]
   },
   "src/components/esocial/S2400CDP.tsx": {
    "path": "src/components/esocial/S2400CDP.tsx",
-   "lines": 69,
+   "lines": 87,
    "exports": [
     "function S2400CDP"
    ]
   },
   "src/components/esocial/SSTEvents.tsx": {
    "path": "src/components/esocial/SSTEvents.tsx",
-   "lines": 118,
+   "lines": 146,
    "exports": [
     "function S2220ASO",
     "function S2240AgentesNocivos"
@@ -318059,8 +318106,7 @@
    "rule_comments": [
     "Nenhuma lógica alterada — apenas movimentação estrutural.",
     "`required` do HTML não alcança os campos de data: viraram"
-   ],
-   "doc": "Sub-componentes de abas do ESocialPage. Extraídos do arquivo principal (`src/pages/ESocialPage.tsx`, 921 LOC) para reduzir tamanho, isolar responsabilidades e permitir testes/reuso. Nenhuma lógica alterada — apenas movimentação estrutural."
+   ]
   },
   "src/components/esocial/__tests__/ESocialConfigTab.certificados.test.tsx": {
    "path": "src/components/esocial/__tests__/ESocialConfigTab.certificados.test.tsx",
@@ -319348,7 +319394,7 @@
   },
   "src/components/forms/FormField.tsx": {
    "path": "src/components/forms/FormField.tsx",
-   "lines": 28,
+   "lines": 31,
    "exports": [
     "const FormField"
    ],
@@ -319366,7 +319412,7 @@
   },
   "src/components/forms/FormSelect.tsx": {
    "path": "src/components/forms/FormSelect.tsx",
-   "lines": 61,
+   "lines": 62,
    "exports": [
     "function FormSelect"
    ],
@@ -320077,7 +320123,7 @@
   },
   "src/components/layout/AppSidebar.tsx": {
    "path": "src/components/layout/AppSidebar.tsx",
-   "lines": 832,
+   "lines": 834,
    "exports": [
     "const menuGroups",
     "function AppSidebar"
@@ -320585,7 +320631,7 @@
   },
   "src/components/medidas-disciplinares/MedidasTable.tsx": {
    "path": "src/components/medidas-disciplinares/MedidasTable.tsx",
-   "lines": 430,
+   "lines": 437,
    "exports": [
     "function MedidasTable"
    ],
@@ -322243,7 +322289,7 @@
   },
   "src/components/ponto/PontoClockRegister.tsx": {
    "path": "src/components/ponto/PontoClockRegister.tsx",
-   "lines": 492,
+   "lines": 500,
    "exports": [
     "function PontoClockRegister"
    ],
@@ -326918,7 +326964,7 @@
   },
   "src/components/settings/MFASetup.tsx": {
    "path": "src/components/settings/MFASetup.tsx",
-   "lines": 430,
+   "lines": 436,
    "exports": [
     "function MFASetup"
    ],
@@ -327153,7 +327199,7 @@
   },
   "src/components/sst/GerarPgrButton.tsx": {
    "path": "src/components/sst/GerarPgrButton.tsx",
-   "lines": 142,
+   "lines": 170,
    "exports": [
     "function GerarPgrButton"
    ],
@@ -329947,7 +329993,7 @@
   },
   "src/components/ui/cnpj-input.tsx": {
    "path": "src/components/ui/cnpj-input.tsx",
-   "lines": 117,
+   "lines": 157,
    "exports": [
     "function CNPJInput"
    ],
@@ -329958,6 +330004,12 @@
     "CNPJ inválido",
     "CNPJ não encontrado",
     "Erro ao consultar CNPJ"
+   ],
+   "html_constraints": [
+    {
+     "field": "id",
+     "rules": "disabled=disabled, max"
+    }
    ],
    "calc_fns": [
     {
@@ -330088,7 +330140,7 @@
   },
   "src/components/ui/currency-input.tsx": {
    "path": "src/components/ui/currency-input.tsx",
-   "lines": 70,
+   "lines": 71,
    "exports": [
     "function CurrencyInput"
    ],
@@ -330116,7 +330168,7 @@
   },
   "src/components/ui/data-table-toolbar.tsx": {
    "path": "src/components/ui/data-table-toolbar.tsx",
-   "lines": 210,
+   "lines": 211,
    "exports": [
     "function DataTableToolbar"
    ],
@@ -330124,7 +330176,7 @@
   },
   "src/components/ui/data-table.tsx": {
    "path": "src/components/ui/data-table.tsx",
-   "lines": 89,
+   "lines": 103,
    "exports": [
     "function DataTable"
    ],
@@ -331012,7 +331064,7 @@
   },
   "src/components/workflows/NodeInspector.tsx": {
    "path": "src/components/workflows/NodeInspector.tsx",
-   "lines": 193,
+   "lines": 200,
    "exports": [
     "function NodeInspector"
    ],
@@ -343626,7 +343678,7 @@
   },
   "src/pages/AdminAsoWorkflowPage.tsx": {
    "path": "src/pages/AdminAsoWorkflowPage.tsx",
-   "lines": 390,
+   "lines": 403,
    "exports": [
     "function AdminAsoWorkflowPage"
    ],
@@ -344020,7 +344072,7 @@
   },
   "src/pages/AdminEpisFichasPage.tsx": {
    "path": "src/pages/AdminEpisFichasPage.tsx",
-   "lines": 448,
+   "lines": 453,
    "exports": [
     "function AdminEpisFichasPage"
    ],
@@ -344541,7 +344593,7 @@
   },
   "src/pages/AssinarContratoPage.tsx": {
    "path": "src/pages/AssinarContratoPage.tsx",
-   "lines": 404,
+   "lines": 395,
    "exports": [
     "function AssinarContratoPage"
    ],
@@ -344575,7 +344627,7 @@
   },
   "src/pages/AssistenteIAPage.tsx": {
    "path": "src/pages/AssistenteIAPage.tsx",
-   "lines": 279,
+   "lines": 281,
    "exports": [
     "function AssistenteIAPage"
    ],
@@ -344627,7 +344679,7 @@
   },
   "src/pages/AuditoriaPage.tsx": {
    "path": "src/pages/AuditoriaPage.tsx",
-   "lines": 364,
+   "lines": 371,
    "exports": [
     "function AuditoriaPage"
    ],
@@ -344895,7 +344947,7 @@
   },
   "src/pages/CalculadoraRescisaoPage.tsx": {
    "path": "src/pages/CalculadoraRescisaoPage.tsx",
-   "lines": 1088,
+   "lines": 1089,
    "exports": [
     "function CalculadoraRescisaoPage"
    ],
@@ -345034,7 +345086,7 @@
     {
      "name": "CalculadoraRescisaoPage",
      "params": "",
-     "body": "const idCampo16 = useId(); const idCampo1 = useId(); const idCampo2 = useId(); const idCampo3 = useId(); const idCampo4 = useId(); const idCampo5 = useId(); const idCampo6 = useId(); const idCampo7 = useId(); const idCampo8 = useId(); const idCampo9 = useId(); const idCampo10 = useId(); const idCampo11 = useId(); const idCampo12 = useId(); const idCampo13 = useId(); const idCampo14 = useId(); const idCampo15 = useId(); const { user } = useAuth(); const { empresaAtual } = useEmpresas(); const [lo …"
+     "body": "const uid = useId().replace(/:/g, ''); // QA 253 (UI-22) const idCampo16 = useId(); const idCampo1 = useId(); const idCampo2 = useId(); const idCampo3 = useId(); const idCampo4 = useId(); const idCampo5 = useId(); const idCampo6 = useId(); const idCampo7 = useId(); const idCampo8 = useId(); const idCampo9 = useId(); const idCampo10 = useId(); const idCampo11 = useId(); const idCampo12 = useId(); const idCampo13 = useId(); const idCampo14 = useId(); const idCampo15 = useId(); const { user } = use …"
     }
    ],
    "pagination": [
@@ -345043,7 +345095,7 @@
   },
   "src/pages/CanalContabilidadePage.tsx": {
    "path": "src/pages/CanalContabilidadePage.tsx",
-   "lines": 522,
+   "lines": 528,
    "exports": [
     "function CanalContabilidadePage"
    ],
@@ -345065,7 +345117,7 @@
   },
   "src/pages/CanalEticaPage.tsx": {
    "path": "src/pages/CanalEticaPage.tsx",
-   "lines": 288,
+   "lines": 293,
    "exports": [
     "function CanalEticaPage"
    ],
@@ -345125,7 +345177,7 @@
   },
   "src/pages/CentrosCustoPage.tsx": {
    "path": "src/pages/CentrosCustoPage.tsx",
-   "lines": 221,
+   "lines": 228,
    "exports": [
     "function CentrosCustoPage"
    ],
@@ -345152,7 +345204,7 @@
   },
   "src/pages/CienciaMedidaPage.tsx": {
    "path": "src/pages/CienciaMedidaPage.tsx",
-   "lines": 324,
+   "lines": 335,
    "exports": [
     "function CienciaMedidaPage"
    ],
@@ -345253,7 +345305,7 @@
   },
   "src/pages/ComunicacaoInternaPage.tsx": {
    "path": "src/pages/ComunicacaoInternaPage.tsx",
-   "lines": 601,
+   "lines": 605,
    "exports": [
     "function ComunicacaoInternaPage"
    ],
@@ -345320,7 +345372,7 @@
   },
   "src/pages/ContabilidadePage.tsx": {
    "path": "src/pages/ContabilidadePage.tsx",
-   "lines": 340,
+   "lines": 347,
    "exports": [
     "function ContabilidadePage"
    ],
@@ -345343,7 +345395,7 @@
   },
   "src/pages/ContratacaoPage.tsx": {
    "path": "src/pages/ContratacaoPage.tsx",
-   "lines": 768,
+   "lines": 770,
    "exports": [
     "function ContratacaoPage"
    ],
@@ -345485,14 +345537,14 @@
   },
   "src/pages/ContratoTemplatesPage.tsx": {
    "path": "src/pages/ContratoTemplatesPage.tsx",
-   "lines": 235,
+   "lines": 245,
    "exports": [
     "function ContratoTemplatesPage"
    ]
   },
   "src/pages/ContratosGeradosPage.tsx": {
    "path": "src/pages/ContratosGeradosPage.tsx",
-   "lines": 537,
+   "lines": 547,
    "exports": [
     "function ContratosGeradosPage"
    ],
@@ -345564,7 +345616,7 @@
   },
   "src/pages/ControleAcessoPage.tsx": {
    "path": "src/pages/ControleAcessoPage.tsx",
-   "lines": 255,
+   "lines": 258,
    "exports": [
     "function ControleAcessoPage"
    ],
@@ -345672,7 +345724,7 @@
   },
   "src/pages/DashboardExecutivoPage.tsx": {
    "path": "src/pages/DashboardExecutivoPage.tsx",
-   "lines": 824,
+   "lines": 831,
    "exports": [
     "function DashboardExecutivoPage"
    ],
@@ -346093,7 +346145,7 @@
   },
   "src/pages/DespesasPage.tsx": {
    "path": "src/pages/DespesasPage.tsx",
-   "lines": 544,
+   "lines": 554,
    "exports": [
     "function DespesasPage"
    ],
@@ -346138,7 +346190,7 @@
   },
   "src/pages/DocumentosPage.tsx": {
    "path": "src/pages/DocumentosPage.tsx",
-   "lines": 661,
+   "lines": 675,
    "exports": [
     "function DocumentosPage"
    ],
@@ -346220,7 +346272,7 @@
   },
   "src/pages/EmpresaFormPage.tsx": {
    "path": "src/pages/EmpresaFormPage.tsx",
-   "lines": 337,
+   "lines": 350,
    "exports": [
     "function EmpresaFormPage"
    ],
@@ -346371,7 +346423,7 @@
   },
   "src/pages/FeriadosPage.tsx": {
    "path": "src/pages/FeriadosPage.tsx",
-   "lines": 222,
+   "lines": 239,
    "exports": [
     "function FeriadosPage"
    ],
@@ -346382,7 +346434,7 @@
   },
   "src/pages/FeriasPage.tsx": {
    "path": "src/pages/FeriasPage.tsx",
-   "lines": 514,
+   "lines": 525,
    "exports": [
     "function FeriasPage"
    ],
@@ -346622,7 +346674,7 @@
   },
   "src/pages/GeradorDocumentosPage.tsx": {
    "path": "src/pages/GeradorDocumentosPage.tsx",
-   "lines": 465,
+   "lines": 468,
    "exports": [
     "function GeradorDocumentosPage"
    ],
@@ -346858,7 +346910,7 @@
   },
   "src/pages/LGPDPage.tsx": {
    "path": "src/pages/LGPDPage.tsx",
-   "lines": 714,
+   "lines": 722,
    "exports": [
     "function LGPDPage"
    ],
@@ -346931,7 +346983,7 @@
   },
   "src/pages/LocaisTrabalhoPage.tsx": {
    "path": "src/pages/LocaisTrabalhoPage.tsx",
-   "lines": 246,
+   "lines": 253,
    "exports": [
     "function LocaisTrabalhoPage"
    ]
@@ -346983,7 +347035,7 @@
   },
   "src/pages/LotacoesPage.tsx": {
    "path": "src/pages/LotacoesPage.tsx",
-   "lines": 223,
+   "lines": 236,
    "exports": [
     "function LotacoesPage"
    ],
@@ -347255,7 +347307,7 @@
   },
   "src/pages/NotificacoesPage.tsx": {
    "path": "src/pages/NotificacoesPage.tsx",
-   "lines": 459,
+   "lines": 461,
    "exports": [
     "function NotificacoesPage"
    ],
@@ -347301,7 +347353,7 @@
   },
   "src/pages/ObrigacoesFiscaisPage.tsx": {
    "path": "src/pages/ObrigacoesFiscaisPage.tsx",
-   "lines": 733,
+   "lines": 746,
    "exports": [
     "function ObrigacoesFiscaisPage"
    ],
@@ -347734,7 +347786,7 @@
   },
   "src/pages/PerfilPage.tsx": {
    "path": "src/pages/PerfilPage.tsx",
-   "lines": 519,
+   "lines": 533,
    "exports": [
     "function PerfilPage"
    ],
@@ -347789,7 +347841,7 @@
   },
   "src/pages/PesquisasClimaPage.tsx": {
    "path": "src/pages/PesquisasClimaPage.tsx",
-   "lines": 981,
+   "lines": 982,
    "exports": [
     "function PesquisasClimaPage"
    ],
@@ -348415,7 +348467,7 @@
   },
   "src/pages/RecrutamentoPage.tsx": {
    "path": "src/pages/RecrutamentoPage.tsx",
-   "lines": 974,
+   "lines": 987,
    "exports": [
     "function RecrutamentoPage"
    ],
@@ -348458,7 +348510,7 @@
   },
   "src/pages/RelatoriosPage.tsx": {
    "path": "src/pages/RelatoriosPage.tsx",
-   "lines": 562,
+   "lines": 566,
    "exports": [
     "function RelatoriosPage"
    ],
@@ -348591,7 +348643,7 @@
   },
   "src/pages/RubricasPage.tsx": {
    "path": "src/pages/RubricasPage.tsx",
-   "lines": 485,
+   "lines": 488,
    "exports": [
     "function RubricasPage"
    ],
@@ -348656,7 +348708,7 @@
   },
   "src/pages/SSTPage.tsx": {
    "path": "src/pages/SSTPage.tsx",
-   "lines": 309,
+   "lines": 320,
    "exports": [
     "function SSTPage"
    ],
@@ -348747,7 +348799,7 @@
   },
   "src/pages/SegurosVidaPage.tsx": {
    "path": "src/pages/SegurosVidaPage.tsx",
-   "lines": 903,
+   "lines": 905,
    "exports": [
     "function SegurosVidaPage"
    ],
@@ -348840,7 +348892,7 @@
   },
   "src/pages/SindicatosPage.tsx": {
    "path": "src/pages/SindicatosPage.tsx",
-   "lines": 232,
+   "lines": 247,
    "exports": [
     "function SindicatosPage"
    ],
@@ -348873,7 +348925,7 @@
   },
   "src/pages/TimesPage.tsx": {
    "path": "src/pages/TimesPage.tsx",
-   "lines": 197,
+   "lines": 203,
    "exports": [
     "function TimesPage"
    ],
@@ -349129,7 +349181,7 @@
   },
   "src/pages/VinculosPromoPage.tsx": {
    "path": "src/pages/VinculosPromoPage.tsx",
-   "lines": 254,
+   "lines": 256,
    "exports": [
     "function VinculosPromoPage"
    ],
@@ -349178,7 +349230,7 @@
   },
   "src/pages/WorkflowsPage.tsx": {
    "path": "src/pages/WorkflowsPage.tsx",
-   "lines": 716,
+   "lines": 732,
    "exports": [
     "function WorkflowsPage"
    ],
@@ -364698,7 +364750,7 @@
   },
   "src/utils/safeError.ts": {
    "path": "src/utils/safeError.ts",
-   "lines": 109,
+   "lines": 114,
    "exports": [
     "function safeErrorMessage"
    ],
@@ -365516,7 +365568,7 @@
   },
   "src/utils/__tests__/safeError.test.ts": {
    "path": "src/utils/__tests__/safeError.test.ts",
-   "lines": 114,
+   "lines": 153,
    "is_test": true,
    "tests": [
     "safeErrorMessage",
@@ -365535,6 +365587,12 @@
     "avisa sobre edicao concorrente em vez de deadlock detected",
     "nao deixa texto tecnico de coluna vazar pelo caminho novo",
     "handles non-Error objects via String()",
+    "returns user-friendly message for CHECK constraint violation",
+    "returns user-friendly message for not-null violation",
+    "returns user-friendly message for foreign key violation",
+    "returns user-friendly message for statement timeout",
+    "returns user-friendly message for concurrency conflicts",
+    "keeps the fallback for generic connection timeouts mentioning supabase",
     "safeErrorMessage — corpo de erro de edge function (ui-ux-desi-0004)",
     "lê a mensagem real embutida em context.body de FunctionsHttpError",
     "lê o corpo quando context.body já vem parseado",
@@ -368829,7 +368887,7 @@
   },
   "supabase/functions/alertas-dp/index.ts": {
    "path": "supabase/functions/alertas-dp/index.ts",
-   "lines": 509,
+   "lines": 510,
    "tables": [
     {
      "table": "asos",
@@ -374586,6 +374644,14 @@
     }
    ]
   },
+  "supabase/functions/integracao/erro_259_test.ts": {
+   "path": "supabase/functions/integracao/erro_259_test.ts",
+   "lines": 21,
+   "rule_comments": [
+    "Etapa 259 do QA: a rota nao pode devolver o texto do erro interno ao cliente."
+   ],
+   "doc": "Etapa 259 do QA: a rota nao pode devolver o texto do erro interno ao cliente. O teste le o codigo-fonte porque a rota exige JWT/CSRF/banco; o contrato verificado e o do retorno do `catch`."
+  },
   "supabase/functions/integracao/index.ts": {
    "path": "supabase/functions/integracao/index.ts",
    "lines": 161,
@@ -376902,6 +376968,14 @@
    "temporal": [
     "timeout: 30000,"
    ]
+  },
+  "supabase/functions/sincronizar-bitrix/erro_259_test.ts": {
+   "path": "supabase/functions/sincronizar-bitrix/erro_259_test.ts",
+   "lines": 22,
+   "rule_comments": [
+    "Etapa 259 do QA: a rota nao pode devolver o texto do erro interno ao cliente."
+   ],
+   "doc": "Etapa 259 do QA: a rota nao pode devolver o texto do erro interno ao cliente. O detalhe saneado continua indo para o Sentry, mas nao para o corpo da resposta."
   },
   "supabase/functions/sincronizar-bitrix/index.ts": {
    "path": "supabase/functions/sincronizar-bitrix/index.ts",
@@ -384136,10 +384210,107 @@
   }
  },
  "git": {
-  "sha": "3484404ebb51f45b1fdc01c6d6fe181802f1b416",
+  "sha": "a257432c25d06742fd52dab3b3717d67ab2b890c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "a257432",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix: resgata o lote de acessibilidade da onda 7 (etapas 251, 253 e 259) (#1134)",
+    "files": [
+     ".env.example",
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/__tests__/AfastamentoForm.test.tsx",
+     "src/components/afastamentos/AfastamentoDocumentManager.tsx",
+     "src/components/afastamentos/AfastamentoForm.tsx",
+     "src/components/colaborador-detalhes/AnotacoesTab.tsx",
+     "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
+     "src/components/colaborador-detalhes/DependentesTab.tsx",
+     "src/components/colaborador-detalhes/EstrangeiroTab.tsx",
+     "src/components/colaborador-detalhes/ExperienciaTab.tsx",
+     "src/components/colaborador-detalhes/PCDTab.tsx",
+     "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
+     "src/components/colaborador-detalhes/documentos/FileUploadField.tsx",
+     "src/components/colaborador-detalhes/historico/HistoryToolbar.tsx",
+     "src/components/dashboard/analytics/PendenciasDetailDialog.tsx",
+     "src/components/esocial/NaoPeriodicos.tsx",
+     "src/components/esocial/Periodicos.tsx",
+     "src/components/esocial/S2205AlteracaoCadastral.tsx",
+     "src/components/esocial/S2206AlteracaoContratual.tsx",
+     "src/components/esocial/S2210SST.tsx",
+     "src/components/esocial/S2299Desligamento.tsx",
+     "src/components/esocial/S2300TSVInicio.tsx",
+     "src/components/esocial/S2306TSVAlteracao.tsx",
+     "src/components/esocial/S2399TSVTermino.tsx",
+     "src/components/esocial/S2400CDP.tsx",
+     "src/components/esocial/SSTEvents.tsx",
+     "src/components/esocial/tabs.tsx",
+     "src/components/forms/FormField.tsx",
+     "src/components/forms/FormSelect.tsx",
+     "src/components/layout/AppSidebar.tsx",
+     "src/components/medidas-disciplinares/MedidasTable.tsx",
+     "src/components/ponto/PontoClockRegister.tsx",
+     "src/components/ponto/PontoInconsistencyPanel.tsx",
+     "src/components/settings/BeneficiosSettingsTab.tsx",
+     "src/components/settings/EmpresaSettingsTab.tsx",
+     "src/components/settings/MFASetup.tsx",
+     "src/components/sst/GerarPgrButton.tsx",
+     "src/components/ui/cnpj-input.tsx",
+     "src/components/ui/currency-input.tsx",
+     "src/components/ui/data-table-toolbar.tsx",
+     "src/components/ui/data-table.tsx",
+     "src/components/workflows/NodeInspector.tsx",
+     "src/hooks/ferias/useGerarComunicadoColetivas.ts",
+     "src/pages/AdminAsoWorkflowPage.tsx",
+     "src/pages/AdminEpisFichasPage.tsx",
+     "src/pages/AssinarContratoPage.tsx",
+     "src/pages/AssistenteIAPage.tsx",
+     "src/pages/AuditoriaPage.tsx",
+     "src/pages/CalculadoraRescisaoPage.tsx",
+     "src/pages/CanalContabilidadePage.tsx",
+     "src/pages/CanalEticaPage.tsx",
+     "src/pages/CentrosCustoPage.tsx",
+     "src/pages/CienciaMedidaPage.tsx",
+     "src/pages/ComunicacaoInternaPage.tsx",
+     "src/pages/ContabilidadePage.tsx",
+     "src/pages/ContratacaoPage.tsx",
+     "src/pages/ContratoTemplatesPage.tsx",
+     "src/pages/ContratosGeradosPage.tsx",
+     "src/pages/ControleAcessoPage.tsx",
+     "src/pages/DashboardExecutivoPage.tsx",
+     "src/pages/DespesasPage.tsx",
+     "src/pages/DocumentosPage.tsx",
+     "src/pages/EmpresaFormPage.tsx",
+     "src/pages/FeriadosPage.tsx",
+     "src/pages/FeriasPage.tsx",
+     "src/pages/GeradorDocumentosPage.tsx",
+     "src/pages/LGPDPage.tsx",
+     "src/pages/LocaisTrabalhoPage.tsx",
+     "src/pages/LotacoesPage.tsx",
+     "src/pages/NotificacoesPage.tsx",
+     "src/pages/ObrigacoesFiscaisPage.tsx",
+     "src/pages/PerfilPage.tsx",
+     "src/pages/PesquisasClimaPage.tsx",
+     "src/pages/RecrutamentoPage.tsx",
+     "src/pages/RelatoriosPage.tsx",
+     "src/pages/RubricasPage.tsx",
+     "src/pages/SSTPage.tsx",
+     "src/pages/SegurosVidaPage.tsx",
+     "src/pages/SindicatosPage.tsx",
+     "src/pages/TimesPage.tsx",
+     "src/pages/VinculosPromoPage.tsx",
+     "src/pages/WorkflowsPage.tsx",
+     "src/utils/__tests__/safeError.test.ts",
+     "src/utils/safeError.ts",
+     "supabase/functions/alertas-dp/index.ts",
+     "supabase/functions/enviar-email-admissao/index.ts",
+     "supabase/functions/integracao/erro_259_test.ts",
+     "supabase/functions/sincronizar-bitrix/erro_259_test.ts",
+     "tools/coletor-ponto-atecsoft/README.md"
+    ]
+   },
    {
     "sha": "3484404",
     "date": "2026-12-07",
@@ -384523,18 +384694,6 @@
      "supabase/functions/integracao/index.ts",
      "supabase/functions/sincronizar-bitrix/index.ts"
     ]
-   },
-   {
-    "sha": "12c533a",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(qa-256): nome acessivel nos botoes de icone nao destrutivos (#1059)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/workflows/WorkflowDesigner.tsx",
-     "src/pages/ColaboradorDetalhesPage.tsx",
-     "src/pages/PontoPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -384543,80 +384702,80 @@
     15
    ],
    [
+    "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
+    3
+   ],
+   [
+    "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
+    3
+   ],
+   [
+    "src/components/settings/BeneficiosSettingsTab.tsx",
+    3
+   ],
+   [
+    "src/pages/NotificacoesPage.tsx",
+    3
+   ],
+   [
+    "src/pages/RubricasPage.tsx",
+    3
+   ],
+   [
+    "src/pages/SegurosVidaPage.tsx",
+    3
+   ],
+   [
     "src/components/ui/command-palette.tsx",
     3
    ],
    [
-    "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
+    "src/components/afastamentos/AfastamentoForm.tsx",
     2
    ],
    [
-    "src/components/colaborador-detalhes/DocumentosPessoaisTab.tsx",
+    "src/components/colaborador-detalhes/AnotacoesTab.tsx",
     2
    ],
    [
-    "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
+    "src/components/colaborador-detalhes/DependentesTab.tsx",
     2
    ],
    [
-    "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx",
+    "src/components/colaborador-detalhes/EstrangeiroTab.tsx",
     2
    ],
    [
-    "src/pages/ConveniosPage.tsx",
+    "src/components/colaborador-detalhes/ExperienciaTab.tsx",
     2
    ],
    [
-    "src/pages/RubricasPage.tsx",
+    "src/components/colaborador-detalhes/PCDTab.tsx",
     2
    ],
    [
-    "src/pages/SegurosVidaPage.tsx",
+    "src/components/colaborador-detalhes/documentos/FileUploadField.tsx",
     2
    ],
    [
-    "src/pages/NotificacoesPage.tsx",
+    "src/components/colaborador-detalhes/historico/HistoryToolbar.tsx",
     2
    ],
    [
-    "src/pages/PontoPage.tsx",
+    "src/components/esocial/tabs.tsx",
     2
    ],
    [
-    "src/components/settings/BeneficiosSettingsTab.tsx",
+    "src/components/ponto/PontoClockRegister.tsx",
     2
    ],
    [
-    "docs/agentes/banco-retencao-234-236-2026-12-07.md",
-    1
+    "src/components/settings/EmpresaSettingsTab.tsx",
+    2
    ],
    [
-    "src/services/edgeFunctionsService.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/paginar.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/paginar.ts",
-    1
-   ],
-   [
-    "supabase/functions/gerar-aej/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/gerar-afd/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/processar-ponto/fatiamento.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/processar-ponto/fatiamento.ts",
-    1
+    "src/components/settings/MFASetup.tsx",
+    2
    ]
   ]
  }

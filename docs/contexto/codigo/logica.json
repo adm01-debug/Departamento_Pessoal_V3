@@ -893,9 +893,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "usado_por_modulos": [
-    "components/ui"
+    "components/ui",
+    "pages"
    ],
    "coberto_por_testes": 1,
    "orfao": false
@@ -7216,7 +7217,7 @@
     "safeErrorMessage"
    ],
    "export_default": null,
-   "linhas": 109,
+   "linhas": 114,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

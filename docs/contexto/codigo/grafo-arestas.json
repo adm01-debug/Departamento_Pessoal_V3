@@ -7014,6 +7014,7 @@
    "src/components/ui/skeleton.tsx",
    "src/hooks/useNoReferrer.ts",
    "src/integrations/supabase/client.ts",
+   "src/lib/masks.ts",
    "src/lib/reciboAssinaturaPdf.ts",
    "src/services/loggerService.ts"
   ],
