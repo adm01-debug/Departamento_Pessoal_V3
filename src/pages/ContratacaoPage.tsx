@@ -1,6 +1,6 @@
 import { PageTitle } from '@/components/PageTitle';
 import { sanitizeContractHtml } from '@/utils/sanitizeHtml';
-import { useState, useEffect } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -49,6 +49,16 @@ const STEPS = [
 ] as const;
 
 function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInvalidToken: () => void }) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
+  const idCampo8 = useId();
+  const idCampo9 = useId();
+
   const [step, setStep] = useState(0);
   const queryClient = useQueryClient();
   const [formData, setFormData] = useState({
@@ -342,29 +352,31 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                       <div className="space-y-2 md:col-span-2">
-                        <Label className="font-bold flex items-center gap-2">
+                        <Label htmlFor={idCampo1} className="font-bold flex items-center gap-2">
                           <Fingerprint className="w-4 h-4 text-muted-foreground" /> Nome Completo
                         </Label>
                         <Input
                           value={formData.nome_completo}
                           onChange={(e) => setFormData((p) => ({ ...p, nome_completo: e.target.value }))}
                           className="h-12 rounded-xl"
+                          id={idCampo1}
                         />
                       </div>
 
                       <div className="space-y-2">
-                        <Label className="font-bold flex items-center gap-2">
+                        <Label htmlFor={idCampo2} className="font-bold flex items-center gap-2">
                           <Fingerprint className="w-4 h-4 text-muted-foreground" /> CPF
                         </Label>
                         <CPFInput
                           value={formData.cpf}
                           onChange={(v) => setFormData((p) => ({ ...p, cpf: v }))}
                           className="h-12 rounded-xl"
+                          id={idCampo2}
                         />
                       </div>
 
                       <div className="space-y-2">
-                        <Label className="font-bold flex items-center gap-2">
+                        <Label htmlFor={idCampo3} className="font-bold flex items-center gap-2">
                           <Calendar className="w-4 h-4 text-muted-foreground" /> Data de Nascimento
                         </Label>
                         <Input
@@ -372,11 +384,12 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                           value={formData.data_nascimento}
                           onChange={(e) => setFormData((p) => ({ ...p, data_nascimento: e.target.value }))}
                           className="h-12 rounded-xl"
+                          id={idCampo3}
                         />
                       </div>
 
                       <div className="space-y-2">
-                        <Label className="font-bold flex items-center gap-2">
+                        <Label htmlFor={idCampo4} className="font-bold flex items-center gap-2">
                           <Mail className="w-4 h-4 text-muted-foreground" /> E-mail
                         </Label>
                         <Input
@@ -384,23 +397,25 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                           value={formData.email}
                           onChange={(e) => setFormData((p) => ({ ...p, email: e.target.value }))}
                           className="h-12 rounded-xl"
+                          id={idCampo4}
                         />
                       </div>
 
                       <div className="space-y-2">
-                        <Label className="font-bold flex items-center gap-2">
+                        <Label htmlFor={idCampo5} className="font-bold flex items-center gap-2">
                           <Phone className="w-4 h-4 text-muted-foreground" /> Celular
                         </Label>
                         <PhoneInput
                           value={formData.telefone}
                           onChange={(v) => setFormData((p) => ({ ...p, telefone: v }))}
                           className="h-12 rounded-xl"
+                          id={idCampo5}
                         />
                       </div>
 
                       <div className="space-y-2 md:col-span-2">
                         <div className="h-px bg-slate-100 my-2" />
-                        <Label className="font-bold flex items-center gap-2">
+                        <Label htmlFor={idCampo6} className="font-bold flex items-center gap-2">
                           <MapPin className="w-4 h-4 text-muted-foreground" /> CEP para busca de Endereço
                         </Label>
                         <CEPInput
@@ -408,30 +423,44 @@ function ContratacaoWorkflow({ token, onInvalidToken }: { token: string; onInval
                           onChange={(v) => setFormData((p) => ({ ...p, cep: v }))}
                           onAddressFound={handleAddressFound}
                           className="h-12 rounded-xl"
+                          id={idCampo6}
                         />
                       </div>
 
                       {formData.logradouro && (
                         <>
                           <div className="space-y-2 md:col-span-2">
-                            <Label className="font-bold">Logradouro</Label>
-                            <Input value={formData.logradouro} readOnly className="h-12 rounded-xl bg-slate-50" />
+                            <Label htmlFor={idCampo7} className="font-bold">
+                              Logradouro
+                            </Label>
+                            <Input
+                              value={formData.logradouro}
+                              readOnly
+                              className="h-12 rounded-xl bg-slate-50"
+                              id={idCampo7}
+                            />
                           </div>
                           <div className="space-y-2">
-                            <Label className="font-bold text-primary">Número *</Label>
+                            <Label htmlFor={idCampo8} className="font-bold text-primary">
+                              Número *
+                            </Label>
                             <Input
                               value={formData.numero}
                               onChange={(e) => setFormData((p) => ({ ...p, numero: e.target.value }))}
                               placeholder="Digite o número"
                               className="h-12 rounded-xl border-primary/50"
+                              id={idCampo8}
                             />
                           </div>
                           <div className="space-y-2">
-                            <Label className="font-bold">Cidade / UF</Label>
+                            <Label htmlFor={idCampo9} className="font-bold">
+                              Cidade / UF
+                            </Label>
                             <Input
                               value={`${formData.cidade} - ${formData.uf}`}
                               readOnly
                               className="h-12 rounded-xl bg-slate-50"
+                              id={idCampo9}
                             />
                           </div>
                         </>

@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -32,6 +32,8 @@ const DIAS_SEMANA = [
 // do processar-ponto (dia_util=false = folga configurada → HE 100%). Antes
 // a grade só podia ser escrita via SQL; serviço/hook já existiam sem UI.
 function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: string }) {
+  const idCampo1 = useId();
+
   const [open, setOpen] = useState(false);
   const { data: horarios = [] } = useJornadaHorarios(open ? jornadaId : '');
   const salvarGrade = useSalvarGradeHorarios();
@@ -76,12 +78,15 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
             const l = linha(value);
             return (
               <div key={value} className="grid grid-cols-[3rem_1fr_1fr_auto] items-center gap-2">
-                <Label className="font-medium">{label}</Label>
+                <Label htmlFor={`${idCampo1}-${value}`} className="font-medium">
+                  {label}
+                </Label>
                 <Input
                   type="time"
                   value={l.entrada}
                   disabled={!l.dia_util}
                   onChange={(e) => setDraft((d) => ({ ...d, [value]: { ...linha(value), entrada: e.target.value } }))}
+                  id={`${idCampo1}-${value}`}
                 />
                 <Input
                   type="time"
@@ -113,6 +118,13 @@ function GradeJornadaDialog({ jornadaId, nome }: { jornadaId: string; nome: stri
 
 export default function JornadasPage() {
   const { jornadas, isLoading, criar, atualizar, excluir } = useJornadas();
+
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({
     nome: '',
@@ -177,17 +189,18 @@ export default function JornadasPage() {
                   </DialogHeader>
                   <div className="space-y-3">
                     <div>
-                      <Label>Nome *</Label>
+                      <Label htmlFor={idCampo2}>Nome *</Label>
                       <Input
                         value={form.nome}
                         onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
                         placeholder="E: Comercial 44h"
+                        id={idCampo2}
                       />
                     </div>
                     <div>
-                      <Label>Tipo</Label>
+                      <Label htmlFor={idCampo3}>Tipo</Label>
                       <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v }))}>
-                        <SelectTrigger>
+                        <SelectTrigger id={idCampo3}>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -200,37 +213,41 @@ export default function JornadasPage() {
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <Label>Entrada</Label>
+                        <Label htmlFor={idCampo4}>Entrada</Label>
                         <Input
                           type="time"
                           value={form.horario_entrada}
                           onChange={(e) => setForm((p) => ({ ...p, horario_entrada: e.target.value }))}
+                          id={idCampo4}
                         />
                       </div>
                       <div>
-                        <Label>Saída</Label>
+                        <Label htmlFor={idCampo5}>Saída</Label>
                         <Input
                           type="time"
                           value={form.horario_saida}
                           onChange={(e) => setForm((p) => ({ ...p, horario_saida: e.target.value }))}
+                          id={idCampo5}
                         />
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <Label>Carga Semanal (h)</Label>
+                        <Label htmlFor={idCampo6}>Carga Semanal (h)</Label>
                         <Input
                           type="number"
                           value={form.carga_horaria_semanal}
                           onChange={(e) => setForm((p) => ({ ...p, carga_horaria_semanal: e.target.value }))}
+                          id={idCampo6}
                         />
                       </div>
                       <div>
-                        <Label>Intervalo (min)</Label>
+                        <Label htmlFor={idCampo7}>Intervalo (min)</Label>
                         <Input
                           type="number"
                           value={form.intervalo_minutos}
                           onChange={(e) => setForm((p) => ({ ...p, intervalo_minutos: e.target.value }))}
+                          id={idCampo7}
                         />
                       </div>
                     </div>

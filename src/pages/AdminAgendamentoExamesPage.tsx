@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -57,6 +57,14 @@ const STATUS_EM_ABERTO = ['agendado', 'confirmado', 'reagendado'];
 type AcaoPatch = { status: 'realizado' | 'cancelado' | 'reagendado'; data_agendada?: string };
 
 export default function AdminAgendamentoExamesPage() {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [dialogOpen, setDialogOpen] = useState(false);
@@ -291,9 +299,9 @@ export default function AdminAgendamentoExamesPage() {
                 </DialogHeader>
                 <div className="grid gap-4 md:grid-cols-2">
                   <div>
-                    <Label>Colaborador *</Label>
+                    <Label htmlFor={idCampo1}>Colaborador *</Label>
                     <Select value={colaboradorId} onValueChange={setColaboradorId}>
-                      <SelectTrigger>
+                      <SelectTrigger id={idCampo1}>
                         <SelectValue placeholder="Selecione..." />
                       </SelectTrigger>
                       <SelectContent className="max-h-72">
@@ -307,9 +315,9 @@ export default function AdminAgendamentoExamesPage() {
                     </Select>
                   </div>
                   <div>
-                    <Label>Tipo de exame *</Label>
+                    <Label htmlFor={idCampo2}>Tipo de exame *</Label>
                     <Select value={tipoExame} onValueChange={setTipoExame}>
-                      <SelectTrigger>
+                      <SelectTrigger id={idCampo2}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -322,30 +330,32 @@ export default function AdminAgendamentoExamesPage() {
                     </Select>
                   </div>
                   <div>
-                    <Label>Data / hora *</Label>
+                    <Label htmlFor={idCampo3}>Data / hora *</Label>
                     <Input
                       type="datetime-local"
                       value={dataAgendada}
                       onChange={(e) => setDataAgendada(e.target.value)}
+                      id={idCampo3}
                     />
                   </div>
                   <div>
-                    <Label>Raio de busca (km)</Label>
+                    <Label htmlFor={idCampo4}>Raio de busca (km)</Label>
                     <Input
                       type="number"
                       min={1}
                       max={500}
                       value={raio}
                       onChange={(e) => setRaio(Number(e.target.value))}
+                      id={idCampo4}
                     />
                   </div>
                   <div>
-                    <Label>Latitude *</Label>
-                    <Input value={lat} onChange={(e) => setLat(e.target.value)} placeholder="-23.5505" />
+                    <Label htmlFor={idCampo5}>Latitude *</Label>
+                    <Input value={lat} onChange={(e) => setLat(e.target.value)} placeholder="-23.5505" id={idCampo5} />
                   </div>
                   <div>
-                    <Label>Longitude *</Label>
-                    <Input value={lng} onChange={(e) => setLng(e.target.value)} placeholder="-46.6333" />
+                    <Label htmlFor={idCampo6}>Longitude *</Label>
+                    <Input value={lng} onChange={(e) => setLng(e.target.value)} placeholder="-46.6333" id={idCampo6} />
                   </div>
                   <div className="md:col-span-2 flex gap-2">
                     <Button type="button" variant="outline" onClick={usarLocalizacaoAtual}>
@@ -406,8 +416,8 @@ export default function AdminAgendamentoExamesPage() {
                   )}
 
                   <div className="md:col-span-2">
-                    <Label>Observações</Label>
-                    <Input value={obs} onChange={(e) => setObs(e.target.value)} />
+                    <Label htmlFor={idCampo7}>Observações</Label>
+                    <Input value={obs} onChange={(e) => setObs(e.target.value)} id={idCampo7} />
                   </div>
                 </div>
                 <DialogFooter>
