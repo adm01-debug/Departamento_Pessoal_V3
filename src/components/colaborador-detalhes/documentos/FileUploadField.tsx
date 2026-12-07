@@ -17,6 +17,8 @@ interface FileUploadFieldProps {
    * expõe progresso real, então não simulamos percentual falso. */
   uploading?: boolean;
   className?: string;
+  /** Id do ``<input type="file">``, para o ``<Label htmlFor>`` se associar a ele. */
+  id?: string;
 }
 
 function formatSize(bytes: number): string {
@@ -39,6 +41,7 @@ export function FileUploadField({
   disabled,
   uploading,
   className,
+  id,
 }: FileUploadFieldProps) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragActive, setDragActive] = useState(false);
@@ -130,6 +133,7 @@ export function FileUploadField({
           type="file"
           accept={accept}
           className="hidden"
+          id={id}
           onChange={handleInputChange}
           disabled={disabled}
         />

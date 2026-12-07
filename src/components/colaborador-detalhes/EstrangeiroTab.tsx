@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -18,6 +18,11 @@ interface EstrangeiroData {
 }
 
 export function EstrangeiroTab({ colaboradorId }: { colaboradorId: string }) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo4 = useId();
+  const idCampo3 = useId();
+
   const { data, isLoading } = useDadosEstrangeiro(colaboradorId);
   const salvar = useSalvarDadosEstrangeiro();
   const [editing, setEditing] = useState(false);
@@ -86,22 +91,28 @@ export function EstrangeiroTab({ colaboradorId }: { colaboradorId: string }) {
           <div className="grid gap-3 max-w-md">
             {!data && <p className="text-sm text-muted-foreground mb-2">Nenhum dado cadastrado.</p>}
             <div>
-              <Label>País de Origem *</Label>
+              <Label htmlFor={idCampo1}>País de Origem *</Label>
               <Input
                 value={form.pais_origem}
                 onChange={(e) => setForm((f) => ({ ...f, pais_origem: e.target.value }))}
+                id={idCampo1}
               />
             </div>
             <div>
-              <Label>Tipo de Visto</Label>
-              <Input value={form.tipo_visto} onChange={(e) => setForm((f) => ({ ...f, tipo_visto: e.target.value }))} />
+              <Label htmlFor={idCampo2}>Tipo de Visto</Label>
+              <Input
+                value={form.tipo_visto}
+                onChange={(e) => setForm((f) => ({ ...f, tipo_visto: e.target.value }))}
+                id={idCampo2}
+              />
             </div>
             <div>
-              <Label>Data Chegada</Label>
+              <Label htmlFor={idCampo3}>Data Chegada</Label>
               <Input
                 type="date"
                 value={form.data_chegada}
                 onChange={(e) => setForm((f) => ({ ...f, data_chegada: e.target.value }))}
+                id={idCampo3}
               />
             </div>
             <div className="flex items-center gap-2">
@@ -109,8 +120,9 @@ export function EstrangeiroTab({ colaboradorId }: { colaboradorId: string }) {
                 type="checkbox"
                 checked={form.reside_brasil}
                 onChange={(e) => setForm((f) => ({ ...f, reside_brasil: e.target.checked }))}
+                id={idCampo4}
               />
-              <Label>Reside no Brasil</Label>
+              <Label htmlFor={idCampo4}>Reside no Brasil</Label>
             </div>
             <div className="flex gap-2">
               <Button onClick={handleSave} disabled={salvar.isPending}>

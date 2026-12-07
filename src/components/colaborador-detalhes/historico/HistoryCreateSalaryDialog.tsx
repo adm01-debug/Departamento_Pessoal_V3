@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -40,6 +40,11 @@ export function HistoryCreateSalaryDialog({
   onSubmit,
   isPending,
 }: HistoryCreateSalaryDialogProps) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+
   const [form, setForm] = useState({ salario_novo: '', motivo: '', data_vigencia: '', descricao: '' });
 
   const handleSubmit = async () => {
@@ -73,19 +78,20 @@ export function HistoryCreateSalaryDialog({
         </DialogHeader>
         <div className="grid gap-3">
           <div>
-            <Label>Novo Salário *</Label>
+            <Label htmlFor={idCampo1}>Novo Salário *</Label>
             <Input
               type="number"
               step="0.01"
               min="0"
               value={form.salario_novo}
               onChange={(e) => setForm((f) => ({ ...f, salario_novo: e.target.value }))}
+              id={idCampo1}
             />
           </div>
           <div>
-            <Label>Motivo *</Label>
+            <Label htmlFor={idCampo2}>Motivo *</Label>
             <Select value={form.motivo} onValueChange={(v) => setForm((f) => ({ ...f, motivo: v }))}>
-              <SelectTrigger>
+              <SelectTrigger id={idCampo2}>
                 <SelectValue placeholder="Selecione" />
               </SelectTrigger>
               <SelectContent>
@@ -98,16 +104,21 @@ export function HistoryCreateSalaryDialog({
             </Select>
           </div>
           <div>
-            <Label>Data Vigência *</Label>
+            <Label htmlFor={idCampo3}>Data Vigência *</Label>
             <Input
               type="date"
               value={form.data_vigencia}
               onChange={(e) => setForm((f) => ({ ...f, data_vigencia: e.target.value }))}
+              id={idCampo3}
             />
           </div>
           <div>
-            <Label>Descrição</Label>
-            <Textarea value={form.descricao} onChange={(e) => setForm((f) => ({ ...f, descricao: e.target.value }))} />
+            <Label htmlFor={idCampo4}>Descrição</Label>
+            <Textarea
+              value={form.descricao}
+              onChange={(e) => setForm((f) => ({ ...f, descricao: e.target.value }))}
+              id={idCampo4}
+            />
           </div>
           <div className="flex justify-end pt-1">
             <Button size="sm" className="rounded-lg px-4" onClick={handleSubmit} disabled={isPending}>
