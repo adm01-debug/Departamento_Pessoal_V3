@@ -925,7 +925,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **257** — Unificar a confirmação de exclusão no componente único, eliminando o confirm() do navegador — onda 7 — média — merge direto — depende de: 255
   - evidência:
-- [ ] **258** — Criar o mapa de mensagens de erro e aplicá-lo nos seis pontos que hoje mostram texto técnico do banco — onda 7 — média — merge direto — depende de: —
+- [x] **258** — Criar o mapa de mensagens de erro e aplicá-lo nos seis pontos que hoje mostram texto técnico do banco — onda 7 — média — merge direto — depende de: —
   - evidência:
 - [ ] **259** — Parar de devolver a mensagem interna de erro em integracao e sincronizar-bitrix — onda 7 — média — merge direto — depende de: 258
   - evidência:
