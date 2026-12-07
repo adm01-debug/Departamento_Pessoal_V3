@@ -16,6 +16,7 @@ import { AnimatedNumber } from '@/components/dashboard/AnimatedNumber';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
 import { toast } from 'sonner';
 import { currentCompetenciaLocal } from '@/utils/dateLocal';
+import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 import { DistribuirHoleritesButton } from '@/components/folha/DistribuirHoleritesButton';
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -47,20 +48,26 @@ export default function HoleritesPage() {
   } = useQuery({
     queryKey: ['holerites', empresaAtualId, mesFiltro],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('folha_itens')
-        .select(
-          `
+      // Paginado: sem range a lista parava no teto do PostgREST (1000) sem
+      // erro — o holerite do colaborador 1001 simplesmente não aparecia
+      // (etapa 247/TR-20). `id` desempata páginas; created_at não é único.
+      return lerTodasAsPaginas<HoleriteRow>(
+        (inicio, fim) =>
+          supabase
+            .from('folha_itens')
+            .select(
+              `
           *,
           folha:folhas_pagamento(competencia, tipo),
           colaborador:colaboradores(nome_completo, cpf, cargo)
         `
-        )
-        .filter('folha.competencia', 'eq', mesFiltro)
-        .order('created_at', { ascending: false });
-
-      if (error) throw error;
-      return (data as HoleriteRow[]) || [];
+            )
+            .filter('folha.competencia', 'eq', mesFiltro)
+            .order('created_at', { ascending: false })
+            .order('id')
+            .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<HoleriteRow>>,
+        'holerites',
+      );
     },
   });
 
