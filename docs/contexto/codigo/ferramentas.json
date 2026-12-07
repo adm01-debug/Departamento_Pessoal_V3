@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2558)",
+   "TypeScript (2562)",
    "SQL (1456)",
-   "Markdown (443)",
+   "Markdown (444)",
    "JavaScript (296)",
    "JSON (64)",
    "Shell (61)",
@@ -1644,7 +1644,7 @@
   },
   {
    "pasta": "docs/agentes",
-   "arquivos_md": 11
+   "arquivos_md": 12
   },
   {
    "pasta": "docs/ADR",

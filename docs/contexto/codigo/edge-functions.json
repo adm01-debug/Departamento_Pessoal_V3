@@ -57,6 +57,8 @@
   "supabase/functions/_shared/originSecurity.test.ts",
   "supabase/functions/_shared/outboundDelivery.test.ts",
   "supabase/functions/_shared/outboundDelivery.ts",
+  "supabase/functions/_shared/paginar.test.ts",
+  "supabase/functions/_shared/paginar.ts",
   "supabase/functions/_shared/rateLimit.test.ts",
   "supabase/functions/_shared/rateLimit.ts",
   "supabase/functions/_shared/registroIa.test.ts",
@@ -1543,7 +1545,7 @@
    "nome": "gerar-aej",
    "entrada": "supabase/functions/gerar-aej/index.ts",
    "arquivos": 1,
-   "linhas": 310,
+   "linhas": 318,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1570,6 +1572,7 @@
     "clientIp.ts",
     "contract.ts",
     "csrf.ts",
+    "paginar.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
@@ -1585,7 +1588,7 @@
    "nome": "gerar-afd",
    "entrada": "supabase/functions/gerar-afd/index.ts",
    "arquivos": 1,
-   "linhas": 278,
+   "linhas": 286,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1611,6 +1614,7 @@
     "clientIp.ts",
     "contract.ts",
     "csrf.ts",
+    "paginar.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
@@ -2430,8 +2434,8 @@
   {
    "nome": "processar-ponto",
    "entrada": "supabase/functions/processar-ponto/index.ts",
-   "arquivos": 4,
-   "linhas": 876,
+   "arquivos": 5,
+   "linhas": 958,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2465,6 +2469,7 @@
     "db-write.ts",
     "idempotency.ts",
     "integrityHash.ts",
+    "paginar.ts",
     "rateLimit.ts",
     "sentry.ts",
     "timestamp.ts"
@@ -2475,7 +2480,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 4
+   "testes": 5
   },
   {
    "nome": "processar-ponto-offline",

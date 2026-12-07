@@ -10207,6 +10207,7 @@
    "supabase/functions/_shared/clientIp.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/paginar.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts"
   ],
@@ -10216,6 +10217,7 @@
    "supabase/functions/_shared/clientIp.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
+   "supabase/functions/_shared/paginar.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts"
   ],
@@ -10402,10 +10404,12 @@
    "supabase/functions/_shared/db-write.ts",
    "supabase/functions/_shared/idempotency.ts",
    "supabase/functions/_shared/integrityHash.ts",
+   "supabase/functions/_shared/paginar.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts",
    "supabase/functions/_shared/timestamp.ts",
    "supabase/functions/processar-ponto/banco-horas.ts",
+   "supabase/functions/processar-ponto/fatiamento.ts",
    "supabase/functions/processar-ponto/logica.ts"
   ],
   "supabase/functions/rateLimit/index.ts": [

@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1087,
+ "total": 1089,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1039
+  "unit": 1041
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 120
+   "arquivos": 122
   },
   {
    "padrao": "e2e/",
@@ -9460,6 +9460,15 @@
    "casos": 5
   },
   {
+   "arquivo": "supabase/functions/_shared/paginar.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "supabase/functions/_shared/paginar.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/_shared/rateLimit.test.ts",
    "tipo": "unit",
    "linhas": 217,
@@ -9996,6 +10005,15 @@
    "linhas": 96,
    "testa": [],
    "casos": 3
+  },
+  {
+   "arquivo": "supabase/functions/processar-ponto/fatiamento.test.ts",
+   "tipo": "unit",
+   "linhas": 39,
+   "testa": [
+    "supabase/functions/processar-ponto/fatiamento.ts"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "supabase/functions/processar-ponto/jornada-legal.test.ts",
@@ -11008,6 +11026,7 @@
   "supabase/functions/_shared/money.ts": 1,
   "supabase/functions/_shared/ocr.ts": 1,
   "supabase/functions/_shared/outboundDelivery.ts": 1,
+  "supabase/functions/_shared/paginar.ts": 1,
   "supabase/functions/_shared/rateLimit.ts": 1,
   "supabase/functions/_shared/registroIa.ts": 1,
   "supabase/functions/_shared/resendDelivery.ts": 1,
@@ -11068,6 +11087,7 @@
   "supabase/functions/processar-agendamentos/scheduleContract.ts": 1,
   "supabase/functions/processar-ponto-offline/janelaRetroativa.ts": 1,
   "supabase/functions/processar-ponto/banco-horas.ts": 1,
+  "supabase/functions/processar-ponto/fatiamento.ts": 1,
   "supabase/functions/processar-ponto/logica.ts": 2,
   "supabase/functions/reabrir-folha/guardaReabertura.ts": 1,
   "supabase/functions/upload-certificado/certRow.ts": 1,

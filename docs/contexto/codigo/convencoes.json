@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (902)",
-   "co-localizado (*.test) (120)",
+   "co-localizado (*.test) (122)",
    "e2e/ (37)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(ponto): apuração do lote fatiada em 200 pares dia x colaborador (#1044/#1046) (#1133)",
    "fix: liga rótulo e campo nas telas de SST, admin, pessoas e treinamento (etapa 253) (#1132)",
    "fix(storage): registrar falha do rollback de arquivo orfao (HK-23) (#1131)",
    "fix(dashboard): realtime assina uma vez por tabela (HK-16) (#1130)",
-   "fix(afastamentos): historia do colaborador via useQuery evita corrida (HK-12) (#1129)",
-   "fix(colaboradores): list() pagina ate o fim em vez de cortar em 1000 (etapa 245/HK-14) (#1128)"
+   "fix(afastamentos): historia do colaborador via useQuery evita corrida (HK-12) (#1129)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

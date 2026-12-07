@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2b2e5464cdc3af8c78107bfb13bfcec0391306a0",
+  "commit": "3484404ebb51f45b1fdc01c6d6fe181802f1b416",
   "branch": "main",
-  "data_commit": "2026-12-07T10:00:33-03:00",
+  "data_commit": "2026-12-07T10:15:46-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "3484404",
+    "data": "2026-12-07",
+    "assunto": "feat(ponto): apuração do lote fatiada em 200 pares dia x colaborador (#1044/#1046) (#1133)"
+   },
    {
     "sha": "2b2e546",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "ba66a55",
     "data": "2026-12-07",
     "assunto": "fix: liga rótulo e campo nas abas de configurações (etapa 254a) (#1065)"
-   },
-   {
-    "sha": "5209efe",
-    "data": "2026-12-07",
-    "assunto": "fix(qa-252): rotulo de campo ligado ao input nas telas de dinheiro (#1063)"
    }
   ],
-  "arquivos_mudados_7d": 1396,
+  "arquivos_mudados_7d": 1401,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 88
+    "mudancas": 90
    },
    {
     "pasta": "src/components/treinamentos",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 46
+    "mudancas": 45
    },
    {
     "pasta": "src/components/folha",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 30
+    "mudancas": 31
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
@@ -239,14 +239,10 @@
    },
    {
     "arquivo": "src/services/edgeFunctionsService.ts",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "scripts/automation.config.json",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
     "mudancas": 8
    },
    {
@@ -267,6 +263,10 @@
    },
    {
     "arquivo": "src/pages/AvaliacaoPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4999,
-  "arquivos_codigo": 2861,
-  "linhas_codigo": 554519,
+  "arquivos_total": 5004,
+  "arquivos_codigo": 2865,
+  "linhas_codigo": 554770,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,10 +328,10 @@
   "tabelas": 441,
   "migrations": 1379,
   "cron_jobs": 43,
-  "testes": 1087,
+  "testes": 1089,
   "workflows": 21,
   "scripts": 296,
-  "docs_md": 443
+  "docs_md": 444
  },
  "por_pasta": {
   "capacitor.config.ts": {
@@ -1336,7 +1336,7 @@
   },
   "src/services": {
    "arquivos": 235,
-   "linhas": 49227
+   "linhas": 49252
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1367,8 +1367,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 281,
-   "linhas": 36240
+   "arquivos": 285,
+   "linhas": 36466
   },
   "supabase/tests": {
    "arquivos": 3,

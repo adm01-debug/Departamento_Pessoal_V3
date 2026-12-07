@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2b2e5464cdc3af8c78107bfb13bfcec0391306a0",
+  "sha": "3484404ebb51f45b1fdc01c6d6fe181802f1b416",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-07 13:11 UTC",
-  "files_total": 5013,
-  "code_files": 4315,
-  "code_lines": 637544
+  "generated_at": "2026-12-07 13:18 UTC",
+  "files_total": 5018,
+  "code_files": 4319,
+  "code_lines": 637795
  },
  "version": "1.3.2",
- "facts_hash": "89fc8f5819eb5bfd",
+ "facts_hash": "fb3b3f2667cc52bd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,7 +389,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1456,
-   ".ts": 1280,
+   ".ts": 1284,
    ".tsx": 1278,
    ".mjs": 269,
    ".js": 15,
@@ -108695,7 +108695,7 @@
   {
    "module": "src/services",
    "files": 235,
-   "lines": 49227,
+   "lines": 49252,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -109410,8 +109410,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 281,
-   "lines": 36240,
+   "files": 285,
+   "lines": 36466,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -109554,6 +109554,7 @@
     "monitor.ts: withMonitoring",
     "ocr.ts: OCR_DOC_TYPES, OcrDocType, OCR_FALLBACK_ERROR, OCR_CIRCUIT_ERROR, resetarBreakerOcr, estadoBreakerOcr",
     "outboundDelivery.ts: normalizarTelefone, emailEntregavel, emailsEntregaveis, ResendResult, remetenteEmail, sendEmailResend",
+    "paginar.ts: PAGINA_LEITURA, paginar",
     "rateLimit.ts: RateLimitOptions, RateLimitResult, RateLimitRpcClient, checkRateLimit, exigirBancoDePie, rateLimitResponse",
     "registroIa.ts: EnvioIa, provedorIa, registrarEnvioIa",
     "resendDelivery.ts: resendDeliveryId",
@@ -109567,8 +109568,7 @@
     "webPush.ts: RS_RECORD, b64uParaBytes, bytesParaB64u, VapidConfig, vapidDoAmbiente, gerarParVapid",
     "colaborador.ts: colaboradorSchema",
     "common.ts: uuidPg, metricasSchema, webhookSchema, healthcheckSchema, cepSchema, cnpjSchema",
-    "allowlist.ts: ALLOWLIST_EMPRESA_ENV, ALLOWLIST_CONTENT_ENV, EntradaAllowlist, ConfigAllowlist, ResultadoAllowlist, validarAllowlist",
-    "briefing.ts: PROMPT_VERSION, DESCRICAO_MAX, NOME_MAX, BriefingVisual, sanearTexto, paletaPorCategoria"
+    "allowlist.ts: ALLOWLIST_EMPRESA_ENV, ALLOWLIST_CONTENT_ENV, EntradaAllowlist, ConfigAllowlist, ResultadoAllowlist, validarAllowlist"
    ],
    "docs": [
     "index.ts: Remediação de auditoria (achado E3 / CRÍTICO): • JWT obrigatório (antes: sem autenticação alguma, service_role exposto) • Bucket restrito a uma allowlist de documentos (antes: qualquer bucket) • `fileUrl` NÃO foi removido: continua aceito, mas restrito por allowlist ao host do projeto Supabase + `/s …",
@@ -109635,6 +109635,8 @@
     "supabase/functions/_shared/originSecurity.test.ts",
     "supabase/functions/_shared/outboundDelivery.test.ts",
     "supabase/functions/_shared/outboundDelivery.ts",
+    "supabase/functions/_shared/paginar.test.ts",
+    "supabase/functions/_shared/paginar.ts",
     "supabase/functions/_shared/rateLimit.test.ts",
     "supabase/functions/_shared/rateLimit.ts",
     "supabase/functions/_shared/registroIa.test.ts",
@@ -109666,9 +109668,7 @@
     "supabase/functions/_shared/trainingImages/simulatedProvider.ts",
     "supabase/functions/_shared/trainingImages/storagePath.ts",
     "supabase/functions/_shared/trainingImages/supabaseDeps.ts",
-    "supabase/functions/_shared/trainingImages/types.ts",
-    "supabase/functions/_shared/trainingImages/uuid.ts",
-    "supabase/functions/adiantamento-salarial/index.ts"
+    "supabase/functions/_shared/trainingImages/types.ts"
    ]
   },
   {
@@ -124362,6 +124362,14 @@
     "msg": "Domínio auth falhou: ${res.status} ${body}"
    },
    {
+    "file": "src/services/edgeFunctionsService.ts",
+    "msg": "processar-ponto: lote não concluiu dentro do teto de fatias"
+   },
+   {
+    "file": "src/services/edgeFunctionsService.ts",
+    "msg": "processar-ponto: resposta vazia na retomada do lote"
+   },
+   {
     "file": "src/services/episService.ts",
     "msg": "Nenhum registro de EPI foi retornado."
    },
@@ -125128,6 +125136,10 @@
    {
     "file": "supabase/functions/_shared/inss.ts",
     "msg": "Tabela INSS não homologada para a referência ${referencia}"
+   },
+   {
+    "file": "supabase/functions/_shared/paginar.ts",
+    "msg": "${rotulo}: ${error.message ?? error.code ?? "
    },
    {
     "file": "supabase/functions/_shared/webPush.ts",
@@ -131534,6 +131546,10 @@
     "text": "`whatsapp_config_chave`, executável apenas por service_role. A coluna"
    },
    {
+    "file": "supabase/functions/_shared/paginar.ts",
+    "text": "* A consulta DEVE ser ordenada por coluna estável (`id`) junto com o `.range()`,"
+   },
+   {
     "file": "supabase/functions/_shared/rateLimit.ts",
     "text": "Helper de rate limit atômico para edge functions sensíveis."
    },
@@ -132552,6 +132568,18 @@
    {
     "file": "supabase/functions/processar-agendamentos/index.ts",
     "text": "morreram sem liberar a linha. Claim somente o que começa imediatamente;"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/index.ts",
+    "text": "tempo limite e deixando a apuração gravada pela metade sem dizer onde parou."
+   },
+   {
+    "file": "supabase/functions/processar-ponto/index.ts",
+    "text": "Agora cada invocação faz no máximo CHUNK_SIZE pares (dia, colaborador) e"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/index.ts",
+    "text": "Tetos de concorrência: `Promise.all` sem limite troca estouro de tempo por"
    },
    {
     "file": "supabase/functions/processar-ponto/index.ts",
@@ -159682,6 +159710,11 @@
     "value": "'Conferencia automatica indisponivel no momento.'"
    },
    {
+    "file": "supabase/functions/_shared/paginar.ts",
+    "name": "PAGINA_LEITURA",
+    "value": "1000"
+   },
+   {
     "file": "supabase/functions/_shared/rateLimit.ts",
     "name": "MEM_LIMIT_FRACTION",
     "value": "0.5"
@@ -160225,6 +160258,21 @@
     "file": "supabase/functions/processar-agendamentos/scheduleContract.ts",
     "name": "MAX_CATCH_UP_DELAY_MS",
     "value": "24"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/index.ts",
+    "name": "CHUNK_SIZE",
+    "value": "200"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/index.ts",
+    "name": "CONCORRENCIA_COLABORADOR",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/index.ts",
+    "name": "CONCORRENCIA_DIA",
+    "value": "2"
    },
    {
     "file": "supabase/functions/processar-ponto/index.ts",
@@ -229155,6 +229203,26 @@
     "name": "emailsEntregaveis remove não-entregáveis e preserva os válidos"
    },
    {
+    "file": "supabase/functions/_shared/paginar.test.ts",
+    "name": "paginar devolve tudo e para na página incompleta"
+   },
+   {
+    "file": "supabase/functions/_shared/paginar.test.ts",
+    "name": "paginar não perde linha quando a lista é múltipla exata da página"
+   },
+   {
+    "file": "supabase/functions/_shared/paginar.test.ts",
+    "name": "paginar devolve lista vazia sem erro quando não há linha"
+   },
+   {
+    "file": "supabase/functions/_shared/paginar.test.ts",
+    "name": "paginar estoura com rótulo quando a consulta falha"
+   },
+   {
+    "file": "supabase/functions/_shared/paginar.test.ts",
+    "name": "paginar não aceita erro silencioso na segunda página"
+   },
+   {
     "file": "supabase/functions/_shared/rateLimit.test.ts",
     "name": "permite quando abaixo do limite e insere marcador"
    },
@@ -230325,6 +230393,38 @@
    {
     "file": "supabase/functions/processar-ponto/banco-horas.test.ts",
     "name": "as três escritas de banco_horas passam por mustWrite"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/fatiamento.test.ts",
+    "name": "filaDoDia devolve tudo quando não é dia de retomada"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/fatiamento.test.ts",
+    "name": "filaDoDia devolve tudo quando não há cursor"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/fatiamento.test.ts",
+    "name": "filaDoDia retoma depois do cursor no dia de retomada"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/fatiamento.test.ts",
+    "name": "filaDoDia devolve vazio quando o cursor é o último"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/fatiamento.test.ts",
+    "name": "diaInicial usa 0 sem retomada"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/fatiamento.test.ts",
+    "name": "diaInicial resolve o deslocamento dentro do período"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/fatiamento.test.ts",
+    "name": "diaInicial ignora data fora do período"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/fatiamento.test.ts",
+    "name": "cabeProximoBloco respeita a fronteira exata"
    },
    {
     "file": "supabase/functions/processar-ponto/jornada-legal.test.ts",
@@ -354670,7 +354770,7 @@
   },
   "src/services/edgeFunctionsService.ts": {
    "path": "src/services/edgeFunctionsService.ts",
-   "lines": 675,
+   "lines": 700,
    "exports": [
     "class EdgeFunctionInvokeError",
     "function isDefinitiveIdempotencyFailure",
@@ -354685,6 +354785,10 @@
     "type BloqueioLogin",
     "type PerfilConvidavel",
     "const edgeFunctionsService"
+   ],
+   "errors": [
+    "processar-ponto: lote não concluiu dentro do teto de fatias",
+    "processar-ponto: resposta vazia na retomada do lote"
    ],
    "enums": [
     {
@@ -367349,6 +367453,38 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/_shared/paginar.test.ts": {
+   "path": "supabase/functions/_shared/paginar.test.ts",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "paginar devolve tudo e para na página incompleta",
+    "paginar não perde linha quando a lista é múltipla exata da página",
+    "paginar devolve lista vazia sem erro quando não há linha",
+    "paginar estoura com rótulo quando a consulta falha",
+    "paginar não aceita erro silencioso na segunda página"
+   ]
+  },
+  "supabase/functions/_shared/paginar.ts": {
+   "path": "supabase/functions/_shared/paginar.ts",
+   "lines": 35,
+   "exports": [
+    "const PAGINA_LEITURA",
+    "function paginar"
+   ],
+   "errors": [
+    "${rotulo}: ${error.message ?? error.code ?? "
+   ],
+   "params": [
+    {
+     "name": "PAGINA_LEITURA",
+     "value": "1000"
+    }
+   ],
+   "rule_comments": [
+    "* A consulta DEVE ser ordenada por coluna estável (`id`) junto com o `.range()`,"
+   ]
+  },
   "supabase/functions/_shared/rateLimit.test.ts": {
    "path": "supabase/functions/_shared/rateLimit.test.ts",
    "lines": 217,
@@ -373009,7 +373145,7 @@
   },
   "supabase/functions/gerar-aej/index.ts": {
    "path": "supabase/functions/gerar-aej/index.ts",
-   "lines": 310,
+   "lines": 318,
    "tables": [
     {
      "table": "pii_access_logs",
@@ -373111,7 +373247,7 @@
   },
   "supabase/functions/gerar-afd/index.ts": {
    "path": "supabase/functions/gerar-afd/index.ts",
-   "lines": 278,
+   "lines": 286,
    "tables": [
     {
      "table": "pii_access_logs",
@@ -375915,9 +376051,35 @@
    ],
    "doc": "E2E — Idempotência + integridade sobre `processar-ponto` Env: E2E_SUPABASE_URL, E2E_ANON_KEY, E2E_JWT, E2E_COLABORADOR_ID, E2E_EMPRESA_ID Opcionais: E2E_ORIGIN, E2E_CONCURRENCY (default 6), E2E_PONTO_DATA (YYYY-MM-DD)"
   },
+  "supabase/functions/processar-ponto/fatiamento.test.ts": {
+   "path": "supabase/functions/processar-ponto/fatiamento.test.ts",
+   "lines": 39,
+   "is_test": true,
+   "tests": [
+    "filaDoDia devolve tudo quando não é dia de retomada",
+    "filaDoDia devolve tudo quando não há cursor",
+    "filaDoDia retoma depois do cursor no dia de retomada",
+    "filaDoDia devolve vazio quando o cursor é o último",
+    "diaInicial usa 0 sem retomada",
+    "diaInicial resolve o deslocamento dentro do período",
+    "diaInicial ignora data fora do período",
+    "cabeProximoBloco respeita a fronteira exata"
+   ]
+  },
+  "supabase/functions/processar-ponto/fatiamento.ts": {
+   "path": "supabase/functions/processar-ponto/fatiamento.ts",
+   "lines": 31,
+   "exports": [
+    "type FilaDia",
+    "function filaDoDia",
+    "function diaInicial",
+    "function cabeProximoBloco"
+   ],
+   "doc": "QA-239 (ER-06): cálculo da fatia do lote de ponto. O laço de `index.ts` processa dia × colaborador e precisa parar em uma fronteira segura para devolver `{ dataRef, cursor }`. Manter isso aqui, puro, permite testar a retomada sem banco."
+  },
   "supabase/functions/processar-ponto/index.ts": {
    "path": "supabase/functions/processar-ponto/index.ts",
-   "lines": 629,
+   "lines": 680,
    "tables": [
     {
      "table": "escalas_trabalho",
@@ -376051,6 +376213,18 @@
    ],
    "params": [
     {
+     "name": "CHUNK_SIZE",
+     "value": "200"
+    },
+    {
+     "name": "CONCORRENCIA_COLABORADOR",
+     "value": "5"
+    },
+    {
+     "name": "CONCORRENCIA_DIA",
+     "value": "2"
+    },
+    {
      "name": "MOTIVO_AUTO",
      "value": "'Horas extras processadas automaticamente'"
     }
@@ -376103,6 +376277,9 @@
     }
    ],
    "rule_comments": [
+    "tempo limite e deixando a apuração gravada pela metade sem dizer onde parou.",
+    "Agora cada invocação faz no máximo CHUNK_SIZE pares (dia, colaborador) e",
+    "Tetos de concorrência: `Promise.all` sem limite troca estouro de tempo por",
     "(a atribuição explícita para a data é a regra mais específica — antes",
     "folga de jornada ALHEIA não pode virar HE 100% de quem tem escala",
     "sobre folga entre jornadas conflitantes; cada consulta é limit(1) com",
@@ -383959,10 +384136,28 @@
   }
  },
  "git": {
-  "sha": "2b2e5464cdc3af8c78107bfb13bfcec0391306a0",
+  "sha": "3484404ebb51f45b1fdc01c6d6fe181802f1b416",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "3484404",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "feat(ponto): apuração do lote fatiada em 200 pares dia x colaborador (#1044/#1046) (#1133)",
+    "files": [
+     "docs/agentes/banco-retencao-234-236-2026-12-07.md",
+     "docs/qa/05-PROGRESSO.md",
+     "src/services/edgeFunctionsService.ts",
+     "supabase/functions/_shared/paginar.test.ts",
+     "supabase/functions/_shared/paginar.ts",
+     "supabase/functions/gerar-aej/index.ts",
+     "supabase/functions/gerar-afd/index.ts",
+     "supabase/functions/processar-ponto/fatiamento.test.ts",
+     "supabase/functions/processar-ponto/fatiamento.ts",
+     "supabase/functions/processar-ponto/index.ts"
+    ]
+   },
    {
     "sha": "2b2e546",
     "date": "2026-12-07",
@@ -384340,26 +384535,12 @@
      "src/pages/ColaboradorDetalhesPage.tsx",
      "src/pages/PontoPage.tsx"
     ]
-   },
-   {
-    "sha": "19f5c79",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(qa-255): nome acessivel nos botoes de icone que apagam rubrica (#1058)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/pages/RubricasPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
     15
-   ],
-   [
-    "src/pages/RubricasPage.tsx",
-    3
    ],
    [
     "src/components/ui/command-palette.tsx",
@@ -384386,6 +384567,10 @@
     2
    ],
    [
+    "src/pages/RubricasPage.tsx",
+    2
+   ],
+   [
     "src/pages/SegurosVidaPage.tsx",
     2
    ],
@@ -384402,35 +384587,35 @@
     2
    ],
    [
-    "src/components/ui/cep-input.tsx",
+    "docs/agentes/banco-retencao-234-236-2026-12-07.md",
     1
    ],
    [
-    "src/components/ui/cpf-input.tsx",
+    "src/services/edgeFunctionsService.ts",
     1
    ],
    [
-    "src/pages/AdminAgendamentoExamesPage.tsx",
+    "supabase/functions/_shared/paginar.test.ts",
     1
    ],
    [
-    "src/pages/AdminAsoWorkflowPage.tsx",
+    "supabase/functions/_shared/paginar.ts",
     1
    ],
    [
-    "src/pages/AdminCatPage.tsx",
+    "supabase/functions/gerar-aej/index.ts",
     1
    ],
    [
-    "src/pages/AdminClinicasPartnersPage.tsx",
+    "supabase/functions/gerar-afd/index.ts",
     1
    ],
    [
-    "src/pages/AdminExtintoresPage.tsx",
+    "supabase/functions/processar-ponto/fatiamento.test.ts",
     1
    ],
    [
-    "src/pages/CanalContabilidadePage.tsx",
+    "supabase/functions/processar-ponto/fatiamento.ts",
     1
    ]
   ]
