@@ -16,6 +16,7 @@ import { useDocumentos } from '@/hooks';
 import { useEmpresas } from '@/hooks/useEmpresas';
 import { safeHref } from '@/utils/safeUrl';
 import { safeErrorMessage } from '@/utils/safeError';
+import { loggerService } from '@/services/loggerService';
 import { FileUploadField } from './FileUploadField';
 import { uploadDocumentFile, removeDocumentFile, resolveDocumentUrl } from '@/services/documentUploadService';
 
@@ -107,7 +108,16 @@ export function DocumentosDigitaisCard({ colaboradorId }: { colaboradorId: strin
     } catch (e) {
       setUploading(false);
       // Arquivo subiu e a linha nao entrou: sem rollback o objeto fica orfao.
-      if (enviado) await removeDocumentFile(BUCKET, enviado.storage_path).catch(() => {});
+      if (enviado) {
+        const pathOrfao = enviado.storage_path;
+        await removeDocumentFile(BUCKET, pathOrfao).catch((errOrfao) => {
+          loggerService.error(
+            'STORAGE_ORFAO: rollback do upload falhou',
+            { bucket: BUCKET, path: pathOrfao, erro: safeErrorMessage(errOrfao) },
+            errOrfao instanceof Error ? errOrfao : new Error(String(errOrfao))
+          );
+        });
+      }
       toast.error(safeErrorMessage(e, 'Erro ao salvar documento.'));
     }
   };

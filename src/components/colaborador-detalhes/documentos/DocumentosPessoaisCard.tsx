@@ -17,6 +17,7 @@ import { useEmpresas } from '@/hooks/useEmpresas';
 import { maskCpfDisplay, maskPisDisplay } from '@/utils/piiMask';
 import { safeHref } from '@/utils/safeUrl';
 import { safeErrorMessage } from '@/utils/safeError';
+import { loggerService } from '@/services/loggerService';
 import { cardVariants } from '@/components/dashboard/MetricCard';
 import { FalhaConsulta } from '../FalhaConsulta';
 import { FileUploadField } from './FileUploadField';
@@ -132,7 +133,16 @@ export function DocumentosPessoaisCard({ colaboradorId }: { colaboradorId: strin
       setUploading(false);
       // O arquivo já subiu e a linha não entrou: sem este rollback o objeto
       // fica no bucket sem nada no banco apontando para ele.
-      if (enviado) await removeDocumentFile(BUCKET, enviado.storage_path).catch(() => {});
+      if (enviado) {
+        const pathOrfao = enviado.storage_path;
+        await removeDocumentFile(BUCKET, pathOrfao).catch((errOrfao) => {
+          loggerService.error(
+            'STORAGE_ORFAO: rollback do upload falhou',
+            { bucket: BUCKET, path: pathOrfao, erro: safeErrorMessage(errOrfao) },
+            errOrfao instanceof Error ? errOrfao : new Error(String(errOrfao))
+          );
+        });
+      }
       toast.error(safeErrorMessage(e, 'Erro ao adicionar documento.'));
     }
   };

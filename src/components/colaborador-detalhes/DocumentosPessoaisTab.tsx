@@ -19,6 +19,7 @@ import {
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { safeHref } from '@/utils/safeUrl';
 import { safeErrorMessage } from '@/utils/safeError';
+import { loggerService } from '@/services/loggerService';
 import { FileUploadField } from './documentos/FileUploadField';
 import { uploadDocumentFile, removeDocumentFile, resolveDocumentUrl } from '@/services/documentUploadService';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -121,7 +122,16 @@ export function DocumentosPessoaisTab({ colaboradorId }: { colaboradorId: string
       setUploading(false);
       // Arquivo subiu e a linha nao entrou: sem rollback o objeto fica no
       // bucket sem nada no banco apontando para ele.
-      if (enviado) await removeDocumentFile(BUCKET, enviado.storage_path).catch(() => {});
+      if (enviado) {
+        const pathOrfao = enviado.storage_path;
+        await removeDocumentFile(BUCKET, pathOrfao).catch((errOrfao) => {
+          loggerService.error(
+            'STORAGE_ORFAO: rollback do upload falhou',
+            { bucket: BUCKET, path: pathOrfao, erro: safeErrorMessage(errOrfao) },
+            errOrfao instanceof Error ? errOrfao : new Error(String(errOrfao))
+          );
+        });
+      }
       toast.error(safeErrorMessage(e, 'Erro ao adicionar documento.'));
     }
   };

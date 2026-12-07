@@ -1,6 +1,8 @@
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/types';
 import { getDocumentSignedUrl, uploadDocumentFile, removeDocumentFile } from '@/services/documentUploadService';
+import { loggerService } from '@/services/loggerService';
+import { safeErrorMessage } from '@/utils/safeError';
 
 /** Espelho de ponto devolvido assinado em papel (etapa 85). Uma linha por
  * colaborador e competência; RLS: só admin/RH da própria empresa. */
@@ -78,7 +80,13 @@ export async function anexarDigitalizacao(
   try {
     return await salvarEspelhoPapel(empresaId, colaboradorId, competencia, { arquivo_path: enviado.storage_path });
   } catch (e) {
-    await removeDocumentFile(ESPELHO_PAPEL_BUCKET, enviado.storage_path).catch(() => {});
+    await removeDocumentFile(ESPELHO_PAPEL_BUCKET, enviado.storage_path).catch((errOrfao) => {
+      loggerService.error(
+        'STORAGE_ORFAO: rollback do upload falhou',
+        { bucket: ESPELHO_PAPEL_BUCKET, path: enviado.storage_path, erro: safeErrorMessage(errOrfao) },
+        errOrfao instanceof Error ? errOrfao : new Error(String(errOrfao))
+      );
+    });
     throw e;
   }
 }
