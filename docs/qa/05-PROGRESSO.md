@@ -843,7 +843,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **221** — Resolver o colaborador uma única vez na tela de ponto — onda 5 — média — merge direto — depende de: —
   - evidência:
-- [ ] **222** — Cancelar a busca de histórico de afastamento ao trocar de colaborador — onda 5 — média — merge direto — depende de: —
+- [x] **222** — Cancelar a busca de histórico de afastamento ao trocar de colaborador — onda 5 — média — merge direto — depende de: —
   - evidência:
 - [ ] **223** — Assinar o realtime do dashboard por tabela, em vez do schema inteiro — onda 5 — média — merge direto — depende de: —
   - evidência:

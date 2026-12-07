@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -72,9 +73,6 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
   type HistoricoItem = AfastamentoRow;
   const [cidResults, setCidResults] = useState<CidItem[]>([]);
   const [selectedCid, setSelectedCid] = useState<CidItem | null>(initialData?.cid ?? null);
-  const [historicoRecente, setHistoricoRecente] = useState<HistoricoItem[]>([]);
-
-  const [, setIsVerificandoHistorico] = useState(false);
 
   const {
     register,
@@ -106,27 +104,14 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
   const watchTipo = watch('tipo');
   const watchColaboradorId = watch('colaborador_id');
 
-  useEffect(() => {
-    const carregarHistorico = async () => {
-      if (watchColaboradorId && empresaAtual?.id) {
-        setIsVerificandoHistorico(true);
-        try {
-          const res = await afastamentoService.listarHistoricoRecente(watchColaboradorId, empresaAtual.id);
-          setHistoricoRecente(res);
-        } catch (e: unknown) {
-          loggerService.error(
-            'Erro ao carregar histórico de afastamentos',
-            { colaboradorId: watchColaboradorId },
-            e instanceof Error ? e : undefined
-          );
-        } finally {
-          setIsVerificandoHistorico(false);
-        }
-      }
-    };
-    carregarHistorico();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [watchColaboradorId]);
+  // HK-12: useQuery descarta a resposta de chave antiga — a troca rápida de
+  // colaborador não deixa o histórico de outra pessoa na tela.
+  const { data: historicoRecente = [] } = useQuery({
+    queryKey: ['afastamentos', 'historico-recente', watchColaboradorId, empresaAtual?.id],
+    queryFn: async () => await afastamentoService.listarHistoricoRecente(watchColaboradorId, empresaAtual!.id),
+    enabled: !!watchColaboradorId && !!empresaAtual?.id,
+    retry: false,
+  });
 
   useEffect(() => {
     if (watchInicio && watchFim) {
