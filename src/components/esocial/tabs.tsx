@@ -508,9 +508,9 @@ export function ESocialEventDetailsDialog({
 
           <div className="space-y-4">
             <div className="p-4 bg-background rounded-xl border shadow-xs">
-              <Label className="text-[11px] uppercase tracking-widest text-muted-foreground mb-3 block">
+              <div className="text-[11px] uppercase tracking-widest text-muted-foreground mb-3 font-medium">
                 Conteúdo Estruturado
-              </Label>
+              </div>
               <ESocialEventViewer
                 tipo={selectedEvento?.tipo_evento ?? ''}
                 dados={(selectedEvento?.dados || {}) as Record<string, unknown>}
@@ -527,9 +527,9 @@ export function ESocialEventDetailsDialog({
             )}
 
             <div>
-              <Label className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1.5 block">
+              <div className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1.5 font-medium">
                 Dados do Evento (JSON)
-              </Label>
+              </div>
               <div className="relative group/json">
                 <pre className="text-[10px] p-4 bg-muted rounded-xl border font-mono max-h-[300px] overflow-auto">
                   {JSON.stringify(selectedEvento?.dados || {}, null, 2)}
@@ -552,9 +552,9 @@ export function ESocialEventDetailsDialog({
             {selectedEvento?.xml && (
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
                 <div className="flex items-center justify-between mb-1.5">
-                  <Label className="text-[11px] uppercase tracking-widest text-muted-foreground block">
+                  <div className="text-[11px] uppercase tracking-widest text-muted-foreground font-medium">
                     Conteúdo XML Assinado
-                  </Label>
+                  </div>
                   <Badge variant="outline" className="text-[9px] h-4 gap-1 border-primary/20 bg-primary/5 text-primary">
                     <ShieldCheck className="h-2.5 w-2.5" /> SHA-256 Assinado
                   </Badge>

@@ -96,33 +96,33 @@ export function EstagiarioTab({ colaboradorId }: { colaboradorId: string }) {
         {!showForm && data ? (
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             <div>
-              <Label className="text-xs text-muted-foreground">Instituição</Label>
+              <p className="text-xs text-muted-foreground">Instituição</p>
               <p className="font-medium">{(data as EstagiarioData).instituicao_nome}</p>
             </div>
             <div>
-              <Label className="text-xs text-muted-foreground">CNPJ Instituição</Label>
+              <p className="text-xs text-muted-foreground">CNPJ Instituição</p>
               <p className="font-medium">{(data as EstagiarioData).instituicao_cnpj || '-'}</p>
             </div>
             <div>
-              <Label className="text-xs text-muted-foreground">Curso</Label>
+              <p className="text-xs text-muted-foreground">Curso</p>
               <p className="font-medium">{(data as EstagiarioData).curso || '-'}</p>
             </div>
             <div>
-              <Label className="text-xs text-muted-foreground">Nível</Label>
+              <p className="text-xs text-muted-foreground">Nível</p>
               <p className="font-medium">{(data as EstagiarioData).nivel || '-'}</p>
             </div>
             <div>
-              <Label className="text-xs text-muted-foreground">Supervisor</Label>
+              <p className="text-xs text-muted-foreground">Supervisor</p>
               <p className="font-medium">{(data as EstagiarioData).supervisor_nome || '-'}</p>
             </div>
             <div>
-              <Label className="text-xs text-muted-foreground">Período</Label>
+              <p className="text-xs text-muted-foreground">Período</p>
               <p className="font-medium">
                 {(data as EstagiarioData).data_inicio} a {(data as EstagiarioData).data_fim || '...'}
               </p>
             </div>
             <div>
-              <Label className="text-xs text-muted-foreground">Carga Horária</Label>
+              <p className="text-xs text-muted-foreground">Carga Horária</p>
               <p className="font-medium">
                 {(data as EstagiarioData).carga_horaria_semanal
                   ? `${(data as EstagiarioData).carga_horaria_semanal}h/sem`
@@ -130,7 +130,7 @@ export function EstagiarioTab({ colaboradorId }: { colaboradorId: string }) {
               </p>
             </div>
             <div>
-              <Label className="text-xs text-muted-foreground">Bolsa</Label>
+              <p className="text-xs text-muted-foreground">Bolsa</p>
               <p className="font-medium">
                 {(data as EstagiarioData).valor_bolsa
                   ? Number((data as EstagiarioData).valor_bolsa).toLocaleString('pt-BR', {
