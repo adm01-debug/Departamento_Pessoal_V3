@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "5a3c7793180c03257198cf9db05319e3ac88605d",
+  "commit": "5a5d6c10009e62944eca4ab3f7f82a6ee300c702",
   "branch": "main",
-  "data_commit": "2026-12-07T11:08:54-03:00",
+  "data_commit": "2026-12-07T11:38:16-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "5a5d6c1",
+    "data": "2026-12-07",
+    "assunto": "test(qa): mock do Supabase em modo strict recusa tabela e coluna inexistente (etapa 279) (#1146)"
+   },
+   {
+    "sha": "bc27d21",
+    "data": "2026-12-07",
+    "assunto": "chore(docs): etapa 280 ja esta na main, progresso atualizado (#1137)"
+   },
    {
     "sha": "5a3c779",
     "data": "2026-12-07",
@@ -121,31 +131,21 @@
     "sha": "38166cf",
     "data": "2026-12-07",
     "assunto": "fix(ponto): resolve o colaborador uma unica vez na tela de ponto (HK-11) (#1072)"
-   },
-   {
-    "sha": "d63fb04",
-    "data": "2026-12-07",
-    "assunto": "chore: ci:verify passa a rodar os 5 gates que faltavam do ci.yml (#1071)"
-   },
-   {
-    "sha": "392217d",
-    "data": "2026-12-07",
-    "assunto": "chore: centraliza o escape de HTML e CSV em _shared/escape.ts (etapa 263) (#1069)"
    }
   ],
-  "arquivos_mudados_7d": 1426,
+  "arquivos_mudados_7d": 1432,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 467
+    "mudancas": 469
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 155
+    "mudancas": 156
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 134
+    "mudancas": 135
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -199,18 +199,22 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 34
+    "mudancas": 36
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 32
-   },
-   {
-    "arquivo": "scripts/canonical-invariants.sql",
-    "mudancas": 15
+    "mudancas": 31
    },
    {
     "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "package.json",
+    "mudancas": 14
+   },
+   {
+    "arquivo": "scripts/canonical-invariants.sql",
     "mudancas": 14
    },
    {
@@ -219,10 +223,6 @@
    },
    {
     "arquivo": "package-lock.json",
-    "mudancas": 13
-   },
-   {
-    "arquivo": "package.json",
     "mudancas": 13
    },
    {
@@ -242,6 +242,10 @@
     "mudancas": 10
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 8
+   },
+   {
     "arquivo": "scripts/automation.config.json",
     "mudancas": 8
    },
@@ -256,10 +260,6 @@
    {
     "arquivo": "src/services/pontoOfflineService.ts",
     "mudancas": 8
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 7
    },
    {
     "arquivo": "inventario/estado/rotas.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5008,
-  "arquivos_codigo": 2869,
-  "linhas_codigo": 555825,
+  "arquivos_total": 5010,
+  "arquivos_codigo": 2871,
+  "linhas_codigo": 556178,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,9 +328,9 @@
   "tabelas": 441,
   "migrations": 1379,
   "cron_jobs": 43,
-  "testes": 1090,
+  "testes": 1091,
   "workflows": 21,
-  "scripts": 296,
+  "scripts": 297,
   "docs_md": 444
  },
  "por_pasta": {
@@ -1214,6 +1214,10 @@
    "arquivos": 1,
    "linhas": 120
   },
+  "scripts/ratchet-weak-assertions.mjs": {
+   "arquivos": 1,
+   "linhas": 187
+  },
   "scripts/regras_negocio": {
    "arquivos": 3,
    "linhas": 2756
@@ -1288,7 +1292,7 @@
   },
   "src/components": {
    "arquivos": 1293,
-   "linhas": 249914
+   "linhas": 249911
   },
   "src/constants": {
    "arquivos": 7,
@@ -1304,7 +1308,7 @@
   },
   "src/hooks": {
    "arquivos": 234,
-   "linhas": 26902
+   "linhas": 26901
   },
   "src/integrations": {
    "arquivos": 11,
@@ -1335,8 +1339,8 @@
    "linhas": 9266
   },
   "src/services": {
-   "arquivos": 235,
-   "linhas": 49252
+   "arquivos": 236,
+   "linhas": 49325
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1344,7 +1348,7 @@
   },
   "src/test": {
    "arquivos": 6,
-   "linhas": 501
+   "linhas": 598
   },
   "src/tests": {
    "arquivos": 5,
@@ -1502,8 +1506,8 @@
   }
  ],
  "qualidade": {
-  "any": 288,
-  "console_log": 696,
+  "any": 289,
+  "console_log": 700,
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 34,

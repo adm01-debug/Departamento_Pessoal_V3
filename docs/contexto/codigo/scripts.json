@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 296,
+ "total": 297,
  "scripts": [
   {
    "arquivo": "scripts/_medir-cards.mjs",
@@ -2389,6 +2389,17 @@
    "env": [],
    "npm_scripts": [
     "audit:ratchet-warnings"
+   ],
+   "workflows": [],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ratchet-weak-assertions.mjs",
+   "descricao": "* Asserção fraca é dívida medida, não proibida — mas só pode diminuir.",
+   "linhas": 187,
+   "env": [],
+   "npm_scripts": [
+    "audit:ratchet-weak"
    ],
    "workflows": [],
    "orfao": false

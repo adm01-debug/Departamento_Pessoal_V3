@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1090,
+ "total": 1091,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1042
+  "unit": 1043
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 902
+   "arquivos": 903
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -1285,7 +1285,7 @@
   {
    "arquivo": "src/components/__tests__/CalculoFolhaWizard.test.tsx",
    "tipo": "unit",
-   "linhas": 366,
+   "linhas": 364,
    "testa": [
     "src/components/folha/CalculoFolhaWizard.tsx"
    ],
@@ -2676,7 +2676,7 @@
   {
    "arquivo": "src/components/__tests__/GerarPgrButton.test.tsx",
    "tipo": "unit",
-   "linhas": 184,
+   "linhas": 183,
    "testa": [
     "src/components/sst/GerarPgrButton.tsx"
    ],
@@ -6006,7 +6006,7 @@
   {
    "arquivo": "src/hooks/__tests__/useContratoTemplates.test.ts",
    "tipo": "unit",
-   "linhas": 92,
+   "linhas": 91,
    "testa": [
     "src/hooks/useContratoTemplates.ts"
    ],
@@ -7992,6 +7992,15 @@
    "casos": 9
   },
   {
+   "arquivo": "src/services/__tests__/departamentoService.strict.test.ts",
+   "tipo": "unit",
+   "linhas": 73,
+   "testa": [
+    "src/services/departamentoService.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "src/services/__tests__/departamentoService.test.ts",
    "tipo": "unit",
    "linhas": 49,
@@ -8822,8 +8831,10 @@
   {
    "arquivo": "src/test/supabaseMock.ts",
    "tipo": "unit",
-   "linhas": 151,
-   "testa": [],
+   "linhas": 248,
+   "testa": [
+    "src/schemas/tableColumns.ts"
+   ],
    "casos": 0
   },
   {
@@ -10863,6 +10874,7 @@
   "src/schemas/esocial/sstValidators.ts": 2,
   "src/schemas/ferias.ts": 1,
   "src/schemas/folha.ts": 1,
+  "src/schemas/tableColumns.ts": 1,
   "src/schemas/validate.ts": 1,
   "src/services/admissaoService.ts": 1,
   "src/services/afastamentoService.ts": 1,
@@ -10894,7 +10906,7 @@
   "src/services/contratoService.ts": 1,
   "src/services/contratoTemplateService.ts": 1,
   "src/services/controleAcessoService.ts": 1,
-  "src/services/departamentoService.ts": 3,
+  "src/services/departamentoService.ts": 4,
   "src/services/desligamentoService.ts": 4,
   "src/services/despesaService.ts": 1,
   "src/services/documentUploadService.ts": 1,

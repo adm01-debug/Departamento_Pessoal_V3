@@ -2096,7 +2096,7 @@
     "hooks",
     "schemas"
    ],
-   "coberto_por_testes": 0,
+   "coberto_por_testes": 1,
    "orfao": false
   },
   {
@@ -3190,7 +3190,7 @@
     "hooks",
     "services"
    ],
-   "coberto_por_testes": 3,
+   "coberto_por_testes": 4,
    "orfao": false
   },
   {

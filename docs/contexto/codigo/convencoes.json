@@ -22,7 +22,7 @@
    "src/lib (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (902)",
+   "co-localizado (__tests__) (903)",
    "co-localizado (*.test) (123)",
    "e2e/ (37)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "test(qa): mock do Supabase em modo strict recusa tabela e coluna inexistente (etapa 279) (#1146)",
+   "chore(docs): etapa 280 ja esta na main, progresso atualizado (#1137)",
    "feat(testes): trava as barreiras do seed E2E em producao (etapa 286) (#1136)",
    "feat(testes): contrato da Edge Function pública admissao-publica (etapa 277) (#1135)",
-   "fix: resgata o lote de acessibilidade da onda 7 (etapas 251, 253 e 259) (#1134)",
-   "feat(ponto): apuração do lote fatiada em 200 pares dia x colaborador (#1044/#1046) (#1133)",
-   "fix: liga rótulo e campo nas telas de SST, admin, pessoas e treinamento (etapa 253) (#1132)"
+   "fix: resgata o lote de acessibilidade da onda 7 (etapas 251, 253 e 259) (#1134)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

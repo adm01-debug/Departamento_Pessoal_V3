@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5a3c779318` · branch `main` · 2026-12-07 14:11 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `5a5d6c1000` · branch `main` · 2026-12-07 14:41 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5667,6 +5667,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | esperado um objeto { diretório: número } | `scripts/ratchet-any-tests.mjs` |
 | esperado um objeto { diretório: número } | `scripts/ratchet-any.mjs` |
 | esperado um objeto { regra: número } | `scripts/ratchet-lint-warnings.mjs` |
+| esperado um objeto { diretório: número } | `scripts/ratchet-weak-assertions.mjs` |
 | GitHub API ${res.status}: ${url} | `scripts/report-workflows.mjs` |
 | GitHub API inacessível (rede): ${err.message} | `scripts/report-workflows.mjs` |
 | SUPABASE_DB_URL ausente | `scripts/validate-canonical-db-url.mjs` |
@@ -5908,8 +5909,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ${aprovados} de ${ids.length} registros aprovados; ${ids.length - aprovados} ignorados (já aprovados ou sem permissão). | `src/components/ponto/GestaoRegistrosPonto.tsx` |
 | Nenhum dado para exportar | `src/components/ponto/GestaoRegistrosPonto.tsx` |
 | Nenhum registro foi aprovado: os selecionados já estavam aprovados ou você não tem permissão de RH nesta empresa. | `src/components/ponto/GestaoRegistrosPonto.tsx` |
-| Selecione uma empresa para aprovar registros. | `src/components/ponto/GestaoRegistrosPonto.tsx` |
-| … +873 linhas — lista completa em `context.json` | |
+| … +874 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -5986,7 +5986,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (11990 testes em 1043 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (11997 testes em 1044 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6290,7 +6290,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/pontosService.test.ts` | 12 | pontosService facade · exposes registrar from pontoService · exposes getSettings from pontoService · exposes buscarRegistroHoje from pontoService … |
 | `src/services/__tests__/webhookService.test.ts` | 12 | webhookService · listar · returns paginated records when found · applies empresa_id filter when provided … |
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
-| … +743 linhas — lista completa em `context.json` | | |
+| … +744 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
