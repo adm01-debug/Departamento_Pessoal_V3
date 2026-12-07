@@ -301,6 +301,67 @@ if (existsSync(join(ROOT, SHARED_CSRF))) {
 }
 sectionClean('EXTRA_ALLOWED_* restritas a ambiente local');
 
+// ── 9. Segredo hardcoded em código de aplicação e automação (QA-060 / CI-24) ─
+// A seção 4 nasceu do incidente A-015 e olhava só `supabase/functions/` e uma
+// forma de segredo (hex de 32+). O segredo real que motivou a etapa 059 estava
+// em `supabase/functions/migrate-helper/`, mas o gate prometia "ausência de
+// segredos hardcoded" para o repositório inteiro. Aqui a varredura passa a
+// cobrir `src/`, `scripts/` e `e2e/` (onde um segredo de verdade entra) e
+// reconhece as formas que a regex antiga não via: JWT, chave nova do Supabase
+// (`sb_secret_`/`sbp_`), base64 longo e cabeçalho PEM.
+section('9. Segredo hardcoded em src/, scripts/ e e2e/');
+const SEGREDO_EXCECOES = new Set([
+  // O próprio gate: os padrões abaixo são regex, não segredo — mas o texto de
+  // `sb_secret__` e o cabeçalho PEM aparecem literalmente no arquivo.
+  'scripts/audit-security-config.mjs',
+  // Fixtures sintéticos e documentação: valores de exemplo, nunca credencial.
+  'scripts/tests/auditSecurityConfig.test.mjs',
+  // Cenário que PROVA que o detector do auditor acha JWT: o token é o exemplo
+  // canônico do jwt.io (`sub: 1234567890`), string didática, não assinatura válida.
+  'scripts/ai-context/cenarios.mjs',
+  // PNG de 1×1 em base64 usado como imagem de homologação (data URI), não chave.
+  'scripts/training-images-homolog/homolog.mjs',
+]);
+const SEGREDO_PADROES = [
+  [/(?:KEY|SECRET|TOKEN|PASSWORD)\s*(?::\s*[\w.<>[\]| ]+?)?\s*=\s*["'`][0-9a-f]{32,}["'`]/i, 'padrão A-015 (hex longo atribuído a nome de credencial)'],
+  [/\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\./, 'JWT literal (header.payload.) — inclui service_role'],
+  [/\bsb_secret_[A-Za-z0-9_-]{10,}/, 'chave secreta nova do Supabase (sb_secret_)'],
+  [/\bsbp_[a-f0-9]{40,}/, 'token pessoal do Supabase (sbp_)'],
+  [/["'`][A-Za-z0-9+/]{60,}={0,2}["'`]/, 'base64 longo literal (>=60) — candidato a chave/blob de credencial'],
+  [/-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/, 'chave privada PEM no código'],
+];
+function* walkSegredo(dir, exts) {
+  if (!existsSync(dir)) return;
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) {
+      if (e.name === 'node_modules' || e.name.startsWith('.') || e.name === 'dist') continue;
+      yield* walkSegredo(p, exts);
+    } else if (exts.test(e.name) && !/\.(test|spec|d)\./.test(e.name)) {
+      yield p;
+    }
+  }
+}
+const segredoRaizes = [
+  [join(ROOT, 'src'), /\.(ts|tsx)$/],
+  [join(ROOT, 'scripts'), /\.(mjs|js|ts)$/],
+  [join(ROOT, 'e2e'), /\.(ts|tsx|js|mjs)$/],
+];
+let segredoVarridos = 0;
+for (const [raiz, exts] of segredoRaizes) {
+  for (const file of walkSegredo(raiz, exts)) {
+    const rel = relative(ROOT, file).split(sep).join('/');
+    if (SEGREDO_EXCECOES.has(rel)) continue;
+    segredoVarridos++;
+    const src = readFileSync(file, 'utf8');
+    for (const [re, motivo] of SEGREDO_PADROES) {
+      if (re.test(src)) fail(`possível segredo hardcoded em ${rel} — ${motivo}`);
+    }
+  }
+}
+if (segredoVarridos === 0) fail('nenhum arquivo varrido em src/, scripts/ e e2e/ — o gate de segredo ficou vazio');
+sectionClean(`nenhum segredo hardcoded em ${segredoVarridos} arquivos de src/, scripts/ e e2e/`);
+
 // ── Resultado ──────────────────────────────────────────────────────────────
 if (failures.length) {
   console.error(`\n❌ E-077: ${failures.length} problema(s) de configuração de segurança`);

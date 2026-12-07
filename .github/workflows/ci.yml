@@ -255,6 +255,76 @@ jobs:
             gh issue create --title "$TITLE" --body "$BODY" --label ci-main
           fi
 
+  rls-pre-merge:
+    name: RLS/RPC antes do merge (isolamento multi-tenant)
+    # QA-061 + QA-062 (TS-01, TS-02): as duas únicas provas reais de isolamento
+    # entre empresas — `src/tests/rpc-permissions.test.ts` e
+    # `supabase/tests/storage_documentos_tenant_isolation.test.ts` — só rodavam
+    # depois do merge, e o teste de storage nunca rodava: 10 testes pulados na
+    # suíte inteira vinham do primeiro, e o segundo estava fora do diretório que
+    # o CI varre. Um `CREATE POLICY` errado só aparecia em produção.
+    #
+    # Aqui as duas rodam em PR, contra um PROJETO DE TESTE (nunca o canônico —
+    # os dois criam e apagam empresa/usuário/arquivo).
+    #
+    # Fork não recebe segredo: o job é pulado de propósito para não ficar
+    # vermelho por falta de credencial que o GitHub nunca entrega. Skip aparece
+    # como skip, não como verde.
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      # Fail-closed: estes dois contratos existem dentro das suítes e reprovam
+      # se faltar credencial. Sem eles o step "passa" sem testar nada.
+      RUN_LIVE_RLS_TESTS: 'true'
+      REQUIRE_LIVE_RLS: 'true'
+      REQUIRE_LIVE_TENANT: '1'
+      # Projeto de TESTE. NÃO troque por VITE_SUPABASE_URL/secrets do canônico.
+      VITE_SUPABASE_URL: ${{ secrets.RLS_TEST_SUPABASE_URL }}
+      VITE_SUPABASE_PUBLISHABLE_KEY: ${{ secrets.RLS_TEST_ANON_KEY }}
+      TEST_SUPABASE_URL: ${{ secrets.RLS_TEST_SUPABASE_URL }}
+      TEST_ANON_KEY: ${{ secrets.RLS_TEST_ANON_KEY }}
+      TEST_SERVICE_ROLE_KEY: ${{ secrets.RLS_TEST_SERVICE_ROLE_KEY }}
+      # `supabase/tests/ferias_embed_test.ts` lê estes nomes (só faz SELECT).
+      SUPABASE_URL: ${{ secrets.RLS_TEST_SUPABASE_URL }}
+      SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.RLS_TEST_SERVICE_ROLE_KEY }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version-file: .nvmrc
+          cache: 'npm'
+          cache-dependency-path: package-lock.json
+      - name: Install
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: QA-061 — permissões de RPC/RLS (papel anon)
+        run: npx vitest run src/tests/rpc-permissions.test.ts
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2.0.5
+        with:
+          deno-version: v2.x
+      - name: QA-062 — isolamento de tenant no Storage (empresa A não lê B)
+        # `--no-check`: o `.d.ts` de `@supabase/postgrest-js@1.16.1` (via
+        # supabase-js@2.45.4, import fixado pelo próprio teste) colide com
+        # `String.prototype.match` e reprova o type-check. Erro herdado, já
+        # registrado em Próximos passos — não é regressão deste job.
+        run: deno test --allow-env --allow-read --allow-net --frozen --no-check --node-modules-dir=false supabase/tests/
+      - name: Nenhum teste pulado por falta de credencial
+        # QA-062: o defeito era justamente "passa sem testar". Sem os segredos
+        # as suítes se declaram *ignored* e o job ficaria verde mentindo.
+        if: always()
+        env:
+          HAS_TEST_SERVICE_KEY: ${{ secrets.RLS_TEST_SERVICE_ROLE_KEY != '' }}
+        run: |
+          if [ "$HAS_TEST_SERVICE_KEY" != "true" ]; then
+            echo "::error::RLS_TEST_* não configurado. Crie um projeto Supabase de TESTE e cadastre os segredos RLS_TEST_SUPABASE_URL, RLS_TEST_ANON_KEY e RLS_TEST_SERVICE_ROLE_KEY. Sem isso o check de isolamento multi-tenant é uma promessa vazia (QA-061/062)."
+            exit 1
+          fi
+          echo "Credenciais de teste presentes — as suítes de isolamento rodaram de verdade."
+
   lighthouse:
     name: Lighthouse & orçamento de bundle (E51-030)
     # W45: não é required check — skip simples quando nada em src/**,
