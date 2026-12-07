@@ -1,4 +1,3 @@
-version: '3.8'
 services:
   app:
     build:
@@ -10,16 +9,11 @@ services:
       - NODE_ENV=production
     restart: always
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost/health"]
+      # nginx:alpine traz wget do busybox, nao curl; e nao existe location /health.
+      # 127.0.0.1 e nao "localhost": o nginx.conf escuta so IPv4 (listen 80) e o
+      # localhost do Alpine resolve antes para ::1, o que dava connection refused.
+      test: ["CMD-SHELL", "wget -q -O- http://127.0.0.1/ >/dev/null || exit 1"]
       interval: 30s
       timeout: 10s
       retries: 3
-  
-  redis:
-    image: redis:7-alpine
-    restart: always
-    volumes:
-      - redis_data:/data
-
-volumes:
-  redis_data:
+      start_period: 10s

@@ -68,7 +68,7 @@ updates:
           - '*'
 
   # ─── docker ─────────────────────────────────────────────────────────────────
-  # E63: Dockerfile, Dockerfile.prod, docker-compose.dev.yml, docker-compose.prod.yml
+  # E63: Dockerfile, Dockerfile.prod, Dockerfile.dev, docker-compose.dev.yml, docker-compose.prod.yml
   - package-ecosystem: docker
     directory: /
     schedule:

@@ -17,7 +17,9 @@
 # Runtime e headers de produção (CSP, HSTS) e config do npm
 /Dockerfile @adm01-debug
 /Dockerfile.prod @adm01-debug
+/Dockerfile.dev @adm01-debug
 /docker-compose.prod.yml @adm01-debug
+/docker-compose.dev.yml @adm01-debug
 /nginx.conf @adm01-debug
 /vercel.json @adm01-debug
 /.npmrc @adm01-debug
