@@ -107,17 +107,40 @@ em `nginx.conf`. Mudanças nesses arquivos exigem code owner.
 
 ## Teto de linhas do PostgREST
 
-**`max_rows = 1000`** — medido em 07/12/2026 no projeto canônico `frjbfeamybqsejlvmqbl` pela API de
-configuração (`GET /v1/projects/{ref}/postgrest`). O PostgREST corta a resposta nesse número **sem avisar e
-sem erro**, então uma leitura que cresce com o número de colaboradores nunca pode depender dele.
+**O teto é 1000 linhas. Medido, não estimado.** Quando a consulta não declara `limit` nem `range`, o
+PostgREST devolve no máximo 1000 linhas e **não dá erro** — só sinaliza no header `Content-Range:
+0-999/<total>`. Quem não lê esse header acha que recebeu tudo.
 
-O parâmetro não aparece em `pg_settings` (é configuração do serviço, não do Postgres), por isso `SHOW
-pgrst.db_max_rows` falha e `SELECT ... FROM pg_settings WHERE name ILIKE '%pgrst%'` volta vazio — isso
-**não** significa "sem teto".
+Medição em produção (`frjbfeamybqsejlvmqbl`), 2026-12-07, via `GET /rest/v1/<tabela>?select=id` sem `limit`:
 
-Regra para código novo: ou pagina até o fim (padrão `lerCatalogo` em
-`supabase/functions/ingest-ponto-rep/index.ts`), ou declara `.range()` explícito e trata a continuação.
-Não altere o teto para "resolver" uma consulta: isso mascara o defeito e troca o corte por timeout.
+| Tabela | Linhas reais | Linhas retornadas | `Content-Range` |
+|---|---|---|---|
+| `audit_log_unified` | 26.359 | **1000** | `0-999/26359` |
+| `audit_log` | 1.260 | **1000** | `0-999/1260` |
+
+O parâmetro `pgrst.db_max_rows` **não existe no banco** (`SHOW` retorna `42704: unrecognized configuration
+parameter`; `pg_settings` e `pg_db_role_setting` não têm nenhuma linha `pgrst*`). O teto é aplicado pela
+plataforma Supabase, no gateway — não é ajustável por SQL. **Não tente mudar.** Alterar o teto mascara o
+bug de paginação em vez de corrigi-lo.
+
+### Regra
+
+> **Nenhuma leitura que possa crescer com o número de colaboradores pode depender do teto.**
+> Ou pagina até o fim (padrão `lerCatalogo` em `supabase/functions/ingest-ponto-rep/index.ts:12`), ou
+> declara `.range()` explícito e trata a continuação.
+
+### Consequência prática
+
+- Uma consulta que hoje devolve `1000` parece "funcionando" com 900 colaboradores e **quebra silenciosamente**
+  no 1001º. Foi essa a causa do colaborador 1001 sumir dos seletores.
+- `pageSize: 1000` (`src/services/colaboradorService.ts:321`, `src/pages/ColaboradoresPage.tsx:210`,
+  `src/pages/DocumentosPage.tsx:111`) pega **exatamente o teto**, sem folga: se o teto da instância cair
+  para 999, a página volta curta e o loop termina antes do fim.
+- `LOTE_BATIDAS = 1000` em `supabase/functions/gerar-afd/index.ts:17` já documenta essa armadilha no
+  comentário do código: *"Um lote maior que o limite da instância retornaria página curta e o loop
+  `length < LOTE` terminaria cedo, omitindo marcações do AEJ."*
+- Para provar que uma resposta está completa, compare `quantidade_recebida` com o total de `Content-Range`
+  (`0-999/26359` → faltam 25.359). Sem isso, não há como distinguir "acabou" de "foi cortado".
 
 ## Comandos úteis
 
