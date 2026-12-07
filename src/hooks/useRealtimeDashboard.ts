@@ -52,28 +52,31 @@ export function useRealtimeDashboard() {
     const tables = ['admissoes', 'desligamentos', 'ferias', 'folhas_pagamento', 'registros_ponto'];
     const channelName = `dashboard-updates-${empresaAtualId}-${crypto.randomUUID()}`;
 
-    const channel = supabase
-      .channel(channelName)
-      .on(
+    // HK-16: uma inscricao por tabela. Sem `table` o servidor enviava todas
+    // as mudancas do schema que a RLS permitisse e o filtro so valia no
+    // cliente; o filtro por empresa tambem so tem efeito acoplado a tabela.
+    let channel = supabase.channel(channelName);
+    tables.forEach((table) => {
+      channel = channel.on(
         'postgres_changes',
         {
           event: '*',
           schema: 'public',
-          filter: `empresa_id=eq.${empresaAtualId}`,
+          table,
+          filter: empresaAtualId ? `empresa_id=eq.${empresaAtualId}` : undefined,
         },
         (payload) => {
-          if (payload.table && tables.includes(payload.table)) {
-            debounceInvalidate([['dashboard-stats'], ['dashboard-pendencias']]);
+          debounceInvalidate([['dashboard-stats'], ['dashboard-pendencias']]);
 
-            const label = TABLE_LABELS[payload.table] || 'Dados atualizados';
-            toast.info(label, {
-              description: 'O painel será atualizado em instantes.',
-              duration: 3000,
-            });
-          }
+          const label = TABLE_LABELS[payload.table] || 'Dados atualizados';
+          toast.info(label, {
+            description: 'O painel será atualizado em instantes.',
+            duration: 3000,
+          });
         }
-      )
-      .subscribe();
+      );
+    });
+    channel.subscribe();
 
     return () => {
       void supabase.removeChannel(channel);
