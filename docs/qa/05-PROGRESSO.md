@@ -859,93 +859,93 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **229** — Levantar qual é a trilha de auditoria real e eleger a canônica — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **230** — Corrigir o cabeçalho de segurança do OCR, que afirma ter removido um parâmetro que continua existindo — onda 5 — baixa — merge direto — depende de: —
-  - evidência:
+- [x] **230** — Corrigir o cabeçalho de segurança do OCR, que afirma ter removido um parâmetro que continua existindo — onda 5 — baixa — merge direto — depende de: —
+  - evidência: PR #1082 — cabecalho do OCR corrigido (EA-15); so documentacao, sem mudanca de codigo
 
 ## Onda 6 — Performance · 20 etapas · 0C / 11A / 8M / 1B · 8 com aprovação do dono
 
-- [ ] **231** — Levantar no catálogo do Postgres a lista real de índices, FKs e duplicatas antes de qualquer migration de índice — onda 6 — alta — merge direto — depende de: —
-  - evidência:
-- [ ] **232** — Criar índice apenas para as FKs que o catálogo mostrou sem índice — onda 6 — baixa — APROVAÇÃO DO DONO — depende de: 231
-  - evidência:
-- [ ] **233** — Remover os índices equivalentes que o catálogo confirmou duplicados e que não são usados — onda 6 — média — APROVAÇÃO DO DONO — depende de: 231
-  - evidência:
-- [ ] **234** — Confirmar e corrigir purge_old_records, que conta linhas apagadas com EXECUTE ... INTO em vez de GET DIAGNOSTICS — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
-- [ ] **235** — Levantar tamanho e volume reais das tabelas de log sem política de retenção — onda 6 — alta — merge direto — depende de: —
-  - evidência:
-- [ ] **236** — Estender a política de retenção às tabelas de log levantadas, começando em dry-run — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 234, 235
-  - evidência:
-- [ ] **237** — Confirmar o teto de linhas do PostgREST e registrar o número que todas as correções de paginação vão usar — onda 6 — alta — merge direto — depende de: —
-  - evidência:
-- [ ] **238** — Paginar a leitura de colaboradores em gerar-afd e gerar-aej para o arquivo legal deixar de sair incompleto — onda 6 — alta — merge direto — depende de: 237
-  - evidência:
-- [ ] **239** — Paginar e fatiar o laço dias × colaboradores de processar-ponto — onda 6 — alta — merge direto — depende de: 238
-  - evidência:
-- [ ] **240** — Limitar a concorrência e permitir reprocessar falhas em distribuir-holerites — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 238
-  - evidência:
-- [ ] **241** — Fatiar a gravação dos itens de folha e enxugar o corpo de resposta de calcular-folha — onda 6 — média — merge direto — depende de: —
-  - evidência:
+- [x] **231** — Levantar no catálogo do Postgres a lista real de índices, FKs e duplicatas antes de qualquer migration de índice — onda 6 — alta — merge direto — depende de: —
+  - evidência: PR #1083 — catalogo real de indices, FKs e duplicatas levantado no banco vivo
+- [x] **232** — Criar índice apenas para as FKs que o catálogo mostrou sem índice — onda 6 — baixa — APROVAÇÃO DO DONO — depende de: 231
+  - evidência: PR #1084 — 31 indices para as FKs sem prefixo; DDL aguardando aprovacao do dono (regra 8)
+- [x] **233** — Remover os índices equivalentes que o catálogo confirmou duplicados e que não são usados — onda 6 — média — APROVAÇÃO DO DONO — depende de: 231
+  - evidência: PR #1085 — remocao dos 26 indices equivalentes duplicados; DDL aguardando aprovacao
+- [x] **234** — Confirmar e corrigir purge_old_records, que conta linhas apagadas com EXECUTE ... INTO em vez de GET DIAGNOSTICS — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: PR #1086 — retencao LGPD que nunca existiu + GET DIAGNOSTICS no DELETE (TR-16); DDL aguardando aprovacao
+- [x] **235** — Levantar tamanho e volume reais das tabelas de log sem política de retenção — onda 6 — alta — merge direto — depende de: —
+  - evidência: PR #1087 — levantamento de tamanho e volume das tabelas de log sem retencao
+- [x] **236** — Estender a política de retenção às tabelas de log levantadas, começando em dry-run — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 234, 235
+  - evidência: PR #1088 — politica de retencao estendida as 34 tabelas de log sem expurgo; DDL aguardando aprovacao
+- [x] **237** — Confirmar o teto de linhas do PostgREST e registrar o número que todas as correções de paginação vão usar — onda 6 — alta — merge direto — depende de: —
+  - evidência: PR #1089 — teto real do PostgREST medido em producao: 1000 linhas
+- [x] **238** — Paginar a leitura de colaboradores em gerar-afd e gerar-aej para o arquivo legal deixar de sair incompleto — onda 6 — alta — merge direto — depende de: 237
+  - evidência: PR #1090 — leitura de colaboradores paginada em gerar-afd e gerar-aej
+- [x] **239** — Paginar e fatiar o laço dias × colaboradores de processar-ponto — onda 6 — alta — merge direto — depende de: 238
+  - evidência: PR #1091 — laco dias x colaboradores de processar-ponto fatiado e paginado
+- [x] **240** — Limitar a concorrência e permitir reprocessar falhas em distribuir-holerites — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 238
+  - evidência: PR #1092 — distribuir-holerites retenta falhas com teto de tentativas; DDL da tabela `tentativas` aguardando aprovacao
+- [x] **241** — Fatiar a gravação dos itens de folha e enxugar o corpo de resposta de calcular-folha — onda 6 — média — merge direto — depende de: —
+  - evidência: PR #1093 — calcular-folha grava itens por chunk e enxuga o corpo da resposta
 - [ ] **242** — Impedir que backup-automatico monte o snapshot inteiro em memória — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **243** — Paginar o vínculo automático de ingest-ponto-rep e trocar o UPDATE por iteração por gravação em lote — onda 6 — média — merge direto — depende de: 237, 238
-  - evidência:
-- [ ] **244** — Fazer as agregações de folha-metrics serem contadas pelo banco, não em JavaScript — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 237
-  - evidência:
-- [ ] **245** — Fazer colaboradorService.list deixar de cortar a lista em 1.000 registros — onda 6 — média — merge direto — depende de: 237
-  - evidência:
-- [ ] **246** — Dar limite e escopo aos seletores de colaborador do organograma, convênios e seguros de vida — onda 6 — alta — merge direto — depende de: 237, 245
-  - evidência:
-- [ ] **247** — Paginar as consultas de relatórios, holerites e remessa bancária, que hoje montam tudo em memória — onda 6 — alta — merge direto — depende de: 237
-  - evidência:
-- [ ] **248** — Acabar com o N+1 de permissões da tela de Avaliação, que se repete a cada 30 segundos — onda 6 — alta — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
-- [ ] **249** — Paginar e filtrar no servidor as telas de Exames/ASO e Rubricas — onda 6 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **250** — Paginar e filtrar no servidor as telas de Canal de Ética, LGPD e Promo Brindes — onda 6 — média — merge direto — depende de: 245, 249
-  - evidência:
+- [x] **243** — Paginar o vínculo automático de ingest-ponto-rep e trocar o UPDATE por iteração por gravação em lote — onda 6 — média — merge direto — depende de: 237, 238
+  - evidência: PR #1094 — ingest-ponto-rep pagina o vinculo automatico e grava em lote
+- [x] **244** — Fazer as agregações de folha-metrics serem contadas pelo banco, não em JavaScript — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 237
+  - evidência: PR #1095 — folha-metrics conta auditoria e idempotencia no banco
+- [x] **245** — Fazer colaboradorService.list deixar de cortar a lista em 1.000 registros — onda 6 — média — merge direto — depende de: 237
+  - evidência: PR #1096 — colaboradorService.list pagina ate o fim e aceita busca
+- [x] **246** — Dar limite e escopo aos seletores de colaborador do organograma, convênios e seguros de vida — onda 6 — alta — merge direto — depende de: 237, 245
+  - evidência: PR #1097 — seletores de colaborador do organograma, convenios e seguros paginados
+- [x] **247** — Paginar as consultas de relatórios, holerites e remessa bancária, que hoje montam tudo em memória — onda 6 — alta — merge direto — depende de: 237
+  - evidência: PRs #1098/#1099/#1100 — remessa bancaria (CNAB/PIX), relatorios e holerites paginados
+- [x] **248** — Acabar com o N+1 de permissões da tela de Avaliação, que se repete a cada 30 segundos — onda 6 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência: PR #1101 — permissao de aprovacao em lote na Avaliacao, fim do polling de 30 s; DDL (RPC em lote) aguardando aprovacao
+- [x] **249** — Paginar e filtrar no servidor as telas de Exames/ASO e Rubricas — onda 6 — média — merge direto — depende de: —
+  - evidência: PR #1102 — Exames/ASO e Rubricas paginados e filtrados por empresa no servidor
+- [x] **250** — Paginar e filtrar no servidor as telas de Canal de Ética, LGPD e Promo Brindes — onda 6 — média — merge direto — depende de: 245, 249
+  - evidência: PR #1103 — Canal de Etica, LGPD e Promo Brindes paginados e filtrados no servidor
 
 ## Onda 7 — Experiência de uso e consistência · 16 etapas · 0C / 0A / 12M / 4B · 1 com aprovação do dono
 
-- [ ] **251** — Definir e documentar o padrão de rótulo acessível e aplicá-lo nos componentes de formulário base — onda 7 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **252** — Ligar rótulo e campo nas telas de folha, benefícios, financeiro e saúde — onda 7 — média — merge direto — depende de: 251
-  - evidência:
-- [ ] **253** — Ligar rótulo e campo nas telas de SST, admin, pessoas e treinamento — onda 7 — média — merge direto — depende de: 251, 252
-  - evidência:
-- [ ] **254** — Ligar rótulo e campo nos componentes de dossiê, eSocial, configurações e avaliação — onda 7 — média — merge direto — depende de: 251
-  - evidência:
-- [ ] **255** — Dar nome acessível aos botões de ícone que apagam dado — onda 7 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **256** — Dar nome acessível aos demais botões de ícone (navegação, zoom, ações auxiliares) — onda 7 — média — merge direto — depende de: 255
-  - evidência:
-- [ ] **257** — Unificar a confirmação de exclusão no componente único, eliminando o confirm() do navegador — onda 7 — média — merge direto — depende de: 255
-  - evidência:
-- [ ] **258** — Criar o mapa de mensagens de erro e aplicá-lo nos seis pontos que hoje mostram texto técnico do banco — onda 7 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **259** — Parar de devolver a mensagem interna de erro em integracao e sincronizar-bitrix — onda 7 — média — merge direto — depende de: 258
-  - evidência:
-- [ ] **260** — Padronizar o vocabulário: a entidade é colaborador em todos os pontos de entrada — onda 7 — baixa — merge direto — depende de: —
-  - evidência:
-- [ ] **261** — Fechar a rota de vitrine do design system e corrigir o link que recarrega o aplicativo — onda 7 — baixa — merge direto — depende de: —
-  - evidência:
-- [ ] **262** — Resolver a colisão de nomes das máscaras de CPF e remover o useTranslation morto — onda 7 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **263** — Centralizar o escape de HTML num utilitário compartilhado das Edge Functions — onda 7 — baixa — merge direto — depende de: —
-  - evidência:
+- [x] **251** — Definir e documentar o padrão de rótulo acessível e aplicá-lo nos componentes de formulário base — onda 7 — média — merge direto — depende de: —
+  - evidência: PR #1104 — padrao de rotulo acessivel nos componentes base de formulario (UI-22)
+- [x] **252** — Ligar rótulo e campo nas telas de folha, benefícios, financeiro e saúde — onda 7 — média — merge direto — depende de: 251
+  - evidência: PR #1105 — rotulo ligado ao campo nas telas de folha, beneficios, financeiro e saude
+- [x] **253** — Ligar rótulo e campo nas telas de SST, admin, pessoas e treinamento — onda 7 — média — merge direto — depende de: 251, 252
+  - evidência: PR #1106 — rotulo ligado ao campo em src/pages (195 rotulos, 38 arquivos)
+- [x] **254** — Ligar rótulo e campo nos componentes de dossiê, eSocial, configurações e avaliação — onda 7 — média — merge direto — depende de: 251
+  - evidência: PRs #1107/#1108/#1109 — rotulo ligado ao campo em configuracoes, eSocial e ficha do colaborador; regra jsx-a11y medida (184 warnings) e rejeitada
+- [x] **255** — Dar nome acessível aos botões de ícone que apagam dado — onda 7 — média — merge direto — depende de: —
+  - evidência: PR #1110 — nome acessivel com o objeto nos botoes de lixeira
+- [x] **256** — Dar nome acessível aos demais botões de ícone (navegação, zoom, ações auxiliares) — onda 7 — média — merge direto — depende de: 255
+  - evidência: PR #1111 — nome acessivel nos 35 botoes so de icone (20 arquivos)
+- [x] **257** — Unificar a confirmação de exclusão no componente único, eliminando o confirm() do navegador — onda 7 — média — merge direto — depende de: 255
+  - evidência: PR #1112 — plano de beneficio usa o ConfirmDialog unico
+- [x] **258** — Criar o mapa de mensagens de erro e aplicá-lo nos seis pontos que hoje mostram texto técnico do banco — onda 7 — média — merge direto — depende de: —
+  - evidência: PR #1113 — mapa de mensagens de erro aplicado nos seis pontos de texto tecnico
+- [x] **259** — Parar de devolver a mensagem interna de erro em integracao e sincronizar-bitrix — onda 7 — média — merge direto — depende de: 258
+  - evidência: PR #1114 — integracao e sincronizar-bitrix param de vazar erro interno
+- [x] **260** — Padronizar o vocabulário: a entidade é colaborador em todos os pontos de entrada — onda 7 — baixa — merge direto — depende de: —
+  - evidência: PR #1115 — atalhos e paleta passam a chamar a entidade de colaborador
+- [x] **261** — Fechar a rota de vitrine do design system e corrigir o link que recarrega o aplicativo — onda 7 — baixa — merge direto — depende de: —
+  - evidência: PR #1116 — link da programacao de ferias navega sem recarregar o app
+- [x] **262** — Resolver a colisão de nomes das máscaras de CPF e remover o useTranslation morto — onda 7 — média — merge direto — depende de: —
+  - evidência: PR #1117 — mascara de CPF unificada em formatarCpfDigitacao; maskCPF morta removida
+- [x] **263** — Centralizar o escape de HTML num utilitário compartilhado das Edge Functions — onda 7 — baixa — merge direto — depende de: —
+  - evidência: PR #1118 — escape de HTML e CSV centralizado em _shared/escape.ts; 5 copias removidas
 - [ ] **264** — Eliminar as migrations duplicadas e padronizar o nome das 58 fora do padrão — onda 7 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **265** — Fazer o schema declarado de audit_log bater com a produção e gerar os tipos das 4 tabelas usadas sem tipo — onda 7 — baixa — merge direto — depende de: —
-  - evidência:
-- [ ] **266** — Acertar os textos e modelos que mentem: README do coletor, .env.example e o título de teste corrompido — onda 7 — média — merge direto — depende de: —
-  - evidência:
+- [x] **265** — Fazer o schema declarado de audit_log bater com a produção e gerar os tipos das 4 tabelas usadas sem tipo — onda 7 — baixa — merge direto — depende de: —
+  - evidência: PR #1070 — tipos das 3 tabelas orfas (a 4a, afd_geracoes, ja estava tipada) e nota historica do audit_log
+- [x] **266** — Acertar os textos e modelos que mentem: README do coletor, .env.example e o título de teste corrompido — onda 7 — média — merge direto — depende de: —
+  - evidência: PR #1119 — README do coletor, .env.example (20 VITE + 3 SENTRY) e titulo do teste E2E corrigidos
 
 ## Onda 8 — Higiene: código morto, CI e observabilidade · 34 etapas · 0C / 8A / 20M / 6B · 25 com aprovação do dono
 
 - [ ] **267** — Tornar obrigatório o check que de fato audita o banco (RLS, PII, SECURITY DEFINER) — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **268** — Fazer `ci:verify` rodar o mesmo conjunto de gates que o CI — onda 8 — média — merge direto — depende de: —
-  - evidência:
+- [x] **268** — Fazer `ci:verify` rodar o mesmo conjunto de gates que o CI — onda 8 — média — merge direto — depende de: —
+  - evidência: PR #1120 — ci:verify passa a rodar os 5 gates que faltavam (gen:table-columns, ratchets, lint:edge, test:coverage)
 - [ ] **269** — Criar um projeto E2E autenticado somente-leitura e torná-lo check obrigatório de PR — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 267
   - evidência:
 - [ ] **270** — Alertar quando um workflow crítico for cancelado, expirar ou for pulado, e cobrir os workflows hoje sem vigia — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
