@@ -24,6 +24,7 @@ const USER_FRIENDLY_MESSAGES: Record<string, string> = {
   foreign_key: 'Este registro depende de outro que não existe mais. Recarregue a página e tente de novo.',
   timeout: 'A operação demorou demais. Tente de novo com um período menor.',
   conflict: 'Outra pessoa alterou este registro enquanto você editava. Recarregue a página e repita a alteração.',
+  not_null: 'Falta preencher um campo obrigatório. Revise o formulário.',
 };
 
 /**
@@ -77,6 +78,12 @@ function extractMessage(error: unknown): string {
 export function safeErrorMessage(error: unknown, fallback = 'Ocorreu um erro. Tente novamente.'): string {
   if (!error) return fallback;
 
+  // ui-ux-desi-0004: corpo de edge com 5xx é falha do servidor. Traduzir o texto
+  // interno como se fosse erro do usuário esconde a queda atrás de "preencha o
+  // formulário" e ainda expõe detalhe de banco — nesses casos vale o fallback da tela.
+  const statusHttp = (error as { context?: { status?: unknown } } | null)?.context?.status;
+  if (typeof statusHttp === 'number' && statusHttp >= 500) return fallback;
+
   const msg = extractMessage(error);
   if (!msg) return fallback;
 
@@ -86,22 +93,10 @@ export function safeErrorMessage(error: unknown, fallback = 'Ocorreu um erro. Te
   if (/violates not-null constraint/i.test(msg)) return USER_FRIENDLY_MESSAGES.not_null;
   if (/violates check constraint/i.test(msg)) return USER_FRIENDLY_MESSAGES.check;
   if (/violates foreign key constraint/i.test(msg)) return USER_FRIENDLY_MESSAGES.foreign_key;
-  if (/could not serialize access|deadlock detected/i.test(msg)) return USER_FRIENDLY_MESSAGES.concurrency;
-  if (/statement timeout|canceling statement due to/i.test(msg)) return USER_FRIENDLY_MESSAGES.timeout;
-
-  // Tradução por família. `check` e `foreign key` são justamente o que o
-  // `INTERNAL_PATTERNS` filtra, então precisam vir ANTES: o usuário de RH
-  // recebia o fallback genérico e não sabia o que corrigir. `timeout` fica
-  // restrito à mensagem de statement timeout — `supabase connection timeout`
-  // continua caindo no fallback da tela (regra testada).
-  if (/violates? check constraint/i.test(msg)) return USER_FRIENDLY_MESSAGES.check;
-  if (/violates? foreign key constraint/i.test(msg)) return USER_FRIENDLY_MESSAGES.foreign_key;
-  if (/canceling statement due to (statement )?timeout|statement timeout/i.test(msg)) {
-    return USER_FRIENDLY_MESSAGES.timeout;
-  }
-  if (/could not serialize|deadlock detected|concurrent update|version_conflict|version conflict/i.test(msg)) {
+  if (/could not serialize access|deadlock detected|concurrent update/i.test(msg)) {
     return USER_FRIENDLY_MESSAGES.conflict;
   }
+  if (/statement timeout|canceling statement due to/i.test(msg)) return USER_FRIENDLY_MESSAGES.timeout;
 
   if (INTERNAL_PATTERNS.some((p) => p.test(msg))) {
     return fallback;
