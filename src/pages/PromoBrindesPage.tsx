@@ -18,6 +18,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Gift, Trash2, Edit2, Search, Package } from 'lucide-react';
 import type { Tables } from '@/integrations/supabase/types';
 import { validateTablePayload } from '@/schemas/validate';
+import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 export default function PromoBrindesPage() {
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -33,11 +34,18 @@ export default function PromoBrindesPage() {
 
   const { data: brindes = [], isLoading } = useQuery({
     queryKey: ['promo_brindes'],
-    queryFn: async () => {
-      const { data, error } = await supabase.from('promo_brindes').select('*').order('nome');
-      if (error) throw error;
-      return data || [];
-    },
+    // Etapa 250: catálogo global (sem empresa_id) — só o recorte de 1000 faltava.
+    queryFn: () =>
+      lerTodasAsPaginas<Tables<'promo_brindes'>>(
+        (inicio, fim) =>
+          supabase
+            .from('promo_brindes')
+            .select('*')
+            .order('nome')
+            .order('id')
+            .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<Tables<'promo_brindes'>>>,
+        'brindes',
+      ),
   });
 
   const filteredBrindes = brindes.filter(
