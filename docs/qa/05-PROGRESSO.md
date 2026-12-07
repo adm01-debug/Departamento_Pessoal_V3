@@ -915,7 +915,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **254** — Ligar rótulo e campo nos componentes de dossiê, eSocial, configurações e avaliação — onda 7 — média — merge direto — depende de: 251
   - evidência:
-- [ ] **255** — Dar nome acessível aos botões de ícone que apagam dado — onda 7 — média — merge direto — depende de: —
+- [x] **255** — Dar nome acessível aos botões de ícone que apagam dado — onda 7 — média — merge direto — depende de: —
   - evidência:
 - [ ] **256** — Dar nome acessível aos demais botões de ícone (navegação, zoom, ações auxiliares) — onda 7 — média — merge direto — depende de: 255
   - evidência:
