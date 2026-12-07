@@ -46,8 +46,9 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência:
 - [x] **310** — Exigir sessão com segundo fator em calcular-folha, com caminho de elevação na tela _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência: medição em produção: 9 usuários `rh`/`admin`, 1 com TOTP verificado. `requireAal2` em `calcular-folha/index.ts:85`, após `getUser()` e antes de rate limit/`requireRh`/idempotência. Front: `src/hooks/useStepUpMfa.ts` (novo) + `Dialog` TOTP em `FolhaPagamentoPage.tsx` que refaz o cálculo após elevar. `useStepUpMfa.test.ts` 6/6; `deno check` OK; `deno test` 7 passed; `tsc` sem erro novo; `eslint` limpo. Publicação da edge pendente (regra 8).
-- [ ] **313** — Recusar ou marcar para aprovação a batida offline fora da janela de retroatividade, usando o relógio do servidor _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **313** — Recusar ou marcar para aprovação a batida offline fora da janela de retroatividade, usando o relógio do servidor _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência: Já na `main` desde a **PR #963** (`e54469dab3 feat(ponto): janela de retroatividade da batida offline (etapa 313)`) — o livro-caixa ficou aberto. Conferido no código de hoje: `supabase/functions/_shared/janelaPontoOffline.ts` define as três faixas (`TOLERANCIA_FUTURO_MIN = 5`, `JANELA_RETROATIVA_HORAS = 72`, `LIMITE_ABSOLUTO_DIAS = 30`) em `classificarTimestampOffline(timestamp, agoraMs)` com o relógio injetável; `processar-ponto-offline/index.ts` consome a classificação e devolve `rejected_fora_da_janela` (`TIMESTAMP_FUTURO` / `TIMESTAMP_FORA_DA_JANELA`) e `marcadas_para_conferencia`, gravando `anomalia_detectada` + `justificativa_anomalia` em `batidas_ponto` — **sem DDL**, as colunas já existiam. Front integrado de ponta a ponta: `src/services/pontoOfflineService.ts:272-279` expõe `avisoBatidaRetroativa` / `avisoBatidaRetroativaQuiosque`, consumidos em `src/components/ponto/PontoClockRegister.tsx:100`, `src/hooks/usePontoOffline.ts:86` e `src/pages/PontoKioskPage.tsx:74` (toast real). Testes: `janelaPontoOffline.test.ts` e `janelaRetroativa.test.ts`. O ramo `enforceHash` foi preservado, como o plano exige.
+  - PR: PR #963
 - [x] **317** — Derivar do gateway o IP da evidência de ciência da medida disciplinar, em vez de aceitá-lo do cliente _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência: `supabase/migrations/20261205091000_medida_ciencia_ip_do_gateway.sql` + `.verify.sql`; corpo identico ao de producao (`pg_get_functiondef`) trocando so `p_ip`->`v_ip`, derivado do `x-forwarded-for` do gateway; `p_ip` honrado apenas para `service_role`; `anon` mantem EXECUTE. Provado em Postgres 15 descartavel: IP forjado `1.2.3.4` -> NULL, gateway `203.0.113.9, 70.41.3.18` -> `70.41.3.18`. Aplicacao em producao pendente (regra 8).
 - [x] **313** — Aplicar janela de retroatividade e tolerância de relógio nas batidas offline — onda 1 — alta — merge direto — depende de: —
@@ -895,18 +896,22 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **241** — Fatiar a gravação dos itens de folha e enxugar o corpo de resposta de calcular-folha — onda 6 — média — merge direto — depende de: —
   - evidência:
-- [ ] **242** — Impedir que backup-automatico monte o snapshot inteiro em memória — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **242** — Impedir que backup-automatico monte o snapshot inteiro em memória — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: Já na `main` desde a **PR #1123** (`1a95d96487 fix(backup): grava uma parte por tabela e para de montar o backup inteiro na memoria (etapa 242)`). Conferido: `backup-automatico/index.ts` grava uma parte por tabela (`.upload(part.file, new Blob([body])…)` `:223`) e um manifesto com `sha256` e `bytes` (`:274-286`); o hash do backup deixou de exigir baixar o arquivo inteiro — `:304` só baixa a **parte** (`cada parte ja saiu da string gravada, sem re-download do backup inteiro`). Módulos extraídos com teste: `backupParts.ts` + `backupParts.test.ts`, `backupSnapshot.ts` + `backupSnapshot.test.ts`.
+  - PR: PR #1123
 - [ ] **243** — Paginar o vínculo automático de ingest-ponto-rep e trocar o UPDATE por iteração por gravação em lote — onda 6 — média — merge direto — depende de: 237, 238
   - evidência:
-- [ ] **244** — Fazer as agregações de folha-metrics serem contadas pelo banco, não em JavaScript — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 237
-  - evidência:
+- [x] **244** — Fazer as agregações de folha-metrics serem contadas pelo banco, não em JavaScript — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 237
+  - evidência: Já na `main` desde a **PR #1095** (`e641606ec1 fix(folha-metrics): contar auditoria e idempotencia no banco (etapa 244/TR-20)`). Conferido: `folha-metrics/index.ts` trocou o download de linhas por `.select('id', { count: 'exact', head: true })` em `:109`, `:120` e `:143`; o comentário de `:135` registra a causa (`a audit_log cresce, então baixar as linhas para somar dava…`). A agregação passou a ser contada pelo Postgres.
+  - PR: PR #1095
 - [x] **245** — Fazer colaboradorService.list deixar de cortar a lista em 1.000 registros — onda 6 — média — merge direto — depende de: 237
   - evidência:
-- [ ] **246** — Dar limite e escopo aos seletores de colaborador do organograma, convênios e seguros de vida — onda 6 — alta — merge direto — depende de: 237, 245
-  - evidência:
-- [ ] **247** — Paginar as consultas de relatórios, holerites e remessa bancária, que hoje montam tudo em memória — onda 6 — alta — merge direto — depende de: 237
-  - evidência:
+- [x] **246** — Dar limite e escopo aos seletores de colaborador do organograma, convênios e seguros de vida — onda 6 — alta — merge direto — depende de: 237, 245
+  - evidência: Já na `main` desde a **PR #1097** (`3d9d078e95 fix(seletores): paginar colaboradores do organograma, convênios e seguros (etapa 246)`). Conferido: `src/hooks/useOrganograma.ts:4` importa `lerTodasAsPaginas` de `@/lib/paginacao` e pagina com `.range(inicio, fim)` (`:44`), em vez de ler sem limite; o mesmo helper entrou nos seletores de convênios e seguros de vida tocados pela PR.
+  - PR: PR #1097
+- [x] **247** — Paginar as consultas de relatórios, holerites e remessa bancária, que hoje montam tudo em memória — onda 6 — alta — merge direto — depende de: 237
+  - evidência: Já na `main` desde a **PR #1097** (mesmo commit `3d9d078e95`). Conferido nos três pontos que o plano cita: `src/pages/RelatoriosPage.tsx` pagina **6** consultas com `.range()` (`:117`, `:177`, `:216`, `:227`, `:326`, `:336`, `:346`) via `lerTodasAsPaginas`; `src/pages/HoleritesPage.tsx:54-68` pagina os holerites; `src/services/cnabService.ts:410` e `:503` paginam a remessa bancária. Teste do serviço: `src/services/__tests__/cnabService.test.ts`.
+  - PR: PR #1097
 - [x] **248** — Acabar com o N+1 de permissões da tela de Avaliação, que se repete a cada 30 segundos — onda 6 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência: — PR #1101
 - [ ] **249** — Paginar e filtrar no servidor as telas de Exames/ASO e Rubricas — onda 6 — média — merge direto — depende de: —
@@ -965,8 +970,9 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **273** — Apagar o teste de RLS que certifica o modelo de segurança abandonado — onda 8 — alta — merge direto — depende de: —
   - evidência:
-- [ ] **274** — Fazer os E2E de contratos, eSocial e férias poderem reprovar — onda 8 — alta — merge direto — depende de: —
-  - evidência:
+- [x] **274** — Fazer os E2E de contratos, eSocial e férias poderem reprovar — onda 8 — alta — merge direto — depende de: —
+  - evidência: Já na `main` desde a **PR #1124** (`7a9876a13f test(e2e): fazer contratos, eSocial e férias poderem reprovar (etapa 274)`). Conferido no diff do commit: `e2e/authenticated/contratos.spec.ts` (+91/−…), `e2e/authenticated/esocial.spec.ts` e `e2e/authenticated/ferias.spec.ts` passaram a asserir o efeito real (linha com erro, toast de reenvio, download real) em vez de só navegar; o teste de CNAB que vivia em `/contratos-gerados` (onde não há CNAB) virou a exportação CSV, que é o download que a página oferece.
+  - PR: PR #1124
 - [x] **275** — Fazer rodar os 20 testes Deno de Edge Function que estão sempre ignorados — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência: o problema não era permissão, era **teste desatualizado que nunca rodava**: `webhook/contract_test.ts` mandava payload sem `event_id` e esperava 200 num webhook sem `WEBHOOK_SECRET` (o handler recusa com **503** fail-closed); `calcular-folha/index.test.ts` esperava 400 onde o código devolve **401 `UNAUTHORIZED`** sem Bearer. Ambos foram reescritos no molde da etapa 277 (importam o handler/função pura, sem `fetch`, sem banco): o bloco de bordas do webhook virou `avaliarGuardaWebhook` exportada (`webhook/index.ts:63-119`) e o `handler` ficou só orquestrando — comportamento idêntico, ordem de guardas preservada (413 → 503 → timestamp → assinatura → schema). `webhook/contract_test.ts` → **9 passed, 0 ignored** (413 por payload > 1 MiB, 503 sem secret, 401 sem/ inválido/expirado timestamp, 401 assinatura ausente/de outro secret, caminho válido e `event_id` obrigatório no schema). `calcular-folha/index.test.ts` → **4 passed, 0 ignored** (204/200 no preflight, 401 sem Bearer, 403 Origin fora da allowlist, 403 sem Origin — CSRF fail-closed). Suíte inteira `deno test --allow-env --allow-read --allow-net --node-modules-dir=false supabase/functions/` → **546 passed, 0 failed, 12 ignored** (antes: 510 passed, **22 failed** por `NotCapable` de leitura nos 7 arquivos que leem o próprio `index.ts`, e 20 ignorados). `deno.lock` ganhou `std@0.224.0/testing/asserts` (regenerado sem `--frozen`). **12 restantes são integração de verdade** (concorrência de folha/ponto, assinatura offline, timeout do bridge): ganharam job próprio **`edge-integration`** (`ci.yml`, `if: push && ref == 'refs/heads/main'`, molde do `rls-live`) rodando contra o projeto de **TESTE** (`RLS_TEST_*`) e reprovando quando `ignored: [1-9]` aparece — o skip deixa de ser invisível. `actionlint ci.yml` → EXIT=0. **Não validado:** o job novo nunca rodou (CI do repo está sem runner — Issue #1078) e as variáveis `RLS_TEST_*` ainda não existem, então nele o teste reprova de propósito até o projeto de teste ser criado.
   - PR: #1173
