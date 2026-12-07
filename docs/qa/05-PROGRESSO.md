@@ -954,10 +954,10 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **272** — Impedir que o canário pós-deploy pare de rodar em silêncio — onda 8 — média — APROVAÇÃO DO DONO — depende de: 270
   - evidência:
-- [ ] **273** — Apagar o teste de RLS que certifica o modelo de segurança abandonado — onda 8 — alta — merge direto — depende de: —
-  - evidência:
-- [ ] **274** — Fazer os E2E de contratos, eSocial e férias poderem reprovar — onda 8 — alta — merge direto — depende de: —
-  - evidência:
+- [x] **273** — Apagar o teste de RLS que certifica o modelo de segurança abandonado — onda 8 — alta — merge direto — depende de: —
+  - evidência: PR #1125 — removido `src/tests/rls-logic.test.ts` (copiava a regra com `user_metadata`); a prova real e a probe RV-01 de `scripts/probes/run-probes.mjs`
+- [x] **274** — Fazer os E2E de contratos, eSocial e férias poderem reprovar — onda 8 — alta — merge direto — depende de: —
+  - evidência: PR #1124 — contratos/eSocial/ferias com assercao de efeito: 0 `catch` vazio, CNAB removido de /contratos-gerados, timeline na aba certa, skip com motivo quando falta dado
 - [ ] **275** — Fazer rodar os 20 testes Deno de Edge Function que estão sempre ignorados — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **276** — Executar o diretório `supabase/tests/`, que nenhum runner conhece — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 275
