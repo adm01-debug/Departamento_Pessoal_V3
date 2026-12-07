@@ -9,6 +9,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { sendEmailResend } from '../_shared/outboundDelivery.ts';
 import { montarLinkAdmissao, normalizarEmail, validarToken } from './admissaoLink.ts';
 import type { Database } from '../../../src/integrations/supabase/types.ts';
+import { escapeHtml } from '../_shared/escape.ts';
 
 // Envio real do link de pré-admissão por e-mail via Resend
 // (https://resend.com), pelo mesmo helper das outras edges
@@ -30,15 +31,6 @@ const bodySchema = z
     email: z.string().email().max(320).optional(),
   })
   .strict();
-
-function escapeHtml(v: unknown): string {
-  return String(v ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
-}
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') return new Response('ok', { headers: getCorsHeaders(req) });

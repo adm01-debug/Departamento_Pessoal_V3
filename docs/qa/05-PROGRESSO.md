@@ -931,7 +931,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **262** — Resolver a colisão de nomes das máscaras de CPF e remover o useTranslation morto — onda 7 — média — merge direto — depende de: —
   - evidência:
-- [ ] **263** — Centralizar o escape de HTML num utilitário compartilhado das Edge Functions — onda 7 — baixa — merge direto — depende de: —
+- [x] **263** — Centralizar o escape de HTML num utilitário compartilhado das Edge Functions — onda 7 — baixa — merge direto — depende de: —
   - evidência:
 - [ ] **264** — Eliminar as migrations duplicadas e padronizar o nome das 58 fora do padrão — onda 7 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
