@@ -20,3 +20,25 @@ export function avaliarDistribuicao(status: string | null | undefined): Avaliaca
     motivo: `Folha ${situacao}: feche a folha antes de distribuir os holerites, senão o colaborador recebe o aviso e não consegue abrir o documento.`,
   };
 }
+
+// Etapa 240 do QA (TR-21): quem ficou em `falhou` nunca era tentado de novo —
+// uma invocação nova só olhava `enfileirado`. A entrega fica sem segundo
+// envio e o colaborador sem o holerite. A retentativa tem teto: sem ele, um
+// erro permanente (e-mail inexistente, número inválido) seria tentado para
+// sempre e queimaria a cota do provedor.
+export const TETO_TENTATIVAS = 5;
+
+export interface EstadoEntrega {
+  status: string;
+  tentativas?: number | null;
+}
+
+/** Diz se uma linha `falhou` ainda deve voltar para a fila. */
+export function podeRetentar(d: EstadoEntrega): boolean {
+  return d.status === 'falhou' && (d.tentativas ?? 1) < TETO_TENTATIVAS;
+}
+
+/** A linha já está resolvida (não deve gerar distribuição nova). */
+export function jaDistribuida(d: EstadoEntrega): boolean {
+  return d.status === 'enviado' || d.status === 'enfileirado' || d.status === 'falhou';
+}
