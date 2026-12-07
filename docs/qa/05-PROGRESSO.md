@@ -985,8 +985,9 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **285** — Reconciliar o piso de cobertura com o número medido — onda 8 — baixa — merge direto — depende de: 280
   - evidência:
-- [ ] **286** — Travar por teste as barreiras que confinam o E2E autenticado no banco de produção — onda 8 — baixa — merge direto — depende de: —
-  - evidência:
+- [x] **286** — Travar por teste as barreiras que confinam o E2E autenticado no banco de produção — onda 8 — baixa — merge direto — depende de: —
+  - evidência: `src/tests/e2e-seed-guards.test.ts` (novo, 4 casos, entra no include de `vitest.config.ts:12`) lê `e2e/cleanup/seed-cleanup.spec.ts` e `scripts/e2e/ensure-fixtures.mjs` como texto e reprova: CNPJ reservado `00000000000191` ausente, `process.env.SUPABASE_SERVICE_ROLE_KEY` ou client `service_role` no código (comentários são removidos antes de julgar, senão a própria documentação da barreira vermelharia o teste), `.delete()` sem `.eq('empresa_id'` na mesma cadeia e delete antes de resolver a empresa pelo CNPJ. Prova de que pega: removido o `.eq('empresa_id', seedEmpresaId)` do delete de `folhas_pagamento` (`seed-cleanup.spec.ts:71`), `npx vitest run src/tests/e2e-seed-guards.test.ts` → `1 failed | 3 passed` com `delete sem .eq('empresa_id', ...)`; restaurado → `4 passed`. `npx tsc --noEmit` → 0 erros; `npx eslint src/tests/e2e-seed-guards.test.ts --max-warnings=0` → 0. Cabeçalho de `seed-cleanup.spec.ts` ganhou a referência ao guard. `e2e.yml` e o client anon não foram tocados.
+  - PR: #1136
 - [ ] **287** — Dar meta de redução ao baseline de drift de tipos (72 tabelas congeladas) — onda 8 — média — APROVAÇÃO DO DONO — depende de: 279
   - evidência:
 - [ ] **288** — Exigir o sidecar `.verify.sql` de toda migration nova — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
