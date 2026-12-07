@@ -7,7 +7,7 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { logRpcError } from '../_shared/rpc-error-logging.ts';
-import { avaliarDistribuicao } from './distribuicao.ts';
+import { avaliarDistribuicao, jaDistribuida, podeRetentar } from './distribuicao.ts';
 import { emLotes, lerTodasAsPaginas, TAMANHO_PAGINA } from './lote.ts';
 import { sendEmailResend, sendWhatsappEvolution } from '../_shared/outboundDelivery.ts';
 import { limiteLease, podeReivindicar, type LinhaClaimavel } from './claim.ts';
@@ -29,6 +29,7 @@ import {
 // Etapa 200 do QA (ER-29): id da reserva acessível ao catch externo.
 /** Canais aceitos pela distribuição (os demais são descartados, não recusados). */
 const CANAIS_PERMITIDOS = ['portal', 'email', 'whatsapp'] as const;
+
 
 const DistribuirBody = z
   .object({
@@ -201,13 +202,13 @@ serve(async (req: Request): Promise<Response> => {
   // Já distribuídos (idempotência)
   const { data: jaDist } = await admin
     .from('holerite_distribuicoes')
-    .select('id, holerite_id, colaborador_id, canal, status')
+    .select('id, holerite_id, colaborador_id, canal, status, tentativas')
     .eq('folha_id', folhaId)
     .in('canal', canais);
 
   const existentes = new Set(
     (jaDist ?? [])
-      .filter((d) => d.status === 'enviado' || d.status === 'enfileirado')
+      .filter(jaDistribuida)
       .map((d) => `${d.holerite_id}::${d.canal}`)
   );
 
@@ -287,7 +288,9 @@ serve(async (req: Request): Promise<Response> => {
   // e tira a linha da janela de quem chegar depois.
   const pendentes: Array<{ id: string; canal: string; colaborador_id: string; holerite_id: string }> = [
     ...(distIns ?? []).filter((d) => d.canal !== 'portal'),
-    ...(jaDist ?? []).filter((d) => d.status === 'enfileirado' && d.canal !== 'portal'),
+    ...(jaDist ?? []).filter((d) =>
+      d.canal !== 'portal' && (d.status === 'enfileirado' || podeRetentar(d))
+    ),
   ];
 
   const entregas: Record<string, { enviados: number; falhas: number }> = {};
@@ -356,9 +359,18 @@ serve(async (req: Request): Promise<Response> => {
       const bucket = (entregas[p.canal] ??= { enviados: 0, falhas: 0 });
       if (status === 'enviado') bucket.enviados++; else bucket.falhas++;
 
+      // `tentativas` conta envios reais, não claims: o update casa por id, mas
+      // só quem reivindicou a linha chega aqui. Lida antes do update.
+      const { data: linhaAtual } = await admin
+        .from('holerite_distribuicoes')
+        .select('tentativas')
+        .eq('id', p.id)
+        .maybeSingle();
+      const tentativas = ((linhaAtual as { tentativas?: number } | null)?.tentativas ?? 1) + 1;
+
       const { error: upErr } = await admin
         .from('holerite_distribuicoes')
-        .update({ status, erro })
+        .update({ status, erro, tentativas })
         .eq('id', p.id);
       if (upErr) {
         captureException(upErr, { fn: 'distribuir-holerites:update', canal: p.canal });
