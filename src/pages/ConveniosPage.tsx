@@ -1,3 +1,4 @@
+import { lerTodasAsPaginas } from '@/lib/paginacao';
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -146,12 +147,20 @@ export default function ConveniosPage() {
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores-conv', empresaAtual?.id],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('id, nome_completo')
-        .eq('status', 'ativo');
-      if (error) throw error;
-      return data || [];
+      // Seletor de colaborador: pagina até o fim (teto de 1000 do PostgREST
+      // cortava em silêncio) e filtra a empresa explicitamente — usa índice e
+      // não depende de quem lê a policy para entender o escopo (etapa 246).
+      return lerTodasAsPaginas<{ id: string; nome_completo: string }>(
+        (inicio, fim) =>
+          supabase
+            .from('v_colaboradores_pii_projetada')
+            .select('id, nome_completo')
+            .eq('status', 'ativo')
+            .eq('empresa_id', empresaAtual!.id)
+            .order('nome_completo')
+            .range(inicio, fim),
+        'colaboradores do convênio',
+      );
     },
     enabled: !!empresaAtual?.id,
   });

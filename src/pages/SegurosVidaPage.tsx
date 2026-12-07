@@ -1,3 +1,4 @@
+import { lerTodasAsPaginas } from '@/lib/paginacao';
 import { PageTitle } from '@/components/PageTitle';
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
@@ -291,12 +292,19 @@ export default function SegurosVidaPage() {
   const { data: colaboradores = [] } = useQuery({
     queryKey: ['colaboradores-seguro', empresaAtual?.id],
     queryFn: async () => {
-      const { data, error } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('id, nome_completo')
-        .eq('status', 'ativo');
-      if (error) throw error;
-      return data || [];
+      // Mesmo caso do convênio: seletor sem limite algum e sem filtro de
+      // empresa explícito — o teto de 1000 cortava em silêncio (etapa 246).
+      return lerTodasAsPaginas<{ id: string; nome_completo: string }>(
+        (inicio, fim) =>
+          supabase
+            .from('v_colaboradores_pii_projetada')
+            .select('id, nome_completo')
+            .eq('status', 'ativo')
+            .eq('empresa_id', empresaAtual!.id)
+            .order('nome_completo')
+            .range(inicio, fim),
+        'colaboradores do seguro',
+      );
     },
     enabled: !!empresaAtual?.id,
   });
