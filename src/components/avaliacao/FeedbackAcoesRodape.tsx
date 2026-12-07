@@ -269,19 +269,15 @@ export function FeedbackAcoesRodape({
   });
 
   const validacoesLidas = validacoes as (ValidacaoPotencialLida & { feedback_id?: unknown })[];
-  const validacaoVigente = useMemo(
-    () => validacoesLidas.find((v) => String(v?.feedback_id ?? '') === feedbackId) ?? null,
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-    [validacoes, feedbackId]
-  );
+  const validacaoVigente = validacoesLidas.find((v) => String(v?.feedback_id ?? '') === feedbackId) ?? null;
 
-  const versaoAtual = useMemo(() => {
+  // HK-22: supressao preserve-manual-memoization removida; deps completas.
+  const versaoAtual = ((): string | null => {
     const linha = (versoes as { feedback_id?: unknown; versao_avaliacao?: unknown }[]).find(
       (v) => String(v?.feedback_id ?? '') === feedbackId
     );
     return linha ? String(linha.versao_avaliacao ?? '') : null;
-    // eslint-disable-next-line react-hooks/preserve-manual-memoization
-  }, [versoes, feedbackId]);
+  })();
 
   const situacao = situacaoPotencial(validacaoVigente, versaoAtual, f?.status);
 
