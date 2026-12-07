@@ -553,7 +553,7 @@
     "AfastamentoForm"
    ],
    "export_default": null,
-   "linhas": 465,
+   "linhas": 450,
    "dominio": "components/afastamentos",
    "hooks_locais": [
     "useAfastamentos",
@@ -1882,7 +1882,7 @@
     "ColaboradorDocuments"
    ],
    "export_default": null,
-   "linhas": 308,
+   "linhas": 318,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useDocumentos",
@@ -2088,7 +2088,7 @@
     "DocumentosDigitaisCard"
    ],
    "export_default": null,
-   "linhas": 328,
+   "linhas": 338,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useDocumentos",
@@ -2105,7 +2105,7 @@
     "DocumentosPessoaisCard"
    ],
    "export_default": null,
-   "linhas": 359,
+   "linhas": 369,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useCriarDocumentoPessoal",
@@ -2238,7 +2238,7 @@
     "DocumentosPessoaisTab"
    ],
    "export_default": null,
-   "linhas": 311,
+   "linhas": 321,
    "dominio": "components/colaborador-detalhes",
    "hooks_locais": [
     "useCriarDocumentoPessoal",

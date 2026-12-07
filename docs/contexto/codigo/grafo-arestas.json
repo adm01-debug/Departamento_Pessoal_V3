@@ -1421,6 +1421,7 @@
    "src/hooks/useDocumentos.ts",
    "src/hooks/useEmpresas.ts",
    "src/services/documentUploadService.ts",
+   "src/services/loggerService.ts",
    "src/utils/safeError.ts",
    "src/utils/safeUrl.ts"
   ],
@@ -1504,6 +1505,7 @@
    "src/hooks/usePiiMask.ts",
    "src/hooks/useTabelasReferencia.ts",
    "src/services/documentUploadService.ts",
+   "src/services/loggerService.ts",
    "src/utils/safeError.ts",
    "src/utils/safeUrl.ts"
   ],
@@ -1803,6 +1805,7 @@
    "src/hooks/index.ts",
    "src/hooks/useEmpresas.ts",
    "src/services/documentUploadService.ts",
+   "src/services/loggerService.ts",
    "src/utils/safeError.ts",
    "src/utils/safeUrl.ts"
   ],
@@ -1823,6 +1826,7 @@
    "src/hooks/index.ts",
    "src/hooks/useEmpresas.ts",
    "src/services/documentUploadService.ts",
+   "src/services/loggerService.ts",
    "src/utils/piiMask.ts",
    "src/utils/safeError.ts",
    "src/utils/safeUrl.ts"
@@ -9489,7 +9493,9 @@
   "src/services/relogio/espelhosPapelService.ts": [
    "src/integrations/supabase/client.ts",
    "src/integrations/supabase/types.ts",
-   "src/services/documentUploadService.ts"
+   "src/services/documentUploadService.ts",
+   "src/services/loggerService.ts",
+   "src/utils/safeError.ts"
   ],
   "src/services/relogio/vinculosService.ts": [
    "src/integrations/supabase/client.ts",

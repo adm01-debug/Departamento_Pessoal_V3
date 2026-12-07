@@ -22,7 +22,7 @@
    "src/lib (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (900)",
+   "co-localizado (__tests__) (902)",
    "co-localizado (*.test) (120)",
    "e2e/ (37)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "fix(esocial): associa rótulo e campo no cadastro de certificado A1 (#1127)",
-   "docs(qa-237): registra o teto real do PostgREST medido em producao (1000 linhas) (#1089)",
-   "fix(backup): grava uma parte por tabela e para de montar o backup inteiro na memoria (etapa 242) (#1123)",
-   "fix(seletores): paginar colaboradores do organograma, convênios e seguros (etapa 246) (#1097)",
-   "fix(folha-metrics): contar auditoria e idempotencia no banco (etapa 244/TR-20) (#1095)"
+   "fix(storage): registrar falha do rollback de arquivo orfao (HK-23) (#1131)",
+   "fix(dashboard): realtime assina uma vez por tabela (HK-16) (#1130)",
+   "fix(afastamentos): historia do colaborador via useQuery evita corrida (HK-12) (#1129)",
+   "fix(colaboradores): list() pagina ate o fim em vez de cortar em 1000 (etapa 245/HK-14) (#1128)",
+   "fix(esocial): associa rótulo e campo no cadastro de certificado A1 (#1127)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

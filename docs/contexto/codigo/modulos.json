@@ -822,8 +822,8 @@
   {
    "modulo": "components/afastamentos",
    "arquivos": 6,
-   "testes": 0,
-   "linhas": 1418,
+   "testes": 1,
+   "linhas": 1403,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -897,6 +897,7 @@
    ],
    "pacotes_externos": [
     "@hookform/resolvers",
+    "@tanstack/react-query",
     "date-fns",
     "framer-motion",
     "lucide-react",
@@ -1384,7 +1385,7 @@
    "modulo": "components/colaborador-detalhes",
    "arquivos": 64,
    "testes": 10,
-   "linhas": 11748,
+   "linhas": 11788,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -8544,7 +8545,7 @@
    "modulo": "hooks",
    "arquivos": 115,
    "testes": 0,
-   "linhas": 11301,
+   "linhas": 11304,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12313,8 +12314,8 @@
   {
    "modulo": "services/relogio",
    "arquivos": 4,
-   "testes": 0,
-   "linhas": 400,
+   "testes": 1,
+   "linhas": 408,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -12378,7 +12379,8 @@
    ],
    "depende_de_modulos": [
     "integrations/supabase",
-    "services"
+    "services",
+    "utils"
    ],
    "pacotes_externos": []
   },
@@ -12876,6 +12878,7 @@
     "pages",
     "services",
     "services/folha",
+    "services/relogio",
     "services/seguranca",
     "services/tabelas",
     "utils/importacao"

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "df54ae0df96335a0382a238f5ebca63ca041bc5d",
+  "sha": "9168aeb8764201cc389f289a4066661afdbb949b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-07 12:52 UTC",
-  "files_total": 5011,
-  "code_files": 4313,
-  "code_lines": 636991
+  "generated_at": "2026-12-07 13:07 UTC",
+  "files_total": 5013,
+  "code_files": 4315,
+  "code_lines": 637233
  },
  "version": "1.3.2",
- "facts_hash": "3211d3c8791e5db0",
+ "facts_hash": "10ce398b1605f32a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -389,8 +389,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1456,
-   ".ts": 1279,
-   ".tsx": 1277,
+   ".ts": 1280,
+   ".tsx": 1278,
    ".mjs": 269,
    ".js": 15,
    ".cjs": 12,
@@ -102464,6 +102464,7 @@
      "get_user_roles",
      "listar_auditoria",
      "listar_historico_feedback",
+     "log_frontend_error",
      "medida_aprovar",
      "medida_arquivar",
      "medida_contestar",
@@ -102482,7 +102483,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 233
+    "deps_count": 234
    },
    {
     "path": "/auth/callback",
@@ -105730,7 +105731,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1292,
+  "components_count": 1293,
   "hooks": [
    {
     "name": "useContacts",
@@ -107536,8 +107537,8 @@
   },
   {
    "module": "src/components",
-   "files": 1292,
-   "lines": 249256,
+   "files": 1293,
+   "lines": 249374,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -107877,7 +107878,7 @@
   {
    "module": "src/hooks",
    "files": 234,
-   "lines": 26878,
+   "lines": 26902,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108693,8 +108694,8 @@
   },
   {
    "module": "src/services",
-   "files": 234,
-   "lines": 49127,
+   "files": 235,
+   "lines": 49227,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -201700,6 +201701,14 @@
     "name": "devolve null para janela inválida, em vez de consultar errado"
    },
    {
+    "file": "src/components/afastamentos/__tests__/AfastamentoForm.test.tsx",
+    "name": "AfastamentoForm — HK-12 histórico sem corrida"
+   },
+   {
+    "file": "src/components/afastamentos/__tests__/AfastamentoForm.test.tsx",
+    "name": "a resposta lenta do colaborador anterior não sobrescreve o histórico do atual"
+   },
+   {
     "file": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
     "name": "CompetenciasTab"
    },
@@ -210645,6 +210654,10 @@
    },
    {
     "file": "src/hooks/__tests__/useRealtimeDashboard.test.ts",
+    "name": "assina uma vez por tabela, com table e filter definidos (HK-16)"
+   },
+   {
+    "file": "src/hooks/__tests__/useRealtimeDashboard.test.ts",
     "name": "removes channel on unmount"
    },
    {
@@ -218445,6 +218458,22 @@
    },
    {
     "file": "src/services/__tests__/colaboradorService.test.ts",
+    "name": "colaboradorService.list — paginação até o fim"
+   },
+   {
+    "file": "src/services/__tests__/colaboradorService.test.ts",
+    "name": "junta as páginas em vez de parar na primeira"
+   },
+   {
+    "file": "src/services/__tests__/colaboradorService.test.ts",
+    "name": "para na primeira página curta"
+   },
+   {
+    "file": "src/services/__tests__/colaboradorService.test.ts",
+    "name": "repassa a busca ao banco em vez de baixar tudo"
+   },
+   {
+    "file": "src/services/__tests__/colaboradorService.test.ts",
     "name": "colaboradorService.criar — mensagens de duplicidade por empresa"
    },
    {
@@ -224438,6 +224467,14 @@
    {
     "file": "src/services/folha/__tests__/provisoesService.test.ts",
     "name": "handles colaborador with no salario_base (defaults to 0)"
+   },
+   {
+    "file": "src/services/relogio/__tests__/espelhosPapelService.test.ts",
+    "name": "espelhosPapelService — rollback do upload"
+   },
+   {
+    "file": "src/services/relogio/__tests__/espelhosPapelService.test.ts",
+    "name": "HK-23: registra o órfão de Storage quando o rollback falha, sem esconder o erro original"
    },
    {
     "file": "src/services/tabelas/__tests__/adminService.test.ts",
@@ -309939,7 +309976,7 @@
   },
   "src/components/afastamentos/AfastamentoForm.tsx": {
    "path": "src/components/afastamentos/AfastamentoForm.tsx",
-   "lines": 465,
+   "lines": 450,
    "exports": [
     "function AfastamentoForm"
    ],
@@ -310034,6 +310071,18 @@
    ],
    "temporal": [
     "return Math.round((fim.getTime() - inicio.getTime()) / (1000 * 60 * 60 * 24));"
+   ]
+  },
+  "src/components/afastamentos/__tests__/AfastamentoForm.test.tsx": {
+   "path": "src/components/afastamentos/__tests__/AfastamentoForm.test.tsx",
+   "lines": 93,
+   "is_test": true,
+   "rule_comments": [
+    "A promessa antiga resolve DEPOIS e não pode pintar a tela"
+   ],
+   "tests": [
+    "AfastamentoForm — HK-12 histórico sem corrida",
+    "a resposta lenta do colaborador anterior não sobrescreve o histórico do atual"
    ]
   },
   "src/components/animate-ui/components/animate/tabs.tsx": {
@@ -313990,7 +314039,7 @@
   },
   "src/components/colaborador-detalhes/ColaboradorDocuments.tsx": {
    "path": "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
-   "lines": 308,
+   "lines": 318,
    "exports": [
     "function ColaboradorDocuments"
    ],
@@ -314099,7 +314148,7 @@
   },
   "src/components/colaborador-detalhes/DocumentosPessoaisTab.tsx": {
    "path": "src/components/colaborador-detalhes/DocumentosPessoaisTab.tsx",
-   "lines": 311,
+   "lines": 321,
    "exports": [
     "function DocumentosPessoaisTab"
    ],
@@ -314693,7 +314742,7 @@
   },
   "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx": {
    "path": "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
-   "lines": 328,
+   "lines": 338,
    "exports": [
     "function DocumentosDigitaisCard"
    ],
@@ -314723,7 +314772,7 @@
   },
   "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx": {
    "path": "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx",
-   "lines": 359,
+   "lines": 369,
    "exports": [
     "function DocumentosPessoaisCard"
    ],
@@ -334445,7 +334494,7 @@
   },
   "src/hooks/useRealtimeDashboard.ts": {
    "path": "src/hooks/useRealtimeDashboard.ts",
-   "lines": 87,
+   "lines": 90,
    "exports": [
     "function useRealtimeDashboard"
    ],
@@ -336724,7 +336773,7 @@
   },
   "src/hooks/__tests__/useRealtimeDashboard.test.ts": {
    "path": "src/hooks/__tests__/useRealtimeDashboard.test.ts",
-   "lines": 92,
+   "lines": 113,
    "is_test": true,
    "tests": [
     "useRealtimeDashboard",
@@ -336733,6 +336782,7 @@
     "subscribes to postgres_changes",
     "filtra o canal pela empresa selecionada",
     "não assina canal sem empresa selecionada",
+    "assina uma vez por tabela, com table e filter definidos (HK-16)",
     "removes channel on unmount"
    ]
   },
@@ -358674,7 +358724,7 @@
   },
   "src/services/__tests__/colaboradorService.test.ts": {
    "path": "src/services/__tests__/colaboradorService.test.ts",
-   "lines": 388,
+   "lines": 442,
    "is_test": true,
    "params": [
     {
@@ -358722,6 +358772,10 @@
     "returns array of colaboradores (delegates to listar)",
     "pagina ate o fim em vez de devolver so a primeira pagina",
     "repassa a busca ao banco para nao baixar a empresa inteira",
+    "colaboradorService.list — paginação até o fim",
+    "junta as páginas em vez de parar na primeira",
+    "para na primeira página curta",
+    "repassa a busca ao banco em vez de baixar tudo",
     "colaboradorService.criar — mensagens de duplicidade por empresa",
     "CPF duplicado na MESMA empresa (índice composto novo) -> mensagem escopada",
     "matrícula duplicada na MESMA empresa -> mensagem escopada",
@@ -361312,7 +361366,7 @@
   },
   "src/services/relogio/espelhosPapelService.ts": {
    "path": "src/services/relogio/espelhosPapelService.ts",
-   "lines": 89,
+   "lines": 97,
    "exports": [
     "type EspelhoPapel",
     "interface ColaboradorEspelho",
@@ -361441,6 +361495,15 @@
      "name": "TIPOS_DIA_RELOGIO",
      "values": "'normal', 'feriado', 'compensado', 'folga', 'falta', 'atestado', 'ferias', 'licenca',"
     }
+   ]
+  },
+  "src/services/relogio/__tests__/espelhosPapelService.test.ts": {
+   "path": "src/services/relogio/__tests__/espelhosPapelService.test.ts",
+   "lines": 38,
+   "is_test": true,
+   "tests": [
+    "espelhosPapelService — rollback do upload",
+    "HK-23: registra o órfão de Storage quando o rollback falha, sem esconder o erro original"
    ]
   },
   "src/services/seguranca/regressoesRlsService.ts": {
@@ -383834,10 +383897,53 @@
   }
  },
  "git": {
-  "sha": "df54ae0df96335a0382a238f5ebca63ca041bc5d",
+  "sha": "9168aeb8764201cc389f289a4066661afdbb949b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "9168aeb",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(storage): registrar falha do rollback de arquivo orfao (HK-23) (#1131)",
+    "files": [
+     "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
+     "src/components/colaborador-detalhes/DocumentosPessoaisTab.tsx",
+     "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
+     "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx",
+     "src/services/relogio/__tests__/espelhosPapelService.test.ts",
+     "src/services/relogio/espelhosPapelService.ts"
+    ]
+   },
+   {
+    "sha": "c838c02",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(dashboard): realtime assina uma vez por tabela (HK-16) (#1130)",
+    "files": [
+     "src/hooks/__tests__/useRealtimeDashboard.test.ts",
+     "src/hooks/useRealtimeDashboard.ts"
+    ]
+   },
+   {
+    "sha": "60da19d",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(afastamentos): historia do colaborador via useQuery evita corrida (HK-12) (#1129)",
+    "files": [
+     "src/components/afastamentos/AfastamentoForm.tsx",
+     "src/components/afastamentos/__tests__/AfastamentoForm.test.tsx"
+    ]
+   },
+   {
+    "sha": "c95602d",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(colaboradores): list() pagina ate o fim em vez de cortar em 1000 (etapa 245/HK-14) (#1128)",
+    "files": [
+     "src/services/__tests__/colaboradorService.test.ts"
+    ]
+   },
    {
     "sha": "df54ae0",
     "date": "2026-12-07",
@@ -384171,63 +384277,12 @@
      "src/components/afastamentos/AfastamentoForm.tsx",
      "src/components/forms/FormSelect.tsx"
     ]
-   },
-   {
-    "sha": "153c050",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(qa-266): corrige textos que mentiam no repositorio (#1056)",
-    "files": [
-     ".env.example",
-     "docs/qa/05-PROGRESSO.md",
-     "src/vite-env.d.ts",
-     "tools/coletor-ponto-atecsoft/README.md"
-    ]
-   },
-   {
-    "sha": "10273da",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "chore(test): apaga o teste de RLS que certificava o modelo inseguro abandonado (#1055)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "f1d433c",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(ui): seis telas param de mostrar o erro bruto do banco para o usuario (#1054)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/pcs/PcsEquidadeTab.tsx",
-     "src/components/ponto/PontoInconsistencyPanel.tsx",
-     "src/hooks/ferias/useGerarComunicadoColetivas.ts",
-     "src/pages/PremiacoesPage.tsx",
-     "src/pages/WorkflowsPage.tsx",
-     "src/utils/__tests__/safeError.test.ts",
-     "src/utils/safeError.ts"
-    ]
-   },
-   {
-    "sha": "5b158ce",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(dp): acaba com a colisao das duas maskCPF que faziam coisas opostas (#1053)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/lib/__tests__/masks.test.ts",
-     "src/lib/masks.ts",
-     "src/pages/AssinarContratoPage.tsx",
-     "src/services/__tests__/encryptionService.test.ts",
-     "src/services/encryptionService.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    19
+    15
    ],
    [
     "src/pages/RubricasPage.tsx",
@@ -384236,6 +384291,26 @@
    [
     "src/components/ui/command-palette.tsx",
     3
+   ],
+   [
+    "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
+    2
+   ],
+   [
+    "src/components/colaborador-detalhes/DocumentosPessoaisTab.tsx",
+    2
+   ],
+   [
+    "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
+    2
+   ],
+   [
+    "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx",
+    2
+   ],
+   [
+    "src/components/afastamentos/AfastamentoForm.tsx",
+    2
    ],
    [
     "docs/agentes/arquitetura.md",
@@ -384262,47 +384337,27 @@
     2
    ],
    [
-    "src/components/esocial/tabs.tsx",
+    "src/services/relogio/__tests__/espelhosPapelService.test.ts",
     1
    ],
    [
-    "supabase/functions/backup-automatico/backupParts.test.ts",
+    "src/services/relogio/espelhosPapelService.ts",
     1
    ],
    [
-    "supabase/functions/backup-automatico/backupParts.ts",
+    "src/hooks/__tests__/useRealtimeDashboard.test.ts",
     1
    ],
    [
-    "supabase/functions/backup-automatico/index.ts",
+    "src/hooks/useRealtimeDashboard.ts",
     1
    ],
    [
-    "src/hooks/useOrganograma.ts",
+    "src/components/afastamentos/__tests__/AfastamentoForm.test.tsx",
     1
    ],
    [
-    "src/lib/__tests__/paginacao.test.ts",
-    1
-   ],
-   [
-    "src/lib/paginacao.ts",
-    1
-   ],
-   [
-    "src/pages/CanalEticaPage.tsx",
-    1
-   ],
-   [
-    "src/pages/ExamesPage.tsx",
-    1
-   ],
-   [
-    "src/pages/HoleritesPage.tsx",
-    1
-   ],
-   [
-    "src/pages/LGPDPage.tsx",
+    "src/services/__tests__/colaboradorService.test.ts",
     1
    ]
   ]

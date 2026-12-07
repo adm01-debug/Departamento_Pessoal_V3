@@ -2,11 +2,31 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "df54ae0df96335a0382a238f5ebca63ca041bc5d",
+  "commit": "9168aeb8764201cc389f289a4066661afdbb949b",
   "branch": "main",
-  "data_commit": "2026-12-07T09:36:33-03:00",
+  "data_commit": "2026-12-07T09:54:39-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9168aeb",
+    "data": "2026-12-07",
+    "assunto": "fix(storage): registrar falha do rollback de arquivo orfao (HK-23) (#1131)"
+   },
+   {
+    "sha": "c838c02",
+    "data": "2026-12-07",
+    "assunto": "fix(dashboard): realtime assina uma vez por tabela (HK-16) (#1130)"
+   },
+   {
+    "sha": "60da19d",
+    "data": "2026-12-07",
+    "assunto": "fix(afastamentos): historia do colaborador via useQuery evita corrida (HK-12) (#1129)"
+   },
+   {
+    "sha": "c95602d",
+    "data": "2026-12-07",
+    "assunto": "fix(colaboradores): list() pagina ate o fim em vez de cortar em 1000 (etapa 245/HK-14) (#1128)"
+   },
    {
     "sha": "df54ae0",
     "data": "2026-12-07",
@@ -111,29 +131,9 @@
     "sha": "4bebd06",
     "data": "2026-12-07",
     "assunto": "fix(qa-261): link de programacao de ferias deixa de recarregar o app (#1062)"
-   },
-   {
-    "sha": "0f2695b",
-    "data": "2026-12-07",
-    "assunto": "fix(qa-260): vocabulario padronizado como colaborador nos atalhos (#1061)"
-   },
-   {
-    "sha": "7b28590",
-    "data": "2026-12-07",
-    "assunto": "fix(qa-259): deixa de devolver mensagem interna de erro ao cliente (#1060)"
-   },
-   {
-    "sha": "12c533a",
-    "data": "2026-12-07",
-    "assunto": "feat(qa-256): nome acessivel nos botoes de icone nao destrutivos (#1059)"
-   },
-   {
-    "sha": "19f5c79",
-    "data": "2026-12-07",
-    "assunto": "feat(qa-255): nome acessivel nos botoes de icone que apagam rubrica (#1058)"
    }
   ],
-  "arquivos_mudados_7d": 1387,
+  "arquivos_mudados_7d": 1389,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 154
+    "mudancas": 155
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 120
+    "mudancas": 124
    },
    {
     "pasta": "src/components/ui",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 4997,
-  "arquivos_codigo": 2859,
-  "linhas_codigo": 553966,
+  "arquivos_total": 4999,
+  "arquivos_codigo": 2861,
+  "linhas_codigo": 554208,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1379,
   "cron_jobs": 43,
-  "testes": 1085,
+  "testes": 1087,
   "workflows": 21,
   "scripts": 296,
   "docs_md": 443
@@ -1287,8 +1287,8 @@
    "linhas": 2739
   },
   "src/components": {
-   "arquivos": 1292,
-   "linhas": 249256
+   "arquivos": 1293,
+   "linhas": 249374
   },
   "src/constants": {
    "arquivos": 7,
@@ -1304,7 +1304,7 @@
   },
   "src/hooks": {
    "arquivos": 234,
-   "linhas": 26878
+   "linhas": 26902
   },
   "src/integrations": {
    "arquivos": 11,
@@ -1335,8 +1335,8 @@
    "linhas": 9266
   },
   "src/services": {
-   "arquivos": 234,
-   "linhas": 49127
+   "arquivos": 235,
+   "linhas": 49227
   },
   "src/setupTests.ts": {
    "arquivos": 1,
