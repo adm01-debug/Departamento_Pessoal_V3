@@ -55,6 +55,8 @@ interface CommandItem {
   shortcut?: string;
   avatar?: { name: string };
   status?: string;
+  /** Termos alternativos: quem procura por "funcionário" acha a entrada certa. */
+  keywords?: string[];
 }
 
 /* ─── Static commands ─── */
@@ -72,7 +74,8 @@ const staticCommands: CommandItem[] = [
   {
     id: 'colaboradores',
     label: 'Colaboradores',
-    description: 'Gestão de funcionários',
+    description: 'Gestão de colaboradores',
+    keywords: ['funcionário', 'funcionario'],
     icon: Users,
     category: 'navigation',
     path: '/colaboradores',
@@ -280,7 +283,8 @@ const staticCommands: CommandItem[] = [
   {
     id: 'novo-colaborador',
     label: 'Novo Colaborador',
-    description: 'Cadastrar funcionário',
+    description: 'Cadastrar colaborador',
+    keywords: ['funcionário', 'funcionario'],
     icon: UserPlus,
     category: 'action',
     path: '/colaboradores/novo',
@@ -493,7 +497,10 @@ export function CommandPalette({
   const filteredStatic = useMemo(() => {
     if (!query) return staticCommands;
     return staticCommands.filter(
-      (c) => fuzzyMatch(c.label, query) || (c.description && fuzzyMatch(c.description, query))
+      (c) =>
+        fuzzyMatch(c.label, query) ||
+        (c.description && fuzzyMatch(c.description, query)) ||
+        (c.keywords?.some((k) => fuzzyMatch(k, query)) ?? false)
     );
   }, [query]);
 
