@@ -19,6 +19,7 @@ import { validateTablePayload } from '@/schemas/validate';
 export function ConfiguracoesGeraisTab() {
   const idCampo1 = useId();
   const idCampo2 = useId();
+  const idCampoValorEditado = useId();
 
   const qc = useQueryClient();
   const [openNew, setOpenNew] = useState(false);
@@ -264,8 +265,14 @@ export function ConfiguracoesGeraisTab() {
           </DialogHeader>
           <div className="space-y-4 pt-4">
             <div className="space-y-2">
-              <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Valor</Label>
+              <Label
+                htmlFor={idCampoValorEditado}
+                className="text-xs font-bold uppercase tracking-widest text-muted-foreground"
+              >
+                Valor
+              </Label>
               <Input
+                id={idCampoValorEditado}
                 value={editando?.valor ?? ''}
                 onChange={(e) => setEditando((prev) => (prev ? { ...prev, valor: e.target.value } : prev))}
                 className="rounded-xl border-border/40"
