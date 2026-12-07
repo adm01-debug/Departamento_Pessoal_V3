@@ -886,8 +886,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência: PR #1092 — distribuir-holerites retenta falhas com teto de tentativas; DDL da tabela `tentativas` aguardando aprovacao
 - [x] **241** — Fatiar a gravação dos itens de folha e enxugar o corpo de resposta de calcular-folha — onda 6 — média — merge direto — depende de: —
   - evidência: PR #1093 — calcular-folha grava itens por chunk e enxuga o corpo da resposta
-- [ ] **242** — Impedir que backup-automatico monte o snapshot inteiro em memória — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **242** — Impedir que backup-automatico monte o snapshot inteiro em memória — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: PR #1123 — uma parte JSON por tabela + manifest com SHA-256 por parte e teto de 150 MB (concluido=false/proxima_tabela)
 - [x] **243** — Paginar o vínculo automático de ingest-ponto-rep e trocar o UPDATE por iteração por gravação em lote — onda 6 — média — merge direto — depende de: 237, 238
   - evidência: PR #1094 — ingest-ponto-rep pagina o vinculo automatico e grava em lote
 - [x] **244** — Fazer as agregações de folha-metrics serem contadas pelo banco, não em JavaScript — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 237
