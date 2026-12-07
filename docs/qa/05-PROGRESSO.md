@@ -841,21 +841,21 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **220** — Colocar no banco as garantias de valor que hoje só existem no navegador (CHECK em colaboradores) — onda 5 — média — APROVAÇÃO DO DONO — depende de: 219
   - evidência:
-- [ ] **221** — Resolver o colaborador uma única vez na tela de ponto — onda 5 — média — merge direto — depende de: —
+- [x] **221** — Resolver o colaborador uma única vez na tela de ponto — onda 5 — média — merge direto — depende de: —
   - evidência:
-- [ ] **222** — Cancelar a busca de histórico de afastamento ao trocar de colaborador — onda 5 — média — merge direto — depende de: —
+- [x] **222** — Cancelar a busca de histórico de afastamento ao trocar de colaborador — onda 5 — média — merge direto — depende de: —
   - evidência:
-- [ ] **223** — Assinar o realtime do dashboard por tabela, em vez do schema inteiro — onda 5 — média — merge direto — depende de: —
+- [x] **223** — Assinar o realtime do dashboard por tabela, em vez do schema inteiro — onda 5 — média — merge direto — depende de: —
   - evidência:
-- [ ] **224** — Invalidar também a lista de colaboradores elegíveis ao vincular funcionário do relógio — onda 5 — média — merge direto — depende de: 190
+- [x] **224** — Invalidar também a lista de colaboradores elegíveis ao vincular funcionário do relógio — onda 5 — média — merge direto — depende de: 190
   - evidência:
-- [ ] **225** — Dar nome único aos canais realtime com nome fixo — onda 5 — baixa — merge direto — depende de: —
+- [x] **225** — Dar nome único aos canais realtime com nome fixo — onda 5 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **226** — Corrigir as dependências dos useMemo que congelam dado na tela — onda 5 — baixa — merge direto — depende de: —
+- [x] **226** — Corrigir as dependências dos useMemo que congelam dado na tela — onda 5 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **227** — Registrar a falha da limpeza de arquivo órfão no Storage — onda 5 — baixa — merge direto — depende de: —
+- [x] **227** — Registrar a falha da limpeza de arquivo órfão no Storage — onda 5 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **228** — Unificar num único helper a sanitização do filtro `.or()` do PostgREST — onda 5 — média — merge direto — depende de: —
+- [x] **228** — Unificar num único helper a sanitização do filtro `.or()` do PostgREST — onda 5 — média — merge direto — depende de: —
   - evidência:
 - [ ] **229** — Levantar qual é a trilha de auditoria real e eleger a canônica — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
