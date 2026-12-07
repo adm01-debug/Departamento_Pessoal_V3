@@ -1015,8 +1015,9 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **291** — Fechar o buraco real do scanner de segredos (padrões não-provedor) e tornar o gitleaks obrigatório — onda 8 — média — APROVAÇÃO DO DONO — depende de: 267
   - evidência:
-- [ ] **292** — Pôr dono no lockfile e na lista de exceções do scanner de segredos — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **292** — Pôr dono no lockfile e na lista de exceções do scanner de segredos — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: `.github/CODEOWNERS` ganhou `/package.json`, `/package-lock.json`, `/.gitleaksignore` e `/.gitleaks.toml` sob `@adm01-debug` (bloco de supply chain); 16/16 linhas de regra válidas no formato `padrão @owner`, owner existe (`GET /users/adm01-debug` 200) e `codeowners/errors` da main = 0. **Achado novo:** as duas entradas do `.gitleaksignore` eram caminho puro e o gitleaks 8.30.1 as descartava com `WRN Invalid .gitleaksignore entry fingerprint=…` — não silenciavam nada. Troca para o único formato aceito (`commit:arquivo:regra:linha`, 3 fingerprints) provada contra o histórico inteiro (26.810 commits): achados caem de **65 → 62**, exatamente as 3 fixtures previstas, e o `generic-api-key` real de `migrate-helper/index.ts:5` continua reportado. `npm ci` EXIT=0; `node --test "scripts/tests/*.test.mjs"` → 185/185.
+  - PR: #1162
 - [ ] **293** — Enxergar quem pode furar a proteção da `main` e conferir o perímetro todo dia — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **294** — Decidir o destino do zizmor: ligar o bloqueio ou registrar a dispensa com data — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
