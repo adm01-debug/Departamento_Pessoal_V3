@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9168aeb8764201cc389f289a4066661afdbb949b",
+  "commit": "2b2e5464cdc3af8c78107bfb13bfcec0391306a0",
   "branch": "main",
-  "data_commit": "2026-12-07T09:54:39-03:00",
+  "data_commit": "2026-12-07T10:00:33-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "2b2e546",
+    "data": "2026-12-07",
+    "assunto": "fix: liga rótulo e campo nas telas de SST, admin, pessoas e treinamento (etapa 253) (#1132)"
+   },
    {
     "sha": "9168aeb",
     "data": "2026-12-07",
@@ -126,18 +131,13 @@
     "sha": "5209efe",
     "data": "2026-12-07",
     "assunto": "fix(qa-252): rotulo de campo ligado ao input nas telas de dinheiro (#1063)"
-   },
-   {
-    "sha": "4bebd06",
-    "data": "2026-12-07",
-    "assunto": "fix(qa-261): link de programacao de ferias deixa de recarregar o app (#1062)"
    }
   ],
-  "arquivos_mudados_7d": 1389,
+  "arquivos_mudados_7d": 1396,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 467
+    "mudancas": 466
    },
    {
     "pasta": "src/services/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 115
+    "mudancas": 117
    },
    {
     "pasta": "src/components/avaliacao",
@@ -199,15 +199,15 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 34
+    "mudancas": 33
    },
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 29
+    "mudancas": 30
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
-    "mudancas": 17
+    "mudancas": 16
    },
    {
     "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 4999,
   "arquivos_codigo": 2861,
-  "linhas_codigo": 554208,
+  "linhas_codigo": 554519,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1288,7 +1288,7 @@
   },
   "src/components": {
    "arquivos": 1293,
-   "linhas": 249374
+   "linhas": 249415
   },
   "src/constants": {
    "arquivos": 7,
@@ -1324,7 +1324,7 @@
   },
   "src/pages": {
    "arquivos": 173,
-   "linhas": 58127
+   "linhas": 58397
   },
   "src/providers": {
    "arquivos": 6,
@@ -1458,7 +1458,7 @@
   },
   {
    "arquivo": "src/pages/TreinamentosPage.tsx",
-   "linhas": 1346
+   "linhas": 1377
   },
   {
    "arquivo": "src/components/desligamentos/TrilhaAuditoriaDesligamentos.tsx",
@@ -1507,7 +1507,7 @@
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 34,
-  "arquivos_acima_500_linhas": 153
+  "arquivos_acima_500_linhas": 154
  },
  "todos": [
   {

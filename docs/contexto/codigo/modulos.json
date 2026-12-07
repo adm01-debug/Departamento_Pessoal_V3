@@ -8048,7 +8048,7 @@
    "modulo": "components/ui",
    "arquivos": 83,
    "testes": 11,
-   "linhas": 8716,
+   "linhas": 8757,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
@@ -10090,7 +10090,7 @@
    "modulo": "pages",
    "arquivos": 118,
    "testes": 0,
-   "linhas": 50099,
+   "linhas": 50369,
    "itens_menu": [
     "Admissões",
     "Afastamentos",

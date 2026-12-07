@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9168aeb8764201cc389f289a4066661afdbb949b",
+  "sha": "2b2e5464cdc3af8c78107bfb13bfcec0391306a0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-07 13:07 UTC",
+  "generated_at": "2026-12-07 13:11 UTC",
   "files_total": 5013,
   "code_files": 4315,
-  "code_lines": 637233
+  "code_lines": 637544
  },
  "version": "1.3.2",
- "facts_hash": "10ce398b1605f32a",
+ "facts_hash": "89fc8f5819eb5bfd",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -107538,7 +107538,7 @@
   {
    "module": "src/components",
    "files": 1293,
-   "lines": 249374,
+   "lines": 249415,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108312,7 +108312,7 @@
   {
    "module": "src/pages",
    "files": 173,
-   "lines": 58127,
+   "lines": 58397,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -119652,6 +119652,16 @@
     "rules": "type=number, min=0"
    },
    {
+    "file": "src/components/ui/cep-input.tsx",
+    "field": "id",
+    "rules": "disabled=disabled, max"
+   },
+   {
+    "file": "src/components/ui/cpf-input.tsx",
+    "field": "id",
+    "rules": "disabled=disabled, max"
+   },
+   {
     "file": "src/components/ui/currency-input.tsx",
     "field": "id",
     "rules": "disabled=disabled"
@@ -119672,9 +119682,29 @@
     "rules": "type=datetime-local"
    },
    {
+    "file": "src/pages/AdminCatPage.tsx",
+    "field": "idCampo3",
+    "rules": "type=datetime-local"
+   },
+   {
+    "file": "src/pages/AdminCatPage.tsx",
+    "field": "idCampo11",
+    "rules": "type=number, min=0"
+   },
+   {
     "file": "src/pages/CargosPage.tsx",
     "field": "cargo-nivel",
     "rules": "type=number, min=1, step=1"
+   },
+   {
+    "file": "src/pages/ContratacaoPage.tsx",
+    "field": "idCampo7",
+    "rules": "readOnly"
+   },
+   {
+    "file": "src/pages/ContratacaoPage.tsx",
+    "field": "idCampo9",
+    "rules": "readOnly"
    },
    {
     "file": "src/pages/FinanceiroBancarioPage.tsx",
@@ -329789,7 +329819,7 @@
   },
   "src/components/ui/cep-input.tsx": {
    "path": "src/components/ui/cep-input.tsx",
-   "lines": 100,
+   "lines": 124,
    "exports": [
     "interface Address",
     "function CEPInput"
@@ -329800,6 +329830,12 @@
    "errors": [
     "CEP não encontrado",
     "Erro ao consultar CEP"
+   ],
+   "html_constraints": [
+    {
+     "field": "id",
+     "rules": "disabled=disabled, max"
+    }
    ],
    "side_effects": [
     "invoke("
@@ -329897,9 +329933,15 @@
   },
   "src/components/ui/cpf-input.tsx": {
    "path": "src/components/ui/cpf-input.tsx",
-   "lines": 53,
+   "lines": 70,
    "exports": [
     "function CPFInput"
+   ],
+   "html_constraints": [
+    {
+     "field": "id",
+     "rules": "disabled=disabled, max"
+    }
    ],
    "doc": "V15-190: src/components/ui/cpf-input.tsx",
    "calc_fns": [
@@ -343338,7 +343380,7 @@
   },
   "src/pages/AdminAgendamentoExamesPage.tsx": {
    "path": "src/pages/AdminAgendamentoExamesPage.tsx",
-   "lines": 566,
+   "lines": 576,
    "exports": [
     "function AdminAgendamentoExamesPage"
    ],
@@ -343484,7 +343526,7 @@
   },
   "src/pages/AdminAsoWorkflowPage.tsx": {
    "path": "src/pages/AdminAsoWorkflowPage.tsx",
-   "lines": 375,
+   "lines": 390,
    "exports": [
     "function AdminAsoWorkflowPage"
    ],
@@ -343549,7 +343591,7 @@
   },
   "src/pages/AdminCatPage.tsx": {
    "path": "src/pages/AdminCatPage.tsx",
-   "lines": 477,
+   "lines": 497,
    "exports": [
     "function AdminCatPage"
    ],
@@ -343613,13 +343655,23 @@
      "chain": []
     }
    ],
+   "html_constraints": [
+    {
+     "field": "idCampo3",
+     "rules": "type=datetime-local"
+    },
+    {
+     "field": "idCampo11",
+     "rules": "type=number, min=0"
+    }
+   ],
    "pagination": [
     "500"
    ]
   },
   "src/pages/AdminClinicasPartnersPage.tsx": {
    "path": "src/pages/AdminClinicasPartnersPage.tsx",
-   "lines": 510,
+   "lines": 565,
    "exports": [
     "function AdminClinicasPartnersPage"
    ],
@@ -343962,7 +344014,7 @@
   },
   "src/pages/AdminExtintoresPage.tsx": {
    "path": "src/pages/AdminExtintoresPage.tsx",
-   "lines": 573,
+   "lines": 594,
    "exports": [
     "function AdminExtintoresPage"
    ],
@@ -344891,7 +344943,7 @@
   },
   "src/pages/CanalContabilidadePage.tsx": {
    "path": "src/pages/CanalContabilidadePage.tsx",
-   "lines": 506,
+   "lines": 522,
    "exports": [
     "function CanalContabilidadePage"
    ],
@@ -345191,7 +345243,7 @@
   },
   "src/pages/ContratacaoPage.tsx": {
    "path": "src/pages/ContratacaoPage.tsx",
-   "lines": 739,
+   "lines": 768,
    "exports": [
     "function ContratacaoPage"
    ],
@@ -345203,6 +345255,16 @@
    ],
    "errors": [
     "Documento enviado, mas não foi validado automaticamente: ${result.error ?? "
+   ],
+   "html_constraints": [
+    {
+     "field": "idCampo7",
+     "rules": "readOnly"
+    },
+    {
+     "field": "idCampo9",
+     "rules": "readOnly"
+    }
    ],
    "status_values": [
     {
@@ -345995,7 +346057,7 @@
   },
   "src/pages/EPIsPage.tsx": {
    "path": "src/pages/EPIsPage.tsx",
-   "lines": 471,
+   "lines": 491,
    "exports": [
     "function EPIsPage"
    ],
@@ -346082,7 +346144,7 @@
   },
   "src/pages/EscalasPage.tsx": {
    "path": "src/pages/EscalasPage.tsx",
-   "lines": 323,
+   "lines": 340,
    "exports": [
     "function EscalasPage"
    ],
@@ -346146,7 +346208,7 @@
   },
   "src/pages/FaltasPage.tsx": {
    "path": "src/pages/FaltasPage.tsx",
-   "lines": 497,
+   "lines": 516,
    "exports": [
     "function FaltasPage"
    ],
@@ -346677,7 +346739,7 @@
   },
   "src/pages/JornadasPage.tsx": {
    "path": "src/pages/JornadasPage.tsx",
-   "lines": 327,
+   "lines": 344,
    "exports": [
     "function JornadasPage"
    ],
@@ -348742,7 +348804,7 @@
   },
   "src/pages/TreinamentosPage.tsx": {
    "path": "src/pages/TreinamentosPage.tsx",
-   "lines": 1346,
+   "lines": 1377,
    "exports": [
     "function TreinamentosPage"
    ],
@@ -383897,10 +383959,33 @@
   }
  },
  "git": {
-  "sha": "9168aeb8764201cc389f289a4066661afdbb949b",
+  "sha": "2b2e5464cdc3af8c78107bfb13bfcec0391306a0",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "2b2e546",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix: liga rótulo e campo nas telas de SST, admin, pessoas e treinamento (etapa 253) (#1132)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/ui/cep-input.tsx",
+     "src/components/ui/cpf-input.tsx",
+     "src/pages/AdminAgendamentoExamesPage.tsx",
+     "src/pages/AdminAsoWorkflowPage.tsx",
+     "src/pages/AdminCatPage.tsx",
+     "src/pages/AdminClinicasPartnersPage.tsx",
+     "src/pages/AdminExtintoresPage.tsx",
+     "src/pages/CanalContabilidadePage.tsx",
+     "src/pages/ContratacaoPage.tsx",
+     "src/pages/EPIsPage.tsx",
+     "src/pages/EscalasPage.tsx",
+     "src/pages/FaltasPage.tsx",
+     "src/pages/JornadasPage.tsx",
+     "src/pages/TreinamentosPage.tsx"
+    ]
+   },
    {
     "sha": "9168aeb",
     "date": "2026-12-07",
@@ -384265,18 +384350,6 @@
      "docs/qa/05-PROGRESSO.md",
      "src/pages/RubricasPage.tsx"
     ]
-   },
-   {
-    "sha": "786b3b5",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(qa-251): rotulo de campo acessivel no padrao do projeto (#1057)",
-    "files": [
-     "docs/agentes/arquitetura.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/afastamentos/AfastamentoForm.tsx",
-     "src/components/forms/FormSelect.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -384309,14 +384382,6 @@
     2
    ],
    [
-    "src/components/afastamentos/AfastamentoForm.tsx",
-    2
-   ],
-   [
-    "docs/agentes/arquitetura.md",
-    2
-   ],
-   [
     "src/pages/ConveniosPage.tsx",
     2
    ],
@@ -384337,27 +384402,35 @@
     2
    ],
    [
-    "src/services/relogio/__tests__/espelhosPapelService.test.ts",
+    "src/components/ui/cep-input.tsx",
     1
    ],
    [
-    "src/services/relogio/espelhosPapelService.ts",
+    "src/components/ui/cpf-input.tsx",
     1
    ],
    [
-    "src/hooks/__tests__/useRealtimeDashboard.test.ts",
+    "src/pages/AdminAgendamentoExamesPage.tsx",
     1
    ],
    [
-    "src/hooks/useRealtimeDashboard.ts",
+    "src/pages/AdminAsoWorkflowPage.tsx",
     1
    ],
    [
-    "src/components/afastamentos/__tests__/AfastamentoForm.test.tsx",
+    "src/pages/AdminCatPage.tsx",
     1
    ],
    [
-    "src/services/__tests__/colaboradorService.test.ts",
+    "src/pages/AdminClinicasPartnersPage.tsx",
+    1
+   ],
+   [
+    "src/pages/AdminExtintoresPage.tsx",
+    1
+   ],
+   [
+    "src/pages/CanalContabilidadePage.tsx",
     1
    ]
   ]

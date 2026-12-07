@@ -9137,7 +9137,7 @@
     "CEPInput"
    ],
    "export_default": null,
-   "linhas": 100,
+   "linhas": 124,
    "dominio": "components/ui",
    "hooks_locais": [
     "useToast"
@@ -9247,7 +9247,7 @@
     "CPFInput"
    ],
    "export_default": null,
-   "linhas": 53,
+   "linhas": 70,
    "dominio": "components/ui",
    "hooks_locais": [],
    "tabelas": [],
@@ -10256,7 +10256,7 @@
     "AdminAgendamentoExamesPage"
    ],
    "export_default": "AdminAgendamentoExamesPage",
-   "linhas": 566,
+   "linhas": 576,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -10275,7 +10275,7 @@
     "AdminAsoWorkflowPage"
    ],
    "export_default": "AdminAsoWorkflowPage",
-   "linhas": 375,
+   "linhas": 390,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -10294,7 +10294,7 @@
     "AdminCatPage"
    ],
    "export_default": "AdminCatPage",
-   "linhas": 477,
+   "linhas": 497,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -10313,7 +10313,7 @@
     "AdminClinicasPartnersPage"
    ],
    "export_default": "AdminClinicasPartnersPage",
-   "linhas": 510,
+   "linhas": 565,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -10369,7 +10369,7 @@
     "AdminExtintoresPage"
    ],
    "export_default": "AdminExtintoresPage",
-   "linhas": 573,
+   "linhas": 594,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -10728,7 +10728,7 @@
     "CanalContabilidadePage"
    ],
    "export_default": "CanalContabilidadePage",
-   "linhas": 506,
+   "linhas": 522,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -10926,7 +10926,7 @@
     "ContratacaoPage"
    ],
    "export_default": "ContratacaoPage",
-   "linhas": 739,
+   "linhas": 768,
    "dominio": "pages",
    "hooks_locais": [
     "useDocumentOCR"
@@ -11209,7 +11209,7 @@
     "EPIsPage"
    ],
    "export_default": "EPIsPage",
-   "linhas": 471,
+   "linhas": 491,
    "dominio": "pages",
    "hooks_locais": [
     "useAtualizarEpi",
@@ -11226,7 +11226,7 @@
     "EscalasPage"
    ],
    "export_default": "EscalasPage",
-   "linhas": 323,
+   "linhas": 340,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -11279,7 +11279,7 @@
     "FaltasPage"
    ],
    "export_default": "FaltasPage",
-   "linhas": 497,
+   "linhas": 516,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"
@@ -11529,7 +11529,7 @@
     "JornadasPage"
    ],
    "export_default": "JornadasPage",
-   "linhas": 327,
+   "linhas": 344,
    "dominio": "pages",
    "hooks_locais": [
     "useJornadaHorarios",
@@ -12183,7 +12183,7 @@
     "TreinamentosPage"
    ],
    "export_default": "TreinamentosPage",
-   "linhas": 1346,
+   "linhas": 1377,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas",

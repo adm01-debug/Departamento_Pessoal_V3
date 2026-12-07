@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `9168aeb876` · branch `main` · 2026-12-07 13:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2b2e5464cd` · branch `main` · 2026-12-07 13:11 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2747,11 +2747,17 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `nova-escala-data` | type=date | `src/components/turnos/DialogoNovaEscala.tsx` |
 | `nova-escala-ocorrencias` | type=number, min=1, max=MAX_OCORRENCIAS_ESCALA | `src/components/turnos/DialogoNovaEscala.tsx` |
 | `turno-intervalo` | type=number, min=0 | `src/components/turnos/DialogoTurno.tsx` |
+| `id` | disabled=disabled, max | `src/components/ui/cep-input.tsx` |
+| `id` | disabled=disabled, max | `src/components/ui/cpf-input.tsx` |
 | `id` | disabled=disabled | `src/components/ui/currency-input.tsx` |
 | `id` | disabled=disabled | `src/components/ui/phone-input.tsx` |
 | `email` | type=email, required | `src/hooks/useActionStateHelper.ts` |
 | `nova-data-agendada` | type=datetime-local | `src/pages/AdminAgendamentoExamesPage.tsx` |
+| `idCampo3` | type=datetime-local | `src/pages/AdminCatPage.tsx` |
+| `idCampo11` | type=number, min=0 | `src/pages/AdminCatPage.tsx` |
 | `cargo-nivel` | type=number, min=1, step=1 | `src/pages/CargosPage.tsx` |
+| `idCampo7` | readOnly | `src/pages/ContratacaoPage.tsx` |
+| `idCampo9` | readOnly | `src/pages/ContratacaoPage.tsx` |
 | `banco_codigo` | required | `src/pages/FinanceiroBancarioPage.tsx` |
 | `convenio` | required | `src/pages/FinanceiroBancarioPage.tsx` |
 | `agencia` | required | `src/pages/FinanceiroBancarioPage.tsx` |

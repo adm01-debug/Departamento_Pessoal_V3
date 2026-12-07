@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9168aeb8764201cc389f289a4066661afdbb949b` (2026-12-07T09:54:39-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2b2e5464cdc3af8c78107bfb13bfcec0391306a0` (2026-12-07T10:00:33-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 4999 |
 | arquivos_codigo | 2861 |
-| linhas_codigo | 554208 |
+| linhas_codigo | 554519 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -413,15 +413,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34908 nós · 78909 arestas · 3310 comunidades · grafo do commit `9168aeb8`
+- 34908 nós · 78909 arestas · 3310 comunidades · grafo do commit `2b2e5464`
 - comunidades maiores: 20260831_corrected_public.sql (492), canonical_schema.sql (480), @tanstack/react-query (456), lucide-react (422), ref_node_fs (380), App.tsx (378), react (376), vitest (324), contract.ts (287), useEmpresas (252), utils.ts (248), cn (243)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- .github/workflows/canonical-migrations.yml (34)
-- docs/qa/05-PROGRESSO.md (29)
-- scripts/canonical-invariants.sql (17)
+- .github/workflows/canonical-migrations.yml (33)
+- docs/qa/05-PROGRESSO.md (30)
+- scripts/canonical-invariants.sql (16)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
 - src/integrations/supabase/types.ts (14)
 - package-lock.json (13)
@@ -686,6 +686,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-07 `2b2e546` fix: liga rótulo e campo nas telas de SST, admin, pessoas e treinamento (etapa 253) (#1132)
 - 2026-12-07 `9168aeb` fix(storage): registrar falha do rollback de arquivo orfao (HK-23) (#1131)
 - 2026-12-07 `c838c02` fix(dashboard): realtime assina uma vez por tabela (HK-16) (#1130)
 - 2026-12-07 `60da19d` fix(afastamentos): historia do colaborador via useQuery evita corrida (HK-12) (#1129)
@@ -700,7 +701,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `cc2b468` docs(ocr): corrigir cabecalho que afirmava ter removido o fileUrl (EA-15) (#1082)
 - 2026-12-07 `a5047f1` chore(qa): marcar etapas 221 a 228 como concluidas no progresso (#1081)
 - 2026-12-07 `5431a70` refactor(search): unificar sanitizacao do filtro .or() num helper com teste (TR-17) (#1080)
-- 2026-12-07 `5ddb14d` fix(hooks): dependencias reais nos useMemo e fim das supressoes (HK-22) (#1077)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
