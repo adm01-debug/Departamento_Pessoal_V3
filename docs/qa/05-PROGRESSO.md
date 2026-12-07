@@ -944,7 +944,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 
 - [ ] **267** — Tornar obrigatório o check que de fato audita o banco (RLS, PII, SECURITY DEFINER) — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **268** — Fazer `ci:verify` rodar o mesmo conjunto de gates que o CI — onda 8 — média — merge direto — depende de: —
+- [x] **268** — Fazer `ci:verify` rodar o mesmo conjunto de gates que o CI — onda 8 — média — merge direto — depende de: —
   - evidência:
 - [ ] **269** — Criar um projeto E2E autenticado somente-leitura e torná-lo check obrigatório de PR — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 267
   - evidência:
