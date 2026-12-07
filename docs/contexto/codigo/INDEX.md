@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `234f942811fa0f0a4714827673234b4db0ff0caa` (2026-12-07T20:29:53-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `63fc068a1dbc1bd222b659e9bf1b171a84428d13` (2026-12-07T20:30:18-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5012 |
 | arquivos_codigo | 2873 |
-| linhas_codigo | 556668 |
+| linhas_codigo | 556723 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -413,13 +413,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 34970 nós · 79073 arestas · 3198 comunidades · grafo do commit `234f9428`
-- comunidades maiores: @tanstack/react-query (553), lucide-react (530), ref_node_fs (503), 20260831_corrected_public.sql (492), button.tsx (491), canonical_schema.sql (480), client.ts (443), vitest (394), contract.ts (298), cn (285), table.tsx (281), TabelaCandidatos.tsx (242)
+- 34970 nós · 79077 arestas · 3206 comunidades · grafo do commit `63fc068a`
+- comunidades maiores: @tanstack/react-query (518), react (499), ref_node_fs (496), 20260831_corrected_public.sql (492), canonical_schema.sql (480), client.ts (443), vitest (406), card.tsx (400), utils.ts (356), contract.ts (325), cn (285), TabelaCandidatos.tsx (242)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (39)
+- docs/qa/05-PROGRESSO.md (40)
 - .github/workflows/canonical-migrations.yml (30)
 - package.json (15)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
@@ -433,7 +433,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/automation.config.json (9)
 - .github/workflows/ci.yml (8)
 - src/components/ponto/PontoClockRegister.tsx (8)
-- src/pages/CalculadoraRescisaoPage.tsx (8)
+- src/pages/LGPDPage.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -688,6 +688,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-07 `63fc068` fix(a11y): liga rotulo e campo nas quatro areas da etapa 254 (#1174)
 - 2026-12-07 `234f942` fix(ui): paginar e filtrar no servidor as listas de Exames, Rubricas, Canal de Etica, LGPD e Promo Brindes (etapas 249 e
 - 2026-12-07 `a61a0cb` fix(ci): destrava os três checks herdados da main (ratchet de any, gate de policy permissiva e registro da automação) (#
 - 2026-12-07 `032494e` test(qa): gate de XSS para dangerouslySetInnerHTML e innerHTML (etapa 300) (#1149)
@@ -702,7 +703,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `9168aeb` fix(storage): registrar falha do rollback de arquivo orfao (HK-23) (#1131)
 - 2026-12-07 `c838c02` fix(dashboard): realtime assina uma vez por tabela (HK-16) (#1130)
 - 2026-12-07 `60da19d` fix(afastamentos): historia do colaborador via useQuery evita corrida (HK-12) (#1129)
-- 2026-12-07 `c95602d` fix(colaboradores): list() pagina ate o fim em vez de cortar em 1000 (etapa 245/HK-14) (#1128)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "234f942811fa0f0a4714827673234b4db0ff0caa",
+  "commit": "63fc068a1dbc1bd222b659e9bf1b171a84428d13",
   "branch": "main",
-  "data_commit": "2026-12-07T20:29:53-03:00",
+  "data_commit": "2026-12-07T20:30:18-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "63fc068",
+    "data": "2026-12-07",
+    "assunto": "fix(a11y): liga rotulo e campo nas quatro areas da etapa 254 (#1174)"
+   },
    {
     "sha": "234f942",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "a5047f1",
     "data": "2026-12-07",
     "assunto": "chore(qa): marcar etapas 221 a 228 como concluidas no progresso (#1081)"
-   },
-   {
-    "sha": "5431a70",
-    "data": "2026-12-07",
-    "assunto": "refactor(search): unificar sanitizacao do filtro .or() num helper com teste (TR-17) (#1080)"
    }
   ],
-  "arquivos_mudados_7d": 1434,
+  "arquivos_mudados_7d": 1438,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -149,7 +149,7 @@
    },
    {
     "pasta": "src/components/colaborador-detalhes",
-    "mudancas": 133
+    "mudancas": 134
    },
    {
     "pasta": "src/components/ui",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/avaliacao",
-    "mudancas": 110
+    "mudancas": 114
    },
    {
     "pasta": "src/components/ponto",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 39
+    "mudancas": 40
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 39
+    "mudancas": 40
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -254,10 +254,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/LGPDPage.tsx",
     "mudancas": 8
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "src/pages/AvaliacaoPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5012,
   "arquivos_codigo": 2873,
-  "linhas_codigo": 556668,
+  "linhas_codigo": 556723,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1292,7 +1292,7 @@
   },
   "src/components": {
    "arquivos": 1293,
-   "linhas": 249934
+   "linhas": 249989
   },
   "src/constants": {
    "arquivos": 7,

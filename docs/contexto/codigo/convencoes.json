@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(a11y): liga rotulo e campo nas quatro areas da etapa 254 (#1174)",
    "fix(ui): paginar e filtrar no servidor as listas de Exames, Rubricas, Canal de Etica, LGPD e Promo Brindes (etapas 249 e 250) (#1181)",
    "fix(ci): destrava os três checks herdados da main (ratchet de any, gate de policy permissiva e registro da automação) (#1185)",
    "test(qa): gate de XSS para dangerouslySetInnerHTML e innerHTML (etapa 300) (#1149)",
-   "chore(qa): piso de cobertura documentado com o número medido (etapa 285) (#1147)",
-   "test(qa): mock do Supabase em modo strict recusa tabela e coluna inexistente (etapa 279) (#1146)"
+   "chore(qa): piso de cobertura documentado com o número medido (etapa 285) (#1147)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

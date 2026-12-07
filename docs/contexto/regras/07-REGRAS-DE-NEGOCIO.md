@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `234f942811` · branch `main` · 2026-12-07 23:37 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `63fc068a1d` · branch `main` · 2026-12-07 23:42 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2679,6 +2679,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `nova-meta-prazo` | type=date | `src/components/avaliacao/NovaMetaDialog.tsx` |
 | `novo-ciclo-inicio` | type=date | `src/components/avaliacao/NovoCicloDialog.tsx` |
 | `novo-ciclo-fim` | type=date | `src/components/avaliacao/NovoCicloDialog.tsx` |
+| `feedback-nota` | type=number, min=1, max=5 | `src/components/avaliacao/NovoFeedbackDialog.tsx` |
+| `feedback-potencial` | type=number, min=1, max=5 | `src/components/avaliacao/NovoFeedbackDialog.tsx` |
 | `novo-pdi-prazo` | type=date | `src/components/avaliacao/NovoPdiDialog.tsx` |
 | `adesao-inicio` | type=date | `src/components/beneficios/AdesoesBeneficioDialog.tsx` |
 | `adesao-valor` | type=number, min=0, step=0.01 | `src/components/beneficios/AdesoesBeneficioDialog.tsx` |
@@ -5985,7 +5987,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12006 testes em 1046 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12007 testes em 1046 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|

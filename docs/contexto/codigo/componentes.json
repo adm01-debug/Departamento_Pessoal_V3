@@ -1285,7 +1285,7 @@
     "ResultadoEnvioFeedback"
    ],
    "export_default": null,
-   "linhas": 373,
+   "linhas": 412,
    "dominio": "components/avaliacao",
    "hooks_locais": [],
    "tabelas": [],
@@ -7693,7 +7693,7 @@
     "ConfiguracoesGeraisTab"
    ],
    "export_default": null,
-   "linhas": 301,
+   "linhas": 308,
    "dominio": "components/settings",
    "hooks_locais": [],
    "tabelas": [

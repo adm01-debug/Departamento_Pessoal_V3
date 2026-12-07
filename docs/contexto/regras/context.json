@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "234f942811fa0f0a4714827673234b4db0ff0caa",
+  "sha": "63fc068a1dbc1bd222b659e9bf1b171a84428d13",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-07 23:37 UTC",
+  "generated_at": "2026-12-07 23:42 UTC",
   "files_total": 5027,
   "code_files": 4327,
-  "code_lines": 639693
+  "code_lines": 639748
  },
  "version": "1.3.2",
- "facts_hash": "c07988ac501cef3c",
+ "facts_hash": "87d76d2595b02e89",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -107700,7 +107700,7 @@
   {
    "module": "src/components",
    "files": 1293,
-   "lines": 249934,
+   "lines": 249989,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -119515,6 +119515,16 @@
     "file": "src/components/avaliacao/NovoCicloDialog.tsx",
     "field": "novo-ciclo-fim",
     "rules": "type=date"
+   },
+   {
+    "file": "src/components/avaliacao/NovoFeedbackDialog.tsx",
+    "field": "feedback-nota",
+    "rules": "type=number, min=1, max=5"
+   },
+   {
+    "file": "src/components/avaliacao/NovoFeedbackDialog.tsx",
+    "field": "feedback-potencial",
+    "rules": "type=number, min=1, max=5"
    },
    {
     "file": "src/components/avaliacao/NovoPdiDialog.tsx",
@@ -205356,6 +205366,10 @@
    {
     "file": "src/components/settings/__tests__/ConfiguracoesGeraisTab.editar.test.tsx",
     "name": "grava o novo valor da chave no banco"
+   },
+   {
+    "file": "src/components/settings/__tests__/ConfiguracoesGeraisTab.editar.test.tsx",
+    "name": "liga o rótulo do diálogo ao campo de valor (etapa 254)"
    },
    {
     "file": "src/components/sst/__tests__/GerarLtcatOsButton.test.tsx",
@@ -311507,10 +311521,20 @@
   },
   "src/components/avaliacao/NovoFeedbackDialog.tsx": {
    "path": "src/components/avaliacao/NovoFeedbackDialog.tsx",
-   "lines": 373,
+   "lines": 412,
    "exports": [
     "type ResultadoEnvioFeedback",
     "function NovoFeedbackDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "feedback-nota",
+     "rules": "type=number, min=1, max=5"
+    },
+    {
+     "field": "feedback-potencial",
+     "rules": "type=number, min=1, max=5"
+    }
    ],
    "params": [
     {
@@ -327088,7 +327112,7 @@
   },
   "src/components/settings/ConfiguracoesGeraisTab.tsx": {
    "path": "src/components/settings/ConfiguracoesGeraisTab.tsx",
-   "lines": 301,
+   "lines": 308,
    "exports": [
     "function ConfiguracoesGeraisTab"
    ],
@@ -327439,11 +327463,12 @@
   },
   "src/components/settings/__tests__/ConfiguracoesGeraisTab.editar.test.tsx": {
    "path": "src/components/settings/__tests__/ConfiguracoesGeraisTab.editar.test.tsx",
-   "lines": 49,
+   "lines": 58,
    "is_test": true,
    "tests": [
     "ConfiguracoesGeraisTab — editar valor existente (seguranca--0079)",
-    "grava o novo valor da chave no banco"
+    "grava o novo valor da chave no banco",
+    "liga o rótulo do diálogo ao campo de valor (etapa 254)"
    ]
   },
   "src/components/sst/GerarLtcatOsButton.tsx": {
@@ -384749,10 +384774,27 @@
   }
  },
  "git": {
-  "sha": "234f942811fa0f0a4714827673234b4db0ff0caa",
+  "sha": "63fc068a1dbc1bd222b659e9bf1b171a84428d13",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "63fc068",
+    "date": "2026-12-07",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): liga rotulo e campo nas quatro areas da etapa 254 (#1174)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/avaliacao/NovaMetaDialog.tsx",
+     "src/components/avaliacao/NovoCicloDialog.tsx",
+     "src/components/avaliacao/NovoFeedbackDialog.tsx",
+     "src/components/avaliacao/NovoPdiDialog.tsx",
+     "src/components/colaborador-detalhes/EstagiarioTab.tsx",
+     "src/components/esocial/tabs.tsx",
+     "src/components/settings/ConfiguracoesGeraisTab.tsx",
+     "src/components/settings/__tests__/ConfiguracoesGeraisTab.editar.test.tsx"
+    ]
+   },
    {
     "sha": "234f942",
     "date": "2026-12-07",
@@ -385205,22 +385247,16 @@
      "src/pages/PontoPage.tsx",
      "src/pages/__tests__/PontoPage.hk11.test.tsx"
     ]
-   },
-   {
-    "sha": "d63fb04",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "chore: ci:verify passa a rodar os 5 gates que faltavam do ci.yml (#1071)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
     16
+   ],
+   [
+    "src/components/esocial/tabs.tsx",
+    3
    ],
    [
     "src/pages/CanalEticaPage.tsx",
@@ -385232,10 +385268,6 @@
    ],
    [
     "src/pages/RubricasPage.tsx",
-    3
-   ],
-   [
-    "package.json",
     3
    ],
    [
@@ -385252,6 +385284,10 @@
    ],
    [
     "src/services/lgpdService.ts",
+    2
+   ],
+   [
+    "package.json",
     2
    ],
    [
@@ -385284,10 +385320,6 @@
    ],
    [
     "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
-    2
-   ],
-   [
-    "src/components/esocial/tabs.tsx",
     2
    ],
    [

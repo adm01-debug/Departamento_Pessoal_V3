@@ -5243,11 +5243,11 @@
   {
    "arquivo": "src/components/settings/__tests__/ConfiguracoesGeraisTab.editar.test.tsx",
    "tipo": "unit",
-   "linhas": 49,
+   "linhas": 58,
    "testa": [
     "src/components/settings/ConfiguracoesGeraisTab.tsx"
    ],
-   "casos": 1
+   "casos": 2
   },
   {
    "arquivo": "src/components/sst/__tests__/GerarLtcatOsButton.test.tsx",
