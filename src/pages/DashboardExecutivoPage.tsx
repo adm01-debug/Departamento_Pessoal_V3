@@ -289,7 +289,14 @@ export default function DashboardExecutivoPage() {
                 <SelectItem value="12">12 meses</SelectItem>
               </SelectContent>
             </Select>
-            <Button variant="outline" size="sm" onClick={() => refetch()} className="rounded-xl">
+            <Button
+              aria-label="Atualizar indicadores"
+              title="Atualizar indicadores"
+              variant="outline"
+              size="sm"
+              onClick={() => refetch()}
+              className="rounded-xl"
+            >
               <RefreshCw className="h-4 w-4" />
             </Button>
           </div>

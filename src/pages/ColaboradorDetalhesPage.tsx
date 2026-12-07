@@ -226,7 +226,7 @@ export default function ColaboradorDetalhesPage() {
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button variant="outline" size="sm" className="rounded-xl">
+                <Button aria-label="Mais ações" title="Mais ações" variant="outline" size="sm" className="rounded-xl">
                   <MoreHorizontal className="h-4 w-4" />
                 </Button>
               </DropdownMenuTrigger>

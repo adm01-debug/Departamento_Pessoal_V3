@@ -400,6 +400,7 @@ export default function DespesasPage() {
                         <div className="flex gap-1 justify-end">
                           {d.comprovante_url && (
                             <Button
+                              aria-label={`Ver comprovante de ${d.descricao}`}
                               size="sm"
                               variant="ghost"
                               title="Ver comprovante"
@@ -411,6 +412,7 @@ export default function DespesasPage() {
                           {d.status === 'pendente' && (
                             <>
                               <Button
+                                aria-label={`Aprovar despesa ${d.descricao}`}
                                 size="sm"
                                 variant="ghost"
                                 className="text-success"
@@ -420,6 +422,7 @@ export default function DespesasPage() {
                                 <CheckCircle className="h-4 w-4" />
                               </Button>
                               <Button
+                                aria-label={`Rejeitar despesa ${d.descricao}`}
                                 size="sm"
                                 variant="ghost"
                                 className="text-destructive"
@@ -443,6 +446,7 @@ export default function DespesasPage() {
                                 <Send className="h-4 w-4" />
                               </Button>
                               <Button
+                                aria-label={`Marcar despesa ${d.descricao} como paga`}
                                 size="sm"
                                 variant="ghost"
                                 className="text-primary"

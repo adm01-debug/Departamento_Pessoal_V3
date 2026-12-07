@@ -225,6 +225,8 @@ export default function AssistenteIAPage() {
                   className="flex-1 h-11 rounded-xl border-border/50 focus:border-primary/50 font-body"
                 />
                 <Button
+                  aria-label="Enviar mensagem"
+                  title="Enviar mensagem"
                   type="submit"
                   disabled={loading || !input.trim()}
                   className="h-11 px-4 rounded-xl bg-primary text-primary-foreground hover:bg-primary/90 shadow-glow"

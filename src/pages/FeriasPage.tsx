@@ -423,6 +423,7 @@ export default function FeriasPage() {
                   <div className="flex items-center gap-2 order-1 sm:order-2">
                     <div className="flex items-center gap-1">
                       <Button
+                        aria-label="Primeira página"
                         variant="outline"
                         size="sm"
                         className="h-8 w-8 p-0 rounded-lg hover:bg-primary/5 hover:text-primary transition-colors"
@@ -486,6 +487,7 @@ export default function FeriasPage() {
                         <ChevronRight className="h-4 w-4" />
                       </Button>
                       <Button
+                        aria-label="Última página"
                         variant="outline"
                         size="sm"
                         className="h-8 w-8 p-0 rounded-lg hover:bg-primary/5 hover:text-primary transition-colors"

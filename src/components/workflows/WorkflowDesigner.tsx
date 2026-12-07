@@ -404,11 +404,25 @@ export function WorkflowDesigner({ initialNodes = [], initialConnections = [], o
 
           {/* Zoom controls */}
           <div className="flex items-center gap-1 px-1">
-            <Button variant="ghost" size="sm" className="h-7 flex-1 rounded-lg" onClick={zoomOut}>
+            <Button
+              aria-label="Diminuir zoom"
+              title="Diminuir zoom"
+              variant="ghost"
+              size="sm"
+              className="h-7 flex-1 rounded-lg"
+              onClick={zoomOut}
+            >
               <ZoomOut className="h-3 w-3" />
             </Button>
             <span className="text-xs font-mono text-muted-foreground w-10 text-center">{Math.round(zoom * 100)}%</span>
-            <Button variant="ghost" size="sm" className="h-7 flex-1 rounded-lg" onClick={zoomIn}>
+            <Button
+              aria-label="Aumentar zoom"
+              title="Aumentar zoom"
+              variant="ghost"
+              size="sm"
+              className="h-7 flex-1 rounded-lg"
+              onClick={zoomIn}
+            >
               <ZoomIn className="h-3 w-3" />
             </Button>
           </div>

@@ -233,7 +233,14 @@ export default function ContabilidadePage() {
                     </CardTitle>
                     <CardDescription>Visualização em tempo real das partidas dobradas</CardDescription>
                   </div>
-                  <Button variant="ghost" size="sm" onClick={loadData} className="rounded-xl h-8 w-8 p-0">
+                  <Button
+                    aria-label="Recarregar lançamentos"
+                    title="Recarregar lançamentos"
+                    variant="ghost"
+                    size="sm"
+                    onClick={loadData}
+                    className="rounded-xl h-8 w-8 p-0"
+                  >
                     <RefreshCcw className="h-4 w-4" />
                   </Button>
                 </CardHeader>

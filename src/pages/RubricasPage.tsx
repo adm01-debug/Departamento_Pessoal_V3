@@ -432,6 +432,8 @@ export default function RubricasPage() {
                       <TableCell>
                         <div className="flex gap-1">
                           <Button
+                            aria-label={`Editar rubrica ${r.descricao}`}
+                            title="Editar rubrica"
                             size="sm"
                             variant="ghost"
                             className="h-7 w-7 p-0 rounded-lg"
