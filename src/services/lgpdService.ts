@@ -31,7 +31,7 @@ export const lgpdService = {
     // Etapa 250: sem range o histórico parava em 1000 consentimentos sem erro.
     return lerTodasAsPaginas<LgpdConsentimentoComColaborador>(
       (inicio, fim) => q.range(inicio, fim) as unknown as PromiseLike<RespostaPagina<LgpdConsentimentoComColaborador>>,
-      'consentimentos LGPD',
+      'consentimentos LGPD'
     );
   },
 
@@ -78,7 +78,7 @@ export const lgpdService = {
     // Etapa 250: sem range o histórico parava em 1000 solicitações sem erro.
     return lerTodasAsPaginas<LgpdSolicitacaoComColaborador>(
       (inicio, fim) => q.range(inicio, fim) as unknown as PromiseLike<RespostaPagina<LgpdSolicitacaoComColaborador>>,
-      'solicitações LGPD',
+      'solicitações LGPD'
     );
   },
 

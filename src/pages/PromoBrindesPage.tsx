@@ -44,7 +44,7 @@ export default function PromoBrindesPage() {
             .order('nome')
             .order('id')
             .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<Tables<'promo_brindes'>>>,
-        'brindes',
+        'brindes'
       ),
   });
 

@@ -182,7 +182,12 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
           <Label htmlFor="afast-colaborador">Colaborador</Label>
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" role="combobox" aria-controls="afast-colaborador" className="w-full justify-between">
+              <Button
+                variant="outline"
+                role="combobox"
+                aria-controls="afast-colaborador"
+                className="w-full justify-between"
+              >
                 {(() => {
                   const currentId = watch('colaborador_id');
                   return currentId && Array.isArray(colaboradores)

@@ -18,7 +18,11 @@ export const FormField = forwardRef<HTMLInputElement, FormFieldProps>(
     const inputId = id || props.name || `form-field-${reactId}`;
     return (
       <div className="space-y-2">
-        {label && <Label htmlFor={inputId} className={cn(error && 'text-destructive')}>{label}</Label>}
+        {label && (
+          <Label htmlFor={inputId} className={cn(error && 'text-destructive')}>
+            {label}
+          </Label>
+        )}
         <Input ref={ref} id={inputId} className={cn(error && 'border-destructive', className)} {...props} />
         {description && !error && <p className="text-sm text-muted-foreground">{description}</p>}
         {error && <p className="text-sm text-destructive">{error}</p>}
