@@ -62,6 +62,27 @@ describe('useRealtimeDashboard', () => {
     expect(channelObj.subscribe).toHaveBeenCalled();
   });
 
+  it('assina uma vez por tabela, com table e filter definidos (HK-16)', () => {
+    renderHook(() => useRealtimeDashboard(), { wrapper });
+    const channelObj = mockChannel.mock.results[0].value;
+    const configs = channelObj.on.mock.calls
+      .filter((c: unknown[]) => c[0] === 'postgres_changes')
+      .map((c: unknown[]) => c[1] as { table?: string; filter?: string; schema?: string });
+
+    expect(configs).toHaveLength(5);
+    expect(configs.map((c) => c.table).sort()).toEqual([
+      'admissoes',
+      'desligamentos',
+      'ferias',
+      'folhas_pagamento',
+      'registros_ponto',
+    ]);
+    configs.forEach((c) => {
+      expect(c.schema).toBe('public');
+      expect(c.filter).toBe('empresa_id=eq.emp-1');
+    });
+  });
+
   it('removes channel on unmount', () => {
     const { unmount } = renderHook(() => useRealtimeDashboard(), { wrapper });
     unmount();

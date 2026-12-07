@@ -27,16 +27,19 @@ export function useRealtimeDashboard() {
   const timeouts = useRef<Record<string, NodeJS.Timeout>>({});
 
   // P2-051: useCallback estabiliza a referência, evitando re-execução do useEffect.
-  const debounceInvalidate = useCallback((keys: string[][], delay = 2000) => {
-    const keyString = JSON.stringify(keys);
-    if (timeouts.current[keyString]) {
-      clearTimeout(timeouts.current[keyString]);
-    }
-    timeouts.current[keyString] = setTimeout(() => {
-      keys.forEach(key => void queryClient.invalidateQueries({ queryKey: key }));
-      delete timeouts.current[keyString];
-    }, delay);
-  }, [queryClient]);
+  const debounceInvalidate = useCallback(
+    (keys: string[][], delay = 2000) => {
+      const keyString = JSON.stringify(keys);
+      if (timeouts.current[keyString]) {
+        clearTimeout(timeouts.current[keyString]);
+      }
+      timeouts.current[keyString] = setTimeout(() => {
+        keys.forEach((key) => void queryClient.invalidateQueries({ queryKey: key }));
+        delete timeouts.current[keyString];
+      }, delay);
+    },
+    [queryClient]
+  );
 
   useEffect(() => {
     // Captura a referência atual para uso seguro no cleanup (evita ref defasada)
@@ -44,30 +47,38 @@ export function useRealtimeDashboard() {
     // Escuta mudanças em tabelas críticas para o Dashboard
     const tables = ['admissoes', 'desligamentos', 'ferias', 'folhas_pagamento', 'registros_ponto'];
     const channelName = `dashboard-updates-${empresaAtualId ?? 'global'}-${crypto.randomUUID()}`;
-    
-    const channel = supabase.channel(channelName)
-      .on('postgres_changes', { 
-        event: '*', 
-        schema: 'public',
-        filter: empresaAtualId ? `empresa_id=eq.${empresaAtualId}` : undefined
-      }, (payload) => {
-        if (payload.table && tables.includes(payload.table)) {
+
+    // HK-16: uma inscricao por tabela. Sem `table` o servidor enviava todas
+    // as mudancas do schema que a RLS permitisse e o filtro so valia no
+    // cliente; o filtro por empresa tambem so tem efeito acoplado a tabela.
+    let channel = supabase.channel(channelName);
+    tables.forEach((table) => {
+      channel = channel.on(
+        'postgres_changes',
+        {
+          event: '*',
+          schema: 'public',
+          table,
+          filter: empresaAtualId ? `empresa_id=eq.${empresaAtualId}` : undefined,
+        },
+        (payload) => {
           debounceInvalidate([['dashboard-stats'], ['dashboard-pendencias']]);
-          
+
           const label = TABLE_LABELS[payload.table] || 'Dados atualizados';
           toast.info(label, {
-            description: 'O painel será atualizado em instantes.',
-            duration: 3000
+            description: 'O painel sera atualizado em instantes.',
+            duration: 3000,
           });
         }
-      })
-      .subscribe();
+      );
+    });
+    channel.subscribe();
 
     return () => {
       void supabase.removeChannel(channel);
       Object.values(pendingTimeouts).forEach(clearTimeout);
     };
-  // P2-051: deps agora estáveis (debounceInvalidate via useCallback).
+    // P2-051: deps agora estáveis (debounceInvalidate via useCallback).
   }, [empresaAtualId, debounceInvalidate]);
 
   return { empresaAtualId };
