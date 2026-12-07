@@ -19,6 +19,7 @@ import { validateTablePayload } from '@/schemas/validate';
 import { comunicacaoService } from '@/services/comunicacaoService';
 import { safeErrorMessage } from '@/utils/safeError';
 import type { Tables } from '@/integrations/supabase/types';
+import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 
 // 'aberto' é o DEFAULT da coluna; 'em_analise' e 'resolvido' são os estados já exibidos na listagem.
 const STATUS_DENUNCIA = [
@@ -38,15 +39,22 @@ export default function CanalEticaPage() {
   const [selecionada, setSelecionada] = useState<Tables<'canal_etica'> | null>(null);
   const [tratamento, setTratamento] = useState({ status: 'aberto', resposta: '' });
 
-  const { data, isLoading } = useQuery({
+  // Etapa 250: paginado. `id desc` desempata — dois registros no mesmo segundo
+  // fariam a paginação repetir/perder linha. Ordem visível (created_at desc) não muda.
+  const { data: data = [], isLoading } = useQuery({
     queryKey: ['canal-etica', empresaAtual?.id],
-    queryFn: async () => {
-      let q = supabase.from('canal_etica').select('*').order('created_at', { ascending: false });
-      if (empresaAtual?.id) q = q.eq('empresa_id', empresaAtual.id);
-      const { data, error } = await q;
-      if (error) throw error;
-      return data || [];
-    },
+    queryFn: () =>
+      lerTodasAsPaginas<Tables<'canal_etica'>>(
+        (inicio, fim) =>
+          supabase
+            .from('canal_etica')
+            .select('*')
+            .eq('empresa_id', empresaAtual!.id)
+            .order('created_at', { ascending: false })
+            .order('id', { ascending: false })
+            .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<Tables<'canal_etica'>>>,
+        'canal de etica'
+      ),
     enabled: !!empresaAtual?.id,
   });
 

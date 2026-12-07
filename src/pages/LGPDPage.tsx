@@ -25,6 +25,8 @@ import { useExportacaoDados } from '@/hooks/useExportacaoDados';
 import { toast } from 'sonner';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
+import type { Tables } from '@/integrations/supabase/types';
 import {
   Plus,
   ShieldCheck,
@@ -131,11 +133,15 @@ export default function LGPDPage() {
   // #43 — score dinâmico: evidências reais (RoPA/retencao + documentos)
   const { data: politicasRetencao = [] } = useQuery({
     queryKey: ['lgpd_politicas_retencao'],
-    queryFn: async () => {
-      const { data, error } = await supabase.from('lgpd_politicas_retencao').select('*');
-      if (error) throw error;
-      return data || [];
-    },
+    // Configuração global; só o recorte de 1000 faltava (etapa 250).
+    queryFn: () =>
+      lerTodasAsPaginas<Tables<'lgpd_politicas_retencao'>>(
+        (inicio, fim) =>
+          supabase.from('lgpd_politicas_retencao').select('*').order('id').range(inicio, fim) as unknown as PromiseLike<
+            RespostaPagina<Tables<'lgpd_politicas_retencao'>>
+          >,
+        'políticas de retenção LGPD'
+      ),
   });
   const { data: docsLgpd = [] } = useQuery({
     queryKey: ['documentos_lgpd', empresaAtual?.id],

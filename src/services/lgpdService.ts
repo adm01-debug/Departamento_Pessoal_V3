@@ -1,6 +1,7 @@
 import { supabase } from '@/integrations/supabase/client';
 import type { Insertable, Tables, Updatable } from '@/integrations/supabase/database.types';
 import { validateTablePayload } from '@/schemas/validate';
+import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 
 export type LgpdConsentimentoComColaborador = Tables<'lgpd_consentimentos'> & {
   colaborador: { nome_completo: string } | null;
@@ -23,12 +24,15 @@ export const lgpdService = {
     let q = supabase
       .from('lgpd_consentimentos')
       .select('*, colaborador:colaboradores(nome_completo)')
-      .order('created_at', { ascending: false });
-    q = q.eq('empresa_id', empresaId);
+      .eq('empresa_id', empresaId)
+      .order('created_at', { ascending: false })
+      .order('id', { ascending: false });
     if (colaboradorId) q = q.eq('colaborador_id', colaboradorId);
-    const { data, error } = await q;
-    if (error) throw error;
-    return (data as LgpdConsentimentoComColaborador[] | null) || [];
+    // Etapa 250: sem range o histórico parava em 1000 consentimentos sem erro.
+    return lerTodasAsPaginas<LgpdConsentimentoComColaborador>(
+      (inicio, fim) => q.range(inicio, fim) as unknown as PromiseLike<RespostaPagina<LgpdConsentimentoComColaborador>>,
+      'consentimentos LGPD'
+    );
   },
 
   async criarConsentimento(d: Insertable<'lgpd_consentimentos'>): Promise<Tables<'lgpd_consentimentos'>> {
@@ -65,14 +69,17 @@ export const lgpdService = {
   async listarSolicitacoes(empresaId: string): Promise<LgpdSolicitacaoComColaborador[]> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
 
-    let q = supabase
+    const q = supabase
       .from('lgpd_solicitacoes')
       .select('*, colaborador:colaboradores(nome_completo)')
-      .order('created_at', { ascending: false });
-    q = q.eq('empresa_id', empresaId);
-    const { data, error } = await q;
-    if (error) throw error;
-    return (data as LgpdSolicitacaoComColaborador[] | null) || [];
+      .eq('empresa_id', empresaId)
+      .order('created_at', { ascending: false })
+      .order('id', { ascending: false });
+    // Etapa 250: sem range o histórico parava em 1000 solicitações sem erro.
+    return lerTodasAsPaginas<LgpdSolicitacaoComColaborador>(
+      (inicio, fim) => q.range(inicio, fim) as unknown as PromiseLike<RespostaPagina<LgpdSolicitacaoComColaborador>>,
+      'solicitações LGPD'
+    );
   },
 
   async criarSolicitacao(d: Insertable<'lgpd_solicitacoes'>): Promise<Tables<'lgpd_solicitacoes'>> {
