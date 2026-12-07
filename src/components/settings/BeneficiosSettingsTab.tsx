@@ -12,17 +12,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { beneficioSchema } from '@/schemas/beneficio';
@@ -230,7 +220,7 @@ export function BeneficiosSettingsTab() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            aria-label="Excluir"
+                            aria-label={`Excluir plano ${regra.nome}`}
                             className="h-8 w-8 rounded-xl"
                             disabled
                           >
@@ -238,38 +228,23 @@ export function BeneficiosSettingsTab() {
                           </Button>
                         </span>
                       ) : (
-                        <AlertDialog>
-                          <AlertDialogTrigger asChild>
+                        <ConfirmDialog
+                          trigger={
                             <Button
                               variant="ghost"
                               size="icon"
-                              aria-label="Excluir"
+                              aria-label={`Excluir plano ${regra.nome}`}
                               className="h-8 w-8 rounded-xl"
                               disabled={excluir.isPending}
                             >
                               <Trash2 className="h-4 w-4 text-destructive" />
                             </Button>
-                          </AlertDialogTrigger>
-                          <AlertDialogContent>
-                            <AlertDialogHeader>
-                              <AlertDialogTitle>Excluir o plano {regra.nome}?</AlertDialogTitle>
-                              <AlertDialogDescription>
-                                Esta ação não pode ser desfeita. Os vínculos de colaboradores e dependentes com este
-                                plano, as regras de elegibilidade, as movimentações e os arquivos dele também serão
-                                apagados. Para apenas suspender o plano, use a chave de status.
-                              </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                              <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                              <AlertDialogAction
-                                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                                onClick={() => excluir.mutate(regra.id)}
-                              >
-                                Excluir
-                              </AlertDialogAction>
-                            </AlertDialogFooter>
-                          </AlertDialogContent>
-                        </AlertDialog>
+                          }
+                          titulo={`Excluir o plano ${regra.nome}?`}
+                          descricao="Esta ação não pode ser desfeita. Os vínculos de colaboradores e dependentes com este plano, as regras de elegibilidade, as movimentações e os arquivos dele também serão apagados. Para apenas suspender o plano, use a chave de status."
+                          onConfirm={() => excluir.mutate(regra.id)}
+                          pendente={excluir.isPending}
+                        />
                       )}
                     </TableCell>
                   </TableRow>
