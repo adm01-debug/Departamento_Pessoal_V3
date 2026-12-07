@@ -5,7 +5,7 @@
  * reduzir tamanho, isolar responsabilidades e permitir testes/reuso.
  * Nenhuma lógica alterada — apenas movimentação estrutural.
  */
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -183,6 +183,13 @@ export function ESocialConfigTab({
   excluirCertificado,
   excluindoCertificado,
 }: ESocialConfigTabProps) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+
   // O envio passa por FileReader + edge com AAL2: sem fechar o dialogo o RH
   // clicava de novo e gerava outro Idempotency-Key (dois certificados).
   const [certOpen, setCertOpen] = useState(false);
@@ -303,30 +310,37 @@ export function ESocialConfigTab({
                 className="space-y-4"
               >
                 <div className="space-y-2">
-                  <Label>Arquivo (.pfx / .p12)</Label>
-                  <Input name="file" type="file" accept=".pfx,.p12" required />
+                  <Label htmlFor={idCampo1}>Arquivo (.pfx / .p12)</Label>
+                  <Input name="file" type="file" accept=".pfx,.p12" required id={idCampo1} />
                 </div>
                 <div className="space-y-2">
-                  <Label>Senha do Certificado</Label>
-                  <Input name="password" type="password" autoComplete="off" placeholder="Sua senha" required />
+                  <Label htmlFor={idCampo2}>Senha do Certificado</Label>
+                  <Input
+                    name="password"
+                    type="password"
+                    autoComplete="off"
+                    placeholder="Sua senha"
+                    required
+                    id={idCampo2}
+                  />
                 </div>
                 <div className="space-y-2">
-                  <Label>Emissor (ex.: AC Certisign)</Label>
-                  <Input name="issuer" placeholder="Autoridade certificadora" required />
+                  <Label htmlFor={idCampo3}>Emissor (ex.: AC Certisign)</Label>
+                  <Input name="issuer" placeholder="Autoridade certificadora" required id={idCampo3} />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-2">
-                    <Label>Válido de</Label>
-                    <Input name="valid_from" type="date" required />
+                    <Label htmlFor={idCampo4}>Válido de</Label>
+                    <Input name="valid_from" type="date" required id={idCampo4} />
                   </div>
                   <div className="space-y-2">
-                    <Label>Válido até</Label>
-                    <Input name="valid_to" type="date" required />
+                    <Label htmlFor={idCampo5}>Válido até</Label>
+                    <Input name="valid_to" type="date" required id={idCampo5} />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label>Identificação (Ex: e-CNPJ Empresa)</Label>
-                  <Input name="subject" placeholder="Nome para o certificado" required />
+                  <Label htmlFor={idCampo6}>Identificação (Ex: e-CNPJ Empresa)</Label>
+                  <Input name="subject" placeholder="Nome para o certificado" required id={idCampo6} />
                 </div>
                 <Button
                   type="submit"
