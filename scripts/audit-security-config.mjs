@@ -15,6 +15,9 @@
  *   6. Bypass do bridge: PostgREST cru via `client.base` fora da allowlist —
  *      import relativo, namespace (`import * as`) ou arquivo novo que use o
  *      cliente sem validação do gateway.
+ *   7. Bypass de MFA do E2E (QA-058 / CI-19) escapando da guarda de build de
+ *      desenvolvimento — leitura direta da variável fora do helper ou guarda
+ *      `import.meta.env.DEV` removida de `src/lib/e2eBypassMfa.ts`.
  *
  * Uso: node scripts/audit-security-config.mjs   (exit 1 = reprovado)
  */
@@ -187,6 +190,48 @@ for (const file of walkTs(join(ROOT, 'src'))) {
   }
 }
 sectionClean(`client.base restrito a ${baseConsumers} arquivo(s) da allowlist`);
+
+// ── 7. Bypass de MFA do E2E (QA-058) ───────────────────────────────────────
+section('7. bypass de MFA do E2E');
+// A porta de saída do segundo fator só pode existir atrás de UMA guarda: o
+// helper `src/lib/e2eBypassMfa.ts`, que exige `import.meta.env.DEV === true`.
+// O bypass era ligado só pela variável existir no build — uma variável marcada
+// por engano no painel da Vercel desligava o MFA de TODOS os usuários em
+// produção, inclusive nas rotas de admin. Este gate impede a regressão por
+// dois caminhos: (i) alguém apaga a guarda do helper; (ii) um arquivo novo lê
+// a variável direto, sem passar pelo helper.
+const BYPASS_HELPER = 'src/lib/e2eBypassMfa.ts';
+const bypassHelperPath = join(ROOT, BYPASS_HELPER);
+if (!existsSync(bypassHelperPath)) {
+  fail(`${BYPASS_HELPER} não existe — a guarda do bypass de MFA do E2E sumiu`);
+} else {
+  const helperSrc = readFileSync(bypassHelperPath, 'utf8');
+  const semComentariosHelper = (src) =>
+    src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+  if (!/import\.meta\.env\.DEV\s*===\s*true/.test(semComentariosHelper(helperSrc))) {
+    fail(`${BYPASS_HELPER} não exige import.meta.env.DEV — o bypass passaria a valer em produção`);
+  }
+  if (!/VITE_E2E_BYPASS_MFA/.test(semComentariosHelper(helperSrc))) {
+    fail(`${BYPASS_HELPER} não lê VITE_E2E_BYPASS_MFA — o helper está morto e o bypass foi para outro lugar`);
+  }
+
+  // Comentário não executa: `AdminRoute.tsx` e `MfaGate.tsx` citam a variável
+  // em docblock para registrar que o bypass mora no helper. Só conta leitura
+  // que não está comentada.
+  const semComentarios = (src) =>
+    src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+
+  let leitores = 0;
+  for (const file of walkTs(join(ROOT, 'src'))) {
+    const rel = relative(ROOT, file).split(sep).join('/');
+    if (rel === BYPASS_HELPER || rel.includes('__tests__') || rel.endsWith('.test.ts') || rel.endsWith('.test.tsx')) continue;
+    const src = readFileSync(file, 'utf8');
+    if (!/VITE_E2E_BYPASS_MFA/.test(semComentarios(src))) continue;
+    leitores++;
+    fail(`${rel} lê VITE_E2E_BYPASS_MFA fora de ${BYPASS_HELPER} — bypass de MFA sem a guarda de build`);
+  }
+  sectionClean(`bypass de MFA do E2E restrito a ${BYPASS_HELPER} (${leitores} leitor(es) externo(s))`);
+}
 
 // ── Resultado ──────────────────────────────────────────────────────────────
 if (failures.length) {
