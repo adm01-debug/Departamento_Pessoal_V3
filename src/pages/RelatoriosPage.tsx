@@ -88,17 +88,12 @@ const EMAIL_REPORT_TYPE = {
  * 1000 linhas sem erro e o relatório sai faltando linhas (etapa 247/TR-20).
  * `consultar` já deve trazer `order` com desempate único (`id`).
  */
-function lerPaginado<T>(
-  consultar: (inicio: number, fim: number) => unknown,
-  rotulo: string,
-): Promise<T[]> {
-  return lerTodasAsPaginas<T>(
-    (inicio, fim) => consultar(inicio, fim) as PromiseLike<RespostaPagina<T>>,
-    rotulo,
-  );
+function lerPaginado<T>(consultar: (inicio: number, fim: number) => unknown, rotulo: string): Promise<T[]> {
+  return lerTodasAsPaginas<T>((inicio, fim) => consultar(inicio, fim) as PromiseLike<RespostaPagina<T>>, rotulo);
 }
 
-async function fetchReportData(id: string, empresaId?: string) {  if (!empresaId) throw new Error('Selecione uma empresa');
+async function fetchReportData(id: string, empresaId?: string) {
+  if (!empresaId) throw new Error('Selecione uma empresa');
 
   switch (id) {
     case 'colaboradores': {
@@ -120,7 +115,7 @@ async function fetchReportData(id: string, empresaId?: string) {  if (!empresaId
             .order('nome_completo')
             .order('id')
             .range(inicio, fim),
-        'colaboradores ativos',
+        'colaboradores ativos'
       );
       return {
         title: 'Colaboradores Ativos',
@@ -180,7 +175,7 @@ async function fetchReportData(id: string, empresaId?: string) {  if (!empresaId
             .eq('status', 'ativo')
             .order('id')
             .range(inicio, fim),
-        'aniversariantes',
+        'aniversariantes'
       );
       const rows = data.filter((c) => {
         if (!c.data_nascimento) return false;
@@ -219,7 +214,7 @@ async function fetchReportData(id: string, empresaId?: string) {  if (!empresaId
               .gte('data_desligamento', inicioISO)
               .order('id')
               .range(inicio, fim),
-          'desligamentos do período',
+          'desligamentos do período'
         ),
         lerPaginado<{ data_admissao: string | null }>(
           (inicio, fim) =>
@@ -230,7 +225,7 @@ async function fetchReportData(id: string, empresaId?: string) {  if (!empresaId
               .gte('data_admissao', inicioISO)
               .order('id')
               .range(inicio, fim),
-          'admissões do período',
+          'admissões do período'
         ),
       ]);
       const ativos = ativosRes.count ?? 0;
@@ -328,7 +323,7 @@ export default function RelatoriosPage() {
               .eq('empresa_id', empresaAtual!.id)
               .order('id')
               .range(inicio, fim),
-          'colaboradores para analytics',
+          'colaboradores para analytics'
         ),
         lerPaginado<{ data_desligamento: string | null; motivo: string | null }>(
           (inicio, fim) =>
@@ -338,7 +333,7 @@ export default function RelatoriosPage() {
               .eq('empresa_id', empresaAtual!.id)
               .order('id')
               .range(inicio, fim),
-          'desligamentos para analytics',
+          'desligamentos para analytics'
         ),
         lerPaginado<{ data_prevista: string | null; departamento: string | null }>(
           (inicio, fim) =>
@@ -348,7 +343,7 @@ export default function RelatoriosPage() {
               .eq('empresa_id', empresaAtual!.id)
               .order('id')
               .range(inicio, fim),
-          'admissões para analytics',
+          'admissões para analytics'
         ),
       ]);
       const deptMap = new Map<string, number>();
