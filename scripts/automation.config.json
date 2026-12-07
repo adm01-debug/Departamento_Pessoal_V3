@@ -666,6 +666,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-ratchet-edge-tests",
+      "kind": "legacy",
+      "files": ["scripts/ratchet-edge-tests.mjs"],
+      "manual": ["node", "scripts/ratchet-edge-tests.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts (audit:edge-tests). O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-6033684b1ec7583a",
       "kind": "legacy",
       "files": ["scripts/ratchet-lint-warnings.mjs"],
