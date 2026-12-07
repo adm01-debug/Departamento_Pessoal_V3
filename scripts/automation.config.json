@@ -1818,6 +1818,22 @@
       "reason": "Ratchet de asserções fracas, executado por npm run audit:ratchet-weak dentro de ci:verify. O dispatcher não executa esta operação; package.json continua sendo o gatilho."
     },
     {
+      "id": "legacy-audit-migrations-ledger",
+      "kind": "legacy",
+      "files": ["scripts/audit-migrations-ledger.mjs"],
+      "manual": ["node", "scripts/audit-migrations-ledger.mjs", "--since=20261001"],
+      "triggers": ["manual"],
+      "reason": "Relatório informativo da etapa 289 (migrations da main × lote do workflow × ledger); executado por npm run audit:ledger. Não é gate. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-audit-migrations-ledger-test",
+      "kind": "legacy",
+      "files": ["scripts/audit-migrations-ledger.test.mjs"],
+      "manual": ["node", "--test", "scripts/audit-migrations-ledger.test.mjs"],
+      "triggers": ["manual"],
+      "reason": "Teste node --test do relatório de ledger (etapa 289). O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-audit-migration-sidecar",
       "kind": "legacy",
       "files": ["scripts/audit-migration-sidecar.mjs"],
