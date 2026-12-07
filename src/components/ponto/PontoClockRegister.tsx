@@ -45,6 +45,10 @@ interface PontoClockRegisterProps {
   exigeBiometria?: boolean;
   // D2: colaborador vinculado a relógio ativo não registra pelo app.
   usaRelogio?: boolean;
+  // HK-11: id já resolvido pela página — evita nova busca por e-mail no
+  // caminho offline.
+  colaboradorId?: string | null;
+  empresaId?: string | null;
 }
 
 const buttons = [
@@ -62,6 +66,8 @@ export function PontoClockRegister({
   ultimoRegistro,
   exigeBiometria = true,
   usaRelogio = false,
+  colaboradorId = null,
+  empresaId = null,
 }: PontoClockRegisterProps) {
   const { user } = useAuth();
   const [offlineQueueSize, setOfflineQueueSize] = useState(0);
@@ -249,12 +255,11 @@ export function PontoClockRegister({
 
     // Modo Offline
     try {
-      const { data: colab } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('id, empresa_id')
-        .eq('email', user.email!)
-        .maybeSingle();
-      if (!colab?.empresa_id) throw new Error('Colaborador ou empresa não identificados localmente');
+      // HK-11: usa o id já resolvido; a empresa vem da query da página.
+      if (!colaboradorId || !empresaId) {
+        throw new Error('Colaborador ou empresa não identificados localmente');
+      }
+      const colab = { id: colaboradorId, empresa_id: empresaId };
 
       const hashPayload = {
         tipo,
