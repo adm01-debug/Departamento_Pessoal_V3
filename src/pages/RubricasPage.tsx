@@ -17,6 +17,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
+import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Plus, Edit2, Trash2, Hash, TrendingUp, TrendingDown, Info, CheckCircle, XCircle } from 'lucide-react';
@@ -67,15 +68,20 @@ export default function RubricasPage() {
   // multiempresa vendo (e escolhendo em lançamento) rubrica de outra empresa.
   const { data: rubricas = [], isLoading } = useQuery({
     queryKey: ['rubricas_folha', empresaAtual?.id],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('rubricas_folha')
-        .select('*')
-        .eq('empresa_id', empresaAtual!.id)
-        .order('codigo');
-      if (error) throw error;
-      return (data || []) as Rubrica[];
-    },
+    queryFn: () =>
+      // Paginado (etapa 249): sem range a lista parava no teto de 1000 do
+      // PostgREST sem erro, e a rubrica seguinte não aparecia em lançamento.
+      lerTodasAsPaginas<Rubrica>(
+        (inicio, fim) =>
+          supabase
+            .from('rubricas_folha')
+            .select('*')
+            .eq('empresa_id', empresaAtual!.id)
+            .order('codigo')
+            .order('id')
+            .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<Rubrica>>,
+        'rubricas da folha'
+      ),
     enabled: !!empresaAtual?.id,
   });
 
