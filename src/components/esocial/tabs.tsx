@@ -1,3 +1,4 @@
+import { useId } from 'react';
 /**
  * Sub-componentes de abas do ESocialPage.
  *
@@ -163,6 +164,8 @@ export function ESocialConfigTab({
   salvarConfig,
   adicionarCertificado,
 }: ESocialConfigTabProps) {
+  const uid = useId().replace(/:/g, ''); // QA 254b (UI-22)
+
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <Card className="border border-border/30 rounded-2xl overflow-hidden">
@@ -268,30 +271,42 @@ export function ESocialConfigTab({
                 className="space-y-4"
               >
                 <div className="space-y-2">
-                  <Label>Arquivo (.pfx / .p12)</Label>
-                  <Input name="file" type="file" accept=".pfx,.p12" required />
+                  <Label htmlFor={`cert-arquivo-${uid}`}>Arquivo (.pfx / .p12)</Label>
+                  <Input name="file" id={`cert-arquivo-${uid}`} type="file" accept=".pfx,.p12" required />
                 </div>
                 <div className="space-y-2">
-                  <Label>Senha do Certificado</Label>
-                  <Input name="password" type="password" autoComplete="off" placeholder="Sua senha" required />
+                  <Label htmlFor={`cert-senha-${uid}`}>Senha do Certificado</Label>
+                  <Input
+                    name="password"
+                    id={`cert-senha-${uid}`}
+                    type="password"
+                    autoComplete="off"
+                    placeholder="Sua senha"
+                    required
+                  />
                 </div>
                 <div className="space-y-2">
-                  <Label>Emissor (ex.: AC Certisign)</Label>
-                  <Input name="issuer" placeholder="Autoridade certificadora" required />
+                  <Label htmlFor={`cert-emissor-${uid}`}>Emissor (ex.: AC Certisign)</Label>
+                  <Input name="issuer" id={`cert-emissor-${uid}`} placeholder="Autoridade certificadora" required />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-2">
-                    <Label>Válido de</Label>
-                    <Input name="valid_from" type="date" required />
+                    <Label htmlFor={`cert-valido-de-${uid}`}>Válido de</Label>
+                    <Input name="valid_from" id={`cert-valido-de-${uid}`} type="date" required />
                   </div>
                   <div className="space-y-2">
-                    <Label>Válido até</Label>
-                    <Input name="valid_to" type="date" required />
+                    <Label htmlFor={`cert-valido-ate-${uid}`}>Válido até</Label>
+                    <Input name="valid_to" id={`cert-valido-ate-${uid}`} type="date" required />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label>Identificação (Ex: e-CNPJ Empresa)</Label>
-                  <Input name="subject" placeholder="Nome para o certificado" required />
+                  <Label htmlFor={`cert-identificacao-${uid}`}>Identificação (Ex: e-CNPJ Empresa)</Label>
+                  <Input
+                    name="subject"
+                    id={`cert-identificacao-${uid}`}
+                    placeholder="Nome para o certificado"
+                    required
+                  />
                 </div>
                 <Button type="submit" className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow">
                   Salvar Certificado
