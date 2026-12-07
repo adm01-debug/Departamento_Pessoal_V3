@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -75,6 +75,17 @@ const initialForm = {
 };
 
 export default function FaltasPage() {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
+  const idCampo8 = useId();
+  const idCampo9 = useId();
+  const idCampo10 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -266,12 +277,12 @@ export default function FaltasPage() {
                   </DialogHeader>
                   <div className="space-y-3">
                     <div>
-                      <Label>Colaborador *</Label>
+                      <Label htmlFor={idCampo1}>Colaborador *</Label>
                       <Select
                         value={form.colaborador_id}
                         onValueChange={(v) => setForm((p) => ({ ...p, colaborador_id: v }))}
                       >
-                        <SelectTrigger>
+                        <SelectTrigger id={idCampo1}>
                           <SelectValue placeholder="Selecione" />
                         </SelectTrigger>
                         <SelectContent>
@@ -285,26 +296,28 @@ export default function FaltasPage() {
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <Label>Data Início *</Label>
+                        <Label htmlFor={idCampo2}>Data Início *</Label>
                         <Input
                           type="date"
                           value={form.data}
                           onChange={(e) => setForm((p) => ({ ...p, data: e.target.value }))}
+                          id={idCampo2}
                         />
                       </div>
                       <div>
-                        <Label>Data Fim</Label>
+                        <Label htmlFor={idCampo3}>Data Fim</Label>
                         <Input
                           type="date"
                           value={form.data_fim}
                           onChange={(e) => setForm((p) => ({ ...p, data_fim: e.target.value }))}
+                          id={idCampo3}
                         />
                       </div>
                     </div>
                     <div>
-                      <Label>Tipo *</Label>
+                      <Label htmlFor={idCampo4}>Tipo *</Label>
                       <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v }))}>
-                        <SelectTrigger>
+                        <SelectTrigger id={idCampo4}>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -317,12 +330,13 @@ export default function FaltasPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label>Horas Falta (parcial)</Label>
+                      <Label htmlFor={idCampo5}>Horas Falta (parcial)</Label>
                       <Input
                         type="number"
                         value={form.horas_falta}
                         onChange={(e) => setForm((p) => ({ ...p, horas_falta: e.target.value }))}
                         placeholder="Ex: 4"
+                        id={idCampo5}
                       />
                     </div>
 
@@ -332,26 +346,29 @@ export default function FaltasPage() {
                           <Stethoscope className="h-4 w-4" /> Dados Médicos
                         </div>
                         <div>
-                          <Label>CID</Label>
+                          <Label htmlFor={idCampo6}>CID</Label>
                           <Input
                             value={form.cid}
                             onChange={(e) => setForm((p) => ({ ...p, cid: e.target.value }))}
                             placeholder="Ex: J06.9"
+                            id={idCampo6}
                           />
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                           <div>
-                            <Label>Médico</Label>
+                            <Label htmlFor={idCampo7}>Médico</Label>
                             <Input
                               value={form.medico_nome}
                               onChange={(e) => setForm((p) => ({ ...p, medico_nome: e.target.value }))}
+                              id={idCampo7}
                             />
                           </div>
                           <div>
-                            <Label>CRM</Label>
+                            <Label htmlFor={idCampo8}>CRM</Label>
                             <Input
                               value={form.medico_crm}
                               onChange={(e) => setForm((p) => ({ ...p, medico_crm: e.target.value }))}
+                              id={idCampo8}
                             />
                           </div>
                         </div>
@@ -359,18 +376,20 @@ export default function FaltasPage() {
                     )}
 
                     <div>
-                      <Label>URL Documento/Atestado</Label>
+                      <Label htmlFor={idCampo9}>URL Documento/Atestado</Label>
                       <Input
                         value={form.documento_anexo}
                         onChange={(e) => setForm((p) => ({ ...p, documento_anexo: e.target.value }))}
                         placeholder="https://..."
+                        id={idCampo9}
                       />
                     </div>
                     <div>
-                      <Label>Motivo</Label>
+                      <Label htmlFor={idCampo10}>Motivo</Label>
                       <Textarea
                         value={form.motivo}
                         onChange={(e) => setForm((p) => ({ ...p, motivo: e.target.value }))}
+                        id={idCampo10}
                       />
                     </div>
                     <Button

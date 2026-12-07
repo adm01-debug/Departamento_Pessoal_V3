@@ -911,7 +911,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **252** — Ligar rótulo e campo nas telas de folha, benefícios, financeiro e saúde — onda 7 — média — merge direto — depende de: 251
   - evidência:
-- [ ] **253** — Ligar rótulo e campo nas telas de SST, admin, pessoas e treinamento — onda 7 — média — merge direto — depende de: 251, 252
+- [x] **253** — Ligar rótulo e campo nas telas de SST, admin, pessoas e treinamento — onda 7 — média — merge direto — depende de: 251, 252
   - evidência:
 - [ ] **254** — Ligar rótulo e campo nos componentes de dossiê, eSocial, configurações e avaliação — onda 7 — média — merge direto — depende de: 251
   - evidência:
