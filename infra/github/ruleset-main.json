@@ -38,6 +38,7 @@
           { "context": "Edge Functions (deno check)" },
           { "context": "Config de segurança (E-077, estático)" },
           { "context": "Integridade do banco (search_path x extensões)" },
+          { "context": "Integridade do banco canônico (live)" },
           { "context": "CodeQL & Audit" },
           { "context": "Playwright público (PR)" },
           { "context": "Build" },
