@@ -872,12 +872,12 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **231** — Levantar no catálogo do Postgres a lista real de índices, FKs e duplicatas antes de qualquer migration de índice — onda 6 — alta — merge direto — depende de: —
   - evidência: `docs/agentes/banco-indices-2026-12-07.md`. **31** FKs de `public` sem índice de prefixo (maior: `ferias.ferias_pagamento_confirmado_por_fkey`, 212.992 B) e **59** grupos de índices equivalentes; 1.453 dos 1.563 índices de usuário têm `idx_scan = 0` desde o último reset. O plano estimava 184 índices fora das migrations — o que existe de fato são 59 grupos redundantes.
   - evidência:
-- [ ] **232** — Criar índice apenas para as FKs que o catálogo mostrou sem índice — onda 6 — baixa — APROVAÇÃO DO DONO — depende de: 231
-  - evidência:
-- [ ] **233** — Remover os índices equivalentes que o catálogo confirmou duplicados e que não são usados — onda 6 — média — APROVAÇÃO DO DONO — depende de: 231
-  - evidência:
-- [ ] **234** — Confirmar e corrigir purge_old_records, que conta linhas apagadas com EXECUTE ... INTO em vez de GET DIAGNOSTICS — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
-  - evidência: etapa encerrada em **diagnóstico**, como o plano prevê no passo 3. `SELECT proname FROM pg_proc WHERE proname='purge_old_records'` → **0 linhas**: a função nunca foi aplicada em produção (`20260724130000_p3_065_lgpd_retencao_purge.sql`), então o bug de contagem não é alcançável e nada apaga dado por esse caminho. A retenção viva está em `enforce_log_retention`, `_purge_audit_log_internal(365)`, `purge_pii_access_logs(180)`, `purgar_ferias_reconciliacao_logs_antigos()` (90 d) e `purge_expired_idempotency_keys()` — todas conferidas com contagem correta. Defeito real encontrado no caminho: as 2 políticas de `dp_retention_policy` (`dp_audit_log`, 90 d anonymize e 730 d delete) estão `enabled = false` e `last_run_at` nulo, ou seja, `dp-retention-anonymize-90d` e `dp-retention-delete-730d` rodam todo dia sem fazer nada; e `dp_run_retention` relata `affected` com a contagem de _antes_ da escrita. Levantamento em `docs/agentes/banco-retencao-234-236-2026-12-07.md`. Ligar as políticas apaga histórico → decisão do dono.
+- [x] **232** — Criar índice apenas para as FKs que o catálogo mostrou sem índice — onda 6 — baixa — APROVAÇÃO DO DONO — depende de: 231
+  - evidência: — PR #1084
+- [x] **233** — Remover os índices equivalentes que o catálogo confirmou duplicados e que não são usados — onda 6 — média — APROVAÇÃO DO DONO — depende de: 231
+  - evidência: — PR #1085
+- [x] **234** — Confirmar e corrigir purge_old_records, que conta linhas apagadas com EXECUTE ... INTO em vez de GET DIAGNOSTICS — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: etapa encerrada em **diagnóstico**, como o plano prevê no passo 3. `SELECT proname FROM pg_proc WHERE proname='purge_old_records'` → **0 linhas**: a função nunca foi aplicada em produção (`20260724130000_p3_065_lgpd_retencao_purge.sql`), então o bug de contagem não é alcançável e nada apaga dado por esse caminho. A retenção viva está em `enforce_log_retention`, `_purge_audit_log_internal(365)`, `purge_pii_access_logs(180)`, `purgar_ferias_reconciliacao_logs_antigos()` (90 d) e `purge_expired_idempotency_keys()` — todas conferidas com contagem correta. Defeito real encontrado no caminho: as 2 políticas de `dp_retention_policy` (`dp_audit_log`, 90 d anonymize e 730 d delete) estão `enabled = false` e `last_run_at` nulo, ou seja, `dp-retention-anonymize-90d` e `dp-retention-delete-730d` rodam todo dia sem fazer nada; e `dp_run_retention` relata `affected` com a contagem de _antes_ da escrita. Levantamento em `docs/agentes/banco-retencao-234-236-2026-12-07.md`. Ligar as políticas apaga histórico → decisão do dono. — PR #1086
 - [x] **235** — Levantar tamanho e volume reais das tabelas de log sem política de retenção — onda 6 — alta — merge direto — depende de: —
   - evidência: `docs/agentes/banco-retencao-logs-2026-12-07.md`. 60 tabelas casam log/audit/auditoria/telemetr; `enforce_log_retention()` cobre 5 (audit_log_unified 180 d, security_alerts 90 d, query_telemetry 30 d, metricas_processamento 30 d, login_attempts 90 d) → **57 sem retenção**. 8 não têm `created_at` (audit_log_unified, audit_log_unified_archive, audit_log_unified_falhas, backup_logs, conformidade_ponto_logs, dp_audit_config, ferias_reconciliacao_logs, ninebox_permissoes_homologacao). Achado que corrige o plano: `public.config_retencao` **não existe** (ERROR 42P01) — a etapa 236 tem de acrescentar à função, não a uma tabela.
   - evidência:
@@ -907,8 +907,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **247** — Paginar as consultas de relatórios, holerites e remessa bancária, que hoje montam tudo em memória — onda 6 — alta — merge direto — depende de: 237
   - evidência:
-- [ ] **248** — Acabar com o N+1 de permissões da tela de Avaliação, que se repete a cada 30 segundos — onda 6 — alta — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **248** — Acabar com o N+1 de permissões da tela de Avaliação, que se repete a cada 30 segundos — onda 6 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência: — PR #1101
 - [ ] **249** — Paginar e filtrar no servidor as telas de Exames/ASO e Rubricas — onda 6 — média — merge direto — depende de: —
   - evidência:
 - [ ] **250** — Paginar e filtrar no servidor as telas de Canal de Ética, LGPD e Promo Brindes — onda 6 — média — merge direto — depende de: 245, 249
@@ -944,15 +944,15 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **264** — Eliminar as migrations duplicadas e padronizar o nome das 58 fora do padrão — onda 7 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **265** — Fazer o schema declarado de audit_log bater com a produção e gerar os tipos das 4 tabelas usadas sem tipo — onda 7 — baixa — merge direto — depende de: —
-  - evidência:
+- [x] **265** — Fazer o schema declarado de audit_log bater com a produção e gerar os tipos das 4 tabelas usadas sem tipo — onda 7 — baixa — merge direto — depende de: —
+  - evidência: — PR #1070
 - [x] **266** — Acertar os textos e modelos que mentem: README do coletor, .env.example e o título de teste corrompido — onda 7 — média — merge direto — depende de: —
   - evidência:
 
 ## Onda 8 — Higiene: código morto, CI e observabilidade · 34 etapas · 0C / 8A / 20M / 6B · 25 com aprovação do dono
 
-- [ ] **267** — Tornar obrigatório o check que de fato audita o banco (RLS, PII, SECURITY DEFINER) — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **267** — Tornar obrigatório o check que de fato audita o banco (RLS, PII, SECURITY DEFINER) — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência: — PR #1159
 - [x] **268** — Fazer `ci:verify` rodar o mesmo conjunto de gates que o CI — onda 8 — média — merge direto — depende de: —
   - evidência:
 - [ ] **269** — Criar um projeto E2E autenticado somente-leitura e torná-lo check obrigatório de PR — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 267
@@ -974,8 +974,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **277** — Criar o teste de contrato da única Edge Function pública sem JWT e sem teste (`admissao-publica`) — onda 8 — alta — merge direto — depende de: —
   - evidência: `supabase/functions/admissao-publica/contract_test.ts` (novo, 8 casos) exercita o handler sem `fetch`: preflight 204 com CORS ecoado e 403 na origem proibida (`_shared/contract.ts:122-129`), `FORBIDDEN_ORIGIN` (`:106-118`), CSRF sem Origin/Referer e `CSRF_TOKEN_MISSING` com `CSRF_DOUBLE_SUBMIT=enforce` (`_shared/csrf.ts:74-129`), divergência cookie×header e `METHOD_NOT_ALLOWED` no GET. Todas as respostas de contrato são >= 403, nenhuma vira 200. Para o handler ser importável, `index.ts:33` extraiu `export async function handler(req)` do `serve(...)` e fechou com `if (import.meta.main) serve(handler)` (`:194`) — mesmo padrão já em produção em `metabase-embed/index.ts:140` (commit ef302a3853), zero mudança de comportamento. `deno test --no-lock --allow-env --allow-read supabase/functions/admissao-publica/` → `ok | 8 passed | 0 failed`, `ignored: 0`; `deno check` dos dois arquivos → 0 erros; `npx eslint admissao-publica/index.ts --max-warnings=0` → 0. `supabase/config.toml:55-56` não foi tocado (verify_jwt segue false, que é o propósito do portal).
   - PR: #1135
-- [ ] **278** — Criar o ratchet que impede nascer Edge Function sem teste — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 277
-  - evidência:
+- [x] **278** — Criar o ratchet que impede nascer Edge Function sem teste — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 277
+  - evidência: — PR #1148
 - [x] **279** — Fazer o mock global do Supabase recusar tabela e coluna que não existem — onda 8 — média — merge direto — depende de: —
   - evidência: `src/test/supabaseMock.ts` ganhou a opção `strict` (default `false`, o mock global de `src/setupTests.ts:13` segue permissivo como o plano exige): valida contra `TABLE_COLUMNS` de `src/schemas/tableColumns.ts` (378 tabelas, gerado de `types.ts`) — `from(tabela)` lança quando a tabela não está no mapa, e `select`/`order`/`eq`/`neq`/`gt`/`gte`/`lt`/`lte`/`like`/`ilike`/`is`/`in`/`contains`/`match`/`not`/... lançam quando citam coluna inexistente. `colunasDeSelect` ignora alias (`rotulo:nome`) e embed (`rel(...)`), `colunasDeOrder` ignora `asc/desc/nullslast`, e tabela fora do mapa segue fail-open — mesmo contrato de `validateTablePayload` (`src/schemas/validate.ts:99-109`). O comportamento thenable e `TERMINAL_METHODS` não mudaram. Modo ligado por arquivo em `src/services/__tests__/departamentoService.strict.test.ts` (novo, 5 casos) cobrindo query real do serviço + recusa de tabela + recusa de coluna em `select`/`eq`/`order` + aceitação de embed/alias/`*`/`nullslast` + view fora do mapa. Prova de que agora pega: `mock.from('colaboradores_xyz')` → `tabela desconhecida`, `select('id, nome_xyz')` → `coluna desconhecida em select`, `eq('empresa_xyz')` e `order('nome_xyz.desc')` → idem. Nenhum teste quebrou: `npx vitest run src/services/__tests__/` → 53 arquivos / 222 testes falhando **igual à baseline medida antes da mudança** (dívida herdada da `main`), 1509 passando contra 1504; `npx vitest run src/services/__tests__/departamentoService.test.ts` → `1 file / 8 passed`; `npx tsc --noEmit` → 0; `npx eslint src/test/supabaseMock.ts` → 0; `prettier --check` → limpo; `ratchet-weak` → 239 = 239.
 - [x] **280** — Dar asserção aos testes que não verificam nada (4 arquivos) — onda 8 — média — merge direto — depende de: —
@@ -995,32 +995,32 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **286** — Travar por teste as barreiras que confinam o E2E autenticado no banco de produção — onda 8 — baixa — merge direto — depende de: —
   - evidência: `src/tests/e2e-seed-guards.test.ts` (novo, 4 casos, entra no include de `vitest.config.ts:12`) lê `e2e/cleanup/seed-cleanup.spec.ts` e `scripts/e2e/ensure-fixtures.mjs` como texto e reprova: CNPJ reservado `00000000000191` ausente, `process.env.SUPABASE_SERVICE_ROLE_KEY` ou client `service_role` no código (comentários são removidos antes de julgar, senão a própria documentação da barreira vermelharia o teste), `.delete()` sem `.eq('empresa_id'` na mesma cadeia e delete antes de resolver a empresa pelo CNPJ. Prova de que pega: removido o `.eq('empresa_id', seedEmpresaId)` do delete de `folhas_pagamento` (`seed-cleanup.spec.ts:71`), `npx vitest run src/tests/e2e-seed-guards.test.ts` → `1 failed | 3 passed` com `delete sem .eq('empresa_id', ...)`; restaurado → `4 passed`. `npx tsc --noEmit` → 0 erros; `npx eslint src/tests/e2e-seed-guards.test.ts --max-warnings=0` → 0. Cabeçalho de `seed-cleanup.spec.ts` ganhou a referência ao guard. `e2e.yml` e o client anon não foram tocados.
   - PR: #1136
-- [ ] **287** — Dar meta de redução ao baseline de drift de tipos (72 tabelas congeladas) — onda 8 — média — APROVAÇÃO DO DONO — depende de: 279
-  - evidência:
+- [x] **287** — Dar meta de redução ao baseline de drift de tipos (72 tabelas congeladas) — onda 8 — média — APROVAÇÃO DO DONO — depende de: 279
+  - evidência: — PR #1150
 - [ ] **288** — Exigir o sidecar `.verify.sql` de toda migration nova — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **289** — Mostrar quais migrations da `main` nunca entraram num lote do workflow — onda 8 — média — APROVAÇÃO DO DONO — depende de: 288
   - evidência:
-- [ ] **290** — Tornar visível se as rotinas agendadas do banco estão mesmo rodando — onda 8 — média — APROVAÇÃO DO DONO — depende de: 289
-  - evidência:
-- [ ] **291** — Fechar o buraco real do scanner de segredos (padrões não-provedor) e tornar o gitleaks obrigatório — onda 8 — média — APROVAÇÃO DO DONO — depende de: 267
-  - evidência:
-- [ ] **292** — Pôr dono no lockfile e na lista de exceções do scanner de segredos — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **290** — Tornar visível se as rotinas agendadas do banco estão mesmo rodando — onda 8 — média — APROVAÇÃO DO DONO — depende de: 289
+  - evidência: — PR #1151
+- [x] **291** — Fechar o buraco real do scanner de segredos (padrões não-provedor) e tornar o gitleaks obrigatório — onda 8 — média — APROVAÇÃO DO DONO — depende de: 267
+  - evidência: — PR #1160
+- [x] **292** — Pôr dono no lockfile e na lista de exceções do scanner de segredos — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: — PR #1162
 - [x] **293** — Enxergar quem pode furar a proteção da `main` e conferir o perímetro todo dia — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência: o guard **não via** quem pode furar a `main`. `scripts/ci/github-settings-guard.mjs:282` (`checarRulesets`) só comparava a **contagem** de rulesets (`baseline.rulesets_count` vs `(rulesets ?? []).length`); `bypass_actors` nunca era lido — hoje o ator 231131902 (`User`, `bypass_mode: always`) pode empurrar direto na `main` e nada acusaria a troca dele. Três mudanças: (a) `ruleset-sync.yml` passou de semanal (`41 7 * * 1`) para **diário** (`41 7 * * *`) e usa `secrets.SETTINGS_GUARD_TOKEN || github.token` — com `github.token` o GitHub devolve `bypass_actors: null` (seção só visível para admin) e `audit-required-checks.mjs` a pulava em silêncio; com o PAT fine-grained (`administration:read`) a seção é lida e divergência reprova (`:89-93`); (b) `settings-guard.yml` passou a usar `secrets.SETTINGS_GUARD_TOKEN || github.token` em `ADMIN_READ_TOKEN` (antes era `github.token` fixo); (c) comentário W11 corrigido — o workflow não declara `environment:`, então o secret tem de ser **de repositório**. **Prova de que o caminho admin funciona:** com o token admin, `GET /rulesets/21934736` devolve `bypass_actors = [{"actor_id":231131902,"actor_type":"User","bypass_mode":"always"}]`; `audit-required-checks.mjs --full` → `✅ W17: baseline em sincronia com ruleset vivo (12 checks)` EXIT=0; `github-settings-guard.mjs` → `Leitura administrativa: GITHUB_TOKEN` e `rulesets: OK`. `actionlint` nos dois workflows → OK; `prettier --check` → limpo; `node --test "scripts/tests/*.test.mjs"` → **185/185**. **Falta:** (1) criar o secret `SETTINGS_GUARD_TOKEN` — enquanto ausente os workflows rodam, mas no modo sem admin (ponto cego declarado); (2) a comparação de `bypass_actors` reprovar exige que a seção deixe de ser pulada, o que só ocorre com o segredo. — PR #1163
 - [x] **294** — Decidir o destino do zizmor: ligar o bloqueio ou registrar a dispensa com data — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência: rodado o zizmor **0.9.1** (a versão pinada do action) sem filtro: **22 achados** — 12 `template-injection` (Informational: `ci.yml` 5× em `:410`, `:458`, `:485`, `:628`; `canonical-migrations.yml` `:502`, `:585`, `:628`, `:655`), 5 `artipacked` (Medium), 5 `excessive-permissions` (High). Os três grupos foram corrigidos na raiz, sem supressão: (a) **template-injection** — todo `${{ … }}` que ia para dentro de `run:` migrou para `env:` e virou `$VAR` no script (`JOB_STATUS` de `job.status`, `SHARD` de `matrix.shard`, `WARN_ONLY` da expressão de `github.event_name`, `STAGE_DIR` de `steps.stage.outputs.dir` nos 5 steps de `canonical-migrations.yml`); a variável local `stage_dir` foi renomeada para `STAGE_DIR` porque o actionlint acusava SC2153 (misspelling). (b) **artipacked** — `persist-credentials: false` no checkout de `notifica-falha-main.yml`, `settings-guard.yml`, `gitleaks.yml` (com `fetch-depth: 0` preservado), `security.yml` e `workflows-report.yml`. Este último precisa de `contents: write` para dar push, então o push passou a autenticar por URL montada de `GH_TOKEN` (`git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"`) — o token não é gravado no `.git/config` do runner. (c) **excessive-permissions** — as permissões de escrita saíram do nível de workflow e ficaram no job que as usa (`healthcheck`→`healthcheck`, `settings-guard`→`guard`, `post-deploy-smoke`→`smoke`, `canonical-probes`→`security-probes`, `gitleaks`→`gitleaks`); o nível de topo mantém `permissions: contents: read`, que é o piso exigido pelo contrato E44 de `scripts/tests/workflows-contract.test.mjs` — a regra continua satisfeita e o workflow inteiro deixa de ter poder de escrita. `continue-on-error: true` **removido** de `workflow-lint.yml:57`. **Contrato que precisou acompanhar a mudança:** `scripts/tests/audit-schema-drift-warn-only.test.mjs` procurava `${{ … }}` na mesma linha do `run:`; passou a verificar que a linha do comando não contém `--warn-only`, que a expressão condicionada a `pull_request` existe em `env: WARN_ONLY` e que o script a repassa — a garantia testada (push na `main` reprova) é a mesma. **Provas:** `zizmor --format plain .github/workflows/` → `No findings to report. Good job! (1 ignored)` EXIT=0 (o ignorado é supressão nomeada pré-existente); `actionlint .github/workflows/*.yml` → ALL_LINT_OK; `node --test "scripts/tests/*.test.mjs"` → **185/185**; `prettier --check` nos workflows alterados → sem diferença em relação ao baseline (os 6 arquivos já fora de formato em `main` continuam fora e não foram tocados por isso). Ressalva declarada: o zizmor sem `GITHUB_TOKEN` pula `impostor-commit`, `ref-confusion` e `known-vulnerable-actions`; as actions já são pinadas por SHA, então o impacto é baixo — o action do CI tem token e cobrirá essas regras. — PR: #1169
-- [ ] **295** — Zerar as 5 vulnerabilidades HIGH de devDependency e fechar a faixa aberta do `sharp` — onda 8 — média — APROVAÇÃO DO DONO — depende de: 292
-  - evidência:
-- [ ] **296** — Fazer os auditores de banco falharem fechados também fora do CI — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 267
-  - evidência:
-- [ ] **297** — Remover os dois jobs de CI duplicados (npm audit de produção e OSSF Scorecard) — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 295
-  - evidência:
-- [ ] **298** — Tirar o bloco `builds` legado do `vercel.json` — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
-- [ ] **299** — Resolver o caminho Docker, que está quebrado e não é usado por nada — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **295** — Zerar as 5 vulnerabilidades HIGH de devDependency e fechar a faixa aberta do `sharp` — onda 8 — média — APROVAÇÃO DO DONO — depende de: 292
+  - evidência: — PR #1170
+- [x] **296** — Fazer os auditores de banco falharem fechados também fora do CI — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 267
+  - evidência: — PR #1152
+- [x] **297** — Remover os dois jobs de CI duplicados (npm audit de produção e OSSF Scorecard) — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 295
+  - evidência: — PR #1155
+- [x] **298** — Tirar o bloco `builds` legado do `vercel.json` — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: — PR #1156
+- [x] **299** — Resolver o caminho Docker, que está quebrado e não é usado por nada — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: — PR #1158
 - [x] **300** — Travar por teste a proteção contra XSS e SQL dinâmico que hoje está correta — onda 8 — baixa — merge direto — depende de: —
   - evidência: `src/tests/xss-guards.test.ts` (novo, molde de `src/tests/estado-erro-varredura.test.ts`) é gate de texto em milissegundos no vitest: (a) extrai cada `__html:` de `dangerouslySetInnerHTML` em `src/**/*.{ts,tsx}` (fora `__tests__`/`tests`) e reprova quando a expressão não chama sanitizador direto nem é identificador declarado no mesmo arquivo com `sanitizeHtml(`/`sanitizeContractHtml(`; cota explícita de **3** usos (os 3 de produção); (b) reprova qualquer `.innerHTML =` cujo valor não seja literal estático (string simples ou template sem `${`), hoje só o banner de `src/main.tsx:208`; (c) guarda de vacuidade (`>100` arquivos e pelo menos um uso, senão o teste passa sem varrer nada). Lista `SANITIZADORES` é fechada de propósito — sanitizador novo entra no diff. Prova de que reprova nos dois sentidos: `src/__xssprobe.tsx` com `const conteudo = html; dangerouslySetInnerHTML={{__html: conteudo}}` → `1 failed | 2 passed` citando o arquivo; `src/__xssprobe2.ts` com `el.innerHTML = dado` → `1 failed` citando o arquivo; arquivos apagados → `3 passed`. `npx tsc --noEmit` → 0; `npx prettier --check` → limpo.
   - PR: —
