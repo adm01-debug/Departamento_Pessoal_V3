@@ -1008,7 +1008,9 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **295** — Zerar as 5 vulnerabilidades HIGH de devDependency e fechar a faixa aberta do `sharp` — onda 8 — média — APROVAÇÃO DO DONO — depende de: 292
   - evidência:
-- [ ] **296** — Fazer os auditores de banco falharem fechados também fora do CI — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 267
+- [x] **296** — Fazer os auditores de banco falharem fechados também fora do CI — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 267
+  - evidência: sete auditores saíam 0 sem credencial com saída idêntica a uma auditoria aprovada — o riso era local, não no CI (com `DATABASE_URL` inalcançável os sete já reprovavam, e a barreira `skip_live` de `ci.yml:531-536` já barrava PR interno sem segredo). Contrato comum em `scripts/lib/audit-alvo.mjs` (`semAlvo`: marca `NAO AUDITADO — nada foi verificado` e devolve 0; com `--require-db` devolve 1); aplicado nos 7 scripts. `ci.yml`: `--require-db` nos 7 passos de `db-integrity-live`. `scripts/tests/db-audit-fail-closed.sh` ganhou a terceira metade (flag sem alvo → exit 1) — roda no CI em `ci.yml:485`. Prova: 7/7 `--require-db` sem alvo → EXIT=1; 7/7 sem flag → EXIT=0; teste shell → exit 0 com a mensagem de 7 auditores (6 com flag). `node --test "scripts/tests/*.test.mjs"` → 184/185; a única falha é `audit-edge-audit-log-contract`, que importa `typescript` e a worktree não tem `node_modules` (herdada). `audit-schema-drift-warn-only.test.mjs` ajustado para a nova linha do `ci.yml` e para copiar o helper (4/4 verde). `actionlint` no `ci.yml` OK; `prettier --check` limpo.
+  - PR: #1152
   - evidência:
 - [ ] **297** — Remover os dois jobs de CI duplicados (npm audit de produção e OSSF Scorecard) — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 295
   - evidência:
