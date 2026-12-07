@@ -153,7 +153,8 @@ serve(async (req: Request): Promise<Response> => {
     );
   } catch (error: unknown) {
     captureException(error, { fn: 'integracao' });
-    const message = error instanceof Error ? error.message : 'Erro desconhecido';
-    return json({ success: false, error: message }, 500);
+    // Etapa 259: o detalhe do erro fica só no Sentry — devolver nome de tabela,
+    // URL interna ou código do Postgres ao navegador ajuda quem sonda o sistema.
+    return createErrorResponse('Erro interno ao processar a integração.', 500, 'INTERNAL_ERROR', undefined, req);
   }
 });

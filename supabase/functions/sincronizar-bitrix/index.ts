@@ -263,8 +263,10 @@ serve(async (req: Request): Promise<Response> => {
   } catch (error: unknown) {
     // A excecao crua carrega a URL do webhook (com o token) na mensagem e no
     // stack: o Sentry/console recebe uma versao ja saneada pelo mesmo motivo.
-    const message = error instanceof Error ? sanitizarErro(error.message) : 'Unknown error';
-    captureException(new Error(message), { fn: 'sincronizar-bitrix' });
-    return jsonResponse({ success: false, error: message }, 500);
+    const detalhe = error instanceof Error ? sanitizarErro(error.message) : 'Unknown error';
+    captureException(new Error(detalhe), { fn: 'sincronizar-bitrix' });
+    // Etapa 259: o detalhe fica só no Sentry. O corpo continua com o mesmo
+    // formato (`success`/`error`) que o chamador já lê — muda só o texto.
+    return jsonResponse({ success: false, error: 'Não foi possível concluir a sincronização.' }, 500);
   }
 });
