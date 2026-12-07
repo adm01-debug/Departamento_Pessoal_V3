@@ -110,7 +110,9 @@ vi.mock('@/components/ui/input', () => ({
 }));
 
 vi.mock('@/components/ui/label', () => ({
-  Label: ({ children, htmlFor }: { children?: ReactNode; htmlFor?: string }) => <label htmlFor={htmlFor}>{children}</label>,
+  Label: ({ children, htmlFor }: { children?: ReactNode; htmlFor?: string }) => (
+    <label htmlFor={htmlFor}>{children}</label>
+  ),
 }));
 
 vi.mock('@/components/ui/textarea', () => ({
@@ -217,7 +219,7 @@ describe('AfastamentoForm — rótulo acessível (etapa 251)', () => {
       <>
         <AfastamentoForm onSuccess={vi.fn()} />
         <AfastamentoForm onSuccess={vi.fn()} />
-      </>,
+      </>
     );
     const ids = Array.from(container.querySelectorAll('[id^="afast-"]')).map((e) => e.id);
     expect(ids.length).toBeGreaterThan(0);

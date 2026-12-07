@@ -22,7 +22,17 @@ interface FormSelectProps {
   className?: string;
 }
 
-export function FormSelect({ label, error, description, placeholder = 'Selecione...', options, value, onChange, disabled, className }: FormSelectProps) {
+export function FormSelect({
+  label,
+  error,
+  description,
+  placeholder = 'Selecione...',
+  options,
+  value,
+  onChange,
+  disabled,
+  className,
+}: FormSelectProps) {
   // QA 251 (UI-22): o rótulo não estava ligado ao gatilho do Select.
   const reactId = useId();
   const triggerId = `form-select-${reactId}`;
@@ -45,12 +55,18 @@ export function FormSelect({ label, error, description, placeholder = 'Selecione
         </SelectTrigger>
         <SelectContent>
           {options.map((opt) => (
-            <SelectItem key={opt.value} value={opt.value} disabled={opt.disabled}>{opt.label}</SelectItem>
+            <SelectItem key={opt.value} value={opt.value} disabled={opt.disabled}>
+              {opt.label}
+            </SelectItem>
           ))}
         </SelectContent>
       </Select>
       {description && !error && <p className="text-sm text-muted-foreground">{description}</p>}
-      {error && <p id={errorId} className="text-sm text-destructive">{error}</p>}
+      {error && (
+        <p id={errorId} className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
