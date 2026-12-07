@@ -12,12 +12,17 @@ concurrency:
   group: healthcheck
   cancel-in-progress: false
 
+# E44: bloco de nivel top obrigatorio (contrato do repo). Aqui fica so o
+# minimo de leitura; as permissoes de escrita vivem no job que as usa, para
+# nao dar poder de escrita ao workflow inteiro (zizmor excessive-permissions).
 permissions:
   contents: read
-  issues: write
 
 jobs:
   healthcheck:
+    permissions:
+      contents: read
+      issues: write
     name: Healthcheck produção
     runs-on: ubuntu-latest
     timeout-minutes: 5

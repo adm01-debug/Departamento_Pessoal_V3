@@ -501,9 +501,10 @@ jobs:
           echo "dir=$stage_dir" >> "$GITHUB_OUTPUT"
 
       - name: Simular todas as mudanças no schema real e reverter
+        env:
+          STAGE_DIR: ${{ steps.stage.outputs.dir }}
         run: |
           set -euo pipefail
-          stage_dir="${{ steps.stage.outputs.dir }}"
           # Roda em AMBOS os modos: no mode=apply serve como gate — a aplicação
           # só executa se o dry-run BEGIN/ROLLBACK do conteúdo exato passar.
           shopt -s nullglob
@@ -521,7 +522,7 @@ jobs:
           # Agora: migrations primeiro, sidecars no fim, na MESMA transacao.
           migrations=()
           sidecars=()
-          for staged in "$stage_dir"/supabase/migrations/*.sql; do
+          for staged in "$STAGE_DIR"/supabase/migrations/*.sql; do
             case "$staged" in
               *.verify.sql) sidecars+=("$staged") ;;
               *) migrations+=("$staged") ;;
@@ -585,9 +586,10 @@ jobs:
 
       - name: Aplicar a lista fechada e registrar no ledger
         if: inputs.mode == 'apply'
+        env:
+          STAGE_DIR: ${{ steps.stage.outputs.dir }}
         run: |
           set -euo pipefail
-          stage_dir="${{ steps.stage.outputs.dir }}"
           # Execute the same closed list validated above and record only those
           # versions. This deliberately avoids `db push --include-all` and
           # `migration repair`, which are unsafe while the historical local
@@ -599,7 +601,7 @@ jobs:
           # a transacao) e ainda gerava INSERT no ledger com name terminando
           # em ".verify".
           apply_migrations=()
-          for staged in "$stage_dir"/supabase/migrations/*.sql; do
+          for staged in "$STAGE_DIR"/supabase/migrations/*.sql; do
             case "$staged" in
               *.verify.sql) ;;
               *) apply_migrations+=("$staged") ;;
@@ -628,14 +630,15 @@ jobs:
 
       - name: Verificar sidecars das migrações
         if: inputs.mode == 'apply'
+        env:
+          STAGE_DIR: ${{ steps.stage.outputs.dir }}
         run: |
           set -euo pipefail
-          stage_dir="${{ steps.stage.outputs.dir }}"
           # Cada <migration>.verify.sql emite linhas 'ok' quando os objetos
           # criados pela migration batem o esperado; qualquer outra linha
           # reprova o deploy.
           shopt -s nullglob
-          sidecars=("$stage_dir"/supabase/migrations/*.verify.sql)
+          sidecars=("$STAGE_DIR"/supabase/migrations/*.verify.sql)
           for sidecar in "${sidecars[@]}"; do
             echo "::group::$(basename "$sidecar")"
             out="$(psql "$SUPABASE_DB_URL" -X -v ON_ERROR_STOP=1 -At -f "$sidecar")"
@@ -655,6 +658,8 @@ jobs:
 
       - name: Verificar objetos e ledger
         if: inputs.mode == 'apply'
+        env:
+          STAGE_DIR: ${{ steps.stage.outputs.dir }}
         run: |
           set -euo pipefail
           # Verifica no ledger as versões DESTE lote (uma por migration da
@@ -780,9 +785,8 @@ jobs:
           # reprovava o apply. Agora capturamos a saída (-t -A: tuplas sem
           # formatação) e exigimos que toda linha não-vazia seja literalmente
           # 'ok'; qualquer outro valor conta como falha do sidecar.
-          stage_dir="${{ steps.stage.outputs.dir }}"
           sidecar_errors=0
-          for migration in "$stage_dir"/supabase/migrations/*.sql; do
+          for migration in "$STAGE_DIR"/supabase/migrations/*.sql; do
             filename="$(basename "$migration")"
             sidecar="supabase/migrations/${filename%.sql}.verify.sql"
             if [ -f "$sidecar" ]; then
