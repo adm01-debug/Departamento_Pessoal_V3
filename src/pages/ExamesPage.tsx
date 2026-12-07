@@ -1,14 +1,15 @@
 import type { Tables } from '@/integrations/supabase/types';
 import { PageTitle } from '@/components/PageTitle';
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { DataTableToolbar } from '@/components/ui/data-table-toolbar';
+import { DataTablePagination } from '@/components/ui/data-table-pagination';
 import { TableSkeleton } from '@/components/ui/module-skeleton';
 import { ExameKPIs, ExameTable, ExameFormDialog, ExameTipoChart } from '@/components/exames';
 import { supabase } from '@/integrations/supabase/client';
 import { colaboradorService } from '@/services';
-import { useEmpresas } from '@/hooks';
+import { useDebounce, useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Stethoscope } from 'lucide-react';
@@ -18,6 +19,12 @@ import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 type ExameRow = Tables<'exames'> & {
   colaborador: Pick<Tables<'colaboradores'>, 'nome_completo'> | null;
 };
+
+// Projeção mínima para os agregados (KPIs e gráfico): sem relacionamento e só
+// com as colunas que eles leem.
+type ExameAgregado = Pick<Tables<'exames'>, 'tipo' | 'resultado' | 'data_validade'>;
+
+const PAGE_SIZE = 25;
 
 const tipoOptions = [
   { value: 'admissional', label: 'Admissional' },
@@ -40,25 +47,61 @@ export default function ExamesPage() {
   const [tipoFilter, setTipoFilter] = useState('');
   const [resultadoFilter, setResultadoFilter] = useState('');
   const [editando, setEditando] = useState<Tables<'exames'> | null>(null);
+  const [page, setPage] = useState(1);
+  const busca = useDebounce(search, 300);
 
-  // Chave por empresa (etapa 249): antes era ['exames'] global, então usuário
-  // multiempresa via exame de outra empresa na primeira pintura. `exames` não
-  // tem empresa_id — o filtro vai pelo vínculo com o colaborador.
-  const { data: exames = [], isLoading } = useQuery({
-    queryKey: ['exames', empresaAtual?.id],
+  // Recorte no servidor (etapa 249): a página traz PAGE_SIZE linhas e a
+  // contagem exata. Antes a tela baixava a lista inteira em blocos de 1000 e
+  // filtrava no cliente. `exames` não tem empresa_id — o filtro vai pelo
+  // vínculo com o colaborador.
+  const { data: pagina, isLoading } = useQuery({
+    queryKey: ['exames', empresaAtual?.id, page, tipoFilter, resultadoFilter, busca],
+    enabled: !!empresaAtual?.id,
+    queryFn: async () => {
+      let consulta = supabase
+        .from('exames')
+        .select(
+          'id, colaborador_id, tipo, data_exame, data_validade, medico, crm, resultado, colaborador:colaboradores!inner(nome_completo, empresa_id)',
+          { count: 'exact' }
+        )
+        .eq('colaborador.empresa_id', empresaAtual!.id);
+      if (tipoFilter && tipoFilter !== 'all') consulta = consulta.eq('tipo', tipoFilter);
+      if (resultadoFilter && resultadoFilter !== 'all') consulta = consulta.eq('resultado', resultadoFilter);
+      const termo = busca.trim().replace(/[,()%*\\]/g, ' ');
+      if (termo) {
+        consulta = consulta.or(`medico.ilike.%${termo}%,colaborador.nome_completo.ilike.%${termo}%`);
+      }
+      const { data, error, count } = await consulta
+        .order('data_exame', { ascending: false })
+        .order('id')
+        .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
+      if (error) throw error;
+      return { linhas: (data ?? []) as unknown as ExameRow[], total: count ?? 0 };
+    },
+  });
+
+  const exames = pagina?.linhas ?? [];
+  const total = pagina?.total ?? 0;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- a página fica fora do range depois de excluir a última linha ou trocar de empresa; sem o clamp a tabela mostra vazio.
+    if (page > totalPages) setPage(totalPages);
+  }, [page, totalPages]);
+
+  // KPIs e gráfico leem o conjunto inteiro, mas só de colunas sem
+  // relacionamento — projeção mínima em vez do `select('*')` com join.
+  const { data: agregados = [] } = useQuery({
+    queryKey: ['exames-agregados', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
     queryFn: () =>
-      // Paginado: sem range a lista parava no teto de 1000 do PostgREST sem
-      // erro; `id` desempata — data_exame se repete.
-      lerTodasAsPaginas<ExameRow>(
+      lerTodasAsPaginas<ExameAgregado>(
         (inicio, fim) =>
           supabase
             .from('exames')
-            .select('*, colaborador:colaboradores!inner(nome_completo, empresa_id)')
+            .select('tipo, resultado, data_validade, colaborador:colaboradores!inner(empresa_id)')
             .eq('colaborador.empresa_id', empresaAtual!.id)
-            .order('data_exame', { ascending: false })
             .order('id')
-            .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<ExameRow>>,
+            .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<ExameAgregado>>,
         'exames'
       ),
   });
@@ -98,6 +141,7 @@ export default function ExamesPage() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['exames', empresaAtual?.id] });
+      qc.invalidateQueries({ queryKey: ['exames-agregados', empresaAtual?.id] });
       toast.success('Exame registrado com sucesso!');
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao salvar exame.')),
@@ -141,6 +185,7 @@ export default function ExamesPage() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['exames', empresaAtual?.id] });
+      qc.invalidateQueries({ queryKey: ['exames-agregados', empresaAtual?.id] });
       toast.success('Exame atualizado com sucesso!');
     },
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao atualizar exame.')),
@@ -153,25 +198,10 @@ export default function ExamesPage() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['exames', empresaAtual?.id] });
+      qc.invalidateQueries({ queryKey: ['exames-agregados', empresaAtual?.id] });
       toast.success('Exame excluído!');
     },
   });
-
-  const filtered = useMemo(
-    () =>
-      exames.filter((e) => {
-        if (tipoFilter && tipoFilter !== 'all' && e.tipo !== tipoFilter) return false;
-        if (resultadoFilter && resultadoFilter !== 'all' && e.resultado !== resultadoFilter) return false;
-        if (search) {
-          const nome = (e.colaborador?.nome_completo || '').toLowerCase();
-          const medico = (e.medico || '').toLowerCase();
-          const q = search.toLowerCase();
-          if (!nome.includes(q) && !medico.includes(q)) return false;
-        }
-        return true;
-      }),
-    [exames, tipoFilter, resultadoFilter, search]
-  );
 
   return (
     <>
@@ -182,29 +212,45 @@ export default function ExamesPage() {
         icon={<Stethoscope className="h-5 w-5 text-primary-foreground" />}
         gradient="from-primary to-accent"
       >
-        <ExameKPIs data={exames} />
+        <ExameKPIs data={agregados} />
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
           <div className="lg:col-span-3 space-y-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
               <DataTableToolbar
                 search={search}
-                onSearchChange={setSearch}
+                onSearchChange={(v) => {
+                  setSearch(v);
+                  setPage(1);
+                }}
                 searchPlaceholder="Buscar por colaborador ou médico..."
                 filters={[
-                  { key: 'tipo', label: 'Tipo', options: tipoOptions, value: tipoFilter, onChange: setTipoFilter },
+                  {
+                    key: 'tipo',
+                    label: 'Tipo',
+                    options: tipoOptions,
+                    value: tipoFilter,
+                    onChange: (v) => {
+                      setTipoFilter(v);
+                      setPage(1);
+                    },
+                  },
                   {
                     key: 'resultado',
                     label: 'Resultado',
                     options: resultadoOptions,
                     value: resultadoFilter,
-                    onChange: setResultadoFilter,
+                    onChange: (v) => {
+                      setResultadoFilter(v);
+                      setPage(1);
+                    },
                   },
                 ]}
                 onClearFilters={() => {
                   setSearch('');
                   setTipoFilter('');
                   setResultadoFilter('');
+                  setPage(1);
                 }}
               />
               <ExameFormDialog
@@ -217,7 +263,16 @@ export default function ExamesPage() {
             {isLoading ? (
               <TableSkeleton rows={5} columns={7} />
             ) : (
-              <ExameTable data={filtered} onExcluir={(id) => excluir.mutate(id)} onEditar={setEditando} />
+              <>
+                <ExameTable data={exames} onExcluir={(id) => excluir.mutate(id)} onEditar={setEditando} />
+                <DataTablePagination
+                  currentPage={page}
+                  totalPages={totalPages}
+                  totalItems={total}
+                  pageSize={PAGE_SIZE}
+                  onPageChange={setPage}
+                />
+              </>
             )}
             <ExameFormDialog
               colaboradores={colaboradores}
@@ -233,7 +288,7 @@ export default function ExamesPage() {
           </div>
 
           <div>
-            <ExameTipoChart data={exames} />
+            <ExameTipoChart data={agregados} />
           </div>
         </div>
       </PageLayout>

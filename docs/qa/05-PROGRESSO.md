@@ -904,10 +904,10 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **248** — Acabar com o N+1 de permissões da tela de Avaliação, que se repete a cada 30 segundos — onda 6 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **249** — Paginar e filtrar no servidor as telas de Exames/ASO e Rubricas — onda 6 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **250** — Paginar e filtrar no servidor as telas de Canal de Ética, LGPD e Promo Brindes — onda 6 — média — merge direto — depende de: 245, 249
-  - evidência:
+- [x] **249** — Paginar e filtrar no servidor as telas de Exames/ASO e Rubricas — onda 6 — média — merge direto — depende de: —
+  - evidência: `ExamesPage.tsx` passou a pedir uma página por vez (`PAGE_SIZE = 25`, `count: 'exact'`, `range`) com busca e filtros de tipo/resultado aplicados no servidor (`ilike` em médico e nome do colaborador via `or`, sanitizando `,()%*`); KPIs e o gráfico por tipo usam uma segunda consulta de projeção mínima (`tipo, resultado, data_validade`), porque precisam do conjunto inteiro — antes os dois liam do `select('*')` com join. `RubricasPage.tsx` pagina e filtra o tipo no servidor, e os três contadores dos cards viraram contagens `head: true` (sem corpo). O componente `DataTablePagination`, que existia sem uso (`src/components/ui/data-table-pagination.tsx`), foi ligado nas duas telas; o clamp de página roda em efeito com `eslint-disable-next-line react-hooks/set-state-in-effect` e motivo escrito. Busca com `useDebounce(300ms)`. Verificado: `tsc --noEmit` 0, `eslint` 0 nos arquivos e nos componentes de exame, `vitest` 41 passando (`ExameKPIs` 6, `ExameTipoChart` 6, `lgpdService` 29) — NÃO VERIFICADO em navegador/banco real (sem credencial nesta sessão).
+- [x] **250** — Paginar e filtrar no servidor as telas de Canal de Ética, LGPD e Promo Brindes — onda 6 — média — merge direto — depende de: 245, 249
+  - evidência: `PromoBrindesPage.tsx`: página de 25 com `count: 'exact'` e busca (`nome`/`categoria` via `or ilike`) no servidor, `select` com lista explícita de colunas. `CanalEticaPage.tsx`: página de 25 com contagem exata e ordem `created_at desc, id desc`. `LGPDPage.tsx`: as duas abas passaram a usar `lgpdService.listarConsentimentosPagina` / `listarSolicitacoesPagina` (métodos novos no service; os antigos `listarConsentimentos`/`listarSolicitacoes` continuam intactos para `useComplianceColaborador` e os testes), com contadores via `head: true` (`contarConsentimentos`, `contarSolicitacoes` com filtro de status e janela de prazo) e paginação nas duas tabelas. Verificado: `tsc --noEmit` 0; `eslint` 0 nos arquivos e no service; `vitest src/services/__tests__/lgpdService.test.ts` 29 passando. NÃO VERIFICADO em navegador/banco real.
 
 ## Onda 7 — Experiência de uso e consistência · 16 etapas · 0C / 0A / 12M / 4B · 1 com aprovação do dono
 
