@@ -507,8 +507,14 @@ export default function PontoPage() {
             )}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button size="sm" variant="outline" className={ACAO_MAIS_ACOES}>
-                  <MoreHorizontal className="h-4 w-4" />
+                <Button
+                  size="sm"
+                  variant="outline"
+                  aria-label="Mais ações"
+                  title="Mais ações"
+                  className={ACAO_MAIS_ACOES}
+                >
+                  <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
                   <span className="hidden sm:inline">Mais ações</span>
                 </Button>
               </DropdownMenuTrigger>
