@@ -23,6 +23,9 @@ jobs:
     permissions:
       contents: read
       issues: write
+      # Etapa 272: o alarme de canario em silencio le os runs e os deployments.
+      actions: read
+      deployments: read
     name: Healthcheck produção
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -30,6 +33,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+
+      - name: Canario pos-deploy nao pode estar parado (etapa 272)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          LIMITE_HORAS: '72'
+        run: node scripts/ci/canario-silencio.mjs
 
       - name: Rodar healthcheck
         id: hc
