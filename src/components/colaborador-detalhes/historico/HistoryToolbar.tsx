@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import type { TimelineEventType } from '@/types/timelineEvent';
 import { EVENT_TYPE_CONFIG } from './eventTypeConfig';
+import { useId } from 'react';
 
 interface HistoryToolbarProps {
   search: string;
@@ -44,6 +45,8 @@ export function HistoryToolbar({
   onCreateSalario,
   onCreateContrato,
 }: HistoryToolbarProps) {
+  const idCampo1 = useId();
+
   const filtersActive = activeTypes.size < availableTypes.length;
 
   return (
@@ -82,6 +85,7 @@ export function HistoryToolbar({
             <div className="grid gap-1.5 max-h-72 overflow-y-auto">
               {availableTypes.map((type) => (
                 <Label
+                  htmlFor={idCampo1}
                   key={type}
                   className="flex items-center gap-2 rounded-md px-1.5 py-1 text-sm font-normal cursor-pointer hover:bg-muted/50"
                 >
@@ -94,7 +98,7 @@ export function HistoryToolbar({
         </Popover>
 
         <Select value={selectedYear} onValueChange={onYearChange}>
-          <SelectTrigger className="h-9 w-[140px] rounded-lg text-sm">
+          <SelectTrigger className="h-9 w-[140px] rounded-lg text-sm" id={idCampo1}>
             <SelectValue />
           </SelectTrigger>
           <SelectContent>

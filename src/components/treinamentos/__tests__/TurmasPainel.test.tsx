@@ -239,6 +239,12 @@ describe('TurmasPainel — B-01 — agenda acompanha os filtros', () => {
     await userEvent.click(await screen.findByTestId('editar-turma'));
 
     expect(editar).toHaveBeenCalledTimes(1);
-    expect(editar.mock.calls[0][0]).toMatchObject({ id: 'c', cursoId: 'c4', hora: '14:00' });
+    // `data_inicio` é TIMESTAMPTZ: o horário exibido é o local do runtime, não
+    // o literal UTC do fixture.
+    const horaLocal = new Date('2026-09-15T14:00:00Z').toLocaleTimeString('pt-BR', {
+      hour: '2-digit',
+      minute: '2-digit',
+    });
+    expect(editar.mock.calls[0][0]).toMatchObject({ id: 'c', cursoId: 'c4', hora: horaLocal });
   });
 });

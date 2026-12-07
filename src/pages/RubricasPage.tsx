@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent } from '@/components/ui/card';
@@ -17,6 +17,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
+import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Plus, Edit2, Trash2, Hash, TrendingUp, TrendingDown, Info, CheckCircle, XCircle } from 'lucide-react';
@@ -56,6 +57,15 @@ const emptyForm = {
 };
 
 export default function RubricasPage() {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
+  const idCampo8 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -67,15 +77,20 @@ export default function RubricasPage() {
   // multiempresa vendo (e escolhendo em lançamento) rubrica de outra empresa.
   const { data: rubricas = [], isLoading } = useQuery({
     queryKey: ['rubricas_folha', empresaAtual?.id],
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from('rubricas_folha')
-        .select('*')
-        .eq('empresa_id', empresaAtual!.id)
-        .order('codigo');
-      if (error) throw error;
-      return (data || []) as Rubrica[];
-    },
+    queryFn: () =>
+      // Paginado (etapa 249): sem range a lista parava no teto de 1000 do
+      // PostgREST sem erro, e a rubrica seguinte não aparecia em lançamento.
+      lerTodasAsPaginas<Rubrica>(
+        (inicio, fim) =>
+          supabase
+            .from('rubricas_folha')
+            .select('*')
+            .eq('empresa_id', empresaAtual!.id)
+            .order('codigo')
+            .order('id')
+            .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<Rubrica>>,
+        'rubricas da folha'
+      ),
     enabled: !!empresaAtual?.id,
   });
 
@@ -204,28 +219,36 @@ export default function RubricasPage() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-3 gap-3">
                     <div>
-                      <Label className="font-body">Código</Label>
+                      <Label htmlFor={idCampo1} className="font-body">
+                        Código
+                      </Label>
                       <Input
                         value={form.codigo}
                         onChange={(e) => setForm((p) => ({ ...p, codigo: e.target.value }))}
                         placeholder="001"
                         className="rounded-xl font-mono"
+                        id={idCampo1}
                       />
                     </div>
                     <div className="col-span-2">
-                      <Label className="font-body">Descrição</Label>
+                      <Label htmlFor={idCampo2} className="font-body">
+                        Descrição
+                      </Label>
                       <Input
                         value={form.descricao}
                         onChange={(e) => setForm((p) => ({ ...p, descricao: e.target.value }))}
                         placeholder="Salário Base"
                         className="rounded-xl"
+                        id={idCampo2}
                       />
                     </div>
                   </div>
                   <div>
-                    <Label className="font-body">Tipo</Label>
+                    <Label htmlFor={idCampo3} className="font-body">
+                      Tipo
+                    </Label>
                     <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v as TipoEvento }))}>
-                      <SelectTrigger className="rounded-xl">
+                      <SelectTrigger className="rounded-xl" id={idCampo3}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -238,42 +261,57 @@ export default function RubricasPage() {
                   <div className="space-y-3 p-3 bg-muted/30 rounded-xl">
                     <Label className="font-body text-xs text-muted-foreground">Incidências</Label>
                     <div className="flex items-center justify-between">
-                      <Label className="font-body text-sm">Incide INSS</Label>
+                      <Label htmlFor={idCampo4} className="font-body text-sm">
+                        Incide INSS
+                      </Label>
                       <Switch
                         checked={form.incide_inss}
                         onCheckedChange={(v) => setForm((p) => ({ ...p, incide_inss: v }))}
+                        id={idCampo4}
                       />
                     </div>
                     <div className="flex items-center justify-between">
-                      <Label className="font-body text-sm">Incide IRRF</Label>
+                      <Label htmlFor={idCampo5} className="font-body text-sm">
+                        Incide IRRF
+                      </Label>
                       <Switch
                         checked={form.incide_irrf}
                         onCheckedChange={(v) => setForm((p) => ({ ...p, incide_irrf: v }))}
+                        id={idCampo5}
                       />
                     </div>
                     <div className="flex items-center justify-between">
-                      <Label className="font-body text-sm">Incide FGTS</Label>
+                      <Label htmlFor={idCampo6} className="font-body text-sm">
+                        Incide FGTS
+                      </Label>
                       <Switch
                         checked={form.incide_fgts}
                         onCheckedChange={(v) => setForm((p) => ({ ...p, incide_fgts: v }))}
+                        id={idCampo6}
                       />
                     </div>
                   </div>
                   <div className="flex items-center justify-between p-3 bg-muted/30 rounded-xl">
-                    <Label className="font-body text-sm">Cálculo Automático</Label>
+                    <Label htmlFor={idCampo7} className="font-body text-sm">
+                      Cálculo Automático
+                    </Label>
                     <Switch
                       checked={form.automatico}
                       onCheckedChange={(v) => setForm((p) => ({ ...p, automatico: v }))}
+                      id={idCampo7}
                     />
                   </div>
                   {form.automatico && (
                     <div>
-                      <Label className="font-body">Fórmula</Label>
+                      <Label htmlFor={idCampo8} className="font-body">
+                        Fórmula
+                      </Label>
                       <Input
                         value={form.formula}
                         onChange={(e) => setForm((p) => ({ ...p, formula: e.target.value }))}
                         placeholder="salario_base * 0.08"
                         className="rounded-xl font-mono text-sm"
+                        id={idCampo8}
                       />
                     </div>
                   )}
@@ -407,15 +445,23 @@ export default function RubricasPage() {
                           <Button
                             size="sm"
                             variant="ghost"
+                            aria-label={`Editar a rubrica ${r.codigo} — ${r.descricao}`}
+                            title={`Editar a rubrica ${r.codigo} — ${r.descricao}`}
                             className="h-7 w-7 p-0 rounded-lg"
                             onClick={() => openEdit(r)}
                           >
-                            <Edit2 className="h-3 w-3" />
+                            <Edit2 className="h-3 w-3" aria-hidden="true" />
                           </Button>
                           <ConfirmDialog
                             trigger={
-                              <Button size="sm" variant="ghost" className="h-7 w-7 p-0 rounded-lg text-destructive">
-                                <Trash2 className="h-3 w-3" />
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                aria-label={`Excluir a rubrica ${r.codigo} — ${r.descricao}`}
+                                title={`Excluir a rubrica ${r.codigo} — ${r.descricao}`}
+                                className="h-7 w-7 p-0 rounded-lg text-destructive"
+                              >
+                                <Trash2 className="h-3 w-3" aria-hidden="true" />
                               </Button>
                             }
                             titulo="Excluir esta rubrica?"

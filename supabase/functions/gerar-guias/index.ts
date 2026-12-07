@@ -17,6 +17,7 @@ import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 import { calcularINSSCents } from '../_shared/inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
 import { baseDaDarf, competenciaTemFolha } from './baseDarf.ts';
+import { aliquotasPatronaisBp, type EmpresaEncargos } from './aliquotasPatronais.ts';
 
 const CHUNK = 500;
 const MAX_COLABS = 50_000;
@@ -128,6 +129,20 @@ serve(async (req: Request): Promise<Response> => {
     const rl = await checkRateLimit(supabase, { key: `gerar-guias:${userId}`, limit: 10, windowSec: 60 });
     if (!rl.allowed) return rateLimitResponse(rl, req);
 
+    // Alíquotas patronais do cadastro da empresa (regime, RAT, FAP, terceiros)
+    // em vez das constantes 20%/3%/5,8%. Ver `aliquotasPatronais.ts`.
+    let aliquotas = { inssPatronal: 2000n, rat: 300n, terceiros: 58n };
+    {
+      const { data: emp, error: empErr } = await supabase
+        .from('empresas')
+        .select('regime_tributario, rat, fap, terceiros, aliquota_encargos_folha')
+        .eq('id', empresa_id)
+        .maybeSingle();
+      if (empErr) throw empErr;
+      aliquotas = aliquotasPatronaisBp(emp as EmpresaEncargos | null);
+    }
+    const { inssPatronal: inssPatBp, rat: ratBp, terceiros: terceirosBp } = aliquotas;
+
     // Contagem prévia + cap
     const { count: totalColabs, error: countErr } = await supabase
       .from('colaboradores')
@@ -203,8 +218,8 @@ serve(async (req: Request): Promise<Response> => {
         const inssEmp = calcularINSSCents(sc, competencia);
         totSalariosCents += sc;
         totINSSEmpCents += inssEmp;
-        totINSSPatCents += (sc * 200n) / 1000n;
-        totRATCents += (sc * 30n) / 1000n;
+        totINSSPatCents += (sc * inssPatBp) / 10000n;
+        totRATCents += (sc * ratBp) / 10000n;
         totIRRFCents += calcularIRRFCents(sc, competencia);
         totFGTSCents += (sc * 80n) / 1000n;
       }
@@ -249,7 +264,7 @@ serve(async (req: Request): Promise<Response> => {
       const valores: Record<string, number> = {};
 
       if (t === 'GPS') {
-        const terceirosCents = (totSalariosCents * 58n) / 1000n;
+        const terceirosCents = (totSalariosCents * terceirosBp) / 10000n;
         valorTotalCents = totINSSEmpCents + totINSSPatCents + totRATCents + terceirosCents;
         codReceita = codReceita || '2100';
         valores.inss_empregado = centsToReais(totINSSEmpCents);

@@ -11,13 +11,36 @@ type FolhaResumo = {
 
 // PostgREST corta respostas em max-rows (1000 por padrão): busca todas as páginas.
 const PAGE_SIZE = 1000;
+
+// Coleta as falhas parciais da carga do dashboard (ver item relatorios-0291).
+let avisos: string[] = [];
+
+/** Registra a falha de uma query para o painel mostrar aviso parcial. */
+function anotar(erro: unknown) {
+  if (!erro) return;
+  avisos.push(erro instanceof Error ? erro.message : String((erro as { message?: string })?.message ?? erro));
+}
+
+/** Lê `{ data, error }` do PostgREST; em erro registra o aviso e devolve o fallback. */
+function resultado<T>(r: { data: unknown; error: unknown }, fallback: T): T {
+  if (r.error) {
+    anotar(r.error);
+    return fallback;
+  }
+  return (r.data as T | null) ?? fallback;
+}
 async function fetchAllPages<T>(
   buildPage: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: unknown }>
 ): Promise<T[]> {
   const rows: T[] = [];
   for (let from = 0; ; from += PAGE_SIZE) {
     const { data, error } = await buildPage(from, from + PAGE_SIZE - 1);
-    if (error) throw error;
+    // Item relatorios-0291: uma query com erro derrubava o dashboard inteiro.
+    // A página falha é registrada e o painel segue com os dados disponíveis.
+    if (error) {
+      avisos.push(error instanceof Error ? error.message : String((error as { message?: string })?.message ?? error));
+      return rows;
+    }
     rows.push(...(data ?? []));
     if (!data || data.length < PAGE_SIZE) return rows;
   }
@@ -71,17 +94,18 @@ export function useExecutiveKPIs(empresaId?: string, periodo = '6') {
         };
       });
 
+      avisos = [];
       const [
-        { count: totalAtivos },
-        colabs,
-        { data: folhaAtual },
-        { data: folhaAnterior },
-        { count: feriasPendentes },
-        { count: afastamentosAtivos },
-        { data: absenteismoRow },
-        { count: pontoPendentes },
+        rTotalAtivos,
+        rColabs,
+        rFolhaAtual,
+        rFolhaAnterior,
+        rFeriasPendentes,
+        rAfastamentosAtivos,
+        rAbsenteismo,
+        rPontoPendentes,
         ...monthResults
-      ] = await Promise.all([
+      ] = await Promise.allSettled([
         supabase
           .from('v_colaboradores_pii_projetada')
           .select('*', { count: 'exact', head: true })
@@ -148,14 +172,53 @@ export function useExecutiveKPIs(empresaId?: string, periodo = '6') {
         ]),
       ]);
 
+      // Item relatorios-0291: Promise.all derrubava o painel inteiro quando uma
+      // única query falhava. Com allSettled cada bloco cai no seu valor neutro
+      // e o dashboard abre; as falhas ficam em `avisos`.
+      const cumprido = <T>(r: PromiseSettledResult<T>, fallback: T): T => {
+        if (r.status === 'fulfilled') return r.value;
+        anotar(r.reason);
+        return fallback;
+      };
+      // Fallback genérico: o tipo real vem de `cumprido`, que preserva o
+      // PromiseSettledResult do PostgREST.
+      const semResposta = { data: null, error: null } as never;
+      const colabs = cumprido(rColabs, [] as { id: string; departamento: string | null }[]);
+
+      const rAtivos = cumprido(rTotalAtivos, { count: null, error: null } as never);
+      anotar(rAtivos.error);
+      const totalAtivos = rAtivos.count;
+      const folhaAtual = resultado(
+        cumprido(rFolhaAtual, semResposta),
+        [] as { id: string; total_liquido: number | null }[]
+      );
+      const folhaAnterior = resultado(cumprido(rFolhaAnterior, semResposta), [] as { total_liquido: number | null }[]);
+      const rFerias = cumprido(rFeriasPendentes, { count: null, error: null } as never);
+      anotar(rFerias.error);
+      const feriasPendentes = rFerias.count;
+      const rAfastamentos = cumprido(rAfastamentosAtivos, { count: null, error: null } as never);
+      anotar(rAfastamentos.error);
+      const afastamentosAtivos = rAfastamentos.count;
+      const absenteismoRow = resultado(
+        cumprido(rAbsenteismo, semResposta),
+        [] as { dias_faltados: number | null; mes: string | null }[]
+      );
+      const rPonto = cumprido(rPontoPendentes, { count: null, error: null } as never);
+      anotar(rPonto.error);
+      const pontoPendentes = rPonto.count;
+
       const evolucao = monthRanges.map((m, i) => {
-        const admissoes = monthResults[i * 3]?.count || 0;
-        const demissoes = monthResults[i * 3 + 1]?.count || 0;
+        const admissaoMes = cumprido(monthResults[i * 3], { count: null, error: null } as never);
+        const demissaoMes = cumprido(monthResults[i * 3 + 1], { count: null, error: null } as never);
+        anotar(admissaoMes.error);
+        anotar(demissaoMes.error);
+        const admissoes = admissaoMes.count || 0;
+        const demissoes = demissaoMes.count || 0;
         return { mes: m.label, admissoes, demissoes, saldo: admissoes - demissoes };
       });
 
       const custosMensal = monthRanges.map((m, i) => {
-        const fl = (monthResults[i * 3 + 2]?.data ?? []) as FolhaResumo[];
+        const fl = resultado(cumprido(monthResults[i * 3 + 2], semResposta), [] as FolhaResumo[]);
         return {
           mes: m.label,
           bruto: fl.reduce((s, f) => s + (f.total_proventos || 0), 0),
@@ -192,7 +255,7 @@ export function useExecutiveKPIs(empresaId?: string, periodo = '6') {
           .select('id, departamento')
           .eq('empresa_id', empresaId!)
           .in('id', semDept);
-        if (error) throw error;
+        if (error) avisos.push(error.message);
         desligados?.forEach((c) => {
           deptPorColab[c.id] = c.departamento ?? 'Sem departamento';
         });
@@ -239,6 +302,8 @@ export function useExecutiveKPIs(empresaId?: string, periodo = '6') {
         turnover,
         absenteismo,
         pontoPendentes: pontoPendentes || 0,
+        // Queries que falharam nesta carga (painel abre com dados parciais).
+        avisos,
       };
     },
   });

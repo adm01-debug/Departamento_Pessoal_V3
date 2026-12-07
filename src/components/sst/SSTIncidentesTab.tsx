@@ -77,6 +77,9 @@ export function SSTIncidentesTab() {
 
   const getStatusBadge = (status: string) => {
     switch (status) {
+      // Item sst-saude--0078: o default da coluna é 'investigacao' (migration
+      // 20260513192525); 'em_investigacao' nunca existe e caía no default cinza.
+      case 'investigacao':
       case 'em_investigacao':
         return <Badge className="bg-warning/15 text-warning border-0">Investigando</Badge>;
       case 'concluido':

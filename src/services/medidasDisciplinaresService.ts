@@ -1,4 +1,5 @@
 import { supabase } from '@/integrations/supabase/client';
+import { sha256HexDeBytes } from '@/utils/hashSeguro';
 import { sanitizeFileName, validateUploadFile } from '@/utils/uploadValidation';
 import type {
   MedidaContestacaoAnexoRow,
@@ -180,10 +181,7 @@ export const medidasDisciplinaresService = {
     if (upErr) throw upErr;
 
     const buf = await file.arrayBuffer();
-    const hashBuf = await crypto.subtle.digest('SHA-256', buf);
-    const hash = Array.from(new Uint8Array(hashBuf))
-      .map((b) => b.toString(16).padStart(2, '0'))
-      .join('');
+    const hash = await sha256HexDeBytes(buf);
 
     const { data: userData } = await supabase.auth.getUser();
     const { data, error } = await supabase

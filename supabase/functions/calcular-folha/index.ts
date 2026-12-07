@@ -22,6 +22,25 @@ import type { Database } from '../../../src/integrations/supabase/types.ts';
 
 const CHUNK_SIZE = 500;
 const MAX_COLABORADORES = 50_000;
+
+/**
+ * Etapa 241 (ER-22): a gravação da folha subia em um único `upsert` com todos
+ * os itens. Com 50.000 colaboradores isso é uma requisição de centenas de MB —
+ * no body do PostgREST, no heap do isolate e, pela idempotência, dentro do
+ * banco. Grava em lotes de CHUNK_SIZE: mesma chave de conflito, então
+ * recalcular continua idempotente, e a falha de um lote aborta os anteriores
+ * já gravados (o próximo cálculo os sobrescreve).
+ */
+async function upsertEmLotes<T>(
+  enviar: (lote: T[]) => PromiseLike<{ error: unknown }>,
+  linhas: T[],
+): Promise<{ error: unknown }> {
+  for (let i = 0; i < linhas.length; i += CHUNK_SIZE) {
+    const { error } = await enviar(linhas.slice(i, i + CHUNK_SIZE));
+    if (error) return { error };
+  }
+  return { error: null };
+}
 const PAYROLL_TYPE = 'mensal';
 
 // Salário-família 2026 (Decreto 3.048/99) — mesmos valores de
@@ -667,9 +686,11 @@ Deno.serve(async (req) => {
         detalheEventos: eventosPorColaborador.get(item.colaborador_id) ?? [],
       },
     }));
-    const { error: itemUpsertError } = await admin
-      .from('folha_itens')
-      .upsert(itemRows, { onConflict: 'folha_id,colaborador_id' });
+    const db = admin;
+    const { error: itemUpsertError } = await upsertEmLotes(
+      (lote) => db.from('folha_itens').upsert(lote, { onConflict: 'folha_id,colaborador_id' }),
+      itemRows,
+    );
     if (itemUpsertError) throw itemUpsertError;
 
     // E-FLX-02: o holerite é a fonte de verdade financeira do colaborador e o
@@ -694,9 +715,10 @@ Deno.serve(async (req) => {
       valor_fgts: item.fgts,
       dependentes_irrf: totalDependentesPorColaborador.get(item.colaborador_id) ?? 0,
     }));
-    const { error: holeriteUpsertError } = await admin
-      .from('holerites')
-      .upsert(holeriteRows, { onConflict: 'folha_id,colaborador_id' });
+    const { error: holeriteUpsertError } = await upsertEmLotes(
+      (lote) => db.from('holerites').upsert(lote, { onConflict: 'folha_id,colaborador_id' }),
+      holeriteRows,
+    );
     if (holeriteUpsertError) throw holeriteUpsertError;
     // Reconciliação do conjunto de itens. O recálculo precisa significar "o
     // conteúdo da folha é exatamente este conjunto", não "insere/atualiza o que
@@ -785,10 +807,11 @@ Deno.serve(async (req) => {
       folha_id: upserted?.id,
       competencia,
       total_colaboradores: totalColabs,
+      total_itens: itens.length,
+      totais_por_rubrica: totais,
       integrity_hash: integrityHash,
       integrity_alg: 'sha256-canonical',
       ...Object.fromEntries(Object.entries(totais).map(([k, v]) => [`total_${k}`, v])),
-      itens,
     };
 
 

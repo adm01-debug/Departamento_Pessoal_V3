@@ -21,9 +21,12 @@ import { RetencaoLogsPanel } from '@/components/lgpd/RetencaoLogsPanel';
 import { AlertasPiiPanel } from '@/components/lgpd/AlertasPiiPanel';
 import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
+import { useExportacaoDados } from '@/hooks/useExportacaoDados';
 import { toast } from 'sonner';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
+import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
+import type { Tables } from '@/integrations/supabase/types';
 import {
   Plus,
   ShieldCheck,
@@ -36,6 +39,7 @@ import {
   Eye,
   Clock,
   ShieldAlert,
+  Download,
 } from 'lucide-react';
 
 const statusColors: Record<string, string> = {
@@ -105,6 +109,7 @@ const MAPEAMENTO_DADOS = [
 
 export default function LGPDPage() {
   const { empresaAtual } = useEmpresas();
+  const { exportando, exportar: exportarDados } = useExportacaoDados();
   const now = useNow();
   const qc = useQueryClient();
   const [openSol, setOpenSol] = useState(false);
@@ -128,11 +133,15 @@ export default function LGPDPage() {
   // #43 — score dinâmico: evidências reais (RoPA/retencao + documentos)
   const { data: politicasRetencao = [] } = useQuery({
     queryKey: ['lgpd_politicas_retencao'],
-    queryFn: async () => {
-      const { data, error } = await supabase.from('lgpd_politicas_retencao').select('*');
-      if (error) throw error;
-      return data || [];
-    },
+    // Configuração global; só o recorte de 1000 faltava (etapa 250).
+    queryFn: () =>
+      lerTodasAsPaginas<Tables<'lgpd_politicas_retencao'>>(
+        (inicio, fim) =>
+          supabase.from('lgpd_politicas_retencao').select('*').order('id').range(inicio, fim) as unknown as PromiseLike<
+            RespostaPagina<Tables<'lgpd_politicas_retencao'>>
+          >,
+        'políticas de retenção LGPD'
+      ),
   });
   const { data: docsLgpd = [] } = useQuery({
     queryKey: ['documentos_lgpd', empresaAtual?.id],
@@ -626,6 +635,63 @@ export default function LGPDPage() {
                       </div>
                     );
                   })()}
+                </CardContent>
+              </Card>
+              <Card className="rounded-2xl border-border/30">
+                <CardHeader className="pb-2">
+                  <CardTitle className="text-sm font-display flex items-center gap-2">
+                    <Download className="h-4 w-4 text-primary" />
+                    Exportação auditada de dados
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                  <p className="text-xs text-muted-foreground font-body">
+                    Gera o arquivo no servidor, registra auditoria com hash do conteúdo e exige sessão com segundo fator
+                    (AAL2). O CSV sai com proteção contra injeção de fórmula.
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="rounded-lg font-body"
+                      disabled={exportando || !empresaAtual?.id}
+                      onClick={() =>
+                        exportarDados({
+                          action: 'colaboradores',
+                          format: 'csv',
+                          empresaId: empresaAtual!.id,
+                        }).catch((e: unknown) =>
+                          toast.error(e instanceof Error ? e.message : 'Falha ao exportar colaboradores')
+                        )
+                      }
+                    >
+                      {exportando ? <Spinner size="sm" className="mr-2" /> : <Download className="mr-2 h-4 w-4" />}
+                      Colaboradores (CSV)
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      className="rounded-lg font-body"
+                      disabled={exportando || !empresaAtual?.id}
+                      onClick={() =>
+                        exportarDados({
+                          action: 'folha',
+                          format: 'csv',
+                          empresaId: empresaAtual!.id,
+                        }).catch((e: unknown) =>
+                          toast.error(e instanceof Error ? e.message : 'Falha ao exportar folhas')
+                        )
+                      }
+                    >
+                      {exportando ? <Spinner size="sm" className="mr-2" /> : <Download className="mr-2 h-4 w-4" />}
+                      Folhas de pagamento (CSV)
+                    </Button>
+                  </div>
+                  {!empresaAtual?.id && (
+                    <p className="text-xs text-muted-foreground font-body">
+                      Selecione uma empresa para exportar (um administrador pode exportar consolidado pela API).
+                    </p>
+                  )}
                 </CardContent>
               </Card>
             </div>

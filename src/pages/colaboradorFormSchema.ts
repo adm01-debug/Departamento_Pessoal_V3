@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { validarCPF } from '@/lib/documentos';
 
 /**
  * Schema do formulario de colaborador, em arquivo proprio (como
@@ -12,7 +13,12 @@ export const colaboradorFormSchema = z.object({
   // Geral
   nome_completo: z.string().min(3, 'Nome deve ter no mínimo 3 caracteres'),
   nome_social: z.string().optional(),
-  cpf: z.string().length(11, 'CPF inválido'),
+  // Item colaborado-0312: contava só 11 caracteres, então um CPF com dígito
+  // verificador errado passava no formulário. Mesmo validador de `colaboradorSchema`.
+  cpf: z
+    .string()
+    .length(11, 'CPF inválido')
+    .refine((v) => validarCPF(v), 'CPF inválido'),
   email: z.string().email('Email inválido').optional().or(z.literal('')),
   telefone: z.string().optional(),
   celular: z.string().optional(),

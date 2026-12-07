@@ -42,6 +42,7 @@ import {
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import type { LooseRow } from '@/types/db';
+import { safeErrorMessage } from '@/utils/safeError';
 const statusConfig: Record<string, { color: string; icon: LucideIcon; label: string }> = {
   pendente: { color: 'bg-warning/15 text-warning border-0', icon: Clock, label: 'Pendente' },
   em_andamento: { color: 'bg-info/15 text-info border-0', icon: Play, label: 'Em Andamento' },
@@ -595,7 +596,7 @@ export default function WorkflowsPage() {
                 try {
                   ordenados = ordenarNosPorConexoes(nodes, connections);
                 } catch (e: unknown) {
-                  toast.error(e instanceof Error ? e.message : 'Fluxo inválido');
+                  toast.error(safeErrorMessage(e, 'Fluxo inválido'));
                   return;
                 }
                 const etapas = ordenados

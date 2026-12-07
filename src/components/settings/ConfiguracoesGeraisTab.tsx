@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -9,7 +9,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Spinner } from '@/components/ui/spinner';
 import { supabase } from '@/integrations/supabase/client';
-import { Plus, Trash2, Save, Database } from 'lucide-react';
+import { Plus, Trash2, Save, Database, Pencil } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { motion } from 'framer-motion';
 import { toast } from 'sonner';
@@ -17,9 +17,14 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 
 export function ConfiguracoesGeraisTab() {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+
   const qc = useQueryClient();
   const [openNew, setOpenNew] = useState(false);
   const [form, setForm] = useState({ chave: '', valor: '' });
+  // seguranca--0079: editar o valor de uma chave existente
+  const [editando, setEditando] = useState<{ id: string; chave: string; valor: string } | null>(null);
 
   const { data: configs = [], isLoading } = useQuery({
     queryKey: ['configuracoes'],
@@ -61,6 +66,23 @@ export function ConfiguracoesGeraisTab() {
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao criar configuração.')),
   });
 
+  const editar = useMutation({
+    mutationFn: async (d: { id: string; valor: string }) => {
+      const valor = d.valor.trim().slice(0, 500);
+      const { error } = await supabase
+        .from('configuracoes')
+        .update(validateTablePayload('configuracoes', { valor }, 'ConfiguracoesGeraisTab:configuracoes'))
+        .eq('id', d.id);
+      if (error) throw error;
+    },
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ['configuracoes'] });
+      setEditando(null);
+      toast.success('Configuração atualizada');
+    },
+    onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao atualizar configuração.')),
+  });
+
   const excluir = useMutation({
     mutationFn: async (id: string) => {
       const { error } = await supabase.from('configuracoes').delete().eq('id', id);
@@ -98,21 +120,33 @@ export function ConfiguracoesGeraisTab() {
                 </DialogHeader>
                 <div className="space-y-4 pt-4">
                   <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Chave</Label>
+                    <Label
+                      htmlFor={idCampo1}
+                      className="text-xs font-bold uppercase tracking-widest text-muted-foreground"
+                    >
+                      Chave
+                    </Label>
                     <Input
                       value={form.chave}
                       onChange={(e) => setForm((p) => ({ ...p, chave: e.target.value }))}
                       placeholder="E: app.timezone"
                       className="rounded-xl border-border/40"
+                      id={idCampo1}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Valor</Label>
+                    <Label
+                      htmlFor={idCampo2}
+                      className="text-xs font-bold uppercase tracking-widest text-muted-foreground"
+                    >
+                      Valor
+                    </Label>
                     <Input
                       value={form.valor}
                       onChange={(e) => setForm((p) => ({ ...p, valor: e.target.value }))}
                       placeholder="E: America/Sao_Paulo"
                       className="rounded-xl border-border/40"
+                      id={idCampo2}
                     />
                   </div>
                   <Button
@@ -167,6 +201,26 @@ export function ConfiguracoesGeraisTab() {
                         {c.updated_at ? new Date(c.updated_at).toLocaleDateString('pt-BR') : '-'}
                       </TableCell>
                       <TableCell className="text-right pr-6">
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          aria-label={`Editar ${c.chave}`}
+                          className="h-8 w-8 rounded-lg text-primary hover:bg-primary/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                          onClick={() =>
+                            setEditando({
+                              id: c.id,
+                              chave: c.chave,
+                              valor:
+                                c.valor == null
+                                  ? ''
+                                  : typeof c.valor === 'object'
+                                    ? JSON.stringify(c.valor)
+                                    : String(c.valor),
+                            })
+                          }
+                        >
+                          <Pencil className="h-4 w-4" />
+                        </Button>
                         <ConfirmDialog
                           trigger={
                             <Button
@@ -202,6 +256,32 @@ export function ConfiguracoesGeraisTab() {
           </div>
         </CardContent>
       </Card>
+
+      <Dialog open={editando !== null} onOpenChange={(aberto) => !aberto && setEditando(null)}>
+        <DialogContent className="rounded-2xl max-w-md">
+          <DialogHeader>
+            <DialogTitle className="font-display">Editar {editando?.chave}</DialogTitle>
+          </DialogHeader>
+          <div className="space-y-4 pt-4">
+            <div className="space-y-2">
+              <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Valor</Label>
+              <Input
+                value={editando?.valor ?? ''}
+                onChange={(e) => setEditando((prev) => (prev ? { ...prev, valor: e.target.value } : prev))}
+                className="rounded-xl border-border/40"
+              />
+            </div>
+            <Button
+              onClick={() => editando && editar.mutate({ id: editando.id, valor: editando.valor })}
+              disabled={!editando || !editando.valor.trim() || editar.isPending}
+              className="w-full rounded-xl shadow-glow h-11"
+            >
+              {editar.isPending ? <Spinner size="sm" className="mr-2" /> : <Save className="mr-2 h-4 w-4" />}
+              Salvar Alteração
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <div className="bg-primary/5 p-4 rounded-2xl border border-primary/10 flex items-start gap-3">
         <Database className="h-5 w-5 text-primary shrink-0 mt-0.5" />

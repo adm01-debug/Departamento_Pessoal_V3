@@ -38,10 +38,17 @@ class BeneficioService extends BaseService<
     return { data: (data as BeneficioRow[]) || [], total: count || 0 };
   }
 
+  /**
+   * beneficios-0004: o catálogo da tela é `beneficios`, mas a adesão gravada
+   * por `vincularColaborador` (e lida pela folha e por `calculoBeneficiosService`)
+   * fica em `beneficios_colaborador`, ligada por `tipo_beneficio_id`. Contar
+   * `beneficios_colaboradores` devolvia 0 sempre — a contagem consultava a
+   * tabela do modelo antigo, que este serviço não alimenta.
+   */
   async listComAdesao(empresaId: string): Promise<BeneficioRow[]> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     const { data, error } = await this.getQuery()
-      .select('*, beneficios_colaboradores(count)')
+      .select('*, beneficios_colaborador(count)')
       .eq('empresa_id', empresaId);
     if (error) throw error;
     return (data as BeneficioRow[]) || [];

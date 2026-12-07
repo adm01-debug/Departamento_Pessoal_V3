@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import type { Tables } from '@/integrations/supabase/types';
+import { lerTodasAsPaginas } from '@/lib/paginacao';
 import { useEmpresas } from './useEmpresas';
 
 type OrganogramaColab = Pick<
@@ -27,13 +28,22 @@ export function useOrganograma() {
 
       if (depsError) throw depsError;
 
-      // Buscar todos os colaboradores ativos para distribuir nos departamentos
-      const { data: cols, error: colsError } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('id, nome_completo, departamento, email, foto_url, cargo')
-        .eq('status', 'ativo');
-
-      if (colsError) throw colsError;
+      // Buscar todos os colaboradores ativos para distribuir nos departamentos.
+      // A árvore precisa da hierarquia inteira, então pagina até o fim em vez
+      // de deixar o teto de 1000 linhas cortar colaborador (etapa 246/TR-20).
+      // Filtro de empresa explícito: usa índice e não depende de quem lê a
+      // policy para entender o escopo (a RLS continua valendo).
+      const cols = await lerTodasAsPaginas<OrganogramaColab>(
+        (inicio, fim) =>
+          supabase
+            .from('v_colaboradores_pii_projetada')
+            .select('id, nome_completo, departamento, email, foto_url, cargo')
+            .eq('status', 'ativo')
+            .eq('empresa_id', empresaId as string)
+            .order('id')
+            .range(inicio, fim),
+        'colaboradores do organograma'
+      );
 
       // Montar estrutura hierárquica
       const departamentosMap = new Map<string, OrganogramaNodeData>();
@@ -42,7 +52,7 @@ export function useOrganograma() {
       deps?.forEach((d) => {
         departamentosMap.set(d.id, {
           ...d,
-          colaboradores: cols?.filter((c) => c.departamento === d.nome) || [],
+          colaboradores: cols.filter((c) => c.departamento === d.nome),
           sub_departamentos: [],
         });
       });

@@ -43,21 +43,26 @@ const tipoLabels: Record<string, string> = {
   acompanhamento_filho: 'Acomp. Filho Médico',
 };
 
+// Item ponto-jorn-0317: a tela usava 'registrada', 'aprovada' e 'descontada',
+// que não existem no CHECK de `faltas` (pendente, justificada, abonada,
+// injustificada, em_analise, rejeitada). O filtro ficava vazio e "Aprovar"
+// gravava status recusado pelo banco.
+const STATUS_PENDENTE = 'pendente';
 const statusLabels: Record<string, string> = {
-  registrada: 'Registrada',
+  pendente: 'Registrada',
+  em_analise: 'Em análise',
   justificada: 'Justificada',
   abonada: 'Abonada',
-  descontada: 'Descontada',
-  aprovada: 'Aprovada',
+  injustificada: 'Injustificada',
   rejeitada: 'Rejeitada',
 };
 
 const statusVariant: Record<string, 'secondary' | 'default' | 'destructive' | 'outline'> = {
-  registrada: 'outline',
+  pendente: 'outline',
+  em_analise: 'secondary',
   justificada: 'secondary',
   abonada: 'secondary',
-  descontada: 'destructive',
-  aprovada: 'default',
+  injustificada: 'destructive',
   rejeitada: 'destructive',
 };
 
@@ -98,6 +103,7 @@ export default function FaltasPage() {
         ...d,
         empresa_id: empresaAtual?.id,
         horas_falta: d.horas_falta ? `${d.horas_falta} hours` : null,
+        status: STATUS_PENDENTE,
         data_fim: d.data_fim || null,
         cid: d.cid || null,
         medico_nome: d.medico_nome || null,
@@ -122,7 +128,8 @@ export default function FaltasPage() {
 
   const aprovar = useMutation({
     mutationFn: (id: string) =>
-      faltasService.atualizar(id, { status: 'aprovada', aprovado_em: new Date().toISOString() }, empresaAtual!.id),
+      // CLT: aprovar uma falta é aceitá-la como justificada (não desconta).
+      faltasService.atualizar(id, { status: 'justificada', aprovado_em: new Date().toISOString() }, empresaAtual!.id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['faltas'] });
       toast.success('Falta aprovada!');
@@ -139,7 +146,8 @@ export default function FaltasPage() {
 
   const marcarDesconto = useMutation({
     mutationFn: (id: string) =>
-      faltasService.atualizar(id, { desconto_aplicado: true, status: 'descontada' }, empresaAtual!.id),
+      // O desconto mora em `desconto_aplicado`; não há status equivalente no CHECK.
+      faltasService.atualizar(id, { desconto_aplicado: true }, empresaAtual!.id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['faltas'] });
       toast.success('Desconto aplicado!');
@@ -167,7 +175,7 @@ export default function FaltasPage() {
     total: faltas.length,
     justificadas: faltas.filter((f) => f.tipo === 'justificada' || f.tipo === 'atestado_medico').length,
     injustificadas: faltas.filter((f) => f.tipo === 'injustificada').length,
-    pendentes: faltas.filter((f) => f.status === 'registrada').length,
+    pendentes: faltas.filter((f) => !f.status || f.status === STATUS_PENDENTE).length,
     descontadas: faltas.filter((f) => f.desconto_aplicado).length,
   };
 
@@ -241,14 +249,14 @@ export default function FaltasPage() {
                     <TabsTrigger value="todos" className="text-xs px-2 h-6">
                       Todos
                     </TabsTrigger>
-                    <TabsTrigger value="registrada" className="text-xs px-2 h-6">
+                    <TabsTrigger value={STATUS_PENDENTE} className="text-xs px-2 h-6">
                       Pendentes
                     </TabsTrigger>
-                    <TabsTrigger value="aprovada" className="text-xs px-2 h-6">
+                    <TabsTrigger value="justificada" className="text-xs px-2 h-6">
                       Aprovadas
                     </TabsTrigger>
-                    <TabsTrigger value="descontada" className="text-xs px-2 h-6">
-                      Descontadas
+                    <TabsTrigger value="injustificada" className="text-xs px-2 h-6">
+                      Injustificadas
                     </TabsTrigger>
                   </TabsList>
                 </Tabs>
@@ -420,7 +428,7 @@ export default function FaltasPage() {
                     <TableCell className="max-w-[150px] truncate font-body text-sm">{f.motivo || '—'}</TableCell>
                     <TableCell>
                       <div className="flex gap-1">
-                        {(!f.status || f.status === 'registrada') && (
+                        {(!f.status || f.status === STATUS_PENDENTE) && (
                           <>
                             <Button
                               size="icon"

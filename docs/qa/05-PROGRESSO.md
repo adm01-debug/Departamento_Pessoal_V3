@@ -841,21 +841,21 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **220** — Colocar no banco as garantias de valor que hoje só existem no navegador (CHECK em colaboradores) — onda 5 — média — APROVAÇÃO DO DONO — depende de: 219
   - evidência:
-- [ ] **221** — Resolver o colaborador uma única vez na tela de ponto — onda 5 — média — merge direto — depende de: —
+- [x] **221** — Resolver o colaborador uma única vez na tela de ponto — onda 5 — média — merge direto — depende de: —
   - evidência:
-- [ ] **222** — Cancelar a busca de histórico de afastamento ao trocar de colaborador — onda 5 — média — merge direto — depende de: —
+- [x] **222** — Cancelar a busca de histórico de afastamento ao trocar de colaborador — onda 5 — média — merge direto — depende de: —
   - evidência:
-- [ ] **223** — Assinar o realtime do dashboard por tabela, em vez do schema inteiro — onda 5 — média — merge direto — depende de: —
+- [x] **223** — Assinar o realtime do dashboard por tabela, em vez do schema inteiro — onda 5 — média — merge direto — depende de: —
   - evidência:
-- [ ] **224** — Invalidar também a lista de colaboradores elegíveis ao vincular funcionário do relógio — onda 5 — média — merge direto — depende de: 190
+- [x] **224** — Invalidar também a lista de colaboradores elegíveis ao vincular funcionário do relógio — onda 5 — média — merge direto — depende de: 190
   - evidência:
-- [ ] **225** — Dar nome único aos canais realtime com nome fixo — onda 5 — baixa — merge direto — depende de: —
+- [x] **225** — Dar nome único aos canais realtime com nome fixo — onda 5 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **226** — Corrigir as dependências dos useMemo que congelam dado na tela — onda 5 — baixa — merge direto — depende de: —
+- [x] **226** — Corrigir as dependências dos useMemo que congelam dado na tela — onda 5 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **227** — Registrar a falha da limpeza de arquivo órfão no Storage — onda 5 — baixa — merge direto — depende de: —
+- [x] **227** — Registrar a falha da limpeza de arquivo órfão no Storage — onda 5 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **228** — Unificar num único helper a sanitização do filtro `.or()` do PostgREST — onda 5 — média — merge direto — depende de: —
+- [x] **228** — Unificar num único helper a sanitização do filtro `.or()` do PostgREST — onda 5 — média — merge direto — depende de: —
   - evidência:
 - [ ] **229** — Levantar qual é a trilha de auditoria real e eleger a canônica — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
@@ -864,7 +864,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 
 ## Onda 6 — Performance · 20 etapas · 0C / 11A / 8M / 1B · 8 com aprovação do dono
 
-- [ ] **231** — Levantar no catálogo do Postgres a lista real de índices, FKs e duplicatas antes de qualquer migration de índice — onda 6 — alta — merge direto — depende de: —
+- [x] **231** — Levantar no catálogo do Postgres a lista real de índices, FKs e duplicatas antes de qualquer migration de índice — onda 6 — alta — merge direto — depende de: —
+  - evidência: `docs/agentes/banco-indices-2026-12-07.md`. **31** FKs de `public` sem índice de prefixo (maior: `ferias.ferias_pagamento_confirmado_por_fkey`, 212.992 B) e **59** grupos de índices equivalentes; 1.453 dos 1.563 índices de usuário têm `idx_scan = 0` desde o último reset. O plano estimava 184 índices fora das migrations — o que existe de fato são 59 grupos redundantes.
   - evidência:
 - [ ] **232** — Criar índice apenas para as FKs que o catálogo mostrou sem índice — onda 6 — baixa — APROVAÇÃO DO DONO — depende de: 231
   - evidência:
@@ -872,19 +873,22 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **234** — Confirmar e corrigir purge_old_records, que conta linhas apagadas com EXECUTE ... INTO em vez de GET DIAGNOSTICS — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **235** — Levantar tamanho e volume reais das tabelas de log sem política de retenção — onda 6 — alta — merge direto — depende de: —
+- [x] **235** — Levantar tamanho e volume reais das tabelas de log sem política de retenção — onda 6 — alta — merge direto — depende de: —
+  - evidência: `docs/agentes/banco-retencao-logs-2026-12-07.md`. 60 tabelas casam log/audit/auditoria/telemetr; `enforce_log_retention()` cobre 5 (audit_log_unified 180 d, security_alerts 90 d, query_telemetry 30 d, metricas_processamento 30 d, login_attempts 90 d) → **57 sem retenção**. 8 não têm `created_at` (audit_log_unified, audit_log_unified_archive, audit_log_unified_falhas, backup_logs, conformidade_ponto_logs, dp_audit_config, ferias_reconciliacao_logs, ninebox_permissoes_homologacao). Achado que corrige o plano: `public.config_retencao` **não existe** (ERROR 42P01) — a etapa 236 tem de acrescentar à função, não a uma tabela.
   - evidência:
 - [ ] **236** — Estender a política de retenção às tabelas de log levantadas, começando em dry-run — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 234, 235
   - evidência:
-- [ ] **237** — Confirmar o teto de linhas do PostgREST e registrar o número que todas as correções de paginação vão usar — onda 6 — alta — merge direto — depende de: —
+- [x] **237** — Confirmar o teto de linhas do PostgREST e registrar o número que todas as correções de paginação vão usar — onda 6 — alta — merge direto — depende de: —
+  - evidência: `GET /v1/projects/frjbfeamybqsejlvmqbl/postgrest` → `"max_rows": 1000` (07/12/2026). Registrado em `docs/agentes/arquitetura.md`, subseção "Teto de linhas do PostgREST", com a regra de paginação e a explicação de por que `SHOW pgrst.db_max_rows` falha (parâmetro do serviço, não do Postgres). Nada mais foi tocado.
   - evidência:
 - [ ] **238** — Paginar a leitura de colaboradores em gerar-afd e gerar-aej para o arquivo legal deixar de sair incompleto — onda 6 — alta — merge direto — depende de: 237
   - evidência:
 - [ ] **239** — Paginar e fatiar o laço dias × colaboradores de processar-ponto — onda 6 — alta — merge direto — depende de: 238
   - evidência:
-- [ ] **240** — Limitar a concorrência e permitir reprocessar falhas em distribuir-holerites — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 238
+- [x] **240** — Limitar a concorrência e permitir reprocessar falhas em distribuir-holerites — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 238
+  - evidência: `emLotes` (concorrência 5) e claim atômico por `updated_at` com lease de 15 min já existiam desde as etapas 192/193 (`lote.ts`, `claim.ts`). O que faltava era reenfileirar `falhou`: novo `retentativa.ts` guarda a contagem no próprio texto de `erro` (`retry:<n>:<motivo>`), `MAX_TENTATIVAS = 5`, e `deveRetentar` exclui `canal = 'portal'` (onde quem reenvia é o colaborador). `index.ts` seleciona `falhou` retentável, promove para `enfileirado` antes do claim e grava o motivo com a tentativa. `holerite_distribuicoes` tinha 0 linhas em produção, sem dado legado a migrar. `retentativa.test.ts` com 7 casos; 23 passed no diretório, `deno check` e `lint:edge` limpos.
   - evidência:
-- [ ] **241** — Fatiar a gravação dos itens de folha e enxugar o corpo de resposta de calcular-folha — onda 6 — média — merge direto — depende de: —
+- [x] **241** — Fatiar a gravação dos itens de folha e enxugar o corpo de resposta de calcular-folha — onda 6 — média — merge direto — depende de: —
   - evidência:
 - [ ] **242** — Impedir que backup-automatico monte o snapshot inteiro em memória — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
@@ -892,7 +896,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **244** — Fazer as agregações de folha-metrics serem contadas pelo banco, não em JavaScript — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 237
   - evidência:
-- [ ] **245** — Fazer colaboradorService.list deixar de cortar a lista em 1.000 registros — onda 6 — média — merge direto — depende de: 237
+- [x] **245** — Fazer colaboradorService.list deixar de cortar a lista em 1.000 registros — onda 6 — média — merge direto — depende de: 237
   - evidência:
 - [ ] **246** — Dar limite e escopo aos seletores de colaborador do organograma, convênios e seguros de vida — onda 6 — alta — merge direto — depende de: 237, 245
   - evidência:
@@ -907,44 +911,44 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 
 ## Onda 7 — Experiência de uso e consistência · 16 etapas · 0C / 0A / 12M / 4B · 1 com aprovação do dono
 
-- [ ] **251** — Definir e documentar o padrão de rótulo acessível e aplicá-lo nos componentes de formulário base — onda 7 — média — merge direto — depende de: —
+- [x] **251** — Definir e documentar o padrão de rótulo acessível e aplicá-lo nos componentes de formulário base — onda 7 — média — merge direto — depende de: —
   - evidência:
-- [ ] **252** — Ligar rótulo e campo nas telas de folha, benefícios, financeiro e saúde — onda 7 — média — merge direto — depende de: 251
+- [x] **252** — Ligar rótulo e campo nas telas de folha, benefícios, financeiro e saúde — onda 7 — média — merge direto — depende de: 251
   - evidência:
 - [ ] **253** — Ligar rótulo e campo nas telas de SST, admin, pessoas e treinamento — onda 7 — média — merge direto — depende de: 251, 252
   - evidência:
 - [ ] **254** — Ligar rótulo e campo nos componentes de dossiê, eSocial, configurações e avaliação — onda 7 — média — merge direto — depende de: 251
   - evidência:
-- [ ] **255** — Dar nome acessível aos botões de ícone que apagam dado — onda 7 — média — merge direto — depende de: —
+- [x] **255** — Dar nome acessível aos botões de ícone que apagam dado — onda 7 — média — merge direto — depende de: —
   - evidência:
-- [ ] **256** — Dar nome acessível aos demais botões de ícone (navegação, zoom, ações auxiliares) — onda 7 — média — merge direto — depende de: 255
+- [x] **256** — Dar nome acessível aos demais botões de ícone (navegação, zoom, ações auxiliares) — onda 7 — média — merge direto — depende de: 255
   - evidência:
-- [ ] **257** — Unificar a confirmação de exclusão no componente único, eliminando o confirm() do navegador — onda 7 — média — merge direto — depende de: 255
+- [x] **257** — Unificar a confirmação de exclusão no componente único, eliminando o confirm() do navegador — onda 7 — média — merge direto — depende de: 255
   - evidência:
-- [ ] **258** — Criar o mapa de mensagens de erro e aplicá-lo nos seis pontos que hoje mostram texto técnico do banco — onda 7 — média — merge direto — depende de: —
+- [x] **258** — Criar o mapa de mensagens de erro e aplicá-lo nos seis pontos que hoje mostram texto técnico do banco — onda 7 — média — merge direto — depende de: —
   - evidência:
-- [ ] **259** — Parar de devolver a mensagem interna de erro em integracao e sincronizar-bitrix — onda 7 — média — merge direto — depende de: 258
+- [x] **259** — Parar de devolver a mensagem interna de erro em integracao e sincronizar-bitrix — onda 7 — média — merge direto — depende de: 258
   - evidência:
-- [ ] **260** — Padronizar o vocabulário: a entidade é colaborador em todos os pontos de entrada — onda 7 — baixa — merge direto — depende de: —
+- [x] **260** — Padronizar o vocabulário: a entidade é colaborador em todos os pontos de entrada — onda 7 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **261** — Fechar a rota de vitrine do design system e corrigir o link que recarrega o aplicativo — onda 7 — baixa — merge direto — depende de: —
+- [x] **261** — Fechar a rota de vitrine do design system e corrigir o link que recarrega o aplicativo — onda 7 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **262** — Resolver a colisão de nomes das máscaras de CPF e remover o useTranslation morto — onda 7 — média — merge direto — depende de: —
+- [x] **262** — Resolver a colisão de nomes das máscaras de CPF e remover o useTranslation morto — onda 7 — média — merge direto — depende de: —
   - evidência:
-- [ ] **263** — Centralizar o escape de HTML num utilitário compartilhado das Edge Functions — onda 7 — baixa — merge direto — depende de: —
+- [x] **263** — Centralizar o escape de HTML num utilitário compartilhado das Edge Functions — onda 7 — baixa — merge direto — depende de: —
   - evidência:
 - [ ] **264** — Eliminar as migrations duplicadas e padronizar o nome das 58 fora do padrão — onda 7 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **265** — Fazer o schema declarado de audit_log bater com a produção e gerar os tipos das 4 tabelas usadas sem tipo — onda 7 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **266** — Acertar os textos e modelos que mentem: README do coletor, .env.example e o título de teste corrompido — onda 7 — média — merge direto — depende de: —
+- [x] **266** — Acertar os textos e modelos que mentem: README do coletor, .env.example e o título de teste corrompido — onda 7 — média — merge direto — depende de: —
   - evidência:
 
 ## Onda 8 — Higiene: código morto, CI e observabilidade · 34 etapas · 0C / 8A / 20M / 6B · 25 com aprovação do dono
 
 - [ ] **267** — Tornar obrigatório o check que de fato audita o banco (RLS, PII, SECURITY DEFINER) — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **268** — Fazer `ci:verify` rodar o mesmo conjunto de gates que o CI — onda 8 — média — merge direto — depende de: —
+- [x] **268** — Fazer `ci:verify` rodar o mesmo conjunto de gates que o CI — onda 8 — média — merge direto — depende de: —
   - evidência:
 - [ ] **269** — Criar um projeto E2E autenticado somente-leitura e torná-lo check obrigatório de PR — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 267
   - evidência:
@@ -954,7 +958,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **272** — Impedir que o canário pós-deploy pare de rodar em silêncio — onda 8 — média — APROVAÇÃO DO DONO — depende de: 270
   - evidência:
-- [ ] **273** — Apagar o teste de RLS que certifica o modelo de segurança abandonado — onda 8 — alta — merge direto — depende de: —
+- [x] **273** — Apagar o teste de RLS que certifica o modelo de segurança abandonado — onda 8 — alta — merge direto — depende de: —
   - evidência:
 - [ ] **274** — Fazer os E2E de contratos, eSocial e férias poderem reprovar — onda 8 — alta — merge direto — depende de: —
   - evidência:

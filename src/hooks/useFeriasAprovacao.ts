@@ -15,8 +15,19 @@ export function useFeriasAprovacao() {
 
   const invalidate = () => qc.invalidateQueries({ queryKey: ['ferias', empresaId] });
 
+  // Item ferias-afa-0139: as mutations passavam user?.id sem guarda e o service
+  // gravava aprovador nulo. Sem usuário autenticado a operação é abortada.
+  const exigirContexto = () => {
+    if (!empresaId) throw new Error('Empresa não selecionada.');
+    if (!user?.id) throw new Error('Sessão expirada — entre novamente para continuar.');
+    return { empresaId, userId: user.id };
+  };
+
   const aprovarGestor = useMutation({
-    mutationFn: (id: string) => feriasService.aprovarGestor(id, empresaId!, user?.id),
+    mutationFn: (id: string) => {
+      const ctx = exigirContexto();
+      return feriasService.aprovarGestor(id, ctx.empresaId, ctx.userId);
+    },
     onSuccess: (_, id) => {
       invalidate();
       criarNotificacao({
@@ -32,7 +43,10 @@ export function useFeriasAprovacao() {
   });
 
   const aprovarRH = useMutation({
-    mutationFn: (id: string) => feriasService.aprovarRH(id, empresaId!, user?.id),
+    mutationFn: (id: string) => {
+      const ctx = exigirContexto();
+      return feriasService.aprovarRH(id, ctx.empresaId, ctx.userId);
+    },
     onSuccess: (_, id) => {
       invalidate();
       criarNotificacao({
@@ -48,7 +62,10 @@ export function useFeriasAprovacao() {
   });
 
   const enviarContabilidade = useMutation({
-    mutationFn: (id: string) => feriasService.enviarContabilidade(id, empresaId!, user?.id),
+    mutationFn: (id: string) => {
+      const ctx = exigirContexto();
+      return feriasService.enviarContabilidade(id, ctx.empresaId, ctx.userId);
+    },
     onSuccess: () => {
       invalidate();
       toast.success('Solicitação enviada para a contabilidade');
@@ -57,7 +74,10 @@ export function useFeriasAprovacao() {
   });
 
   const rejeitar = useMutation({
-    mutationFn: (id: string) => feriasService.rejeitar(id, empresaId!),
+    mutationFn: (id: string) => {
+      const ctx = exigirContexto();
+      return feriasService.rejeitar(id, ctx.empresaId);
+    },
     onSuccess: (_, id) => {
       invalidate();
       criarNotificacao({
@@ -73,7 +93,10 @@ export function useFeriasAprovacao() {
   });
 
   const cancelar = useMutation({
-    mutationFn: (id: string) => feriasService.cancelar(id, empresaId!, user?.id),
+    mutationFn: (id: string) => {
+      const ctx = exigirContexto();
+      return feriasService.cancelar(id, ctx.empresaId, ctx.userId);
+    },
     onSuccess: () => {
       invalidate();
       toast.info('Solicitação de férias cancelada');

@@ -91,7 +91,8 @@ export default function NotificacoesPage() {
   useEffect(() => {
     if (!user?.id) return;
     const channel = supabase
-      .channel('notificacoes-realtime-page')
+      // HK-21: sufixo unico por montagem evita colisao com canal em remocao.
+      .channel(`notificacoes-realtime-page-${crypto.randomUUID()}`)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'notificacoes' }, (payload) => {
         queryClient.invalidateQueries({ queryKey: ['notificacoes'] });
         queryClient.invalidateQueries({ queryKey: ['notificacoes-db'] });
@@ -119,8 +120,7 @@ export default function NotificacoesPage() {
     },
   });
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const notificacoes = notificacoesDB || notificacoesHook || [];
+  const notificacoes = useMemo(() => notificacoesDB || notificacoesHook || [], [notificacoesDB, notificacoesHook]);
 
   const filtradas = useMemo(() => {
     return notificacoes.filter((n) => {

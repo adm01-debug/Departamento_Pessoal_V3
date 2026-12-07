@@ -38,6 +38,10 @@ export default tseslint.config(
       ...reactHooks.configs.recommended.rules,
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
       '@typescript-eslint/no-unused-vars': 'off',
+      // testes-qua-1872: impede regressao dos `==`/`!=` soltos que
+      // comparavam tipos diferentes com coerccao implicita. `null` fica
+      // liberado porque `x != null` e o idioma aceito para "existe".
+      eqeqeq: ['error', 'always', { null: 'ignore' }],
       // Dívida medida, não permitida por padrão. scripts/ratchet-any.mjs
       // mantém um orçamento por diretório que só pode diminuir (E51-025);
       // "warn" (não "error") porque lint:ci já impõe o teto via

@@ -99,6 +99,30 @@ const ALLOWLIST = new Map([
   ['etnias', 'Domínio de referência do eSocial. Lista fechada de códigos, sem vínculo com pessoa.'],
 ]);
 
+/**
+ * Exceções por POLÍTICA (não por tabela), presas ao comando e ao predicado exatos. Se o predicado mudar, a exceção
+ * deixa de valer e a política volta a ser auditada; as outras políticas da tabela seguem auditadas normalmente.
+ * Aprovada pelo dono em 06/12/2026.
+ */
+const POLICY_EXCEPTIONS = new Map([
+  [
+    'admissao_tokens.anon_select_own_token_via_header',
+    {
+      cmd: 'SELECT',
+      predicado:
+        "(token_hash = encode(extensions.digest(COALESCE(((current_setting('request.headers'::text, true))::jsonb ->> " +
+        "'x-admissao-token'::text), ''::text), 'sha256'::text), 'hex'::text))",
+      motivo:
+        'Portal de admissão: o candidato não tem login (anon) e abre o link com o token. A linha só é visível a quem ' +
+        'manda no cabeçalho x-admissao-token o token cujo SHA-256 está gravado (uso único, migration ' +
+        '20261203280000); sem o token o predicado é falso. O isolamento é pelo segredo do link, não por auth.uid().',
+    },
+  ],
+]);
+
+/** Predicado como sai da query (`qual | with_check`), sem espaços repetidos e sem o ` |` final de with_check vazio. */
+const normalizaPredicado = (expr) => expr.replace(/\s+/g, ' ').trim().replace(/\s*\|\s*$/, '');
+
 const QUERY = `
 -- Torna a decompilação de pg_policies determinística e mantém auth.uid()
 -- qualificado; com search_path padrão ele pode aparecer apenas como uid().
@@ -232,6 +256,9 @@ function main() {
   for (const [tablename, policyname, cmd, roles, rawExpr] of parseRows(policyOutput, 5)) {
     if (ALLOWLIST.has(tablename)) continue;
     inspected += 1;
+
+    const excecao = POLICY_EXCEPTIONS.get(`${tablename}.${policyname}`);
+    if (excecao && excecao.cmd === cmd && normalizaPredicado(rawExpr) === excecao.predicado) continue;
 
     const roleList = roles
       .split(',')

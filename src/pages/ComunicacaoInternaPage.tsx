@@ -79,7 +79,8 @@ export default function ComunicacaoInternaPage() {
   // Realtime for comunicados
   useEffect(() => {
     const channel = supabase
-      .channel('comunicados-realtime')
+      // HK-21: sufixo unico por montagem evita colisao com canal em remocao.
+      .channel(`comunicados-realtime-${crypto.randomUUID()}`)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'comunicados' }, () => {
         qc.invalidateQueries({ queryKey: ['comunicados'] });
         toast.info('📢 Novo comunicado publicado!');

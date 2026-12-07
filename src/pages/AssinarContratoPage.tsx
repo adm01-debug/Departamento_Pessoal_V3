@@ -23,7 +23,10 @@ interface ContratoInfo {
   expira_em: string;
 }
 
-function formatCpf(v: string) {
+// Mascara de digitacao (parcial, conforme o usuario digita). Nao trocar por
+// `formatCPF` de `@/utils/format`: ela completa com zeros ate 11 digitos, o que
+// no meio da digitacao produziria lixo no campo (etapa 262).
+function formatarCpfDigitacao(v: string) {
   const d = v.replace(/\D/g, '').slice(0, 11);
   return d
     .replace(/(\d{3})(\d)/, '$1.$2')
@@ -375,7 +378,7 @@ export default function AssinarContratoPage() {
               inputMode="numeric"
               autoComplete="off"
               value={cpf}
-              onChange={(e) => setCpf(formatCpf(e.target.value))}
+              onChange={(e) => setCpf(formatarCpfDigitacao(e.target.value))}
               placeholder="000.000.000-00"
               maxLength={14}
             />

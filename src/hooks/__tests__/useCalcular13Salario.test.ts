@@ -20,7 +20,7 @@ vi.mock('sonner', () => ({
 import { useCalcular13Salario } from '../useCalcular13Salario';
 
 const dados = {
-  colaboradorId: 'c1',
+  colaboradorId: 'c1a2b3c4-0000-4000-8000-000000000001',
   salario: 3000,
   mediaVariaveis: 0,
   dataAdmissao: '2025-01-01',
@@ -74,7 +74,14 @@ describe('useCalcular13Salario', () => {
       await result.current.calcular(dados);
     });
 
-    expect(mockInvoke).toHaveBeenCalledWith('calcular-13-salario', { body: dados });
+    expect(mockInvoke).toHaveBeenCalledWith('calcular-13-salario', {
+      // folha-paga-0020: o corpo vai em snake_case, como a edge valida.
+      body: expect.objectContaining({
+        colaborador_id: dados.colaboradorId,
+        competencia: `${dados.anoReferencia}-12`,
+        salario_base: dados.salario,
+      }),
+    });
   });
 
   it('shows success toast on completion', async () => {

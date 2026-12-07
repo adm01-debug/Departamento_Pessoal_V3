@@ -91,6 +91,38 @@ describe('exportPontoCSV', () => {
   });
 });
 
+describe('exportPontoPDF — sem selo fabricado (ponto-jorn-0454)', () => {
+  it('não imprime "CONFORME (MTP 671)" nem alega assinatura digital quando o chamador não declara nada', () => {
+    const textos: string[] = [];
+    const docMock = {
+      setFontSize: vi.fn(),
+      setTextColor: vi.fn(),
+      setFont: vi.fn(),
+      setFillColor: vi.fn(),
+      rect: vi.fn(),
+      text: vi.fn((t: unknown) => textos.push(String(t))),
+      line: vi.fn(),
+      setPage: vi.fn(),
+      save: mockSave,
+      roundedRect: vi.fn(),
+      internal: {
+        pageSize: { getWidth: () => 210, getHeight: () => 297 },
+        getNumberOfPages: () => 1,
+      },
+      lastAutoTable: { finalY: 100 },
+      autoTable: vi.fn(),
+    };
+    MockJsPDF.mockImplementation(function () {
+      return docMock;
+    });
+
+    exportPontoPDF(sampleData, 'Relatório de Ponto', ['colaborador', 'data']);
+
+    expect(textos.join(' | ')).not.toContain('MTP 671');
+    expect(textos.join(' | ')).not.toContain('assinado digitalmente');
+  });
+});
+
 describe('exportPontoPDF', () => {
   let lastDocMock: { text: ReturnType<typeof vi.fn> } | undefined;
   beforeEach(() => {
@@ -136,10 +168,15 @@ describe('exportPontoPDF', () => {
     expect(() => exportPontoPDF([], 'Relatório', ['colaborador'])).toThrow('Nenhum dado disponível');
   });
 
-  it('usa rótulos padrão de ponto quando labels não são passados', () => {
+  it('usa rótulo padrão de sistema quando labels não são passados', () => {
     exportPontoPDF(sampleData, 'Relatório', ['colaborador', 'data']);
     const texts = lastDocMock!.text.mock.calls.map((c) => String(c[0]));
     expect(texts).toContain('SISTEMA DE PONTO ELETRÔNICO v2.0');
+  });
+
+  it('imprime o selo MTP 671 só quando o chamador declara conformidade (ponto-jorn-0454)', () => {
+    exportPontoPDF(sampleData, 'Relatório', ['colaborador', 'data'], { statusGeral: 'CONFORME (MTP 671)' });
+    const texts = lastDocMock!.text.mock.calls.map((c) => String(c[0]));
     expect(texts).toContain('CONFORME (MTP 671)');
   });
 

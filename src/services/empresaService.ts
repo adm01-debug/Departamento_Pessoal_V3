@@ -1,5 +1,6 @@
 import type { ListOptions, ListResponse } from './baseService';
 import { BaseService } from './baseService';
+import { sanitizeOrTerm, orIlike } from '@/utils/postgrestSearch';
 import type { Empresa } from '@/types/entities';
 
 class EmpresaService extends BaseService<Empresa, Record<string, unknown>, Record<string, unknown>, false> {
@@ -17,8 +18,8 @@ class EmpresaService extends BaseService<Empresa, Record<string, unknown>, Recor
     let query = this.getQuery().select('*', { count: 'exact' });
 
     if (search) {
-      const s = search.replace(/[%_.,()]/g, '');
-      if (s) query = query.or(`razao_social.ilike.%${s}%,nome_fantasia.ilike.%${s}%,cnpj.ilike.%${s}%`);
+      const orExpr = orIlike(['razao_social', 'nome_fantasia', 'cnpj'], search);
+      if (orExpr) query = query.or(orExpr);
     }
 
     const from = (page - 1) * pageSize;

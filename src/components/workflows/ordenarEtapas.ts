@@ -1,4 +1,4 @@
-import type { WfConnection, WfNode } from './WorkflowDesigner';
+import type { WfConnection, WfNode } from './workflowTypes';
 
 /**
  * Lineariza o canvas em uma sequência de nós respeitando as setas: ordenação
