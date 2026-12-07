@@ -1,4 +1,5 @@
 // V15-199: src/components/forms/FormSelect.tsx
+import { useId } from 'react';
 import { cn } from '@/lib/utils';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -21,17 +22,34 @@ interface FormSelectProps {
   className?: string;
 }
 
-export function FormSelect({ label, error, description, placeholder = 'Selecione...', options, value, onChange, disabled, className }: FormSelectProps) {
+export function FormSelect({
+  label,
+  error,
+  description,
+  placeholder = 'Selecione...',
+  options,
+  value,
+  onChange,
+  disabled,
+  className,
+}: FormSelectProps) {
+  const triggerId = useId();
   return (
     <div className="space-y-2">
-      {label && <Label className={cn(error && 'text-destructive')}>{label}</Label>}
+      {label && (
+        <Label htmlFor={triggerId} className={cn(error && 'text-destructive')}>
+          {label}
+        </Label>
+      )}
       <Select value={value} onValueChange={onChange} disabled={disabled}>
-        <SelectTrigger className={cn(error && 'border-destructive', className)}>
+        <SelectTrigger id={triggerId} className={cn(error && 'border-destructive', className)}>
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>
           {options.map((opt) => (
-            <SelectItem key={opt.value} value={opt.value} disabled={opt.disabled}>{opt.label}</SelectItem>
+            <SelectItem key={opt.value} value={opt.value} disabled={opt.disabled}>
+              {opt.label}
+            </SelectItem>
           ))}
         </SelectContent>
       </Select>
