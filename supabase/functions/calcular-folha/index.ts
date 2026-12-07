@@ -99,6 +99,10 @@ Deno.serve(async (req) => {
     admin = createClient<Database>(supabaseUrl, serviceKey, {
       auth: { persistSession: false, autoRefreshToken: false },
     });
+    // Etapa 241: `gravarItens`/`gravarCabecalho` são funções nomeadas; o TS não
+    // propaga o narrowing de `admin` (variável externa) para dentro delas, então
+    // o resto do fluxo usa a constante abaixo.
+    const db = admin;
 
     // Rate limit — cálculo de folha é pesado: 20 req / min / usuário
     const { checkRateLimit, rateLimitResponse } = await import('../_shared/rateLimit.ts');
@@ -240,6 +244,33 @@ Deno.serve(async (req) => {
     const diasUteis = Math.max(0, diasNoMes - domingosFeriados);
 
     // Chunked fetch
+    // Totais da folha — precisam existir antes do olhaPayload.
+    const totais = { bruto: 0, descontos: 0, liquido: 0, fgts: 0, inss: 0, irrf: 0 };
+
+    // Lock otimista na versão lida no início: se outra execução concorrente
+    // (idempotency key diferente — outro usuário/dispositivo) gravou primeiro,
+    // o update casa 0 linhas e viramos 409 em vez de last-writer-wins
+    // silencioso, que misturava itens de duas execuções com totais de uma só.
+    //
+    // Etapa 241 (ER-22): o cabeçalho passou a ser gravado ANTES do laço de
+    // cálculo (antes era depois), porque os itens agora são gravados chunk a
+    // chunk e cada lote precisa do `folha_id`. Se o cálculo falhar no meio, a
+    // folha fica com itens parciais e o cabeçalho com os totais de antes — o
+    // mesmo desfecho do upsert único que falhasse depois de gravar parte, e o
+    // recálculo reconcilia o conjunto (`aRemover`, mais abaixo).
+    const folhaPayload = {
+      empresa_id,
+      competencia,
+      tipo: PAYROLL_TYPE,
+      status: 'calculada' as const,
+      total_proventos: totais.bruto,
+      total_descontos: totais.descontos,
+      total_liquido: totais.liquido,
+      total_fgts: totais.fgts,
+      total_colaboradores: totalColabs,
+      data_calculo: new Date().toISOString(),
+    };
+
     interface FolhaItemCalculado {
       colaborador_id: string;
       nome: string;
@@ -252,13 +283,24 @@ Deno.serve(async (req) => {
       salario_liquido: number;
     }
     const itens: FolhaItemCalculado[] = [];
+    // Etapa 241 (ER-22): `itens` é esvaziado a cada chunk de 500 logo depois de
+    // persistido, então contagem e conjunto de colaboradores calculados vivem
+    // fora dele (snapshot de integridade, auditoria, resposta e reconciliação).
+    let totalItens = 0;
+    const calculados = new Set<string>();
     const eventosPorColaborador = new Map<string, Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number }>>();
     const salarioBasePorColaborador = new Map<string, number>();
     // Dados cadastrais exigidos por `holerites` (NOT NULL no schema canônico).
     const cpfsPorColaborador = new Map<string, string>();
     const departamentosPorColaborador = new Map<string, string>();
     const totalDependentesPorColaborador = new Map<string, number>();
-    const totais = { bruto: 0, descontos: 0, liquido: 0, fgts: 0, inss: 0, irrf: 0 };
+    // Etapa 241: gravarCabecalho() retorna (não lança) a Response 409 de
+    // corrida; `folha` é o cabeçalho gravado, usado pelos itens.
+    let upserted: { id: string } | null = null;
+
+    const cabecalhoErro = await gravarCabecalho();
+    if (cabecalhoErro) return cabecalhoErro;
+    const folha = upserted as unknown as { id: string };
 
     for (let offset = 0; offset < totalColabs; offset += CHUNK_SIZE) {
       const { data: colabs, error: e } = await admin
@@ -570,6 +612,7 @@ Deno.serve(async (req) => {
           total_descontos: descontos,
           salario_liquido: liquido,
         });
+        totalItens += 1;
 
         totais.bruto = round2(totais.bruto + bruto);
         totais.descontos = round2(totais.descontos + descontos);
@@ -578,126 +621,144 @@ Deno.serve(async (req) => {
         totais.inss = round2(totais.inss + inss);
         totais.irrf = round2(totais.irrf + irrf);
       }
+
+      // Etapa 241 (ER-22): grava o chunk recém-calculado e o descarta. Antes,
+      // `itens` acumulava a folha inteira e saía num único upsert no fim — com
+      // o teto de 50.000 colaboradores isso era uma requisição de centenas de
+      // MB e memória O(linhas) no isolate, que já era cuidado só na leitura.
+      if (itens.length >= CHUNK_SIZE) await gravarItens(itens.splice(0, itens.length));
     }
 
-    const folhaPayload = {
-      empresa_id,
-      competencia,
-      tipo: PAYROLL_TYPE,
-      status: 'calculada' as const,
-      total_proventos: totais.bruto,
-      total_descontos: totais.descontos,
-      total_liquido: totais.liquido,
-      total_fgts: totais.fgts,
-      total_colaboradores: totalColabs,
-      data_calculo: new Date().toISOString(),
-    };
-
-    // Lock otimista na versão lida no início: se outra execução concorrente
-    // (idempotency key diferente — outro usuário/dispositivo) gravou primeiro,
-    // o update casa 0 linhas e viramos 409 em vez de last-writer-wins
-    // silencioso, que misturava itens de duas execuções com totais de uma só.
-    let upserted: { id: string } | null = null;
-    if (folhaExistente) {
-      const expectedVersion = Number(folhaExistente.version ?? 1);
-      const res = await admin
-        .from('folhas_pagamento')
-        .update({ ...folhaPayload, version: expectedVersion + 1 })
-        .eq('id', folhaExistente.id as string)
-        .eq('version', expectedVersion)
-        .select('id');
-      if (res.error) throw res.error;
-      upserted = res.data?.[0] ?? null;
-      if (!upserted) {
-        try {
-          await admin.from('folha_lock_conflicts').insert({
-            folha_id: folhaExistente.id,
-            empresa_id,
-            competencia,
-            version_esperada: expectedVersion,
-            version_atual: expectedVersion + 1,
-            user_id: userId,
-          });
-        } catch { /* auditoria best-effort */ }
-        await failIdempotency(admin, idempotencyId);
-        return createErrorResponse(
-          'Recálculo concorrente detectado nesta competência — aguarde e tente novamente',
-          409,
-          'PAYROLL_RACE'
-        );
-      }
-    } else {
-      const res = await admin
-        .from('folhas_pagamento')
-        .insert({ ...folhaPayload, version: 1 })
-        .select('id')
-        .single();
-      // Duas execuções novas na mesma competência: a segunda perde na unique
-      // (empresa_id,competencia,tipo) → 409 em vez de corrida silenciosa.
-      if (res.error && String((res.error as { code?: string }).code) === '23505') {
-        await failIdempotency(admin, idempotencyId);
-        return createErrorResponse(
-          'Recálculo concorrente detectado nesta competência — aguarde e tente novamente',
-          409,
-          'PAYROLL_RACE'
-        );
-      }
-      if (res.error) throw res.error;
-      upserted = res.data;
+    async function gravarCabecalho(): Promise<Response | null> {
+      if (folhaExistente) {
+        const expectedVersion = Number(folhaExistente.version ?? 1);
+        const res = await db
+          .from('folhas_pagamento')
+          .update({ ...folhaPayload, version: expectedVersion + 1 })
+          .eq('id', folhaExistente.id as string)
+          .eq('version', expectedVersion)
+          .select('id');
+        if (res.error) throw res.error;
+        upserted = res.data?.[0] ?? null;
+        if (!upserted) {
+          try {
+            await db.from('folha_lock_conflicts').insert({
+              folha_id: folhaExistente.id,
+              empresa_id,
+              competencia,
+              version_esperada: expectedVersion,
+              version_atual: expectedVersion + 1,
+              user_id: userId,
+            });
+          } catch { /* auditoria best-effort */ }
+          await failIdempotency(db, idempotencyId);
+          return createErrorResponse(
+            'Recálculo concorrente detectado nesta competência — aguarde e tente novamente',
+            409,
+            'PAYROLL_RACE'
+          );
+        }
+      } else {
+        const res = await db
+          .from('folhas_pagamento')
+          .insert({ ...folhaPayload, version: 1 })
+          .select('id')
+          .single();
+        // Duas execuções novas na mesma competência: a segunda perde na unique
+        // (empresa_id,competencia,tipo) → 409 em vez de corrida silenciosa.
+        if (res.error && String((res.error as { code?: string }).code) === '23505') {
+          await failIdempotency(db, idempotencyId);
+          return createErrorResponse(
+            'Recálculo concorrente detectado nesta competência — aguarde e tente novamente',
+            409,
+            'PAYROLL_RACE'
+          );
+        }
+        if (res.error) throw res.error;
+        upserted = res.data;
     }
     if (!upserted) throw new Error('Falha ao gravar cabeçalho da folha');
+    return null;
+    }
 
     // Persist the same canonical item-level result returned to the caller.
     // The compound unique constraint and conflict target make retries and
     // recalculations idempotent instead of creating duplicate payroll rows.
-    const itemRows = itens.map((item) => ({
-      folha_id: upserted.id,
-      colaborador_id: item.colaborador_id,
-      salario_base: salarioBasePorColaborador.get(item.colaborador_id) ?? item.salario_bruto,
-      total_proventos: item.salario_bruto,
-      total_descontos: item.total_descontos,
-      total_liquido: item.salario_liquido,
-      inss_mes: item.inss,
-      irrf_mes: item.irrf,
-      fgts_mes: item.fgts,
-      detalhes: {
-        inss: item.inss,
-        irrf: item.irrf,
-        fgts: item.fgts,
-        detalheEventos: eventosPorColaborador.get(item.colaborador_id) ?? [],
-      },
-    }));
-    const { error: itemUpsertError } = await admin
-      .from('folha_itens')
-      .upsert(itemRows, { onConflict: 'folha_id,colaborador_id' });
-    if (itemUpsertError) throw itemUpsertError;
+    //
+    // Etapa 241 (ER-22): virou função para ser chamada a cada chunk de 500,
+    // dentro do laço de cálculo. Como o laço roda ANTES desta declaração, usa
+    // `function` (hoisted) e não `const` — `const` daria TS2454.
+    async function gravarItens(lote: FolhaItemCalculado[]) {
+      const itemRows = lote.map((item) => ({
+        folha_id: folha.id,
+        colaborador_id: item.colaborador_id,
+        salario_base: salarioBasePorColaborador.get(item.colaborador_id) ?? item.salario_bruto,
+        total_proventos: item.salario_bruto,
+        total_descontos: item.total_descontos,
+        total_liquido: item.salario_liquido,
+        inss_mes: item.inss,
+        irrf_mes: item.irrf,
+        fgts_mes: item.fgts,
+        detalhes: {
+          inss: item.inss,
+          irrf: item.irrf,
+          fgts: item.fgts,
+          detalheEventos: eventosPorColaborador.get(item.colaborador_id) ?? [],
+        },
+      }));
+      const { error: itemUpsertError } = await db
+        .from('folha_itens')
+        .upsert(itemRows, { onConflict: 'folha_id,colaborador_id' });
+      if (itemUpsertError) throw itemUpsertError;
 
-    // E-FLX-02: o holerite é a fonte de verdade financeira do colaborador e o
-    // que `verifyFolhaIntegrity` soma contra `folha_itens` antes de fechar a
-    // folha. Antes disso nada criava esta linha com valores (só
-    // `assinarHolerite` gravava dados cadastrais, totais zerados), então
-    // `fechar-folha` caía em FOLHA_EMPTY. Mesma chave de conflito de
-    // `folha_itens` para o recálculo ser idempotente.
-    const holeriteRows = itens.map((item) => ({
-      folha_id: upserted.id,
-      colaborador_id: item.colaborador_id,
-      colaborador_nome: item.nome ?? 'N/A',
-      colaborador_cpf: cpfsPorColaborador.get(item.colaborador_id) ?? 'N/A',
-      colaborador_cargo: item.cargo ?? 'N/A',
-      colaborador_departamento: departamentosPorColaborador.get(item.colaborador_id) ?? 'N/A',
-      salario_base: salarioBasePorColaborador.get(item.colaborador_id) ?? item.salario_bruto,
-      total_proventos: item.salario_bruto,
-      total_descontos: item.total_descontos,
-      liquido: item.salario_liquido,
-      valor_inss: item.inss,
-      valor_irrf: item.irrf,
-      valor_fgts: item.fgts,
-      dependentes_irrf: totalDependentesPorColaborador.get(item.colaborador_id) ?? 0,
-    }));
-    const { error: holeriteUpsertError } = await admin
-      .from('holerites')
-      .upsert(holeriteRows, { onConflict: 'folha_id,colaborador_id' });
-    if (holeriteUpsertError) throw holeriteUpsertError;
+      // E-FLX-02: o holerite é a fonte de verdade financeira do colaborador e o
+      // que `verifyFolhaIntegrity` soma contra `folha_itens` antes de fechar a
+      // folha. Antes disso nada criava esta linha com valores (só
+      // `assinarHolerite` gravava dados cadastrais, totais zerados), então
+      // `fechar-folha` caía em FOLHA_EMPTY. Mesma chave de conflito de
+      // `folha_itens` para o recálculo ser idempotente.
+      const holeriteRows = lote.map((item) => ({
+        folha_id: folha.id,
+        colaborador_id: item.colaborador_id,
+        colaborador_nome: item.nome ?? 'N/A',
+        colaborador_cpf: cpfsPorColaborador.get(item.colaborador_id) ?? 'N/A',
+        colaborador_cargo: item.cargo ?? 'N/A',
+        colaborador_departamento: departamentosPorColaborador.get(item.colaborador_id) ?? 'N/A',
+        salario_base: salarioBasePorColaborador.get(item.colaborador_id) ?? item.salario_bruto,
+        total_proventos: item.salario_bruto,
+        total_descontos: item.total_descontos,
+        liquido: item.salario_liquido,
+        valor_inss: item.inss,
+        valor_irrf: item.irrf,
+        valor_fgts: item.fgts,
+        dependentes_irrf: totalDependentesPorColaborador.get(item.colaborador_id) ?? 0,
+      }));
+      const { error: holeriteUpsertError } = await db
+        .from('holerites')
+        .upsert(holeriteRows, { onConflict: 'folha_id,colaborador_id' });
+      if (holeriteUpsertError) throw holeriteUpsertError;
+
+      for (const item of lote) calculados.add(item.colaborador_id);
+    }
+
+    // Sobra da última fatia (o laço só grava quando atinge CHUNK_SIZE).
+    if (itens.length) await gravarItens(itens.splice(0, itens.length));
+
+    // Etapa 241 (ER-22): o cabeçalho é gravado antes do cálculo (os itens
+    // dependem do `folha_id`), então os totais dele são acertados aqui, depois
+    // de somar tudo — mesma instrução, só que em dois momentos.
+    const { error: totaisError } = await db
+      .from('folhas_pagamento')
+      .update({
+        total_proventos: totais.bruto,
+        total_descontos: totais.descontos,
+        total_liquido: totais.liquido,
+        total_fgts: totais.fgts,
+        total_colaboradores: totalColabs,
+      })
+      .eq('id', folha.id);
+    if (totaisError) throw totaisError;
+
     // Reconciliação do conjunto de itens. O recálculo precisa significar "o
     // conteúdo da folha é exatamente este conjunto", não "insere/atualiza o que
     // eu calculei": o cabeçalho é refeito só com colaboradores `status='ativo'`,
@@ -707,13 +768,14 @@ Deno.serve(async (req) => {
     // competência trava, porque recalcular é justamente quem cria o órfão.
     // Apaga DEPOIS do upsert: apagar antes deixaria a folha sem item nenhum se
     // o upsert falhasse.
-    const calculados = new Set(itemRows.map((r) => r.colaborador_id));
+    // `calculados` é alimentado por `gravarItens` (o array `itens` é esvaziado
+    // a cada chunk pela etapa 241, então não dá para derivá-lo do estado final).
     const existentes: Array<{ colaborador_id: string; status_pagamento: string | null }> = [];
     for (let offset = 0; ; offset += CHUNK_SIZE) {
-      const { data: pagina, error: itemReadError } = await admin
+      const { data: pagina, error: itemReadError } = await db
         .from('folha_itens')
         .select('colaborador_id, status_pagamento')
-        .eq('folha_id', upserted.id)
+        .eq('folha_id', folha.id)
         .order('colaborador_id', { ascending: true })
         .range(offset, offset + CHUNK_SIZE - 1);
       if (itemReadError) throw itemReadError;
@@ -726,7 +788,7 @@ Deno.serve(async (req) => {
     // Trava obrigatória: apagar item já pago destruiria prova de pagamento.
     const pagos = aRemover.filter((r) => r.status_pagamento === 'pago');
     if (pagos.length > 0) {
-      await failIdempotency(admin, idempotencyId);
+      await failIdempotency(db, idempotencyId);
       return createErrorResponse(
         'Itens já pagos nesta competência não podem sair do recálculo',
         409,
@@ -738,10 +800,10 @@ Deno.serve(async (req) => {
     let itensRemovidos = 0;
     for (let i = 0; i < aRemover.length; i += CHUNK_SIZE) {
       const lote = aRemover.slice(i, i + CHUNK_SIZE).map((r) => r.colaborador_id);
-      const { error: itemDeleteError } = await admin
+      const { error: itemDeleteError } = await db
         .from('folha_itens')
         .delete()
-        .eq('folha_id', upserted.id)
+        .eq('folha_id', folha.id)
         .in('colaborador_id', lote);
       if (itemDeleteError) throw itemDeleteError;
       itensRemovidos += lote.length;
@@ -754,22 +816,22 @@ Deno.serve(async (req) => {
       competencia,
       tipo: PAYROLL_TYPE,
       total_colaboradores: totalColabs,
-      itens_count: itens.length,
+      itens_count: totalItens,
       totais,
     };
     const integrityHash = await computeIntegrityHash(integritySnapshot);
 
     // Auditoria detalhada (financeira + idempotência + integridade)
-    await admin.from('audit_log').insert({
+    await db.from('audit_log').insert({
       tabela: 'folhas_pagamento',
-      registro_id: upserted?.id ?? crypto.randomUUID(),
+      registro_id: folha.id,
       acao: 'PAYROLL_CALC',
       user_id: userId,
       dados_novos: {
         empresa_id,
         competencia,
         total_colaboradores: totalColabs,
-        itens_count: itens.length,
+        itens_count: totalItens,
         itens_removidos: itensRemovidos,
         idempotency_id: idempotencyId ?? null,
         integrity_hash: integrityHash,
@@ -780,19 +842,25 @@ Deno.serve(async (req) => {
     });
 
 
+    // Etapa 241 (ER-22): a resposta devolvia a folha inteira (`itens`) e o
+    // registro de idempotência guardava uma cópia completa dela
+    // (`idempotency_keys.response_body` na casa dos MB). Agora vem um resumo
+    // com os mesmos totais e a contagem; quem precisa dos itens lê
+    // `folha_itens` pela API paginada. Nenhum consumidor em `src/` lia `itens`.
     const responseBody = {
       success: true,
-      folha_id: upserted?.id,
+      folha_id: folha.id,
       competencia,
       total_colaboradores: totalColabs,
+      total_itens: totalItens,
       integrity_hash: integrityHash,
       integrity_alg: 'sha256-canonical',
+      totais_por_rubrica: totais,
       ...Object.fromEntries(Object.entries(totais).map(([k, v]) => [`total_${k}`, v])),
-      itens,
     };
 
 
-    await completeIdempotency(admin, idempotencyId, 200, responseBody);
+    await completeIdempotency(db, idempotencyId, 200, responseBody);
 
     return new Response(JSON.stringify(responseBody), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
