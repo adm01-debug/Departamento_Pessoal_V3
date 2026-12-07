@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -21,6 +21,7 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 
 export function MFASetup() {
+  const uid = useId().replace(/:/g, ''); // QA 254 (UI-22)
   const { user } = useAuth();
   const qc = useQueryClient();
   const [showEnrollDialog, setShowEnrollDialog] = useState(false);
@@ -313,8 +314,13 @@ export function MFASetup() {
 
               {/* Manual Secret */}
               <div className="space-y-1">
-                <Label className="font-body text-xs text-muted-foreground">Ou insira manualmente:</Label>
-                <div className="flex items-center gap-2">
+                <Label
+                  className="font-body text-xs text-muted-foreground"
+                  htmlFor={`ou-insira-manualmente-label-${uid}`}
+                >
+                  Ou insira manualmente:
+                </Label>
+                <div className="flex items-center gap-2" id={`ou-insira-manualmente-label-${uid}`}>
                   <code className="flex-1 p-2 bg-muted/50 rounded-lg text-xs font-mono break-all select-all">
                     {enrollData.secret}
                   </code>
@@ -332,7 +338,9 @@ export function MFASetup() {
 
               {/* Verification Code */}
               <div className="space-y-2">
-                <Label className="font-body">Código de verificação</Label>
+                <Label className="font-body" htmlFor={`c-digo-de-verifica-o-label-${uid}`}>
+                  Código de verificação
+                </Label>
                 <Input
                   value={verifyCode}
                   onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
@@ -340,6 +348,7 @@ export function MFASetup() {
                   className="rounded-xl text-center text-2xl tracking-[0.5em] font-mono"
                   maxLength={6}
                   autoFocus
+                  id={`c-digo-de-verifica-o-label-${uid}`}
                 />
                 <p className="font-body text-xs text-muted-foreground">Digite o código de 6 dígitos gerado pelo app</p>
               </div>

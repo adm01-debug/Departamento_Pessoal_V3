@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -40,6 +40,7 @@ const SECOES = [
 const emptyForm = { nome: '', tipo: 'texto', secao: 'outros', obrigatorio: false, opcoes: '' };
 
 export function CamposCustomizadosTab() {
+  const uid = useId().replace(/:/g, ''); // QA 254 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -178,19 +179,24 @@ export function CamposCustomizadosTab() {
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label className="font-body">Nome do Campo</Label>
+                  <Label className="font-body" htmlFor={`nome-do-campo-label-${uid}`}>
+                    Nome do Campo
+                  </Label>
                   <Input
                     value={form.nome}
                     onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
                     placeholder="E: Número do Crachá"
                     className="rounded-xl"
+                    id={`nome-do-campo-label-${uid}`}
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label className="font-body">Tipo</Label>
+                    <Label className="font-body" htmlFor={`tipo-label-${uid}`}>
+                      Tipo
+                    </Label>
                     <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v }))}>
-                      <SelectTrigger className="rounded-xl">
+                      <SelectTrigger className="rounded-xl" id={`tipo-label-${uid}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -203,9 +209,11 @@ export function CamposCustomizadosTab() {
                     </Select>
                   </div>
                   <div>
-                    <Label className="font-body">Seção</Label>
+                    <Label className="font-body" htmlFor={`se-o-label-${uid}`}>
+                      Seção
+                    </Label>
                     <Select value={form.secao} onValueChange={(v) => setForm((p) => ({ ...p, secao: v }))}>
-                      <SelectTrigger className="rounded-xl">
+                      <SelectTrigger className="rounded-xl" id={`se-o-label-${uid}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -220,20 +228,26 @@ export function CamposCustomizadosTab() {
                 </div>
                 {form.tipo === 'selecao' && (
                   <div>
-                    <Label className="font-body">Opções (separadas por vírgula)</Label>
+                    <Label className="font-body" htmlFor={`op-es-separadas-por-v-rgula-label-${uid}`}>
+                      Opções (separadas por vírgula)
+                    </Label>
                     <Input
                       value={form.opcoes}
                       onChange={(e) => setForm((p) => ({ ...p, opcoes: e.target.value }))}
                       placeholder="Opção 1, Opção 2, Opção 3"
                       className="rounded-xl"
+                      id={`op-es-separadas-por-v-rgula-label-${uid}`}
                     />
                   </div>
                 )}
                 <div className="flex items-center justify-between">
-                  <Label className="font-body">Campo obrigatório?</Label>
+                  <Label className="font-body" htmlFor={`campo-obrigat-rio-label-${uid}`}>
+                    Campo obrigatório?
+                  </Label>
                   <Switch
                     checked={form.obrigatorio}
                     onCheckedChange={(v) => setForm((p) => ({ ...p, obrigatorio: v }))}
+                    id={`campo-obrigat-rio-label-${uid}`}
                   />
                 </div>
                 <Button

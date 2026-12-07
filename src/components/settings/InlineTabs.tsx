@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
@@ -363,6 +363,7 @@ export function PontoConfigTab() {
 }
 
 export function AlertasKpiTab() {
+  const uid = useId().replace(/:/g, ''); // QA 254 (UI-22)
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ tipo: '', limite_atencao: '', limite_critico: '' });
@@ -437,7 +438,10 @@ export function AlertasKpiTab() {
                 </DialogHeader>
                 <div className="space-y-4 pt-4">
                   <div className="space-y-2">
-                    <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                    <Label
+                      className="text-xs font-bold uppercase tracking-widest text-muted-foreground"
+                      htmlFor={`tipo-de-indicador-label-${uid}`}
+                    >
                       Tipo de Indicador
                     </Label>
                     <Input
@@ -445,11 +449,15 @@ export function AlertasKpiTab() {
                       onChange={(e) => setForm((p) => ({ ...p, tipo: e.target.value }))}
                       placeholder="E: turnover, absenteismo, horas_extras"
                       className="rounded-xl border-border/40"
+                      id={`tipo-de-indicador-label-${uid}`}
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                      <Label
+                        className="text-xs font-bold uppercase tracking-widest text-muted-foreground"
+                        htmlFor={`limite-aten-o-label-${uid}`}
+                      >
                         Limite Atenção (%)
                       </Label>
                       <Input
@@ -458,10 +466,14 @@ export function AlertasKpiTab() {
                         onChange={(e) => setForm((p) => ({ ...p, limite_atencao: e.target.value }))}
                         placeholder="E: 10"
                         className="rounded-xl border-border/40"
+                        id={`limite-aten-o-label-${uid}`}
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                      <Label
+                        className="text-xs font-bold uppercase tracking-widest text-muted-foreground"
+                        htmlFor={`limite-cr-tico-label-${uid}`}
+                      >
                         Limite Crítico (%)
                       </Label>
                       <Input
@@ -470,6 +482,7 @@ export function AlertasKpiTab() {
                         onChange={(e) => setForm((p) => ({ ...p, limite_critico: e.target.value }))}
                         placeholder="E: 20"
                         className="rounded-xl border-border/40"
+                        id={`limite-cr-tico-label-${uid}`}
                       />
                     </div>
                   </div>
