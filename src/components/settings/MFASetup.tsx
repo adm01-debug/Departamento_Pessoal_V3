@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -21,6 +21,8 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 
 export function MFASetup() {
+  const idCampo1 = useId();
+
   const { user } = useAuth();
   const qc = useQueryClient();
   const [showEnrollDialog, setShowEnrollDialog] = useState(false);
@@ -332,7 +334,9 @@ export function MFASetup() {
 
               {/* Verification Code */}
               <div className="space-y-2">
-                <Label className="font-body">Código de verificação</Label>
+                <Label htmlFor={idCampo1} className="font-body">
+                  Código de verificação
+                </Label>
                 <Input
                   value={verifyCode}
                   onChange={(e) => setVerifyCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
@@ -340,6 +344,7 @@ export function MFASetup() {
                   className="rounded-xl text-center text-2xl tracking-[0.5em] font-mono"
                   maxLength={6}
                   autoFocus
+                  id={idCampo1}
                 />
                 <p className="font-body text-xs text-muted-foreground">Digite o código de 6 dígitos gerado pelo app</p>
               </div>
