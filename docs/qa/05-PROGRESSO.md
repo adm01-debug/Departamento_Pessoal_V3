@@ -864,7 +864,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 
 ## Onda 6 — Performance · 20 etapas · 0C / 11A / 8M / 1B · 8 com aprovação do dono
 
-- [ ] **231** — Levantar no catálogo do Postgres a lista real de índices, FKs e duplicatas antes de qualquer migration de índice — onda 6 — alta — merge direto — depende de: —
+- [x] **231** — Levantar no catálogo do Postgres a lista real de índices, FKs e duplicatas antes de qualquer migration de índice — onda 6 — alta — merge direto — depende de: —
+  - evidência: `docs/agentes/banco-indices-2026-12-07.md`. **31** FKs de `public` sem índice de prefixo (maior: `ferias.ferias_pagamento_confirmado_por_fkey`, 212.992 B) e **59** grupos de índices equivalentes; 1.453 dos 1.563 índices de usuário têm `idx_scan = 0` desde o último reset. O plano estimava 184 índices fora das migrations — o que existe de fato são 59 grupos redundantes.
   - evidência:
 - [ ] **232** — Criar índice apenas para as FKs que o catálogo mostrou sem índice — onda 6 — baixa — APROVAÇÃO DO DONO — depende de: 231
   - evidência:
@@ -872,11 +873,13 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **234** — Confirmar e corrigir purge_old_records, que conta linhas apagadas com EXECUTE ... INTO em vez de GET DIAGNOSTICS — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **235** — Levantar tamanho e volume reais das tabelas de log sem política de retenção — onda 6 — alta — merge direto — depende de: —
+- [x] **235** — Levantar tamanho e volume reais das tabelas de log sem política de retenção — onda 6 — alta — merge direto — depende de: —
+  - evidência: `docs/agentes/banco-retencao-logs-2026-12-07.md`. 60 tabelas casam log/audit/auditoria/telemetr; `enforce_log_retention()` cobre 5 (audit_log_unified 180 d, security_alerts 90 d, query_telemetry 30 d, metricas_processamento 30 d, login_attempts 90 d) → **57 sem retenção**. 8 não têm `created_at` (audit_log_unified, audit_log_unified_archive, audit_log_unified_falhas, backup_logs, conformidade_ponto_logs, dp_audit_config, ferias_reconciliacao_logs, ninebox_permissoes_homologacao). Achado que corrige o plano: `public.config_retencao` **não existe** (ERROR 42P01) — a etapa 236 tem de acrescentar à função, não a uma tabela.
   - evidência:
 - [ ] **236** — Estender a política de retenção às tabelas de log levantadas, começando em dry-run — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 234, 235
   - evidência:
-- [ ] **237** — Confirmar o teto de linhas do PostgREST e registrar o número que todas as correções de paginação vão usar — onda 6 — alta — merge direto — depende de: —
+- [x] **237** — Confirmar o teto de linhas do PostgREST e registrar o número que todas as correções de paginação vão usar — onda 6 — alta — merge direto — depende de: —
+  - evidência: `GET /v1/projects/frjbfeamybqsejlvmqbl/postgrest` → `"max_rows": 1000` (07/12/2026). Registrado em `docs/agentes/arquitetura.md`, subseção "Teto de linhas do PostgREST", com a regra de paginação e a explicação de por que `SHOW pgrst.db_max_rows` falha (parâmetro do serviço, não do Postgres). Nada mais foi tocado.
   - evidência:
 - [ ] **238** — Paginar a leitura de colaboradores em gerar-afd e gerar-aej para o arquivo legal deixar de sair incompleto — onda 6 — alta — merge direto — depende de: 237
   - evidência:
