@@ -18,6 +18,11 @@ const USER_FRIENDLY_MESSAGES: Record<string, string> = {
   permission: 'Você não tem permissão para esta operação.',
   not_found: 'Registro não encontrado.',
   rls: 'Acesso negado pela política de segurança.',
+  check: 'Algum valor informado está fora do permitido. Revise os campos destacados.',
+  not_null: 'Falta preencher um campo obrigatório. Revise o formulário.',
+  foreign_key: 'Este registro depende de outro que não existe mais. Recarregue a página.',
+  timeout: 'A operação demorou demais. Tente de novo com um período menor.',
+  concurrency: 'Outra pessoa alterou este registro ao mesmo tempo. Recarregue a página e tente de novo.',
 };
 
 /**
@@ -55,6 +60,11 @@ export function safeErrorMessage(error: unknown, fallback = 'Ocorreu um erro. Te
   if (/duplicate key/i.test(msg)) return USER_FRIENDLY_MESSAGES.duplicate;
   if (/permission denied/i.test(msg)) return USER_FRIENDLY_MESSAGES.permission;
   if (/row-level security/i.test(msg)) return USER_FRIENDLY_MESSAGES.rls;
+  if (/violates not-null constraint/i.test(msg)) return USER_FRIENDLY_MESSAGES.not_null;
+  if (/violates check constraint/i.test(msg)) return USER_FRIENDLY_MESSAGES.check;
+  if (/violates foreign key constraint/i.test(msg)) return USER_FRIENDLY_MESSAGES.foreign_key;
+  if (/could not serialize access|deadlock detected/i.test(msg)) return USER_FRIENDLY_MESSAGES.concurrency;
+  if (/statement timeout|canceling statement due to/i.test(msg)) return USER_FRIENDLY_MESSAGES.timeout;
 
   if (INTERNAL_PATTERNS.some((p) => p.test(msg))) {
     return fallback;

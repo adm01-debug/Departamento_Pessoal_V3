@@ -51,4 +51,43 @@ describe('safeErrorMessage', () => {
   it('handles non-Error objects via String()', () => {
     expect(safeErrorMessage('simple string error', 'fallback')).toBe('simple string error');
   });
+
+  it('returns user-friendly message for CHECK constraint violation', () => {
+    const err = new Error(
+      'new row for relation "premiacoes_campanhas" violates check constraint "premiacoes_valor_positivo"'
+    );
+    expect(safeErrorMessage(err, 'fallback')).toBe(
+      'Algum valor informado está fora do permitido. Revise os campos destacados.'
+    );
+  });
+
+  it('returns user-friendly message for not-null violation', () => {
+    const err = new Error('null value in column "colaborador_id" violates not-null constraint');
+    expect(safeErrorMessage(err, 'fallback')).toBe('Falta preencher um campo obrigatório. Revise o formulário.');
+  });
+
+  it('returns user-friendly message for foreign key violation', () => {
+    const err = new Error('insert or update on table "ferias" violates foreign key constraint "ferias_colaborador_fk"');
+    expect(safeErrorMessage(err, 'fallback')).toBe(
+      'Este registro depende de outro que não existe mais. Recarregue a página.'
+    );
+  });
+
+  it('returns user-friendly message for statement timeout', () => {
+    expect(safeErrorMessage(new Error('canceling statement due to statement timeout'), 'fallback')).toBe(
+      'A operação demorou demais. Tente de novo com um período menor.'
+    );
+  });
+
+  it('returns user-friendly message for concurrency conflicts', () => {
+    const esperado = 'Outra pessoa alterou este registro ao mesmo tempo. Recarregue a página e tente de novo.';
+    expect(safeErrorMessage(new Error('could not serialize access due to concurrent update'), 'fallback')).toBe(
+      esperado
+    );
+    expect(safeErrorMessage(new Error('deadlock detected'), 'fallback')).toBe(esperado);
+  });
+
+  it('keeps the fallback for generic connection timeouts mentioning supabase', () => {
+    expect(safeErrorMessage(new Error('supabase connection timeout'), 'fallback')).toBe('fallback');
+  });
 });
