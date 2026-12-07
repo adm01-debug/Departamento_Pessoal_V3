@@ -61,20 +61,19 @@ describe('useContratoTemplates', () => {
   it('exposes salvar mutation', () => {
     mockUseQuery.mockReturnValue({ data: [], isLoading: false });
     const { result } = renderHook(() => useContratoTemplates());
-    expect(result.current.salvar).toBeDefined();
     expect(typeof result.current.salvar.mutate).toBe('function');
   });
 
   it('exposes duplicar mutation', () => {
     mockUseQuery.mockReturnValue({ data: [], isLoading: false });
     const { result } = renderHook(() => useContratoTemplates());
-    expect(result.current.duplicar).toBeDefined();
+    expect(typeof result.current.duplicar.mutate).toBe('function');
   });
 
   it('exposes excluir mutation', () => {
     mockUseQuery.mockReturnValue({ data: [], isLoading: false });
     const { result } = renderHook(() => useContratoTemplates());
-    expect(result.current.excluir).toBeDefined();
+    expect(typeof result.current.excluir.mutate).toBe('function');
   });
 
   it('exposes gerarContrato mutation', () => {
