@@ -13,10 +13,22 @@ import { mustWrite } from '../_shared/db-write.ts';
 import { acaoBancoHoras, ErroBancoHoras } from './banco-horas.ts';
 import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { ehDataISO } from '../_shared/timestamp.ts';
+import { lerTodasAsPaginas } from '../_shared/paginar.ts';
 import { apurarDia, fmt, minutosNoturnos, timeToMin } from './logica.ts';
 import type { BatidaDia, JornadaDia, ResultadoDia } from './logica.ts';
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Fatiamento do modo lote. O laço dias × colaboradores fazia ~5 idas ao banco
+// por par; 31 dias × 100 colaboradores = ~15.500 consultas numa invocação só,
+// estourando o tempo limite do Deno com a apuração gravada pela metade — sem
+// nada indicando onde parou. Agora a função processa no máximo
+// FATIA_PADRAO pares e devolve `proximo` para o chamador continuar.
+const FATIA_PADRAO = 200;
+const FATIA_MAXIMA = 2000;
+// Concorrência limitada dentro da fatia: `Promise.all` sem teto esgota o pool
+// de conexões (é o defeito tratado na etapa 240).
+const CONCORRENCIA = 5;
 
 // Resolve a jornada do colaborador para o dia (em ordem de precedência — os
 // horários próprios do colaborador vencem qualquer grade da empresa):
@@ -551,21 +563,99 @@ serve(async (req) => {
           return createErrorResponse('Período inválido (máx. 31 dias)', 400, 'BAD_REQUEST', undefined, req);
         }
 
-        const { data: colabs, error: cErr } = await supabase
-          .from('colaboradores')
-          .select('id')
-          .eq('empresa_id', empresaId)
-          .eq('status', 'ativo');
-        if (cErr) throw cErr;
+        // Leitura paginada: `.select()` sozinho parava no teto do PostgREST
+        // (1000) e os colaboradores seguintes ficavam de fora da apuração,
+        // em silêncio. `.order('id')` é o desempate exigido pelo offset.
+        const colabs = await lerTodasAsPaginas<{ id: string }>(
+          (inicio, fimPagina) => supabase
+            .from('colaboradores')
+            .select('id', { count: 'exact' })
+            .eq('empresa_id', empresaId)
+            .eq('status', 'ativo')
+            .order('id', { ascending: true })
+            .range(inicio, fimPagina),
+          'colaboradores ativos',
+        );
+
+        // Fatiamento por cursor: processa no máximo `fatia` pares
+        // (dia × colaborador) e devolve onde parou. O cursor é o id do último
+        // colaborador concluído no dia de `dataRef`; `dataRef` aponta o dia
+        // corrente. Chamador sem cursor e fila que cabe numa fatia recebem o
+        // comportamento antigo (concluido: true, tudo apurado).
+        const paresTotais = dias * colabs.length;
+        const fatia = Math.min(Math.max(Number(body?.fatia) || FATIA_PADRAO, 1), FATIA_MAXIMA);
+        // Modo "faz tudo" quando o chamador não pediu cursor e a fila cabe —
+        // mantém compatível quem nunca foi atualizado para repetir.
+        const cursorPedido = typeof body?.cursor === 'string' && body.cursor ? String(body.cursor) : null;
+        const dataRefPedido = typeof body?.dataRef === 'string' && ehDataISO(String(body.dataRef))
+          ? String(body.dataRef)
+          : null;
+        const fatiar = cursorPedido !== null || dataRefPedido !== null || paresTotais > fatia;
+
+        const diaISO = (idx: number): string => {
+          const dt = new Date(ini.getTime() + idx * 86400000);
+          return `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
+        };
+
+        let diaAtual = 0;
+        let colabAtual = 0;
+        if (fatiar) {
+          if (dataRefPedido) {
+            const idx = Math.round((Date.parse(`${dataRefPedido}T00:00:00`) - ini.getTime()) / 86400000);
+            if (!Number.isFinite(idx) || idx < 0 || idx >= dias) {
+              await failIdempotency(supabase, idem.id);
+              return createErrorResponse(
+                `dataRef ${dataRefPedido} está fora do período ${dataInicio}..${dataFim}`,
+                400, 'BAD_REQUEST', undefined, req,
+              );
+            }
+            diaAtual = idx;
+          }
+          if (cursorPedido) {
+            const pos = colabs.findIndex((c) => c.id === cursorPedido);
+            if (pos < 0) {
+              await failIdempotency(supabase, idem.id);
+              return createErrorResponse(
+                `cursor ${cursorPedido} não é colaborador ativo desta empresa`,
+                400, 'BAD_REQUEST', undefined, req,
+              );
+            }
+            colabAtual = pos + 1; // o cursor é o ÚLTIMO concluído: retoma depois dele
+            if (colabAtual >= colabs.length) {
+              diaAtual += 1;
+              colabAtual = 0;
+            }
+          }
+        }
 
         const diasProcessados: Array<Record<string, unknown>> = [];
-        for (let d = 0; d < dias; d++) {
-          const dt = new Date(ini.getTime() + d * 86400000);
-          const dataRef = `${dt.getFullYear()}-${String(dt.getMonth() + 1).padStart(2, '0')}-${String(dt.getDate()).padStart(2, '0')}`;
-          for (const c of colabs ?? []) {
-            const r = await processarColaboradorDia(c.id, dataRef);
-            if (r.status !== 'sem_registro') diasProcessados.push(r);
+        let processados = 0;
+        let concluido = true;
+        let proximo: { dataRef: string; cursor: string } | null = null;
+        let ultimoPar: { dataRef: string; colaboradorId: string } | null = null;
+
+        while (diaAtual < dias) {
+          if (fatiar && processados >= fatia) { concluido = false; break; }
+          const dataRef = diaISO(diaAtual);
+          const fila = colabs.slice(colabAtual, fatiar ? colabAtual + (fatia - processados) : undefined);
+          if (fila.length === 0) { diaAtual += 1; colabAtual = 0; continue; }
+
+          for (let i = 0; i < fila.length; i += CONCORRENCIA) {
+            const grupo = fila.slice(i, i + CONCORRENCIA);
+            const resultados = await Promise.all(grupo.map((c) => processarColaboradorDia(c.id, dataRef)));
+            resultados.forEach((r) => {
+              if (r.status !== 'sem_registro') diasProcessados.push(r);
+            });
+            processados += grupo.length;
+            ultimoPar = { dataRef, colaboradorId: grupo[grupo.length - 1].id };
           }
+
+          colabAtual += fila.length;
+          if (colabAtual >= colabs.length) { diaAtual += 1; colabAtual = 0; }
+        }
+
+        if (!concluido && ultimoPar) {
+          proximo = { dataRef: ultimoPar.dataRef, cursor: ultimoPar.colaboradorId };
         }
 
         responseBody = {
@@ -573,8 +663,12 @@ serve(async (req) => {
           mode: 'lote',
           data_inicio: dataInicio,
           data_fim: dataFim,
-          colaboradores: colabs?.length ?? 0,
+          colaboradores: colabs.length,
           dias_processados: diasProcessados.length,
+          processados_nesta_fatia: processados,
+          pares_totais: paresTotais,
+          concluido,
+          proximo,
           integrity_hash: await integrityHash({ empresaId, dataInicio, dataFim, dias: diasProcessados.length }),
         };
       } else {
