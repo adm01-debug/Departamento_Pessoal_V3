@@ -3,27 +3,27 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (111)",
+   "src/pages (112)",
    "src/components (1)"
   ],
   "componentes": [
-   "src/components (632)",
-   "src/pages (112)",
+   "src/components (635)",
+   "src/pages (113)",
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (116)",
+   "src/hooks (119)",
    "src/components (13)",
    "src/contexts (4)"
   ],
   "servicos_logica": [
-   "src/services (111)",
-   "src/utils (47)",
-   "src/schemas (26)"
+   "src/services (113)",
+   "src/utils (48)",
+   "src/lib (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (870)",
-   "co-localizado (*.test) (109)",
+   "co-localizado (__tests__) (900)",
+   "co-localizado (*.test) (120)",
    "e2e/ (37)"
   ],
   "edge_functions": "supabase/functions",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 25,
  "extensao_componentes": [
-  ".tsx (752)"
+  ".tsx (756)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
-   "test(qa): asserções fracas viram verificação real (etapa 280) (#1126)",
-   "fix(dp): limite do adiantamento salarial passa de 40% para 30% do salário (RN-15) (#1042)",
-   "fix(cadastro): /ferias e relatorio quebrados por departamento_id; cargo_id nunca gravado (#1036)",
-   "feat(beneficios): custo real por tipo na tela de Benefícios (#1034)",
-   "feat(folha): gera remessa CNAB 400 na tela de pagamento bancário (#1033)"
+   "fix(esocial): associa rótulo e campo no cadastro de certificado A1 (#1127)",
+   "docs(qa-237): registra o teto real do PostgREST medido em producao (1000 linhas) (#1089)",
+   "fix(backup): grava uma parte por tabela e para de montar o backup inteiro na memoria (etapa 242) (#1123)",
+   "fix(seletores): paginar colaboradores do organograma, convênios e seguros (etapa 246) (#1097)",
+   "fix(folha-metrics): contar auditoria e idempotencia no banco (etapa 244/TR-20) (#1095)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

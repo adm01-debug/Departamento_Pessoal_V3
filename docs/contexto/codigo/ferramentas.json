@@ -3,9 +3,9 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2490)",
-   "SQL (1454)",
-   "Markdown (439)",
+   "TypeScript (2556)",
+   "SQL (1456)",
+   "Markdown (443)",
    "JavaScript (296)",
    "JSON (64)",
    "Shell (61)",
@@ -81,7 +81,7 @@
    "build:mobile:android": "./scripts/capacitor-build.sh --apk",
    "cap:check": "./scripts/capacitor-build.sh --check",
    "capturar:referencias": "node scripts/capturar-referencias-protegidas.mjs",
-   "ci:verify": "npm run audit:plan50 && npm run audit:canonical-project && npm run audit:bridge-contract && npm run audit:edge-audit-log && npm run audit:edge-syntax && npm run typecheck:edge && npm run test:rebaseline && npm run test:drift-gate && npm run typecheck && npm run typecheck:tests && npm run typecheck:e2e && npm run lint:ci && npm run audit:ratchet-any && npm run audit:types-drift && npm run format:check:changed",
+   "ci:verify": "npm run audit:plan50 && npm run audit:canonical-project && npm run audit:bridge-contract && npm run audit:edge-audit-log && npm run audit:edge-syntax && npm run typecheck:edge && npm run test:rebaseline && npm run test:drift-gate && npm run typecheck && npm run typecheck:tests && npm run typecheck:e2e && npm run lint:ci && npm run audit:ratchet-any && npm run audit:types-drift && npm run format:check:changed && npm run gen:table-columns -- --check && npm run audit:ratchet-any-tests && npm run audit:ratchet-warnings && npm run lint:edge && npm run test:coverage",
    "contexto:ia": "node scripts/ai-context/gerar.mjs --out docs/contexto/codigo",
    "contexto:ia:test": "node --test scripts/ai-context/gerar.unit.mjs",
    "dev": "vite",
@@ -1643,15 +1643,15 @@
    "arquivos_md": 33
   },
   {
+   "pasta": "docs/agentes",
+   "arquivos_md": 11
+  },
+  {
    "pasta": "docs/ADR",
    "arquivos_md": 7
   },
   {
    "pasta": "docs/adr",
-   "arquivos_md": 7
-  },
-  {
-   "pasta": "docs/agentes",
    "arquivos_md": 7
   },
   {
@@ -1686,7 +1686,6 @@
  "changelog_topo": "[22.0.0] - 2026-07-27",
  "env": {
   "declaradas_no_env_example": [
-   "VITE_API_URL",
    "VITE_AUTH_GOOGLE_ENABLED",
    "VITE_E2E_BYPASS_MFA",
    "VITE_PAGAMENTO_VIA_EDGE",
@@ -2225,6 +2224,10 @@
     "arquivos": 1
    },
    {
+    "host": "receitaws.com.br",
+    "arquivos": 1
+   },
+   {
     "host": "server.arcgisonline.com",
     "arquivos": 1
    },
@@ -2316,11 +2319,11 @@
    "webhook"
   ],
   "realtime": [
-   "afdt-div-${empresaId}",
-   "audit-changes",
-   "comunicados-realtime",
+   "afdt-div-${empresaId}-${crypto.randomUUID()}",
+   "audit-changes-${crypto.randomUUID()}",
+   "comunicados-realtime-${crypto.randomUUID()}",
    "notif-toast-${empresaId}-${Math.random().toString(36).slice(2)}",
-   "notificacoes-realtime-page",
+   "notificacoes-realtime-page-${crypto.randomUUID()}",
    "ponto-changes-${empresaId}-${Math.random().toString(36).slice(2)}",
    "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
   ]
@@ -2345,11 +2348,11 @@
    },
    {
     "papel": "status",
-    "ocorrencias": 29
+    "ocorrencias": 28
    },
    {
     "papel": "admin",
-    "ocorrencias": 23
+    "ocorrencias": 22
    },
    {
     "papel": "user",
@@ -2377,7 +2380,7 @@
    },
    {
     "papel": "row",
-    "ocorrencias": 9
+    "ocorrencias": 8
    },
    {
     "papel": "rowgroup",
@@ -2516,10 +2519,6 @@
     "ocorrencias": 1
    },
    {
-    "papel": "super_admin",
-    "ocorrencias": 1
-   },
-   {
     "papel": "supervisor",
     "ocorrencias": 1
    }
@@ -2571,6 +2570,7 @@
    "/ciencia-medida/:token",
    "/contratacao",
    "/login",
+   "/redefinir-senha",
    "/verificar-contrato",
    "/verificar-contrato/:hash"
   ],

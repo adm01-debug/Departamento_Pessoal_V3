@@ -22,6 +22,8 @@
   "supabase/functions/_shared/arquivoPeriodo.ts",
   "supabase/functions/_shared/authz.test.ts",
   "supabase/functions/_shared/authz.ts",
+  "supabase/functions/_shared/bigint-arredondamento.test.ts",
+  "supabase/functions/_shared/bigint-arredondamento.ts",
   "supabase/functions/_shared/cache.ts",
   "supabase/functions/_shared/circuitBreaker.test.ts",
   "supabase/functions/_shared/circuitBreaker.ts",
@@ -34,6 +36,8 @@
   "supabase/functions/_shared/db-write.ts",
   "supabase/functions/_shared/duplicidade.test.ts",
   "supabase/functions/_shared/duplicidade.ts",
+  "supabase/functions/_shared/escape.test.ts",
+  "supabase/functions/_shared/escape.ts",
   "supabase/functions/_shared/folhaIntegrity.ts",
   "supabase/functions/_shared/idempotency.test.ts",
   "supabase/functions/_shared/idempotency.ts",
@@ -92,7 +96,7 @@
    "nome": "OCR",
    "entrada": "supabase/functions/OCR/index.ts",
    "arquivos": 2,
-   "linhas": 339,
+   "linhas": 344,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -252,7 +256,7 @@
    "nome": "alertas-dp",
    "entrada": "supabase/functions/alertas-dp/index.ts",
    "arquivos": 2,
-   "linhas": 546,
+   "linhas": 538,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -284,6 +288,7 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "escape.ts",
     "outboundDelivery.ts",
     "rateLimit.ts",
     "resendDelivery.ts",
@@ -574,8 +579,8 @@
   {
    "nome": "backup-automatico",
    "entrada": "supabase/functions/backup-automatico/index.ts",
-   "arquivos": 4,
-   "linhas": 493,
+   "arquivos": 5,
+   "linhas": 624,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -602,6 +607,7 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "integrityHash.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
@@ -611,7 +617,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "cache",
@@ -652,8 +658,8 @@
   {
    "nome": "calcular-13-salario",
    "entrada": "supabase/functions/calcular-13-salario/index.ts",
-   "arquivos": 3,
-   "linhas": 298,
+   "arquivos": 4,
+   "linhas": 395,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -673,6 +679,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "authz.ts",
+    "bigint-arredondamento.ts",
     "contract.ts",
     "csrf.ts",
     "inss.ts",
@@ -686,7 +693,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "calcular-ferias",
@@ -736,7 +743,7 @@
    "nome": "calcular-folha",
    "entrada": "supabase/functions/calcular-folha/index.ts",
    "arquivos": 2,
-   "linhas": 825,
+   "linhas": 848,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -793,7 +800,7 @@
    "nome": "calcular-provisoes",
    "entrada": "supabase/functions/calcular-provisoes/index.ts",
    "arquivos": 2,
-   "linhas": 397,
+   "linhas": 399,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -817,6 +824,7 @@
    "hosts_externos": [],
    "usa_shared": [
     "authz.ts",
+    "bigint-arredondamento.ts",
     "contract.ts",
     "csrf.ts",
     "db-write.ts",
@@ -956,7 +964,7 @@
    "nome": "consultarCNPJ",
    "entrada": "supabase/functions/consultarCNPJ/index.ts",
    "arquivos": 1,
-   "linhas": 89,
+   "linhas": 103,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -971,7 +979,8 @@
    "buckets": [],
    "chama_edges": [],
    "hosts_externos": [
-    "brasilapi.com.br"
+    "brasilapi.com.br",
+    "receitaws.com.br"
    ],
    "usa_shared": [
     "cache.ts",
@@ -994,7 +1003,7 @@
    "nome": "criptografia",
    "entrada": "supabase/functions/criptografia/index.ts",
    "arquivos": 1,
-   "linhas": 180,
+   "linhas": 188,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1101,8 +1110,8 @@
   {
    "nome": "distribuir-holerites",
    "entrada": "supabase/functions/distribuir-holerites/index.ts",
-   "arquivos": 4,
-   "linhas": 519,
+   "arquivos": 5,
+   "linhas": 599,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1137,7 +1146,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "emprestimo-consignado",
@@ -1183,7 +1192,7 @@
    "nome": "enviar-email-admissao",
    "entrada": "supabase/functions/enviar-email-admissao/index.ts",
    "arquivos": 2,
-   "linhas": 215,
+   "linhas": 207,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1209,6 +1218,7 @@
     "common.ts",
     "contract.ts",
     "csrf.ts",
+    "escape.ts",
     "outboundDelivery.ts",
     "rateLimit.ts",
     "sentry.ts"
@@ -1225,7 +1235,7 @@
    "nome": "enviar-esocial",
    "entrada": "supabase/functions/enviar-esocial/index.ts",
    "arquivos": 6,
-   "linhas": 584,
+   "linhas": 594,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -1264,7 +1274,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "enviar-relatorio",
@@ -1355,6 +1365,7 @@
     "sentry.ts"
    ],
    "chamada_pelo_front": [
+    "src/hooks/useExportacaoDados.ts",
     "src/services/edgeFunctionsService.ts"
    ],
    "chamada_por_edges": [],
@@ -1366,7 +1377,7 @@
    "nome": "external-db-bridge",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 7,
-   "linhas": 1581,
+   "linhas": 1600,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -1403,7 +1414,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "fechar-folha",
@@ -1492,7 +1503,7 @@
    "nome": "folha-metrics",
    "entrada": "supabase/functions/folha-metrics/index.ts",
    "arquivos": 2,
-   "linhas": 169,
+   "linhas": 231,
    "verify_jwt": true,
    "metodos": [
     "GET",
@@ -1615,7 +1626,7 @@
    "nome": "gerar-contrato-pdf",
    "entrada": "supabase/functions/gerar-contrato-pdf/index.ts",
    "arquivos": 1,
-   "linhas": 238,
+   "linhas": 234,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1641,6 +1652,7 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "escape.ts",
     "rateLimit.ts",
     "rpc-error-logging.ts",
     "sentry.ts"
@@ -1656,8 +1668,8 @@
   {
    "nome": "gerar-guias",
    "entrada": "supabase/functions/gerar-guias/index.ts",
-   "arquivos": 3,
-   "linhas": 439,
+   "arquivos": 4,
+   "linhas": 498,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1666,6 +1678,7 @@
    "tabelas": [
     "audit_log",
     "colaboradores",
+    "empresas",
     "folha_itens",
     "folhas_pagamento",
     "logs_integracoes"
@@ -1694,13 +1707,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "gerar-holerite",
    "entrada": "supabase/functions/gerar-holerite/index.ts",
-   "arquivos": 3,
-   "linhas": 198,
+   "arquivos": 4,
+   "linhas": 212,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1735,7 +1748,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 1
+   "testes": 2
   },
   {
    "nome": "gerar-ltcat-os",
@@ -1780,7 +1793,7 @@
    "nome": "gerar-medida-disciplinar-pdf",
    "entrada": "supabase/functions/gerar-medida-disciplinar-pdf/index.ts",
    "arquivos": 1,
-   "linhas": 246,
+   "linhas": 242,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1804,6 +1817,7 @@
     "authz.ts",
     "contract.ts",
     "csrf.ts",
+    "escape.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],
@@ -1895,7 +1909,7 @@
    "nome": "importacao",
    "entrada": "supabase/functions/importacao/index.ts",
    "arquivos": 2,
-   "linhas": 390,
+   "linhas": 398,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -1927,7 +1941,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 8
+   "testes": 9
   },
   {
    "nome": "ingest-ponto-rep",
@@ -1975,7 +1989,7 @@
    "nome": "integracao",
    "entrada": "supabase/functions/integracao/index.ts",
    "arquivos": 2,
-   "linhas": 187,
+   "linhas": 188,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2255,8 +2269,8 @@
   {
    "nome": "parse-afdt",
    "entrada": "supabase/functions/parse-afdt/index.ts",
-   "arquivos": 1,
-   "linhas": 215,
+   "arquivos": 2,
+   "linhas": 253,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2286,7 +2300,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "pix-lote",
@@ -2417,7 +2431,7 @@
    "nome": "processar-ponto",
    "entrada": "supabase/functions/processar-ponto/index.ts",
    "arquivos": 4,
-   "linhas": 801,
+   "linhas": 876,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2461,7 +2475,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "processar-ponto-offline",
@@ -2590,7 +2604,7 @@
    "nome": "relatorio",
    "entrada": "supabase/functions/relatorio/index.ts",
    "arquivos": 1,
-   "linhas": 312,
+   "linhas": 308,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2619,6 +2633,7 @@
    "usa_shared": [
     "contract.ts",
     "csrf.ts",
+    "escape.ts",
     "rateLimit.ts"
    ],
    "chamada_pelo_front": [],
@@ -2631,7 +2646,7 @@
    "nome": "sincronizar-bitrix",
    "entrada": "supabase/functions/sincronizar-bitrix/index.ts",
    "arquivos": 2,
-   "linhas": 288,
+   "linhas": 297,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",

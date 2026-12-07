@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1377,
+ "migrations": 1379,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
@@ -8600,7 +8600,13 @@
      "tipo": "permissive"
     }
    ],
-   "indices": [],
+   "indices": [
+    {
+     "nome": "uq_banco_horas_config_empresa",
+     "colunas": "empresa_id",
+     "unico": true
+    }
+   ],
    "fks": [
     "empresa_id->empresas"
    ],
@@ -24545,6 +24551,7 @@
     "calcular-provisoes",
     "gerar-aej",
     "gerar-afd",
+    "gerar-guias",
     "gerar-ltcat-os",
     "gerar-medida-disciplinar-pdf",
     "gerar-pgr"
@@ -28975,7 +28982,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "calcular-folha",
     "processar-ponto"
@@ -36861,7 +36868,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 2,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "processar-ponto"
    ],
@@ -55497,7 +55504,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [
     "update_solicitacoes_hora_extra_updated_at"
@@ -62465,7 +62472,7 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [
     "limpeza"
    ],

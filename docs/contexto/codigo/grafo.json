@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1751,
- "arestas": 7873,
+ "nos": 1776,
+ "arestas": 7979,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 442
+   "importado_por": 446
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,11 +14,11 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 319
+   "importado_por": 320
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 302
+   "importado_por": 306
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -26,31 +26,31 @@
   },
   {
    "arquivo": "src/components/ui/input.tsx",
-   "importado_por": 204
-  },
-  {
-   "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 181
+   "importado_por": 207
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 181
+   "importado_por": 185
   },
   {
-   "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 159
+   "arquivo": "src/components/ui/dialog.tsx",
+   "importado_por": 183
   },
   {
    "arquivo": "src/utils/safeError.ts",
-   "importado_por": 157
+   "importado_por": 169
+  },
+  {
+   "arquivo": "src/components/ui/select.tsx",
+   "importado_por": 160
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
-   "importado_por": 145
+   "importado_por": 148
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 136
+   "importado_por": 137
   },
   {
    "arquivo": "src/components/ui/table.tsx",
@@ -62,15 +62,15 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 106
+   "importado_por": 109
   },
   {
    "arquivo": "src/integrations/supabase/database.types.ts",
-   "importado_por": 93
+   "importado_por": 96
   },
   {
    "arquivo": "src/utils/dateLocal.ts",
-   "importado_por": 91
+   "importado_por": 96
   },
   {
    "arquivo": "src/components/PageTitle.tsx",
@@ -78,7 +78,7 @@
   },
   {
    "arquivo": "src/components/layout/index.ts",
-   "importado_por": 86
+   "importado_por": 85
   },
   {
    "arquivo": "supabase/functions/_shared/contract.ts",
@@ -90,23 +90,23 @@
   },
   {
    "arquivo": "src/hooks/index.ts",
-   "importado_por": 66
+   "importado_por": 65
   },
   {
    "arquivo": "src/services/loggerService.ts",
+   "importado_por": 64
+  },
+  {
+   "arquivo": "src/components/ui/confirm-dialog.tsx",
    "importado_por": 63
+  },
+  {
+   "arquivo": "src/components/ui/textarea.tsx",
+   "importado_por": 62
   },
   {
    "arquivo": "supabase/functions/_shared/csrf.ts",
    "importado_por": 62
-  },
-  {
-   "arquivo": "src/components/ui/confirm-dialog.tsx",
-   "importado_por": 61
-  },
-  {
-   "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 61
   },
   {
    "arquivo": "supabase/functions/_shared/sentry.ts",
@@ -166,27 +166,13 @@
   }
  ],
  "ciclos": {
-  "total": 4,
+  "total": 2,
   "maiores": [
    {
     "tamanho": 2,
     "arquivos": [
      "src/components/dashboard/ResumoOperacionalCard.tsx",
      "src/pages/DashboardPage.tsx"
-    ]
-   },
-   {
-    "tamanho": 2,
-    "arquivos": [
-     "src/components/layout/MainLayout.tsx",
-     "src/components/layout/index.ts"
-    ]
-   },
-   {
-    "tamanho": 2,
-    "arquivos": [
-     "src/components/workflows/NodeInspector.tsx",
-     "src/components/workflows/WorkflowDesigner.tsx"
     ]
    },
    {
@@ -271,7 +257,6 @@
   "supabase/functions/calcular-folha/config.ts",
   "supabase/functions/calcular-rescisao/config.ts",
   "supabase/functions/enviar-esocial/config.ts",
-  "supabase/functions/enviar-esocial/s2299.ts",
   "supabase/functions/enviar-esocial/signer.ts",
   "supabase/functions/enviar-relatorio/config.ts",
   "supabase/functions/external-db-bridge/debug-test.ts",
@@ -302,14 +287,14 @@
    "importado_por": 57
   },
   {
+   "modulo": "utils",
+   "depende_de": 5,
+   "importado_por": 53
+  },
+  {
    "modulo": "services",
    "depende_de": 12,
    "importado_por": 45
-  },
-  {
-   "modulo": "utils",
-   "depende_de": 5,
-   "importado_por": 52
   },
   {
    "modulo": "hooks",

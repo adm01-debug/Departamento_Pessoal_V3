@@ -1571,7 +1571,7 @@
   {
    "arquivo": "scripts/audit-rls-pii.mjs",
    "descricao": "* Gate de regressão de RLS: políticas sobre tabelas com PII precisam",
-   "linhas": 317,
+   "linhas": 344,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -1588,7 +1588,7 @@
   {
    "arquivo": "scripts/audit-rls-tenant-open.mjs",
    "descricao": "* Gate de regressão: política PERMISSIVA irrestrita sobre tabela multi-tenant.",
-   "linhas": 303,
+   "linhas": 327,
    "env": [
     "DATABASE_URL",
     "PGHOST",

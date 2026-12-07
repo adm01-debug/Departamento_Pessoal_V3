@@ -2,8 +2,8 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "resumo": {
-  "urls": 117,
-  "rotas_http_backend": 17,
+  "urls": 118,
+  "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "lazy": 108
@@ -139,7 +139,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 76
+   "arquivos_puxados": 78
   },
   {
    "protegida": true,
@@ -325,7 +325,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 80
+   "arquivos_puxados": 82
   },
   {
    "protegida": true,
@@ -458,7 +458,7 @@
    ],
    "edges": [],
    "canais_realtime": [
-    "afdt-div-${empresaId}"
+    "afdt-div-${empresaId}-${crypto.randomUUID()}"
    ],
    "flags": [],
    "papeis": [
@@ -641,7 +641,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 86
+   "arquivos_puxados": 88
   },
   {
    "protegida": true,
@@ -891,7 +891,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 93
   },
   {
    "protegida": true,
@@ -1007,7 +1007,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 47
+   "arquivos_puxados": 48
   },
   {
    "protegida": true,
@@ -1797,7 +1797,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 286
+   "arquivos_puxados": 288
   },
   {
    "protegida": true,
@@ -1829,6 +1829,7 @@
     "useEmpresas",
     "useGrupo",
     "useGuidedTour",
+    "useId",
     "useLocation",
     "useMemo",
     "useMovimentoReduzido",
@@ -1948,7 +1949,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 125
+   "arquivos_puxados": 127
   },
   {
    "protegida": false,
@@ -2266,7 +2267,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 157
+   "arquivos_puxados": 159
   },
   {
    "protegida": true,
@@ -2399,7 +2400,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 86
   },
   {
    "protegida": true,
@@ -2538,7 +2539,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 97
   },
   {
    "protegida": true,
@@ -3171,7 +3172,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 340
+   "arquivos_puxados": 342
   },
   {
    "protegida": true,
@@ -3372,7 +3373,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 84
+   "arquivos_puxados": 86
   },
   {
    "protegida": true,
@@ -3407,6 +3408,7 @@
     "useAtualizarMedidaDisciplinar",
     "useAuth",
     "useBackGesture",
+    "useBancoHoras",
     "useBancoHorasConfig",
     "useBatidasPonto",
     "useBatidasPontoDia",
@@ -3582,6 +3584,7 @@
     "useAtualizarMedidaDisciplinar",
     "useAuth",
     "useBackGesture",
+    "useBancoHoras",
     "useBancoHorasConfig",
     "useBatidasPonto",
     "useBatidasPontoDia",
@@ -3962,7 +3965,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 268
+   "arquivos_puxados": 273
   },
   {
    "protegida": true,
@@ -4247,7 +4250,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 183
+   "arquivos_puxados": 185
   },
   {
    "protegida": true,
@@ -4276,6 +4279,7 @@
     "useEmpresas",
     "useGrupo",
     "useGuidedTour",
+    "useId",
     "useLocation",
     "useMemo",
     "useMutation",
@@ -4382,7 +4386,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 97
   },
   {
    "protegida": true,
@@ -4411,6 +4415,7 @@
     "useEmpresas",
     "useGrupo",
     "useGuidedTour",
+    "useId",
     "useLocation",
     "useMemo",
     "useMutation",
@@ -4517,7 +4522,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 97
   },
   {
    "protegida": true,
@@ -4546,6 +4551,7 @@
     "useEmpresas",
     "useGrupo",
     "useGuidedTour",
+    "useId",
     "useLocation",
     "useMemo",
     "useMovimentoReduzido",
@@ -4660,7 +4666,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 95
+   "arquivos_puxados": 97
   },
   {
    "protegida": true,
@@ -5242,7 +5248,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 232
+   "arquivos_puxados": 234
   },
   {
    "protegida": true,
@@ -5377,7 +5383,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 105
+   "arquivos_puxados": 107
   },
   {
    "protegida": true,
@@ -5531,7 +5537,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 99
+   "arquivos_puxados": 101
   },
   {
    "protegida": true,
@@ -6113,7 +6119,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 235
+   "arquivos_puxados": 237
   },
   {
    "protegida": false,
@@ -6302,7 +6308,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 125
   },
   {
    "protegida": true,
@@ -6964,7 +6970,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 373
+   "arquivos_puxados": 375
   },
   {
    "protegida": true,
@@ -7087,6 +7093,7 @@
     "useHistoricoSalarial",
     "useHoleritesColaborador",
     "useHorasExtras",
+    "useId",
     "useIdentidadesGenero",
     "useIncidentesColaborador",
     "useIsMobile",
@@ -7552,7 +7559,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 248
+   "arquivos_puxados": 250
   },
   {
    "protegida": true,
@@ -7675,6 +7682,7 @@
     "useHistoricoSalarial",
     "useHoleritesColaborador",
     "useHorasExtras",
+    "useId",
     "useIdentidadesGenero",
     "useIncidentesColaborador",
     "useIsMobile",
@@ -8140,7 +8148,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 248
+   "arquivos_puxados": 250
   },
   {
    "protegida": true,
@@ -8707,7 +8715,7 @@
     "whatsapp-send"
    ],
    "canais_realtime": [
-    "comunicados-realtime",
+    "comunicados-realtime-${crypto.randomUUID()}",
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
    ],
    "flags": [],
@@ -8723,7 +8731,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 238
+   "arquivos_puxados": 240
   },
   {
    "protegida": true,
@@ -8845,6 +8853,7 @@
     "useHistoricoSalarial",
     "useHoleritesColaborador",
     "useHorasExtras",
+    "useId",
     "useIdentidadesGenero",
     "useIncidentesColaborador",
     "useIsMobile",
@@ -9359,7 +9368,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 269
+   "arquivos_puxados": 271
   },
   {
    "protegida": true,
@@ -9674,7 +9683,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 160
+   "arquivos_puxados": 162
   },
   {
    "protegida": true,
@@ -10259,7 +10268,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 237
+   "arquivos_puxados": 239
   },
   {
    "protegida": false,
@@ -10980,7 +10989,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 235
+   "arquivos_puxados": 237
   },
   {
    "protegida": true,
@@ -11101,6 +11110,7 @@
     "useHistoricoSalarial",
     "useHoleritesColaborador",
     "useHorasExtras",
+    "useId",
     "useIdentidadesGenero",
     "useIncidentesColaborador",
     "useIsMobile",
@@ -11566,7 +11576,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 241
+   "arquivos_puxados": 243
   },
   {
    "protegida": true,
@@ -11755,7 +11765,7 @@
     "rh",
     "user"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 110
   },
   {
    "protegida": true,
@@ -11983,7 +11993,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 163
+   "arquivos_puxados": 164
   },
   {
    "protegida": true,
@@ -12120,7 +12130,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 104
+   "arquivos_puxados": 106
   },
   {
    "protegida": true,
@@ -12706,7 +12716,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 247
+   "arquivos_puxados": 249
   },
   {
    "protegida": true,
@@ -12884,7 +12894,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 156
+   "arquivos_puxados": 159
   },
   {
    "protegida": true,
@@ -13005,6 +13015,7 @@
     "useHistoricoSalarial",
     "useHoleritesColaborador",
     "useHorasExtras",
+    "useId",
     "useIdentidadesGenero",
     "useIncidentesColaborador",
     "useIsMobile",
@@ -13466,7 +13477,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 238
+   "arquivos_puxados": 240
   },
   {
    "protegida": true,
@@ -13710,7 +13721,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 169
+   "arquivos_puxados": 171
   },
   {
    "protegida": true,
@@ -13845,7 +13856,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 98
+   "arquivos_puxados": 100
   },
   {
    "protegida": true,
@@ -13874,6 +13885,7 @@
     "useFormGuard",
     "useGrupo",
     "useGuidedTour",
+    "useId",
     "useLocation",
     "useMemo",
     "useMutation",
@@ -14092,7 +14104,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 191
+   "arquivos_puxados": 193
   },
   {
    "protegida": true,
@@ -14121,6 +14133,7 @@
     "useFormGuard",
     "useGrupo",
     "useGuidedTour",
+    "useId",
     "useLocation",
     "useMemo",
     "useMutation",
@@ -14339,7 +14352,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 191
+   "arquivos_puxados": 193
   },
   {
    "protegida": true,
@@ -14921,7 +14934,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 243
+   "arquivos_puxados": 245
   },
   {
    "protegida": true,
@@ -15504,7 +15517,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 235
+   "arquivos_puxados": 237
   },
   {
    "protegida": true,
@@ -15533,6 +15546,7 @@
     "useEmpresas",
     "useGrupo",
     "useGuidedTour",
+    "useId",
     "useLocation",
     "useMemo",
     "useMutation",
@@ -15651,7 +15665,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 128
+   "arquivos_puxados": 130
   },
   {
    "protegida": true,
@@ -16234,7 +16248,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 242
+   "arquivos_puxados": 244
   },
   {
    "protegida": true,
@@ -16816,7 +16830,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 237
+   "arquivos_puxados": 239
   },
   {
    "protegida": true,
@@ -16949,7 +16963,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 91
   },
   {
    "protegida": true,
@@ -17559,7 +17573,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 281
+   "arquivos_puxados": 284
   },
   {
    "protegida": true,
@@ -17637,7 +17651,7 @@
     "rh",
     "user"
    ],
-   "arquivos_puxados": 60
+   "arquivos_puxados": 61
   },
   {
    "protegida": true,
@@ -17665,6 +17679,7 @@
     "useEmpresas",
     "useGrupo",
     "useGuidedTour",
+    "useId",
     "useLocation",
     "useMemo",
     "useMutation",
@@ -17877,7 +17892,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 164
+   "arquivos_puxados": 166
   },
   {
    "protegida": true,
@@ -17980,6 +17995,7 @@
     "push_subscriptions",
     "registros_ponto",
     "rubricas_folha",
+    "solicitacoes_hora_extra",
     "v_colaboradores_pii_projetada",
     "vales_alimentacao",
     "vales_transporte",
@@ -18047,7 +18063,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 129
+   "arquivos_puxados": 135
   },
   {
    "protegida": true,
@@ -18656,7 +18672,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 284
+   "arquivos_puxados": 293
   },
   {
    "protegida": true,
@@ -18790,7 +18806,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 90
   },
   {
    "protegida": true,
@@ -18923,7 +18939,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 85
   },
   {
    "protegida": true,
@@ -19062,7 +19078,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 91
+   "arquivos_puxados": 94
   },
   {
    "protegida": true,
@@ -19202,7 +19218,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 123
+   "arquivos_puxados": 126
   },
   {
    "protegida": true,
@@ -19337,7 +19353,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 90
+   "arquivos_puxados": 92
   },
   {
    "protegida": true,
@@ -19472,7 +19488,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 83
+   "arquivos_puxados": 85
   },
   {
    "protegida": true,
@@ -19682,7 +19698,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 115
   },
   {
    "protegida": true,
@@ -19699,76 +19715,22 @@
    "definida_em": "src/App.tsx",
    "redireciona": null,
    "hooks": [
-    "useASOs",
-    "useAdmissaoWorkflow",
-    "useAdmissoes",
-    "useAfastamentos",
-    "useAfastamentosRecentes",
-    "useAnotacoes",
-    "useAssinaturaDigital",
-    "useAtualizarCentroCusto",
-    "useAtualizarContaBancaria",
-    "useAtualizarContatoEmergencia",
-    "useAtualizarDependente",
     "useAtualizarEpi",
     "useAtualizarFalta",
-    "useAtualizarFeriasAprovacao",
-    "useAtualizarFormacao",
     "useAtualizarMedidaDisciplinar",
     "useAuth",
     "useBackGesture",
     "useBancoHorasConfig",
     "useBatidasPonto",
     "useBatidasPontoDia",
-    "useBeneficios",
-    "useBeneficiosColaborador",
-    "useBlocker",
-    "useBreakpoint",
     "useCallback",
-    "useCamposCustomizados",
-    "useCargos",
-    "useCatColaborador",
-    "useCentrosCusto",
-    "useCertificadosColaborador",
-    "useColaboradores",
-    "useCompetenciasColaborador",
-    "useConfiguracoesIntervalo",
-    "useContasBancarias",
-    "useContatosEmergencia",
     "useContext",
-    "useContratacaoDigital",
-    "useContratos",
-    "useCriarASO",
-    "useCriarAnotacao",
-    "useCriarCentroCusto",
-    "useCriarContaBancaria",
-    "useCriarContatoEmergencia",
-    "useCriarDependente",
-    "useCriarDocumentoPessoal",
     "useCriarEpi",
     "useCriarEpiEntrega",
     "useCriarFalta",
-    "useCriarFeriasAprovacao",
-    "useCriarFeriasArquivo",
-    "useCriarFeriasColetivas",
-    "useCriarFormacao",
     "useCriarMedidaDisciplinar",
-    "useCriarRegistroSalarial",
-    "useCriarWebhook",
-    "useDadosEstagiario",
-    "useDadosEstrangeiro",
     "useDebounce",
-    "useDeficiencia",
-    "useDepartamentos",
-    "useDependentes",
-    "useDependentesBeneficios",
-    "useDesligamentos",
-    "useDesvincularDependenteBeneficio",
     "useDevolverEpi",
-    "useDocumentos",
-    "useDocumentosAfastamento",
-    "useDocumentosPessoais",
-    "useESocial",
     "useEffect",
     "useEmpresa",
     "useEmpresaStore",
@@ -19776,416 +19738,116 @@
     "useEpis",
     "useEpisEntregas",
     "useEpisEntregasColaborador",
-    "useEtnias",
-    "useExcelExport",
-    "useExcluirAnotacao",
-    "useExcluirCentroCusto",
-    "useExcluirContaBancaria",
-    "useExcluirContatoEmergencia",
-    "useExcluirDependente",
-    "useExcluirDocumentoPessoal",
     "useExcluirEpi",
     "useExcluirFalta",
-    "useExcluirFormacao",
     "useFaltas",
     "useFaltasColaborador",
-    "useFeedbacksColaborador",
-    "useFerias",
-    "useFeriasAprovacoes",
-    "useFeriasArquivos",
-    "useFeriasColetivas",
-    "useFeriasResumoColaborador",
-    "useFolha",
-    "useFormacoes",
     "useGrupo",
     "useGuidedTour",
-    "useHistoricoContratos",
-    "useHistoricoSalarial",
-    "useHoleritesColaborador",
-    "useHorasExtras",
-    "useIdentidadesGenero",
-    "useIncidentesColaborador",
-    "useIsMobile",
     "useJornadaHorarios",
-    "useLocaisTrabalho",
+    "useJornadas",
     "useLocation",
-    "useMediaQuery",
     "useMedidasDisciplinares",
     "useMedidasDisciplinaresColaborador",
     "useMemo",
-    "useMetasColaborador",
     "useMutation",
     "useNavigate",
-    "useNavigationGuard",
     "useNotificacoes",
     "useNotification",
-    "useNow",
     "useOnMount",
-    "useOnboardingColaborador",
-    "usePDFExport",
-    "usePDIsColaborador",
     "usePWA",
-    "usePeriodoExperiencia",
-    "usePeriodosAquisitivos",
     "usePiiMask",
-    "usePonto",
-    "usePontoOffline",
-    "usePontosAbertos",
-    "usePrefersDarkMode",
-    "usePrefersReducedMotion",
-    "useProrrogacoesAfastamento",
     "useQuery",
     "useQueryClient",
-    "useRecontratarColaborador",
     "useReducedMotion",
     "useRef",
     "useRegistrarBatida",
     "useRegistrosPontoSemana",
-    "useResultQuery",
-    "useRiscosColaborador",
     "useSaldoBancoHoras",
     "useSalvarBancoHorasConfig",
-    "useSalvarDadosEstagiario",
-    "useSalvarDadosEstrangeiro",
-    "useSalvarDeficiencia",
     "useSalvarGradeHorarios",
-    "useSalvarPeriodoExperiencia",
-    "useSalvarValorCampoCustomizado",
-    "useServerValidation",
     "useState",
     "useSystemHealth",
     "useTheme",
-    "useTimes",
-    "useTiposAdmissao",
-    "useTiposEstabilidade",
-    "useToast",
-    "useTranslation",
-    "useTreinamentosColaborador",
-    "useValeTransporte",
-    "useValoresCamposCustomizados",
-    "useVincularDependenteBeneficio",
-    "useVinculosColaborador",
-    "useVinculosResumo",
-    "useWebhookLogs",
-    "useWebhooks",
-    "useWebhooksAvancados"
+    "useTranslation"
    ],
    "hooks_locais": [
-    "useASOs",
-    "useAdmissaoWorkflow",
-    "useAdmissoes",
-    "useAfastamentos",
-    "useAfastamentosRecentes",
-    "useAnotacoes",
-    "useAssinaturaDigital",
-    "useAtualizarCentroCusto",
-    "useAtualizarContaBancaria",
-    "useAtualizarContatoEmergencia",
-    "useAtualizarDependente",
     "useAtualizarEpi",
     "useAtualizarFalta",
-    "useAtualizarFeriasAprovacao",
-    "useAtualizarFormacao",
     "useAtualizarMedidaDisciplinar",
     "useAuth",
     "useBackGesture",
     "useBancoHorasConfig",
     "useBatidasPonto",
     "useBatidasPontoDia",
-    "useBeneficios",
-    "useBeneficiosColaborador",
-    "useBreakpoint",
-    "useCamposCustomizados",
-    "useCargos",
-    "useCatColaborador",
-    "useCentrosCusto",
-    "useCertificadosColaborador",
-    "useColaboradores",
-    "useCompetenciasColaborador",
-    "useConfiguracoesIntervalo",
-    "useContasBancarias",
-    "useContatosEmergencia",
-    "useContratacaoDigital",
-    "useContratos",
-    "useCriarASO",
-    "useCriarAnotacao",
-    "useCriarCentroCusto",
-    "useCriarContaBancaria",
-    "useCriarContatoEmergencia",
-    "useCriarDependente",
-    "useCriarDocumentoPessoal",
     "useCriarEpi",
     "useCriarEpiEntrega",
     "useCriarFalta",
-    "useCriarFeriasAprovacao",
-    "useCriarFeriasArquivo",
-    "useCriarFeriasColetivas",
-    "useCriarFormacao",
     "useCriarMedidaDisciplinar",
-    "useCriarRegistroSalarial",
-    "useCriarWebhook",
-    "useDadosEstagiario",
-    "useDadosEstrangeiro",
     "useDebounce",
-    "useDeficiencia",
-    "useDepartamentos",
-    "useDependentes",
-    "useDependentesBeneficios",
-    "useDesligamentos",
-    "useDesvincularDependenteBeneficio",
     "useDevolverEpi",
-    "useDocumentos",
-    "useDocumentosAfastamento",
-    "useDocumentosPessoais",
-    "useESocial",
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
     "useEpis",
     "useEpisEntregas",
     "useEpisEntregasColaborador",
-    "useEtnias",
-    "useExcelExport",
-    "useExcluirAnotacao",
-    "useExcluirCentroCusto",
-    "useExcluirContaBancaria",
-    "useExcluirContatoEmergencia",
-    "useExcluirDependente",
-    "useExcluirDocumentoPessoal",
     "useExcluirEpi",
     "useExcluirFalta",
-    "useExcluirFormacao",
     "useFaltas",
     "useFaltasColaborador",
-    "useFeedbacksColaborador",
-    "useFerias",
-    "useFeriasAprovacoes",
-    "useFeriasArquivos",
-    "useFeriasColetivas",
-    "useFeriasResumoColaborador",
-    "useFolha",
-    "useFormacoes",
     "useGrupo",
     "useGuidedTour",
-    "useHistoricoContratos",
-    "useHistoricoSalarial",
-    "useHoleritesColaborador",
-    "useHorasExtras",
-    "useIdentidadesGenero",
-    "useIncidentesColaborador",
-    "useIsMobile",
     "useJornadaHorarios",
-    "useLocaisTrabalho",
-    "useMediaQuery",
+    "useJornadas",
     "useMedidasDisciplinares",
     "useMedidasDisciplinaresColaborador",
-    "useMetasColaborador",
-    "useNavigationGuard",
     "useNotificacoes",
     "useNotification",
-    "useNow",
     "useOnMount",
-    "useOnboardingColaborador",
-    "usePDFExport",
-    "usePDIsColaborador",
     "usePWA",
-    "usePeriodoExperiencia",
-    "usePeriodosAquisitivos",
     "usePiiMask",
-    "usePonto",
-    "usePontoOffline",
-    "usePontosAbertos",
-    "usePrefersDarkMode",
-    "usePrefersReducedMotion",
-    "useProrrogacoesAfastamento",
-    "useRecontratarColaborador",
     "useRegistrarBatida",
     "useRegistrosPontoSemana",
-    "useRiscosColaborador",
     "useSaldoBancoHoras",
     "useSalvarBancoHorasConfig",
-    "useSalvarDadosEstagiario",
-    "useSalvarDadosEstrangeiro",
-    "useSalvarDeficiencia",
     "useSalvarGradeHorarios",
-    "useSalvarPeriodoExperiencia",
-    "useSalvarValorCampoCustomizado",
-    "useServerValidation",
     "useSystemHealth",
     "useTheme",
-    "useTimes",
-    "useTiposAdmissao",
-    "useTiposEstabilidade",
-    "useToast",
-    "useTranslation",
-    "useTreinamentosColaborador",
-    "useValeTransporte",
-    "useValoresCamposCustomizados",
-    "useVincularDependenteBeneficio",
-    "useVinculosColaborador",
-    "useVinculosResumo",
-    "useWebhookLogs",
-    "useWebhooks",
-    "useWebhooksAvancados"
+    "useTranslation"
    ],
    "tabelas": [
-    "admissao_tokens",
-    "admissoes",
-    "afastamentos",
-    "anotacoes_colaborador",
-    "asos",
-    "auditoria",
     "banco_horas",
     "banco_horas_config",
     "batidas_ponto",
-    "beneficiarios_plano",
-    "beneficios",
-    "beneficios_colaborador",
-    "campos_customizados",
-    "canal_etica",
-    "catalogo_cursos",
-    "centros_custo",
-    "certificados_digitais",
-    "ciclos_avaliacao",
-    "cid10",
-    "cnab_configuracoes",
-    "cnab_itens",
-    "cnab_remessas",
     "colaboradores",
-    "competencias_config",
-    "comunicados",
-    "comunicados_leituras",
-    "config_afastamentos",
-    "configuracoes_esocial",
-    "configuracoes_intervalo",
     "configuracoes_ponto",
-    "contas_bancarias",
-    "contatos_emergencia",
-    "contratos",
-    "controle_acesso",
-    "dados_estagiario",
-    "dados_estrangeiro",
-    "deficiencias",
-    "dependentes",
-    "dependentes_beneficios",
-    "despesas",
-    "despesas_aprovacoes_log",
-    "documentos",
-    "documentos_afastamento",
-    "documentos_pessoais_arquivos",
     "empresas",
     "epis",
     "epis_entregas",
-    "escalas_trabalho",
-    "esocial_eventos",
-    "esocial_transmissao_logs",
-    "etnias",
     "faltas",
-    "feedbacks_360",
-    "feedbacks_360_aprovacoes_gestor",
-    "feedbacks_360_consolidacoes",
-    "feedbacks_360_validacoes_potencial",
     "ferias",
-    "ferias_aprovacoes",
-    "ferias_aprovacoes_log",
-    "ferias_arquivos",
-    "ferias_coletivas",
-    "ferias_solicitacoes",
-    "folha_itens",
-    "folhas_pagamento",
-    "formacoes_academicas",
-    "historico_cargo",
-    "historico_contratos",
-    "historico_ferias",
-    "historico_salarial",
-    "holerites",
-    "identidades_genero",
-    "inscricoes_cursos",
     "jornadas",
     "jornadas_horarios",
-    "lancamentos_contabeis",
-    "lgpd_consentimentos",
-    "lgpd_retencao_logs",
-    "lgpd_solicitacoes",
-    "linhas_transporte",
     "medidas_disciplinares",
     "medidas_disciplinares_contestacao_anexos",
     "medidas_disciplinares_integracao",
     "medidas_disciplinares_workflow_log",
-    "metas_okrs",
     "notificacoes",
-    "notificacoes_admissao",
-    "onboarding_colaborador",
-    "onboarding_kits",
-    "onboarding_tarefas",
-    "onboarding_template_tarefas",
-    "onboarding_templates",
-    "pdi_plano_desenvolvimento",
     "periodos_aquisitivos",
-    "periodos_experiencia",
     "periodos_ponto",
-    "pesquisas",
-    "pesquisas_perguntas",
-    "pesquisas_respostas",
-    "pix_itens",
-    "pix_lotes",
-    "plano_contas",
     "ponto_auditoria",
-    "pontos_abertos",
-    "profiles",
-    "prorrogacoes_afastamento",
-    "provisoes_mensais",
     "push_subscriptions",
-    "recargas_vale",
     "registros_ponto",
-    "solicitacoes_hora_extra",
-    "sst_cat",
-    "sst_exposicao_riscos",
-    "sst_incidentes",
-    "tarefas_onboarding",
-    "times",
-    "tipos_admissao",
-    "tipos_estabilidade",
-    "treinamento_certificados",
-    "treinamento_feedback",
-    "treinamento_instancias",
-    "treinamento_participantes",
-    "trilhas_aprendizado",
-    "trilhas_cursos",
-    "turnos",
     "v_colaboradores_pii_projetada",
-    "valores_campos_customizados",
-    "versao_banco",
-    "vw_feedbacks_360_versao",
-    "webhook_logs",
-    "webhooks_config",
-    "whatsapp_config",
-    "whatsapp_mensagens_logs",
-    "whatsapp_templates",
-    "workflows_definicoes",
-    "workflows_etapas",
-    "workflows_execucoes",
-    "workflows_historico"
+    "versao_banco"
    ],
    "rpcs": [
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
-    "aprovar_despesa",
-    "claim_admission_esocial_event",
-    "complete_admission_esocial_event",
-    "criar_feedback_seguro",
-    "decidir_aprovacao_gestor",
-    "editar_feedback_seguro",
-    "enviar_avaliacao_ao_gestor",
-    "fail_admission_esocial_event",
-    "finalizar_feedback",
-    "get_audit_trail",
-    "get_empresa_admin_ids",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
-    "listar_auditoria",
-    "listar_historico_feedback",
     "log_frontend_error",
     "medida_aprovar",
     "medida_arquivar",
@@ -20193,18 +19855,11 @@
     "medida_enviar_aprovacao",
     "medida_rejeitar",
     "medida_responder_contestacao",
-    "next_cnab_sequencial",
-    "pode_aprovar_colaborador",
-    "pode_gerir_avaliacoes",
-    "record_pii_access",
     "registrar_auditoria",
     "registrar_batida_ponto",
-    "rejeitar_despesa",
     "rpc_colaboradores_rh",
     "set_own_default_empresa",
-    "sugerir_proxima_medida",
-    "validar_potencial_avaliacao",
-    "whatsapp_config_publica"
+    "sugerir_proxima_medida"
    ],
    "edges": [
     "OCR",
@@ -20217,14 +19872,11 @@
     "cache",
     "calcular-ferias",
     "calcular-folha",
-    "calcular-provisoes",
     "calcular-rescisao",
     "cnab-remessa",
     "criptografia",
     "dctfweb",
     "emprestimo-consignado",
-    "enviar-email-admissao",
-    "enviar-esocial",
     "enviar-relatorio",
     "exportacao",
     "external-db-bridge",
@@ -20240,13 +19892,9 @@
     "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
-    "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix",
-    "upload-certificado",
-    "validar-biometria",
-    "whatsapp-config",
-    "whatsapp-send"
+    "validar-biometria"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -20264,7 +19912,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 235
+   "arquivos_puxados": 109
   },
   {
    "protegida": true,
@@ -20370,6 +20018,7 @@
     "useExcluirEpi",
     "useExcluirFalta",
     "useExcluirFormacao",
+    "useExportacaoDados",
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
@@ -20538,6 +20187,7 @@
     "useExcluirEpi",
     "useExcluirFalta",
     "useExcluirFormacao",
+    "useExportacaoDados",
     "useFaltas",
     "useFaltasColaborador",
     "useFeedbacksColaborador",
@@ -20849,7 +20499,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 242
+   "arquivos_puxados": 245
   },
   {
    "protegida": true,
@@ -20984,7 +20634,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 101
+   "arquivos_puxados": 103
   },
   {
    "protegida": false,
@@ -21618,7 +21268,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 234
+   "arquivos_puxados": 236
   },
   {
    "protegida": true,
@@ -22206,7 +21856,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 256
+   "arquivos_puxados": 258
   },
   {
    "protegida": true,
@@ -22327,6 +21977,7 @@
     "useHistoricoSalarial",
     "useHoleritesColaborador",
     "useHorasExtras",
+    "useId",
     "useIdentidadesGenero",
     "useIncidentesColaborador",
     "useIsMobile",
@@ -22792,7 +22443,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 236
+   "arquivos_puxados": 238
   },
   {
    "protegida": true,
@@ -22910,7 +22561,7 @@
     "sincronizar-bitrix"
    ],
    "canais_realtime": [
-    "notificacoes-realtime-page",
+    "notificacoes-realtime-page-${crypto.randomUUID()}",
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
    ],
    "flags": [],
@@ -22926,7 +22577,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 89
+   "arquivos_puxados": 91
   },
   {
    "protegida": true,
@@ -23514,7 +23165,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 246
+   "arquivos_puxados": 248
   },
   {
    "protegida": true,
@@ -23538,11 +23189,13 @@
     "useConcluirTarefa",
     "useContext",
     "useCriarKit",
+    "useCriarTarefaJornada",
     "useDebounce",
     "useEffect",
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
+    "useExcluirTarefaJornada",
     "useGrupo",
     "useGuidedTour",
     "useInView",
@@ -23573,10 +23226,12 @@
     "useBackGesture",
     "useConcluirTarefa",
     "useCriarKit",
+    "useCriarTarefaJornada",
     "useDebounce",
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
+    "useExcluirTarefaJornada",
     "useGrupo",
     "useGuidedTour",
     "useJornadas",
@@ -23664,7 +23319,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 109
+   "arquivos_puxados": 113
   },
   {
    "protegida": true,
@@ -23801,7 +23456,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 102
+   "arquivos_puxados": 105
   },
   {
    "protegida": true,
@@ -23936,7 +23591,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 85
+   "arquivos_puxados": 87
   },
   {
    "protegida": true,
@@ -24057,6 +23712,7 @@
     "useHistoricoSalarial",
     "useHoleritesColaborador",
     "useHorasExtras",
+    "useId",
     "useIdentidadesGenero",
     "useIncidentesColaborador",
     "useIsMobile",
@@ -24519,7 +24175,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 235
+   "arquivos_puxados": 237
   },
   {
    "protegida": true,
@@ -24654,7 +24310,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 90
   },
   {
    "protegida": true,
@@ -25238,7 +24894,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 251
+   "arquivos_puxados": 253
   },
   {
    "protegida": true,
@@ -25359,6 +25015,7 @@
     "useHistoricoSalarial",
     "useHoleritesColaborador",
     "useHorasExtras",
+    "useId",
     "useIdentidadesGenero",
     "useIncidentesColaborador",
     "useIsMobile",
@@ -25855,7 +25512,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 244
+   "arquivos_puxados": 246
   },
   {
    "protegida": true,
@@ -26455,7 +26112,7 @@
     "whatsapp-send"
    ],
    "canais_realtime": [
-    "audit-changes",
+    "audit-changes-${crypto.randomUUID()}",
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
    ],
    "flags": [],
@@ -26477,7 +26134,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 324
+   "arquivos_puxados": 326
   },
   {
    "protegida": true,
@@ -26800,7 +26457,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 185
+   "arquivos_puxados": 187
   },
   {
    "protegida": true,
@@ -27405,7 +27062,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 289
+   "arquivos_puxados": 291
   },
   {
    "protegida": true,
@@ -27538,7 +27195,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 91
   },
   {
    "protegida": true,
@@ -27673,7 +27330,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 88
+   "arquivos_puxados": 90
   },
   {
    "protegida": true,
@@ -27915,7 +27572,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 163
+   "arquivos_puxados": 165
   },
   {
    "protegida": true,
@@ -28524,7 +28181,36 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 301
+   "arquivos_puxados": 303
+  },
+  {
+   "protegida": false,
+   "wrappers": [],
+   "pai": null,
+   "indice": false,
+   "lazy": false,
+   "tipo": "tela",
+   "caminho": "/redefinir-senha",
+   "componente": "RedefinirSenhaPage",
+   "arquivo": "src/pages/RedefinirSenhaPage.tsx",
+   "definida_em": "src/App.tsx",
+   "redireciona": null,
+   "hooks": [
+    "useEffect",
+    "useNavigate",
+    "useReducedMotion",
+    "useState"
+   ],
+   "hooks_locais": [],
+   "tabelas": [],
+   "rpcs": [
+    "log_frontend_error"
+   ],
+   "edges": [],
+   "canais_realtime": [],
+   "flags": [],
+   "papeis": [],
+   "arquivos_puxados": 21
   },
   {
    "protegida": true,
@@ -28668,7 +28354,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 101
+   "arquivos_puxados": 104
   },
   {
    "protegida": true,
@@ -28789,6 +28475,7 @@
     "useHistoricoSalarial",
     "useHoleritesColaborador",
     "useHorasExtras",
+    "useId",
     "useIdentidadesGenero",
     "useIncidentesColaborador",
     "useIsMobile",
@@ -29251,7 +28938,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 236
+   "arquivos_puxados": 238
   },
   {
    "protegida": true,
@@ -29327,6 +29014,7 @@
     "push_subscriptions",
     "rate_limit_logs",
     "security_alerts",
+    "user_sessions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
    ],
@@ -29391,7 +29079,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 85
+   "arquivos_puxados": 87
   },
   {
    "protegida": true,
@@ -29512,6 +29200,7 @@
     "useHistoricoSalarial",
     "useHoleritesColaborador",
     "useHorasExtras",
+    "useId",
     "useIdentidadesGenero",
     "useIncidentesColaborador",
     "useIsMobile",
@@ -30008,7 +29697,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 244
+   "arquivos_puxados": 246
   },
   {
    "protegida": true,
@@ -30591,7 +30280,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 234
+   "arquivos_puxados": 236
   },
   {
    "protegida": true,
@@ -30745,7 +30434,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 120
+   "arquivos_puxados": 122
   },
   {
    "protegida": true,
@@ -31327,7 +31016,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 236
+   "arquivos_puxados": 238
   },
   {
    "protegida": true,
@@ -31924,7 +31613,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 309
+   "arquivos_puxados": 311
   },
   {
    "protegida": true,
@@ -32522,7 +32211,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 273
+   "arquivos_puxados": 275
   },
   {
    "protegida": true,
@@ -32657,7 +32346,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 92
+   "arquivos_puxados": 94
   },
   {
    "protegida": true,
@@ -32778,6 +32467,7 @@
     "useHistoricoSalarial",
     "useHoleritesColaborador",
     "useHorasExtras",
+    "useId",
     "useIdentidadesGenero",
     "useIncidentesColaborador",
     "useIsMobile",
@@ -33241,7 +32931,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 236
+   "arquivos_puxados": 238
   },
   {
    "protegida": false,
@@ -33890,7 +33580,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 243
+   "arquivos_puxados": 246
   }
  ],
  "rotas_http_backend": [
@@ -34246,6 +33936,27 @@
     "VITE_SUPABASE_PUBLISHABLE_KEY",
     "VITE_SUPABASE_URL"
    ]
+  },
+  {
+   "metodo": "GET",
+   "caminho": "c1|2026-03-02",
+   "arquivo": "src/services/__tests__/horasExtrasFolha.test.ts",
+   "tabelas": [],
+   "env": []
+  },
+  {
+   "metodo": "GET",
+   "caminho": "c1|2026-03-02",
+   "arquivo": "src/services/__tests__/horasExtrasFolha.test.ts",
+   "tabelas": [],
+   "env": []
+  },
+  {
+   "metodo": "GET",
+   "caminho": "c1|2026-03-02",
+   "arquivo": "src/services/__tests__/horasExtrasFolha.test.ts",
+   "tabelas": [],
+   "env": []
   }
  ],
  "vistas": [],

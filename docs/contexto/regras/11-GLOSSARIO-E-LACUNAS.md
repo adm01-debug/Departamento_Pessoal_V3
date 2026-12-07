@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `767288f8ba` · branch `main` · 2026-12-07 12:25 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `df54ae0df9` · branch `main` · 2026-12-07 12:52 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `password_policies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `password_reset_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| … +483 linhas — lista completa em `context.json` | | | |
+| … +485 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -362,8 +362,10 @@
 | status | valor `aprovado_parcial` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/folha/CNABDialog.tsx`<br>`compara:supabase/functions/pix-lote/index.ts` |
 | status | valor `sent` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/folha/FolhaESocialSync.tsx`<br>`compara:supabase/functions/distribuir-holerites/index.ts`<br>`compara:supabase/functions/whatsapp-send/index.ts`<br>`escreve:supabase/functions/_shared/outboundDelivery.ts` |
 | status | valor `healthy` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/settings/SystemHealthTab.tsx`<br>`escreve:src/components/settings/SystemHealthTab.tsx` |
+| status | valor `investigacao` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/sst/SSTIncidentesTab.tsx` |
 | status | valor `em_investigacao` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/components/sst/SSTIncidentesTab.tsx` |
 | status | valor `expirado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useAssinaturas.ts` |
+| status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useExecutiveDashboard.ts`<br>`compara:src/pages/AdminPontoDivergenciasPage.tsx`<br>`compara:supabase/functions/_shared/ssrf-guard.ts`<br>`compara:supabase/functions/healthcheck/index.ts` |
 | status | valor `efetivado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useProximosEventos.ts` |
 | status | valor `SUBSCRIBED` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRealTimeSubscription.ts` |
 | status | valor `CHANNEL_ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/hooks/useRealTimeSubscription.ts` |
@@ -375,14 +377,11 @@
 | status | valor `idle` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/AdminDiagnosticoMigracaoPage.tsx` |
 | status | valor `running` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/AdminDiagnosticoMigracaoPage.tsx`<br>`escreve:src/pages/AdminDiagnosticoMigracaoPage.tsx` |
 | status | valor `fail` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/AdminDiagnosticoMigracaoPage.tsx`<br>`escreve:src/pages/AdminDiagnosticoMigracaoPage.tsx` |
-| status | valor `fulfilled` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/AdminPontoDivergenciasPage.tsx`<br>`compara:supabase/functions/_shared/ssrf-guard.ts`<br>`compara:supabase/functions/healthcheck/index.ts`<br>`compara:supabase/functions/metricas/index.ts` |
 | status | valor `aguardando_inss` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/AfastamentosPage.tsx`<br>`compara:src/services/afastamentoService.ts`<br>`escreve:src/pages/AfastamentosPage.tsx` |
 | status | valor `uploading` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ContratacaoPage.tsx`<br>`escreve:src/pages/ContratacaoPage.tsx` |
 | status | valor `Enviados` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/DashboardPage.tsx` |
 | status | valor `Pendentes` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/DashboardPage.tsx` |
 | status | valor `Rejeitados` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/DashboardPage.tsx` |
-| status | valor `descontada` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/FaltasPage.tsx` |
-| status | valor `registrada` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/FaltasPage.tsx` |
 | status | valor `duplicado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ImportacaoPage.tsx` |
 | status | valor `configurando` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/IntegracoesPage.tsx` |
 | status | valor `gerada` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/ObrigacoesFiscaisPage.tsx`<br>`escreve:supabase/functions/dctfweb/index.ts`<br>`filtra:supabase/functions/gerar-guias/index.ts` |
@@ -391,12 +390,12 @@
 | status | valor `PROCESSANDO` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ProvisoesPage.tsx`<br>`escreve:supabase/functions/calcular-provisoes/index.ts` |
 | status | valor `desabilitado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/services/whatsappService.ts` |
 | status | valor `number` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/_shared/trainingImages/pipeline.ts` |
+| status | valor `ERROR` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/consultarCNPJ/index.ts` |
 | status | valor `simulado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/enviar-esocial/index.ts` |
 | status | valor `very_slow` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/external-db-bridge/index.ts` |
 | status | valor `nao_implementado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/integracao/index.ts`<br>`escreve:supabase/functions/integracao/sync_093_test.ts` |
 | status | valor `received` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/integracao/sync_093_test.ts`<br>`escreve:supabase/functions/webhook/index.ts` |
 | status | valor `sem_registro` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:supabase/functions/processar-ponto/index.ts`<br>`escreve:supabase/functions/processar-ponto/index.ts` |
-| status | valor `Ativo` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/sincronizar-bitrix/index.ts` |
 | status | valor `active` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook/contract_test.ts` |
 | status | valor `recebido_nao_processado` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/webhook/index.ts` |
 | status | valor `Etapa` para `etapa` usado no código não existe em nenhum enum do banco/TS | `escreve:src/components/desligamentos/trilhaDerivacoes.ts` |
@@ -647,7 +646,8 @@
 | segurança | função `solicitar_adiantamento_13_ferias` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sst_cat_dashboard` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sst_dashboard_sla` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +57 linhas — lista completa em `context.json` | | |
+| segurança | função `sst_extintores_dashboard` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
+| … +56 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
