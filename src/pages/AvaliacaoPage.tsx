@@ -904,21 +904,24 @@ export default function AvaliacaoPage() {
   }, [feedbacks, cicloSelecionado?.id]);
 
   const { data: autorizacoesAprovacao = {} } = useQuery<Record<string, boolean>>({
-    queryKey: ['pode_aprovar_colaborador', empresaAtual?.id, cicloSelecionado?.id, colaboradoresReaisAprovacao],
-    queryFn: async () => {
-      const pares = await Promise.all(
-        colaboradoresReaisAprovacao.map(async (id) => {
-          const permitido = await avaliacaoService.podeAprovarColaborador(id);
-          return [id, permitido] as const;
-        })
-      );
-      return Object.fromEntries(pares);
-    },
+    // A chave usa a lista ORDENADA e sem duplicatas: antes era o array cru, que
+    // mudava de identidade a cada render e descartava o cache inteiro.
+    queryKey: [
+      'pode_aprovar_colaborador',
+      empresaAtual?.id,
+      cicloSelecionado?.id,
+      colaboradoresReaisAprovacao.join(','),
+    ],
+    // Uma RPC para todos os avaliados (etapa 248/HK-06). Antes eram N chamadas.
+    queryFn: () => avaliacaoService.listarAprovacoesEmLote(colaboradoresReaisAprovacao),
     enabled: !!empresaAtual?.id && colaboradoresReaisAprovacao.length > 0,
     retry: false,
-    staleTime: 30_000,
-    // Expiração/revogação da exceção reflete sem F5 (e a RPC revalida na gravação).
-    refetchInterval: 30_000,
+    // 5 min: permissão de aprovação não muda a cada 30 s. O polling era o que
+    // multiplicava o custo (N chamadas × 120 vezes/hora por aba aberta).
+    staleTime: 5 * 60_000,
+    // Revogação passa a refletir no foco da aba, não em relógio. A RPC de
+    // decisão continua revalidando no momento da gravação.
+    refetchOnWindowFocus: true,
   });
 
   /* ── VÍNCULOS PARA A APROVAÇÃO (`id`, `user_id`, `supervisor_id`) ──────────
