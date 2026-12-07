@@ -10,6 +10,22 @@ project_id = "frjbfeamybqsejlvmqbl"
 # Ligar SÓ depois da etapa 306 (chamadas máquina-a-máquina com autenticação
 # própria). O front emite o par cookie x header por `src/lib/csrf.ts`.
 
+# ── DP_ENV e EXTRA_ALLOWED_* (CORS das Edge Functions) ───────────────────────
+# Etapa 057 do docs/qa/04-PLANO.md. Sinal POSITIVO de ambiente local em
+# `_shared/contract.ts` e `_shared/csrf.ts`: `DP_ENV=local` (ou URL do Supabase
+# em localhost/127.0.0.1, ou SUPABASE_ENV=local). Nenhuma outra variável liga o
+# modo local — antes bastava DEFINIR `EXTRA_ALLOWED_LOCAL_PORTS` para o CORS
+# inteiro aceitar `http://localhost:<porta>`.
+#
+# PROIBIDAS EM PRODUÇÃO (as duas):
+#   EXTRA_ALLOWED_LOCAL_PORTS  — em produção não tem uso; só escolhe portas.
+#   EXTRA_ALLOWED_ORIGINS      — em produção é ignorada pelo código; definir a
+#                                variável não amplia a allowlist, e deixá-la lá
+#                                só cria a falsa impressão de que ampliou.
+# A allowlist de produção é fechada e vive no código
+# (`ALLOWED_ORIGINS`, origem canônica da Vercel).
+# O gate `scripts/audit-security-config.mjs` seção 8 reprova a volta do furo.
+
 # ── verify_jwt ───────────────────────────────────────────────────────────────
 # PLANO_100 · E-029/E-031. Regra: deny-by-default — toda função NÃO listada
 # aqui exige JWT válido no gateway (default do Supabase). Apenas endpoints
