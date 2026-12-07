@@ -97,11 +97,13 @@ SELECT coalesce(jsonb_agg(jsonb_build_object(
   LEFT JOIN colunas co ON co.oid = b.oid;
 
 -- @secao cron_jobs
--- O pg_cron protege cron.job com RLS (username = current_user): um papel sem BYPASSRLS que nao
--- e dono dos jobs ve lista vazia sem erro. `visivel` diz se a lista e confiavel.
+-- Fonte e auditoria_ci.cron_jobs (migration 20261207120000), NAO cron.job: a tabela da extensao
+-- tem RLS `username = CURRENT_USER` e o ci_auditor nao e dono de nenhum job, entao lia 0 linhas
+-- sem erro -- "nenhum job" e "nao consigo ver" chegavam iguais ao inventario. A view roda com os
+-- privilegios do dono (BYPASSRLS) e entrega a lista completa; sem ela, esta secao falha e o
+-- inventario registra coleta_parcial em vez de gravar zero.
 SELECT jsonb_build_object(
-  'visivel', NOT (SELECT c.relrowsecurity FROM pg_class c WHERE c.oid = 'cron.job'::regclass)
-             OR (SELECT rolbypassrls OR rolsuper FROM pg_roles WHERE rolname = current_user),
+  'visivel', true,
   'config', (SELECT jsonb_object_agg(name, setting ORDER BY name) FROM pg_settings
               WHERE name IN ('cron.use_background_workers', 'cron.max_running_jobs', 'max_worker_processes')),
   'jobs', (
@@ -109,18 +111,17 @@ SELECT jsonb_build_object(
              'nome', j.jobname,
              'agenda', j.schedule,
              'ativo', j.active,
-             'chama', (SELECT coalesce(jsonb_agg(DISTINCT m[1] ORDER BY m[1]), '[]'::jsonb)
-                         FROM regexp_matches(j.command, '((?:public|net|cron)\.[a-z_0-9]+)\s*\(', 'g') AS m)
+             'chama', j.funcoes
            ) ORDER BY j.jobname), '[]'::jsonb)
-      FROM cron.job j
+      FROM auditoria_ci.cron_jobs j
   )
 ) AS j;
 
 -- @secao cron_execucoes
--- Exige SELECT em cron.job_run_details (o ci_auditor hoje nao tem: a secao sai null).
+-- Le auditoria_ci.cron_job_run_details pelo mesmo motivo da secao acima (RLS do pg_cron).
 WITH execucoes AS (
-  SELECT d.jobid, d.status, d.return_message, d.start_time, d.end_time
-    FROM cron.job_run_details d WHERE d.start_time > now() - interval '7 days'
+  SELECT d.jobid, d.status, d.start_time, d.end_time
+    FROM auditoria_ci.cron_job_run_details d WHERE d.start_time > now() - interval '7 days'
 ),
 por_job AS (
   SELECT e.jobid,
@@ -150,7 +151,7 @@ SELECT jsonb_build_object(
              'ultima_falha', to_char(pj.ultima_falha AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"'),
              'duracao_max_s_7d', pj.duracao_max_s_7d
            ) ORDER BY j.jobname), '[]'::jsonb)
-      FROM cron.job j LEFT JOIN por_job pj ON pj.jobid = j.jobid
+      FROM auditoria_ci.cron_jobs j LEFT JOIN por_job pj ON pj.jobid = j.jobid
   ),
   -- Hora com mais da metade das execucoes falhando: o cron ficou parado naquela hora.
   'horas_paradas_7d', (
@@ -160,8 +161,8 @@ SELECT jsonb_build_object(
       FROM por_hora h WHERE h.falhas * 2 > h.execucoes
   ),
   'historico', jsonb_build_object(
-    'linhas', (SELECT count(*) FROM cron.job_run_details),
-    'mais_de_7_dias', (SELECT count(*) FROM cron.job_run_details WHERE start_time <= now() - interval '7 days'),
+    'linhas', (SELECT count(*) FROM auditoria_ci.cron_job_run_details),
+    'mais_de_7_dias', (SELECT count(*) FROM auditoria_ci.cron_job_run_details WHERE start_time <= now() - interval '7 days'),
     'bytes', pg_total_relation_size('cron.job_run_details')
   )
 ) AS j;
