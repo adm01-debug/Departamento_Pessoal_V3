@@ -441,18 +441,50 @@ export const edgeFunctionsService = {
       },
     }),
 
-  /** Processa ponto do período — retry com idempotência. */
+  /** Processa ponto do período — retry com idempotência.
+   *  O lote é fatiado pela edge (etapa 239): cada invocação processa no máximo
+   *  `fatia` pares dia × colaborador e devolve `proximo`. Repetimos até
+   *  `concluido: true` — antes, uma empresa grande estourava o tempo da função
+   *  e a apuração ficava gravada pela metade, sem indicar onde parou. */
   processarPonto: async (params: { empresaId: string; dataInicio: string; dataFim: string }) => {
     // Chave por CLIQUE: um novo processamento deliberado deve reapurar (novas
     // batidas podem ter entrado); a chave estável só serve para deduplicar
     // retries dentro desta mesma tentativa.
-    const idemKey = `processar-ponto:${params.empresaId}:${params.dataInicio}:${params.dataFim}:${crypto.randomUUID()}`;
-    return retryWithIdempotency({
-      // A chave viaja no body — sem ela o beginIdempotency do edge não enxerga
-      // os retries desta tentativa (mesmo padrão de calcularFolha).
-      fn: () => handleInvoke('processar-ponto', { body: { ...params, idempotency_key: idemKey } }),
-      idempotencyKey: idemKey,
-    });
+    const cliqueId = crypto.randomUUID();
+    const MAX_FATIAS = 200;
+    let proximo: { dataRef: string; cursor: string } | null = null;
+    let total = 0;
+    let ultima: unknown = null;
+    for (let i = 0; i < MAX_FATIAS; i++) {
+      const idemKey = `processar-ponto:${params.empresaId}:${params.dataInicio}:${params.dataFim}:${cliqueId}:${i}`;
+      const { data: resp } = await retryWithIdempotency<{
+        concluido?: boolean;
+        proximo?: { dataRef: string; cursor: string } | null;
+        dias_processados?: number;
+      }>({
+        // A chave viaja no body — sem ela o beginIdempotency do edge não enxerga
+        // os retries desta tentativa (mesmo padrão de calcularFolha).
+        fn: () => handleInvoke('processar-ponto', {
+          body: {
+            ...params,
+            ...(proximo ? { dataRef: proximo.dataRef, cursor: proximo.cursor } : {}),
+            idempotency_key: idemKey,
+          },
+        }),
+        idempotencyKey: idemKey,
+      });
+      total += resp?.dias_processados ?? 0;
+      ultima = resp;
+      if (resp?.concluido !== false || !resp.proximo) break;
+      proximo = resp.proximo;
+      if (i === MAX_FATIAS - 1) {
+        throw new Error(
+          `Processamento não terminou em ${MAX_FATIAS} fatias — reprocesse o período; ` +
+          `parte da apuração já foi gravada e o reprocesso é idempotente.`,
+        );
+      }
+    }
+    return { ...(ultima as object), dias_processados_total: total, concluido: true };
   },
 
   /** Calcula férias — retry com idempotência. */
