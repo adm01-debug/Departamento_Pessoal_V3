@@ -929,7 +929,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **259** — Parar de devolver a mensagem interna de erro em integracao e sincronizar-bitrix — onda 7 — média — merge direto — depende de: 258
   - evidência:
-- [ ] **260** — Padronizar o vocabulário: a entidade é colaborador em todos os pontos de entrada — onda 7 — baixa — merge direto — depende de: —
+- [x] **260** — Padronizar o vocabulário: a entidade é colaborador em todos os pontos de entrada — onda 7 — baixa — merge direto — depende de: —
   - evidência:
 - [ ] **261** — Fechar a rota de vitrine do design system e corrigir o link que recarrega o aplicativo — onda 7 — baixa — merge direto — depende de: —
   - evidência:
