@@ -1,0 +1,26 @@
+{
+  "suites": {
+    "Edge Functions": [
+      "./supabase/functions/calcular-folha/e2e_concorrencia.test.ts::calcular-folha: N chamadas paralelas com mesma Idempotency-Key convergem",
+      "./supabase/functions/calcular-folha/index.test.ts::calcular-folha: deve retornar 404 se não houver colaboradores",
+      "./supabase/functions/calcular-folha/index.test.ts::calcular-folha: deve retornar erro 400 se parâmetros estiverem faltando",
+      "./supabase/functions/external-db-bridge/timeout.test.ts::[P1-027] Content-Length > 256KB deve ser rejeitado antes de parsear",
+      "./supabase/functions/external-db-bridge/timeout.test.ts::[P1-027] payload > 256KB deve retornar 413 PAYLOAD_TOO_LARGE",
+      "./supabase/functions/external-db-bridge/timeout.test.ts::[P1-027] query lenta > 15s deve retornar 504 QUERY_TIMEOUT",
+      "./supabase/functions/fechar-folha/e2e_concorrencia.test.ts::fechar-folha: N chamadas paralelas com mesma Idempotency-Key convergem",
+      "./supabase/functions/processar-ponto-offline/e2e_assinatura.test.ts::offline: assinatura forjada é rejeitada com INVALID_SIGNATURE",
+      "./supabase/functions/processar-ponto-offline/e2e_assinatura.test.ts::offline: assinatura válida é aceita e batch_integrity_hash é retornado",
+      "./supabase/functions/processar-ponto-offline/e2e_assinatura.test.ts::offline: registro sem tenant é rejeitado antes do processamento",
+      "./supabase/functions/processar-ponto/e2e_idempotencia.test.ts::processar-ponto: chamadas concorrentes com mesma key convergem (1 winner + replays)",
+      "./supabase/functions/processar-ponto/e2e_idempotencia.test.ts::processar-ponto: mesma key + payload diferente → 409 KEY_REUSE",
+      "./supabase/functions/processar-ponto/e2e_idempotencia.test.ts::processar-ponto: payload inválido → 400 e nenhum efeito colateral",
+      "./supabase/functions/reabrir-folha/e2e_concorrencia.test.ts::reabrir-folha: N chamadas paralelas com mesma Idempotency-Key convergem",
+      "./supabase/functions/webhook/contract_test.ts::Webhook Contract - Error 400: Invalid JSON",
+      "./supabase/functions/webhook/contract_test.ts::Webhook Contract - Error 422: Invalid timestamp format",
+      "./supabase/functions/webhook/contract_test.ts::Webhook Contract - Error 422: Missing event",
+      "./supabase/functions/webhook/contract_test.ts::Webhook Contract - Error 422: Wrong type for data",
+      "./supabase/functions/webhook/contract_test.ts::Webhook Contract - Valid Payload V1",
+      "./supabase/functions/webhook/contract_test.ts::Webhook Contract - Valid Payload V2"
+    ]
+  }
+}
