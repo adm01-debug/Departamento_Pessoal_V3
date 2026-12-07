@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -32,6 +32,7 @@ const emptyForm = {
 // Mesmo formulário/mutation que já existia em HistoricoContratosTab.tsx —
 // só muda de aba própria pra ação acionada pelo menu "+" da toolbar unificada.
 export function HistoryCreateContractDialog({ open, onOpenChange, onSubmit }: HistoryCreateContractDialogProps) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const [form, setForm] = useState(emptyForm);
   const [submitting, setSubmitting] = useState(false);
 
@@ -62,52 +63,62 @@ export function HistoryCreateContractDialog({ open, onOpenChange, onSubmit }: Hi
         </DialogHeader>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
           <div>
-            <Label>Data Início *</Label>
+            <Label htmlFor={`data-in-cio-label-${uid}`}>Data Início *</Label>
             <Input
               type="date"
               value={form.data_inicio}
               onChange={(e) => setForm((f) => ({ ...f, data_inicio: e.target.value }))}
+              id={`data-in-cio-label-${uid}`}
             />
           </div>
           <div>
-            <Label>Cargo</Label>
-            <Input value={form.cargo} onChange={(e) => setForm((f) => ({ ...f, cargo: e.target.value }))} />
+            <Label htmlFor={`cargo-label-${uid}`}>Cargo</Label>
+            <Input
+              value={form.cargo}
+              onChange={(e) => setForm((f) => ({ ...f, cargo: e.target.value }))}
+              id={`cargo-label-${uid}`}
+            />
           </div>
           <div>
-            <Label>Departamento</Label>
+            <Label htmlFor={`departamento-label-${uid}`}>Departamento</Label>
             <Input
               value={form.departamento}
               onChange={(e) => setForm((f) => ({ ...f, departamento: e.target.value }))}
+              id={`departamento-label-${uid}`}
             />
           </div>
           <div>
-            <Label>Tipo Contrato</Label>
+            <Label htmlFor={`tipo-contrato-label-${uid}`}>Tipo Contrato</Label>
             <Input
               value={form.tipo_contrato}
               onChange={(e) => setForm((f) => ({ ...f, tipo_contrato: e.target.value }))}
+              id={`tipo-contrato-label-${uid}`}
             />
           </div>
           <div>
-            <Label>Salário</Label>
+            <Label htmlFor={`sal-rio-label-${uid}`}>Salário</Label>
             <Input
               type="number"
               value={form.salario}
               onChange={(e) => setForm((f) => ({ ...f, salario: e.target.value }))}
+              id={`sal-rio-label-${uid}`}
             />
           </div>
           <div>
-            <Label>Carga Horária Semanal</Label>
+            <Label htmlFor={`carga-hor-ria-semanal-label-${uid}`}>Carga Horária Semanal</Label>
             <Input
               type="number"
               value={form.carga_horaria_semanal}
               onChange={(e) => setForm((f) => ({ ...f, carga_horaria_semanal: e.target.value }))}
+              id={`carga-hor-ria-semanal-label-${uid}`}
             />
           </div>
           <div className="md:col-span-2">
-            <Label>Motivo da Alteração *</Label>
+            <Label htmlFor={`motivo-da-altera-o-label-${uid}`}>Motivo da Alteração *</Label>
             <Input
               value={form.motivo_alteracao}
               onChange={(e) => setForm((f) => ({ ...f, motivo_alteracao: e.target.value }))}
+              id={`motivo-da-altera-o-label-${uid}`}
             />
           </div>
         </div>

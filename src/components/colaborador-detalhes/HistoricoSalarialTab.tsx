@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -24,6 +24,7 @@ const MOTIVOS = [
 ];
 
 export function HistoricoSalarialTab({ colaboradorId }: { colaboradorId: string }) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const { data, isLoading } = useHistoricoSalarial(colaboradorId);
   const criar = useCriarRegistroSalarial();
   const [open, setOpen] = useState(false);
@@ -71,19 +72,20 @@ export function HistoricoSalarialTab({ colaboradorId }: { colaboradorId: string 
             </DialogHeader>
             <div className="grid gap-3">
               <div>
-                <Label>Novo Salário *</Label>
+                <Label htmlFor={`novo-sal-rio-label-${uid}`}>Novo Salário *</Label>
                 <Input
                   type="number"
                   step="0.01"
                   min="0"
                   value={form.salario_novo}
                   onChange={(e) => setForm((f) => ({ ...f, salario_novo: e.target.value }))}
+                  id={`novo-sal-rio-label-${uid}`}
                 />
               </div>
               <div>
-                <Label>Motivo *</Label>
+                <Label htmlFor={`motivo-label-${uid}`}>Motivo *</Label>
                 <Select value={form.motivo} onValueChange={(v) => setForm((f) => ({ ...f, motivo: v }))}>
-                  <SelectTrigger>
+                  <SelectTrigger id={`motivo-label-${uid}`}>
                     <SelectValue placeholder="Selecione" />
                   </SelectTrigger>
                   <SelectContent>
@@ -96,18 +98,20 @@ export function HistoricoSalarialTab({ colaboradorId }: { colaboradorId: string 
                 </Select>
               </div>
               <div>
-                <Label>Data Vigência *</Label>
+                <Label htmlFor={`data-vig-ncia-label-${uid}`}>Data Vigência *</Label>
                 <Input
                   type="date"
                   value={form.data_vigencia}
                   onChange={(e) => setForm((f) => ({ ...f, data_vigencia: e.target.value }))}
+                  id={`data-vig-ncia-label-${uid}`}
                 />
               </div>
               <div>
-                <Label>Descrição</Label>
+                <Label htmlFor={`descri-o-label-${uid}`}>Descrição</Label>
                 <Textarea
                   value={form.descricao}
                   onChange={(e) => setForm((f) => ({ ...f, descricao: e.target.value }))}
+                  id={`descri-o-label-${uid}`}
                 />
               </div>
               <Button onClick={handleSubmit} disabled={criar.isPending}>

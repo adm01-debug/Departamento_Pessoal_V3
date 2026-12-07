@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -41,6 +41,7 @@ export function FormacaoTab({
   colaboradorId: string;
   hideHeader?: boolean;
 }) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const { data, isLoading } = useFormacoes(colaboradorId);
   const criar = useCriarFormacao();
   const atualizar = useAtualizarFormacao(colaboradorId);
@@ -122,12 +123,12 @@ export function FormacaoTab({
             </DialogHeader>
             <div className="grid gap-3">
               <div>
-                <Label>Escolaridade *</Label>
+                <Label htmlFor={`escolaridade-label-${uid}`}>Escolaridade *</Label>
                 <Select
                   value={form.tipo_escolaridade}
                   onValueChange={(v) => setForm((f) => ({ ...f, tipo_escolaridade: v }))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id={`escolaridade-label-${uid}`}>
                     <SelectValue placeholder="Selecione" />
                   </SelectTrigger>
                   <SelectContent>
@@ -140,24 +141,30 @@ export function FormacaoTab({
                 </Select>
               </div>
               <div>
-                <Label>Curso</Label>
-                <Input value={form.curso} onChange={(e) => setForm((f) => ({ ...f, curso: e.target.value }))} />
-              </div>
-              <div>
-                <Label>Instituição</Label>
+                <Label htmlFor={`curso-label-${uid}`}>Curso</Label>
                 <Input
-                  value={form.instituicao}
-                  onChange={(e) => setForm((f) => ({ ...f, instituicao: e.target.value }))}
+                  value={form.curso}
+                  onChange={(e) => setForm((f) => ({ ...f, curso: e.target.value }))}
+                  id={`curso-label-${uid}`}
                 />
               </div>
               <div>
-                <Label>Ano Conclusão</Label>
+                <Label htmlFor={`institui-o-label-${uid}`}>Instituição</Label>
+                <Input
+                  value={form.instituicao}
+                  onChange={(e) => setForm((f) => ({ ...f, instituicao: e.target.value }))}
+                  id={`institui-o-label-${uid}`}
+                />
+              </div>
+              <div>
+                <Label htmlFor={`ano-conclus-o-label-${uid}`}>Ano Conclusão</Label>
                 <Input
                   type="number"
                   min="1950"
                   max="2030"
                   value={form.ano_conclusao}
                   onChange={(e) => setForm((f) => ({ ...f, ano_conclusao: e.target.value }))}
+                  id={`ano-conclus-o-label-${uid}`}
                 />
               </div>
               <Button onClick={handleSubmit} disabled={criar.isPending || atualizar.isPending}>

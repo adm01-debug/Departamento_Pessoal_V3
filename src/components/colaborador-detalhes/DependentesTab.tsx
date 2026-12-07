@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -37,6 +37,7 @@ const initialForm = {
 };
 
 export function DependentesTab({ colaboradorId }: { colaboradorId: string }) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const pii = usePiiMask();
   const { data, isLoading } = useDependentes(colaboradorId);
   const criar = useCriarDependente();
@@ -80,13 +81,17 @@ export function DependentesTab({ colaboradorId }: { colaboradorId: string }) {
             </DialogHeader>
             <div className="grid gap-3">
               <div>
-                <Label>Nome *</Label>
-                <Input value={form.nome} onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))} />
+                <Label htmlFor={`nome-label-${uid}`}>Nome *</Label>
+                <Input
+                  value={form.nome}
+                  onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))}
+                  id={`nome-label-${uid}`}
+                />
               </div>
               <div>
-                <Label>Parentesco *</Label>
+                <Label htmlFor={`parentesco-label-${uid}`}>Parentesco *</Label>
                 <Select value={form.parentesco} onValueChange={(v) => setForm((f) => ({ ...f, parentesco: v }))}>
-                  <SelectTrigger>
+                  <SelectTrigger id={`parentesco-label-${uid}`}>
                     <SelectValue placeholder="Selecione" />
                   </SelectTrigger>
                   <SelectContent>
@@ -99,19 +104,21 @@ export function DependentesTab({ colaboradorId }: { colaboradorId: string }) {
                 </Select>
               </div>
               <div>
-                <Label>CPF</Label>
+                <Label htmlFor={`cpf-label-${uid}`}>CPF</Label>
                 <Input
                   value={form.cpf}
                   onChange={(e) => setForm((f) => ({ ...f, cpf: e.target.value }))}
                   placeholder="000.000.000-00"
+                  id={`cpf-label-${uid}`}
                 />
               </div>
               <div>
-                <Label>Data Nascimento</Label>
+                <Label htmlFor={`data-nascimento-label-${uid}`}>Data Nascimento</Label>
                 <Input
                   type="date"
                   value={form.data_nascimento}
                   onChange={(e) => setForm((f) => ({ ...f, data_nascimento: e.target.value }))}
+                  id={`data-nascimento-label-${uid}`}
                 />
               </div>
               <div className="flex flex-wrap gap-4">

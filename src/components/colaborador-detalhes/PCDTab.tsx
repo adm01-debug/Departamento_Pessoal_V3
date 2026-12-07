@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -21,6 +21,7 @@ interface PCDData {
 const TIPOS = ['Física', 'Auditiva', 'Visual', 'Mental', 'Intelectual', 'Múltipla', 'Reabilitado'];
 
 export function PCDTab({ colaboradorId }: { colaboradorId: string }) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const { data, isLoading } = useDeficiencia(colaboradorId);
   const salvar = useSalvarDeficiencia();
   const [editing, setEditing] = useState(false);
@@ -69,29 +70,41 @@ export function PCDTab({ colaboradorId }: { colaboradorId: string }) {
         {!showForm && data ? (
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <Label className="text-xs text-muted-foreground">Tipo</Label>
-              <p className="font-medium">{data.tipo}</p>
+              <Label className="text-xs text-muted-foreground" htmlFor={`tipo-label-${uid}`}>
+                Tipo
+              </Label>
+              <p className="font-medium" id={`tipo-label-${uid}`}>
+                {data.tipo}
+              </p>
             </div>
             <div>
-              <Label className="text-xs text-muted-foreground">CID</Label>
-              <p className="font-medium">{data.cid || '-'}</p>
+              <Label className="text-xs text-muted-foreground" htmlFor={`cid-label-${uid}`}>
+                CID
+              </Label>
+              <p className="font-medium" id={`cid-label-${uid}`}>
+                {data.cid || '-'}
+              </p>
             </div>
             <div className="col-span-2">
-              <Label className="text-xs text-muted-foreground">Descrição</Label>
-              <p>{data.descricao || '-'}</p>
+              <Label className="text-xs text-muted-foreground" htmlFor={`descri-o-label-${uid}`}>
+                Descrição
+              </Label>
+              <p id={`descri-o-label-${uid}`}>{data.descricao || '-'}</p>
             </div>
             <div className="col-span-2">
-              <Label className="text-xs text-muted-foreground">Observações</Label>
-              <p>{data.observacoes || '-'}</p>
+              <Label className="text-xs text-muted-foreground" htmlFor={`observa-es-label-${uid}`}>
+                Observações
+              </Label>
+              <p id={`observa-es-label-${uid}`}>{data.observacoes || '-'}</p>
             </div>
           </div>
         ) : (
           <div className="grid gap-3 max-w-md">
             {!data && <p className="text-sm text-muted-foreground mb-2">Nenhum dado cadastrado.</p>}
             <div>
-              <Label>Tipo de Deficiência *</Label>
+              <Label htmlFor={`tipo-de-defici-ncia-label-${uid}`}>Tipo de Deficiência *</Label>
               <Select value={form.tipo} onValueChange={(v) => setForm((f) => ({ ...f, tipo: v }))}>
-                <SelectTrigger>
+                <SelectTrigger id={`tipo-de-defici-ncia-label-${uid}`}>
                   <SelectValue placeholder="Selecione" />
                 </SelectTrigger>
                 <SelectContent>
@@ -104,21 +117,27 @@ export function PCDTab({ colaboradorId }: { colaboradorId: string }) {
               </Select>
             </div>
             <div>
-              <Label>CID</Label>
-              <Input value={form.cid} onChange={(e) => setForm((f) => ({ ...f, cid: e.target.value }))} />
-            </div>
-            <div>
-              <Label>Descrição</Label>
-              <Textarea
-                value={form.descricao}
-                onChange={(e) => setForm((f) => ({ ...f, descricao: e.target.value }))}
+              <Label htmlFor={`cid-label-2-${uid}`}>CID</Label>
+              <Input
+                value={form.cid}
+                onChange={(e) => setForm((f) => ({ ...f, cid: e.target.value }))}
+                id={`cid-label-2-${uid}`}
               />
             </div>
             <div>
-              <Label>Observações</Label>
+              <Label htmlFor={`descri-o-label-2-${uid}`}>Descrição</Label>
+              <Textarea
+                value={form.descricao}
+                onChange={(e) => setForm((f) => ({ ...f, descricao: e.target.value }))}
+                id={`descri-o-label-2-${uid}`}
+              />
+            </div>
+            <div>
+              <Label htmlFor={`observa-es-label-2-${uid}`}>Observações</Label>
               <Textarea
                 value={form.observacoes}
                 onChange={(e) => setForm((f) => ({ ...f, observacoes: e.target.value }))}
+                id={`observa-es-label-2-${uid}`}
               />
             </div>
             <div className="flex gap-2">

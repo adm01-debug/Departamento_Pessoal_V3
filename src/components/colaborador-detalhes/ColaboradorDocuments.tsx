@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -23,6 +23,7 @@ import { uploadDocumentFile, removeDocumentFile, resolveDocumentUrl } from '@/se
 const BUCKET = 'documentos';
 
 export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string }) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const { documentos, isLoading, criarDocumento, excluirDocumento } = useDocumentos(colaboradorId);
   const { empresaAtualId } = useEmpresas();
   const [open, setOpen] = useState(false);
@@ -138,18 +139,19 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
             </DialogHeader>
             <div className="grid gap-4 py-4">
               <div className="space-y-2">
-                <Label>Nome do Documento *</Label>
+                <Label htmlFor={`nome-do-documento-label-${uid}`}>Nome do Documento *</Label>
                 <Input
                   placeholder="Ex: Contrato de Trabalho 2024"
                   value={form.nome}
                   onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))}
                   className="rounded-xl"
+                  id={`nome-do-documento-label-${uid}`}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Tipo de Documento</Label>
+                <Label htmlFor={`tipo-de-documento-label-${uid}`}>Tipo de Documento</Label>
                 <Select value={form.tipo} onValueChange={(v) => setForm((f) => ({ ...f, tipo: v }))}>
-                  <SelectTrigger className="rounded-xl">
+                  <SelectTrigger className="rounded-xl" id={`tipo-de-documento-label-${uid}`}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent className="rounded-xl">
@@ -162,30 +164,33 @@ export function ColaboradorDocuments({ colaboradorId }: { colaboradorId: string 
                 </Select>
               </div>
               <div className="space-y-2">
-                <Label>Data de Validade (opcional)</Label>
+                <Label htmlFor={`data-de-validade-opcional-label-${uid}`}>Data de Validade (opcional)</Label>
                 <Input
                   type="date"
                   value={form.data_validade}
                   onChange={(e) => setForm((f) => ({ ...f, data_validade: e.target.value }))}
                   className="rounded-xl"
+                  id={`data-de-validade-opcional-label-${uid}`}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Arquivo (opcional)</Label>
+                <Label htmlFor={`arquivo-opcional-label-${uid}`}>Arquivo (opcional)</Label>
                 <FileUploadField
                   file={file}
                   onFileChange={setFile}
                   uploading={uploading}
                   disabled={criarDocumento.isPending}
+                  id={`arquivo-opcional-label-${uid}`}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Observações</Label>
+                <Label htmlFor={`observa-es-label-${uid}`}>Observações</Label>
                 <Input
                   placeholder="Notas internas..."
                   value={form.observacoes}
                   onChange={(e) => setForm((f) => ({ ...f, observacoes: e.target.value }))}
                   className="rounded-xl"
+                  id={`observa-es-label-${uid}`}
                 />
               </div>
             </div>

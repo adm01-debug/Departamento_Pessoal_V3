@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -15,6 +15,7 @@ import { useASOs, useCriarASO } from '@/hooks/useColaboradorDetalhes';
 const TIPOS = ['Admissional', 'Periódico', 'Retorno ao trabalho', 'Mudança de risco', 'Demissional'];
 
 export function ASOTab({ colaboradorId }: { colaboradorId: string }) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const { data, isLoading } = useASOs(colaboradorId);
   const criar = useCriarASO();
   const [open, setOpen] = useState(false);
@@ -74,9 +75,9 @@ export function ASOTab({ colaboradorId }: { colaboradorId: string }) {
             </DialogHeader>
             <div className="grid gap-3">
               <div>
-                <Label>Tipo *</Label>
+                <Label htmlFor={`tipo-label-${uid}`}>Tipo *</Label>
                 <Select value={form.tipo} onValueChange={(v) => setForm((f) => ({ ...f, tipo: v }))}>
-                  <SelectTrigger>
+                  <SelectTrigger id={`tipo-label-${uid}`}>
                     <SelectValue placeholder="Selecione" />
                   </SelectTrigger>
                   <SelectContent>
@@ -89,25 +90,27 @@ export function ASOTab({ colaboradorId }: { colaboradorId: string }) {
                 </Select>
               </div>
               <div>
-                <Label>Data Exame *</Label>
+                <Label htmlFor={`data-exame-label-${uid}`}>Data Exame *</Label>
                 <Input
                   type="date"
                   value={form.data_exame}
                   onChange={(e) => setForm((f) => ({ ...f, data_exame: e.target.value }))}
+                  id={`data-exame-label-${uid}`}
                 />
               </div>
               <div>
-                <Label>Data Validade</Label>
+                <Label htmlFor={`data-validade-label-${uid}`}>Data Validade</Label>
                 <Input
                   type="date"
                   value={form.data_validade}
                   onChange={(e) => setForm((f) => ({ ...f, data_validade: e.target.value }))}
+                  id={`data-validade-label-${uid}`}
                 />
               </div>
               <div>
-                <Label>Resultado</Label>
+                <Label htmlFor={`resultado-label-${uid}`}>Resultado</Label>
                 <Select value={form.resultado} onValueChange={(v) => setForm((f) => ({ ...f, resultado: v }))}>
-                  <SelectTrigger>
+                  <SelectTrigger id={`resultado-label-${uid}`}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -118,22 +121,28 @@ export function ASOTab({ colaboradorId }: { colaboradorId: string }) {
                 </Select>
               </div>
               <div>
-                <Label>Médico</Label>
+                <Label htmlFor={`m-dico-label-${uid}`}>Médico</Label>
                 <Input
                   value={form.medico_nome}
                   onChange={(e) => setForm((f) => ({ ...f, medico_nome: e.target.value }))}
+                  id={`m-dico-label-${uid}`}
                 />
               </div>
               <div>
-                <Label>CRM</Label>
+                <Label htmlFor={`crm-label-${uid}`}>CRM</Label>
                 <Input
                   value={form.medico_crm}
                   onChange={(e) => setForm((f) => ({ ...f, medico_crm: e.target.value }))}
+                  id={`crm-label-${uid}`}
                 />
               </div>
               <div>
-                <Label>Clínica</Label>
-                <Input value={form.clinica} onChange={(e) => setForm((f) => ({ ...f, clinica: e.target.value }))} />
+                <Label htmlFor={`cl-nica-label-${uid}`}>Clínica</Label>
+                <Input
+                  value={form.clinica}
+                  onChange={(e) => setForm((f) => ({ ...f, clinica: e.target.value }))}
+                  id={`cl-nica-label-${uid}`}
+                />
               </div>
               <Button onClick={handleSubmit} disabled={criar.isPending}>
                 Salvar

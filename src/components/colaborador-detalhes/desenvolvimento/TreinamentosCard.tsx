@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { motion } from 'framer-motion';
@@ -73,6 +73,7 @@ function AdicionarTreinamentoDialog({
   onOpenChange: (v: boolean) => void;
   colaboradorId: string;
 }) {
+  const uid = useId().replace(/:/g, ''); // QA 254c (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [form, setForm] = useState({ curso_id: '', data_inicio: '' });
@@ -115,9 +116,9 @@ function AdicionarTreinamentoDialog({
       items={[
         <div key="form" className="space-y-3">
           <div>
-            <Label>Curso</Label>
+            <Label htmlFor={`curso-label-${uid}`}>Curso</Label>
             <Select value={form.curso_id} onValueChange={(v) => setForm((f) => ({ ...f, curso_id: v }))}>
-              <SelectTrigger>
+              <SelectTrigger id={`curso-label-${uid}`}>
                 <SelectValue placeholder="Selecione o curso" />
               </SelectTrigger>
               <SelectContent>
@@ -130,11 +131,12 @@ function AdicionarTreinamentoDialog({
             </Select>
           </div>
           <div>
-            <Label>Data de início</Label>
+            <Label htmlFor={`data-de-in-cio-label-${uid}`}>Data de início</Label>
             <Input
               type="date"
               value={form.data_inicio}
               onChange={(e) => setForm((f) => ({ ...f, data_inicio: e.target.value }))}
+              id={`data-de-in-cio-label-${uid}`}
             />
           </div>
           <Button
