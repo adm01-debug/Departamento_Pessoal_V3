@@ -696,11 +696,12 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Audit produção (bloqueante)
         run: npm audit --omit=dev --audit-level=high
-      - name: Audit dev deps (informativo)
-        # W83: informativo — não quebra o CI, mas mostra vulnerabilidades em devDeps
-        # contrato: continue-on-error usado para fins informativos; não oculta vulns prod
-        continue-on-error: true
-        run: npm audit --audit-level=critical
+      - name: Audit dev deps (bloqueante)
+        # W83: devDeps não vão para o bundle, mas uma HIGH transitiva aqui é
+        # supply chain da máquina de build. A partir da etapa 295 o número é
+        # zero (high/critical), então o passo reprova de verdade: sem isso a
+        # próxima HIGH entrava silenciosa (nível `critical` + continue-on-error).
+        run: npm audit --audit-level=high
 
   dependency-review:
     name: Revisão de dependências (PR)
