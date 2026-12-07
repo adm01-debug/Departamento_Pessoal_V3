@@ -163,7 +163,6 @@ BEGIN
     END LOOP batch_loop;
 
     RETURN QUERY SELECT v_total, v_batches, v_cutoff, p_dry_run;
-    RETURN QUERY SELECT v_total, v_batches, v_cutoff, p_dry_run;
 END;
 $body$;
 
