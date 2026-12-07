@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useId} from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -53,8 +53,8 @@ function toPayload(d: typeof FORM_VAZIO) {
 }
 
 export default function PensoesPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   // QA 252 (UI-22): ids únicos para ligar rótulo e campo.
-  const uid = useId().replace(/:/g, '');
   const { empresaAtual } = useEmpresas();
   const pii = usePiiMask();
   // Editar/excluir só para RH/admin (mesmo critério do usePiiMask): o form de
@@ -201,14 +201,16 @@ export default function PensoesPage() {
                   <Input
                     value={form.beneficiario}
                     onChange={(e) => setForm((p) => ({ ...p, beneficiario: e.target.value }))}
-                   id={`benefici-rio-${uid}`}/>
+                    id={`benefici-rio-${uid}`}
+                  />
                 </div>
                 <div>
                   <Label htmlFor={`cpf-benefici-rio-${uid}`}>CPF Beneficiário</Label>
                   <Input
                     value={form.cpf_beneficiario}
                     onChange={(e) => setForm((p) => ({ ...p, cpf_beneficiario: e.target.value }))}
-                   id={`cpf-benefici-rio-${uid}`}/>
+                    id={`cpf-benefici-rio-${uid}`}
+                  />
                 </div>
                 <div>
                   <Label htmlFor={`tipo-${uid}`}>Tipo</Label>
@@ -229,7 +231,8 @@ export default function PensoesPage() {
                       type="number"
                       value={form.percentual}
                       onChange={(e) => setForm((p) => ({ ...p, percentual: e.target.value }))}
-                     id={`percentual-${uid}`}/>
+                      id={`percentual-${uid}`}
+                    />
                   </div>
                   <div>
                     <Label htmlFor={`valor-fixo-r-${uid}`}>Valor Fixo (R$)</Label>
@@ -237,21 +240,34 @@ export default function PensoesPage() {
                       type="number"
                       value={form.valor_fixo}
                       onChange={(e) => setForm((p) => ({ ...p, valor_fixo: e.target.value }))}
-                     id={`valor-fixo-r-${uid}`}/>
+                      id={`valor-fixo-r-${uid}`}
+                    />
                   </div>
                 </div>
                 <div className="grid grid-cols-3 gap-4">
                   <div>
                     <Label htmlFor={`banco-${uid}`}>Banco</Label>
-                    <Input value={form.banco} onChange={(e) => setForm((p) => ({ ...p, banco: e.target.value }))}  id={`banco-${uid}`}/>
+                    <Input
+                      value={form.banco}
+                      onChange={(e) => setForm((p) => ({ ...p, banco: e.target.value }))}
+                      id={`banco-${uid}`}
+                    />
                   </div>
                   <div>
                     <Label htmlFor={`ag-ncia-${uid}`}>Agência</Label>
-                    <Input value={form.agencia} onChange={(e) => setForm((p) => ({ ...p, agencia: e.target.value }))}  id={`ag-ncia-${uid}`}/>
+                    <Input
+                      value={form.agencia}
+                      onChange={(e) => setForm((p) => ({ ...p, agencia: e.target.value }))}
+                      id={`ag-ncia-${uid}`}
+                    />
                   </div>
                   <div>
                     <Label htmlFor={`conta-${uid}`}>Conta</Label>
-                    <Input value={form.conta} onChange={(e) => setForm((p) => ({ ...p, conta: e.target.value }))}  id={`conta-${uid}`}/>
+                    <Input
+                      value={form.conta}
+                      onChange={(e) => setForm((p) => ({ ...p, conta: e.target.value }))}
+                      id={`conta-${uid}`}
+                    />
                   </div>
                 </div>
                 <Button

@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useNow } from '@/hooks/useNow';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -68,6 +68,7 @@ const ETAPAS_PADRAO = [
 ];
 
 export default function WorkflowsPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const now = useNow();
   const qc = useQueryClient();
@@ -239,18 +240,23 @@ export default function WorkflowsPage() {
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
-                    <Label className="font-body">Nome</Label>
+                    <Label className="font-body" htmlFor={`nome-label-${uid}`}>
+                      Nome
+                    </Label>
                     <Input
                       value={form.nome}
                       onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
                       placeholder="Ex: Aprovação de Férias"
                       className="rounded-xl"
+                      id={`nome-label-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label className="font-body">Tipo</Label>
+                    <Label className="font-body" htmlFor={`tipo-label-${uid}`}>
+                      Tipo
+                    </Label>
                     <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v }))}>
-                      <SelectTrigger className="rounded-xl">
+                      <SelectTrigger className="rounded-xl" id={`tipo-label-${uid}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -272,7 +278,9 @@ export default function WorkflowsPage() {
                     </Select>
                   </div>
                   <div>
-                    <Label className="font-body">Nº de Etapas de Aprovação</Label>
+                    <Label className="font-body" htmlFor={`n-de-etapas-de-aprova-o-label-${uid}`}>
+                      Nº de Etapas de Aprovação
+                    </Label>
                     <Select
                       value={String(numEtapas)}
                       onValueChange={(v) => {
@@ -281,7 +289,7 @@ export default function WorkflowsPage() {
                         setForm((p) => ({ ...p, etapas: ETAPAS_PADRAO.slice(0, n) }));
                       }}
                     >
-                      <SelectTrigger className="rounded-xl">
+                      <SelectTrigger className="rounded-xl" id={`n-de-etapas-de-aprova-o-label-${uid}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -294,8 +302,13 @@ export default function WorkflowsPage() {
 
                   {/* Approval chain visualization */}
                   <div className="bg-muted/30 rounded-xl p-3">
-                    <Label className="font-body text-xs text-muted-foreground mb-2 block">Cadeia de Aprovação</Label>
-                    <div className="flex items-center gap-2 flex-wrap">
+                    <Label
+                      className="font-body text-xs text-muted-foreground mb-2 block"
+                      htmlFor={`cadeia-de-aprova-o-label-${uid}`}
+                    >
+                      Cadeia de Aprovação
+                    </Label>
+                    <div className="flex items-center gap-2 flex-wrap" id={`cadeia-de-aprova-o-label-${uid}`}>
                       {form.etapas.map((etapa, i) => (
                         <div key={i} className="flex items-center gap-2">
                           <div className="bg-background rounded-lg p-2 border border-border/40 text-center min-w-[100px]">
@@ -316,11 +329,14 @@ export default function WorkflowsPage() {
                   </div>
 
                   <div>
-                    <Label className="font-body">Descrição</Label>
+                    <Label className="font-body" htmlFor={`descri-o-label-${uid}`}>
+                      Descrição
+                    </Label>
                     <Textarea
                       value={form.descricao}
                       onChange={(e) => setForm((p) => ({ ...p, descricao: e.target.value }))}
                       className="rounded-xl"
+                      id={`descri-o-label-${uid}`}
                     />
                   </div>
                   <Button

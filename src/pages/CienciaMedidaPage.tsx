@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useId } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { supabase } from '@/integrations/supabase/client';
 import { Button } from '@/components/ui/button';
@@ -79,6 +79,7 @@ function formatDate(value?: string | null) {
  * DEFINER` que resolvem o token pelo hash e aplicam limite de tentativas.
  */
 export default function CienciaMedidaPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const params = useParams<{ token: string }>();
   const [sp] = useSearchParams();
   const token = params.token || sp.get('token') || '';
@@ -246,12 +247,20 @@ export default function CienciaMedidaPage() {
             </CardHeader>
             <CardContent className="space-y-5">
               <div className="space-y-1">
-                <Label className="text-xs text-muted-foreground">Motivo</Label>
-                <p className="text-sm font-body">{medida.motivo || '—'}</p>
+                <Label className="text-xs text-muted-foreground" htmlFor={`motivo-label-${uid}`}>
+                  Motivo
+                </Label>
+                <p className="text-sm font-body" id={`motivo-label-${uid}`}>
+                  {medida.motivo || '—'}
+                </p>
               </div>
               <div className="space-y-1">
-                <Label className="text-xs text-muted-foreground">Descrição dos fatos</Label>
-                <p className="text-sm font-body whitespace-pre-wrap">{medida.descricao || '—'}</p>
+                <Label className="text-xs text-muted-foreground" htmlFor={`descri-o-dos-fatos-label-${uid}`}>
+                  Descrição dos fatos
+                </Label>
+                <p className="text-sm font-body whitespace-pre-wrap" id={`descri-o-dos-fatos-label-${uid}`}>
+                  {medida.descricao || '—'}
+                </p>
               </div>
 
               <Alert>
@@ -264,8 +273,10 @@ export default function CienciaMedidaPage() {
               </Alert>
 
               <div className="space-y-2">
-                <Label className="text-xs text-muted-foreground">Sua resposta</Label>
-                <div className="grid gap-2 sm:grid-cols-2">
+                <Label className="text-xs text-muted-foreground" htmlFor={`sua-resposta-label-${uid}`}>
+                  Sua resposta
+                </Label>
+                <div className="grid gap-2 sm:grid-cols-2" id={`sua-resposta-label-${uid}`}>
                   <Button
                     type="button"
                     variant={acao === 'ciencia' ? 'default' : 'outline'}

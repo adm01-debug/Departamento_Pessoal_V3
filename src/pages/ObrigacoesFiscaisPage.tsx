@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -43,6 +43,7 @@ function gerarCompetencias(): string[] {
 }
 
 export default function ObrigacoesFiscaisPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const competencias = useMemo(() => gerarCompetencias(), []);
@@ -413,9 +414,11 @@ export default function ObrigacoesFiscaisPage() {
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
-                    <Label className="font-body">Tipo</Label>
+                    <Label className="font-body" htmlFor={`tipo-label-${uid}`}>
+                      Tipo
+                    </Label>
                     <Select value={guiaForm.tipo} onValueChange={(v) => setGuiaForm((p) => ({ ...p, tipo: v }))}>
-                      <SelectTrigger className="rounded-xl">
+                      <SelectTrigger className="rounded-xl" id={`tipo-label-${uid}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -425,11 +428,15 @@ export default function ObrigacoesFiscaisPage() {
                     </Select>
                   </div>
                   <div>
-                    <Label className="font-body">Competência</Label>
-                    <Input value={competencia} disabled className="rounded-xl" />
+                    <Label className="font-body" htmlFor={`compet-ncia-label-${uid}`}>
+                      Competência
+                    </Label>
+                    <Input value={competencia} disabled className="rounded-xl" id={`compet-ncia-label-${uid}`} />
                   </div>
                   <div>
-                    <Label className="font-body">Valor (R$)</Label>
+                    <Label className="font-body" htmlFor={`valor-r-label-${uid}`}>
+                      Valor (R$)
+                    </Label>
                     <Input
                       type="number"
                       step="0.01"
@@ -437,15 +444,19 @@ export default function ObrigacoesFiscaisPage() {
                       onChange={(e) => setGuiaForm((p) => ({ ...p, valor: e.target.value }))}
                       placeholder="0,00"
                       className="rounded-xl"
+                      id={`valor-r-label-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label className="font-body">Data de Vencimento</Label>
+                    <Label className="font-body" htmlFor={`data-de-vencimento-label-${uid}`}>
+                      Data de Vencimento
+                    </Label>
                     <Input
                       type="date"
                       value={guiaForm.vencimento}
                       onChange={(e) => setGuiaForm((p) => ({ ...p, vencimento: e.target.value }))}
                       className="rounded-xl"
+                      id={`data-de-vencimento-label-${uid}`}
                     />
                   </div>
                   <Button
@@ -537,8 +548,10 @@ export default function ObrigacoesFiscaisPage() {
                       </DialogHeader>
                       <div className="space-y-4">
                         <div>
-                          <Label>Competência</Label>
-                          <p className="font-body text-sm text-muted-foreground">{competencia}</p>
+                          <Label htmlFor={`compet-ncia-label-2-${uid}`}>Competência</Label>
+                          <p className="font-body text-sm text-muted-foreground" id={`compet-ncia-label-2-${uid}`}>
+                            {competencia}
+                          </p>
                         </div>
                         <div>
                           <Label htmlFor="fgd-valor">Valor total (R$)</Label>

@@ -1,6 +1,6 @@
 import { currentCompetenciaLocal, todayLocalISO } from '@/utils/dateLocal';
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useId} from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent } from '@/components/ui/card';
@@ -22,8 +22,8 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 
 export default function ValesPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   // QA 252 (UI-22): ids únicos para ligar rótulo e campo.
-  const uid = useId().replace(/:/g, '');
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
 
@@ -315,7 +315,9 @@ export default function ValesPage() {
                   <div className="space-y-4">
                     <div>
                       <Label htmlFor={`colaborador-va-${uid}`}>Colaborador</Label>
-                      {colaboradorSelect(`colaborador-va-${uid}`, vaForm.colaborador_id, (v) => setVaForm((p) => ({ ...p, colaborador_id: v })))}
+                      {colaboradorSelect(`colaborador-va-${uid}`, vaForm.colaborador_id, (v) =>
+                        setVaForm((p) => ({ ...p, colaborador_id: v }))
+                      )}
                     </div>
                     <div>
                       <Label htmlFor={`tipo-va-${uid}`}>Tipo</Label>
@@ -336,7 +338,8 @@ export default function ValesPage() {
                           type="number"
                           value={vaForm.valor_por_dia}
                           onChange={(e) => setVaForm((p) => ({ ...p, valor_por_dia: e.target.value }))}
-                         id={`valor-por-dia-r-${uid}`}/>
+                          id={`valor-por-dia-r-${uid}`}
+                        />
                       </div>
                       <div>
                         <Label htmlFor={`dias-teis-${uid}`}>Dias Úteis</Label>
@@ -344,7 +347,8 @@ export default function ValesPage() {
                           type="number"
                           value={vaForm.dias_uteis}
                           onChange={(e) => setVaForm((p) => ({ ...p, dias_uteis: e.target.value }))}
-                         id={`dias-teis-${uid}`}/>
+                          id={`dias-teis-${uid}`}
+                        />
                       </div>
                     </div>
                     <p className="text-sm text-muted-foreground">
@@ -474,7 +478,9 @@ export default function ValesPage() {
                   <div className="space-y-4">
                     <div>
                       <Label htmlFor={`colaborador-vt-${uid}`}>Colaborador</Label>
-                      {colaboradorSelect(`colaborador-vt-${uid}`, vtForm.colaborador_id, (v) => setVtForm((p) => ({ ...p, colaborador_id: v })))}
+                      {colaboradorSelect(`colaborador-vt-${uid}`, vtForm.colaborador_id, (v) =>
+                        setVtForm((p) => ({ ...p, colaborador_id: v }))
+                      )}
                     </div>
                     <div>
                       <Label htmlFor={`optante-vt-${uid}`}>Optante</Label>
@@ -495,7 +501,8 @@ export default function ValesPage() {
                           type="number"
                           value={vtForm.valor_diario}
                           onChange={(e) => setVtForm((p) => ({ ...p, valor_diario: e.target.value }))}
-                         id={`valor-di-rio-r-${uid}`}/>
+                          id={`valor-di-rio-r-${uid}`}
+                        />
                       </div>
                       <div>
                         <Label htmlFor={`dias-teis-${uid}`}>Dias Úteis</Label>
@@ -503,7 +510,8 @@ export default function ValesPage() {
                           type="number"
                           value={vtForm.dias_uteis}
                           onChange={(e) => setVtForm((p) => ({ ...p, dias_uteis: e.target.value }))}
-                         id={`dias-teis-${uid}`}/>
+                          id={`dias-teis-${uid}`}
+                        />
                       </div>
                     </div>
                     <p className="text-sm text-muted-foreground">
@@ -645,7 +653,8 @@ export default function ValesPage() {
                           type="month"
                           value={recForm.mes_referencia}
                           onChange={(e) => setRecForm((p) => ({ ...p, mes_referencia: e.target.value }))}
-                         id={`m-s-de-refer-ncia-${uid}`}/>
+                          id={`m-s-de-refer-ncia-${uid}`}
+                        />
                       </div>
                       <div>
                         <Label htmlFor={`valor-r-${uid}`}>Valor (R$)</Label>
@@ -653,7 +662,8 @@ export default function ValesPage() {
                           type="number"
                           value={recForm.valor}
                           onChange={(e) => setRecForm((p) => ({ ...p, valor: e.target.value }))}
-                         id={`valor-r-${uid}`}/>
+                          id={`valor-r-${uid}`}
+                        />
                       </div>
                     </div>
                     <Button

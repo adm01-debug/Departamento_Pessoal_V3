@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useId} from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -63,8 +63,8 @@ const initialFormPromo = {
 };
 
 export default function MovimentacoesPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   // QA 252 (UI-22): ids únicos para ligar rótulo e campo.
-  const uid = useId().replace(/:/g, '');
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [openTransf, setOpenTransf] = useState(false);
@@ -551,14 +551,16 @@ export default function MovimentacoesPage() {
                             type="date"
                             value={formTransf.data_vigencia}
                             onChange={(e) => setFormTransf((p) => ({ ...p, data_vigencia: e.target.value }))}
-                           id={`data-de-vig-ncia-${uid}`}/>
+                            id={`data-de-vig-ncia-${uid}`}
+                          />
                         </div>
                         <div>
                           <Label htmlFor={`motivo-${uid}`}>Motivo</Label>
                           <Textarea
                             value={formTransf.motivo}
                             onChange={(e) => setFormTransf((p) => ({ ...p, motivo: e.target.value }))}
-                           id={`motivo-${uid}`}/>
+                            id={`motivo-${uid}`}
+                          />
                         </div>
                         <Button
                           className="w-full"
@@ -707,7 +709,8 @@ export default function MovimentacoesPage() {
                               type="number"
                               value={formPromo.salario_anterior}
                               onChange={(e) => setFormPromo((p) => ({ ...p, salario_anterior: e.target.value }))}
-                             id={`sal-rio-anterior-${uid}`}/>
+                              id={`sal-rio-anterior-${uid}`}
+                            />
                           </div>
                           <div>
                             <Label htmlFor={`novo-sal-rio-${uid}`}>Novo Salário</Label>
@@ -715,7 +718,8 @@ export default function MovimentacoesPage() {
                               type="number"
                               value={formPromo.salario_novo}
                               onChange={(e) => setFormPromo((p) => ({ ...p, salario_novo: e.target.value }))}
-                             id={`novo-sal-rio-${uid}`}/>
+                              id={`novo-sal-rio-${uid}`}
+                            />
                           </div>
                         </div>
                         <div>
@@ -724,14 +728,16 @@ export default function MovimentacoesPage() {
                             type="date"
                             value={formPromo.data_vigencia}
                             onChange={(e) => setFormPromo((p) => ({ ...p, data_vigencia: e.target.value }))}
-                           id={`data-de-vig-ncia-${uid}`}/>
+                            id={`data-de-vig-ncia-${uid}`}
+                          />
                         </div>
                         <div>
                           <Label htmlFor={`motivo-${uid}`}>Motivo</Label>
                           <Textarea
                             value={formPromo.motivo}
                             onChange={(e) => setFormPromo((p) => ({ ...p, motivo: e.target.value }))}
-                           id={`motivo-${uid}`}/>
+                            id={`motivo-${uid}`}
+                          />
                         </div>
                         <Button
                           className="w-full"

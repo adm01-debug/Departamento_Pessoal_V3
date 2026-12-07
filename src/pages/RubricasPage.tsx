@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useId} from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent } from '@/components/ui/card';
@@ -56,8 +56,8 @@ const emptyForm = {
 };
 
 export default function RubricasPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   // QA 252 (UI-22): ids únicos para ligar rótulo e campo.
-  const uid = useId().replace(/:/g, '');
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -206,26 +206,34 @@ export default function RubricasPage() {
                 <div className="space-y-4">
                   <div className="grid grid-cols-3 gap-3">
                     <div>
-                      <Label className="font-body" htmlFor={`c-digo-${uid}`}>Código</Label>
+                      <Label className="font-body" htmlFor={`c-digo-${uid}`}>
+                        Código
+                      </Label>
                       <Input
                         value={form.codigo}
                         onChange={(e) => setForm((p) => ({ ...p, codigo: e.target.value }))}
                         placeholder="001"
                         className="rounded-xl font-mono"
-                       id={`c-digo-${uid}`}/>
+                        id={`c-digo-${uid}`}
+                      />
                     </div>
                     <div className="col-span-2">
-                      <Label className="font-body" htmlFor={`descri-o-${uid}`}>Descrição</Label>
+                      <Label className="font-body" htmlFor={`descri-o-${uid}`}>
+                        Descrição
+                      </Label>
                       <Input
                         value={form.descricao}
                         onChange={(e) => setForm((p) => ({ ...p, descricao: e.target.value }))}
                         placeholder="Salário Base"
                         className="rounded-xl"
-                       id={`descri-o-${uid}`}/>
+                        id={`descri-o-${uid}`}
+                      />
                     </div>
                   </div>
                   <div>
-                    <Label className="font-body" htmlFor={`tipo-${uid}`}>Tipo</Label>
+                    <Label className="font-body" htmlFor={`tipo-${uid}`}>
+                      Tipo
+                    </Label>
                     <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v as TipoEvento }))}>
                       <SelectTrigger className="rounded-xl" id={`tipo-${uid}`}>
                         <SelectValue />
@@ -238,9 +246,13 @@ export default function RubricasPage() {
                     </Select>
                   </div>
                   <div className="space-y-3 p-3 bg-muted/30 rounded-xl">
-                    <Label className="font-body text-xs text-muted-foreground" htmlFor={`incid-ncias-${uid}`}>Incidências</Label>
+                    <Label className="font-body text-xs text-muted-foreground" htmlFor={`incid-ncias-${uid}`}>
+                      Incidências
+                    </Label>
                     <div className="flex items-center justify-between">
-                      <Label className="font-body text-sm" htmlFor={`incide-inss-${uid}`}>Incide INSS</Label>
+                      <Label className="font-body text-sm" htmlFor={`incide-inss-${uid}`}>
+                        Incide INSS
+                      </Label>
                       <Switch
                         checked={form.incide_inss}
                         onCheckedChange={(v) => setForm((p) => ({ ...p, incide_inss: v }))}
@@ -248,36 +260,48 @@ export default function RubricasPage() {
                       />
                     </div>
                     <div className="flex items-center justify-between">
-                      <Label className="font-body text-sm" htmlFor={`incide-irrf-${uid}`}>Incide IRRF</Label>
+                      <Label className="font-body text-sm" htmlFor={`incide-irrf-${uid}`}>
+                        Incide IRRF
+                      </Label>
                       <Switch
                         checked={form.incide_irrf}
                         onCheckedChange={(v) => setForm((p) => ({ ...p, incide_irrf: v }))}
-                       id={`incide-irrf-${uid}`}/>
+                        id={`incide-irrf-${uid}`}
+                      />
                     </div>
                     <div className="flex items-center justify-between">
-                      <Label className="font-body text-sm" htmlFor={`incide-fgts-${uid}`}>Incide FGTS</Label>
+                      <Label className="font-body text-sm" htmlFor={`incide-fgts-${uid}`}>
+                        Incide FGTS
+                      </Label>
                       <Switch
                         checked={form.incide_fgts}
                         onCheckedChange={(v) => setForm((p) => ({ ...p, incide_fgts: v }))}
-                       id={`incide-fgts-${uid}`}/>
+                        id={`incide-fgts-${uid}`}
+                      />
                     </div>
                   </div>
                   <div className="flex items-center justify-between p-3 bg-muted/30 rounded-xl">
-                    <Label className="font-body text-sm" htmlFor={`c-lculo-autom-tico-${uid}`}>Cálculo Automático</Label>
+                    <Label className="font-body text-sm" htmlFor={`c-lculo-autom-tico-${uid}`}>
+                      Cálculo Automático
+                    </Label>
                     <Switch
                       checked={form.automatico}
                       onCheckedChange={(v) => setForm((p) => ({ ...p, automatico: v }))}
-                     id={`c-lculo-autom-tico-${uid}`}/>
+                      id={`c-lculo-autom-tico-${uid}`}
+                    />
                   </div>
                   {form.automatico && (
                     <div>
-                      <Label className="font-body" htmlFor={`f-rmula-${uid}`}>Fórmula</Label>
+                      <Label className="font-body" htmlFor={`f-rmula-${uid}`}>
+                        Fórmula
+                      </Label>
                       <Input
                         value={form.formula}
                         onChange={(e) => setForm((p) => ({ ...p, formula: e.target.value }))}
                         placeholder="salario_base * 0.08"
                         className="rounded-xl font-mono text-sm"
-                       id={`f-rmula-${uid}`}/>
+                        id={`f-rmula-${uid}`}
+                      />
                     </div>
                   )}
                   <Button

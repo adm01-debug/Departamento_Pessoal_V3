@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -63,6 +63,7 @@ const statusEticaColors: Record<string, NonNullable<React.ComponentProps<typeof 
 };
 
 export default function ComunicacaoInternaPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const { user, isAdmin, hasRole } = useAuth();
   const podeGerirComunicados = isAdmin || hasRole('rh');
@@ -402,18 +403,19 @@ export default function ComunicacaoInternaPage() {
                   </DialogHeader>
                   <div className="space-y-4">
                     <div>
-                      <Label>Título</Label>
+                      <Label htmlFor={`t-tulo-label-${uid}`}>Título</Label>
                       <Input
                         value={formCom.titulo}
                         onChange={(e) => setFormCom((p) => ({ ...p, titulo: e.target.value }))}
                         placeholder="Título do comunicado"
+                        id={`t-tulo-label-${uid}`}
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <Label>Tipo</Label>
+                        <Label htmlFor={`tipo-label-${uid}`}>Tipo</Label>
                         <Select value={formCom.tipo} onValueChange={(v) => setFormCom((p) => ({ ...p, tipo: v }))}>
-                          <SelectTrigger>
+                          <SelectTrigger id={`tipo-label-${uid}`}>
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -426,12 +428,13 @@ export default function ComunicacaoInternaPage() {
                       </div>
                     </div>
                     <div>
-                      <Label>Conteúdo</Label>
+                      <Label htmlFor={`conte-do-label-${uid}`}>Conteúdo</Label>
                       <Textarea
                         value={formCom.conteudo}
                         onChange={(e) => setFormCom((p) => ({ ...p, conteudo: e.target.value }))}
                         rows={5}
                         placeholder="Escreva o comunicado..."
+                        id={`conte-do-label-${uid}`}
                       />
                     </div>
                     {editandoId && (
@@ -508,12 +511,12 @@ export default function ComunicacaoInternaPage() {
                   </DialogHeader>
                   <div className="space-y-4">
                     <div>
-                      <Label>Categoria</Label>
+                      <Label htmlFor={`categoria-label-${uid}`}>Categoria</Label>
                       <Select
                         value={formEtica.categoria}
                         onValueChange={(v) => setFormEtica((p) => ({ ...p, categoria: v }))}
                       >
-                        <SelectTrigger>
+                        <SelectTrigger id={`categoria-label-${uid}`}>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -526,12 +529,13 @@ export default function ComunicacaoInternaPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label>Descrição</Label>
+                      <Label htmlFor={`descri-o-label-${uid}`}>Descrição</Label>
                       <Textarea
                         value={formEtica.descricao}
                         onChange={(e) => setFormEtica((p) => ({ ...p, descricao: e.target.value }))}
                         rows={4}
                         placeholder="Descreva a situação..."
+                        id={`descri-o-label-${uid}`}
                       />
                     </div>
                     <Button

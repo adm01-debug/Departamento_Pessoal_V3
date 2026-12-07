@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PageLayout } from '@/components/layout';
 import { DataTableToolbar } from '@/components/ui/data-table-toolbar';
@@ -62,6 +62,7 @@ const statusOptions = [
 ];
 
 export default function FeriasPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const { isAdmin, hasRole } = useAuth();
   // RLS de `ferias` só permite INSERT com pode_gerir_rh (admin ou RH da empresa).
@@ -215,18 +216,23 @@ export default function FeriasPage() {
                 </DialogHeader>
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <Label className="font-body">Salário Base (R$)</Label>
+                    <Label className="font-body" htmlFor={`sal-rio-base-r-label-${uid}`}>
+                      Salário Base (R$)
+                    </Label>
                     <Input
                       type="number"
                       placeholder="5000.00"
                       value={calcForm.salario}
                       onChange={(e) => setCalcForm((p) => ({ ...p, salario: e.target.value }))}
                       className="rounded-xl"
+                      id={`sal-rio-base-r-label-${uid}`}
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <Label className="font-body">Dias de Férias</Label>
+                      <Label className="font-body" htmlFor={`dias-de-f-rias-label-${uid}`}>
+                        Dias de Férias
+                      </Label>
                       <Input
                         type="number"
                         min="1"
@@ -234,10 +240,13 @@ export default function FeriasPage() {
                         value={calcForm.diasFerias}
                         onChange={(e) => setCalcForm((p) => ({ ...p, diasFerias: e.target.value }))}
                         className="rounded-xl"
+                        id={`dias-de-f-rias-label-${uid}`}
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label className="font-body">Dias Abono</Label>
+                      <Label className="font-body" htmlFor={`dias-abono-label-${uid}`}>
+                        Dias Abono
+                      </Label>
                       <Input
                         type="number"
                         min="0"
@@ -245,6 +254,7 @@ export default function FeriasPage() {
                         value={calcForm.diasAbono}
                         onChange={(e) => setCalcForm((p) => ({ ...p, diasAbono: e.target.value }))}
                         className="rounded-xl"
+                        id={`dias-abono-label-${uid}`}
                       />
                     </div>
                   </div>

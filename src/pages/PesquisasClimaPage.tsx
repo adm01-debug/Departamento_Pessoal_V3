@@ -25,7 +25,7 @@
  * `bloquearEscritaPesquisas()` e não chega ao banco.
  * ============================================================================
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, useId } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { MotionConfig, motion } from 'framer-motion';
 import { ArrowUpDown, ClipboardList, Gauge, HeartPulse, Plus, Search, SearchX, UserCheck, X } from 'lucide-react';
@@ -143,6 +143,7 @@ function formatarEnps(valor: number): string {
 }
 
 export default function PesquisasClimaPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const buscaRef = useRef<HTMLInputElement>(null);
@@ -746,8 +747,8 @@ export default function PesquisasClimaPage() {
               {editando ? (
                 <div className="space-y-2 rounded-xl border border-border/40 bg-muted/30 p-3">
                   <div className="flex items-baseline justify-between">
-                    <Label>Perguntas</Label>
-                    <span className="font-body text-[11px] text-muted-foreground">
+                    <Label htmlFor={`perguntas-label-${uid}`}>Perguntas</Label>
+                    <span className="font-body text-[11px] text-muted-foreground" id={`perguntas-label-${uid}`}>
                       {perguntas.length === 0
                         ? 'nenhuma — a pesquisa não pode ser publicada'
                         : `${perguntas.length} ${perguntas.length === 1 ? 'pergunta' : 'perguntas'}`}

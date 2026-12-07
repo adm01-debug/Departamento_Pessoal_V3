@@ -1,6 +1,6 @@
 import { PageTitle } from '@/components/PageTitle';
 import { formatDateLocalISO, addDaysLocal } from '@/utils/dateLocal';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useNow } from '@/hooks/useNow';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -106,6 +106,7 @@ const MAPEAMENTO_DADOS = [
 ];
 
 export default function LGPDPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const now = useNow();
   const qc = useQueryClient();
@@ -134,12 +135,10 @@ export default function LGPDPage() {
     queryFn: () =>
       lerTodasAsPaginas<Tables<'lgpd_politicas_retencao'>>(
         (inicio, fim) =>
-          supabase
-            .from('lgpd_politicas_retencao')
-            .select('*')
-            .order('id')
-            .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<Tables<'lgpd_politicas_retencao'>>>,
-        'políticas de retenção LGPD',
+          supabase.from('lgpd_politicas_retencao').select('*').order('id').range(inicio, fim) as unknown as PromiseLike<
+            RespostaPagina<Tables<'lgpd_politicas_retencao'>>
+          >,
+        'políticas de retenção LGPD'
       ),
   });
   const { data: docsLgpd = [] } = useQuery({
@@ -223,12 +222,14 @@ export default function LGPDPage() {
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label className="font-body">Titular (Colaborador)</Label>
+                  <Label className="font-body" htmlFor={`titular-colaborador-label-${uid}`}>
+                    Titular (Colaborador)
+                  </Label>
                   <Select
                     value={formSol.colaborador_id}
                     onValueChange={(v) => setFormSol((p) => ({ ...p, colaborador_id: v }))}
                   >
-                    <SelectTrigger className="rounded-xl">
+                    <SelectTrigger className="rounded-xl" id={`titular-colaborador-label-${uid}`}>
                       <SelectValue placeholder="Selecione" />
                     </SelectTrigger>
                     <SelectContent>
@@ -241,9 +242,11 @@ export default function LGPDPage() {
                   </Select>
                 </div>
                 <div>
-                  <Label className="font-body">Tipo de Solicitação</Label>
+                  <Label className="font-body" htmlFor={`tipo-de-solicita-o-label-${uid}`}>
+                    Tipo de Solicitação
+                  </Label>
                   <Select value={formSol.tipo} onValueChange={(v) => setFormSol((p) => ({ ...p, tipo: v }))}>
-                    <SelectTrigger className="rounded-xl">
+                    <SelectTrigger className="rounded-xl" id={`tipo-de-solicita-o-label-${uid}`}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -256,11 +259,14 @@ export default function LGPDPage() {
                   </Select>
                 </div>
                 <div>
-                  <Label className="font-body">Descrição</Label>
+                  <Label className="font-body" htmlFor={`descri-o-label-${uid}`}>
+                    Descrição
+                  </Label>
                   <Textarea
                     value={formSol.descricao}
                     onChange={(e) => setFormSol((p) => ({ ...p, descricao: e.target.value }))}
                     className="rounded-xl"
+                    id={`descri-o-label-${uid}`}
                   />
                 </div>
                 <div className="p-3 bg-warning/5 rounded-xl border border-warning/20">
