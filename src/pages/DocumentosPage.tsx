@@ -445,7 +445,8 @@ export default function DocumentosPage() {
                               variant="ghost"
                               size="icon"
                               className="rounded-xl hover:bg-destructive/10"
-                              title="Excluir"
+                              aria-label={`Excluir documento ${doc.nome || doc.nome_arquivo || ''}`}
+                              title={`Excluir documento ${doc.nome || doc.nome_arquivo || ''}`}
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>

@@ -381,7 +381,8 @@ export default function NotificacoesPage() {
                                     variant="ghost"
                                     size="icon"
                                     className="rounded-lg h-8 w-8 text-destructive"
-                                    title="Excluir"
+                                    aria-label={`Excluir notificação ${n.titulo}`}
+                                    title={`Excluir notificação ${n.titulo}`}
                                   >
                                     <Trash2 className="h-3.5 w-3.5" />
                                   </Button>
