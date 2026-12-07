@@ -441,7 +441,13 @@ export default function RubricasPage() {
                           </Button>
                           <ConfirmDialog
                             trigger={
-                              <Button size="sm" variant="ghost" className="h-7 w-7 p-0 rounded-lg text-destructive">
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                className="h-7 w-7 p-0 rounded-lg text-destructive"
+                                aria-label={`Excluir rubrica ${r.descricao}`}
+                                title={`Excluir rubrica ${r.descricao}`}
+                              >
                                 <Trash2 className="h-3 w-3" />
                               </Button>
                             }

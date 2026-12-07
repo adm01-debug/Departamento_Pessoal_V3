@@ -455,7 +455,13 @@ export default function DespesasPage() {
                           )}
                           <ConfirmDialog
                             trigger={
-                              <Button size="sm" variant="ghost" className="text-destructive" title="Excluir">
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                className="text-destructive"
+                                aria-label={`Excluir despesa ${d.descricao}`}
+                                title={`Excluir despesa ${d.descricao}`}
+                              >
                                 <Trash2 className="h-4 w-4" />
                               </Button>
                             }
