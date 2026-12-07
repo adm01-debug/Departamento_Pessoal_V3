@@ -1,3 +1,19 @@
+-- NOTA DE HISTÓRICO (não editar o corpo: esta migration já foi aplicada)
+--
+-- O bloco de public.audit_log abaixo declara colunas que NÃO existem na tabela real:
+--   usuario_id   -> a coluna é user_id
+--   dados_antigos-> a coluna é dados_anteriores
+--   timestamp    -> a coluna é created_at
+-- CREATE TABLE IF NOT EXISTS virou no-op porque a tabela já havia nascido em
+-- 20251220132737_c967489d-...; por isso o erro nunca apareceu em produção.
+--
+-- A função process_audit_log() desta migration também ficou obsoleta: foi
+-- substituída por uma versão que grava em public.auditoria_logs
+-- (entidade, entidade_id, acao, dados_anteriores, dados_novos, user_id) --
+-- confirmado em pg_get_functiondef no projeto frjbfeamybqsejlvmqbl.
+-- Não reescrever o corpo aqui: alterar migration já aplicada desalinha o ledger.
+-- A correção canônica é uma migration nova, se algum dia for necessário.
+
 -- Tabela de Pendências para o Dashboard
 CREATE TABLE IF NOT EXISTS public.pendencias (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
