@@ -1021,7 +1021,9 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **294** — Decidir o destino do zizmor: ligar o bloqueio ou registrar a dispensa com data — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **295** — Zerar as 5 vulnerabilidades HIGH de devDependency e fechar a faixa aberta do `sharp` — onda 8 — média — APROVAÇÃO DO DONO — depende de: 292
+- [x] **295** — Zerar as 5 vulnerabilidades HIGH de devDependency e fechar a faixa aberta do `sharp` — onda 8 — média — APROVAÇÃO DO DONO — depende de: 292
+  - evidência: as 5 HIGH do plano (`@lhci/cli` + `basic-ftp`/`get-uri`/`pac-proxy-agent`/`proxy-agent`) **já estavam zeradas** na `main` — `@lhci/cli` está em `0.16.1` e `npm audit` mede `{moderate: 8, high: 0, critical: 0}`; nada a bumpar. O que restava era o mascaramento e a faixa aberta: `ci.yml` rodava o passo de devDeps com `--audit-level=critical` e `continue-on-error: true`, e `overrides.sharp` era `>=0.35.5`. Corrigido: `overrides.sharp` → `0.35.5` (a instalada; `vite-imagetools` pede `^0.35.3`, compatível — `npm ls sharp` = `sharp@0.35.5 overridden`) e o passo virou bloqueante com `--audit-level=high`. Provas: `npm ci --ignore-scripts` → 907 pacotes, EXIT=0; `npm audit --audit-level=high` → EXIT=0; `npm audit --omit=dev --audit-level=high` → EXIT=0; `actionlint ci.yml` OK; `prettier --check` limpo; `node --test "scripts/tests/*.test.mjs"` com `node_modules` → **185/185**. Observação medida (não é regressão desta etapa): produção tem hoje **6 moderadas** (`archiver`, `archiver-utils`, `exceljs`, `glob`, `rimraf`, `zip-stream`); o plano dizia "found 0" — advisories novos entraram como moderate.
+  - PR: #1154
   - evidência:
 - [ ] **296** — Fazer os auditores de banco falharem fechados também fora do CI — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 267
   - evidência:
