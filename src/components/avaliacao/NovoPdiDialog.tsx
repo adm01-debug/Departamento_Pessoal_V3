@@ -160,9 +160,9 @@ export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDial
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label>Colaborador *</Label>
+                      <Label htmlFor="novo-pdi-colaborador">Colaborador *</Label>
                       <Select value={colaboradorId} onValueChange={setColaboradorId}>
-                        <SelectTrigger>
+                        <SelectTrigger id="novo-pdi-colaborador">
                           <SelectValue placeholder="Selecione o colaborador" />
                         </SelectTrigger>
                         <SelectContent>
@@ -207,9 +207,9 @@ export function NovoPdiDialog({ colaboradores, onSubmit, salvando }: NovoPdiDial
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <Label>Status inicial</Label>
+                        <Label htmlFor="novo-pdi-status">Status inicial</Label>
                         <Select value={status} onValueChange={setStatus}>
-                          <SelectTrigger>
+                          <SelectTrigger id="novo-pdi-status">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
