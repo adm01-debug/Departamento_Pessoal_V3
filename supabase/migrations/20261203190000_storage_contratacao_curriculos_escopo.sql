@@ -29,6 +29,11 @@
 -- `recrutamento-curriculos` usa `user_can_manage_tenant_storage` (papel +
 -- vinculo com a empresa) na escrita, e leitura para quem pertence a empresa.
 --
+-- A lista de DROP inclui tambem os nomes que ESTA migration cria logo abaixo.
+-- Sem isso, reaplicar o arquivo (ensaio, re-run apos falha no meio do lote)
+-- batia em `policy "curriculos_select_empresa" ... already exists` e abortava
+-- as 20 migrations seguintes.
+
 -- Idempotente. Texto exato das tres policies antigas, para rollback:
 --   Auth users upload contratacao           (FOR ALL, bucket_id = 'contratacao')
 --   RH e gestores podem ver curriculos      (admin/gestor/rh, sem empresa)
@@ -43,6 +48,10 @@ DECLARE
     'curriculos_select_gestores',
     'curriculos_insert_authenticated',
     'curriculos_delete_gestores',
+    'curriculos_select_empresa',
+    'curriculos_insert_empresa',
+    'curriculos_update_empresa',
+    'curriculos_delete_empresa',
     'contratacao_select_empresa',
     'contratacao_insert_empresa',
     'contratacao_update_empresa',

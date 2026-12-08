@@ -22,12 +22,20 @@
 -- anon e authenticated deixam de ter SELECT nesta tabela.
 -- ============================================================================
 
+-- pgcrypto: `digest()` vive no schema `extensions` no canônico, não em
+-- `public`. As funções abaixo declaram `SET search_path = public` (padrão do
+-- projeto para SECURITY DEFINER), então `digest(...)` sem qualificar resolvia
+-- a busca em public e falhava com "function digest(text, unknown) does not
+-- exist", abortando a migration. Por isso toda chamada aqui é
+-- `extensions.digest(...)` e a função de trigger também declara `extensions`
+-- no seu search_path (ela roda fora da função SECURITY DEFINER).
+
 ALTER TABLE public.admissao_tokens ADD COLUMN IF NOT EXISTS token_hash text;
 ALTER TABLE public.admissao_tokens ADD COLUMN IF NOT EXISTS consumido_em timestamptz;
 
 -- Backfill: sha256 do texto, alinhado ao que as RPCs e a Edge calculam.
 UPDATE public.admissao_tokens
-   SET token_hash = encode(digest(token, 'sha256'), 'hex')
+   SET token_hash = encode(extensions.digest(token, 'sha256'), 'hex')
  WHERE token_hash IS NULL
    AND token IS NOT NULL;
 
@@ -48,7 +56,7 @@ SET search_path = public
 AS $$
   SELECT t.*
   FROM public.admissao_tokens t
-  WHERE (t.token_hash = encode(digest(_token, 'sha256'), 'hex') OR t.token = _token)
+  WHERE (t.token_hash = encode(extensions.digest(_token, 'sha256'), 'hex') OR t.token = _token)
     AND _token IS NOT NULL
     AND length(_token) >= 16
     AND (NOT _exigir_nao_consumido OR t.consumido_em IS NULL)
@@ -94,7 +102,7 @@ AS $function$
   SELECT to_jsonb(t.*) || jsonb_build_object('token', NULL), to_jsonb(a.*)
   FROM public.admissao_tokens t
   JOIN public.admissoes a ON a.id = t.admissao_id
-  WHERE (t.token_hash = encode(digest(_token, 'sha256'), 'hex') OR t.token = _token)
+  WHERE (t.token_hash = encode(extensions.digest(_token, 'sha256'), 'hex') OR t.token = _token)
     AND _token IS NOT NULL
     AND length(_token) >= 16
     AND (t.data_expiracao IS NULL OR t.data_expiracao > now())
@@ -114,10 +122,11 @@ COMMENT ON FUNCTION public.get_admissao_por_token(text) IS
 CREATE OR REPLACE FUNCTION public._admissao_tokens_set_hash()
 RETURNS trigger
 LANGUAGE plpgsql
+SET search_path = public, extensions
 AS $$
 BEGIN
   IF NEW.token IS NOT NULL THEN
-    NEW.token_hash := encode(digest(NEW.token, 'sha256'), 'hex');
+    NEW.token_hash := encode(extensions.digest(NEW.token, 'sha256'), 'hex');
   END IF;
   RETURN NEW;
 END;
@@ -347,6 +356,13 @@ GRANT EXECUTE ON FUNCTION public.admissao_registrar_documento(TEXT, TEXT, TEXT, 
 -- Fail-closed: a policy antiga precisa existir antes do DROP. Se alguem ja a
 -- removeu (ou renomeou), o erro para a migration em vez de deixar a tabela sem
 -- policy nenhuma e o portal sem leitura.
+--
+-- No canonico a policy antiga NAO existe (o banco vivo so tem
+-- "Tenant scoped admissao_tokens", para authenticated) e anon nao tem SELECT
+-- algum na tabela — ou seja: o portal publico de admissao ja esta sem leitura,
+-- antes desta migration. Recriar a policy aqui e o conserto, nao um atalho;
+-- por isso o bloco recria em vez de abortar. O que continua fail-closed e o
+-- resto: nenhuma linha da tabela fica visivel sem o hash do header.
 DO $qa038_pol$
 BEGIN
   IF NOT EXISTS (
@@ -354,9 +370,8 @@ BEGIN
      WHERE schemaname = 'public'
        AND tablename = 'admissao_tokens'
        AND policyname = 'anon_select_own_token_via_header'
-  ) AND NOT has_table_privilege('anon', 'public.admissao_tokens', 'SELECT') THEN
-    RAISE EXCEPTION 'policy "anon_select_own_token_via_header" ausente em public.admissao_tokens'
-      USING HINT = 'Investigar antes de recriar: a tabela pode ter ficado sem leitura para o portal.';
+  ) THEN
+    RAISE NOTICE 'admissao_tokens: policy anon_select_own_token_via_header ausente no banco vivo — recriando';
   END IF;
 END;
 $qa038_pol$;
@@ -365,7 +380,7 @@ DROP POLICY IF EXISTS "anon_select_own_token_via_header" ON public.admissao_toke
 CREATE POLICY "anon_select_own_token_via_header" ON public.admissao_tokens
   FOR SELECT TO anon, authenticated
   USING (
-    token_hash = encode(digest(COALESCE(
+    token_hash = encode(extensions.digest(COALESCE(
       (current_setting('request.headers', true)::jsonb ->> 'x-admissao-token'), ''), 'sha256'), 'hex')
   );
 

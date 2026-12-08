@@ -61,15 +61,29 @@ BEGIN
     END IF;
   END LOOP;
 
+  FOR alvo IN
+    SELECT policyname FROM pg_policies
+     WHERE schemaname = 'public'
+       AND tablename = 'sst_incidentes'
+       AND permissive = 'PERMISSIVE'
+       AND cmd IN ('SELECT', 'ALL')
+       AND roles::text[] && ARRAY['public', 'anon']
+  LOOP
+    EXECUTE format('DROP POLICY %I ON public.sst_incidentes', alvo);
+    RAISE NOTICE 'sst_incidentes: policy % derrubada por nao ter recorte de empresa', alvo;
+  END LOOP;
+
   SELECT count(*) INTO restantes
   FROM pg_policies
   WHERE schemaname = 'public'
     AND tablename = 'sst_incidentes'
-    AND policyname = ANY (policies);
+    AND permissive = 'PERMISSIVE'
+    AND cmd IN ('SELECT', 'ALL')
+    AND roles::text[] && ARRAY['public', 'anon'];
 
   IF restantes > 0 THEN
     RAISE EXCEPTION
-      'DROP das policies de public.sst_incidentes nao removeu % policy(ies) esperadas -- nome pode ter mudado, conferir o estado vivo (pg_policies) antes de reaplicar.',
+      '% policy(ies) sem recorte de empresa sobreviveram em public.sst_incidentes -- conferir pg_policies antes de reaplicar.',
       restantes;
   END IF;
 END
@@ -125,15 +139,29 @@ BEGIN
     END IF;
   END LOOP;
 
+  FOR alvo IN
+    SELECT policyname FROM pg_policies
+     WHERE schemaname = 'public'
+       AND tablename = 'sst_extintores'
+       AND permissive = 'PERMISSIVE'
+       AND cmd IN ('SELECT', 'ALL')
+       AND roles::text[] && ARRAY['public', 'anon']
+  LOOP
+    EXECUTE format('DROP POLICY %I ON public.sst_extintores', alvo);
+    RAISE NOTICE 'sst_extintores: policy % derrubada por nao ter recorte de empresa', alvo;
+  END LOOP;
+
   SELECT count(*) INTO restantes
   FROM pg_policies
   WHERE schemaname = 'public'
     AND tablename = 'sst_extintores'
-    AND policyname = ANY (policies);
+    AND permissive = 'PERMISSIVE'
+    AND cmd IN ('SELECT', 'ALL')
+    AND roles::text[] && ARRAY['public', 'anon'];
 
   IF restantes > 0 THEN
     RAISE EXCEPTION
-      'DROP das policies de public.sst_extintores nao removeu % policy(ies) esperadas -- nome pode ter mudado, conferir o estado vivo (pg_policies) antes de reaplicar.',
+      '% policy(ies) sem recorte de empresa sobreviveram em public.sst_extintores -- conferir pg_policies antes de reaplicar.',
       restantes;
   END IF;
 END
@@ -189,15 +217,29 @@ BEGIN
     END IF;
   END LOOP;
 
+  FOR alvo IN
+    SELECT policyname FROM pg_policies
+     WHERE schemaname = 'public'
+       AND tablename = 'sst_extintores_inspecoes'
+       AND permissive = 'PERMISSIVE'
+       AND cmd IN ('SELECT', 'ALL')
+       AND roles::text[] && ARRAY['public', 'anon']
+  LOOP
+    EXECUTE format('DROP POLICY %I ON public.sst_extintores_inspecoes', alvo);
+    RAISE NOTICE 'sst_extintores_inspecoes: policy % derrubada por nao ter recorte de empresa', alvo;
+  END LOOP;
+
   SELECT count(*) INTO restantes
   FROM pg_policies
   WHERE schemaname = 'public'
     AND tablename = 'sst_extintores_inspecoes'
-    AND policyname = ANY (policies);
+    AND permissive = 'PERMISSIVE'
+    AND cmd IN ('SELECT', 'ALL')
+    AND roles::text[] && ARRAY['public', 'anon'];
 
   IF restantes > 0 THEN
     RAISE EXCEPTION
-      'DROP das policies de public.sst_extintores_inspecoes nao removeu % policy(ies) esperadas -- nome pode ter mudado, conferir o estado vivo (pg_policies) antes de reaplicar.',
+      '% policy(ies) sem recorte de empresa sobreviveram em public.sst_extintores_inspecoes -- conferir pg_policies antes de reaplicar.',
       restantes;
   END IF;
 END

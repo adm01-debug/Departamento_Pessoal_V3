@@ -20,14 +20,27 @@
 DO $desdup$
 DECLARE
   _nome text;
+  _existe integer;
 BEGIN
+  -- Guarda de extensao: a extensao pg_cron pode estar instalada fora do
+  -- `public` (search_path do banco inclui `extensions` antes de `public`).
+  -- Se nao estiver em lugar nenhum, o PL/pgSQL compila `cron.job` em runtime e
+  -- aborta com undefined_table, derrubando o lote inteiro por um agendamento.
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_extension WHERE extname = 'pg_cron'
+  ) OR to_regclass('cron.job') IS NULL THEN
+    RAISE NOTICE 'cron: extensao pg_cron/job ausente neste banco -- desduplicacao ignorada';
+    RETURN;
+  END IF;
+
   FOREACH _nome IN ARRAY ARRAY[
     'purge_expired_idempotency_keys_daily',
     'cleanup-rate-limits-daily'
   ]
   LOOP
     -- Idempotente no replay: se o nome ja nao existe, nao faz nada.
-    IF EXISTS (SELECT 1 FROM cron.job WHERE jobname = _nome) THEN
+    EXECUTE 'SELECT 1 FROM cron.job WHERE jobname = $1' INTO _existe USING _nome;
+    IF _existe IS NOT NULL THEN
       PERFORM cron.unschedule(_nome);
       RAISE NOTICE 'cron: desagendado %', _nome;
     ELSE
