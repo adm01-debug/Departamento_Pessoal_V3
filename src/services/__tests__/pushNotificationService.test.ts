@@ -1,7 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-const { mockUpsert, mockUpdate } = vi.hoisted(() => {
+const { mockUpsert, mockUpdate, mockInvoke } = vi.hoisted(() => {
   return {
+    mockInvoke: vi.fn(),
     mockUpsert: vi.fn().mockResolvedValue({ error: null }),
     mockUpdate: vi.fn().mockReturnValue({
       eq: vi.fn().mockReturnValue({
@@ -17,6 +18,7 @@ vi.mock('@/integrations/supabase/client', () => ({
       upsert: mockUpsert,
       update: mockUpdate,
     })),
+    functions: { invoke: mockInvoke },
   },
 }));
 
@@ -89,10 +91,18 @@ describe('pushNotificationService.getSubscription', () => {
   });
 });
 
+// Sem chave configurada a edge pública também falha por padrão: cada teste que
+// precisa do fallback sobrescreve este mock.
+function semChaveNaEdge() {
+  mockInvoke.mockReset();
+  mockInvoke.mockResolvedValue({ data: null, error: new Error('VAPID_NAO_CONFIGURADO') });
+}
+
 describe('pushNotificationService.getVapidPublicKey', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.unstubAllEnvs();
+    semChaveNaEdge();
   });
 
   it('lê a chave da variável de ambiente', async () => {
@@ -101,9 +111,19 @@ describe('pushNotificationService.getVapidPublicKey', () => {
     vi.unstubAllEnvs();
   });
 
-  it('devolve null quando o env está vazio', async () => {
+  it('devolve null quando o env está vazio e a edge pública falha', async () => {
     vi.stubEnv('VITE_VAPID_PUBLIC_KEY', '');
+    mockInvoke.mockResolvedValue({ data: null, error: new Error('VAPID_NAO_CONFIGURADO') });
     await expect(pushNotificationService.getVapidPublicKey()).resolves.toBeNull();
+    vi.unstubAllEnvs();
+  });
+
+  it('cai na edge webpush-key quando o env não define a chave', async () => {
+    vi.stubEnv('VITE_VAPID_PUBLIC_KEY', '');
+    mockInvoke.mockResolvedValue({ data: { publicKey: '  chave-da-edge  ' }, error: null });
+
+    await expect(pushNotificationService.getVapidPublicKey()).resolves.toBe('chave-da-edge');
+    expect(mockInvoke).toHaveBeenCalledWith('webpush-key', { method: 'GET' });
     vi.unstubAllEnvs();
   });
 });
@@ -115,6 +135,7 @@ describe('pushNotificationService.hasDeliverableSubscription', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     vi.unstubAllEnvs();
+    semChaveNaEdge();
     vi.stubEnv('VITE_VAPID_PUBLIC_KEY', CHAVE);
   });
 
@@ -155,7 +176,10 @@ describe('pushNotificationService.hasDeliverableSubscription', () => {
 });
 
 describe('pushNotificationService.subscribeUser', () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => {
+    vi.clearAllMocks();
+    semChaveNaEdge();
+  });
 
   it('returns true on successful subscription', async () => {
     const fakeSub = {
