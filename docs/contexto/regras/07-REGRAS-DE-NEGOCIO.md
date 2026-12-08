@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `be8f2c09d5` · branch `main` · 2026-12-08 23:04 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c2057b179d` · branch `main` · 2026-12-08 23:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -3524,6 +3524,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const comEntrada = registrosSemana.filter((registro) => !!registro?.entrada_1); const pontuais = comEntrada.filter((registro) => !Number(registro?.atraso_minutos)).length; const pontualidade = comEntrada.length > 0 ? Math.round((pontuais / comEntrada.length) * 100) : 0; const diasComRegistro = new Set(registrosSemana.map((registro) => registro?.data).filter(Boolean)).size; const totalTrabalhado = registrosSemana.reduce( (soma, registro) => soma + minutosDeDuracao(registro?.horas_trabalhadas ?? n …
   ```
+- **calcularRankingAssiduidade(colaboradores: ColaboradorEquipe[], registros: RegistroPontoResumo[])** — `src/components/ponto/pontoRanking.ts`
+  ```
+  const porColaborador = new Map<string, RegistroPontoResumo[]>(); registros.forEach((registro) => { const lista = porColaborador.get(registro.colaborador_id); if (lista) lista.push(registro); else porColaborador.set(registro.colaborador_id, [registro]); }); const linhas = colaboradores.flatMap((colaborador) => { const doColaborador = porColaborador.get(colaborador.id); if (!doColaborador || doColaborador.length === 0) return []; let pontual = 0; let atrasado = 0; let ausente = 0; let melhorSequen …
+  ```
 - **Valor({ rotulo, valor }: { rotulo: string; valor: number | null })** — `src/components/premiacoes/AuditoriaEventoDialog.tsx`
   ```
   return ( <div> <dt className="text-[10px] uppercase tracking-wider text-muted-foreground">{rotulo}</dt> <dd className="mt-0.5 text-xs font-medium tabular-nums">{valor === null ? '—' : formatCurrency(valor)}</dd> </div> );
@@ -5244,6 +5248,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `BARRA_DESTAQUE_PREENCHIMENTO` | `0.34` | `src/components/ponto/PontoHorasSemanaCard.tsx` |
 | `BARRA_DESTAQUE_CONTORNO` | `2.5` | `src/components/ponto/PontoHorasSemanaCard.tsx` |
 | `MINUTOS_JORNADA_CHEIA` | `8` | `src/components/ponto/PontoHorasSemanaCard.tsx` |
+| `TOPO` | `5` | `src/components/ponto/PontoLeaderboard.tsx` |
 | `TAMANHO_PAGINA_AJUSTES` | `6` | `src/components/ponto/centralAjustes.ts` |
 | `DISPOSITIVO_WEB_DIGEST` | `'web'` | `src/components/ponto/centralAuditoria.ts` |
 | `DISPOSITIVO_WEB_COLUNA` | `'web-browser'` | `src/components/ponto/centralAuditoria.ts` |
@@ -5304,8 +5309,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DESLOCAMENTO_ETAPA_UNIDADES` | `24` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_MINI_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| `DURACAO_TRIAGEM_S` | `0.45` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +398 linhas — lista completa em `context.json` | | |
+| … +399 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6053,7 +6057,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12015 testes em 1048 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12032 testes em 1051 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6357,7 +6361,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/pontosService.test.ts` | 12 | pontosService facade · exposes registrar from pontoService · exposes getSettings from pontoService · exposes buscarRegistroHoje from pontoService … |
 | `src/services/__tests__/webhookService.test.ts` | 12 | webhookService · listar · returns paginated records when found · applies empresa_id filter when provided … |
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
-| … +748 linhas — lista completa em `context.json` | | |
+| … +751 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

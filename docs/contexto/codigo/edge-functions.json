@@ -99,7 +99,7 @@
    "nome": "OCR",
    "entrada": "supabase/functions/OCR/index.ts",
    "arquivos": 2,
-   "linhas": 344,
+   "linhas": 347,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -749,7 +749,7 @@
    "nome": "calcular-folha",
    "entrada": "supabase/functions/calcular-folha/index.ts",
    "arquivos": 2,
-   "linhas": 848,
+   "linhas": 894,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -1419,7 +1419,7 @@
    "nome": "external-db-bridge",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 7,
-   "linhas": 1600,
+   "linhas": 1605,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -1877,7 +1877,7 @@
    "nome": "gerar-pgr",
    "entrada": "supabase/functions/gerar-pgr/index.ts",
    "arquivos": 1,
-   "linhas": 277,
+   "linhas": 279,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS"
@@ -2033,7 +2033,7 @@
    "nome": "integracao",
    "entrada": "supabase/functions/integracao/index.ts",
    "arquivos": 3,
-   "linhas": 209,
+   "linhas": 208,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",

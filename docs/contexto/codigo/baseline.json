@@ -2,11 +2,56 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "be8f2c09d57c0bd2f9f9c22e645782073f2a6ca1",
+  "commit": "c2057b179da6c6e5a316eac07deaefa99434926b",
   "branch": "main",
-  "data_commit": "2026-12-08T19:52:44-03:00",
+  "data_commit": "2026-12-08T19:54:20-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "c2057b1",
+    "data": "2026-12-08",
+    "assunto": "feat(beneficios): interruptor de ativo e exclusao restrita na propria tela (etapa 170) (#1204)"
+   },
+   {
+    "sha": "b389a10",
+    "data": "2026-12-08",
+    "assunto": "fix(edge): corrige colunas inexistentes que derrubavam 9 funcoes em producao (#1200)"
+   },
+   {
+    "sha": "9306de8",
+    "data": "2026-12-08",
+    "assunto": "fix(bridge): cataloga as relacoes novas que o front ja usa e fecha o gate (#1198)"
+   },
+   {
+    "sha": "1c4a879",
+    "data": "2026-12-08",
+    "assunto": "feat(ponto): liga o ranking de assiduidade da equipe com dado real (#1196)"
+   },
+   {
+    "sha": "03b3a72",
+    "data": "2026-12-08",
+    "assunto": "fix(forms): anuncia o erro do FormSelect ao leitor de tela (#1195)"
+   },
+   {
+    "sha": "5ba6671",
+    "data": "2026-12-08",
+    "assunto": "fix(calcular-folha): grava itens por chunk e enxuga a resposta (etapa 241/ER-22) (#1194)"
+   },
+   {
+    "sha": "aaa37d5",
+    "data": "2026-12-08",
+    "assunto": "chore(deps): bump the minor-patch group across 1 directory with 10 updates (#1143)"
+   },
+   {
+    "sha": "98deb1f",
+    "data": "2026-12-08",
+    "assunto": "chore(deps-dev): bump vitest (#1142)"
+   },
+   {
+    "sha": "0f54e6b",
+    "data": "2026-12-08",
+    "assunto": "chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#1141)"
+   },
    {
     "sha": "be8f2c0",
     "data": "2026-12-08",
@@ -86,82 +131,37 @@
     "sha": "5a3c779",
     "data": "2026-12-07",
     "assunto": "feat(testes): trava as barreiras do seed E2E em producao (etapa 286) (#1136)"
-   },
-   {
-    "sha": "05db1b8",
-    "data": "2026-12-07",
-    "assunto": "feat(testes): contrato da Edge Function pública admissao-publica (etapa 277) (#1135)"
-   },
-   {
-    "sha": "a257432",
-    "data": "2026-12-07",
-    "assunto": "fix: resgata o lote de acessibilidade da onda 7 (etapas 251, 253 e 259) (#1134)"
-   },
-   {
-    "sha": "3484404",
-    "data": "2026-12-07",
-    "assunto": "feat(ponto): apuração do lote fatiada em 200 pares dia x colaborador (#1044/#1046) (#1133)"
-   },
-   {
-    "sha": "2b2e546",
-    "data": "2026-12-07",
-    "assunto": "fix: liga rótulo e campo nas telas de SST, admin, pessoas e treinamento (etapa 253) (#1132)"
-   },
-   {
-    "sha": "9168aeb",
-    "data": "2026-12-07",
-    "assunto": "fix(storage): registrar falha do rollback de arquivo orfao (HK-23) (#1131)"
-   },
-   {
-    "sha": "c838c02",
-    "data": "2026-12-07",
-    "assunto": "fix(dashboard): realtime assina uma vez por tabela (HK-16) (#1130)"
-   },
-   {
-    "sha": "60da19d",
-    "data": "2026-12-07",
-    "assunto": "fix(afastamentos): historia do colaborador via useQuery evita corrida (HK-12) (#1129)"
-   },
-   {
-    "sha": "c95602d",
-    "data": "2026-12-07",
-    "assunto": "fix(colaboradores): list() pagina ate o fim em vez de cortar em 1000 (etapa 245/HK-14) (#1128)"
-   },
-   {
-    "sha": "df54ae0",
-    "data": "2026-12-07",
-    "assunto": "fix(esocial): associa rótulo e campo no cadastro de certificado A1 (#1127)"
    }
   ],
-  "arquivos_mudados_7d": 1452,
+  "arquivos_mudados_7d": 1459,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 472
+    "mudancas": 475
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 160
-   },
-   {
-    "pasta": "src/hooks/__tests__",
-    "mudancas": 135
+    "mudancas": 159
    },
    {
     "pasta": "src/components/colaborador-detalhes",
     "mudancas": 134
    },
    {
+    "pasta": "src/hooks/__tests__",
+    "mudancas": 134
+   },
+   {
     "pasta": "src/components/ui",
-    "mudancas": 120
+    "mudancas": 119
    },
    {
     "pasta": "src/components/avaliacao",
-    "mudancas": 114
+    "mudancas": 112
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 98
+    "mudancas": 101
    },
    {
     "pasta": "src/components/recrutamento",
@@ -192,14 +192,14 @@
     "mudancas": 46
    },
    {
-    "pasta": "src/components/folha",
+    "pasta": "docs/qa/05-PROGRESSO.md",
     "mudancas": 42
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 41
+    "mudancas": 42
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -207,19 +207,19 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 16
+    "mudancas": 19
+   },
+   {
+    "arquivo": "package-lock.json",
+    "mudancas": 17
    },
    {
     "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
     "mudancas": 14
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 14
-   },
-   {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
@@ -238,15 +238,15 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/schemas/tableColumns.ts",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 10
    },
    {
     "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 9
+   },
+   {
+    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 9
    },
    {
@@ -274,10 +274,6 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/AvaliacaoPage.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/DashboardPage.tsx",
     "mudancas": 7
    },
@@ -296,16 +292,20 @@
    {
     "arquivo": "scripts/e2e/ensure-fixtures.mjs",
     "mudancas": 6
+   },
+   {
+    "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 287
+    "commits": 284
    },
    {
     "autor": "dependabot[bot]",
-    "commits": 8
+    "commits": 11
    },
    {
     "autor": "github-actions[bot]",
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5022,
-  "arquivos_codigo": 2880,
-  "linhas_codigo": 557632,
+  "arquivos_total": 5027,
+  "arquivos_codigo": 2885,
+  "linhas_codigo": 558331,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 105,
   "modulos": 96,
-  "componentes": 756,
+  "componentes": 757,
   "hooks": 143,
   "edge_functions": 72,
   "tabelas": 441,
   "migrations": 1381,
   "cron_jobs": 43,
-  "testes": 1096,
+  "testes": 1099,
   "workflows": 21,
   "scripts": 298,
   "docs_md": 444
@@ -1016,7 +1016,7 @@
   },
   "scripts/audit-bridge-frontend-contract.mjs": {
    "arquivos": 1,
-   "linhas": 226
+   "linhas": 238
   },
   "scripts/audit-canonical-project.mjs": {
    "arquivos": 1,
@@ -1291,8 +1291,8 @@
    "linhas": 2739
   },
   "src/components": {
-   "arquivos": 1293,
-   "linhas": 250315
+   "arquivos": 1298,
+   "linhas": 250924
   },
   "src/constants": {
    "arquivos": 7,
@@ -1328,7 +1328,7 @@
   },
   "src/pages": {
    "arquivos": 173,
-   "linhas": 58891
+   "linhas": 58907
   },
   "src/providers": {
    "arquivos": 6,
@@ -1372,7 +1372,7 @@
   },
   "supabase/functions": {
    "arquivos": 293,
-   "linhas": 36925
+   "linhas": 36987
   },
   "supabase/tests": {
    "arquivos": 3,

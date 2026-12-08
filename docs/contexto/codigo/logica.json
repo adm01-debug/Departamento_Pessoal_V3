@@ -263,7 +263,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "usado_por_modulos": [
     "components/ferias",
     "components/integracoes",
@@ -352,7 +352,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 274,
+   "usado_por": 275,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -4016,7 +4016,7 @@
     "hooks",
     "pages"
    ],
-   "coberto_por_testes": 4,
+   "coberto_por_testes": 5,
    "orfao": false
   },
   {

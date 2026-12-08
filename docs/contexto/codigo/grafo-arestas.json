@@ -3979,6 +3979,7 @@
   ],
   "src/components/ponto/GestaoPontoAnalytics.tsx": [
    "src/components/dashboard/anelDonut.tsx",
+   "src/components/ponto/PontoLeaderboard.tsx",
    "src/components/ui/badge.tsx",
    "src/components/ui/card.tsx",
    "src/components/ui/crescimentoBarras.ts",
@@ -4186,6 +4187,15 @@
    "src/components/dashboard/MetricCard.tsx",
    "src/components/ponto/indicadoresPonto.ts"
   ],
+  "src/components/ponto/PontoLeaderboard.tsx": [
+   "src/components/ponto/pontoRanking.ts",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/contexts/index.ts",
+   "src/hooks/usePontoDashboard.ts",
+   "src/integrations/supabase/client.ts"
+  ],
   "src/components/ponto/PontoOcorrenciasCard.tsx": [
    "src/components/dashboard/MetricCard.tsx",
    "src/components/ui/button.tsx",
@@ -4249,6 +4259,9 @@
   "src/components/ponto/indicadoresPonto.ts": [
    "src/components/dashboard/MetricCard.tsx",
    "src/utils/pontoDuracao.ts"
+  ],
+  "src/components/ponto/pontoRanking.ts": [
+   "src/hooks/usePontoDashboard.ts"
   ],
   "src/components/ponto/relogio/JustificativasRelogioTab.tsx": [
    "src/components/ui/button.tsx",

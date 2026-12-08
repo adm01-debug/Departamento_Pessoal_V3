@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 756,
+ "total": 757,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -4885,7 +4885,7 @@
     "FormSelect"
    ],
    "export_default": null,
-   "linhas": 62,
+   "linhas": 71,
    "dominio": "components/forms",
    "hooks_locais": [],
    "tabelas": [],
@@ -6316,7 +6316,7 @@
     "GestaoPontoAnalytics"
    ],
    "export_default": null,
-   "linhas": 474,
+   "linhas": 480,
    "dominio": "components/ponto",
    "hooks_locais": [
     "useCrescimentoBarras",
@@ -6643,6 +6643,26 @@
    "dominio": "components/ponto",
    "hooks_locais": [],
    "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ponto/PontoLeaderboard.tsx",
+   "exports": [
+    "PontoLeaderboard"
+   ],
+   "export_default": null,
+   "linhas": 171,
+   "dominio": "components/ponto",
+   "hooks_locais": [
+    "useAuth",
+    "useColaboradoresEquipePonto",
+    "useRegistrosPontoEmpresa"
+   ],
+   "tabelas": [
+    "v_colaboradores_pii_projetada"
+   ],
    "edges": [],
    "usado_por": 1,
    "orfao": false
@@ -7657,7 +7677,7 @@
     "BeneficiosSettingsTab"
    ],
    "export_default": null,
-   "linhas": 272,
+   "linhas": 277,
    "dominio": "components/settings",
    "hooks_locais": [
     "useEmpresas"
@@ -9047,7 +9067,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 262,
+   "usado_por": 263,
    "orfao": false
   },
   {
@@ -9097,7 +9117,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 320,
+   "usado_por": 321,
    "orfao": false
   },
   {
@@ -9830,7 +9850,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 36,
+   "usado_por": 37,
    "orfao": false
   },
   {
@@ -10689,7 +10709,7 @@
     "BeneficiosPage"
    ],
    "export_default": "BeneficiosPage",
-   "linhas": 284,
+   "linhas": 300,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"

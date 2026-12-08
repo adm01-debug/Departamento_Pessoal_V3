@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `be8f2c09d57c0bd2f9f9c22e645782073f2a6ca1` (2026-12-08T19:52:44-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c2057b179da6c6e5a316eac07deaefa99434926b` (2026-12-08T19:54:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2573), SQL (1458), Markdown (444), JavaScript (300), JSON (64), Shell (62), YAML (56), Python (8)
+- linguagens: TypeScript (2578), SQL (1458), Markdown (444), JavaScript (300), JSON (64), Shell (62), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5022 |
-| arquivos_codigo | 2880 |
-| linhas_codigo | 557632 |
+| arquivos_total | 5027 |
+| arquivos_codigo | 2885 |
+| linhas_codigo | 558331 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
 | itens_menu | 105 |
 | modulos | 96 |
-| componentes | 756 |
+| componentes | 757 |
 | hooks | 143 |
 | edge_functions | 72 |
 | tabelas | 441 |
 | migrations | 1381 |
 | cron_jobs | 43 |
-| testes | 1096 |
+| testes | 1099 |
 | workflows | 21 |
 | scripts | 298 |
 | docs_md | 444 |
 
 ## Onde ficam as coisas
 - telas: src/pages (112), src/components (1)
-- componentes: src/components (635), src/pages (113), src/contexts (3)
+- componentes: src/components (636), src/pages (113), src/contexts (3)
 - hooks: src/hooks (119), src/components (13), src/contexts (4)
 - servicos_logica: src/services (113), src/utils (48), src/lib (26)
-- testes: co-localizado (__tests__) (903), co-localizado (*.test) (127), e2e/ (37)
+- testes: co-localizado (__tests__) (906), co-localizado (*.test) (127), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
@@ -94,7 +94,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/organograma | 0 | 0 | 10 | 2 | 0 | 3 |
 | components/pcs | 0 | 0 | 6 | 9 | 0 | 9 |
 | components/pesquisas | 0 | 0 | 8 | 7 | 34 | 88 |
-| components/ponto | 0 | 0 | 58 | 159 | 43 | 148 |
+| components/ponto | 0 | 0 | 60 | 159 | 43 | 148 |
 | components/portal | 0 | 0 | 7 | 8 | 34 | 93 |
 | components/premiacoes | 0 | 0 | 24 | 148 | 40 | 143 |
 | components/recrutamento | 0 | 0 | 42 | 5 | 0 | 9 |
@@ -414,25 +414,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35015 nós · 79177 arestas · 3189 comunidades · grafo do commit `be8f2c09`
-- comunidades maiores: lucide-react (645), cn (551), 20260831_corrected_public.sql (492), canonical_schema.sql (480), vitest (448), useEmpresas (443), ref_node_fs (378), @tanstack/react-query (332), contract.ts (300), react (272), PontoPage.tsx (217), FeedbackAcoesRodape.tsx (198)
+- 35035 nós · 79257 arestas · 3236 comunidades · grafo do commit `c2057b17`
+- comunidades maiores: @tanstack/react-query (703), lucide-react (612), vitest (581), button.tsx (523), 20260831_corrected_public.sql (492), canonical_schema.sql (480), ref_node_fs (372), cn (322), contract.ts (315), App.tsx (260), ref_node_path (234), deepChain.ts (234)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (41)
+- docs/qa/05-PROGRESSO.md (42)
 - .github/workflows/canonical-migrations.yml (29)
-- package.json (16)
+- package.json (19)
+- package-lock.json (17)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
-- package-lock.json (14)
-- src/integrations/supabase/types.ts (14)
+- src/integrations/supabase/types.ts (13)
 - scripts/canonical-invariants.sql (12)
 - src/pages/PontoPage.tsx (12)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
 - scripts/automation.config.json (10)
-- src/schemas/tableColumns.ts (10)
 - src/services/edgeFunctionsService.ts (10)
 - .github/workflows/ci.yml (9)
+- src/schemas/tableColumns.ts (9)
 - src/components/ponto/PontoClockRegister.tsx (8)
 - src/pages/LGPDPage.tsx (8)
 
@@ -689,21 +689,21 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-08 `c2057b1` feat(beneficios): interruptor de ativo e exclusao restrita na propria tela (etapa 170) (#1204)
+- 2026-12-08 `b389a10` fix(edge): corrige colunas inexistentes que derrubavam 9 funcoes em producao (#1200)
+- 2026-12-08 `9306de8` fix(bridge): cataloga as relacoes novas que o front ja usa e fecha o gate (#1198)
+- 2026-12-08 `1c4a879` feat(ponto): liga o ranking de assiduidade da equipe com dado real (#1196)
+- 2026-12-08 `03b3a72` fix(forms): anuncia o erro do FormSelect ao leitor de tela (#1195)
+- 2026-12-08 `5ba6671` fix(calcular-folha): grava itens por chunk e enxuga a resposta (etapa 241/ER-22) (#1194)
+- 2026-12-08 `aaa37d5` chore(deps): bump the minor-patch group across 1 directory with 10 updates (#1143)
+- 2026-12-08 `98deb1f` chore(deps-dev): bump vitest (#1142)
+- 2026-12-08 `0f54e6b` chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#1141)
 - 2026-12-08 `be8f2c0` fix(ci): testes de Edge disparam quando so o consumidor muda e resumo unico das suites (etapas 283 e 284) (#1179)
 - 2026-12-08 `0781413` fix(segredos): gitleaks ignora o manifesto .promo-tarefas.lock (só hashes SHA-256) (#1201)
 - 2026-12-08 `6e80243` fix(beneficios): alinha calculos ao modelo real de beneficios e corrige dossie de jornada (#1202)
 - 2026-12-08 `289408d` feat(calendario): DP vira a fonte única de feriados e horas úteis por leitura assinada (RB-005) — lote DP onda 0, AGUARD
 - 2026-12-08 `3ef6fcc` fix(a11y): ligar rotulos e campos em 41 telas (etapa 253) (#1190)
 - 2026-12-08 `1a21831` fix(metabase-embed): restaura rate limit e o lock de dashboard que a #1001 perdeu (#1197)
-- 2026-12-08 `a551d18` fix(edge): derruba o import duplicado de escapeHtml e fecha o deno.lock dos testes (#1189)
-- 2026-12-08 `8ef076f` fix(deps): forcar unzipper>=0.12.5 para zerar as 2 vulns high do audit (#1191)
-- 2026-12-07 `63fc068` fix(a11y): liga rotulo e campo nas quatro areas da etapa 254 (#1174)
-- 2026-12-07 `234f942` fix(ui): paginar e filtrar no servidor as listas de Exames, Rubricas, Canal de Etica, LGPD e Promo Brindes (etapas 249 e
-- 2026-12-07 `a61a0cb` fix(ci): destrava os três checks herdados da main (ratchet de any, gate de policy permissiva e registro da automação) (#
-- 2026-12-07 `032494e` test(qa): gate de XSS para dangerouslySetInnerHTML e innerHTML (etapa 300) (#1149)
-- 2026-12-07 `4758fa0` chore(qa): piso de cobertura documentado com o número medido (etapa 285) (#1147)
-- 2026-12-07 `5a5d6c1` test(qa): mock do Supabase em modo strict recusa tabela e coluna inexistente (etapa 279) (#1146)
-- 2026-12-07 `bc27d21` chore(docs): etapa 280 ja esta na main, progresso atualizado (#1137)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

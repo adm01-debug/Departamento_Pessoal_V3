@@ -432,7 +432,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 30,
+   "usado_por": 31,
    "usado_por_arquivos": [
     "src/components/ferias/FeriasActions.tsx",
     "src/components/ferias/FeriasTable.tsx",
@@ -442,6 +442,7 @@
     "src/components/ponto/GestaoRegistrosPonto.tsx",
     "src/components/ponto/PontoClockRegister.tsx",
     "src/components/ponto/PontoInconsistencyPanel.tsx",
+    "src/components/ponto/PontoLeaderboard.tsx",
     "src/components/sst/SSTIncidentesTab.tsx",
     "src/components/sst/SSTKPIs.tsx",
     "src/components/sst/SSTNRsTab.tsx",
@@ -462,8 +463,7 @@
     "src/pages/GeradorDocumentosPage.tsx",
     "src/pages/PensoesPage.tsx",
     "src/pages/PontoPage.tsx",
-    "src/pages/SSTPage.tsx",
-    "src/pages/SegurosVidaPage.tsx"
+    "src/pages/SSTPage.tsx"
    ],
    "coberto_por_testes": 0
   },
@@ -3017,12 +3017,14 @@
     "useQuery"
    ],
    "canais_realtime": [],
-   "usado_por": 2,
+   "usado_por": 4,
    "usado_por_arquivos": [
     "src/components/ponto/PontoEquipeStatusCard.tsx",
+    "src/components/ponto/PontoLeaderboard.tsx",
+    "src/components/ponto/pontoRanking.ts",
     "src/pages/PontoPage.tsx"
    ],
-   "coberto_por_testes": 0
+   "coberto_por_testes": 1
   },
   {
    "arquivo": "src/hooks/usePontoGeofencing.ts",

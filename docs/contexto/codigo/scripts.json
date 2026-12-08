@@ -1435,7 +1435,7 @@
   {
    "arquivo": "scripts/audit-bridge-frontend-contract.mjs",
    "descricao": "* Fail-closed contract gate between production frontend calls and the generic",
-   "linhas": 226,
+   "linhas": 238,
    "env": [],
    "npm_scripts": [
     "audit:bridge-contract"

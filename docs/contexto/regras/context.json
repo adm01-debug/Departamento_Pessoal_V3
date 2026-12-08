@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "be8f2c09d57c0bd2f9f9c22e645782073f2a6ca1",
+  "sha": "c2057b179da6c6e5a316eac07deaefa99434926b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-08 23:04 UTC",
-  "files_total": 5038,
-  "code_files": 4336,
-  "code_lines": 640937
+  "generated_at": "2026-12-08 23:10 UTC",
+  "files_total": 5043,
+  "code_files": 4341,
+  "code_lines": 641636
  },
  "version": "1.3.2",
- "facts_hash": "681fd991909c6f07",
+ "facts_hash": "5ddd534084c43200",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -62,7 +62,7 @@
     "in": "package.json"
    },
    "react-router-dom": {
-    "version": "^7.18.6",
+    "version": "^7.18.7",
     "role": "Roteamento (React Router)",
     "in": "package.json"
    },
@@ -92,12 +92,12 @@
     "in": "package.json"
    },
    "vite": {
-    "version": "^8.3.8",
+    "version": "^8.4.0",
     "role": "Bundler Vite",
     "in": "package.json"
    },
    "vitest": {
-    "version": "5.1.1",
+    "version": "5.1.2",
     "role": "Testes Vitest",
     "in": "package.json"
    }
@@ -391,8 +391,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1458,
-   ".ts": 1295,
-   ".tsx": 1278,
+   ".ts": 1296,
+   ".tsx": 1282,
    ".mjs": 273,
    ".js": 15,
    ".cjs": 12,
@@ -100178,7 +100178,7 @@
      "validar_potencial_avaliacao",
      "verificar_espelho_ponto"
     ],
-    "deps_count": 313
+    "deps_count": 315
    },
    {
     "path": "",
@@ -106163,7 +106163,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1293,
+  "components_count": 1298,
   "hooks": [
    {
     "name": "useContacts",
@@ -107636,7 +107636,7 @@
   {
    "module": "scripts",
    "files": 319,
-   "lines": 55970,
+   "lines": 55982,
    "tables": [
     "a",
     "anexos",
@@ -107970,8 +107970,8 @@
   },
   {
    "module": "src/components",
-   "files": 1293,
-   "lines": 250315,
+   "files": 1298,
+   "lines": 250924,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108178,6 +108178,7 @@
     "src/components/__tests__/BarrasProgressoRegua.test.ts",
     "src/components/__tests__/BeneficioHistorico.test.tsx",
     "src/components/__tests__/BeneficiosDashboard.test.tsx",
+    "src/components/__tests__/BeneficiosPageAcoes.test.tsx",
     "src/components/__tests__/BeneficiosSettingsTab.test.tsx",
     "src/components/__tests__/BeneficiosSettingsTabCriar.test.tsx",
     "src/components/__tests__/BeneficiosTab.test.tsx",
@@ -108202,8 +108203,7 @@
     "src/components/__tests__/ColaboradorHistory.test.tsx",
     "src/components/__tests__/ColaboradorKpiCards.test.tsx",
     "src/components/__tests__/ColaboradorSeloPassagem.test.tsx",
-    "src/components/__tests__/ColaboradorTable.test.tsx",
-    "src/components/__tests__/ColaboradorViewSwitcher.test.tsx"
+    "src/components/__tests__/ColaboradorTable.test.tsx"
    ]
   },
   {
@@ -108745,7 +108745,7 @@
   {
    "module": "src/pages",
    "files": 173,
-   "lines": 58891,
+   "lines": 58907,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -109852,7 +109852,7 @@
   {
    "module": "supabase/functions",
    "files": 293,
-   "lines": 36925,
+   "lines": 36987,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -113604,6 +113604,7 @@
      "src/components/pesquisas/ResponderPesquisaDialog.tsx",
      "src/components/ponto/PontoClockRegister.tsx",
      "src/components/ponto/PontoInconsistencyPanel.tsx",
+     "src/components/ponto/PontoLeaderboard.tsx",
      "src/components/ui/command-palette.tsx",
      "src/contexts/AuthContext.tsx",
      "src/hooks/ferias/useGerarComunicadoColetivas.ts",
@@ -113996,15 +113997,13 @@
     "empresa_id",
     "id",
     "metadata",
-    "nome",
-    "user_id"
+    "nome"
    ],
    "aej_geracoes": [
     "empresa_id"
    ],
    "afastamentos": [
     "colaborador_id",
-    "data_fim",
     "data_fim_prevista",
     "data_fim_real",
     "data_inicio",
@@ -114291,7 +114290,6 @@
     "nome_completo",
     "observacoes",
     "pis_pasep",
-    "salario",
     "salario_base",
     "status",
     "supervisor_id",
@@ -114484,15 +114482,15 @@
     "aliquota_encargos_folha",
     "aliquota_simples",
     "ativa",
-    "cei",
+    "bairro",
     "cidade",
     "cnpj",
     "cor_identificacao",
-    "endereco",
     "fap",
     "id",
-    "nome",
+    "logradouro",
     "nome_fantasia",
+    "numero",
     "ordem_exibicao",
     "rat",
     "razao_social",
@@ -114806,8 +114804,7 @@
     "status"
    ],
    "integracoes": [
-    "ativo",
-    "empresa_id",
+    "ativa",
     "id",
     "nome",
     "tipo",
@@ -115216,7 +115213,6 @@
     "atraso_minutos",
     "colaborador_id",
     "data",
-    "data_hora",
     "empresa_id",
     "entrada_1",
     "entrada_2",
@@ -118405,44 +118401,8 @@
   ],
   "columns_unknown": [
    {
-    "table": "afastamentos",
-    "column": "data_fim"
-   },
-   {
-    "table": "admissoes",
-    "column": "user_id"
-   },
-   {
-    "table": "registros_ponto",
-    "column": "data_hora"
-   },
-   {
-    "table": "empresas",
-    "column": "cei"
-   },
-   {
-    "table": "empresas",
-    "column": "endereco"
-   },
-   {
-    "table": "empresas",
-    "column": "nome"
-   },
-   {
     "table": "colaboradores",
     "column": "metadata"
-   },
-   {
-    "table": "colaboradores",
-    "column": "salario"
-   },
-   {
-    "table": "integracoes",
-    "column": "ativo"
-   },
-   {
-    "table": "integracoes",
-    "column": "empresa_id"
    }
   ]
  },
@@ -158948,6 +158908,11 @@
     "value": "8"
    },
    {
+    "file": "src/components/ponto/PontoLeaderboard.tsx",
+    "name": "TOPO",
+    "value": "5"
+   },
+   {
     "file": "src/components/ponto/centralAjustes.ts",
     "name": "TAMANHO_PAGINA_AJUSTES",
     "value": "6"
@@ -176203,128 +176168,128 @@
    },
    {
     "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "supabase/functions/calcular-folha/index.ts",
     "field": "status",
     "value": "calculada",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "provento",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "provento",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "provento",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "provento",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "provento",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "provento",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "provento",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "provento",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "provento",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "desconto",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "desconto",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "desconto",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "desconto",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "desconto",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "desconto",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "desconto",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "desconto",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "desconto",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "desconto",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "desconto",
     "kind": "escreve"
    },
    {
@@ -178902,6 +178867,12 @@
     "name": "calcularIndicadoresPonto",
     "params": "registrosSemana: RegistroIndicador[] = []",
     "body": "const comEntrada = registrosSemana.filter((registro) => !!registro?.entrada_1); const pontuais = comEntrada.filter((registro) => !Number(registro?.atraso_minutos)).length; const pontualidade = comEntrada.length > 0 ? Math.round((pontuais / comEntrada.length) * 100) : 0; const diasComRegistro = new Set(registrosSemana.map((registro) => registro?.data).filter(Boolean)).size; const totalTrabalhado = registrosSemana.reduce( (soma, registro) => soma + minutosDeDuracao(registro?.horas_trabalhadas ?? n …"
+   },
+   {
+    "file": "src/components/ponto/pontoRanking.ts",
+    "name": "calcularRankingAssiduidade",
+    "params": "colaboradores: ColaboradorEquipe[], registros: RegistroPontoResumo[]",
+    "body": "const porColaborador = new Map<string, RegistroPontoResumo[]>(); registros.forEach((registro) => { const lista = porColaborador.get(registro.colaborador_id); if (lista) lista.push(registro); else porColaborador.set(registro.colaborador_id, [registro]); }); const linhas = colaboradores.flatMap((colaborador) => { const doColaborador = porColaborador.get(colaborador.id); if (!doColaborador || doColaborador.length === 0) return []; let pontual = 0; let atrasado = 0; let ausente = 0; let melhorSequen …"
    },
    {
     "file": "src/components/premiacoes/AuditoriaEventoDialog.tsx",
@@ -188220,6 +188191,22 @@
    {
     "file": "src/components/__tests__/BeneficiosDashboard.test.tsx",
     "name": "renders without crash when empty"
+   },
+   {
+    "file": "src/components/__tests__/BeneficiosPageAcoes.test.tsx",
+    "name": "BeneficiosPage — ações por linha (etapa 170)"
+   },
+   {
+    "file": "src/components/__tests__/BeneficiosPageAcoes.test.tsx",
+    "name": "plano com adesão inativa pelo interruptor e não oferece exclusão"
+   },
+   {
+    "file": "src/components/__tests__/BeneficiosPageAcoes.test.tsx",
+    "name": "plano inativo volta a ser ativado pelo mesmo interruptor"
+   },
+   {
+    "file": "src/components/__tests__/BeneficiosPageAcoes.test.tsx",
+    "name": "plano sem adesão permite excluir depois da confirmação"
    },
    {
     "file": "src/components/__tests__/BeneficiosSettingsTab.test.tsx",
@@ -199282,6 +199269,42 @@
     "name": "não exibe ações sem efeito real (Sugerir Saída, Compensar, Alerta Gestor)"
    },
    {
+    "file": "src/components/__tests__/PontoLeaderboard.test.tsx",
+    "name": "calcularRankingAssiduidade"
+   },
+   {
+    "file": "src/components/__tests__/PontoLeaderboard.test.tsx",
+    "name": "ordena por pontualidade e posiciona a partir de 1"
+   },
+   {
+    "file": "src/components/__tests__/PontoLeaderboard.test.tsx",
+    "name": "conta streak como dias pontuais consecutivos e zera no atraso"
+   },
+   {
+    "file": "src/components/__tests__/PontoLeaderboard.test.tsx",
+    "name": "falta não entra no denominador, mas zera o streak"
+   },
+   {
+    "file": "src/components/__tests__/PontoLeaderboard.test.tsx",
+    "name": "quem não tem registro no período fica fora do ranking"
+   },
+   {
+    "file": "src/components/__tests__/PontoLeaderboard.test.tsx",
+    "name": "empate de score desempata por streak e depois por nome"
+   },
+   {
+    "file": "src/components/__tests__/PontoLeaderboard.test.tsx",
+    "name": "PontoLeaderboard (UI)"
+   },
+   {
+    "file": "src/components/__tests__/PontoLeaderboard.test.tsx",
+    "name": "mostra o ranking com o score real de cada colaborador"
+   },
+   {
+    "file": "src/components/__tests__/PontoLeaderboard.test.tsx",
+    "name": "anuncia o total de colaboradores quando não há "
+   },
+   {
     "file": "src/components/__tests__/PontoStreakCard.test.tsx",
     "name": "PontoStreakCard"
    },
@@ -203492,6 +203515,22 @@
    {
     "file": "src/components/folha/__tests__/folhaDashboardData.test.ts",
     "name": "omits zero-valued composition slices instead of presenting mock percentages"
+   },
+   {
+    "file": "src/components/forms/__tests__/FormSelect.test.tsx",
+    "name": "FormSelect — erro anunciado"
+   },
+   {
+    "file": "src/components/forms/__tests__/FormSelect.test.tsx",
+    "name": "sem erro não declara aria-invalid nem aria-describedby"
+   },
+   {
+    "file": "src/components/forms/__tests__/FormSelect.test.tsx",
+    "name": "com erro aponta aria-describedby para o texto do erro"
+   },
+   {
+    "file": "src/components/forms/__tests__/FormSelect.test.tsx",
+    "name": "o rótulo continua ligado ao gatilho"
    },
    {
     "file": "src/components/horas-extras/__tests__/AnimacaoDetalhesSolicitacao.test.tsx",
@@ -229703,7 +229742,7 @@
    },
    {
     "file": "supabase/functions/OCR/authz.test.ts",
-    "name": "OCR: o próprio candidato da admissão é autorizado sem papel de RH"
+    "name": "OCR: usuário sem RH e sem vínculo com a admissão é 403"
    },
    {
     "file": "supabase/functions/OCR/authz.test.ts",
@@ -290814,52 +290853,7 @@
    },
    {
     "kind": "coluna",
-    "msg": "coluna `data_fim` usada no código não existe no schema de `afastamentos`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `user_id` usada no código não existe no schema de `admissoes`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `data_hora` usada no código não existe no schema de `registros_ponto`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `cei` usada no código não existe no schema de `empresas`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `endereco` usada no código não existe no schema de `empresas`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `nome` usada no código não existe no schema de `empresas`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
     "msg": "coluna `metadata` usada no código não existe no schema de `colaboradores`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `salario` usada no código não existe no schema de `colaboradores`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `ativo` usada no código não existe no schema de `integracoes`",
-    "where": []
-   },
-   {
-    "kind": "coluna",
-    "msg": "coluna `empresa_id` usada no código não existe no schema de `integracoes`",
     "where": []
    },
    {
@@ -296305,7 +296299,7 @@
   },
   "scripts/audit-bridge-frontend-contract.mjs": {
    "path": "scripts/audit-bridge-frontend-contract.mjs",
-   "lines": 226,
+   "lines": 238,
    "dyn_from": 1,
    "rpc": [
     "name"
@@ -303291,6 +303285,17 @@
     "renders without crash when empty"
    ]
   },
+  "src/components/__tests__/BeneficiosPageAcoes.test.tsx": {
+   "path": "src/components/__tests__/BeneficiosPageAcoes.test.tsx",
+   "lines": 157,
+   "is_test": true,
+   "tests": [
+    "BeneficiosPage — ações por linha (etapa 170)",
+    "plano com adesão inativa pelo interruptor e não oferece exclusão",
+    "plano inativo volta a ser ativado pelo mesmo interruptor",
+    "plano sem adesão permite excluir depois da confirmação"
+   ]
+  },
   "src/components/__tests__/BeneficiosSettingsTab.test.tsx": {
    "path": "src/components/__tests__/BeneficiosSettingsTab.test.tsx",
    "lines": 163,
@@ -305974,7 +305979,7 @@
   },
   "src/components/__tests__/GestaoPontoAnalytics.test.tsx": {
    "path": "src/components/__tests__/GestaoPontoAnalytics.test.tsx",
-   "lines": 120,
+   "lines": 124,
    "is_test": true,
    "tests": [
     "GestaoPontoAnalytics",
@@ -305992,7 +305997,7 @@
   },
   "src/components/__tests__/GestaoRegistrosPonto.test.tsx": {
    "path": "src/components/__tests__/GestaoRegistrosPonto.test.tsx",
-   "lines": 349,
+   "lines": 351,
    "is_test": true,
    "role_checks": [
     "admin",
@@ -308272,6 +308277,22 @@
     "sem papel admin/RH/gestor não mostra Cobrar/Aprovar Exceção, só Ocultar",
     "papel %s vê Cobrar Justificativa e Aprovar Exceção",
     "não exibe ações sem efeito real (Sugerir Saída, Compensar, Alerta Gestor)"
+   ]
+  },
+  "src/components/__tests__/PontoLeaderboard.test.tsx": {
+   "path": "src/components/__tests__/PontoLeaderboard.test.tsx",
+   "lines": 132,
+   "is_test": true,
+   "tests": [
+    "calcularRankingAssiduidade",
+    "ordena por pontualidade e posiciona a partir de 1",
+    "conta streak como dias pontuais consecutivos e zera no atraso",
+    "falta não entra no denominador, mas zera o streak",
+    "quem não tem registro no período fica fora do ranking",
+    "empate de score desempata por streak e depois por nome",
+    "PontoLeaderboard (UI)",
+    "mostra o ranking com o score real de cada colaborador",
+    "anuncia o total de colaboradores quando não há "
    ]
   },
   "src/components/__tests__/PontoStreakCard.test.tsx": {
@@ -320708,7 +320729,7 @@
   },
   "src/components/forms/FormSelect.tsx": {
    "path": "src/components/forms/FormSelect.tsx",
-   "lines": 62,
+   "lines": 71,
    "exports": [
     "function FormSelect"
    ],
@@ -320726,6 +320747,18 @@
    "path": "src/components/forms/index.ts",
    "lines": 6,
    "doc": "V25: Forms Index - Active exports only"
+  },
+  "src/components/forms/__tests__/FormSelect.test.tsx": {
+   "path": "src/components/forms/__tests__/FormSelect.test.tsx",
+   "lines": 33,
+   "is_test": true,
+   "doc": "QA 251 (UI-22): o `errorId` já existia e o <p> do erro já o usava, mas o gatilho do Select nunca apontava para ele — o leitor de tela lia o select como válido e o texto do erro ficava solto no meio do formulário.",
+   "tests": [
+    "FormSelect — erro anunciado",
+    "sem erro não declara aria-invalid nem aria-describedby",
+    "com erro aponta aria-describedby para o texto do erro",
+    "o rótulo continua ligado ao gatilho"
+   ]
   },
   "src/components/horas-extras/AcoesDaLinha.tsx": {
    "path": "src/components/horas-extras/AcoesDaLinha.tsx",
@@ -323399,7 +323432,7 @@
   },
   "src/components/ponto/GestaoPontoAnalytics.tsx": {
    "path": "src/components/ponto/GestaoPontoAnalytics.tsx",
-   "lines": 474,
+   "lines": 480,
    "exports": [
     "function GestaoPontoAnalytics"
    ],
@@ -323987,6 +324020,32 @@
     "function PontoIndicadoresKpi"
    ]
   },
+  "src/components/ponto/PontoLeaderboard.tsx": {
+   "path": "src/components/ponto/PontoLeaderboard.tsx",
+   "lines": 171,
+   "exports": [
+    "function PontoLeaderboard"
+   ],
+   "tables": [
+    {
+     "table": "v_colaboradores_pii_projetada",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "v_colaboradores_pii_projetada": [
+     "email",
+     "id",
+     "nome_completo"
+    ]
+   },
+   "params": [
+    {
+     "name": "TOPO",
+     "value": "5"
+    }
+   ]
+  },
   "src/components/ponto/PontoOcorrenciasCard.tsx": {
    "path": "src/components/ponto/PontoOcorrenciasCard.tsx",
    "lines": 74,
@@ -324367,6 +324426,22 @@
    "exports": [
     "interface PaletaEtapaJornada",
     "const PALETA_ETAPAS_JORNADA"
+   ]
+  },
+  "src/components/ponto/pontoRanking.ts": {
+   "path": "src/components/ponto/pontoRanking.ts",
+   "lines": 90,
+   "exports": [
+    "interface LinhaRanking",
+    "function calcularRankingAssiduidade"
+   ],
+   "doc": "@fileoverview Conta do ranking de assiduidade do card de gamificação do ponto. Separado do componente para poder ser testado sem banco e para não misturar export de função pura com arquivo de componente (fast refresh). A pontualidade usa a MESMA razão do `PontoStreakCard` — `pontual / (pontual + atr …",
+   "calc_fns": [
+    {
+     "name": "calcularRankingAssiduidade",
+     "params": "colaboradores: ColaboradorEquipe[], registros: RegistroPontoResumo[]",
+     "body": "const porColaborador = new Map<string, RegistroPontoResumo[]>(); registros.forEach((registro) => { const lista = porColaborador.get(registro.colaborador_id); if (lista) lista.push(registro); else porColaborador.set(registro.colaborador_id, [registro]); }); const linhas = colaboradores.flatMap((colaborador) => { const doColaborador = porColaborador.get(colaborador.id); if (!doColaborador || doColaborador.length === 0) return []; let pontual = 0; let atrasado = 0; let ausente = 0; let melhorSequen …"
+    }
    ]
   },
   "src/components/ponto/vermelhoVibrante.ts": {
@@ -327990,7 +328065,7 @@
   },
   "src/components/settings/BeneficiosSettingsTab.tsx": {
    "path": "src/components/settings/BeneficiosSettingsTab.tsx",
-   "lines": 272,
+   "lines": 277,
    "exports": [
     "function BeneficiosSettingsTab"
    ],
@@ -346280,7 +346355,7 @@
   },
   "src/pages/BeneficiosPage.tsx": {
    "path": "src/pages/BeneficiosPage.tsx",
-   "lines": 284,
+   "lines": 300,
    "exports": [
     "function BeneficiosPage"
    ],
@@ -367809,7 +367884,7 @@
   },
   "supabase/functions/OCR/authz.test.ts": {
    "path": "supabase/functions/OCR/authz.test.ts",
-   "lines": 162,
+   "lines": 164,
    "is_test": true,
    "params": [
     {
@@ -367833,7 +367908,7 @@
     "OCR: bucket fora da allowlist é recusado",
     "OCR: caminho de admissão é resolvido pela empresa da admissão (RH autorizado)",
     "OCR: caminho de admissão de outra empresa é 403 mesmo para RH da própria empresa",
-    "OCR: o próprio candidato da admissão é autorizado sem papel de RH",
+    "OCR: usuário sem RH e sem vínculo com a admissão é 403",
     "OCR: admissão inexistente ou caminho não reconhecido é 403",
     "OCR: caminho com .. é recusado antes de qualquer consulta",
     "OCR: extração do admissao_id reconhece os dois formatos de caminho"
@@ -367841,7 +367916,7 @@
   },
   "supabase/functions/OCR/authz.ts": {
    "path": "supabase/functions/OCR/authz.ts",
-   "lines": 158,
+   "lines": 161,
    "exports": [
     "type AdminLike",
     "type OwnerResolution",
@@ -367867,8 +367942,7 @@
     ],
     "admissoes": [
      "empresa_id",
-     "id",
-     "user_id"
+     "id"
     ]
    },
    "rule_comments": [
@@ -370656,13 +370730,13 @@
     ],
     "afastamentos": [
      "colaborador_id",
-     "data_fim",
+     "data_fim_prevista",
      "data_inicio",
      "tipo"
     ],
     "registros_ponto": [
      "colaborador_id",
-     "data_hora"
+     "data"
     ],
     "desligamentos": [
      "data_desligamento",
@@ -371824,7 +371898,7 @@
   },
   "supabase/functions/calcular-folha/index.ts": {
    "path": "supabase/functions/calcular-folha/index.ts",
-   "lines": 831,
+   "lines": 877,
    "tables": [
     {
      "table": "audit_log",
@@ -371905,6 +371979,10 @@
     {
      "table": "holerites",
      "op": "upsert"
+    },
+    {
+     "table": "folhas_pagamento",
+     "op": "update"
     },
     {
      "table": "folha_itens",
@@ -372038,108 +372116,108 @@
    ],
    "status_values": [
     {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
      "field": "status",
      "value": "calculada",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "provento",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "provento",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "provento",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "provento",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "provento",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "provento",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "provento",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "provento",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "provento",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconto",
      "kind": "escreve"
     },
     {
@@ -372215,7 +372293,7 @@
   },
   "supabase/functions/calcular-folha/reconciliacao.test.ts": {
    "path": "supabase/functions/calcular-folha/reconciliacao.test.ts",
-   "lines": 86,
+   "lines": 91,
    "is_test": true,
    "rule_comments": [
     "// O teste lê a regra direto do código-fonte para não duplicar a implementação:"
@@ -374057,7 +374135,7 @@
     ],
     "afastamentos": [
      "colaborador_id",
-     "data_fim",
+     "data_fim_prevista",
      "data_inicio",
      "empresa_id",
      "id",
@@ -374286,7 +374364,7 @@
      "departamento",
      "email",
      "nome_completo",
-     "salario",
+     "salario_base",
      "status",
      "telefone"
     ]
@@ -374517,7 +374595,7 @@
   },
   "supabase/functions/external-db-bridge/tableCatalog.ts": {
    "path": "supabase/functions/external-db-bridge/tableCatalog.ts",
-   "lines": 107,
+   "lines": 112,
    "exports": [
     "const TABLE_ALLOWLIST"
    ],
@@ -374993,7 +375071,6 @@
    ],
    "table_cols": {
     "empresas": [
-     "cei",
      "cnpj",
      "id",
      "razao_social"
@@ -375091,7 +375168,6 @@
    ],
    "table_cols": {
     "empresas": [
-     "cei",
      "cnpj",
      "id",
      "razao_social"
@@ -375770,7 +375846,7 @@
     "empresas": [
      "cnpj",
      "id",
-     "nome",
+     "nome_fantasia",
      "razao_social"
     ]
    },
@@ -375808,7 +375884,7 @@
   },
   "supabase/functions/gerar-pgr/index.ts": {
    "path": "supabase/functions/gerar-pgr/index.ts",
-   "lines": 277,
+   "lines": 279,
    "tables": [
     {
      "table": "empresas",
@@ -375833,10 +375909,12 @@
    ],
    "table_cols": {
     "empresas": [
+     "bairro",
      "cidade",
      "cnpj",
-     "endereco",
      "id",
+     "logradouro",
+     "numero",
      "razao_social",
      "uf"
     ],
@@ -376415,7 +376493,7 @@
   },
   "supabase/functions/integracao/index.ts": {
    "path": "supabase/functions/integracao/index.ts",
-   "lines": 161,
+   "lines": 160,
    "tables": [
     {
      "table": "integracoes",
@@ -376432,8 +376510,7 @@
    ],
    "table_cols": {
     "integracoes": [
-     "ativo",
-     "empresa_id",
+     "ativa",
      "id",
      "nome",
      "tipo",
@@ -385999,10 +386076,114 @@
   }
  },
  "git": {
-  "sha": "be8f2c09d57c0bd2f9f9c22e645782073f2a6ca1",
+  "sha": "c2057b179da6c6e5a316eac07deaefa99434926b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "c2057b1",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(beneficios): interruptor de ativo e exclusao restrita na propria tela (etapa 170) (#1204)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/__tests__/BeneficiosPageAcoes.test.tsx",
+     "src/components/settings/BeneficiosSettingsTab.tsx",
+     "src/pages/BeneficiosPage.tsx"
+    ]
+   },
+   {
+    "sha": "b389a10",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(edge): corrige colunas inexistentes que derrubavam 9 funcoes em producao (#1200)",
+    "files": [
+     "supabase/functions/OCR/authz.test.ts",
+     "supabase/functions/OCR/authz.ts",
+     "supabase/functions/alertas-preditivos/index.ts",
+     "supabase/functions/enviar-relatorio/index.ts",
+     "supabase/functions/exportacao/index.ts",
+     "supabase/functions/gerar-aej/index.ts",
+     "supabase/functions/gerar-afd/index.ts",
+     "supabase/functions/gerar-medida-disciplinar-pdf/index.ts",
+     "supabase/functions/gerar-pgr/index.ts",
+     "supabase/functions/integracao/index.ts"
+    ]
+   },
+   {
+    "sha": "9306de8",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(bridge): cataloga as relacoes novas que o front ja usa e fecha o gate (#1198)",
+    "files": [
+     "scripts/audit-bridge-frontend-contract.mjs",
+     "supabase/functions/external-db-bridge/tableCatalog.ts"
+    ]
+   },
+   {
+    "sha": "1c4a879",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "feat(ponto): liga o ranking de assiduidade da equipe com dado real (#1196)",
+    "files": [
+     "src/components/__tests__/GestaoPontoAnalytics.test.tsx",
+     "src/components/__tests__/GestaoRegistrosPonto.test.tsx",
+     "src/components/__tests__/PontoLeaderboard.test.tsx",
+     "src/components/ponto/GestaoPontoAnalytics.tsx",
+     "src/components/ponto/PontoLeaderboard.tsx",
+     "src/components/ponto/pontoRanking.ts"
+    ]
+   },
+   {
+    "sha": "03b3a72",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(forms): anuncia o erro do FormSelect ao leitor de tela (#1195)",
+    "files": [
+     "src/components/forms/FormSelect.tsx",
+     "src/components/forms/__tests__/FormSelect.test.tsx"
+    ]
+   },
+   {
+    "sha": "5ba6671",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(calcular-folha): grava itens por chunk e enxuga a resposta (etapa 241/ER-22) (#1194)",
+    "files": [
+     "supabase/functions/calcular-folha/index.ts",
+     "supabase/functions/calcular-folha/reconciliacao.test.ts"
+    ]
+   },
+   {
+    "sha": "aaa37d5",
+    "date": "2026-12-08",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump the minor-patch group across 1 directory with 10 updates (#1143)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "98deb1f",
+    "date": "2026-12-08",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps-dev): bump vitest (#1142)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
+   {
+    "sha": "0f54e6b",
+    "date": "2026-12-08",
+    "author": "dependabot[bot]",
+    "subject": "chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#1141)",
+    "files": [
+     "package-lock.json",
+     "package.json"
+    ]
+   },
    {
     "sha": "be8f2c0",
     "date": "2026-12-08",
@@ -386410,131 +386591,36 @@
      "src/services/relogio/__tests__/espelhosPapelService.test.ts",
      "src/services/relogio/espelhosPapelService.ts"
     ]
-   },
-   {
-    "sha": "c838c02",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(dashboard): realtime assina uma vez por tabela (HK-16) (#1130)",
-    "files": [
-     "src/hooks/__tests__/useRealtimeDashboard.test.ts",
-     "src/hooks/useRealtimeDashboard.ts"
-    ]
-   },
-   {
-    "sha": "60da19d",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(afastamentos): historia do colaborador via useQuery evita corrida (HK-12) (#1129)",
-    "files": [
-     "src/components/afastamentos/AfastamentoForm.tsx",
-     "src/components/afastamentos/__tests__/AfastamentoForm.test.tsx"
-    ]
-   },
-   {
-    "sha": "c95602d",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(colaboradores): list() pagina ate o fim em vez de cortar em 1000 (etapa 245/HK-14) (#1128)",
-    "files": [
-     "src/services/__tests__/colaboradorService.test.ts"
-    ]
-   },
-   {
-    "sha": "df54ae0",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(esocial): associa rótulo e campo no cadastro de certificado A1 (#1127)",
-    "files": [
-     "src/components/esocial/tabs.tsx"
-    ]
-   },
-   {
-    "sha": "e258bfa",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "docs(qa-237): registra o teto real do PostgREST medido em producao (1000 linhas) (#1089)",
-    "files": [
-     "docs/agentes/arquitetura.md"
-    ]
-   },
-   {
-    "sha": "1a95d96",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(backup): grava uma parte por tabela e para de montar o backup inteiro na memoria (etapa 242) (#1123)",
-    "files": [
-     "supabase/functions/backup-automatico/backupParts.test.ts",
-     "supabase/functions/backup-automatico/backupParts.ts",
-     "supabase/functions/backup-automatico/index.ts"
-    ]
-   },
-   {
-    "sha": "3d9d078",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(seletores): paginar colaboradores do organograma, convênios e seguros (etapa 246) (#1097)",
-    "files": [
-     "src/hooks/useOrganograma.ts",
-     "src/lib/__tests__/paginacao.test.ts",
-     "src/lib/paginacao.ts",
-     "src/pages/CanalEticaPage.tsx",
-     "src/pages/ConveniosPage.tsx",
-     "src/pages/ExamesPage.tsx",
-     "src/pages/HoleritesPage.tsx",
-     "src/pages/LGPDPage.tsx",
-     "src/pages/PromoBrindesPage.tsx",
-     "src/pages/RelatoriosPage.tsx",
-     "src/pages/RubricasPage.tsx",
-     "src/pages/SegurosVidaPage.tsx",
-     "src/services/__tests__/lgpdService.test.ts",
-     "src/services/cnabService.ts",
-     "src/services/lgpdService.ts"
-    ]
-   },
-   {
-    "sha": "e641606",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(folha-metrics): contar auditoria e idempotencia no banco (etapa 244/TR-20) (#1095)",
-    "files": [
-     "supabase/functions/folha-metrics/index.ts"
-    ]
-   },
-   {
-    "sha": "2192abb",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "docs(qa-235): levantamento real de tabelas de log sem politica de retencao (#1087)",
-    "files": [
-     "docs/agentes/retencao-logs-2026-11.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    12
+    13
    ],
    [
     "package.json",
-    3
+    6
    ],
    [
-    "src/components/esocial/tabs.tsx",
-    3
+    "package-lock.json",
+    4
    ],
    [
-    "src/pages/CanalEticaPage.tsx",
-    3
+    "src/components/settings/BeneficiosSettingsTab.tsx",
+    2
    ],
    [
-    "src/pages/LGPDPage.tsx",
-    3
+    "supabase/functions/gerar-aej/index.ts",
+    2
    ],
    [
-    "src/pages/RubricasPage.tsx",
-    3
+    "supabase/functions/gerar-afd/index.ts",
+    2
+   ],
+   [
+    "src/components/forms/FormSelect.tsx",
+    2
    ],
    [
     ".github/workflows/ci.yml",
@@ -386573,23 +386659,19 @@
     2
    ],
    [
-    "src/pages/ExamesPage.tsx",
+    "src/components/esocial/tabs.tsx",
     2
    ],
    [
-    "src/pages/PromoBrindesPage.tsx",
+    "src/pages/CanalEticaPage.tsx",
     2
    ],
    [
-    "src/services/lgpdService.ts",
+    "src/pages/LGPDPage.tsx",
     2
    ],
    [
-    "src/components/__tests__/AfastamentoForm.test.tsx",
-    2
-   ],
-   [
-    "src/services/__tests__/departamentoService.strict.test.ts",
+    "src/pages/RubricasPage.tsx",
     2
    ]
   ]
