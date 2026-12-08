@@ -245,7 +245,7 @@ Deno.serve(async (req) => {
     const diasUteis = Math.max(0, diasNoMes - domingosFeriados);
 
     // Chunked fetch
-    // Totais da folha — precisam existir antes do olhaPayload.
+    // Totais da folha — precisam existir antes do folhaPayload.
     const totais = { bruto: 0, descontos: 0, liquido: 0, fgts: 0, inss: 0, irrf: 0 };
 
     // Lock otimista na versão lida no início: se outra execução concorrente
