@@ -1,6 +1,6 @@
 import { PageTitle } from '@/components/PageTitle';
 import { formatDateLocalISO, addDaysLocal } from '@/utils/dateLocal';
-import { useState, useId } from 'react';
+import { useEffect, useState, useId } from 'react';
 import { useNow } from '@/hooks/useNow';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { DataTablePagination } from '@/components/ui/data-table-pagination';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { supabase } from '@/integrations/supabase/client';
 import { lgpdService } from '@/services/lgpdService';
@@ -107,6 +108,8 @@ const MAPEAMENTO_DADOS = [
   },
 ];
 
+const PAGE_SIZE = 25;
+
 export default function LGPDPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
@@ -115,15 +118,53 @@ export default function LGPDPage() {
   const qc = useQueryClient();
   const [openSol, setOpenSol] = useState(false);
   const [formSol, setFormSol] = useState({ colaborador_id: '', tipo: 'acesso', descricao: '' });
+  const [pageCons, setPageCons] = useState(1);
+  const [pageSol, setPageSol] = useState(1);
 
-  const { data: consentimentos = [], isLoading: loadCons } = useQuery({
-    queryKey: ['lgpd_consentimentos', empresaAtual?.id],
-    queryFn: () => lgpdService.listarConsentimentos(empresaAtual!.id),
+  // Etapa 250: as duas listagens trazem só a página pedida (recorte e contagem
+  // no servidor). Os cards usam contagens `head: true`, sem baixar linhas.
+  const { data: paginaCons, isLoading: loadCons } = useQuery({
+    queryKey: ['lgpd_consentimentos', empresaAtual?.id, pageCons],
+    queryFn: () => lgpdService.listarConsentimentosPagina(empresaAtual!.id, pageCons, PAGE_SIZE),
     enabled: !!empresaAtual?.id,
   });
-  const { data: solicitacoes = [], isLoading: loadSol } = useQuery({
-    queryKey: ['lgpd_solicitacoes', empresaAtual?.id],
-    queryFn: () => lgpdService.listarSolicitacoes(empresaAtual!.id),
+  const { data: paginaSol, isLoading: loadSol } = useQuery({
+    queryKey: ['lgpd_solicitacoes', empresaAtual?.id, pageSol],
+    queryFn: () => lgpdService.listarSolicitacoesPagina(empresaAtual!.id, pageSol, PAGE_SIZE),
+    enabled: !!empresaAtual?.id,
+  });
+  const consentimentos = paginaCons?.linhas ?? [];
+  const solicitacoes = paginaSol?.linhas ?? [];
+  const totalCons = paginaCons?.total ?? 0;
+  const totalSol = paginaSol?.total ?? 0;
+  const totalPagesCons = Math.max(1, Math.ceil(totalCons / PAGE_SIZE));
+  const totalPagesSol = Math.max(1, Math.ceil(totalSol / PAGE_SIZE));
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- a página fica fora do range depois de revogar/concluir a última linha; sem o clamp a tabela mostra vazio.
+    if (pageCons > totalPagesCons) setPageCons(totalPagesCons);
+  }, [pageCons, totalPagesCons]);
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- idem para a aba de solicitações.
+    if (pageSol > totalPagesSol) setPageSol(totalPagesSol);
+  }, [pageSol, totalPagesSol]);
+
+  const { data: contagensLgpd } = useQuery({
+    queryKey: ['lgpd_contagens', empresaAtual?.id, now],
+    queryFn: async () => {
+      const em5Dias = addDaysLocal(new Date(), 5);
+      const [aceitosN, pendentesN, vencendoN] = await Promise.all([
+        lgpdService.contarConsentimentos(empresaAtual!.id, true),
+        lgpdService.contarSolicitacoes(empresaAtual!.id, { status: 'pendente' }),
+        lgpdService.contarSolicitacoes(empresaAtual!.id, {
+          status: 'pendente',
+          prazoDe: formatDateLocalISO(new Date()),
+          prazoAte: formatDateLocalISO(em5Dias),
+        }),
+      ]);
+      return { aceitos: aceitosN, pendentes: pendentesN, vencendo: vencendoN };
+    },
     enabled: !!empresaAtual?.id,
   });
   const { data: colaboradores = [] } = useQuery({
@@ -166,6 +207,7 @@ export default function LGPDPage() {
       }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['lgpd_solicitacoes'] });
+      qc.invalidateQueries({ queryKey: ['lgpd_contagens'] });
       setOpenSol(false);
       toast.success('Solicitação LGPD registrada!');
       setFormSol({ colaborador_id: '', tipo: 'acesso', descricao: '' });
@@ -182,6 +224,7 @@ export default function LGPDPage() {
       ),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['lgpd_solicitacoes'] });
+      qc.invalidateQueries({ queryKey: ['lgpd_contagens'] });
       toast.success('Solicitação concluída!');
     },
   });
@@ -190,18 +233,14 @@ export default function LGPDPage() {
     mutationFn: (id: string) => lgpdService.revogarConsentimento(id, empresaAtual!.id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['lgpd_consentimentos'] });
+      qc.invalidateQueries({ queryKey: ['lgpd_contagens'] });
       toast.success('Consentimento revogado');
     },
   });
 
-  const aceitos = consentimentos.filter((c) => c.aceito).length;
-  const pendentes = solicitacoes.filter((s) => s.status === 'pendente').length;
-  const vencendo = solicitacoes.filter((s) => {
-    if (s.status !== 'pendente' || !s.prazo_legal) return false;
-    const prazo = new Date(s.prazo_legal);
-    const diff = (prazo.getTime() - now) / (1000 * 60 * 60 * 24);
-    return diff <= 5 && diff >= 0;
-  }).length;
+  const aceitos = contagensLgpd?.aceitos ?? 0;
+  const pendentes = contagensLgpd?.pendentes ?? 0;
+  const vencendo = contagensLgpd?.vencendo ?? 0;
 
   return (
     <>
@@ -295,12 +334,12 @@ export default function LGPDPage() {
           {[
             {
               label: 'Consentimentos',
-              value: consentimentos.length,
+              value: totalCons,
               icon: ShieldCheck,
               gradient: 'from-primary to-primary-glow',
             },
             { label: 'Aceitos', value: aceitos, icon: CheckCircle, gradient: 'from-success to-success/70' },
-            { label: 'Solicitações', value: solicitacoes.length, icon: FileSearch, gradient: 'from-info to-info/70' },
+            { label: 'Solicitações', value: totalSol, icon: FileSearch, gradient: 'from-info to-info/70' },
             { label: 'Pendentes', value: pendentes, icon: AlertTriangle, gradient: 'from-warning to-warning/70' },
             { label: 'Prazo Crítico', value: vencendo, icon: Clock, gradient: 'from-destructive to-destructive/70' },
           ].map(({ label, value, icon: Icon, gradient }, i) => (
@@ -374,7 +413,7 @@ export default function LGPDPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {consentimentos.length === 0 ? (
+                    {totalCons === 0 ? (
                       <TableRow>
                         <TableCell colSpan={6} className="text-center text-muted-foreground py-8 font-body">
                           Nenhum consentimento registrado
@@ -425,6 +464,13 @@ export default function LGPDPage() {
                     )}
                   </TableBody>
                 </Table>
+                <DataTablePagination
+                  currentPage={pageCons}
+                  totalPages={totalPagesCons}
+                  totalItems={totalCons}
+                  pageSize={PAGE_SIZE}
+                  onPageChange={setPageCons}
+                />
               </Card>
             )}
           </TabsContent>
@@ -449,7 +495,7 @@ export default function LGPDPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {solicitacoes.length === 0 ? (
+                    {totalSol === 0 ? (
                       <TableRow>
                         <TableCell colSpan={6} className="text-center text-muted-foreground py-8 font-body">
                           Nenhuma solicitação
@@ -507,6 +553,13 @@ export default function LGPDPage() {
                     )}
                   </TableBody>
                 </Table>
+                <DataTablePagination
+                  currentPage={pageSol}
+                  totalPages={totalPagesSol}
+                  totalItems={totalSol}
+                  pageSize={PAGE_SIZE}
+                  onPageChange={setPageSol}
+                />
               </Card>
             )}
           </TabsContent>
@@ -575,8 +628,8 @@ export default function LGPDPage() {
                   {(() => {
                     const docTem = (re: RegExp) => docsLgpd.some((d) => re.test(`${d.tipo} ${d.nome}`));
                     const checks = [
-                      { item: 'Consentimentos coletados', ok: consentimentos.length > 0 },
-                      { item: 'Solicitações de titulares registradas', ok: solicitacoes.length > 0 },
+                      { item: 'Consentimentos coletados', ok: totalCons > 0 },
+                      { item: 'Solicitações de titulares registradas', ok: totalSol > 0 },
                       { item: 'Mapeamento de dados (RoPA)', ok: politicasRetencao.length > 0 },
                       {
                         item: 'Base legal definida para cada tratamento',
