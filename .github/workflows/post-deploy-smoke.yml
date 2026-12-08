@@ -57,7 +57,7 @@ jobs:
       # suíte pública de verdade contra o deployment recém-publicado, não só
       # HTTP 200/405. Playwright detecta que APP_URL já está servindo e pula
       # `npm run dev` (ver webServer em playwright.config.ts).
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
           cache: 'npm'
