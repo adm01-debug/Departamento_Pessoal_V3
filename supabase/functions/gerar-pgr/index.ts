@@ -13,13 +13,15 @@ interface Risco {
   intensidade_concentracao: string | null;
   limite_tolerancia: string | null;
   tecnica_utilizada: string | null;
-  locais_trabalho?: { descricao: string | null } | null;
+  locais_trabalho?: { nome: string | null } | null;
 }
 
 interface Empresa {
   razao_social: string;
   cnpj: string;
-  endereco: string | null;
+  logradouro: string | null;
+  numero: string | null;
+  bairro: string | null;
   cidade: string | null;
   uf: string | null;
 }
@@ -65,14 +67,14 @@ Deno.serve(async (req) => {
     // Buscar dados
     const { data: empresa, error: empErr } = await admin
       .from('empresas')
-      .select('razao_social, cnpj, endereco, cidade, uf')
+      .select('razao_social, cnpj, logradouro, numero, bairro, cidade, uf')
       .eq('id', empresa_id)
       .single();
     if (empErr || !empresa) return json({ error: 'Empresa não encontrada' }, 404);
 
     const { data: riscos } = await admin
       .from('sst_riscos_ambientais')
-      .select('categoria, agente, intensidade_concentracao, limite_tolerancia, tecnica_utilizada, locais_trabalho(descricao)')
+      .select('categoria, agente, intensidade_concentracao, limite_tolerancia, tecnica_utilizada, locais_trabalho(nome)')
       .eq('empresa_id', empresa_id)
       .order('categoria');
 
@@ -225,7 +227,7 @@ async function gerarPdfPgr(
   write('IDENTIFICAÇÃO DA EMPRESA', { bold: true, size: 12 });
   write(`Razão Social: ${empresa.razao_social}`);
   write(`CNPJ: ${empresa.cnpj}`);
-  write(`Endereço: ${empresa.endereco ?? '—'}`);
+  write(`Endereço: ${[empresa.logradouro, empresa.numero, empresa.bairro].filter(Boolean).join(', ') || '—'}`);
   write(`Município/UF: ${empresa.cidade ?? '—'} / ${empresa.uf ?? '—'}`);
   y -= 4;
   line();
@@ -248,7 +250,7 @@ async function gerarPdfPgr(
   } else {
     riscos.forEach((r, i) => {
       write(`${i + 1}. [${r.categoria.toUpperCase()}] ${r.agente}`, { bold: true });
-      const local = r.locais_trabalho?.descricao;
+      const local = r.locais_trabalho?.nome;
       if (local) write(`   Local: ${local}`, { size: 10 });
       if (r.intensidade_concentracao) write(`   Intensidade/Concentração: ${r.intensidade_concentracao}`, { size: 10 });
       if (r.limite_tolerancia) write(`   Limite de Tolerância: ${r.limite_tolerancia}`, { size: 10 });
