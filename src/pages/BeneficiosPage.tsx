@@ -12,7 +12,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { beneficioService } from '@/services';
 import { useEmpresas } from '@/hooks/useEmpresas';
-import { Edit, Gift, LayoutDashboard, List, History, Settings, ArrowRight, Trash2, Users } from 'lucide-react';
+import { Edit, Gift, LayoutDashboard, List, History, Settings, ArrowRight, Power, Trash2, Users } from 'lucide-react';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 
@@ -43,6 +43,9 @@ export default function BeneficiosPage() {
     mutationFn: (id: string) => beneficioService.excluir(id, empresaId),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['beneficios-full', empresaId] });
+      // A aba de configurações lê a mesma tabela por outra chave; as duas telas
+      // têm de contar a mesma história.
+      queryClient.invalidateQueries({ queryKey: ['configuracoes-beneficios'] });
       toast.success('Benefício excluído.');
     },
     onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao excluir benefício.')),
@@ -50,13 +53,20 @@ export default function BeneficiosPage() {
 
   // Benefício com adesão não é apagado: `beneficios_colaboradores` guarda quem
   // recebe o quê, e apagar o plano levaria esse histórico junto. A tela inativa.
-  const inativar = useMutation({
-    mutationFn: (id: string) => beneficioService.atualizar(id, { ativo: false }, empresaId!),
-    onSuccess: () => {
+  // O interruptor alterna nos dois sentidos, então inativar é reversível.
+  const alternarAtivo = useMutation({
+    mutationFn: (b: { id: string; ativo: boolean | null }) =>
+      beneficioService.atualizar(b.id, { ativo: !b.ativo }, empresaId!),
+    onSuccess: (_dados, b) => {
       queryClient.invalidateQueries({ queryKey: ['beneficios-full', empresaId] });
-      toast.success('Benefício inativado. As adesões atuais continuam registradas.');
+      queryClient.invalidateQueries({ queryKey: ['configuracoes-beneficios'] });
+      toast.success(
+        b.ativo
+          ? 'Benefício inativado. As adesões atuais continuam registradas.'
+          : 'Benefício reativado. Ele volta a ser oferecido em novas adesões.'
+      );
     },
-    onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao inativar benefício.')),
+    onError: (err) => toast.error(safeErrorMessage(err, 'Erro ao atualizar benefício.')),
   });
 
   const filtered = beneficios.filter((b) => !search || b.nome.toLowerCase().includes(search.toLowerCase()));
@@ -205,32 +215,38 @@ export default function BeneficiosPage() {
                               >
                                 <Edit className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
                               </Button>
-                              {(adesoes === 0 || b.ativo) && (
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                aria-label={b.ativo ? `Inativar ${b.nome}` : `Reativar ${b.nome}`}
+                                title={b.ativo ? 'Inativar' : 'Reativar'}
+                                className="h-8 w-8 rounded-xl hover:bg-primary/10 transition-colors"
+                                disabled={alternarAtivo.isPending}
+                                onClick={() => alternarAtivo.mutate({ id: b.id, ativo: b.ativo })}
+                              >
+                                <Power className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
+                              </Button>
+                              {adesoes === 0 && (
                                 <ConfirmDialog
                                   trigger={
                                     <Button
                                       variant="ghost"
                                       size="icon"
-                                      aria-label={adesoes > 0 ? `Inativar ${b.nome}` : `Excluir ${b.nome}`}
+                                      aria-label={`Excluir ${b.nome}`}
                                       className="h-8 w-8 rounded-xl hover:bg-destructive/10 transition-colors"
-                                      title={adesoes > 0 ? 'Inativar' : 'Excluir'}
+                                      title="Excluir"
                                       data-testid={`acao-remover-${b.id}`}
                                     >
                                       <Trash2 className="h-4 w-4 text-muted-foreground group-hover:text-destructive" />
                                     </Button>
                                   }
-                                  titulo={adesoes > 0 ? `Inativar ${b.nome}?` : `Excluir ${b.nome}?`}
-                                  descricao={
-                                    adesoes > 0
-                                      ? `${adesoes} colaborador(es) recebem este benefício. Para não apagar esse histórico, ele será inativado: para de entrar em novos cálculos e em novas adesões, e as adesões atuais continuam registradas.`
-                                      : 'Nenhum colaborador recebe este benefício. A exclusão é definitiva.'
-                                  }
-                                  textoConfirmar={adesoes > 0 ? 'Inativar' : 'Excluir'}
-                                  reversivel={adesoes > 0}
-                                  pendente={excluir.isPending || inativar.isPending}
+                                  titulo={`Excluir ${b.nome}?`}
+                                  descricao="Nenhum colaborador recebe este benefício. A exclusão é definitiva; se quiser manter o histórico, use Inativar."
+                                  textoConfirmar="Excluir"
+                                  reversivel={false}
+                                  pendente={excluir.isPending}
                                   onConfirm={async () => {
-                                    if (adesoes > 0) await inativar.mutateAsync(b.id);
-                                    else await excluir.mutateAsync(b.id);
+                                    await excluir.mutateAsync(b.id);
                                   }}
                                 />
                               )}
