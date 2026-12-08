@@ -410,16 +410,18 @@ jobs:
         run: python3 -m unittest discover -s tools/coletor-ponto-atecsoft/tests
       - name: Resumo dos contratos (GITHUB_STEP_SUMMARY)
         if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
         run: |
           {
             echo "## security-config"
             echo "| Script | Status |"
             echo "|--------|--------|"
-            echo "| workflows-contract | ${{ job.status }} |"
-            echo "| baseline-portabilidade | ${{ job.status }} |"
-            echo "| lockfile-single | ${{ job.status }} |"
-            echo "| lockfile-parity | ${{ job.status }} |"
-            echo "| coletor-ponto (python) | ${{ job.status }} |"
+            echo "| workflows-contract | $JOB_STATUS |"
+            echo "| baseline-portabilidade | $JOB_STATUS |"
+            echo "| lockfile-single | $JOB_STATUS |"
+            echo "| lockfile-parity | $JOB_STATUS |"
+            echo "| coletor-ponto (python) | $JOB_STATUS |"
           } >> "$GITHUB_STEP_SUMMARY"
 
   p0-database-migrations:
@@ -455,15 +457,20 @@ jobs:
         # original (find | sort) e roda só o subconjunto deste shard. Novos
         # scripts adicionados a scripts/tests/ entram automaticamente, sem
         # alteração no workflow. W52: absorve db-tests.yml (deletado).
-        run: bash scripts/tests/run-shard.sh ${{ matrix.shard }}/3
+        env:
+          SHARD: ${{ matrix.shard }}
+        run: bash scripts/tests/run-shard.sh "$SHARD/3"
       - name: Resumo do shard (GITHUB_STEP_SUMMARY)
         if: always()
+        env:
+          SHARD: ${{ matrix.shard }}
+          JOB_STATUS: ${{ job.status }}
         run: |
           {
-            echo "## p0-database-migrations — shard ${{ matrix.shard }}/3"
+            echo "## p0-database-migrations — shard $SHARD/3"
             echo "| Shard | Status |"
             echo "|-------|--------|"
-            echo "| ${{ matrix.shard }}/3 | ${{ job.status }} |"
+            echo "| $SHARD/3 | $JOB_STATUS |"
           } >> "$GITHUB_STEP_SUMMARY"
 
   db-integrity:
@@ -485,10 +492,12 @@ jobs:
         run: npm run test:db-audit-contract
       - name: Resumo da integridade estática (GITHUB_STEP_SUMMARY)
         if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
         run: |
           {
             echo "## db-integrity (estático)"
-            echo "| db-audit-contract | ${{ job.status }} |"
+            echo "| db-audit-contract | $JOB_STATUS |"
           } >> "$GITHUB_STEP_SUMMARY"
 
   db-integrity-live:
@@ -625,15 +634,23 @@ jobs:
         # PR que adiciona migration consegue satisfazer o gate antes do merge
         # — reprovar ali bloquearia toda PR de migration por construção. Em
         # push na main o gate reprova de verdade.
-        run: node scripts/audit-schema-drift.mjs --since=20261013 ${{ github.event_name == 'pull_request' && '--warn-only' || '' }}
+        env:
+          WARN_ONLY: ${{ github.event_name == 'pull_request' && '--warn-only' || '' }}
+        run: |
+          set -euo pipefail
+          args=()
+          if [ -n "${WARN_ONLY:-}" ]; then args+=("$WARN_ONLY"); fi
+          node scripts/audit-schema-drift.mjs --since=20261013 "${args[@]}"
       - name: Resumo da integridade do banco (GITHUB_STEP_SUMMARY)
         if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
         run: |
           {
             echo "## db-integrity-live"
             echo "| Script | Status |"
             echo "|--------|--------|"
-            echo "| db-integrity-live | ${{ job.status }} |"
+            echo "| db-integrity-live | $JOB_STATUS |"
           } >> "$GITHUB_STEP_SUMMARY"
 
   npm-audit:
