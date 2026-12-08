@@ -166,9 +166,9 @@ export function MedidaContestacaoDialog({ medida, open, onOpenChange, isRHOrAdmi
         {/* Anexos */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <Label className="text-sm flex items-center gap-2">
+            <div className="text-sm flex items-center gap-2">
               <Paperclip className="h-4 w-4" /> Anexos ({anexos.length})
-            </Label>
+            </div>
             {(podeContestar || (isOwner && medida.status_workflow === 'contestada')) && (
               <>
                 <input

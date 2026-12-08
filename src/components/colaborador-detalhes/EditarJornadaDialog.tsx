@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
@@ -95,6 +95,11 @@ function EditarJornadaForm({
   empresaId: string;
   onDone: () => void;
 }) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+
   const qc = useQueryClient();
   const [form, setForm] = useState({
     horario_entrada: (jornada.horario_entrada || '').slice(0, 5),
@@ -129,37 +134,41 @@ function EditarJornadaForm({
       <div className="space-y-3">
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <Label>Entrada</Label>
+            <Label htmlFor={idCampo1}>Entrada</Label>
             <Input
               type="time"
               value={form.horario_entrada}
               onChange={(e) => setForm((p) => ({ ...p, horario_entrada: e.target.value }))}
+              id={idCampo1}
             />
           </div>
           <div>
-            <Label>Saída</Label>
+            <Label htmlFor={idCampo2}>Saída</Label>
             <Input
               type="time"
               value={form.horario_saida}
               onChange={(e) => setForm((p) => ({ ...p, horario_saida: e.target.value }))}
+              id={idCampo2}
             />
           </div>
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <Label>Intervalo (minutos)</Label>
+            <Label htmlFor={idCampo3}>Intervalo (minutos)</Label>
             <Input
               type="number"
               value={form.intervalo_minutos}
               onChange={(e) => setForm((p) => ({ ...p, intervalo_minutos: e.target.value }))}
+              id={idCampo3}
             />
           </div>
           <div>
-            <Label>Carga semanal (horas)</Label>
+            <Label htmlFor={idCampo4}>Carga semanal (horas)</Label>
             <Input
               type="number"
               value={form.carga_horaria_semanal}
               onChange={(e) => setForm((p) => ({ ...p, carga_horaria_semanal: e.target.value }))}
+              id={idCampo4}
             />
           </div>
         </div>

@@ -10,6 +10,7 @@ import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { logRpcError } from '../_shared/rpc-error-logging.ts';
+import { escapeHtml } from '../_shared/escape.ts';
 
 const BodySchema = z.object({
   admissao_id: z.string().uuid(),
@@ -18,11 +19,6 @@ const BodySchema = z.object({
 
 const PLACEHOLDER_RE = /\{\{\s*([a-zA-Z0-9_.]+)\s*\}\}/g;
 const COND_RE = /^([a-zA-Z0-9_.]+)\s*(==|!=)\s*(.+)$/;
-
-function esc(s: unknown): string {
-  if (s === null || s === undefined) return '';
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-}
 
 function get(obj: unknown, path: string): unknown {
   return path.split('.').reduce<unknown>((acc, k) => {
@@ -43,7 +39,7 @@ function formatValue(v: unknown): string {
 }
 
 function render(template: string, vars: Record<string, unknown>): string {
-  return template.replace(PLACEHOLDER_RE, (_m, path: string) => esc(formatValue(get(vars, path))));
+  return template.replace(PLACEHOLDER_RE, (_m, path: string) => escapeHtml(formatValue(get(vars, path))));
 }
 
 function evalCondicional(expr: string, vars: Record<string, unknown>): boolean {
@@ -64,7 +60,7 @@ async function sha256(text: string): Promise<string> {
 function wrapDocument(bodyHtml: string, titulo: string, hash: string, geradoEm: string): string {
   return `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"/>
-<title>${esc(titulo)}</title>
+<title>${escapeHtml(titulo)}</title>
 <style>
 @page { size: A4; margin: 2cm; }
 body { font-family: 'Helvetica', Arial, sans-serif; font-size: 11pt; color: #111; line-height: 1.55; max-width: 780px; margin: 0 auto; }
@@ -82,8 +78,8 @@ ${bodyHtml}
   <div>EMPREGADOR — Representante</div>
 </div>
 <div class="footer">
-  Documento gerado eletronicamente em ${esc(geradoEm)}<br/>
-  Hash SHA-256 (autenticidade): <code>${esc(hash)}</code>
+  Documento gerado eletronicamente em ${escapeHtml(geradoEm)}<br/>
+  Hash SHA-256 (autenticidade): <code>${escapeHtml(hash)}</code>
 </div>
 </body></html>`;
 }

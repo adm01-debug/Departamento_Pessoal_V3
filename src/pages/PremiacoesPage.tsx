@@ -78,6 +78,7 @@ import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/utils/format';
 import { todayLocalISO } from '@/utils/dateLocal';
 import { exportPontoCSV, exportPontoPDF } from '@/services/exportService';
+import { safeErrorMessage } from '@/utils/safeError';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { toast } from 'sonner';
 
@@ -238,7 +239,7 @@ export default function PremiacoesPage() {
       queryClient.invalidateQueries({ queryKey: ['premiacoes_campanhas'] });
       toast.success('Campanha lançada.');
     },
-    onError: (e: Error) => toast.error(e.message || 'Erro ao lançar campanha.'),
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao lançar campanha.')),
   });
 
   const excluirRascunho = useMutation({
@@ -248,7 +249,7 @@ export default function PremiacoesPage() {
       toast.success('Rascunho excluído.');
       setRascunhoExcluir(null);
     },
-    onError: (e: Error) => toast.error(e.message || 'Erro ao excluir rascunho.'),
+    onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao excluir rascunho.')),
   });
 
   const handleExport = async (format: 'csv' | 'pdf') => {

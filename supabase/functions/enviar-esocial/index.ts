@@ -29,6 +29,7 @@ import {
 } from '../_shared/idempotency.ts';
 import { integrityHash } from '../_shared/integrityHash.ts';
 import { assertSandboxAmbiente, transmissionHttpStatus } from './transmissionStatus.ts';
+import { montarS2299 } from './s2299.ts';
 
 const BodySchema = z.object({
   empresaId: z.string().uuid(),
@@ -328,6 +329,11 @@ function montarXMLEvento(
         `<infoContrato><codCargo>${xe(d.codCargo ?? '001')}</codCargo>` +
         `<dtAdm>${xe(d.dtAdm ?? new Date().toISOString().split('T')[0])}</dtAdm></infoContrato></vinculo>`;
       break;
+    case 'S-2299':
+      // esocial-fi-0001: montarS2299 ja existia e nunca era chamado — o
+      // desligamento caia no fallback CDATA e o eSocial recusava o evento.
+      conteudoEvento = montarS2299(xe, d, timestamp);
+      break;
     default:
       // Fallback seguro: serializa como CDATA para nunca injetar tags externas
       conteudoEvento = `<dados><![CDATA[${JSON.stringify(dados ?? {}).replace(/]]>/g, ']]]]><![CDATA[>')}]]></dados>`;
@@ -345,3 +351,7 @@ function montarXMLEvento(
     conteudoEvento +
     `</evt${tagEvento}></eSocial>`;
 }
+
+// Exportado para teste unitario do switch de eventos (montarXMLEvento e
+// interna ao serve()). Nao muda comportamento.
+export const montarXMLEventoParaTeste = montarXMLEvento;

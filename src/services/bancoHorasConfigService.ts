@@ -1,5 +1,5 @@
-import { supabase, type QueryBuilderType } from '@/integrations/supabase/client';
-import type { Insertable, Tables, Updatable } from '@/integrations/supabase/database.types';
+import { supabase } from '@/integrations/supabase/client';
+import type { Insertable, Tables } from '@/integrations/supabase/database.types';
 import { validateTablePayload } from '@/schemas/validate';
 
 const ensure = <T>(d: T | null, e: string): T => {
@@ -17,33 +17,24 @@ export const bancoHorasConfigService = {
     if (error) throw error;
     return data;
   },
+  /**
+   * Item ponto-jorn-0271: era read-then-write (busca -> update ou insert) sem
+   * UNIQUE(empresa_id) no banco. Duas abas abertas na mesma empresa geravam
+   * duas configuracoes, e o `maybeSingle()` do `buscar` passava a estourar —
+   * a tela de banco de horas ficava sem abrir. O upsert com `onConflict`
+   * precisa da constraint: migration `20261206230000` a cria (com dedupe dos
+   * duplicados existentes) antes de o app usar este caminho.
+   */
   async salvar(d: Insertable<'banco_horas_config'>): Promise<Tables<'banco_horas_config'>> {
-    const existing = d.empresa_id ? await bancoHorasConfigService.buscar(d.empresa_id) : null;
-    if (existing) {
-      const { data, error } = await (
-        supabase
-          .from('banco_horas_config')
-          .update(
-            validateTablePayload(
-              'banco_horas_config',
-              d as Updatable<'banco_horas_config'>,
-              'bancoHorasConfigService:banco_horas_config'
-            )
-          ) as unknown as QueryBuilderType
-      )
-        .eq('id', existing.id)
-        .eq('empresa_id', d.empresa_id as string)
-        .select()
-        .maybeSingle();
-      if (error) throw error;
-      return ensure(data as Tables<'banco_horas_config'> | null, 'configuração banco de horas');
-    }
+    if (!d.empresa_id) throw new Error('empresa_id é obrigatório para salvar a configuração de banco de horas');
     const { data, error } = await supabase
       .from('banco_horas_config')
-      .insert(validateTablePayload('banco_horas_config', d, 'bancoHorasConfigService:banco_horas_config'))
+      .upsert(validateTablePayload('banco_horas_config', d, 'bancoHorasConfigService:banco_horas_config'), {
+        onConflict: 'empresa_id',
+      })
       .select()
       .maybeSingle();
     if (error) throw error;
-    return ensure(data, 'configuração banco de horas');
+    return ensure(data as Tables<'banco_horas_config'> | null, 'configuração banco de horas');
   },
 };

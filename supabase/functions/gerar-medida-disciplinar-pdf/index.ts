@@ -11,6 +11,7 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { escapeHtml } from '../_shared/escape.ts';
 
 const BodySchema = z.object({
   medida_id: z.string().uuid(),
@@ -37,11 +38,6 @@ const ARTIGOS_CLT: Record<string, string> = {
   art_482_k: 'Art. 482, k - Prática constante de jogos de azar',
 };
 
-function esc(s: string | null | undefined): string {
-  if (!s) return '';
-  return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!));
-}
-
 async function sha256(text: string): Promise<string> {
   const buf = new TextEncoder().encode(text);
   const hash = await crypto.subtle.digest('SHA-256', buf);
@@ -56,7 +52,7 @@ function renderHTML(m: Record<string, unknown>, colaborador: Record<string, unkn
 
   return `<!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8"/>
-<title>${esc(tipoLabel)} — ${esc(colaborador.nome_completo as string)}</title>
+<title>${escapeHtml(tipoLabel)} — ${escapeHtml(colaborador.nome_completo as string)}</title>
 <style>
 @page { size: A4; margin: 2cm; }
 body { font-family: Arial, sans-serif; font-size: 12pt; color: #000; line-height: 1.5; }
@@ -72,61 +68,61 @@ h1 { text-align: center; font-size: 16pt; margin-bottom: 4pt; }
 .recusa { background: #fff3cd; padding: 8pt; border-left: 4pt solid #f0ad4e; margin: 12pt 0; }
 </style></head>
 <body>
-<h1>${esc(tipoLabel)}</h1>
+<h1>${escapeHtml(tipoLabel)}</h1>
 <div class="subtitle">Documento emitido nos termos da CLT — Consolidação das Leis do Trabalho</div>
 
 <div class="box">
-  <div class="row"><span class="label">Empresa:</span><span>${esc(empresa.razao_social as string ?? empresa.nome as string)}</span></div>
-  <div class="row"><span class="label">CNPJ:</span><span>${esc(empresa.cnpj as string)}</span></div>
+  <div class="row"><span class="label">Empresa:</span><span>${escapeHtml(empresa.razao_social as string ?? empresa.nome as string)}</span></div>
+  <div class="row"><span class="label">CNPJ:</span><span>${escapeHtml(empresa.cnpj as string)}</span></div>
 </div>
 
 <div class="section-title">DADOS DO COLABORADOR</div>
 <div class="box">
-  <div class="row"><span class="label">Nome:</span><span>${esc(colaborador.nome_completo as string)}</span></div>
-  <div class="row"><span class="label">CPF:</span><span>${esc(colaborador.cpf as string)}</span></div>
-  <div class="row"><span class="label">Cargo:</span><span>${esc((colaborador.cargo as string) ?? '—')}</span></div>
+  <div class="row"><span class="label">Nome:</span><span>${escapeHtml(colaborador.nome_completo as string)}</span></div>
+  <div class="row"><span class="label">CPF:</span><span>${escapeHtml(colaborador.cpf as string)}</span></div>
+  <div class="row"><span class="label">Cargo:</span><span>${escapeHtml((colaborador.cargo as string) ?? '—')}</span></div>
   <div class="row"><span class="label">Data de Admissão:</span><span>${colaborador.data_admissao ? new Date(colaborador.data_admissao as string).toLocaleDateString('pt-BR') : '—'}</span></div>
 </div>
 
 <div class="section-title">OCORRÊNCIA</div>
 <div class="box">
-  <div class="row"><span class="label">Data do Fato:</span><span>${esc(dataOcorrencia)}</span></div>
-  ${artigoLabel ? `<div class="row"><span class="label">Enquadramento CLT:</span><span>${esc(artigoLabel)}</span></div>` : ''}
+  <div class="row"><span class="label">Data do Fato:</span><span>${escapeHtml(dataOcorrencia)}</span></div>
+  ${artigoLabel ? `<div class="row"><span class="label">Enquadramento CLT:</span><span>${escapeHtml(artigoLabel)}</span></div>` : ''}
   ${m.tipo === 'suspensao' && m.dias_suspensao ? `<div class="row"><span class="label">Dias de Suspensão:</span><span>${m.dias_suspensao} dia(s) — CLT Art. 474</span></div>` : ''}
-  ${m.gravidade ? `<div class="row"><span class="label">Gravidade:</span><span>${esc(String(m.gravidade).toUpperCase())}</span></div>` : ''}
+  ${m.gravidade ? `<div class="row"><span class="label">Gravidade:</span><span>${escapeHtml(String(m.gravidade).toUpperCase())}</span></div>` : ''}
   <p style="margin-top: 12pt;"><span class="label">Descrição:</span></p>
-  <p style="text-align: justify; white-space: pre-wrap;">${esc(m.descricao as string)}</p>
+  <p style="text-align: justify; white-space: pre-wrap;">${escapeHtml(m.descricao as string)}</p>
 </div>
 
 ${(m.testemunha_1_nome || m.testemunha_2_nome) ? `
 <div class="section-title">TESTEMUNHAS</div>
 <div class="box">
-  ${m.testemunha_1_nome ? `<div class="row"><span>1. ${esc(m.testemunha_1_nome as string)}</span><span>CPF: ${esc((m.testemunha_1_cpf as string) ?? '—')}</span></div>` : ''}
-  ${m.testemunha_2_nome ? `<div class="row"><span>2. ${esc(m.testemunha_2_nome as string)}</span><span>CPF: ${esc((m.testemunha_2_cpf as string) ?? '—')}</span></div>` : ''}
+  ${m.testemunha_1_nome ? `<div class="row"><span>1. ${escapeHtml(m.testemunha_1_nome as string)}</span><span>CPF: ${escapeHtml((m.testemunha_1_cpf as string) ?? '—')}</span></div>` : ''}
+  ${m.testemunha_2_nome ? `<div class="row"><span>2. ${escapeHtml(m.testemunha_2_nome as string)}</span><span>CPF: ${escapeHtml((m.testemunha_2_cpf as string) ?? '—')}</span></div>` : ''}
 </div>` : ''}
 
 ${m.recusa_assinatura ? `
 <div class="recusa">
   <strong>REGISTRO DE RECUSA DE ASSINATURA</strong><br/>
   O(a) colaborador(a) recusou-se a assinar o presente documento na data de emissão.<br/>
-  ${m.motivo_recusa ? `<strong>Motivo:</strong> ${esc(m.motivo_recusa as string)}` : ''}
+  ${m.motivo_recusa ? `<strong>Motivo:</strong> ${escapeHtml(m.motivo_recusa as string)}` : ''}
   <br/>A recusa foi presenciada pelas testemunhas acima identificadas.
 </div>` : ''}
 
 <div class="sign-area">
   <div class="sign-box">
-    ${esc(colaborador.nome_completo as string)}<br/>
+    ${escapeHtml(colaborador.nome_completo as string)}<br/>
     Colaborador(a) — Ciência e recebimento
   </div>
   <div class="sign-box">
-    ${esc(empresa.razao_social as string ?? empresa.nome as string)}<br/>
+    ${escapeHtml(empresa.razao_social as string ?? empresa.nome as string)}<br/>
     Representante do Empregador
   </div>
 </div>
 
 <div class="footer">
-  Documento gerado em ${esc(dataEmissao)} — Sistema de Departamento Pessoal<br/>
-  ID: ${esc(m.id as string)}
+  Documento gerado em ${escapeHtml(dataEmissao)} — Sistema de Departamento Pessoal<br/>
+  ID: ${escapeHtml(m.id as string)}
 </div>
 </body></html>`;
 }

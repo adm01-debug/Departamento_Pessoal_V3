@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -18,6 +18,7 @@ import { Plus, Trash2, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 
 export default function SindicatosPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -123,32 +124,46 @@ export default function SindicatosPage() {
                   </DialogHeader>
                   <div className="space-y-3">
                     <div>
-                      <Label>Nome *</Label>
-                      <Input value={form.nome} onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))} />
+                      <Label htmlFor={`nome-label-${uid}`}>Nome *</Label>
+                      <Input
+                        value={form.nome}
+                        onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
+                        id={`nome-label-${uid}`}
+                      />
                     </div>
                     <div>
-                      <Label>CNPJ</Label>
-                      <Input value={form.cnpj} onChange={(e) => setForm((p) => ({ ...p, cnpj: e.target.value }))} />
+                      <Label htmlFor={`cnpj-label-${uid}`}>CNPJ</Label>
+                      <Input
+                        value={form.cnpj}
+                        onChange={(e) => setForm((p) => ({ ...p, cnpj: e.target.value }))}
+                        id={`cnpj-label-${uid}`}
+                      />
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <Label>Telefone</Label>
+                        <Label htmlFor={`telefone-label-${uid}`}>Telefone</Label>
                         <Input
                           value={form.telefone}
                           onChange={(e) => setForm((p) => ({ ...p, telefone: e.target.value }))}
+                          id={`telefone-label-${uid}`}
                         />
                       </div>
                       <div>
-                        <Label>Email</Label>
-                        <Input value={form.email} onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))} />
+                        <Label htmlFor={`email-label-${uid}`}>Email</Label>
+                        <Input
+                          value={form.email}
+                          onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
+                          id={`email-label-${uid}`}
+                        />
                       </div>
                     </div>
                     <div>
-                      <Label>Data-base</Label>
+                      <Label htmlFor={`data-base-label-${uid}`}>Data-base</Label>
                       <Input
                         value={form.data_base}
                         onChange={(e) => setForm((p) => ({ ...p, data_base: e.target.value }))}
                         placeholder="E: Janeiro"
+                        id={`data-base-label-${uid}`}
                       />
                     </div>
                     <Button

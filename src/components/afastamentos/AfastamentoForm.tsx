@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useId } from 'react';
+import { useQuery } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -57,9 +58,24 @@ interface AfastamentoFormProps {
 }
 
 export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps) {
+  // ui-22: ids estáveis para ligar cada rótulo ao seu campo (useId, não literal)
+  const idColaborador = useId();
+  const idTipo = useId();
+  const idDataInicio = useId();
+  const idDataFim = useId();
+  const idCid = useId();
+  const idMedico = useId();
+  const idCrm = useId();
+  const idDataPericia = useId();
+  const idBeneficio = useId();
+  const idLocalPericia = useId();
+  const idObservacoes = useId();
   const { criar, atualizar, configs, isCriando, isAtualizando } = useAfastamentos();
   const { colaboradores } = useColaboradores();
   const { empresaAtual } = useEmpresas();
+  // QA 251 (UI-22): id único por instância — o mesmo formulário pode aparecer
+  // em diálogo e painel ao mesmo tempo, e id repetido quebra o rótulo.
+  const uid = useId().replace(/:/g, '');
   const [diasInfo, setDiasInfo] = useState({ total: 0, empresa: 0, inss: 0 });
   const [cidSearch, setCidSearch] = useState('');
   interface CidItem {
@@ -72,9 +88,6 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
   type HistoricoItem = AfastamentoRow;
   const [cidResults, setCidResults] = useState<CidItem[]>([]);
   const [selectedCid, setSelectedCid] = useState<CidItem | null>(initialData?.cid ?? null);
-  const [historicoRecente, setHistoricoRecente] = useState<HistoricoItem[]>([]);
-
-  const [, setIsVerificandoHistorico] = useState(false);
 
   const {
     register,
@@ -106,27 +119,14 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
   const watchTipo = watch('tipo');
   const watchColaboradorId = watch('colaborador_id');
 
-  useEffect(() => {
-    const carregarHistorico = async () => {
-      if (watchColaboradorId && empresaAtual?.id) {
-        setIsVerificandoHistorico(true);
-        try {
-          const res = await afastamentoService.listarHistoricoRecente(watchColaboradorId, empresaAtual.id);
-          setHistoricoRecente(res);
-        } catch (e: unknown) {
-          loggerService.error(
-            'Erro ao carregar histórico de afastamentos',
-            { colaboradorId: watchColaboradorId },
-            e instanceof Error ? e : undefined
-          );
-        } finally {
-          setIsVerificandoHistorico(false);
-        }
-      }
-    };
-    carregarHistorico();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [watchColaboradorId]);
+  // HK-12: useQuery descarta a resposta de chave antiga — a troca rápida de
+  // colaborador não deixa o histórico de outra pessoa na tela.
+  const { data: historicoRecente = [] } = useQuery({
+    queryKey: ['afastamentos', 'historico-recente', watchColaboradorId, empresaAtual?.id],
+    queryFn: async () => await afastamentoService.listarHistoricoRecente(watchColaboradorId, empresaAtual!.id),
+    enabled: !!watchColaboradorId && !!empresaAtual?.id,
+    retry: false,
+  });
 
   useEffect(() => {
     if (watchInicio && watchFim) {
@@ -176,10 +176,10 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 max-h-[80vh] overflow-y-auto px-1">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label>Colaborador</Label>
+          <Label htmlFor={idColaborador}>Colaborador</Label>
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" role="combobox" className="w-full justify-between">
+              <Button id={idColaborador} variant="outline" role="combobox" className="w-full justify-between">
                 {(() => {
                   const currentId = watch('colaborador_id');
                   return currentId && Array.isArray(colaboradores)
@@ -238,12 +238,12 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
         </div>
 
         <div className="space-y-2">
-          <Label>Motivo do Afastamento</Label>
+          <Label htmlFor={idTipo}>Motivo do Afastamento</Label>
           <Select
             defaultValue={initialData?.tipo || 'doenca'}
             onValueChange={(val) => setValue('tipo', val as z.infer<typeof schema>['tipo'])}
           >
-            <SelectTrigger>
+            <SelectTrigger id={idTipo}>
               <SelectValue placeholder="Selecione o motivo" />
             </SelectTrigger>
             <SelectContent>
@@ -267,14 +267,14 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="space-y-2">
-          <Label>Data de Início</Label>
-          <Input type="date" {...register('data_inicio')} />
+          <Label htmlFor={idDataInicio}>Data de Início</Label>
+          <Input id={idDataInicio} type="date" {...register('data_inicio')} />
           {errors.data_inicio && <p className="text-xs text-destructive">{errors.data_inicio.message as string}</p>}
         </div>
 
         <div className="space-y-2">
-          <Label>Data de Fim Prevista</Label>
-          <Input type="date" {...register('data_fim_prevista')} />
+          <Label htmlFor={idDataFim}>Data de Fim Prevista</Label>
+          <Input id={idDataFim} type="date" {...register('data_fim_prevista')} />
           {errors.data_fim_prevista && (
             <p className="text-xs text-destructive">{errors.data_fim_prevista.message as string}</p>
           )}
@@ -324,10 +324,10 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
         </div>
 
         <div className="space-y-2">
-          <Label>CID-10</Label>
+          <Label htmlFor={idCid}>CID-10</Label>
           <Popover>
             <PopoverTrigger asChild>
-              <Button variant="outline" className="w-full justify-between font-normal h-auto py-2.5">
+              <Button id={idCid} variant="outline" className="w-full justify-between font-normal h-auto py-2.5">
                 {selectedCid ? (
                   <div className="flex flex-col items-start">
                     <span className="font-bold text-primary">{selectedCid.codigo}</span>
@@ -399,12 +399,12 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-2">
-            <Label>Nome do Médico</Label>
-            <Input placeholder="Dr(a)..." {...register('nome_medico')} />
+            <Label htmlFor={idMedico}>Nome do Médico</Label>
+            <Input id={idMedico} placeholder="Dr(a)..." {...register('nome_medico')} />
           </div>
           <div className="space-y-2">
-            <Label>CRM / UF</Label>
-            <Input placeholder="000000/UF" {...register('crm_medico')} />
+            <Label htmlFor={idCrm}>CRM / UF</Label>
+            <Input id={idCrm} placeholder="000000/UF" {...register('crm_medico')} />
           </div>
         </div>
       </div>
@@ -418,24 +418,28 @@ export function AfastamentoForm({ onSuccess, initialData }: AfastamentoFormProps
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Data da Perícia</Label>
-              <Input type="datetime-local" {...register('data_pericia')} />
+              <Label htmlFor={idDataPericia}>Data da Perícia</Label>
+              <Input id={idDataPericia} type="datetime-local" {...register('data_pericia')} />
             </div>
             <div className="space-y-2">
-              <Label>Protocolo INSS</Label>
-              <Input placeholder="Número do benefício/protocolo" {...register('numero_beneficio')} />
+              <Label htmlFor={idBeneficio}>Protocolo INSS</Label>
+              <Input id={idBeneficio} placeholder="Número do benefício/protocolo" {...register('numero_beneficio')} />
             </div>
           </div>
           <div className="space-y-2">
-            <Label>Local da Perícia</Label>
-            <Input placeholder="Endereço da agência da Previdência" {...register('local_pericia')} />
+            <Label htmlFor={idLocalPericia}>Local da Perícia</Label>
+            <Input
+              id={idLocalPericia}
+              placeholder="Endereço da agência da Previdência"
+              {...register('local_pericia')}
+            />
           </div>
         </div>
       )}
 
       <div className="space-y-2">
-        <Label>Observações Internas</Label>
-        <Textarea placeholder="Histórico, observações importantes..." {...register('observacoes')} />
+        <Label htmlFor={idObservacoes}>Observações Internas</Label>
+        <Textarea id={idObservacoes} placeholder="Histórico, observações importantes..." {...register('observacoes')} />
       </div>
 
       <div className="sticky bottom-0 bg-background pt-2 border-t">

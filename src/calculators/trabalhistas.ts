@@ -23,6 +23,8 @@ export {
   calcularDiarias,
   calcularQuilometragem,
   calcularMedias,
+  calcularValeAlimentacao,
+  calcularPlanoSaude,
 } from './beneficios';
 export type { ParamsDecimo13, GrauInsalubridade } from './beneficios';
 export { calcularRescisao, calcularSeguroDesemprego, calcularEncargos, calcularProRata, calcularPLR } from './rescisao';

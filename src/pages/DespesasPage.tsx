@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -74,6 +74,15 @@ const emptyForm = {
 };
 
 export default function DespesasPage() {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
+  const idCampo8 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -238,12 +247,12 @@ export default function DespesasPage() {
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label>Colaborador</Label>
+                  <Label htmlFor={idCampo1}>Colaborador</Label>
                   <Select
                     value={form.colaborador_id}
                     onValueChange={(v) => setForm((p) => ({ ...p, colaborador_id: v }))}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id={idCampo1}>
                       <SelectValue placeholder="Selecione" />
                     </SelectTrigger>
                     <SelectContent>
@@ -257,9 +266,9 @@ export default function DespesasPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label>Tipo</Label>
+                    <Label htmlFor={idCampo2}>Tipo</Label>
                     <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v as DespesaTipo }))}>
-                      <SelectTrigger>
+                      <SelectTrigger id={idCampo2}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -272,9 +281,9 @@ export default function DespesasPage() {
                     </Select>
                   </div>
                   <div>
-                    <Label>Categoria</Label>
+                    <Label htmlFor={idCampo3}>Categoria</Label>
                     <Select value={form.categoria} onValueChange={(v) => setForm((p) => ({ ...p, categoria: v }))}>
-                      <SelectTrigger>
+                      <SelectTrigger id={idCampo3}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -288,38 +297,42 @@ export default function DespesasPage() {
                   </div>
                 </div>
                 <div>
-                  <Label>Descrição</Label>
+                  <Label htmlFor={idCampo4}>Descrição</Label>
                   <Textarea
                     value={form.descricao}
                     onChange={(e) => setForm((p) => ({ ...p, descricao: e.target.value }))}
+                    id={idCampo4}
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label>Valor (R$)</Label>
+                    <Label htmlFor={idCampo5}>Valor (R$)</Label>
                     <Input
                       type="number"
                       step="0.01"
                       min="0.01"
                       value={form.valor}
                       onChange={(e) => setForm((p) => ({ ...p, valor: e.target.value }))}
+                      id={idCampo5}
                     />
                   </div>
                   <div>
-                    <Label>Data</Label>
+                    <Label htmlFor={idCampo6}>Data</Label>
                     <Input
                       type="date"
                       value={form.data_despesa}
                       onChange={(e) => setForm((p) => ({ ...p, data_despesa: e.target.value }))}
+                      id={idCampo6}
                     />
                   </div>
                 </div>
                 <div>
-                  <Label>Comprovante (opcional)</Label>
+                  <Label htmlFor={idCampo7}>Comprovante (opcional)</Label>
                   <Input
                     type="file"
                     accept="image/*,application/pdf"
                     onChange={(e) => setFile(e.target.files?.[0] ?? null)}
+                    id={idCampo7}
                   />
                   {file && (
                     <p className="text-xs text-muted-foreground mt-1">
@@ -394,6 +407,7 @@ export default function DespesasPage() {
                         <div className="flex gap-1 justify-end">
                           {d.comprovante_url && (
                             <Button
+                              aria-label={`Ver comprovante de ${d.descricao}`}
                               size="sm"
                               variant="ghost"
                               title="Ver comprovante"
@@ -405,6 +419,7 @@ export default function DespesasPage() {
                           {d.status === 'pendente' && (
                             <>
                               <Button
+                                aria-label={`Aprovar despesa ${d.descricao}`}
                                 size="sm"
                                 variant="ghost"
                                 className="text-success"
@@ -414,6 +429,7 @@ export default function DespesasPage() {
                                 <CheckCircle className="h-4 w-4" />
                               </Button>
                               <Button
+                                aria-label={`Rejeitar despesa ${d.descricao}`}
                                 size="sm"
                                 variant="ghost"
                                 className="text-destructive"
@@ -437,6 +453,7 @@ export default function DespesasPage() {
                                 <Send className="h-4 w-4" />
                               </Button>
                               <Button
+                                aria-label={`Marcar despesa ${d.descricao} como paga`}
                                 size="sm"
                                 variant="ghost"
                                 className="text-primary"
@@ -449,7 +466,13 @@ export default function DespesasPage() {
                           )}
                           <ConfirmDialog
                             trigger={
-                              <Button size="sm" variant="ghost" className="text-destructive" title="Excluir">
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                className="text-destructive"
+                                aria-label={`Excluir despesa ${d.descricao}`}
+                                title={`Excluir despesa ${d.descricao}`}
+                              >
                                 <Trash2 className="h-4 w-4" />
                               </Button>
                             }
@@ -482,12 +505,13 @@ export default function DespesasPage() {
               <DialogTitle>Rejeitar despesa</DialogTitle>
             </DialogHeader>
             <div className="space-y-3">
-              <Label>Motivo da rejeição *</Label>
+              <Label htmlFor={idCampo8}>Motivo da rejeição *</Label>
               <Textarea
                 rows={4}
                 placeholder="Descreva o motivo (mínimo 3 caracteres)"
                 value={rejectMotivo}
                 onChange={(e) => setRejectMotivo(e.target.value)}
+                id={idCampo8}
               />
             </div>
             <DialogFooter>

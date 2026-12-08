@@ -52,10 +52,14 @@ export function TokenInput({ onValidToken }: { onValidToken: (token: string) => 
           </CardHeader>
           <CardContent className="space-y-6 px-8 pb-8">
             <div className="space-y-3">
-              <Label className="text-sm font-bold text-muted-foreground uppercase tracking-wider">
+              <Label
+                htmlFor="token-codigo-de-acesso"
+                className="text-sm font-bold text-muted-foreground uppercase tracking-wider"
+              >
                 Código de Acesso
               </Label>
               <Input
+                id="token-codigo-de-acesso"
                 placeholder="Insira seu código aqui..."
                 value={token}
                 onChange={(e) => setToken(e.target.value)}

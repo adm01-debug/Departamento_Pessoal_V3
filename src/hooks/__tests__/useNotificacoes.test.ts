@@ -107,6 +107,63 @@ describe('useNotificacoes', () => {
     expect(typeof result.current.refetch).toBe('function');
   });
 
+  it('busca notificacoes existentes em lote em vez de uma consulta por colaborador', async () => {
+    const ids = ['c1', 'c2', 'c3', 'c4'];
+    const dedupIn = vi
+      .fn()
+      .mockResolvedValue({ data: [{ tipo: 'documento_vencendo', entidade_id: 'c2' }], error: null });
+    const insertFn = vi.fn().mockResolvedValue({ error: null });
+    const validade = new Date(Date.now() + 10 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+
+    // Cada `.from()` devolve uma cadeia nova; `.in()` é o terminal do dedup.
+    mockFrom.mockImplementation((tabela: string) => {
+      const rows =
+        tabela === 'v_colaboradores_pii_projetada'
+          ? ids.map((id) => ({
+              id,
+              nome_completo: id,
+              tipo_contrato: 'temporario',
+              data_admissao: '2020-01-01',
+              cnh_validade: validade,
+            }))
+          : tabela === 'periodos_aquisitivos'
+            ? [
+                {
+                  id: 'p1',
+                  data_fim: new Date(Date.now() - 335 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10),
+                  colaboradores: { id: 'c9', nome_completo: 'Ana', status: 'ativo', empresa_id: 'emp-1' },
+                },
+              ]
+            : [];
+      const c: Record<string, unknown> = {};
+      c.select = vi.fn().mockReturnValue(c);
+      c.eq = vi.fn().mockReturnValue(c);
+      c.not = vi.fn().mockReturnValue(c);
+      c.limit = vi.fn().mockReturnValue(c);
+      c.order = vi.fn().mockReturnValue(c);
+      // Filtro de listagem: só registra, sem terminal.
+      c.in = tabela === 'notificacoes' ? dedupIn : vi.fn().mockReturnValue(c);
+      c.insert = insertFn;
+      c.then = (fn: (v?: unknown) => unknown) => Promise.resolve({ data: rows, error: null }).then(fn);
+      c.catch = (e?: unknown) => Promise.resolve({ data: rows, error: null }).catch(e as never);
+      return c;
+    });
+
+    const { result } = renderHook(() => useNotificacoes(), { wrapper });
+    await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+    await act(async () => {
+      await result.current.gerarNotificacoesAutomaticas();
+    });
+
+    // uma consulta em lote com todos os ids, não um maybeSingle por colaborador
+    expect(dedupIn).toHaveBeenCalledWith('entidade_id', expect.arrayContaining(ids));
+    // candidatos gerados (período, contrato e CNH) entram numa única inserção
+    expect(insertFn).toHaveBeenCalledTimes(1);
+    const inseridas = insertFn.mock.calls[0][0] as unknown[];
+    expect(inseridas.length).toBeGreaterThan(1);
+  });
+
   it('criarNotificacao calls supabase insert', async () => {
     const insertFn = vi.fn().mockResolvedValue({ error: null });
     mockFrom.mockImplementation(() => {
@@ -208,8 +265,18 @@ describe('useNotificacoes', () => {
         c.then = (fn: (v?: unknown) => unknown) => Promise.resolve(resolve(rows)).then(fn);
         return c;
       };
+      // Dedup consulta a tabela em lote (`.in(...)` sobre tipo + entidade_id);
+      // o mock devolve a linha informada para qualquer lista pedida.
+      const existente = opts.existente as { tipo?: string; entidade_id?: string } | undefined;
+      const notifConsulta = makeList([]) as Record<string, unknown>;
+      notifConsulta.in = vi.fn().mockResolvedValue({
+        data: existente
+          ? [{ tipo: existente.tipo ?? 'periodo_aquisitivo', entidade_id: existente.entidade_id ?? 'p1' }]
+          : [],
+        error: null,
+      });
       const notifChain = makeList([]) as Record<string, unknown>;
-      notifChain.maybeSingle = vi.fn().mockResolvedValue({ data: opts.existente ?? null, error: null });
+      notifChain.select = vi.fn().mockReturnValue(notifConsulta);
       notifChain.insert = insertFn;
 
       const periodoList = makeList(opts.periodos ?? []);

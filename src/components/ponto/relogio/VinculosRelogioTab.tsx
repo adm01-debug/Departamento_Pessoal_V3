@@ -112,7 +112,9 @@ export function VinculosRelogioTab({ empresaId }: { empresaId: string }) {
 
   const aoConcluir = (mensagem: string) => {
     toast.success(mensagem);
-    void queryClient.invalidateQueries({ queryKey: chaveFuncionarios });
+    // HK-17: vincular/desvincular afeta tambem a lista de elegiveis; invalidar
+    // pelo prefixo cobre as duas queries do grupo (e as futuras).
+    void queryClient.invalidateQueries({ queryKey: ['relogio'] });
   };
   const vincular = useMutation({
     mutationFn: ({ funcionarioId, colaboradorId }: { funcionarioId: string; colaboradorId: string }) =>

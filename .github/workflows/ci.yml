@@ -131,6 +131,12 @@ jobs:
         # gate falha se QUALQUER regra subir (baseline .eslint-warnings-
         # budget.json). Existia desde a auditoria mas nunca rodava no CI.
         run: npm run audit:ratchet-warnings
+      - name: Orçamento de asserção fraca (etapa 281)
+        # `toHaveBeenCalled()` e `toBeDefined()` passam mesmo quando o efeito
+        # real está errado: provam só que "algo aconteceu". Ratchet com
+        # baseline por diretório (scripts/.weak-assertions-baseline.json):
+        # nenhum diretório pode subir a contagem.
+        run: npm run audit:ratchet-weak
       - name: Drift de tipos × migrations
         # Tabela criada por migration sem entrada em types.ts abre janela para
         # queries untyped. Ratchet: baseline lista divergências conhecidas,

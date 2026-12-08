@@ -29,11 +29,17 @@ interface CNPJInputProps {
   onCompanyFound?: (data: CNPJData) => void;
   className?: string;
   disabled?: boolean;
+  /** QA 253 (UI-22): liga o rótulo ao campo. */
+  id?: string;
 }
 
 const formatCNPJ = (value: string): string => {
   const cleaned = value.replace(/\D/g, '').slice(0, 14);
-  return cleaned.replace(/(\d{2})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1/$2').replace(/(\d{4})(\d{1,2})/, '$1-$2');
+  return cleaned
+    .replace(/(\d{2})(\d)/, '$1.$2')
+    .replace(/(\d{3})(\d)/, '$1.$2')
+    .replace(/(\d{3})(\d)/, '$1/$2')
+    .replace(/(\d{4})(\d{1,2})/, '$1-$2');
 };
 
 const validateCNPJ = (cnpj: string): boolean => {
@@ -41,15 +47,27 @@ const validateCNPJ = (cnpj: string): boolean => {
   if (cleaned.length !== 14 || /^(\d)\1+$/.test(cleaned)) return false;
   const calc = (x: number) => {
     const slice = cleaned.slice(0, x);
-    let factor = x - 7, sum = 0;
-    for (let i = x; i >= 1; i--) { sum += parseInt(slice[x - i]) * factor--; if (factor < 2) factor = 9; }
+    let factor = x - 7,
+      sum = 0;
+    for (let i = x; i >= 1; i--) {
+      sum += parseInt(slice[x - i]) * factor--;
+      if (factor < 2) factor = 9;
+    }
     const result = 11 - (sum % 11);
     return result > 9 ? 0 : result;
   };
   return calc(12) === parseInt(cleaned[12]) && calc(13) === parseInt(cleaned[13]);
 };
 
-export function CNPJInput({ value: controlledValue, onChange, onValidate, onCompanyFound, className, disabled }: CNPJInputProps) {
+export function CNPJInput({
+  value: controlledValue,
+  onChange,
+  onValidate,
+  onCompanyFound,
+  className,
+  disabled,
+  id,
+}: CNPJInputProps) {
   const [displayValue, setDisplayValue] = useState(controlledValue ? formatCNPJ(controlledValue) : '');
   const [lastControlled, setLastControlled] = useState(controlledValue);
   const [loading, setLoading] = useState(false);
@@ -107,9 +125,31 @@ export function CNPJInput({ value: controlledValue, onChange, onValidate, onComp
 
   return (
     <div className="flex gap-2">
-      <Input value={displayValue} onChange={handleChange} onKeyDown={handleKeyDown} placeholder="00.000.000/0000-00" className={cn(found && 'border-green-500', className)} disabled={disabled} maxLength={18} />
-      <Button type="button" variant="outline" size="icon" onClick={searchCNPJ} disabled={disabled || loading || displayValue.replace(/\D/g, '').length !== 14} aria-label="Buscar CNPJ">
-        {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : found ? <CheckCircle2 className="h-4 w-4 text-green-500" /> : <Search className="h-4 w-4" />}
+      <Input
+        id={id}
+        value={displayValue}
+        onChange={handleChange}
+        onKeyDown={handleKeyDown}
+        placeholder="00.000.000/0000-00"
+        className={cn(found && 'border-green-500', className)}
+        disabled={disabled}
+        maxLength={18}
+      />
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        onClick={searchCNPJ}
+        disabled={disabled || loading || displayValue.replace(/\D/g, '').length !== 14}
+        aria-label="Buscar CNPJ"
+      >
+        {loading ? (
+          <Loader2 className="h-4 w-4 animate-spin" />
+        ) : found ? (
+          <CheckCircle2 className="h-4 w-4 text-green-500" />
+        ) : (
+          <Search className="h-4 w-4" />
+        )}
       </Button>
     </div>
   );

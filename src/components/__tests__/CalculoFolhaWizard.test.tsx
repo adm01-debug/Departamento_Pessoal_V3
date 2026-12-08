@@ -86,12 +86,29 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
+const dialog = vi.hoisted(() => ({
+  open: false,
+  setOpen: (_open: boolean) => {},
+}));
+
 vi.mock('@/components/ui/dialog', () => ({
-  Dialog: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
-  DialogContent: ({ children }: { children?: ReactNode }) => <div role="dialog">{children}</div>,
+  Dialog: ({
+    children,
+    open,
+    onOpenChange,
+  }: {
+    children?: ReactNode;
+    open?: boolean;
+    onOpenChange?: (open: boolean) => void;
+  }) => {
+    dialog.open = !!open;
+    dialog.setOpen = (value: boolean) => onOpenChange?.(value);
+    return <div>{children}</div>;
+  },
+  DialogContent: ({ children }: { children?: ReactNode }) => (dialog.open ? <div role="dialog">{children}</div> : null),
   DialogHeader: ({ children }: { children?: ReactNode }) => <div>{children}</div>,
   DialogTitle: ({ children }: { children?: ReactNode }) => <h2>{children}</h2>,
-  DialogTrigger: ({ children }: { children?: ReactNode }) => children,
+  DialogTrigger: ({ children }: { children?: ReactNode }) => <div onClick={() => dialog.setOpen(true)}>{children}</div>,
 }));
 
 vi.mock('@/components/folha/FolhaComposicao', () => ({
@@ -126,17 +143,15 @@ vi.mock('@/utils/safeUrl', () => ({
   safeHref: vi.fn((url: string) => url),
 }));
 
-vi.mock('@/utils/safeError', () => ({
-  safeErrorMessage: vi.fn((e: unknown, d?: string) => d ?? String(e)),
-}));
-
 import { toast } from 'sonner';
 import { CalculoFolhaWizard } from '../folha/CalculoFolhaWizard';
 
 const COMPETENCIA = '07/2026';
 
 function renderWizard(competencia = COMPETENCIA) {
-  return render(<CalculoFolhaWizard competencia={competencia} />);
+  const result = render(<CalculoFolhaWizard competencia={competencia} />);
+  fireEvent.click(screen.getByRole('button', { name: /Assistente de Cálculo/i }));
+  return result;
 }
 
 async function goToStep3() {
@@ -240,11 +255,19 @@ describe('CalculoFolhaWizard', () => {
     expect(screen.getByText('Verbas Variáveis e Eventos')).toBeInTheDocument();
   });
 
-  it('botões Cancelar/Concluir fecham o wizard', async () => {
+  it('Cancelar fecha o wizard', async () => {
     renderWizard();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /Cancelar/i }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+  });
+
+  it('Concluir fecha o wizard após o cálculo', async () => {
+    renderWizard();
     await calculate();
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /^Concluir$/i }));
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
   });
 
   it('cálculo com sucesso chama lote, audita folha e vai para Conclusão', async () => {
@@ -264,7 +287,9 @@ describe('CalculoFolhaWizard', () => {
     renderWizard();
     await goToStep3();
     fireEvent.click(screen.getByRole('button', { name: /Confirmar e Calcular/i }));
-    await waitFor(() => expect(toast.error).toHaveBeenCalled());
+    await waitFor(() =>
+      expect(toast.error).toHaveBeenCalledWith(expect.stringMatching(/rubricas com divergências eSocial/i))
+    );
     expect(state.lote).not.toHaveBeenCalled();
     expect(screen.getByText('Pronto para calcular?')).toBeInTheDocument();
   });
@@ -274,7 +299,7 @@ describe('CalculoFolhaWizard', () => {
     renderWizard();
     await goToStep3();
     fireEvent.click(screen.getByRole('button', { name: /Confirmar e Calcular/i }));
-    await waitFor(() => expect(toast.error).toHaveBeenCalled());
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('edge down'));
     expect(screen.queryByText('Cálculo Finalizado!')).not.toBeInTheDocument();
   });
 
@@ -303,7 +328,7 @@ describe('CalculoFolhaWizard', () => {
     renderWizard();
     await calculate();
     fireEvent.click(screen.getByRole('button', { name: /Holerites \(PDF\)/i }));
-    await waitFor(() => expect(toast.error).toHaveBeenCalled());
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('pdf fail'));
   });
 
   it('botão Arquivo CNAB gera e baixa o arquivo', async () => {
@@ -320,7 +345,7 @@ describe('CalculoFolhaWizard', () => {
     renderWizard();
     await calculate();
     fireEvent.click(screen.getByRole('button', { name: /Arquivo CNAB/i }));
-    await waitFor(() => expect(toast.error).toHaveBeenCalled());
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('cnab fail'));
   });
 
   it('durante o processamento exibe spinner e progresso do lote', async () => {

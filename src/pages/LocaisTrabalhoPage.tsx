@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useId } from 'react';
 import { useLocaisTrabalho } from '@/hooks/useLocaisTrabalho';
 import type { Tables } from '@/integrations/supabase/types';
 import { Card, CardContent } from '@/components/ui/card';
@@ -13,6 +13,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { EntityPageContainer } from '@/components/layout/EntityPageContainer';
 
 export default function LocaisTrabalhoPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const {
     locais,
     total,
@@ -126,52 +127,58 @@ export default function LocaisTrabalhoPage() {
                 <CardContent className="pt-6">
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <div className="space-y-2">
-                      <Label>Nome *</Label>
+                      <Label htmlFor={`nome-label-${uid}`}>Nome *</Label>
                       <Input
                         value={form.nome}
                         onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))}
                         placeholder="Ex: Matriz"
+                        id={`nome-label-${uid}`}
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Endereço</Label>
+                      <Label htmlFor={`endere-o-label-${uid}`}>Endereço</Label>
                       <Input
                         value={form.endereco}
                         onChange={(e) => setForm((f) => ({ ...f, endereco: e.target.value }))}
                         placeholder="Rua..."
+                        id={`endere-o-label-${uid}`}
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Cidade</Label>
+                      <Label htmlFor={`cidade-label-${uid}`}>Cidade</Label>
                       <Input
                         value={form.cidade}
                         onChange={(e) => setForm((f) => ({ ...f, cidade: e.target.value }))}
                         placeholder="São Paulo"
+                        id={`cidade-label-${uid}`}
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>UF</Label>
+                      <Label htmlFor={`uf-label-${uid}`}>UF</Label>
                       <Input
                         maxLength={2}
                         value={form.uf}
                         onChange={(e) => setForm((f) => ({ ...f, uf: e.target.value.toUpperCase() }))}
                         placeholder="SP"
+                        id={`uf-label-${uid}`}
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>CEP</Label>
+                      <Label htmlFor={`cep-label-${uid}`}>CEP</Label>
                       <Input
                         value={form.cep}
                         onChange={(e) => setForm((f) => ({ ...f, cep: e.target.value }))}
                         placeholder="00000-000"
+                        id={`cep-label-${uid}`}
                       />
                     </div>
                     <div className="space-y-2">
-                      <Label>Telefone</Label>
+                      <Label htmlFor={`telefone-label-${uid}`}>Telefone</Label>
                       <Input
                         value={form.telefone}
                         onChange={(e) => setForm((f) => ({ ...f, telefone: e.target.value }))}
                         placeholder="(00) 0000-0000"
+                        id={`telefone-label-${uid}`}
                       />
                     </div>
                   </div>

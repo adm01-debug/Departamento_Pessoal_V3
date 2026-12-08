@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import type { TablesInsert } from '@/integrations/supabase/types';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -27,6 +27,11 @@ function isValidIP(value: string): boolean {
 }
 
 export function IPBlockingTab() {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [form, setForm] = useState({ ip_address: '', reason: '', permanent: true, hours: '24' });
@@ -145,35 +150,50 @@ export function IPBlockingTab() {
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label className="font-body">Endereço IP</Label>
+                  <Label htmlFor={idCampo1} className="font-body">
+                    Endereço IP
+                  </Label>
                   <Input
                     value={form.ip_address}
                     onChange={(e) => setForm((p) => ({ ...p, ip_address: e.target.value }))}
                     placeholder="192.168.1.1"
                     className="rounded-xl font-mono"
+                    id={idCampo1}
                   />
                 </div>
                 <div>
-                  <Label className="font-body">Motivo</Label>
+                  <Label htmlFor={idCampo2} className="font-body">
+                    Motivo
+                  </Label>
                   <Input
                     value={form.reason}
                     onChange={(e) => setForm((p) => ({ ...p, reason: e.target.value }))}
                     placeholder="Tentativas de acesso suspeitas"
                     className="rounded-xl"
+                    id={idCampo2}
                   />
                 </div>
                 <div className="flex items-center justify-between">
-                  <Label className="font-body">Bloqueio permanente?</Label>
-                  <Switch checked={form.permanent} onCheckedChange={(v) => setForm((p) => ({ ...p, permanent: v }))} />
+                  <Label htmlFor={idCampo3} className="font-body">
+                    Bloqueio permanente?
+                  </Label>
+                  <Switch
+                    checked={form.permanent}
+                    onCheckedChange={(v) => setForm((p) => ({ ...p, permanent: v }))}
+                    id={idCampo3}
+                  />
                 </div>
                 {!form.permanent && (
                   <div>
-                    <Label className="font-body">Duração (horas)</Label>
+                    <Label htmlFor={idCampo4} className="font-body">
+                      Duração (horas)
+                    </Label>
                     <Input
                       type="number"
                       value={form.hours}
                       onChange={(e) => setForm((p) => ({ ...p, hours: e.target.value }))}
                       className="rounded-xl"
+                      id={idCampo4}
                     />
                   </div>
                 )}

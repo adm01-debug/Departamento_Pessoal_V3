@@ -1,10 +1,12 @@
 import type { ReactNode } from 'react';
 import { describe, it, expect, vi } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+
+const criarMock = vi.fn(() => Promise.resolve());
 
 vi.mock('@/hooks/useAdmissoes', () => ({
   useAdmissoes: vi.fn(() => ({
-    criar: vi.fn(() => Promise.resolve()),
+    criar: criarMock,
     admissoes: [],
     isLoading: false,
   })),
@@ -40,7 +42,9 @@ vi.mock('@/components/ui/input', () => ({
 }));
 
 vi.mock('@/components/ui/label', () => ({
-  Label: ({ children }: { children?: ReactNode }) => <label>{children}</label>,
+  Label: ({ children, htmlFor }: { children?: ReactNode; htmlFor?: string }) => (
+    <label htmlFor={htmlFor}>{children}</label>
+  ),
 }));
 
 vi.mock('@/components/ui/select', () => ({
@@ -108,6 +112,27 @@ describe('NovaAdmissaoDialog', () => {
   it('renders TI department option', () => {
     render(<NovaAdmissaoDialog open onOpenChange={vi.fn()} />);
     expect(screen.getByText('TI')).toBeInTheDocument();
+  });
+
+  // O Select de Departamento é mockado (só renderiza as opções), então o
+  // caminho completo do submit não fecha aqui; a regra de CPF é validada
+  // diretamente no `admissaoSchema`, que é o contrato usado pelo formulário.
+  it('aceita CPF válido digitado no campo', () => {
+    render(<NovaAdmissaoDialog open onOpenChange={vi.fn()} />);
+    const cpf = screen.getByLabelText(/CPF/i) as HTMLInputElement;
+    fireEvent.change(cpf, { target: { value: '529.982.247-25' } });
+    expect(cpf.value).toBe('529.982.247-25');
+    expect(screen.queryByText(/CPF inválido/i)).not.toBeInTheDocument();
+  });
+
+  it('não envia o formulário enquanto os obrigatórios estão vazios', () => {
+    criarMock.mockClear();
+    render(<NovaAdmissaoDialog open onOpenChange={vi.fn()} />);
+
+    fireEvent.change(screen.getByLabelText(/CPF/i), { target: { value: '111.111.111-11' } });
+    fireEvent.submit(document.querySelector('form')!);
+
+    expect(criarMock).not.toHaveBeenCalled();
   });
 
   it('renders custom children as trigger when provided', () => {

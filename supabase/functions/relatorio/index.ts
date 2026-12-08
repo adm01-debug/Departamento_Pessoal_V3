@@ -19,6 +19,7 @@ import {
   corsHeaders, createErrorResponse, validateRequest,
 } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
+import { escapeCsvField } from '../_shared/escape.ts';
 
 const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
@@ -117,12 +118,7 @@ function validateWindow(dataInicio: string, dataFim: string): Response | null {
 function toCsv(rows: Record<string, unknown>[]): string {
   if (rows.length === 0) return '';
   const cols = Object.keys(rows[0]);
-  const esc = (v: unknown) => {
-    if (v === null || v === undefined) return '';
-    const s = typeof v === 'object' ? JSON.stringify(v) : String(v);
-    return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-  };
-  return [cols.join(','), ...rows.map((r) => cols.map((c) => esc(r[c])).join(','))].join('\n');
+  return [cols.join(','), ...rows.map((r) => cols.map((c) => escapeCsvField(r[c])).join(','))].join('\n');
 }
 
 // ---------- Handler ----------

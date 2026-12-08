@@ -73,12 +73,6 @@ export function validateCNPJ(cnpj: string): boolean {
 // MÁSCARAS (PARA EXIBIÇÃO)
 // =============================================================================
 
-export function maskCPF(cpf: string): string {
-  const clean = cpf.replace(/\D/g, '');
-  if (clean.length !== 11) return cpf;
-  return `${clean.slice(0, 3)}.***.${clean.slice(9, 11)}**`;
-}
-
 export function maskCNPJ(cnpj: string): string {
   const clean = cnpj.replace(/\D/g, '');
   if (clean.length !== 14) return cnpj;

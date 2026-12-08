@@ -64,7 +64,6 @@ vi.mock('@/integrations/supabase/client', () => ({
   },
 }));
 
-vi.mock('@/utils/safeError', () => ({ safeErrorMessage: vi.fn((_e: unknown, f: string) => f) }));
 vi.mock('@/utils/safeUrl', () => ({ safeHref: vi.fn((u: string) => u) }));
 vi.mock('sonner', () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 
@@ -178,6 +177,6 @@ describe('GerarPgrButton', () => {
     render(<GerarPgrButton />);
     const gerarBtn = screen.getByText('Gerar nova versão').closest('button')!;
     fireEvent.click(gerarBtn);
-    await waitFor(() => expect(toast.error).toHaveBeenCalled());
+    await waitFor(() => expect(toast.error).toHaveBeenCalledWith('Informe o responsável técnico'));
   });
 });

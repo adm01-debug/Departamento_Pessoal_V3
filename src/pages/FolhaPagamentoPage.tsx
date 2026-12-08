@@ -28,6 +28,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { cn } from '@/lib/utils';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import type { EncargosEmpresa } from '@/lib/encargosPatronais';
 import { useIdempotencyKey } from '@/hooks/useIdempotencyKey';
 import { useDataAccessLog } from '@/hooks/useDataAccessLog';
 import { safeErrorMessage } from '@/utils/safeError';
@@ -52,6 +53,7 @@ import {
   FolhaESocialSync,
 } from '@/components/folha';
 import { buildFolhaResumo, type FolhaCabecalhoResumo, type FolhaResumo } from './folhaResumo';
+import { ReabrirFolhaDialog } from '@/components/folha/ReabrirFolhaDialog';
 
 /* ─── Helpers ─── */
 function gerarCompetencias(): string[] {
@@ -71,7 +73,7 @@ function getCompetenciaAtual(): string {
 }
 
 /* ─── Data Hook ─── */
-function useFolhaResumo(competencia: string, empresaId?: string) {
+function useFolhaResumo(competencia: string, empresaId?: string, encargos?: EncargosEmpresa | null) {
   return useQuery<FolhaResumo>({
     queryKey: ['folha-resumo', competencia, empresaId],
     queryFn: async () => {
@@ -105,7 +107,7 @@ function useFolhaResumo(competencia: string, empresaId?: string) {
 
       if (error) throw error;
 
-      return buildFolhaResumo(data as FolhaCabecalhoResumo | null);
+      return buildFolhaResumo(data as FolhaCabecalhoResumo | null, encargos);
     },
     enabled: !!empresaId,
     staleTime: 2 * 60 * 1000,
@@ -118,7 +120,7 @@ export default function FolhaPagamentoPage() {
   const navigate = useNavigate();
   const competencias = useMemo(() => gerarCompetencias(), []);
   const [competencia, setCompetencia] = useState(getCompetenciaAtual());
-  const { data: resumo, isLoading, refetch } = useFolhaResumo(competencia, empresaAtual?.id);
+  const { data: resumo, isLoading, refetch } = useFolhaResumo(competencia, empresaAtual?.id, empresaAtual);
   const queryClient = useQueryClient();
   const [calcServidor, setCalcServidor] = useState(false);
 
@@ -270,6 +272,9 @@ export default function FolhaPagamentoPage() {
                 </AlertDialogFooter>
               </AlertDialogContent>
             </AlertDialog>
+            {resumo?.id && resumo.status?.fechamento === 'fechado' && (
+              <ReabrirFolhaDialog folhaId={resumo.id} competencia={competencia} empresaId={empresaAtual?.id} />
+            )}
             {resumo?.id && <PagamentoBancarioWizard folhaId={resumo.id} />}
             {resumo?.id && <CNABDialog folhaId={resumo.id} />}
             {resumo?.id && <RelatorioContabilDialog folhaId={resumo.id} />}
@@ -301,7 +306,7 @@ export default function FolhaPagamentoPage() {
 
           <div className="space-y-6">
             <FolhaESocialSync competencia={competencia} />
-            <FolhaAuditTimeline competencia={competencia} />
+            <FolhaAuditTimeline competencia={competencia} empresaId={empresaAtual?.id} />
             <Card className="border border-border/30 rounded-2xl bg-primary/5">
               <CardContent className="p-4 flex items-center gap-3">
                 <Shield className="h-5 w-5 text-primary" />

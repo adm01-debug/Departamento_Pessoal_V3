@@ -17,8 +17,10 @@ vi.mock('@/integrations/supabase/client', () => ({
   supabase: { channel: mockChannel, removeChannel: mockRemoveChannel },
 }));
 
+const { empresaState } = vi.hoisted(() => ({ empresaState: { id: 'emp-1' as string | undefined } }));
+
 vi.mock('@/hooks/useEmpresas', () => ({
-  useEmpresas: () => ({ empresaAtualId: 'emp-1' }),
+  useEmpresas: () => ({ empresaAtualId: empresaState.id }),
 }));
 
 vi.mock('sonner', () => ({ toast: { info: vi.fn() } }));
@@ -32,6 +34,7 @@ function wrapper({ children }: { children: React.ReactNode }) {
 
 describe('useRealtimeDashboard', () => {
   beforeEach(() => {
+    empresaState.id = 'emp-1';
     vi.clearAllMocks();
     const mockSubscribe = vi.fn().mockReturnValue({});
     const mockOn = vi.fn();
@@ -60,6 +63,45 @@ describe('useRealtimeDashboard', () => {
       expect.any(Function)
     );
     expect(channelObj.subscribe).toHaveBeenCalled();
+  });
+
+  it('filtra o canal pela empresa selecionada', () => {
+    renderHook(() => useRealtimeDashboard(), { wrapper });
+    const channelObj = mockChannel.mock.results[0].value;
+    expect(channelObj.on).toHaveBeenCalledWith(
+      'postgres_changes',
+      expect.objectContaining({ filter: 'empresa_id=eq.emp-1' }),
+      expect.any(Function)
+    );
+  });
+
+  // Item relatorios-0292: sem empresa, o canal era assinado sem filtro e
+  // reagia a mudanças de qualquer empresa.
+  it('não assina canal sem empresa selecionada', () => {
+    empresaState.id = undefined;
+    renderHook(() => useRealtimeDashboard(), { wrapper });
+    expect(mockChannel).not.toHaveBeenCalled();
+  });
+
+  it('assina uma vez por tabela, com table e filter definidos (HK-16)', () => {
+    renderHook(() => useRealtimeDashboard(), { wrapper });
+    const channelObj = mockChannel.mock.results[0].value;
+    type Cfg = { table?: string; filter?: string; schema?: string };
+    const calls = channelObj.on.mock.calls as unknown[][];
+    const configs: Cfg[] = calls.filter((c) => c[0] === 'postgres_changes').map((c) => c[1] as Cfg);
+
+    expect(configs).toHaveLength(5);
+    expect(configs.map((c) => c.table).sort()).toEqual([
+      'admissoes',
+      'desligamentos',
+      'ferias',
+      'folhas_pagamento',
+      'registros_ponto',
+    ]);
+    configs.forEach((c) => {
+      expect(c.schema).toBe('public');
+      expect(c.filter).toBe('empresa_id=eq.emp-1');
+    });
   });
 
   it('removes channel on unmount', () => {

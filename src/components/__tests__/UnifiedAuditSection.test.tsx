@@ -80,22 +80,15 @@ describe('UnifiedAuditSection', () => {
 
   it('shows Nenhum evento when data is empty after search', async () => {
     const { useQuery } = await import('@tanstack/react-query');
-    vi.mocked(useQuery).mockReturnValueOnce({
+    vi.mocked(useQuery).mockReturnValue({
       data: [],
       isLoading: false,
       isError: false,
       refetch: vi.fn(),
     } as never);
-    // Simulate enabled state by rendering with data
     render(<UnifiedAuditSection />);
-    // Click Buscar to enable
     await userEvent.click(screen.getByText('Buscar'));
-    vi.mocked(useQuery).mockReturnValueOnce({
-      data: [],
-      isLoading: false,
-      isError: false,
-      refetch: vi.fn(),
-    } as never);
+    expect(await screen.findByText(/Nenhum evento no período/i)).toBeInTheDocument();
   });
 
   it('shows skeleton while loading', async () => {
@@ -106,9 +99,10 @@ describe('UnifiedAuditSection', () => {
       isError: false,
       refetch: vi.fn(),
     } as never);
-    // Click Buscar to enable loading state
     render(<UnifiedAuditSection />);
     await userEvent.click(screen.getByText('Buscar'));
+    expect(screen.getByTestId('skeleton')).toBeInTheDocument();
+    expect(screen.queryByText(/Nenhum evento no período/i)).not.toBeInTheDocument();
   });
 
   it('shows error message when isError', async () => {
@@ -121,6 +115,7 @@ describe('UnifiedAuditSection', () => {
     } as never);
     render(<UnifiedAuditSection />);
     await userEvent.click(screen.getByText('Buscar'));
-    expect(screen.queryByText(/Falha ao carregar/i) || screen.getByText(/Clique em Buscar/i)).toBeTruthy();
+    expect(await screen.findByText(/Falha ao carregar log unificado/i)).toBeInTheDocument();
+    expect(screen.queryByText(/Nenhum evento no período/i)).not.toBeInTheDocument();
   });
 });

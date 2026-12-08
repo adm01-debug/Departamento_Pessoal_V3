@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -41,6 +41,11 @@ export function FormacaoTab({
   colaboradorId: string;
   hideHeader?: boolean;
 }) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+
   const { data, isLoading } = useFormacoes(colaboradorId);
   const criar = useCriarFormacao();
   const atualizar = useAtualizarFormacao(colaboradorId);
@@ -122,12 +127,12 @@ export function FormacaoTab({
             </DialogHeader>
             <div className="grid gap-3">
               <div>
-                <Label>Escolaridade *</Label>
+                <Label htmlFor={idCampo1}>Escolaridade *</Label>
                 <Select
                   value={form.tipo_escolaridade}
                   onValueChange={(v) => setForm((f) => ({ ...f, tipo_escolaridade: v }))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id={idCampo1}>
                     <SelectValue placeholder="Selecione" />
                   </SelectTrigger>
                   <SelectContent>
@@ -140,24 +145,30 @@ export function FormacaoTab({
                 </Select>
               </div>
               <div>
-                <Label>Curso</Label>
-                <Input value={form.curso} onChange={(e) => setForm((f) => ({ ...f, curso: e.target.value }))} />
-              </div>
-              <div>
-                <Label>Instituição</Label>
+                <Label htmlFor={idCampo2}>Curso</Label>
                 <Input
-                  value={form.instituicao}
-                  onChange={(e) => setForm((f) => ({ ...f, instituicao: e.target.value }))}
+                  value={form.curso}
+                  onChange={(e) => setForm((f) => ({ ...f, curso: e.target.value }))}
+                  id={idCampo2}
                 />
               </div>
               <div>
-                <Label>Ano Conclusão</Label>
+                <Label htmlFor={idCampo3}>Instituição</Label>
+                <Input
+                  value={form.instituicao}
+                  onChange={(e) => setForm((f) => ({ ...f, instituicao: e.target.value }))}
+                  id={idCampo3}
+                />
+              </div>
+              <div>
+                <Label htmlFor={idCampo4}>Ano Conclusão</Label>
                 <Input
                   type="number"
                   min="1950"
                   max="2030"
                   value={form.ano_conclusao}
                   onChange={(e) => setForm((f) => ({ ...f, ano_conclusao: e.target.value }))}
+                  id={idCampo4}
                 />
               </div>
               <Button onClick={handleSubmit} disabled={criar.isPending || atualizar.isPending}>

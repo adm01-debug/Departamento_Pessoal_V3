@@ -1,4 +1,4 @@
-import { useState, useMemo, useEffect, useRef } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { PageTitle } from '@/components/PageTitle';
@@ -185,6 +185,24 @@ function gerarCertificadoPdf(cert: CertificadoComJoins, empresaNome?: string) {
 }
 
 export default function TreinamentosPage() {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
+  const idCampo8 = useId();
+  const idCampo9 = useId();
+  const idCampo10 = useId();
+  const idCampo11 = useId();
+  const idCampo12 = useId();
+  const idCampo13 = useId();
+  const idCampo14 = useId();
+  const idCampo15 = useId();
+  const idCampo17 = useId();
+  const idCampo16 = useId();
+
   const { empresaAtual } = useEmpresas();
   const abrirCertificado = (cert: CertificadoComJoins) => {
     // Só abrimos URLs http(s) — um arquivo_url 'javascript:' gravado no banco
@@ -717,12 +735,12 @@ export default function TreinamentosPage() {
                 <TreinamentosCascadeItem>
                   <div className="grid gap-3">
                     <div>
-                      <Label>Colaborador *</Label>
+                      <Label htmlFor={idCampo1}>Colaborador *</Label>
                       <Select
                         value={inscForm.colaborador_id}
                         onValueChange={(v) => setInscForm((p) => ({ ...p, colaborador_id: v }))}
                       >
-                        <SelectTrigger>
+                        <SelectTrigger id={idCampo1}>
                           <SelectValue placeholder="Selecione" />
                         </SelectTrigger>
                         <SelectContent>
@@ -735,12 +753,12 @@ export default function TreinamentosPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label>Curso *</Label>
+                      <Label htmlFor={idCampo2}>Curso *</Label>
                       <Select
                         value={inscForm.curso_id}
                         onValueChange={(v) => setInscForm((p) => ({ ...p, curso_id: v }))}
                       >
-                        <SelectTrigger>
+                        <SelectTrigger id={idCampo2}>
                           <SelectValue placeholder="Selecione" />
                         </SelectTrigger>
                         <SelectContent>
@@ -753,11 +771,12 @@ export default function TreinamentosPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label>Data Início</Label>
+                      <Label htmlFor={idCampo3}>Data Início</Label>
                       <Input
                         type="date"
                         value={inscForm.data_inicio}
                         onChange={(e) => setInscForm((p) => ({ ...p, data_inicio: e.target.value }))}
+                        id={idCampo3}
                       />
                     </div>
                     <div className="flex justify-end pt-1">
@@ -823,35 +842,39 @@ export default function TreinamentosPage() {
 
                 <TreinamentosCascadeItem className="grid gap-3">
                   <div>
-                    <Label>Nome *</Label>
+                    <Label htmlFor={idCampo4}>Nome *</Label>
                     <Input
                       value={treinForm.nome}
                       onChange={(e) => setTreinForm((p) => ({ ...p, nome: e.target.value }))}
+                      id={idCampo4}
                     />
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <Label>Data</Label>
+                      <Label htmlFor={idCampo5}>Data</Label>
                       <Input
                         type="date"
                         value={treinForm.data}
                         onChange={(e) => setTreinForm((p) => ({ ...p, data: e.target.value }))}
+                        id={idCampo5}
                       />
                     </div>
                     <div>
-                      <Label>Carga Horária (h)</Label>
+                      <Label htmlFor={idCampo6}>Carga Horária (h)</Label>
                       <Input
                         type="number"
                         value={treinForm.carga_horaria}
                         onChange={(e) => setTreinForm((p) => ({ ...p, carga_horaria: e.target.value }))}
+                        id={idCampo6}
                       />
                     </div>
                   </div>
                   <div>
-                    <Label>Descrição</Label>
+                    <Label htmlFor={idCampo7}>Descrição</Label>
                     <Textarea
                       value={treinForm.descricao}
                       onChange={(e) => setTreinForm((p) => ({ ...p, descricao: e.target.value }))}
+                      id={idCampo7}
                     />
                   </div>
                   <div className="flex justify-end pt-1">
@@ -892,38 +915,41 @@ export default function TreinamentosPage() {
                 <TreinamentosCascadeItem>
                   <div className="grid gap-3">
                     <div>
-                      <Label>Nome *</Label>
+                      <Label htmlFor={idCampo8}>Nome *</Label>
                       <Input
                         value={cursoForm.nome}
                         onChange={(e) => setCursoForm((p) => ({ ...p, nome: e.target.value }))}
+                        id={idCampo8}
                       />
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <div>
-                        <Label>Categoria</Label>
+                        <Label htmlFor={idCampo9}>Categoria</Label>
                         <Input
                           value={cursoForm.categoria}
                           onChange={(e) => setCursoForm((p) => ({ ...p, categoria: e.target.value }))}
                           placeholder="Ex: SST, Técnico"
+                          id={idCampo9}
                         />
                       </div>
                       <div>
-                        <Label>Carga Horária (h)</Label>
+                        <Label htmlFor={idCampo10}>Carga Horária (h)</Label>
                         <Input
                           type="number"
                           value={cursoForm.carga_horaria}
                           onChange={(e) => setCursoForm((p) => ({ ...p, carga_horaria: e.target.value }))}
+                          id={idCampo10}
                         />
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-2">
                       <div>
-                        <Label>Modalidade</Label>
+                        <Label htmlFor={idCampo11}>Modalidade</Label>
                         <Select
                           value={cursoForm.modalidade}
                           onValueChange={(v) => setCursoForm((p) => ({ ...p, modalidade: v }))}
                         >
-                          <SelectTrigger>
+                          <SelectTrigger id={idCampo11}>
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -934,11 +960,12 @@ export default function TreinamentosPage() {
                         </Select>
                       </div>
                       <div>
-                        <Label>NR Relacionada</Label>
+                        <Label htmlFor={idCampo12}>NR Relacionada</Label>
                         <Input
                           value={cursoForm.nr_relacionada}
                           onChange={(e) => setCursoForm((p) => ({ ...p, nr_relacionada: e.target.value }))}
                           placeholder="Ex: NR-35"
+                          id={idCampo12}
                         />
                       </div>
                     </div>
@@ -946,14 +973,16 @@ export default function TreinamentosPage() {
                       <Switch
                         checked={cursoForm.obrigatorio}
                         onCheckedChange={(v) => setCursoForm((p) => ({ ...p, obrigatorio: v }))}
+                        id={idCampo17}
                       />
-                      <Label>Obrigatório</Label>
+                      <Label htmlFor={idCampo17}>Obrigatório</Label>
                     </div>
                     <div>
-                      <Label>Descrição</Label>
+                      <Label htmlFor={idCampo13}>Descrição</Label>
                       <Textarea
                         value={cursoForm.descricao}
                         onChange={(e) => setCursoForm((p) => ({ ...p, descricao: e.target.value }))}
+                        id={idCampo13}
                       />
                     </div>
                     <div className="flex justify-end pt-1">
@@ -1215,19 +1244,20 @@ export default function TreinamentosPage() {
                 <TreinamentosCascadeItem>
                   <div className="grid gap-3">
                     <div>
-                      <Label>Título *</Label>
+                      <Label htmlFor={idCampo14}>Título *</Label>
                       <Input
                         value={trilhaForm.nome}
                         onChange={(e) => setTrilhaForm((p) => ({ ...p, nome: e.target.value }))}
+                        id={idCampo14}
                       />
                     </div>
                     <div>
-                      <Label>Nível</Label>
+                      <Label htmlFor={idCampo15}>Nível</Label>
                       <Select
                         value={trilhaForm.nivel}
                         onValueChange={(v) => setTrilhaForm((p) => ({ ...p, nivel: v }))}
                       >
-                        <SelectTrigger>
+                        <SelectTrigger id={idCampo15}>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -1238,10 +1268,11 @@ export default function TreinamentosPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label>Descrição</Label>
+                      <Label htmlFor={idCampo16}>Descrição</Label>
                       <Textarea
                         value={trilhaForm.descricao}
                         onChange={(e) => setTrilhaForm((p) => ({ ...p, descricao: e.target.value }))}
+                        id={idCampo16}
                       />
                     </div>
                     <div className="flex justify-end pt-1">

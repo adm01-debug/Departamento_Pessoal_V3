@@ -1,4 +1,5 @@
 import type { ListOptions, ListResponse } from './baseService';
+import { sanitizeOrTerm, orIlike } from '@/utils/postgrestSearch';
 import { BaseService } from './baseService';
 import { supabase } from '@/integrations/supabase/client';
 import { formatDateLocalISO } from '@/utils/dateLocal';
@@ -84,7 +85,7 @@ class AfastamentoService extends BaseService<AfastamentoRow> {
    * possui as colunas `codigo`/`descricao` — a busca sempre falhava silenciosamente.
    */
   async buscarCID(termo: string): Promise<Cid10Row[]> {
-    const safe = termo.replace(/[%_.,()]/g, '');
+    const safe = sanitizeOrTerm(termo);
     if (!safe || safe.length < 2) return [];
     const { data, error } = await supabase
       .from('cid10')

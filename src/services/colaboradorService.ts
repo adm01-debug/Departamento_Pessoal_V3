@@ -1,4 +1,5 @@
 import type { ListOptions, ListResponse } from './baseService';
+import { sanitizeOrTerm, orIlike, LIMITE_TERMO_BUSCA } from '@/utils/postgrestSearch';
 import { BaseService } from './baseService';
 import type { Colaborador } from '@/types/entities';
 import { colaboradorSchema } from '@/schemas/colaborador';
@@ -54,7 +55,13 @@ class ColaboradorService extends BaseService<Colaborador> {
       // então a busca por CPF precisa remover TODA formatação (inclusive "-"),
       // enquanto os demais campos usam a sanitização genérica (que protege o
       // ilike/or contra os caracteres especiais % _ . , ( ) ).
-      const s = search.replace(/[%_.,()]/g, '');
+      // sanitizeOrTerm trunca em LIMITE_TERMO_BUSCA — truncar calado faria a
+      // lista trazer resultado do comeco do termo como se casasse com tudo que
+      // foi digitado (mentira sobre o que foi procurado). Avisa antes de cortar.
+      if (search.trim().length > LIMITE_TERMO_BUSCA) {
+        throw new Error(`Termo de busca muito longo. Use no máximo ${LIMITE_TERMO_BUSCA} caracteres.`);
+      }
+      const s = sanitizeOrTerm(search);
       // Clausula de CPF so quando o termo e mesmo um numero formatado: buscar a
       // matricula 'A12' viraria `cpf.ilike.%12%` e traria todo colaborador cujo
       // CPF contenha 12, sem nenhum campo casando com o que foi digitado. E CPF
@@ -316,9 +323,31 @@ class ColaboradorService extends BaseService<Colaborador> {
   }
 
   // Alias for backward compatibility
-  async list(empresaId: string, _semMock = false) {
+  /**
+   * Lista enxuta de colaboradores da empresa, **sem corte silencioso**.
+   *
+   * `BaseService.listar` limita `pageSize` a 100 (`baseService.ts:79`), então a
+   * versão anterior (`pageSize: 1000`) devolvia no máximo 100 linhas e nenhum
+   * aviso: o colaborador 101 desaparecia dos seletores que usam este método.
+   * Pagina até o fim usando o `total` da primeira página.
+   *
+   * `busca` repassa o filtro ao banco para as telas que só precisam achar uma
+   * pessoa deixarem de baixar a empresa inteira.
+   */
+  async list(empresaId: string, _semMock = false, busca?: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    return (await this.listar({ filters: { empresaId }, pageSize: 1000 })).data;
+
+    const primeira = await this.listar({ filters: { empresaId }, pageSize: 100, search: busca });
+    const acumulado = primeira.data;
+    const totalPaginas = Math.ceil(primeira.total / 100);
+
+    for (let page = 2; page <= totalPaginas; page++) {
+      const { data } = await this.listar({ filters: { empresaId }, pageSize: 100, page, search: busca });
+      if (data.length === 0) break;
+      acumulado.push(...data);
+    }
+
+    return acumulado;
   }
 
   /**

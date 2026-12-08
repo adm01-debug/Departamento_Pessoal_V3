@@ -14,6 +14,7 @@ import {
   isSafeTableName, isSafeColumnsExpr, isSafeOrderColumn, isSafeOrExpression, isSafeFilterColumn,
   TABLE_DENYLIST, TENANT_SCOPED_TABLES, ADMIN_ONLY_WRITE_TABLES, RPC_ALLOWLIST, FILTER_OPS, NOT_EXTRA_OPS,
   checkSelectColumns, findSecretWriteColumn, stripSecretColumns,
+  isNotFoundError,
 } from "./validation.ts";
 import { TABLE_ALLOWLIST } from "./tableCatalog.ts";
 import { BodySchema, toUpsertOptions } from "./request-schema.ts";
@@ -689,6 +690,13 @@ Deno.serve(async (req) => {
         empresaId: telemetryEmpresaId,
         traceId, // P3-064
       });
+      // Item edge-funct-0468: .single() em resultado vazio devolve PGRST116
+      // ("0 rows"). Isso é "não encontrado", não erro de consulta — o cliente
+      // precisa distinguir "linha não existe" de "banco falhou".
+      if (isNotFoundError(error)) {
+        emitTelemetry({ operation: "select", table, durationMs, status: classifySeverity(durationMs, false), recordCount: 0, userId: user?.id, empresaId: telemetryEmpresaId, traceId });
+        return jsonOk({ data: null, count: 0, not_found: true, duration_ms: durationMs });
+      }
       if (error) { console.error('[bridge] QUERY_ERROR:', error.message, error.hint); return jsonError(400, "QUERY_ERROR", "Falha na consulta"); }
       return jsonOk({ data: stripSecretColumns(table!, selectData), count, duration_ms: durationMs });
     }

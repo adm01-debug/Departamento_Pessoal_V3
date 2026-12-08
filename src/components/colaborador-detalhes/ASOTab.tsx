@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -15,6 +15,14 @@ import { useASOs, useCriarASO } from '@/hooks/useColaboradorDetalhes';
 const TIPOS = ['Admissional', 'Periódico', 'Retorno ao trabalho', 'Mudança de risco', 'Demissional'];
 
 export function ASOTab({ colaboradorId }: { colaboradorId: string }) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
+
   const { data, isLoading } = useASOs(colaboradorId);
   const criar = useCriarASO();
   const [open, setOpen] = useState(false);
@@ -74,9 +82,9 @@ export function ASOTab({ colaboradorId }: { colaboradorId: string }) {
             </DialogHeader>
             <div className="grid gap-3">
               <div>
-                <Label>Tipo *</Label>
+                <Label htmlFor={idCampo1}>Tipo *</Label>
                 <Select value={form.tipo} onValueChange={(v) => setForm((f) => ({ ...f, tipo: v }))}>
-                  <SelectTrigger>
+                  <SelectTrigger id={idCampo1}>
                     <SelectValue placeholder="Selecione" />
                   </SelectTrigger>
                   <SelectContent>
@@ -89,25 +97,27 @@ export function ASOTab({ colaboradorId }: { colaboradorId: string }) {
                 </Select>
               </div>
               <div>
-                <Label>Data Exame *</Label>
+                <Label htmlFor={idCampo2}>Data Exame *</Label>
                 <Input
                   type="date"
                   value={form.data_exame}
                   onChange={(e) => setForm((f) => ({ ...f, data_exame: e.target.value }))}
+                  id={idCampo2}
                 />
               </div>
               <div>
-                <Label>Data Validade</Label>
+                <Label htmlFor={idCampo3}>Data Validade</Label>
                 <Input
                   type="date"
                   value={form.data_validade}
                   onChange={(e) => setForm((f) => ({ ...f, data_validade: e.target.value }))}
+                  id={idCampo3}
                 />
               </div>
               <div>
-                <Label>Resultado</Label>
+                <Label htmlFor={idCampo4}>Resultado</Label>
                 <Select value={form.resultado} onValueChange={(v) => setForm((f) => ({ ...f, resultado: v }))}>
-                  <SelectTrigger>
+                  <SelectTrigger id={idCampo4}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -118,22 +128,28 @@ export function ASOTab({ colaboradorId }: { colaboradorId: string }) {
                 </Select>
               </div>
               <div>
-                <Label>Médico</Label>
+                <Label htmlFor={idCampo5}>Médico</Label>
                 <Input
                   value={form.medico_nome}
                   onChange={(e) => setForm((f) => ({ ...f, medico_nome: e.target.value }))}
+                  id={idCampo5}
                 />
               </div>
               <div>
-                <Label>CRM</Label>
+                <Label htmlFor={idCampo6}>CRM</Label>
                 <Input
                   value={form.medico_crm}
                   onChange={(e) => setForm((f) => ({ ...f, medico_crm: e.target.value }))}
+                  id={idCampo6}
                 />
               </div>
               <div>
-                <Label>Clínica</Label>
-                <Input value={form.clinica} onChange={(e) => setForm((f) => ({ ...f, clinica: e.target.value }))} />
+                <Label htmlFor={idCampo7}>Clínica</Label>
+                <Input
+                  value={form.clinica}
+                  onChange={(e) => setForm((f) => ({ ...f, clinica: e.target.value }))}
+                  id={idCampo7}
+                />
               </div>
               <Button onClick={handleSubmit} disabled={criar.isPending}>
                 Salvar
