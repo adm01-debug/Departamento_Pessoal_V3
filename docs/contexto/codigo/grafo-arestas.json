@@ -10323,7 +10323,9 @@
    "supabase/functions/metabase-embed/index.ts"
   ],
   "supabase/functions/metabase-embed/index.ts": [
-   "supabase/functions/_shared/contract.ts"
+   "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/rateLimit.ts",
+   "supabase/functions/metabase-embed/dashboardAccess.ts"
   ],
   "supabase/functions/metricas/index.ts": [
    "supabase/functions/_shared/contract.ts",

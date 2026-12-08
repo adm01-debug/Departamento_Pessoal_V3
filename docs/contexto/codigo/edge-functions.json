@@ -2078,8 +2078,8 @@
   {
    "nome": "metabase-embed",
    "entrada": "supabase/functions/metabase-embed/index.ts",
-   "arquivos": 2,
-   "linhas": 176,
+   "arquivos": 3,
+   "linhas": 196,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2103,13 +2103,14 @@
     "mb.exemplo.com"
    ],
    "usa_shared": [
-    "contract.ts"
+    "contract.ts",
+    "rateLimit.ts"
    ],
    "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": true,
-   "testes": 0
+   "testes": 1
   },
   {
    "nome": "metricas",

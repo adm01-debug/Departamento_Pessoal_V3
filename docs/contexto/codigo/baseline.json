@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "a551d18d23431abedcd69e724fea58d072738eaf",
+  "commit": "1a218317410e21e71124bdf2030e484235fe4452",
   "branch": "main",
-  "data_commit": "2026-12-08T09:36:12-03:00",
+  "data_commit": "2026-12-08T11:32:44-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "1a21831",
+    "data": "2026-12-08",
+    "assunto": "fix(metabase-embed): restaura rate limit e o lock de dashboard que a #1001 perdeu (#1197)"
+   },
    {
     "sha": "a551d18",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "2192abb",
     "data": "2026-12-07",
     "assunto": "docs(qa-235): levantamento real de tabelas de log sem politica de retencao (#1087)"
-   },
-   {
-    "sha": "11e003d",
-    "data": "2026-12-07",
-    "assunto": "docs(banco): catalogo real de indices, FKs e duplicatas do projeto (DB-07, DB-08, TR-28) (#1083)"
    }
   ],
-  "arquivos_mudados_7d": 1435,
+  "arquivos_mudados_7d": 1437,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -153,7 +153,7 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 121
+    "mudancas": 120
    },
    {
     "pasta": "src/components/avaliacao",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5012,
-  "arquivos_codigo": 2873,
-  "linhas_codigo": 556722,
+  "arquivos_total": 5014,
+  "arquivos_codigo": 2875,
+  "linhas_codigo": 556755,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1379,
   "cron_jobs": 43,
-  "testes": 1093,
+  "testes": 1094,
   "workflows": 21,
   "scripts": 297,
   "docs_md": 444
@@ -1371,8 +1371,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 288,
-   "linhas": 36608
+   "arquivos": 290,
+   "linhas": 36641
   },
   "supabase/tests": {
    "arquivos": 3,

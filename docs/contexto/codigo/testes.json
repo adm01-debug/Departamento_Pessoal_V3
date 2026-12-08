@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1093,
+ "total": 1094,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1045
+  "unit": 1046
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 125
+   "arquivos": 126
   },
   {
    "padrao": "e2e/",
@@ -9946,6 +9946,15 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/metabase-embed/dashboardAccess.test.ts",
+   "tipo": "unit",
+   "linhas": 13,
+   "testa": [
+    "supabase/functions/metabase-embed/dashboardAccess.ts"
+   ],
+   "casos": 1
+  },
+  {
    "arquivo": "supabase/functions/metrics/metricsMath.test.ts",
    "tipo": "unit",
    "linhas": 38,
@@ -11115,6 +11124,7 @@
   "supabase/functions/importacao/resultado.ts": 1,
   "supabase/functions/ingest-ponto-rep/logica.ts": 1,
   "supabase/functions/limpeza/triagem.ts": 1,
+  "supabase/functions/metabase-embed/dashboardAccess.ts": 1,
   "supabase/functions/metrics/metricsMath.ts": 1,
   "supabase/functions/notificacao/plainText.ts": 1,
   "supabase/functions/pagar-desligamento/rpcErrors.ts": 1,
@@ -11246,7 +11256,6 @@
    "gerar-pgr",
    "healthcheck",
    "integracao",
-   "metabase-embed",
    "metricas",
    "pix-lote",
    "process-document-ocr",

@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "a551d18d23431abedcd69e724fea58d072738eaf",
+  "sha": "1a218317410e21e71124bdf2030e484235fe4452",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-08 12:42 UTC",
-  "files_total": 5027,
-  "code_files": 4327,
-  "code_lines": 639747
+  "generated_at": "2026-12-08 14:51 UTC",
+  "files_total": 5029,
+  "code_files": 4329,
+  "code_lines": 639780
  },
  "version": "1.3.2",
- "facts_hash": "69857247780c92a0",
+ "facts_hash": "6f0dd493eb21fb59",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -391,7 +391,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1456,
-   ".ts": 1290,
+   ".ts": 1292,
    ".tsx": 1278,
    ".mjs": 271,
    ".js": 15,
@@ -109578,8 +109578,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 288,
-   "lines": 36608,
+   "files": 290,
+   "lines": 36641,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -230614,6 +230614,10 @@
    {
     "file": "supabase/functions/limpeza/triagem.test.ts",
     "name": "a função usa o acumulador e responde 500 quando há falha"
+   },
+   {
+    "file": "supabase/functions/metabase-embed/dashboardAccess.test.ts",
+    "name": "isConfiguredDashboard aceita só os dashboards configurados"
    },
    {
     "file": "supabase/functions/metrics/metricsMath.test.ts",
@@ -375423,9 +375427,24 @@
    "path": "supabase/functions/metabase-embed/contract_test.ts",
    "lines": 35
   },
+  "supabase/functions/metabase-embed/dashboardAccess.test.ts": {
+   "path": "supabase/functions/metabase-embed/dashboardAccess.test.ts",
+   "lines": 13,
+   "is_test": true,
+   "tests": [
+    "isConfiguredDashboard aceita só os dashboards configurados"
+   ]
+  },
+  "supabase/functions/metabase-embed/dashboardAccess.ts": {
+   "path": "supabase/functions/metabase-embed/dashboardAccess.ts",
+   "lines": 7,
+   "exports": [
+    "function isConfiguredDashboard"
+   ]
+  },
   "supabase/functions/metabase-embed/index.ts": {
    "path": "supabase/functions/metabase-embed/index.ts",
-   "lines": 141,
+   "lines": 154,
    "exports": [
     "function assinarDashboard",
     "function handler"
@@ -384774,10 +384793,21 @@
   }
  },
  "git": {
-  "sha": "a551d18d23431abedcd69e724fea58d072738eaf",
+  "sha": "1a218317410e21e71124bdf2030e484235fe4452",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "1a21831",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(metabase-embed): restaura rate limit e o lock de dashboard que a #1001 perdeu (#1197)",
+    "files": [
+     "supabase/functions/metabase-embed/dashboardAccess.test.ts",
+     "supabase/functions/metabase-embed/dashboardAccess.ts",
+     "supabase/functions/metabase-embed/index.ts"
+    ]
+   },
    {
     "sha": "a551d18",
     "date": "2026-12-08",
@@ -385229,25 +385259,12 @@
      "src/components/ui/command-palette.tsx",
      "src/pages/NotificacoesPage.tsx"
     ]
-   },
-   {
-    "sha": "e4502ff",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(realtime): nome unico por montagem nos canais de nome fixo (HK-21) (#1076)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/ponto/AuditoriaPonto.tsx",
-     "src/pages/AdminPontoDivergenciasPage.tsx",
-     "src/pages/ComunicacaoInternaPage.tsx",
-     "src/pages/NotificacoesPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    14
+    13
    ],
    [
     "package.json",
@@ -385267,10 +385284,6 @@
    ],
    [
     "src/pages/RubricasPage.tsx",
-    3
-   ],
-   [
-    "src/pages/NotificacoesPage.tsx",
     3
    ],
    [
@@ -385323,6 +385336,10 @@
    ],
    [
     "src/pages/AdminAsoWorkflowPage.tsx",
+    2
+   ],
+   [
+    "src/pages/CanalContabilidadePage.tsx",
     2
    ]
   ]
