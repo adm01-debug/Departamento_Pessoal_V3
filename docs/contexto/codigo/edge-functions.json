@@ -2,11 +2,12 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 71,
+ "total": 72,
  "verify_jwt_false": [
   "admissao-publica",
   "auth-gov-br",
   "auth-login",
+  "calendario-api",
   "disparo-webhooks",
   "healthcheck",
   "ingest-ponto-rep",
@@ -877,6 +878,42 @@
    "chamada_pelo_front": [
     "src/services/edgeFunctionsService.ts"
    ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 1
+  },
+  {
+   "nome": "calendario-api",
+   "entrada": "supabase/functions/calendario-api/index.ts",
+   "arquivos": 2,
+   "linhas": 220,
+   "verify_jwt": false,
+   "metodos": [
+    "POST"
+   ],
+   "tabelas": [],
+   "rpcs": [
+    "calendario_eh_dia_util",
+    "calendario_feriados",
+    "calendario_horas_uteis_entre",
+    "calendario_somar_horas_uteis"
+   ],
+   "env": [
+    "CALENDARIO_API_SECRETS",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "clientIp.ts",
+    "common.ts",
+    "contract.ts",
+    "rateLimit.ts"
+   ],
+   "chamada_pelo_front": [],
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,

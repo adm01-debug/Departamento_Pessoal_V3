@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "3ef6fcc3a44c961062e6d2417466ecd49e1ed561",
+  "commit": "289408d310bdcf43cc5cdd4a0f48f3a387e1a676",
   "branch": "main",
-  "data_commit": "2026-12-08T13:00:26-03:00",
+  "data_commit": "2026-12-08T14:43:29-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "289408d",
+    "data": "2026-12-08",
+    "assunto": "feat(calendario): DP vira a fonte única de feriados e horas úteis por leitura assinada (RB-005) — lote DP onda 0, AGUARD"
+   },
    {
     "sha": "3ef6fcc",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "3d9d078",
     "data": "2026-12-07",
     "assunto": "fix(seletores): paginar colaboradores do organograma, convênios e seguros (etapa 246) (#1097)"
-   },
-   {
-    "sha": "e641606",
-    "data": "2026-12-07",
-    "assunto": "fix(folha-metrics): contar auditoria e idempotencia no banco (etapa 244/TR-20) (#1095)"
    }
   ],
-  "arquivos_mudados_7d": 1447,
+  "arquivos_mudados_7d": 1451,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -234,16 +234,16 @@
     "mudancas": 11
    },
    {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 10
    },
    {
     "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 10
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
-    "mudancas": 9
    },
    {
     "arquivo": ".github/workflows/ci.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5014,
-  "arquivos_codigo": 2875,
-  "linhas_codigo": 557081,
+  "arquivos_total": 5020,
+  "arquivos_codigo": 2878,
+  "linhas_codigo": 557367,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -324,11 +324,11 @@
   "modulos": 96,
   "componentes": 756,
   "hooks": 143,
-  "edge_functions": 71,
+  "edge_functions": 72,
   "tabelas": 441,
-  "migrations": 1379,
+  "migrations": 1381,
   "cron_jobs": 43,
-  "testes": 1094,
+  "testes": 1095,
   "workflows": 21,
   "scripts": 297,
   "docs_md": 444
@@ -1072,7 +1072,7 @@
   },
   "scripts/audit-security-config.mjs": {
    "arquivos": 1,
-   "linhas": 195
+   "linhas": 197
   },
   "scripts/audit-types-drift.mjs": {
    "arquivos": 1,
@@ -1371,8 +1371,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 290,
-   "linhas": 36641
+   "arquivos": 293,
+   "linhas": 36925
   },
   "supabase/tests": {
    "arquivos": 3,

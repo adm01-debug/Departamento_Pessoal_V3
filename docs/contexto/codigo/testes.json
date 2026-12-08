@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1094,
+ "total": 1095,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1046
+  "unit": 1047
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 126
+   "arquivos": 127
   },
   {
    "padrao": "e2e/",
@@ -9705,6 +9705,15 @@
    "casos": 17
   },
   {
+   "arquivo": "supabase/functions/calendario-api/logica.test.ts",
+   "tipo": "unit",
+   "linhas": 64,
+   "testa": [
+    "supabase/functions/calendario-api/logica.ts"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "supabase/functions/distribuir-holerites/claim.test.ts",
    "tipo": "unit",
    "linhas": 35,
@@ -11099,6 +11108,7 @@
   "supabase/functions/calcular-13-salario/avos.ts": 1,
   "supabase/functions/calcular-provisoes/fecharLog.ts": 1,
   "supabase/functions/calcular-rescisao/motor.ts": 1,
+  "supabase/functions/calendario-api/logica.ts": 1,
   "supabase/functions/distribuir-holerites/claim.ts": 1,
   "supabase/functions/distribuir-holerites/distribuicao.ts": 1,
   "supabase/functions/distribuir-holerites/lote.ts": 1,

@@ -6,7 +6,7 @@
   "src/integrations/supabase/types.ts",
   "supabase/migrations"
  ],
- "migrations": 1379,
+ "migrations": 1381,
  "seeds": [
   "scripts/training-images-local/seed.sql"
  ],
@@ -271,6 +271,10 @@
   "calcular_provisao_mensal",
   "calcular_total_provisao",
   "calculate_lockout_duration",
+  "calendario_eh_dia_util",
+  "calendario_feriados",
+  "calendario_horas_uteis_entre",
+  "calendario_somar_horas_uteis",
   "candidatura_na_minha_empresa",
   "check_account_lockout",
   "check_brute_force",
@@ -65384,6 +65388,26 @@
   },
   {
    "nome": "associar_pis_colaborador_afdt",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "calendario_eh_dia_util",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "calendario_feriados",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "calendario_horas_uteis_entre",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "calendario_somar_horas_uteis",
    "definida": true,
    "usada_em": 1
   },

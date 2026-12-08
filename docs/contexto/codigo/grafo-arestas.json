@@ -10044,6 +10044,15 @@
    "supabase/functions/_shared/inss.ts",
    "supabase/functions/_shared/irrf.ts"
   ],
+  "supabase/functions/calendario-api/index.ts": [
+   "supabase/functions/_shared/clientIp.ts",
+   "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/rateLimit.ts",
+   "supabase/functions/calendario-api/logica.ts"
+  ],
+  "supabase/functions/calendario-api/logica.ts": [
+   "supabase/functions/_shared/schemas/common.ts"
+  ],
   "supabase/functions/cnab-remessa/index.ts": [
    "supabase/functions/_shared/aal2.ts",
    "supabase/functions/_shared/authz.ts",

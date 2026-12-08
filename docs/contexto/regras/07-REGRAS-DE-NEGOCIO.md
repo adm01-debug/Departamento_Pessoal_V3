@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ef6fcc3a4` · branch `main` · 2026-12-08 16:10 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `289408d310` · branch `main` · 2026-12-08 17:44 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1124,6 +1124,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `admin_remove_user_role` | Um administrador não pode remover o próprio perfil de administrador | `supabase/migrations/20261204090000_admin_remove_user_role.sql` |
 | `admin_remove_user_role` | O sistema precisa de pelo menos um administrador; conceda o perfil a outra pessoa antes de remover | `supabase/migrations/20261204090000_admin_remove_user_role.sql` |
 | `admin_remove_user_role` | O usuário não possui o perfil % | `supabase/migrations/20261204090000_admin_remove_user_role.sql` |
+| `calendario_somar_horas_uteis` | calendario_somar_horas_uteis: horas fora da faixa 0..20000 (%) | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
+| `calendario_somar_horas_uteis` | calendario_somar_horas_uteis: expediente inválido (% a %) | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
+| `calendario_somar_horas_uteis` | calendario_somar_horas_uteis: prazo passa de 10 anos | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
+| `calendario_horas_uteis_entre` | calendario_horas_uteis_entre: expediente inválido (% a %) | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
+| `calendario_horas_uteis_entre` | calendario_horas_uteis_entre: intervalo passa de 10 anos | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
 | `_purge_audit_log_internal` | Retenção mínima de 30 dias | `supabase/rebaseline/20260831_corrected_public.sql` |
 | `admin_list_security_definer_rpcs` | access denied | `supabase/rebaseline/20260831_corrected_public.sql` |
 | `admin_list_user_roles` | Apenas administradores podem listar papéis de usuário | `supabase/rebaseline/20260831_corrected_public.sql` |
@@ -1224,12 +1229,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `impedir_alteracao_documento_assinado` | Documento assinado digitalmente é imutável (MP 2.200-2/2001 - ICP-Brasil). Cancele oficialmente e emita novo documento. | `supabase/rebaseline/20260831_corrected_public.sql` |
 | `impedir_alteracao_documento_assinado` | Transição inválida em documento assinado. Permitido apenas: cancelado. | `supabase/rebaseline/20260831_corrected_public.sql` |
 | `impedir_alteracao_epi_entrega_assinada` | Entrega de EPI assinada é imutável (NR-6). Registre nova entrega/devolução em vez de alterar. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `impedir_alteracao_esocial_transmitido` | Evento eSocial transmitido (com recibo/protocolo) é imutável. Envie um evento de retificação/exclusão via layout oficial. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `impedir_alteracao_ferias_concluidas` | Férias em status % são imutáveis. Cancele oficialmente antes de alterar. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `impedir_alteracao_folha_fechada` | Folha fechada é imutável. Reabra a folha antes de alterar valores (motivo obrigatório). | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `impedir_alteracao_holerite_assinado` | Holerite assinado é imutável (WORM). Campos financeiros/assinatura não podem ser alterados. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| `impedir_alteracao_medida_aplicada` | Medida disciplinar aplicada/ciente é imutável (CLT art. 474/482). Anule oficialmente (status=anulada) com motivo para retificar. | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +214 linhas — lista completa em `context.json` | | |
+| … +219 linhas — lista completa em `context.json` | | |
 
 ## E. Estados, máquinas de estado e transições
 
@@ -2449,6 +2449,21 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   { salario_base: z.number().positive().max(1_000_000), data_admissao: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), data_desligamento: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), // 'com_justa_causa' aceito por compat retroativa e normalizado para // 'justa_causa'; 'acordo'/'fim_contrato' são os valores do enum // tipo_desligamento do banco, normalizados pelo motor (motor.ts). tipo_rescisao: z.enum(['sem_justa_causa', 'com_justa_causa', 'justa_causa', 'culpa_reciproca', 'pedido_demissao', 'acordo_mutuo', 'acordo', 'termino_contrato', 'fim_contrato', 'falecimento']).default('sem_justa_causa'), aviso_previo: z.enum(['trabalhado', 'indenizado']).default('indenizado'), saldo_fgts: z.number().nonnegative().max(10_000_000).default(0), // A UI envia 0/1 (não um boolean literal) — z.coerce tolera ambos. fe …
   ```
   - Regras cruzadas (refine): “data_fim_contrato é obrigatória para antecipação de contrato a prazo (arts. 479/480)”
+- **dataIso** (`supabase/functions/calendario-api/logica.ts`, z.string, encadeia refine):
+  ```ts
+  
+  ```
+  - Regras cruzadas (refine): “data inexistente”
+- **instanteIso** (`supabase/functions/calendario-api/logica.ts`, z.string, encadeia refine):
+  ```ts
+  
+  ```
+  - Regras cruzadas (refine): “instante inválido”
+- **pedidoSchema** (`supabase/functions/calendario-api/logica.ts`, z.discriminatedUnion, encadeia superRefine):
+  ```ts
+  'acao', [ z.object({ acao: z.literal('feriados'), empresa_id: uuidPg(), de: dataIso, ate: dataIso }).strict(), z.object({ acao: z.literal('dia_util'), empresa_id: uuidPg(), data: dataIso }).strict(), z.object({ acao: z.literal('somar_horas_uteis'), empresa_id: uuidPg(), inicio: instanteIso, horas: z.number().finite().min(0).max(20000) }).strict(), z.object({ acao: z.literal('horas_uteis_entre'), empresa_id: uuidPg(), inicio: instanteIso, fim: instanteIso }).strict(), ]
+  ```
+  - Regras cruzadas (refine): “ate deve ser >= de”
 - **itemSchema** (`supabase/functions/cnab-remessa/index.ts`, z.object):
   ```ts
   { colaborador_id: z.string().uuid().optional().nullable(), folha_item_id: z.string().uuid().optional().nullable(), nome_favorecido: z.string().min(1).max(140), cpf_cnpj_favorecido: z.string().regex(/^\d{11}(\d{3})?$/, 'CPF/CNPJ apenas dígitos'), banco_favorecido: z.string().max(10).optional().nullable(), agencia_favorecido: z.string().max(10).optional().nullable(), conta_favorecido: z.string().max(20).optional().nullable(), valor_centavos: z.number().int().positive().max(1_000_000_000), data_pagamento: z.string().regex(/^\d{4}-\d{2}-\d{2}$/), tipo_pagamento: z.string().max(30).optional().nullable(), seu_numero: z.string().max(30).optional().nullable(), }
@@ -4573,6 +4588,18 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   const { salarioBase, dataAdmissao, dataDesligamento } = p; if (!(salarioBase > 0)) throw new Error('Salário deve ser maior que zero'); const adm = new Date(dataAdmissao + 'T00:00:00'); const desl = new Date(dataDesligamento + 'T00:00:00'); if (isNaN(adm.getTime()) || isNaN(desl.getTime())) throw new Error('Datas inválidas'); if (desl < adm) throw new Error('Data de desligamento não pode ser anterior à admissão'); const tipo = normalizarTipoRescisao(p.tipo); const terminoIniciativa = p.terminoIni …
   ```
+- **segredosValidos(bruto: string | undefined | null)** — `supabase/functions/calendario-api/logica.ts`
+  ```
+  return (bruto ?? '').split(',').map((s) => s.trim()).filter((s) => s.length >= SEGREDO_MIN);
+  ```
+- **timestampValido(cabecalho: string | null, agoraMs: number)** — `supabase/functions/calendario-api/logica.ts`
+  ```
+  if (!cabecalho || !/^\d{9,11}$/.test(cabecalho)) return false; return Math.abs(agoraMs / 1000 - Number(cabecalho)) <= JANELA_TIMESTAMP_S;
+  ```
+- **iguaisTempoConstante(a: string, b: string)** — `supabase/functions/calendario-api/logica.ts`
+  ```
+  if (a.length !== b.length) return false; let diff = 0; for (let i = 0; i < a.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i); return diff === 0;
+  ```
 - **competenciaValida(comp: string)** — `supabase/functions/dctfweb/index.ts`
   ```
   ok: boolean; msg?: string
@@ -5278,7 +5305,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_MINI_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DURACAO_TRIAGEM_S` | `0.45` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +393 linhas — lista completa em `context.json` | | |
+| … +397 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5522,6 +5549,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `CASE WHEN 1 >= 5 THEN now() + interval '5 minutes' ELSE NULL END` | `supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql` |
 | `THEN now() + interval '5 minutes' ELSE NULL END` | `supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql` |
 | `THEN now() + interval '5 minutes' ELSE NULL END,` | `supabase/migrations/20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql` |
+| `FROM generate_series(p_de, p_ate, interval '1 day') AS g` | `supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql` |
 | `v_fim := (v_inicio + interval '1 month' - interval '1 day')::date;` | `supabase/rebaseline/20260902_secdef_authz_remediation.sql` |
 
 ### H.3 Limites de paginação
@@ -5948,7 +5976,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ${aprovados} de ${ids.length} registros aprovados; ${ids.length - aprovados} ignorados (já aprovados ou sem permissão). | `src/components/ponto/GestaoRegistrosPonto.tsx` |
 | Nenhum dado para exportar | `src/components/ponto/GestaoRegistrosPonto.tsx` |
 | Nenhum registro foi aprovado: os selecionados já estavam aprovados ou você não tem permissão de RH nesta empresa. | `src/components/ponto/GestaoRegistrosPonto.tsx` |
-| … +875 linhas — lista completa em `context.json` | |
+| … +879 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6025,7 +6053,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12008 testes em 1047 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12015 testes em 1048 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6329,7 +6357,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/pontosService.test.ts` | 12 | pontosService facade · exposes registrar from pontoService · exposes getSettings from pontoService · exposes buscarRegistroHoje from pontoService … |
 | `src/services/__tests__/webhookService.test.ts` | 12 | webhookService · listar · returns paginated records when found · applies empresa_id filter when provided … |
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
-| … +747 linhas — lista completa em `context.json` | | |
+| … +748 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6706,4 +6734,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1384 linhas — lista completa em `context.json` | |
+| … +1386 linhas — lista completa em `context.json` | |

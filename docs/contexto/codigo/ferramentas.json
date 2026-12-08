@@ -3,12 +3,12 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2570)",
-   "SQL (1456)",
+   "TypeScript (2573)",
+   "SQL (1458)",
    "Markdown (444)",
    "JavaScript (298)",
    "JSON (64)",
-   "Shell (61)",
+   "Shell (62)",
    "YAML (56)",
    "Python (8)"
   ],
@@ -1775,6 +1775,7 @@
    "BRIDGE_LOG_LEVEL",
    "BRIDGE_QUERY_TIMEOUT_MS",
    "BRIDGE_URL",
+   "CALENDARIO_API_SECRETS",
    "CRON_SECRET",
    "CSRF_DOUBLE_SUBMIT",
    "DEEPSEEK_API_KEY",
@@ -2293,6 +2294,7 @@
   ],
   "env_de_integracao": [
    "AI_GATEWAY_API_KEY",
+   "CALENDARIO_API_SECRETS",
    "CRON_SECRET",
    "DEEPSEEK_API_KEY",
    "E2E_PONTO_HASH_SECRET",
@@ -2324,6 +2326,7 @@
    "admissao-publica",
    "auth-gov-br",
    "auth-login",
+   "calendario-api",
    "disparo-webhooks",
    "healthcheck",
    "ingest-ponto-rep",
@@ -2566,6 +2569,7 @@
    "admin_remove_user_role",
    "admin_set_user_role",
    "associar_pis_colaborador_afdt",
+   "calendario_horas_uteis_entre",
    "get_empresa_admin_ids",
    "get_user_roles",
    "has_role",

@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (903)",
-   "co-localizado (*.test) (126)",
+   "co-localizado (*.test) (127)",
    "e2e/ (37)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(calendario): DP vira a fonte única de feriados e horas úteis por leitura assinada (RB-005) — lote DP onda 0, AGUARDA O DONO (#1045)",
    "fix(a11y): ligar rotulos e campos em 41 telas (etapa 253) (#1190)",
    "fix(metabase-embed): restaura rate limit e o lock de dashboard que a #1001 perdeu (#1197)",
    "fix(edge): derruba o import duplicado de escapeHtml e fecha o deno.lock dos testes (#1189)",
-   "fix(deps): forcar unzipper>=0.12.5 para zerar as 2 vulns high do audit (#1191)",
-   "fix(a11y): liga rotulo e campo nas quatro areas da etapa 254 (#1174)"
+   "fix(deps): forcar unzipper>=0.12.5 para zerar as 2 vulns high do audit (#1191)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

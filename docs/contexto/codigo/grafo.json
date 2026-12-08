@@ -1,8 +1,8 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1783,
- "arestas": 7996,
+ "nos": 1785,
+ "arestas": 8001,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -82,11 +82,11 @@
   },
   {
    "arquivo": "supabase/functions/_shared/contract.ts",
-   "importado_por": 79
+   "importado_por": 80
   },
   {
    "arquivo": "supabase/functions/_shared/rateLimit.ts",
-   "importado_por": 70
+   "importado_por": 71
   },
   {
    "arquivo": "src/services/loggerService.ts",
