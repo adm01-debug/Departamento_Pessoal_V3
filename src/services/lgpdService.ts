@@ -35,6 +35,39 @@ export const lgpdService = {
     );
   },
 
+  /** Etapa 250: versão paginada para a listagem — devolve só a página pedida e
+   * o total, em vez de descer o histórico inteiro. */
+  async listarConsentimentosPagina(
+    empresaId: string,
+    page: number,
+    pageSize: number
+  ): Promise<{ linhas: LgpdConsentimentoComColaborador[]; total: number }> {
+    if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+
+    const { data, error, count } = await supabase
+      .from('lgpd_consentimentos')
+      .select('*, colaborador:colaboradores(nome_completo)', { count: 'exact' })
+      .eq('empresa_id', empresaId)
+      .order('created_at', { ascending: false })
+      .order('id', { ascending: false })
+      .range((page - 1) * pageSize, page * pageSize - 1);
+    if (error) throw error;
+    return { linhas: (data ?? []) as unknown as LgpdConsentimentoComColaborador[], total: count ?? 0 };
+  },
+
+  /** Contagem sem trazer linhas (`head: true`) — usada pelos cards da tela. */
+  async contarConsentimentos(empresaId: string, aceito?: boolean): Promise<number> {
+    if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    let q = supabase
+      .from('lgpd_consentimentos')
+      .select('id', { count: 'exact', head: true })
+      .eq('empresa_id', empresaId);
+    if (aceito !== undefined) q = q.eq('aceito', aceito);
+    const { error, count } = await q;
+    if (error) throw error;
+    return count ?? 0;
+  },
+
   async criarConsentimento(d: Insertable<'lgpd_consentimentos'>): Promise<Tables<'lgpd_consentimentos'>> {
     const { data, error } = await supabase
       .from('lgpd_consentimentos')
@@ -80,6 +113,40 @@ export const lgpdService = {
       (inicio, fim) => q.range(inicio, fim) as unknown as PromiseLike<RespostaPagina<LgpdSolicitacaoComColaborador>>,
       'solicitações LGPD'
     );
+  },
+
+  /** Etapa 250: versão paginada da listagem de solicitações. */
+  async listarSolicitacoesPagina(
+    empresaId: string,
+    page: number,
+    pageSize: number
+  ): Promise<{ linhas: LgpdSolicitacaoComColaborador[]; total: number }> {
+    if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+
+    const { data, error, count } = await supabase
+      .from('lgpd_solicitacoes')
+      .select('*, colaborador:colaboradores(nome_completo)', { count: 'exact' })
+      .eq('empresa_id', empresaId)
+      .order('created_at', { ascending: false })
+      .order('id', { ascending: false })
+      .range((page - 1) * pageSize, page * pageSize - 1);
+    if (error) throw error;
+    return { linhas: (data ?? []) as unknown as LgpdSolicitacaoComColaborador[], total: count ?? 0 };
+  },
+
+  /** Contagem de solicitações, opcionalmente por status e janela de prazo. */
+  async contarSolicitacoes(
+    empresaId: string,
+    filtro?: { status?: string; prazoDe?: string; prazoAte?: string }
+  ): Promise<number> {
+    if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    let q = supabase.from('lgpd_solicitacoes').select('id', { count: 'exact', head: true }).eq('empresa_id', empresaId);
+    if (filtro?.status) q = q.eq('status', filtro.status);
+    if (filtro?.prazoDe) q = q.gte('prazo_legal', filtro.prazoDe);
+    if (filtro?.prazoAte) q = q.lte('prazo_legal', filtro.prazoAte);
+    const { error, count } = await q;
+    if (error) throw error;
+    return count ?? 0;
   },
 
   async criarSolicitacao(d: Insertable<'lgpd_solicitacoes'>): Promise<Tables<'lgpd_solicitacoes'>> {

@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useId } from 'react';
+import { useEffect, useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { DataTablePagination } from '@/components/ui/data-table-pagination';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth, useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
@@ -19,7 +20,6 @@ import { validateTablePayload } from '@/schemas/validate';
 import { comunicacaoService } from '@/services/comunicacaoService';
 import { safeErrorMessage } from '@/utils/safeError';
 import type { Tables } from '@/integrations/supabase/types';
-import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 
 // 'aberto' é o DEFAULT da coluna; 'em_analise' e 'resolvido' são os estados já exibidos na listagem.
 const STATUS_DENUNCIA = [
@@ -27,6 +27,8 @@ const STATUS_DENUNCIA = [
   { value: 'em_analise', label: 'Em análise' },
   { value: 'resolvido', label: 'Resolvido' },
 ];
+
+const PAGE_SIZE = 25;
 
 export default function CanalEticaPage() {
   const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
@@ -38,26 +40,37 @@ export default function CanalEticaPage() {
   // Espelha a policy canal_etica_rh_manage (pode_gerir_rh): só RH/admin trata denúncias.
   const podeTratar = isAdmin || hasRole('rh');
   const [selecionada, setSelecionada] = useState<Tables<'canal_etica'> | null>(null);
+  const [page, setPage] = useState(1);
   const [tratamento, setTratamento] = useState({ status: 'aberto', resposta: '' });
 
-  // Etapa 250: paginado. `id desc` desempata — dois registros no mesmo segundo
-  // fariam a paginação repetir/perder linha. Ordem visível (created_at desc) não muda.
-  const { data: data = [], isLoading } = useQuery({
-    queryKey: ['canal-etica', empresaAtual?.id],
-    queryFn: () =>
-      lerTodasAsPaginas<Tables<'canal_etica'>>(
-        (inicio, fim) =>
-          supabase
-            .from('canal_etica')
-            .select('*')
-            .eq('empresa_id', empresaAtual!.id)
-            .order('created_at', { ascending: false })
-            .order('id', { ascending: false })
-            .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<Tables<'canal_etica'>>>,
-        'canal de etica'
-      ),
+  // Etapa 250: recorte e contagem no servidor. `id desc` desempata — dois
+  // registros no mesmo segundo fariam a paginação repetir/perder linha.
+  const { data: pagina, isLoading } = useQuery({
+    queryKey: ['canal-etica', empresaAtual?.id, page],
+    queryFn: async () => {
+      const { data, error, count } = await supabase
+        .from('canal_etica')
+        .select('id, protocolo, categoria, prioridade, status, anonimo, created_at, resposta, empresa_id', {
+          count: 'exact',
+        })
+        .eq('empresa_id', empresaAtual!.id)
+        .order('created_at', { ascending: false })
+        .order('id', { ascending: false })
+        .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
+      if (error) throw error;
+      return { linhas: (data ?? []) as unknown as Tables<'canal_etica'>[], total: count ?? 0 };
+    },
     enabled: !!empresaAtual?.id,
   });
+
+  const data = pagina?.linhas ?? [];
+  const total = pagina?.total ?? 0;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- a página fica fora do range depois de excluir a última linha ou trocar de empresa; sem o clamp a tabela mostra vazio.
+    if (page > totalPages) setPage(totalPages);
+  }, [page, totalPages]);
 
   const criar = useMutation({
     mutationFn: async (d: typeof form) => {
@@ -236,6 +249,13 @@ export default function CanalEticaPage() {
                 </TableBody>
               </Table>
             )}
+            <DataTablePagination
+              currentPage={page}
+              totalPages={totalPages}
+              totalItems={total}
+              pageSize={PAGE_SIZE}
+              onPageChange={setPage}
+            />
           </CardContent>
         </Card>
 
