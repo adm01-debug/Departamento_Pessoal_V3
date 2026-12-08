@@ -48,6 +48,14 @@ verify_jwt = false
 [functions.metrics]
 verify_jwt = false
 
+# webpush-key: devolve a chave PUBLICA VAPID que o navegador usa em
+# pushManager.subscribe. Sem JWT porque a inscrição acontece também antes de
+# qualquer sessão persistir e a resposta não tem dado de negócio — é a metade
+# pública do par (a privada só existe como secret das Edge Functions). Rate
+# limit não se aplica: resposta cacheável de 5 min.
+[functions.webpush-key]
+verify_jwt = false
+
 # admissao-publica: portal público /contratacao — candidatos NÃO têm JWT.
 # Autenticação própria por token de admissão (>=16 chars, não expirado);
 # escopo: apenas upload de documento registrado via RPC token-scoped.
