@@ -25,9 +25,7 @@ const registros = [
 ];
 
 vi.mock('@/hooks/usePontoDashboard', async () => {
-  const real = await vi.importActual<typeof import('@/hooks/usePontoDashboard')>(
-    '@/hooks/usePontoDashboard'
-  );
+  const real = await vi.importActual<typeof import('@/hooks/usePontoDashboard')>('@/hooks/usePontoDashboard');
   return {
     ...real,
     useColaboradoresEquipePonto: () => ({ data: equipe, isLoading: false }),
@@ -61,15 +59,12 @@ function reg(colaboradorId: string, data: string, entrada: string | null, atraso
 
 describe('calcularRankingAssiduidade', () => {
   it('ordena por pontualidade e posiciona a partir de 1', () => {
-    const ranking = calcularRankingAssiduidade(
-      equipe,
-      [
-        reg('col-1', '2026-07-01', '08:00'),
-        reg('col-1', '2026-07-02', '08:00'),
-        reg('col-2', '2026-07-01', '08:00'),
-        reg('col-2', '2026-07-02', '08:20', 20),
-      ]
-    );
+    const ranking = calcularRankingAssiduidade(equipe, [
+      reg('col-1', '2026-07-01', '08:00'),
+      reg('col-1', '2026-07-02', '08:00'),
+      reg('col-2', '2026-07-01', '08:00'),
+      reg('col-2', '2026-07-02', '08:20', 20),
+    ]);
     expect(ranking.map((l) => l.nome)).toEqual(['Ana Silva', 'João Santos']);
     expect(ranking.map((l) => l.posicao)).toEqual([1, 2]);
     expect(ranking[0].score).toBe(100);
@@ -102,10 +97,7 @@ describe('calcularRankingAssiduidade', () => {
   });
 
   it('quem não tem registro no período fica fora do ranking', () => {
-    const ranking = calcularRankingAssiduidade(
-      equipe,
-      [reg('col-1', '2026-07-01', '08:00')]
-    );
+    const ranking = calcularRankingAssiduidade(equipe, [reg('col-1', '2026-07-01', '08:00')]);
     expect(ranking).toHaveLength(1);
     expect(ranking[0].colaboradorId).toBe('col-1');
   });
@@ -116,11 +108,7 @@ describe('calcularRankingAssiduidade', () => {
         { id: 'col-2', nome_completo: 'João Santos' },
         { id: 'col-1', nome_completo: 'Ana Silva' },
       ],
-      [
-        reg('col-2', '2026-07-01', '08:00'),
-        reg('col-1', '2026-07-01', '08:00'),
-        reg('col-1', '2026-07-02', '08:00'),
-      ]
+      [reg('col-2', '2026-07-01', '08:00'), reg('col-1', '2026-07-01', '08:00'), reg('col-1', '2026-07-02', '08:00')]
     );
     expect(ranking.map((l) => l.nome)).toEqual(['Ana Silva', 'João Santos']);
   });
