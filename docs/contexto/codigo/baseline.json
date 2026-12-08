@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "289408d310bdcf43cc5cdd4a0f48f3a387e1a676",
+  "commit": "6e8024392245b019c895e9cbf036d6b90994a733",
   "branch": "main",
-  "data_commit": "2026-12-08T14:43:29-03:00",
+  "data_commit": "2026-12-08T18:22:13-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "6e80243",
+    "data": "2026-12-08",
+    "assunto": "fix(beneficios): alinha calculos ao modelo real de beneficios e corrige dossie de jornada (#1202)"
+   },
    {
     "sha": "289408d",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "1a95d96",
     "data": "2026-12-07",
     "assunto": "fix(backup): grava uma parte por tabela e para de montar o backup inteiro na memoria (etapa 242) (#1123)"
-   },
-   {
-    "sha": "3d9d078",
-    "data": "2026-12-07",
-    "assunto": "fix(seletores): paginar colaboradores do organograma, convênios e seguros (etapa 246) (#1097)"
    }
   ],
-  "arquivos_mudados_7d": 1451,
+  "arquivos_mudados_7d": 1449,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,11 +141,11 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 159
+    "mudancas": 160
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 136
+    "mudancas": 135
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5020,
   "arquivos_codigo": 2878,
-  "linhas_codigo": 557367,
+  "linhas_codigo": 557356,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1340,7 +1340,7 @@
   },
   "src/services": {
    "arquivos": 236,
-   "linhas": 49432
+   "linhas": 49421
   },
   "src/setupTests.ts": {
    "arquivos": 1,

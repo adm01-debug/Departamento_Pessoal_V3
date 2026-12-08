@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `289408d310bdcf43cc5cdd4a0f48f3a387e1a676` (2026-12-08T14:43:29-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6e8024392245b019c895e9cbf036d6b90994a733` (2026-12-08T18:22:13-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5020 |
 | arquivos_codigo | 2878 |
-| linhas_codigo | 557367 |
+| linhas_codigo | 557356 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -72,11 +72,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | calculators | 0 | 0 | 10 | 0 | 0 | 0 |
 | components | 0 | 0 | 8 | 18 | 31 | 8 |
 | components/admin | 0 | 0 | 9 | 1 | 0 | 2 |
-| components/admissoes | 0 | 0 | 22 | 148 | 41 | 172 |
+| components/admissoes | 0 | 0 | 22 | 148 | 41 | 174 |
 | components/afastamentos | 0 | 0 | 6 | 9 | 0 | 8 |
 | components/avaliacao | 0 | 0 | 84 | 5 | 0 | 12 |
 | components/banco-horas | 0 | 0 | 12 | 5 | 0 | 3 |
-| components/colaborador-detalhes | 0 | 0 | 64 | 159 | 40 | 177 |
+| components/colaborador-detalhes | 0 | 0 | 64 | 159 | 40 | 178 |
 | components/colaboradores | 0 | 0 | 10 | 12 | 0 | 4 |
 | components/dashboard | 0 | 0 | 34 | 18 | 32 | 67 |
 | components/descontos | 0 | 0 | 9 | 1 | 0 | 1 |
@@ -84,27 +84,27 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/epis | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/esocial | 0 | 0 | 21 | 2 | 2 | 8 |
 | components/exames | 0 | 0 | 5 | 0 | 0 | 0 |
-| components/ferias | 0 | 0 | 22 | 156 | 40 | 141 |
-| components/folha | 0 | 0 | 23 | 150 | 44 | 149 |
+| components/ferias | 0 | 0 | 22 | 156 | 40 | 143 |
+| components/folha | 0 | 0 | 23 | 150 | 44 | 151 |
 | components/forms | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/horas-extras | 0 | 0 | 10 | 1 | 0 | 0 |
 | components/layout | 0 | 1 | 15 | 16 | 31 | 7 |
-| components/medidas-disciplinares | 0 | 0 | 13 | 146 | 40 | 136 |
+| components/medidas-disciplinares | 0 | 0 | 13 | 146 | 40 | 138 |
 | components/obrigacoes | 0 | 0 | 7 | 0 | 31 | 0 |
 | components/organograma | 0 | 0 | 10 | 2 | 0 | 3 |
 | components/pcs | 0 | 0 | 6 | 9 | 0 | 9 |
-| components/pesquisas | 0 | 0 | 8 | 7 | 34 | 86 |
-| components/ponto | 0 | 0 | 58 | 159 | 43 | 146 |
-| components/portal | 0 | 0 | 7 | 8 | 34 | 91 |
-| components/premiacoes | 0 | 0 | 24 | 148 | 40 | 141 |
+| components/pesquisas | 0 | 0 | 8 | 7 | 34 | 88 |
+| components/ponto | 0 | 0 | 58 | 159 | 43 | 148 |
+| components/portal | 0 | 0 | 7 | 8 | 34 | 93 |
+| components/premiacoes | 0 | 0 | 24 | 148 | 40 | 143 |
 | components/recrutamento | 0 | 0 | 42 | 5 | 0 | 9 |
-| components/settings | 0 | 0 | 12 | 150 | 40 | 178 |
+| components/settings | 0 | 0 | 12 | 150 | 40 | 180 |
 | components/sst | 0 | 0 | 13 | 9 | 2 | 15 |
-| components/treinamentos | 0 | 0 | 47 | 1 | 34 | 86 |
-| components/turnos | 0 | 0 | 22 | 152 | 40 | 137 |
+| components/treinamentos | 0 | 0 | 47 | 1 | 34 | 88 |
+| components/turnos | 0 | 0 | 22 | 152 | 40 | 139 |
 | components/ui | 0 | 0 | 83 | 19 | 2 | 6 |
 | components/workflows | 0 | 0 | 5 | 0 | 0 | 0 |
-| hooks | 0 | 0 | 115 | 230 | 44 | 173 |
+| hooks | 0 | 0 | 115 | 230 | 44 | 175 |
 | hooks/ferias | 0 | 0 | 6 | 11 | 0 | 8 |
 | integrations/supabase | 0 | 0 | 6 | 0 | 0 | 0 |
 | lib | 0 | 0 | 26 | 3 | 1 | 1 |
@@ -112,7 +112,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | pages | 104 | 116 | 118 | 245 | 56 | 292 |
 | schemas | 0 | 0 | 20 | 0 | 0 | 0 |
 | schemas/esocial | 0 | 0 | 6 | 0 | 0 | 0 |
-| services | 0 | 0 | 87 | 0 | 45 | 203 |
+| services | 0 | 0 | 87 | 0 | 45 | 205 |
 | services/__tests__ | 0 | 3 | 0 | 0 | 0 | 0 |
 | services/tabelas | 0 | 0 | 8 | 0 | 0 | 47 |
 | services/trainingImages | 0 | 0 | 10 | 0 | 0 | 1 |
@@ -414,8 +414,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35008 nós · 79155 arestas · 3253 comunidades · grafo do commit `289408d3`
-- comunidades maiores: @tanstack/react-query (643), lucide-react (598), ref_node_fs (509), 20260831_corrected_public.sql (492), cn (481), canonical_schema.sql (480), button.tsx (472), App.tsx (437), vitest (342), contract.ts (315), TurnosConteudo.tsx (192), ref_node_path (173)
+- 35004 nós · 79151 arestas · 3224 comunidades · grafo do commit `6e802439`
+- comunidades maiores: @tanstack/react-query (691), cn (625), card.tsx (510), 20260831_corrected_public.sql (492), canonical_schema.sql (480), ref_node_fs (378), vitest (296), GestaoCandidatos.tsx (277), button.tsx (262), contract.ts (239), ref_node_path (235), RelatoriosPage.tsx (175)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -689,6 +689,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-08 `6e80243` fix(beneficios): alinha calculos ao modelo real de beneficios e corrige dossie de jornada (#1202)
 - 2026-12-08 `289408d` feat(calendario): DP vira a fonte única de feriados e horas úteis por leitura assinada (RB-005) — lote DP onda 0, AGUARD
 - 2026-12-08 `3ef6fcc` fix(a11y): ligar rotulos e campos em 41 telas (etapa 253) (#1190)
 - 2026-12-08 `1a21831` fix(metabase-embed): restaura rate limit e o lock de dashboard que a #1001 perdeu (#1197)
@@ -703,7 +704,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-07 `bc27d21` chore(docs): etapa 280 ja esta na main, progresso atualizado (#1137)
 - 2026-12-07 `5a3c779` feat(testes): trava as barreiras do seed E2E em producao (etapa 286) (#1136)
 - 2026-12-07 `05db1b8` feat(testes): contrato da Edge Function pública admissao-publica (etapa 277) (#1135)
-- 2026-12-07 `a257432` fix: resgata o lote de acessibilidade da onda 7 (etapas 251, 253 e 259) (#1134)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

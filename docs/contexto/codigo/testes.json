@@ -7812,7 +7812,7 @@
   {
    "arquivo": "src/services/__tests__/calculoBeneficiosService.test.ts",
    "tipo": "unit",
-   "linhas": 124,
+   "linhas": 74,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/calculoBeneficiosService.ts"

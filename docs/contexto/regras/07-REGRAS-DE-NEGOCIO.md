@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `289408d310` · branch `main` · 2026-12-08 17:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e80243922` · branch `main` · 2026-12-08 21:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1705,7 +1705,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `periodo_aquisitivo` | compara, escreve | `src/hooks/useNotificacoes.ts` |
 | `tipo` | `personalizada` | escreve | `src/mocks/layoutMock/dados.ts` |
 | `tipo` | `plano_odontologico` | escreve | `src/mocks/gestaoMock/dados.ts` |
-| `tipo` | `plano_saude` | escreve | `src/mocks/gestaoMock/dados.ts` |
+| `tipo` | `plano_saude` | escreve, filtra | `src/mocks/gestaoMock/dados.ts`<br>`src/services/calculoBeneficiosService.ts` |
 | `tipo` | `politica` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `ponto` | compara, escreve | `src/components/dashboard/AnalyticsSection.tsx`<br>`src/components/dashboard/analytics/PendenciasDetailDialog.tsx`<br>`src/mocks/dashboardMockData.ts`<br>`src/pages/DashboardExecutivoPage.tsx`<br>`src/pages/DashboardPage.tsx`<br>… +1 |
 | `tipo` | `ponto_aprovado` | compara | `src/components/dashboard/AnalyticsSection.tsx`<br>`src/components/dashboard/analytics/NotificationsDialog.tsx` |
@@ -4186,7 +4186,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **calcularCustoMensal(colaboradorId: string, diasUteis = 22)** — `src/services/calculoBeneficiosService.ts`
   ```
-  // O limite de 6% so fecha com o salario REAL: a view devolveria NULL // para quem nao gere o RH. A RPC recusa sem permissao. const { data: rh, error: colabError } = await supabase.rpc('rpc_colaboradores_rh', { _empresa_id: (await supabase.from('v_colaboradores_pii_projetada').select('empresa_id').eq('id', colaboradorId).single()) .data?.empresa_id || '', }); const colab = rh?.find((c) => c.id === colaboradorId) ?? null; if (colabError) throw colabError; const salario = colab?.salario_base || 0; …
+  // O limite de 6% so fecha com o salario REAL: a view devolveria NULL // para quem nao gere o RH. A RPC recusa sem permissao. const empresaId = (await supabase.from('v_colaboradores_pii_projetada').select('empresa_id').eq('id', colaboradorId).single()).data ?.empresa_id || ''; const { data: rh, error: colabError } = await supabase.rpc('rpc_colaboradores_rh', { _empresa_id: empresaId, }); const colab = rh?.find((c) => c.id === colaboradorId) ?? null; if (colabError) throw colabError; const salari …
   ```
 - **calcularCredito(beneficioId: string, diasTrabalhados = 22)** — `src/services/calculoBeneficiosService.ts`
   ```
@@ -4194,15 +4194,15 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **calcularCoparticipacao(colaboradorId: string, mesReferencia: string)** — `src/services/calculoBeneficiosService.ts`
   ```
-  const { data, error } = await ( fromBeneficiariosPlano().select('valor_coparticipacao') as unknown as QBuilder<BeneficiarioPlanoRow> ) .eq('colaborador_id', colaboradorId) .eq('mes_referencia', mesReferencia) .neq('status', 'excluido'); if (error) throw error; return (data || []).reduce( (acc: number, item: BeneficiarioPlanoRow) => acc + (Number(item.valor_coparticipacao) || 0), 0 );
+  // `beneficiarios_plano` é o vínculo plano↔dependente e não guarda // competência (`mes_referencia`) nem valor: quem cobra coparticipação é o // plano do titular (`planos_saude.coparticipacao_teto`). O parâmetro fica // no contrato porque a competência segue sendo o recorte do RH. void mesReferencia; const { data, error } = await supabase .from('planos_saude') .select('valor_mensal, percentual_colaborador') .eq('colaborador_id', colaboradorId) .eq('ativo', true); if (error) throw error; return ( …
   ```
 - **calcularCustosEmpresa(empresaId: string, mesReferencia: string)** — `src/services/calculoBeneficiosService.ts`
   ```
-  const { data, error } = await ( fromBeneficiosColaborador().select(` id, valor_empresa, beneficio:beneficios!inner (tipo, empresa_id) `) as unknown as QBuilder<BeneficioColaboradorRow> ) .eq('beneficio.empresa_id', empresaId) .eq('beneficio.tipo', 'saude') .eq('status_vinculo', 'ativo'); if (error) throw error; return (data || []).reduce( (acc: number, item: BeneficioColaboradorRow) => acc + (Number(item.valor_empresa) || 0), 0 );
+  // `beneficios_colaborador` não embute `beneficios` (a ligação é por // `tipos_beneficio`) e o custo da empresa é dividido no próprio catálogo: // o que sobra de `valor` depois da parte do colaborador. void mesReferencia; const { data: catalogo, error: erroCatalogo } = await supabase .from('beneficios') .select('id, valor, valor_colaborador, tipo') .eq('empresa_id', empresaId) .eq('tipo', 'plano_saude') .eq('ativo', true); if (erroCatalogo) throw erroCatalogo; const adesoes = await contarAdesoes …
   ```
 - **calcularPremioMedio(empresaId: string)** — `src/services/calculoBeneficiosService.ts`
   ```
-  const { data, error } = await supabase .from('beneficios') .select('id, valor, tipo') .eq('empresa_id', empresaId) .eq('tipo', 'vida'); if (error) throw error; if (!data || data.length === 0) return 0; let totalPremiums = 0; let totalParticipants = 0; for (const beneficio of data) { const { count, error: countError } = await ( supabase .from('beneficios_colaborador') .select('*', { count: 'exact', head: true }) as unknown as QBuilder<BeneficioColaboradorRow> ) .eq('beneficio_id', beneficio.id) . …
+  const { data, error } = await supabase .from('beneficios') .select('id, valor, tipo') .eq('empresa_id', empresaId) .eq('tipo', 'seguro_vida'); if (error) throw error; if (!data || data.length === 0) return 0; const adesoes = await contarAdesoesAtivasPorCodigo(data.map((b) => String(b.tipo ?? ''))); let totalPremiums = 0; let totalParticipants = 0; for (const beneficio of data) { const count = adesoes.get(String(beneficio.tipo ?? '')) ?? 0; if (count > 0) { totalPremiums += (beneficio.valor || 0) …
   ```
 - **generateCNAB240Real(empresaId: string, folhaId: string)** — `src/services/cnabLayoutService.ts`
   ```
@@ -5305,7 +5305,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_MINI_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DURACAO_TRIAGEM_S` | `0.45` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +397 linhas — lista completa em `context.json` | | |
+| … +398 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -6734,4 +6734,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1386 linhas — lista completa em `context.json` | |
+| … +1387 linhas — lista completa em `context.json` | |

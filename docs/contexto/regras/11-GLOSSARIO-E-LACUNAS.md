@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `289408d310` · branch `main` · 2026-12-08 17:44 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6e80243922` · branch `main` · 2026-12-08 21:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -385,7 +385,7 @@
 | status | valor `duplicado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ImportacaoPage.tsx` |
 | status | valor `configurando` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/IntegracoesPage.tsx` |
 | status | valor `gerada` para `status` usado no código não existe em nenhum enum do banco/TS | `escreve:src/pages/ObrigacoesFiscaisPage.tsx`<br>`escreve:supabase/functions/dctfweb/index.ts`<br>`filtra:supabase/functions/gerar-guias/index.ts` |
-| status | valor `excluido` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/PlanosSaudePage.tsx`<br>`escreve:src/services/tabelas/beneficiosService.ts`<br>`filtra:src/services/calculoBeneficiosService.ts` |
+| status | valor `excluido` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/PlanosSaudePage.tsx`<br>`escreve:src/services/tabelas/beneficiosService.ts` |
 | status | valor `CONCLUIDO` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ProvisoesPage.tsx`<br>`escreve:supabase/functions/calcular-provisoes/index.ts`<br>`filtra:src/pages/ProvisoesPage.tsx` |
 | status | valor `PROCESSANDO` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/pages/ProvisoesPage.tsx`<br>`escreve:supabase/functions/calcular-provisoes/index.ts` |
 | status | valor `desabilitado` para `status` usado no código não existe em nenhum enum do banco/TS | `compara:src/services/whatsappService.ts` |

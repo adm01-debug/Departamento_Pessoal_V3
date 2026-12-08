@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "289408d310bdcf43cc5cdd4a0f48f3a387e1a676",
+  "sha": "6e8024392245b019c895e9cbf036d6b90994a733",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-08 17:44 UTC",
+  "generated_at": "2026-12-08 21:30 UTC",
   "files_total": 5035,
   "code_files": 4334,
-  "code_lines": 640672
+  "code_lines": 640661
  },
  "version": "1.3.2",
- "facts_hash": "be2af59a1c608674",
+ "facts_hash": "f78bebef0846638a",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -92687,6 +92687,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -92706,6 +92707,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -92941,6 +92943,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "prorrogacoes_afastamento",
@@ -92953,6 +92956,7 @@
      "saved_filters",
      "seguros_colaboradores",
      "solicitacoes_hora_extra",
+     "tipos_beneficio",
      "treinamento_certificados",
      "treinamento_feedback",
      "treinamento_instancias",
@@ -93199,6 +93203,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -93214,6 +93219,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -93416,6 +93422,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -93431,6 +93438,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -93622,6 +93630,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "prorrogacoes_afastamento",
@@ -93634,6 +93643,7 @@
      "saved_filters",
      "seguros_colaboradores",
      "solicitacoes_hora_extra",
+     "tipos_beneficio",
      "treinamento_certificados",
      "treinamento_feedback",
      "treinamento_instancias",
@@ -93847,6 +93857,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -93862,6 +93873,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -94034,6 +94046,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -94049,6 +94062,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -94246,6 +94260,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -94261,6 +94276,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -94438,6 +94454,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -94630,6 +94647,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -94645,6 +94663,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -94845,6 +94864,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -94860,6 +94880,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -95028,6 +95049,7 @@
      "periodos_aquisitivos",
      "periodos_experiencia",
      "periodos_ponto",
+     "planos_saude",
      "pontos_abertos",
      "portal_notificacoes_settings",
      "profiles",
@@ -95046,6 +95068,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -95197,6 +95220,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "prorrogacoes_afastamento",
@@ -95205,6 +95229,7 @@
      "recargas_vale",
      "registros_ponto",
      "solicitacoes_hora_extra",
+     "tipos_beneficio",
      "treinamento_certificados",
      "treinamento_feedback",
      "treinamento_instancias",
@@ -95457,6 +95482,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -95472,6 +95498,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -95646,6 +95673,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -95661,6 +95689,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -95904,6 +95933,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -95919,6 +95949,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -96138,6 +96169,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -96153,6 +96185,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -96291,6 +96324,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "prorrogacoes_afastamento",
@@ -96299,6 +96333,7 @@
      "recargas_vale",
      "registros_ponto",
      "solicitacoes_hora_extra",
+     "tipos_beneficio",
      "treinamento_certificados",
      "treinamento_feedback",
      "treinamento_instancias",
@@ -96461,6 +96496,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -96476,6 +96512,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -96652,6 +96689,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "prorrogacoes_afastamento",
@@ -96660,6 +96698,7 @@
      "recargas_vale",
      "registros_ponto",
      "solicitacoes_hora_extra",
+     "tipos_beneficio",
      "treinamento_certificados",
      "treinamento_feedback",
      "treinamento_instancias",
@@ -96848,6 +96887,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -96863,6 +96903,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -97036,6 +97077,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -97051,6 +97093,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -97224,6 +97267,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -97239,6 +97283,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -97410,6 +97455,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "prorrogacoes_afastamento",
@@ -97422,6 +97468,7 @@
      "sst_cat",
      "sst_exposicao_riscos",
      "sst_incidentes",
+     "tipos_beneficio",
      "treinamento_certificados",
      "treinamento_feedback",
      "treinamento_instancias",
@@ -97582,6 +97629,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "prorrogacoes_afastamento",
@@ -97590,6 +97638,7 @@
      "recargas_vale",
      "registros_ponto",
      "solicitacoes_hora_extra",
+     "tipos_beneficio",
      "treinamento_certificados",
      "treinamento_feedback",
      "treinamento_instancias",
@@ -98212,6 +98261,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -98227,6 +98277,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -98426,6 +98477,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -98441,6 +98493,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -98614,6 +98667,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -98629,6 +98683,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -98801,6 +98856,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -98816,6 +98872,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -99057,6 +99114,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -99072,6 +99130,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -99145,6 +99204,7 @@
     "component": "OnboardingPage",
     "tables_transitive": [
      "admissoes",
+     "colaboradores",
      "empresas",
      "ferias",
      "notificacoes",
@@ -99333,6 +99393,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -99348,6 +99409,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -99549,6 +99611,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -99564,6 +99627,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -99807,6 +99871,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -100023,6 +100088,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "ponto_espelhos_papel",
      "pontos_abertos",
@@ -100039,6 +100105,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -100180,6 +100247,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "portal_notificacoes_settings",
@@ -100190,6 +100258,7 @@
      "solicitacoes_hora_extra",
      "sst_regimento_assinaturas",
      "sst_regimento_documentos",
+     "tipos_beneficio",
      "treinamento_certificados",
      "treinamento_feedback",
      "treinamento_instancias",
@@ -100354,6 +100423,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "premiacoes_auditoria",
@@ -100374,6 +100444,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -100547,6 +100618,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -100562,6 +100634,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -100699,6 +100772,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "prorrogacoes_afastamento",
@@ -100707,6 +100781,7 @@
      "recargas_vale",
      "registros_ponto",
      "solicitacoes_hora_extra",
+     "tipos_beneficio",
      "treinamento_certificados",
      "treinamento_feedback",
      "treinamento_instancias",
@@ -100870,6 +100945,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -100888,6 +100964,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -101094,6 +101171,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -101109,6 +101187,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -101368,6 +101447,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -101387,6 +101467,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -101575,6 +101656,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -101590,6 +101672,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -101763,6 +101846,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -101777,6 +101861,7 @@
      "sst_incidentes",
      "tarefas_onboarding",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -101950,6 +102035,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -101965,6 +102051,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "training_images",
      "treinamento_certificados",
@@ -102116,6 +102203,7 @@
      "periodos_experiencia",
      "periodos_ponto",
      "permissions",
+     "planos_saude",
      "pontos_abertos",
      "profiles",
      "prorrogacoes_afastamento",
@@ -102129,6 +102217,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -102323,6 +102412,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -102337,6 +102427,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -102546,6 +102637,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "ponto_auditoria",
      "pontos_abertos",
      "profiles",
@@ -102561,6 +102653,7 @@
      "tarefas_onboarding",
      "times",
      "tipos_admissao",
+     "tipos_beneficio",
      "tipos_estabilidade",
      "treinamento_certificados",
      "treinamento_feedback",
@@ -102726,6 +102819,7 @@
      "pix_itens",
      "pix_lotes",
      "plano_contas",
+     "planos_saude",
      "pontos_abertos",
      "profiles",
      "promocoes",
@@ -109033,7 +109127,7 @@
   {
    "module": "src/services",
    "files": 236,
-   "lines": 49432,
+   "lines": 49421,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -109180,6 +109274,7 @@
     "pix_itens",
     "pix_lotes",
     "plano_contas",
+    "planos_saude",
     "ponto_auditoria",
     "ponto_espelhos_papel",
     "ponto_rep_dispositivos",
@@ -109217,6 +109312,7 @@
     "tarefas_onboarding",
     "times",
     "tipos_admissao",
+    "tipos_beneficio",
     "tipos_estabilidade",
     "training_images",
     "transferencias",
@@ -110517,14 +110613,14 @@
     ]
    },
    "beneficiarios_plano": {
-    "ref": [
+    "select": [
      "src/services/calculoBeneficiosService.ts",
      "src/services/tabelas/beneficiosService.ts"
     ],
-    "select": [
+    "insert": [
      "src/services/tabelas/beneficiosService.ts"
     ],
-    "insert": [
+    "ref": [
      "src/services/tabelas/beneficiosService.ts"
     ]
    },
@@ -110575,9 +110671,6 @@
     ],
     "delete": [
      "src/hooks/useBeneficiosColaborador.ts"
-    ],
-    "ref": [
-     "src/services/calculoBeneficiosService.ts"
     ]
    },
    "beneficios_colaboradores": {
@@ -110881,6 +110974,7 @@
      "src/services/admissaoService.ts",
      "src/services/cnabService.ts",
      "src/services/consignadoService.ts",
+     "src/services/onboardingJornadaService.ts",
      "src/services/pontoService.ts",
      "supabase/functions/adiantamento-salarial/index.ts",
      "supabase/functions/alertas-dp/index.ts",
@@ -111254,6 +111348,7 @@
      "src/services/calculoBeneficiosService.ts"
     ],
     "select": [
+     "src/services/calculoBeneficiosService.ts",
      "src/services/colaboradorDetalhesService.ts",
      "src/services/rescisaoService.ts",
      "supabase/functions/calcular-folha/index.ts",
@@ -112606,7 +112701,8 @@
    },
    "planos_saude": {
     "select": [
-     "src/pages/PlanosSaudePage.tsx"
+     "src/pages/PlanosSaudePage.tsx",
+     "src/services/calculoBeneficiosService.ts"
     ],
     "ref": [
      "src/pages/PlanosSaudePage.tsx"
@@ -113311,7 +113407,8 @@
    },
    "tipos_beneficio": {
     "select": [
-     "src/components/colaborador-detalhes/BeneficiosTab.tsx"
+     "src/components/colaborador-detalhes/BeneficiosTab.tsx",
+     "src/services/calculoBeneficiosService.ts"
     ]
    },
    "tipos_estabilidade": {
@@ -114010,7 +114107,9 @@
     "tipo"
    ],
    "beneficiarios_plano": [
-    "plano_saude_id"
+    "colaborador_id",
+    "plano_saude_id",
+    "status"
    ],
    "beneficiarios_seguro": [
     "id",
@@ -114025,7 +114124,8 @@
     "obrigatorio_por_lei",
     "status",
     "tipo",
-    "valor"
+    "valor",
+    "valor_colaborador"
    ],
    "beneficios_colaborador": [
     "ativo",
@@ -114033,6 +114133,7 @@
     "desconto",
     "id",
     "status_vinculo",
+    "tipo_beneficio_id",
     "valor"
    ],
    "beneficios_colaboradores": [
@@ -114322,6 +114423,7 @@
     "colaborador_id",
     "id",
     "para_irrf",
+    "para_plano_saude",
     "para_salario_familia"
    ],
    "dependentes_beneficios": [
@@ -114947,8 +115049,12 @@
     "empresa_id"
    ],
    "planos_saude": [
+    "ativo",
+    "colaborador_id",
     "empresa_id",
-    "id"
+    "id",
+    "percentual_colaborador",
+    "valor_mensal"
    ],
    "ponto_espelhos_papel": [
     "competencia",
@@ -115420,7 +115526,6 @@
     "cep",
     "cidade",
     "cnh_validade",
-    "cpf",
     "cpf_last4",
     "cpf_proj",
     "data_admissao",
@@ -115432,7 +115537,6 @@
     "id",
     "jornada_semanal",
     "matricula",
-    "metadata",
     "nome_completo",
     "salario_proj",
     "status",
@@ -131551,6 +131655,10 @@
    {
     "file": "src/services/onboardingJornadaService.ts",
     "text": "gravados de novo: \"1 ação de negócio = 1 evento lógico\"."
+   },
+   {
+    "file": "src/services/onboardingJornadaService.ts",
+    "text": "Duas leituras de propósito: a view projeta o CPF conforme a permissão"
    },
    {
     "file": "src/services/onboardingJornadaService.ts",
@@ -160048,6 +160156,11 @@
     "value": "10"
    },
    {
+    "file": "src/services/calculoBeneficiosService.ts",
+    "name": "PASSAGENS_POR_DIA",
+    "value": "2"
+   },
+   {
     "file": "src/services/canalContabilidadeService.ts",
     "name": "BUCKET",
     "value": "'contabilidade-anexos'"
@@ -174204,20 +174317,26 @@
    },
    {
     "file": "src/services/calculoBeneficiosService.ts",
-    "field": "status",
-    "value": "excluido",
+    "field": "tipo",
+    "value": "vale_transporte",
     "kind": "filtra"
    },
    {
     "file": "src/services/calculoBeneficiosService.ts",
     "field": "status",
-    "value": "excluido",
+    "value": "ativo",
     "kind": "filtra"
    },
    {
     "file": "src/services/calculoBeneficiosService.ts",
     "field": "tipo",
-    "value": "vida",
+    "value": "plano_saude",
+    "kind": "filtra"
+   },
+   {
+    "file": "src/services/calculoBeneficiosService.ts",
+    "field": "tipo",
+    "value": "seguro_vida",
     "kind": "filtra"
    },
    {
@@ -179776,7 +179895,7 @@
     "file": "src/services/calculoBeneficiosService.ts",
     "name": "calcularCustoMensal",
     "params": "colaboradorId: string, diasUteis = 22",
-    "body": "// O limite de 6% so fecha com o salario REAL: a view devolveria NULL // para quem nao gere o RH. A RPC recusa sem permissao. const { data: rh, error: colabError } = await supabase.rpc('rpc_colaboradores_rh', { _empresa_id: (await supabase.from('v_colaboradores_pii_projetada').select('empresa_id').eq('id', colaboradorId).single()) .data?.empresa_id || '', }); const colab = rh?.find((c) => c.id === colaboradorId) ?? null; if (colabError) throw colabError; const salario = colab?.salario_base || 0; …"
+    "body": "// O limite de 6% so fecha com o salario REAL: a view devolveria NULL // para quem nao gere o RH. A RPC recusa sem permissao. const empresaId = (await supabase.from('v_colaboradores_pii_projetada').select('empresa_id').eq('id', colaboradorId).single()).data ?.empresa_id || ''; const { data: rh, error: colabError } = await supabase.rpc('rpc_colaboradores_rh', { _empresa_id: empresaId, }); const colab = rh?.find((c) => c.id === colaboradorId) ?? null; if (colabError) throw colabError; const salari …"
    },
    {
     "file": "src/services/calculoBeneficiosService.ts",
@@ -179788,19 +179907,19 @@
     "file": "src/services/calculoBeneficiosService.ts",
     "name": "calcularCoparticipacao",
     "params": "colaboradorId: string, mesReferencia: string",
-    "body": "const { data, error } = await ( fromBeneficiariosPlano().select('valor_coparticipacao') as unknown as QBuilder<BeneficiarioPlanoRow> ) .eq('colaborador_id', colaboradorId) .eq('mes_referencia', mesReferencia) .neq('status', 'excluido'); if (error) throw error; return (data || []).reduce( (acc: number, item: BeneficiarioPlanoRow) => acc + (Number(item.valor_coparticipacao) || 0), 0 );"
+    "body": "// `beneficiarios_plano` é o vínculo plano↔dependente e não guarda // competência (`mes_referencia`) nem valor: quem cobra coparticipação é o // plano do titular (`planos_saude.coparticipacao_teto`). O parâmetro fica // no contrato porque a competência segue sendo o recorte do RH. void mesReferencia; const { data, error } = await supabase .from('planos_saude') .select('valor_mensal, percentual_colaborador') .eq('colaborador_id', colaboradorId) .eq('ativo', true); if (error) throw error; return ( …"
    },
    {
     "file": "src/services/calculoBeneficiosService.ts",
     "name": "calcularCustosEmpresa",
     "params": "empresaId: string, mesReferencia: string",
-    "body": "const { data, error } = await ( fromBeneficiosColaborador().select(` id, valor_empresa, beneficio:beneficios!inner (tipo, empresa_id) `) as unknown as QBuilder<BeneficioColaboradorRow> ) .eq('beneficio.empresa_id', empresaId) .eq('beneficio.tipo', 'saude') .eq('status_vinculo', 'ativo'); if (error) throw error; return (data || []).reduce( (acc: number, item: BeneficioColaboradorRow) => acc + (Number(item.valor_empresa) || 0), 0 );"
+    "body": "// `beneficios_colaborador` não embute `beneficios` (a ligação é por // `tipos_beneficio`) e o custo da empresa é dividido no próprio catálogo: // o que sobra de `valor` depois da parte do colaborador. void mesReferencia; const { data: catalogo, error: erroCatalogo } = await supabase .from('beneficios') .select('id, valor, valor_colaborador, tipo') .eq('empresa_id', empresaId) .eq('tipo', 'plano_saude') .eq('ativo', true); if (erroCatalogo) throw erroCatalogo; const adesoes = await contarAdesoes …"
    },
    {
     "file": "src/services/calculoBeneficiosService.ts",
     "name": "calcularPremioMedio",
     "params": "empresaId: string",
-    "body": "const { data, error } = await supabase .from('beneficios') .select('id, valor, tipo') .eq('empresa_id', empresaId) .eq('tipo', 'vida'); if (error) throw error; if (!data || data.length === 0) return 0; let totalPremiums = 0; let totalParticipants = 0; for (const beneficio of data) { const { count, error: countError } = await ( supabase .from('beneficios_colaborador') .select('*', { count: 'exact', head: true }) as unknown as QBuilder<BeneficioColaboradorRow> ) .eq('beneficio_id', beneficio.id) . …"
+    "body": "const { data, error } = await supabase .from('beneficios') .select('id, valor, tipo') .eq('empresa_id', empresaId) .eq('tipo', 'seguro_vida'); if (error) throw error; if (!data || data.length === 0) return 0; const adesoes = await contarAdesoesAtivasPorCodigo(data.map((b) => String(b.tipo ?? ''))); let totalPremiums = 0; let totalParticipants = 0; for (const beneficio of data) { const count = adesoes.get(String(beneficio.tipo ?? '')) ?? 0; if (count > 0) { totalPremiums += (beneficio.valor || 0) …"
    },
    {
     "file": "src/services/cnabLayoutService.ts",
@@ -218086,7 +218205,7 @@
    },
    {
     "file": "src/services/__tests__/calculoBeneficiosService.test.ts",
-    "name": "should calculate VT correctly respecting 6% limit"
+    "name": "deve calcular o VT pelo catalogo da empresa respeitando o limite de 6%"
    },
    {
     "file": "src/services/__tests__/calculoBeneficiosService.test.ts",
@@ -262449,8 +262568,7 @@
       "escreve:src/mocks/colaboradoresMock.ts"
      ],
      "vida": [
-      "escreve:src/mocks/colaboradoresMock.ts",
-      "filtra:src/services/calculoBeneficiosService.ts"
+      "escreve:src/mocks/colaboradoresMock.ts"
      ],
      "Admissão": [
       "escreve:src/mocks/colaboradoresMock.ts",
@@ -262555,13 +262673,15 @@
       "escreve:src/mocks/gestaoMock/dados.ts"
      ],
      "plano_saude": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
+      "escreve:src/mocks/gestaoMock/dados.ts",
+      "filtra:src/services/calculoBeneficiosService.ts"
      ],
      "plano_odontologico": [
       "escreve:src/mocks/gestaoMock/dados.ts"
      ],
      "vale_transporte": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
+      "escreve:src/mocks/gestaoMock/dados.ts",
+      "filtra:src/services/calculoBeneficiosService.ts"
      ],
      "vale_alimentacao": [
       "escreve:src/mocks/gestaoMock/dados.ts"
@@ -262570,7 +262690,8 @@
       "escreve:src/mocks/gestaoMock/dados.ts"
      ],
      "seguro_vida": [
-      "escreve:src/mocks/gestaoMock/dados.ts"
+      "escreve:src/mocks/gestaoMock/dados.ts",
+      "filtra:src/services/calculoBeneficiosService.ts"
      ],
      "auxilio_creche": [
       "escreve:src/mocks/gestaoMock/dados.ts"
@@ -263290,6 +263411,7 @@
       "filtra:src/pages/ValesPage.tsx",
       "filtra:src/services/afastamentoService.ts",
       "filtra:src/services/automacaoService.ts",
+      "filtra:src/services/calculoBeneficiosService.ts",
       "filtra:src/services/consignadoService.ts",
       "filtra:src/services/folha/calculoLoteService.ts",
       "filtra:src/services/turnoService.ts",
@@ -263975,8 +264097,7 @@
      ],
      "excluido": [
       "compara:src/pages/PlanosSaudePage.tsx",
-      "escreve:src/services/tabelas/beneficiosService.ts",
-      "filtra:src/services/calculoBeneficiosService.ts"
+      "escreve:src/services/tabelas/beneficiosService.ts"
      ],
      "CONCLUIDO": [
       "compara:src/pages/ProvisoesPage.tsx",
@@ -290354,8 +290475,7 @@
     "msg": "valor `excluido` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:src/pages/PlanosSaudePage.tsx",
-     "escreve:src/services/tabelas/beneficiosService.ts",
-     "filtra:src/services/calculoBeneficiosService.ts"
+     "escreve:src/services/tabelas/beneficiosService.ts"
     ]
    },
    {
@@ -353953,7 +354073,7 @@
   },
   "src/services/calculoBeneficiosService.ts": {
    "path": "src/services/calculoBeneficiosService.ts",
-   "lines": 288,
+   "lines": 313,
    "exports": [
     "const valeTransporteService",
     "const valeAlimentacaoService",
@@ -353963,19 +354083,23 @@
    ],
    "tables": [
     {
-     "table": "beneficios_colaborador",
-     "op": "ref"
-    },
-    {
-     "table": "beneficiarios_plano",
-     "op": "ref"
-    },
-    {
      "table": "dependentes",
      "op": "ref"
     },
     {
+     "table": "tipos_beneficio",
+     "op": "select"
+    },
+    {
+     "table": "beneficios_colaborador",
+     "op": "select"
+    },
+    {
      "table": "v_colaboradores_pii_projetada",
+     "op": "select"
+    },
+    {
+     "table": "beneficios",
      "op": "select"
     },
     {
@@ -353987,11 +354111,23 @@
      "op": "ref"
     },
     {
+     "table": "planos_saude",
+     "op": "select"
+    },
+    {
+     "table": "beneficiarios_plano",
+     "op": "select"
+    },
+    {
+     "table": "dependentes",
+     "op": "select"
+    },
+    {
      "table": "beneficios",
      "op": "select"
     },
     {
-     "table": "beneficios_colaborador",
+     "table": "beneficios",
      "op": "select"
     },
     {
@@ -354000,15 +354136,40 @@
     }
    ],
    "table_cols": {
+    "tipos_beneficio": [
+     "codigo",
+     "id"
+    ],
+    "beneficios_colaborador": [
+     "id",
+     "status_vinculo",
+     "tipo_beneficio_id"
+    ],
     "v_colaboradores_pii_projetada": [
      "empresa_id",
      "id"
     ],
     "beneficios": [
+     "ativo",
      "empresa_id",
      "id",
      "tipo",
-     "valor"
+     "valor",
+     "valor_colaborador"
+    ],
+    "planos_saude": [
+     "ativo",
+     "colaborador_id",
+     "percentual_colaborador",
+     "valor_mensal"
+    ],
+    "beneficiarios_plano": [
+     "colaborador_id",
+     "status"
+    ],
+    "dependentes": [
+     "colaborador_id",
+     "para_plano_saude"
     ]
    },
    "rpc": [
@@ -354016,6 +354177,12 @@
    ],
    "errors": [
     "empresa_id obrigatório para isolamento de tenant"
+   ],
+   "params": [
+    {
+     "name": "PASSAGENS_POR_DIA",
+     "value": "2"
+    }
    ],
    "status_values": [
     {
@@ -354029,18 +354196,23 @@
      "kind": "compara"
     },
     {
-     "field": "status",
-     "value": "excluido",
+     "field": "tipo",
+     "value": "vale_transporte",
      "kind": "filtra"
     },
     {
      "field": "status",
-     "value": "excluido",
+     "value": "ativo",
      "kind": "filtra"
     },
     {
      "field": "tipo",
-     "value": "vida",
+     "value": "plano_saude",
+     "kind": "filtra"
+    },
+    {
+     "field": "tipo",
+     "value": "seguro_vida",
      "kind": "filtra"
     }
    ],
@@ -354053,7 +354225,7 @@
     {
      "name": "calcularCustoMensal",
      "params": "colaboradorId: string, diasUteis = 22",
-     "body": "// O limite de 6% so fecha com o salario REAL: a view devolveria NULL // para quem nao gere o RH. A RPC recusa sem permissao. const { data: rh, error: colabError } = await supabase.rpc('rpc_colaboradores_rh', { _empresa_id: (await supabase.from('v_colaboradores_pii_projetada').select('empresa_id').eq('id', colaboradorId).single()) .data?.empresa_id || '', }); const colab = rh?.find((c) => c.id === colaboradorId) ?? null; if (colabError) throw colabError; const salario = colab?.salario_base || 0; …"
+     "body": "// O limite de 6% so fecha com o salario REAL: a view devolveria NULL // para quem nao gere o RH. A RPC recusa sem permissao. const empresaId = (await supabase.from('v_colaboradores_pii_projetada').select('empresa_id').eq('id', colaboradorId).single()).data ?.empresa_id || ''; const { data: rh, error: colabError } = await supabase.rpc('rpc_colaboradores_rh', { _empresa_id: empresaId, }); const colab = rh?.find((c) => c.id === colaboradorId) ?? null; if (colabError) throw colabError; const salari …"
     },
     {
      "name": "calcularCredito",
@@ -354063,17 +354235,17 @@
     {
      "name": "calcularCoparticipacao",
      "params": "colaboradorId: string, mesReferencia: string",
-     "body": "const { data, error } = await ( fromBeneficiariosPlano().select('valor_coparticipacao') as unknown as QBuilder<BeneficiarioPlanoRow> ) .eq('colaborador_id', colaboradorId) .eq('mes_referencia', mesReferencia) .neq('status', 'excluido'); if (error) throw error; return (data || []).reduce( (acc: number, item: BeneficiarioPlanoRow) => acc + (Number(item.valor_coparticipacao) || 0), 0 );"
+     "body": "// `beneficiarios_plano` é o vínculo plano↔dependente e não guarda // competência (`mes_referencia`) nem valor: quem cobra coparticipação é o // plano do titular (`planos_saude.coparticipacao_teto`). O parâmetro fica // no contrato porque a competência segue sendo o recorte do RH. void mesReferencia; const { data, error } = await supabase .from('planos_saude') .select('valor_mensal, percentual_colaborador') .eq('colaborador_id', colaboradorId) .eq('ativo', true); if (error) throw error; return ( …"
     },
     {
      "name": "calcularCustosEmpresa",
      "params": "empresaId: string, mesReferencia: string",
-     "body": "const { data, error } = await ( fromBeneficiosColaborador().select(` id, valor_empresa, beneficio:beneficios!inner (tipo, empresa_id) `) as unknown as QBuilder<BeneficioColaboradorRow> ) .eq('beneficio.empresa_id', empresaId) .eq('beneficio.tipo', 'saude') .eq('status_vinculo', 'ativo'); if (error) throw error; return (data || []).reduce( (acc: number, item: BeneficioColaboradorRow) => acc + (Number(item.valor_empresa) || 0), 0 );"
+     "body": "// `beneficios_colaborador` não embute `beneficios` (a ligação é por // `tipos_beneficio`) e o custo da empresa é dividido no próprio catálogo: // o que sobra de `valor` depois da parte do colaborador. void mesReferencia; const { data: catalogo, error: erroCatalogo } = await supabase .from('beneficios') .select('id, valor, valor_colaborador, tipo') .eq('empresa_id', empresaId) .eq('tipo', 'plano_saude') .eq('ativo', true); if (erroCatalogo) throw erroCatalogo; const adesoes = await contarAdesoes …"
     },
     {
      "name": "calcularPremioMedio",
      "params": "empresaId: string",
-     "body": "const { data, error } = await supabase .from('beneficios') .select('id, valor, tipo') .eq('empresa_id', empresaId) .eq('tipo', 'vida'); if (error) throw error; if (!data || data.length === 0) return 0; let totalPremiums = 0; let totalParticipants = 0; for (const beneficio of data) { const { count, error: countError } = await ( supabase .from('beneficios_colaborador') .select('*', { count: 'exact', head: true }) as unknown as QBuilder<BeneficioColaboradorRow> ) .eq('beneficio_id', beneficio.id) . …"
+     "body": "const { data, error } = await supabase .from('beneficios') .select('id, valor, tipo') .eq('empresa_id', empresaId) .eq('tipo', 'seguro_vida'); if (error) throw error; if (!data || data.length === 0) return 0; const adesoes = await contarAdesoesAtivasPorCodigo(data.map((b) => String(b.tipo ?? ''))); let totalPremiums = 0; let totalParticipants = 0; for (const beneficio of data) { const count = adesoes.get(String(beneficio.tipo ?? '')) ?? 0; if (count > 0) { totalPremiums += (beneficio.valor || 0) …"
     }
    ],
    "percents": [
@@ -357394,7 +357566,7 @@
   },
   "src/services/onboardingJornadaService.ts": {
    "path": "src/services/onboardingJornadaService.ts",
-   "lines": 510,
+   "lines": 524,
    "exports": [
     "interface KitOnboarding",
     "interface KitOnboardingInput",
@@ -357456,6 +357628,10 @@
      "op": "select"
     },
     {
+     "table": "colaboradores",
+     "op": "select"
+    },
+    {
      "table": "admissoes",
      "op": "select"
     },
@@ -357494,7 +357670,11 @@
      "id"
     ],
     "v_colaboradores_pii_projetada": [
-     "cpf",
+     "cpf_proj",
+     "empresa_id",
+     "id"
+    ],
+    "colaboradores": [
      "empresa_id",
      "id",
      "metadata"
@@ -357521,6 +357701,7 @@
     "banco hoje; ele é preenchido apenas pelo overlay de SESSÃO da tela",
     "* ⚠️ Diferente de \"lista vazia\": um erro de query/permissão LANÇA (a tela mostra",
     "gravados de novo: \"1 ação de negócio = 1 evento lógico\".",
+    "Duas leituras de propósito: a view projeta o CPF conforme a permissão",
     "é vínculo válido. Ir direto ao CPF contradizia essa regra: outra admissão",
     "determinística (`ordenarTarefas`) e o prazo calculado (`created_at +"
    ],
@@ -359861,12 +360042,15 @@
   },
   "src/services/__tests__/calculoBeneficiosService.test.ts": {
    "path": "src/services/__tests__/calculoBeneficiosService.test.ts",
-   "lines": 124,
+   "lines": 74,
    "is_test": true,
+   "rule_comments": [
+    "Teto de desconto: 3000 x 6% = 180"
+   ],
    "tests": [
     "calculoBeneficiosService",
     "valeTransporteService.calcularCustoMensal",
-    "should calculate VT correctly respecting 6% limit",
+    "deve calcular o VT pelo catalogo da empresa respeitando o limite de 6%",
     "valeAlimentacaoService.calcularCredito",
     "should calculate daily proportional value if benefit is daily (value < 100)",
     "should return full value if benefit is monthly (value >= 100)"
@@ -385793,10 +385977,21 @@
   }
  },
  "git": {
-  "sha": "289408d310bdcf43cc5cdd4a0f48f3a387e1a676",
+  "sha": "6e8024392245b019c895e9cbf036d6b90994a733",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "6e80243",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(beneficios): alinha calculos ao modelo real de beneficios e corrige dossie de jornada (#1202)",
+    "files": [
+     "src/services/__tests__/calculoBeneficiosService.test.ts",
+     "src/services/calculoBeneficiosService.ts",
+     "src/services/onboardingJornadaService.ts"
+    ]
+   },
    {
     "sha": "289408d",
     "date": "2026-12-08",
@@ -386288,21 +386483,12 @@
     "files": [
      "supabase/functions/OCR/index.ts"
     ]
-   },
-   {
-    "sha": "a5047f1",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "chore(qa): marcar etapas 221 a 228 como concluidas no progresso (#1081)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    12
+    11
    ],
    [
     "package.json",

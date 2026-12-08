@@ -2607,13 +2607,15 @@
     "valeTransporteService"
    ],
    "export_default": null,
-   "linhas": 288,
+   "linhas": 313,
    "tabelas": [
     "beneficiarios_plano",
     "beneficios",
     "beneficios_colaborador",
     "dependentes",
+    "planos_saude",
     "recargas_vale",
+    "tipos_beneficio",
     "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
@@ -4330,9 +4332,10 @@
     "resolverResponsaveis"
    ],
    "export_default": null,
-   "linhas": 510,
+   "linhas": 524,
    "tabelas": [
     "admissoes",
+    "colaboradores",
     "onboarding_kits",
     "profiles",
     "tarefas_onboarding",
