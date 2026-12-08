@@ -60,7 +60,11 @@ export function FormSelect({
         </SelectContent>
       </Select>
       {description && !error && <p className="text-sm text-muted-foreground">{description}</p>}
-      {error && <p id={errorId} className="text-sm text-destructive">{error}</p>}
+      {error && (
+        <p id={errorId} className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }
