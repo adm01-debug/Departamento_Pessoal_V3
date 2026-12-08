@@ -5,6 +5,7 @@ import { hasValidServiceSecret, verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { separarTimestampDataHora } from '../_shared/timestamp.ts';
+import { classificarConflitoInsert } from './conflitoBatida.ts';
 import {
   classificarTimestampOffline,
   arredondarAtrasoHoras,
@@ -213,6 +214,10 @@ serve(async (req: Request): Promise<Response> => {
       // tirar o item da fila em vez de reenfileirar para sempre (achado CEN-21).
       rejected_fora_da_janela: Array<{ id?: string; error: string; code: string }>;
       marcadas_para_conferencia: Array<{ id?: string; atraso_horas: number }>;
+      // Etapa 146 do QA: a batida já existia (dedupe prévio ou corrida entre
+      // dois aparelhos sincronizando a mesma fila). Fica fora de `details`
+      // porque não é erro: o app deve tirar o item da fila.
+      duplicadas: Array<{ id?: string; batida_id?: string }>;
       batch_integrity_hash?: string;
     } = {
       success_count: 0,
@@ -222,6 +227,7 @@ serve(async (req: Request): Promise<Response> => {
       rejected_usa_relogio: [],
       rejected_fora_da_janela: [],
       marcadas_para_conferencia: [],
+      duplicadas: [],
     };
 
     const processedIds: string[] = [];
@@ -316,6 +322,7 @@ serve(async (req: Request): Promise<Response> => {
 
         if (duplicate) {
           results.success_count++;
+          results.duplicadas.push({ id: reg.id, batida_id: String(duplicate.id) });
           processedIds.push(String(duplicate.id));
           continue;
         }
@@ -349,9 +356,7 @@ serve(async (req: Request): Promise<Response> => {
           }
         }
 
-        const { data: inserted, error } = await supabase
-          .from("batidas_ponto")
-          .insert({
+        const payload = {
             colaborador_id: reg.colaborador_id,
             empresa_id: empresaId,
             tipo: tipoMapped,
@@ -389,12 +394,58 @@ serve(async (req: Request): Promise<Response> => {
               atraso_horas: arredondarAtrasoHoras(atrasoHoras),
               janela_aplicada: janelaAplicada,
             },
-          })
-          .select("id")
-          .maybeSingle();
+          };
 
-        if (error) throw error;
-        if (inserted?.id) processedIds.push(String(inserted.id));
+        let insertedId: string | null = null;
+        let corridaDuplicada = false;
+        let erroInsert: unknown = null;
+        // Etapa 146 do QA: o SELECT de dedupe acima é TOCTOU (dois aparelhos
+        // sincronizando a mesma fila passam os dois). As constraints reais de
+        // batidas_ponto são UNIQUE(colaborador_id,data,hora,tipo) e
+        // UNIQUE(colaborador_id,data,ordem), então a corrida cai em 23505.
+        // Corrida de batida = duplicata (sucesso, a fila pode esvaziar);
+        // corrida de ordem = relê o MAX e regrava com a próxima ordem livre.
+        for (let tentativa = 1; tentativa <= 3; tentativa++) {
+          const resp = await supabase
+            .from("batidas_ponto")
+            .insert(payload)
+            .select("id")
+            .maybeSingle();
+          if (!resp.error) {
+            insertedId = resp.data?.id ? String(resp.data.id) : null;
+            break;
+          }
+          const code = (resp.error as { code?: string }).code;
+          const msg = String((resp.error as { message?: string }).message ?? "");
+          erroInsert = resp.error;
+          const acao = classificarConflitoInsert(code, msg);
+          if (acao === "duplicada") {
+            corridaDuplicada = true;
+            break;
+          }
+          if (acao !== "reordenar") break;
+          const { data: maxRow } = await supabase
+            .from("batidas_ponto")
+            .select("ordem")
+            .eq("colaborador_id", reg.colaborador_id)
+            .eq("data", timestampDate)
+            .order("ordem", { ascending: false })
+            .limit(1)
+            .maybeSingle();
+          const novaOrdem = Number(
+            (maxRow as { ordem?: number } | null)?.ordem ?? 0,
+          ) + 1;
+          payload.ordem = novaOrdem;
+          ordemAtual.set(ordemKey, novaOrdem);
+        }
+
+        if (corridaDuplicada) {
+          results.success_count++;
+          results.duplicadas.push({ id: reg.id });
+          continue;
+        }
+        if (erroInsert) throw erroInsert;
+        if (insertedId) processedIds.push(insertedId);
         results.success_count++;
         if (marcarAnomalia) {
           results.marcadas_para_conferencia.push({
