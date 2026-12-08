@@ -192,9 +192,9 @@ export function NovaMetaDialog({ colaboradores, ciclos, onSubmit, salvando }: No
 
                     <div className="grid grid-cols-2 gap-3">
                       <div className="space-y-1.5">
-                        <Label>Tipo</Label>
+                        <Label htmlFor="nova-meta-tipo">Tipo</Label>
                         <Select value={tipo} onValueChange={setTipo}>
-                          <SelectTrigger>
+                          <SelectTrigger id="nova-meta-tipo">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -216,9 +216,9 @@ export function NovaMetaDialog({ colaboradores, ciclos, onSubmit, salvando }: No
                         />
                       </div>
                       <div className="space-y-1.5">
-                        <Label>Responsável</Label>
+                        <Label htmlFor="nova-meta-responsavel">Responsável</Label>
                         <Select value={colaboradorId} onValueChange={setColaboradorId}>
-                          <SelectTrigger>
+                          <SelectTrigger id="nova-meta-responsavel">
                             <SelectValue placeholder="Sem responsável" />
                           </SelectTrigger>
                           <SelectContent>
@@ -232,9 +232,9 @@ export function NovaMetaDialog({ colaboradores, ciclos, onSubmit, salvando }: No
                         </Select>
                       </div>
                       <div className="space-y-1.5">
-                        <Label>Ciclo</Label>
+                        <Label htmlFor="nova-meta-ciclo">Ciclo</Label>
                         <Select value={cicloId} onValueChange={setCicloId}>
-                          <SelectTrigger>
+                          <SelectTrigger id="nova-meta-ciclo">
                             <SelectValue placeholder="Sem ciclo" />
                           </SelectTrigger>
                           <SelectContent>

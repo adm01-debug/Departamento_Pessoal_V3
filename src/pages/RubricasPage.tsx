@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent } from '@/components/ui/card';
@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { DataTablePagination } from '@/components/ui/data-table-pagination';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -17,7 +18,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 import { motion } from 'framer-motion';
 import { cn } from '@/lib/utils';
 import { Plus, Edit2, Trash2, Hash, TrendingUp, TrendingDown, Info, CheckCircle, XCircle } from 'lucide-react';
@@ -44,6 +44,8 @@ const tipoConfig: Record<TipoEvento, { label: string; color: string; icon: Lucid
   desconto: { label: 'Desconto', color: 'bg-destructive/15 text-destructive border-0', icon: TrendingDown },
   informativo: { label: 'Informativo', color: 'bg-info/15 text-info border-0', icon: Info },
 };
+
+const PAGE_SIZE = 25;
 
 const emptyForm = {
   codigo: '',
@@ -73,26 +75,66 @@ export default function RubricasPage() {
   const [editId, setEditId] = useState<string | null>(null);
   const [form, setForm] = useState(emptyForm);
   const [filtroTipo, setFiltroTipo] = useState<string>('todos');
+  const [page, setPage] = useState(1);
+  const tipoServidor = filtroTipo === 'todos' ? null : (filtroTipo as TipoEvento);
 
   // QA 158 (HK-08/HK-18): chave global para dado por tenant deixava usuário
   // multiempresa vendo (e escolhendo em lançamento) rubrica de outra empresa.
-  const { data: rubricas = [], isLoading } = useQuery({
-    queryKey: ['rubricas_folha', empresaAtual?.id],
-    queryFn: () =>
-      // Paginado (etapa 249): sem range a lista parava no teto de 1000 do
-      // PostgREST sem erro, e a rubrica seguinte não aparecia em lançamento.
-      lerTodasAsPaginas<Rubrica>(
-        (inicio, fim) =>
-          supabase
-            .from('rubricas_folha')
-            .select('*')
-            .eq('empresa_id', empresaAtual!.id)
-            .order('codigo')
-            .order('id')
-            .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<Rubrica>>,
-        'rubricas da folha'
-      ),
+  // Etapa 249: recorte e contagem no servidor — a tela deixou de baixar a
+  // tabela inteira em blocos de 1000 para depois filtrar no cliente.
+  const { data: pagina, isLoading } = useQuery({
+    queryKey: ['rubricas_folha', empresaAtual?.id, page, tipoServidor],
+    queryFn: async () => {
+      let consulta = supabase
+        .from('rubricas_folha')
+        .select('id, codigo, descricao, tipo, incide_inss, incide_irrf, incide_fgts, automatico, ativo, formula', {
+          count: 'exact',
+        })
+        .eq('empresa_id', empresaAtual!.id);
+      if (tipoServidor) consulta = consulta.eq('tipo', tipoServidor);
+      const { data, error, count } = await consulta
+        .order('codigo')
+        .order('id')
+        .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
+      if (error) throw error;
+      return { linhas: (data ?? []) as unknown as Rubrica[], total: count ?? 0 };
+    },
     enabled: !!empresaAtual?.id,
+  });
+
+  const rubricas = pagina?.linhas ?? [];
+  const total = pagina?.total ?? 0;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- a página fica fora do range depois de excluir a última linha ou trocar de empresa; sem o clamp a tabela mostra vazio.
+    if (page > totalPages) setPage(totalPages);
+  }, [page, totalPages]);
+
+  // Contadores dos cards: três contagens no servidor (`head: true`, sem corpo)
+  // em vez de varrer a tabela.
+  const { data: contagens } = useQuery({
+    queryKey: ['rubricas_folha_contagens', empresaAtual?.id],
+    enabled: !!empresaAtual?.id,
+    queryFn: async () => {
+      const contar = (tipo: TipoEvento) =>
+        supabase
+          .from('rubricas_folha')
+          .select('id', { count: 'exact', head: true })
+          .eq('empresa_id', empresaAtual!.id)
+          .eq('tipo', tipo);
+      const [provento, desconto, informativo] = await Promise.all([
+        contar('provento'),
+        contar('desconto'),
+        contar('informativo'),
+      ]);
+      const falha = provento.error || desconto.error || informativo.error;
+      if (falha) throw falha;
+      return {
+        provento: provento.count ?? 0,
+        desconto: desconto.count ?? 0,
+        informativo: informativo.count ?? 0,
+      };
+    },
   });
 
   const salvar = useMutation({
@@ -124,6 +166,7 @@ export default function RubricasPage() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['rubricas_folha'] });
+      qc.invalidateQueries({ queryKey: ['rubricas_folha_contagens', empresaAtual?.id] });
       setOpen(false);
       setEditId(null);
       setForm(emptyForm);
@@ -151,6 +194,7 @@ export default function RubricasPage() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['rubricas_folha'] });
+      qc.invalidateQueries({ queryKey: ['rubricas_folha_contagens', empresaAtual?.id] });
       toast.success('Rubrica excluída');
     },
     onError: () => toast.error('Erro: rubrica pode estar em uso'),
@@ -171,10 +215,9 @@ export default function RubricasPage() {
     setOpen(true);
   };
 
-  const filtered = filtroTipo === 'todos' ? rubricas : rubricas.filter((r) => r.tipo === filtroTipo);
-  const proventos = rubricas.filter((r) => r.tipo === 'provento').length;
-  const descontos = rubricas.filter((r) => r.tipo === 'desconto').length;
-  const informativos = rubricas.filter((r) => r.tipo === 'informativo').length;
+  const proventos = contagens?.provento ?? 0;
+  const descontos = contagens?.desconto ?? 0;
+  const informativos = contagens?.informativo ?? 0;
 
   return (
     <>
@@ -186,7 +229,13 @@ export default function RubricasPage() {
         gradient="from-primary to-primary-glow"
         actions={
           <div className="flex items-center gap-2">
-            <Select value={filtroTipo} onValueChange={setFiltroTipo}>
+            <Select
+              value={filtroTipo}
+              onValueChange={(v) => {
+                setFiltroTipo(v);
+                setPage(1);
+              }}
+            >
               <SelectTrigger className="w-[140px] rounded-xl">
                 <SelectValue />
               </SelectTrigger>
@@ -370,7 +419,7 @@ export default function RubricasPage() {
           <div className="flex justify-center p-8">
             <Spinner size="lg" />
           </div>
-        ) : filtered.length === 0 ? (
+        ) : total === 0 ? (
           <Card className="rounded-2xl border-border/30">
             <CardContent className="py-12 text-center text-muted-foreground font-body">
               <Hash className="mx-auto h-12 w-12 mb-4 opacity-30" />
@@ -394,7 +443,7 @@ export default function RubricasPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {filtered.map((r, i) => {
+                {rubricas.map((r, i) => {
                   const tc = tipoConfig[r.tipo];
                   const TIcon = tc.icon;
                   return (
@@ -479,6 +528,13 @@ export default function RubricasPage() {
                 })}
               </TableBody>
             </Table>
+            <DataTablePagination
+              currentPage={page}
+              totalPages={totalPages}
+              totalItems={total}
+              pageSize={PAGE_SIZE}
+              onPageChange={setPage}
+            />
           </Card>
         )}
       </PageLayout>

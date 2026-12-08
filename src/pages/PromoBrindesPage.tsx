@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -11,6 +11,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { DataTablePagination } from '@/components/ui/data-table-pagination';
 import { supabase } from '@/integrations/supabase/client';
 import { cn } from '@/lib/utils';
 import { toast } from 'sonner';
@@ -18,11 +19,15 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { Plus, Gift, Trash2, Edit2, Search, Package } from 'lucide-react';
 import type { Tables } from '@/integrations/supabase/types';
 import { validateTablePayload } from '@/schemas/validate';
-import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
+import { useDebounce } from '@/hooks';
+const PAGE_SIZE = 25;
+
 export default function PromoBrindesPage() {
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
   const [searchTerm, setSearchTerm] = useState('');
+  const [page, setPage] = useState(1);
+  const busca = useDebounce(searchTerm, 300);
   const [editingItem, setEditingItem] = useState<Tables<'promo_brindes'> | null>(null);
   const [form, setForm] = useState({
     nome: '',
@@ -32,27 +37,33 @@ export default function PromoBrindesPage() {
     categoria: '',
   });
 
-  const { data: brindes = [], isLoading } = useQuery({
-    queryKey: ['promo_brindes'],
-    // Etapa 250: catálogo global (sem empresa_id) — só o recorte de 1000 faltava.
-    queryFn: () =>
-      lerTodasAsPaginas<Tables<'promo_brindes'>>(
-        (inicio, fim) =>
-          supabase
-            .from('promo_brindes')
-            .select('*')
-            .order('nome')
-            .order('id')
-            .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<Tables<'promo_brindes'>>>,
-        'brindes'
-      ),
+  // Etapa 250: catálogo global (sem empresa_id) com recorte e contagem no
+  // servidor; a busca deixou de varrer a lista inteira no cliente.
+  const { data: pagina, isLoading } = useQuery({
+    queryKey: ['promo_brindes', page, busca],
+    queryFn: async () => {
+      let consulta = supabase
+        .from('promo_brindes')
+        .select('id, nome, descricao, preco, estoque, categoria', { count: 'exact' });
+      const termo = busca.trim().replace(/[,()%*\\]/g, ' ');
+      if (termo) consulta = consulta.or(`nome.ilike.%${termo}%,categoria.ilike.%${termo}%`);
+      const { data, error, count } = await consulta
+        .order('nome')
+        .order('id')
+        .range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
+      if (error) throw error;
+      return { linhas: (data ?? []) as unknown as Tables<'promo_brindes'>[], total: count ?? 0 };
+    },
   });
 
-  const filteredBrindes = brindes.filter(
-    (b) =>
-      b.nome.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (b.categoria && b.categoria.toLowerCase().includes(searchTerm.toLowerCase()))
-  );
+  const brindes = pagina?.linhas ?? [];
+  const total = pagina?.total ?? 0;
+  const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- a página fica fora do range depois de excluir a última linha; sem o clamp a tabela mostra vazio.
+    if (page > totalPages) setPage(totalPages);
+  }, [page, totalPages]);
 
   const handleSubmit = useMutation({
     mutationFn: async (d: { nome: string; descricao: string; preco: number; estoque: number; categoria: string }) => {
@@ -126,7 +137,10 @@ export default function PromoBrindesPage() {
                 placeholder="Buscar por nome ou categoria..."
                 className="pl-9"
                 value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
+                onChange={(e) => {
+                  setSearchTerm(e.target.value);
+                  setPage(1);
+                }}
               />
             </div>
             <Dialog
@@ -223,7 +237,7 @@ export default function PromoBrindesPage() {
                   </TableRow>
                 </TableHeader>
                 <TableBody>
-                  {filteredBrindes.map((item) => (
+                  {brindes.map((item) => (
                     <TableRow key={item.id}>
                       <TableCell>
                         <div className="flex items-center gap-3">
@@ -274,7 +288,7 @@ export default function PromoBrindesPage() {
                       </TableCell>
                     </TableRow>
                   ))}
-                  {filteredBrindes.length === 0 && (
+                  {brindes.length === 0 && (
                     <TableRow>
                       <TableCell colSpan={5} className="text-center py-12 text-muted-foreground">
                         <Gift className="h-12 w-12 mx-auto mb-3 opacity-20" />
@@ -285,6 +299,13 @@ export default function PromoBrindesPage() {
                 </TableBody>
               </Table>
             </CardContent>
+            <DataTablePagination
+              currentPage={page}
+              totalPages={totalPages}
+              totalItems={total}
+              pageSize={PAGE_SIZE}
+              onPageChange={setPage}
+            />
           </Card>
         </div>
       </PageLayout>
