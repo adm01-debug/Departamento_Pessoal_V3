@@ -17,17 +17,15 @@ const RAIZ = path.resolve(import.meta.dirname, '../..');
 
 function preparar() {
   const dir = mkdtempSync(path.join(tmpdir(), 'drift-warn-only-'));
-  mkdirSync(path.join(dir, 'scripts'), { recursive: true });
+  mkdirSync(path.join(dir, 'scripts', 'lib'), { recursive: true });
   mkdirSync(path.join(dir, 'supabase', 'migrations'), { recursive: true });
   mkdirSync(path.join(dir, 'bin'), { recursive: true });
   copyFileSync(
     path.join(RAIZ, 'scripts', 'audit-schema-drift.mjs'),
     path.join(dir, 'scripts', 'audit-schema-drift.mjs')
   );
-  writeFileSync(
-    path.join(dir, 'supabase', 'migrations', '20261101000000_teste.sql'),
-    '-- migration de teste\n'
-  );
+  copyFileSync(path.join(RAIZ, 'scripts', 'lib', 'audit-alvo.mjs'), path.join(dir, 'scripts', 'lib', 'audit-alvo.mjs'));
+  writeFileSync(path.join(dir, 'supabase', 'migrations', '20261101000000_teste.sql'), '-- migration de teste\n');
   // Ledger vazio: imprime nada e sai 0.
   const psql = path.join(dir, 'bin', 'psql');
   writeFileSync(psql, '#!/bin/sh\nexit 0\n');
@@ -38,7 +36,11 @@ function preparar() {
 function rodar(dir, args) {
   const r = spawnSync('node', [path.join(dir, 'scripts', 'audit-schema-drift.mjs'), ...args], {
     encoding: 'utf8',
-    env: { ...process.env, PATH: `${path.join(dir, 'bin')}:${process.env.PATH}`, SUPABASE_DB_URL: 'postgres://fake/db' },
+    env: {
+      ...process.env,
+      PATH: `${path.join(dir, 'bin')}:${process.env.PATH}`,
+      SUPABASE_DB_URL: 'postgres://fake/db',
+    },
   });
   return { status: r.status, stdout: `${r.stdout ?? ''}${r.stderr ?? ''}` };
 }
@@ -72,21 +74,14 @@ test('ci.yml so ativa --warn-only em pull_request', () => {
   const ci = readFileSync(path.join(RAIZ, '.github', 'workflows', 'ci.yml'), 'utf8');
   const linha = ci
     .split('\n')
-    .find((l) => l.includes('run: node scripts/audit-schema-drift.mjs --since='));
+    .find((l) => l.includes('run: node scripts/audit-schema-drift.mjs --require-db --since='));
   assert.ok(linha, 'passo do gate de drift ausente no ci.yml');
 
   const [fixo, condicional] = linha.split('${{');
-  assert.doesNotMatch(
-    fixo,
-    /--warn-only/,
-    'o comando fixo nao pode ativar --warn-only: push na main precisa reprovar'
-  );
+  assert.doesNotMatch(fixo, /--warn-only/, 'o comando fixo nao pode ativar --warn-only: push na main precisa reprovar');
   assert.match(condicional ?? '', /github\.event_name == 'pull_request' && '--warn-only' \|\| ''/);
 
   const pkg = JSON.parse(readFileSync(path.join(RAIZ, 'package.json'), 'utf8'));
-  assert.equal(
-    pkg.scripts['test:drift-gate'],
-    'node --test scripts/tests/audit-schema-drift-warn-only.test.mjs'
-  );
+  assert.equal(pkg.scripts['test:drift-gate'], 'node --test scripts/tests/audit-schema-drift-warn-only.test.mjs');
   assert.match(pkg.scripts['ci:verify'] ?? '', /test:drift-gate/);
 });
