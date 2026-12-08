@@ -1526,6 +1526,7 @@ export type Database = {
           horas: string
           id: string
           motivo: string | null
+          percentual_adicional: number | null
           registro_ponto_id: string | null
           saldo_anterior: string | null
           saldo_atual: string | null
@@ -1540,6 +1541,7 @@ export type Database = {
           horas: string
           id?: string
           motivo?: string | null
+          percentual_adicional?: number | null
           registro_ponto_id?: string | null
           saldo_anterior?: string | null
           saldo_atual?: string | null
@@ -1554,6 +1556,7 @@ export type Database = {
           horas?: string
           id?: string
           motivo?: string | null
+          percentual_adicional?: number | null
           registro_ponto_id?: string | null
           saldo_anterior?: string | null
           saldo_atual?: string | null
