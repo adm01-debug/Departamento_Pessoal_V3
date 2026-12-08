@@ -5,9 +5,7 @@ import { holeriteSchema } from '../_shared/schemas/common.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireSelfOrRh } from '../_shared/authz.ts';
-import { calcularInssEmpregado } from './inss.ts';
-import { calcIRRF } from '../_shared/irrf.ts';
-import { contarDiasComMarcacao } from './diasTrabalhados.ts';
+import { montarHolerite, type EspelhoHolerite, type ItemFolhaPersistido } from './montar.ts';
 
 serve(async (req: Request): Promise<Response> => {
   const __pf = handlePreflight(req); if (__pf) return __pf;
@@ -78,88 +76,82 @@ serve(async (req: Request): Promise<Response> => {
     });
 
 
-    // Buscar registros de ponto do mês
-    const [ano, mes] = competencia.split('-').map(Number);
-    const primeiroDia = `${competencia}-01`;
-    const ultimoDia = new Date(ano, mes, 0).toISOString().split('T')[0];
+    // Fonte do documento: o item de folha JÁ GRAVADO para esta competência.
+    // Recalcular aqui (salário-base × INSS × IRRF) produzia um segundo motor,
+    // com outra base (sem eventos variáveis) e outro arredondamento — o
+    // holerite entregue ao colaborador não batia com o que a folha pagou.
+    const { data: folhas, error: folhasErr } = await supabase
+      .from('folhas_pagamento')
+      .select('id, tipo, status, competencia')
+      .eq('empresa_id', colaborador.empresa_id)
+      .eq('competencia', competencia);
+    if (folhasErr) throw folhasErr;
 
-    const { data: registrosPonto } = await supabase
-      .from('registros_ponto')
-      .select('*')
+    const folhaIds = (folhas ?? []).map((f) => f.id);
+    let folhaId: string | null = null;
+    let itemFolha: ItemFolhaPersistido | null = null;
+    let espelho: EspelhoHolerite | null = null;
+    if (folhaIds.length) {
+      // `mensal` primeiro: quando a competência também tem 13º/adiantamento, o
+      // holerite padrão é o da folha mensal.
+      const { data: itens, error: itensErr } = await supabase
+        .from('folha_itens')
+        .select('folha_id, salario_base, total_proventos, total_descontos, total_liquido, inss_mes, irrf_mes, fgts_mes, detalhes')
+        .eq('colaborador_id', colaboradorId)
+        .in('folha_id', folhaIds);
+      if (itensErr) throw itensErr;
+      const mensal = new Set((folhas ?? []).filter((f) => f.tipo === 'mensal').map((f) => f.id));
+      const escolhido = ((itens ?? []) as unknown as Array<ItemFolhaPersistido & { folha_id: string }>).sort(
+        (a, b) => Number(mensal.has(b.folha_id)) - Number(mensal.has(a.folha_id))
+      )[0];
+      if (escolhido) {
+        const { folha_id, ...resto } = escolhido;
+        itemFolha = resto;
+        folhaId = folha_id;
+      }
+    }
+
+    if (!itemFolha || !folhaId) {
+      // O holerite é documento, não simulação: sem resultado persistido
+      // respondemos erro explícito em vez de inventar número.
+      return createErrorResponse(
+        `A folha de ${competencia} ainda não foi calculada para este colaborador. Calcule a folha antes de gerar o holerite.`,
+        409,
+        'FOLHA_NAO_CALCULADA'
+      );
+    }
+
+    // Espelho `holerites` (escrito por `calcular-folha`): retrato do documento no
+    // momento do cálculo, com as bases legais. Folhas calculadas antes de ele
+    // existir caem no item — por isso ele é opcional, não obrigatório.
+    const { data: holeriteEspelho, error: espelhoErr } = await supabase
+      .from('holerites')
+      .select('colaborador_nome, colaborador_cpf, colaborador_cargo, colaborador_departamento, salario_base, total_proventos, total_descontos, liquido, base_inss, base_irrf, base_fgts, valor_inss, valor_irrf, valor_fgts')
+      .eq('folha_id', folhaId)
       .eq('colaborador_id', colaboradorId)
-      .gte('data', primeiroDia)
-      .lte('data', ultimoDia);
+      .maybeSingle();
+    if (espelhoErr) throw espelhoErr;
+    espelho = holeriteEspelho as EspelhoHolerite | null;
 
-    // Buscar benefícios ativos
-    const { data: beneficios } = await supabase
-      .from('beneficios_colaborador')
-      .select('*, tipo:tipo_beneficio_id(nome, codigo)')
-      .eq('colaborador_id', colaboradorId)
-      .eq('ativo', true);
-
-    // Dependentes para IRRF (para_irrf) — mesmo critério do motor canônico.
-    const { count: dependentes } = await supabase
-      .from('dependentes')
-      .select('id', { count: 'exact', head: true })
-      .eq('colaborador_id', colaboradorId)
-      .eq('para_irrf', true);
-
-    // Proventos: salário-base integral — mesmo tratamento do motor canônico
-    // (lote/edge), sem proporcionalidade por dias de registro de ponto.
-    const salarioBase = colaborador.salario_base;
-    const diasTrabalhados = contarDiasComMarcacao(registrosPonto);
-
-    // Descontos canônicos: INSS progressivo por competência + IRRF com
-    // deduções legais x desconto simplificado e Lei 15.270 (_shared/irrf.ts).
-    const inss = calcularInssEmpregado(salarioBase, competencia);
-    const irrf = calcIRRF(salarioBase, dependentes ?? 0, competencia);
-    const fgts = Number((salarioBase * 0.08).toFixed(2));
-
-    // Descontos de benefícios — regra do canônico: VT limitado a 6% do
-    // salário-base; demais benefícios valem o campo `desconto`.
-    const beneficioDesconto = (b: any): number => {
-      if (b.tipo?.codigo === 'VT') return Math.min(Number(b.valor ?? 0), salarioBase * 0.06);
-      return Number(b.desconto ?? 0);
-    };
-    const totalDescontosBeneficios = (beneficios || []).reduce((acc: number, b: any) => acc + beneficioDesconto(b), 0);
-
-    const totalProventos = salarioBase;
-    const totalDescontos = Number((inss + irrf + totalDescontosBeneficios).toFixed(2));
-    const liquido = Number((totalProventos - totalDescontos).toFixed(2));
+    const documento = montarHolerite(itemFolha, espelho);
 
     const holerite = {
       colaborador: {
-        nome: colaborador.nome_completo,
-        cpf: colaborador.cpf,
-        cargo: colaborador.cargo,
-        departamento: colaborador.departamento,
+        // Nome/CPF/cargo/departamento do retrato do cálculo: o holerite é
+        // documento histórico e não pode mudar porque o cadastro mudou depois.
+        nome: espelho?.colaborador_nome || colaborador.nome_completo,
+        cpf: espelho?.colaborador_cpf || colaborador.cpf,
+        cargo: espelho?.colaborador_cargo || colaborador.cargo,
+        departamento: espelho?.colaborador_departamento || colaborador.departamento,
         dataAdmissao: colaborador.data_admissao,
         banco: colaborador.banco_nome,
         agencia: colaborador.agencia,
         conta: colaborador.conta,
       },
       competencia,
-      proventos: [
-        { codigo: '001', descricao: 'Salário Base', referencia: diasTrabalhados, valor: salarioBase },
-      ],
-      descontos: [
-        { codigo: '101', descricao: 'INSS', referencia: null, valor: inss },
-        { codigo: '102', descricao: 'IRRF', referencia: null, valor: irrf },
-        ...(beneficios || []).map((b: any) => ({ b, valor: beneficioDesconto(b) }))
-          .filter((x) => x.valor > 0)
-          .map((x, i: number) => ({
-            codigo: `1${10 + i}`, descricao: x.b.tipo?.nome || 'Benefício', referencia: null, valor: x.valor,
-          })),
-      ],
-      totais: {
-        totalProventos,
-        totalDescontos,
-        liquido,
-        fgts,
-        baseINSS: salarioBase,
-        baseIRRF: Number((salarioBase - inss).toFixed(2)),
-        baseFGTS: salarioBase,
-      },
+      proventos: documento.proventos,
+      descontos: documento.descontos,
+      totais: documento.totais,
       geradoEm: new Date().toISOString(),
     };
 
