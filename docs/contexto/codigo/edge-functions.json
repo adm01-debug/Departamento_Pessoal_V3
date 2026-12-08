@@ -261,7 +261,7 @@
    "nome": "alertas-dp",
    "entrada": "supabase/functions/alertas-dp/index.ts",
    "arquivos": 2,
-   "linhas": 539,
+   "linhas": 538,
    "verify_jwt": true,
    "metodos": [
     "POST"

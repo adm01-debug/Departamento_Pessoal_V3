@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "8ef076fbbf5d5b6b1436b2cd254fdc5b209d5b46",
+  "sha": "a551d18d23431abedcd69e724fea58d072738eaf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-08 12:16 UTC",
+  "generated_at": "2026-12-08 12:42 UTC",
   "files_total": 5027,
   "code_files": 4327,
-  "code_lines": 639748
+  "code_lines": 639747
  },
  "version": "1.3.2",
- "facts_hash": "87d76d2595b02e89",
+ "facts_hash": "69857247780c92a0",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -109579,7 +109579,7 @@
   {
    "module": "supabase/functions",
    "files": 288,
-   "lines": 36609,
+   "lines": 36608,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -369451,7 +369451,7 @@
   },
   "supabase/functions/alertas-dp/index.ts": {
    "path": "supabase/functions/alertas-dp/index.ts",
-   "lines": 510,
+   "lines": 509,
    "tables": [
     {
      "table": "asos",
@@ -384774,10 +384774,20 @@
   }
  },
  "git": {
-  "sha": "8ef076fbbf5d5b6b1436b2cd254fdc5b209d5b46",
+  "sha": "a551d18d23431abedcd69e724fea58d072738eaf",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "a551d18",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(edge): derruba o import duplicado de escapeHtml e fecha o deno.lock dos testes (#1189)",
+    "files": [
+     "deno.lock",
+     "supabase/functions/alertas-dp/index.ts"
+    ]
+   },
    {
     "sha": "8ef076f",
     "date": "2026-12-08",
@@ -385232,23 +385242,12 @@
      "src/pages/ComunicacaoInternaPage.tsx",
      "src/pages/NotificacoesPage.tsx"
     ]
-   },
-   {
-    "sha": "ffeb4f3",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(relogio): invalidar tambem a lista de colaboradores elegiveis (HK-17) (#1075)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/ponto/relogio/VinculosRelogioTab.tsx",
-     "src/components/ponto/relogio/__tests__/VinculosRelogioTab.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    15
+    14
    ],
    [
     "package.json",
@@ -385273,6 +385272,10 @@
    [
     "src/pages/NotificacoesPage.tsx",
     3
+   ],
+   [
+    "supabase/functions/alertas-dp/index.ts",
+    2
    ],
    [
     "src/pages/ExamesPage.tsx",
@@ -385320,10 +385323,6 @@
    ],
    [
     "src/pages/AdminAsoWorkflowPage.tsx",
-    2
-   ],
-   [
-    "src/pages/CanalContabilidadePage.tsx",
     2
    ]
   ]

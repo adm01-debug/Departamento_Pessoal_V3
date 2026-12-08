@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "8ef076fbbf5d5b6b1436b2cd254fdc5b209d5b46",
+  "commit": "a551d18d23431abedcd69e724fea58d072738eaf",
   "branch": "main",
-  "data_commit": "2026-12-08T08:57:51-03:00",
+  "data_commit": "2026-12-08T09:36:12-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "a551d18",
+    "data": "2026-12-08",
+    "assunto": "fix(edge): derruba o import duplicado de escapeHtml e fecha o deno.lock dos testes (#1189)"
+   },
    {
     "sha": "8ef076f",
     "data": "2026-12-08",
@@ -126,11 +131,6 @@
     "sha": "11e003d",
     "data": "2026-12-07",
     "assunto": "docs(banco): catalogo real de indices, FKs e duplicatas do projeto (DB-07, DB-08, TR-28) (#1083)"
-   },
-   {
-    "sha": "cc2b468",
-    "data": "2026-12-07",
-    "assunto": "docs(ocr): corrigir cabecalho que afirmava ter removido o fileUrl (EA-15) (#1082)"
    }
   ],
   "arquivos_mudados_7d": 1435,
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 71
+    "mudancas": 70
    },
    {
     "pasta": "src/components/layout",
@@ -278,15 +278,15 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/pages/CalculadoraRescisaoPage.tsx",
-    "mudancas": 7
-   },
-   {
     "arquivo": "src/pages/DashboardPage.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "src/pages/PontoKioskPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/alertas-dp/index.ts",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5012,
   "arquivos_codigo": 2873,
-  "linhas_codigo": 556723,
+  "linhas_codigo": 556722,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1372,7 +1372,7 @@
   },
   "supabase/functions": {
    "arquivos": 288,
-   "linhas": 36609
+   "linhas": 36608
   },
   "supabase/tests": {
    "arquivos": 3,

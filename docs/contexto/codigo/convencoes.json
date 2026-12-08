@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(edge): derruba o import duplicado de escapeHtml e fecha o deno.lock dos testes (#1189)",
    "fix(deps): forcar unzipper>=0.12.5 para zerar as 2 vulns high do audit (#1191)",
    "fix(a11y): liga rotulo e campo nas quatro areas da etapa 254 (#1174)",
    "fix(ui): paginar e filtrar no servidor as listas de Exames, Rubricas, Canal de Etica, LGPD e Promo Brindes (etapas 249 e 250) (#1181)",
-   "fix(ci): destrava os três checks herdados da main (ratchet de any, gate de policy permissiva e registro da automação) (#1185)",
-   "test(qa): gate de XSS para dangerouslySetInnerHTML e innerHTML (etapa 300) (#1149)"
+   "fix(ci): destrava os três checks herdados da main (ratchet de any, gate de policy permissiva e registro da automação) (#1185)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
