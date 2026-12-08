@@ -6,7 +6,7 @@ import { Badge } from '@/components/ui/badge';
 import { UserAvatar } from '@/components/ui/user-avatar';
 import { ColaboradorStatus } from '@/components/ui/status-badge';
 import { Spinner } from '@/components/ui/spinner';
-import { Eye, Edit } from 'lucide-react';
+import { Eye, Edit, Trash2 } from 'lucide-react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { format } from 'date-fns';
 import { useNavigate } from 'react-router-dom';
@@ -100,13 +100,30 @@ interface ColaboradorTableProps {
   isFetching?: boolean;
   /** Resumo de passagens por colaborador_id (ver useVinculosResumo — 1 query para a página toda). */
   passagensPorId?: Record<string, VinculosResumo>;
+  /**
+   * Habilitado só para admin (etapa 171): exclusão de cadastro duplicado/de
+   * teste. Colaborador com histórico não aparece habilitado.
+   */
+  podeExcluir?: boolean;
+  /** Motivos do bloqueio por colaborador. `undefined` = ainda não carregado (falha fechada). */
+  historicoPorId?: Record<string, string[]>;
+  excluindoId?: string | null;
+  onExcluir?: (colaborador: Colaborador) => void;
 }
 
 // Tabela densa (6 colunas) — substitui a tabela embutida do
 // EntityPageContainer só nesta página, para controlar padding/linha sem
 // afetar Departamentos/Cargos/LocaisTrabalho (que continuam usando o
 // container genérico).
-export function ColaboradorTable({ items, isFetching, passagensPorId }: ColaboradorTableProps) {
+export function ColaboradorTable({
+  items,
+  isFetching,
+  passagensPorId,
+  podeExcluir = false,
+  historicoPorId,
+  excluindoId,
+  onExcluir,
+}: ColaboradorTableProps) {
   const navigate = useNavigate();
   // PII: na branch de origem esta tabela imprimia e-mail e CPF crus. O hook é
   // chamado AQUI dentro, e não recebido por prop, para que nenhum chamador
@@ -147,107 +164,144 @@ export function ColaboradorTable({ items, isFetching, passagensPorId }: Colabora
             </TableRow>
           </TableHeader>
           <TableBody>
-            {items.map((c, i) => (
-              <ColaboradorRow
-                key={c.id}
-                index={i}
-                className="hover:bg-muted/40 border-border/10 last:border-0 cursor-pointer group"
-                onClick={() => navigate(`/colaboradores/${c.id}`)}
-              >
-                <TableCell className="py-2.5 pl-6">
-                  <div className="flex items-center gap-3">
-                    <UserAvatar
-                      name={c.nome_completo}
-                      imageUrl={c.foto_url}
-                      size="sm"
-                      className="rounded-xl shadow-xs"
-                    />
-                    <div className="min-w-0">
-                      <p className="font-display font-medium text-sm leading-tight truncate group-hover:text-primary transition-colors">
-                        {c.nome_completo}
-                      </p>
-                      <p className="text-xs text-muted-foreground font-body mt-0.5 truncate">
-                        {c.email ? pii.email(c.email) : 'Sem e-mail cadastrado'}
-                      </p>
+            {items.map((c, i) => {
+              // `historicoPorId === undefined` = consulta ainda não respondeu;
+              // o botão fica desabilitado até haver resposta (falha fechada).
+              const motivos = historicoPorId?.[c.id];
+              const historicoConferido = historicoPorId !== undefined;
+              const rotuloExcluir = motivos?.length
+                ? `Excluir ${c.nome_completo} (bloqueado por histórico)`
+                : `Excluir ${c.nome_completo}`;
+              return (
+                <ColaboradorRow
+                  key={c.id}
+                  index={i}
+                  className="hover:bg-muted/40 border-border/10 last:border-0 cursor-pointer group"
+                  onClick={() => navigate(`/colaboradores/${c.id}`)}
+                >
+                  <TableCell className="py-2.5 pl-6">
+                    <div className="flex items-center gap-3">
+                      <UserAvatar
+                        name={c.nome_completo}
+                        imageUrl={c.foto_url}
+                        size="sm"
+                        className="rounded-xl shadow-xs"
+                      />
+                      <div className="min-w-0">
+                        <p className="font-display font-medium text-sm leading-tight truncate group-hover:text-primary transition-colors">
+                          {c.nome_completo}
+                        </p>
+                        <p className="text-xs text-muted-foreground font-body mt-0.5 truncate">
+                          {c.email ? pii.email(c.email) : 'Sem e-mail cadastrado'}
+                        </p>
+                      </div>
                     </div>
-                  </div>
-                </TableCell>
-                <TableCell className="hidden sm:table-cell py-2.5 text-center">
-                  <div className="flex flex-col items-center">
-                    <span className="font-body text-xs text-foreground">CPF: {c.cpf ? pii.cpf(c.cpf) : '—'}</span>
-                    <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">
-                      MAT: {c.matricula || 'N/A'}
-                    </span>
-                  </div>
-                </TableCell>
-                <TableCell className="hidden md:table-cell py-2.5 text-center">
-                  <div className="flex flex-col items-center">
-                    <span className="font-body font-medium text-sm">{c.cargo}</span>
-                    <span className="text-[10px] text-primary font-medium uppercase tracking-wider">
-                      {c.departamento}
-                    </span>
-                  </div>
-                </TableCell>
-                <TableCell className="hidden lg:table-cell py-2.5 text-center">
-                  <div className="flex flex-col items-center gap-0.5">
-                    <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">
-                      Admissão
-                    </span>
-                    <div className="flex items-center justify-center gap-1.5">
-                      <span className="font-body text-xs">{formatAdmissao(c.data_admissao)}</span>
-                      {(passagensPorId?.[c.id]?.quantidadePassagens ?? 0) >= 2 && (
-                        <Badge variant="secondary" className="text-[9px] px-1.5 py-0 h-4 font-normal">
-                          {passagensPorId![c.id].quantidadePassagens}ª passagem
-                        </Badge>
+                  </TableCell>
+                  <TableCell className="hidden sm:table-cell py-2.5 text-center">
+                    <div className="flex flex-col items-center">
+                      <span className="font-body text-xs text-foreground">CPF: {c.cpf ? pii.cpf(c.cpf) : '—'}</span>
+                      <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">
+                        MAT: {c.matricula || 'N/A'}
+                      </span>
+                    </div>
+                  </TableCell>
+                  <TableCell className="hidden md:table-cell py-2.5 text-center">
+                    <div className="flex flex-col items-center">
+                      <span className="font-body font-medium text-sm">{c.cargo}</span>
+                      <span className="text-[10px] text-primary font-medium uppercase tracking-wider">
+                        {c.departamento}
+                      </span>
+                    </div>
+                  </TableCell>
+                  <TableCell className="hidden lg:table-cell py-2.5 text-center">
+                    <div className="flex flex-col items-center gap-0.5">
+                      <span className="text-[10px] text-muted-foreground font-medium uppercase tracking-wider">
+                        Admissão
+                      </span>
+                      <div className="flex items-center justify-center gap-1.5">
+                        <span className="font-body text-xs">{formatAdmissao(c.data_admissao)}</span>
+                        {(passagensPorId?.[c.id]?.quantidadePassagens ?? 0) >= 2 && (
+                          <Badge variant="secondary" className="text-[9px] px-1.5 py-0 h-4 font-normal">
+                            {passagensPorId![c.id].quantidadePassagens}ª passagem
+                          </Badge>
+                        )}
+                      </div>
+                    </div>
+                  </TableCell>
+                  <TableCell className="py-2.5 text-center">
+                    <div className="flex justify-center">
+                      <ColaboradorStatus status={c.status} />
+                    </div>
+                  </TableCell>
+                  <TableCell className="py-2.5 text-center">
+                    <div className="flex justify-center gap-1 opacity-40 group-hover:opacity-100 transition-opacity">
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            aria-label="Visualizar"
+                            className="h-8 w-8 rounded-lg hover:bg-info/10 text-info"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              navigate(`/colaboradores/${c.id}`);
+                            }}
+                          >
+                            <Eye className="h-4 w-4" />
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>Ver Perfil</TooltipContent>
+                      </Tooltip>
+                      <Tooltip>
+                        <TooltipTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            aria-label="Editar"
+                            className="h-8 w-8 rounded-lg hover:bg-primary/10 text-primary"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              navigate(`/colaboradores/editar/${c.id}`);
+                            }}
+                          >
+                            <Edit className="h-4 w-4" />
+                          </Button>
+                        </TooltipTrigger>
+                        <TooltipContent>Editar</TooltipContent>
+                      </Tooltip>
+                      {podeExcluir && (
+                        <Tooltip>
+                          <TooltipTrigger asChild>
+                            <span>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                aria-label={rotuloExcluir}
+                                className="h-8 w-8 rounded-lg hover:bg-destructive/10 text-destructive"
+                                disabled={!historicoConferido || (motivos?.length ?? 0) > 0 || excluindoId === c.id}
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  onExcluir?.(c);
+                                }}
+                              >
+                                {excluindoId === c.id ? <Spinner /> : <Trash2 className="h-4 w-4" />}
+                              </Button>
+                            </span>
+                          </TooltipTrigger>
+                          <TooltipContent>
+                            {!historicoConferido
+                              ? 'Conferindo histórico…'
+                              : motivos?.length
+                                ? `Não pode apagar: tem ${motivos.join(', ')}`
+                                : 'Excluir cadastro'}
+                          </TooltipContent>
+                        </Tooltip>
                       )}
                     </div>
-                  </div>
-                </TableCell>
-                <TableCell className="py-2.5 text-center">
-                  <div className="flex justify-center">
-                    <ColaboradorStatus status={c.status} />
-                  </div>
-                </TableCell>
-                <TableCell className="py-2.5 text-center">
-                  <div className="flex justify-center gap-1 opacity-40 group-hover:opacity-100 transition-opacity">
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label="Visualizar"
-                          className="h-8 w-8 rounded-lg hover:bg-info/10 text-info"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            navigate(`/colaboradores/${c.id}`);
-                          }}
-                        >
-                          <Eye className="h-4 w-4" />
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent>Ver Perfil</TooltipContent>
-                    </Tooltip>
-                    <Tooltip>
-                      <TooltipTrigger asChild>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label="Editar"
-                          className="h-8 w-8 rounded-lg hover:bg-primary/10 text-primary"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            navigate(`/colaboradores/editar/${c.id}`);
-                          }}
-                        >
-                          <Edit className="h-4 w-4" />
-                        </Button>
-                      </TooltipTrigger>
-                      <TooltipContent>Editar</TooltipContent>
-                    </Tooltip>
-                  </div>
-                </TableCell>
-              </ColaboradorRow>
-            ))}
+                  </TableCell>
+                </ColaboradorRow>
+              );
+            })}
           </TableBody>
         </Table>
       </TooltipProvider>

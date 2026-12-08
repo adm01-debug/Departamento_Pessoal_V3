@@ -2,6 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import type { ComponentProps, ElementType, ReactNode } from 'react';
 import { render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import ColaboradoresPage from '@/pages/ColaboradoresPage';
 
 // PARTE 2B: MOCK_MODE foi removido de ColaboradoresPage.tsx — a página agora
@@ -61,6 +62,15 @@ vi.mock('@/hooks/usePDFExport', () => ({
 
 vi.mock('@/hooks/useVinculos', () => ({
   useVinculosResumo: () => ({ data: {} }),
+}));
+
+// Etapa 171: a página passou a checar `isAdmin` (só admin apaga cadastro) e a
+// consultar dependências antes de liberar a exclusão.
+vi.mock('@/hooks/useAuth', () => ({
+  useAuth: () => ({ isAdmin: true }),
+}));
+vi.mock('@/services/colaboradorService', () => ({
+  colaboradorService: { contarHistorico: vi.fn(async () => ({})) },
 }));
 
 // PageLayout/PageTitle puxam Helmet/Breadcrumbs/Tooltip — shells mínimos
@@ -124,10 +134,13 @@ function buildDefault() {
 }
 
 function renderPage() {
+  const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   return render(
-    <MemoryRouter>
-      <ColaboradoresPage />
-    </MemoryRouter>
+    <QueryClientProvider client={qc}>
+      <MemoryRouter>
+        <ColaboradoresPage />
+      </MemoryRouter>
+    </QueryClientProvider>
   );
 }
 
