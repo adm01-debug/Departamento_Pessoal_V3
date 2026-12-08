@@ -21,6 +21,7 @@
  * P3-057: Integração com v_login_anomalies para alertas de segurança.
  */
 import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+import { escapeHtml } from '../_shared/escape.ts';
 import { createClient } from "npm:@supabase/supabase-js@2.112.4";
 import { verifyCsrf } from "../_shared/csrf.ts";
 import { captureException } from "../_shared/sentry.ts";
@@ -35,20 +36,12 @@ import { requireRh } from "../_shared/authz.ts";
 import { resendDeliveryId } from "../_shared/resendDelivery.ts";
 import { emailsEntregaveis } from "../_shared/outboundDelivery.ts";
 import { checkRateLimit, rateLimitResponse } from "../_shared/rateLimit.ts";
+import { escapeHtml } from "../_shared/escape.ts";
 import {
   ALERT_EMAIL_UNAVAILABLE_MESSAGE,
   alertDeliveryHttpStatus,
   type AlertEmailDeliveryStatus,
 } from "./deliveryStatus.ts";
-
-function escapeHtml(value: unknown): string {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
 
 serve(async (req: Request): Promise<Response> => {
   const preflight = handlePreflight(req);

@@ -378,6 +378,7 @@ export default function ContratosGeradosPage() {
                         </TableCell>
                         <TableCell className="text-right whitespace-nowrap">
                           <Button
+                            aria-label="Ver histórico de eventos"
                             size="icon"
                             variant="ghost"
                             title="Ver histórico de eventos"
@@ -387,6 +388,7 @@ export default function ContratosGeradosPage() {
                           </Button>
                           {c.storage_path && (
                             <Button
+                              aria-label="Baixar PDF"
                               size="icon"
                               variant="ghost"
                               title="Baixar PDF"
@@ -397,6 +399,7 @@ export default function ContratosGeradosPage() {
                           )}
                           {(c.status === 'gerado' || c.status === 'enviado') && (
                             <Button
+                              aria-label="Gerar ou reenviar link de assinatura"
                               size="icon"
                               variant="ghost"
                               title="Gerar/reenviar link de assinatura"
@@ -408,6 +411,7 @@ export default function ContratosGeradosPage() {
                           {c.status === 'assinado' && c.sha256 && (
                             <>
                               <Button
+                                aria-label="Copiar link de verificação"
                                 size="icon"
                                 variant="ghost"
                                 title="Copiar link de verificação"
@@ -415,7 +419,13 @@ export default function ContratosGeradosPage() {
                               >
                                 <Copy className="h-4 w-4" />
                               </Button>
-                              <Button size="icon" variant="ghost" title="Abrir portal público" asChild>
+                              <Button
+                                aria-label="Abrir portal público"
+                                size="icon"
+                                variant="ghost"
+                                title="Abrir portal público"
+                                asChild
+                              >
                                 <a href={`/verificar-contrato/${c.sha256}`} target="_blank" rel="noopener noreferrer">
                                   <ExternalLink className="h-4 w-4" />
                                 </a>

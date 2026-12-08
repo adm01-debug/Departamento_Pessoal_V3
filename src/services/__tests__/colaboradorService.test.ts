@@ -309,11 +309,84 @@ describe('colaboradorService.list', () => {
     expect(result).toEqual(records);
   });
 
-  it('uses pageSize 1000 to load all records', async () => {
-    const { rangeFn } = setupListarChain([], 0);
-    await colaboradorService.list('emp-1');
-    // pageSize 1000 → range(0, 999)
-    expect(rangeFn).toHaveBeenCalledWith(0, 999);
+  // `BaseService.listar` corta pageSize em 100, então `list()` precisa paginar.
+  it('pagina ate o fim em vez de devolver so a primeira pagina', async () => {
+    const pagina1 = Array.from({ length: 100 }, (_, i) => ({ id: `c${i}` }));
+    const pagina2 = Array.from({ length: 50 }, (_, i) => ({ id: `c${100 + i}` }));
+    const rangeFn = vi
+      .fn()
+      .mockResolvedValueOnce({ data: pagina1, count: 150, error: null })
+      .mockResolvedValueOnce({ data: pagina2, count: 150, error: null });
+    const orderFn = vi.fn().mockReturnValue({ range: rangeFn });
+    mockFrom.mockReturnValue({ select: vi.fn().mockReturnValue({ order: orderFn }) });
+
+    const result = await colaboradorService.list('emp-1');
+
+    expect(result).toHaveLength(150);
+    expect(result[149]).toEqual({ id: 'c149' });
+    expect(rangeFn).toHaveBeenCalledWith(0, 99);
+    expect(rangeFn).toHaveBeenCalledWith(100, 199);
+  });
+
+  it('repassa a busca ao banco para nao baixar a empresa inteira', async () => {
+    const { eqFn, orFn } = setupListarChain([], 0);
+    await colaboradorService.list('emp-1', false, 'ana');
+    expect(eqFn).toHaveBeenCalledWith('empresa_id', 'emp-1');
+    expect(orFn).toHaveBeenCalledWith(expect.stringContaining('ana'));
+  });
+});
+
+// HK-14: antes o 1.001 não aparecia em nenhum seletor e ninguém via erro.
+describe('colaboradorService.list — paginação até o fim', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+  });
+
+  /** Simula o PostgREST: `range` devolve até o tamanho da página e `count` é o total. */
+  function paginasDe(total: number) {
+    const ranges: Array<[number, number]> = [];
+    mockFrom.mockImplementation(() => {
+      const chain: Record<string, unknown> = {};
+      const rangeFn = vi.fn((from: number, to: number) => {
+        ranges.push([from, to]);
+        const tamanho = to - from + 1;
+        const linhas = Math.max(0, Math.min(tamanho, total - from));
+        const data = Array.from({ length: linhas }, (_, i) => ({ id: `c${from + i}` }));
+        return Promise.resolve({ data, count: total, error: null });
+      });
+      const orderFn = vi.fn().mockReturnValue({ range: rangeFn });
+      chain.order = orderFn;
+      chain.eq = vi.fn().mockReturnValue(chain);
+      chain.or = vi.fn().mockReturnValue(chain);
+      return { select: vi.fn().mockReturnValue(chain) };
+    });
+    return ranges;
+  }
+
+  it('junta as páginas em vez de parar na primeira', async () => {
+    const ranges = paginasDe(237);
+    const result = await colaboradorService.list('emp-1');
+    expect(result).toHaveLength(237);
+    expect(result[236]).toEqual({ id: 'c236' });
+    expect(ranges).toEqual([
+      [0, 99],
+      [100, 199],
+      [200, 299],
+    ]);
+  });
+
+  it('para na primeira página curta', async () => {
+    const ranges = paginasDe(12);
+    const result = await colaboradorService.list('emp-1');
+    expect(result).toHaveLength(12);
+    expect(ranges).toHaveLength(1);
+  });
+
+  it('repassa a busca ao banco em vez de baixar tudo', async () => {
+    const { orFn } = setupListarChain([], 0);
+    await colaboradorService.list('emp-1', false, 'maria');
+    expect(orFn).toHaveBeenCalledTimes(1);
+    expect(String(orFn.mock.calls[0][0])).toContain('maria');
   });
 });
 

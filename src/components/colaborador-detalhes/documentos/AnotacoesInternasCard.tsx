@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { motion } from 'framer-motion';
 import { NotebookText, ChevronRight, Plus } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -34,6 +34,10 @@ const TIPOS = [
  * Pendências) com TODAS as anotações e conteúdo completo — sem dado
  * fictício: se não houver anotações, mostra o mesmo estado vazio da aba. */
 export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string }) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+
   const [dialogOpen, setDialogOpen] = useState(false);
   const [formOpen, setFormOpen] = useState(false);
   const [form, setForm] = useState({ titulo: '', tipo: 'geral', conteudo: '' });
@@ -103,17 +107,18 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
           emptyMessage=""
           items={[
             <div key="titulo" className="space-y-1">
-              <Label>Título *</Label>
+              <Label htmlFor={idCampo1}>Título *</Label>
               <Input
                 placeholder="Ex: Feedback de desempenho"
                 value={form.titulo}
                 onChange={(e) => setForm((f) => ({ ...f, titulo: e.target.value }))}
+                id={idCampo1}
               />
             </div>,
             <div key="tipo" className="space-y-1">
-              <Label>Classificação</Label>
+              <Label htmlFor={idCampo2}>Classificação</Label>
               <Select value={form.tipo} onValueChange={(v) => setForm((f) => ({ ...f, tipo: v }))}>
-                <SelectTrigger>
+                <SelectTrigger id={idCampo2}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -126,12 +131,13 @@ export function AnotacoesInternasCard({ colaboradorId }: { colaboradorId: string
               </Select>
             </div>,
             <div key="conteudo" className="space-y-1">
-              <Label>Anotação</Label>
+              <Label htmlFor={idCampo3}>Anotação</Label>
               <Textarea
                 rows={4}
                 placeholder="Descreva a observação..."
                 value={form.conteudo}
                 onChange={(e) => setForm((f) => ({ ...f, conteudo: e.target.value }))}
+                id={idCampo3}
               />
             </div>,
             <div key="salvar" className="flex justify-end pt-1">

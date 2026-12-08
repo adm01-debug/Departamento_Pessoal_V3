@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-  maskCPF,
+  formatarCpfDigitacao,
   maskCNPJ,
   maskPhone,
   maskCEP,
@@ -18,22 +18,22 @@ import {
   validateCNH,
 } from '../masks';
 
-describe('maskCPF', () => {
+describe('formatarCpfDigitacao', () => {
   it('formats 11 digits as 000.000.000-00', () => {
-    expect(maskCPF('11144477735')).toBe('111.444.777-35');
+    expect(formatarCpfDigitacao('11144477735')).toBe('111.444.777-35');
   });
 
   it('strips non-digits before formatting', () => {
-    expect(maskCPF('111.444.777-35')).toBe('111.444.777-35');
+    expect(formatarCpfDigitacao('111.444.777-35')).toBe('111.444.777-35');
   });
 
   it('slices at 14 characters', () => {
-    expect(maskCPF('111444777351234')).toBe('111.444.777-35');
+    expect(formatarCpfDigitacao('111444777351234')).toBe('111.444.777-35');
   });
 
   it('handles partial input', () => {
-    expect(maskCPF('111')).toBe('111');
-    expect(maskCPF('1114')).toBe('111.4');
+    expect(formatarCpfDigitacao('111')).toBe('111');
+    expect(formatarCpfDigitacao('1114')).toBe('111.4');
   });
 });
 

@@ -1,14 +1,22 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 // P5-088: E2E — eSocial compliance
-// Cobertura: dashboard esocial, eventos S-1200/S-1210, envio, retry
+// Cobertura: dashboard, filtro de status, timeline e reenvio de evento com erro.
+// Cada teste tem asserção de efeito: onde falta o dado, o teste é SKIPPED com motivo —
+// nunca mais aprovado por `if (isVisible)` + catch vazio no fim do expect.
+
+/** Linhas de evento: cada linha tem um checkbox próprio, além do "Selecionar Todos". */
+const contarLinhas = async (page: Page) => Math.max(0, (await page.getByRole('checkbox').count()) - 1);
+
+const semEventos = async (page: Page) => page.getByText(/nenhum evento registrado/i).isVisible();
 
 test.describe('Módulo eSocial', () => {
-  test('renderiza dashboard esocial com contadores de status', async ({ page }) => {
+  test.beforeEach(async ({ page }) => {
     await page.goto('/esocial');
-    // Página tem "Central eSocial" (h1) + "Eventos eSocial" (h3) — primeira ocorrência.
     await expect(page.getByRole('heading', { name: /esocial/i }).first()).toBeVisible({ timeout: 10_000 });
+  });
 
+  test('renderiza dashboard esocial com contadores de status', async ({ page }) => {
     // O rótulo "Enviados" (<p>) é estático — visível já durante o loading.
     // O valor do contador só existe quando o Skeleton resolve (.text-3xl) —
     // assim verificamos a contagem de fato, não o placeholder.
@@ -18,44 +26,59 @@ test.describe('Módulo eSocial', () => {
       .locator('.text-3xl')
       .first();
     await expect(sentCounter).toBeVisible({ timeout: 8_000 });
+    await expect(sentCounter).toHaveText(/^\d+$/);
   });
 
-  test('filtra eventos por tipo (S-1200, S-1210, etc.)', async ({ page }) => {
-    await page.goto('/esocial');
-    const filterSelect = page.getByLabel(/evento|tipo/i).or(page.getByPlaceholder(/selecione/i));
-    if (await filterSelect.isVisible()) {
-      await filterSelect.click();
-      const option = page.getByRole('option', { name: /S-1200/i }).first();
-      if (await option.isVisible()) {
-        await option.click();
-        await page.waitForLoadState('networkidle');
-      }
-    }
+  test('filtra eventos por status', async ({ page }) => {
+    if (await semEventos(page)) test.skip(true, 'empresa sem eventos eSocial — nada a filtrar');
+    const total = await contarLinhas(page);
+    test.skip(total === 0, 'empresa sem eventos eSocial — nada a filtrar');
+
+    await page
+      .getByRole('combobox')
+      .filter({ hasText: /status/i })
+      .click();
+    await page.getByRole('option', { name: /com erro/i }).click();
+    await page.waitForLoadState('networkidle');
+
+    const filtradas = await contarLinhas(page);
+    // Filtro nunca aumenta a lista.
+    expect(filtradas, 'o filtro de status devolveu mais linhas que o total').toBeLessThanOrEqual(total);
+    // E toda linha visível tem de pertencer ao status escolhido. O botão "Reenviar"
+    // só existe para `status === 'erro'` (ESocialPage), então a contagem dele é a
+    // prova de que a lista foi filtrada de fato — status mistos reprovam aqui.
+    const reenviarVisiveis = await page.getByRole('button', { name: /reenviar/i }).count();
+    expect(reenviarVisiveis, 'há linha sem o status escolhido na lista filtrada').toBe(filtradas);
   });
 
   test('exibe linha do tempo de envio (timeline)', async ({ page }) => {
-    await page.goto('/esocial');
-    const timeline = page.locator('[class*="timeline"], [class*="historico"], [data-testid="timeline"]').first();
-    await expect(timeline)
-      .toBeVisible({ timeout: 8_000 })
-      .catch(() => {
-        // Timeline pode não existir em todos os statuses
-      });
+    // A timeline mora na aba "Timeline" — na aba default (Eventos) o seletor
+    // antigo nunca existia e o teste passava sem olhar nada.
+    await page.getByRole('tab', { name: /timeline/i }).click();
+    await expect(page.getByText(/histórico de eventos & transmissões/i)).toBeVisible({ timeout: 8_000 });
+    await expect(page.getByText(/rastreabilidade completa/i)).toBeVisible();
   });
 
   test('retry de evento com erro — fluxo completo', async ({ page }) => {
     await page.goto('/esocial?status=erro');
-    const retryButton = page.getByRole('button', { name: /retry|reenviar|reprocessar/i }).first();
-    if (await retryButton.isVisible()) {
-      await retryButton.click();
-      // Deve aparecer toast de sucesso ou loading
-      const toast = page.locator('[class*="toast"], [role="status"]').first();
-      await expect(toast)
-        .toBeVisible({ timeout: 8_000 })
-        .catch(() => {
-          // Toast pode não aparecer em todas as implementações
-        });
-    }
+    await page
+      .getByRole('combobox')
+      .filter({ hasText: /status/i })
+      .click();
+    await page.getByRole('option', { name: /com erro/i }).click();
+    await page.waitForLoadState('networkidle');
+
+    const reenviar = page.getByRole('button', { name: /reenviar/i }).first();
+    test.skip(!(await reenviar.isVisible()), 'nenhum evento com erro nesta empresa — nada a reenviar');
+    await expect(page.getByRole('button', { name: /reenviar/i }).first()).toBeEnabled({ timeout: 8_000 });
+    await page
+      .getByRole('button', { name: /reenviar/i })
+      .first()
+      .click();
+    // O hook useESocial sempre mostra toast (sucesso, simulação repetida ou erro).
+    await expect(page.locator('[data-sonner-toast]').first()).toContainText(/reenviad|simulaç|erro/i, {
+      timeout: 15_000,
+    });
   });
 
   test('proteção: rota esocial requer autenticação', async ({ page, context }) => {
@@ -63,7 +86,6 @@ test.describe('Módulo eSocial', () => {
     // sessão sb-* no MESMO contexto. Um browser.newContext() paralelo fica
     // preso no spinner de auth-init (contenção de navigator.locks do
     // supabase-js entre contextos da mesma origem).
-    await page.goto('/esocial');
     await context.clearCookies();
     await page.evaluate(() => {
       Object.keys(localStorage)

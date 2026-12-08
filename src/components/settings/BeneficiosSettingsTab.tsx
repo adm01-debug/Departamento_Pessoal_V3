@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -12,23 +12,17 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from '@/components/ui/alert-dialog';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { beneficioSchema } from '@/schemas/beneficio';
 import { useEmpresas } from '@/hooks/useEmpresas';
 
 export function BeneficiosSettingsTab() {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+
   const qc = useQueryClient();
   const { empresaAtual } = useEmpresas();
   const [openNew, setOpenNew] = useState(false);
@@ -153,28 +147,31 @@ export function BeneficiosSettingsTab() {
                 </DialogHeader>
                 <div className="space-y-4">
                   <div className="space-y-2">
-                    <Label>Nome do Plano</Label>
+                    <Label htmlFor={idCampo1}>Nome do Plano</Label>
                     <Input
                       value={form.nome}
                       onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
                       placeholder="E: VR Master"
+                      id={idCampo1}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Tipo</Label>
+                    <Label htmlFor={idCampo2}>Tipo</Label>
                     <Input
                       value={form.tipo}
                       onChange={(e) => setForm((p) => ({ ...p, tipo: e.target.value }))}
                       placeholder="E: Alimentação"
+                      id={idCampo2}
                     />
                   </div>
                   <div className="space-y-2">
-                    <Label>Valor Mensal (R$)</Label>
+                    <Label htmlFor={idCampo3}>Valor Mensal (R$)</Label>
                     <Input
                       type="number"
                       value={form.valor}
                       onChange={(e) => setForm((p) => ({ ...p, valor: e.target.value }))}
                       placeholder="0.00"
+                      id={idCampo3}
                     />
                   </div>
                   <Button
@@ -226,7 +223,7 @@ export function BeneficiosSettingsTab() {
                           <Button
                             variant="ghost"
                             size="icon"
-                            aria-label="Excluir"
+                            aria-label={`Excluir plano ${regra.nome}`}
                             className="h-8 w-8 rounded-xl"
                             disabled
                           >
@@ -234,38 +231,23 @@ export function BeneficiosSettingsTab() {
                           </Button>
                         </span>
                       ) : (
-                        <AlertDialog>
-                          <AlertDialogTrigger asChild>
+                        <ConfirmDialog
+                          trigger={
                             <Button
                               variant="ghost"
                               size="icon"
-                              aria-label="Excluir"
+                              aria-label={`Excluir plano ${regra.nome}`}
                               className="h-8 w-8 rounded-xl"
                               disabled={excluir.isPending}
                             >
                               <Trash2 className="h-4 w-4 text-destructive" />
                             </Button>
-                          </AlertDialogTrigger>
-                          <AlertDialogContent>
-                            <AlertDialogHeader>
-                              <AlertDialogTitle>Excluir o plano {regra.nome}?</AlertDialogTitle>
-                              <AlertDialogDescription>
-                                Esta ação não pode ser desfeita. Os vínculos de colaboradores e dependentes com este
-                                plano, as regras de elegibilidade, as movimentações e os arquivos dele também serão
-                                apagados. Para apenas suspender o plano, use a chave de status.
-                              </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                              <AlertDialogCancel>Cancelar</AlertDialogCancel>
-                              <AlertDialogAction
-                                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-                                onClick={() => excluir.mutate(regra.id)}
-                              >
-                                Excluir
-                              </AlertDialogAction>
-                            </AlertDialogFooter>
-                          </AlertDialogContent>
-                        </AlertDialog>
+                          }
+                          titulo={`Excluir o plano ${regra.nome}?`}
+                          descricao="Os vínculos de colaboradores e dependentes com este plano, as regras de elegibilidade, as movimentações e os arquivos dele também serão apagados, sem volta. Para apenas suspender o plano, use a chave de status."
+                          onConfirm={() => excluir.mutate(regra.id)}
+                          pendente={excluir.isPending}
+                        />
                       )}
                     </TableCell>
                   </TableRow>

@@ -337,3 +337,64 @@ describe('turnoService.atualizarEscala', () => {
     await expect(turnoService.atualizarEscala('e1', { turno_id: 't2' }, '')).rejects.toThrow('empresa_id obrigatório');
   });
 });
+
+describe('turnoService.listarEquipe (edge-funct-0139)', () => {
+  it('pagina por range em vez de cortar a equipe em 1000', async () => {
+    const pagina1 = Array.from({ length: 1000 }, (_, i) => ({
+      id: `c${i}`,
+      nome_completo: `Colaborador ${i}`,
+      departamento: 'Geral',
+    }));
+    const pagina2 = [
+      { id: 'c1000', nome_completo: 'Último', departamento: 'Geral' },
+      { id: 'c1001', nome_completo: 'Penúltimo', departamento: 'Geral' },
+    ];
+    const ranges: Array<[number, number]> = [];
+    let chamada = 0;
+    const chain: Record<string, unknown> = {};
+    chain.eq = vi.fn().mockReturnValue(chain);
+    chain.order = vi.fn().mockReturnValue(chain);
+    chain.range = vi.fn((de: number, ate: number) => {
+      ranges.push([de, ate]);
+      const data = chamada === 0 ? pagina1 : pagina2;
+      chamada += 1;
+      const resp = { data, error: null };
+      const thenable: Record<string, unknown> = {
+        then: (fn: (v?: unknown) => unknown) => Promise.resolve(resp).then(fn),
+        catch: (fn: (v?: unknown) => unknown) => Promise.resolve(resp).catch(fn),
+        finally: (fn: (v?: unknown) => unknown) => Promise.resolve(resp).finally(fn),
+      };
+      return thenable;
+    });
+    const selectFn = vi.fn().mockReturnValue(chain);
+    mockFrom.mockReturnValue({ select: selectFn });
+
+    const equipe = await turnoService.listarEquipe(EMPRESA_ID);
+
+    expect(ranges).toEqual([
+      [0, 999],
+      [1000, 1999],
+    ]);
+    // Nenhum colaborador da segunda página é perdido.
+    expect(equipe).toHaveLength(1002);
+  });
+
+  it('para na primeira página incompleta', async () => {
+    const ranges: Array<[number, number]> = [];
+    const resp = { data: [{ id: 'c1' }], error: null };
+    const chain: Record<string, unknown> = {};
+    chain.eq = vi.fn().mockReturnValue(chain);
+    chain.order = vi.fn().mockReturnValue(chain);
+    chain.range = vi.fn((de: number, ate: number) => {
+      ranges.push([de, ate]);
+      return {
+        then: (fn: (v?: unknown) => unknown) => Promise.resolve(resp).then(fn),
+      };
+    });
+    mockFrom.mockReturnValue({ select: vi.fn().mockReturnValue(chain) });
+
+    const equipe = await turnoService.listarEquipe(EMPRESA_ID);
+    expect(ranges).toEqual([[0, 999]]);
+    expect(equipe).toHaveLength(1);
+  });
+});

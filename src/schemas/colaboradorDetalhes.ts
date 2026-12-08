@@ -92,15 +92,48 @@ export const deficienciaSchema = z.object({
   observacoes: z.string().max(1000).nullable().optional(),
 });
 
-export const periodoExperienciaSchema = z.object({
-  colaborador_id: uuid,
-  data_inicio: dataISO,
-  primeira_etapa_fim: dataISO.nullable().optional(),
-  segunda_etapa_fim: dataISO.nullable().optional(),
-  dias_total: z.number().int().min(1).max(365).nullable().optional(),
-  tipo: z.string().max(50).nullable().optional(),
-  status: z.string().max(50).nullable().optional(),
-});
+/**
+ * admissao-o-0002: regras do contrato de experiência.
+ * - art. 445 da CLT: o contrato a prazo não pode passar de 90 dias somados.
+ * - art. 451 da CLT: só cabe uma prorrogação — logo, no máximo duas etapas.
+ * O limite de 365 dias que existia aqui aceitava contrato de experiência de um
+ * ano, que é nulo como "a prazo" e vira contrato por prazo indeterminado.
+ */
+export const LIMITE_DIAS_EXPERIENCIA = 90;
+
+export const periodoExperienciaSchema = z
+  .object({
+    colaborador_id: uuid,
+    data_inicio: dataISO,
+    primeira_etapa_fim: dataISO.nullable().optional(),
+    segunda_etapa_fim: dataISO.nullable().optional(),
+    dias_total: z.number().int().min(1).nullable().optional(),
+    tipo: z.string().max(50).nullable().optional(),
+    status: z.string().max(50).nullable().optional(),
+  })
+  .superRefine((d, ctx) => {
+    if (d.dias_total != null && d.dias_total > LIMITE_DIAS_EXPERIENCIA) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['dias_total'],
+        message: `Contrato de experiência não pode passar de ${LIMITE_DIAS_EXPERIENCIA} dias (art. 445 da CLT)`,
+      });
+    }
+    if (d.primeira_etapa_fim && d.data_inicio && d.primeira_etapa_fim < d.data_inicio) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['primeira_etapa_fim'],
+        message: 'O fim da primeira etapa não pode ser anterior ao início',
+      });
+    }
+    if (d.segunda_etapa_fim && d.primeira_etapa_fim && d.segunda_etapa_fim < d.primeira_etapa_fim) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ['segunda_etapa_fim'],
+        message: 'A prorrogação não pode terminar antes do fim da primeira etapa',
+      });
+    }
+  });
 
 export const anotacaoSchema = z.object({
   colaborador_id: uuid,

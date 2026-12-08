@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -249,6 +249,7 @@ function gerarPDF(
 }
 
 export default function GeradorDocumentosPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresa();
   const pii = usePiiMask();
   const [selectedTemplate, setSelectedTemplate] = useState<string | null>(null);
@@ -387,12 +388,14 @@ export default function GeradorDocumentosPage() {
             </DialogHeader>
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label className="font-body font-medium">Colaborador</Label>
+                <Label className="font-body font-medium" htmlFor={`colaborador-${uid}`}>
+                  Colaborador
+                </Label>
                 {isLoading ? (
                   <Spinner />
                 ) : (
                   <Select value={selectedColaborador} onValueChange={setSelectedColaborador}>
-                    <SelectTrigger className="rounded-xl">
+                    <SelectTrigger className="rounded-xl" id={`colaborador-${uid}`}>
                       <SelectValue placeholder="Selecione o colaborador" />
                     </SelectTrigger>
                     <SelectContent>

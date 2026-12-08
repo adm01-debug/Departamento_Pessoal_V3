@@ -183,6 +183,49 @@ export async function concluirTarefa(tarefaId: string): Promise<void> {
 }
 
 /**
+ * CRIAR TAREFA DA JORNADA — o checklist deixa de ser fixo.
+ *
+ * As 3 tarefas que cada admissão recebe vêm do trigger
+ * `fn_create_default_onboarding_tasks` ("Configuração de E-mail", "Acessos ao
+ * Sistema", "Entrega de Kit") e NENHUMA tela podia acrescentar outra: exame
+ * admissional, crachá, treinamento obrigatório e o que mais a empresa exigir
+ * ficavam fora do sistema. Esta é a escrita que faltava.
+ *
+ * `empresa_id` não existe nesta tabela — o recorte de tenant vem da admissão
+ * (`admissao_id`), que é o que a policy `Tenant scoped onboarding tasks`
+ * confere. Por isso `admissaoId` é obrigatório aqui.
+ */
+export async function criarTarefaJornada(
+  admissaoId: string,
+  entrada: { titulo: string; descricao?: string | null; prazoDias?: number | null }
+): Promise<void> {
+  if (!admissaoId) throw new Error('admissao_id obrigatório para isolamento de tenant');
+  const titulo = entrada.titulo.trim();
+  if (!titulo) throw new Error('Informe o título da tarefa.');
+  const descricao = (entrada.descricao ?? '').trim();
+  const { error } = await supabase.from('tarefas_onboarding').insert(
+    validateTablePayload(
+      'tarefas_onboarding',
+      {
+        admissao_id: admissaoId,
+        titulo,
+        ...(descricao ? { descricao } : {}),
+        ...(entrada.prazoDias == null ? {} : { prazo_dias: entrada.prazoDias }),
+      },
+      'onboardingJornadaService:tarefas_onboarding'
+    )
+  );
+  if (error) throw error;
+}
+
+/** EXCLUIR TAREFA DA JORNADA — tarefa criada por engano ou que não se aplica. */
+export async function excluirTarefaJornada(tarefaId: string): Promise<void> {
+  if (!tarefaId) throw new Error('id da tarefa obrigatório');
+  const { error } = await supabase.from('tarefas_onboarding').delete().eq('id', tarefaId);
+  if (error) throw error;
+}
+
+/**
  * LISTAR KITS — perfis de kit DA EMPRESA. `incluirInativos` é o modo do
  * gerenciador (permite reativar); a grade pública usa só os ativos.
  *

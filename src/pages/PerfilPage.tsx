@@ -1,6 +1,6 @@
 import { PageTitle } from '@/components/PageTitle';
 import { cn } from '@/lib/utils';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef, useId } from 'react';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -46,6 +46,7 @@ import {
 } from '@/components/ui/dialog';
 
 export default function PerfilPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { user, session, isAdmin } = useAuth();
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -335,25 +336,36 @@ export default function PerfilPage() {
               {/* Form fields */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="font-body flex items-center gap-1.5">
+                  <Label className="font-body flex items-center gap-1.5" htmlFor={`perfil-nome-${uid}`}>
                     <User className="h-3.5 w-3.5" />
                     Nome
                   </Label>
-                  <Input value={nome} onChange={(e) => setNome(e.target.value)} className="rounded-xl" />
+                  <Input
+                    id={`perfil-nome-${uid}`}
+                    value={nome}
+                    onChange={(e) => setNome(e.target.value)}
+                    className="rounded-xl"
+                  />
                 </div>
                 <div className="space-y-2">
-                  <Label className="font-body flex items-center gap-1.5">
+                  <Label className="font-body flex items-center gap-1.5" htmlFor={`perfil-email-${uid}`}>
                     <Mail className="h-3.5 w-3.5" />
                     Email
                   </Label>
-                  <Input value={user?.email || ''} disabled className="rounded-xl bg-muted/30" />
+                  <Input
+                    id={`perfil-email-${uid}`}
+                    value={user?.email || ''}
+                    disabled
+                    className="rounded-xl bg-muted/30"
+                  />
                 </div>
                 <div className="space-y-2">
-                  <Label className="font-body flex items-center gap-1.5">
+                  <Label className="font-body flex items-center gap-1.5" htmlFor={`perfil-telefone-${uid}`}>
                     <Phone className="h-3.5 w-3.5" />
                     Telefone
                   </Label>
                   <Input
+                    id={`perfil-telefone-${uid}`}
                     value={telefone}
                     onChange={(e) => setTelefone(e.target.value)}
                     placeholder="(11) 99999-9999"
@@ -361,11 +373,12 @@ export default function PerfilPage() {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label className="font-body flex items-center gap-1.5">
+                  <Label className="font-body flex items-center gap-1.5" htmlFor={`perfil-cargo-${uid}`}>
                     <Briefcase className="h-3.5 w-3.5" />
                     Cargo
                   </Label>
                   <Input
+                    id={`perfil-cargo-${uid}`}
                     value={cargo}
                     onChange={(e) => setCargo(e.target.value)}
                     placeholder="E: Analista de DP"
@@ -373,11 +386,12 @@ export default function PerfilPage() {
                   />
                 </div>
                 <div className="space-y-2 sm:col-span-2">
-                  <Label className="font-body flex items-center gap-1.5">
+                  <Label className="font-body flex items-center gap-1.5" htmlFor={`perfil-departamento-${uid}`}>
                     <Building2 className="h-3.5 w-3.5" />
                     Departamento
                   </Label>
                   <Input
+                    id={`perfil-departamento-${uid}`}
                     value={departamento}
                     onChange={(e) => setDepartamento(e.target.value)}
                     placeholder="E: Recursos Humanos"

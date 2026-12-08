@@ -2,12 +2,12 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/AppSidebar.tsx e os imports de cada tela)",
   "resumo": {
-    "urls": 117,
-    "telas": 111,
+    "urls": 118,
+    "telas": 112,
     "itens_de_menu": 92,
     "urls_admin": 22,
-    "urls_publicas": 7,
-    "hooks_distintos": 171,
+    "urls_publicas": 8,
+    "hooks_distintos": 183,
     "problemas": 0
   },
   "urls": [
@@ -939,6 +939,15 @@
       "redireciona": null
     },
     {
+      "caminho": "/redefinir-senha",
+      "componente": "RedefinirSenhaPage",
+      "arquivo": "src/pages/RedefinirSenhaPage.tsx",
+      "layout": false,
+      "protegida": false,
+      "admin": false,
+      "redireciona": null
+    },
+    {
       "caminho": "/relatorios",
       "componente": "RelatoriosPage",
       "arquivo": "src/pages/RelatoriosPage.tsx",
@@ -1561,7 +1570,7 @@
           "rotulo": "Agendamento de Exames"
         }
       ],
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 25,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1596,14 +1605,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -1615,6 +1629,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -1724,7 +1739,7 @@
           "rotulo": "Clínicas Parceiras"
         }
       ],
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 25,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1759,14 +1774,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -1778,6 +1798,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -1792,6 +1813,8 @@
       ],
       "tabelas": [
         "clinicas_partners",
+        "clinicas_partners_horarios",
+        "clinicas_partners_servicos",
         "empresas",
         "v_colaboradores_pii_projetada",
         "versao_banco"
@@ -1810,7 +1833,7 @@
           "rotulo": "Diagnóstico Migração"
         }
       ],
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 25,
       "hooks": [
         {
           "nome": "useAuth",
@@ -1849,14 +1872,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -1868,6 +1896,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -1900,7 +1929,7 @@
           "rotulo": "Fichas de EPI"
         }
       ],
-      "arquivos_lidos": 16,
+      "arquivos_lidos": 19,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2004,7 +2033,7 @@
           "rotulo": "Operação (Painel)"
         }
       ],
-      "arquivos_lidos": 5,
+      "arquivos_lidos": 7,
       "hooks": [],
       "buckets": [],
       "edges": [],
@@ -2127,7 +2156,7 @@
           "rotulo": "Segurança (Alertas)"
         }
       ],
-      "arquivos_lidos": 3,
+      "arquivos_lidos": 7,
       "hooks": [],
       "buckets": [],
       "edges": [],
@@ -2135,6 +2164,7 @@
         "resolve_security_alert"
       ],
       "tabelas": [
+        "sec_policy_regressions",
         "security_alerts"
       ],
       "imports_quebrados": []
@@ -2210,7 +2240,7 @@
           "rotulo": "Admissões"
         }
       ],
-      "arquivos_lidos": 187,
+      "arquivos_lidos": 195,
       "hooks": [
         {
           "nome": "useAdmissaoWorkflow",
@@ -2284,15 +2314,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -2308,6 +2343,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -2367,6 +2403,7 @@
         "ajustes_ponto",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -2430,7 +2467,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -2452,6 +2488,7 @@
         "lancamentos_contabeis",
         "lancamentos_folha",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "log_envio_relatorios",
@@ -2474,6 +2511,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -2546,7 +2584,7 @@
           "rotulo": "Afastamentos"
         }
       ],
-      "arquivos_lidos": 47,
+      "arquivos_lidos": 51,
       "hooks": [
         {
           "nome": "useAfastamentos",
@@ -2603,14 +2641,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -2622,6 +2665,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -2655,8 +2699,13 @@
         "/assinar-contrato/:token"
       ],
       "menu": [],
-      "arquivos_lidos": 3,
-      "hooks": [],
+      "arquivos_lidos": 4,
+      "hooks": [
+        {
+          "nome": "useNoReferrer",
+          "arquivo": "src/hooks/useNoReferrer.ts"
+        }
+      ],
       "buckets": [],
       "edges": [],
       "rpcs": [
@@ -2680,7 +2729,7 @@
           "rotulo": "Assinaturas"
         }
       ],
-      "arquivos_lidos": 110,
+      "arquivos_lidos": 117,
       "hooks": [
         {
           "nome": "useAdmissaoWorkflow",
@@ -2718,15 +2767,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -2742,6 +2796,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -2797,6 +2852,7 @@
         "admissoes",
         "afastamentos",
         "ajustes_ponto",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -2864,6 +2920,7 @@
         "lancamentos_contabeis",
         "lancamentos_folha",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "log_envio_relatorios",
@@ -2884,6 +2941,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -2945,7 +3003,7 @@
           "rotulo": "Assistente IA"
         }
       ],
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 25,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2980,14 +3038,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -2999,6 +3062,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -3030,7 +3094,7 @@
           "rotulo": "Auditoria"
         }
       ],
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3073,14 +3137,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -3092,6 +3161,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -3145,7 +3215,7 @@
           "rotulo": "Avaliação & Performance"
         }
       ],
-      "arquivos_lidos": 224,
+      "arquivos_lidos": 233,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3201,15 +3271,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -3224,6 +3299,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -3278,6 +3354,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -3328,7 +3405,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -3349,6 +3425,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -3370,6 +3447,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -3417,7 +3495,7 @@
         "/backup"
       ],
       "menu": [],
-      "arquivos_lidos": 27,
+      "arquivos_lidos": 28,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3456,14 +3534,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -3475,6 +3558,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -3507,7 +3591,7 @@
           "rotulo": "Banco de Horas"
         }
       ],
-      "arquivos_lidos": 181,
+      "arquivos_lidos": 191,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3516,6 +3600,14 @@
         {
           "nome": "useBackGesture",
           "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useBancoHoras",
+          "arquivo": "src/hooks/useBancoHoras.ts"
+        },
+        {
+          "nome": "useBancoHorasConfig",
+          "arquivo": "src/hooks/index.ts"
         },
         {
           "nome": "useEmpresa",
@@ -3567,15 +3659,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -3590,6 +3687,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -3644,6 +3742,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -3694,7 +3793,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -3715,6 +3813,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -3736,6 +3835,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -3784,7 +3884,7 @@
         "/beneficios/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 33,
+      "arquivos_lidos": 34,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3827,14 +3927,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -3846,6 +3951,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -3879,7 +3985,7 @@
           "rotulo": "Benefícios"
         }
       ],
-      "arquivos_lidos": 91,
+      "arquivos_lidos": 110,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3919,15 +4025,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -3940,6 +4051,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -3982,13 +4094,19 @@
       ],
       "tabelas": [
         "afastamentos",
+        "ajustes_ponto",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
         "beneficiarios_plano",
+        "beneficiarios_seguro",
         "beneficio_movimentacoes",
         "beneficios",
         "beneficios_colaborador",
+        "beneficios_colaboradores",
+        "bitrix24_config",
+        "bitrix24_sync_logs",
         "canal_etica",
         "catalogo_cursos",
         "ciclos_avaliacao",
@@ -3996,6 +4114,7 @@
         "cnab_configuracoes",
         "cnab_itens",
         "cnab_remessas",
+        "colaborador_beneficios",
         "colaboradores",
         "competencias_config",
         "comunicados",
@@ -4009,11 +4128,17 @@
         "dependentes",
         "despesas",
         "despesas_aprovacoes_log",
+        "documento_templates",
+        "documentos_admissao",
         "documentos_afastamento",
+        "documentos_assinatura",
+        "documentos_colaborador",
         "empresas",
         "epis",
         "epis_entregas",
         "escalas_trabalho",
+        "esocial_lotes",
+        "eventos_variaveis",
         "faltas",
         "feedbacks_360",
         "feedbacks_360_aprovacoes_gestor",
@@ -4021,27 +4146,40 @@
         "feedbacks_360_validacoes_potencial",
         "ferias",
         "ferias_aprovacoes_log",
+        "ferias_solicitacoes",
         "folha_itens",
         "folhas_pagamento",
+        "historico_cargo",
         "historico_contratos",
+        "historico_ferias",
         "inscricoes_cursos",
         "jornadas",
         "jornadas_horarios",
         "lancamentos_contabeis",
+        "lancamentos_folha",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
+        "linhas_transporte",
+        "log_envio_relatorios",
         "medidas_disciplinares",
         "medidas_disciplinares_contestacao_anexos",
         "medidas_disciplinares_integracao",
         "medidas_disciplinares_workflow_log",
         "metas_okrs",
         "notificacoes",
+        "notificacoes_admissao",
+        "onboarding_colaborador",
+        "onboarding_tarefas",
+        "onboarding_template_tarefas",
+        "onboarding_templates",
         "pdi_plano_desenvolvimento",
         "periodos_aquisitivos",
         "periodos_ponto",
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -4050,16 +4188,37 @@
         "provisoes_mensais",
         "recargas_vale",
         "registros_ponto",
+        "relatorios_agendados",
+        "rubricas_folha",
+        "saved_filters",
+        "seguros_colaboradores",
         "solicitacoes_hora_extra",
         "treinamento_certificados",
         "treinamento_feedback",
         "treinamento_instancias",
+        "treinamento_participantes",
         "trilhas_aprendizado",
         "trilhas_cursos",
         "turnos",
         "v_colaboradores_pii_projetada",
         "versao_banco",
+        "vw_alertas_compensacao",
+        "vw_alertas_rh",
+        "vw_banco_horas_saldo",
+        "vw_batidas_dia",
+        "vw_batidas_resumo",
+        "vw_cadastro_incompleto",
+        "vw_colaboradores_completo",
+        "vw_dashboard_time",
+        "vw_faltas_mensal",
         "vw_feedbacks_360_versao",
+        "vw_ferias_resumo",
+        "vw_folha_ponto_mensal",
+        "vw_kpi_absenteismo",
+        "vw_kpi_beneficios_custo",
+        "vw_kpi_ponto_resumo",
+        "vw_kpi_turnover",
+        "vw_saldo_compensacao_mensal",
         "webhook_logs",
         "workflows_definicoes",
         "workflows_etapas",
@@ -4080,7 +4239,7 @@
           "rotulo": "Rescisão"
         }
       ],
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 34,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4119,14 +4278,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -4138,6 +4302,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -4177,7 +4342,7 @@
           "rotulo": "Canal Contabilidade"
         }
       ],
-      "arquivos_lidos": 161,
+      "arquivos_lidos": 169,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4230,15 +4395,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -4253,6 +4423,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -4307,6 +4478,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -4360,7 +4532,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -4381,6 +4552,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -4402,6 +4574,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -4454,7 +4627,7 @@
           "rotulo": "Canal Ética"
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 167,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4506,15 +4679,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -4529,6 +4707,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -4583,6 +4762,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -4633,7 +4813,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -4654,6 +4833,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -4675,6 +4855,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -4772,7 +4953,7 @@
           "rotulo": "Centros de Custo"
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 167,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4824,15 +5005,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -4847,6 +5033,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -4901,6 +5088,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -4951,7 +5139,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -4972,6 +5159,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -4993,6 +5181,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -5040,8 +5229,13 @@
         "/ciencia-medida/:token"
       ],
       "menu": [],
-      "arquivos_lidos": 1,
-      "hooks": [],
+      "arquivos_lidos": 2,
+      "hooks": [
+        {
+          "nome": "useNoReferrer",
+          "arquivo": "src/hooks/useNoReferrer.ts"
+        }
+      ],
       "buckets": [],
       "edges": [],
       "rpcs": [
@@ -5058,7 +5252,7 @@
         "/colaboradores/:id"
       ],
       "menu": [],
-      "arquivos_lidos": 212,
+      "arquivos_lidos": 220,
       "hooks": [
         {
           "nome": "useAfastamentosRecentes",
@@ -5402,15 +5596,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -5425,6 +5624,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -5479,6 +5679,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -5531,7 +5732,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -5552,6 +5752,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "lotacoes",
@@ -5575,6 +5776,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -5631,7 +5833,7 @@
           "rotulo": "Colaboradores"
         }
       ],
-      "arquivos_lidos": 33,
+      "arquivos_lidos": 36,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5694,7 +5896,7 @@
         "/colaboradores/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 168,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5762,15 +5964,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -5785,6 +5992,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -5840,6 +6048,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -5890,7 +6099,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -5911,6 +6119,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -5932,6 +6141,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -5984,7 +6194,7 @@
           "rotulo": "Comunicação"
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 167,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6036,15 +6246,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -6059,6 +6274,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -6113,6 +6329,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -6163,7 +6380,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -6184,6 +6400,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -6205,6 +6422,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -6257,7 +6475,7 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 184,
+      "arquivos_lidos": 194,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6296,6 +6514,10 @@
           "arquivo": "src/hooks/usePiiMask.ts"
         },
         {
+          "nome": "usePreferenciasNotificacao",
+          "arquivo": "src/hooks/usePreferenciasNotificacao.ts"
+        },
+        {
           "nome": "usePWA",
           "arquivo": "src/hooks/usePWA.ts"
         },
@@ -6325,15 +6547,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -6348,6 +6575,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -6361,6 +6589,7 @@
       "rpcs": [
         "admin_associar_usuario_empresa",
         "admin_list_user_roles",
+        "admin_remove_user_role",
         "admin_set_user_role",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
@@ -6405,6 +6634,7 @@
         "ajustes_ponto",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -6468,7 +6698,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -6491,6 +6720,7 @@
         "lancamentos_contabeis",
         "lancamentos_folha",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "log_envio_relatorios",
@@ -6515,10 +6745,12 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
         "pontos_abertos",
+        "portal_notificacoes_settings",
         "profiles",
         "prorrogacoes_afastamento",
         "provisoes_mensais",
@@ -6589,7 +6821,7 @@
           "rotulo": "Contabilidade"
         }
       ],
-      "arquivos_lidos": 90,
+      "arquivos_lidos": 97,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6629,15 +6861,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -6650,6 +6887,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -6692,6 +6930,7 @@
       ],
       "tabelas": [
         "afastamentos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -6738,6 +6977,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "medidas_disciplinares",
         "medidas_disciplinares_contestacao_anexos",
@@ -6751,6 +6991,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -6784,7 +7025,7 @@
         "/contratacao"
       ],
       "menu": [],
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 25,
       "hooks": [
         {
           "nome": "useDocumentOCR",
@@ -6840,7 +7081,7 @@
           "rotulo": "Contratos Gerados"
         }
       ],
-      "arquivos_lidos": 10,
+      "arquivos_lidos": 11,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6892,7 +7133,7 @@
           "rotulo": "Templates de Contrato"
         }
       ],
-      "arquivos_lidos": 15,
+      "arquivos_lidos": 17,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6958,7 +7199,7 @@
           "rotulo": "Controle Acesso"
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 167,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7010,15 +7251,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -7033,6 +7279,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -7087,6 +7334,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -7137,7 +7385,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -7158,6 +7405,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -7179,6 +7427,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -7231,7 +7480,7 @@
           "rotulo": "Convênios"
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 169,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7283,15 +7532,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -7306,6 +7560,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -7360,6 +7615,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -7401,6 +7657,7 @@
         "documentos_afastamento",
         "documentos_pessoais_arquivos",
         "empresas",
+        "emprestimos_consignados",
         "epis",
         "epis_entregas",
         "escalas_trabalho",
@@ -7412,7 +7669,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -7433,6 +7689,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -7454,6 +7711,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -7506,7 +7764,7 @@
           "rotulo": "Dashboard Executivo"
         }
       ],
-      "arquivos_lidos": 43,
+      "arquivos_lidos": 72,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7517,12 +7775,32 @@
           "arquivo": "src/hooks/useBackGesture.ts"
         },
         {
+          "nome": "useCargos",
+          "arquivo": "src/hooks/useCargos.ts"
+        },
+        {
+          "nome": "useColaboradores",
+          "arquivo": "src/hooks/useColaboradores.ts"
+        },
+        {
+          "nome": "useDepartamentos",
+          "arquivo": "src/hooks/useDepartamentos.ts"
+        },
+        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
         },
         {
+          "nome": "useEntradaCardConcluida",
+          "arquivo": "src/hooks/useEntradaCardConcluida.ts"
+        },
+        {
           "nome": "useExecutiveKPIs",
           "arquivo": "src/hooks/useExecutiveDashboard.ts"
+        },
+        {
+          "nome": "useGenericCrud",
+          "arquivo": "src/hooks/useGenericCrud.ts"
         },
         {
           "nome": "useGrupo",
@@ -7531,6 +7809,10 @@
         {
           "nome": "useMovimentoReduzido",
           "arquivo": "src/lib/motionMode.ts"
+        },
+        {
+          "nome": "useNotificacoes",
+          "arquivo": "src/hooks/useNotificacoes.ts"
         },
         {
           "nome": "useOnMount",
@@ -7553,6 +7835,10 @@
           "arquivo": "src/hooks/useRealTimeSubscription.ts"
         },
         {
+          "nome": "useResumoComplianceESocial",
+          "arquivo": "src/hooks/useResumoComplianceESocial.ts"
+        },
+        {
           "nome": "useStrategicFinancials",
           "arquivo": "src/hooks/useExecutiveDashboard.ts"
         },
@@ -7569,14 +7855,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -7588,6 +7879,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -7601,6 +7893,7 @@
         "get_security_alerts_summary",
         "listar_auditoria",
         "log_frontend_error",
+        "record_pii_access",
         "registrar_auditoria",
         "set_own_default_empresa"
       ],
@@ -7609,13 +7902,16 @@
         "conformidade_ponto_logs",
         "desligamentos",
         "empresas",
+        "esocial_eventos",
         "ferias",
         "folha_itens",
         "folhas_pagamento",
         "notificacoes",
         "pendencias",
+        "periodos_aquisitivos",
         "personnel_budget",
         "solicitacoes_ajuste_ponto",
+        "times",
         "v_colaboradores_pii_projetada",
         "versao_banco",
         "vw_kpi_absenteismo"
@@ -7634,7 +7930,7 @@
           "rotulo": "Dashboard"
         }
       ],
-      "arquivos_lidos": 59,
+      "arquivos_lidos": 66,
       "hooks": [
         {
           "nome": "useAlertasPreditivos",
@@ -7653,6 +7949,10 @@
           "arquivo": "src/hooks/useEmpresas.ts"
         },
         {
+          "nome": "useEntradaCascataDashboard",
+          "arquivo": "src/components/dashboard/entradaDashboard.ts"
+        },
+        {
           "nome": "useExecutiveKPIs",
           "arquivo": "src/hooks/useExecutiveDashboard.ts"
         },
@@ -7663,6 +7963,10 @@
         {
           "nome": "useMovimentoReduzido",
           "arquivo": "src/lib/motionMode.ts"
+        },
+        {
+          "nome": "useNotificacoes",
+          "arquivo": "src/hooks/useNotificacoes.ts"
         },
         {
           "nome": "usePendencias",
@@ -7697,15 +8001,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "alertas-preditivos",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -7717,6 +8026,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -7769,6 +8079,7 @@
         "onboarding_template_tarefas",
         "onboarding_templates",
         "pendencias",
+        "periodos_aquisitivos",
         "periodos_ponto",
         "personnel_budget",
         "relatorios_agendados",
@@ -7860,7 +8171,7 @@
           "rotulo": "Descontos & Consignados"
         }
       ],
-      "arquivos_lidos": 164,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7885,6 +8196,10 @@
         {
           "nome": "useGrupo",
           "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useMargemConsignavel",
+          "arquivo": "src/components/descontos/emprestimoEdicao.tsx"
         },
         {
           "nome": "useOnMount",
@@ -7912,15 +8227,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -7935,6 +8255,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -7990,6 +8311,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -8041,7 +8363,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -8062,6 +8383,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -8083,6 +8405,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -8150,7 +8473,7 @@
           "rotulo": "Desligamentos"
         }
       ],
-      "arquivos_lidos": 60,
+      "arquivos_lidos": 62,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8201,14 +8524,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -8221,6 +8549,7 @@
         "metricas",
         "notificacao",
         "pagar-desligamento",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -8262,7 +8591,7 @@
           "rotulo": "Despesas"
         }
       ],
-      "arquivos_lidos": 160,
+      "arquivos_lidos": 169,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8314,15 +8643,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -8337,6 +8671,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -8391,6 +8726,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -8441,7 +8777,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -8462,6 +8797,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -8483,6 +8819,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -8535,7 +8872,7 @@
           "rotulo": "Documentos"
         }
       ],
-      "arquivos_lidos": 95,
+      "arquivos_lidos": 102,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8584,15 +8921,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -8605,6 +8947,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -8647,6 +8990,7 @@
       ],
       "tabelas": [
         "afastamentos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -8694,6 +9038,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "medidas_disciplinares",
         "medidas_disciplinares_contestacao_anexos",
@@ -8707,6 +9052,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -8741,7 +9087,7 @@
         "/empresas/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 104,
+      "arquivos_lidos": 111,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8793,15 +9139,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -8814,6 +9165,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -8856,6 +9208,7 @@
       ],
       "tabelas": [
         "afastamentos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -8902,6 +9255,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "medidas_disciplinares",
         "medidas_disciplinares_contestacao_anexos",
@@ -8915,6 +9269,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -8953,7 +9308,7 @@
           "rotulo": "Empresas"
         }
       ],
-      "arquivos_lidos": 13,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useGenericCrud",
@@ -8985,7 +9340,7 @@
           "rotulo": "EPIs"
         }
       ],
-      "arquivos_lidos": 164,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAtualizarEpi",
@@ -9041,15 +9396,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -9064,6 +9424,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -9118,6 +9479,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -9168,7 +9530,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -9189,6 +9550,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -9210,6 +9572,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -9262,7 +9625,7 @@
           "rotulo": "Escalas"
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 167,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9314,15 +9677,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -9337,6 +9705,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -9391,6 +9760,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -9442,7 +9812,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -9463,6 +9832,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -9484,6 +9854,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -9536,7 +9907,7 @@
           "rotulo": "eSocial"
         }
       ],
-      "arquivos_lidos": 42,
+      "arquivos_lidos": 45,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9579,14 +9950,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-esocial",
         "enviar-relatorio",
         "exportacao",
@@ -9599,6 +9975,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -9640,7 +10017,7 @@
           "rotulo": "Exames"
         }
       ],
-      "arquivos_lidos": 164,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9692,15 +10069,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -9715,6 +10097,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -9769,6 +10152,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -9820,7 +10204,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -9841,6 +10224,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -9862,6 +10246,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -9914,7 +10299,7 @@
           "rotulo": "Faltas"
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 167,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9966,15 +10351,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -9989,6 +10379,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -10043,6 +10434,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -10093,7 +10485,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -10114,6 +10505,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -10135,6 +10527,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -10187,7 +10580,7 @@
           "rotulo": "Feriados"
         }
       ],
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 25,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10226,14 +10619,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -10245,6 +10643,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -10277,7 +10676,7 @@
           "rotulo": "Férias"
         }
       ],
-      "arquivos_lidos": 189,
+      "arquivos_lidos": 198,
       "hooks": [
         {
           "nome": "useAlertasPagamentoD2",
@@ -10383,15 +10782,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -10406,6 +10810,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -10464,6 +10869,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -10514,7 +10920,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -10536,6 +10941,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -10557,6 +10963,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -10607,7 +11014,7 @@
         "/ferias/programacao"
       ],
       "menu": [],
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10673,7 +11080,7 @@
           "rotulo": "Bancário (CNAB/Pix)"
         }
       ],
-      "arquivos_lidos": 90,
+      "arquivos_lidos": 97,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10713,15 +11120,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -10734,6 +11146,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -10776,6 +11189,7 @@
       ],
       "tabelas": [
         "afastamentos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -10822,6 +11236,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "medidas_disciplinares",
         "medidas_disciplinares_contestacao_anexos",
@@ -10835,6 +11250,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -10873,7 +11289,7 @@
           "rotulo": "Compliance Folha"
         }
       ],
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10912,14 +11328,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -10931,6 +11352,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -10959,7 +11381,7 @@
         "/folha/calcular"
       ],
       "menu": [],
-      "arquivos_lidos": 196,
+      "arquivos_lidos": 213,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11018,6 +11440,10 @@
           "arquivo": "src/hooks/useServerValidation.ts"
         },
         {
+          "nome": "useStepUpMfa",
+          "arquivo": "src/hooks/useStepUpMfa.ts"
+        },
+        {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
         }
@@ -11031,8 +11457,10 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-13-salario",
@@ -11040,7 +11468,10 @@
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -11056,6 +11487,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -11112,6 +11544,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -11188,6 +11621,7 @@
         "lancamentos_contabeis",
         "lancamentos_folha",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -11210,6 +11644,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -11266,7 +11701,7 @@
           "rotulo": "Folha de Pagamento"
         }
       ],
-      "arquivos_lidos": 64,
+      "arquivos_lidos": 72,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11325,14 +11760,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -11345,6 +11785,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -11363,10 +11804,12 @@
       ],
       "tabelas": [
         "adiantamentos_salariais",
+        "auditoria",
         "beneficios_colaborador",
         "cnab_configuracoes",
         "cnab_itens",
         "cnab_remessas",
+        "colaboradores",
         "contas_bancarias",
         "empresas",
         "emprestimos_consignados",
@@ -11379,9 +11822,11 @@
         "holerites",
         "lancamentos_folha",
         "pensoes",
+        "pix_itens",
         "pix_lotes",
         "registros_ponto",
         "rubricas_folha",
+        "solicitacoes_hora_extra",
         "v_colaboradores_pii_projetada",
         "vales_alimentacao",
         "vales_transporte",
@@ -11401,7 +11846,7 @@
           "rotulo": "Gerador Docs"
         }
       ],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11444,14 +11889,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -11463,6 +11913,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -11495,7 +11946,7 @@
           "rotulo": "Holerites"
         }
       ],
-      "arquivos_lidos": 30,
+      "arquivos_lidos": 31,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11534,15 +11985,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
         "distribuir-holerites",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -11554,6 +12010,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -11589,7 +12046,7 @@
           "rotulo": "Horas Extras"
         }
       ],
-      "arquivos_lidos": 45,
+      "arquivos_lidos": 50,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11640,14 +12097,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -11659,6 +12121,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -11693,7 +12156,7 @@
           "rotulo": "Importação"
         }
       ],
-      "arquivos_lidos": 32,
+      "arquivos_lidos": 35,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11740,14 +12203,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -11759,6 +12227,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -11792,7 +12261,7 @@
           "rotulo": "Indicadores de Pessoal"
         }
       ],
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 25,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11831,14 +12300,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -11850,6 +12324,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -11882,7 +12357,7 @@
           "rotulo": "Integrações"
         }
       ],
-      "arquivos_lidos": 45,
+      "arquivos_lidos": 46,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11933,14 +12408,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -11952,6 +12432,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -12049,7 +12530,7 @@
           "rotulo": "Jornadas"
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 43,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12060,16 +12541,8 @@
           "arquivo": "src/hooks/useBackGesture.ts"
         },
         {
-          "nome": "useEmpresa",
-          "arquivo": "src/contexts/EmpresaContext.tsx"
-        },
-        {
           "nome": "useEmpresas",
-          "arquivo": "src/hooks/index.ts"
-        },
-        {
-          "nome": "useGenericCrud",
-          "arquivo": "src/hooks/useGenericCrud.ts"
+          "arquivo": "src/hooks/useEmpresas.ts"
         },
         {
           "nome": "useGrupo",
@@ -12078,6 +12551,10 @@
         {
           "nome": "useJornadaHorarios",
           "arquivo": "src/hooks/useNovasTabelas.ts"
+        },
+        {
+          "nome": "useJornadas",
+          "arquivo": "src/hooks/useJornadas.ts"
         },
         {
           "nome": "useOnMount",
@@ -12092,34 +12569,30 @@
           "arquivo": "src/hooks/useNovasTabelas.ts"
         },
         {
-          "nome": "useServerValidation",
-          "arquivo": "src/hooks/useServerValidation.ts"
-        },
-        {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
         }
       ],
       "buckets": [
-        "afastamentos",
-        "comprovantes-despesas",
         "medidas-contestacoes",
         "medidas-disciplinares"
       ],
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
-        "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
-        "enviar-email-admissao",
-        "enviar-esocial",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -12132,34 +12605,18 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
-        "processar-ponto-offline",
         "rateLimit",
         "sincronizar-bitrix",
-        "upload-certificado",
-        "validar-biometria",
-        "whatsapp-config",
-        "whatsapp-send"
+        "validar-biometria"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
-        "aprovar_despesa",
-        "claim_admission_esocial_event",
-        "complete_admission_esocial_event",
-        "criar_feedback_seguro",
-        "decidir_aprovacao_gestor",
-        "editar_feedback_seguro",
-        "enviar_avaliacao_ao_gestor",
-        "fail_admission_esocial_event",
-        "finalizar_feedback",
-        "get_audit_trail",
-        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
-        "listar_auditoria",
-        "listar_historico_feedback",
         "log_frontend_error",
         "medida_aprovar",
         "medida_arquivar",
@@ -12167,154 +12624,32 @@
         "medida_enviar_aprovacao",
         "medida_rejeitar",
         "medida_responder_contestacao",
-        "next_cnab_sequencial",
-        "pode_aprovar_colaborador",
-        "pode_gerir_avaliacoes",
-        "record_pii_access",
         "registrar_auditoria",
         "registrar_batida_ponto",
-        "rejeitar_despesa",
-        "rpc_colaboradores_rh",
         "set_own_default_empresa",
-        "sugerir_proxima_medida",
-        "validar_potencial_avaliacao",
-        "whatsapp_config_publica"
+        "sugerir_proxima_medida"
       ],
       "tabelas": [
-        "admissao_tokens",
-        "admissoes",
-        "afastamentos",
-        "anotacoes_colaborador",
-        "asos",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
-        "beneficiarios_plano",
-        "beneficios",
-        "beneficios_colaborador",
-        "campos_customizados",
-        "canal_etica",
-        "catalogo_cursos",
-        "centros_custo",
-        "certificados_digitais",
-        "ciclos_avaliacao",
-        "cid10",
-        "cnab_configuracoes",
-        "cnab_itens",
-        "cnab_remessas",
         "colaboradores",
-        "competencias_config",
-        "comunicados",
-        "comunicados_leituras",
-        "config_afastamentos",
-        "configuracoes_esocial",
-        "configuracoes_intervalo",
         "configuracoes_ponto",
-        "contas_bancarias",
-        "contatos_emergencia",
-        "contratos",
-        "controle_acesso",
-        "dados_estagiario",
-        "dados_estrangeiro",
-        "deficiencias",
-        "dependentes",
-        "dependentes_beneficios",
-        "despesas",
-        "despesas_aprovacoes_log",
-        "documentos",
-        "documentos_afastamento",
-        "documentos_pessoais_arquivos",
         "empresas",
         "epis",
         "epis_entregas",
-        "escalas_trabalho",
-        "esocial_eventos",
-        "esocial_transmissao_logs",
-        "etnias",
         "faltas",
-        "feedbacks_360",
-        "feedbacks_360_aprovacoes_gestor",
-        "feedbacks_360_consolidacoes",
-        "feedbacks_360_validacoes_potencial",
-        "feriados",
-        "ferias",
-        "ferias_aprovacoes",
-        "ferias_aprovacoes_log",
-        "ferias_arquivos",
-        "ferias_coletivas",
-        "ferias_solicitacoes",
-        "folha_itens",
-        "folhas_pagamento",
-        "formacoes_academicas",
-        "historico_cargo",
-        "historico_contratos",
-        "historico_ferias",
-        "historico_salarial",
-        "holerites",
-        "identidades_genero",
-        "inscricoes_cursos",
         "jornadas",
         "jornadas_horarios",
-        "lancamentos_contabeis",
-        "lgpd_consentimentos",
-        "lgpd_solicitacoes",
-        "linhas_transporte",
         "medidas_disciplinares",
         "medidas_disciplinares_contestacao_anexos",
         "medidas_disciplinares_integracao",
         "medidas_disciplinares_workflow_log",
-        "metas_okrs",
-        "notificacoes",
-        "notificacoes_admissao",
-        "onboarding_colaborador",
-        "onboarding_kits",
-        "onboarding_tarefas",
-        "onboarding_template_tarefas",
-        "onboarding_templates",
-        "pdi_plano_desenvolvimento",
-        "periodos_aquisitivos",
-        "periodos_experiencia",
         "periodos_ponto",
-        "pesquisas",
-        "pesquisas_perguntas",
-        "pesquisas_respostas",
-        "pix_lotes",
-        "plano_contas",
         "ponto_auditoria",
-        "pontos_abertos",
-        "profiles",
-        "prorrogacoes_afastamento",
-        "provisoes_mensais",
-        "recargas_vale",
         "registros_ponto",
-        "solicitacoes_hora_extra",
-        "sst_cat",
-        "sst_exposicao_riscos",
-        "sst_incidentes",
-        "tarefas_onboarding",
-        "times",
-        "tipos_admissao",
-        "tipos_estabilidade",
-        "treinamento_certificados",
-        "treinamento_feedback",
-        "treinamento_instancias",
-        "treinamento_participantes",
-        "trilhas_aprendizado",
-        "trilhas_cursos",
-        "turnos",
         "v_colaboradores_pii_projetada",
-        "valores_campos_customizados",
-        "versao_banco",
-        "vw_feedbacks_360_versao",
-        "webhook_logs",
-        "webhooks_config",
-        "whatsapp_config",
-        "whatsapp_mensagens_logs",
-        "whatsapp_templates",
-        "workflows_definicoes",
-        "workflows_etapas",
-        "workflows_execucoes",
-        "workflows_historico"
+        "versao_banco"
       ],
       "imports_quebrados": []
     },
@@ -12330,11 +12665,11 @@
           "rotulo": "LGPD"
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
+          "arquivo": "src/contexts/AuthContext.tsx"
         },
         {
           "nome": "useBackGesture",
@@ -12347,6 +12682,10 @@
         {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/index.ts"
+        },
+        {
+          "nome": "useExportacaoDados",
+          "arquivo": "src/hooks/useExportacaoDados.ts"
         },
         {
           "nome": "useGenericCrud",
@@ -12386,15 +12725,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -12409,6 +12753,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -12463,6 +12808,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -12513,7 +12859,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -12535,6 +12880,7 @@
         "lancamentos_contabeis",
         "lgpd_consentimentos",
         "lgpd_politicas_retencao",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -12556,6 +12902,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -12683,7 +13030,7 @@
           "rotulo": "Lotações"
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 167,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12735,15 +13082,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -12758,6 +13110,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -12812,6 +13165,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -12862,7 +13216,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -12883,6 +13236,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "lotacoes",
@@ -12905,6 +13259,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -12957,8 +13312,12 @@
           "rotulo": "Medidas Disciplinares"
         }
       ],
-      "arquivos_lidos": 169,
+      "arquivos_lidos": 181,
       "hooks": [
+        {
+          "nome": "useAtualizarMedidaDisciplinar",
+          "arquivo": "src/hooks/useNovasTabelas.ts"
+        },
         {
           "nome": "useAuth",
           "arquivo": "src/hooks/index.ts"
@@ -13013,15 +13372,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -13036,6 +13400,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -13092,6 +13457,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -13142,7 +13508,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -13163,6 +13528,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -13184,6 +13550,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -13234,427 +13601,6 @@
         {
           "grupo": "Gestão de Pessoas",
           "rotulo": "Movimentações"
-        }
-      ],
-      "arquivos_lidos": 159,
-      "hooks": [
-        {
-          "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
-        },
-        {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
-          "nome": "useEmpresa",
-          "arquivo": "src/contexts/EmpresaContext.tsx"
-        },
-        {
-          "nome": "useEmpresas",
-          "arquivo": "src/hooks/index.ts"
-        },
-        {
-          "nome": "useGenericCrud",
-          "arquivo": "src/hooks/useGenericCrud.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useServerValidation",
-          "arquivo": "src/hooks/useServerValidation.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        }
-      ],
-      "buckets": [
-        "afastamentos",
-        "comprovantes-despesas",
-        "medidas-contestacoes",
-        "medidas-disciplinares"
-      ],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "alertas-dp",
-        "assinaturaDigital",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-provisoes",
-        "calcular-rescisao",
-        "criptografia",
-        "enviar-email-admissao",
-        "enviar-esocial",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "gerar-medida-disciplinar-pdf",
-        "healthcheck",
-        "importacao",
-        "limpeza",
-        "metricas",
-        "notificacao",
-        "processar-agendamentos",
-        "processar-ponto",
-        "processar-ponto-offline",
-        "rateLimit",
-        "sincronizar-bitrix",
-        "upload-certificado",
-        "validar-biometria",
-        "whatsapp-config",
-        "whatsapp-send"
-      ],
-      "rpcs": [
-        "admin_associar_usuario_empresa",
-        "aplicar_medida_folha_ponto",
-        "aprovar_despesa",
-        "claim_admission_esocial_event",
-        "complete_admission_esocial_event",
-        "criar_feedback_seguro",
-        "decidir_aprovacao_gestor",
-        "editar_feedback_seguro",
-        "enviar_avaliacao_ao_gestor",
-        "fail_admission_esocial_event",
-        "finalizar_feedback",
-        "get_audit_trail",
-        "get_empresa_admin_ids",
-        "get_my_user_empresas",
-        "get_security_alerts_summary",
-        "listar_auditoria",
-        "listar_historico_feedback",
-        "log_frontend_error",
-        "medida_aprovar",
-        "medida_arquivar",
-        "medida_contestar",
-        "medida_enviar_aprovacao",
-        "medida_rejeitar",
-        "medida_responder_contestacao",
-        "next_cnab_sequencial",
-        "pode_aprovar_colaborador",
-        "pode_gerir_avaliacoes",
-        "record_pii_access",
-        "registrar_auditoria",
-        "registrar_batida_ponto",
-        "rejeitar_despesa",
-        "rpc_colaboradores_rh",
-        "set_own_default_empresa",
-        "sugerir_proxima_medida",
-        "validar_potencial_avaliacao",
-        "whatsapp_config_publica"
-      ],
-      "tabelas": [
-        "admissao_tokens",
-        "admissoes",
-        "afastamentos",
-        "anotacoes_colaborador",
-        "asos",
-        "banco_horas",
-        "banco_horas_config",
-        "batidas_ponto",
-        "beneficiarios_plano",
-        "beneficios",
-        "beneficios_colaborador",
-        "campos_customizados",
-        "canal_etica",
-        "cargos",
-        "catalogo_cursos",
-        "centros_custo",
-        "certificados_digitais",
-        "ciclos_avaliacao",
-        "cid10",
-        "cnab_configuracoes",
-        "cnab_itens",
-        "cnab_remessas",
-        "colaboradores",
-        "competencias_config",
-        "comunicados",
-        "comunicados_leituras",
-        "config_afastamentos",
-        "configuracoes_esocial",
-        "configuracoes_intervalo",
-        "configuracoes_ponto",
-        "contas_bancarias",
-        "contatos_emergencia",
-        "contratos",
-        "controle_acesso",
-        "dados_estagiario",
-        "dados_estrangeiro",
-        "deficiencias",
-        "departamentos",
-        "dependentes",
-        "dependentes_beneficios",
-        "despesas",
-        "despesas_aprovacoes_log",
-        "documentos",
-        "documentos_afastamento",
-        "documentos_pessoais_arquivos",
-        "empresas",
-        "epis",
-        "epis_entregas",
-        "escalas_trabalho",
-        "esocial_eventos",
-        "esocial_transmissao_logs",
-        "etnias",
-        "faltas",
-        "feedbacks_360",
-        "feedbacks_360_aprovacoes_gestor",
-        "feedbacks_360_consolidacoes",
-        "feedbacks_360_validacoes_potencial",
-        "feriados",
-        "ferias",
-        "ferias_aprovacoes",
-        "ferias_aprovacoes_log",
-        "ferias_arquivos",
-        "ferias_coletivas",
-        "ferias_solicitacoes",
-        "folha_itens",
-        "folhas_pagamento",
-        "formacoes_academicas",
-        "historico_cargo",
-        "historico_contratos",
-        "historico_ferias",
-        "historico_salarial",
-        "holerites",
-        "identidades_genero",
-        "inscricoes_cursos",
-        "jornadas",
-        "jornadas_horarios",
-        "lancamentos_contabeis",
-        "lgpd_consentimentos",
-        "lgpd_solicitacoes",
-        "linhas_transporte",
-        "medidas_disciplinares",
-        "medidas_disciplinares_contestacao_anexos",
-        "medidas_disciplinares_integracao",
-        "medidas_disciplinares_workflow_log",
-        "metas_okrs",
-        "notificacoes",
-        "notificacoes_admissao",
-        "onboarding_colaborador",
-        "onboarding_kits",
-        "onboarding_tarefas",
-        "onboarding_template_tarefas",
-        "onboarding_templates",
-        "pdi_plano_desenvolvimento",
-        "periodos_aquisitivos",
-        "periodos_experiencia",
-        "periodos_ponto",
-        "pesquisas",
-        "pesquisas_perguntas",
-        "pesquisas_respostas",
-        "pix_lotes",
-        "plano_contas",
-        "ponto_auditoria",
-        "pontos_abertos",
-        "profiles",
-        "promocoes",
-        "prorrogacoes_afastamento",
-        "provisoes_mensais",
-        "recargas_vale",
-        "registros_ponto",
-        "solicitacoes_hora_extra",
-        "sst_cat",
-        "sst_exposicao_riscos",
-        "sst_incidentes",
-        "tarefas_onboarding",
-        "times",
-        "tipos_admissao",
-        "tipos_estabilidade",
-        "transferencias",
-        "treinamento_certificados",
-        "treinamento_feedback",
-        "treinamento_instancias",
-        "treinamento_participantes",
-        "trilhas_aprendizado",
-        "trilhas_cursos",
-        "turnos",
-        "v_colaboradores_pii_projetada",
-        "valores_campos_customizados",
-        "versao_banco",
-        "vw_feedbacks_360_versao",
-        "webhook_logs",
-        "webhooks_config",
-        "whatsapp_config",
-        "whatsapp_mensagens_logs",
-        "whatsapp_templates",
-        "workflows_definicoes",
-        "workflows_etapas",
-        "workflows_execucoes",
-        "workflows_historico"
-      ],
-      "imports_quebrados": []
-    },
-    {
-      "arquivo": "src/pages/NineBoxPreviewPage.tsx",
-      "componente": "NineBoxPreviewPage",
-      "urls": [
-        "/avaliacao/ninebox-preview"
-      ],
-      "menu": [],
-      "arquivos_lidos": 19,
-      "hooks": [
-        {
-          "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
-        }
-      ],
-      "buckets": [],
-      "edges": [],
-      "rpcs": [
-        "criar_feedback_seguro",
-        "decidir_aprovacao_gestor",
-        "editar_feedback_seguro",
-        "enviar_avaliacao_ao_gestor",
-        "finalizar_feedback",
-        "listar_historico_feedback",
-        "pode_aprovar_colaborador",
-        "pode_gerir_avaliacoes",
-        "validar_potencial_avaliacao"
-      ],
-      "tabelas": [
-        "ciclos_avaliacao",
-        "competencias_config",
-        "feedbacks_360",
-        "feedbacks_360_aprovacoes_gestor",
-        "feedbacks_360_consolidacoes",
-        "feedbacks_360_validacoes_potencial",
-        "metas_okrs",
-        "pdi_plano_desenvolvimento",
-        "v_colaboradores_pii_projetada",
-        "vw_feedbacks_360_versao"
-      ],
-      "imports_quebrados": []
-    },
-    {
-      "arquivo": "src/pages/NotFoundPage.tsx",
-      "componente": "NotFoundPage",
-      "urls": [
-        "/*"
-      ],
-      "menu": [],
-      "arquivos_lidos": 2,
-      "hooks": [],
-      "buckets": [],
-      "edges": [],
-      "rpcs": [],
-      "tabelas": [],
-      "imports_quebrados": []
-    },
-    {
-      "arquivo": "src/pages/NotificacoesPage.tsx",
-      "componente": "NotificacoesPage",
-      "urls": [
-        "/notificacoes"
-      ],
-      "menu": [],
-      "arquivos_lidos": 24,
-      "hooks": [
-        {
-          "nome": "useAuth",
-          "arquivo": "src/contexts/AuthContext.tsx"
-        },
-        {
-          "nome": "useBackGesture",
-          "arquivo": "src/hooks/useBackGesture.ts"
-        },
-        {
-          "nome": "useEmpresas",
-          "arquivo": "src/hooks/useEmpresas.ts"
-        },
-        {
-          "nome": "useGrupo",
-          "arquivo": "src/hooks/useGrupo.ts"
-        },
-        {
-          "nome": "useNotificacoes",
-          "arquivo": "src/hooks/useNotificacoes.ts"
-        },
-        {
-          "nome": "useOnMount",
-          "arquivo": "src/hooks/useMountEffects.ts"
-        },
-        {
-          "nome": "usePWA",
-          "arquivo": "src/hooks/usePWA.ts"
-        },
-        {
-          "nome": "useSystemHealth",
-          "arquivo": "src/hooks/useSystemHealth.ts"
-        }
-      ],
-      "buckets": [],
-      "edges": [
-        "OCR",
-        "adiantamento-salarial",
-        "alertas-dp",
-        "assinaturaDigital",
-        "backup-automatico",
-        "cache",
-        "calcular-ferias",
-        "calcular-folha",
-        "calcular-rescisao",
-        "criptografia",
-        "enviar-relatorio",
-        "exportacao",
-        "external-db-bridge",
-        "fgts-digital",
-        "gerar-guias",
-        "gerar-holerite",
-        "healthcheck",
-        "importacao",
-        "limpeza",
-        "metricas",
-        "notificacao",
-        "processar-agendamentos",
-        "processar-ponto",
-        "rateLimit",
-        "sincronizar-bitrix"
-      ],
-      "rpcs": [
-        "admin_associar_usuario_empresa",
-        "get_my_user_empresas",
-        "get_security_alerts_summary",
-        "log_frontend_error",
-        "set_own_default_empresa"
-      ],
-      "tabelas": [
-        "empresas",
-        "ferias",
-        "historico_alertas",
-        "notificacoes",
-        "periodos_aquisitivos",
-        "v_colaboradores_pii_projetada",
-        "versao_banco"
-      ],
-      "imports_quebrados": []
-    },
-    {
-      "arquivo": "src/pages/ObrigacoesFiscaisPage.tsx",
-      "componente": "ObrigacoesFiscaisPage",
-      "urls": [
-        "/obrigacoes-fiscais"
-      ],
-      "menu": [
-        {
-          "grupo": "Remuneração",
-          "rotulo": "Obrigações Fiscais"
         }
       ],
       "arquivos_lidos": 167,
@@ -13709,15 +13655,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -13732,6 +13683,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -13786,6 +13738,443 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
+        "banco_horas",
+        "banco_horas_config",
+        "batidas_ponto",
+        "beneficiarios_plano",
+        "beneficios",
+        "beneficios_colaborador",
+        "campos_customizados",
+        "canal_etica",
+        "cargos",
+        "catalogo_cursos",
+        "centros_custo",
+        "certificados_digitais",
+        "ciclos_avaliacao",
+        "cid10",
+        "cnab_configuracoes",
+        "cnab_itens",
+        "cnab_remessas",
+        "colaboradores",
+        "competencias_config",
+        "comunicados",
+        "comunicados_leituras",
+        "config_afastamentos",
+        "configuracoes_esocial",
+        "configuracoes_intervalo",
+        "configuracoes_ponto",
+        "contas_bancarias",
+        "contatos_emergencia",
+        "contratos",
+        "controle_acesso",
+        "dados_estagiario",
+        "dados_estrangeiro",
+        "deficiencias",
+        "departamentos",
+        "dependentes",
+        "dependentes_beneficios",
+        "despesas",
+        "despesas_aprovacoes_log",
+        "documentos",
+        "documentos_afastamento",
+        "documentos_pessoais_arquivos",
+        "empresas",
+        "epis",
+        "epis_entregas",
+        "escalas_trabalho",
+        "esocial_eventos",
+        "esocial_transmissao_logs",
+        "etnias",
+        "faltas",
+        "feedbacks_360",
+        "feedbacks_360_aprovacoes_gestor",
+        "feedbacks_360_consolidacoes",
+        "feedbacks_360_validacoes_potencial",
+        "ferias",
+        "ferias_aprovacoes",
+        "ferias_aprovacoes_log",
+        "ferias_arquivos",
+        "ferias_coletivas",
+        "ferias_solicitacoes",
+        "folha_itens",
+        "folhas_pagamento",
+        "formacoes_academicas",
+        "historico_cargo",
+        "historico_contratos",
+        "historico_ferias",
+        "historico_salarial",
+        "holerites",
+        "identidades_genero",
+        "inscricoes_cursos",
+        "jornadas",
+        "jornadas_horarios",
+        "lancamentos_contabeis",
+        "lgpd_consentimentos",
+        "lgpd_retencao_logs",
+        "lgpd_solicitacoes",
+        "linhas_transporte",
+        "medidas_disciplinares",
+        "medidas_disciplinares_contestacao_anexos",
+        "medidas_disciplinares_integracao",
+        "medidas_disciplinares_workflow_log",
+        "metas_okrs",
+        "notificacoes",
+        "notificacoes_admissao",
+        "onboarding_colaborador",
+        "onboarding_kits",
+        "onboarding_tarefas",
+        "onboarding_template_tarefas",
+        "onboarding_templates",
+        "pdi_plano_desenvolvimento",
+        "periodos_aquisitivos",
+        "periodos_experiencia",
+        "periodos_ponto",
+        "pesquisas",
+        "pesquisas_perguntas",
+        "pesquisas_respostas",
+        "pix_itens",
+        "pix_lotes",
+        "plano_contas",
+        "ponto_auditoria",
+        "pontos_abertos",
+        "profiles",
+        "promocoes",
+        "prorrogacoes_afastamento",
+        "provisoes_mensais",
+        "recargas_vale",
+        "registros_ponto",
+        "solicitacoes_hora_extra",
+        "sst_cat",
+        "sst_exposicao_riscos",
+        "sst_incidentes",
+        "tarefas_onboarding",
+        "times",
+        "tipos_admissao",
+        "tipos_estabilidade",
+        "transferencias",
+        "treinamento_certificados",
+        "treinamento_feedback",
+        "treinamento_instancias",
+        "treinamento_participantes",
+        "trilhas_aprendizado",
+        "trilhas_cursos",
+        "turnos",
+        "v_colaboradores_pii_projetada",
+        "valores_campos_customizados",
+        "versao_banco",
+        "vw_feedbacks_360_versao",
+        "webhook_logs",
+        "webhooks_config",
+        "whatsapp_config",
+        "whatsapp_mensagens_logs",
+        "whatsapp_templates",
+        "workflows_definicoes",
+        "workflows_etapas",
+        "workflows_execucoes",
+        "workflows_historico"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "arquivo": "src/pages/NineBoxPreviewPage.tsx",
+      "componente": "NineBoxPreviewPage",
+      "urls": [
+        "/avaliacao/ninebox-preview"
+      ],
+      "menu": [],
+      "arquivos_lidos": 22,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [
+        "criar_feedback_seguro",
+        "decidir_aprovacao_gestor",
+        "editar_feedback_seguro",
+        "enviar_avaliacao_ao_gestor",
+        "finalizar_feedback",
+        "listar_historico_feedback",
+        "log_frontend_error",
+        "pode_aprovar_colaborador",
+        "pode_gerir_avaliacoes",
+        "validar_potencial_avaliacao"
+      ],
+      "tabelas": [
+        "ciclos_avaliacao",
+        "competencias_config",
+        "feedbacks_360",
+        "feedbacks_360_aprovacoes_gestor",
+        "feedbacks_360_consolidacoes",
+        "feedbacks_360_validacoes_potencial",
+        "metas_okrs",
+        "pdi_plano_desenvolvimento",
+        "v_colaboradores_pii_projetada",
+        "vw_feedbacks_360_versao"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "arquivo": "src/pages/NotFoundPage.tsx",
+      "componente": "NotFoundPage",
+      "urls": [
+        "/*"
+      ],
+      "menu": [],
+      "arquivos_lidos": 2,
+      "hooks": [],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [],
+      "tabelas": [],
+      "imports_quebrados": []
+    },
+    {
+      "arquivo": "src/pages/NotificacoesPage.tsx",
+      "componente": "NotificacoesPage",
+      "urls": [
+        "/notificacoes"
+      ],
+      "menu": [],
+      "arquivos_lidos": 25,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/contexts/AuthContext.tsx"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useNotificacoes",
+          "arquivo": "src/hooks/useNotificacoes.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "healthcheck",
+        "importacao",
+        "limpeza",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit",
+        "sincronizar-bitrix"
+      ],
+      "rpcs": [
+        "admin_associar_usuario_empresa",
+        "get_my_user_empresas",
+        "get_security_alerts_summary",
+        "log_frontend_error",
+        "set_own_default_empresa"
+      ],
+      "tabelas": [
+        "empresas",
+        "ferias",
+        "historico_alertas",
+        "notificacoes",
+        "periodos_aquisitivos",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "arquivo": "src/pages/ObrigacoesFiscaisPage.tsx",
+      "componente": "ObrigacoesFiscaisPage",
+      "urls": [
+        "/obrigacoes-fiscais"
+      ],
+      "menu": [
+        {
+          "grupo": "Remuneração",
+          "rotulo": "Obrigações Fiscais"
+        }
+      ],
+      "arquivos_lidos": 177,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useEmpresa",
+          "arquivo": "src/contexts/EmpresaContext.tsx"
+        },
+        {
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/index.ts"
+        },
+        {
+          "nome": "useGenericCrud",
+          "arquivo": "src/hooks/useGenericCrud.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useServerValidation",
+          "arquivo": "src/hooks/useServerValidation.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
+        }
+      ],
+      "buckets": [
+        "afastamentos",
+        "comprovantes-despesas",
+        "medidas-contestacoes",
+        "medidas-disciplinares"
+      ],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-provisoes",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-email-admissao",
+        "enviar-esocial",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "gerar-medida-disciplinar-pdf",
+        "healthcheck",
+        "importacao",
+        "limpeza",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "processar-ponto-offline",
+        "rateLimit",
+        "sincronizar-bitrix",
+        "upload-certificado",
+        "validar-biometria",
+        "whatsapp-config",
+        "whatsapp-send"
+      ],
+      "rpcs": [
+        "admin_associar_usuario_empresa",
+        "aplicar_medida_folha_ponto",
+        "aprovar_despesa",
+        "claim_admission_esocial_event",
+        "complete_admission_esocial_event",
+        "criar_feedback_seguro",
+        "decidir_aprovacao_gestor",
+        "editar_feedback_seguro",
+        "enviar_avaliacao_ao_gestor",
+        "fail_admission_esocial_event",
+        "finalizar_feedback",
+        "get_audit_trail",
+        "get_empresa_admin_ids",
+        "get_my_user_empresas",
+        "get_security_alerts_summary",
+        "listar_auditoria",
+        "listar_historico_feedback",
+        "log_frontend_error",
+        "medida_aprovar",
+        "medida_arquivar",
+        "medida_contestar",
+        "medida_enviar_aprovacao",
+        "medida_rejeitar",
+        "medida_responder_contestacao",
+        "next_cnab_sequencial",
+        "pode_aprovar_colaborador",
+        "pode_gerir_avaliacoes",
+        "record_pii_access",
+        "registrar_auditoria",
+        "registrar_batida_ponto",
+        "rejeitar_despesa",
+        "rpc_colaboradores_rh",
+        "set_own_default_empresa",
+        "sugerir_proxima_medida",
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
+      ],
+      "tabelas": [
+        "admissao_tokens",
+        "admissoes",
+        "afastamentos",
+        "anotacoes_colaborador",
+        "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -13837,7 +14226,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -13861,6 +14249,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -13882,6 +14271,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -13936,7 +14326,7 @@
           "rotulo": "Onboarding"
         }
       ],
-      "arquivos_lidos": 38,
+      "arquivos_lidos": 39,
       "hooks": [
         {
           "nome": "useAtualizarKit",
@@ -13991,14 +14381,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -14010,6 +14405,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -14045,7 +14441,7 @@
           "rotulo": "Organograma"
         }
       ],
-      "arquivos_lidos": 33,
+      "arquivos_lidos": 34,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14084,14 +14480,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -14103,6 +14504,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -14135,7 +14537,7 @@
           "rotulo": "Passivo Trabalhista"
         }
       ],
-      "arquivos_lidos": 25,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14170,14 +14572,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -14189,6 +14596,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -14224,7 +14632,7 @@
           "rotulo": "Pensões"
         }
       ],
-      "arquivos_lidos": 161,
+      "arquivos_lidos": 169,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14280,15 +14688,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -14303,6 +14716,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -14357,6 +14771,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -14407,7 +14822,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -14428,6 +14842,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -14450,6 +14865,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -14497,7 +14913,7 @@
         "/perfil"
       ],
       "menu": [],
-      "arquivos_lidos": 29,
+      "arquivos_lidos": 30,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14538,14 +14954,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -14557,6 +14978,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -14590,11 +15012,11 @@
           "rotulo": "Pesquisas Clima"
         }
       ],
-      "arquivos_lidos": 167,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
+          "arquivo": "src/contexts/index.ts"
         },
         {
           "nome": "useBackGesture",
@@ -14646,15 +15068,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -14669,6 +15096,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -14723,6 +15151,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -14773,7 +15202,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -14794,6 +15222,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -14815,6 +15244,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -14867,7 +15297,7 @@
           "rotulo": "Cargos & Salários (PCS)"
         }
       ],
-      "arquivos_lidos": 33,
+      "arquivos_lidos": 34,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14926,14 +15356,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -14945,6 +15380,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -14986,7 +15422,7 @@
           "rotulo": "Planos de Saúde"
         }
       ],
-      "arquivos_lidos": 169,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15042,15 +15478,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -15065,6 +15506,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -15120,6 +15562,7 @@
         "ajustes_ponto",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -15180,7 +15623,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -15202,6 +15644,7 @@
         "lancamentos_contabeis",
         "lancamentos_folha",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "log_envio_relatorios",
@@ -15224,6 +15667,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "planos_saude",
@@ -15293,7 +15737,7 @@
         "/ponto/kiosk"
       ],
       "menu": [],
-      "arquivos_lidos": 11,
+      "arquivos_lidos": 14,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15345,7 +15789,7 @@
           "rotulo": "Ponto"
         }
       ],
-      "arquivos_lidos": 217,
+      "arquivos_lidos": 229,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15438,15 +15882,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -15464,6 +15913,7 @@
         "metricas",
         "notificacao",
         "parse-afdt",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -15521,9 +15971,13 @@
       "tabelas": [
         "admissao_tokens",
         "admissoes",
+        "aej_geracoes",
         "afastamentos",
+        "afd_geracoes",
+        "afdt_importacoes",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -15574,7 +16028,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -15595,6 +16048,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "locais_trabalho",
@@ -15617,6 +16071,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -15671,7 +16126,7 @@
           "rotulo": "Meu Portal"
         }
       ],
-      "arquivos_lidos": 96,
+      "arquivos_lidos": 110,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15698,6 +16153,10 @@
           "arquivo": "src/hooks/useMountEffects.ts"
         },
         {
+          "nome": "usePreferenciasNotificacao",
+          "arquivo": "src/hooks/usePreferenciasNotificacao.ts"
+        },
+        {
           "nome": "usePWA",
           "arquivo": "src/hooks/usePWA.ts"
         },
@@ -15716,15 +16175,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -15737,6 +16201,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -15781,6 +16246,7 @@
       ],
       "tabelas": [
         "afastamentos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -15829,6 +16295,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "medidas_disciplinares",
         "medidas_disciplinares_contestacao_anexos",
@@ -15842,6 +16309,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -15884,7 +16352,7 @@
           "rotulo": "Premiações 10/10"
         }
       ],
-      "arquivos_lidos": 190,
+      "arquivos_lidos": 198,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15893,6 +16361,10 @@
         {
           "nome": "useBackGesture",
           "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useCrescimentoBarras",
+          "arquivo": "src/components/ui/crescimentoBarras.ts"
         },
         {
           "nome": "useEmpresa",
@@ -15940,15 +16412,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -15963,6 +16440,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -16017,6 +16495,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -16067,7 +16546,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -16088,6 +16566,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -16109,6 +16588,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -16166,7 +16646,7 @@
           "rotulo": "Promo Brindes"
         }
       ],
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16201,14 +16681,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -16220,6 +16705,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -16252,7 +16738,7 @@
           "rotulo": "Provisões"
         }
       ],
-      "arquivos_lidos": 92,
+      "arquivos_lidos": 99,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16292,15 +16778,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -16313,6 +16804,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -16355,6 +16847,7 @@
       ],
       "tabelas": [
         "afastamentos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -16401,6 +16894,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "medidas_disciplinares",
         "medidas_disciplinares_contestacao_anexos",
@@ -16414,6 +16908,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -16453,7 +16948,7 @@
           "rotulo": "Recrutamento"
         }
       ],
-      "arquivos_lidos": 193,
+      "arquivos_lidos": 206,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16470,6 +16965,10 @@
         {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/index.ts"
+        },
+        {
+          "nome": "useEntradaCardConcluida",
+          "arquivo": "src/hooks/useEntradaCardConcluida.ts"
         },
         {
           "nome": "useEntradaKanbanColuna",
@@ -16517,15 +17016,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -16540,6 +17044,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -16594,6 +17099,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -16646,7 +17152,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -16667,6 +17172,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -16688,6 +17194,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -16733,6 +17240,21 @@
       "imports_quebrados": []
     },
     {
+      "arquivo": "src/pages/RedefinirSenhaPage.tsx",
+      "componente": "RedefinirSenhaPage",
+      "urls": [
+        "/redefinir-senha"
+      ],
+      "menu": [],
+      "arquivos_lidos": 4,
+      "hooks": [],
+      "buckets": [],
+      "edges": [],
+      "rpcs": [],
+      "tabelas": [],
+      "imports_quebrados": []
+    },
+    {
       "arquivo": "src/pages/RelatoriosPage.tsx",
       "componente": "RelatoriosPage",
       "urls": [
@@ -16744,7 +17266,7 @@
           "rotulo": "Relatórios"
         }
       ],
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16791,14 +17313,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -16810,6 +17337,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -16852,7 +17380,7 @@
           "rotulo": "Rubricas"
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 167,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16904,15 +17432,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -16927,6 +17460,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -16981,6 +17515,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -17031,7 +17566,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -17052,6 +17586,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -17073,6 +17608,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -17121,11 +17657,11 @@
         "/seguranca"
       ],
       "menu": [],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
-          "arquivo": "src/hooks/useAuth.ts"
+          "arquivo": "src/contexts/AuthContext.tsx"
         },
         {
           "nome": "useBackGesture",
@@ -17160,14 +17696,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -17179,6 +17720,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -17200,6 +17742,7 @@
         "login_attempts",
         "rate_limit_logs",
         "security_alerts",
+        "user_sessions",
         "v_colaboradores_pii_projetada",
         "versao_banco"
       ],
@@ -17217,7 +17760,7 @@
           "rotulo": "Seguros de Vida"
         }
       ],
-      "arquivos_lidos": 169,
+      "arquivos_lidos": 177,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17273,15 +17816,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -17296,6 +17844,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -17351,6 +17900,7 @@
         "ajustes_ponto",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -17411,7 +17961,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -17433,6 +17982,7 @@
         "lancamentos_contabeis",
         "lancamentos_folha",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "log_envio_relatorios",
@@ -17455,6 +18005,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -17529,7 +18080,7 @@
           "rotulo": "Sindicatos"
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 167,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17581,15 +18132,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -17604,6 +18160,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -17658,6 +18215,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -17708,7 +18266,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -17729,6 +18286,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -17750,6 +18308,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -17807,7 +18366,7 @@
           "rotulo": "SST"
         }
       ],
-      "arquivos_lidos": 38,
+      "arquivos_lidos": 50,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17826,8 +18385,16 @@
           "arquivo": "src/hooks/useEmpresas.ts"
         },
         {
+          "nome": "useGenericCrud",
+          "arquivo": "src/hooks/useGenericCrud.ts"
+        },
+        {
           "nome": "useGrupo",
           "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useLocaisTrabalho",
+          "arquivo": "src/hooks/useLocaisTrabalho.ts"
         },
         {
           "nome": "useOnMount",
@@ -17836,6 +18403,14 @@
         {
           "nome": "usePWA",
           "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSstProgramas",
+          "arquivo": "src/hooks/useSstProgramas.ts"
+        },
+        {
+          "nome": "useSstRiscos",
+          "arquivo": "src/hooks/useSstRiscos.ts"
         },
         {
           "nome": "useSystemHealth",
@@ -17848,14 +18423,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -17869,6 +18449,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -17880,14 +18461,20 @@
         "get_security_alerts_summary",
         "log_frontend_error",
         "record_pii_access",
+        "registrar_auditoria",
         "set_own_default_empresa"
       ],
       "tabelas": [
         "asos",
+        "cargos",
+        "colaboradores",
         "empresas",
         "epis",
         "epis_entregas",
+        "locais_trabalho",
         "sst_incidentes",
+        "sst_ltcat_laudos",
+        "sst_ordens_servico",
         "sst_programas",
         "sst_riscos_ambientais",
         "v_colaboradores_pii_projetada",
@@ -17907,7 +18494,7 @@
           "rotulo": "Times"
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 167,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17959,15 +18546,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -17982,6 +18574,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -18036,6 +18629,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -18086,7 +18680,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -18107,6 +18700,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -18128,6 +18722,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -18180,7 +18775,7 @@
           "rotulo": "Treinamentos"
         }
       ],
-      "arquivos_lidos": 217,
+      "arquivos_lidos": 225,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18240,15 +18835,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -18263,6 +18863,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -18317,6 +18918,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -18367,7 +18969,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -18388,6 +18989,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -18409,6 +19011,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -18463,7 +19066,7 @@
           "rotulo": "Turnos & Escalas"
         }
       ],
-      "arquivos_lidos": 179,
+      "arquivos_lidos": 187,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18535,15 +19138,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -18558,6 +19166,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -18612,6 +19221,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -18662,7 +19272,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -18683,6 +19292,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -18705,6 +19315,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -18757,7 +19368,7 @@
           "rotulo": "Usuários"
         }
       ],
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 26,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18796,14 +19407,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -18815,6 +19431,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -18847,7 +19464,7 @@
           "rotulo": "Vales"
         }
       ],
-      "arquivos_lidos": 159,
+      "arquivos_lidos": 167,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18899,15 +19516,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -18922,6 +19544,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -18976,6 +19599,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -19026,7 +19650,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -19047,6 +19670,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -19068,6 +19692,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -19140,7 +19765,7 @@
           "rotulo": "Vínculos Promo"
         }
       ],
-      "arquivos_lidos": 23,
+      "arquivos_lidos": 24,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19175,14 +19800,19 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
@@ -19194,6 +19824,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
@@ -19228,7 +19859,7 @@
           "rotulo": "Workflows"
         }
       ],
-      "arquivos_lidos": 163,
+      "arquivos_lidos": 171,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19284,15 +19915,20 @@
       "edges": [
         "OCR",
         "adiantamento-salarial",
+        "admin-usuarios",
         "alertas-dp",
         "assinaturaDigital",
+        "auditoria",
         "backup-automatico",
         "cache",
         "calcular-ferias",
         "calcular-folha",
         "calcular-provisoes",
         "calcular-rescisao",
+        "cnab-remessa",
         "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
         "enviar-email-admissao",
         "enviar-esocial",
         "enviar-relatorio",
@@ -19307,6 +19943,7 @@
         "limpeza",
         "metricas",
         "notificacao",
+        "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "processar-ponto-offline",
@@ -19361,6 +19998,7 @@
         "afastamentos",
         "anotacoes_colaborador",
         "asos",
+        "auditoria",
         "banco_horas",
         "banco_horas_config",
         "batidas_ponto",
@@ -19411,7 +20049,6 @@
         "feedbacks_360_aprovacoes_gestor",
         "feedbacks_360_consolidacoes",
         "feedbacks_360_validacoes_potencial",
-        "feriados",
         "ferias",
         "ferias_aprovacoes",
         "ferias_aprovacoes_log",
@@ -19432,6 +20069,7 @@
         "jornadas_horarios",
         "lancamentos_contabeis",
         "lgpd_consentimentos",
+        "lgpd_retencao_logs",
         "lgpd_solicitacoes",
         "linhas_transporte",
         "medidas_disciplinares",
@@ -19453,6 +20091,7 @@
         "pesquisas",
         "pesquisas_perguntas",
         "pesquisas_respostas",
+        "pix_itens",
         "pix_lotes",
         "plano_contas",
         "ponto_auditoria",
@@ -19585,6 +20224,12 @@
       "arquivo": "src/hooks/useJornadaOnboarding.ts",
       "telas": [
         "src/pages/OnboardingPage.tsx"
+      ]
+    },
+    "useAtualizarMedidaDisciplinar": {
+      "arquivo": "src/hooks/useNovasTabelas.ts",
+      "telas": [
+        "src/pages/MedidasDisciplinaresPage.tsx"
       ]
     },
     "useAuth": {
@@ -19776,6 +20421,18 @@
         "src/pages/WorkflowsPage.tsx"
       ]
     },
+    "useBancoHoras": {
+      "arquivo": "src/hooks/useBancoHoras.ts",
+      "telas": [
+        "src/pages/BancoHorasPage.tsx"
+      ]
+    },
+    "useBancoHorasConfig": {
+      "arquivo": "src/hooks/index.ts",
+      "telas": [
+        "src/pages/BancoHorasPage.tsx"
+      ]
+    },
     "useBeneficios": {
       "arquivo": "src/hooks/useBeneficios.ts",
       "telas": [
@@ -19818,7 +20475,8 @@
       "telas": [
         "src/pages/CargosPage.tsx",
         "src/pages/ColaboradorDetalhesPage.tsx",
-        "src/pages/ColaboradorFormPage.tsx"
+        "src/pages/ColaboradorFormPage.tsx",
+        "src/pages/DashboardExecutivoPage.tsx"
       ]
     },
     "useCatColaborador": {
@@ -19844,6 +20502,7 @@
       "telas": [
         "src/pages/AfastamentosPage.tsx",
         "src/pages/ColaboradoresPage.tsx",
+        "src/pages/DashboardExecutivoPage.tsx",
         "src/pages/FeriasPage.tsx",
         "src/pages/FeriasProgramacaoPage.tsx",
         "src/pages/HorasExtrasPage.tsx"
@@ -19925,7 +20584,8 @@
     "useCrescimentoBarras": {
       "arquivo": "src/components/ui/crescimentoBarras.ts",
       "telas": [
-        "src/pages/PontoPage.tsx"
+        "src/pages/PontoPage.tsx",
+        "src/pages/PremiacoesPage.tsx"
       ]
     },
     "useCriarASO": {
@@ -20021,6 +20681,7 @@
       "telas": [
         "src/pages/ColaboradorDetalhesPage.tsx",
         "src/pages/ColaboradorFormPage.tsx",
+        "src/pages/DashboardExecutivoPage.tsx",
         "src/pages/DepartamentosPage.tsx"
       ]
     },
@@ -20093,7 +20754,6 @@
         "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/GeradorDocumentosPage.tsx",
         "src/pages/ImportacaoPage.tsx",
-        "src/pages/JornadasPage.tsx",
         "src/pages/LGPDPage.tsx",
         "src/pages/LotacoesPage.tsx",
         "src/pages/MedidasDisciplinaresPage.tsx",
@@ -20231,8 +20891,16 @@
       "arquivo": "src/hooks/useEntradaCardConcluida.ts",
       "telas": [
         "src/pages/BancoHorasPage.tsx",
+        "src/pages/DashboardExecutivoPage.tsx",
         "src/pages/PontoPage.tsx",
+        "src/pages/RecrutamentoPage.tsx",
         "src/pages/TurnosPage.tsx"
+      ]
+    },
+    "useEntradaCascataDashboard": {
+      "arquivo": "src/components/dashboard/entradaDashboard.ts",
+      "telas": [
+        "src/pages/DashboardPage.tsx"
       ]
     },
     "useEntradaKanbanColuna": {
@@ -20292,6 +20960,12 @@
       "telas": [
         "src/pages/DashboardExecutivoPage.tsx",
         "src/pages/DashboardPage.tsx"
+      ]
+    },
+    "useExportacaoDados": {
+      "arquivo": "src/hooks/useExportacaoDados.ts",
+      "telas": [
+        "src/pages/LGPDPage.tsx"
       ]
     },
     "useFaltasColaborador": {
@@ -20368,6 +21042,7 @@
         "src/pages/ConfiguracoesPage.tsx",
         "src/pages/ControleAcessoPage.tsx",
         "src/pages/ConveniosPage.tsx",
+        "src/pages/DashboardExecutivoPage.tsx",
         "src/pages/DepartamentosPage.tsx",
         "src/pages/DescontosPage.tsx",
         "src/pages/DesligamentosPage.tsx",
@@ -20382,7 +21057,6 @@
         "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/FolhaPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
-        "src/pages/JornadasPage.tsx",
         "src/pages/LGPDPage.tsx",
         "src/pages/LocaisTrabalhoPage.tsx",
         "src/pages/LotacoesPage.tsx",
@@ -20396,6 +21070,7 @@
         "src/pages/PremiacoesPage.tsx",
         "src/pages/RecrutamentoPage.tsx",
         "src/pages/RubricasPage.tsx",
+        "src/pages/SSTPage.tsx",
         "src/pages/SegurosVidaPage.tsx",
         "src/pages/SindicatosPage.tsx",
         "src/pages/TimesPage.tsx",
@@ -20563,8 +21238,9 @@
       ]
     },
     "useJornadas": {
-      "arquivo": "src/hooks/useJornadaOnboarding.ts",
+      "arquivo": "src/hooks/useJornadas.ts",
       "telas": [
+        "src/pages/JornadasPage.tsx",
         "src/pages/OnboardingPage.tsx"
       ]
     },
@@ -20577,7 +21253,8 @@
     "useLocaisTrabalho": {
       "arquivo": "src/hooks/useLocaisTrabalho.ts",
       "telas": [
-        "src/pages/LocaisTrabalhoPage.tsx"
+        "src/pages/LocaisTrabalhoPage.tsx",
+        "src/pages/SSTPage.tsx"
       ]
     },
     "useLotacaoPrincipal": {
@@ -20596,6 +21273,12 @@
       "arquivo": "src/hooks/useColetoresPonto.ts",
       "telas": [
         "src/pages/IntegracoesPage.tsx"
+      ]
+    },
+    "useMargemConsignavel": {
+      "arquivo": "src/components/descontos/emprestimoEdicao.tsx",
+      "telas": [
+        "src/pages/DescontosPage.tsx"
       ]
     },
     "useMediaQuery": {
@@ -20635,9 +21318,18 @@
         "src/pages/TurnosPage.tsx"
       ]
     },
+    "useNoReferrer": {
+      "arquivo": "src/hooks/useNoReferrer.ts",
+      "telas": [
+        "src/pages/AssinarContratoPage.tsx",
+        "src/pages/CienciaMedidaPage.tsx"
+      ]
+    },
     "useNotificacoes": {
       "arquivo": "src/hooks/useNotificacoes.ts",
       "telas": [
+        "src/pages/DashboardExecutivoPage.tsx",
+        "src/pages/DashboardPage.tsx",
         "src/pages/FeriasPage.tsx",
         "src/pages/NotificacoesPage.tsx"
       ]
@@ -20968,6 +21660,13 @@
         "src/pages/PontoPage.tsx"
       ]
     },
+    "usePreferenciasNotificacao": {
+      "arquivo": "src/hooks/usePreferenciasNotificacao.ts",
+      "telas": [
+        "src/pages/ConfiguracoesPage.tsx",
+        "src/pages/PortalPage.tsx"
+      ]
+    },
     "useProgramacaoFerias": {
       "arquivo": "src/hooks/ferias/useProgramacaoFerias.ts",
       "telas": [
@@ -21033,6 +21732,12 @@
       "arquivo": "src/hooks/index.ts",
       "telas": [
         "src/pages/ColaboradorDetalhesPage.tsx"
+      ]
+    },
+    "useResumoComplianceESocial": {
+      "arquivo": "src/hooks/useResumoComplianceESocial.ts",
+      "telas": [
+        "src/pages/DashboardExecutivoPage.tsx"
       ]
     },
     "useRevogarColetor": {
@@ -21114,7 +21819,6 @@
         "src/pages/FaltasPage.tsx",
         "src/pages/FeriasPage.tsx",
         "src/pages/FolhaPagamentoPage.tsx",
-        "src/pages/JornadasPage.tsx",
         "src/pages/LGPDPage.tsx",
         "src/pages/LotacoesPage.tsx",
         "src/pages/MedidasDisciplinaresPage.tsx",
@@ -21152,6 +21856,24 @@
       "arquivo": "src/hooks/ferias/useAdiantamento13.ts",
       "telas": [
         "src/pages/FeriasPage.tsx"
+      ]
+    },
+    "useSstProgramas": {
+      "arquivo": "src/hooks/useSstProgramas.ts",
+      "telas": [
+        "src/pages/SSTPage.tsx"
+      ]
+    },
+    "useSstRiscos": {
+      "arquivo": "src/hooks/useSstRiscos.ts",
+      "telas": [
+        "src/pages/SSTPage.tsx"
+      ]
+    },
+    "useStepUpMfa": {
+      "arquivo": "src/hooks/useStepUpMfa.ts",
+      "telas": [
+        "src/pages/FolhaPagamentoPage.tsx"
       ]
     },
     "useStrategicFinancials": {

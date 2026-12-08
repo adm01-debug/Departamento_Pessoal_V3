@@ -23,6 +23,11 @@ import { createClient } from '@supabase/supabase-js';
  *   - Se a empresa sintética não existir (seed nunca rodou, ou já foi
  *     limpa), o teste passa sem fazer nada — não é um erro.
  *
+ * As cinco barreiras acima são verificadas por teste: se alguém remover o CNPJ
+ * reservado, trocar o client anon por service_role ou soltar um delete sem
+ * `.eq('empresa_id', ...)`, `src/tests/e2e-seed-guards.test.ts` fica vermelho
+ * (etapa 286). Editar este arquivo exige rodar aquele teste.
+ *
  * W58 foi decidido e scripts/e2e/seed.mjs já foi aplicado contra o canônico
  * (15/10/2026) — a empresa sintética (CNPJ 00000000000191) existe. Este spec
  * agora encontra o seed de verdade e limpa colaboradores/folha a cada run do

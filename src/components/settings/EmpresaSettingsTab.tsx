@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -15,6 +16,22 @@ import { toast } from 'sonner';
 const percentToFraction = (value: number) => Number((value / 100).toFixed(8));
 
 export function EmpresaSettingsTab() {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
+  const idCampo8 = useId();
+  const idCampo9 = useId();
+  const idCampo10 = useId();
+  const idCampo11 = useId();
+  const idCampo12 = useId();
+  const idCampo13 = useId();
+  const idCampo14 = useId();
+  const idCampo15 = useId();
+
   const { empresaAtual, atualizarEmpresa, loadingEmpresas } = useEmpresas();
   // Formulário derivado da empresa ativa (multi-tenant): troca de empresa ressincroniza.
   const [form, setForm] = useSyncedState(empresaAtual, (e) => ({
@@ -98,90 +115,99 @@ export function EmpresaSettingsTab() {
         <CardContent className="space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Razão Social</Label>
+              <Label htmlFor={idCampo1}>Razão Social</Label>
               <Input
                 value={form.razao_social}
                 onChange={(e) => setForm((p) => ({ ...p, razao_social: e.target.value }))}
                 placeholder="Razão Social"
+                id={idCampo1}
               />
             </div>
             <div className="space-y-2">
-              <Label>Nome Fantasia</Label>
+              <Label htmlFor={idCampo2}>Nome Fantasia</Label>
               <Input
                 value={form.nome_fantasia}
                 onChange={(e) => setForm((p) => ({ ...p, nome_fantasia: e.target.value }))}
                 placeholder="Nome Fantasia"
+                id={idCampo2}
               />
             </div>
             <div className="space-y-2">
-              <Label>CNPJ</Label>
+              <Label htmlFor={idCampo3}>CNPJ</Label>
               <Input
                 value={form.cnpj}
                 onChange={(e) => setForm((p) => ({ ...p, cnpj: e.target.value }))}
                 placeholder="00.000.000/0000-00"
+                id={idCampo3}
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
-                <Label>Inscrição Estadual</Label>
+                <Label htmlFor={idCampo4}>Inscrição Estadual</Label>
                 <Input
                   value={form.inscricao_estadual}
                   onChange={(e) => setForm((p) => ({ ...p, inscricao_estadual: e.target.value }))}
                   placeholder="IE"
+                  id={idCampo4}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Inscrição Municipal</Label>
+                <Label htmlFor={idCampo5}>Inscrição Municipal</Label>
                 <Input
                   value={form.inscricao_municipal}
                   onChange={(e) => setForm((p) => ({ ...p, inscricao_municipal: e.target.value }))}
                   placeholder="IM"
+                  id={idCampo5}
                 />
               </div>
             </div>
             <div className="space-y-2">
-              <Label>E-mail Corporativo</Label>
+              <Label htmlFor={idCampo6}>E-mail Corporativo</Label>
               <Input
                 type="email"
                 value={form.email}
                 onChange={(e) => setForm((p) => ({ ...p, email: e.target.value }))}
                 placeholder="email@empresa.com"
+                id={idCampo6}
               />
             </div>
             <div className="space-y-2">
-              <Label>Telefone</Label>
+              <Label htmlFor={idCampo7}>Telefone</Label>
               <Input
                 value={form.telefone}
                 onChange={(e) => setForm((p) => ({ ...p, telefone: e.target.value }))}
                 placeholder="(00) 00000-0000"
+                id={idCampo7}
               />
             </div>
             <div className="grid grid-cols-4 gap-3 md:col-span-2">
               <div className="col-span-3 space-y-2">
-                <Label>Cidade</Label>
+                <Label htmlFor={idCampo8}>Cidade</Label>
                 <Input
                   value={form.cidade}
                   onChange={(e) => setForm((p) => ({ ...p, cidade: e.target.value }))}
                   placeholder="Cidade"
+                  id={idCampo8}
                 />
               </div>
               <div className="space-y-2">
-                <Label>UF</Label>
+                <Label htmlFor={idCampo9}>UF</Label>
                 <Input
                   value={form.uf}
                   onChange={(e) => setForm((p) => ({ ...p, uf: e.target.value.toUpperCase() }))}
                   maxLength={2}
                   placeholder="UF"
+                  id={idCampo9}
                 />
               </div>
             </div>
             <div className="space-y-2">
-              <Label>Regime tributário</Label>
+              <Label htmlFor={idCampo10}>Regime tributário</Label>
               <Select
                 value={form.regime_tributario}
                 onValueChange={(value: RegimeTributario) => setForm((p) => ({ ...p, regime_tributario: value }))}
               >
-                <SelectTrigger>
+                <SelectTrigger id={idCampo10}>
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -195,12 +221,12 @@ export function EmpresaSettingsTab() {
             </div>
             {form.regime_tributario === 'simples_nacional' && (
               <div className="space-y-2">
-                <Label>Anexo do Simples</Label>
+                <Label htmlFor={idCampo11}>Anexo do Simples</Label>
                 <Select
                   value={form.simples_anexo}
                   onValueChange={(value) => setForm((p) => ({ ...p, simples_anexo: value }))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id={idCampo11}>
                     <SelectValue placeholder="Selecione o anexo" />
                   </SelectTrigger>
                   <SelectContent>
@@ -215,7 +241,7 @@ export function EmpresaSettingsTab() {
             )}
             <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:col-span-2">
               <div className="space-y-2">
-                <Label>RAT (%)</Label>
+                <Label htmlFor={idCampo12}>RAT (%)</Label>
                 <Input
                   type="number"
                   min="0"
@@ -223,10 +249,11 @@ export function EmpresaSettingsTab() {
                   step="0.01"
                   value={form.rat_percentual}
                   onChange={(e) => setForm((p) => ({ ...p, rat_percentual: e.target.value }))}
+                  id={idCampo12}
                 />
               </div>
               <div className="space-y-2">
-                <Label>FAP</Label>
+                <Label htmlFor={idCampo13}>FAP</Label>
                 <Input
                   type="number"
                   min="0"
@@ -234,10 +261,11 @@ export function EmpresaSettingsTab() {
                   step="0.0001"
                   value={form.fap}
                   onChange={(e) => setForm((p) => ({ ...p, fap: e.target.value }))}
+                  id={idCampo13}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Terceiros (%)</Label>
+                <Label htmlFor={idCampo14}>Terceiros (%)</Label>
                 <Input
                   type="number"
                   min="0"
@@ -245,10 +273,11 @@ export function EmpresaSettingsTab() {
                   step="0.01"
                   value={form.terceiros_percentual}
                   onChange={(e) => setForm((p) => ({ ...p, terceiros_percentual: e.target.value }))}
+                  id={idCampo14}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Encargo efetivo (%)</Label>
+                <Label htmlFor={idCampo15}>Encargo efetivo (%)</Label>
                 <Input
                   type="number"
                   min="0"
@@ -257,6 +286,7 @@ export function EmpresaSettingsTab() {
                   value={form.aliquota_encargos_percentual}
                   onChange={(e) => setForm((p) => ({ ...p, aliquota_encargos_percentual: e.target.value }))}
                   placeholder="Regra automática"
+                  id={idCampo15}
                 />
               </div>
             </div>

@@ -553,7 +553,8 @@ describe('salvarPeriodoExperiencia — update when found', () => {
 
   it('updates when existing record found', async () => {
     const existing = { id: 'pe1', colaborador_id: '00000000-0000-4000-8000-000000000002' };
-    const updated = { ...existing, dias_total: 120 };
+    // 90 dias é o teto legal (art. 445 da CLT) — antes o fixture usava 120.
+    const updated = { ...existing, dias_total: 90 };
     // First: obterPeriodoExperiencia → existing
     const maybeSingle1 = vi.fn().mockResolvedValue({ data: existing, error: null });
     const eq1 = vi.fn().mockReturnValue({ maybeSingle: maybeSingle1 });
@@ -569,9 +570,9 @@ describe('salvarPeriodoExperiencia — update when found', () => {
 
     const result = await salvarPeriodoExperiencia('00000000-0000-4000-8000-000000000002', {
       data_inicio: '2026-01-01',
-      dias_total: 120,
+      dias_total: 90,
     });
-    expect(updateFn).toHaveBeenCalledWith({ data_inicio: '2026-01-01', dias_total: 120 });
+    expect(updateFn).toHaveBeenCalledWith({ data_inicio: '2026-01-01', dias_total: 90 });
     expect(eqForUpdate).toHaveBeenCalledWith('id', 'pe1');
     expect(result).toEqual(updated);
   });

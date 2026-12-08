@@ -12,6 +12,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { usePcsEquidade } from '@/hooks/usePcs';
 import { PCS_SITUACAO_LABEL, type PcsEnquadramentoRow, type PcsSituacao } from '@/types/pcs';
+import { safeErrorMessage } from '@/utils/safeError';
 
 const COLUNAS_EXPORT = [
   'Colaborador',
@@ -74,7 +75,7 @@ export function PcsEquidadeTab({ planoId }: { planoId: string | null }) {
       await downloadWorkbook(wb, `enquadramento-pcs-${data}.xlsx`);
       toast.success('Enquadramento exportado');
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : 'Não foi possível gerar o Excel');
+      toast.error(safeErrorMessage(e, 'Não foi possível gerar o Excel'));
     }
   };
 

@@ -11,6 +11,7 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
+import { dividirHalfUp } from '../_shared/bigint-arredondamento.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
@@ -251,9 +252,10 @@ serve(async (req: Request): Promise<Response> => {
         if (salarioCents <= 0n) continue;
 
         // Provisão de Férias: (salário × 4/3) / 12 = salário × 4/36
-        const feriasCents = (salarioCents * 4n) / 36n;
-        const feriasINSSCents = (feriasCents * patronaisBps) / 1000n;
-        const feriasFGTSCents = (feriasCents * FGTS_BPS) / 1000n;
+        // Item folha-paga-0307: divisão BigInt trunca; provisão arredonda half-up.
+        const feriasCents = dividirHalfUp(salarioCents * 4n, 36n);
+        const feriasINSSCents = dividirHalfUp(feriasCents * patronaisBps, 1000n);
+        const feriasFGTSCents = dividirHalfUp(feriasCents * FGTS_BPS, 1000n);
 
         provisoes.push({
           colaborador_id: c.id,
@@ -267,9 +269,9 @@ serve(async (req: Request): Promise<Response> => {
         totalEncargosCents += feriasINSSCents + feriasFGTSCents;
 
         // Provisão 13º: salário / 12
-        const decimoCents = salarioCents / 12n;
-        const decimoINSSCents = (decimoCents * patronaisBps) / 1000n;
-        const decimoFGTSCents = (decimoCents * FGTS_BPS) / 1000n;
+        const decimoCents = dividirHalfUp(salarioCents, 12n);
+        const decimoINSSCents = dividirHalfUp(decimoCents * patronaisBps, 1000n);
+        const decimoFGTSCents = dividirHalfUp(decimoCents * FGTS_BPS, 1000n);
 
         provisoes.push({
           colaborador_id: c.id,

@@ -48,14 +48,17 @@ test.describe('Módulo Férias', () => {
     }
   });
 
-  test('navega para página de编程ação de férias', async ({ page }) => {
+  test('navega para página de programação de férias', async ({ page }) => {
     const programmingLink = page
       .getByRole('link', { name: /programação/i })
-      .or(page.getByRole('button', { name: /programação/i }));
-    if (await programmingLink.isVisible()) {
-      await programmingLink.click();
-      await expect(page).toHaveURL(/ferias.*programacao|programacao.*ferias/i, { timeout: 5_000 });
-    }
+      .or(page.getByRole('button', { name: /programação/i }))
+      .first();
+    // O acesso à programação é parte da tela: se ele sumir da UI, isso é regressão.
+    // Antes o teste só olhava quando o link estava visível e não reprovava nada.
+    await expect(programmingLink).toBeVisible({ timeout: 10_000 });
+    await programmingLink.click();
+    await expect(page).toHaveURL(/programacao/i, { timeout: 10_000 });
+    await expect(page.getByRole('heading', { name: /programa/i }).first()).toBeVisible({ timeout: 10_000 });
   });
 
   test('exibe mensagem quando não há férias registradas', async ({ page }) => {

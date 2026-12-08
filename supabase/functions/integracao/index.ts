@@ -152,8 +152,9 @@ serve(async (req: Request): Promise<Response> => {
       req,
     );
   } catch (error: unknown) {
+    // IN-25: o detalhe do erro (nome de tabela, URL interna, codigo Postgres)
+    // vai para o Sentry e NAO para o cliente.
     captureException(error, { fn: 'integracao' });
-    const message = error instanceof Error ? error.message : 'Erro desconhecido';
-    return json({ success: false, error: message }, 500);
+    return createErrorResponse('Erro interno ao processar a integracao', 500, 'INTERNAL_ERROR', undefined, req);
   }
 });

@@ -106,6 +106,32 @@ describe('buildTabularWorkbook', () => {
     expect(mockAddWorksheet).toHaveBeenCalledWith('Sheet1');
   });
 
+  // Item outros-0431: a largura era calculada com `headers.indexOf(h)` para
+  // cada celula (O(n*m*h)). Agora usa o indice da coluna do proprio map.
+  it('calcula a largura pelo indice da coluna, sem indexOf por celula', async () => {
+    const ws = { columns: [] as never[], addRow: mockAddRow };
+    mockAddWorksheet.mockReturnValue(ws);
+    const spy = vi.spyOn(Array.prototype, 'indexOf');
+
+    await buildTabularWorkbook(
+      'S',
+      ['Nome', 'Cargo'],
+      [
+        ['Ana Beatriz Silva', 'Analista'],
+        ['Bruno', 'Gerente de Projetos Senior'],
+      ]
+    );
+
+    const buscaPorNome = spy.mock.calls.filter(([alvo]) => alvo === 'Nome' || alvo === 'Cargo');
+    spy.mockRestore();
+
+    expect(buscaPorNome).toHaveLength(0);
+    // 'Ana Beatriz Silva' (17) vence o header 'Nome' (4); +2 de padding.
+    expect(ws.columns[0]).toMatchObject({ width: 17 + 2 });
+    // 'Gerente de Projetos Senior' (26) vence 'Cargo' (5); +2.
+    expect(ws.columns[1]).toMatchObject({ width: 26 + 2 });
+  });
+
   it('sets columns with correct headers', async () => {
     const ws = { columns: [] as never[], addRow: mockAddRow };
     mockAddWorksheet.mockReturnValue(ws);

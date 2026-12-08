@@ -430,6 +430,12 @@ export async function listarCertificados(empresaId: string): Promise<Tables<'cer
   return data || [];
 }
 
+/** esocial-fi-0002: remove o certificado da empresa (RLS por empresa). */
+export async function excluirCertificado(id: string, empresaId: string): Promise<void> {
+  const { error } = await supabase.from('certificados_digitais').delete().eq('id', id).eq('empresa_id', empresaId);
+  if (error) throw error;
+}
+
 // #8: o upload de certificado NÃO passa pela bridge — a edge
 // `upload-certificado` cifra senha e arquivo server-side (AES-256/vault)
 // com service_role + RH + aal2. Senha em claro nunca toca o banco.

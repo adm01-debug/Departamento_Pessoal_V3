@@ -19,6 +19,7 @@ import {
   type TipoContrato,
 } from '@/services/contratoTemplateService';
 import type { ContratoVencendoRow } from '@/hooks/useContratosVencendo';
+import { parseDateLocalISO } from '@/utils/dateLocal';
 
 /**
  * PRORROGAR CONTRATO COM PRAZO — a ação que faltava na tela.
@@ -88,7 +89,10 @@ export function ProrrogarContratoDialog({
           <div className="space-y-4">
             <div className="rounded-xl border bg-muted/40 p-3 text-sm" data-testid="prorrogar-contexto">
               <p>
-                Fim atual: <strong>{new Date(contrato.data_fim).toLocaleDateString('pt-BR')}</strong>
+                Fim atual:{' '}
+                <strong>
+                  {(parseDateLocalISO(contrato.data_fim) ?? new Date(contrato.data_fim)).toLocaleDateString('pt-BR')}
+                </strong>
                 {duracaoAtual !== null ? ` · ${duracaoAtual} dias de contrato` : ''}
               </p>
               {limite ? (

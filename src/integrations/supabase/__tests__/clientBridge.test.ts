@@ -73,6 +73,26 @@ describe('client.ts — callBridge via query builder', () => {
     expect(body.filters).toEqual([{ column: 'empresa_id', op: 'eq', value: 'e1' }]);
   });
 
+  // Item edge-funct-0487: o descarte não podia ser silencioso — `.eq('status',
+  // 'all')` devolvia a tabela inteira sem deixar rastro.
+  it('filtro "all" registra aviso com tabela, coluna e operador', async () => {
+    const { loggerService } = await import('@/services/loggerService');
+    vi.mocked(loggerService.warn).mockClear();
+    // Cast: a coluna tipada não aceita o sentinela, que é justamente o cenário do bug.
+    await supabase
+      .from('colaboradores')
+      .select()
+      .eq('status', 'all' as never);
+    // O log usa import dinâmico (evita ciclo de runtime); deixa o microtask concluir.
+    await vi.waitFor(() =>
+      expect(loggerService.warn).toHaveBeenCalledWith('Filtro "all" ignorado (listagem sem filtro)', {
+        tabela: 'colaboradores',
+        coluna: 'status',
+        op: 'eq',
+      })
+    );
+  });
+
   it('ilike vazio e string "null" viram comportamento correto', async () => {
     await supabase.from('t').select().ilike('nome', '').eq('pai', 'null').eq('ativo', true);
     const body = lastFetchBody(fetchMock);

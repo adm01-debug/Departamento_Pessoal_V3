@@ -47,23 +47,37 @@ serve(async (req) => {
     const d = await cachedFetch(
       `cnpj:${clean}`,
       async () => {
-        const res = await safeFetch(`https://brasilapi.com.br/api/cnpj/v1/${clean}`, {
+        // integracoe-0004: mesmo padrão do consultarCEP — o provedor principal
+        // (BrasilAPI) cai e o CNPJ deixava de ser consultado. A ReceitaWS usa o
+        // mesmo vocabulário de campos da BrasilAPI no essencial (cnpj, nome,
+        // fantasia, situacao, atividade_principal[], municipio, uf, cep...).
+        const brasilApi = await safeFetch(`https://brasilapi.com.br/api/cnpj/v1/${clean}`, {
           timeoutMs: 10_000,
           tag: 'webhook',
-        });
-        if (!res.ok) {
-          throw new Error(`CNPJ lookup failed: ${res.status}`);
+        }).catch(() => null);
+        if (brasilApi?.ok) return await brasilApi.json();
+        if (brasilApi?.status === 404) throw new Error(`CNPJ lookup failed: 404`);
+
+        const receitaWs = await safeFetch(`https://receitaws.com.br/v1/cnpj/${clean}`, {
+          timeoutMs: 10_000,
+          tag: 'webhook',
+        }).catch(() => null);
+        if (receitaWs?.ok) {
+          const json = await receitaWs.json();
+          if (json?.status === 'ERROR') throw new Error(`CNPJ lookup failed: 404`);
+          return json;
         }
-        return await res.json();
+        throw new Error(`CNPJ lookup failed: ${brasilApi?.status ?? 'network'}`);
       },
       CNPJ_CACHE_TTL_MS
     );
 
     return new Response(JSON.stringify({
-      cnpj: d.cnpj, razao_social: d.razao_social || '', nome_fantasia: d.nome_fantasia || '',
-      situacao_cadastral: d.descricao_situacao_cadastral || '', cnae_principal: d.cnae_fiscal?.toString() || '',
-      cnae_descricao: d.cnae_fiscal_descricao || '', natureza_juridica: d.natureza_juridica || '',
-      porte: d.descricao_porte || '', logradouro: d.logradouro || '', numero: d.numero || '',
+      cnpj: d.cnpj, razao_social: d.razao_social || d.nome || '', nome_fantasia: d.nome_fantasia || d.fantasia || '',
+      situacao_cadastral: d.descricao_situacao_cadastral || d.situacao || '',
+      cnae_principal: d.cnae_fiscal?.toString() || d.atividade_principal?.[0]?.code || '',
+      cnae_descricao: d.cnae_fiscal_descricao || d.atividade_principal?.[0]?.text || '',
+      natureza_juridica: d.natureza_juridica || '', porte: d.descricao_porte || d.porte || '', logradouro: d.logradouro || '', numero: d.numero || '',
       complemento: d.complemento || '', bairro: d.bairro || '', municipio: d.municipio || '',
       uf: d.uf || '', cep: d.cep || '', telefone: d.ddd_telefone_1 || '', email: d.email || '',
       capital_social: d.capital_social || 0, data_inicio_atividade: d.data_inicio_atividade || '',

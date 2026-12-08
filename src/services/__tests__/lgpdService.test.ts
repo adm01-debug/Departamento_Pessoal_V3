@@ -19,6 +19,8 @@ function setupListChain(data: unknown, error: { message: string; code?: string }
   const chain: Record<string, unknown> = {};
   chain.eq = vi.fn().mockReturnValue(chain);
   chain.order = vi.fn().mockReturnValue(chain);
+  // Leitura paginada (etapa 250): devolve tudo na primeira página.
+  chain.range = vi.fn().mockReturnValue(chain);
   chain.then = (fn: (v?: unknown) => unknown) => Promise.resolve(response).then(fn);
   chain.catch = (fn: (v?: unknown) => unknown) => Promise.resolve(response).catch(fn);
   chain.finally = (fn: (v?: unknown) => unknown) => Promise.resolve(response).finally(fn);

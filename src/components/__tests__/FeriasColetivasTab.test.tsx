@@ -95,7 +95,8 @@ describe('FeriasColetivasTab', () => {
     const { useQuery } = await import('@tanstack/react-query');
     vi.mocked(useQuery).mockReturnValueOnce({ data: undefined, isLoading: true, refetch: vi.fn() } as never);
     const { container } = render(<FeriasColetivasTab />);
-    expect(container.querySelector('svg') || screen.queryByText(/Nenhuma/i)).toBeDefined();
+    expect(container.querySelector('.animate-spin')).toBeInTheDocument();
+    expect(screen.queryByText(/Nenhuma férias coletiva/i)).not.toBeInTheDocument();
   });
 
   it('renders table headers when coletivas present', async () => {

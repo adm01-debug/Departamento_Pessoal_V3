@@ -3,37 +3,28 @@ import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { TrendingUp, Clock } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
-import { useAuth } from '@/contexts';
 import { motion } from 'framer-motion';
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, ResponsiveContainer, BarChart, Bar, Cell } from 'recharts';
 import { formatDateLocalISO } from '@/utils/dateLocal';
 import { TooltipGrafico } from '@/components/ui/tooltipGrafico';
 
-export function PontoCharts() {
-  const { user } = useAuth();
-
+export function PontoCharts({ colaboradorId }: { colaboradorId?: string | null }) {
   const { data: registros30d = [] } = useQuery({
-    queryKey: ['registros-ponto-30d', user?.id],
+    queryKey: ['registros-ponto-30d', colaboradorId],
     queryFn: async () => {
-      if (!user?.id) return [];
-      const { data: colab } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('id')
-        .eq('email', user.email || '')
-        .maybeSingle();
-      if (!colab) return [];
+      if (!colaboradorId) return [];
       const d = new Date();
       d.setDate(d.getDate() - 30);
       const { data, error } = await supabase
         .from('registros_ponto')
         .select('data, atraso_minutos, horas_trabalhadas, entrada_1, entrada_esperada')
-        .eq('colaborador_id', colab.id)
+        .eq('colaborador_id', colaboradorId)
         .gte('data', formatDateLocalISO(d))
         .order('data', { ascending: true });
       if (error) throw error;
       return data || [];
     },
-    enabled: !!user?.id,
+    enabled: !!colaboradorId,
   });
 
   // Weekly trend data

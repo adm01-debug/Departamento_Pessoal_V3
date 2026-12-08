@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -13,6 +13,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { useAuth, useEmpresa } from '@/contexts';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
+import { formatDateLocalISO } from '@/utils/dateLocal';
 import { validateTablePayload } from '@/schemas/validate';
 import { Shield, Plus } from 'lucide-react';
 import {
@@ -38,6 +39,7 @@ const RISCO_LEVELS = [
 ];
 
 export default function SSTPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresa();
   // PGR e OS/LTCAT passam a ser gravados só por RH/admin no servidor
   // (supabase/functions/_shared/authz.ts); esconder de quem levaria 403.
@@ -121,8 +123,13 @@ export default function SSTPage() {
     },
   });
 
+  // testes-qua-1285: `new Date()` dentro do useMemo com deps [asos] congelava o
+  // "hoje" na primeira renderização — com a aba aberta, um ASO que vencia no dia
+  // continuava "válido" e um que venceu não aparecia em "vencidos". O dia entra
+  // nas dependências para o cálculo reagir à meia-noite.
+  const diaDeHoje = formatDateLocalISO(new Date());
   const stats = useMemo(() => {
-    const hoje = new Date();
+    const hoje = new Date(`${diaDeHoje}T00:00:00`);
     const em30dias = new Date(hoje.getTime() + 30 * 24 * 60 * 60 * 1000);
     const vencidos = asos.filter((a) => a.data_validade && new Date(a.data_validade) < hoje).length;
     const vencendo = asos.filter((a) => {
@@ -141,7 +148,7 @@ export default function SSTPage() {
     });
     const porDepartamento = Array.from(deptMap.entries()).map(([name, value]) => ({ name, value }));
     return { vencidos, vencendo, validos, porTipo, porDepartamento };
-  }, [asos]);
+  }, [asos, diaDeHoje]);
 
   return (
     <>
@@ -172,12 +179,14 @@ export default function SSTPage() {
                 </DialogHeader>
                 <div className="space-y-4">
                   <div>
-                    <Label className="font-body">Tipo</Label>
+                    <Label className="font-body" htmlFor={`tipo-label-${uid}`}>
+                      Tipo
+                    </Label>
                     <Select
                       value={incidenteForm.tipo}
                       onValueChange={(v) => setIncidenteForm((p) => ({ ...p, tipo: v }))}
                     >
-                      <SelectTrigger className="rounded-xl">
+                      <SelectTrigger className="rounded-xl" id={`tipo-label-${uid}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -189,21 +198,26 @@ export default function SSTPage() {
                     </Select>
                   </div>
                   <div>
-                    <Label className="font-body">Local</Label>
+                    <Label className="font-body" htmlFor={`local-label-${uid}`}>
+                      Local
+                    </Label>
                     <Input
                       value={incidenteForm.local}
                       onChange={(e) => setIncidenteForm((p) => ({ ...p, local: e.target.value }))}
                       placeholder="Ex: Galpão 2, Setor B"
                       className="rounded-xl"
+                      id={`local-label-${uid}`}
                     />
                   </div>
                   <div>
-                    <Label className="font-body">Gravidade (1-5)</Label>
+                    <Label className="font-body" htmlFor={`gravidade-1-5-label-${uid}`}>
+                      Gravidade (1-5)
+                    </Label>
                     <Select
                       value={incidenteForm.gravidade}
                       onValueChange={(v) => setIncidenteForm((p) => ({ ...p, gravidade: v }))}
                     >
-                      <SelectTrigger className="rounded-xl">
+                      <SelectTrigger className="rounded-xl" id={`gravidade-1-5-label-${uid}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -216,12 +230,15 @@ export default function SSTPage() {
                     </Select>
                   </div>
                   <div>
-                    <Label className="font-body">Descrição detalhada</Label>
+                    <Label className="font-body" htmlFor={`descri-o-detalhada-label-${uid}`}>
+                      Descrição detalhada
+                    </Label>
                     <Textarea
                       value={incidenteForm.descricao}
                       onChange={(e) => setIncidenteForm((p) => ({ ...p, descricao: e.target.value }))}
                       className="rounded-xl"
                       rows={4}
+                      id={`descri-o-detalhada-label-${uid}`}
                     />
                   </div>
                   <Button

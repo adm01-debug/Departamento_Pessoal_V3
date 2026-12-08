@@ -482,6 +482,8 @@ export function PendenciasDetailDialog({
                   </p>
                   <div className="flex gap-2">
                     <Button
+                      aria-label="Página anterior"
+                      title="Página anterior"
                       variant="outline"
                       size="sm"
                       disabled={page === 1}
@@ -503,6 +505,8 @@ export function PendenciasDetailDialog({
                       ))}
                     </div>
                     <Button
+                      aria-label="Próxima página"
+                      title="Próxima página"
                       variant="outline"
                       size="sm"
                       disabled={page === totalPages}

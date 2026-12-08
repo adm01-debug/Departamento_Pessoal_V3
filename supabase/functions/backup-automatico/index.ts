@@ -11,6 +11,8 @@ import {
   BackupSnapshotError,
   fetchAllRowsPaginated,
 } from './backupSnapshot.ts';
+import { buildPart, deveParar, type BackupManifest, type BackupPart } from './backupParts.ts';
+import { sha256Hex } from '../_shared/integrityHash.ts';
 
 // Onda 22: hardening completo — auth JWT, CSRF, admin-only, tenant scope, audit,
 // e execução server-side com service_role. Fail-closed em todos os pontos.
@@ -169,12 +171,31 @@ serve(async (req: Request): Promise<Response> => {
     const startedAtMs = Date.now();
     runContext = { empresaId, startedAtMs };
 
-    const snapshot: Record<string, unknown> = {};
+    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
+    const backupId = `backup-${timestamp}`;
+
+    const parts: BackupPart[] = [];
     const counts: Record<string, number> = {};
+    // `inline` devolve os dados no corpo da resposta, entao para ele o snapshot
+    // em memoria continua necessario. `storage` (caminho de producao) grava uma
+    // parte por tabela e nao acumula nada.
+    const inlineData: Record<string, unknown> | null = destino === 'inline' ? {} : null;
+    let bytesTotal = 0;
+    let concluido = true;
+    let proximaTabela: string | null = null;
+
     for (const table of targetTables) {
+      // Etapa 242: teto de bytes por execucao. A tabela que nao coube volta como
+      // `proxima_tabela` e a proxima invocacao comeca por ela — mesmo espirito de
+      // retomada da etapa 239. Sempre grava ao menos uma tabela.
+      if (parts.length > 0 && deveParar(bytesTotal)) {
+        concluido = false;
+        proximaTabela = table;
+        break;
+      }
       try {
-        // E50-43: pagina por keyset em BACKUP_PAGE_SIZE até esgotar a
-        // tabela, em vez de um único limit() que fazia tudo acima do cap
+        // E50-43: pagina por keyset em BACKUP_PAGE_SIZE ate esgotar a
+        // tabela, em vez de um unico limit() que fazia tudo acima do cap
         // falhar o backup inteiro silenciosamente.
         const complete = await fetchAllRowsPaginated(table, async (afterId) => {
           let q = admin
@@ -187,8 +208,35 @@ serve(async (req: Request): Promise<Response> => {
           const { data, count, error } = await q;
           return { data, count: afterId ? null : count, error };
         });
-        snapshot[table] = complete.data;
         counts[table] = complete.count;
+        if (inlineData) inlineData[table] = complete.data;
+
+        // Etapa 242: o SHA-256 sai da string que vai ser gravada, e a tabela
+        // deixa de existir na memoria antes da proxima paginacao.
+        const { body, part } = await buildPart(empresaId, table, complete.data, `${backupId}/${table}.json`);
+        bytesTotal += part.bytes;
+        parts.push(part);
+
+        if (destino === 'storage') {
+          const { error: upErr } = await admin.storage
+            .from('backups')
+            .upload(part.file, new Blob([body], { type: 'application/json' }), {
+              contentType: 'application/json',
+              upsert: false,
+            });
+          if (upErr && !/already exists/i.test(upErr.message)) {
+            await captureException(upErr, { function: 'backup-automatico', empresaId, table });
+            await recordRun(admin, {
+              empresaId,
+              startedAtMs,
+              status: 'error',
+              tables: targetTables.length,
+              createdBy: user.id,
+              error: 'STORAGE_ERROR',
+            });
+            return createErrorResponse('Falha ao gravar backup', 500, 'STORAGE_ERROR', undefined, req);
+          }
+        }
       } catch (error) {
         if (error instanceof BackupSnapshotError) {
           await captureException(error, {
@@ -210,30 +258,32 @@ serve(async (req: Request): Promise<Response> => {
       }
     }
 
-    const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
-    const path = `${empresaId}/backup-${timestamp}.json`;
-    const payloadStr = JSON.stringify({
+    const manifest: BackupManifest = {
       empresa_id: empresaId,
+      backup_id: backupId,
       generated_at: new Date().toISOString(),
       generated_by: user.id,
-      tables: targetTables,
+      destino,
+      concluido,
+      proxima_tabela: proximaTabela,
+      tables: parts.map((part) => part.table),
       counts,
-      data: snapshot,
-    });
+      bytes: bytesTotal,
+      partes: parts,
+    };
+    const manifestStr = JSON.stringify(manifest);
+    const manifestBytes = new TextEncoder().encode(manifestStr).byteLength;
+    // Hash SHA-256 de integridade (nao-repudio + verificacao pos-upload)
+    const manifestHash = await sha256Hex(manifestStr);
 
-    // Hash SHA-256 de integridade (não-repúdio + verificação pós-upload)
-    const payloadBytes = new TextEncoder().encode(payloadStr);
-    const hashBuf = await crypto.subtle.digest('SHA-256', payloadBytes);
-    const payloadHash = Array.from(new Uint8Array(hashBuf))
-      .map((b) => b.toString(16).padStart(2, '0')).join('');
-    const bytesSize = payloadBytes.byteLength;
+    const path = `${backupId}/manifest.json`;
 
     let signedUrl: string | null = null;
     let integrityVerified = false;
     if (destino === 'storage') {
       const { error: upErr } = await admin.storage
         .from('backups')
-        .upload(path, new Blob([payloadStr], { type: 'application/json' }), {
+        .upload(path, new Blob([manifestStr], { type: 'application/json' }), {
           contentType: 'application/json',
           upsert: false,
         });
@@ -250,7 +300,8 @@ serve(async (req: Request): Promise<Response> => {
         return createErrorResponse('Falha ao gravar backup', 500, 'STORAGE_ERROR', undefined, req);
       }
 
-      // Verificação de integridade: re-download e compara hash
+      // Etapa 242: a conferencia baixa so o manifest (pequeno) — o SHA-256 de
+      // cada parte ja saiu da string gravada, sem re-download do backup inteiro.
       try {
         const { data: dl, error: dlErr } = await admin.storage.from('backups').download(path);
         if (dlErr || !dl) throw dlErr ?? new Error('download vazio');
@@ -258,9 +309,9 @@ serve(async (req: Request): Promise<Response> => {
         const verifyBuf = await crypto.subtle.digest('SHA-256', dlBuf);
         const verifyHash = Array.from(new Uint8Array(verifyBuf))
           .map((b) => b.toString(16).padStart(2, '0')).join('');
-        integrityVerified = verifyHash === payloadHash;
+        integrityVerified = verifyHash === manifestHash;
         if (!integrityVerified) {
-          await captureException(new Error('Backup integrity mismatch'), { path, expected: payloadHash, got: verifyHash });
+          await captureException(new Error('Backup integrity mismatch'), { path, expected: manifestHash, got: verifyHash });
           await recordRun(admin, {
             empresaId,
             startedAtMs,
@@ -298,8 +349,10 @@ serve(async (req: Request): Promise<Response> => {
       acao: 'BACKUP_CREATED',
       dados_novos: {
         evento: 'BACKUP_RUN',
-        empresa_id: empresaId, path, counts, tables: targetTables, destino,
-        sha256: payloadHash, bytes: bytesSize, integrity_verified: integrityVerified,
+        empresa_id: empresaId, path, counts, tables: manifest.tables, destino,
+        sha256: manifestHash, bytes: manifestBytes, bytes_backup: bytesTotal,
+        partes: parts.length, concluido, proxima_tabela: proximaTabela,
+        integrity_verified: integrityVerified,
       },
     });
     if (auditErr) throw auditErr;
@@ -314,8 +367,11 @@ serve(async (req: Request): Promise<Response> => {
       metadata: {
         path: destino === 'storage' ? path : null,
         destino,
-        sha256: payloadHash,
-        bytes: bytesSize,
+        sha256: manifestHash,
+        bytes: bytesTotal,
+        partes: parts.length,
+        concluido,
+        proxima_tabela: proximaTabela,
         integrity_verified: integrityVerified,
       },
     });
@@ -326,10 +382,14 @@ serve(async (req: Request): Promise<Response> => {
       counts,
       path: destino === 'storage' ? path : null,
       signed_url: signedUrl,
-      sha256: payloadHash,
-      bytes: bytesSize,
+      sha256: manifestHash,
+      bytes: manifestBytes,
+      bytes_backup: bytesTotal,
+      partes: parts.length,
+      concluido,
+      proxima_tabela: proximaTabela,
       integrity_verified: integrityVerified,
-      inline: destino === 'inline' ? snapshot : undefined,
+      inline: inlineData ?? undefined,
     }), {
       status: 200,
       headers: { ...corsHeaders, 'Cache-Control': 'no-store', 'Content-Type': 'application/json' },

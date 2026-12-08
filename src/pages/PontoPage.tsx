@@ -89,6 +89,7 @@ export default function PontoPage() {
   // configuracoes_ponto.exige_reconhecimento_facial — alimenta
   // PontoClockRegister (o switch da aba Configurações agora tem efeito).
   const [abaPrincipal, setAbaPrincipal] = useState<'meu-ponto' | 'gestao'>('meu-ponto');
+  const [abaAtiva, setAbaAtiva] = useState('overview');
 
   const qPontoCfg = useQuery({
     queryKey: ['configuracoes-ponto-clock', empresaAtual?.id],
@@ -136,7 +137,14 @@ export default function PontoPage() {
       return data;
     },
     enabled: !!user?.email,
+    // HK-11: o vínculo e-mail -> colaborador não muda durante a sessão. Sem isso
+    // cada refetch de 30s das queries de ponto refazia esta busca.
+    staleTime: Infinity,
   });
+
+  // HK-11: fonte única do colaboradorId. As queries abaixo e o handler de
+  // registro consomem este valor em vez de resolver o e-mail de novo.
+  const colaboradorId = qMeuColaborador.data?.id ?? null;
 
   // D2: quem bate no relógio da unidade não registra pelo app. Erro na consulta
   // não bloqueia a tela — o banco recusa a batida de qualquer forma (gatilho).
@@ -151,25 +159,19 @@ export default function PontoPage() {
   });
 
   const qRegistroHoje = useQuery({
-    queryKey: ['registro-ponto-hoje', user?.id, today],
+    queryKey: ['registro-ponto-hoje', colaboradorId, today],
     queryFn: async () => {
-      if (!user?.id) return null;
-      const { data: colab } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('id')
-        .eq('email', user.email || '')
-        .maybeSingle();
-      if (!colab) return null;
+      if (!colaboradorId) return null;
       const { data, error } = await supabase
         .from('registros_ponto')
         .select('*')
-        .eq('colaborador_id', colab.id)
+        .eq('colaborador_id', colaboradorId)
         .eq('data', today)
         .maybeSingle();
       if (error) throw error;
       return data;
     },
-    enabled: !!user?.id,
+    enabled: !!colaboradorId,
     refetchInterval: 30000,
   });
 
@@ -181,45 +183,33 @@ export default function PontoPage() {
   });
 
   const qRegistrosSemana = useQuery({
-    queryKey: ['registros-semana', user?.id],
+    queryKey: ['registros-semana', colaboradorId],
     queryFn: async () => {
-      if (!user?.id) return [];
-      const { data: colab } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('id')
-        .eq('email', user.email || '')
-        .maybeSingle();
-      if (!colab) return [];
+      if (!colaboradorId) return [];
       const w = new Date();
       w.setDate(w.getDate() - 7);
       const { data, error } = await supabase
         .from('registros_ponto')
         .select('*')
-        .eq('colaborador_id', colab.id)
+        .eq('colaborador_id', colaboradorId)
         .gte('data', formatDateLocalISO(w))
         .order('data', { ascending: false });
       if (error) throw error;
       return data || [];
     },
-    enabled: !!user?.id,
+    enabled: !!colaboradorId,
   });
 
   // KPIs da aba Gestão calculados dos mesmos registros que alimentam GestaoPontoAnalytics.
   const qBancoResumo = useQuery({
-    queryKey: ['banco-horas-resumo', user?.id],
+    queryKey: ['banco-horas-resumo', colaboradorId],
     queryFn: async () => {
-      if (!user?.id) return null;
-      const { data: colab } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('id')
-        .eq('email', user.email || '')
-        .maybeSingle();
-      if (!colab) return null;
+      if (!colaboradorId) return null;
 
       const { data: bancoData } = await supabase
         .from('banco_horas')
         .select('horas, tipo')
-        .eq('colaborador_id', colab.id);
+        .eq('colaborador_id', colaboradorId);
 
       if (!bancoData) return { saldo: '00:00', saldoMinutos: 0, tipo: 'credito' } as BancoHorasResumo;
 
@@ -239,7 +229,7 @@ export default function PontoPage() {
         tipo: totalMinutos >= 0 ? 'credito' : 'debito',
       } as BancoHorasResumo;
     },
-    enabled: !!user?.id,
+    enabled: !!colaboradorId,
   });
   const bancoResumo = qBancoResumo.data;
   const registrosSemana = useMemo(() => qRegistrosSemana.data ?? [], [qRegistrosSemana.data]);
@@ -373,12 +363,9 @@ export default function PontoPage() {
         }
       }
 
-      const { data: colab } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('id')
-        .eq('email', user.email || '')
-        .maybeSingle();
-      if (!colab) throw new Error('Colaborador não encontrado');
+      // HK-11: reaproveita a resolução já feita por qMeuColaborador.
+      if (!colaboradorId) throw new Error('Colaborador não encontrado');
+      const colab = { id: colaboradorId };
 
       if (!navigator.onLine) {
         // Agora passando a foto para o modo offline (biometria real mesmo offline)
@@ -489,11 +476,11 @@ export default function PontoPage() {
               size="sm"
               variant="outline"
               className={ACAO_ESPELHO_671}
-              onClick={() =>
-                toast.success('Relatório MTP 671 Gerado com Sucesso!', {
-                  description: 'O documento foi assinado digitalmente e está disponível no histórico de auditoria.',
-                })
-              }
+              // ponto-jorn-0447: o botao antes so exibia um toast afirmando que o
+              // relatorio foi gerado e assinado - nada existia. Agora leva ao
+              // controle real de espelhos de papel da competencia.
+              onClick={() => setAbaAtiva('espelhos-papel')}
+              title="Abrir o controle de espelhos de ponto (MTP 671)"
             >
               <ShieldCheck className="h-4 w-4" />
               <span className="hidden sm:inline">Espelho 671</span>
@@ -506,8 +493,14 @@ export default function PontoPage() {
             )}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
-                <Button size="sm" variant="outline" className={ACAO_MAIS_ACOES}>
-                  <MoreHorizontal className="h-4 w-4" />
+                <Button
+                  size="sm"
+                  variant="outline"
+                  aria-label="Mais ações"
+                  title="Mais ações"
+                  className={ACAO_MAIS_ACOES}
+                >
+                  <MoreHorizontal className="h-4 w-4" aria-hidden="true" />
                   <span className="hidden sm:inline">Mais ações</span>
                 </Button>
               </DropdownMenuTrigger>
@@ -627,6 +620,8 @@ export default function PontoPage() {
                   ultimoRegistro={batidasHoje?.[0]}
                   exigeBiometria={pontoCfg?.exige_reconhecimento_facial ?? true}
                   usaRelogio={usaRelogio}
+                  colaboradorId={colaboradorId}
+                  empresaId={empresaAtual?.id}
                 />
                 <PontoTodayCard
                   registroHoje={registroHoje ?? null}
@@ -669,9 +664,9 @@ export default function PontoPage() {
                 />
               </div>
               <div className="mt-6">
-                <PontoStreakCard />
+                <PontoStreakCard colaboradorId={colaboradorId} />
               </div>
-              <PontoCharts />
+              <PontoCharts colaboradorId={colaboradorId} />
             </TabsContent>
 
             <TabsContent value="gestao" className="space-y-6">
@@ -722,7 +717,7 @@ export default function PontoPage() {
                 </Card>
               </div>
 
-              <Tabs defaultValue="overview" className="w-full">
+              <Tabs value={abaAtiva} onValueChange={setAbaAtiva} className="w-full">
                 <TabsList className="bg-muted/30 p-1 mb-6">
                   <TabsTrigger value="overview" className="gap-2">
                     <BarChart3 className="h-4 w-4" /> Visão Geral

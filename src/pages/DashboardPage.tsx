@@ -327,7 +327,7 @@ function OnboardingWizard() {
     {
       step: 2,
       title: 'Adicionar Colaboradores',
-      desc: 'Cadastre seus primeiros funcionários',
+      desc: 'Cadastre seus primeiros colaboradores',
       icon: UserPlus,
       path: '/colaboradores/novo',
       gradient: 'from-primary/80 to-primary',

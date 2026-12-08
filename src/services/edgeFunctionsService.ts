@@ -441,18 +441,43 @@ export const edgeFunctionsService = {
       },
     }),
 
-  /** Processa ponto do período — retry com idempotência. */
+  /** Processa ponto do período — retry com idempotência.
+   *  QA-239: o lote é fatiado no servidor (200 pares dia × colaborador por
+   *  invocação). Repetimos enquanto a resposta trouxer `proximo`, senão o
+   *  período ficaria apurado só até a primeira fatia. */
   processarPonto: async (params: { empresaId: string; dataInicio: string; dataFim: string }) => {
     // Chave por CLIQUE: um novo processamento deliberado deve reapurar (novas
     // batidas podem ter entrado); a chave estável só serve para deduplicar
     // retries dentro desta mesma tentativa.
     const idemKey = `processar-ponto:${params.empresaId}:${params.dataInicio}:${params.dataFim}:${crypto.randomUUID()}`;
-    return retryWithIdempotency({
+    const primeira = await retryWithIdempotency({
       // A chave viaja no body — sem ela o beginIdempotency do edge não enxerga
       // os retries desta tentativa (mesmo padrão de calcularFolha).
       fn: () => handleInvoke('processar-ponto', { body: { ...params, idempotency_key: idemKey } }),
       idempotencyKey: idemKey,
     });
+    const resposta = primeira as { concluido?: boolean; proximo?: { dataRef: string; cursor: string | null } } | null;
+    if (!resposta || resposta.concluido !== false || !resposta.proximo) return primeira;
+
+    let proximo = resposta.proximo;
+    let acumulado = resposta;
+    // Teto de fatias: 31 dias × 50.000 colaboradores / 200 = 7.750. Acima disso
+    // a função está devolvendo cursor inválido e parar é melhor que girar.
+    for (let fatia = 0; fatia < 8000; fatia++) {
+      const chaveFatia = `${idemKey}:${fatia}`;
+      const r = (await retryWithIdempotency({
+        fn: () =>
+          handleInvoke('processar-ponto', {
+            body: { ...params, ...proximo, idempotency_key: chaveFatia },
+          }),
+        idempotencyKey: chaveFatia,
+      })) as { concluido?: boolean; proximo?: { dataRef: string; cursor: string | null } } | null;
+      if (!r) throw new Error('processar-ponto: resposta vazia na retomada do lote');
+      acumulado = { ...acumulado, ...r };
+      if (r.concluido !== false || !r.proximo) return acumulado;
+      proximo = r.proximo;
+    }
+    throw new Error('processar-ponto: lote não concluiu dentro do teto de fatias');
   },
 
   /** Calcula férias — retry com idempotência. */
@@ -500,9 +525,17 @@ export const edgeFunctionsService = {
     indenizacao_art_480_prejuizo?: number;
   }) => handleInvoke<{ resultado?: RescisaoResult }>('calcular-rescisao', { body: params }),
 
-  /** Exportação server-side */
-  exportarDados: async (params: { tabela: string; formato: 'csv' | 'json'; filtros?: Record<string, unknown> }) =>
-    handleInvoke('exportacao', { body: params }),
+  /**
+   * Exportação server-side. O contrato da edge é `{ action, format, empresaId,
+   * filters }` (supabase/functions/exportacao/index.ts:14-23); o payload antigo
+   * em português era rejeitado com 400 e nenhuma tela chegava a chamar.
+   */
+  exportarDados: async (params: {
+    action: 'colaboradores' | 'folha';
+    format?: 'csv' | 'json';
+    empresaId?: string;
+    filters?: { status?: string; competencia?: string };
+  }) => handleInvoke('exportacao', { body: params }),
 
   /** Health check do sistema */
   healthcheck: async () => handleInvoke('healthcheck', { body: {} }),

@@ -1,10 +1,26 @@
 // src/lib/masks.ts
-export function maskCPF(value: string): string {
-  return value.replace(/\D/g, '').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})/, '$1-$2').slice(0, 14);
+// ATENCAO: esta funcao FORMA o CPF para exibicao/digitacao, nao esconde nada.
+// O mascaramento para LGPD fica em `src/utils/piiMask.ts` (`maskCpfDisplay`).
+// O nome antigo (`maskCPF`) era ambiguo e convivia com outra `maskCPF` em
+// `encryptionService.ts` que fazia o oposto — quem a chamasse acreditando
+// esconder o documento o exibia inteiro (etapa 262).
+export function formatarCpfDigitacao(value: string): string {
+  return value
+    .replace(/\D/g, '')
+    .replace(/(\d{3})(\d)/, '$1.$2')
+    .replace(/(\d{3})(\d)/, '$1.$2')
+    .replace(/(\d{3})(\d{1,2})/, '$1-$2')
+    .slice(0, 14);
 }
 
 export function maskCNPJ(value: string): string {
-  return value.replace(/\D/g, '').replace(/(\d{2})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1/$2').replace(/(\d{4})(\d{1,2})/, '$1-$2').slice(0, 18);
+  return value
+    .replace(/\D/g, '')
+    .replace(/(\d{2})(\d)/, '$1.$2')
+    .replace(/(\d{3})(\d)/, '$1.$2')
+    .replace(/(\d{3})(\d)/, '$1/$2')
+    .replace(/(\d{4})(\d{1,2})/, '$1-$2')
+    .slice(0, 18);
 }
 
 export function maskPhone(value: string): string {
@@ -12,15 +28,26 @@ export function maskPhone(value: string): string {
   if (cleaned.length <= 10) {
     return cleaned.replace(/(\d{2})(\d)/, '($1) $2').replace(/(\d{4})(\d)/, '$1-$2');
   }
-  return cleaned.replace(/(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d)/, '$1-$2').slice(0, 15);
+  return cleaned
+    .replace(/(\d{2})(\d)/, '($1) $2')
+    .replace(/(\d{5})(\d)/, '$1-$2')
+    .slice(0, 15);
 }
 
 export function maskCEP(value: string): string {
-  return value.replace(/\D/g, '').replace(/(\d{5})(\d)/, '$1-$2').slice(0, 9);
+  return value
+    .replace(/\D/g, '')
+    .replace(/(\d{5})(\d)/, '$1-$2')
+    .slice(0, 9);
 }
 
 export function maskPIS(value: string): string {
-  return value.replace(/\D/g, '').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{5})(\d)/, '$1.$2').replace(/(\d{2})(\d{1})/, '$1-$2').slice(0, 14);
+  return value
+    .replace(/\D/g, '')
+    .replace(/(\d{3})(\d)/, '$1.$2')
+    .replace(/(\d{5})(\d)/, '$1.$2')
+    .replace(/(\d{2})(\d{1})/, '$1-$2')
+    .slice(0, 14);
 }
 
 export function maskCurrency(value: string | number): string {
@@ -29,7 +56,11 @@ export function maskCurrency(value: string | number): string {
 }
 
 export function maskDate(value: string): string {
-  return value.replace(/\D/g, '').replace(/(\d{2})(\d)/, '$1/$2').replace(/(\d{2})(\d)/, '$1/$2').slice(0, 10);
+  return value
+    .replace(/\D/g, '')
+    .replace(/(\d{2})(\d)/, '$1/$2')
+    .replace(/(\d{2})(\d)/, '$1/$2')
+    .slice(0, 10);
 }
 
 export function unmask(value: string): string {
@@ -37,15 +68,25 @@ export function unmask(value: string): string {
 }
 
 export function maskRG(value: string): string {
-  return value.replace(/\D/g, '').replace(/(\d{2})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1})/, '$1-$2').slice(0, 12);
+  return value
+    .replace(/\D/g, '')
+    .replace(/(\d{2})(\d)/, '$1.$2')
+    .replace(/(\d{3})(\d)/, '$1.$2')
+    .replace(/(\d{3})(\d{1})/, '$1-$2')
+    .slice(0, 12);
 }
 
 export function maskCTPS(value: string): string {
-  return value.replace(/\D/g, '').replace(/(\d{7})(\d)/, '$1/$2').slice(0, 12);
+  return value
+    .replace(/\D/g, '')
+    .replace(/(\d{7})(\d)/, '$1/$2')
+    .slice(0, 12);
 }
 
 // Aliases - formatarXXX
-export const formatarCPF = maskCPF;
+export const formatarCPF = formatarCpfDigitacao;
+/** @deprecated Use `formatarCpfDigitacao`. Este nome nao mascara nada. */
+export const maskCPF = formatarCpfDigitacao;
 export const formatarCNPJ = maskCNPJ;
 export const formatarTelefone = maskPhone;
 export const formatarCEP = maskCEP;
@@ -115,13 +156,17 @@ export function validateCNPJ(cnpj: string): boolean {
 
 // Masks object for MaskedInput component
 export const masks = {
-  cpf: maskCPF,
+  cpf: formatarCpfDigitacao,
   cnpj: maskCNPJ,
   telefone: maskPhone,
   cep: maskCEP,
   moeda: maskCurrency,
   data: maskDate,
-  hora: (v: string) => v.replace(/\D/g, '').replace(/(\d{2})(\d)/, '$1:$2').slice(0, 5),
+  hora: (v: string) =>
+    v
+      .replace(/\D/g, '')
+      .replace(/(\d{2})(\d)/, '$1:$2')
+      .slice(0, 5),
   pis: maskPIS,
 };
 
