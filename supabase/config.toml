@@ -78,6 +78,14 @@ verify_jwt = false
 [functions.disparo-webhooks]
 verify_jwt = false
 
+# calendario-api (RB-005, DEC-02): leitura do calendário do DP (feriados, dia
+# útil e horas úteis) pelos outros sistemas, máquina-a-máquina, sem JWT de
+# usuário. Autenticação própria por HMAC-SHA256 de "<x-timestamp>.<corpo>" com
+# um dos segredos de CALENDARIO_API_SECRETS (x-signature), janela de ±300 s
+# contra replay e rate limit por IP; fail-closed (503) sem segredo. Só leitura.
+[functions.calendario-api]
+verify_jwt = false
+
 # admin-usuarios: convidar pessoa nova e desativar acesso (etapa 166 do QA).
 # Exige JWT de usuário e confere `is_admin` no banco antes de qualquer ação;
 # a chave de serviço só existe no ambiente da função.

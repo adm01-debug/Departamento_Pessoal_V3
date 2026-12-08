@@ -30,8 +30,11 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
       </div>
       <CardContent className="p-3 space-y-3">
         <div>
-          <Label className="text-xs font-body">Nome</Label>
+          <Label htmlFor="wf-node-nome" className="text-xs font-body">
+            Nome
+          </Label>
           <Input
+            id="wf-node-nome"
             className="h-8 rounded-lg text-xs font-body"
             value={selectedNode.label}
             onChange={(e) => onUpdate(selectedNode.id, { label: e.target.value })}
@@ -41,8 +44,11 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
         {selectedNode.type === 'aprovador' && (
           <>
             <div>
-              <Label className="text-xs font-body">Nível</Label>
+              <Label htmlFor="wf-node-nivel" className="text-xs font-body">
+                Nível
+              </Label>
               <Input
+                id="wf-node-nivel"
                 className="h-8 rounded-lg text-xs font-body"
                 type="number"
                 value={(selectedNode.config.nivel as number) ?? 1}
@@ -52,8 +58,11 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
               />
             </div>
             <div>
-              <Label className="text-xs font-body">SLA (horas)</Label>
+              <Label htmlFor="wf-node-sla-horas" className="text-xs font-body">
+                SLA (horas)
+              </Label>
               <Input
+                id="wf-node-sla-horas"
                 className="h-8 rounded-lg text-xs font-body"
                 type="number"
                 value={(selectedNode.config.sla_horas as number) ?? 48}
@@ -65,8 +74,11 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
               />
             </div>
             <div>
-              <Label className="text-xs font-body">Papel</Label>
+              <Label htmlFor="wf-node-papel" className="text-xs font-body">
+                Papel
+              </Label>
               <select
+                id="wf-node-papel"
                 className="w-full h-8 rounded-lg border border-input bg-background px-2 text-xs font-body"
                 value={(selectedNode.config.papel as string) ?? 'gestor'}
                 onChange={(e) =>
@@ -85,8 +97,11 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
         {selectedNode.type === 'email' && (
           <>
             <div>
-              <Label className="text-xs font-body">Template</Label>
+              <Label htmlFor="wf-node-template" className="text-xs font-body">
+                Template
+              </Label>
               <select
+                id="wf-node-template"
                 className="w-full h-8 rounded-lg border border-input bg-background px-2 text-xs font-body"
                 value={(selectedNode.config.template as string) ?? 'default'}
                 onChange={(e) =>
@@ -101,8 +116,11 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
               </select>
             </div>
             <div>
-              <Label className="text-xs font-body">Destinatário</Label>
+              <Label htmlFor="wf-node-destinatario" className="text-xs font-body">
+                Destinatário
+              </Label>
               <Input
+                id="wf-node-destinatario"
                 className="h-8 rounded-lg text-xs font-body font-mono"
                 value={(selectedNode.config.destinatario as string) ?? ''}
                 onChange={(e) =>
@@ -116,8 +134,11 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
         {selectedNode.type === 'delay' && (
           <>
             <div>
-              <Label className="text-xs font-body">Duração (horas)</Label>
+              <Label htmlFor="wf-node-duracao-horas" className="text-xs font-body">
+                Duração (horas)
+              </Label>
               <Input
+                id="wf-node-duracao-horas"
                 className="h-8 rounded-lg text-xs font-body"
                 type="number"
                 value={(selectedNode.config.duracao_horas as number) ?? 24}
@@ -129,8 +150,11 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
               />
             </div>
             <div>
-              <Label className="text-xs font-body">Tipo</Label>
+              <Label htmlFor="wf-node-tipo" className="text-xs font-body">
+                Tipo
+              </Label>
               <select
+                id="wf-node-tipo"
                 className="w-full h-8 rounded-lg border border-input bg-background px-2 text-xs font-body"
                 value={(selectedNode.config.tipo as string) ?? 'fixo'}
                 onChange={(e) =>
@@ -148,16 +172,22 @@ export function NodeInspector({ selectedNode, onClose, onUpdate, onDelete }: Nod
         {selectedNode.type === 'webhook' && (
           <>
             <div>
-              <Label className="text-xs font-body">URL</Label>
+              <Label htmlFor="wf-node-url" className="text-xs font-body">
+                URL
+              </Label>
               <Input
+                id="wf-node-url"
                 className="h-8 rounded-lg text-xs font-body font-mono"
                 value={(selectedNode.config.url as string) ?? ''}
                 onChange={(e) => onUpdate(selectedNode.id, { config: { ...selectedNode.config, url: e.target.value } })}
               />
             </div>
             <div>
-              <Label className="text-xs font-body">Método</Label>
+              <Label htmlFor="wf-node-metodo" className="text-xs font-body">
+                Método
+              </Label>
               <select
+                id="wf-node-metodo"
                 className="w-full h-8 rounded-lg border border-input bg-background px-2 text-xs font-body"
                 value={(selectedNode.config.metodo as string) ?? 'POST'}
                 onChange={(e) =>

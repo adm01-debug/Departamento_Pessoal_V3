@@ -41,22 +41,37 @@ export function Simulador13Dialog() {
       </DialogTrigger>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle className="flex items-center gap-2"><Gift className="h-5 w-5" /> Simulador 13º Salário</DialogTitle>
+          <DialogTitle className="flex items-center gap-2">
+            <Gift className="h-5 w-5" /> Simulador 13º Salário
+          </DialogTitle>
         </DialogHeader>
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label>Salário Base (R$)</Label>
-            <Input type="number" placeholder="5000.00" value={form.salario} onChange={e => setForm(p => ({ ...p, salario: e.target.value }))} />
+            <Label htmlFor="sim13-salario-base-r">Salário Base (R$)</Label>
+            <Input
+              id="sim13-salario-base-r"
+              type="number"
+              placeholder="5000.00"
+              value={form.salario}
+              onChange={(e) => setForm((p) => ({ ...p, salario: e.target.value }))}
+            />
           </div>
           <div className="space-y-2">
-            <Label>Data de Admissão</Label>
-            <Input type="date" value={form.dataAdmissao} onChange={e => setForm(p => ({ ...p, dataAdmissao: e.target.value }))} />
+            <Label htmlFor="sim13-data-de-admissao">Data de Admissão</Label>
+            <Input
+              id="sim13-data-de-admissao"
+              type="date"
+              value={form.dataAdmissao}
+              onChange={(e) => setForm((p) => ({ ...p, dataAdmissao: e.target.value }))}
+            />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Parcela</Label>
-              <Select value={form.parcela} onValueChange={v => setForm(p => ({ ...p, parcela: v as '1' | '2' }))}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
+              <Label htmlFor="sim13-parcela">Parcela</Label>
+              <Select value={form.parcela} onValueChange={(v) => setForm((p) => ({ ...p, parcela: v as '1' | '2' }))}>
+                <SelectTrigger id="sim13-parcela">
+                  <SelectValue />
+                </SelectTrigger>
                 <SelectContent>
                   <SelectItem value="1">1ª Parcela</SelectItem>
                   <SelectItem value="2">2ª Parcela</SelectItem>
@@ -64,28 +79,58 @@ export function Simulador13Dialog() {
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Dependentes IRRF</Label>
-              <Input type="number" min="0" value={form.dependentes} onChange={e => setForm(p => ({ ...p, dependentes: e.target.value }))} />
+              <Label htmlFor="sim13-dependentes-irrf">Dependentes IRRF</Label>
+              <Input
+                id="sim13-dependentes-irrf"
+                type="number"
+                min="0"
+                value={form.dependentes}
+                onChange={(e) => setForm((p) => ({ ...p, dependentes: e.target.value }))}
+              />
             </div>
           </div>
-          <Button onClick={handleCalc} disabled={loading || !form.salario || !form.dataAdmissao} className="w-full rounded-xl">
+          <Button
+            onClick={handleCalc}
+            disabled={loading || !form.salario || !form.dataAdmissao}
+            className="w-full rounded-xl"
+          >
             {loading ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : <Calculator className="h-4 w-4 mr-2" />}
             Calcular 13º
           </Button>
           {resultado && (
             <Card className="border border-border/30 rounded-xl">
               <CardContent className="p-4 space-y-2 text-sm">
-                <div className="flex justify-between"><span>Avos:</span><span className="font-bold">{resultado.avos}/12</span></div>
-                <div className="flex justify-between"><span>Valor Bruto:</span><span className="font-bold">{formatCurrency(resultado.proventos.valorBruto)}</span></div>
-                <div className="flex justify-between"><span>INSS:</span><span className="text-destructive">-{formatCurrency(resultado.descontos.inss)}</span></div>
-                <div className="flex justify-between"><span>IRRF:</span><span className="text-destructive">-{formatCurrency(resultado.descontos.irrf)}</span></div>
+                <div className="flex justify-between">
+                  <span>Avos:</span>
+                  <span className="font-bold">{resultado.avos}/12</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>Valor Bruto:</span>
+                  <span className="font-bold">{formatCurrency(resultado.proventos.valorBruto)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>INSS:</span>
+                  <span className="text-destructive">-{formatCurrency(resultado.descontos.inss)}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span>IRRF:</span>
+                  <span className="text-destructive">-{formatCurrency(resultado.descontos.irrf)}</span>
+                </div>
                 {resultado.descontos.adiantamento1Parcela > 0 && (
-                  <div className="flex justify-between"><span>Adiant. 1ª Parcela:</span><span className="text-destructive">-{formatCurrency(resultado.descontos.adiantamento1Parcela)}</span></div>
+                  <div className="flex justify-between">
+                    <span>Adiant. 1ª Parcela:</span>
+                    <span className="text-destructive">
+                      -{formatCurrency(resultado.descontos.adiantamento1Parcela)}
+                    </span>
+                  </div>
                 )}
                 <div className="border-t border-border/30 pt-2 flex justify-between text-base font-bold">
-                  <span>Líquido:</span><span className="text-primary">{formatCurrency(resultado.liquido)}</span>
+                  <span>Líquido:</span>
+                  <span className="text-primary">{formatCurrency(resultado.liquido)}</span>
                 </div>
-                <p className="text-xs text-muted-foreground">Pagamento até: {new Date(resultado.dataLimitePagamento).toLocaleDateString('pt-BR')}</p>
+                <p className="text-xs text-muted-foreground">
+                  Pagamento até: {new Date(resultado.dataLimitePagamento).toLocaleDateString('pt-BR')}
+                </p>
               </CardContent>
             </Card>
           )}

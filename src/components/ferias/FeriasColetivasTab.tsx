@@ -19,10 +19,7 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { FileSignature, Download, Loader2, ShieldCheck } from 'lucide-react';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
-import {
-  useGerarComunicadoColetivas,
-  baixarComunicadoColetivas,
-} from '@/hooks/ferias/useGerarComunicadoColetivas';
+import { useGerarComunicadoColetivas, baixarComunicadoColetivas } from '@/hooks/ferias/useGerarComunicadoColetivas';
 import { toast } from 'sonner';
 
 type Coletiva = {
@@ -48,7 +45,11 @@ export function FeriasColetivasTab() {
 
   const gerar = useGerarComunicadoColetivas();
 
-  const { data: coletivas, isLoading, refetch } = useQuery({
+  const {
+    data: coletivas,
+    isLoading,
+    refetch,
+  } = useQuery({
     queryKey: ['ferias_coletivas', empresaAtual?.id],
     queryFn: async () => {
       if (!empresaAtual?.id) return [] as Coletiva[];
@@ -203,31 +204,33 @@ export function FeriasColetivasTab() {
           <DialogHeader>
             <DialogTitle className="font-display">Gerar comunicados de férias coletivas</DialogTitle>
             <DialogDescription className="text-xs">
-              Serão gerados 2 PDFs (MTE/SRTE e Sindicato) conforme CLT art. 139 §2º, com hash
-              SHA-256 e armazenamento em bucket privado. A comunicação deve ocorrer com
-              antecedência mínima de 15 dias do início do gozo.
+              Serão gerados 2 PDFs (MTE/SRTE e Sindicato) conforme CLT art. 139 §2º, com hash SHA-256 e armazenamento em
+              bucket privado. A comunicação deve ocorrer com antecedência mínima de 15 dias do início do gozo.
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-3">
             <div className="space-y-1.5">
-              <Label>Sindicato representativo *</Label>
+              <Label htmlFor="ferias-coletivas-sindicato-representativo">Sindicato representativo *</Label>
               <Input
+                id="ferias-coletivas-sindicato-representativo"
                 placeholder="Ex.: Sindicato dos Comerciários de São Paulo"
                 value={sindicato.nome}
                 onChange={(e) => setSindicato((s) => ({ ...s, nome: e.target.value }))}
               />
             </div>
             <div className="space-y-1.5">
-              <Label>Endereço do sindicato</Label>
+              <Label htmlFor="ferias-coletivas-endereco-do-sindicato">Endereço do sindicato</Label>
               <Input
+                id="ferias-coletivas-endereco-do-sindicato"
                 placeholder="Rua, número, cidade/UF"
                 value={sindicato.endereco}
                 onChange={(e) => setSindicato((s) => ({ ...s, endereco: e.target.value }))}
               />
             </div>
             <div className="space-y-1.5">
-              <Label>CNPJ do sindicato</Label>
+              <Label htmlFor="ferias-coletivas-cnpj-do-sindicato">CNPJ do sindicato</Label>
               <Input
+                id="ferias-coletivas-cnpj-do-sindicato"
                 placeholder="00.000.000/0000-00"
                 value={sindicato.cnpj}
                 onChange={(e) => setSindicato((s) => ({ ...s, cnpj: e.target.value }))}

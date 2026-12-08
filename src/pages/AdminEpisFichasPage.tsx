@@ -318,12 +318,12 @@ export default function AdminEpisFichasPage() {
                   </div>
                 </div>
                 <div className="space-y-3">
-                  <Label>Itens</Label>
+                  <Label htmlFor="epi-ficha-itens">Itens</Label>
                   {itens.map((it, idx) => (
                     <div key={idx} className="space-y-2 rounded-lg border p-3">
                       {epis.length > 0 && (
                         <Select value={it.epi_id} onValueChange={(v) => selecionarEpi(idx, v)}>
-                          <SelectTrigger>
+                          <SelectTrigger id="epi-ficha-itens">
                             <SelectValue placeholder="EPI do catálogo (opcional)" />
                           </SelectTrigger>
                           <SelectContent>
