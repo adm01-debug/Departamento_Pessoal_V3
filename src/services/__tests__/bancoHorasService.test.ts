@@ -74,10 +74,10 @@ describe('bancoHorasService', () => {
       return { select, eq };
     }
 
-    it('selects tipo and horas columns (not quantidade_horas)', async () => {
+    it('selects tipo, horas and percentual_adicional columns', async () => {
       const { select } = setupSaldo([]);
       await bancoHorasService.getSaldo('colab-1', EMPRESA_ID);
-      expect(select).toHaveBeenCalledWith('tipo, horas');
+      expect(select).toHaveBeenCalledWith('tipo, horas, percentual_adicional');
     });
 
     it('returns 0 when no records exist (null)', async () => {
@@ -167,6 +167,54 @@ describe('bancoHorasService', () => {
     it('throws when supabase returns error', async () => {
       setupSaldo(null, { message: 'DB error' });
       await expect(bancoHorasService.getSaldo('colab-1', EMPRESA_ID)).rejects.toBeDefined();
+    });
+  });
+
+  // getSaldoPorNatureza — etapa 124 do QA
+  describe('getSaldoPorNatureza', () => {
+    function setupSaldo(data: unknown | null) {
+      const eq = vi.fn();
+      eq.mockImplementation(() => ({
+        eq,
+        then: (resolve: (v?: unknown) => unknown) => Promise.resolve({ data, error: null }).then(resolve),
+      }));
+      mockFrom.mockReturnValue({ select: vi.fn().mockReturnValue({ eq }) });
+    }
+
+    it('abre o saldo por natureza sem mudar o total', async () => {
+      setupSaldo([
+        { tipo: 'credito', horas: '02:00:00', percentual_adicional: 50 },
+        { tipo: 'credito', horas: '03:00:00', percentual_adicional: 100 },
+        { tipo: 'debito', horas: '01:00:00', percentual_adicional: null },
+      ]);
+      const r = await bancoHorasService.getSaldoPorNatureza('colab-1', EMPRESA_ID);
+      expect(r.total).toBe(4);
+      expect(r.adicional50).toBe(2);
+      expect(r.adicional100).toBe(3);
+      expect(r.legado).toBe(0);
+    });
+
+    it('credito sem natureza (legado) vai para a parcela legado', async () => {
+      setupSaldo([
+        { tipo: 'credito', horas: '05:00:00', percentual_adicional: null },
+        { tipo: 'credito', horas: '01:00:00', percentual_adicional: 100 },
+      ]);
+      const r = await bancoHorasService.getSaldoPorNatureza('colab-1', EMPRESA_ID);
+      expect(r).toEqual({ total: 6, adicional50: 0, adicional100: 1, legado: 5 });
+    });
+
+    it('debito nao entra na abertura por percentual mas abate o total', async () => {
+      setupSaldo([
+        { tipo: 'credito', horas: '08:00:00', percentual_adicional: 50 },
+        { tipo: 'debito', horas: '03:00:00', percentual_adicional: null },
+      ]);
+      const r = await bancoHorasService.getSaldoPorNatureza('colab-1', EMPRESA_ID);
+      expect(r.total).toBe(5);
+      expect(r.adicional50).toBe(8);
+    });
+
+    it('exige empresa_id para isolamento de tenant', async () => {
+      await expect(bancoHorasService.getSaldoPorNatureza('colab-1', '')).rejects.toBeDefined();
     });
   });
 
