@@ -10,6 +10,14 @@ project_id = "frjbfeamybqsejlvmqbl"
 # Ligar SÓ depois da etapa 306 (chamadas máquina-a-máquina com autenticação
 # própria). O front emite o par cookie x header por `src/lib/csrf.ts`.
 
+# ── CORS (secrets das Edge Functions) — QA 057 ───────────────────────────────
+# `EXTRA_ALLOWED_ORIGINS` e `EXTRA_ALLOWED_LOCAL_PORTS` são PROIBIDAS no projeto
+# de produção. `_shared/contract.ts` passou a exigir sinal positivo de ambiente:
+# o modo local só liga com `DP_ENV=local`, `SUPABASE_ENV=local` ou URL do
+# Supabase local; origens extras só valem com `DP_ENV` em local/staging/test.
+# `EXTRA_ALLOWED_LOCAL_PORTS` apenas escolhe QUAIS portas valem, não liga o modo
+# local. Gate estático: `scripts/audit-security-config.mjs` seção 7 (E-077).
+
 # ── verify_jwt ───────────────────────────────────────────────────────────────
 # PLANO_100 · E-029/E-031. Regra: deny-by-default — toda função NÃO listada
 # aqui exige JWT válido no gateway (default do Supabase). Apenas endpoints
