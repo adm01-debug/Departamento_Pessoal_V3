@@ -78,9 +78,9 @@ export function LancamentoBancoHorasDialog({ registrar, pendente }: LancamentoBa
         </DialogHeader>
         <div className="space-y-3">
           <div>
-            <Label>Colaborador *</Label>
+            <Label htmlFor="banco-horas-colaborador">Colaborador *</Label>
             <Select value={colaboradorId} onValueChange={setColaboradorId}>
-              <SelectTrigger>
+              <SelectTrigger id="banco-horas-colaborador">
                 <SelectValue placeholder={isLoading ? 'Carregando…' : 'Selecione'} />
               </SelectTrigger>
               <SelectContent>
@@ -94,18 +94,23 @@ export function LancamentoBancoHorasDialog({ registrar, pendente }: LancamentoBa
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Data *</Label>
-              <Input type="date" value={data} onChange={(e) => setData(e.target.value)} />
+              <Label htmlFor="banco-horas-data">Data *</Label>
+              <Input id="banco-horas-data" type="date" value={data} onChange={(e) => setData(e.target.value)} />
             </div>
             <div>
-              <Label>Horas (HH:MM) *</Label>
-              <Input type="time" value={horas} onChange={(e) => setHoras(e.target.value)} />
+              <Label htmlFor="banco-horas-horas-hh-mm">Horas (HH:MM) *</Label>
+              <Input
+                id="banco-horas-horas-hh-mm"
+                type="time"
+                value={horas}
+                onChange={(e) => setHoras(e.target.value)}
+              />
             </div>
           </div>
           <div>
-            <Label>Tipo</Label>
+            <Label htmlFor="banco-horas-tipo">Tipo</Label>
             <Select value={tipo} onValueChange={(v) => setTipo(v as 'credito' | 'debito')}>
-              <SelectTrigger>
+              <SelectTrigger id="banco-horas-tipo">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>

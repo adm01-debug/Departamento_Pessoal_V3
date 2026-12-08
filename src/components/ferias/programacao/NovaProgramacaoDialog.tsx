@@ -68,7 +68,7 @@ export function NovaProgramacaoDialog({ open, onOpenChange, ano, mesInicial }: P
         </DialogHeader>
         <div className="space-y-3">
           <div>
-            <Label>Colaborador</Label>
+            <Label htmlFor="nova-prog-colaborador">Colaborador</Label>
             <Select
               value={colaboradorId}
               onValueChange={(id) => {
@@ -76,7 +76,7 @@ export function NovaProgramacaoDialog({ open, onOpenChange, ano, mesInicial }: P
                 setPeriodoIdManual('');
               }}
             >
-              <SelectTrigger>
+              <SelectTrigger id="nova-prog-colaborador">
                 <SelectValue placeholder="Selecione..." />
               </SelectTrigger>
               <SelectContent>
@@ -90,9 +90,9 @@ export function NovaProgramacaoDialog({ open, onOpenChange, ano, mesInicial }: P
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Mês</Label>
+              <Label htmlFor="nova-prog-mes">Mês</Label>
               <Select value={String(mes)} onValueChange={(v) => setMesSelecionado(Number(v))}>
-                <SelectTrigger>
+                <SelectTrigger id="nova-prog-mes">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -105,8 +105,9 @@ export function NovaProgramacaoDialog({ open, onOpenChange, ano, mesInicial }: P
               </Select>
             </div>
             <div>
-              <Label>Dias</Label>
+              <Label htmlFor="nova-prog-dias">Dias</Label>
               <Input
+                id="nova-prog-dias"
                 type="number"
                 min={5}
                 max={30}
@@ -117,9 +118,9 @@ export function NovaProgramacaoDialog({ open, onOpenChange, ano, mesInicial }: P
           </div>
           {periodos?.length > 0 && (
             <div>
-              <Label>Período aquisitivo</Label>
+              <Label htmlFor="nova-prog-periodo-aquisitivo">Período aquisitivo</Label>
               <Select value={periodoId} onValueChange={setPeriodoIdManual}>
-                <SelectTrigger>
+                <SelectTrigger id="nova-prog-periodo-aquisitivo">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -133,8 +134,8 @@ export function NovaProgramacaoDialog({ open, onOpenChange, ano, mesInicial }: P
             </div>
           )}
           <div>
-            <Label>Observações</Label>
-            <Textarea value={obs} onChange={(e) => setObs(e.target.value)} rows={2} />
+            <Label htmlFor="nova-prog-observacoes">Observações</Label>
+            <Textarea id="nova-prog-observacoes" value={obs} onChange={(e) => setObs(e.target.value)} rows={2} />
           </div>
         </div>
         <DialogFooter>

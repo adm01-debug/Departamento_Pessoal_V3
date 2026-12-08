@@ -130,13 +130,18 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 py-4">
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label>Título da Simulação</Label>
-              <Input value={form.titulo} onChange={(e) => setForm((p) => ({ ...p, titulo: e.target.value }))} />
+              <Label htmlFor="whatif-titulo-da-simulacao">Título da Simulação</Label>
+              <Input
+                id="whatif-titulo-da-simulacao"
+                value={form.titulo}
+                onChange={(e) => setForm((p) => ({ ...p, titulo: e.target.value }))}
+              />
             </div>
 
             <div className="space-y-2">
-              <Label>Salário Bruto Proposto (R$)</Label>
+              <Label htmlFor="whatif-salario-bruto-proposto-r">Salário Bruto Proposto (R$)</Label>
               <Input
+                id="whatif-salario-bruto-proposto-r"
                 type="number"
                 value={form.salario}
                 onChange={(e) => setForm((p) => ({ ...p, salario: e.target.value }))}
@@ -145,8 +150,11 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
-                <Label className="text-xs">INSS Patronal (%)</Label>
+                <Label htmlFor="whatif-inss-patronal" className="text-xs">
+                  INSS Patronal (%)
+                </Label>
                 <Input
+                  id="whatif-inss-patronal"
                   type="number"
                   step="0.1"
                   value={form.percentualInssPatronal}
@@ -154,8 +162,11 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
                 />
               </div>
               <div className="space-y-2">
-                <Label className="text-xs">FGTS (%)</Label>
+                <Label htmlFor="whatif-fgts" className="text-xs">
+                  FGTS (%)
+                </Label>
                 <Input
+                  id="whatif-fgts"
                   type="number"
                   step="0.1"
                   value={form.percentualFgts}
@@ -166,8 +177,11 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-2">
-                <Label className="text-xs">RAT/FAP (%)</Label>
+                <Label htmlFor="whatif-rat-fap" className="text-xs">
+                  RAT/FAP (%)
+                </Label>
                 <Input
+                  id="whatif-rat-fap"
                   type="number"
                   step="0.1"
                   value={form.percentualRat}
@@ -175,8 +189,11 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
                 />
               </div>
               <div className="space-y-2">
-                <Label className="text-xs">Terceiros (%)</Label>
+                <Label htmlFor="whatif-terceiros" className="text-xs">
+                  Terceiros (%)
+                </Label>
                 <Input
+                  id="whatif-terceiros"
                   type="number"
                   step="0.1"
                   value={form.percentualTerceiros}
@@ -186,9 +203,12 @@ export function SimuladorWhatIf({ onSaved }: { onSaved?: () => void } = {}) {
             </div>
 
             <div className="space-y-2">
-              <Label className="text-xs">Benefícios Mensais (R$)</Label>
+              <Label htmlFor="whatif-beneficios-mensais-r" className="text-xs">
+                Benefícios Mensais (R$)
+              </Label>
               <div className="grid grid-cols-3 gap-2">
                 <Input
+                  id="whatif-beneficios-mensais-r"
                   placeholder="VT"
                   type="number"
                   value={form.valeTransporte}

@@ -231,9 +231,9 @@ function FeriasFormBody({
         )}
         {periodosDisponiveis.length > 0 && (
           <div className="space-y-1.5">
-            <Label>Período aquisitivo</Label>
+            <Label htmlFor="ferias-form-periodo-aquisitivo">Período aquisitivo</Label>
             <Select value={periodoId} onValueChange={setPeriodoIdManual}>
-              <SelectTrigger aria-label="Período aquisitivo">
+              <SelectTrigger id="ferias-form-periodo-aquisitivo" aria-label="Período aquisitivo">
                 <SelectValue placeholder="Selecione..." />
               </SelectTrigger>
               <SelectContent>

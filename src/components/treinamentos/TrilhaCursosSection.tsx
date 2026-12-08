@@ -127,9 +127,9 @@ export function TrilhaCursosSection({
             <TreinamentosCascadeItem>
               <div className="grid gap-4 py-2">
                 <div className="grid gap-2">
-                  <Label>Selecione o Curso</Label>
+                  <Label htmlFor="trilha-selecione-o-curso">Selecione o Curso</Label>
                   <Select value={selCurso} onValueChange={setSelCurso}>
-                    <SelectTrigger>
+                    <SelectTrigger id="trilha-selecione-o-curso">
                       <SelectValue placeholder="Escolha um curso do catálogo" />
                     </SelectTrigger>
                     <SelectContent>

@@ -63,8 +63,9 @@ export function DefinirPinQuiosqueDialog({ colaboradorId }: { colaboradorId: str
         </DialogHeader>
         <div className="space-y-4">
           <div className="space-y-2">
-            <Label>Novo PIN (4 a 6 dígitos)</Label>
+            <Label htmlFor="pin-novo-pin-4-a-6-digitos">Novo PIN (4 a 6 dígitos)</Label>
             <Input
+              id="pin-novo-pin-4-a-6-digitos"
               type="password"
               inputMode="numeric"
               maxLength={6}
@@ -74,8 +75,9 @@ export function DefinirPinQuiosqueDialog({ colaboradorId }: { colaboradorId: str
             />
           </div>
           <div className="space-y-2">
-            <Label>Confirmar PIN</Label>
+            <Label htmlFor="pin-confirmar-pin">Confirmar PIN</Label>
             <Input
+              id="pin-confirmar-pin"
               type="password"
               inputMode="numeric"
               maxLength={6}
