@@ -29,6 +29,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
+import { semAlvo } from './lib/audit-alvo.mjs';
 
 const QUERY = `
 WITH ext AS (
@@ -89,9 +90,7 @@ function runQuery(sql = QUERY) {
 
 function main() {
   if (!hasDatabase()) {
-    console.warn('[search-path] Banco indisponível neste ambiente — verificação ignorada.');
-    console.warn('[search-path] Defina PGHOST/PG* ou DATABASE_URL para habilitar o gate.');
-    return 0;
+    return semAlvo('search-path');
   }
 
   let output;

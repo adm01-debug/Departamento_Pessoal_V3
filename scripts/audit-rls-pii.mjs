@@ -33,6 +33,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
+import { semAlvo } from './lib/audit-alvo.mjs';
 
 /** Profundidade máxima de inlining de funções dentro de um predicado. */
 const MAX_DEPTH = 3;
@@ -121,7 +122,11 @@ const POLICY_EXCEPTIONS = new Map([
 ]);
 
 /** Predicado como sai da query (`qual | with_check`), sem espaços repetidos e sem o ` |` final de with_check vazio. */
-const normalizaPredicado = (expr) => expr.replace(/\s+/g, ' ').trim().replace(/\s*\|\s*$/, '');
+const normalizaPredicado = (expr) =>
+  expr
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\s*\|\s*$/, '');
 
 const QUERY = `
 -- Torna a decompilação de pg_policies determinística e mantém auth.uid()
@@ -220,9 +225,7 @@ function usesForgeableClaim(expression) {
 
 function main() {
   if (!hasDatabase()) {
-    console.warn('[rls-pii] Banco indisponível neste ambiente — verificação ignorada.');
-    console.warn('[rls-pii] Defina PGHOST/PG* ou DATABASE_URL para habilitar o gate.');
-    return 0;
+    return semAlvo('rls-pii');
   }
 
   let policyOutput;
@@ -244,7 +247,9 @@ function main() {
   // Guard: banco respondeu mas sem nenhuma função pública → schema vazio ou
   // sem SELECT em pg_proc; o inlining fica cego e pode deixar passar violações.
   if (bodies.length === 0) {
-    console.warn('[rls-pii] Aviso: 0 funções públicas — inlining de predicados desativado. Verifique permissão em pg_proc.');
+    console.warn(
+      '[rls-pii] Aviso: 0 funções públicas — inlining de predicados desativado. Verifique permissão em pg_proc.'
+    );
   }
 
   /** Reprovam o build: a PII fica de fato acessível a quem não deveria. */
@@ -309,7 +314,7 @@ function main() {
   if (inspected === 0) {
     console.error(
       '[rls-pii] ERRO: 0 políticas sobre tabelas com PII auditadas — schema vazio ou alvo errado; ' +
-        'revise também a heurística PII_COLUMN_RE e o ALLOWLIST. Falso verde bloqueado.',
+        'revise também a heurística PII_COLUMN_RE e o ALLOWLIST. Falso verde bloqueado.'
     );
     return 1;
   }

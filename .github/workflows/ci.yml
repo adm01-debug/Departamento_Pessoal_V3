@@ -551,11 +551,14 @@ jobs:
         run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-16
       - name: Auditar search_path das funções
         if: steps.db-access.outputs.skip_live != 'true'
+        # `--require-db` (etapa 296): sem alvo, o auditor sai 1 em vez de
+        # avisar e devolver 0. Aqui o resultado conta, então "não olhei" nunca
+        # pode virar verde.
         # Detecta funções que chamam rotinas de extensão (pgcrypto, pg_net, ...)
         # sem o schema da extensão no search_path fixado. Esse defeito NÃO é
         # acusado na criação da função — só explode em produção, na primeira
         # gravação selada por hash.
-        run: node scripts/audit-db-search-path.mjs
+        run: node scripts/audit-db-search-path.mjs --require-db
       - name: Smoke test dos selos de integridade
         if: steps.db-access.outputs.skip_live != 'true'
         # Verifica que todo gatilho enforce_*_hash está acoplado, é BEFORE
@@ -569,7 +572,7 @@ jobs:
         # correlaciona com auth.uid() nem com o vínculo de empresa, ou quando
         # deriva o tenant de claim livre do JWT. O Postgres aceita esses
         # predicados sem reclamar — a exposição só aparece em produção.
-        run: node scripts/audit-rls-pii.mjs
+        run: node scripts/audit-rls-pii.mjs --require-db
       - name: Menor privilégio em RLS (papel no caminho de escrita)
         if: steps.db-access.outputs.skip_live != 'true'
         # Complementa o gate acima. Isolar por empresa aprova ali, mas em tabela
@@ -577,7 +580,7 @@ jobs:
         # RH ficam indistinguíveis dentro do mesmo tenant — contracheque, conta
         # bancária, ASO e denúncia do canal de ética ficam graváveis por
         # qualquer autenticado. Escrita nessas tabelas exige papel explícito.
-        run: node scripts/audit-rls-least-privilege.mjs
+        run: node scripts/audit-rls-least-privilege.mjs --require-db
       - name: Política permissiva irrestrita em tabela multi-tenant
         if: steps.db-access.outputs.skip_live != 'true'
         # Políticas PERMISSIVAS se combinam por OU: basta UMA liberar para o
@@ -586,7 +589,7 @@ jobs:
         # rubricas de todas as empresas, porque uma legada `USING (true)` nunca
         # foi removida. Escrever a política certa não protege enquanto a errada
         # viver. Os gates acima não pegam o caso: rubrica de folha não é PII.
-        run: node scripts/audit-rls-tenant-open.mjs
+        run: node scripts/audit-rls-tenant-open.mjs --require-db
       - name: Autorização em funções SECURITY DEFINER
         if: steps.db-access.outputs.skip_live != 'true'
         # SECURITY DEFINER atravessa o RLS: se a função é executável por
@@ -594,14 +597,14 @@ jobs:
         # ela anula o isolamento multi-tenant sem que nenhuma política esteja
         # errada. O gate segue o fecho transitivo de chamadas para não reprovar
         # funções que delegam a checagem a um helper.
-        run: node scripts/audit-secdef-authz.mjs
+        run: node scripts/audit-secdef-authz.mjs --require-db
       - name: Integridade das dicas de relacionamento (PostgREST)
         if: steps.db-access.outputs.skip_live != 'true'
         # `.select('*, tabela!constraint(...)')` amarra o código a um nome de
         # constraint que nada valida: typecheck e testes com mock passam, e a
         # quebra só aparece em runtime como PGRST200. Também reprova FKs
         # duplicadas, que reintroduzem a ambiguidade de relacionamento.
-        run: node scripts/audit-embed-hints.mjs
+        run: node scripts/audit-embed-hints.mjs --require-db
       - name: Contrato do gate de drift (--warn-only em pull_request)
         # Roda o script de verdade com um psql falso e ledger vazio: prova que
         # migration sem registro reprova em main e vira aviso em PR. É puro
@@ -625,7 +628,7 @@ jobs:
         # PR que adiciona migration consegue satisfazer o gate antes do merge
         # — reprovar ali bloquearia toda PR de migration por construção. Em
         # push na main o gate reprova de verdade.
-        run: node scripts/audit-schema-drift.mjs --since=20261013 ${{ github.event_name == 'pull_request' && '--warn-only' || '' }}
+        run: node scripts/audit-schema-drift.mjs --require-db --since=20261013 ${{ github.event_name == 'pull_request' && '--warn-only' || '' }}
       - name: Resumo da integridade do banco (GITHUB_STEP_SUMMARY)
         if: always()
         run: |

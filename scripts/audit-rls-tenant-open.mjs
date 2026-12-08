@@ -41,6 +41,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
+import { semAlvo } from './lib/audit-alvo.mjs';
 
 /**
  * Predicados que NÃO correlacionam com quem está pedindo.
@@ -230,9 +231,7 @@ function irrestrito(pred) {
 
 function main() {
   if (!hasDatabase()) {
-    console.warn('[rls-tenant-open] Banco indisponível neste ambiente — verificação ignorada.');
-    console.warn('[rls-tenant-open] Defina PGHOST/PG* ou DATABASE_URL para habilitar o gate.');
-    return 0;
+    return semAlvo('rls-tenant-open');
   }
 
   let saida;
@@ -254,7 +253,7 @@ function main() {
   if (linhas.length === 0) {
     console.error(
       '[rls-tenant-open] ERRO: consulta retornou 0 políticas em tabelas multi-tenant — ' +
-        'schema vazio ou sem permissão em pg_policies.',
+        'schema vazio ou sem permissão em pg_policies.'
     );
     return 1;
   }
