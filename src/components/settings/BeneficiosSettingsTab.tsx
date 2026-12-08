@@ -77,6 +77,7 @@ export function BeneficiosSettingsTab() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['configuracoes-beneficios'] });
+      qc.invalidateQueries({ queryKey: ['beneficios-full'] });
       setOpenNew(false);
       setForm({ nome: '', tipo: '', valor: '' });
       toast.success('Regra de benefício criada');
@@ -94,6 +95,9 @@ export function BeneficiosSettingsTab() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['configuracoes-beneficios'] });
+      // A lista de `/beneficios` usa a chave `beneficios-full`; sem invalidá-la
+      // as duas telas discordam sobre o plano estar ativo.
+      qc.invalidateQueries({ queryKey: ['beneficios-full'] });
       toast.success('Status atualizado');
     },
   });
@@ -116,6 +120,7 @@ export function BeneficiosSettingsTab() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['configuracoes-beneficios'] });
+      qc.invalidateQueries({ queryKey: ['beneficios-full'] });
       toast.success('Plano excluído');
     },
     onError: (e) => toast.error(safeErrorMessage(e, 'Erro ao excluir plano.')),

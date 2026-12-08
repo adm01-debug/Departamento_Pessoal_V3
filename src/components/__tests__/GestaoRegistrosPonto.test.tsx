@@ -53,6 +53,8 @@ vi.mock('@/contexts', () => ({
   }),
 }));
 
+vi.mock('../ponto/PontoLeaderboard', () => ({ PontoLeaderboard: () => <div /> }));
+
 vi.mock('../ponto/PontoAuditTimeline', () => ({
   PontoAuditTimeline: ({ filterTabela, registroId }: { filterTabela?: string; registroId?: string }) => (
     <div data-testid="audit-timeline">{`${filterTabela}:${registroId}`}</div>

@@ -143,7 +143,7 @@ Deno.serve(async (req) => {
 
     // Empresa
     const { data: empresa, error: eEmp } = await admin
-      .from("empresas").select("id,cnpj,razao_social,cei").eq("id", empresa_id).maybeSingle();
+      .from("empresas").select("id,cnpj,razao_social").eq("id", empresa_id).maybeSingle();
     if (eEmp || !empresa) throw new Error("Empresa não encontrada");
     const cnpj = onlyDigits((empresa as any).cnpj);
     if (cnpj.length !== 14) throw new Error("CNPJ da empresa inválido");

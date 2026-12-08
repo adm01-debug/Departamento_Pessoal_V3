@@ -72,7 +72,7 @@ h1 { text-align: center; font-size: 16pt; margin-bottom: 4pt; }
 <div class="subtitle">Documento emitido nos termos da CLT — Consolidação das Leis do Trabalho</div>
 
 <div class="box">
-  <div class="row"><span class="label">Empresa:</span><span>${escapeHtml(empresa.razao_social as string ?? empresa.nome as string)}</span></div>
+  <div class="row"><span class="label">Empresa:</span><span>${escapeHtml(empresa.razao_social as string ?? empresa.nome_fantasia as string)}</span></div>
   <div class="row"><span class="label">CNPJ:</span><span>${escapeHtml(empresa.cnpj as string)}</span></div>
 </div>
 
@@ -115,7 +115,7 @@ ${m.recusa_assinatura ? `
     Colaborador(a) — Ciência e recebimento
   </div>
   <div class="sign-box">
-    ${escapeHtml(empresa.razao_social as string ?? empresa.nome as string)}<br/>
+    ${escapeHtml(empresa.razao_social as string ?? empresa.nome_fantasia as string)}<br/>
     Representante do Empregador
   </div>
 </div>
@@ -187,7 +187,7 @@ serve(async (req: Request): Promise<Response> => {
     // Buscar colaborador e empresa
     const [{ data: colaborador }, { data: empresa }] = await Promise.all([
       admin.from('colaboradores').select('nome_completo, cpf, cargo, data_admissao').eq('id', medida.colaborador_id).maybeSingle(),
-      admin.from('empresas').select('razao_social, nome, cnpj').eq('id', medida.empresa_id).maybeSingle(),
+      admin.from('empresas').select('razao_social, nome_fantasia, cnpj').eq('id', medida.empresa_id).maybeSingle(),
     ]);
 
     if (!colaborador || !empresa) {
