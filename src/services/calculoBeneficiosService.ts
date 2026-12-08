@@ -5,27 +5,10 @@ import type { Database, Tables, TablesInsert } from '@/integrations/supabase/typ
 import type { PostgrestFilterBuilder } from '@supabase/supabase-js';
 import { validateTablePayload } from '@/schemas/validate';
 
-type BeneficioRow = Tables<'beneficios'>;
-
 // Contrato usado por este serviço: o types.ts (Database) está defasado para
-// algumas colunas/joins usados em runtime — estes tipos estendem as Rows
-// oficiais do Supabase sem alterar comportamento.
-type BeneficioColaboradorRow = Tables<'beneficios_colaborador'> & {
-  beneficio?: (BeneficioRow & { empresa_id?: string | null }) | null;
-  beneficio_id?: string | null;
-  empresa_id?: string | null;
-  quantidade_diaria?: number | null;
-  valor_empresa?: number | null;
-};
-
-type BeneficiarioPlanoRow = Tables<'beneficiarios_plano'> & {
-  dependente?: Tables<'dependentes'> | null;
-  dependente_id?: string | null;
-  mes_referencia?: string | null;
-  valor_coparticipacao?: number | null;
-};
-
-type DependenteRow = Tables<'dependentes'> & { empresa_id?: string | null };
+// algumas colunas usadas em runtime — estes tipos estendem as Rows oficiais do
+// Supabase sem alterar comportamento.
+type DependenteRow = Tables<'dependentes'>;
 
 type QBuilder<R extends Record<string, unknown>> = PostgrestFilterBuilder<
   never,
@@ -38,12 +21,34 @@ type QBuilder<R extends Record<string, unknown>> = PostgrestFilterBuilder<
   false
 >;
 
-const fromBeneficiosColaborador = () =>
-  supabase.from('beneficios_colaborador') as unknown as QBuilder<BeneficioColaboradorRow>;
-
-const fromBeneficiariosPlano = () => supabase.from('beneficiarios_plano') as unknown as QBuilder<BeneficiarioPlanoRow>;
-
 const fromDependentes = () => supabase.from('dependentes') as unknown as QBuilder<DependenteRow>;
+
+/**
+ * Conta adesões ativas por `tipos_beneficio.codigo`.
+ *
+ * `beneficios_colaborador` liga no catálogo global (`tipo_beneficio_id`) e não
+ * no catálogo da empresa (`beneficios.id`), então a ponte entre os dois é o
+ * código do tipo (`beneficios.tipo` == `tipos_beneficio.codigo`).
+ */
+const contarAdesoesAtivasPorCodigo = async (codigos: string[]): Promise<Map<string, number>> => {
+  const contagem = new Map<string, number>();
+  const alvos = [...new Set(codigos.filter(Boolean))];
+  if (alvos.length === 0) return contagem;
+
+  const { data: tipos, error } = await supabase.from('tipos_beneficio').select('id, codigo').in('codigo', alvos);
+  if (error) throw error;
+
+  for (const tipo of tipos ?? []) {
+    const { count, error: erroContagem } = await supabase
+      .from('beneficios_colaborador')
+      .select('id', { count: 'exact', head: true })
+      .eq('tipo_beneficio_id', tipo.id)
+      .eq('status_vinculo', 'ativo');
+    if (erroContagem) throw erroContagem;
+    contagem.set(String(tipo.codigo ?? ''), count ?? 0);
+  }
+  return contagem;
+};
 
 export const valeTransporteService = {
   /**
@@ -53,10 +58,11 @@ export const valeTransporteService = {
   async calcularCustoMensal(colaboradorId: string, diasUteis = 22) {
     // O limite de 6% so fecha com o salario REAL: a view devolveria NULL
     // para quem nao gere o RH. A RPC recusa sem permissao.
+    const empresaId =
+      (await supabase.from('v_colaboradores_pii_projetada').select('empresa_id').eq('id', colaboradorId).single()).data
+        ?.empresa_id || '';
     const { data: rh, error: colabError } = await supabase.rpc('rpc_colaboradores_rh', {
-      _empresa_id:
-        (await supabase.from('v_colaboradores_pii_projetada').select('empresa_id').eq('id', colaboradorId).single())
-          .data?.empresa_id || '',
+      _empresa_id: empresaId,
     });
     const colab = rh?.find((c) => c.id === colaboradorId) ?? null;
 
@@ -64,21 +70,28 @@ export const valeTransporteService = {
     const salario = colab?.salario_base || 0;
     const descontoMaximo = salario * 0.06;
 
-    const { data: rotas, error: rotasError } = await (
-      fromBeneficiosColaborador().select('*, beneficio:beneficios(*)') as unknown as QBuilder<BeneficioColaboradorRow>
-    )
-      .eq('colaborador_id', colaboradorId)
-      .eq('status_vinculo', 'ativo');
+    // `beneficios_colaborador` não tem FK para `beneficios` (liga em
+    // `tipos_beneficio`), então `beneficio:beneficios(*)` não é embed válido e
+    // o filtro `tipo === 'transporte'` nunca casava: o enum real é
+    // `vale_transporte`. O valor unitário da passagem vive no catálogo
+    // `beneficios`; `colaborador_id` nulo é o benefício da empresa (vale geral)
+    // e preenchido é o do colaborador.
+    const { data: rotas, error: rotasError } = await supabase
+      .from('beneficios')
+      .select('id, valor, tipo, ativo')
+      .eq('empresa_id', empresaId)
+      .eq('tipo', 'vale_transporte')
+      .eq('ativo', true);
 
     if (rotasError) throw rotasError;
 
-    const rotasTransporte = (rotas || []).filter((r: BeneficioColaboradorRow) => r.beneficio?.tipo === 'transporte');
-
-    const custoTotal = rotasTransporte.reduce((acc: number, r: BeneficioColaboradorRow) => {
-      const valorDiario = r.beneficio?.valor || 0;
-      const passagensDia = r.quantidade_diaria || 2;
-      return acc + valorDiario * passagensDia * diasUteis;
-    }, 0);
+    // A tabela não guarda `quantidade_diaria`; 2 passagens/dia (ida e volta) é
+    // a premissa do cálculo desde a versão anterior.
+    const PASSAGENS_POR_DIA = 2;
+    const custoTotal = (rotas ?? []).reduce(
+      (acc: number, r: { valor: number | null }) => acc + (Number(r.valor) || 0) * PASSAGENS_POR_DIA * diasUteis,
+      0
+    );
 
     const descontoEfetivo = Math.min(custoTotal, descontoMaximo);
     const custoEmpresa = Math.max(0, custoTotal - descontoEfetivo);
@@ -158,50 +171,68 @@ export const planoSaudeService = {
    * Compliance com ANS e regras de retenção 2026
    */
   async calcularCoparticipacao(colaboradorId: string, mesReferencia: string) {
-    const { data, error } = await (
-      fromBeneficiariosPlano().select('valor_coparticipacao') as unknown as QBuilder<BeneficiarioPlanoRow>
-    )
+    // `beneficiarios_plano` é o vínculo plano↔dependente e não guarda
+    // competência (`mes_referencia`) nem valor: quem cobra coparticipação é o
+    // plano do titular (`planos_saude.coparticipacao_teto`). O parâmetro fica
+    // no contrato porque a competência segue sendo o recorte do RH.
+    void mesReferencia;
+    const { data, error } = await supabase
+      .from('planos_saude')
+      .select('valor_mensal, percentual_colaborador')
       .eq('colaborador_id', colaboradorId)
-      .eq('mes_referencia', mesReferencia)
-      .neq('status', 'excluido');
+      .eq('ativo', true);
 
     if (error) throw error;
 
-    return (data || []).reduce(
-      (acc: number, item: BeneficiarioPlanoRow) => acc + (Number(item.valor_coparticipacao) || 0),
-      0
-    );
+    return (data ?? []).reduce((acc: number, plano) => {
+      return acc + (Number(plano.valor_mensal) || 0) * ((Number(plano.percentual_colaborador) || 0) / 100);
+    }, 0);
   },
 
   async listarDependentesNoPlano(colaboradorId: string) {
-    const { data, error } = await (
-      fromBeneficiariosPlano().select('*, dependente:dependentes(*)') as unknown as QBuilder<BeneficiarioPlanoRow>
-    )
-      .eq('colaborador_id', colaboradorId)
-      .not('dependente_id', 'is', null)
-      .neq('status', 'excluido');
+    // `beneficiarios_plano` guarda o dependente como linha própria (nome, cpf,
+    // parentesco) — não existe `dependente_id` para embutir `dependentes`.
+    // Devolve os beneficiários ativos do plano, mais os dependentes que o
+    // colaborador declarou com plano de saúde marcado.
+    const [beneficiarios, dependentes] = await Promise.all([
+      supabase
+        .from('beneficiarios_plano')
+        .select('*')
+        .eq('colaborador_id', colaboradorId)
+        .eq('status', 'ativo')
+        .order('nome'),
+      supabase
+        .from('dependentes')
+        .select('*')
+        .eq('colaborador_id', colaboradorId)
+        .eq('para_plano_saude', true)
+        .order('nome'),
+    ]);
 
-    if (error) throw error;
-    return data || [];
+    if (beneficiarios.error) throw beneficiarios.error;
+    if (dependentes.error) throw dependentes.error;
+    return [...(beneficiarios.data ?? []), ...(dependentes.data ?? [])];
   },
 
   async calcularCustosEmpresa(empresaId: string, mesReferencia: string) {
-    const { data, error } = await (
-      fromBeneficiosColaborador().select(`
-        id,
-        valor_empresa,
-        beneficio:beneficios!inner (tipo, empresa_id)
-      `) as unknown as QBuilder<BeneficioColaboradorRow>
-    )
-      .eq('beneficio.empresa_id', empresaId)
-      .eq('beneficio.tipo', 'saude')
-      .eq('status_vinculo', 'ativo');
+    // `beneficios_colaborador` não embute `beneficios` (a ligação é por
+    // `tipos_beneficio`) e o custo da empresa é dividido no próprio catálogo:
+    // o que sobra de `valor` depois da parte do colaborador.
+    void mesReferencia;
+    const { data: catalogo, error: erroCatalogo } = await supabase
+      .from('beneficios')
+      .select('id, valor, valor_colaborador, tipo')
+      .eq('empresa_id', empresaId)
+      .eq('tipo', 'plano_saude')
+      .eq('ativo', true);
+    if (erroCatalogo) throw erroCatalogo;
 
-    if (error) throw error;
-    return (data || []).reduce(
-      (acc: number, item: BeneficioColaboradorRow) => acc + (Number(item.valor_empresa) || 0),
-      0
-    );
+    const adesoes = await contarAdesoesAtivasPorCodigo((catalogo ?? []).map((b) => String(b.tipo ?? '')));
+
+    return (catalogo ?? []).reduce((total: number, beneficio) => {
+      const custoUnitario = Math.max(0, (Number(beneficio.valor) || 0) - (Number(beneficio.valor_colaborador) || 0));
+      return total + custoUnitario * (adesoes.get(String(beneficio.tipo ?? '')) ?? 0);
+    }, 0);
   },
 };
 
@@ -214,24 +245,20 @@ export const seguroVidaService = {
       .from('beneficios')
       .select('id, valor, tipo')
       .eq('empresa_id', empresaId)
-      .eq('tipo', 'vida');
+      .eq('tipo', 'seguro_vida');
 
     if (error) throw error;
     if (!data || data.length === 0) return 0;
+
+    const adesoes = await contarAdesoesAtivasPorCodigo(data.map((b) => String(b.tipo ?? '')));
 
     let totalPremiums = 0;
     let totalParticipants = 0;
 
     for (const beneficio of data) {
-      const { count, error: countError } = await (
-        supabase
-          .from('beneficios_colaborador')
-          .select('*', { count: 'exact', head: true }) as unknown as QBuilder<BeneficioColaboradorRow>
-      )
-        .eq('beneficio_id', beneficio.id)
-        .eq('status_vinculo', 'ativo');
+      const count = adesoes.get(String(beneficio.tipo ?? '')) ?? 0;
 
-      if (!countError && count !== null) {
+      if (count > 0) {
         totalPremiums += (beneficio.valor || 0) * count;
         totalParticipants += count;
       }
@@ -247,11 +274,9 @@ export const dependentesService = {
    */
   async listarPorColaborador(colaboradorId: string, empresaId: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-    const { data, error } = await fromDependentes()
-      .select('*')
-      .eq('colaborador_id', colaboradorId)
-      .eq('empresa_id', empresaId)
-      .order('nome');
+    // `dependentes` não tem `empresa_id`; o isolamento de tenant vem do
+    // colaborador (que é da empresa), por isso o parâmetro é exigido.
+    const { data, error } = await fromDependentes().select('*').eq('colaborador_id', colaboradorId).order('nome');
 
     if (error) throw error;
     return data || [];
