@@ -819,7 +819,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **209** — Dar limite de tentativas e estado terminal ao envio de relatório agendado — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **210** — Documentar no .env.example os nomes de todas as variáveis de servidor das Edge Functions — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
+- [x] **210** — Documentar no .env.example os nomes de todas as variáveis de servidor das Edge Functions — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: o `.env.example` ganhou um bloco final com as **64** variáveis lidas por `Deno.env.get`, agrupadas por integração, cada linha com arquivo, se é obrigatória e o que acontece quando falta. Tudo comentado e **sem valor** — nenhum segredo entrou no arquivo. A verificação é o diff entre o grep do código e o arquivo e o comando ficou registrado no próprio bloco: **a saída é vazia** (nenhum nome existe só no código). `docs/agentes/arquitetura.md` ganhou a linha apontando a conferência. — PR #1207
   - evidência:
 - [ ] **211** — Extrair emissor e validade do próprio arquivo PKCS#12 no upload de certificado — onda 5 — média — APROVAÇÃO DO DONO — depende de: 201
   - evidência:

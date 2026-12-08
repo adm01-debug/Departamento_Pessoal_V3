@@ -80,6 +80,9 @@ toda função não listada no `config.toml` exige JWT; só endpoints deliberadam
 - Vars públicas (`VITE_SUPABASE_URL`, anon key) ficam em `vars.*`, não em secrets. `SUPABASE_DB_URL` está no
   environment Production. CI de auditoria usa `SUPABASE_DB_URL_READONLY` (role `ci_auditor`, só catálogo).
 - `workflows-report.yml`: PRs criadas com `GITHUB_TOKEN` não disparam `pull_request` (limitação do GitHub).
+- Inventário das variáveis de **servidor** das Edge Functions (as lidas com `Deno.env.get`) fica no bloco
+  final do `.env.example`, sem valor nenhum. A verificação é o diff entre o grep do código e o arquivo
+  (comando no próprio bloco, etapa 210): não pode sobrar nome presente só do lado do código.
 
 ## Segurança do gateway `external-db-bridge`
 
