@@ -49,7 +49,7 @@ function ListaSelecao({
 }) {
   return (
     <div>
-      <Label>{titulo}</Label>
+      <p className="text-sm font-medium leading-none">{titulo}</p>
       {itens.length === 0 ? (
         <p className="mt-1 text-sm text-muted-foreground">{vazio}</p>
       ) : (
@@ -235,9 +235,9 @@ export function GerarLtcatOsButton() {
 
         <div className="space-y-4">
           <div>
-            <Label>Tipo de documento</Label>
+            <Label htmlFor="sst-doc-tipo">Tipo de documento</Label>
             <Select value={tipo} onValueChange={(v) => setTipo(v as 'os' | 'ltcat')}>
-              <SelectTrigger>
+              <SelectTrigger id="sst-doc-tipo">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -261,9 +261,9 @@ export function GerarLtcatOsButton() {
             <>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label>Emitida para</Label>
+                  <Label htmlFor="sst-doc-escopo">Emitida para</Label>
                   <Select value={escopo} onValueChange={(v) => setEscopo(v as Escopo)}>
-                    <SelectTrigger>
+                    <SelectTrigger id="sst-doc-escopo">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -275,9 +275,9 @@ export function GerarLtcatOsButton() {
                 <div>
                   {escopo === 'cargo' ? (
                     <>
-                      <Label>Cargo</Label>
+                      <Label htmlFor="sst-doc-cargo">Cargo</Label>
                       <Select value={cargoId} onValueChange={setCargoId}>
-                        <SelectTrigger aria-label="Cargo">
+                        <SelectTrigger id="sst-doc-cargo" aria-label="Cargo">
                           <SelectValue placeholder={cargos.isLoading ? 'Carregando…' : 'Selecione o cargo'} />
                         </SelectTrigger>
                         <SelectContent>
@@ -291,9 +291,9 @@ export function GerarLtcatOsButton() {
                     </>
                   ) : (
                     <>
-                      <Label>Colaborador</Label>
+                      <Label htmlFor="sst-doc-colaborador">Colaborador</Label>
                       <Select value={colaboradorId} onValueChange={setColaboradorId}>
-                        <SelectTrigger aria-label="Colaborador">
+                        <SelectTrigger id="sst-doc-colaborador" aria-label="Colaborador">
                           <SelectValue
                             placeholder={colaboradores.isLoading ? 'Carregando…' : 'Selecione o colaborador'}
                           />
@@ -312,8 +312,9 @@ export function GerarLtcatOsButton() {
               </div>
 
               <div>
-                <Label>Descrição das atividades</Label>
+                <Label htmlFor="sst-doc-descricao">Descrição das atividades</Label>
                 <Textarea
+                  id="sst-doc-descricao"
                   rows={3}
                   value={form.descricao}
                   onChange={(e) => setForm({ ...form, descricao: e.target.value })}
@@ -347,8 +348,9 @@ export function GerarLtcatOsButton() {
               />
 
               <div>
-                <Label>Medidas de controle (uma por linha)</Label>
+                <Label htmlFor="sst-doc-medidas">Medidas de controle (uma por linha)</Label>
                 <Textarea
+                  id="sst-doc-medidas"
                   rows={3}
                   value={form.medidas}
                   onChange={(e) => setForm({ ...form, medidas: e.target.value })}
@@ -357,8 +359,9 @@ export function GerarLtcatOsButton() {
               </div>
 
               <div>
-                <Label>Procedimentos em caso de emergência</Label>
+                <Label htmlFor="sst-doc-procedimentos">Procedimentos em caso de emergência</Label>
                 <Textarea
+                  id="sst-doc-procedimentos"
                   rows={2}
                   value={form.procedimentos}
                   onChange={(e) => setForm({ ...form, procedimentos: e.target.value })}
@@ -383,20 +386,21 @@ export function GerarLtcatOsButton() {
                 testId="riscos-ltcat"
               />
               <div>
-                <Label>Conclusão técnica</Label>
+                <Label htmlFor="sst-doc-conclusao">Conclusão técnica</Label>
                 <Textarea
+                  id="sst-doc-conclusao"
                   rows={4}
                   value={form.conclusao}
                   onChange={(e) => setForm({ ...form, conclusao: e.target.value })}
                 />
               </div>
               <div>
-                <Label>Categoria do responsável</Label>
+                <Label htmlFor="sst-doc-responsavel-tipo">Categoria do responsável</Label>
                 <Select
                   value={form.responsavel_tipo}
                   onValueChange={(v) => setForm({ ...form, responsavel_tipo: v as 'engenheiro' | 'medico' })}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id="sst-doc-responsavel-tipo">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>

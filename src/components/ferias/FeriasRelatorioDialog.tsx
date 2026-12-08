@@ -84,9 +84,11 @@ export function FeriasRelatorioDialog({ stats, data, filters }: FeriasRelatorioD
 
         <div className="py-4 space-y-6">
           <div className="space-y-3">
-            <Label className="text-sm font-medium font-body">Selecione o Período</Label>
+            <Label htmlFor="ferias-relatorio-selecione-o-periodo" className="text-sm font-medium font-body">
+              Selecione o Período
+            </Label>
             <Select value={periodo} onValueChange={setPeriodo}>
-              <SelectTrigger className="rounded-xl border-border/40">
+              <SelectTrigger id="ferias-relatorio-selecione-o-periodo" className="rounded-xl border-border/40">
                 <SelectValue placeholder="Selecione o período" />
               </SelectTrigger>
               <SelectContent className="rounded-xl">

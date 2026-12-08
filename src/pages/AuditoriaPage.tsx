@@ -327,15 +327,15 @@ export default function AuditoriaPage() {
 
               <div className="space-y-4">
                 <div>
-                  <Label className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1.5 block">
+                  <div className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1.5 block">
                     Dados Anteriores
-                  </Label>
+                  </div>
                   {renderJson(selectedLog?.dados_anteriores)}
                 </div>
                 <div>
-                  <Label className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1.5 block">
+                  <div className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1.5 block">
                     Novos Dados
-                  </Label>
+                  </div>
                   {renderJson(selectedLog?.dados_novos)}
                 </div>
                 {selectedLog?.user_agent && (

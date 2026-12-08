@@ -2,7 +2,7 @@
   "version": 1,
   "sessions": {
     "b0a9484a-c298-4d59-8326-d3e15a28d449": {
-      "updatedAt": 1796675051637,
+      "updatedAt": 1796733593839,
       "files": {
         "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\copilot-etapas-015-090-261203-1900\\src\\components\\integracoes\\ConfigPanels.tsx": {
           "editCount": 2,
@@ -122,6 +122,11 @@
         "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\e243-261208\\src\\services\\__tests__\\departamentoService.strict.test.ts": {
           "editCount": 1,
           "findings": []
+        },
+        "\\\\wsl.localhost\\Ubuntu-24.04\\home\\joaquim_ataides\\projetos\\_worktrees\\Departamento_Pessoal_V3\\a11y-onda1-261208\\src\\components\\admissoes\\NovaAdmissaoDialog.tsx": {
+          "editCount": 2,
+          "findings": [],
+          "cleanAcked": true
         }
       }
     }
