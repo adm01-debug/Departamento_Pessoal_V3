@@ -462,8 +462,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **093** — A função integracao parar de responder queued:true sem enfileirar nada — onda 2 — alta — merge direto — depende de: —
   - evidência: `supabase/functions/integracao/index.ts` — ação `sync` responde HTTP 501 `NOT_IMPLEMENTED` e grava o rastro como `nao_implementado` em vez de `queued:true`/`received`. **Causa:** nada consome `integracao_logs`, não há fila nem provedor; a rota confirmava sincronização inexistente. Ação `status` e auditoria preservadas. `deno test sync_093_test.ts` 4/4.
-- [ ] **094** — Versionar o agendamento que roda a fila de notificações e os relatórios periódicos — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **094** — Versionar o agendamento que roda a fila de notificações e os relatórios periódicos — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência: `.github/workflows/agendador-edge.yml` (novo) aciona `processar-agendamentos` a cada 15 min via `POST` com header `X-Cron-Secret` (segredo lido de `secrets.CRON_SECRET`, enviado por arquivo de config do `curl` para não aparecer no `ps` do runner); falha de HTTP ou segredo ausente derruba o job. **Causa medida antes de criar:** `SELECT jobname, schedule FROM cron.job` devolveu 42 jobs ativos e **nenhum** chama `processar-agendamentos` — a edge estava pronta (`index.ts:35` lê `CRON_SECRET`), mas nada a acionava, então fila de notificações e relatórios periódicos nunca rodavam. `actionlint` limpo. **Pendente do dono:** criar o secret `CRON_SECRET` no repositório com o mesmo valor do segredo da edge e aprovar a PR (regra 8: workflow + segredo).
 - [ ] **095** — Acionar o alerta de coletor de ponto parado, que hoje não tem chamador — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 094
   - evidência:
 - [x] **096** — Painel de operação: dizer que a fila de falhas não tem worker — onda 2 — média — merge direto — depende de: —
