@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "63fc068a1dbc1bd222b659e9bf1b171a84428d13",
+  "commit": "8ef076fbbf5d5b6b1436b2cd254fdc5b209d5b46",
   "branch": "main",
-  "data_commit": "2026-12-07T20:30:18-03:00",
+  "data_commit": "2026-12-08T08:57:51-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "8ef076f",
+    "data": "2026-12-08",
+    "assunto": "fix(deps): forcar unzipper>=0.12.5 para zerar as 2 vulns high do audit (#1191)"
+   },
    {
     "sha": "63fc068",
     "data": "2026-12-07",
@@ -126,14 +131,9 @@
     "sha": "cc2b468",
     "data": "2026-12-07",
     "assunto": "docs(ocr): corrigir cabecalho que afirmava ter removido o fileUrl (EA-15) (#1082)"
-   },
-   {
-    "sha": "a5047f1",
-    "data": "2026-12-07",
-    "assunto": "chore(qa): marcar etapas 221 a 228 como concluidas no progresso (#1081)"
    }
   ],
-  "arquivos_mudados_7d": 1438,
+  "arquivos_mudados_7d": 1435,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -207,19 +207,19 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 15
+    "mudancas": 16
    },
    {
     "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
     "mudancas": 14
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
+    "arquivo": "package-lock.json",
     "mudancas": 14
    },
    {
-    "arquivo": "package-lock.json",
-    "mudancas": 13
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 14
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
