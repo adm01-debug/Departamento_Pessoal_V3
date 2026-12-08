@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 297,
+ "total": 298,
  "scripts": [
   {
    "arquivo": "scripts/_medir-cards.mjs",
@@ -1948,6 +1948,19 @@
    "npm_scripts": [],
    "workflows": [
     "notifica-falha-main.yml"
+   ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/ci/resumo-testes.mjs",
+   "descricao": "Etapa 284 -- um resumo unico que soma as suites. O numero que se repete (\"7.943 testes passando\") e so a camada React: o",
+   "linhas": 180,
+   "env": [
+    "GITHUB_STEP_SUMMARY"
+   ],
+   "npm_scripts": [],
+   "workflows": [
+    "ci.yml"
    ],
    "orfao": false
   },

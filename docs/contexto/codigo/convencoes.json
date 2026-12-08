@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ci): testes de Edge disparam quando so o consumidor muda e resumo unico das suites (etapas 283 e 284) (#1179)",
+   "fix(segredos): gitleaks ignora o manifesto .promo-tarefas.lock (só hashes SHA-256) (#1201)",
    "fix(beneficios): alinha calculos ao modelo real de beneficios e corrige dossie de jornada (#1202)",
    "feat(calendario): DP vira a fonte única de feriados e horas úteis por leitura assinada (RB-005) — lote DP onda 0, AGUARDA O DONO (#1045)",
-   "fix(a11y): ligar rotulos e campos em 41 telas (etapa 253) (#1190)",
-   "fix(metabase-embed): restaura rate limit e o lock de dashboard que a #1001 perdeu (#1197)",
-   "fix(edge): derruba o import duplicado de escapeHtml e fecha o deno.lock dos testes (#1189)"
+   "fix(a11y): ligar rotulos e campos em 41 telas (etapa 253) (#1190)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

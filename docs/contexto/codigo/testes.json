@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1095,
+ "total": 1096,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1047
+  "unit": 1048
  },
  "onde_ficam": [
   {
@@ -27,7 +27,7 @@
   },
   {
    "padrao": "outro",
-   "arquivos": 26
+   "arquivos": 27
   }
  ],
  "arquivos": [
@@ -372,6 +372,15 @@
     "scripts/ci/issue-rotativa.mjs"
    ],
    "casos": 20
+  },
+  {
+   "arquivo": "scripts/ci/resumo-testes.unit.mjs",
+   "tipo": "unit",
+   "linhas": 96,
+   "testa": [
+    "scripts/ci/resumo-testes.mjs"
+   ],
+   "casos": 14
   },
   {
    "arquivo": "scripts/ci/sla-code-scanning.unit.mjs",
@@ -10168,6 +10177,7 @@
   "scripts/ci/branch-podaveis.mjs": 1,
   "scripts/ci/github-settings-guard.mjs": 1,
   "scripts/ci/issue-rotativa.mjs": 1,
+  "scripts/ci/resumo-testes.mjs": 1,
   "scripts/ci/sla-code-scanning.mjs": 1,
   "scripts/ci/workflow-test-support.mjs": 4,
   "scripts/graphify-local.mjs": 1,

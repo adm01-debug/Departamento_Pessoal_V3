@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6e8024392245b019c895e9cbf036d6b90994a733",
+  "commit": "be8f2c09d57c0bd2f9f9c22e645782073f2a6ca1",
   "branch": "main",
-  "data_commit": "2026-12-08T18:22:13-03:00",
+  "data_commit": "2026-12-08T19:52:44-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "be8f2c0",
+    "data": "2026-12-08",
+    "assunto": "fix(ci): testes de Edge disparam quando so o consumidor muda e resumo unico das suites (etapas 283 e 284) (#1179)"
+   },
+   {
+    "sha": "0781413",
+    "data": "2026-12-08",
+    "assunto": "fix(segredos): gitleaks ignora o manifesto .promo-tarefas.lock (só hashes SHA-256) (#1201)"
+   },
    {
     "sha": "6e80243",
     "data": "2026-12-08",
@@ -121,19 +131,9 @@
     "sha": "df54ae0",
     "data": "2026-12-07",
     "assunto": "fix(esocial): associa rótulo e campo no cadastro de certificado A1 (#1127)"
-   },
-   {
-    "sha": "e258bfa",
-    "data": "2026-12-07",
-    "assunto": "docs(qa-237): registra o teto real do PostgREST medido em producao (1000 linhas) (#1089)"
-   },
-   {
-    "sha": "1a95d96",
-    "data": "2026-12-07",
-    "assunto": "fix(backup): grava uma parte por tabela e para de montar o backup inteiro na memoria (etapa 242) (#1123)"
    }
   ],
-  "arquivos_mudados_7d": 1449,
+  "arquivos_mudados_7d": 1452,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 70
+    "mudancas": 69
    },
    {
     "pasta": "src/components/layout",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 40
+    "mudancas": 41
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -247,7 +247,7 @@
    },
    {
     "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 8
+    "mudancas": 9
    },
    {
     "arquivo": "src/components/ponto/PontoClockRegister.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5020,
-  "arquivos_codigo": 2878,
-  "linhas_codigo": 557356,
+  "arquivos_total": 5022,
+  "arquivos_codigo": 2880,
+  "linhas_codigo": 557632,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,9 +328,9 @@
   "tabelas": 441,
   "migrations": 1381,
   "cron_jobs": 43,
-  "testes": 1095,
+  "testes": 1096,
   "workflows": 21,
-  "scripts": 297,
+  "scripts": 298,
   "docs_md": 444
  },
  "por_pasta": {
@@ -1107,8 +1107,8 @@
    "linhas": 143
   },
   "scripts/ci": {
-   "arquivos": 15,
-   "linhas": 3110
+   "arquivos": 17,
+   "linhas": 3386
   },
   "scripts/db": {
    "arquivos": 2,
@@ -1507,7 +1507,7 @@
  ],
  "qualidade": {
   "any": 288,
-  "console_log": 700,
+  "console_log": 701,
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 34,
