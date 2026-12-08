@@ -39,14 +39,32 @@ export const pushNotificationService = {
   },
 
   /**
-   * Chave pública VAPID. Só de variável de ambiente: `configuracoes` tem RLS e
-   * apenas admins têm policy de SELECT, então ler a chave de lá funcionaria
-   * para admins e falharia para o resto do time — inconsistência pior que
-   * exigir rebuild ao rotacionar a chave. A chave privada é secret de Edge
-   * Function (`VAPID_PRIVATE_KEY`), nunca do bundle.
+   * Chave pública VAPID.
+   *
+   * Ordem: variável de ambiente do front (se existir) e, quando ela falta, a
+   * edge pública `webpush-key`. O fallback existe porque a env do bundle é
+   * fixa: sem ela nenhuma inscrição era possível e o push ficava parado mesmo
+   * com o servidor pronto. Não se lê de `configuracoes`: essa tabela tem RLS e
+   * só admins enxergam, o que funcionaria para admin e falharia para o resto do
+   * time. A chave privada é secret de Edge Function (`VAPID_PRIVATE_KEY`),
+   * nunca do bundle.
    */
   async getVapidPublicKey(): Promise<string | null> {
-    return import.meta.env.VITE_VAPID_PUBLIC_KEY?.trim() || null;
+    const doAmbiente = import.meta.env.VITE_VAPID_PUBLIC_KEY?.trim();
+    if (doAmbiente) return doAmbiente;
+
+    try {
+      const { data, error } = await supabase.functions.invoke('webpush-key', { method: 'GET' });
+      if (error) throw error;
+      const chave = (data as { publicKey?: unknown } | null)?.publicKey;
+      return typeof chave === 'string' && chave.trim() ? chave.trim() : null;
+    } catch (erro) {
+      loggerService.warn('Chave pública VAPID indisponível', {
+        origem: 'pushNotificationService:webpush-key',
+        erro: erro instanceof Error ? erro.message : String(erro),
+      });
+      return null;
+    }
   },
 
   /**
