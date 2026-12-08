@@ -20,11 +20,7 @@ import { Badge } from '@/components/ui/badge';
 import { Skeleton } from '@/components/ui/skeleton';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/contexts';
-import {
-  periodoDoMesCorrente,
-  useColaboradoresEquipePonto,
-  useRegistrosPontoEmpresa,
-} from '@/hooks/usePontoDashboard';
+import { periodoDoMesCorrente, useColaboradoresEquipePonto, useRegistrosPontoEmpresa } from '@/hooks/usePontoDashboard';
 import { calcularRankingAssiduidade } from './pontoRanking';
 
 /** Quantas linhas aparecem antes de "ver a posição de quem está fora". */
@@ -53,10 +49,7 @@ export function PontoLeaderboard() {
     staleTime: Infinity,
   });
 
-  const ranking = useMemo(
-    () => calcularRankingAssiduidade(colaboradores, registros),
-    [colaboradores, registros]
-  );
+  const ranking = useMemo(() => calcularRankingAssiduidade(colaboradores, registros), [colaboradores, registros]);
 
   const minhaLinha = meuColaborador?.id
     ? ranking.find((linha) => linha.colaboradorId === meuColaborador.id)
@@ -67,17 +60,13 @@ export function PontoLeaderboard() {
   const carregando = carregandoEquipe || carregandoRegistros;
 
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.95 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ delay: 0.4 }}
-    >
-      <Card className="border border-border/30 shadow-elevated rounded-2xl overflow-hidden bg-gradient-to-br from-card to-accent/5">
-        <div className="h-[2px] bg-gradient-to-r from-yellow-400 via-orange-500 to-yellow-400" />
+    <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.4 }}>
+      <Card>
+        <div className="h-[2px] bg-primary" />
         <CardHeader className="pb-2">
           <CardTitle className="font-display flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Trophy className="h-4 w-4 text-yellow-500" /> Ranking de Assiduidade
+              <Trophy className="h-4 w-4 text-primary" /> Ranking de Assiduidade
             </div>
             <Badge variant="secondary" className="text-[9px] font-bold">
               MÊS ATUAL
@@ -85,13 +74,13 @@ export function PontoLeaderboard() {
           </CardTitle>
         </CardHeader>
         <CardContent className="space-y-4">
-          <div className="flex items-center gap-4 p-4 rounded-xl bg-yellow-500/10 border border-yellow-500/20">
-            <div className="p-2 bg-yellow-500/20 rounded-full text-yellow-600">
-              <Star className="h-5 w-5 fill-yellow-500" />
+          <div className="flex items-center gap-4 p-4 rounded-xl bg-primary/10 border border-primary/20">
+            <div className="p-2 bg-primary/20 rounded-full text-primary">
+              <Star className="h-5 w-5 fill-primary" />
             </div>
             <div>
-              <p className="text-xs font-bold text-yellow-700">Gamificação Ativa</p>
-              <p className="text-[10px] text-yellow-600/80 leading-tight">
+              <p className="text-xs font-bold text-primary">Gamificação Ativa</p>
+              <p className="text-[10px] text-muted-foreground leading-tight">
                 Ganhe pontos por bater o ponto no horário e manter seu streak!
               </p>
             </div>
@@ -106,9 +95,7 @@ export function PontoLeaderboard() {
           ) : ranking.length === 0 ? (
             <div className="flex flex-col items-center gap-2 py-6 text-center">
               <Sparkles className="h-5 w-5 text-muted-foreground" />
-              <p className="text-xs font-bold text-muted-foreground">
-                Nenhuma batida de ponto no mês corrente
-              </p>
+              <p className="text-xs font-bold text-muted-foreground">Nenhuma batida de ponto no mês corrente</p>
               <p className="text-[10px] text-muted-foreground/80 max-w-xs leading-relaxed">
                 O ranking aparece assim que a equipe começar a registrar o ponto neste mês.
               </p>
@@ -157,9 +144,7 @@ export function PontoLeaderboard() {
                           </div>
                         </div>
                         <div className="text-right">
-                          <p className="text-sm font-display font-bold text-primary">
-                            {linha.score.toFixed(0)}%
-                          </p>
+                          <p className="text-sm font-display font-bold text-primary">{linha.score.toFixed(0)}%</p>
                           <p className="text-[9px] font-bold text-muted-foreground uppercase">Score</p>
                         </div>
                       </div>
@@ -171,8 +156,8 @@ export function PontoLeaderboard() {
               {minhaLinha && (
                 <div className="pt-2 text-center">
                   <p className="text-[10px] text-muted-foreground flex items-center justify-center gap-1 font-medium">
-                    <Users className="h-3 w-3" /> Você está na {minhaLinha.posicao}ª posição entre{' '}
-                    {ranking.length} colaboradores
+                    <Users className="h-3 w-3" /> Você está na {minhaLinha.posicao}ª posição entre {ranking.length}{' '}
+                    colaboradores
                   </p>
                 </div>
               )}
