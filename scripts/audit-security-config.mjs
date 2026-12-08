@@ -35,7 +35,9 @@ const toml = readFileSync(join(ROOT, 'supabase/config.toml'), 'utf8');
 // auth-gov-br: login gov.br pré-autenticação (PR #317) — JWT opcional validado na função.
 // disparo-webhooks: serviço-a-serviço, autenticado por x-dispatch-key (HMAC do segredo
 // WEBHOOK_DISPATCH_KEY, fail-closed 503 sem ele) — não trafega JWT de usuário.
-const JWT_PUBLIC_ALLOWLIST = new Set(['auth-login', 'auth-gov-br', 'healthcheck', 'metrics', 'webhook', 'admissao-publica', 'ingest-ponto-rep', 'disparo-webhooks']);
+// calendario-api: serviço-a-serviço (RB-005), HMAC de x-timestamp + corpo com
+// CALENDARIO_API_SECRETS, fail-closed 503 sem ele — só leitura do calendário.
+const JWT_PUBLIC_ALLOWLIST = new Set(['auth-login', 'auth-gov-br', 'healthcheck', 'metrics', 'webhook', 'admissao-publica', 'ingest-ponto-rep', 'disparo-webhooks', 'calendario-api']);
 // Parser por linha, não regex de bloco: comentário ou outra chave entre o cabeçalho e o
 // verify_jwt, nome entre aspas e indentação escondiam a função do gate.
 const fnBlocks = [];

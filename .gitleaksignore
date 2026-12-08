@@ -12,3 +12,8 @@
 # Escopo por caminho vale para todo o histórico do arquivo e não muda com o offset.
 supabase_snapshot/test_snapshot.py
 inventario/ia/grafo-graphify.json
+#
+# .promo-tarefas.lock: manifesto do vendor-sync do promo-tarefas. Só contém hashes
+# SHA-256 do conteúdo dos arquivos copiados (64 hex), que a regra generic-api-key
+# confunde com chave. Não há credencial nesse arquivo por construção.
+.promo-tarefas.lock

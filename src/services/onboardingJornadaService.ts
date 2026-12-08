@@ -403,16 +403,27 @@ export async function buscarJornadaDoColaborador(
   empresaId: string
 ): Promise<JornadaCompat | null> {
   if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
-  // `colaboradores.metadata` (jsonb) EXISTE em produção mas está fora dos tipos
-  // gerados — mesmo motivo pelo qual `admissaoService.concluir` grava nela com
-  // `as never`. O cast é só para a leitura desta coluna.
-  const { data: colaborador, error: erroColaborador } = await (supabase as unknown as SupabaseClient)
-    .from('v_colaboradores_pii_projetada')
-    .select('cpf, metadata')
-    .eq('id', colaboradorId)
-    .eq('empresa_id', empresaId)
-    .maybeSingle();
+  // Duas leituras de propósito: a view projeta o CPF conforme a permissão
+  // (`cpf_proj`: completo para RH e para o próprio colaborador, mascarado para
+  // o resto) e NÃO expõe `metadata`; a identidade da origem
+  // (`metadata.admissao_id`) só existe na tabela base. Pedir `cpf`/`metadata`
+  // na view devolvia 42703 e derrubava o dossiê inteiro.
+  const [{ data: colaborador, error: erroColaborador }, { data: vinculo, error: erroVinculoMeta }] = await Promise.all([
+    (supabase as unknown as SupabaseClient)
+      .from('v_colaboradores_pii_projetada')
+      .select('cpf_proj')
+      .eq('id', colaboradorId)
+      .eq('empresa_id', empresaId)
+      .maybeSingle(),
+    (supabase as unknown as SupabaseClient)
+      .from('colaboradores')
+      .select('metadata')
+      .eq('id', colaboradorId)
+      .eq('empresa_id', empresaId)
+      .maybeSingle(),
+  ]);
   if (erroColaborador) throw erroColaborador;
+  if (erroVinculoMeta) throw erroVinculoMeta;
 
   // VÍNCULO EXPLÍCITO PRIMEIRO. `admissaoService.concluir` grava
   // `colaboradores.metadata.admissao_id` como identidade imutável da origem, e o
@@ -422,7 +433,10 @@ export async function buscarJornadaDoColaborador(
   // sequestrava a jornada, e o dossiê cobrava tarefas do processo errado.
   // O CPF segue como fallback para registros legados, criados antes de
   // `metadata.admissao_id` existir.
-  const linha = colaborador as { cpf?: string | null; metadata?: { admissao_id?: unknown } | null } | null;
+  const linha = {
+    cpf: (colaborador as { cpf_proj?: string | null } | null)?.cpf_proj ?? null,
+    metadata: (vinculo as { metadata?: { admissao_id?: unknown } | null } | null)?.metadata ?? null,
+  };
   const admissaoVinculada = linha?.metadata?.admissao_id;
   if (typeof admissaoVinculada === 'string' && admissaoVinculada) {
     const { data: porVinculo, error: erroVinculo } = await supabase
