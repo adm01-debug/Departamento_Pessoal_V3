@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(a11y): ligar rotulos e campos em 41 telas (etapa 253) (#1190)",
    "fix(metabase-embed): restaura rate limit e o lock de dashboard que a #1001 perdeu (#1197)",
    "fix(edge): derruba o import duplicado de escapeHtml e fecha o deno.lock dos testes (#1189)",
    "fix(deps): forcar unzipper>=0.12.5 para zerar as 2 vulns high do audit (#1191)",
-   "fix(a11y): liga rotulo e campo nas quatro areas da etapa 254 (#1174)",
-   "fix(ui): paginar e filtrar no servidor as listas de Exames, Rubricas, Canal de Etica, LGPD e Promo Brindes (etapas 249 e 250) (#1181)"
+   "fix(a11y): liga rotulo e campo nas quatro areas da etapa 254 (#1174)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

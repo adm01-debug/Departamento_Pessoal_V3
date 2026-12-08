@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `1a21831741` · branch `main` · 2026-12-08 14:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `3ef6fcc3a4` · branch `main` · 2026-12-08 16:10 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2682,14 +2682,24 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `feedback-nota` | type=number, min=1, max=5 | `src/components/avaliacao/NovoFeedbackDialog.tsx` |
 | `feedback-potencial` | type=number, min=1, max=5 | `src/components/avaliacao/NovoFeedbackDialog.tsx` |
 | `novo-pdi-prazo` | type=date | `src/components/avaliacao/NovoPdiDialog.tsx` |
+| `banco-horas-data` | type=date | `src/components/banco-horas/LancamentoBancoHorasDialog.tsx` |
 | `adesao-inicio` | type=date | `src/components/beneficios/AdesoesBeneficioDialog.tsx` |
 | `adesao-valor` | type=number, min=0, step=0.01 | `src/components/beneficios/AdesoesBeneficioDialog.tsx` |
+| `rescisao-data-admissao` | type=date | `src/components/calculadoraRescisao/FormularioRescisao.tsx` |
+| `rescisao-data-desligamento` | type=date | `src/components/calculadoraRescisao/FormularioRescisao.tsx` |
 | `servico-preco` | type=number, step=0.01, min=0 | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
 | `servico-prazo` | type=number, min=0 | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
 | `horario-intervalo` | type=number, min=1 | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
 | `horario-capacidade` | type=number, min=1 | `src/components/clinicas/ClinicaServicosHorariosDialog.tsx` |
 | `id` | accept=accept, disabled=disabled | `src/components/colaborador-detalhes/documentos/FileUploadField.tsx` |
 | `prorrogar-nova-data` | type=date | `src/components/contratos/ProrrogarContratoDialog.tsx` |
+| `edit-emprestimo-valor-total-r` | type=number, min=0.01, step=0.01 | `src/components/descontos/EditarEmprestimoDialog.tsx` |
+| `edit-emprestimo-numero-de-parcelas` | type=number, min=1, step=1 | `src/components/descontos/EditarEmprestimoDialog.tsx` |
+| `edit-emprestimo-data-de-inicio` | type=date | `src/components/descontos/EditarEmprestimoDialog.tsx` |
+| `novo-adiantamento-valor-solicitado-r` | type=number | `src/components/descontos/NewAdvanceDialog.tsx` |
+| `novo-emprestimo-valor-total-r` | type=number, min=0.01, step=0.01 | `src/components/descontos/NewLoanDialog.tsx` |
+| `novo-emprestimo-numero-de-parcelas` | type=number, min=1, step=1 | `src/components/descontos/NewLoanDialog.tsx` |
+| `novo-emprestimo-data-de-inicio` | type=date | `src/components/descontos/NewLoanDialog.tsx` |
 | `saldo-fgts` | type=number, min=0, step=0.01 | `src/components/desligamentos/DesligamentoDetailSheet.tsx` |
 | `dias-aviso` | type=number, min=0, max=30 | `src/components/desligamentos/DesligamentoDetailSheet.tsx` |
 | `data-fim-contrato` | type=date | `src/components/desligamentos/DesligamentoDetailSheet.tsx` |
@@ -2703,18 +2713,38 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `valid_from` | type=date, required | `src/components/esocial/tabs.tsx` |
 | `valid_to` | type=date, required | `src/components/esocial/tabs.tsx` |
 | `subject` | required | `src/components/esocial/tabs.tsx` |
+| `exame-data-do-exame` | type=date | `src/components/exames/ExameFormDialog.tsx` |
+| `exame-validade` | type=date | `src/components/exames/ExameFormDialog.tsx` |
 | `valor` | type=number, step=0.01, min=0.01 | `src/components/ferias/FeriasAlertasPagamentoCard.tsx` |
 | `ferias-data-inicio` | type=date | `src/components/ferias/FeriasForm.tsx` |
 | `ferias-data-fim` | type=date, readOnly, disabled | `src/components/ferias/FeriasForm.tsx` |
 | `ferias-dias-gozo` | type=number, min=5, max=30 | `src/components/ferias/FeriasForm.tsx` |
 | `ferias-dias-abono` | type=number, min=0, max=10 | `src/components/ferias/FeriasForm.tsx` |
+| `ger-periodos-numero-periodo` | type=number | `src/components/ferias/GerenciamentoPeriodos.tsx` |
+| `ger-periodos-data-inicio` | type=date | `src/components/ferias/GerenciamentoPeriodos.tsx` |
+| `ger-periodos-data-fim` | type=date | `src/components/ferias/GerenciamentoPeriodos.tsx` |
+| `ger-periodos-dias-de-direito` | type=number | `src/components/ferias/GerenciamentoPeriodos.tsx` |
+| `nova-prog-dias` | type=number, min=5, max=30 | `src/components/ferias/programacao/NovaProgramacaoDialog.tsx` |
+| `sim13-salario-base-r` | type=number | `src/components/folha/Simulador13Dialog.tsx` |
+| `sim13-data-de-admissao` | type=date | `src/components/folha/Simulador13Dialog.tsx` |
+| `sim13-dependentes-irrf` | type=number, min=0 | `src/components/folha/Simulador13Dialog.tsx` |
+| `whatif-salario-bruto-proposto-r` | type=number | `src/components/folha/SimuladorWhatIf.tsx` |
+| `whatif-inss-patronal` | type=number, step=0.1 | `src/components/folha/SimuladorWhatIf.tsx` |
+| `whatif-fgts` | type=number, step=0.1 | `src/components/folha/SimuladorWhatIf.tsx` |
+| `whatif-rat-fap` | type=number, step=0.1 | `src/components/folha/SimuladorWhatIf.tsx` |
+| `whatif-terceiros` | type=number, step=0.1 | `src/components/folha/SimuladorWhatIf.tsx` |
+| `whatif-beneficios-mensais-r` | type=number | `src/components/folha/SimuladorWhatIf.tsx` |
 | `he-data` | type=date | `src/components/horas-extras/NovaSolicitacaoDialog.tsx` |
 | `he-horas` | type=number, step=0.5, min=0.5, max=HORAS_MAXIMAS_POR_DIA | `src/components/horas-extras/NovaSolicitacaoDialog.tsx` |
+| `integracoes-intervalo-minutos` | min, type=number | `src/components/integracoes/ConfigPanels.tsx` |
 | `webhook-secret` | type=password | `src/components/integracoes/ConfigPanels.tsx` |
 | `whatsapp-api-key` | readOnly, disabled | `src/components/integracoes/ConfigPanels.tsx` |
 | `whatsapp-api-key` | type=password | `src/components/integracoes/ConfigPanels.tsx` |
 | `regra-dias` | type=number, min=1, max=DIAS_MAXIMO | `src/components/lgpd/RetencaoLogsPanel.tsx` |
 | `regra-observacao` | max | `src/components/lgpd/RetencaoLogsPanel.tsx` |
+| `medidas-data-ocorrencia` | type=date | `src/components/medidas-disciplinares/MedidaFormFields.tsx` |
+| `medidas-data-conhecimento` | type=date | `src/components/medidas-disciplinares/MedidaFormFields.tsx` |
+| `medidas-dias-suspensao` | type=number, min=1, max=30 | `src/components/medidas-disciplinares/MedidaFormFields.tsx` |
 | `dctf-remuneracao` | type=number, step=0.01, min=0 | `src/components/obrigacoes/GerarDctfWebDialog.tsx` |
 | `dctf-fgts` | type=number, step=0.01, min=0 | `src/components/obrigacoes/GerarDctfWebDialog.tsx` |
 | `pcs-encargos` | type=number, min=0, max=200 | `src/components/pcs/PcsEquidadeTab.tsx` |
@@ -2723,12 +2753,17 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `pcs-amp` | type=number, min=1 | `src/components/pcs/PcsPlanoHeader.tsx` |
 | `pcs-ovl` | type=number, min=0 | `src/components/pcs/PcsPlanoHeader.tsx` |
 | `pcs-stp` | type=number, min=1, step | `src/components/pcs/PcsPlanoHeader.tsx` |
+| `pin-novo-pin-4-a-6-digitos` | type=password, max | `src/components/ponto/DefinirPinQuiosqueDialog.tsx` |
+| `pin-confirmar-pin` | type=password, max | `src/components/ponto/DefinirPinQuiosqueDialog.tsx` |
 | `aej-inicio` | type=date | `src/components/ponto/GerarAEJDialog.tsx` |
 | `aej-fim` | type=date | `src/components/ponto/GerarAEJDialog.tsx` |
 | `afd-inicio` | type=date | `src/components/ponto/GerarAFDDialog.tsx` |
 | `afd-fim` | type=date | `src/components/ponto/GerarAFDDialog.tsx` |
 | `coletor-unidade` | max | `src/components/ponto/relogio/RelogiosPanel.tsx` |
 | `coletor-nome` | max | `src/components/ponto/relogio/RelogiosPanel.tsx` |
+| `premios-inicio` | type=date | `src/components/premiacoes/CampaignWizard.tsx` |
+| `premios-fim` | type=date | `src/components/premiacoes/CampaignWizard.tsx` |
+| `premios-orcamento-maximo-estimado` | max, type=number | `src/components/premiacoes/CampaignWizard.tsx` |
 | `valor-folha` | type=number, step=0.01 | `src/components/premiacoes/PagamentosDialogs.tsx` |
 | `candidato-email` | type=email | `src/components/recrutamento/CandidatoFormDialog.tsx` |
 | `candidato-experiencia` | type=number, min=0, max=70 | `src/components/recrutamento/CandidatoFormDialog.tsx` |
@@ -2754,6 +2789,9 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `id` | disabled=disabled, max | `src/components/ui/cpf-input.tsx` |
 | `id` | disabled=disabled | `src/components/ui/currency-input.tsx` |
 | `id` | disabled=disabled | `src/components/ui/phone-input.tsx` |
+| `wf-node-nivel` | type=number | `src/components/workflows/NodeInspector.tsx` |
+| `wf-node-sla-horas` | type=number | `src/components/workflows/NodeInspector.tsx` |
+| `wf-node-duracao-horas` | type=number | `src/components/workflows/NodeInspector.tsx` |
 | `email` | type=email, required | `src/hooks/useActionStateHelper.ts` |
 | `nova-data-agendada` | type=datetime-local | `src/pages/AdminAgendamentoExamesPage.tsx` |
 | `idCampo3` | type=datetime-local | `src/pages/AdminCatPage.tsx` |

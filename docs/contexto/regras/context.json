@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "1a218317410e21e71124bdf2030e484235fe4452",
+  "sha": "3ef6fcc3a44c961062e6d2417466ecd49e1ed561",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-08 14:51 UTC",
+  "generated_at": "2026-12-08 16:10 UTC",
   "files_total": 5029,
   "code_files": 4329,
-  "code_lines": 639780
+  "code_lines": 640106
  },
  "version": "1.3.2",
- "facts_hash": "6f0dd493eb21fb59",
+ "facts_hash": "c3912196a9becb7e",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -107700,7 +107700,7 @@
   {
    "module": "src/components",
    "files": 1293,
-   "lines": 249989,
+   "lines": 250315,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -119532,6 +119532,11 @@
     "rules": "type=date"
    },
    {
+    "file": "src/components/banco-horas/LancamentoBancoHorasDialog.tsx",
+    "field": "banco-horas-data",
+    "rules": "type=date"
+   },
+   {
     "file": "src/components/beneficios/AdesoesBeneficioDialog.tsx",
     "field": "adesao-inicio",
     "rules": "type=date"
@@ -119540,6 +119545,16 @@
     "file": "src/components/beneficios/AdesoesBeneficioDialog.tsx",
     "field": "adesao-valor",
     "rules": "type=number, min=0, step=0.01"
+   },
+   {
+    "file": "src/components/calculadoraRescisao/FormularioRescisao.tsx",
+    "field": "rescisao-data-admissao",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/calculadoraRescisao/FormularioRescisao.tsx",
+    "field": "rescisao-data-desligamento",
+    "rules": "type=date"
    },
    {
     "file": "src/components/clinicas/ClinicaServicosHorariosDialog.tsx",
@@ -119569,6 +119584,41 @@
    {
     "file": "src/components/contratos/ProrrogarContratoDialog.tsx",
     "field": "prorrogar-nova-data",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/descontos/EditarEmprestimoDialog.tsx",
+    "field": "edit-emprestimo-valor-total-r",
+    "rules": "type=number, min=0.01, step=0.01"
+   },
+   {
+    "file": "src/components/descontos/EditarEmprestimoDialog.tsx",
+    "field": "edit-emprestimo-numero-de-parcelas",
+    "rules": "type=number, min=1, step=1"
+   },
+   {
+    "file": "src/components/descontos/EditarEmprestimoDialog.tsx",
+    "field": "edit-emprestimo-data-de-inicio",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/descontos/NewAdvanceDialog.tsx",
+    "field": "novo-adiantamento-valor-solicitado-r",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/descontos/NewLoanDialog.tsx",
+    "field": "novo-emprestimo-valor-total-r",
+    "rules": "type=number, min=0.01, step=0.01"
+   },
+   {
+    "file": "src/components/descontos/NewLoanDialog.tsx",
+    "field": "novo-emprestimo-numero-de-parcelas",
+    "rules": "type=number, min=1, step=1"
+   },
+   {
+    "file": "src/components/descontos/NewLoanDialog.tsx",
+    "field": "novo-emprestimo-data-de-inicio",
     "rules": "type=date"
    },
    {
@@ -119637,6 +119687,16 @@
     "rules": "required"
    },
    {
+    "file": "src/components/exames/ExameFormDialog.tsx",
+    "field": "exame-data-do-exame",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/exames/ExameFormDialog.tsx",
+    "field": "exame-validade",
+    "rules": "type=date"
+   },
+   {
     "file": "src/components/ferias/FeriasAlertasPagamentoCard.tsx",
     "field": "valor",
     "rules": "type=number, step=0.01, min=0.01"
@@ -119662,6 +119722,76 @@
     "rules": "type=number, min=0, max=10"
    },
    {
+    "file": "src/components/ferias/GerenciamentoPeriodos.tsx",
+    "field": "ger-periodos-numero-periodo",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/ferias/GerenciamentoPeriodos.tsx",
+    "field": "ger-periodos-data-inicio",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/ferias/GerenciamentoPeriodos.tsx",
+    "field": "ger-periodos-data-fim",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/ferias/GerenciamentoPeriodos.tsx",
+    "field": "ger-periodos-dias-de-direito",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/ferias/programacao/NovaProgramacaoDialog.tsx",
+    "field": "nova-prog-dias",
+    "rules": "type=number, min=5, max=30"
+   },
+   {
+    "file": "src/components/folha/Simulador13Dialog.tsx",
+    "field": "sim13-salario-base-r",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/folha/Simulador13Dialog.tsx",
+    "field": "sim13-data-de-admissao",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/folha/Simulador13Dialog.tsx",
+    "field": "sim13-dependentes-irrf",
+    "rules": "type=number, min=0"
+   },
+   {
+    "file": "src/components/folha/SimuladorWhatIf.tsx",
+    "field": "whatif-salario-bruto-proposto-r",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/folha/SimuladorWhatIf.tsx",
+    "field": "whatif-inss-patronal",
+    "rules": "type=number, step=0.1"
+   },
+   {
+    "file": "src/components/folha/SimuladorWhatIf.tsx",
+    "field": "whatif-fgts",
+    "rules": "type=number, step=0.1"
+   },
+   {
+    "file": "src/components/folha/SimuladorWhatIf.tsx",
+    "field": "whatif-rat-fap",
+    "rules": "type=number, step=0.1"
+   },
+   {
+    "file": "src/components/folha/SimuladorWhatIf.tsx",
+    "field": "whatif-terceiros",
+    "rules": "type=number, step=0.1"
+   },
+   {
+    "file": "src/components/folha/SimuladorWhatIf.tsx",
+    "field": "whatif-beneficios-mensais-r",
+    "rules": "type=number"
+   },
+   {
     "file": "src/components/horas-extras/NovaSolicitacaoDialog.tsx",
     "field": "he-data",
     "rules": "type=date"
@@ -119670,6 +119800,11 @@
     "file": "src/components/horas-extras/NovaSolicitacaoDialog.tsx",
     "field": "he-horas",
     "rules": "type=number, step=0.5, min=0.5, max=HORAS_MAXIMAS_POR_DIA"
+   },
+   {
+    "file": "src/components/integracoes/ConfigPanels.tsx",
+    "field": "integracoes-intervalo-minutos",
+    "rules": "min, type=number"
    },
    {
     "file": "src/components/integracoes/ConfigPanels.tsx",
@@ -119695,6 +119830,21 @@
     "file": "src/components/lgpd/RetencaoLogsPanel.tsx",
     "field": "regra-observacao",
     "rules": "max"
+   },
+   {
+    "file": "src/components/medidas-disciplinares/MedidaFormFields.tsx",
+    "field": "medidas-data-ocorrencia",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/medidas-disciplinares/MedidaFormFields.tsx",
+    "field": "medidas-data-conhecimento",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/medidas-disciplinares/MedidaFormFields.tsx",
+    "field": "medidas-dias-suspensao",
+    "rules": "type=number, min=1, max=30"
    },
    {
     "file": "src/components/obrigacoes/GerarDctfWebDialog.tsx",
@@ -119737,6 +119887,16 @@
     "rules": "type=number, min=1, step"
    },
    {
+    "file": "src/components/ponto/DefinirPinQuiosqueDialog.tsx",
+    "field": "pin-novo-pin-4-a-6-digitos",
+    "rules": "type=password, max"
+   },
+   {
+    "file": "src/components/ponto/DefinirPinQuiosqueDialog.tsx",
+    "field": "pin-confirmar-pin",
+    "rules": "type=password, max"
+   },
+   {
     "file": "src/components/ponto/GerarAEJDialog.tsx",
     "field": "aej-inicio",
     "rules": "type=date"
@@ -119765,6 +119925,21 @@
     "file": "src/components/ponto/relogio/RelogiosPanel.tsx",
     "field": "coletor-nome",
     "rules": "max"
+   },
+   {
+    "file": "src/components/premiacoes/CampaignWizard.tsx",
+    "field": "premios-inicio",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/premiacoes/CampaignWizard.tsx",
+    "field": "premios-fim",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/components/premiacoes/CampaignWizard.tsx",
+    "field": "premios-orcamento-maximo-estimado",
+    "rules": "max, type=number"
    },
    {
     "file": "src/components/premiacoes/PagamentosDialogs.tsx",
@@ -119890,6 +120065,21 @@
     "file": "src/components/ui/phone-input.tsx",
     "field": "id",
     "rules": "disabled=disabled"
+   },
+   {
+    "file": "src/components/workflows/NodeInspector.tsx",
+    "field": "wf-node-nivel",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/workflows/NodeInspector.tsx",
+    "field": "wf-node-sla-horas",
+    "rules": "type=number"
+   },
+   {
+    "file": "src/components/workflows/NodeInspector.tsx",
+    "field": "wf-node-duracao-horas",
+    "rules": "type=number"
    },
    {
     "file": "src/hooks/useActionStateHelper.ts",
@@ -313848,10 +314038,16 @@
   },
   "src/components/banco-horas/LancamentoBancoHorasDialog.tsx": {
    "path": "src/components/banco-horas/LancamentoBancoHorasDialog.tsx",
-   "lines": 125,
+   "lines": 130,
    "exports": [
     "interface LancamentoBancoHorasDialogProps",
     "function LancamentoBancoHorasDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "banco-horas-data",
+     "rules": "type=date"
+    }
    ],
    "status_values": [
     {
@@ -314240,10 +314436,20 @@
   },
   "src/components/calculadoraRescisao/FormularioRescisao.tsx": {
    "path": "src/components/calculadoraRescisao/FormularioRescisao.tsx",
-   "lines": 607,
+   "lines": 628,
    "exports": [
     "interface FormularioRescisaoProps",
     "function FormularioRescisao"
+   ],
+   "html_constraints": [
+    {
+     "field": "rescisao-data-admissao",
+     "rules": "type=date"
+    },
+    {
+     "field": "rescisao-data-desligamento",
+     "rules": "type=date"
+    }
    ],
    "rule_comments": [
     "placeholder) em vez de exibir \"R$ 0,00\" — é a mesma validação de"
@@ -315760,7 +315966,7 @@
   },
   "src/components/contratacao/TokenInput.tsx": {
    "path": "src/components/contratacao/TokenInput.tsx",
-   "lines": 95,
+   "lines": 99,
    "exports": [
     "function TokenInput"
    ],
@@ -316843,7 +317049,7 @@
   },
   "src/components/departamentos/NovoDepartamentoDialog.tsx": {
    "path": "src/components/departamentos/NovoDepartamentoDialog.tsx",
-   "lines": 122,
+   "lines": 129,
    "exports": [
     "function NovoDepartamentoDialog"
    ],
@@ -316908,9 +317114,23 @@
   },
   "src/components/descontos/EditarEmprestimoDialog.tsx": {
    "path": "src/components/descontos/EditarEmprestimoDialog.tsx",
-   "lines": 161,
+   "lines": 165,
    "exports": [
     "function EditarEmprestimoDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "edit-emprestimo-valor-total-r",
+     "rules": "type=number, min=0.01, step=0.01"
+    },
+    {
+     "field": "edit-emprestimo-numero-de-parcelas",
+     "rules": "type=number, min=1, step=1"
+    },
+    {
+     "field": "edit-emprestimo-data-de-inicio",
+     "rules": "type=date"
+    }
    ],
    "rule_comments": [
     "* Corrige valor, prazo ou instituição de um empréstimo recém-lançado (QA 173)."
@@ -317024,18 +317244,38 @@
   },
   "src/components/descontos/NewAdvanceDialog.tsx": {
    "path": "src/components/descontos/NewAdvanceDialog.tsx",
-   "lines": 97,
+   "lines": 100,
    "exports": [
     "function NewAdvanceDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "novo-adiantamento-valor-solicitado-r",
+     "rules": "type=number"
+    }
    ]
   },
   "src/components/descontos/NewLoanDialog.tsx": {
    "path": "src/components/descontos/NewLoanDialog.tsx",
-   "lines": 192,
+   "lines": 196,
    "exports": [
     "const MARGEM_CONSIGNAVEL_TELA",
     "const MARGEM_CONSIGNAVEL_BANCO",
     "function NewLoanDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "novo-emprestimo-valor-total-r",
+     "rules": "type=number, min=0.01, step=0.01"
+    },
+    {
+     "field": "novo-emprestimo-numero-de-parcelas",
+     "rules": "type=number, min=1, step=1"
+    },
+    {
+     "field": "novo-emprestimo-data-de-inicio",
+     "rules": "type=date"
+    }
    ],
    "params": [
     {
@@ -318486,9 +318726,19 @@
   },
   "src/components/exames/ExameFormDialog.tsx": {
    "path": "src/components/exames/ExameFormDialog.tsx",
-   "lines": 210,
+   "lines": 214,
    "exports": [
     "function ExameFormDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "exame-data-do-exame",
+     "rules": "type=date"
+    },
+    {
+     "field": "exame-validade",
+     "rules": "type=date"
+    }
    ],
    "rule_comments": [
     "* `onSaved` deve ser chamado só após salvar com sucesso: fecha e limpa o formulário. */"
@@ -318669,7 +318919,7 @@
   },
   "src/components/ferias/FeriasColetivasTab.tsx": {
    "path": "src/components/ferias/FeriasColetivasTab.tsx",
-   "lines": 251,
+   "lines": 254,
    "exports": [
     "function FeriasColetivasTab"
    ],
@@ -318855,7 +319105,7 @@
   },
   "src/components/ferias/FeriasRelatorioDialog.tsx": {
    "path": "src/components/ferias/FeriasRelatorioDialog.tsx",
-   "lines": 167,
+   "lines": 169,
    "exports": [
     "function FeriasRelatorioDialog"
    ],
@@ -318928,9 +319178,27 @@
   },
   "src/components/ferias/GerenciamentoPeriodos.tsx": {
    "path": "src/components/ferias/GerenciamentoPeriodos.tsx",
-   "lines": 380,
+   "lines": 388,
    "exports": [
     "function GerenciamentoPeriodos"
+   ],
+   "html_constraints": [
+    {
+     "field": "ger-periodos-numero-periodo",
+     "rules": "type=number"
+    },
+    {
+     "field": "ger-periodos-data-inicio",
+     "rules": "type=date"
+    },
+    {
+     "field": "ger-periodos-data-fim",
+     "rules": "type=date"
+    },
+    {
+     "field": "ger-periodos-dias-de-direito",
+     "rules": "type=number"
+    }
    ],
    "status_values": [
     {
@@ -319017,9 +319285,15 @@
   },
   "src/components/ferias/programacao/NovaProgramacaoDialog.tsx": {
    "path": "src/components/ferias/programacao/NovaProgramacaoDialog.tsx",
-   "lines": 152,
+   "lines": 153,
    "exports": [
     "function NovaProgramacaoDialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "nova-prog-dias",
+     "rules": "type=number, min=5, max=30"
+    }
    ],
    "status_values": [
     {
@@ -319031,14 +319305,14 @@
   },
   "src/components/ferias/programacao/RejeitarDialog.tsx": {
    "path": "src/components/ferias/programacao/RejeitarDialog.tsx",
-   "lines": 49,
+   "lines": 52,
    "exports": [
     "function RejeitarDialog"
    ]
   },
   "src/components/folha/CNABDialog.tsx": {
    "path": "src/components/folha/CNABDialog.tsx",
-   "lines": 510,
+   "lines": 528,
    "exports": [
     "function CNABDialog"
    ],
@@ -319510,7 +319784,7 @@
   },
   "src/components/folha/LancamentosDialog.tsx": {
    "path": "src/components/folha/LancamentosDialog.tsx",
-   "lines": 256,
+   "lines": 269,
    "exports": [
     "function LancamentosDialog"
    ],
@@ -319684,9 +319958,23 @@
   },
   "src/components/folha/Simulador13Dialog.tsx": {
    "path": "src/components/folha/Simulador13Dialog.tsx",
-   "lines": 97,
+   "lines": 142,
    "exports": [
     "function Simulador13Dialog"
+   ],
+   "html_constraints": [
+    {
+     "field": "sim13-salario-base-r",
+     "rules": "type=number"
+    },
+    {
+     "field": "sim13-data-de-admissao",
+     "rules": "type=date"
+    },
+    {
+     "field": "sim13-dependentes-irrf",
+     "rules": "type=number, min=0"
+    }
    ],
    "calc_fns": [
     {
@@ -319698,7 +319986,7 @@
   },
   "src/components/folha/SimuladorWhatIf.tsx": {
    "path": "src/components/folha/SimuladorWhatIf.tsx",
-   "lines": 282,
+   "lines": 302,
    "exports": [
     "function SimuladorWhatIf"
    ],
@@ -319706,6 +319994,32 @@
     {
      "table": "simulacoes_fiscais",
      "op": "insert"
+    }
+   ],
+   "html_constraints": [
+    {
+     "field": "whatif-salario-bruto-proposto-r",
+     "rules": "type=number"
+    },
+    {
+     "field": "whatif-inss-patronal",
+     "rules": "type=number, step=0.1"
+    },
+    {
+     "field": "whatif-fgts",
+     "rules": "type=number, step=0.1"
+    },
+    {
+     "field": "whatif-rat-fap",
+     "rules": "type=number, step=0.1"
+    },
+    {
+     "field": "whatif-terceiros",
+     "rules": "type=number, step=0.1"
+    },
+    {
+     "field": "whatif-beneficios-mensais-r",
+     "rules": "type=number"
     }
    ],
    "calc_fns": [
@@ -320335,7 +320649,7 @@
   },
   "src/components/integracoes/ConfigPanels.tsx": {
    "path": "src/components/integracoes/ConfigPanels.tsx",
-   "lines": 919,
+   "lines": 973,
    "exports": [
     "function Bitrix24ConfigPanel",
     "function CnabConfigPanel",
@@ -320354,6 +320668,10 @@
     "URL do webhook não pode apontar para host local."
    ],
    "html_constraints": [
+    {
+     "field": "integracoes-intervalo-minutos",
+     "rules": "min, type=number"
+    },
     {
      "field": "webhook-secret",
      "rules": "type=password"
@@ -320911,12 +321229,26 @@
   },
   "src/components/medidas-disciplinares/MedidaFormFields.tsx": {
    "path": "src/components/medidas-disciplinares/MedidaFormFields.tsx",
-   "lines": 232,
+   "lines": 245,
    "exports": [
     "function MedidaFormFields"
    ],
    "errors": [
     ";\nimport { Badge } from "
+   ],
+   "html_constraints": [
+    {
+     "field": "medidas-data-ocorrencia",
+     "rules": "type=date"
+    },
+    {
+     "field": "medidas-data-conhecimento",
+     "rules": "type=date"
+    },
+    {
+     "field": "medidas-dias-suspensao",
+     "rules": "type=number, min=1, max=30"
+    }
    ],
    "status_values": [
     {
@@ -321579,7 +321911,7 @@
   },
   "src/components/pcs/PcsAvaliacaoTab.tsx": {
    "path": "src/components/pcs/PcsAvaliacaoTab.tsx",
-   "lines": 154,
+   "lines": 161,
    "exports": [
     "function PcsAvaliacaoTab"
    ],
@@ -321653,7 +321985,7 @@
   },
   "src/components/pcs/PcsPlanoHeader.tsx": {
    "path": "src/components/pcs/PcsPlanoHeader.tsx",
-   "lines": 133,
+   "lines": 160,
    "exports": [
     "function PcsPlanoHeader"
    ],
@@ -322324,7 +322656,7 @@
   },
   "src/components/ponto/DefinirPinQuiosqueDialog.tsx": {
    "path": "src/components/ponto/DefinirPinQuiosqueDialog.tsx",
-   "lines": 100,
+   "lines": 102,
    "exports": [
     "function DefinirPinQuiosqueDialog"
    ],
@@ -322334,6 +322666,16 @@
    "errors": [
     "PIN deve ter de 4 a 6 dígitos",
     "PINs não conferem"
+   ],
+   "html_constraints": [
+    {
+     "field": "pin-novo-pin-4-a-6-digitos",
+     "rules": "type=password, max"
+    },
+    {
+     "field": "pin-confirmar-pin",
+     "rules": "type=password, max"
+    }
    ]
   },
   "src/components/ponto/EditarEscalaDialog.tsx": {
@@ -323610,7 +323952,7 @@
   },
   "src/components/portal/PortalDocumentosTab.tsx": {
    "path": "src/components/portal/PortalDocumentosTab.tsx",
-   "lines": 479,
+   "lines": 481,
    "exports": [
     "function PortalDocumentosTab"
    ],
@@ -323688,7 +324030,7 @@
   },
   "src/components/portal/PortalMeusDadosTab.tsx": {
    "path": "src/components/portal/PortalMeusDadosTab.tsx",
-   "lines": 206,
+   "lines": 208,
    "exports": [
     "function PortalMeusDadosTab"
    ],
@@ -323851,7 +324193,7 @@
   },
   "src/components/premiacoes/CampaignWizard.tsx": {
    "path": "src/components/premiacoes/CampaignWizard.tsx",
-   "lines": 292,
+   "lines": 299,
    "exports": [
     "function CampaignWizard"
    ],
@@ -323861,6 +324203,20 @@
     "Erro ao criar campanha.",
     "Preencha nome, início e fim da campanha.",
     "Toda regra precisa de um nome."
+   ],
+   "html_constraints": [
+    {
+     "field": "premios-inicio",
+     "rules": "type=date"
+    },
+    {
+     "field": "premios-fim",
+     "rules": "type=date"
+    },
+    {
+     "field": "premios-orcamento-maximo-estimado",
+     "rules": "max, type=number"
+    }
    ],
    "status_values": [
     {
@@ -326845,7 +327201,7 @@
   },
   "src/components/relatorios/RelatoriosAgendadosTab.tsx": {
    "path": "src/components/relatorios/RelatoriosAgendadosTab.tsx",
-   "lines": 398,
+   "lines": 401,
    "exports": [
     "function RelatoriosAgendadosTab"
    ],
@@ -327477,7 +327833,7 @@
   },
   "src/components/sst/GerarLtcatOsButton.tsx": {
    "path": "src/components/sst/GerarLtcatOsButton.tsx",
-   "lines": 458,
+   "lines": 462,
    "exports": [
     "function GerarLtcatOsButton"
    ],
@@ -327566,7 +327922,7 @@
   },
   "src/components/sst/GerarPgrButton.tsx": {
    "path": "src/components/sst/GerarPgrButton.tsx",
-   "lines": 170,
+   "lines": 180,
    "exports": [
     "function GerarPgrButton"
    ],
@@ -331431,9 +331787,23 @@
   },
   "src/components/workflows/NodeInspector.tsx": {
    "path": "src/components/workflows/NodeInspector.tsx",
-   "lines": 200,
+   "lines": 230,
    "exports": [
     "function NodeInspector"
+   ],
+   "html_constraints": [
+    {
+     "field": "wf-node-nivel",
+     "rules": "type=number"
+    },
+    {
+     "field": "wf-node-sla-horas",
+     "rules": "type=number"
+    },
+    {
+     "field": "wf-node-duracao-horas",
+     "rules": "type=number"
+    }
    ],
    "status_values": [
     {
@@ -384793,10 +385163,58 @@
   }
  },
  "git": {
-  "sha": "1a218317410e21e71124bdf2030e484235fe4452",
+  "sha": "3ef6fcc3a44c961062e6d2417466ecd49e1ed561",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "3ef6fcc",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(a11y): ligar rotulos e campos em 41 telas (etapa 253) (#1190)",
+    "files": [
+     ".impeccable/hook.cache.json",
+     "src/components/admissoes/NovaAdmissaoDialog.tsx",
+     "src/components/afastamentos/AfastamentoDocumentManager.tsx",
+     "src/components/banco-horas/LancamentoBancoHorasDialog.tsx",
+     "src/components/calculadoraRescisao/FormularioRescisao.tsx",
+     "src/components/colaboradores/RecontratarColaboradorDialog.tsx",
+     "src/components/contratacao/TokenInput.tsx",
+     "src/components/departamentos/NovoDepartamentoDialog.tsx",
+     "src/components/descontos/EditarEmprestimoDialog.tsx",
+     "src/components/descontos/NewAdvanceDialog.tsx",
+     "src/components/descontos/NewLoanDialog.tsx",
+     "src/components/exames/ExameFormDialog.tsx",
+     "src/components/ferias/FeriasColetivasTab.tsx",
+     "src/components/ferias/FeriasForm.tsx",
+     "src/components/ferias/FeriasRelatorioDialog.tsx",
+     "src/components/ferias/GerenciamentoPeriodos.tsx",
+     "src/components/ferias/programacao/NovaProgramacaoDialog.tsx",
+     "src/components/ferias/programacao/RejeitarDialog.tsx",
+     "src/components/folha/CNABDialog.tsx",
+     "src/components/folha/LancamentosDialog.tsx",
+     "src/components/folha/Simulador13Dialog.tsx",
+     "src/components/folha/SimuladorWhatIf.tsx",
+     "src/components/integracoes/ConfigPanels.tsx",
+     "src/components/medidas-disciplinares/MedidaContestacaoDialog.tsx",
+     "src/components/medidas-disciplinares/MedidaFormFields.tsx",
+     "src/components/obrigacoes/GerarDctfWebDialog.tsx",
+     "src/components/pcs/PcsAvaliacaoTab.tsx",
+     "src/components/pcs/PcsPlanoHeader.tsx",
+     "src/components/ponto/DefinirPinQuiosqueDialog.tsx",
+     "src/components/ponto/EditarEscalaDialog.tsx",
+     "src/components/portal/PortalDocumentosTab.tsx",
+     "src/components/portal/PortalMeusDadosTab.tsx",
+     "src/components/premiacoes/CampaignWizard.tsx",
+     "src/components/relatorios/RelatoriosAgendadosTab.tsx",
+     "src/components/sst/GerarLtcatOsButton.tsx",
+     "src/components/sst/GerarPgrButton.tsx",
+     "src/components/treinamentos/TrilhaCursosSection.tsx",
+     "src/components/workflows/NodeInspector.tsx",
+     "src/pages/AdminEpisFichasPage.tsx",
+     "src/pages/AuditoriaPage.tsx"
+    ]
+   },
    {
     "sha": "1a21831",
     "date": "2026-12-08",
@@ -385246,25 +385664,12 @@
      "src/utils/__tests__/postgrestSearch.test.ts",
      "src/utils/postgrestSearch.ts"
     ]
-   },
-   {
-    "sha": "5ddb14d",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(hooks): dependencias reais nos useMemo e fim das supressoes (HK-22) (#1077)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
-     "src/components/avaliacao/FeedbackAcoesRodape.tsx",
-     "src/components/ui/command-palette.tsx",
-     "src/pages/NotificacoesPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    13
+    12
    ],
    [
     "package.json",
@@ -385285,6 +385690,30 @@
    [
     "src/pages/RubricasPage.tsx",
     3
+   ],
+   [
+    ".impeccable/hook.cache.json",
+    2
+   ],
+   [
+    "src/components/afastamentos/AfastamentoDocumentManager.tsx",
+    2
+   ],
+   [
+    "src/components/sst/GerarPgrButton.tsx",
+    2
+   ],
+   [
+    "src/components/workflows/NodeInspector.tsx",
+    2
+   ],
+   [
+    "src/pages/AdminEpisFichasPage.tsx",
+    2
+   ],
+   [
+    "src/pages/AuditoriaPage.tsx",
+    2
    ],
    [
     "supabase/functions/alertas-dp/index.ts",
@@ -385316,30 +385745,6 @@
    ],
    [
     "src/utils/__tests__/safeError.test.ts",
-    2
-   ],
-   [
-    "src/utils/safeError.ts",
-    2
-   ],
-   [
-    "src/components/afastamentos/AfastamentoForm.tsx",
-    2
-   ],
-   [
-    "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
-    2
-   ],
-   [
-    "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
-    2
-   ],
-   [
-    "src/pages/AdminAsoWorkflowPage.tsx",
-    2
-   ],
-   [
-    "src/pages/CanalContabilidadePage.tsx",
     2
    ]
   ]

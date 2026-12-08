@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1a218317410e21e71124bdf2030e484235fe4452",
+  "commit": "3ef6fcc3a44c961062e6d2417466ecd49e1ed561",
   "branch": "main",
-  "data_commit": "2026-12-08T11:32:44-03:00",
+  "data_commit": "2026-12-08T13:00:26-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "3ef6fcc",
+    "data": "2026-12-08",
+    "assunto": "fix(a11y): ligar rotulos e campos em 41 telas (etapa 253) (#1190)"
+   },
    {
     "sha": "1a21831",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "e641606",
     "data": "2026-12-07",
     "assunto": "fix(folha-metrics): contar auditoria e idempotencia no banco (etapa 244/TR-20) (#1095)"
-   },
-   {
-    "sha": "2192abb",
-    "data": "2026-12-07",
-    "assunto": "docs(qa-235): levantamento real de tabelas de log sem politica de retencao (#1087)"
    }
   ],
-  "arquivos_mudados_7d": 1437,
+  "arquivos_mudados_7d": 1447,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 96
+    "mudancas": 98
    },
    {
     "pasta": "src/components/recrutamento",
@@ -173,7 +173,7 @@
    },
    {
     "pasta": "src/components/treinamentos",
-    "mudancas": 76
+    "mudancas": 77
    },
    {
     "pasta": "src/pages/__tests__",
@@ -192,8 +192,8 @@
     "mudancas": 46
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 40
+    "pasta": "src/components/folha",
+    "mudancas": 42
    }
   ],
   "arquivos_mais_mudados_90d": [
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 30
+    "mudancas": 29
    },
    {
     "arquivo": "package.json",
@@ -223,7 +223,7 @@
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
-    "mudancas": 13
+    "mudancas": 12
    },
    {
     "arquivo": "src/pages/PontoPage.tsx",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5014,
   "arquivos_codigo": 2875,
-  "linhas_codigo": 556755,
+  "linhas_codigo": 557081,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1292,7 +1292,7 @@
   },
   "src/components": {
    "arquivos": 1293,
-   "linhas": 249989
+   "linhas": 250315
   },
   "src/constants": {
    "arquivos": 7,

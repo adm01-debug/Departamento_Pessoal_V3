@@ -1603,7 +1603,7 @@
     "LancamentoBancoHorasDialogProps"
    ],
    "export_default": null,
-   "linhas": 125,
+   "linhas": 130,
    "dominio": "components/banco-horas",
    "hooks_locais": [
     "useEmpresas"
@@ -1717,7 +1717,7 @@
     "FormularioRescisaoProps"
    ],
    "export_default": null,
-   "linhas": 607,
+   "linhas": 628,
    "dominio": "components/calculadoraRescisao",
    "hooks_locais": [],
    "tabelas": [],
@@ -2906,7 +2906,7 @@
     "TokenInput"
    ],
    "export_default": null,
-   "linhas": 95,
+   "linhas": 99,
    "dominio": "components/contratacao",
    "hooks_locais": [],
    "tabelas": [],
@@ -3428,7 +3428,7 @@
     "NovoDepartamentoDialog"
    ],
    "export_default": null,
-   "linhas": 122,
+   "linhas": 129,
    "dominio": "components/departamentos",
    "hooks_locais": [
     "useDepartamentos",
@@ -3459,7 +3459,7 @@
     "EditarEmprestimoDialog"
    ],
    "export_default": null,
-   "linhas": 161,
+   "linhas": 165,
    "dominio": "components/descontos",
    "hooks_locais": [
     "useMargemConsignavel"
@@ -3520,7 +3520,7 @@
     "NewAdvanceDialog"
    ],
    "export_default": null,
-   "linhas": 97,
+   "linhas": 100,
    "dominio": "components/descontos",
    "hooks_locais": [],
    "tabelas": [],
@@ -3536,7 +3536,7 @@
     "NewLoanDialog"
    ],
    "export_default": null,
-   "linhas": 192,
+   "linhas": 196,
    "dominio": "components/descontos",
    "hooks_locais": [
     "useMargemConsignavel"
@@ -4118,7 +4118,7 @@
     "ExameFormDialog"
    ],
    "export_default": null,
-   "linhas": 210,
+   "linhas": 214,
    "dominio": "components/exames",
    "hooks_locais": [],
    "tabelas": [],
@@ -4261,7 +4261,7 @@
     "FeriasColetivasTab"
    ],
    "export_default": null,
-   "linhas": 251,
+   "linhas": 254,
    "dominio": "components/ferias",
    "hooks_locais": [
     "useEmpresas",
@@ -4372,7 +4372,7 @@
     "FeriasRelatorioDialog"
    ],
    "export_default": null,
-   "linhas": 167,
+   "linhas": 169,
    "dominio": "components/ferias",
    "hooks_locais": [
     "useEmpresas"
@@ -4434,7 +4434,7 @@
     "GerenciamentoPeriodos"
    ],
    "export_default": null,
-   "linhas": 380,
+   "linhas": 388,
    "dominio": "components/ferias",
    "hooks_locais": [
     "useEmpresas"
@@ -4478,7 +4478,7 @@
     "NovaProgramacaoDialog"
    ],
    "export_default": null,
-   "linhas": 152,
+   "linhas": 153,
    "dominio": "components/ferias",
    "hooks_locais": [
     "useColaboradores",
@@ -4496,7 +4496,7 @@
     "RejeitarDialog"
    ],
    "export_default": null,
-   "linhas": 49,
+   "linhas": 52,
    "dominio": "components/ferias",
    "hooks_locais": [],
    "tabelas": [],
@@ -4531,7 +4531,7 @@
     "CNABDialog"
    ],
    "export_default": null,
-   "linhas": 510,
+   "linhas": 528,
    "dominio": "components/folha",
    "hooks_locais": [
     "useEmpresas"
@@ -4720,7 +4720,7 @@
     "LancamentosDialog"
    ],
    "export_default": null,
-   "linhas": 256,
+   "linhas": 269,
    "dominio": "components/folha",
    "hooks_locais": [
     "useEmpresas"
@@ -4821,7 +4821,7 @@
     "Simulador13Dialog"
    ],
    "export_default": null,
-   "linhas": 97,
+   "linhas": 142,
    "dominio": "components/folha",
    "hooks_locais": [
     "useCalcular13Salario"
@@ -4837,7 +4837,7 @@
     "SimuladorWhatIf"
    ],
    "export_default": null,
-   "linhas": 282,
+   "linhas": 302,
    "dominio": "components/folha",
    "hooks_locais": [
     "useEmpresas"
@@ -5055,7 +5055,7 @@
     "WhatsAppConfigPanel"
    ],
    "export_default": null,
-   "linhas": 919,
+   "linhas": 973,
    "dominio": "components/integracoes",
    "hooks_locais": [
     "useAuth",
@@ -5386,7 +5386,7 @@
     "MedidaFormFields"
    ],
    "export_default": null,
-   "linhas": 232,
+   "linhas": 245,
    "dominio": "components/medidas-disciplinares",
    "hooks_locais": [],
    "tabelas": [],
@@ -5797,7 +5797,7 @@
     "PcsAvaliacaoTab"
    ],
    "export_default": null,
-   "linhas": 154,
+   "linhas": 161,
    "dominio": "components/pcs",
    "hooks_locais": [
     "useEmpresas",
@@ -5881,7 +5881,7 @@
     "PcsPlanoHeader"
    ],
    "export_default": null,
-   "linhas": 133,
+   "linhas": 160,
    "dominio": "components/pcs",
    "hooks_locais": [],
    "tabelas": [],
@@ -6238,7 +6238,7 @@
     "DefinirPinQuiosqueDialog"
    ],
    "export_default": null,
-   "linhas": 100,
+   "linhas": 102,
    "dominio": "components/ponto",
    "hooks_locais": [],
    "tabelas": [],
@@ -6790,7 +6790,7 @@
     "PortalDocumentosTab"
    ],
    "export_default": null,
-   "linhas": 479,
+   "linhas": 481,
    "dominio": "components/portal",
    "hooks_locais": [],
    "tabelas": [
@@ -6820,7 +6820,7 @@
     "PortalMeusDadosTab"
    ],
    "export_default": null,
-   "linhas": 206,
+   "linhas": 208,
    "dominio": "components/portal",
    "hooks_locais": [
     "usePreferenciasNotificacao"
@@ -6932,7 +6932,7 @@
     "CampaignWizard"
    ],
    "export_default": null,
-   "linhas": 292,
+   "linhas": 299,
    "dominio": "components/premiacoes",
    "hooks_locais": [],
    "tabelas": [],
@@ -7568,7 +7568,7 @@
     "RelatoriosAgendadosTab"
    ],
    "export_default": null,
-   "linhas": 398,
+   "linhas": 401,
    "dominio": "components/relatorios",
    "hooks_locais": [],
    "tabelas": [
@@ -7876,7 +7876,7 @@
     "GerarLtcatOsButton"
    ],
    "export_default": null,
-   "linhas": 458,
+   "linhas": 462,
    "dominio": "components/sst",
    "hooks_locais": [
     "useEmpresas"
@@ -7894,7 +7894,7 @@
     "GerarPgrButton"
    ],
    "export_default": null,
-   "linhas": 170,
+   "linhas": 180,
    "dominio": "components/sst",
    "hooks_locais": [
     "useEmpresas"
@@ -10141,7 +10141,7 @@
     "NodeInspector"
    ],
    "export_default": null,
-   "linhas": 200,
+   "linhas": 230,
    "dominio": "components/workflows",
    "hooks_locais": [],
    "tabelas": [],
