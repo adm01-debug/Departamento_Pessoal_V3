@@ -76,10 +76,24 @@ export function DataTable<TData extends Record<string, unknown>>({ columns, data
         </TableBody>
       </Table>
       <div className="flex items-center justify-end space-x-2 py-4">
-        <Button variant="outline" size="sm" onClick={() => table.previousPage()} disabled={!table.getCanPreviousPage()}>
+        <Button
+          aria-label="Página anterior"
+          title="Página anterior"
+          variant="outline"
+          size="sm"
+          onClick={() => table.previousPage()}
+          disabled={!table.getCanPreviousPage()}
+        >
           <ChevronLeft className="w-4 h-4" />
         </Button>
-        <Button variant="outline" size="sm" onClick={() => table.nextPage()} disabled={!table.getCanNextPage()}>
+        <Button
+          aria-label="Próxima página"
+          title="Próxima página"
+          variant="outline"
+          size="sm"
+          onClick={() => table.nextPage()}
+          disabled={!table.getCanNextPage()}
+        >
           <ChevronRight className="w-4 h-4" />
         </Button>
       </div>

@@ -60,7 +60,6 @@
  * ============================================================================
  */
 import { useMemo, useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { AlertaSaldoNegativoCard } from '@/components/banco-horas/AlertaSaldoNegativoCard';
@@ -88,7 +87,8 @@ import {
 import { exportarExtratoBancoHoras } from '@/components/banco-horas/exportarBancoHoras';
 import { useBancoHorasConfig, useEmpresas } from '@/hooks';
 import { EstadoErroConsulta } from '@/components/ui/estado-erro-consulta';
-import { bancoHorasService } from '@/services/bancoHorasService';
+import { useBancoHoras } from '@/hooks/useBancoHoras';
+import { LancamentoBancoHorasDialog } from '@/components/banco-horas/LancamentoBancoHorasDialog';
 import { todayLocalISO } from '@/utils/dateLocal';
 
 /**
@@ -124,16 +124,8 @@ export default function BancoHorasPage() {
   // Até a etapa 127 esses campos eram gravados e NUNCA lidos.
   const { data: configBancoHoras } = useBancoHorasConfig();
 
-  const {
-    data: registros = [],
-    isLoading,
-    isError,
-    refetch,
-  } = useQuery<RegistroBancoHoras[]>({
-    queryKey: ['banco_horas', empresaAtual?.id],
-    queryFn: () => bancoHorasService.listarDaEmpresa(empresaAtual!.id),
-    enabled: !!empresaAtual?.id,
-  });
+  const { registros: registrosBrutos, isLoading, isError, refetch, registrar } = useBancoHoras();
+  const registros = registrosBrutos as RegistroBancoHoras[];
 
   // PERÍODO e FILTROS — estado da página (cabeçalho, KPIs, coluna direita, extrato e CSV).
   const [periodo, setPeriodo] = useState<PeriodoExtrato>(PERIODO_EXTRATO_PADRAO);
@@ -201,6 +193,9 @@ export default function BancoHorasPage() {
               onLimparFiltros={limparFiltros}
               onExportar={() => exportarExtratoBancoHoras(recorte, periodo)}
               podeExportar={recorte.length > 0}
+              acaoLancamento={
+                <LancamentoBancoHorasDialog registrar={(d) => registrar.mutate(d)} pendente={registrar.isPending} />
+              }
               index={0}
             />
 

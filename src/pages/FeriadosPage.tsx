@@ -1,10 +1,10 @@
-// A consulta de feriados vive AQUI (e não num hook): feriado nacional tem `empresa_id`
-// nulo e vale para toda empresa — a cláusula `.or(...)` abaixo é o que garante isso.
-// Não recrie `useFeriados`: ele existia sem consumidor e foi removido na QA 182.
+// ponto-jorn-0023: a regra "feriado próprio + nacional" mora em
+// `feriadoService` (a folha usa a mesma), não mais no SQL desta tela.
+// Não recrie `useFeriados`: existiu sem consumidor e foi removido na QA 182.
 import { PageTitle } from '@/components/PageTitle';
 import type { TablesInsert } from '@/integrations/supabase/types';
-import { useState } from 'react';
-import { useQuery } from '@tanstack/react-query';
+import { useState, useId } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { EmptyList } from '@/components/ui/empty-state';
@@ -12,9 +12,9 @@ import { Spinner } from '@/components/ui/spinner';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
-import { supabase } from '@/integrations/supabase/client';
 import { CalendarDays, Pencil, Plus, Trash2 } from 'lucide-react';
 import { useEmpresa } from '@/contexts';
+import { feriadoService } from '@/services/feriadoService';
 import { motion } from 'framer-motion';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
@@ -22,10 +22,9 @@ import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { validateTablePayload } from '@/schemas/validate';
 
 export default function FeriadosPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresa();
   const queryClient = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -36,32 +35,16 @@ export default function FeriadosPage() {
 
   const { data: feriados, isLoading } = useQuery({
     queryKey: ['feriados', empresaAtual?.id],
-    queryFn: async () => {
-      let query = supabase.from('feriados').select('*').order('data');
-      if (empresaAtual?.id) query = query.or(`empresa_id.eq.${empresaAtual.id},empresa_id.is.null`);
-      const { data, error } = await query;
-      if (error) throw error;
-      return data || [];
-    },
+    queryFn: () => feriadoService.listar(empresaAtual?.id ?? null),
+    enabled: !!empresaAtual?.id,
   });
 
   const criarFeriado = useMutation({
     mutationFn: async () => {
-      const insertData: TablesInsert<'feriados'> = {
-        descricao: nome,
-        data,
-        tipo,
-        empresa_id: empresaAtual?.id ?? null,
-      };
-      const payload = validateTablePayload('feriados', insertData, 'FeriadosPage:feriados');
-      const { error } = editandoId
-        ? await supabase
-            .from('feriados')
-            .update(payload)
-            .eq('id', editandoId)
-            .eq('empresa_id', empresaAtual?.id ?? '')
-        : await supabase.from('feriados').insert(payload);
-      if (error) throw error;
+      const dados: Omit<TablesInsert<'feriados'>, 'empresa_id'> = { descricao: nome, data, tipo };
+      const empresaId = empresaAtual?.id ?? '';
+      if (editandoId) await feriadoService.atualizar(editandoId, dados, empresaId);
+      else await feriadoService.criar(dados, empresaId);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['feriados'] });
@@ -77,12 +60,7 @@ export default function FeriadosPage() {
 
   const excluirFeriado = useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase
-        .from('feriados')
-        .delete()
-        .eq('id', id)
-        .eq('empresa_id', empresaAtual?.id ?? '');
-      if (error) throw error;
+      await feriadoService.excluir(id, empresaAtual?.id ?? '');
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['feriados'] });
@@ -140,17 +118,34 @@ export default function FeriadosPage() {
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label className="font-body">Nome</Label>
-                  <Input value={nome} onChange={(e) => setNome(e.target.value)} className="rounded-xl" />
+                  <Label className="font-body" htmlFor={`nome-label-${uid}`}>
+                    Nome
+                  </Label>
+                  <Input
+                    value={nome}
+                    onChange={(e) => setNome(e.target.value)}
+                    className="rounded-xl"
+                    id={`nome-label-${uid}`}
+                  />
                 </div>
                 <div>
-                  <Label className="font-body">Data</Label>
-                  <Input type="date" value={data} onChange={(e) => setData(e.target.value)} className="rounded-xl" />
+                  <Label className="font-body" htmlFor={`data-label-${uid}`}>
+                    Data
+                  </Label>
+                  <Input
+                    type="date"
+                    value={data}
+                    onChange={(e) => setData(e.target.value)}
+                    className="rounded-xl"
+                    id={`data-label-${uid}`}
+                  />
                 </div>
                 <div>
-                  <Label className="font-body">Tipo</Label>
+                  <Label className="font-body" htmlFor={`tipo-label-${uid}`}>
+                    Tipo
+                  </Label>
                   <Select value={tipo} onValueChange={setTipo}>
-                    <SelectTrigger className="rounded-xl">
+                    <SelectTrigger className="rounded-xl" id={`tipo-label-${uid}`}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

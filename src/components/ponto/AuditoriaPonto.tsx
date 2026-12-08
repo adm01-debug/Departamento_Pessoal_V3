@@ -163,7 +163,8 @@ export function AuditoriaPonto() {
   useEffect(() => {
     if (!empresaId) return;
     const channel = supabase
-      .channel('audit-changes')
+      // HK-21: sufixo unico por montagem evita colisao com canal em remocao.
+      .channel(`audit-changes-${crypto.randomUUID()}`)
       .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'audit_log' }, () => {
         queryClient.invalidateQueries({ queryKey: ['ponto-audit-logs'] });
       })

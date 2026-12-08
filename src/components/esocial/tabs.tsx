@@ -1,3 +1,4 @@
+import { useId, useState } from 'react';
 /**
  * Sub-componentes de abas do ESocialPage.
  *
@@ -21,7 +22,19 @@ import { Label } from '@/components/ui/label';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { StatusBadge } from '@/components/ui/status-badge';
-import { RefreshCw, Key, Plus, ShieldCheck, Globe, Info, FileCheck, AlertCircle, Download } from 'lucide-react';
+import {
+  RefreshCw,
+  Key,
+  Plus,
+  ShieldCheck,
+  Globe,
+  Info,
+  FileCheck,
+  AlertCircle,
+  Download,
+  Trash2,
+  Loader2,
+} from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { formatDate, formatDateTime } from '@/utils/format';
 import { toast } from 'sonner';
@@ -154,6 +167,10 @@ export interface ESocialConfigTabProps {
   empresaAtual: { id: string; cnpj?: string | null } | null | undefined;
   salvarConfig: (payload: { empresa_id: string; ambiente: string; certificado_id?: string }) => void;
   adicionarCertificado: (payload: AdicionarCertificadoPayload) => void;
+  /** esocial-fi-0002: feedback de envio e acao de remover certificado. */
+  enviandoCertificado?: boolean;
+  excluirCertificado?: (payload: { id: string }) => void;
+  excluindoCertificado?: boolean;
 }
 
 export function ESocialConfigTab({
@@ -162,7 +179,20 @@ export function ESocialConfigTab({
   empresaAtual,
   salvarConfig,
   adicionarCertificado,
+  enviandoCertificado,
+  excluirCertificado,
+  excluindoCertificado,
 }: ESocialConfigTabProps) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+
+  // O envio passa por FileReader + edge com AAL2: sem fechar o dialogo o RH
+  // clicava de novo e gerava outro Idempotency-Key (dois certificados).
+  const [certOpen, setCertOpen] = useState(false);
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
       <Card className="border border-border/30 rounded-2xl overflow-hidden">
@@ -220,12 +250,24 @@ export function ESocialConfigTab({
                       Usar este
                     </Button>
                   )}
+                  {excluirCertificado && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      aria-label={`Remover certificado ${c.subject ?? ''}`}
+                      className="h-7 w-7 rounded-lg text-muted-foreground hover:text-destructive"
+                      disabled={Boolean(excluindoCertificado) || config?.certificado_id === c.id}
+                      onClick={() => excluirCertificado({ id: c.id })}
+                    >
+                      <Trash2 className="h-3.5 w-3.5" />
+                    </Button>
+                  )}
                 </div>
               </div>
             ))
           )}
 
-          <Dialog>
+          <Dialog open={certOpen} onOpenChange={(v) => !enviandoCertificado && setCertOpen(v)}>
             <DialogTrigger asChild>
               <Button variant="outline" className="w-full rounded-xl border-dashed">
                 <Plus className="h-4 w-4 mr-2" /> Novo Certificado (.p12 / .pfx)
@@ -268,33 +310,45 @@ export function ESocialConfigTab({
                 className="space-y-4"
               >
                 <div className="space-y-2">
-                  <Label>Arquivo (.pfx / .p12)</Label>
-                  <Input name="file" type="file" accept=".pfx,.p12" required />
+                  <Label htmlFor={idCampo1}>Arquivo (.pfx / .p12)</Label>
+                  <Input name="file" type="file" accept=".pfx,.p12" required id={idCampo1} />
                 </div>
                 <div className="space-y-2">
-                  <Label>Senha do Certificado</Label>
-                  <Input name="password" type="password" autoComplete="off" placeholder="Sua senha" required />
+                  <Label htmlFor={idCampo2}>Senha do Certificado</Label>
+                  <Input
+                    name="password"
+                    type="password"
+                    autoComplete="off"
+                    placeholder="Sua senha"
+                    required
+                    id={idCampo2}
+                  />
                 </div>
                 <div className="space-y-2">
-                  <Label>Emissor (ex.: AC Certisign)</Label>
-                  <Input name="issuer" placeholder="Autoridade certificadora" required />
+                  <Label htmlFor={idCampo3}>Emissor (ex.: AC Certisign)</Label>
+                  <Input name="issuer" placeholder="Autoridade certificadora" required id={idCampo3} />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-2">
-                    <Label>Válido de</Label>
-                    <Input name="valid_from" type="date" required />
+                    <Label htmlFor={idCampo4}>Válido de</Label>
+                    <Input name="valid_from" type="date" required id={idCampo4} />
                   </div>
                   <div className="space-y-2">
-                    <Label>Válido até</Label>
-                    <Input name="valid_to" type="date" required />
+                    <Label htmlFor={idCampo5}>Válido até</Label>
+                    <Input name="valid_to" type="date" required id={idCampo5} />
                   </div>
                 </div>
                 <div className="space-y-2">
-                  <Label>Identificação (Ex: e-CNPJ Empresa)</Label>
-                  <Input name="subject" placeholder="Nome para o certificado" required />
+                  <Label htmlFor={idCampo6}>Identificação (Ex: e-CNPJ Empresa)</Label>
+                  <Input name="subject" placeholder="Nome para o certificado" required id={idCampo6} />
                 </div>
-                <Button type="submit" className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow">
-                  Salvar Certificado
+                <Button
+                  type="submit"
+                  disabled={Boolean(enviandoCertificado)}
+                  className="w-full rounded-xl bg-gradient-to-r from-primary to-primary-glow"
+                >
+                  {enviandoCertificado && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                  {enviandoCertificado ? 'Enviando certificado…' : 'Salvar Certificado'}
                 </Button>
               </form>
             </DialogContent>
@@ -454,9 +508,9 @@ export function ESocialEventDetailsDialog({
 
           <div className="space-y-4">
             <div className="p-4 bg-background rounded-xl border shadow-xs">
-              <Label className="text-[11px] uppercase tracking-widest text-muted-foreground mb-3 block">
+              <div className="text-[11px] uppercase tracking-widest text-muted-foreground mb-3 font-medium">
                 Conteúdo Estruturado
-              </Label>
+              </div>
               <ESocialEventViewer
                 tipo={selectedEvento?.tipo_evento ?? ''}
                 dados={(selectedEvento?.dados || {}) as Record<string, unknown>}
@@ -473,9 +527,9 @@ export function ESocialEventDetailsDialog({
             )}
 
             <div>
-              <Label className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1.5 block">
+              <div className="text-[11px] uppercase tracking-widest text-muted-foreground mb-1.5 font-medium">
                 Dados do Evento (JSON)
-              </Label>
+              </div>
               <div className="relative group/json">
                 <pre className="text-[10px] p-4 bg-muted rounded-xl border font-mono max-h-[300px] overflow-auto">
                   {JSON.stringify(selectedEvento?.dados || {}, null, 2)}
@@ -498,9 +552,9 @@ export function ESocialEventDetailsDialog({
             {selectedEvento?.xml && (
               <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
                 <div className="flex items-center justify-between mb-1.5">
-                  <Label className="text-[11px] uppercase tracking-widest text-muted-foreground block">
+                  <div className="text-[11px] uppercase tracking-widest text-muted-foreground font-medium">
                     Conteúdo XML Assinado
-                  </Label>
+                  </div>
                   <Badge variant="outline" className="text-[9px] h-4 gap-1 border-primary/20 bg-primary/5 text-primary">
                     <ShieldCheck className="h-2.5 w-2.5" /> SHA-256 Assinado
                   </Badge>

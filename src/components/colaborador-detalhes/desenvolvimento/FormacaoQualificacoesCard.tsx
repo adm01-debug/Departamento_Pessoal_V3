@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { motion } from 'framer-motion';
 import { GraduationCap, Edit, Plus, Award, Landmark, Calendar } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
@@ -41,6 +41,11 @@ function AdicionarFormacaoDialog({
   onOpenChange: (v: boolean) => void;
   colaboradorId: string;
 }) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+
   const criar = useCriarFormacao();
   const [form, setForm] = useState({ tipo_escolaridade: '', curso: '', instituicao: '', ano_conclusao: '' });
 
@@ -74,12 +79,12 @@ function AdicionarFormacaoDialog({
       items={[
         <div key="form" className="space-y-3">
           <div>
-            <Label>Escolaridade *</Label>
+            <Label htmlFor={idCampo1}>Escolaridade *</Label>
             <Select
               value={form.tipo_escolaridade}
               onValueChange={(v) => setForm((f) => ({ ...f, tipo_escolaridade: v }))}
             >
-              <SelectTrigger>
+              <SelectTrigger id={idCampo1}>
                 <SelectValue placeholder="Selecione" />
               </SelectTrigger>
               <SelectContent>
@@ -92,21 +97,30 @@ function AdicionarFormacaoDialog({
             </Select>
           </div>
           <div>
-            <Label>Curso</Label>
-            <Input value={form.curso} onChange={(e) => setForm((f) => ({ ...f, curso: e.target.value }))} />
+            <Label htmlFor={idCampo2}>Curso</Label>
+            <Input
+              value={form.curso}
+              onChange={(e) => setForm((f) => ({ ...f, curso: e.target.value }))}
+              id={idCampo2}
+            />
           </div>
           <div>
-            <Label>Instituição</Label>
-            <Input value={form.instituicao} onChange={(e) => setForm((f) => ({ ...f, instituicao: e.target.value }))} />
+            <Label htmlFor={idCampo3}>Instituição</Label>
+            <Input
+              value={form.instituicao}
+              onChange={(e) => setForm((f) => ({ ...f, instituicao: e.target.value }))}
+              id={idCampo3}
+            />
           </div>
           <div>
-            <Label>Ano Conclusão</Label>
+            <Label htmlFor={idCampo4}>Ano Conclusão</Label>
             <Input
               type="number"
               min="1950"
               max="2030"
               value={form.ano_conclusao}
               onChange={(e) => setForm((f) => ({ ...f, ano_conclusao: e.target.value }))}
+              id={idCampo4}
             />
           </div>
           <Button className="w-full" onClick={handleSubmit} disabled={!form.tipo_escolaridade || criar.isPending}>

@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { toast } from 'sonner';
+import { safeErrorMessage } from '@/utils/safeError';
 import {
   gerarComunicadoMTE,
   gerarComunicadoSindicato,
@@ -82,7 +83,7 @@ export function useGerarComunicadoColetivas() {
       qc.invalidateQueries({ queryKey: ['ferias_coletivas'] });
     },
     onError: (err) => {
-      toast.error(`Falha ao gerar comunicados: ${err.message ?? err}`);
+      toast.error(safeErrorMessage(err, 'Falha ao gerar comunicados.'));
     },
   });
 }

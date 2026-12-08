@@ -9,6 +9,8 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { z } from 'npm:zod@3.23.8';
+import { dividirHalfUp } from '../_shared/bigint-arredondamento.ts';
+import { avos13DoAno } from './avos.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
 import { captureException } from '../_shared/sentry.ts';
@@ -27,6 +29,10 @@ const BodySchema = z.object({
   media_variaveis: z.number().min(0).max(1_000_000).optional().default(0),
   data_admissao: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   dias_afastamento_ano: z.number().int().min(0).max(365).optional().default(0),
+  // folha-paga-0020: afastamento mes a mes e data de desligamento (quem sai no
+  // meio do ano perde os avos seguintes; o mes da saida segue a regra dos 15 dias).
+  dias_afastamento_por_mes: z.record(z.string(), z.number().int().min(0).max(31)).optional(),
+  data_desligamento: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   dependentes_irrf: z.number().int().min(0).max(30).optional().default(0),
   pensao_alimenticia: z.number().min(0).max(1_000_000).optional().default(0),
 });
@@ -154,9 +160,34 @@ serve(async (req: Request): Promise<Response> => {
     if (anoAdm === anoRef) {
       avos = avos13Proporcional(anoAdm, mesAdm, diaAdm);
     }
-    // Descontar meses de afastamento sem remuneração (> 15 dias no mês perde avos)
-    const mesesAfastamento = Math.floor(d.dias_afastamento_ano / 15);
-    avos = Math.max(0, avos - mesesAfastamento);
+    // folha-paga-0020: avos mes a mes, com afastamento por mes e mes de saida.
+    // O caminho antigo (floor(dias/15) no ano inteiro) errava para baixo quando
+    // o afastamento se espalhava por meses diferentes.
+    const desligamento = d.data_desligamento ? new Date(d.data_desligamento + 'T00:00:00Z') : null;
+    if (d.dias_afastamento_por_mes || desligamento) {
+      const afastPorMes: Record<number, number> = {};
+      for (const [mes, dias] of Object.entries(d.dias_afastamento_por_mes ?? {})) {
+        const n = Number(mes);
+        if (Number.isFinite(n) && n >= 1 && n <= 12) afastPorMes[n] = dias;
+      }
+      avos = avos13DoAno({
+        ano: anoRef,
+        inicio: { ano: anoAdm, mes: mesAdm, dia: diaAdm },
+        desligamento:
+          desligamento && desligamento.getUTCFullYear() === anoRef
+            ? {
+                ano: desligamento.getUTCFullYear(),
+                mes: desligamento.getUTCMonth() + 1,
+                dia: desligamento.getUTCDate(),
+              }
+            : null,
+        diasAfastamentoPorMes: afastPorMes,
+      }).avos;
+    } else {
+      // Sem detalhe mensal: o total de dias vira meses inteiros de 15 dias
+      // (pior caso do trabalhador, nunca aumenta avos).
+      avos = Math.max(0, avos - Math.floor(d.dias_afastamento_ano / 15));
+    }
 
     if (avos === 0) {
       return json({ success: true, resultado: { avos: 0, valor_bruto: 0, valor_parcela: 0, liquido: 0, motivo: 'sem_avos' } });
@@ -167,7 +198,9 @@ serve(async (req: Request): Promise<Response> => {
     if (salarioMedioCents > MAX_SALARIO_CENTS) {
       return json({ success: false, error: 'Salário excede limite operacional', code: 'PAYLOAD_TOO_LARGE' }, 413);
     }
-    const brutoIntegralCents = (salarioMedioCents * BigInt(avos)) / 12n;
+    // Item folha-paga-0307: bruto e parcelas em half-up (o truncamento nativo
+    // tirava centavos do trabalhador e do total da folha).
+    const brutoIntegralCents = dividirHalfUp(salarioMedioCents * BigInt(avos), 12n);
 
     // Parcelas
     let valorParcelaCents = 0n;
@@ -177,10 +210,10 @@ serve(async (req: Request): Promise<Response> => {
     let dataLimite: string;
 
     if (d.parcela === '1') {
-      valorParcelaCents = brutoIntegralCents / 2n;
+      valorParcelaCents = dividirHalfUp(brutoIntegralCents, 2n);
       dataLimite = `${anoRef}-11-30`;
     } else if (d.parcela === '2') {
-      adiantamento1Cents = brutoIntegralCents / 2n;
+      adiantamento1Cents = dividirHalfUp(brutoIntegralCents, 2n);
       inssCents = calcularINSSCents(brutoIntegralCents, d.competencia);
       irrfCents = calcularIRRFCents(brutoIntegralCents, d.dependentes_irrf, d.competencia);
       valorParcelaCents = brutoIntegralCents - adiantamento1Cents;

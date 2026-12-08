@@ -50,23 +50,23 @@ toda função não listada no `config.toml` exige JWT; só endpoints deliberadam
 
 ## Workflows (`.github/workflows/`)
 
-| Workflow                          | Gatilho                                 | Ações                                                                                                   |
-| --------------------------------- | --------------------------------------- | ------------------------------------------------------------------------------------------------------- |
-| **ci.yml**                        | push/PR/workflow_dispatch               | typecheck, lint, testes, edge-functions, security-config, migrations P0, db-integrity (+live), npm audit, dependency-review, Lighthouse |
-| **deploy.yml**                    | PR / workflow_dispatch                  | Build + bundle budget (`scripts/.bundle-budget.json`); deploy real é pela integração Git da Vercel      |
-| **security.yml**                  | push/PR/schedule/dispatch               | CodeQL + npm audit de produção + OSSF Scorecard                                                          |
-| **e2e.yml**                       | push/PR/dispatch                        | Playwright público (PR) + autenticado (main e dispatch)                                                 |
-| **healthcheck.yml**               | schedule (*/6h)/dispatch                | Healthcheck de produção + abre issue se falhar                                                          |
-| **post-deploy-smoke.yml**         | deployment_status                       | `scripts/healthcheck.sh` contra o deploy de produção                                                    |
-| **canonical-probes.yml**          | schedule/workflow_call/dispatch         | Probes RV-01–04 no canônico; issue automática em falha/recuperação                                      |
-| **canonical-migrations.yml**      | workflow_dispatch                       | Migrations no canônico: `validate` (BEGIN…ROLLBACK) e `apply` (exige hash validado + `confirm_project_ref`); ledger dinâmico + sidecars `.verify.sql` |
-| **canonical-edge-functions.yml**  | push (functions, config.toml)/dispatch  | Deploy incremental das Edge Functions no canônico (dry-run)                                             |
-| **canonical-sql-diag.yml**        | workflow_dispatch                       | Diagnóstico SQL read-only no canônico                                                                   |
-| **ruleset-sync.yml**              | schedule/dispatch                       | Compara o ruleset vivo com `infra/github/ruleset-main.json`                                             |
-| **workflow-lint.yml**             | PR (.github/**)/dispatch                | actionlint + shellcheck + zizmor                                                                        |
-| **contexto.yml**                  | push main/schedule (10 min)/dispatch    | Contexto para agentes → branch `contexto` (codigo/ + supabase/ + regras/ + índice)                      |
-| **inventario-estado-semanal.yml** | schedule (seg 10:23 UTC)/dispatch       | `inventario/estado/*.json` → PR automático com auto-merge                                               |
-| gitleaks.yml, ossf-scorecard.yml, workflows-report.yml | —                  | Segredos vazados, scorecard, relatório semanal de workflows                                             |
+| Workflow                                               | Gatilho                                | Ações                                                                                                                                                 |
+| ------------------------------------------------------ | -------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **ci.yml**                                             | push/PR/workflow_dispatch              | typecheck, lint, testes, edge-functions, security-config, migrations P0, db-integrity (+live), npm audit, dependency-review, Lighthouse               |
+| **deploy.yml**                                         | PR / workflow_dispatch                 | Build + bundle budget (`scripts/.bundle-budget.json`); deploy real é pela integração Git da Vercel                                                    |
+| **security.yml**                                       | push/PR/schedule/dispatch              | CodeQL + npm audit de produção + OSSF Scorecard                                                                                                       |
+| **e2e.yml**                                            | push/PR/dispatch                       | Playwright público (PR) + autenticado (main e dispatch)                                                                                               |
+| **healthcheck.yml**                                    | schedule (*/6h)/dispatch               | Healthcheck de produção + abre issue se falhar                                                                                                        |
+| **post-deploy-smoke.yml**                              | deployment_status                      | `scripts/healthcheck.sh` contra o deploy de produção                                                                                                  |
+| **canonical-probes.yml**                               | schedule/workflow_call/dispatch        | Probes RV-01–04 no canônico; issue automática em falha/recuperação                                                                                    |
+| **canonical-migrations.yml**                           | workflow_dispatch                      | Migrations no canônico: `validate` (BEGIN…ROLLBACK) e `apply` (exige hash validado + `confirm_project_ref`); ledger dinâmico + sidecars `.verify.sql` |
+| **canonical-edge-functions.yml**                       | push (functions, config.toml)/dispatch | Deploy incremental das Edge Functions no canônico (dry-run)                                                                                           |
+| **canonical-sql-diag.yml**                             | workflow_dispatch                      | Diagnóstico SQL read-only no canônico                                                                                                                 |
+| **ruleset-sync.yml**                                   | schedule/dispatch                      | Compara o ruleset vivo com `infra/github/ruleset-main.json`                                                                                           |
+| **workflow-lint.yml**                                  | PR (.github/**)/dispatch               | actionlint + shellcheck + zizmor                                                                                                                      |
+| **contexto.yml**                                       | push main/schedule (10 min)/dispatch   | Contexto para agentes → branch `contexto` (codigo/ + supabase/ + regras/ + índice)                                                                    |
+| **inventario-estado-semanal.yml**                      | schedule (seg 10:23 UTC)/dispatch      | `inventario/estado/*.json` → PR automático com auto-merge                                                                                             |
+| gitleaks.yml, ossf-scorecard.yml, workflows-report.yml | —                                      | Segredos vazados, scorecard, relatório semanal de workflows                                                                                           |
 
 ## Governança do `main`
 
@@ -105,6 +105,43 @@ Código: `supabase/functions/external-db-bridge/index.ts` + `_shared/validation.
 CSP, HSTS, COOP/CORP, Permissions-Policy e `X-Robots-Tag: noindex` em `vercel.json`; equivalente para Docker
 em `nginx.conf`. Mudanças nesses arquivos exigem code owner.
 
+## Teto de linhas do PostgREST
+
+**O teto é 1000 linhas. Medido, não estimado.** Quando a consulta não declara `limit` nem `range`, o
+PostgREST devolve no máximo 1000 linhas e **não dá erro** — só sinaliza no header `Content-Range:
+0-999/<total>`. Quem não lê esse header acha que recebeu tudo.
+
+Medição em produção (`frjbfeamybqsejlvmqbl`), 2026-12-07, via `GET /rest/v1/<tabela>?select=id` sem `limit`:
+
+| Tabela | Linhas reais | Linhas retornadas | `Content-Range` |
+|---|---|---|---|
+| `audit_log_unified` | 26.359 | **1000** | `0-999/26359` |
+| `audit_log` | 1.260 | **1000** | `0-999/1260` |
+
+O parâmetro `pgrst.db_max_rows` **não existe no banco** (`SHOW` retorna `42704: unrecognized configuration
+parameter`; `pg_settings` e `pg_db_role_setting` não têm nenhuma linha `pgrst*`). O teto é aplicado pela
+plataforma Supabase, no gateway — não é ajustável por SQL. **Não tente mudar.** Alterar o teto mascara o
+bug de paginação em vez de corrigi-lo.
+
+### Regra
+
+> **Nenhuma leitura que possa crescer com o número de colaboradores pode depender do teto.**
+> Ou pagina até o fim (padrão `lerCatalogo` em `supabase/functions/ingest-ponto-rep/index.ts:12`), ou
+> declara `.range()` explícito e trata a continuação.
+
+### Consequência prática
+
+- Uma consulta que hoje devolve `1000` parece "funcionando" com 900 colaboradores e **quebra silenciosamente**
+  no 1001º. Foi essa a causa do colaborador 1001 sumir dos seletores.
+- `pageSize: 1000` (`src/services/colaboradorService.ts:321`, `src/pages/ColaboradoresPage.tsx:210`,
+  `src/pages/DocumentosPage.tsx:111`) pega **exatamente o teto**, sem folga: se o teto da instância cair
+  para 999, a página volta curta e o loop termina antes do fim.
+- `LOTE_BATIDAS = 1000` em `supabase/functions/gerar-afd/index.ts:17` já documenta essa armadilha no
+  comentário do código: *"Um lote maior que o limite da instância retornaria página curta e o loop
+  `length < LOTE` terminaria cedo, omitindo marcações do AEJ."*
+- Para provar que uma resposta está completa, compare `quantidade_recebida` com o total de `Content-Range`
+  (`0-999/26359` → faltam 25.359). Sem isso, não há como distinguir "acabou" de "foi cortado".
+
 ## Comandos úteis
 
 ```bash
@@ -114,3 +151,26 @@ npm ci · npm outdated · npm ls
 git fetch --prune · git branch -d <branch>
 docker build -t dp-v2 . · docker compose up
 ```
+
+## Rótulo de campo acessível
+
+Todo campo de formulário tem um rótulo lido por leitor de tela e clicável. O padrão do projeto é:
+
+```tsx
+const id = useId();
+
+<div className="space-y-2">
+  <Label htmlFor={id}>Data de Início</Label>
+  <Input id={id} type="date" {...register('data_inicio')} />
+</div>;
+```
+
+- `useId()` do React, não id literal: o mesmo formulário pode aparecer duas vezes na tela (diálogo + painel)
+  e id repetido quebra a associação.
+- Campo sem rótulo visível (busca, filtro) usa `aria-label`.
+- Para `Select`, o `htmlFor` aponta para o `id` do `SelectTrigger`.
+- Não troque o `<Label>` do Radix por `<label>` nativo: o Radix já move o foco no clique.
+
+Modelo completo em `src/components/afastamentos/AfastamentoForm.tsx`; utilidades em
+`src/components/forms/`. A regra `jsx-a11y/label-has-associated-control` só pode ser ligada no ESLint
+depois que o restante dos rótulos for migrado.

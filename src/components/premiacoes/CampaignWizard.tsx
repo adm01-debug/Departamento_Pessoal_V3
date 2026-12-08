@@ -127,8 +127,9 @@ export function CampaignWizard({ isOpen, onClose, empresaId }: CampaignWizardPro
           {step === 1 ? (
             <div className="space-y-4">
               <div className="grid grid-cols-1 gap-2">
-                <Label>Nome da Campanha</Label>
+                <Label htmlFor="premios-nome-da-campanha">Nome da Campanha</Label>
                 <Input
+                  id="premios-nome-da-campanha"
                   placeholder="Ex: Campanha de Vendas Q2"
                   value={formData.nome}
                   onChange={(e) => setFormData({ ...formData, nome: e.target.value })}
@@ -136,16 +137,18 @@ export function CampaignWizard({ isOpen, onClose, empresaId }: CampaignWizardPro
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div className="grid gap-2">
-                  <Label>Início</Label>
+                  <Label htmlFor="premios-inicio">Início</Label>
                   <Input
+                    id="premios-inicio"
                     type="date"
                     value={formData.data_inicio}
                     onChange={(e) => setFormData({ ...formData, data_inicio: e.target.value })}
                   />
                 </div>
                 <div className="grid gap-2">
-                  <Label>Fim</Label>
+                  <Label htmlFor="premios-fim">Fim</Label>
                   <Input
+                    id="premios-fim"
                     type="date"
                     value={formData.data_fim}
                     onChange={(e) => setFormData({ ...formData, data_fim: e.target.value })}
@@ -153,8 +156,9 @@ export function CampaignWizard({ isOpen, onClose, empresaId }: CampaignWizardPro
                 </div>
               </div>
               <div className="grid gap-2">
-                <Label>Orçamento Máximo Estimado</Label>
+                <Label htmlFor="premios-orcamento-maximo-estimado">Orçamento Máximo Estimado</Label>
                 <Input
+                  id="premios-orcamento-maximo-estimado"
                   type="number"
                   placeholder="R$ 0,00"
                   value={formData.orcamento_estimado}
@@ -198,7 +202,9 @@ export function CampaignWizard({ isOpen, onClose, empresaId }: CampaignWizardPro
                 </div>
               </div>
               <div className="flex justify-between items-center pt-2">
-                <Label className="text-sm font-bold">Regras de Premiação</Label>
+                <Label htmlFor="premios-regras-de-premiacao" className="text-sm font-bold">
+                  Regras de Premiação
+                </Label>
                 <Button
                   size="sm"
                   variant="outline"
@@ -229,6 +235,7 @@ export function CampaignWizard({ isOpen, onClose, empresaId }: CampaignWizardPro
                     </Button>
                     <div className="grid grid-cols-2 gap-3">
                       <Input
+                        id="premios-regras-de-premiacao"
                         placeholder="Nome da Regra"
                         value={rule.titulo}
                         onChange={(e) => patch({ titulo: e.target.value })}

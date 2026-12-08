@@ -7,6 +7,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { requireSelfOrRh } from '../_shared/authz.ts';
 import { calcularInssEmpregado } from './inss.ts';
 import { calcIRRF } from '../_shared/irrf.ts';
+import { contarDiasComMarcacao } from './diasTrabalhados.ts';
 
 serve(async (req: Request): Promise<Response> => {
   const __pf = handlePreflight(req); if (__pf) return __pf;
@@ -106,7 +107,7 @@ serve(async (req: Request): Promise<Response> => {
     // Proventos: salário-base integral — mesmo tratamento do motor canônico
     // (lote/edge), sem proporcionalidade por dias de registro de ponto.
     const salarioBase = colaborador.salario_base;
-    const diasTrabalhados = registrosPonto?.length || 30;
+    const diasTrabalhados = contarDiasComMarcacao(registrosPonto);
 
     // Descontos canônicos: INSS progressivo por competência + IRRF com
     // deduções legais x desconto simplificado e Lei 15.270 (_shared/irrf.ts).

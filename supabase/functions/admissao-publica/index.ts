@@ -30,7 +30,7 @@ const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10MB
 const ALLOWED_EXT = new Set(['pdf', 'jpg', 'jpeg', 'png', 'webp']);
 const ALLOWED_TIPO = /^[a-z0-9_]{1,40}$/;
 
-serve(async (req: Request): Promise<Response> => {
+export async function handler(req: Request): Promise<Response> {
   const preflight = handlePreflight(req);
   if (preflight) return preflight;
   const originDenied = enforceOrigin(req);
@@ -192,4 +192,8 @@ serve(async (req: Request): Promise<Response> => {
     await captureException(err, { fn: 'admissao-publica' });
     return createErrorResponse('Erro interno', 500, 'INTERNAL_ERROR', undefined, req);
   }
-});
+}
+
+// Só sobe o servidor quando executado como entrypoint (Edge Runtime); importar
+// o módulo num teste não deve abrir porta. Mesmo padrão de metabase-embed.
+if (import.meta.main) serve(handler);

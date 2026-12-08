@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -37,6 +37,11 @@ const initialForm = {
 };
 
 export function DependentesTab({ colaboradorId }: { colaboradorId: string }) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+
   const pii = usePiiMask();
   const { data, isLoading } = useDependentes(colaboradorId);
   const criar = useCriarDependente();
@@ -80,13 +85,17 @@ export function DependentesTab({ colaboradorId }: { colaboradorId: string }) {
             </DialogHeader>
             <div className="grid gap-3">
               <div>
-                <Label>Nome *</Label>
-                <Input value={form.nome} onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))} />
+                <Label htmlFor={idCampo1}>Nome *</Label>
+                <Input
+                  value={form.nome}
+                  onChange={(e) => setForm((f) => ({ ...f, nome: e.target.value }))}
+                  id={idCampo1}
+                />
               </div>
               <div>
-                <Label>Parentesco *</Label>
+                <Label htmlFor={idCampo2}>Parentesco *</Label>
                 <Select value={form.parentesco} onValueChange={(v) => setForm((f) => ({ ...f, parentesco: v }))}>
-                  <SelectTrigger>
+                  <SelectTrigger id={idCampo2}>
                     <SelectValue placeholder="Selecione" />
                   </SelectTrigger>
                   <SelectContent>
@@ -99,19 +108,21 @@ export function DependentesTab({ colaboradorId }: { colaboradorId: string }) {
                 </Select>
               </div>
               <div>
-                <Label>CPF</Label>
+                <Label htmlFor={idCampo3}>CPF</Label>
                 <Input
                   value={form.cpf}
                   onChange={(e) => setForm((f) => ({ ...f, cpf: e.target.value }))}
                   placeholder="000.000.000-00"
+                  id={idCampo3}
                 />
               </div>
               <div>
-                <Label>Data Nascimento</Label>
+                <Label htmlFor={idCampo4}>Data Nascimento</Label>
                 <Input
                   type="date"
                   value={form.data_nascimento}
                   onChange={(e) => setForm((f) => ({ ...f, data_nascimento: e.target.value }))}
+                  id={idCampo4}
                 />
               </div>
               <div className="flex flex-wrap gap-4">
@@ -179,7 +190,12 @@ export function DependentesTab({ colaboradorId }: { colaboradorId: string }) {
                   <TableCell>
                     <ConfirmDialog
                       trigger={
-                        <Button variant="ghost" size="sm" aria-label="Excluir dependente">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          aria-label={`Excluir dependente ${d.nome || ''}`.trim()}
+                          title="Excluir dependente"
+                        >
                           <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
                       }

@@ -15,9 +15,12 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'json', 'json-summary', 'html'],
       exclude: ['node_modules/', 'src/setupTests.ts', '**/*.d.ts', '**/*.stories.tsx', '**/index.ts'],
-      // Baseline medido em 28/07/2026 (statements 61.1 / branches 56.05 /
-      // functions 53.88 / lines 65.51). Gate = baseline com folga mínima;
-      // regra do time: só subir, nunca baixar (ratchet).
+      // Medido em 07/12/2026 com `vitest run --coverage` (statements 74.93 /
+      // branches 66.38 / functions 69.29 / lines 78.14). O baseline anterior
+      // (28/07/2026) já estava abaixo do piso abaixo, ou seja, não descrevia
+      // nada: os `thresholds` são o piso real e a regra é ratchet — só sobem,
+      // nunca descem. O medido está ~6 pontos (lines/statements) e ~12 pontos
+      // (functions) acima do piso: dá para subir num passo próprio, com o dono.
       thresholds: {
         lines: 72,
         functions: 57,

@@ -8,13 +8,21 @@ import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { motion } from 'framer-motion';
 
-export function FolhaAuditTimeline({ competencia }: { competencia: string }) {
+export function FolhaAuditTimeline({ competencia, empresaId }: { competencia: string; empresaId?: string | null }) {
+  // Item folha-paga-0358: a consulta só ordenava por `created_at` e trazia os 20
+  // últimos eventos de QUALQUER folha/empresa do usuário — numa conta com mais
+  // de uma empresa o título dizia "Competência 10/2026" e a lista mostrava as
+  // de 09/2026 da outra empresa. `folha_auditoria` não tem competencia nem
+  // empresa_id: o vínculo vem de `folhas_pagamento` (inner join).
   const { data: logs = [] } = useQuery({
-    queryKey: ['folha-audit-logs', competencia],
+    queryKey: ['folha-audit-logs', empresaId ?? 'sem-empresa', competencia],
+    enabled: Boolean(empresaId && competencia),
     queryFn: async () => {
       const { data, error } = await supabase
         .from('folha_auditoria')
-        .select('*, colaborador:colaboradores(nome_completo)')
+        .select('*, colaborador:colaboradores(nome_completo), folha:folhas_pagamento!inner(empresa_id, competencia)')
+        .eq('folha.empresa_id', empresaId as string)
+        .eq('folha.competencia', competencia)
         .order('created_at', { ascending: false })
         .limit(20);
       if (error) throw error;

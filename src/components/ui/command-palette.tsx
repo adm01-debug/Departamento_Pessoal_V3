@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { sanitizeOrTerm, orIlike } from '@/utils/postgrestSearch';
 import { useNavigate } from 'react-router-dom';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { cn } from '@/lib/utils';
@@ -55,6 +56,8 @@ interface CommandItem {
   shortcut?: string;
   avatar?: { name: string };
   status?: string;
+  /** Termos alternativos: quem digita "func" continua achando "colaborador". */
+  keywords?: string[];
 }
 
 /* ─── Static commands ─── */
@@ -72,7 +75,8 @@ const staticCommands: CommandItem[] = [
   {
     id: 'colaboradores',
     label: 'Colaboradores',
-    description: 'Gestão de funcionários',
+    description: 'Gestão de colaboradores',
+    keywords: ['funcionario', 'funcionarios', 'funcionário', 'funcionários'],
     icon: Users,
     category: 'navigation',
     path: '/colaboradores',
@@ -280,7 +284,8 @@ const staticCommands: CommandItem[] = [
   {
     id: 'novo-colaborador',
     label: 'Novo Colaborador',
-    description: 'Cadastrar funcionário',
+    description: 'Cadastrar colaborador',
+    keywords: ['funcionario', 'funcionários', 'cadastrar funcionário'],
     icon: UserPlus,
     category: 'action',
     path: '/colaboradores/novo',
@@ -428,7 +433,7 @@ export function CommandPalette({
         .eq('ativa', true)
         .limit(5);
 
-      const sq = q.replace(/[%_.,()]/g, '');
+      const sq = sanitizeOrTerm(q);
       if (/^\d+$/.test(sq)) {
         queryBuilder = queryBuilder.ilike('cnpj', `%${sq}%`);
       } else if (sq) {
@@ -441,20 +446,24 @@ export function CommandPalette({
     staleTime: 10_000,
   });
 
-  // ⌘K / Ctrl+K to toggle
+  // ⌘K / Ctrl+K to toggle. HK-22: handler memoizado com as deps reais —
+  // antes o efeito ficava preso ao `open` do primeiro render.
+  const alternarPalette = useCallback(() => {
+    setOpen(!open);
+    updateQuery('');
+    setSelectedIndex(0);
+  }, [open, setOpen, updateQuery]);
+
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
-        setOpen(!open);
-        updateQuery('');
-        setSelectedIndex(0);
+        alternarPalette();
       }
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [alternarPalette]);
 
   // Build dynamic items from DB results
   const dynamicItems = useMemo<CommandItem[]>(() => {
@@ -493,7 +502,10 @@ export function CommandPalette({
   const filteredStatic = useMemo(() => {
     if (!query) return staticCommands;
     return staticCommands.filter(
-      (c) => fuzzyMatch(c.label, query) || (c.description && fuzzyMatch(c.description, query))
+      (c) =>
+        fuzzyMatch(c.label, query) ||
+        (c.description && fuzzyMatch(c.description, query)) ||
+        (c.keywords?.some((k) => fuzzyMatch(k, query)) ?? false)
     );
   }, [query]);
 

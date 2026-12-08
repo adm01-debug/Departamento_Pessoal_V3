@@ -18,6 +18,13 @@ const USER_FRIENDLY_MESSAGES: Record<string, string> = {
   permission: 'Você não tem permissão para esta operação.',
   not_found: 'Registro não encontrado.',
   rls: 'Acesso negado pela política de segurança.',
+  // Frases escritas para quem usa o RH, não para quem lê log: dizem o que
+  // fazer, não o que falhou. O erro bruto continua indo para o logger/Sentry.
+  check: 'Algum valor informado está fora do permitido. Revise os campos destacados.',
+  foreign_key: 'Este registro depende de outro que não existe mais. Recarregue a página e tente de novo.',
+  timeout: 'A operação demorou demais. Tente de novo com um período menor.',
+  conflict: 'Outra pessoa alterou este registro enquanto você editava. Recarregue a página e repita a alteração.',
+  not_null: 'Falta preencher um campo obrigatório. Revise o formulário.',
 };
 
 /**
@@ -28,10 +35,32 @@ const USER_FRIENDLY_MESSAGES: Record<string, string> = {
  * Usar `String(obj)` nesses casos produzia o inútil "[object Object]".
  */
 function extractMessage(error: unknown): string {
-  if (error instanceof Error) return error.message;
   if (typeof error === 'string') return error;
   if (error !== null && typeof error === 'object') {
     const candidate = error as Record<string, unknown>;
+    // ui-ux-desi-0004: `supabase.functions.invoke` rejeita com FunctionsHttpError,
+    // cuja `message` é sempre "Edge Function returned a non-2xx status code" — o
+    // corpo real ({ error: { code, message, fields } }) fica em `context`. Sem isto
+    // toda edge que retorna 400/422/504 vira mensagem genérica. Por isso `context`
+    // é lido antes da `message` do próprio Error.
+    const ctx = candidate.context;
+    if (ctx && typeof ctx === 'object') {
+      const body = (ctx as { body?: unknown }).body;
+      if (typeof body === 'string' && body.trim()) {
+        try {
+          const parsed = extractMessage(JSON.parse(body));
+          if (parsed) return parsed;
+        } catch {
+          // corpo não-JSON: tratado como texto plano abaixo
+        }
+        return body;
+      }
+      if (body && typeof body === 'object') {
+        const fromBody = extractMessage(body);
+        if (fromBody) return fromBody;
+      }
+    }
+    if (error instanceof Error) return error.message;
     for (const key of ['message', 'error_description', 'error', 'details', 'hint'] as const) {
       const value = candidate[key];
       if (typeof value === 'string' && value.trim()) return value;
@@ -49,12 +78,25 @@ function extractMessage(error: unknown): string {
 export function safeErrorMessage(error: unknown, fallback = 'Ocorreu um erro. Tente novamente.'): string {
   if (!error) return fallback;
 
+  // ui-ux-desi-0004: corpo de edge com 5xx é falha do servidor. Traduzir o texto
+  // interno como se fosse erro do usuário esconde a queda atrás de "preencha o
+  // formulário" e ainda expõe detalhe de banco — nesses casos vale o fallback da tela.
+  const statusHttp = (error as { context?: { status?: unknown } } | null)?.context?.status;
+  if (typeof statusHttp === 'number' && statusHttp >= 500) return fallback;
+
   const msg = extractMessage(error);
   if (!msg) return fallback;
 
   if (/duplicate key/i.test(msg)) return USER_FRIENDLY_MESSAGES.duplicate;
   if (/permission denied/i.test(msg)) return USER_FRIENDLY_MESSAGES.permission;
   if (/row-level security/i.test(msg)) return USER_FRIENDLY_MESSAGES.rls;
+  if (/violates not-null constraint/i.test(msg)) return USER_FRIENDLY_MESSAGES.not_null;
+  if (/violates check constraint/i.test(msg)) return USER_FRIENDLY_MESSAGES.check;
+  if (/violates foreign key constraint/i.test(msg)) return USER_FRIENDLY_MESSAGES.foreign_key;
+  if (/could not serialize access|deadlock detected|concurrent update/i.test(msg)) {
+    return USER_FRIENDLY_MESSAGES.conflict;
+  }
+  if (/statement timeout|canceling statement due to/i.test(msg)) return USER_FRIENDLY_MESSAGES.timeout;
 
   if (INTERNAL_PATTERNS.some((p) => p.test(msg))) {
     return fallback;

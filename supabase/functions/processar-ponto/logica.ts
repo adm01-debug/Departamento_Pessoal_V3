@@ -149,3 +149,55 @@ export const apurarDia = (
   const faltaMin = incompleto && diaEmAndamento ? 0 : Math.max(0, jornada.minutos - totalMin);
   return { totalMin, extra50Min, extra100Min: 0, noturnoMin, faltaMin, atrasoMin, incompleto, slots };
 };
+
+// --- ponto-jorn-0219: violações legais de jornada -------------------------
+// Art. 71 CLT: acima de 6h de trabalho o intervalo intrajornada mínimo é de
+// 1h; entre 4h e 6h é de 15min. Abaixo de 4h não há intervalo obrigatório.
+export const INTERVALO_MIN_ACIMA_6H = 60;
+export const INTERVALO_MIN_4H_A_6H = 15;
+// Art. 66 CLT: entre o fim de uma jornada e o início da seguinte o descanso
+// mínimo é de 11 horas.
+export const INTERJORNADA_MIN = 11 * 60;
+
+/** Intervalo intrajornada praticado = soma dos vãos ENTRE os turnos do dia. */
+export const intervaloIntrajornada = (slots: Array<{ entrada: BatidaDia; saida: BatidaDia | null }>): number => {
+  let total = 0;
+  for (let i = 1; i < slots.length; i++) {
+    const saidaAnterior = slots[i - 1].saida;
+    if (!saidaAnterior) continue;
+    const inicioAnterior = timeToMin(saidaAnterior.hora);
+    const fimAnterior = timeToMin(slots[i].entrada.hora);
+    if (fimAnterior > inicioAnterior) total += fimAnterior - inicioAnterior;
+  }
+  return total;
+};
+
+/**
+ * Devolve quantos minutos de intervalo intrajornada faltaram (art. 71).
+ * 0 quando não há obrigação ou o praticado alcança o mínimo.
+ */
+export const deficitIntrajornada = (totalTrabalhadoMin: number, intervaloPraticadoMin: number): number => {
+  const minimo =
+    totalTrabalhadoMin > 6 * 60
+      ? INTERVALO_MIN_ACIMA_6H
+      : totalTrabalhadoMin > 4 * 60
+        ? INTERVALO_MIN_4H_A_6H
+        : 0;
+  return Math.max(0, minimo - intervaloPraticadoMin);
+};
+
+/**
+ * Devolve quantos minutos faltaram para as 11h de interjornada (art. 66).
+ * `fimJornadaAnteriorMin` e `inicioJornadaAtualMin` estão em minutos desde a
+ * meia-noite do dia da jornada ATUAL — por isso a subtração de 1440 quando o
+ * dia anterior terminou depois da meia-noite não é necessária: o chamador já
+ * normaliza. Sem jornada anterior no dia anterior, devolve 0.
+ */
+export const deficitInterjornada = (
+  fimJornadaAnteriorMin: number | null,
+  inicioJornadaAtualMin: number,
+): number => {
+  if (fimJornadaAnteriorMin === null) return 0;
+  const descanso = inicioJornadaAtualMin - fimJornadaAnteriorMin;
+  return Math.max(0, INTERJORNADA_MIN - Math.max(0, descanso));
+};

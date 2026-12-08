@@ -841,50 +841,54 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **220** — Colocar no banco as garantias de valor que hoje só existem no navegador (CHECK em colaboradores) — onda 5 — média — APROVAÇÃO DO DONO — depende de: 219
   - evidência:
-- [ ] **221** — Resolver o colaborador uma única vez na tela de ponto — onda 5 — média — merge direto — depende de: —
+- [x] **221** — Resolver o colaborador uma única vez na tela de ponto — onda 5 — média — merge direto — depende de: —
   - evidência:
-- [ ] **222** — Cancelar a busca de histórico de afastamento ao trocar de colaborador — onda 5 — média — merge direto — depende de: —
+- [x] **222** — Cancelar a busca de histórico de afastamento ao trocar de colaborador — onda 5 — média — merge direto — depende de: —
   - evidência:
-- [ ] **223** — Assinar o realtime do dashboard por tabela, em vez do schema inteiro — onda 5 — média — merge direto — depende de: —
+- [x] **223** — Assinar o realtime do dashboard por tabela, em vez do schema inteiro — onda 5 — média — merge direto — depende de: —
   - evidência:
-- [ ] **224** — Invalidar também a lista de colaboradores elegíveis ao vincular funcionário do relógio — onda 5 — média — merge direto — depende de: 190
+- [x] **224** — Invalidar também a lista de colaboradores elegíveis ao vincular funcionário do relógio — onda 5 — média — merge direto — depende de: 190
   - evidência:
-- [ ] **225** — Dar nome único aos canais realtime com nome fixo — onda 5 — baixa — merge direto — depende de: —
+- [x] **225** — Dar nome único aos canais realtime com nome fixo — onda 5 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **226** — Corrigir as dependências dos useMemo que congelam dado na tela — onda 5 — baixa — merge direto — depende de: —
+- [x] **226** — Corrigir as dependências dos useMemo que congelam dado na tela — onda 5 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **227** — Registrar a falha da limpeza de arquivo órfão no Storage — onda 5 — baixa — merge direto — depende de: —
+- [x] **227** — Registrar a falha da limpeza de arquivo órfão no Storage — onda 5 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **228** — Unificar num único helper a sanitização do filtro `.or()` do PostgREST — onda 5 — média — merge direto — depende de: —
+- [x] **228** — Unificar num único helper a sanitização do filtro `.or()` do PostgREST — onda 5 — média — merge direto — depende de: —
   - evidência:
 - [ ] **229** — Levantar qual é a trilha de auditoria real e eleger a canônica — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **230** — Corrigir o cabeçalho de segurança do OCR, que afirma ter removido um parâmetro que continua existindo — onda 5 — baixa — merge direto — depende de: —
-  - evidência:
+- [x] **230** — Corrigir o cabeçalho de segurança do OCR, que afirma ter removido um parâmetro que continua existindo — onda 5 — baixa — merge direto — depende de: —
+  - evidência: PR #1082 — cabecalho do OCR corrigido (EA-15); so documentacao, sem mudanca de codigo
 
 ## Onda 6 — Performance · 20 etapas · 0C / 11A / 8M / 1B · 8 com aprovação do dono
 
-- [ ] **231** — Levantar no catálogo do Postgres a lista real de índices, FKs e duplicatas antes de qualquer migration de índice — onda 6 — alta — merge direto — depende de: —
+- [x] **231** — Levantar no catálogo do Postgres a lista real de índices, FKs e duplicatas antes de qualquer migration de índice — onda 6 — alta — merge direto — depende de: —
+  - evidência: `docs/agentes/banco-indices-2026-12-07.md`. **31** FKs de `public` sem índice de prefixo (maior: `ferias.ferias_pagamento_confirmado_por_fkey`, 212.992 B) e **59** grupos de índices equivalentes; 1.453 dos 1.563 índices de usuário têm `idx_scan = 0` desde o último reset. O plano estimava 184 índices fora das migrations — o que existe de fato são 59 grupos redundantes.
   - evidência:
 - [ ] **232** — Criar índice apenas para as FKs que o catálogo mostrou sem índice — onda 6 — baixa — APROVAÇÃO DO DONO — depende de: 231
   - evidência:
 - [ ] **233** — Remover os índices equivalentes que o catálogo confirmou duplicados e que não são usados — onda 6 — média — APROVAÇÃO DO DONO — depende de: 231
   - evidência:
 - [ ] **234** — Confirmar e corrigir purge_old_records, que conta linhas apagadas com EXECUTE ... INTO em vez de GET DIAGNOSTICS — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
-- [ ] **235** — Levantar tamanho e volume reais das tabelas de log sem política de retenção — onda 6 — alta — merge direto — depende de: —
+  - evidência: etapa encerrada em **diagnóstico**, como o plano prevê no passo 3. `SELECT proname FROM pg_proc WHERE proname='purge_old_records'` → **0 linhas**: a função nunca foi aplicada em produção (`20260724130000_p3_065_lgpd_retencao_purge.sql`), então o bug de contagem não é alcançável e nada apaga dado por esse caminho. A retenção viva está em `enforce_log_retention`, `_purge_audit_log_internal(365)`, `purge_pii_access_logs(180)`, `purgar_ferias_reconciliacao_logs_antigos()` (90 d) e `purge_expired_idempotency_keys()` — todas conferidas com contagem correta. Defeito real encontrado no caminho: as 2 políticas de `dp_retention_policy` (`dp_audit_log`, 90 d anonymize e 730 d delete) estão `enabled = false` e `last_run_at` nulo, ou seja, `dp-retention-anonymize-90d` e `dp-retention-delete-730d` rodam todo dia sem fazer nada; e `dp_run_retention` relata `affected` com a contagem de _antes_ da escrita. Levantamento em `docs/agentes/banco-retencao-234-236-2026-12-07.md`. Ligar as políticas apaga histórico → decisão do dono.
+- [x] **235** — Levantar tamanho e volume reais das tabelas de log sem política de retenção — onda 6 — alta — merge direto — depende de: —
+  - evidência: `docs/agentes/banco-retencao-logs-2026-12-07.md`. 60 tabelas casam log/audit/auditoria/telemetr; `enforce_log_retention()` cobre 5 (audit_log_unified 180 d, security_alerts 90 d, query_telemetry 30 d, metricas_processamento 30 d, login_attempts 90 d) → **57 sem retenção**. 8 não têm `created_at` (audit_log_unified, audit_log_unified_archive, audit_log_unified_falhas, backup_logs, conformidade_ponto_logs, dp_audit_config, ferias_reconciliacao_logs, ninebox_permissoes_homologacao). Achado que corrige o plano: `public.config_retencao` **não existe** (ERROR 42P01) — a etapa 236 tem de acrescentar à função, não a uma tabela.
   - evidência:
 - [ ] **236** — Estender a política de retenção às tabelas de log levantadas, começando em dry-run — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 234, 235
   - evidência:
-- [ ] **237** — Confirmar o teto de linhas do PostgREST e registrar o número que todas as correções de paginação vão usar — onda 6 — alta — merge direto — depende de: —
+- [x] **237** — Confirmar o teto de linhas do PostgREST e registrar o número que todas as correções de paginação vão usar — onda 6 — alta — merge direto — depende de: —
+  - evidência: `GET /v1/projects/frjbfeamybqsejlvmqbl/postgrest` → `"max_rows": 1000` (07/12/2026). Registrado em `docs/agentes/arquitetura.md`, subseção "Teto de linhas do PostgREST", com a regra de paginação e a explicação de por que `SHOW pgrst.db_max_rows` falha (parâmetro do serviço, não do Postgres). Nada mais foi tocado.
   - evidência:
-- [ ] **238** — Paginar a leitura de colaboradores em gerar-afd e gerar-aej para o arquivo legal deixar de sair incompleto — onda 6 — alta — merge direto — depende de: 237
+- [x] **238** — Paginar a leitura de colaboradores em gerar-afd e gerar-aej para o arquivo legal deixar de sair incompleto — onda 6 — alta — merge direto — depende de: 237
+  - evidência: helper novo `supabase/functions/_shared/paginar.ts` (`PAGINA_LEITURA = 1000`, laço por `range` com `order` estável); `gerar-afd` e `gerar-aej` passam a chamar `paginar(...)` na leitura de colaboradores. `deno check` limpo nas duas funções; `deno test supabase/functions/_shared/paginar.test.ts` → 5 passed (inclui lista múltipla exata da página, lista vazia e erro na segunda página).
+- [x] **239** — Paginar e fatiar o laço dias × colaboradores de processar-ponto — onda 6 — alta — merge direto — depende de: 238
+  - evidência: `processar-ponto/index.ts` lê colaboradores por `paginar`, processa no máximo `CHUNK_SIZE = 200` pares por invocação com `CONCORRENCIA_COLABORADOR = 5` e devolve `{ concluido, proximo: { dataRef, cursor } }`; lógica de fatia isolada em `fatiamento.ts`. `edgeFunctionsService.processarPonto` repete até `concluido: true`. `deno check` e `npx tsc --noEmit` limpos; `deno test supabase/functions/processar-ponto/` → 23 passed, 0 failed.
+- [x] **240** — Limitar a concorrência e permitir reprocessar falhas em distribuir-holerites — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 238
+  - evidência: `emLotes` (concorrência 5) e claim atômico por `updated_at` com lease de 15 min já existiam desde as etapas 192/193 (`lote.ts`, `claim.ts`). O que faltava era reenfileirar `falhou`: novo `retentativa.ts` guarda a contagem no próprio texto de `erro` (`retry:<n>:<motivo>`), `MAX_TENTATIVAS = 5`, e `deveRetentar` exclui `canal = 'portal'` (onde quem reenvia é o colaborador). `index.ts` seleciona `falhou` retentável, promove para `enfileirado` antes do claim e grava o motivo com a tentativa. `holerite_distribuicoes` tinha 0 linhas em produção, sem dado legado a migrar. `retentativa.test.ts` com 7 casos; 23 passed no diretório, `deno check` e `lint:edge` limpos.
   - evidência:
-- [ ] **239** — Paginar e fatiar o laço dias × colaboradores de processar-ponto — onda 6 — alta — merge direto — depende de: 238
-  - evidência:
-- [ ] **240** — Limitar a concorrência e permitir reprocessar falhas em distribuir-holerites — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 238
-  - evidência:
-- [ ] **241** — Fatiar a gravação dos itens de folha e enxugar o corpo de resposta de calcular-folha — onda 6 — média — merge direto — depende de: —
+- [x] **241** — Fatiar a gravação dos itens de folha e enxugar o corpo de resposta de calcular-folha — onda 6 — média — merge direto — depende de: —
   - evidência:
 - [ ] **242** — Impedir que backup-automatico monte o snapshot inteiro em memória — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
@@ -892,7 +896,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **244** — Fazer as agregações de folha-metrics serem contadas pelo banco, não em JavaScript — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 237
   - evidência:
-- [ ] **245** — Fazer colaboradorService.list deixar de cortar a lista em 1.000 registros — onda 6 — média — merge direto — depende de: 237
+- [x] **245** — Fazer colaboradorService.list deixar de cortar a lista em 1.000 registros — onda 6 — média — merge direto — depende de: 237
   - evidência:
 - [ ] **246** — Dar limite e escopo aos seletores de colaborador do organograma, convênios e seguros de vida — onda 6 — alta — merge direto — depende de: 237, 245
   - evidência:
@@ -900,51 +904,52 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **248** — Acabar com o N+1 de permissões da tela de Avaliação, que se repete a cada 30 segundos — onda 6 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **249** — Paginar e filtrar no servidor as telas de Exames/ASO e Rubricas — onda 6 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **250** — Paginar e filtrar no servidor as telas de Canal de Ética, LGPD e Promo Brindes — onda 6 — média — merge direto — depende de: 245, 249
-  - evidência:
+- [x] **249** — Paginar e filtrar no servidor as telas de Exames/ASO e Rubricas — onda 6 — média — merge direto — depende de: —
+  - evidência: `ExamesPage.tsx` passou a pedir uma página por vez (`PAGE_SIZE = 25`, `count: 'exact'`, `range`) com busca e filtros de tipo/resultado aplicados no servidor (`ilike` em médico e nome do colaborador via `or`, sanitizando `,()%*`); KPIs e o gráfico por tipo usam uma segunda consulta de projeção mínima (`tipo, resultado, data_validade`), porque precisam do conjunto inteiro — antes os dois liam do `select('*')` com join. `RubricasPage.tsx` pagina e filtra o tipo no servidor, e os três contadores dos cards viraram contagens `head: true` (sem corpo). O componente `DataTablePagination`, que existia sem uso (`src/components/ui/data-table-pagination.tsx`), foi ligado nas duas telas; o clamp de página roda em efeito com `eslint-disable-next-line react-hooks/set-state-in-effect` e motivo escrito. Busca com `useDebounce(300ms)`. Verificado: `tsc --noEmit` 0, `eslint` 0 nos arquivos e nos componentes de exame, `vitest` 41 passando (`ExameKPIs` 6, `ExameTipoChart` 6, `lgpdService` 29) — NÃO VERIFICADO em navegador/banco real (sem credencial nesta sessão).
+- [x] **250** — Paginar e filtrar no servidor as telas de Canal de Ética, LGPD e Promo Brindes — onda 6 — média — merge direto — depende de: 245, 249
+  - evidência: `PromoBrindesPage.tsx`: página de 25 com `count: 'exact'` e busca (`nome`/`categoria` via `or ilike`) no servidor, `select` com lista explícita de colunas. `CanalEticaPage.tsx`: página de 25 com contagem exata e ordem `created_at desc, id desc`. `LGPDPage.tsx`: as duas abas passaram a usar `lgpdService.listarConsentimentosPagina` / `listarSolicitacoesPagina` (métodos novos no service; os antigos `listarConsentimentos`/`listarSolicitacoes` continuam intactos para `useComplianceColaborador` e os testes), com contadores via `head: true` (`contarConsentimentos`, `contarSolicitacoes` com filtro de status e janela de prazo) e paginação nas duas tabelas. Verificado: `tsc --noEmit` 0; `eslint` 0 nos arquivos e no service; `vitest src/services/__tests__/lgpdService.test.ts` 29 passando. NÃO VERIFICADO em navegador/banco real.
 
 ## Onda 7 — Experiência de uso e consistência · 16 etapas · 0C / 0A / 12M / 4B · 1 com aprovação do dono
 
-- [ ] **251** — Definir e documentar o padrão de rótulo acessível e aplicá-lo nos componentes de formulário base — onda 7 — média — merge direto — depende de: —
+- [x] **251** — Definir e documentar o padrão de rótulo acessível e aplicá-lo nos componentes de formulário base — onda 7 — média — merge direto — depende de: —
+  - evidência: lote da onda 7 reaplicado na PR #1134 (`claude/fix-qa-254-a11y-lote-261207`): padrão `useId()` + `htmlFor` nos componentes de formulário base (`forms/FormSelect.tsx`, `ui/currency-input.tsx`, `ui/cpf-input.tsx`, `ui/cep-input.tsx`) e em 87 arquivos de tela; `tsc --noEmit` = 0 erros.
+- [x] **252** — Ligar rótulo e campo nas telas de folha, benefícios, financeiro e saúde — onda 7 — média — merge direto — depende de: 251
   - evidência:
-- [ ] **252** — Ligar rótulo e campo nas telas de folha, benefícios, financeiro e saúde — onda 7 — média — merge direto — depende de: 251
+- [x] **253** — Ligar rótulo e campo nas telas de SST, admin, pessoas e treinamento — onda 7 — média — merge direto — depende de: 251, 252
+  - evidência: mesmo lote da PR #1134 (a `claude/fix-onda7-253-261207` contém a 251 inteira): rótulo ligado ao campo nas telas de SST, admin, pessoas e treinamento — `AdminAsoWorkflowPage`, `AdminCatPage`, `ColaboradorDetalhesPage`, `ContratacaoPage`, `TreinamentosPage`, `EPIsPage`, `SSTPage` e demais. Regressão medida arquivo a arquivo: 0 arquivos com menos `htmlFor`/`aria-label`/`useId` que a `main`.
+- [x] **254** — Ligar rótulo e campo nos componentes de dossiê, eSocial, configurações e avaliação — onda 7 — média — merge direto — depende de: 251
+  - evidência: Fechada. A **PR #1134** já havia ligado dossiê (`ColaboradorDocuments`, `EstrangeiroTab`, `PCDTab`, `ExperienciaTab`, `documentos/DocumentosDigitaisCard`, `documentos/FileUploadField`, `historico/HistoryToolbar`), eSocial e configurações (`EmpresaSettingsTab`, `MFASetup`). Esta etapa completou o que faltava: **`src/components/avaliacao/`** ganhou `id` nos quatro diálogos (`NovoFeedbackDialog`: avaliado, avaliador, tipo, ciclo, nota, potencial, pontos fortes, pontos de melhoria e comentários; `NovaMetaDialog`: tipo, responsável e ciclo; `NovoPdiDialog`: colaborador e status; `NovoCicloDialog`: tipo e status), cada `<Label>` apontando para o seu controle. Na varredura das três pastas que o plano nomeia, os 12 rótulos órfãos restantes também caíram: `settings` → `ConfiguracoesGeraisTab.tsx` (o `<Label>` do diálogo de edição de chave agora tem `htmlFor` e o `<Input>` tem `id`); `esocial/tabs.tsx` → os 3 `<Label>` que **não eram rótulo de campo** (cabeçalhos `Conteúdo Estruturado`, `Dados do Evento (JSON)`, `Conteúdo XML Assinado`, sobre `<pre>` sem controle associável) viraram `<div>`, porque `label` sem controle é ARIA inválido; `colaborador-detalhes/EstagiarioTab.tsx` → os 8 `<Label>` de leitura (Instituição, CNPJ, Curso, Nível, Supervisor, Período, Carga Horária, Bolsa) rotulavam `<p>` de exibição e não campos, e viraram `<p>`. Medição depois: `settings` 36 rótulos / 36 `htmlFor`, `esocial` 61/61, `colaborador-detalhes` 129/129, `avaliacao` 36/36 — **100% nas quatro áreas**. Teste novo: `ConfiguracoesGeraisTab.editar.test.tsx` faz `findByLabelText('Valor')` e exige `tagName === 'INPUT'` (falharia antes, quando o rótulo não apontava para campo nenhum). A parte (d) do plano — regra `jsx-a11y/label-has-associated-control` no ESLint — **não entrou**: `eslint-plugin-jsx-a11y` não é dependência do projeto e adicioná-la violaria a regra de não incluir dependência sem necessidade; o ganho está no código, não no lint.
+  - PR: #1174 (fecha a parte de avaliação e os rótulos das três pastas)
+- [x] **255** — Dar nome acessível aos botões de ícone que apagam dado — onda 7 — média — merge direto — depende de: —
   - evidência:
-- [ ] **253** — Ligar rótulo e campo nas telas de SST, admin, pessoas e treinamento — onda 7 — média — merge direto — depende de: 251, 252
+- [x] **256** — Dar nome acessível aos demais botões de ícone (navegação, zoom, ações auxiliares) — onda 7 — média — merge direto — depende de: 255
   - evidência:
-- [ ] **254** — Ligar rótulo e campo nos componentes de dossiê, eSocial, configurações e avaliação — onda 7 — média — merge direto — depende de: 251
+- [x] **257** — Unificar a confirmação de exclusão no componente único, eliminando o confirm() do navegador — onda 7 — média — merge direto — depende de: 255
   - evidência:
-- [ ] **255** — Dar nome acessível aos botões de ícone que apagam dado — onda 7 — média — merge direto — depende de: —
+- [x] **258** — Criar o mapa de mensagens de erro e aplicá-lo nos seis pontos que hoje mostram texto técnico do banco — onda 7 — média — merge direto — depende de: —
   - evidência:
-- [ ] **256** — Dar nome acessível aos demais botões de ícone (navegação, zoom, ações auxiliares) — onda 7 — média — merge direto — depende de: 255
+- [x] **259** — Parar de devolver a mensagem interna de erro em integracao e sincronizar-bitrix — onda 7 — média — merge direto — depende de: 258
+  - evidência: frases genéricas já na `main` (`supabase/functions/integracao/index.ts:158`, `supabase/functions/sincronizar-bitrix/index.ts:272`); os testes que provam isso entraram neste lote (`integracao/erro_259_test.ts`, `sincronizar-bitrix/erro_259_test.ts`) — `deno test`: 7 passed | 0 failed.
+- [x] **260** — Padronizar o vocabulário: a entidade é colaborador em todos os pontos de entrada — onda 7 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **257** — Unificar a confirmação de exclusão no componente único, eliminando o confirm() do navegador — onda 7 — média — merge direto — depende de: 255
+- [x] **261** — Fechar a rota de vitrine do design system e corrigir o link que recarrega o aplicativo — onda 7 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **258** — Criar o mapa de mensagens de erro e aplicá-lo nos seis pontos que hoje mostram texto técnico do banco — onda 7 — média — merge direto — depende de: —
+- [x] **262** — Resolver a colisão de nomes das máscaras de CPF e remover o useTranslation morto — onda 7 — média — merge direto — depende de: —
   - evidência:
-- [ ] **259** — Parar de devolver a mensagem interna de erro em integracao e sincronizar-bitrix — onda 7 — média — merge direto — depende de: 258
-  - evidência:
-- [ ] **260** — Padronizar o vocabulário: a entidade é colaborador em todos os pontos de entrada — onda 7 — baixa — merge direto — depende de: —
-  - evidência:
-- [ ] **261** — Fechar a rota de vitrine do design system e corrigir o link que recarrega o aplicativo — onda 7 — baixa — merge direto — depende de: —
-  - evidência:
-- [ ] **262** — Resolver a colisão de nomes das máscaras de CPF e remover o useTranslation morto — onda 7 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **263** — Centralizar o escape de HTML num utilitário compartilhado das Edge Functions — onda 7 — baixa — merge direto — depende de: —
+- [x] **263** — Centralizar o escape de HTML num utilitário compartilhado das Edge Functions — onda 7 — baixa — merge direto — depende de: —
   - evidência:
 - [ ] **264** — Eliminar as migrations duplicadas e padronizar o nome das 58 fora do padrão — onda 7 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **265** — Fazer o schema declarado de audit_log bater com a produção e gerar os tipos das 4 tabelas usadas sem tipo — onda 7 — baixa — merge direto — depende de: —
   - evidência:
-- [ ] **266** — Acertar os textos e modelos que mentem: README do coletor, .env.example e o título de teste corrompido — onda 7 — média — merge direto — depende de: —
+- [x] **266** — Acertar os textos e modelos que mentem: README do coletor, .env.example e o título de teste corrompido — onda 7 — média — merge direto — depende de: —
   - evidência:
 
 ## Onda 8 — Higiene: código morto, CI e observabilidade · 34 etapas · 0C / 8A / 20M / 6B · 25 com aprovação do dono
 
 - [ ] **267** — Tornar obrigatório o check que de fato audita o banco (RLS, PII, SECURITY DEFINER) — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **268** — Fazer `ci:verify` rodar o mesmo conjunto de gates que o CI — onda 8 — média — merge direto — depende de: —
+- [x] **268** — Fazer `ci:verify` rodar o mesmo conjunto de gates que o CI — onda 8 — média — merge direto — depende de: —
   - evidência:
 - [ ] **269** — Criar um projeto E2E autenticado somente-leitura e torná-lo check obrigatório de PR — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 267
   - evidência:
@@ -954,7 +959,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **272** — Impedir que o canário pós-deploy pare de rodar em silêncio — onda 8 — média — APROVAÇÃO DO DONO — depende de: 270
   - evidência:
-- [ ] **273** — Apagar o teste de RLS que certifica o modelo de segurança abandonado — onda 8 — alta — merge direto — depende de: —
+- [x] **273** — Apagar o teste de RLS que certifica o modelo de segurança abandonado — onda 8 — alta — merge direto — depende de: —
   - evidência:
 - [ ] **274** — Fazer os E2E de contratos, eSocial e férias poderem reprovar — onda 8 — alta — merge direto — depende de: —
   - evidência:
@@ -962,26 +967,30 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **276** — Executar o diretório `supabase/tests/`, que nenhum runner conhece — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 275
   - evidência:
-- [ ] **277** — Criar o teste de contrato da única Edge Function pública sem JWT e sem teste (`admissao-publica`) — onda 8 — alta — merge direto — depende de: —
-  - evidência:
+- [x] **277** — Criar o teste de contrato da única Edge Function pública sem JWT e sem teste (`admissao-publica`) — onda 8 — alta — merge direto — depende de: —
+  - evidência: `supabase/functions/admissao-publica/contract_test.ts` (novo, 8 casos) exercita o handler sem `fetch`: preflight 204 com CORS ecoado e 403 na origem proibida (`_shared/contract.ts:122-129`), `FORBIDDEN_ORIGIN` (`:106-118`), CSRF sem Origin/Referer e `CSRF_TOKEN_MISSING` com `CSRF_DOUBLE_SUBMIT=enforce` (`_shared/csrf.ts:74-129`), divergência cookie×header e `METHOD_NOT_ALLOWED` no GET. Todas as respostas de contrato são >= 403, nenhuma vira 200. Para o handler ser importável, `index.ts:33` extraiu `export async function handler(req)` do `serve(...)` e fechou com `if (import.meta.main) serve(handler)` (`:194`) — mesmo padrão já em produção em `metabase-embed/index.ts:140` (commit ef302a3853), zero mudança de comportamento. `deno test --no-lock --allow-env --allow-read supabase/functions/admissao-publica/` → `ok | 8 passed | 0 failed`, `ignored: 0`; `deno check` dos dois arquivos → 0 erros; `npx eslint admissao-publica/index.ts --max-warnings=0` → 0. `supabase/config.toml:55-56` não foi tocado (verify_jwt segue false, que é o propósito do portal).
+  - PR: #1135
 - [ ] **278** — Criar o ratchet que impede nascer Edge Function sem teste — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 277
   - evidência:
-- [ ] **279** — Fazer o mock global do Supabase recusar tabela e coluna que não existem — onda 8 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **280** — Dar asserção aos testes que não verificam nada (4 arquivos) — onda 8 — média — merge direto — depende de: —
-  - evidência:
-- [ ] **281** — Criar o ratchet de asserção fraca (`toHaveBeenCalled()` nu) e corrigir os casos citados — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 280
-  - evidência:
+- [x] **279** — Fazer o mock global do Supabase recusar tabela e coluna que não existem — onda 8 — média — merge direto — depende de: —
+  - evidência: `src/test/supabaseMock.ts` ganhou a opção `strict` (default `false`, o mock global de `src/setupTests.ts:13` segue permissivo como o plano exige): valida contra `TABLE_COLUMNS` de `src/schemas/tableColumns.ts` (378 tabelas, gerado de `types.ts`) — `from(tabela)` lança quando a tabela não está no mapa, e `select`/`order`/`eq`/`neq`/`gt`/`gte`/`lt`/`lte`/`like`/`ilike`/`is`/`in`/`contains`/`match`/`not`/... lançam quando citam coluna inexistente. `colunasDeSelect` ignora alias (`rotulo:nome`) e embed (`rel(...)`), `colunasDeOrder` ignora `asc/desc/nullslast`, e tabela fora do mapa segue fail-open — mesmo contrato de `validateTablePayload` (`src/schemas/validate.ts:99-109`). O comportamento thenable e `TERMINAL_METHODS` não mudaram. Modo ligado por arquivo em `src/services/__tests__/departamentoService.strict.test.ts` (novo, 5 casos) cobrindo query real do serviço + recusa de tabela + recusa de coluna em `select`/`eq`/`order` + aceitação de embed/alias/`*`/`nullslast` + view fora do mapa. Prova de que agora pega: `mock.from('colaboradores_xyz')` → `tabela desconhecida`, `select('id, nome_xyz')` → `coluna desconhecida em select`, `eq('empresa_xyz')` e `order('nome_xyz.desc')` → idem. Nenhum teste quebrou: `npx vitest run src/services/__tests__/` → 53 arquivos / 222 testes falhando **igual à baseline medida antes da mudança** (dívida herdada da `main`), 1509 passando contra 1504; `npx vitest run src/services/__tests__/departamentoService.test.ts` → `1 file / 8 passed`; `npx tsc --noEmit` → 0; `npx eslint src/test/supabaseMock.ts` → 0; `prettier --check` → limpo; `ratchet-weak` → 239 = 239.
+- [x] **280** — Dar asserção aos testes que não verificam nada (4 arquivos) — onda 8 — média — merge direto — depende de: —
+  - evidência: já incorporado pela PR #1126 (commit 767288f8ba). Conferido na main em 07/12/2026: `src/services/__tests__/rescisaoSecurity.test.ts` não existe mais (`ls` → No such file), `UnifiedAuditSection.test.tsx:88-119` passou a asserir `Nenhum evento no período`, `Falha ao carregar log unificado` e a ausência do estado vazio, `FeriasColetivasTab.test.tsx` e `CalculoFolhaWizard.test.tsx` asserem o efeito (`.animate-spin` no loading, `queryByRole('dialog')` fora da tela após Cancelar/Concluir). `npx vitest run` nos 4 caminhos → `4 files / 60 testes passed`. Resta a 281 (ratchet), que depende desta.
+  - PR: —
+- [x] **281** — Criar o ratchet de asserção fraca (`toHaveBeenCalled()` nu) e corrigir os casos citados — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 280
+  - evidência: `scripts/ratchet-weak-assertions.mjs` (novo, molde do `ratchet-any.mjs`) varre `src/**/*.{test,spec}.{ts,tsx}`, extrai cada bloco `it`/`test` com parser que ignora strings e comentários e conta `toBeDefined()` e `toHaveBeenCalled()` nu; baseline versionado por diretório em `scripts/.weak-assertions-baseline.json` e guarda estrutural contra varredura vazia. Baseline real medido: **244** (components 9, contexts 3, hooks 16, pages 2, services 205, utils 9). Prova de que reprova: `it` com `expect(vi.fn()).toHaveBeenCalled()` adicionado a `src/utils/__tests__/` → `EXIT_NODE=1` acusando `utils`; removido → `EXIT_NODE_OK=0`. Casos citados corrigidos: `useContratoTemplates.test.ts` (`salvar`/`duplicar`/`excluir` agora asserem `typeof ...mutate === 'function'`), `GerarPgrButton.test.tsx:176` (`toHaveBeenCalledWith('Informe o responsável técnico')`), `CalculoFolhaWizard.test.tsx` troca de `toHaveBeenCalled()` por mensagem/efeito real (`rubricas com divergências eSocial`, `edge down`, `pdf fail`, `cnab fail`; a prova só é real porque os dois testes passaram a usar o `safeErrorMessage` de verdade em vez de um mock que devolvia o fallback). Baseline caiu de 244 → **239**. `npx vitest run` nos 3 arquivos → `3 files / 39 testes passed`; `npx eslint` → 0; `npx prettier --check` → limpo. Gate fioado em `package.json:39` (`audit:ratchet-weak`) + `ci:verify:54` e no job **Lint** de `ci.yml`; `actionlint` limpo.
+  - PR: #1140
 - [ ] **282** — Exercitar o portão de MFA pelo menos uma vez no E2E — onda 8 — média — APROVAÇÃO DO DONO — depende de: 269
   - evidência:
 - [ ] **283** — Rodar os testes de Edge Function também quando só o consumidor no front mudar — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [ ] **284** — Publicar um resumo único de testes que inclua as três suítes — onda 8 — média — APROVAÇÃO DO DONO — depende de: 276
   - evidência:
-- [ ] **285** — Reconciliar o piso de cobertura com o número medido — onda 8 — baixa — merge direto — depende de: 280
-  - evidência:
-- [ ] **286** — Travar por teste as barreiras que confinam o E2E autenticado no banco de produção — onda 8 — baixa — merge direto — depende de: —
-  - evidência:
+- [x] **285** — Reconciliar o piso de cobertura com o número medido — onda 8 — baixa — merge direto — depende de: 280
+  - evidência: medido na `main` em 07/12/2026 com `vitest run --coverage --coverage.reportOnFailure` no worktree com `node_modules`: **lines 78.14 / statements 74.93 / functions 69.29 / branches 66.38** (`coverage/coverage-summary.json` → `.total`). O comentário de `vitest.config.ts` citava "baseline medido em 28/07/2026 (statements 61.1 / branches 56.05 / functions 53.88 / lines 65.51)" — abaixo do próprio `thresholds` (`lines: 72`), ou seja, não descrevia o gate. Reescrito com a data e os 4 números medidos, e explicitado que os `thresholds` são o piso real e a regra é ratchet. `thresholds` **não** foram alterados (subir piso é decisão do dono: medido está ~6 pontos acima em lines/statements e ~12 em functions). Diferença medido−piso **> 5 pontos** em lines e functions → registrado em "Próximos passos". `npx prettier --check vitest.config.ts` → limpo; `npx tsc --noEmit` → 0.
+- [x] **286** — Travar por teste as barreiras que confinam o E2E autenticado no banco de produção — onda 8 — baixa — merge direto — depende de: —
+  - evidência: `src/tests/e2e-seed-guards.test.ts` (novo, 4 casos, entra no include de `vitest.config.ts:12`) lê `e2e/cleanup/seed-cleanup.spec.ts` e `scripts/e2e/ensure-fixtures.mjs` como texto e reprova: CNPJ reservado `00000000000191` ausente, `process.env.SUPABASE_SERVICE_ROLE_KEY` ou client `service_role` no código (comentários são removidos antes de julgar, senão a própria documentação da barreira vermelharia o teste), `.delete()` sem `.eq('empresa_id'` na mesma cadeia e delete antes de resolver a empresa pelo CNPJ. Prova de que pega: removido o `.eq('empresa_id', seedEmpresaId)` do delete de `folhas_pagamento` (`seed-cleanup.spec.ts:71`), `npx vitest run src/tests/e2e-seed-guards.test.ts` → `1 failed | 3 passed` com `delete sem .eq('empresa_id', ...)`; restaurado → `4 passed`. `npx tsc --noEmit` → 0 erros; `npx eslint src/tests/e2e-seed-guards.test.ts --max-warnings=0` → 0. Cabeçalho de `seed-cleanup.spec.ts` ganhou a referência ao guard. `e2e.yml` e o client anon não foram tocados.
+  - PR: #1136
 - [ ] **287** — Dar meta de redução ao baseline de drift de tipos (72 tabelas congeladas) — onda 8 — média — APROVAÇÃO DO DONO — depende de: 279
   - evidência:
 - [ ] **288** — Exigir o sidecar `.verify.sql` de toda migration nova — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
@@ -1008,8 +1017,9 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **299** — Resolver o caminho Docker, que está quebrado e não é usado por nada — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **300** — Travar por teste a proteção contra XSS e SQL dinâmico que hoje está correta — onda 8 — baixa — merge direto — depende de: —
-  - evidência:
+- [x] **300** — Travar por teste a proteção contra XSS e SQL dinâmico que hoje está correta — onda 8 — baixa — merge direto — depende de: —
+  - evidência: `src/tests/xss-guards.test.ts` (novo, molde de `src/tests/estado-erro-varredura.test.ts`) é gate de texto em milissegundos no vitest: (a) extrai cada `__html:` de `dangerouslySetInnerHTML` em `src/**/*.{ts,tsx}` (fora `__tests__`/`tests`) e reprova quando a expressão não chama sanitizador direto nem é identificador declarado no mesmo arquivo com `sanitizeHtml(`/`sanitizeContractHtml(`; cota explícita de **3** usos (os 3 de produção); (b) reprova qualquer `.innerHTML =` cujo valor não seja literal estático (string simples ou template sem `${`), hoje só o banner de `src/main.tsx:208`; (c) guarda de vacuidade (`>100` arquivos e pelo menos um uso, senão o teste passa sem varrer nada). Lista `SANITIZADORES` é fechada de propósito — sanitizador novo entra no diff. Prova de que reprova nos dois sentidos: `src/__xssprobe.tsx` com `const conteudo = html; dangerouslySetInnerHTML={{__html: conteudo}}` → `1 failed | 2 passed` citando o arquivo; `src/__xssprobe2.ts` com `el.innerHTML = dado` → `1 failed` citando o arquivo; arquivos apagados → `3 passed`. `npx tsc --noEmit` → 0; `npx prettier --check` → limpo.
+  - PR: —
 
 ---
 

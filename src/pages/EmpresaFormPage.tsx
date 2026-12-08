@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useId } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
@@ -28,6 +28,7 @@ import { useFormGuard } from '@/hooks/useFormGuard';
 import { useServerValidation } from '@/hooks/useServerValidation';
 
 export default function EmpresaFormPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { id } = useParams();
   const navigate = useNavigate();
   const qc = useQueryClient();
@@ -175,13 +176,17 @@ export default function EmpresaFormPage() {
                     <div className="flex-1 space-y-4">
                       <div className="grid grid-cols-1 md:grid-cols-1 gap-4">
                         <div className="space-y-2">
-                          <Label className="text-sm font-medium flex items-center gap-1.5">
+                          <Label
+                            className="text-sm font-medium flex items-center gap-1.5"
+                            htmlFor={`empresa-cnpj-${uid}`}
+                          >
                             CNPJ{' '}
                             <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter bg-muted px-1.5 rounded-md">
                               Busca Automática
                             </span>
                           </Label>
                           <CNPJInput
+                            id={`empresa-cnpj-${uid}`}
                             // eslint-disable-next-line react-hooks/incompatible-library
                             value={watch('cnpj')}
                             onChange={(v) => setValue('cnpj', v)}
@@ -221,8 +226,10 @@ export default function EmpresaFormPage() {
                     />
                     <div className="flex items-center justify-between p-4 bg-muted/20 rounded-xl border border-border/30">
                       <div className="space-y-0.5">
-                        <Label className="font-display font-semibold">Empresa Ativa</Label>
-                        <p className="text-[11px] text-muted-foreground">
+                        <Label className="font-display font-semibold" htmlFor={`empresa-ativa-label-${uid}`}>
+                          Empresa Ativa
+                        </Label>
+                        <p className="text-[11px] text-muted-foreground" id={`empresa-ativa-label-${uid}`}>
                           Define se a empresa aparece nos filtros e dashboards
                         </p>
                       </div>
@@ -268,8 +275,14 @@ export default function EmpresaFormPage() {
                         <Phone className="h-4 w-4" /> Telefone Principal
                       </div>
                       <div className="space-y-2">
-                        <Label className="text-xs">Número de Contato</Label>
-                        <PhoneInput value={watch('telefone')} onChange={(v) => setValue('telefone', v)} />
+                        <Label className="text-xs" htmlFor={`n-mero-de-contato-label-${uid}`}>
+                          Número de Contato
+                        </Label>
+                        <PhoneInput
+                          value={watch('telefone')}
+                          onChange={(v) => setValue('telefone', v)}
+                          id={`n-mero-de-contato-label-${uid}`}
+                        />
                       </div>
                     </div>
                   </div>
@@ -287,13 +300,13 @@ export default function EmpresaFormPage() {
                 </CardHeader>
                 <CardContent className="space-y-6">
                   <div className="max-w-xs space-y-2">
-                    <Label className="text-sm font-medium flex items-center gap-1.5">
+                    <Label className="text-sm font-medium flex items-center gap-1.5" htmlFor={`empresa-cep-${uid}`}>
                       CEP{' '}
                       <span className="text-[10px] text-muted-foreground uppercase font-bold tracking-tighter bg-muted px-1.5 rounded-md">
                         Busca Automática
                       </span>
                     </Label>
-                    <CEPInput value={watch('cep')} onAddressFound={handleAddressFound} />
+                    <CEPInput id={`empresa-cep-${uid}`} value={watch('cep')} onAddressFound={handleAddressFound} />
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

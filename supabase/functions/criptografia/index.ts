@@ -55,9 +55,17 @@ async function deriveKey(salt: Uint8Array): Promise<CryptoKey> {
   );
 }
 
+// Item edge-funct-0107: `String.fromCharCode(...bytes)` estoura o limite de
+// argumentos da engine (~65K) e derrubava a função com RangeError em payloads
+// grandes (aceitos até 128KB em :107). Converte em blocos de 8KB.
+const B64_CHUNK = 8192;
 function b64(buf: ArrayBuffer | Uint8Array): string {
   const bytes = buf instanceof Uint8Array ? buf : new Uint8Array(buf);
-  return btoa(String.fromCharCode(...bytes));
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += B64_CHUNK) {
+    bin += String.fromCharCode(...bytes.subarray(i, i + B64_CHUNK));
+  }
+  return btoa(bin);
 }
 function fromB64(s: string): Uint8Array<ArrayBuffer> {
   const bin = atob(s);

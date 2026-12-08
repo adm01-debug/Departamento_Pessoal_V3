@@ -145,6 +145,7 @@ export function DataTableToolbar({
 
             {onRefresh && (
               <Button
+                aria-label="Atualizar dados"
                 variant="outline"
                 size="sm"
                 onClick={onRefresh}

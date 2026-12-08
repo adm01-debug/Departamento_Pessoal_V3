@@ -42,7 +42,12 @@ Deno.test("colaborador que continua ativo é preservado", () => {
 
 Deno.test("o motor apaga DEPOIS do upsert e barra item já pago", () => {
   // Ordem: apagar antes do upsert deixaria a folha sem item nenhum se o upsert falhasse.
-  const posUpsert = FONTE.indexOf(".upsert(itemRows, { onConflict: 'folha_id,colaborador_id' })");
+  // Aceita as duas formas: upsert direto ou fatiado em lotes pela etapa 241
+  // (`upsertEmLotes(..., itemRows)`). O que importa é a ordem, não o literal.
+  const posUpsert = Math.max(
+    FONTE.indexOf(".upsert(itemRows, { onConflict: 'folha_id,colaborador_id' })"),
+    FONTE.indexOf("upsertEmLotes(") >= 0 ? FONTE.indexOf("itemRows,") : -1,
+  );
   const posRemocao = FONTE.indexOf("const aRemover = existentes.filter");
   assert(posUpsert > 0, "upsert de folha_itens não encontrado");
   assert(posRemocao > 0, "reconciliação não encontrada — a etapa 303 saiu do motor");

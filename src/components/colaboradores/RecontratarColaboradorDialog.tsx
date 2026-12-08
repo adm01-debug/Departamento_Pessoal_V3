@@ -280,9 +280,9 @@ export function RecontratarColaboradorDialog({ colaborador, open, onOpenChange }
               />
 
               <div className="space-y-2">
-                {/* `CurrencyInput` não aceita `id`, então o Label não tem `htmlFor`. */}
-                <Label>Salário base</Label>
+                <Label htmlFor="recontratar-salario-base">Salário base</Label>
                 <CurrencyInput
+                  id="recontratar-salario-base"
                   value={salarioBase}
                   onChange={setSalarioBase}
                   disabled={recontratar.isPending}

@@ -66,7 +66,15 @@ import { cn } from '@/lib/utils';
 import { useEmpresas } from '@/hooks/useEmpresas';
 // DOMÍNIO CANÔNICO: a página não fala mais com o Supabase direto — ver
 // `src/services/onboardingJornadaService.ts` e `src/hooks/useJornadaOnboarding.ts`.
-import { useJornadas, useKits, useConcluirTarefa, useCriarKit, useAtualizarKit } from '@/hooks/useJornadaOnboarding';
+import {
+  useJornadas,
+  useKits,
+  useConcluirTarefa,
+  useCriarKit,
+  useAtualizarKit,
+  useCriarTarefaJornada,
+  useExcluirTarefaJornada,
+} from '@/hooks/useJornadaOnboarding';
 import { OnboardingCard, type OnboardingAcoes } from '@/components/admissoes/OnboardingCard';
 import { GestaoKits } from '@/components/admissoes/GestaoKits';
 import { OnboardingDetalheDialog } from '@/components/admissoes/OnboardingDetalheDialog';
@@ -309,6 +317,7 @@ export default function OnboardingPage() {
 
   const [colaboradorDetalhe, setColaboradorDetalhe] = useState<ColaboradorOnboarding | null>(null);
   const [tarefaConcluindo, setTarefaConcluindo] = useState<string | null>(null);
+  const [tarefaExcluindo, setTarefaExcluindo] = useState<string | null>(null);
   // "Gestão de Kits" é AÇÃO DO CABEÇALHO: abre/fecha a visão de perfis, fora do
   // grupo de tabs de status (ver comentário do topo do arquivo).
   const [kitsAbertos, setKitsAbertos] = useState(false);
@@ -356,6 +365,11 @@ export default function OnboardingPage() {
     refetch: recarregarKits,
   } = useKits(empresaId, true);
   const concluirTarefa = useConcluirTarefa(() => setTarefaConcluindo(null));
+  // Checklist editável: até agora "Concluir" era a única escrita do domínio, e
+  // o RH não tinha como acrescentar (exame admissional, crachá, treinamento)
+  // nem apagar uma tarefa que não se aplica.
+  const criarTarefa = useCriarTarefaJornada();
+  const excluirTarefa = useExcluirTarefaJornada();
   const criarKit = useCriarKit();
   const atualizarKit = useAtualizarKit();
 
@@ -372,6 +386,34 @@ export default function OnboardingPage() {
         toast.success('Tarefa concluída!');
       },
       onError: () => toast.error('Não foi possível concluir a tarefa.'),
+    });
+  };
+
+  /**
+   * Acrescenta uma tarefa ao checklist da admissão aberta no detalhe. Devolve a
+   * Promise porque o formulário só se limpa quando a gravação dá certo.
+   */
+  const adicionarTarefa = (dados: { titulo: string; descricao?: string; prazoDias?: number }) => {
+    const admissaoId = colaboradorDetalhe?.id;
+    if (admissaoId == null) {
+      toast.error('Abra o onboarding de um colaborador para adicionar a tarefa.');
+      return Promise.reject(new Error('admissão não identificada'));
+    }
+    return criarTarefa
+      .mutateAsync({ admissaoId: String(admissaoId), ...dados })
+      .then(() => toast.success('Tarefa adicionada ao checklist.'))
+      .catch((erro: unknown) => {
+        toast.error('Não foi possível adicionar a tarefa.');
+        throw erro;
+      });
+  };
+
+  const removerTarefa = (tarefaId: string) => {
+    setTarefaExcluindo(tarefaId);
+    excluirTarefa.mutate(tarefaId, {
+      onSuccess: () => toast.success('Tarefa removida do checklist.'),
+      onError: () => toast.error('Não foi possível remover a tarefa.'),
+      onSettled: () => setTarefaExcluindo(null),
     });
   };
 
@@ -406,6 +448,14 @@ export default function OnboardingPage() {
 
   const hoje = useMemo(() => inicioDoDia(new Date()), []);
   const listaLimpa = onboarding as ColaboradorOnboarding[];
+  /**
+   * O detalhe guarda a linha clicada, mas a lista é refetchada a cada escrita
+   * (concluir, adicionar, excluir tarefa). Sem reler da lista fresca, a janela
+   * aberta continuaria mostrando o checklist de antes da gravação.
+   */
+  const detalheAtual = colaboradorDetalhe
+    ? (listaLimpa.find((item) => String(item.id) === String(colaboradorDetalhe.id)) ?? colaboradorDetalhe)
+    : null;
   /** FONTE ÚNICA de leitura: uma projeção por lista (ver doc do topo). */
   const linhas = useMemo(() => projetarOnboarding(listaLimpa, hoje), [listaLimpa, hoje]);
   const resumo = useMemo(() => resumoGeralOnboarding(linhas), [linhas]);
@@ -1058,12 +1108,16 @@ export default function OnboardingPage() {
       </PageLayout>
 
       <OnboardingDetalheDialog
-        colaborador={colaboradorDetalhe}
+        colaborador={detalheAtual}
         open={!!colaboradorDetalhe}
         onOpenChange={(aberto) => !aberto && setColaboradorDetalhe(null)}
         onConcluirTarefa={concluir}
         tarefaConcluindo={tarefaConcluindo}
         onCopiarMensagemBoasVindas={acoes.onCopiarMensagemBoasVindas}
+        onCriarTarefa={adicionarTarefa}
+        criandoTarefa={criarTarefa.isPending}
+        onExcluirTarefa={removerTarefa}
+        tarefaExcluindo={tarefaExcluindo}
       />
       {/* CRUD de perfil de kit (nome + itens + ativo) sobre `onboarding_kits`. */}
       <KitOnboardingDialog
