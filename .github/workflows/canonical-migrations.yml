@@ -494,7 +494,21 @@ jobs:
                       20261207120000_calendario_dias_e_horas_uteis.sql \
                       20261209120000_reparo_documentos_afastamento_validacao.sql \
                       20261209130000_indices_fks_sem_indice.sql \
-                      20261209130100_drop_indices_duplicados.sql
+                      20261209130100_drop_indices_duplicados.sql \
+                      20260912141000_versiona_orfas_dp_tabelas_views.sql \
+                      20261203200500_versiona_colunas_orfas.sql \
+                      20261206050000_admin_list_pii_access.sql \
+                      20261206240000_rls_roles_public_para_authenticated.sql \
+                      20261207104000_fix_purge_old_records_row_count.sql \
+                      20261207105000_retencao_logs_ampliar_config.sql \
+                      20261207130000_promo_eventos_kit.sql \
+                      20261207130100_colaborador_eventos_e_leitura.sql \
+                      20261207130200_calendario_feriado_eventos.sql \
+                      20261209200000_versiona_funcoes_orfas.sql \
+                      20261209200100_versiona_mcp_query_sql.sql \
+                      20261209210000_dp_autorizacao_por_papel.sql \
+                      20261209220000_revoke_truncate_anon_authenticated.sql \
+                      20261209230000_dp_mcp_config_segredo_no_vault.sql
           # 09/12/2026 (etapas 232 e 233 do QA): as duas ultimas linhas fecham a
           # familia de indices das PRs #1048/#1049/#1084/#1085. Nenhuma das quatro
           # pode ser mergeada como esta, por dois motivos independentes do merito
@@ -548,6 +562,87 @@ jobs:
           # 09/12/2026 (#1199): o reparo de documentos_afastamento entra no mesmo
           # lote, depois das 7 acima. Reaplica no canonico o DDL de validacao que
           # a #1150 deixou pela metade; idempotente.
+          # 09/12/2026 (resgate de trabalho orfao, sessao de recuperacao): as 14
+          # linhas finais sobem a lista de 47 para 61. Antes delas, 13 migrations
+          # do repositorio nao estavam em lote NENHUM e nunca seriam aplicadas:
+          # o ledger canonico (supabase_migrations.schema_migrations) tem 1.146
+          # registros e max(version) = 20261126163000, e nenhuma das 13 consta
+          # dele -- medido no canonico nesta data, nao inferido. A 14a,
+          # 20260912141000, e anterior ao max do ledger mas tambem nao esta la:
+          # e arquivo novo, criado agora para versionar objetos que existiam
+          # SO no banco. O passo de stage pula sozinho o que ja esta no ledger
+          # (o `grep -qx "$version"` logo abaixo), entao acrescentar aqui nao
+          # reaplica nada do que ja rodou.
+          #
+          # A ordem importa e nao e a alfabetica: o lote roda na ordem desta
+          # lista, dentro de um unico BEGIN/COMMIT. Uma falha aborta as 61.
+          # Medido no shadow Postgres (replay de todas as migrations do repo),
+          # nesta ordem exata: 13 de 13 aplicaram com exit 0, e as 13 aplicaram
+          # DE NOVO sobre o proprio resultado sem erro. A 14a (20261206240000)
+          # nao pode ser medida no shadow e esta justificada abaixo.
+          #
+          #  - 20260912141000: as 7 tabelas dp_* + 6 views + 12 indices + 5
+          #    triggers + 9 policies que existiam somente no banco canonico,
+          #    sem migration nenhuma. Reproduz o canonico objeto por objeto.
+          #    PRECISA vir antes da 20261209210000 e da 20261209230000, que
+          #    mexem em dp_user_roles / dp_data_catalog / dp_mcp_config.
+          #  - 20261203200500: 38 ADD COLUMN IF NOT EXISTS de colunas que
+          #    existiam so no banco, 0 DROP. PRECISA vir antes da
+          #    20261207130100: ela acrescenta cargos.departamento_id, e a
+          #    cargos_leitura() da 20261207130100 referencia essa coluna no
+          #    corpo de uma funcao LANGUAGE sql, que o Postgres analisa no
+          #    CREATE. Foi exatamente assim que a 20261207130100 falhou no
+          #    replay ("column g.departamento_id does not exist"): a
+          #    20261203200500 ainda nao existia quando aquele replay rodou. No
+          #    canonico cargos.departamento_id ja existe, e com a
+          #    20261203200500 antes dela no lote a ordem fica correta tambem
+          #    num banco reconstruido do zero. Reconferido: aplicada isolada
+          #    no shadow depois da 20261203200500, exit 0.
+          #  - 20261206050000, 20261207104000, 20261207130000, 20261207130200:
+          #    passaram no replay integral do repo.
+          #  - 20261207105000: amplia config_retencao. A config_retencao nao
+          #    existe hoje no canonico (medido), e quem a cria no lote e a
+          #    20261207104000, logo antes -- por isso as duas andam juntas e
+          #    nesta ordem. O sidecar dela exige que toda linha de
+          #    config_retencao aponte para tabela COM created_at, porque
+          #    purge_old_records monta `WHERE created_at < ...` sem guarda
+          #    nenhuma (20261207104000:141 e :150) e estouraria em tempo de
+          #    execucao. No shadow esse sidecar reprova por causa da linha
+          #    'backup_logs', que a 20260725100000 insere num bloco guardado
+          #    por `IF to_regclass('public.config_retencao') IS NOT NULL` --
+          #    e backup_logs nao tem created_at (medido no canonico: tem
+          #    started_at/finished_at). A 20261207105000 exclui backup_logs
+          #    DE PROPOSITO, e diz isso no proprio cabecalho; a linha vem de
+          #    outra migration, anterior. No canonico a 20260725100000 ja esta
+          #    no ledger e nao roda de novo, entao a linha nao aparece e o
+          #    sidecar passa. Num banco reconstruido do zero ela apareceria:
+          #    isso e um defeito REAL (a purga de backup_logs estouraria), e o
+          #    conserto e uma migration propria que recusa em config_retencao
+          #    tabela sem created_at -- nao afrouxar este sidecar, que hoje e
+          #    a unica coisa que pega o problema.
+          #  - 20261206240000: troca por `authenticated` as politicas com role
+          #    `public` nas 6 tabelas de PII. Tem guarda fail-closed que exige
+          #    encontrar exatamente 12 dessas politicas antes de agir. Falha no
+          #    replay porque num banco virgem sobram 6. No canonico sao
+          #    exatamente 12 -- contado com a MESMA lista de tabelas da guarda
+          #    (audit_logs, auditoria_logs, auth_gov_br_sessions, empresas,
+          #    portal_notificacoes_settings, profiles) nesta data. A guarda
+          #    passa no alvo; o vermelho do replay e estado vivo, nao defeito.
+          #  - 20261209200000 e 20261209200100: as 10 funcoes que existiam so no
+          #    banco, incluindo mcp_query_sql (SECURITY DEFINER, infraestrutura
+          #    de acesso, por isso em migration separada).
+          #  - 20261209210000: substitui por dp_has_role() as policies dp_* que
+          #    liam auth.jwt() ->> 'role' -- claim que o Supabase nao emite, o
+          #    que as deixava sempre falsas. Depende da 20260912141000.
+          #  - 20261209220000: REVOKE TRUNCATE de anon/authenticated nas tabelas
+          #    de public. RLS nao cobre TRUNCATE no Postgres, e 337 das 404
+          #    tabelas concediam TRUNCATE a chave publica -- medido, e
+          #    reproduzido isolando DELETE (bloqueado) de TRUNCATE (executou).
+          #    Vai depois das que criam tabela, para alcancar todas.
+          #  - 20261209230000: troca por referencia ao Vault os 3 segredos em
+          #    texto claro de dp_mcp_config, cada um so se a copia no Vault
+          #    existir e for byte a byte igual, e instala o gatilho que recusa
+          #    segredo em claro. Depende da 20260912141000.
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
