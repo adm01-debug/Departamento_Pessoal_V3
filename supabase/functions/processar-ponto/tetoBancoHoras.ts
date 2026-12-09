@@ -165,3 +165,25 @@ export function dividirCreditoNoTeto(
     tetoMin,
   };
 }
+
+/**
+ * O que o dia entrega ao banco e o que fica a pagar na folha. Sem acordo de
+ * banco de horas (`bancoAtivo` falso — não há linha em `banco_horas_config`, ou
+ * ela não tem `acordo_tipo`) o teto NÃO é consultado: todo o extra continua a
+ * pagar, exatamente como antes da etapa 125.
+ */
+export function resolverExtraDoDia(
+  bancoAtivo: boolean,
+  extra50Min: number,
+  extra100Min: number,
+  lancamentos: readonly LancamentoBancoHoras[],
+  config: ConfigTetoBancoHoras | null | undefined,
+  hoje: string,
+  ignorarData?: string
+): { banco50Min: number; banco100Min: number; pago50Min: number; pago100Min: number } {
+  if (!bancoAtivo) {
+    return { banco50Min: extra50Min, banco100Min: extra100Min, pago50Min: extra50Min, pago100Min: extra100Min };
+  }
+  const d = dividirCreditoNoTeto(extra50Min, extra100Min, lancamentos, config, hoje, ignorarData);
+  return { banco50Min: d.banco50Min, banco100Min: d.banco100Min, pago50Min: d.pago50Min, pago100Min: d.pago100Min };
+}

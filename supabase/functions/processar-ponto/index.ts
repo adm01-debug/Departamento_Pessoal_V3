@@ -14,7 +14,7 @@ import { ErroBancoHoras, escritasDoDia, minutosAoBanco } from './banco-horas.ts'
 import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { ehDataISO } from '../_shared/timestamp.ts';
 import { paginar } from '../_shared/paginar.ts';
-import { dividirCreditoNoTeto, type LancamentoBancoHoras } from './tetoBancoHoras.ts';
+import { resolverExtraDoDia, type LancamentoBancoHoras } from './tetoBancoHoras.ts';
 import { apurarDia, deficitInterjornada, deficitIntrajornada, fmt, intervaloIntrajornada, minutosNoturnos, timeToMin } from './logica.ts';
 import { cabeProximoBloco, diaInicial as calcularDiaInicial, filaDoDia } from './fatiamento.ts';
 import type { BatidaDia, JornadaDia, ResultadoDia } from './logica.ts';
@@ -493,21 +493,14 @@ serve(async (req) => {
       // §3º) e continua como hora extra a pagar na folha. Crédito já vencido pelo
       // `prazo_meses` não ocupa o teto.
       const historicoBanco = bancoAtivo && extraTotalMin > 0 ? await lancamentosDoColaborador(colabId) : [];
-      const divisao = bancoAtivo
-        ? dividirCreditoNoTeto(r.extra50Min, r.extra100Min, historicoBanco, bhCfg, hojeISO, dataRef)
-        : null;
+      const divisao = resolverExtraDoDia(bancoAtivo, r.extra50Min, r.extra100Min, historicoBanco, bhCfg, hojeISO, dataRef);
       // Etapa 124 do QA (RN-23): as extras em compensação vão ao banco com a
       // natureza preservada — dia útil (50%) e domingo/feriado (100%) entram
       // em lançamentos distintos. Acordo desligado = paga na folha.
-      const escritasBH = escritasDoDia(
-        divisao ? divisao.banco50Min : r.extra50Min,
-        divisao ? divisao.banco100Min : r.extra100Min,
-        bancoAtivo,
-        creditoExistente ?? [],
-      );
+      const escritasBH = escritasDoDia(divisao.banco50Min, divisao.banco100Min, bancoAtivo, creditoExistente ?? []);
       const heBancoMin = minutosAoBanco(escritasBH);
-      const pago50 = divisao ? divisao.pago50Min : r.extra50Min;
-      const pago100 = divisao ? divisao.pago100Min : r.extra100Min;
+      const pago50 = divisao.pago50Min;
+      const pago100 = divisao.pago100Min;
 
       // Espelho: cada slot é um turno {entrada, saida|null} em ORDEM
       // CRONOLÓGICA — a saída de um turno que cruza meia-noite aparece no dia

@@ -3,7 +3,8 @@
 // `serve()` do Deno e o runner da CI recusa abrir o listener.
 // CLT art. 59 §2º e §3º: o que não foi compensado no prazo é hora extra.
 import { assertEquals } from "https://deno.land/std@0.208.0/assert/mod.ts";
-import { dividirCreditoNoTeto, somarMeses, type LancamentoBancoHoras } from "./tetoBancoHoras.ts";
+import { dividirCreditoNoTeto, resolverExtraDoDia, somarMeses, type LancamentoBancoHoras } from "./tetoBancoHoras.ts";
+import { escritasDoDia, minutosAoBanco } from "./banco-horas.ts";
 
 const HOJE = "2026-12-10";
 
@@ -71,4 +72,27 @@ Deno.test("corte do teto preserva a proporção entre 50% e 100%", () => {
   assertEquals(r.pago50Min, 120);
   assertEquals(r.pago100Min, 60);
   assertEquals(r.bancoTotalMin + r.pago50Min + r.pago100Min, 360);
+});
+
+// Prova de que o teto da etapa 125 não muda nada sem `banco_horas_config`:
+// `index.ts` calcula `bancoAtivo = !!(bhCfg && bhCfg.acordo_tipo && ...)`, então
+// sem a linha de config o acordo está desligado e o teto nem é consultado.
+Deno.test("sem banco_horas_config (acordo desligado): nada entra no banco e todo o extra segue a pagar", () => {
+  // Histórico enorme e config com teto de 1h: se o teto fosse consultado, mudaria o resultado.
+  const historico = [credito("2026-12-09", "100:00:00")];
+  const d = resolverExtraDoDia(false, 300, 60, historico, { saldo_maximo_horas: 1, prazo_meses: 1 }, HOJE, "2026-12-10");
+  assertEquals(d, { banco50Min: 300, banco100Min: 60, pago50Min: 300, pago100Min: 60 });
+  // E o que index.ts grava: nenhuma escrita em banco_horas e he_banco_horas = 0.
+  const escritas = escritasDoDia(d.banco50Min, d.banco100Min, false, []);
+  assertEquals(escritas, []);
+  assertEquals(minutosAoBanco(escritas), 0);
+});
+
+Deno.test("acordo ativo sem saldo_maximo_horas: comportamento da etapa 124 (todo o extra vai ao banco)", () => {
+  const historico = [credito("2026-12-09", "100:00:00")];
+  for (const cfg of [{}, { saldo_maximo_horas: null }, { saldo_maximo_horas: 0 }]) {
+    const d = resolverExtraDoDia(true, 300, 60, historico, cfg, HOJE, "2026-12-10");
+    assertEquals(d, { banco50Min: 300, banco100Min: 60, pago50Min: 0, pago100Min: 0 });
+    assertEquals(minutosAoBanco(escritasDoDia(d.banco50Min, d.banco100Min, true, [])), 360);
+  }
 });
