@@ -7,14 +7,15 @@ DECLARE
   v_secdef boolean;
   v_config text[];
 BEGIN
+  -- pg_get_function_identity_arguments devolve o NOME de cada parâmetro junto
+  -- do tipo, então comparar a string nunca casaria. to_regprocedure resolve a
+  -- assinatura sem depender do texto.
   SELECT p.oid, p.prosecdef, p.proconfig
     INTO v_oid, v_secdef, v_config
   FROM pg_proc p
-  JOIN pg_namespace n ON n.oid = p.pronamespace
-  WHERE n.nspname = 'public'
-    AND p.proname = 'admin_list_pii_access'
-    AND pg_get_function_identity_arguments(p.oid) =
-        'uuid, timestamp with time zone, timestamp with time zone, text, text, uuid, integer';
+  WHERE p.oid = to_regprocedure(
+    'public.admin_list_pii_access(uuid, timestamptz, timestamptz, text, text, uuid, integer)'
+  );
 
   IF v_oid IS NULL THEN
     RAISE EXCEPTION 'verify: funcao admin_list_pii_access ausente';
