@@ -18,7 +18,7 @@ const { mockFrom, consultas, respostas } = vi.hoisted(() => ({
   },
 }));
 
-vi.mock('@/integrations/supabase/client.base', () => ({ supabase: { from: mockFrom } }));
+vi.mock('@/integrations/supabase/client', () => ({ supabase: { from: mockFrom } }));
 vi.mock('@/hooks/useAuth', () => ({ useAuth: () => ({ isReady: true, isAdmin: true }) }));
 
 import { useObservabilidadeDp, LIMITE_QUERIES_LENTAS } from '../useObservabilidadeDp';

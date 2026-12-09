@@ -240,6 +240,12 @@ export const RPC_ALLOWLIST = new Set<string>([
   // SECURITY DEFINER, retorna jsonb, EXECUTE para `authenticated` e NAO para
   // `anon` -- a propria funcao faz a autorizacao fina por dentro.
   "enfileirar_esocial_medida_disciplinar",
+  // telemetria de queries da tela /admin/telemetria (migration
+  // 20261210040000_telemetria_rpc_admin.sql). query_telemetry e service-role de
+  // proposito; as duas RPCs sao SECURITY DEFINER, EXECUTE so para `authenticated`
+  // (nao `anon`) e exigem is_admin(auth.uid()) + pertence_a_empresa por dentro;
+  // a purga recusa corte mais novo que 24h.
+  "dp_telemetria_listar", "dp_telemetria_purgar",
 ]);
 
 // -------------------- Allowlist de operadores --------------------

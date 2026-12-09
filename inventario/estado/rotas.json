@@ -1178,7 +1178,8 @@
     {
       "grupo": "Gestão de Pessoas",
       "rotulo": "Premiações 10/10",
-      "caminho": "/premiacoes"
+      "caminho": "/premiacoes",
+      "so_admin": true
     },
     {
       "grupo": "Gestão de Pessoas",
@@ -1198,17 +1199,20 @@
     {
       "grupo": "Gestão de Pessoas",
       "rotulo": "Medidas Disciplinares",
-      "caminho": "/medidas-disciplinares"
+      "caminho": "/medidas-disciplinares",
+      "so_admin": true
     },
     {
       "grupo": "Gestão de Pessoas",
       "rotulo": "Reincidência (Analytics)",
-      "caminho": "/medidas-disciplinares/analytics"
+      "caminho": "/medidas-disciplinares/analytics",
+      "so_admin": true
     },
     {
       "grupo": "Gestão de Pessoas",
       "rotulo": "Movimentações",
-      "caminho": "/movimentacoes"
+      "caminho": "/movimentacoes",
+      "so_admin": true
     },
     {
       "grupo": "Gestão de Pessoas",
@@ -1218,7 +1222,8 @@
     {
       "grupo": "Gestão de Pessoas",
       "rotulo": "Sindicatos",
-      "caminho": "/sindicatos"
+      "caminho": "/sindicatos",
+      "so_admin": true
     },
     {
       "grupo": "Gestão de Pessoas",
@@ -1239,27 +1244,32 @@
     {
       "grupo": "Tempo & Ausências",
       "rotulo": "Horas Extras",
-      "caminho": "/horas-extras"
+      "caminho": "/horas-extras",
+      "so_admin": true
     },
     {
       "grupo": "Tempo & Ausências",
       "rotulo": "Jornadas",
-      "caminho": "/jornadas"
+      "caminho": "/jornadas",
+      "so_admin": true
     },
     {
       "grupo": "Tempo & Ausências",
       "rotulo": "Escalas",
-      "caminho": "/escalas"
+      "caminho": "/escalas",
+      "so_admin": true
     },
     {
       "grupo": "Tempo & Ausências",
       "rotulo": "Banco de Horas",
-      "caminho": "/banco-horas"
+      "caminho": "/banco-horas",
+      "so_admin": true
     },
     {
       "grupo": "Tempo & Ausências",
       "rotulo": "Turnos & Escalas",
-      "caminho": "/turnos"
+      "caminho": "/turnos",
+      "so_admin": true
     },
     {
       "grupo": "Tempo & Ausências",
@@ -1279,7 +1289,8 @@
     {
       "grupo": "Tempo & Ausências",
       "rotulo": "Feriados",
-      "caminho": "/feriados"
+      "caminho": "/feriados",
+      "so_admin": true
     },
     {
       "grupo": "Tempo & Ausências",
@@ -1300,12 +1311,14 @@
     {
       "grupo": "Remuneração",
       "rotulo": "Descontos & Consignados",
-      "caminho": "/descontos"
+      "caminho": "/descontos",
+      "so_admin": true
     },
     {
       "grupo": "Remuneração",
       "rotulo": "Despesas",
-      "caminho": "/despesas"
+      "caminho": "/despesas",
+      "so_admin": true
     },
     {
       "grupo": "Remuneração",
@@ -1325,7 +1338,8 @@
     {
       "grupo": "Remuneração",
       "rotulo": "Holerites",
-      "caminho": "/holerites"
+      "caminho": "/holerites",
+      "so_admin": true
     },
     {
       "grupo": "Remuneração",
@@ -1350,27 +1364,32 @@
     {
       "grupo": "Remuneração",
       "rotulo": "Convênios",
-      "caminho": "/convenios"
+      "caminho": "/convenios",
+      "so_admin": true
     },
     {
       "grupo": "Remuneração",
       "rotulo": "Vales",
-      "caminho": "/vales"
+      "caminho": "/vales",
+      "so_admin": true
     },
     {
       "grupo": "Remuneração",
       "rotulo": "Planos de Saúde",
-      "caminho": "/planos-saude"
+      "caminho": "/planos-saude",
+      "so_admin": true
     },
     {
       "grupo": "Remuneração",
       "rotulo": "Seguros de Vida",
-      "caminho": "/seguros-vida"
+      "caminho": "/seguros-vida",
+      "so_admin": true
     },
     {
       "grupo": "Remuneração",
       "rotulo": "Pensões",
-      "caminho": "/pensoes"
+      "caminho": "/pensoes",
+      "so_admin": true
     },
     {
       "grupo": "Estrutura",
@@ -1437,7 +1456,8 @@
     {
       "grupo": "Documentos & Compliance",
       "rotulo": "Governança de Dados",
-      "caminho": "/governanca-dados"
+      "caminho": "/governanca-dados",
+      "so_admin": true
     },
     {
       "grupo": "Documentos & Compliance",
@@ -1517,17 +1537,20 @@
     {
       "grupo": "SST / Saúde Ocupacional",
       "rotulo": "Exames",
-      "caminho": "/exames"
+      "caminho": "/exames",
+      "so_admin": true
     },
     {
       "grupo": "Administração",
       "rotulo": "Relatórios",
-      "caminho": "/relatorios"
+      "caminho": "/relatorios",
+      "so_admin": true
     },
     {
       "grupo": "Administração",
       "rotulo": "Workflows",
-      "caminho": "/workflows"
+      "caminho": "/workflows",
+      "so_admin": true
     },
     {
       "grupo": "Administração",
@@ -1547,7 +1570,8 @@
     {
       "grupo": "Administração",
       "rotulo": "Comunicação",
-      "caminho": "/comunicacao-interna"
+      "caminho": "/comunicacao-interna",
+      "so_admin": true
     },
     {
       "grupo": "Administração",
@@ -1580,7 +1604,8 @@
     {
       "grupo": "Administração",
       "rotulo": "Integrações",
-      "caminho": "/integracoes"
+      "caminho": "/integracoes",
+      "so_admin": true
     },
     {
       "grupo": "Administração",
@@ -2520,14 +2545,15 @@
           "rotulo": "Telemetria"
         }
       ],
-      "arquivos_lidos": 8,
+      "arquivos_lidos": 9,
       "hooks": [],
       "buckets": [],
       "edges": [],
-      "rpcs": [],
-      "tabelas": [
-        "query_telemetry"
+      "rpcs": [
+        "dp_telemetria_listar",
+        "dp_telemetria_purgar"
       ],
+      "tabelas": [],
       "imports_quebrados": []
     },
     {
@@ -2689,6 +2715,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -3258,6 +3285,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -3765,6 +3793,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -4158,6 +4187,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -4520,6 +4550,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -4905,6 +4936,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -5193,6 +5225,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -5523,6 +5556,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -6118,6 +6152,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -6490,6 +6525,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -6775,6 +6811,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -7083,6 +7120,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -7389,6 +7427,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -7793,6 +7832,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -8078,6 +8118,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -8779,6 +8820,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -9200,6 +9242,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -9473,6 +9516,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -9585,7 +9629,7 @@
         "/empresas/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 114,
+      "arquivos_lidos": 115,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9696,6 +9740,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -9967,6 +10012,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -10252,6 +10298,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -10653,6 +10700,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -10939,6 +10987,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -11376,6 +11425,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -11708,6 +11758,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -12063,6 +12114,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -13321,7 +13373,7 @@
           "rotulo": "LGPD"
         }
       ],
-      "arquivos_lidos": 174,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13423,6 +13475,8 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "admin_list_pii_access",
+        "admin_list_profiles",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
@@ -13449,6 +13503,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -13588,6 +13643,7 @@
         "trilhas_cursos",
         "turnos",
         "v_colaboradores_pii_projetada",
+        "v_pii_access_suspeitos",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -13810,6 +13866,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -14225,6 +14282,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -14510,6 +14568,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -14674,7 +14733,7 @@
         "/avaliacao/ninebox-preview"
       ],
       "menu": [],
-      "arquivos_lidos": 22,
+      "arquivos_lidos": 23,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14692,6 +14751,7 @@
         "listar_historico_feedback",
         "log_frontend_error",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "validar_potencial_avaliacao"
       ],
@@ -14951,6 +15011,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -15564,6 +15625,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -15795,7 +15857,8 @@
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix"
+        "sincronizar-bitrix",
+        "webpush-key"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -15949,6 +16012,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -16364,6 +16428,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -16610,7 +16675,7 @@
           "rotulo": "Ponto"
         }
       ],
-      "arquivos_lidos": 234,
+      "arquivos_lidos": 236,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16777,6 +16842,7 @@
         "next_cnab_sequencial",
         "notificar_divergencias_afdt",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "processar_ajuste_aprovado",
         "reconciliar_afdt",
@@ -16784,6 +16850,7 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "revogar_espelho_ponto",
         "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
@@ -16899,7 +16966,9 @@
         "plano_contas",
         "planos_saude",
         "ponto_auditoria",
+        "ponto_espelhos_assinados",
         "ponto_espelhos_papel",
+        "ponto_espelhos_revogacoes",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -17059,6 +17128,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -17310,6 +17380,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -17604,6 +17675,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -17869,6 +17941,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -18121,6 +18194,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -18542,6 +18616,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -18931,6 +19006,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -19251,6 +19327,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -19670,6 +19747,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -19963,6 +20041,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -20270,6 +20349,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -20653,6 +20733,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",
@@ -21057,6 +21138,7 @@
         "medida_responder_contestacao",
         "next_cnab_sequencial",
         "pode_aprovar_colaborador",
+        "pode_aprovar_colaboradores",
         "pode_gerir_avaliacoes",
         "record_pii_access",
         "registrar_auditoria",

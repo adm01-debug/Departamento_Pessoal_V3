@@ -35,7 +35,7 @@ function proibir(nome: string): never {
   throw new Error(`caminho de escrita na trilha de auditoria: ${nome}`);
 }
 
-vi.mock('@/integrations/supabase/client.base', () => ({
+vi.mock('@/integrations/supabase/client', () => ({
   supabase: {
     from: mockFrom,
     rpc: () => proibir('rpc'),

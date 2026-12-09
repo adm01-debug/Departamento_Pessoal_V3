@@ -3,14 +3,14 @@
  * `public.dp_slow_queries`, declaradas em `types.ts` e sem nenhum consumidor
  * até aqui.
  *
- * CLIENTE: `client.base` (PostgREST direto), não o bridge. As duas views não
- * estão na `TABLE_ALLOWLIST` do `external-db-bridge`
- * (supabase/functions/external-db-bridge/tableCatalog.ts), então a chamada
- * roteada seria recusada com TABLE_DENIED. A leitura direta é segura porque
- * ambas são `security_invoker = true` sobre catálogo do Postgres e
+ * CLIENTE: o do bridge (`@/integrations/supabase/client`). As duas views
+ * entram na `TABLE_ALLOWLIST` do `external-db-bridge`
+ * (supabase/functions/external-db-bridge/tableCatalog.ts) como leitura: ambas
+ * são `security_invoker = true` sobre catálogo do Postgres e
  * `pg_stat_statements` — o recorte é do próprio papel do chamador, não há
  * dado de empresa envolvido, e `authenticated` tem apenas SELECT
- * (20260912141000:739-741).
+ * (20260912141000:739-741). Não usa `client.base`: o gate E-077 proíbe
+ * PostgREST cru fora da allowlist.
  *
  * `dp_slow_queries` lista queries com média > 100ms; o texto é recortado em
  * 200 caracteres pela própria view, então não há como vazar literal de valor
@@ -19,7 +19,7 @@
  */
 import { useMemo } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client.base';
+import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { safeErrorMessage } from '@/utils/safeError';
 import { efeitoRlsAutoEnable, ordenarAdvisors, type LinhaAdvisor } from '@/schemas/manutencaoObservabilidade';

@@ -48,6 +48,11 @@ export const TABLE_ALLOWLIST = new Set<string>([
   // (dp_mcp_config_chave_sensivel) e exige papel admin|rh|auditoria.
   // A tabela base dp_mcp_config fica FORA do catalogo e na TABLE_DENYLIST.
   "dp_mcp_config_safe",
+  // Observabilidade e trilha unificada (tela /admin/manutencao-observabilidade):
+  // views somente leitura, security_invoker = true. A trilha herda a RLS das 8
+  // tabelas de auditoria de origem; advisors/slow queries leem catalogo e
+  // pg_stat_statements sem dado de empresa.
+  "dp_security_advisors", "dp_slow_queries", "v_audit_events_unified",
   "empresas", "emprestimos_consignados", "epis", "epis_entregas",
   "epis_fichas", "epis_fichas_assinaturas", "epis_fichas_itens", "escalas", "escalas_trabalho",
   "esocial_eventos", "esocial_lotes", "esocial_transmissao_logs", "etnias", "eventos_variaveis",

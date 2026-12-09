@@ -18,14 +18,16 @@
  * ║ aparecer.                                                                ║
  * ╚══════════════════════════════════════════════════════════════════════════╝
  *
- * CLIENTE: `client.base`. A view não está na `TABLE_ALLOWLIST` do bridge, e o
- * recorte por empresa continua valendo: `security_invoker` aplica a RLS de
- * cada tabela de origem ao usuário logado (em `auditoria`, por exemplo, a
- * policy `tenant_auditoria_select` limita às empresas dele).
+ * CLIENTE: o do bridge (`@/integrations/supabase/client`). A view entra na
+ * `TABLE_ALLOWLIST` do bridge só para leitura, e o recorte por empresa
+ * continua valendo: `security_invoker` aplica a RLS de cada tabela de origem
+ * ao usuário logado (em `auditoria`, por exemplo, a policy
+ * `tenant_auditoria_select` limita às empresas dele). Não usa `client.base`:
+ * o gate E-077 proíbe PostgREST cru fora da allowlist.
  */
 import { useCallback, useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { supabase } from '@/integrations/supabase/client.base';
+import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks/useAuth';
 import { safeErrorMessage } from '@/utils/safeError';
 import {
