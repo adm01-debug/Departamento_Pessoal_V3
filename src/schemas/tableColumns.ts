@@ -3143,6 +3143,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'id',
     'periodo_fim',
     'periodo_inicio',
+    'revogado_em',
     'saldo_banco_horas_periodo',
     'status_assinatura',
     'total_batidas',
