@@ -71,4 +71,3 @@ export async function decidirSolicitacaoAjuste(
     if (applyError) throw applyError;
   }
 }
-

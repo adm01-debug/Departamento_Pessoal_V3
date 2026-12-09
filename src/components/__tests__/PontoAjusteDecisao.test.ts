@@ -8,17 +8,10 @@
  * realinhada entraria em duplicidade.
  */
 import { describe, it, expect, vi } from 'vitest';
-import {
-  AjusteJaDecididoError,
-  decidirSolicitacaoAjuste,
-} from '../ponto/decisaoAjuste';
+import { AjusteJaDecididoError, decidirSolicitacaoAjuste } from '../ponto/decisaoAjuste';
 
 /** Cliente falso: registra a cadeia e devolve o que o banco devolveria. */
-function clienteFalso(opcoes: {
-  linhasAtualizadas?: Array<{ id: string }>;
-  erroUpdate?: unknown;
-  erroRpc?: unknown;
-}) {
+function clienteFalso(opcoes: { linhasAtualizadas?: Array<{ id: string }>; erroUpdate?: unknown; erroRpc?: unknown }) {
   const registro = {
     tabela: '',
     payload: null as Record<string, unknown> | null,
