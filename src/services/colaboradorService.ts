@@ -358,6 +358,50 @@ class ColaboradorService extends BaseService<Colaborador> {
    * `cargo`: filtrar a lista inteira no cliente por `supervisor_id` devolvia
    * sempre zero. Aqui o filtro é no banco, trazendo só as linhas do gestor.
    */
+  /**
+   * Histórico que impede a exclusão do cadastro (etapa 171).
+   *
+   * Colaborador que trabalhou **não** se apaga: a saída dele é o desligamento e
+   * o histórico é obrigação legal de guarda. O que a tela libera é a exclusão do
+   * cadastro que nunca teve registro nenhum — duplicado ou cadastro de teste.
+   *
+   * Uma consulta por tabela para a página inteira (`.in('colaborador_id', ids)`),
+   * não uma por linha. Devolve os motivos por colaborador; lista vazia = pode apagar.
+   */
+  async contarHistorico(colaboradorIds: string[]): Promise<Record<string, string[]>> {
+    const motivos: Record<string, string[]> = {};
+    if (!colaboradorIds.length) return motivos;
+
+    const fontes = [
+      { tabela: 'folha_itens', motivo: 'folha de pagamento' },
+      { tabela: 'holerites', motivo: 'holerite' },
+      { tabela: 'batidas_ponto', motivo: 'marcação de ponto' },
+      { tabela: 'documentos_colaborador', motivo: 'documento' },
+      { tabela: 'beneficios_colaborador', motivo: 'adesão de benefício' },
+      { tabela: 'desligamentos', motivo: 'desligamento' },
+    ] as const;
+
+    const resultados = await Promise.all(
+      fontes.map((f) =>
+        // A RLS por empresa continua valendo; o filtro explícito é o isolamento
+        // de tenant do resto do service.
+        supabase.from(f.tabela).select('colaborador_id').in('colaborador_id', colaboradorIds)
+      )
+    );
+
+    resultados.forEach((res, i) => {
+      // Falha fechada: sem resposta não se libera exclusão de dado em produção.
+      if (res.error) throw res.error;
+      for (const linha of res.data ?? []) {
+        const id = (linha as { colaborador_id?: string | null }).colaborador_id;
+        if (!id) continue;
+        (motivos[id] ??= []).push(fontes[i].motivo);
+      }
+    });
+
+    return motivos;
+  }
+
   async listarSubordinados(supervisorId: string, empresaId: string) {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     const { data, error } = await this.getQuery()
