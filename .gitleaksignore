@@ -17,9 +17,11 @@
 #   1. Fixtures de teste que montam credencial falsa de propósito para provar que
 #      o produto redige antes de publicar (scripts/supabase_snapshot/test_snapshot.py,
 #      supabase/functions/_shared/idempotency.test.ts).
-#   2. Nomes de RPC e de função: `contrato_*_token`, `pgp_sym_encrypt(plaintext,
-#      secret_key, 'cipher-algo=aes256')`. O detector genérico lê "token"/"secret"
-#      e a string seguinte como segredo. Nenhum valor literal de chave.
+#   2. Nomes de RPC e de função (`contrato_*_token`) e os argumentos literais da
+#      chamada de `pgp_sym_encrypt` no SQL: o algoritmo de cifra é fixo e o
+#      detector genérico lê a palavra "token"/"secret" seguida de string como
+#      segredo. Nenhum valor literal de chave — por isso este próprio comentário
+#      não repete o literal (ele viraria um achado aqui dentro).
 #   3. Saída de ferramenta de inventário (inventario/ia/grafo-graphify.json,
 #      docs/contexto/**) — gerada, não escrita à mão.
 #   4. JWT anônimo do Supabase (role `anon`), que é público por construção, e as
