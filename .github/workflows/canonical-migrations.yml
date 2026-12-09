@@ -348,7 +348,8 @@ jobs:
           #    sidecar reprova de proposito (fail-closed): regularizar o
           #    historico e decisao do dono, nao da migration.
           # LOTE 6 (28/11/2026): férias e Regras de Ponto.
-          #  - 20261128120000 (férias): o catálogo do canônico tem DOIS CHECKs
+          #  - 20261201143000 (férias; antes citada aqui como 20261128120000, arquivo que
+          #    nunca existiu no repo): o catálogo do canônico tem DOIS CHECKs
           #    de status em public.ferias — o estreito ferias_status_check
           #    (programada|aprovada|em_gozo|concluida|cancelada) e o largo
           #    chk_ferias_status (10 grafias). A interseção vale e NÃO tem
@@ -473,7 +474,6 @@ jobs:
                       20261203280000_admissao_tokens_hash_uso_unico.sql \
                       20261203290000_whatsapp_config_api_key_cifrada.sql \
                       20261201143000_ferias_status_ciclo_de_vida_coerente.sql \
-                      20261128120000_ferias_status_ciclo_de_vida.sql \
                       20261128130000_ponto_compliance_usa_config.sql \
                       20261128140000_folha_automatica_parametros.sql \
                       20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql \
@@ -484,7 +484,25 @@ jobs:
                       20261124090000_pagar_desligamento_etapa_concluido.sql \
                       20261204090000_admin_remove_user_role.sql \
                       20261205090000_pdi_progresso.sql \
-                      20261205091000_medida_ciencia_ip_do_gateway.sql
+                      20261205091000_medida_ciencia_ip_do_gateway.sql \
+                      20260912141000_versiona_orfas_dp_tabelas_views.sql \
+                      20260912195000_p1_scoped_audit_trail.sql \
+                      20261013130000_fix_broken_cron_jobs.sql \
+                      20261013152000_onda4b_vinculo_documentos_lgpd_crypto.sql \
+                      20261126085900_storage_buckets_do_sistema.sql \
+                      20261129140000_fecha_escalada_role_display_lockout.sql \
+                      20261203200500_versiona_colunas_orfas.sql \
+                      20261209200000_versiona_funcoes_orfas.sql \
+                      20261209200100_versiona_mcp_query_sql.sql \
+                      20261209210000_dp_autorizacao_por_papel.sql \
+                      20261209220000_revoke_truncate_anon_authenticated.sql \
+                      20261209230000_dp_mcp_config_segredo_no_vault.sql \
+                      20261209235000_dp_governanca_dados_escrita_dpo.sql \
+                      20261210003000_dp_mcp_config_view_segura.sql \
+                      20261210010000_rls_dropa_policies_legadas_sem_escopo.sql \
+                      20261210020000_drop_indices_duplicados_de_unique.sql \
+                      20261210030000_grant_authenticated_policy_sem_privilegio.sql \
+                      20261210040000_telemetria_rpc_admin.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
