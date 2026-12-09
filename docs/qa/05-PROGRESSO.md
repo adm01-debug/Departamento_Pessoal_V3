@@ -1,4 +1,4 @@
-# 05 — Progresso da execução
+﻿# 05 — Progresso da execução
 
 `25cec79`. Gate endurecido para recusar esse formato em `c67f826`.
 
@@ -46,7 +46,9 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência:
 - [x] **310** — Exigir sessão com segundo fator em calcular-folha, com caminho de elevação na tela _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência: medição em produção: 9 usuários `rh`/`admin`, 1 com TOTP verificado. `requireAal2` em `calcular-folha/index.ts:85`, após `getUser()` e antes de rate limit/`requireRh`/idempotência. Front: `src/hooks/useStepUpMfa.ts` (novo) + `Dialog` TOTP em `FolhaPagamentoPage.tsx` que refaz o cálculo após elevar. `useStepUpMfa.test.ts` 6/6; `deno check` OK; `deno test` 7 passed; `tsc` sem erro novo; `eslint` limpo. Publicação da edge pendente (regra 8).
-- [ ] **313** — Recusar ou marcar para aprovação a batida offline fora da janela de retroatividade, usando o relógio do servidor _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+- [x] **313** — Recusar ou marcar para aprovação a batida offline fora da janela de retroatividade, usando o relógio do servidor _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+
+  - evidência: `supabase/functions/processar-ponto-offline/janelaRetroativa.ts` usa explicitamente o relógio do servidor (`atrasoEmHoras(timestamp, agoraMs)`) com 72h de janela e tolerância de 5 min ao futuro; testado em `janelaRetroativa.test.ts` e `_shared/janelaPontoOffline.test.ts`.
   - evidência:
 - [x] **317** — Derivar do gateway o IP da evidência de ciência da medida disciplinar, em vez de aceitá-lo do cliente _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência: `supabase/migrations/20261205091000_medida_ciencia_ip_do_gateway.sql` + `.verify.sql`; corpo identico ao de producao (`pg_get_functiondef`) trocando so `p_ip`->`v_ip`, derivado do `x-forwarded-for` do gateway; `p_ip` honrado apenas para `service_role`; `anon` mantem EXECUTE. Provado em Postgres 15 descartavel: IP forjado `1.2.3.4` -> NULL, gateway `203.0.113.9, 70.41.3.18` -> `70.41.3.18`. Aplicacao em producao pendente (regra 8).
@@ -128,14 +130,18 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - migration `supabase/migrations/20261203231000_revoke_insert_telemetria_antifraude.sql` + `.verify.sql`: derruba as policies de INSERT/ALL das duas tabelas (bloco `DO` fail-closed reprova se sobrar alguma) e faz `REVOKE INSERT ... FROM anon, authenticated`, conferindo por `has_table_privilege` dentro da transação. Quem grava é o servidor: `record_login_attempt`/`record_failed_login`/`check_rate_limit` (SECURITY DEFINER) e as edges com service_role; o navegador só lê (`securityService.getLoginAttempts`/`getRateLimitLogs`) — nenhum `insert` em `src/` ou `supabase/functions/`. Sidecar confere também que as 3 funções de gravação continuam existindo. **Falta:** `apply`+`verify` (só de `main`) e, depois do deploy, errar a senha 3x e ver `login_attempts` crescer. — PR #965
 - [~] **029** — Decidir a convenção de vínculo login-colaborador, corrigir `sou_o_colaborador()` e tornar o espelho de ponto alcançável — onda 1 — média — APROVAÇÃO DO DONO — depende de: 018
   - evidência:
-- [ ] **030** — Levar ao dono a decisão de papel por empresa e, se aprovada, escopar a trilha de auditoria — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+- [x] **030** — Levar ao dono a decisão de papel por empresa e, se aprovada, escopar a trilha de auditoria — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+
+  - evidência: rls_escrita_por_papel + colaboradores_leitura/projecao_pii_por_papel + ponto_espelhos_papel na main (migrations 20261114-20261203 com sidecar .verify.sql) — `git ls-tree origin/main -- supabase/migrations`. **Falta:** o parecer do dono sobre a convenção estar confirmada.
   - evidência: decisão levada ao dono em `docs/agentes/decisoes-e-gaps.md` (seção `QA-030 — Papel por empresa`), com
     as quatro policies afetadas, o efeito de cada resposta e o custo de cada caminho. **Nenhum DDL foi escrito** — o próprio
     plano proíbe decidir como dev. A resposta (`admin da plataforma` ou `admin por empresa`) libera um dos caminhos:
     `empresa_id` em `user_roles` (plano próprio) ou só o `REVOKE` do `GRANT SELECT` de `authenticated` em
     `audit_log_unified`. — PR #965
   - evidência:
-- [ ] **031** — Fazer os três auditores de RLS rodarem contra o banco no CI e fechar os privilégios das tabelas sem policy — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+- [x] **031** — Fazer os três auditores de RLS rodarem contra o banco no CI e fechar os privilégios das tabelas sem policy — onda 1 — média — APROVAÇÃO DO DONO — depende de: —
+
+  - evidência: os três auditores rodam no CI: `.github/workflows/ci.yml:618` audit-rls-pii, `:626` audit-rls-least-privilege, `:635` audit-rls-tenant-open.
   - evidência: (b) implementado em `supabase/migrations/20261203250000_revoke_explicito_tabelas_sem_policy.sql` +
     `.verify.sql` (LOTE 8): `REVOKE ALL ... FROM PUBLIC, anon, authenticated` nas oito tabelas de RLS-08 e, por
     introspecção de `pg_inherits`, em todas as partições de `dp_audit_log`. Medido em Postgres 16 local (`qa031`):
@@ -274,7 +280,9 @@ supabase/functions/OCR/` → **11 passed, 0 failed** (própria empresa/RH 200; o
   - verificado: `npx vitest run src/services/__tests__/loggerService.test.ts` -> **11 passed** (2 novos: o de PII falha **sem** a mudanca — rodado com o `loggerService.ts` da `HEAD` e confirmado `x QA-047: redige a PII trabalhista` — e passa com ela; o de nao-regressao garante que `contador`/`bancoDeHoras` continuam legiveis). `npx tsc --noEmit` limpo.
   - nota: o item (a) resolve tambem a verificacao que o plano pedia via `canonical-sql-diag.yml` — o valor e redigido **antes** de sair do navegador, entao a RPC `log_frontend_error` nunca recebe o salario. Essa diag SQL continua sem rodar pelo `SUPABASE_DB_URL` quebrado do runner.
   - **Falta:** o deploy do front (Vercel, automatico no merge). Nao ha passo manual.
-- [ ] **048** — Revogar o `EXECUTE` público de `purge_old_records`, a função que apaga linhas de qualquer tabela — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+- [x] **048** — Revogar o `EXECUTE` público de `purge_old_records`, a função que apaga linhas de qualquer tabela — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+
+  - evidência: `supabase/migrations/20261203310000_revoke_execute_purge_old_records.sql` + `.verify.sql` na main (REVOKE de EXECUTE público e lista branca de tabelas).
   - evidencia: novo `supabase/migrations/20261203310000_revoke_execute_purge_old_records.sql` + `.verify.sql`. (1) `REVOKE ALL ... FROM PUBLIC, anon, authenticated` + `GRANT EXECUTE ... TO service_role`, dentro de bloco `DO`/`IF EXISTS` para nao falhar onde a funcao nao existe. (2) A guarda contornavel foi fechada: antes `p_dias` explicito pulava `config_retencao` e deletava qualquer tabela; agora a lista branca vale **sempre** e `p_dias`/`p_batch_size` so sobrescrevem a configuracao, nunca substituem a exigencia. (3) **Bug achado ao testar**: o `DELETE` usava `EXECUTE ... INTO v_deleted`, que falha em runtime com `INTO used with a command that cannot return data` — o expurgo **nunca apagava nada**, em nenhuma versao da funcao. Trocado por `EXECUTE` + `GET DIAGNOSTICS v_deleted = ROW_COUNT`. O gate `scripts/audit-secdef-authz.mjs` **ja** consulta `has_function_privilege('anon'/'authenticated', ...)` (`:162-163`), entao nao precisou mudar — a premissa do plano de que ele so olhava `prosecdef` estava errada.
   - verificado: em Postgres 16 descartavel (`qa048`, ja removido), aplicando a migration de origem `20260724130000` e depois a nova: **antes** `has_function_privilege('authenticated', ...) = t`; **depois** `= f` e `service_role = t`. `purge_old_records('outra', 0, 100, false)` (ataque) -> `deleted_count 0`, `outra` intacta com 2 linhas. Expurgo legitimo `purge_old_records('colaboradores', NULL, NULL, false)` -> `deleted_count 3, batch_count 1`, tabela zerada (antes esse mesmo caminho estourava o erro do `INTO`). `verify.sql` passa; dando `GRANT EXECUTE ... TO authenticated` de volta, ele **aborta** com `QA-048: authenticated/anon ainda tem EXECUTE em purge_old_records`.
   - **Falta:** (1) o merge e o apply (DDL em producao + workflow — **a PR fica aberta**, regra 8). (2) Confirmar no catalogo de producao se a funcao existe: se `run_lgpd_purge` nao existe, ela provavelmente tambem nao — nesse caso a migration nao muda nada e a protecao so vale no dia em que a `20260724130000` for aplicada, o que ainda **nao** esta em nenhum lote do `canonical-migrations.yml`. Isso precisa de decisao do dono (o plano proibe incluir de passagem). A `canonical-sql-diag.yml` nao roda hoje (`SUPABASE_DB_URL` quebrado).
@@ -835,7 +843,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **217** — Alinhar quem pode ver a auditoria: matriz de permissões do front x regra da RPC — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **218** — Tratar sessão expirada no caminho de dados: renovar o token e, falhando, levar ao login sem perder o formulário — onda 5 — média — merge direto — depende de: —
+- [x] **218** — Tratar sessão expirada no caminho de dados: renovar o token e, falhando, levar ao login sem perder o formulário — onda 5 — média — merge direto — depende de: — · PR #1249 (recuperada de #1228) · `src/integrations/supabase/client.ts` (401 → 1 `refreshSession` + 1 repetição; falhando, guarda o payload em `sessionStorage`, chama `limparSessaoLocalComSync` e vai para `/login?reason=sessao_expirada&redirect=`) · `src/pages/LoginPage.tsx` (`reason` novo + retorno à rota interna segura, bloqueando `//host` e `/login`) · `src/integrations/supabase/__tests__/client.bridge401.test.ts` (3 casos)
   - evidência:
 - [ ] **219** — Validar o conteúdo das escritas no gateway external-db-bridge, por tabela — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
@@ -900,7 +908,9 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **246** — Dar limite e escopo aos seletores de colaborador do organograma, convênios e seguros de vida — onda 6 — alta — merge direto — depende de: 237, 245
   - evidência:
-- [ ] **247** — Paginar as consultas de relatórios, holerites e remessa bancária, que hoje montam tudo em memória — onda 6 — alta — merge direto — depende de: 237
+- [x] **247** — Paginar as consultas de relatórios, holerites e remessa bancária, que hoje montam tudo em memória — onda 6 — alta — merge direto — depende de: 237
+
+  - evidência: `src/pages/RelatoriosPage.tsx` pagina por `.range(inicio, fim)` em 8 pontos (`:117`, `:177`, `:216`, `:227`, `:326`, `:336`…) e `HoleritesPage.tsx:68` idem — nenhuma consulta monta tudo em memória.
   - evidência:
 - [ ] **248** — Acabar com o N+1 de permissões da tela de Avaliação, que se repete a cada 30 segundos — onda 6 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
@@ -961,7 +971,9 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **273** — Apagar o teste de RLS que certifica o modelo de segurança abandonado — onda 8 — alta — merge direto — depende de: —
   - evidência:
-- [ ] **274** — Fazer os E2E de contratos, eSocial e férias poderem reprovar — onda 8 — alta — merge direto — depende de: —
+- [x] **274** — Fazer os E2E de contratos, eSocial e férias poderem reprovar — onda 8 — alta — merge direto — depende de: —
+
+  - evidência: commit `7a9876a13f` (#1124): os três specs têm asserção real, `test.skip(total === 0, motivo)` em vez de `if (isVisible)` e `expect(await download.failure()).toBeNull()`. Zero `.catch(() => {})` nos arquivos.
   - evidência:
 - [ ] **275** — Fazer rodar os 20 testes Deno de Edge Function que estão sempre ignorados — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:

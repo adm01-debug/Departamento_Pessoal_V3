@@ -74,14 +74,17 @@ vi.mock('@/components/ui/confirm-dialog', () => ({
   ConfirmDialog: ({
     trigger,
     titulo,
+    descricao,
     onConfirm,
   }: {
     trigger?: ReactNode;
     titulo?: string;
+    descricao?: ReactNode;
     onConfirm?: () => void | Promise<void>;
   }) => (
     <div>
       {trigger}
+      <p>{descricao}</p>
       <button type="button" onClick={() => void onConfirm?.()}>
         {`confirmar:${titulo}`}
       </button>
@@ -116,7 +119,7 @@ describe('BeneficiosPage — ações por linha (etapa 170)', () => {
     vi.clearAllMocks();
   });
 
-  it('plano com adesão inativa pelo interruptor e não oferece exclusão', async () => {
+  it('plano com adesão inativa pelo interruptor e a lixeira inativa avisando quantos recebem', async () => {
     vi.mocked(useQuery).mockReturnValue({
       data: [plano({ beneficios_colaboradores: [{ count: 3 }] })],
       isLoading: false,
@@ -124,8 +127,28 @@ describe('BeneficiosPage — ações por linha (etapa 170)', () => {
     await abrirGestao();
 
     expect(screen.queryByRole('button', { name: /Excluir Vale Transporte/i })).not.toBeInTheDocument();
+    expect(screen.getByTestId('acao-remover-b-1')).toHaveAttribute('aria-label', 'Inativar Vale Transporte');
 
-    await userEvent.click(screen.getByRole('button', { name: /Inativar Vale Transporte/i }));
+    expect(await screen.findByText(/3 colaborador\(es\) recebem este benefício/i)).toBeInTheDocument();
+
+    await userEvent.click(screen.getByRole('button', { name: 'confirmar:Inativar Vale Transporte?' }));
+
+    expect(beneficioService.atualizar).toHaveBeenCalledWith('b-1', { ativo: false }, MOCK_EMPRESA_ID);
+    expect(beneficioService.excluir).not.toHaveBeenCalled();
+  });
+
+  it('interruptor da linha continua inativando direto, sem diálogo', async () => {
+    vi.mocked(useQuery).mockReturnValue({
+      data: [plano({ beneficios_colaboradores: [{ count: 3 }] })],
+      isLoading: false,
+    } as never);
+    await abrirGestao();
+
+    // O interruptor (sem testid) é o único botão "Inativar ..." fora da lixeira.
+    const interruptor = screen
+      .getAllByRole('button', { name: /Inativar Vale Transporte/i })
+      .find((b) => b.getAttribute('data-testid') === null);
+    await userEvent.click(interruptor!);
 
     expect(beneficioService.atualizar).toHaveBeenCalledWith('b-1', { ativo: false }, MOCK_EMPRESA_ID);
   });

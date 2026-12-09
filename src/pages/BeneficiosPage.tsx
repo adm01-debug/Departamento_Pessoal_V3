@@ -226,27 +226,32 @@ export default function BeneficiosPage() {
                               >
                                 <Power className="h-4 w-4 text-muted-foreground group-hover:text-primary" />
                               </Button>
-                              {adesoes === 0 && (
+                              {(adesoes === 0 || b.ativo) && (
                                 <ConfirmDialog
                                   trigger={
                                     <Button
                                       variant="ghost"
                                       size="icon"
-                                      aria-label={`Excluir ${b.nome}`}
+                                      aria-label={adesoes > 0 ? `Inativar ${b.nome}` : `Excluir ${b.nome}`}
                                       className="h-8 w-8 rounded-xl hover:bg-destructive/10 transition-colors"
-                                      title="Excluir"
+                                      title={adesoes > 0 ? 'Inativar' : 'Excluir'}
                                       data-testid={`acao-remover-${b.id}`}
                                     >
                                       <Trash2 className="h-4 w-4 text-muted-foreground group-hover:text-destructive" />
                                     </Button>
                                   }
-                                  titulo={`Excluir ${b.nome}?`}
-                                  descricao="Nenhum colaborador recebe este benefício. A exclusão é definitiva; se quiser manter o histórico, use Inativar."
-                                  textoConfirmar="Excluir"
-                                  reversivel={false}
-                                  pendente={excluir.isPending}
+                                  titulo={adesoes > 0 ? `Inativar ${b.nome}?` : `Excluir ${b.nome}?`}
+                                  descricao={
+                                    adesoes > 0
+                                      ? `${adesoes} colaborador(es) recebem este benefício. Para não apagar esse histórico, ele será inativado: para de entrar em novos cálculos e em novas adesões, e as adesões atuais continuam registradas.`
+                                      : 'Nenhum colaborador recebe este benefício. A exclusão é definitiva; se quiser manter o histórico, use Inativar.'
+                                  }
+                                  textoConfirmar={adesoes > 0 ? 'Inativar' : 'Excluir'}
+                                  reversivel={adesoes > 0}
+                                  pendente={adesoes > 0 ? alternarAtivo.isPending : excluir.isPending}
                                   onConfirm={async () => {
-                                    await excluir.mutateAsync(b.id);
+                                    if (adesoes > 0) await alternarAtivo.mutateAsync({ id: b.id, ativo: b.ativo });
+                                    else await excluir.mutateAsync(b.id);
                                   }}
                                 />
                               )}

@@ -98,9 +98,17 @@ export const despesaService = {
       )
       .eq('id', id)
       .eq('empresa_id', empresaId)
+      // Etapa 157: só uma despesa APROVADA pode ser marcada como paga — o
+      // filtro fica no banco, não só na tela. Sem isto, a tela aberta antes da
+      // rejeição ainda pagava o que já tinha sido recusado.
+      .eq('status', 'aprovado')
       .select()
       .maybeSingle();
     if (error) throw error;
+    if (!data)
+      throw new Error(
+        'Nada foi pago: a despesa não está mais aprovada (pode ter sido rejeitada ou já paga) ou você não tem permissão sobre ela.'
+      );
     return data;
   },
 
