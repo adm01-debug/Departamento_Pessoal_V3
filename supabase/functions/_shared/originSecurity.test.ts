@@ -45,21 +45,25 @@ Deno.test('CSRF usa igualdade de origin, não comparação por prefixo', async (
   assertEquals((await verifyCsrf(request('POST', undefined, { referer: malicious }))).ok, false);
 });
 
-Deno.test('CSRF exige origem em mutação e valida double-submit token', async () => {
+Deno.test('CSRF exige origem em mutação', async () => {
   assertEquals((await verifyCsrf(request('POST'))).ok, false);
   assertEquals((await verifyCsrf(request('GET'))).ok, true);
+});
 
-  const mismatch = request('POST', CANONICAL_ORIGIN, {
-    cookie: 'csrf_token=cookie-token',
-    'x-csrf-token': 'header-token',
-  });
-  assertEquals((await verifyCsrf(mismatch)).ok, false);
+// Regressão do incidente de 09/12/2026: a SPA da Vercel chama `*.supabase.co`
+// (origem diferente), então o cookie `csrf_token` — emitido na origem do app —
+// nunca acompanha a requisição. `src/lib/csrf.ts` manda o header em toda
+// chamada; com o par exigido fora do modo enforce, TODA leitura virava 403
+// "CSRF: token mismatch". Sem `CSRF_DOUBLE_SUBMIT=enforce` o header não é
+// comparado.
+Deno.test('CSRF sem enforce ignora header sem cookie (origem cruzada)', async () => {
+  Deno.env.delete('CSRF_DOUBLE_SUBMIT');
 
-  const matching = request('POST', CANONICAL_ORIGIN, {
-    cookie: 'csrf_token=shared-token',
-    'x-csrf-token': 'shared-token',
-  });
-  assertEquals((await verifyCsrf(matching)).ok, true);
+  const headerSemCookie = request('POST', CANONICAL_ORIGIN, { 'x-csrf-token': 'header-token' });
+  assertEquals((await verifyCsrf(headerSemCookie)).ok, true);
+
+  const cookieSemHeader = request('POST', CANONICAL_ORIGIN, { cookie: 'csrf_token=token-x' });
+  assertEquals((await verifyCsrf(cookieSemHeader)).ok, true);
 });
 
 Deno.test('rota de serviço (etapa 306) só abre com o segredo dedicado', () => {
