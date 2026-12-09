@@ -214,7 +214,8 @@ describe('bancoHorasService', () => {
     });
 
     it('exige empresa_id para isolamento de tenant', async () => {
-      await expect(bancoHorasService.getSaldoPorNatureza('colab-1', '')).rejects.toBeDefined();
+      const erro = await bancoHorasService.getSaldoPorNatureza('colab-1', '').catch((e: Error) => e);
+      expect((erro as Error).message).toBe('empresa_id obrigatório para isolamento de tenant');
     });
   });
 
