@@ -348,6 +348,10 @@ jobs:
           #    sidecar reprova de proposito (fail-closed): regularizar o
           #    historico e decisao do dono, nao da migration.
           # LOTE 6 (28/11/2026): férias e Regras de Ponto.
+          #  - A entrada 20261128120000 nao existe em supabase/migrations/: era
+          #    fantasma no laco e o `cp` abortava o lote inteiro (nenhuma
+          #    migration aplicava). Removida; o conteudo dela vive em
+          #    20261201143000_ferias_status_ciclo_de_vida_coerente.sql.
           #  - 20261128120000 (férias): o catálogo do canônico tem DOIS CHECKs
           #    de status em public.ferias — o estreito ferias_status_check
           #    (programada|aprovada|em_gozo|concluida|cancelada) e o largo
@@ -473,7 +477,6 @@ jobs:
                       20261203280000_admissao_tokens_hash_uso_unico.sql \
                       20261203290000_whatsapp_config_api_key_cifrada.sql \
                       20261201143000_ferias_status_ciclo_de_vida_coerente.sql \
-                      20261128120000_ferias_status_ciclo_de_vida.sql \
                       20261128130000_ponto_compliance_usa_config.sql \
                       20261128140000_folha_automatica_parametros.sql \
                       20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql \
@@ -484,7 +487,9 @@ jobs:
                       20261124090000_pagar_desligamento_etapa_concluido.sql \
                       20261204090000_admin_remove_user_role.sql \
                       20261205090000_pdi_progresso.sql \
-                      20261205091000_medida_ciencia_ip_do_gateway.sql
+                      20261205091000_medida_ciencia_ip_do_gateway.sql \
+                      20261207104000_fix_purge_old_records_row_count.sql \
+                      20261207105000_retencao_logs_ampliar_config.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
