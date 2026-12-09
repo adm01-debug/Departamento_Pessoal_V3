@@ -7,12 +7,15 @@ import type {
   MedidaDisciplinarInsert,
   MedidaDisciplinarRow,
   MedidaDisciplinarUpdate,
+  MedidaESocialEnfileiramento,
+  MedidaESocialEventoRow,
   MedidaIntegracaoRow,
   MedidaPdfResultado,
   MedidaWorkflowLogRow,
   SugestaoProximaMedida,
 } from '@/types/medidasDisciplinares';
 
+import { TIPOS_EVENTO_ESOCIAL_MEDIDA, lerResultadoEnfileiramento } from '@/schemas/medidasIntegracao';
 import { validateTablePayload } from '@/schemas/validate';
 /**
  * Serviço de Medidas Disciplinares (CLT).
@@ -243,5 +246,37 @@ export const medidasDisciplinaresService = {
     });
     if (error) throw error;
     return data;
+  },
+
+  // ============ Integração eSocial ============
+  /**
+   * Evento(s) eSocial desta medida. A ligação não é uma FK: a função do banco
+   * guarda o id da medida em `esocial_eventos.dados->>'medida_id'` e é por esse
+   * par (empresa + tipo + medida) que ela garante a idempotência.
+   */
+  async listarEventosESocial(medidaId: string, empresaId: string): Promise<MedidaESocialEventoRow[]> {
+    if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    const { data, error } = await supabase
+      .from('esocial_eventos')
+      .select('id, tipo_evento, status, competencia, protocolo, recibo, id_recibo, erros, data_envio, created_at')
+      .eq('empresa_id', empresaId)
+      .in('tipo_evento', TIPOS_EVENTO_ESOCIAL_MEDIDA)
+      .eq('dados->>medida_id', medidaId)
+      .order('created_at', { ascending: false })
+      .returns<MedidaESocialEventoRow[]>();
+    if (error) throw error;
+    return data ?? [];
+  },
+  /**
+   * Enfileira o evento eSocial da medida (S-2299 justa causa / S-2206 suspensão).
+   * Idempotente por medida: se o evento já existe, devolve `reused: true` sem
+   * criar outro — o trigger `trg_medida_esocial_on_aplicada` normalmente já o criou.
+   */
+  async enfileirarEventoESocial(medidaId: string): Promise<MedidaESocialEnfileiramento> {
+    const { data, error } = await supabase.rpc('enfileirar_esocial_medida_disciplinar', {
+      p_medida_id: medidaId,
+    });
+    if (error) throw error;
+    return lerResultadoEnfileiramento(data);
   },
 };

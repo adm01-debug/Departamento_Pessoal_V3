@@ -3,6 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { useAtualizarMedidaDisciplinar } from '@/hooks/useNovasTabelas';
 import type { MedidaDisciplinarComColaborador } from '@/types/medidasDisciplinares';
+import { motivoRecusaDiasSuspensao } from '@/schemas/medidasIntegracao';
 import { inicializarForm, formParaAtualizacao, podeEditarMedida } from './medidaEdicao';
 import { MedidaFormFields } from './MedidaFormFields';
 
@@ -28,7 +29,14 @@ function MedidaEditarDialogForm({ medida, colaboradores, open, onOpenChange }: M
   const atualizar = useAtualizarMedidaDisciplinar();
 
   const podeSalvar =
-    !!medida && podeEditarMedida(medida) && !!form.colaborador_id && !!form.data_ocorrencia && !!form.descricao;
+    !!medida &&
+    podeEditarMedida(medida) &&
+    !!form.colaborador_id &&
+    !!form.data_ocorrencia &&
+    !!form.descricao &&
+    // Art. 474 da CLT: corrigir o rascunho não pode reintroduzir suspensão
+    // acima do teto de 30 dias.
+    !motivoRecusaDiasSuspensao(form.tipo, form.dias_suspensao);
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>

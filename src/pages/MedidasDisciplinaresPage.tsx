@@ -13,11 +13,13 @@ import {
   MedidaContestacaoDialog,
   GerarLinkCienciaDialog,
   MedidaEditarDialog,
+  MedidaIntegracoesDialog,
   MedidaFormFields,
   initialForm,
   tipoLabels,
 } from '@/components/medidas-disciplinares';
 import type { MedidaDisciplinarComColaborador } from '@/types/medidasDisciplinares';
+import { motivoRecusaDiasSuspensao } from '@/schemas/medidasIntegracao';
 import { supabase } from '@/integrations/supabase/client';
 import { useAuth } from '@/hooks';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -43,6 +45,7 @@ export default function MedidasDisciplinaresPage() {
   const [search, setSearch] = useState('');
   const [tipoFilter, setTipoFilter] = useState('');
   const [contestMedida, setContestMedida] = useState<MedidaDisciplinarComColaborador | null>(null);
+  const [integracoesMedida, setIntegracoesMedida] = useState<MedidaDisciplinarComColaborador | null>(null);
   const [linkMedida, setLinkMedida] = useState<Record<string, unknown> | null>(null);
 
   const { user } = useAuth();
@@ -82,6 +85,11 @@ export default function MedidasDisciplinaresPage() {
       if (!empresaAtual?.id) {
         throw new Error('Selecione uma empresa antes de registrar a medida.');
       }
+      // Teto do Art. 474 da CLT: barrado aqui também, não só no input, porque
+      // suspensão acima de 30 dias faz a integração de folha/ponto falhar
+      // depois, quando a medida já estiver aplicada.
+      const recusa = motivoRecusaDiasSuspensao(d.tipo, d.dias_suspensao);
+      if (recusa) throw new Error(recusa);
       return medidasDisciplinaresService.criar({
         colaborador_id: d.colaborador_id,
         tipo: d.tipo,
@@ -237,7 +245,12 @@ export default function MedidasDisciplinaresPage() {
                 <Button
                   className="w-full rounded-xl"
                   onClick={() => criar.mutate(form)}
-                  disabled={!form.colaborador_id || !form.data_ocorrencia || !form.descricao}
+                  disabled={
+                    !form.colaborador_id ||
+                    !form.data_ocorrencia ||
+                    !form.descricao ||
+                    !!motivoRecusaDiasSuspensao(form.tipo, form.dias_suspensao)
+                  }
                 >
                   Registrar Medida Disciplinar
                 </Button>
@@ -263,6 +276,7 @@ export default function MedidasDisciplinaresPage() {
                 onAbrirDocumento={(path) => abrirDocumento.mutate(path)}
                 onAbrirContestacao={(m) => setContestMedida(m)}
                 onGerarLinkCiencia={isRHOrAdmin ? (m) => setLinkMedida(m) : undefined}
+                onAbrirIntegracoes={(m) => setIntegracoesMedida(m)}
                 onEditar={(m) => setEditarMedida(m)}
                 gerandoPDFId={gerarPDF.isPending ? (gerarPDF.variables as string) : null}
               />
@@ -278,6 +292,13 @@ export default function MedidasDisciplinaresPage() {
           colaboradores={colaboradores}
           open={!!editarMedida}
           onOpenChange={(v) => !v && setEditarMedida(null)}
+        />
+
+        <MedidaIntegracoesDialog
+          medida={integracoesMedida}
+          open={!!integracoesMedida}
+          onOpenChange={(v) => !v && setIntegracoesMedida(null)}
+          isRHOrAdmin={isRHOrAdmin}
         />
 
         <GerarLinkCienciaDialog
