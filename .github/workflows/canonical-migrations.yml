@@ -491,7 +491,8 @@ jobs:
                       20261204101000_empresa_id_backfill.sql \
                       20261204102000_guias_unique_competencia.sql \
                       20261206230000_banco_horas_config_empresa_unica.sql \
-                      20261207120000_calendario_dias_e_horas_uteis.sql
+                      20261207120000_calendario_dias_e_horas_uteis.sql \
+                      20261209120000_reparo_documentos_afastamento_validacao.sql
           # 09/12/2026: as 7 linhas acima fecham o lote. Medido no canonico
           # (max(version) em supabase_migrations.schema_migrations =
           # 20261126163000, 1.146 registros): o repo tem 43 migrations depois
@@ -521,6 +522,9 @@ jobs:
           #    REVOKE de anon e GRANT para authenticated/service_role. E a
           #    fonte unica de feriados e horas uteis que o Champions le na
           #    cadencia; sem ela o Champions cai em seg-sex 08-18 sem feriado.
+          # 09/12/2026 (#1199): o reparo de documentos_afastamento entra no mesmo
+          # lote, depois das 7 acima. Reaplica no canonico o DDL de validacao que
+          # a #1150 deixou pela metade; idempotente.
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
