@@ -6,6 +6,7 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Badge } from '@/components/ui/badge';
 import { artigosCLT, tipoLabels, type MedidaFormFieldsProps, type MedidaFormState } from './medidaFormConstants';
+import { DIAS_SUSPENSAO_MAX, motivoRecusaDiasSuspensao } from '@/schemas/medidasIntegracao';
 import { Scale, Users, Sparkles } from 'lucide-react';
 
 /** Campos da medida disciplinar, compartilhados entre registrar e corrigir rascunho (QA 172). */
@@ -17,6 +18,11 @@ export function MedidaFormFields({
   colaboradorTravado = false,
   mostrarSugestao = true,
 }: MedidaFormFieldsProps) {
+  // Art. 474 da CLT: o `max` do input não impede digitar 45, e a recusa precisa
+  // aparecer antes de o registro chegar ao banco. Campo ainda vazio não é erro
+  // para mostrar (só trava o botão, lá na tela que submete).
+  const recusaDias =
+    form.dias_suspensao.trim() === '' ? null : motivoRecusaDiasSuspensao(form.tipo, form.dias_suspensao);
   return (
     <div className="space-y-3">
       <div>
@@ -125,10 +131,17 @@ export function MedidaFormFields({
             id="medidas-dias-suspensao"
             type="number"
             min={1}
-            max={30}
+            max={DIAS_SUSPENSAO_MAX}
             value={form.dias_suspensao}
             onChange={(e) => setForm((p) => ({ ...p, dias_suspensao: e.target.value }))}
+            aria-invalid={!!recusaDias}
           />
+          {recusaDias && (
+            <Alert variant="destructive" className="mt-2 py-2">
+              <Scale className="h-4 w-4" />
+              <AlertDescription className="text-xs">{recusaDias}</AlertDescription>
+            </Alert>
+          )}
         </div>
       )}
 
