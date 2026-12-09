@@ -29,6 +29,7 @@ import { ScrollArea } from '@/components/ui/scroll-area';
 import { medidasDisciplinaresService } from '@/services/medidasDisciplinaresService';
 import type { MedidaDisciplinarComColaborador } from '@/types/medidasDisciplinares';
 import { useEmpresas } from '@/hooks/useEmpresas';
+import { CITACAO_ART_474, excedeTetoSuspensao } from '@/schemas/medidasIntegracao';
 import { cn } from '@/lib/utils';
 import { format } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -229,6 +230,14 @@ export function MedidasKanban() {
     if (!medida) return;
     const origem = statusDe(medida);
     if (origem === alvo) return;
+
+    // Art. 474 da CLT: aplicar a medida dispara `trg_medida_aplicada_integrar`,
+    // que engole a exceção `dias_suspensao_excede_clt` numa linha de integração
+    // com status 'erro' — a medida ficaria aplicada e sem afastamento nenhum.
+    if (alvo === 'aplicada' && excedeTetoSuspensao(medida.tipo, medida.dias_suspensao)) {
+      toast.error(CITACAO_ART_474);
+      return;
+    }
 
     // Transições suportadas via drag
     if (origem === 'rascunho' && alvo === 'aguardando_gestor') return enviar.mutate(id);

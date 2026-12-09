@@ -17,6 +17,7 @@ import {
   MessageSquareWarning,
   Link2,
   Pencil,
+  Workflow,
 } from 'lucide-react';
 import { format, parseISO } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
@@ -64,6 +65,8 @@ interface MedidasTableProps {
   onGerarLinkCiencia?: (m: MedidaDisciplinarComColaborador) => void;
   /** Corrigir medida ainda em rascunho (QA 172). */
   onEditar?: (m: MedidaDisciplinarComColaborador) => void;
+  /** Abre o bloco de integrações (folha/ponto e eSocial) da medida. */
+  onAbrirIntegracoes?: (m: MedidaDisciplinarComColaborador) => void;
   gerandoPDFId?: string | null;
 }
 
@@ -76,6 +79,7 @@ export function MedidasTable({
   onAbrirContestacao,
   onGerarLinkCiencia,
   onEditar,
+  onAbrirIntegracoes,
   gerandoPDFId,
 }: MedidasTableProps) {
   const formatDate = (d: string) => {
@@ -308,6 +312,23 @@ export function MedidasTable({
                                 ? 'Contestação pendente de resposta'
                                 : 'Ver / contestar'}
                             </TooltipContent>
+                          </Tooltip>
+                        )}
+
+                        {onAbrirIntegracoes && (
+                          <Tooltip>
+                            <TooltipTrigger asChild>
+                              <Button
+                                size="icon"
+                                variant="ghost"
+                                className="h-7 w-7 rounded-lg"
+                                onClick={() => onAbrirIntegracoes(m)}
+                                aria-label="Integrações da medida"
+                              >
+                                <Workflow className="h-3.5 w-3.5 text-muted-foreground" />
+                              </Button>
+                            </TooltipTrigger>
+                            <TooltipContent>Integrações: folha, ponto e eSocial</TooltipContent>
                           </Tooltip>
                         )}
 

@@ -50,6 +50,7 @@ vi.mock('@/components/medidas-disciplinares', async () => {
     MedidaContestacaoDialog: () => null,
     GerarLinkCienciaDialog: () => null,
     MedidaEditarDialog: () => null,
+    MedidaIntegracoesDialog: () => null,
     MedidaFormFields: () => null,
   };
 });
