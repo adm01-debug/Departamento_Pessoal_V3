@@ -384,6 +384,22 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-resumo-testes-1179",
+      "kind": "legacy",
+      "files": ["scripts/ci/resumo-testes.mjs"],
+      "manual": ["node", "scripts/ci/resumo-testes.mjs"],
+      "triggers": ["manual"],
+      "reason": "resumo único das suites de teste (PR #1179, etapa 284); chamado literal: .github/workflows/ci.yml (node scripts/ci/resumo-testes.mjs). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-resumo-testes-unit-1179",
+      "kind": "legacy",
+      "files": ["scripts/ci/resumo-testes.unit.mjs"],
+      "manual": ["node", "--test", "scripts/ci/resumo-testes.unit.mjs"],
+      "triggers": ["manual"],
+      "reason": "teste node --test do resumo único das suites (PR #1179, etapa 284); citado literal: scripts/ci/resumo-testes.mjs. O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-cfb6af160a6179d3",
       "kind": "legacy",
       "files": ["scripts/ci/check-claude-md-integrity.mjs"],
