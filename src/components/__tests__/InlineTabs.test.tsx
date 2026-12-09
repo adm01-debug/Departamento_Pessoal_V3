@@ -475,7 +475,7 @@ describe('IntegracoesTab', () => {
     render(<IntegracoesTab />);
     fireEvent.click(screen.getByRole('button', { name: /Sincronizar Agora/i }));
     await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Sincronização Bitrix24 iniciada!'));
-    expect(edgeFunctionsService.sincronizarBitrix).toHaveBeenCalledWith({ action: 'sync_all' });
+    expect(edgeFunctionsService.sincronizarBitrix).toHaveBeenCalledWith({ action: 'sync_all', empresaId: 'empresa-1' });
   });
 
   it('erro na sincronização mostra toast.error', async () => {
