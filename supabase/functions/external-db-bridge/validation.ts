@@ -153,6 +153,10 @@ export const RPC_ALLOWLIST = new Set<string>([
   "programacao_ferias_converter",
   // ponto / AFDT / AEJ
   "registrar_batida_ponto", "assinar_espelho_ponto", "verificar_espelho_ponto",
+  // revogação da assinatura do espelho: a RPC valida has_role(uid,'admin') e
+  // grava a evidência em ponto_espelhos_revogacoes por dentro. Sem ela na
+  // allowlist a tela de espelhos assinados não desfaz uma assinatura errada.
+  "revogar_espelho_ponto",
   "reconciliar_afdt", "notificar_divergencias_afdt",
   "resolver_divergencia_afdt", "criar_batida_da_divergencia_afdt",
   "associar_pis_colaborador_afdt", "aplicar_medida_folha_ponto",
