@@ -91,3 +91,53 @@ describe('ColaboradorTable — colunas que a tabela anterior não tinha', () => 
     expect(screen.queryByText(/passagem/)).not.toBeInTheDocument();
   });
 });
+
+describe('ColaboradorTable — exclusão de cadastro (etapa 171)', () => {
+  it('sem ser admin, a ação de excluir não é oferecida', () => {
+    mockCanViewPii.valor = true;
+    render(
+      <MemoryRouter>
+        <ColaboradorTable items={[COLABORADOR]} historicoPorId={{}} />
+      </MemoryRouter>
+    );
+    expect(screen.queryByLabelText(/^Excluir/)).not.toBeInTheDocument();
+  });
+
+  it('admin com colaborador sem histórico pode excluir', () => {
+    mockCanViewPii.valor = true;
+    const onExcluir = vi.fn();
+    render(
+      <MemoryRouter>
+        <ColaboradorTable items={[COLABORADOR]} podeExcluir historicoPorId={{}} onExcluir={onExcluir} />
+      </MemoryRouter>
+    );
+    const botao = screen.getByLabelText('Excluir Pessoa de Teste');
+    expect(botao).toBeEnabled();
+    botao.click();
+    expect(onExcluir).toHaveBeenCalledWith(COLABORADOR);
+  });
+
+  it('colaborador com histórico tem a exclusão bloqueada', () => {
+    mockCanViewPii.valor = true;
+    render(
+      <MemoryRouter>
+        <ColaboradorTable
+          items={[COLABORADOR]}
+          podeExcluir
+          historicoPorId={{ c1: ['marcação de ponto', 'holerite'] }}
+        />
+      </MemoryRouter>
+    );
+    expect(screen.getByLabelText(/bloqueado por histórico/)).toBeDisabled();
+  });
+
+  it('enquanto o histórico não respondeu, a exclusão fica bloqueada (falha fechada)', () => {
+    mockCanViewPii.valor = true;
+    render(
+      <MemoryRouter>
+        <ColaboradorTable items={[COLABORADOR]} podeExcluir />
+      </MemoryRouter>
+    );
+    expect(screen.getByLabelText('Excluir Pessoa de Teste')).toBeDisabled();
+  });
+});
