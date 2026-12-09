@@ -200,6 +200,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-audit-migrations-ledger",
+      "kind": "legacy",
+      "files": ["scripts/audit-migrations-ledger.mjs", "scripts/audit-migrations-ledger.test.mjs"],
+      "manual": ["node", "scripts/audit-migrations-ledger.mjs"],
+      "triggers": ["manual"],
+      "reason": "Diagnóstico repo × lote do workflow × ledger (etapa 289 do QA), executado por npm run audit:ledger. Só lê arquivos do repositório: não aplica migration e não é gate — o gate continua sendo scripts/audit-schema-drift.mjs."
+    },
+    {
       "id": "legacy-3c1a02e645c743a1",
       "kind": "legacy",
       "files": ["scripts/audit-required-checks.mjs"],
