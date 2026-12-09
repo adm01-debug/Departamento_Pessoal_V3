@@ -15693,6 +15693,7 @@ export type Database = {
           id: string
           periodo_fim: string
           periodo_inicio: string
+          revogado_em: string | null
           saldo_banco_horas_periodo: string | null
           status_assinatura: string | null
           total_batidas: number | null
@@ -15717,6 +15718,7 @@ export type Database = {
           id?: string
           periodo_fim: string
           periodo_inicio: string
+          revogado_em?: string | null
           saldo_banco_horas_periodo?: string | null
           status_assinatura?: string | null
           total_batidas?: number | null
@@ -15741,6 +15743,7 @@ export type Database = {
           id?: string
           periodo_fim?: string
           periodo_inicio?: string
+          revogado_em?: string | null
           saldo_banco_horas_periodo?: string | null
           status_assinatura?: string | null
           total_batidas?: number | null
