@@ -15213,6 +15213,45 @@ export type Database = {
           },
         ]
       }
+      pii_access_logs: {
+        Row: {
+          acao: string
+          created_at: string
+          empresa_id: string
+          id: string
+          ip: string | null
+          registro_count: number
+          registro_id: string | null
+          tabela: string
+          user_agent: string | null
+          user_id: string
+        }
+        Insert: {
+          acao?: string
+          created_at?: string
+          empresa_id: string
+          id?: string
+          ip?: string | null
+          registro_count?: number
+          registro_id?: string | null
+          tabela: string
+          user_agent?: string | null
+          user_id: string
+        }
+        Update: {
+          acao?: string
+          created_at?: string
+          empresa_id?: string
+          id?: string
+          ip?: string | null
+          registro_count?: number
+          registro_id?: string | null
+          tabela?: string
+          user_agent?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       pix_itens: {
         Row: {
           chave_pix: string
@@ -17082,6 +17121,44 @@ export type Database = {
           valor_total_provisionado?: number | null
         }
         Relationships: []
+      }
+      provisoes_competencia_tributaria: {
+        Row: {
+          competencia: string
+          encargos_aliquota_bps: number
+          empresa_id: string
+          regime_tributario: Database["public"]["Enums"]["regime_tributario"] | null
+          registrado_em: string
+          registrado_por: string | null
+          simples_anexo: string | null
+        }
+        Insert: {
+          competencia: string
+          encargos_aliquota_bps: number
+          empresa_id: string
+          regime_tributario?: Database["public"]["Enums"]["regime_tributario"] | null
+          registrado_em?: string
+          registrado_por?: string | null
+          simples_anexo?: string | null
+        }
+        Update: {
+          competencia?: string
+          encargos_aliquota_bps?: number
+          empresa_id?: string
+          regime_tributario?: Database["public"]["Enums"]["regime_tributario"] | null
+          registrado_em?: string
+          registrado_por?: string | null
+          simples_anexo?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "provisoes_competencia_tributaria_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       provisoes_folha: {
         Row: {
@@ -20297,6 +20374,98 @@ export type Database = {
           nome?: string
         }
         Relationships: []
+      }
+      training_images: {
+        Row: {
+          attempts: number
+          completed_at: string | null
+          content_hash: string | null
+          content_id: string
+          content_type: string
+          created_at: string
+          empresa_id: string
+          failures: number
+          generations: number
+          id: string
+          last_attempt_at: string | null
+          last_error: string | null
+          model: string | null
+          operation_id: string | null
+          prompt_version: string | null
+          provider: string
+          reconciled_at: string | null
+          reconciled_by: string | null
+          reconciliation_notes: string | null
+          requested_at: string
+          source_content_id: string | null
+          status: string
+          storage_path: string
+          unknown_outcomes: number
+          updated_at: string
+        }
+        Insert: {
+          attempts?: number
+          completed_at?: string | null
+          content_hash?: string | null
+          content_id: string
+          content_type: string
+          created_at?: string
+          empresa_id: string
+          failures?: number
+          generations?: number
+          id?: string
+          last_attempt_at?: string | null
+          last_error?: string | null
+          model?: string | null
+          operation_id?: string | null
+          prompt_version?: string | null
+          provider?: string
+          reconciled_at?: string | null
+          reconciled_by?: string | null
+          reconciliation_notes?: string | null
+          requested_at?: string
+          source_content_id?: string | null
+          status?: string
+          storage_path: string
+          unknown_outcomes?: number
+          updated_at?: string
+        }
+        Update: {
+          attempts?: number
+          completed_at?: string | null
+          content_hash?: string | null
+          content_id?: string
+          content_type?: string
+          created_at?: string
+          empresa_id?: string
+          failures?: number
+          generations?: number
+          id?: string
+          last_attempt_at?: string | null
+          last_error?: string | null
+          model?: string | null
+          operation_id?: string | null
+          prompt_version?: string | null
+          provider?: string
+          reconciled_at?: string | null
+          reconciled_by?: string | null
+          reconciliation_notes?: string | null
+          requested_at?: string
+          source_content_id?: string | null
+          status?: string
+          storage_path?: string
+          unknown_outcomes?: number
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "training_images_empresa_id_fkey"
+            columns: ["empresa_id"]
+            isOneToOne: false
+            referencedRelation: "empresas"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       transferencias: {
         Row: {
