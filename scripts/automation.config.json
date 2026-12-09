@@ -1210,16 +1210,9 @@
     {
       "id": "legacy-calendario-horas-uteis",
       "kind": "legacy",
-      "files": [
-        "scripts/tests/migrations-p1-calendario-horas-uteis.sh"
-      ],
-      "manual": [
-        "bash",
-        "scripts/tests/migrations-p1-calendario-horas-uteis.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
+      "files": ["scripts/tests/migrations-p1-calendario-horas-uteis.sh"],
+      "manual": ["bash", "scripts/tests/migrations-p1-calendario-horas-uteis.sh"],
+      "triggers": ["manual"],
       "reason": "Teste em PostgreSQL descartável das funções de calendário (RB-005, migration 20261207120000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher não executa esta operação."
     },
     {
@@ -1445,6 +1438,22 @@
       "manual": ["node", "scripts/ci/bump-toolchain.mjs"],
       "triggers": ["manual"],
       "reason": "pacote de higiene de branches (PR #397); chamado literal: .github/workflows/branch-hygiene-audit.yml (run: node scripts/ci/bump-toolchain.mjs). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-resumo-testes",
+      "kind": "legacy",
+      "files": ["scripts/ci/resumo-testes.mjs"],
+      "manual": ["node", "scripts/ci/resumo-testes.mjs"],
+      "triggers": ["manual"],
+      "reason": "resumo unico das suites de teste (etapas 283/284, PR #1179); chamado literal: .github/workflows/ci.yml (run: node scripts/ci/resumo-testes.mjs). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-resumo-testes-unit",
+      "kind": "legacy",
+      "files": ["scripts/ci/resumo-testes.unit.mjs"],
+      "manual": ["node", "--test", "scripts/ci/resumo-testes.unit.mjs"],
+      "triggers": ["manual"],
+      "reason": "teste node --test do resumo de suites (etapas 283/284, PR #1179); roda no CI pelo glob scripts/ci/*.unit.mjs em .github/workflows/ci.yml (run: node --test scripts/ci/*.unit.mjs). O dispatcher nao executa esta operacao."
     },
     {
       "id": "legacy-42855cd988677d4e",

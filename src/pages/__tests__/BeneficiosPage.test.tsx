@@ -83,7 +83,7 @@ describe('BeneficiosPage — remover plano', () => {
     await waitFor(() => expect(toast.success).toHaveBeenCalled());
   });
 
-  it('com adesões, inativa em vez de excluir e diz quantos colaboradores recebem', async () => {
+  it('com adesões, não oferece exclusão e inativa pelo interruptor da linha (etapa 170)', async () => {
     lista = [
       {
         id: 'ben-2',
@@ -98,11 +98,10 @@ describe('BeneficiosPage — remover plano', () => {
     renderPage();
     await abrirGestao(user);
 
-    await user.click(await screen.findByTestId('acao-remover-ben-2'));
-    expect(await screen.findByText(/Inativar Vale Alimentação\?/i)).toBeInTheDocument();
-    expect(screen.getByText(/74 colaborador\(es\) recebem este benefício/i)).toBeInTheDocument();
+    await screen.findByText('Vale Alimentação');
+    expect(screen.queryByTestId('acao-remover-ben-2')).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole('button', { name: 'Inativar' }));
+    await user.click(screen.getByRole('button', { name: 'Inativar Vale Alimentação' }));
     await waitFor(() => expect(beneficioService.atualizar).toHaveBeenCalledWith('ben-2', { ativo: false }, 'emp-1'));
     expect(beneficioService.excluir).not.toHaveBeenCalled();
   });
