@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `626bbe5a8287fd247dfb5648549c8cd304b09865` (2026-12-09T13:18:48Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2f45808d4e05541046d51c2d09a0e439bd39a6ec` (2026-12-09T13:49:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5034 |
 | arquivos_codigo | 2892 |
-| linhas_codigo | 559020 |
+| linhas_codigo | 559049 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -414,7 +414,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35065 nós · 79311 arestas · 3267 comunidades · grafo do commit `626bbe5a`
+- 35065 nós · 79311 arestas · 3267 comunidades · grafo do commit `2f45808d`
 - comunidades maiores: react (580), useEmpresas (554), ref_node_fs (521), 20260831_corrected_public.sql (492), cn (485), canonical_schema.sql (480), @tanstack/react-query (440), client.ts (428), vitest (358), contract.ts (264), DashboardPage.tsx (214), ref_node_path (187)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -689,6 +689,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-09 `2f45808` fix(seguranca): CSRF de duplo envio deixa de reprovar a SPA em origem cruzada (#1303)
+- 2026-12-09 `88fb6b3` fix(ci): deno.lock com as chaves %5E do esm.sh exigidas pelo Deno 2.9.9 (#1284)
 - 2026-12-09 `626bbe5` docs(env): documenta os nomes das variaveis de servidor das Edge Functions (etapa 210) (#1261)
 - 2026-12-09 `0762511` feat(ponto): liga o alerta de coletor parado no agendador (etapa 095) (#1257)
 - 2026-12-09 `4ec5305` fix(ponto): trava de concorrência na aprovação de ajuste (etapa 156) (#1252)
@@ -702,8 +704,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `ed8ba6b` fix(beneficios): teste da tela alinhado a etapa 170 (interruptor, sem exclusao) (#1224)
 - 2026-12-09 `b39e3c9` fix(automation): registra resumo-testes e seu teste no contrato da automacao (#1220)
 - 2026-12-08 `c2057b1` feat(beneficios): interruptor de ativo e exclusao restrita na propria tela (etapa 170) (#1204)
-- 2026-12-08 `b389a10` fix(edge): corrige colunas inexistentes que derrubavam 9 funcoes em producao (#1200)
-- 2026-12-08 `9306de8` fix(bridge): cataloga as relacoes novas que o front ja usa e fecha o gate (#1198)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

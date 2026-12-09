@@ -220,7 +220,7 @@
    "nome": "admissao-publica",
    "entrada": "supabase/functions/admissao-publica/index.ts",
    "arquivos": 2,
-   "linhas": 295,
+   "linhas": 303,
    "verify_jwt": false,
    "metodos": [
     "POST"

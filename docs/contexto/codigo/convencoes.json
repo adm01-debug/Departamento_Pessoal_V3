@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(seguranca): CSRF de duplo envio deixa de reprovar a SPA em origem cruzada (#1303)",
+   "fix(ci): deno.lock com as chaves %5E do esm.sh exigidas pelo Deno 2.9.9 (#1284)",
    "docs(env): documenta os nomes das variaveis de servidor das Edge Functions (etapa 210) (#1261)",
    "feat(ponto): liga o alerta de coletor parado no agendador (etapa 095) (#1257)",
-   "fix(ponto): trava de concorrência na aprovação de ajuste (etapa 156) (#1252)",
-   "fix(despesas): so despesa aprovada pode ser marcada como paga (etapa 157) (#1253)",
-   "docs(qa): progresso reflete as etapas ja concluidas na main (030, 031, 048, 247, 274, 313) (#1254)"
+   "fix(ponto): trava de concorrência na aprovação de ajuste (etapa 156) (#1252)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "626bbe5a8287fd247dfb5648549c8cd304b09865",
+  "commit": "2f45808d4e05541046d51c2d09a0e439bd39a6ec",
   "branch": "main",
-  "data_commit": "2026-12-09T13:18:48Z",
+  "data_commit": "2026-12-09T13:49:59-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "2f45808",
+    "data": "2026-12-09",
+    "assunto": "fix(seguranca): CSRF de duplo envio deixa de reprovar a SPA em origem cruzada (#1303)"
+   },
+   {
+    "sha": "88fb6b3",
+    "data": "2026-12-09",
+    "assunto": "fix(ci): deno.lock com as chaves %5E do esm.sh exigidas pelo Deno 2.9.9 (#1284)"
+   },
    {
     "sha": "626bbe5",
     "data": "2026-12-09",
@@ -121,23 +131,13 @@
     "sha": "0781413",
     "data": "2026-12-08",
     "assunto": "fix(segredos): gitleaks ignora o manifesto .promo-tarefas.lock (só hashes SHA-256) (#1201)"
-   },
-   {
-    "sha": "6e80243",
-    "data": "2026-12-08",
-    "assunto": "fix(beneficios): alinha calculos ao modelo real de beneficios e corrige dossie de jornada (#1202)"
-   },
-   {
-    "sha": "289408d",
-    "data": "2026-12-08",
-    "assunto": "feat(calendario): DP vira a fonte única de feriados e horas úteis por leitura assinada (RB-005) — lote DP onda 0, AGUARD"
    }
   ],
   "arquivos_mudados_7d": 1467,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 476
+    "mudancas": 475
    },
    {
     "pasta": "src/services/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 90
+    "mudancas": 92
    },
    {
     "pasta": "src/components/recrutamento",
@@ -258,10 +258,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/pages/RubricasPage.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/services/pontoOfflineService.ts",
     "mudancas": 8
    },
@@ -279,6 +275,10 @@
    },
    {
     "arquivo": "src/pages/PontoKioskPage.tsx",
+    "mudancas": 7
+   },
+   {
+    "arquivo": "src/pages/RubricasPage.tsx",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5034,
   "arquivos_codigo": 2892,
-  "linhas_codigo": 559020,
+  "linhas_codigo": 559049,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1372,7 +1372,7 @@
   },
   "supabase/functions": {
    "arquivos": 297,
-   "linhas": 37155
+   "linhas": 37184
   },
   "supabase/tests": {
    "arquivos": 3,

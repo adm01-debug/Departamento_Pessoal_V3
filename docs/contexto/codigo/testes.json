@@ -9534,12 +9534,12 @@
   {
    "arquivo": "supabase/functions/_shared/originSecurity.test.ts",
    "tipo": "unit",
-   "linhas": 132,
+   "linhas": 136,
    "testa": [
     "supabase/functions/_shared/contract.ts",
     "supabase/functions/_shared/csrf.ts"
    ],
-   "casos": 11
+   "casos": 12
   },
   {
    "arquivo": "supabase/functions/_shared/outboundDelivery.test.ts",

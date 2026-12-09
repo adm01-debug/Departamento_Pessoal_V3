@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "626bbe5a8287fd247dfb5648549c8cd304b09865",
+  "sha": "2f45808d4e05541046d51c2d09a0e439bd39a6ec",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 13:22 UTC",
+  "generated_at": "2026-12-09 16:51 UTC",
   "files_total": 5050,
   "code_files": 4348,
-  "code_lines": 642325
+  "code_lines": 642354
  },
  "version": "1.3.2",
- "facts_hash": "cd3a968908359491",
+ "facts_hash": "fafcf7b927688dd8",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -109853,7 +109853,7 @@
   {
    "module": "supabase/functions",
    "files": 297,
-   "lines": 37155,
+   "lines": 37184,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -183350,6 +183350,10 @@
     "line": "if (totalDescontos > totalProventos * 0.7) {"
    },
    {
+    "file": "supabase/functions/_shared/csrf.ts",
+    "line": "// comparar cookie×header ali reprova 100% das chamadas com \"token mismatch\""
+   },
+   {
     "file": "supabase/functions/_shared/inss.ts",
     "line": "[151_800n, 75n], // até 1.518,00 @ 7,5%"
    },
@@ -230289,7 +230293,11 @@
    },
    {
     "file": "supabase/functions/_shared/originSecurity.test.ts",
-    "name": "CSRF exige origem em mutação e valida double-submit token"
+    "name": "CSRF exige origem em mutação"
+   },
+   {
+    "file": "supabase/functions/_shared/originSecurity.test.ts",
+    "name": "CSRF sem enforce ignora header sem cookie (origem cruzada)"
    },
    {
     "file": "supabase/functions/_shared/originSecurity.test.ts",
@@ -368619,7 +368627,7 @@
   },
   "supabase/functions/_shared/csrf.ts": {
    "path": "supabase/functions/_shared/csrf.ts",
-   "lines": 159,
+   "lines": 176,
    "exports": [
     "interface CsrfResult",
     "const CSRF_COOKIE_NAME",
@@ -368647,6 +368655,9 @@
      "params": "",
      "body": "const buf = new Uint8Array(32); crypto.getRandomValues(buf); return btoa(String.fromCharCode(...buf)) .replace(/\\+/g, '-') .replace(/\\//g, '_') .replace(/=+$/, '');"
     }
+   ],
+   "percents": [
+    "// comparar cookie×header ali reprova 100% das chamadas com \"token mismatch\""
    ],
    "uses_service_role": true
   },
@@ -369284,7 +369295,7 @@
   },
   "supabase/functions/_shared/originSecurity.test.ts": {
    "path": "supabase/functions/_shared/originSecurity.test.ts",
-   "lines": 132,
+   "lines": 136,
    "is_test": true,
    "params": [
     {
@@ -369305,7 +369316,8 @@
     "CORS ecoa a origem canônica e nega preflight legado",
     "CSRF permite origem canônica e bloqueia domínio legado/preview",
     "CSRF usa igualdade de origin, não comparação por prefixo",
-    "CSRF exige origem em mutação e valida double-submit token",
+    "CSRF exige origem em mutação",
+    "CSRF sem enforce ignora header sem cookie (origem cruzada)",
     "rota de serviço (etapa 306) só abre com o segredo dedicado",
     "etapa 306: coletor autenticado por segredo dispensa CSRF",
     "etapa 306: sem POINT_COLLECTOR_SECRET o ramo de servico nao existe",
@@ -370657,7 +370669,7 @@
   },
   "supabase/functions/admissao-publica/contract_test.ts": {
    "path": "supabase/functions/admissao-publica/contract_test.ts",
-   "lines": 95,
+   "lines": 103,
    "params": [
     {
      "name": "ORIGEM_PERMITIDA",
@@ -386351,10 +386363,30 @@
   }
  },
  "git": {
-  "sha": "626bbe5a8287fd247dfb5648549c8cd304b09865",
+  "sha": "2f45808d4e05541046d51c2d09a0e439bd39a6ec",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "2f45808",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): CSRF de duplo envio deixa de reprovar a SPA em origem cruzada (#1303)",
+    "files": [
+     "supabase/functions/_shared/csrf.ts",
+     "supabase/functions/_shared/originSecurity.test.ts",
+     "supabase/functions/admissao-publica/contract_test.ts"
+    ]
+   },
+   {
+    "sha": "88fb6b3",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(ci): deno.lock com as chaves %5E do esm.sh exigidas pelo Deno 2.9.9 (#1284)",
+    "files": [
+     "deno.lock"
+    ]
+   },
    {
     "sha": "626bbe5",
     "date": "2026-12-09",
@@ -386700,47 +386732,24 @@
      "deno.lock",
      "supabase/functions/alertas-dp/index.ts"
     ]
-   },
-   {
-    "sha": "8ef076f",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(deps): forcar unzipper>=0.12.5 para zerar as 2 vulns high do audit (#1191)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "63fc068",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): liga rotulo e campo nas quatro areas da etapa 254 (#1174)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/avaliacao/NovaMetaDialog.tsx",
-     "src/components/avaliacao/NovoCicloDialog.tsx",
-     "src/components/avaliacao/NovoFeedbackDialog.tsx",
-     "src/components/avaliacao/NovoPdiDialog.tsx",
-     "src/components/colaborador-detalhes/EstagiarioTab.tsx",
-     "src/components/esocial/tabs.tsx",
-     "src/components/settings/ConfiguracoesGeraisTab.tsx",
-     "src/components/settings/__tests__/ConfiguracoesGeraisTab.editar.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    7
+    6
    ],
    [
     "package-lock.json",
-    4
+    3
    ],
    [
     "package.json",
-    4
+    3
+   ],
+   [
+    "deno.lock",
+    2
    ],
    [
     "src/components/__tests__/BeneficiosPageAcoes.test.tsx",
@@ -386761,6 +386770,18 @@
    [
     "scripts/automation.config.json",
     2
+   ],
+   [
+    "supabase/functions/_shared/csrf.ts",
+    1
+   ],
+   [
+    "supabase/functions/_shared/originSecurity.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/admissao-publica/contract_test.ts",
+    1
    ],
    [
     ".env.example",
@@ -386792,22 +386813,6 @@
    ],
    [
     "src/components/ponto/decisaoAjuste.ts",
-    1
-   ],
-   [
-    "src/pages/DespesasPage.tsx",
-    1
-   ],
-   [
-    "src/services/__tests__/despesaService.test.ts",
-    1
-   ],
-   [
-    "src/services/despesaService.ts",
-    1
-   ],
-   [
-    "src/integrations/supabase/__tests__/client.bridge401.test.ts",
     1
    ]
   ]
