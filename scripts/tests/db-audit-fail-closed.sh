@@ -21,10 +21,10 @@ scripts=(
   scripts/audit-embed-hints.mjs
 )
 
-# Auditores que aceitam `--require-db`. `smoke-hash-triggers.mjs` fica de fora:
-# ele não é um auditor e não tem o caminho "sem alvo".
+# Scripts que aceitam `--require-db` (todos os sete, inclusive o smoke dos selos).
 com_flag=(
   scripts/audit-db-search-path.mjs
+  scripts/smoke-hash-triggers.mjs
   scripts/audit-rls-pii.mjs
   scripts/audit-rls-least-privilege.mjs
   scripts/audit-rls-tenant-open.mjs

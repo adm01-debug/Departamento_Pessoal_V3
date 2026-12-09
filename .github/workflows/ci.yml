@@ -619,7 +619,7 @@ jobs:
         # Verifica que todo gatilho enforce_*_hash está acoplado, é BEFORE
         # INSERT/UPDATE e consegue resolver digest() sob seu próprio
         # search_path. Não grava dados de negócio.
-        run: node scripts/smoke-hash-triggers.mjs
+        run: node scripts/smoke-hash-triggers.mjs --require-db
       - name: Regressão de RLS sobre PII
         if: steps.db-access.outputs.skip_live != 'true'
         # Reprova o build quando uma política sobre tabela com dado pessoal

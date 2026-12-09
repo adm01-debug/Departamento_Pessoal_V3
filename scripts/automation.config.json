@@ -68,6 +68,7 @@
         "scripts/audit-rls-tenant-open.mjs",
         "scripts/audit-schema-drift.mjs",
         "scripts/audit-secdef-authz.mjs",
+        "scripts/smoke-hash-triggers.mjs",
         "scripts/tests/audit-schema-drift-warn-only.test.mjs"
       ]
     },
