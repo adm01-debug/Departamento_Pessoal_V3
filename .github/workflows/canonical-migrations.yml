@@ -348,7 +348,8 @@ jobs:
           #    sidecar reprova de proposito (fail-closed): regularizar o
           #    historico e decisao do dono, nao da migration.
           # LOTE 6 (28/11/2026): férias e Regras de Ponto.
-          #  - 20261128120000 (férias): o catálogo do canônico tem DOIS CHECKs
+          #  - 20261201143000 (férias; antes citada aqui como 20261128120000, arquivo que
+          #    nunca existiu no repo): o catálogo do canônico tem DOIS CHECKs
           #    de status em public.ferias — o estreito ferias_status_check
           #    (programada|aprovada|em_gozo|concluida|cancelada) e o largo
           #    chk_ferias_status (10 grafias). A interseção vale e NÃO tem
@@ -394,7 +395,7 @@ jobs:
           #    storage_path_admissao_id para os dois formatos e recria a policy
           #    documentos_select_admissao_tenant. Reafirma
           #    admissao_registrar_documento com o path novo + empresa.
-          #  - 20261203160000_admissao_documento_upload_rh: RPC
+          #  - 20261203160100_admissao_documento_upload_rh: RPC
           #    admissao_anexar_documento_rh para o RH anexar documento que
           #    chegou por fora do portal (SECURITY DEFINER, search_path fixo,
           #    exige user_belongs_to_empresa e valida o path).
@@ -450,7 +451,7 @@ jobs:
           for migration in \
                       20261203150000_storage_drop_policies_sem_escopo.sql \
                       20261203160000_admissao_documento_path_por_empresa.sql \
-                      20261203160000_admissao_documento_upload_rh.sql \
+                      20261203160100_admissao_documento_upload_rh.sql \
                       20261203170000_storage_ponto_biometria_escopo.sql \
                       20261203180000_storage_reconciliar_policies_documentos.sql \
                       20261203190000_storage_contratacao_curriculos_escopo.sql \
@@ -473,7 +474,6 @@ jobs:
                       20261203280000_admissao_tokens_hash_uso_unico.sql \
                       20261203290000_whatsapp_config_api_key_cifrada.sql \
                       20261201143000_ferias_status_ciclo_de_vida_coerente.sql \
-                      20261128120000_ferias_status_ciclo_de_vida.sql \
                       20261128130000_ponto_compliance_usa_config.sql \
                       20261128140000_folha_automatica_parametros.sql \
                       20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql \
