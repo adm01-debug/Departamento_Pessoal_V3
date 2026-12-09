@@ -15,6 +15,12 @@
  *   6. Bypass do bridge: PostgREST cru via `client.base` fora da allowlist —
  *      import relativo, namespace (`import * as`) ou arquivo novo que use o
  *      cliente sem validação do gateway.
+ *   7. Bypass de MFA do E2E (QA-058 / CI-19) escapando da guarda de build de
+ *      desenvolvimento — leitura direta da variável fora do helper ou guarda
+ *      `import.meta.env.DEV` removida de `src/lib/e2eBypassMfa.ts`.
+ *   8. CORS afrouxado por variável de ambiente (QA-057 / CI-18):
+ *      `EXTRA_ALLOWED_LOCAL_PORTS` ligando o modo local só por existir, ou
+ *      `EXTRA_ALLOWED_ORIGINS` ampliando a allowlist fora de ambiente local.
  *
  * Uso: node scripts/audit-security-config.mjs   (exit 1 = reprovado)
  */
@@ -187,6 +193,115 @@ for (const file of walkTs(join(ROOT, 'src'))) {
   }
 }
 sectionClean(`client.base restrito a ${baseConsumers} arquivo(s) da allowlist`);
+
+// ── 7. Bypass de MFA do E2E (QA-058) ───────────────────────────────────────
+section('7. bypass de MFA do E2E');
+// A porta de saída do segundo fator só pode existir atrás de UMA guarda: o
+// helper `src/lib/e2eBypassMfa.ts`, que exige `import.meta.env.DEV === true`.
+// O bypass era ligado só pela variável existir no build — uma variável marcada
+// por engano no painel da Vercel desligava o MFA de TODOS os usuários em
+// produção, inclusive nas rotas de admin. Este gate impede a regressão por
+// dois caminhos: (i) alguém apaga a guarda do helper; (ii) um arquivo novo lê
+// a variável direto, sem passar pelo helper.
+const BYPASS_HELPER = 'src/lib/e2eBypassMfa.ts';
+const bypassHelperPath = join(ROOT, BYPASS_HELPER);
+if (!existsSync(bypassHelperPath)) {
+  fail(`${BYPASS_HELPER} não existe — a guarda do bypass de MFA do E2E sumiu`);
+} else {
+  const helperSrc = readFileSync(bypassHelperPath, 'utf8');
+  const semComentariosHelper = (src) =>
+    src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+  if (!/import\.meta\.env\.DEV\s*===\s*true/.test(semComentariosHelper(helperSrc))) {
+    fail(`${BYPASS_HELPER} não exige import.meta.env.DEV — o bypass passaria a valer em produção`);
+  }
+  if (!/VITE_E2E_BYPASS_MFA/.test(semComentariosHelper(helperSrc))) {
+    fail(`${BYPASS_HELPER} não lê VITE_E2E_BYPASS_MFA — o helper está morto e o bypass foi para outro lugar`);
+  }
+
+  // Comentário não executa: `AdminRoute.tsx` e `MfaGate.tsx` citam a variável
+  // em docblock para registrar que o bypass mora no helper. Só conta leitura
+  // que não está comentada.
+  const semComentarios = (src) =>
+    src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+
+  let leitores = 0;
+  for (const file of walkTs(join(ROOT, 'src'))) {
+    const rel = relative(ROOT, file).split(sep).join('/');
+    if (rel === BYPASS_HELPER || rel.includes('__tests__') || rel.endsWith('.test.ts') || rel.endsWith('.test.tsx')) continue;
+    const src = readFileSync(file, 'utf8');
+    if (!/VITE_E2E_BYPASS_MFA/.test(semComentarios(src))) continue;
+    leitores++;
+    fail(`${rel} lê VITE_E2E_BYPASS_MFA fora de ${BYPASS_HELPER} — bypass de MFA sem a guarda de build`);
+  }
+  sectionClean(`bypass de MFA do E2E restrito a ${BYPASS_HELPER} (${leitores} leitor(es) externo(s))`);
+}
+
+// ── 8. CORS afrouxado por variável de ambiente (QA-057) ────────────────────
+section('8. CORS por variável de ambiente');
+// O furo: `IS_LOCAL_DEV = … || !!Deno.env.get("EXTRA_ALLOWED_LOCAL_PORTS")` —
+// bastava DEFINIR a variável no projeto de produção para o modo "dev local"
+// ligar inteiro e `http://localhost:<porta>` passar a ser origem aceita.
+// O conserto é o código deixar de confiar no `isset`; este gate impede a volta.
+// Contagem, não expressão regular de estrutura: cada variável tem UM único uso
+// legítimo (`_extraLocalPorts` escolhe portas, `_extraOrigins` lê as origens).
+// Se alguém a usar para ligar `IS_LOCAL_DEV`, a contagem vira 2 e o gate reprova.
+const SHARED_CONTRACT = 'supabase/functions/_shared/contract.ts';
+const SHARED_CSRF = 'supabase/functions/_shared/csrf.ts';
+const semComentarios = (src) =>
+  src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+const contar = (src, agulha) => semComentarios(src).split(agulha).length - 1;
+const declaracao = (src, nome) => {
+  const m = new RegExp(`(?:const|let|var)\\s+${nome}\\s*=\\s*([\\s\\S]*?);`).exec(src);
+  return m ? m[1] : null;
+};
+
+if (!existsSync(join(ROOT, SHARED_CONTRACT))) {
+  fail(`${SHARED_CONTRACT} não existe — o contrato CORS sumiu`);
+} else {
+  const src = readFileSync(join(ROOT, SHARED_CONTRACT), 'utf8');
+
+  const portas = contar(src, 'EXTRA_ALLOWED_LOCAL_PORTS');
+  if (portas > 1) {
+    fail(`${SHARED_CONTRACT} usa EXTRA_ALLOWED_LOCAL_PORTS ${portas}x — a variável só pode escolher portas, não ligar o modo local`);
+  }
+
+  const origens = contar(src, 'EXTRA_ALLOWED_ORIGINS');
+  if (origens > 1) {
+    fail(`${SHARED_CONTRACT} usa EXTRA_ALLOWED_ORIGINS ${origens}x — a allowlist extra não pode ganhar um segundo caminho`);
+  }
+
+  const extraOrigins = declaracao(src, '_extraOrigins');
+  if (extraOrigins === null) {
+    fail(`${SHARED_CONTRACT} não declara _extraOrigins — a allowlist extra foi para outro lugar, sem a trava`);
+  } else if (!/IS_LOCAL_DEV/.test(extraOrigins)) {
+    fail(`${SHARED_CONTRACT} aplica EXTRA_ALLOWED_ORIGINS sem a trava IS_LOCAL_DEV — amplia o CORS de produção`);
+  }
+
+  const localDev = declaracao(src, 'IS_LOCAL_DEV');
+  if (localDev === null && !/function\s+decidirAmbienteLocal/.test(src)) {
+    fail(`${SHARED_CONTRACT} não declara IS_LOCAL_DEV nem a regra pura — o modo local virou implícito`);
+  } else {
+    const regra = /function\s+decidirAmbienteLocal[\s\S]*?\n\}/.exec(src)?.[0] ?? localDev ?? '';
+    if (/EXTRA_ALLOWED/.test(regra)) {
+      fail(`${SHARED_CONTRACT} liga o modo local por EXTRA_ALLOWED* — a variável só pode escolher portas`);
+    }
+    if (!/localhost|127\.0\.0\.1|DP_ENV|SUPABASE_ENV/.test(regra)) {
+      fail(`${SHARED_CONTRACT} não tem sinal positivo de ambiente local na regra do modo local`);
+    }
+  }
+}
+
+if (existsSync(join(ROOT, SHARED_CSRF))) {
+  const src = readFileSync(join(ROOT, SHARED_CSRF), 'utf8');
+  if (contar(src, 'EXTRA_ALLOWED_ORIGINS') > 1) {
+    fail(`${SHARED_CSRF} usa EXTRA_ALLOWED_ORIGINS mais de uma vez — caminho paralelo à trava`);
+  }
+  const extra = declaracao(src, '_extraOrigins');
+  if (extra !== null && !/IS_LOCAL_DEV|decidirOrigensExtras/.test(extra)) {
+    fail(`${SHARED_CSRF} aplica EXTRA_ALLOWED_ORIGINS sem a trava IS_LOCAL_DEV`);
+  }
+}
+sectionClean('EXTRA_ALLOWED_* restritas a ambiente local');
 
 // ── Resultado ──────────────────────────────────────────────────────────────
 if (failures.length) {
