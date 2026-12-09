@@ -623,12 +623,20 @@ jobs:
           fi
           {
             echo 'BEGIN;'
+            clean_dir="$stage_dir/apply_clean"
+            mkdir -p "$clean_dir"
             for migration in "${apply_migrations[@]}"; do
               filename="$(basename "$migration")"
               version="${filename%%_*}"
               name="${filename#*_}"
               name="${name%.sql}"
-              printf '\\i %s\n' "$migration"
+              # O lote roda num unico BEGIN/COMMIT. Um COMMIT solto dentro de um
+              # arquivo commitaria o lote pela metade mesmo com falha depois --
+              # foi o run 45595150531. A simulacao ja fazia essa limpeza; o apply
+              # tambem precisa, senao o rollback do bloco nao protege nada.
+              clean="$clean_dir/$filename"
+              grep -viE '^[[:space:]]*(BEGIN|COMMIT)[[:space:]]*;[[:space:]]*$' "$migration" > "$clean" || true
+              printf '\\i %s\n' "$clean"
               # statements guarda o conteúdo exato aplicado (rastreabilidade),
               # via literal dollar-quoted para preservar aspas/formato do arquivo
               printf "INSERT INTO supabase_migrations.schema_migrations(version,name,statements) VALUES ('%s','%s',ARRAY[\$dp_mig_stmt\$\n" "$version" "$name"
