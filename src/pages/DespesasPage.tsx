@@ -155,6 +155,12 @@ export default function DespesasPage() {
       qc.invalidateQueries({ queryKey: ['despesas'] });
       toast.success('Marcada como paga');
     },
+    // Sem este tratamento um clique duplo ou outra aba exibiam "Erro ao
+    // processar" — o serviço recusa quando a despesa já não está aprovada.
+    onError: (e: Error) => {
+      qc.invalidateQueries({ queryKey: ['despesas'] });
+      toast.error(safeErrorMessage(e, 'Erro ao marcar a despesa como paga.'));
+    },
   });
 
   const integrarFolha = useMutation({
@@ -458,6 +464,7 @@ export default function DespesasPage() {
                                 variant="ghost"
                                 className="text-primary"
                                 title="Marcar como pago"
+                                disabled={marcarPago.isPending}
                                 onClick={() => marcarPago.mutate(d.id)}
                               >
                                 <DollarIcon className="h-4 w-4" />
