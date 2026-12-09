@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ba9cd0720b18e0e40772c67065da825d88cd4eb9",
+  "commit": "226d352111806ee34df943e1f9f2c9c107c5f61e",
   "branch": "main",
-  "data_commit": "2026-12-09T14:17:05-03:00",
+  "data_commit": "2026-12-09T14:20:43-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "226d352",
+    "data": "2026-12-09",
+    "assunto": "fix(holerite): documento lê o resultado gravado da folha em vez de recalcular (#1305)"
+   },
    {
     "sha": "ba9cd07",
     "data": "2026-12-09",
@@ -126,11 +131,6 @@
     "sha": "0f54e6b",
     "data": "2026-12-08",
     "assunto": "chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#1141)"
-   },
-   {
-    "sha": "be8f2c0",
-    "data": "2026-12-08",
-    "assunto": "fix(ci): testes de Edge disparam quando so o consumidor muda e resumo unico das suites (etapas 283 e 284) (#1179)"
    }
   ],
   "arquivos_mudados_7d": 1471,
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5038,
   "arquivos_codigo": 2896,
-  "linhas_codigo": 559292,
+  "linhas_codigo": 559374,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1372,7 +1372,7 @@
   },
   "supabase/functions": {
    "arquivos": 301,
-   "linhas": 37418
+   "linhas": 37500
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1506,7 +1506,7 @@
   }
  ],
  "qualidade": {
-  "any": 288,
+  "any": 287,
   "console_log": 701,
   "ts_ignore": 1,
   "eslint_disable": 4,

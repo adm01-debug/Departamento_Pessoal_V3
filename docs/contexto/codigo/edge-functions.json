@@ -1757,7 +1757,7 @@
    "nome": "gerar-holerite",
    "entrada": "supabase/functions/gerar-holerite/index.ts",
    "arquivos": 4,
-   "linhas": 212,
+   "linhas": 294,
    "verify_jwt": true,
    "metodos": [],
    "tabelas": [
@@ -1765,6 +1765,9 @@
     "beneficios_colaborador",
     "colaboradores",
     "dependentes",
+    "folha_itens",
+    "folhas_pagamento",
+    "holerites",
     "registros_ponto"
    ],
    "rpcs": [],
@@ -1782,7 +1785,6 @@
     "contract.ts",
     "csrf.ts",
     "inss.ts",
-    "irrf.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],

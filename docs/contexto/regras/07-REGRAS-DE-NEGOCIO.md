@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ba9cd0720b` · branch `main` · 2026-12-09 17:20 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `226d352111` · branch `main` · 2026-12-09 17:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1607,7 +1607,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `data` | compara | `src/components/colaborador-detalhes/CamposCustomizadosTab.tsx`<br>`src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `debito` | compara, escreve | `src/components/banco-horas/ExtratoBancoHoras.tsx`<br>`src/mocks/layoutMock/dados.ts` |
 | `tipo` | `dependente` | escreve | `src/pages/PlanosSaudePage.tsx` |
-| `tipo` | `desconto` | compara, escreve | `src/calculators/folhaCompleta.ts`<br>`src/components/desligamentos/DesligamentoDetailSheet.tsx`<br>`src/components/folha/LancamentosDialog.tsx`<br>`src/constants/rubricas.ts`<br>`src/mocks/gestaoMock/dados.ts`<br>… +6 |
+| `tipo` | `desconto` | compara, escreve | `src/calculators/folhaCompleta.ts`<br>`src/components/desligamentos/DesligamentoDetailSheet.tsx`<br>`src/components/folha/LancamentosDialog.tsx`<br>`src/constants/rubricas.ts`<br>`src/mocks/gestaoMock/dados.ts`<br>… +7 |
 | `tipo` | `desconto_excessivo` | escreve | `src/utils/folha/validadorFolha.ts` |
 | `tipo` | `desistencia` | escreve | `src/components/recrutamento/analyticsComum.ts` |
 | `tipo` | `despesa` | escreve | `src/mocks/gestaoMock/dados.ts` |
@@ -1716,7 +1716,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `premiacao_critica` | escreve | `src/services/premiacoesService.ts` |
 | `tipo` | `presencial` | escreve | `src/mocks/recrutamentoMock.ts` |
 | `tipo` | `previdenciario` | escreve | `src/mocks/gestaoMock/dados.ts` |
-| `tipo` | `provento` | compara, escreve | `src/calculators/folhaCompleta.ts`<br>`src/components/desligamentos/DesligamentoDetailSheet.tsx`<br>`src/components/folha/RelatorioContabilDialog.tsx`<br>`src/components/folha/RubricasDialog.tsx`<br>`src/constants/rubricas.ts`<br>… +8 |
+| `tipo` | `provento` | compara, escreve | `src/calculators/folhaCompleta.ts`<br>`src/components/desligamentos/DesligamentoDetailSheet.tsx`<br>`src/components/folha/RelatorioContabilDialog.tsx`<br>`src/components/folha/RubricasDialog.tsx`<br>`src/constants/rubricas.ts`<br>… +9 |
 | `tipo` | `push` | compara, escreve | `supabase/functions/notificacao/fila_098_test.ts`<br>`supabase/functions/processar-agendamentos/filaNotificacoes.ts` |
 | `tipo` | `quase_acidente` | compara, escreve | `src/components/sst/SSTIncidentesTab.tsx`<br>`src/pages/SSTPage.tsx` |
 | `tipo` | `reembolso` | escreve | `src/pages/DespesasPage.tsx` |
@@ -4647,7 +4647,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **beneficioDesconto(b: any)** — `supabase/functions/gerar-holerite/index.ts`
   ```
-  if (b.tipo?.codigo === 'VT') return Math.min(Number(b.valor ?? 0), salarioBase * 0.06); return Number(b.desconto ?? 0);
+  if (b.tipo?.codigo === 'VT') return Math.min(Number(b.valor ?? 0), num(colaborador.salario_base) * 0.06); return Number(b.desconto ?? 0);
   ```
 - **generateOSPdf(input: z.infer<typeof OSSchema>, empresaNome: string)** — `supabase/functions/gerar-ltcat-os/index.ts`
   ```
@@ -5006,7 +5006,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `* O valor que chega aqui é o dado real (27,8% de participação, 33,3% de` | `src/components/ui/progressMotion.ts` |
 | `* delay: 0.15 + i * 0.1, ease: 'easeOut' }}` | `src/components/ui/progressMotion.ts` |
 | `* Um `<clipPath>` cujo `<rect>` cresce de 0 a 100% da largura do desenho:` | `src/components/ui/revelacaoGrafico.tsx` |
-| … +185 linhas — lista completa em `context.json` | |
+| … +184 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -5667,6 +5667,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 1 | `supabase/functions/dctfweb/index.ts` |
 | 1 | `supabase/functions/fgts-digital/index.ts` |
 | 1 | `supabase/functions/gerar-guias/index.ts` |
+| 1 | `supabase/functions/gerar-holerite/index.ts` |
 | 1 | `supabase/functions/gerar-pgr/index.ts` |
 | 20000 | `supabase/functions/ingest-ponto-rep/index.ts` |
 | 50 | `supabase/functions/integracao/index.ts` |
@@ -6745,4 +6746,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1395 linhas — lista completa em `context.json` | |
+| … +1393 linhas — lista completa em `context.json` | |

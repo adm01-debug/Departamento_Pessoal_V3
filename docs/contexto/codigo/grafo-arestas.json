@@ -10279,12 +10279,10 @@
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
-   "supabase/functions/_shared/irrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/schemas/common.ts",
    "supabase/functions/_shared/sentry.ts",
-   "supabase/functions/gerar-holerite/diasTrabalhados.ts",
-   "supabase/functions/gerar-holerite/inss.ts"
+   "supabase/functions/gerar-holerite/diasTrabalhados.ts"
   ],
   "supabase/functions/gerar-holerite/inss.ts": [
    "supabase/functions/_shared/inss.ts"

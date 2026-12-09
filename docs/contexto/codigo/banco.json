@@ -31619,6 +31619,7 @@
     "_shared",
     "calcular-folha",
     "gerar-guias",
+    "gerar-holerite",
     "reabrir-folha"
    ],
    "triggers": [],
@@ -32440,6 +32441,7 @@
     "exportacao",
     "fechar-folha",
     "gerar-guias",
+    "gerar-holerite",
     "reabrir-folha",
     "relatorio"
    ],
@@ -35521,7 +35523,8 @@
    "usada_em_edges": [
     "_shared",
     "calcular-folha",
-    "distribuir-holerites"
+    "distribuir-holerites",
+    "gerar-holerite"
    ],
    "triggers": [
     "audit_holerites",
