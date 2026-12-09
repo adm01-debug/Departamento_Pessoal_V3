@@ -348,7 +348,8 @@ jobs:
           #    sidecar reprova de proposito (fail-closed): regularizar o
           #    historico e decisao do dono, nao da migration.
           # LOTE 6 (28/11/2026): férias e Regras de Ponto.
-          #  - 20261128120000 (férias): o catálogo do canônico tem DOIS CHECKs
+          #  - 20261201143000 (férias; antes citada aqui como 20261128120000, arquivo que
+          #    nunca existiu no repo): o catálogo do canônico tem DOIS CHECKs
           #    de status em public.ferias — o estreito ferias_status_check
           #    (programada|aprovada|em_gozo|concluida|cancelada) e o largo
           #    chk_ferias_status (10 grafias). A interseção vale e NÃO tem
@@ -473,7 +474,6 @@ jobs:
                       20261203280000_admissao_tokens_hash_uso_unico.sql \
                       20261203290000_whatsapp_config_api_key_cifrada.sql \
                       20261201143000_ferias_status_ciclo_de_vida_coerente.sql \
-                      20261128120000_ferias_status_ciclo_de_vida.sql \
                       20261128130000_ponto_compliance_usa_config.sql \
                       20261128140000_folha_automatica_parametros.sql \
                       20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql \
@@ -483,8 +483,16 @@ jobs:
                       20261203310000_revoke_execute_purge_old_records.sql \
                       20261124090000_pagar_desligamento_etapa_concluido.sql \
                       20261204090000_admin_remove_user_role.sql \
+                      20261129140000_fecha_escalada_role_display_lockout.sql \
+                      20261203100000_adiantamento_status_cancelado.sql \
+                      20261204100000_cron_desduplicacao.sql \
+                      20261204101000_empresa_id_backfill.sql \
+                      20261204102000_guias_unique_competencia.sql \
                       20261205090000_pdi_progresso.sql \
                       20261205091000_medida_ciencia_ip_do_gateway.sql \
+                      20261205092000_audit_log_acao_envio_ia.sql \
+                      20261206230000_banco_horas_config_empresa_unica.sql \
+                      20261207120000_calendario_dias_e_horas_uteis.sql \
                       20261207100000_indices_fks_sem_indice.sql \
                       20261207101000_drop_indices_duplicados_ponto_folha.sql \
                       20261207102000_drop_indices_duplicados_cadastro.sql \
