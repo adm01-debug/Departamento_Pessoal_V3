@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(deploy): remove o bloco builds legado do vercel.json (etapa 298) (#1328)",
+   "docs(qa): marca 11 etapas ja entregues na main (087, 092, 124, 126, 137, 156, 157, 242, 244, 246, 275) (#1327)",
    "fix: resgata 6 correções de escopo comum de PRs abertas (etapas 146, 204, 206, 209, 213, 265) (#1270)",
    "feat(colaboradores): excluir cadastro duplicado, so admin e sem historico (resgate #1206, etapa 171) (#1326)",
-   "chore(docs): registra a fila de resgates de 09/12 e o que esta bloqueado por DDL/infra (#1325)",
-   "feat(ponto): liga a aba de espelhos de ponto assinados (resgate #1273, origem #1011) (#1324)",
-   "feat(medidas): integracao eSocial e teto do Art. 474 na medida disciplinar (resgate #1301) (#1323)"
+   "chore(docs): registra a fila de resgates de 09/12 e o que esta bloqueado por DDL/infra (#1325)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c20d7546ae5da14dfc7cb51cf50ceb2eb5a02669` (2026-12-09T17:23:41-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2b4a1fc50491ecdf90e823fa8abf6e5cce167f04` (2026-12-09T17:30:44-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5059 |
 | arquivos_codigo | 2916 |
-| linhas_codigo | 563523 |
+| linhas_codigo | 563531 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -415,13 +415,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35229 nós · 79940 arestas · 3247 comunidades · grafo do commit `c20d7546`
-- comunidades maiores: lucide-react (619), @tanstack/react-query (563), cn (507), 20260831_corrected_public.sql (492), canonical_schema.sql (480), button.tsx (454), vitest (447), App.tsx (441), ref_node_fs (423), useEmpresas (373), contract.ts (317), hooks/index.ts (212)
+- 35228 nós · 79942 arestas · 3218 comunidades · grafo do commit `2b4a1fc5`
+- comunidades maiores: lucide-react (562), @tanstack/react-query (526), button.tsx (513), ref_node_fs (500), 20260831_corrected_public.sql (492), canonical_schema.sql (480), useEmpresas (442), vitest (387), cn (368), contract.ts (317), ColaboradorDetalhesPage.tsx (211), @testing-library/user-event (178)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (54)
+- docs/qa/05-PROGRESSO.md (56)
 - .github/workflows/canonical-migrations.yml (25)
 - package.json (21)
 - package-lock.json (17)
@@ -691,6 +691,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-09 `2b4a1fc` chore(deploy): remove o bloco builds legado do vercel.json (etapa 298) (#1328)
+- 2026-12-09 `ce49ce0` docs(qa): marca 11 etapas ja entregues na main (087, 092, 124, 126, 137, 156, 157, 242, 244, 246, 275) (#1327)
 - 2026-12-09 `c20d754` fix: resgata 6 correções de escopo comum de PRs abertas (etapas 146, 204, 206, 209, 213, 265) (#1270)
 - 2026-12-09 `884514e` feat(colaboradores): excluir cadastro duplicado, so admin e sem historico (resgate #1206, etapa 171) (#1326)
 - 2026-12-09 `7c53979` chore(docs): registra a fila de resgates de 09/12 e o que esta bloqueado por DDL/infra (#1325)
@@ -704,8 +706,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `401df13` fix(auditores): banco sem alvo deixa de parecer auditoria aprovada (etapa 267/295/296) (#1317)
 - 2026-12-09 `054bade` fix(cors): modo local e origens extras exigem sinal positivo de ambiente (QA 057) (#1316)
 - 2026-12-09 `586c2a9` fix(tipos): tabelas orfas entram nos tipos e no schema de colunas (etapa 265) (#1315)
-- 2026-12-09 `c150736` test(avaliacao): cobre o painel de ciclo ativo (#1314)
-- 2026-12-09 `b27c686` fix(processar-ponto): periodo incoerente vira recusa explicita (etapa 206) (#1313)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

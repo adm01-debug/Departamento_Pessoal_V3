@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c20d7546ae5da14dfc7cb51cf50ceb2eb5a02669",
+  "commit": "2b4a1fc50491ecdf90e823fa8abf6e5cce167f04",
   "branch": "main",
-  "data_commit": "2026-12-09T17:23:41-03:00",
+  "data_commit": "2026-12-09T17:30:44-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "2b4a1fc",
+    "data": "2026-12-09",
+    "assunto": "chore(deploy): remove o bloco builds legado do vercel.json (etapa 298) (#1328)"
+   },
+   {
+    "sha": "ce49ce0",
+    "data": "2026-12-09",
+    "assunto": "docs(qa): marca 11 etapas ja entregues na main (087, 092, 124, 126, 137, 156, 157, 242, 244, 246, 275) (#1327)"
+   },
    {
     "sha": "c20d754",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "ba9cd07",
     "data": "2026-12-09",
     "assunto": "fix(ponto-offline): dedupe de corrida e schema do payload no mesmo lote (#1304)"
-   },
-   {
-    "sha": "2f45808",
-    "data": "2026-12-09",
-    "assunto": "fix(seguranca): CSRF de duplo envio deixa de reprovar a SPA em origem cruzada (#1303)"
-   },
-   {
-    "sha": "88fb6b3",
-    "data": "2026-12-09",
-    "assunto": "fix(ci): deno.lock com as chaves %5E do esm.sh exigidas pelo Deno 2.9.9 (#1284)"
    }
   ],
-  "arquivos_mudados_7d": 1516,
+  "arquivos_mudados_7d": 1518,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 54
+    "mudancas": 56
    },
    {
     "pasta": "src/components/layout",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 54
+    "mudancas": 56
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -266,10 +266,6 @@
     "mudancas": 8
    },
    {
-    "arquivo": "supabase/config.toml",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
     "mudancas": 7
    },
@@ -286,6 +282,10 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/alertas-dp/index.ts",
     "mudancas": 7
    },
@@ -294,7 +294,7 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "arquivo": "supabase/functions/processar-ponto/index.ts",
     "mudancas": 7
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5059,
   "arquivos_codigo": 2916,
-  "linhas_codigo": 563523,
+  "linhas_codigo": 563531,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1352,7 +1352,7 @@
   },
   "src/test": {
    "arquivos": 6,
-   "linhas": 598
+   "linhas": 606
   },
   "src/tests": {
    "arquivos": 6,

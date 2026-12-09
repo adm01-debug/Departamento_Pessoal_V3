@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c20d7546ae5da14dfc7cb51cf50ceb2eb5a02669",
+  "sha": "2b4a1fc50491ecdf90e823fa8abf6e5cce167f04",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 20:27 UTC",
+  "generated_at": "2026-12-09 20:34 UTC",
   "files_total": 5075,
   "code_files": 4372,
-  "code_lines": 646669
+  "code_lines": 646677
  },
  "version": "1.3.2",
- "facts_hash": "a43b53dab02044bc",
+ "facts_hash": "9c598d06e166c921",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -109759,7 +109759,7 @@
   {
    "module": "src/test",
    "files": 6,
-   "lines": 598,
+   "lines": 606,
    "tables": [
     "x"
    ],
@@ -228096,6 +228096,10 @@
    {
     "file": "src/test/securityHeadersParity.test.ts",
     "name": "não usa "
+   },
+   {
+    "file": "src/test/securityHeadersParity.test.ts",
+    "name": "nao usa "
    },
    {
     "file": "src/test/securityHeadersParity.test.ts",
@@ -367163,13 +367167,14 @@
   },
   "src/test/securityHeadersParity.test.ts": {
    "path": "src/test/securityHeadersParity.test.ts",
-   "lines": 62,
+   "lines": 70,
    "is_test": true,
    "tests": [
     "paridade de security headers vercel.json x nginx.conf",
     "nginx.conf serve exatamente os headers globais do vercel.json",
     "vercel.json aplica os headers em produção",
     "não usa ",
+    "nao usa ",
     "mantém o fallback de SPA via ",
     "/dashboard",
     "/colaboradores/123",
@@ -388674,10 +388679,30 @@
   }
  },
  "git": {
-  "sha": "c20d7546ae5da14dfc7cb51cf50ceb2eb5a02669",
+  "sha": "2b4a1fc50491ecdf90e823fa8abf6e5cce167f04",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "2b4a1fc",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(deploy): remove o bloco builds legado do vercel.json (etapa 298) (#1328)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/test/securityHeadersParity.test.ts",
+     "vercel.json"
+    ]
+   },
+   {
+    "sha": "ce49ce0",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(qa): marca 11 etapas ja entregues na main (087, 092, 124, 126, 137, 156, 157, 242, 244, 246, 275) (#1327)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "c20d754",
     "date": "2026-12-09",
@@ -389017,32 +389042,12 @@
      "src/components/ponto/PontoAdjustmentRequests.tsx",
      "src/components/ponto/decisaoAjuste.ts"
     ]
-   },
-   {
-    "sha": "34cc176",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(despesas): so despesa aprovada pode ser marcada como paga (etapa 157) (#1253)",
-    "files": [
-     "src/pages/DespesasPage.tsx",
-     "src/services/__tests__/despesaService.test.ts",
-     "src/services/despesaService.ts"
-    ]
-   },
-   {
-    "sha": "2793a9f",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(qa): progresso reflete as etapas ja concluidas na main (030, 031, 048, 247, 274, 313) (#1254)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    10
+    11
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -389075,6 +389080,14 @@
    [
     "supabase/functions/ingest-ponto-rep/index.ts",
     2
+   ],
+   [
+    "src/test/securityHeadersParity.test.ts",
+    1
+   ],
+   [
+    "vercel.json",
+    1
    ],
    [
     "src/components/__tests__/InlineTabs.test.tsx",
@@ -389110,14 +389123,6 @@
    ],
    [
     "src/components/ponto/__tests__/EspelhosAssinadosPanel.test.tsx",
-    1
-   ],
-   [
-    "src/pages/PontoPage.tsx",
-    1
-   ],
-   [
-    "src/services/__tests__/espelhosAssinadosService.test.ts",
     1
    ]
   ]
