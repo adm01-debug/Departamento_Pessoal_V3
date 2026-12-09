@@ -7,12 +7,17 @@ concurrency:
   group: post-deploy-smoke-${{ github.sha }}
   cancel-in-progress: true
 
+# E44: bloco de nivel top obrigatorio (contrato do repo). Aqui fica so o
+# minimo de leitura; as permissoes de escrita vivem no job que as usa, para
+# nao dar poder de escrita ao workflow inteiro (zizmor excessive-permissions).
 permissions:
   contents: read
-  issues: write
 
 jobs:
   smoke:
+    permissions:
+      contents: read
+      issues: write
     name: Smoke pós-deploy
     runs-on: ubuntu-latest
     timeout-minutes: 15
