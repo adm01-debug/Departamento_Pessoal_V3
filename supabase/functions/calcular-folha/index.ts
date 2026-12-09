@@ -385,18 +385,29 @@ Deno.serve(async (req) => {
       // (geração automática de férias), com a rubrica embutida.
       const { data: eventosRows, error: eventosErr } = await admin
         .from('eventos_variaveis')
-        .select('colaborador_id, valor, rubrica:rubricas_folha(codigo, descricao, tipo)')
+        .select('colaborador_id, valor, rubrica:rubricas_folha(codigo, descricao, tipo, incide_inss, incide_irrf, incide_fgts)')
         .eq('empresa_id', empresa_id)
         .in('competencia', [competencia, dataInicio])
         .in('colaborador_id', colabIds);
       if (eventosErr) throw eventosErr;
-      const eventosVariaveisPorColaborador = new Map<string, Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number }>>();
+      // Etapa 129/131: a rubrica declara em qual base o provento entra
+      // (rubricas_folha.incide_*). Ausente/false-y explícito = incide, para que
+      // lançamento sem rubrica cadastrada não mude de resultado.
+      const eventosVariaveisPorColaborador = new Map<string, Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number; incideInss?: boolean; incideIrrf?: boolean; incideFgts?: boolean }>>();
       for (const ev of eventosRows ?? []) {
-        const rubrica = ev.rubrica as { codigo: string; descricao: string; tipo: string } | null;
+        const rubrica = ev.rubrica as { codigo: string; descricao: string; tipo: string; incide_inss?: boolean | null; incide_irrf?: boolean | null; incide_fgts?: boolean | null } | null;
         const tipo = rubrica?.tipo;
         if (!rubrica || (tipo !== 'provento' && tipo !== 'desconto')) continue;
         const lista = eventosVariaveisPorColaborador.get(ev.colaborador_id) ?? [];
-        lista.push({ codigo: rubrica.codigo, descricao: rubrica.descricao, tipo, valor: Number(ev.valor) });
+        lista.push({
+          codigo: rubrica.codigo,
+          descricao: rubrica.descricao,
+          tipo,
+          valor: Number(ev.valor),
+          incideInss: rubrica.incide_inss !== false,
+          incideIrrf: rubrica.incide_irrf !== false,
+          incideFgts: rubrica.incide_fgts !== false,
+        });
         eventosVariaveisPorColaborador.set(ev.colaborador_id, lista);
       }
 
@@ -506,7 +517,7 @@ Deno.serve(async (req) => {
           : 0;
         const valorFaltas = round2(valorHora * variaveis.faltas);
 
-        const eventos: Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number }> = [
+        const eventos: Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number; incideInss?: boolean; incideIrrf?: boolean; incideFgts?: boolean }> = [
           { codigo: '1000', descricao: 'Salário Base', tipo: 'provento', valor: salarioBase },
         ];
         if (he50Valor > 0) eventos.push({ codigo: '1001', descricao: 'Horas Extras 50%', tipo: 'provento', valor: he50Valor });
@@ -521,7 +532,9 @@ Deno.serve(async (req) => {
           ? round2(SALARIO_FAMILIA_VALOR * salFamiliaDeps)
           : 0;
         if (salarioFamilia > 0) {
-          eventos.push({ codigo: '1010', descricao: 'Salário-Família', tipo: 'provento', valor: salarioFamilia });
+          // Etapa 131: benefício previdenciário — fora das bases de INSS, IRRF
+          // e FGTS (Decreto 3.048/99, art. 28 §9º; IN RFB 2110 art. 8º §1º).
+          eventos.push({ codigo: '1010', descricao: 'Salário-Família', tipo: 'provento', valor: salarioFamilia, incideInss: false, incideIrrf: false, incideFgts: false });
         }
 
         // Eventos variáveis lançados (comissão, bônus, adicionais por
@@ -587,16 +600,27 @@ Deno.serve(async (req) => {
         for (const d of descontosVariaveis) eventos.push(d);
 
         // Base tributável = proventos − faltas (mesma convenção do front).
+        // Etapa 129/131: cada tributo tem sua própria base, somando só os
+        // proventos cuja rubrica incide nela (`!== false` preserva o
+        // comportamento anterior para evento sem rubrica).
         const proventos = eventos
           .filter((e) => e.tipo === 'provento')
           .reduce((acc, e) => acc + e.valor, 0);
-        const baseTributavel = Math.max(0, round2(proventos - valorFaltas));
+        const somaBase = (flag: 'incideInss' | 'incideIrrf' | 'incideFgts') =>
+          Math.max(0, round2(
+            eventos
+              .filter((e) => e.tipo === 'provento' && e[flag] !== false)
+              .reduce((acc, e) => acc + e.valor, 0) - valorFaltas,
+          ));
+        const baseInss = somaBase('incideInss');
+        const baseIrrf = somaBase('incideIrrf');
+        const baseFgts = somaBase('incideFgts');
         const bruto = round2(proventos);
-        const inss = calcularINSS(baseTributavel, competencia);
+        const inss = calcularINSS(baseInss, competencia);
         const dependentes = dependentesPorColaborador.get(c.id as string) ?? 0;
         // Pensão deduz da base legal do IRRF (outrasDeducoes).
-        const irrf = calcIRRF(baseTributavel, dependentes, competencia, pensaoValor);
-        const fgts = trunc2(baseTributavel * 0.08);
+        const irrf = calcIRRF(baseIrrf, dependentes, competencia, pensaoValor);
+        const fgts = trunc2(baseFgts * 0.08);
         const descontos = round2(inss + irrf + descontosVariaveis.reduce((acc, d) => acc + d.valor, 0));
         const liquido = round2(bruto - descontos);
         eventos.push({ codigo: '5000', descricao: 'Desconto INSS', tipo: 'desconto', valor: inss });

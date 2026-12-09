@@ -232,3 +232,53 @@ describe('Motor de Cálculo de Folha (folhaCalc)', () => {
     expect(resultado.irrf).toBeGreaterThan(0);
   });
 });
+
+describe('Incidência por rubrica (etapas 129, 130 e 131)', () => {
+  it('salário-família não entra na base de INSS, IRRF nem FGTS', () => {
+    const semBeneficio = folhaCalc.processar(3000);
+    const comBeneficio = folhaCalc.processar(3000, {
+      eventos: [
+        {
+          codigo: '1010',
+          descricao: 'Salário-Família',
+          tipo: 'provento',
+          valor: 130,
+          incideInss: false,
+          incideIrrf: false,
+          incideFgts: false,
+        },
+      ],
+    });
+
+    // O provento aparece no bruto e no líquido...
+    expect(comBeneficio.proventos).toBe(3130);
+    expect(comBeneficio.liquido).toBeCloseTo(semBeneficio.liquido + 130, 2);
+    // ...mas não muda um centavo de tributo.
+    expect(comBeneficio.inss).toBe(semBeneficio.inss);
+    expect(comBeneficio.irrf).toBe(semBeneficio.irrf);
+    expect(comBeneficio.fgts).toBe(semBeneficio.fgts);
+    expect(comBeneficio.baseInss).toBe(3000);
+    expect(comBeneficio.baseFgts).toBe(3000);
+  });
+
+  it('rubrica que não incide em FGTS sai só da base do FGTS', () => {
+    const resultado = folhaCalc.processar(3000, {
+      eventos: [{ codigo: '1060', descricao: 'Ajuda de custo', tipo: 'provento', valor: 500, incideFgts: false }],
+    });
+
+    expect(resultado.proventos).toBe(3500);
+    expect(resultado.baseFgts).toBe(3000);
+    expect(resultado.baseInss).toBe(3500);
+    expect(resultado.baseIrrf).toBe(3500);
+  });
+
+  it('evento sem rubrica cadastrada continua incidindo nas três bases', () => {
+    const resultado = folhaCalc.processar(2000, {
+      eventos: [{ codigo: '9000', descricao: 'Evento legado', tipo: 'provento', valor: 100 }],
+    });
+
+    expect(resultado.baseInss).toBe(2100);
+    expect(resultado.baseIrrf).toBe(2100);
+    expect(resultado.baseFgts).toBe(2100);
+  });
+});

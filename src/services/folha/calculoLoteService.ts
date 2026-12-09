@@ -25,6 +25,9 @@ interface EventoFolha {
   descricao: string;
   tipo: 'provento' | 'desconto';
   valor: number;
+  incideInss?: boolean;
+  incideIrrf?: boolean;
+  incideFgts?: boolean;
 }
 
 interface RegistroPontoFolha {
@@ -53,7 +56,8 @@ export const COLABORADOR_FOLHA_SELECT = `
 `;
 
 // Código, descrição e natureza do evento vêm da rubrica, não do lançamento.
-export const EVENTO_VARIAVEL_SELECT = 'colaborador_id, valor, rubrica:rubricas_folha(codigo, descricao, tipo)';
+export const EVENTO_VARIAVEL_SELECT =
+  'colaborador_id, valor, rubrica:rubricas_folha(codigo, descricao, tipo, incide_inss, incide_irrf, incide_fgts)';
 // O banco ao vivo não tem `pensoes.empresa_id` (42703): filtra pela empresa do
 // colaborador via inner join, como em PensoesPage.
 export const PENSAO_FOLHA_SELECT =
@@ -62,7 +66,14 @@ export const PENSAO_FOLHA_SELECT =
 interface EventoVariavelRow {
   colaborador_id: string;
   valor: number | string;
-  rubrica: { codigo: string; descricao: string; tipo: string } | null;
+  rubrica: {
+    codigo: string;
+    descricao: string;
+    tipo: string;
+    incide_inss: boolean | null;
+    incide_irrf: boolean | null;
+    incide_fgts: boolean | null;
+  } | null;
 }
 
 interface BeneficioVinculo {
@@ -215,7 +226,15 @@ export const calculoLoteService = {
         const tipo = ev.rubrica?.tipo;
         if (!ev.rubrica || (tipo !== 'provento' && tipo !== 'desconto')) continue;
         const lista = eventosPorColaborador.get(ev.colaborador_id) ?? [];
-        lista.push({ codigo: ev.rubrica.codigo, descricao: ev.rubrica.descricao, tipo, valor: Number(ev.valor) });
+        lista.push({
+          codigo: ev.rubrica.codigo,
+          descricao: ev.rubrica.descricao,
+          tipo,
+          valor: Number(ev.valor),
+          incideInss: ev.rubrica.incide_inss !== false,
+          incideIrrf: ev.rubrica.incide_irrf !== false,
+          incideFgts: ev.rubrica.incide_fgts !== false,
+        });
         eventosPorColaborador.set(ev.colaborador_id, lista);
       }
 
@@ -502,6 +521,12 @@ export const calculoLoteService = {
               descricao: 'Salário-Família',
               tipo: 'provento',
               valor: salarioFamilia,
+              // Etapa 131: o salário-família é benefício previdenciário — não
+              // integra a base de INSS, IRRF nem FGTS (Decreto 3.048/99, art.
+              // 28 §9º; IN RFB 2110 art. 8º, §1º). Antes entrava nas três.
+              incideInss: false,
+              incideIrrf: false,
+              incideFgts: false,
             });
           }
 
