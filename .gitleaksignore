@@ -32,3 +32,8 @@
 # gerava `WRN Invalid .gitleaksignore entry fingerprint` e foi removida. Se o
 # vendor-sync voltar a gerar o manifesto e o scanner acusar, a exceção entra no
 # formato `commit:arquivo:regra:linha` apontando o achado real.
+
+# Commit 4bb9b0aa desta mesma PR citava, em comentario, os literais falsos
+# que este arquivo documenta (o proprio texto do comentario virou alvo do
+# scanner). O literal ja saiu do arquivo; a entrada cobre o commit historico.
+4bb9b0aab36a3b307fb197781a2f752a2819ee23:.gitleaksignore:generic-api-key:19
