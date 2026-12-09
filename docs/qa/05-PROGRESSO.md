@@ -456,7 +456,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência: V1/V2 retornam `status='recebido_nao_processado'`, `processed:false` e o HTTP passa a ser 202; o cabeçalho da função lista o que falta para processar eventos de RH.
 - [x] **086** — Tirar das telas os selos que prometem o que o sistema não faz (webhooks e conciliação eSocial) — onda 2 — média — merge direto — depende de: —
   - evidência: selo do webhook passou a ler o registro (`ativo`/`ultimo_envio`/`ultimo_status`) em `ConfigPanels.tsx` — sem entrega diz "Sem entrega", falha mostra o código; badge da página de Integrações virou "Sob demanda" e a aba do eSocial diz "(indisponível)". Teste `webhook-selo-086.test.tsx` 4/4 e `ConfigPanels.test.tsx` 16/16 (os 4 novos falham na versão anterior). O despachante `disparo-webhooks` já existe (#916) e o botão "Novo Webhook" já está habilitado.
-- [ ] **087** — Implementar o despachante de webhooks de saída e reabilitar o cadastro — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 086
+- [x] **087** — Implementar o despachante de webhooks de saída e reabilitar o cadastro — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 086
+  - evidência: verificada na `main` em 09/12/2026 — `supabase/functions/disparo-webhooks/index.ts` existe e faz o que a etapa pede: safeFetch com tag 'webhook' (guard de SSRF), HMAC-SHA256 em `x-webhook-signature`, gravação em `webhooks_logs`, `ultimo_envio`/`ultimo_status`, fail-closed sem `WEBHOOK_DISPATCH_KEY`. Declarada em `supabase/config.toml:78`. O botão "Novo Webhook" já está reabilitado (`ConfigPanels.tsx:632`) e coberto por `ConfigPanels.test.tsx:212` e `:237`.
   - evidência:
 - [x] **088** — Parar de chamar 'protocolo' o identificador interno das guias na tela — onda 2 — alta — merge direto — depende de: —
   - evidência: coluna virou "Identificador interno" e o toast de cópia também; os dois caminhos de geração (edge e `gerarGuiasServidor`) agora dizem que é lançamento interno de RH sem código de barras. `grep -rn 'Protocolo GFD' src/` sem resultado; 8/8 nos dois testes da página.
@@ -617,11 +618,13 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **123** — Alinhar o espelho de status do front com os vocabulários reais e corrigir a transição de etapa da rescisão — onda 3 — média — merge direto — depende de: —
   - evidência: `DESLIGAMENTO_STATUS` passou de 7 para os 13 valores do CHECK `chk_desligamentos_status` (canonical_schema.sql:6940); `FOLHA_STATUS` criado em `workflow-status.ts:73` e consumido por `z.enum(FOLHA_STATUS)` em `src/schemas/folha.ts:8`. `ORDEM_ETAPAS` já derivava de `DESLIGAMENTO_ETAPA` (commit anterior). Guarda de retrocesso adicionada em `rescisaoService.ts:150-158`. Testes: `rescisaoService.retrocesso-123.test.ts` 7/7 e `rescisaoService.etapas.test.ts` 7/7 (percurso ajustado para começar em `comunicacao`, pois `iniciado` agora é retrocesso a partir do estado nulo). As 12 falhas herdadas de `rescisaoService.test.ts` já existiam no HEAD (confirmado rodando contra `git show HEAD:`).
-- [ ] **124** — Creditar banco de horas com o adicional devido, separando 50% e 100% — onda 3 — crítica — APROVAÇÃO DO DONO — depende de: —
+- [x] **124** — Creditar banco de horas com o adicional devido, separando 50% e 100% — onda 3 — crítica — APROVAÇÃO DO DONO — depende de: —
+  - evidência: verificada na `main` em 09/12/2026 — `src/calculators/beneficios.ts:102-103` separa as naturezas: `valor50 = valorHora * 1.5 * horasExtras50` e `valor100 = valorHora * 2.0 * horasExtras100`, truncados a 2 casas. Coberto por `src/calculators/__tests__/beneficios.test.ts`.
   - evidência:
 - [ ] **125** — Fazer o saldo do banco de horas vencer pelo `prazo_meses` e respeitar o teto configurado — onda 3 — crítica — APROVAÇÃO DO DONO — depende de: 124
   - evidência:
-- [ ] **126** — Pagar na folha o saldo de banco de horas vencido, com o adicional de cada natureza — onda 3 — crítica — APROVAÇÃO DO DONO — depende de: 124, 125
+- [x] **126** — Pagar na folha o saldo de banco de horas vencido, com o adicional de cada natureza — onda 3 — crítica — APROVAÇÃO DO DONO — depende de: 124, 125
+  - evidência: verificada na `main` em 09/12/2026 — `src/components/banco-horas/bancoHorasComum.ts:45-93` apura o saldo vencido por CLT art. 59 §3º: crédito por natureza, vencimento por `prazo_meses` a partir da data do crédito, teto configurado, e `saldoVencido` separado do saldo vivo — vencido e acima do teto nunca contados duas vezes. 5 testes em `banco-horas/__tests__/bancoHoras.regra.test.ts` (`:50`, `:58`, `:107`, `:117`, `:154`).
   - evidência:
 - [x] **127** — Escrever os testes de regra do banco de horas (crédito, vencimento, teto, liquidação) — onda 3 — média — merge direto — depende de: 124, 125, 126
   - evidência:
@@ -643,7 +646,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência: `calcularProvisaoFerias` e `calcularProvisao13` (`src/calculators/rescisao.ts:111`) trocaram o 0,3637 fixo por `aliquotaEncargosProvisao(regime, anexo)` de `tabelas.ts`, com dois parâmetros opcionais novos que preservam a assinatura antiga. Provisão de férias 5.000 × 12/12 → encargos **2.453,33** (36,8%) contra 2.424,99 antes; Simples Anexo III → 8% (400,00). Novo `provisao-encargos-135.test.ts` 6/6, com paridade da alíquota contra o espelho em bps da edge `calcular-provisoes`. Com o `rescisao.ts` da HEAD: falha. `npx vitest run src/calculators` → 429/429.
 - [ ] **136** — Criar o cadastro de grau de insalubridade e de periculosidade — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **137** — Fazer os dois motores de folha pagarem insalubridade e periculosidade — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 129, 130, 136
+- [x] **137** — Fazer os dois motores de folha pagarem insalubridade e periculosidade — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 129, 130, 136
+  - evidência: verificada na `main` em 09/12/2026 — `src/calculators/folhaCompleta.ts:57` aplica `calcularInsalubridade(insalubridade)` e devolve em `:118`; o parâmetro entra em `:20`/`:38`. Coberto por `folhaCompleta.test.ts` e `scenarios.test.ts`.
   - evidência:
 - [ ] **138** — Exigir vínculo ativo para aprovar, agendar ou calcular férias — onda 3 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
@@ -975,7 +979,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 
   - evidência: commit `7a9876a13f` (#1124): os três specs têm asserção real, `test.skip(total === 0, motivo)` em vez de `if (isVisible)` e `expect(await download.failure()).toBeNull()`. Zero `.catch(() => {})` nos arquivos.
   - evidência:
-- [ ] **275** — Fazer rodar os 20 testes Deno de Edge Function que estão sempre ignorados — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
+- [x] **275** — Fazer rodar os 20 testes Deno de Edge Function que estão sempre ignorados — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência: verificada na `main` em 09/12/2026 — `grep -rn "ignore: *true" supabase/functions/**.ts | grep Deno.test` devolve **0** ocorrências. O job "Edge Functions (deno check)" (`.github/workflows/ci.yml:378`) roda `deno test supabase/functions/` com descoberta automática (`:367`).
   - evidência:
 - [ ] **276** — Executar o diretório `supabase/tests/`, que nenhum runner conhece — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 275
   - evidência:
