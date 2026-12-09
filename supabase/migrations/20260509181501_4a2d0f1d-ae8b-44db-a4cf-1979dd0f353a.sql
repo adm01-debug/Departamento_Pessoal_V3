@@ -1,3 +1,16 @@
+-- ATENCAO (etapa 265): o bloco `CREATE TABLE IF NOT EXISTS public.audit_log` abaixo e NO-OP.
+-- A tabela ja existia desde 20251220132737_c967489d-2302-4f40-b8a0-a872d88aab60, com outro schema:
+-- `user_id` (nao `usuario_id`), `dados_anteriores` (nao `dados_antigos`), `dados_novos`, `campos_alterados`,
+-- `user_email`, `ip_address`, `user_agent`, `created_at`, `justificativa`, `status_anterior`,
+-- `status_posterior` -- 16 colunas, conferidas no catalogo de producao:
+--   SELECT column_name FROM information_schema.columns
+--    WHERE table_schema='public' AND table_name='audit_log' ORDER BY 1;
+-- `usuario_id` e `dados_antigos` nunca nasceram: o `IF NOT EXISTS` ignorou o CREATE inteiro.
+-- NAO crie migration para "igualar" o banco a este arquivo -- a verdade e o catalogo, nao o arquivo.
+-- O `CREATE OR REPLACE FUNCTION public.process_audit_log()` daqui tambem nao e a funcao viva: em producao ela
+-- grava em `public.auditoria_logs` (entidade/entidade_id), confirmado por pg_get_functiondef().
+-- Migration ja aplicada nao se edita no corpo -- so se anota (docs/agentes/banco.md, regra 11).
+
 -- Tabela de Pendências para o Dashboard
 CREATE TABLE IF NOT EXISTS public.pendencias (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
