@@ -106,14 +106,15 @@ serve(async (req: Request): Promise<Response> => {
     // é `trunc2(baseTributavel * 0.08)`, não `toFixed(2)` do salário-base.
     const { data: folhas, error: folhaError } = await supabase
       .from('folhas_pagamento')
-      .select('id, status')
+      .select('id, status, tipo')
       .eq('empresa_id', colaborador.empresa_id)
       .eq('competencia', competencia)
-      .order('created_at', { ascending: false })
-      .limit(1);
+      .order('created_at', { ascending: false });
     if (folhaError) throw folhaError;
 
-    const folha = folhas?.[0];
+    // Quando a competência também tem 13º/adiantamento, o holerite padrão é o
+    // da folha mensal; sem mensal, vale a mais recente.
+    const folha = folhas?.find((f) => f.tipo === 'mensal') ?? folhas?.[0];
     if (!folha) {
       return createErrorResponse(
         `Folha de ${competencia} ainda não foi calculada para esta empresa`,
@@ -218,10 +219,12 @@ serve(async (req: Request): Promise<Response> => {
 
     const holerite = {
       colaborador: {
-        nome: colaborador.nome_completo,
-        cpf: colaborador.cpf,
-        cargo: colaborador.cargo,
-        departamento: colaborador.departamento,
+        // Nome/CPF/cargo/departamento do retrato gravado no cálculo: o holerite é
+        // documento histórico e não muda porque o cadastro mudou depois.
+        nome: espelho?.colaborador_nome || colaborador.nome_completo,
+        cpf: espelho?.colaborador_cpf || colaborador.cpf,
+        cargo: espelho?.colaborador_cargo || colaborador.cargo,
+        departamento: espelho?.colaborador_departamento || colaborador.departamento,
         dataAdmissao: colaborador.data_admissao,
         banco: colaborador.banco_nome,
         agencia: colaborador.agencia,

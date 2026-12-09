@@ -83,6 +83,10 @@ export const TABLE_DENYLIST = new Set<string>([
   "audit_log_unified",
   "pii_access_logs",
   "pii_access_alerts",
+  // Gateway MCP: dp_mcp_config guarda credenciais bearer. O painel le a view
+  // dp_mcp_config_safe (valor anulado nas chaves sensiveis); a tabela base
+  // nunca passa pela bridge.
+  "dp_mcp_config",
   // PINs de quiosque de ponto — mutação só via RPCs dedicadas.
   "colaboradores_pin",
   "geo_blocking_config",
@@ -140,6 +144,11 @@ export const RPC_ALLOWLIST = new Set<string>([
   "alert_stale_backup",
   "get_audit_trail", "listar_auditoria", "registrar_auditoria", "search_audit_unified",
   "log_frontend_error", "record_pii_access", "sec_audit_policies",
+  // leitura da trilha de acesso a PII: pii_access_logs é denylisted, então a
+  // tela da LGPD lê por esta RPC. A autorização (admin global ou gestor do
+  // tenant) é a mesma da policy pii_access_logs_select_admin, verificada
+  // dentro da SECURITY DEFINER. Ver 20261206050000_admin_list_pii_access.sql.
+  "admin_list_pii_access",
   "claim_admission_esocial_event", "complete_admission_esocial_event", "fail_admission_esocial_event",
   // folha / financeiro
   "get_personnel_cost_projection", "aprovar_despesa", "rejeitar_despesa",
@@ -205,7 +214,7 @@ export const RPC_ALLOWLIST = new Set<string>([
   // migrations 20261015_20261028_ninebox_*; autorizacao fina (papel/tenant) no banco.
   "pode_gerir_avaliacoes", "pode_validar_potencial", "finalizar_feedback",
   "validar_potencial_avaliacao", "criar_feedback_seguro", "editar_feedback_seguro",
-  "pode_aprovar_colaborador", "enviar_avaliacao_ao_gestor", "decidir_aprovacao_gestor",
+  "pode_aprovar_colaborador", "pode_aprovar_colaboradores", "enviar_avaliacao_ao_gestor", "decidir_aprovacao_gestor",
   "pode_finalizar_feedback", "situacao_aprovacao", "listar_historico_feedback",
   "pode_editar_feedback", "pode_editar_colaborador", "versao_consolidada_avaliacao",
   "sincronizar_consolidacao_avaliacao",
@@ -221,6 +230,21 @@ export const RPC_ALLOWLIST = new Set<string>([
   // 20261203290000_whatsapp_config_api_key_cifrada.sql e
   // 20261203330000_colaboradores_projecao_pii_por_papel.sql.
   "admissao_anexar_documento_rh", "whatsapp_config_publica", "rpc_colaboradores_rh",
+  // analitico de medidas disciplinares (tela /medidas-analytics): a funcao e
+  // STABLE, so le e agrega, e faz a autorizacao fina por dentro. Versionada em
+  // 20261209200000_versiona_funcoes_orfas.sql.
+  "medidas_analytics_reincidencia",
+  // porta de entrada do fluxo medida disciplinar -> eSocial (bloco "Integracoes"
+  // da tela /medidas-disciplinares). Medida no canonico em 09/12/2026:
+  // SECURITY DEFINER, retorna jsonb, EXECUTE para `authenticated` e NAO para
+  // `anon` -- a propria funcao faz a autorizacao fina por dentro.
+  "enfileirar_esocial_medida_disciplinar",
+  // telemetria de queries da tela /admin/telemetria (migration
+  // 20261210040000_telemetria_rpc_admin.sql). query_telemetry e service-role de
+  // proposito; as duas RPCs sao SECURITY DEFINER, EXECUTE so para `authenticated`
+  // (nao `anon`) e exigem is_admin(auth.uid()) + pertence_a_empresa por dentro;
+  // a purga recusa corte mais novo que 24h.
+  "dp_telemetria_listar", "dp_telemetria_purgar",
 ]);
 
 // -------------------- Allowlist de operadores --------------------

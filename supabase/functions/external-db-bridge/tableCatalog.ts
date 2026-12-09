@@ -33,7 +33,27 @@ export const TABLE_ALLOWLIST = new Set<string>([
   "descricoes_logradouro", "desligamentos", "despesas", "despesas_aprovacoes_log",
   "documento_templates", "documentos", "documentos_admissao", "documentos_afastamento",
   "documentos_assinatura", "documentos_colaborador", "documentos_historico",
-  "documentos_pessoais_arquivos", "empresas", "emprestimos_consignados", "epis", "epis_entregas",
+  "documentos_pessoais_arquivos",
+  // Catálogo de infra lido pela tela de Ambientes e DR (/admin/ambientes-dr):
+  // ambientes com RTO/RPO e o runbook de backup/DR. Sem empresa_id (não são
+  // tenant-scoped); quem limita linha e escrita é a RLS das duas tabelas.
+  "dp_backup_runbook", "dp_environments",
+  // Subsistema dp_* de governanca (telas /governanca-dados e /admin/papeis-dp):
+  // catalogo LGPD, politica de auditoria e a matriz de papeis. Entram aqui
+  // porque a bridge e deny-by-default — sem a linha o front leva
+  // 403 TABLE_NOT_CATALOGED. A RLS de cada uma (dp_has_role) continua
+  // decidindo quem le e quem grava; a allowlist nao afrouxa nada.
+  "dp_audit_config", "dp_data_catalog", "dp_user_roles",
+  // View segura do gateway MCP: anula o valor das chaves sensiveis
+  // (dp_mcp_config_chave_sensivel) e exige papel admin|rh|auditoria.
+  // A tabela base dp_mcp_config fica FORA do catalogo e na TABLE_DENYLIST.
+  "dp_mcp_config_safe",
+  // Observabilidade e trilha unificada (tela /admin/manutencao-observabilidade):
+  // views somente leitura, security_invoker = true. A trilha herda a RLS das 8
+  // tabelas de auditoria de origem; advisors/slow queries leem catalogo e
+  // pg_stat_statements sem dado de empresa.
+  "dp_security_advisors", "dp_slow_queries", "v_audit_events_unified",
+  "empresas", "emprestimos_consignados", "epis", "epis_entregas",
   "epis_fichas", "epis_fichas_assinaturas", "epis_fichas_itens", "escalas", "escalas_trabalho",
   "esocial_eventos", "esocial_lotes", "esocial_transmissao_logs", "etnias", "eventos_variaveis",
   "exames", "exames_agendamentos", "faixas_inss", "faixas_irrf", "faltas", "feedbacks_360",
@@ -95,6 +115,14 @@ export const TABLE_ALLOWLIST = new Set<string>([
   "treinamento_instancias", "treinamento_participantes", "treinamentos", "triagem_notas",
   "trilha_auditoria_ponto", "trilhas_aprendizado", "trilhas_cursos", "turnos", "user_mfa",
   "user_sessions", "v_colaboradores_pii_projetada", "v_contrato_token_timeline",
+  // Janelas suspeitas de acesso a PII, lida por listarSuspeitosPii()
+  // (src/services/lgpd/trilhaAcessoPiiService.ts) na trilha de acesso da
+  // tela de LGPD. Medido no canonico: view com security_invoker=true, logo
+  // a policy de pii_access_logs vale para quem chama, e as 8 colunas sao
+  // agregados (user_id, empresa_id, tabela, acao, janela e contagens) --
+  // nenhum valor de PII sai daqui. Sem esta linha o deny-by-default da
+  // bridge devolve 403 TABLE_NOT_CATALOGED e a tela quebra em runtime.
+  "v_pii_access_suspeitos",
   "v_contratos_assinatura_kpi",
   "v_contratos_tokens_pendentes", "v_contratos_vencendo", "v_ferias_alerta_pagamento_d2",
   "v_ferias_folha_reconciliacao", "vaga_entrevistas", "vaga_etapas", "vagas", "vales_alimentacao",

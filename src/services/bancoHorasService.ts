@@ -33,6 +33,14 @@ export const esquemaLancamentoBancoHoras = z.object({
       const [h, m] = v.split(':').map(Number);
       return h < 24 && m < 60 && h * 60 + m > 0;
     }, 'horas deve ser maior que zero e menor que 24h'),
+  /**
+   * Etapa 124 do QA: natureza do crédito (50 = dia útil, 100 = domingo/feriado).
+   * `null`/ausente = crédito legado, gravado antes da separação.
+   */
+  percentual_adicional: z
+    .union([z.literal(50), z.literal(100), z.null()])
+    .optional()
+    .describe('Adicional da hora creditada'),
 });
 
 export const bancoHorasService = {
@@ -75,18 +83,38 @@ export const bancoHorasService = {
    * parsing dedicado. Tipos desconhecidos são tratados como débito (conservador).
    */
   async getSaldo(colaboradorId: string, empresaId: string): Promise<number> {
+    return (await bancoHorasService.getSaldoPorNatureza(colaboradorId, empresaId)).total;
+  },
+
+  /**
+   * Etapa 124 do QA: o saldo é o mesmo total de antes (as telas não mudam),
+   * mas separado pela natureza do crédito — é o que a folha precisa para pagar
+   * 50% e 100% com o adicional certo (etapa 126).
+   */
+  async getSaldoPorNatureza(
+    colaboradorId: string,
+    empresaId: string
+  ): Promise<{ total: number; adicional50: number; adicional100: number; legado: number }> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     const { data, error } = await supabase
       .from('banco_horas')
-      .select('tipo, horas')
+      .select('tipo, horas, percentual_adicional')
       .eq('colaborador_id', colaboradorId)
       .eq('empresa_id', empresaId);
     if (error) throw error;
-    if (!data) return 0;
-    return data.reduce((saldo, item) => {
+    const porNatureza = { total: 0, adicional50: 0, adicional100: 0, legado: 0 };
+    for (const item of data ?? []) {
       const horas = parsePgIntervalToHours(item.horas);
-      return item.tipo === 'credito' ? saldo + horas : saldo - horas;
-    }, 0);
+      const sinal = item.tipo === 'credito' ? 1 : -1;
+      porNatureza.total += sinal * horas;
+      // Débito não carrega natureza: ele abate o total e não entra na abertura
+      // por percentual, senão a soma das três parcelas divergiria do total.
+      if (item.tipo !== 'credito') continue;
+      if (item.percentual_adicional === 50) porNatureza.adicional50 += horas;
+      else if (item.percentual_adicional === 100) porNatureza.adicional100 += horas;
+      else porNatureza.legado += horas;
+    }
+    return porNatureza;
   },
 
   async registrar(d: Insertable<'banco_horas'>): Promise<Tables<'banco_horas'> | null> {

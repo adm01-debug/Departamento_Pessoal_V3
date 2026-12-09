@@ -13,5 +13,6 @@ export * from './afastamento';
 export * from './documento';
 export * from './folha';
 export * from './beneficio';
+export * from './governancaDados';
 export * as commonSchemas from './common';
 export * as esocialSchemas from './esocial';

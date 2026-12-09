@@ -20,7 +20,7 @@
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint src --ext ts,tsx",
-    "lint:edge": "eslint supabase/functions --ext ts --no-warn-ignored --max-warnings=0",
+    "lint:edge": "eslint supabase/functions --ext ts --no-warn-ignored --max-warnings=0 && node scripts/check-promo-tarefas.mjs",
     "audit:search-path": "node scripts/audit-db-search-path.mjs",
     "audit:canonical-project": "node scripts/audit-canonical-project.mjs",
     "audit:canonical-db-url": "node scripts/validate-canonical-db-url.mjs",

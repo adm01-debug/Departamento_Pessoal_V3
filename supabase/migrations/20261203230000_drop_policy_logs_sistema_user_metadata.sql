@@ -11,8 +11,9 @@
 -- criada AO LADO da antiga, e a antiga continuava valendo.
 --
 -- Correcao: derrubar so a antiga. `admin_select_logs` e `authenticated_insert_logs`
--- ficam intactas -- e sao conferidas aqui dentro, porque sem elas o admin legitimo
--- perde a tela de logs e o servidor para de gravar.
+-- sao conferidas aqui dentro, porque sem elas o admin legitimo perde a tela de logs e
+-- o servidor para de gravar. `authenticated_insert_logs` tambem deixa de aceitar
+-- `empresa_id IS NULL` (ver o bloco que a recria, mais abaixo).
 --
 -- Idempotente: o DROP passa por bloco com guarda em pg_policies.
 
@@ -79,6 +80,66 @@ END
 $migration$;
 
 -- As duas policies que precisam sobreviver.
+--
+-- Sao RECRIADAS se estiverem ausentes, em vez de reprovar o lote: as duas vem
+-- da `20260803000000_p0_004_anon_tokens_logs`, que esta no repositorio mas sem
+-- registro no ledger e sem os objetos no banco vivo (A-036). Sem recriar, esta
+-- migration reprovava o lote de 37 arquivos por causa de um pre-requisito que
+-- nao esta no proprio lote.
+--
+-- `admin_select_logs` e copia literal daquela migration. `authenticated_insert_logs`
+-- NAO: a original liberava `empresa_id IS NULL` ("logs de sistema, sem tenant"), o que
+-- deixava qualquer usuario autenticado gravar linha sem tenant na trilha de auditoria
+-- de todas as empresas. Aqui o usuario so insere log da PROPRIA empresa
+-- (`user_empresa_id()`, mesma funcao de tenant das demais policies); log sem empresa
+-- so passa pelo service_role, que ignora RLS. Linha com empresa_id nulo ou de outra
+-- empresa e recusada.
+
+-- Se `authenticated_insert_logs` ja existe com a versao antiga (aceita `IS NULL`), cai
+-- aqui para ser recriada pelo bloco seguinte; sem isso a correcao nao valeria onde a
+-- policy antiga ja esta viva.
+DO $migration$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'logs_sistema'
+      AND policyname = 'authenticated_insert_logs'
+      AND coalesce(with_check, '') ILIKE '%is null%'
+  ) THEN
+    DROP POLICY "authenticated_insert_logs" ON public.logs_sistema;
+    RAISE NOTICE 'logs_sistema: authenticated_insert_logs antiga (aceitava tenant nulo) derrubada para recriacao';
+  END IF;
+END
+$migration$;
+
+DO $migration$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'logs_sistema'
+      AND policyname = 'authenticated_insert_logs'
+  ) THEN
+    CREATE POLICY "authenticated_insert_logs" ON public.logs_sistema
+      FOR INSERT TO authenticated
+      WITH CHECK (
+        empresa_id = public.user_empresa_id()
+      );
+    RAISE NOTICE 'logs_sistema: authenticated_insert_logs recriada (ausente no banco vivo)';
+  END IF;
+
+  IF NOT EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'logs_sistema'
+      AND policyname = 'admin_select_logs'
+  ) THEN
+    CREATE POLICY "admin_select_logs" ON public.logs_sistema
+      FOR SELECT TO authenticated
+      USING (public.is_admin(auth.uid()));
+    RAISE NOTICE 'logs_sistema: admin_select_logs recriada (ausente no banco vivo)';
+  END IF;
+END
+$migration$;
+
 DO $migration$
 DECLARE
   faltando text[] := ARRAY[]::text[];
@@ -97,6 +158,16 @@ BEGIN
       AND policyname = 'authenticated_insert_logs'
   ) THEN
     faltando := faltando || 'authenticated_insert_logs'::text;
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM pg_policies
+    WHERE schemaname = 'public' AND tablename = 'logs_sistema'
+      AND policyname = 'authenticated_insert_logs'
+      AND coalesce(with_check, '') ILIKE '%is null%'
+  ) THEN
+    RAISE EXCEPTION
+      'public.logs_sistema.authenticated_insert_logs ainda aceita empresa_id IS NULL (tenant nulo).';
   END IF;
 
   IF array_length(faltando, 1) IS NOT NULL THEN

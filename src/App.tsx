@@ -128,6 +128,11 @@ const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 const PremiacoesPage = lazy(() => import('@/pages/PremiacoesPage'));
 const ContratoTemplatesPage = lazy(() => import('@/pages/ContratoTemplatesPage'));
 const ContratosGeradosPage = lazy(() => import('@/pages/ContratosGeradosPage'));
+const GovernancaDadosPage = lazy(() => import('@/pages/GovernancaDadosPage'));
+const AmbientesDrPage = lazy(() => import('@/pages/AmbientesDrPage'));
+const AdministracaoPapeisPage = lazy(() => import('@/pages/AdministracaoPapeisPage'));
+const MedidasAnalyticsPage = lazy(() => import('@/pages/MedidasAnalyticsPage'));
+const AdminManutencaoObservabilidadePage = lazy(() => import('@/pages/AdminManutencaoObservabilidadePage'));
 
 function PageLoader() {
   return (
@@ -275,10 +280,34 @@ export default function App() {
         <Route path="beneficios/novo" element={<LazyPage Component={BeneficioFormPage} />} />
         <Route path="beneficios/:id/editar" element={<LazyPage Component={BeneficioFormPage} />} />
 
-        {/* Folha e Financeiro */}
-        <Route path="folha" element={<LazyPage Component={FolhaPage} />} />
-        <Route path="folha/calcular" element={<LazyPage Component={FolhaPagamentoPage} />} />
-        <Route path="folha/compliance" element={<LazyPage Component={FolhaCompliancePage} />} />
+        {/* Folha e Financeiro — protegidas pela matriz, não só pelo papel `admin`:
+            a matriz concede `folha.read` a admin/gestor/rh/user, então o
+            `AdminRoute` esconderia a folha de quem tem a permissão. `folha.create`
+            (cálculo grava folha) é exclusiva do admin. */}
+        <Route
+          path="folha"
+          element={
+            <PermissionRoute permission="folha.read">
+              <LazyPage Component={FolhaPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="folha/calcular"
+          element={
+            <PermissionRoute permission="folha.create">
+              <LazyPage Component={FolhaPagamentoPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="folha/compliance"
+          element={
+            <PermissionRoute permission="folha.create">
+              <LazyPage Component={FolhaCompliancePage} />
+            </PermissionRoute>
+          }
+        />
         <Route path="rubricas" element={<LazyPage Component={RubricasPage} />} />
         <Route path="provisoes" element={<LazyPage Component={ProvisoesPage} />} />
         <Route path="passivo-trabalhista" element={<LazyPage Component={PassivoTrabalhistaPage} />} />
@@ -344,6 +373,18 @@ export default function App() {
             </AdminRoute>
           }
         />
+        {/*
+          Governanca de Dados (catalogo LGPD + politica de auditoria) NAO usa
+          AdminRoute de proposito: o papel que a tela serve e `dpo`, que nao
+          existe no enum `app_role` do AdminRoute/useAuth — um DPO que nao
+          fosse admin levaria "Acesso Restrito" e a tela ficaria sem dono.
+          A tela ja falha fechado por conta propria (abre em modo leitura e
+          so libera escrita com papel dpo/admin, via useDataCatalog/
+          useAuditConfig) e a RLS de dp_data_catalog/dp_audit_config decide
+          no banco. Se um dia a matriz public.permissions ganhar
+          `governanca_dados.read`, troque por PermissionRoute.
+        */}
+        <Route path="governanca-dados" element={<LazyPage Component={GovernancaDadosPage} />} />
         <Route
           path="seguranca"
           element={
@@ -497,16 +538,101 @@ export default function App() {
             </AdminRoute>
           }
         />
+        <Route
+          path="admin/ambientes-dr"
+          element={
+            <AdminRoute>
+              <LazyPage Component={AmbientesDrPage} />
+            </AdminRoute>
+          }
+        />
+        {/* Papeis de acesso (dp_user_roles) + painel do gateway MCP (dp_mcp_config_safe).
+            AdminRoute: conceder/revogar papel e ler a configuracao do gateway sao
+            acoes de administrador; a propria pagina tambem falha fechada quando
+            `dp_user_roles` nao traz papel `admin` para o usuario. */}
+        <Route
+          path="administracao-papeis"
+          element={
+            <AdminRoute>
+              <LazyPage Component={AdministracaoPapeisPage} />
+            </AdminRoute>
+          }
+        />
+        {/* Manutencao e observabilidade: objetos que so a chave de servico
+            alcanca. Tela de leitura pura -- nenhum formulario, nenhum botao de
+            excluir -- atras do mesmo AdminRoute de /admin/operacao. */}
+        <Route
+          path="admin/manutencao"
+          element={
+            <AdminRoute>
+              <LazyPage Component={AdminManutencaoObservabilidadePage} />
+            </AdminRoute>
+          }
+        />
 
-        {/* Outras páginas legadas ou em migração */}
-        <Route path="horas-extras" element={<LazyPage Component={HorasExtrasPage} />} />
-        <Route path="feriados" element={<LazyPage Component={FeriadosPage} />} />
-        <Route path="jornadas" element={<LazyPage Component={JornadasPage} />} />
-        <Route path="turnos" element={<LazyPage Component={TurnosPage} />} />
-        <Route path="escalas" element={<LazyPage Component={EscalasPage} />} />
-        <Route path="comunicacao-interna" element={<LazyPage Component={ComunicacaoInternaPage} />} />
+        {/* Outras páginas legadas ou em migração.
+            Todas as rotas deste bloco estavam SEM guarda nenhuma: qualquer
+            usuário autenticado (inclusive o colaborador comum) abria por URL
+            horas extras, despesas, holerites, relatórios e pensões. Ficam sob
+            `auditoria.read`, que no banco é admin/gestor/RH — o mesmo nível já
+            aplicado a rubricas, contabilidade e empresas. */}
+        <Route
+          path="horas-extras"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={HorasExtrasPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="feriados"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={FeriadosPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="jornadas"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={JornadasPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="turnos"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={TurnosPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="escalas"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={EscalasPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="comunicacao-interna"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={ComunicacaoInternaPage} />
+            </PermissionRoute>
+          }
+        />
         {import.meta.env.DEV && <Route path="design-system" element={<LazyPage Component={DesignSystemPage} />} />}
-        <Route path="despesas" element={<LazyPage Component={DespesasPage} />} />
+        <Route
+          path="despesas"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={DespesasPage} />
+            </PermissionRoute>
+          }
+        />
         <Route
           path="controle-acesso"
           element={
@@ -515,24 +641,151 @@ export default function App() {
             </AdminRoute>
           }
         />
-        <Route path="medidas-disciplinares" element={<LazyPage Component={MedidasDisciplinaresPage} />} />
-        <Route path="movimentacoes" element={<LazyPage Component={MovimentacoesPage} />} />
-        <Route path="sindicatos" element={<LazyPage Component={SindicatosPage} />} />
-        <Route path="planos-saude" element={<LazyPage Component={PlanosSaudePage} />} />
-        <Route path="convenios" element={<LazyPage Component={ConveniosPage} />} />
-        <Route path="seguros-vida" element={<LazyPage Component={SegurosVidaPage} />} />
-        <Route path="pensoes" element={<LazyPage Component={PensoesPage} />} />
-        <Route path="vales" element={<LazyPage Component={ValesPage} />} />
-        <Route path="descontos" element={<LazyPage Component={DescontosPage} />} />
-        <Route path="exames" element={<LazyPage Component={ExamesPage} />} />
-        <Route path="holerites" element={<LazyPage Component={HoleritesPage} />} />
-        <Route path="portal" element={<LazyPage Component={PortalPage} />} />
-        <Route path="workflows" element={<LazyPage Component={WorkflowsPage} />} />
-        <Route path="integracoes" element={<LazyPage Component={IntegracoesPage} />} />
-        <Route path="banco-horas" element={<LazyPage Component={BancoHorasPage} />} />
-        <Route path="relatorios" element={<LazyPage Component={RelatoriosPage} />} />
+        <Route
+          path="medidas-disciplinares"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={MedidasDisciplinaresPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="medidas-disciplinares/analytics"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={MedidasAnalyticsPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="movimentacoes"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={MovimentacoesPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="sindicatos"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={SindicatosPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="planos-saude"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={PlanosSaudePage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="convenios"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={ConveniosPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="seguros-vida"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={SegurosVidaPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="pensoes"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={PensoesPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="vales"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={ValesPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="descontos"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={DescontosPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="exames"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={ExamesPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="holerites"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={HoleritesPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="portal"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={PortalPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="workflows"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={WorkflowsPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="integracoes"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={IntegracoesPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="banco-horas"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={BancoHorasPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="relatorios"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={RelatoriosPage} />
+            </PermissionRoute>
+          }
+        />
 
-        <Route path="premiacoes" element={<LazyPage Component={PremiacoesPage} />} />
+        <Route
+          path="premiacoes"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={PremiacoesPage} />
+            </PermissionRoute>
+          }
+        />
         <Route
           path="configuracoes/contratos-templates"
           element={

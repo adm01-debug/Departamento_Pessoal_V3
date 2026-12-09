@@ -115,6 +115,16 @@ REVOKE ALL ON FUNCTION public.admissao_registrar_documento(TEXT, TEXT, TEXT, TEX
 GRANT EXECUTE ON FUNCTION public.admissao_registrar_documento(TEXT, TEXT, TEXT, TEXT, BIGINT) TO anon, authenticated;
 
 -- ─── copia dos objetos antigos para o prefixo por empresa ────────────────────
+-- A copia e feita por UPDATE do `name` em storage.objects, nao por
+-- `storage.copy_object`: esta migration afirmava que essa funcao existia no
+-- schema storage e ela NAO existe no canonico (conferido em pg_proc do banco
+-- vivo em 05/12/2026: nenhuma funcao copy_object em storage). Qualquer objeto
+-- com prefixo antigo faria a migration inteira abortar com undefined_function.
+--
+-- `name` e chave natural de storage.objects (nao ha chave estrangeira entrando
+-- nela) e a RLS do schema storage nao vale para o dono da migration, entao o
+-- UPDATE move o objeto preservando id, dono, metadados e versao. Idempotente:
+-- a segunda execucao nao encontra `url` com o prefixo antigo.
 DO $migration$
 DECLARE
   r record;
@@ -138,14 +148,20 @@ BEGIN
     v_novo := v_empresa::text || '/admissao/' || r.admissao_id::text || '/'
               || regexp_replace(r.name, '^admissao_[^/]+/', '');
 
-    -- O objeto e COPIADO no proprio storage, sem passar pelos bytes pelo
-    -- Postgres: storage.copy_object usa a API do serviço e mantem o conteudo.
-    PERFORM storage.copy_object(r.name, 'documentos', v_novo);
+    IF EXISTS (
+      SELECT 1 FROM storage.objects
+       WHERE bucket_id = 'documentos' AND name = v_novo
+    ) THEN
+      -- Ja migrado numa execucao anterior (ou colisao): so reaponta a url.
+      RAISE NOTICE 'etapa 011: destino % ja existe; mantendo o objeto original', v_novo;
+    ELSE
+      UPDATE storage.objects SET name = v_novo WHERE id = r.id;
+      copiados := copiados + 1;
+    END IF;
 
     UPDATE public.documentos_admissao SET url = v_novo WHERE id = r.doc_id AND url <> v_novo;
-    copiados := copiados + 1;
   END LOOP;
 
-  RAISE NOTICE 'etapa 011: % documento(s) copiado(s) para o prefixo por empresa', copiados;
+  RAISE NOTICE 'etapa 011: % documento(s) movido(s) para o prefixo por empresa', copiados;
 END
 $migration$;

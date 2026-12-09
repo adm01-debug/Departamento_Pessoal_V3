@@ -184,3 +184,20 @@ produção é regra 8 do Fluxo Git. A integridade real é coberta por
 `PGBOUNCER_CONFIG.md` · `ROTACAO_SEGREDOS.md` · `BREAK_GLASS.md` · `RESPOSTA_INCIDENTES.md`.
 Estado real do schema (tabelas, policies, edges): `inventario/estado/banco.json` e `docs/contexto/` na branch
 `contexto` — gerados; se divergirem do código, o gerado vence e o divergente se regenera.
+
+## Armadilha: `CREATE TABLE IF NOT EXISTS` que vira no-op silencioso
+
+Migration que redeclara uma tabela já existente **não valida nada** — o DDL é descartado e o corpo segue.
+Resultado: o arquivo versionado descreve colunas que a tabela real não tem, e ninguém percebe porque
+não há erro na aplicação.
+
+Caso medido (`20260509181501_4a2d0f1d-ae8b-44db-a4cf-1979dd0f353a.sql`): o bloco de `public.audit_log`
+declara `usuario_id`, `dados_antigos` e `timestamp`; a tabela real (criada antes em
+`20251220132737_c967489d-...`) tem `user_id`, `dados_anteriores` e `created_at`. A mesma migration define
+`process_audit_log()`, mas a função viva no banco é outra: grava em `public.auditoria_logs`. A migration
+já foi aplicada e **não deve ser editada no corpo** (isso desalinha o ledger) — o histórico está numa nota
+no topo do arquivo.
+
+Regra: antes de reescrever DDL de tabela existente, confira o catálogo
+(`information_schema.columns`) e prefira `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`. Nome de coluna
+errado em `CREATE TABLE IF NOT EXISTS` não falha, só mente.

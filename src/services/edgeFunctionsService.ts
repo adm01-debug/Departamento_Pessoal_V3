@@ -224,6 +224,60 @@ export type BloqueioLogin = {
 /** Perfis que a tela de Usuários pode conceder no convite. */
 export type PerfilConvidavel = 'admin' | 'gestor' | 'rh' | 'supervisor' | 'coordenador';
 
+/** Última execução registrada em `auditoria` para uma rotina de manutenção. */
+export type UltimaExecucaoRotina = {
+  quando: string;
+  por: string | null;
+  linhas_afetadas: number | null;
+};
+
+/** Estado de uma rotina de manutenção: o cron do banco e o painel, separados. */
+export type EstadoRotinaManutencao = {
+  id: string;
+  job_cron: string;
+  cron_ativo: boolean | null;
+  cron_schedule: string | null;
+  cron_ultima_execucao: string | null;
+  cron_ultimo_status: string | null;
+  cron_ultimo_erro: string | null;
+  ultima_execucao_manual: UltimaExecucaoRotina | null;
+};
+
+export type EstadoManutencao = {
+  rotinas: EstadoRotinaManutencao[];
+  /** `null` quando a contagem falhou — não é zero. */
+  acesso_bancario_total: number | null;
+  ninebox_total: number | null;
+};
+
+export type ResultadoRotinaManutencao = {
+  rotina: string;
+  /** `false` para função `void`: a tela não pode exibir "0 linhas" nesse caso. */
+  devolve_contagem: boolean;
+  linhas_afetadas: number | null;
+  executado_em: string;
+};
+
+/** Linha crua de `auditoria_acesso_bancario` (a máscara é aplicada no cliente). */
+export type LinhaAcessoBancarioEdge = {
+  id: string;
+  action: string;
+  table_name: string;
+  record_id: string | null;
+  campos: string[] | null;
+  ip_address: string | null;
+  user_id: string | null;
+  created_at: string | null;
+};
+
+/** Linha de `ninebox_permissoes_homologacao`. */
+export type LinhaNineboxEdge = {
+  user_id: string;
+  habilitado: boolean;
+  criado_em: string;
+  expira_em: string;
+};
+
 export const edgeFunctionsService = {
   /**
    * Convida uma pessoa nova (e-mail do Supabase Auth) e já cria o vínculo com
@@ -698,4 +752,36 @@ export const edgeFunctionsService = {
   /** Verifica conexão com banco externo */
   checkExternalDb: async () =>
     handleInvoke('external-db-bridge', { body: { action: 'select', table: 'empresas', limit: 1 } }),
+
+  /**
+   * Estado das rotinas de manutenção (cron do banco + execuções pelo painel) e
+   * a contagem das duas trilhas que o navegador não lê. Exige admin na edge.
+   */
+  estadoManutencao: async () =>
+    handleInvoke<EstadoManutencao>('manutencao-observabilidade', { body: { acao: 'estado' } }),
+
+  /**
+   * Executa UMA rotina de manutenção agora. Só é chamada depois de confirmação
+   * explícita na tela: a edge não tem agendador e nada aqui roda sozinho.
+   */
+  executarRotinaManutencao: async (params: { rotina: string }) =>
+    handleInvoke<ResultadoRotinaManutencao>('manutencao-observabilidade', {
+      body: { acao: 'executar_rotina', rotina: params.rotina },
+    }),
+
+  /**
+   * Trilha de acesso a dado bancário. `auditoria_acesso_bancario` não tem
+   * GRANT de SELECT para `authenticated`, por isso a leitura é pela edge — que
+   * registra em `auditoria` quem abriu, e só então devolve as linhas.
+   */
+  listarAcessoBancario: async (params: { limite?: number } = {}) =>
+    handleInvoke<{ linhas: LinhaAcessoBancarioEdge[] }>('manutencao-observabilidade', {
+      body: { acao: 'acesso_bancario', ...(params.limite ? { limite: params.limite } : {}) },
+    }),
+
+  /** Permissões de homologação do Nine Box (tabela com RLS ligada e zero policies). */
+  listarNineboxHomologacao: async () =>
+    handleInvoke<{ linhas: LinhaNineboxEdge[] }>('manutencao-observabilidade', {
+      body: { acao: 'ninebox_homologacao' },
+    }),
 };
