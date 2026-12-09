@@ -214,7 +214,10 @@ describe('bancoHorasService', () => {
     });
 
     it('exige empresa_id para isolamento de tenant', async () => {
-      await expect(bancoHorasService.getSaldoPorNatureza('colab-1', '')).rejects.toBeDefined();
+      // Asserção na mensagem, não em "rejects": o que importa é a recusa por
+      // isolamento de tenant, não qualquer erro (ex.: mock devolvendo undefined).
+      const erro = await bancoHorasService.getSaldoPorNatureza('colab-1', '').catch((e: Error) => e);
+      expect((erro as Error).message).toBe('empresa_id obrigatório para isolamento de tenant');
     });
   });
 
