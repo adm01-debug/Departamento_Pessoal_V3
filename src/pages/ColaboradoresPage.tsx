@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import { ColaboradorFilters } from '@/components/colaboradores/ColaboradorFilters';
 import type { ActiveFilter } from '@/components/colaboradores/ColaboradorActiveFilterChips';
@@ -35,6 +35,8 @@ import { ColaboradorTable, COLABORADOR_TABLE_COLUMNS } from '@/components/colabo
 import { ColaboradorViewSwitcher, type ColaboradorViewMode } from '@/components/colaboradores/ColaboradorViewSwitcher';
 import type { Colaborador } from '@/types/entities';
 import { loggerService } from '@/services/loggerService';
+import { SavedFiltersDropdown } from '@/components/filtros/SavedFiltersDropdown';
+import { useSavedFilters } from '@/hooks/useSavedFilters';
 
 export default function ColaboradoresPage() {
   const navigate = useNavigate();
@@ -142,6 +144,36 @@ export default function ColaboradoresPage() {
     setCargo('all');
     setPage(1);
   }, [setSearch, setStatus, setDepartamento, setCargo, setPage]);
+
+  // Filtros salvos (etapa 237). O hook e o dropdown existiam e foram apagados
+  // por 784098567 ("Refactor project structure"); a tabela public.saved_filters
+  // ficou viva e sem nenhuma tela. `filtroPadrao` e o unico com is_default no
+  // par (usuario, 'colaboradores') — invariante garantido no banco por
+  // trigger_single_default_filter e por ux_saved_filters_um_padrao_por_entidade.
+  const { filtroPadrao } = useSavedFilters('colaboradores');
+  const padraoJaAplicado = useRef(false);
+
+  // Texto vindo do JSON do filtro salvo. `'all'` e `''` sao o jeito desta tela
+  // dizer "sem filtro", entao e para eles que o valor ausente cai.
+  const aplicarFiltroSalvo = useCallback(
+    (filtros: Record<string, unknown>) => {
+      const texto = (v: unknown, vazio: string) => (typeof v === 'string' && v !== '' ? v : vazio);
+      setSearch(texto(filtros.search, ''));
+      setStatus(texto(filtros.status, 'all'));
+      setDepartamento(texto(filtros.departamento, 'all'));
+      setCargo(texto(filtros.cargo, 'all'));
+      setPage(1);
+    },
+    [setSearch, setStatus, setDepartamento, setCargo, setPage]
+  );
+
+  // Uma vez por montagem: se o usuario limpar os filtros depois, nao queremos
+  // que o padrao volte sozinho e pareca que a tela ignorou o clique.
+  useEffect(() => {
+    if (padraoJaAplicado.current || !filtroPadrao) return;
+    padraoJaAplicado.current = true;
+    aplicarFiltroSalvo(filtroPadrao.filters);
+  }, [filtroPadrao, aplicarFiltroSalvo]);
 
   const statusOptions = [
     { value: 'ativo', label: 'Ativos' },
@@ -283,6 +315,13 @@ export default function ColaboradoresPage() {
         actions={
           <div className="flex items-center gap-2">
             <ColaboradorViewSwitcher value={viewMode} onChange={setViewMode} />
+
+            <SavedFiltersDropdown
+              entityType="colaboradores"
+              currentFilters={{ search, status, departamento, cargo }}
+              onApplyFilter={aplicarFiltroSalvo}
+              className="h-11 rounded-xl px-4 shadow-xs bg-card/50"
+            />
 
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
