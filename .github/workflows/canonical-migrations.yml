@@ -536,7 +536,8 @@ jobs:
                       20261126085900_storage_buckets_do_sistema.sql \
                       20261209235000_dp_governanca_dados_escrita_dpo.sql \
                       20261210003000_dp_mcp_config_view_segura.sql \
-                      20261210010000_rls_dropa_policies_legadas_sem_escopo.sql
+                      20261210010000_rls_dropa_policies_legadas_sem_escopo.sql \
+                      20261210020000_drop_indices_duplicados_de_unique.sql
           # 09/12/2026 (etapas 232 e 233 do QA): as duas ultimas linhas fecham a
           # familia de indices das PRs #1048/#1049/#1084/#1085. Nenhuma das quatro
           # pode ser mergeada como esta, por dois motivos independentes do merito
@@ -685,6 +686,23 @@ jobs:
           #    texto claro de dp_mcp_config, cada um so se a copia no Vault
           #    existir e for byte a byte igual, e instala o gatilho que recusa
           #    segredo em claro. Depende da 20260912141000.
+          #  - 20261210020000 (etapa 234): dropa os 11 indices comuns de public
+          #    cuja chave e IDENTICA a de um indice UNIQUE da mesma tabela. E o
+          #    complemento da 20261209130100: aquela agrupou pg_index com
+          #    `NOT indisunique` nos dois lados do grupo, entao quando o irmao
+          #    de chave igual era o indice de uma constraint UNIQUE o grupo
+          #    ficava com um membro so, o HAVING count(*) > 1 o descartava e o
+          #    duplicado sobrevivia -- a mesma cegueira das PRs #1048/#1049/
+          #    #1084/#1085 e da #1233, que reempacota as quatro: nenhuma lista
+          #    um destes 11. Conferido um por um no canonico em 09/12/2026 pela
+          #    igualdade do indexdef sem o nome (mesmas colunas, mesma ordem,
+          #    mesma direcao, mesmo INCLUDE, mesmo predicado): `true` nos 11, e
+          #    idx_scan = 0 nos 11. Vai DEPOIS da 20261209130100 porque o
+          #    sidecar desta conta com a sobra que aquela remove em
+          #    registros_ponto. Ganho: 7 das 11 tabelas (blocked_ips,
+          #    ip_whitelist, login_rate_limits, user_mfa, user_sessions,
+          #    verification_tokens, webauthn_credentials) levam escrita a cada
+          #    login ou MFA e mantinham duas copias identicas do mesmo btree.
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
