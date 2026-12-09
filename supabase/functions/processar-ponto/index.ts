@@ -14,6 +14,7 @@ import { ErroBancoHoras, escritasDoDia, minutosAoBanco } from './banco-horas.ts'
 import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { ehDataISO } from '../_shared/timestamp.ts';
 import { paginar } from '../_shared/paginar.ts';
+import { dividirCreditoNoTeto, type LancamentoBancoHoras } from './tetoBancoHoras.ts';
 import { apurarDia, deficitInterjornada, deficitIntrajornada, fmt, intervaloIntrajornada, minutosNoturnos, timeToMin } from './logica.ts';
 import { cabeProximoBloco, diaInicial as calcularDiaInicial, filaDoDia } from './fatiamento.ts';
 import type { BatidaDia, JornadaDia, ResultadoDia } from './logica.ts';
@@ -323,7 +324,7 @@ serve(async (req) => {
     // Banco de horas ativo? (config por empresa — acordo individual/coletivo)
     const { data: bhCfg } = await supabase
       .from('banco_horas_config')
-      .select('acordo_tipo, compensacao_automatica, prazo_meses')
+      .select('acordo_tipo, compensacao_automatica, prazo_meses, saldo_maximo_horas')
       .eq('empresa_id', empresaId)
       .limit(1)
       .maybeSingle();
@@ -356,6 +357,25 @@ serve(async (req) => {
       const d = new Date(`${iso}T00:00:00Z`);
       d.setUTCDate(d.getUTCDate() + dias);
       return d.toISOString().split('T')[0];
+    };
+
+    // Etapa 125 (RN-23): histórico de banco de horas por colaborador para o teto
+    // do crédito. Carregado UMA vez por colaborador (o lote percorre vários dias
+    // da mesma pessoa) e mantido com os créditos gravados nesta execução — sem
+    // isso o teto de cada dia seria medido sobre um histórico que não inclui o
+    // dia anterior desta mesma chamada.
+    const lancamentosBancoPorColab = new Map<string, LancamentoBancoHoras[]>();
+    const lancamentosDoColaborador = async (id: string): Promise<LancamentoBancoHoras[]> => {
+      const emCache = lancamentosBancoPorColab.get(id);
+      if (emCache) return emCache;
+      const { data: historico } = await supabase
+        .from('banco_horas')
+        .select('tipo, horas, data, motivo')
+        .eq('colaborador_id', id)
+        .eq('empresa_id', empresaId);
+      const lista = (historico ?? []) as unknown as LancamentoBancoHoras[];
+      lancamentosBancoPorColab.set(id, lista);
+      return lista;
     };
 
     const processarColaboradorDia = async (colabId: string, dataRef: string) => {
@@ -468,13 +488,26 @@ serve(async (req) => {
         .eq('motivo', MOTIVO_AUTO);
 
       const extraTotalMin = r.extra50Min + r.extra100Min;
+      // Etapa 125 (RN-23): aplica o teto `saldo_maximo_horas` ANTES de decidir o
+      // que entra no banco — o que passar do teto não é compensável (CLT art. 59
+      // §3º) e continua como hora extra a pagar na folha. Crédito já vencido pelo
+      // `prazo_meses` não ocupa o teto.
+      const historicoBanco = bancoAtivo && extraTotalMin > 0 ? await lancamentosDoColaborador(colabId) : [];
+      const divisao = bancoAtivo
+        ? dividirCreditoNoTeto(r.extra50Min, r.extra100Min, historicoBanco, bhCfg, hojeISO, dataRef)
+        : null;
       // Etapa 124 do QA (RN-23): as extras em compensação vão ao banco com a
       // natureza preservada — dia útil (50%) e domingo/feriado (100%) entram
       // em lançamentos distintos. Acordo desligado = paga na folha.
-      const escritasBH = escritasDoDia(r.extra50Min, r.extra100Min, bancoAtivo, creditoExistente ?? []);
+      const escritasBH = escritasDoDia(
+        divisao ? divisao.banco50Min : r.extra50Min,
+        divisao ? divisao.banco100Min : r.extra100Min,
+        bancoAtivo,
+        creditoExistente ?? [],
+      );
       const heBancoMin = minutosAoBanco(escritasBH);
-      const pago50 = bancoAtivo ? 0 : r.extra50Min;
-      const pago100 = bancoAtivo ? 0 : r.extra100Min;
+      const pago50 = divisao ? divisao.pago50Min : r.extra50Min;
+      const pago100 = divisao ? divisao.pago100Min : r.extra100Min;
 
       // Espelho: cada slot é um turno {entrada, saida|null} em ORDEM
       // CRONOLÓGICA — a saída de um turno que cruza meia-noite aparece no dia
@@ -561,6 +594,26 @@ serve(async (req) => {
           `O espelho do dia ${dataRef} foi gravado, mas o crédito no banco de horas NÃO. ` +
           `Reprocesse este dia após corrigir a causa. Detalhe: ${erroBancoHoras instanceof Error ? erroBancoHoras.message : String(erroBancoHoras)}`,
         );
+      }
+
+      // Etapa 125: mantém o histórico em memória coerente com o que acabou de ser
+      // gravado, para o teto dos próximos dias deste lote. `dividirCreditoNoTeto`
+      // ignora o crédito do dia recalculado, então o reprocesso segue idempotente.
+      const historicoEmCache = lancamentosBancoPorColab.get(colabId);
+      if (historicoEmCache) {
+        const semOCreditoDoDia = historicoEmCache.filter(
+          (l) => !(String(l.data ?? '').slice(0, 10) === dataRef && l.tipo === 'credito' && l.motivo === MOTIVO_AUTO),
+        );
+        for (const escrita of escritasBH) {
+          if (escrita.acao === 'delete') continue;
+          semOCreditoDoDia.push({
+            tipo: 'credito',
+            horas: fmt(escrita.minutos),
+            data: dataRef,
+            motivo: MOTIVO_AUTO,
+          });
+        }
+        lancamentosBancoPorColab.set(colabId, semOCreditoDoDia);
       }
 
       return {
