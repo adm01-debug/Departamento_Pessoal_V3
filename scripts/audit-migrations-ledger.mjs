@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Etapa 289 (achado DB-19) — mostra quais migrations da `main` nunca entraram
- * num lote do workflow canônico canônico e cruza, opcionalmente, com o ledger
+ * num lote do workflow canônico e cruza, opcionalmente, com o ledger
  * do banco.
  *
  * POR QUE EXISTE

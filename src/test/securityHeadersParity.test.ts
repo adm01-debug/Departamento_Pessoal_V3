@@ -36,6 +36,14 @@ describe('vercel.json aplica os headers em produção', () => {
     expect(v).not.toHaveProperty('routes');
   });
 
+  it('nao usa "builds" legado (a Vercel ignora o painel quando "builds" existe)', () => {
+    // Com "builds" presente, Framework Preset, Build Command, Output Directory e
+    // Install Command definidos no painel da Vercel sao descartados em silencio:
+    // quem ajustasse a versao do Node ou o comando de build nao veria efeito.
+    // O preset "Vite" ja roda `npm run build` e publica `dist` (outDir padrao).
+    expect(v).not.toHaveProperty('builds');
+  });
+
   it('mantém o fallback de SPA via "rewrites"', () => {
     const rewrites = v.rewrites as { source: string; destination: string }[];
     const spa = rewrites.find((r) => r.destination === '/index.html');
