@@ -1,7 +1,10 @@
 #!/usr/bin/env bash
 # Regressão dos gates dinâmicos do banco:
 # - sem alvo configurado, a execução local pode ser informativa;
-# - com alvo configurado mas inacessível, nunca pode sair verde.
+# - com alvo configurado mas inacessível, nunca pode sair verde;
+# - com `--require-db` e sem alvo, nunca pode sair verde (etapa 296): é a flag
+#   que os passos do job `db-integrity-live` usam, para que "não olhei o banco"
+#   não seja confundido com "olhei e está tudo certo".
 #
 # O CI instala postgresql-client antes de chamar este script. A porta 1 do
 # loopback é deliberadamente impossível para esta prova e não toca em banco
@@ -11,6 +14,17 @@ set -euo pipefail
 scripts=(
   scripts/audit-db-search-path.mjs
   scripts/smoke-hash-triggers.mjs
+  scripts/audit-rls-pii.mjs
+  scripts/audit-rls-least-privilege.mjs
+  scripts/audit-rls-tenant-open.mjs
+  scripts/audit-secdef-authz.mjs
+  scripts/audit-embed-hints.mjs
+)
+
+# Auditores que aceitam `--require-db`. `smoke-hash-triggers.mjs` fica de fora:
+# ele não é um auditor e não tem o caminho "sem alvo".
+com_flag=(
+  scripts/audit-db-search-path.mjs
   scripts/audit-rls-pii.mjs
   scripts/audit-rls-least-privilege.mjs
   scripts/audit-rls-tenant-open.mjs
@@ -32,4 +46,11 @@ for script in "${scripts[@]}"; do
   fi
 done
 
-echo "✅ Contrato fail-closed aprovado para ${#scripts[@]} auditores de banco."
+for script in "${com_flag[@]}"; do
+  if env -u PGHOST -u DATABASE_URL -u SUPABASE_DB_URL node "$script" --require-db >/dev/null 2>&1; then
+    echo "❌ $script aprovou --require-db sem alvo configurado" >&2
+    exit 1
+  fi
+done
+
+echo "✅ Contrato fail-closed aprovado para ${#scripts[@]} auditores de banco (${#com_flag[@]} com --require-db)."

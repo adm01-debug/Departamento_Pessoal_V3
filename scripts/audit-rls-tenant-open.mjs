@@ -43,6 +43,7 @@
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
+import { semAlvo } from './lib/audit-alvo.mjs';
 
 /**
  * Predicados que NÃO correlacionam com quem está pedindo.
@@ -240,9 +241,7 @@ function irrestrito(pred) {
 
 function main() {
   if (!hasDatabase()) {
-    console.warn('[rls-tenant-open] Banco indisponível neste ambiente — verificação ignorada.');
-    console.warn('[rls-tenant-open] Defina PGHOST/PG* ou DATABASE_URL para habilitar o gate.');
-    return 0;
+    return semAlvo('rls-tenant-open');
   }
 
   let saida;

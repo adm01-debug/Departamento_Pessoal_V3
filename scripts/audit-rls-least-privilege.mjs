@@ -32,6 +32,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
+import { semAlvo } from './lib/audit-alvo.mjs';
 
 /**
  * Tabelas onde um write indevido é dano concreto: dinheiro, saúde, sigilo
@@ -224,9 +225,7 @@ function verificaAutoAcesso(expression) {
 
 function main() {
   if (!hasDatabase()) {
-    console.warn('[rls-least-privilege] Banco indisponível neste ambiente — verificação ignorada.');
-    console.warn('[rls-least-privilege] Defina PGHOST/PG* ou DATABASE_URL para habilitar o gate.');
-    return 0;
+    return semAlvo('rls-least-privilege');
   }
 
   let policyOutput;

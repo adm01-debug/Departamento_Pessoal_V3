@@ -37,6 +37,7 @@
 import { execFileSync } from 'node:child_process';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, extname } from 'node:path';
+import { semAlvo } from './lib/audit-alvo.mjs';
 
 const ROOTS = ['src', 'supabase/functions'];
 const EXTS = new Set(['.ts', '.tsx', '.js', '.mjs']);
@@ -130,11 +131,7 @@ function main() {
   }
 
   if (!hasDatabase()) {
-    console.warn(
-      `[embed-hints] AVISO — banco inacessível (sem PGHOST/DATABASE_URL). ` +
-        `${hints.length} dica(s) de relacionamento NÃO foram verificadas.`
-    );
-    process.exit(0);
+    process.exit(semAlvo('embed-hints'));
   }
 
   let constraintsOutput;
