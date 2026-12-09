@@ -44,7 +44,8 @@ interface FgtsDigitalTableProps {
 /**
  * Tabela das guias FGTS Digital (tabela `guias_fgts_digital`, alimentada pela
  * edge `fgts-digital`). Diferente de `GuiasTable`: aqui a coluna de vencimento é
- * `vencimento` (não `data_vencimento`) e existe o protocolo GFD — por isso a
+ * `vencimento` (não `data_vencimento`) e existe o `gfd_protocolo`, que é um
+ * identificador INTERNO de RH (nada é transmitido ao governo) — por isso a
  * tabela dedicada. `status` inclui `transmitida`, que não existe em `guias_fgts`.
  */
 export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigitalTableProps) {
@@ -59,7 +60,7 @@ export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigi
             <TableHead className="font-display">Tipo</TableHead>
             <TableHead className="font-display">Valor</TableHead>
             <TableHead className="font-display">Vencimento</TableHead>
-            <TableHead className="font-display">Protocolo GFD</TableHead>
+            <TableHead className="font-display">Identificador interno</TableHead>
             <TableHead className="font-display">Status</TableHead>
             <TableHead className="font-display">Ações</TableHead>
           </TableRow>
@@ -90,11 +91,11 @@ export function FgtsDigitalTable({ guias, emptyMessage, onMarcarPaga }: FgtsDigi
                     <button
                       type="button"
                       className="inline-flex items-center gap-1 hover:text-primary"
-                      title={g.gfd_protocolo ?? 'Sem protocolo'}
+                      title={g.gfd_protocolo ?? 'Sem identificador'}
                       onClick={() => {
                         if (!g.gfd_protocolo) return;
                         void navigator.clipboard?.writeText(g.gfd_protocolo);
-                        toast.success('Protocolo copiado');
+                        toast.success('Identificador interno copiado');
                       }}
                     >
                       {resumoProtocolo(g.gfd_protocolo)}
