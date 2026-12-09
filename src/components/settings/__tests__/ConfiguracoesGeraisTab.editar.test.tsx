@@ -45,4 +45,13 @@ describe('ConfiguracoesGeraisTab — editar valor existente (seguranca--0079)', 
     await waitFor(() => expect(update).toHaveBeenCalledWith({ valor: 'America/Sao_Paulo' }));
     expect(updateEq).toHaveBeenCalledWith('id', 'cfg-1');
   });
+
+  it('liga o rótulo do diálogo ao campo de valor (etapa 254)', async () => {
+    renderTab();
+    fireEvent.click(await screen.findByLabelText('Editar app.timezone'));
+
+    const campo = await screen.findByLabelText('Valor');
+    expect(campo.tagName).toBe('INPUT');
+    expect(campo).toHaveValue('UTC');
+  });
 });

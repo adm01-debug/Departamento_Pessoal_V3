@@ -20,8 +20,9 @@ export function RejeitarDialog({ open, onOpenChange, onConfirm, isPending }: Pro
           <DialogTitle>Rejeitar programação</DialogTitle>
         </DialogHeader>
         <div>
-          <Label>Motivo</Label>
+          <Label htmlFor="rejeitar-motivo">Motivo</Label>
           <Textarea
+            id="rejeitar-motivo"
             rows={4}
             value={motivo}
             onChange={(e) => setMotivo(e.target.value)}
@@ -29,7 +30,9 @@ export function RejeitarDialog({ open, onOpenChange, onConfirm, isPending }: Pro
           />
         </div>
         <DialogFooter>
-          <Button variant="ghost" onClick={() => onOpenChange(false)}>Cancelar</Button>
+          <Button variant="ghost" onClick={() => onOpenChange(false)}>
+            Cancelar
+          </Button>
           <Button
             variant="destructive"
             disabled={motivo.trim().length < 3 || isPending}

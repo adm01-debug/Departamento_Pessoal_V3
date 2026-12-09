@@ -43,7 +43,12 @@ export function FormSelect({
         </Label>
       )}
       <Select value={value} onValueChange={onChange} disabled={disabled}>
-        <SelectTrigger id={triggerId} className={cn(error && 'border-destructive', className)}>
+        <SelectTrigger
+          id={triggerId}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? errorId : undefined}
+          className={cn(error && 'border-destructive', className)}
+        >
           <SelectValue placeholder={placeholder} />
         </SelectTrigger>
         <SelectContent>
@@ -55,7 +60,11 @@ export function FormSelect({
         </SelectContent>
       </Select>
       {description && !error && <p className="text-sm text-muted-foreground">{description}</p>}
-      {error && <p id={errorId} className="text-sm text-destructive">{error}</p>}
+      {error && (
+        <p id={errorId} className="text-sm text-destructive">
+          {error}
+        </p>
+      )}
     </div>
   );
 }

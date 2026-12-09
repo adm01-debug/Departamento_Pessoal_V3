@@ -243,7 +243,7 @@ export function NovaAdmissaoDialog({
                         <div>
                           <Label htmlFor="departamento">Departamento *</Label>
                           <Select value={form.departamento} onValueChange={(v) => handleChange('departamento', v)}>
-                            <SelectTrigger>
+                            <SelectTrigger id="departamento">
                               <SelectValue placeholder="Selecione" />
                             </SelectTrigger>
                             <SelectContent>
@@ -329,7 +329,7 @@ export function NovaAdmissaoDialog({
                         <div>
                           <Label htmlFor="sexo">Sexo</Label>
                           <Select value={form.sexo} onValueChange={(v) => handleChange('sexo', v)}>
-                            <SelectTrigger>
+                            <SelectTrigger id="sexo">
                               <SelectValue placeholder="Selecione" />
                             </SelectTrigger>
                             <SelectContent>

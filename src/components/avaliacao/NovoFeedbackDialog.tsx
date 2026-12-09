@@ -241,9 +241,11 @@ export function NovoFeedbackDialog({
                   {/* Grade de campos — item da cascata, com as variants da referência. */}
                   <motion.div variants={cascadeItemVariants} className="grid gap-3 sm:grid-cols-2">
                     <div className="space-y-1.5">
-                      <Label className="text-[11px]">Avaliado</Label>
+                      <Label htmlFor="feedback-avaliado" className="text-[11px]">
+                        Avaliado
+                      </Label>
                       <Select value={avaliadoId} onValueChange={setAvaliadoId}>
-                        <SelectTrigger aria-label="Avaliado" className="h-9 rounded-lg">
+                        <SelectTrigger id="feedback-avaliado" aria-label="Avaliado" className="h-9 rounded-lg">
                           <SelectValue placeholder="Selecione" />
                         </SelectTrigger>
                         <SelectContent>
@@ -257,9 +259,15 @@ export function NovoFeedbackDialog({
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label className="text-[11px]">Avaliador</Label>
+                      <Label htmlFor="feedback-avaliador" className="text-[11px]">
+                        Avaliador
+                      </Label>
                       <Select value={avaliadorId} onValueChange={setAvaliadorId}>
-                        <SelectTrigger aria-label="Avaliador do feedback" className="h-9 rounded-lg">
+                        <SelectTrigger
+                          id="feedback-avaliador"
+                          aria-label="Avaliador do feedback"
+                          className="h-9 rounded-lg"
+                        >
                           <SelectValue placeholder="Selecione" />
                         </SelectTrigger>
                         <SelectContent>
@@ -273,9 +281,11 @@ export function NovoFeedbackDialog({
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label className="text-[11px]">Tipo</Label>
+                      <Label htmlFor="feedback-tipo" className="text-[11px]">
+                        Tipo
+                      </Label>
                       <Select value={tipo} onValueChange={(v) => setTipo(v as TipoFeedback)}>
-                        <SelectTrigger aria-label="Tipo de feedback" className="h-9 rounded-lg">
+                        <SelectTrigger id="feedback-tipo" aria-label="Tipo de feedback" className="h-9 rounded-lg">
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -289,9 +299,11 @@ export function NovoFeedbackDialog({
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label className="text-[11px]">Ciclo</Label>
+                      <Label htmlFor="feedback-ciclo" className="text-[11px]">
+                        Ciclo
+                      </Label>
                       <Select value={cicloId || '__vazio'} onValueChange={(v) => setCicloId(v === '__vazio' ? '' : v)}>
-                        <SelectTrigger aria-label="Ciclo do feedback" className="h-9 rounded-lg">
+                        <SelectTrigger id="feedback-ciclo" aria-label="Ciclo do feedback" className="h-9 rounded-lg">
                           <SelectValue placeholder="Sem ciclo" />
                         </SelectTrigger>
                         <SelectContent>
@@ -306,11 +318,14 @@ export function NovoFeedbackDialog({
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label className="text-[11px]">Nota (1–5)</Label>
+                      <Label htmlFor="feedback-nota" className="text-[11px]">
+                        Nota (1–5)
+                      </Label>
                       <Input
                         type="number"
                         min={1}
                         max={5}
+                        id="feedback-nota"
                         value={nota}
                         onChange={(e) => setNota(e.target.value)}
                         className="h-9"
@@ -318,11 +333,14 @@ export function NovoFeedbackDialog({
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label className="text-[11px]">Potencial (1–5)</Label>
+                      <Label htmlFor="feedback-potencial" className="text-[11px]">
+                        Potencial (1–5)
+                      </Label>
                       <Input
                         type="number"
                         min={1}
                         max={5}
+                        id="feedback-potencial"
                         value={potencial}
                         onChange={(e) => setPotencial(e.target.value)}
                         className="h-9"
@@ -332,16 +350,37 @@ export function NovoFeedbackDialog({
 
                   <motion.div variants={cascadeItemVariants} className="space-y-3">
                     <div className="space-y-1.5">
-                      <Label className="text-[11px]">Pontos fortes</Label>
-                      <Textarea rows={2} value={pontosFortes} onChange={(e) => setPontosFortes(e.target.value)} />
+                      <Label htmlFor="feedback-pontos-fortes" className="text-[11px]">
+                        Pontos fortes
+                      </Label>
+                      <Textarea
+                        id="feedback-pontos-fortes"
+                        rows={2}
+                        value={pontosFortes}
+                        onChange={(e) => setPontosFortes(e.target.value)}
+                      />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[11px]">Pontos de melhoria</Label>
-                      <Textarea rows={2} value={pontosMelhoria} onChange={(e) => setPontosMelhoria(e.target.value)} />
+                      <Label htmlFor="feedback-pontos-melhoria" className="text-[11px]">
+                        Pontos de melhoria
+                      </Label>
+                      <Textarea
+                        id="feedback-pontos-melhoria"
+                        rows={2}
+                        value={pontosMelhoria}
+                        onChange={(e) => setPontosMelhoria(e.target.value)}
+                      />
                     </div>
                     <div className="space-y-1.5">
-                      <Label className="text-[11px]">Comentários</Label>
-                      <Textarea rows={3} value={comentarios} onChange={(e) => setComentarios(e.target.value)} />
+                      <Label htmlFor="feedback-comentarios" className="text-[11px]">
+                        Comentários
+                      </Label>
+                      <Textarea
+                        id="feedback-comentarios"
+                        rows={3}
+                        value={comentarios}
+                        onChange={(e) => setComentarios(e.target.value)}
+                      />
                     </div>
                   </motion.div>
 

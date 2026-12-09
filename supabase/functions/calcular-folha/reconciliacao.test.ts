@@ -58,7 +58,12 @@ Deno.test("o motor apaga DEPOIS do upsert e barra item já pago", () => {
 
   // Trava de prova de pagamento: 409 PAYROLL_ITEM_PAID e nada é apagado.
   const posTrava = FONTE.indexOf("const pagos = aRemover.filter");
-  const posDelete = FONTE.indexOf(".delete()\n        .eq('folha_id', upserted.id)");
+  // Etapa 241: o cabeçalho passou a ser gravado antes do cálculo e o `folha`
+  // aponta para ele; o delete continua sobre o mesmo id.
+  const posDelete = Math.max(
+    FONTE.indexOf(".delete()\n        .eq('folha_id', upserted.id)"),
+    FONTE.indexOf(".delete()\n        .eq('folha_id', folha.id)"),
+  );
   assert(posTrava > 0, "trava de item pago não encontrada");
   assert(posDelete > 0, "delete dos órfãos não encontrado");
   assert(posTrava < posDelete, "a trava de item pago precisa vir antes do delete");

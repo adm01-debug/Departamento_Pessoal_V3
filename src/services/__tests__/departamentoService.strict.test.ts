@@ -23,13 +23,21 @@ vi.mock('@/services/loggerService', () => ({
 import { departamentoService } from '../departamentoService';
 
 /**
- * Encadeamento cru do builder, tipado como `any`: o mock é um Proxy que aceita
- * qualquer método do PostgREST, e o objetivo aqui é justamente provar o que
- * acontece com nomes inválidos. `as unknown as SupabaseMock` no factory não
- * ajuda — o tipo `from` continua `vi.fn`.
+ * Encadeamento cru do builder: o mock é um Proxy que aceita qualquer método do
+ * PostgREST, e o objetivo aqui é justamente provar o que acontece com nomes
+ * inválidos. `as unknown as SupabaseMock` no factory não ajuda — o tipo `from`
+ * continua `vi.fn`. O contrato mínimo abaixo cobre só os métodos exercitados,
+ * sem recair em `any` (o ratchet E51-029 não aceita `any` em testes).
  */
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
-const q = mock as any;
+type BuilderCru = {
+  from: (tabela: string) => {
+    select: (spec: string) => { then: () => unknown; eq: (coluna: string, valor: string) => unknown };
+    eq: (coluna: string, valor: string) => unknown;
+    order: (spec: string) => unknown;
+  };
+};
+
+const q = mock as unknown as BuilderCru;
 
 describe('departamentoService (mock strict)', () => {
   it('lista departamentos com query aderente ao schema', async () => {
