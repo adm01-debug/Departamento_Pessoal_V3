@@ -154,7 +154,7 @@ export default function MedidasAnalyticsPage() {
       value: resumo?.total_suspensoes ?? 0,
       detalhe: 'CLT Art. 474 — teto de 30 dias',
       icon: Ban,
-      gradient: 'from-destructive to-destructive/60',
+      gradient: 'from-destructive to-destructive/70',
       alerta: false,
     },
     {
@@ -272,7 +272,7 @@ export default function MedidasAnalyticsPage() {
       >
         {/* Filtros */}
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end mb-4">
-          <div className="w-full sm:w-72">
+          <div className="w-full sm:w-[230px]">
             <Label htmlFor="empresa-analytics" className="text-xs text-muted-foreground">
               Empresa
             </Label>
@@ -289,7 +289,7 @@ export default function MedidasAnalyticsPage() {
               </SelectContent>
             </Select>
           </div>
-          <div className="w-full sm:w-44">
+          <div className="w-full sm:w-[176px]">
             <Label htmlFor="inicio-analytics" className="text-xs text-muted-foreground">
               Início
             </Label>
@@ -301,7 +301,7 @@ export default function MedidasAnalyticsPage() {
               onChange={(e) => setInicio(e.target.value)}
             />
           </div>
-          <div className="w-full sm:w-44">
+          <div className="w-full sm:w-[176px]">
             <Label htmlFor="fim-analytics" className="text-xs text-muted-foreground">
               Fim
             </Label>
@@ -567,7 +567,7 @@ export default function MedidasAnalyticsPage() {
               <p className="text-xs text-muted-foreground py-8 text-center">Período sem meses para exibir.</p>
             ) : (
               <div className="overflow-x-auto" data-testid="heatmap-mensal">
-                <table className="text-xs border-separate border-spacing-1">
+                <table className="text-xs border-separate" style={{ borderSpacing: 4 }}>
                   <thead>
                     <tr>
                       <th className="text-left font-medium text-muted-foreground px-2">Tipo</th>

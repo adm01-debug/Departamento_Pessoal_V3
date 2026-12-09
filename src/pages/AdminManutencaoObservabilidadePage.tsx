@@ -213,9 +213,9 @@ export default function AdminManutencaoObservabilidadePage() {
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="w-[110px]">Média</TableHead>
-                      <TableHead className="w-[90px]">Chamadas</TableHead>
-                      <TableHead className="w-[110px]">Cache</TableHead>
+                      <TableHead className="w-[112px]">Média</TableHead>
+                      <TableHead className="w-[92px]">Chamadas</TableHead>
+                      <TableHead className="w-[112px]">Cache</TableHead>
                       <TableHead>Consulta</TableHead>
                     </TableRow>
                   </TableHeader>

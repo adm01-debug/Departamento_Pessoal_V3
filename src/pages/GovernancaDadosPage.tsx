@@ -365,7 +365,7 @@ export default function GovernancaDadosPage() {
       title="Governança de dados pessoais"
       description="Catálogo de dados pessoais (LGPD Art. 37) e política de auditoria por tabela."
       icon={<ShieldCheck className="h-5 w-5 text-white" />}
-      gradient="from-emerald-500 to-teal-600"
+      gradient="from-emerald-500 to-emerald-600"
     >
       {semPermissao && (
         <Card className="mb-4 border-dashed">
@@ -388,7 +388,7 @@ export default function GovernancaDadosPage() {
 
         <TabsContent value="catalogo" className="mt-0 space-y-4">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
-            <div className="flex flex-col gap-3 md:flex-row md:flex-wrap md:items-end">
+            <div className="flex flex-col gap-3 md:flex-row sm:flex-wrap md:items-end">
               <div className="relative min-w-[220px]">
                 <Label htmlFor={idBusca} className="text-xs text-muted-foreground">
                   Buscar
@@ -403,7 +403,7 @@ export default function GovernancaDadosPage() {
                 />
               </div>
 
-              <div className="min-w-[170px]">
+              <div className="min-w-[168px]">
                 <Label className="text-xs text-muted-foreground">Sensibilidade</Label>
                 <Select value={filtroSensibilidade} onValueChange={setFiltroSensibilidade}>
                   <SelectTrigger aria-label="Filtrar por sensibilidade">
@@ -437,7 +437,7 @@ export default function GovernancaDadosPage() {
                 </Select>
               </div>
 
-              <div className="min-w-[190px]">
+              <div className="min-w-[180px]">
                 <Label className="text-xs text-muted-foreground">Base legal</Label>
                 <Select value={filtroBaseLegal} onValueChange={setFiltroBaseLegal}>
                   <SelectTrigger aria-label="Filtrar por base legal">
