@@ -586,6 +586,7 @@ export function AlertasKpiTab() {
 
 export function IntegracoesTab() {
   const navigate = useNavigate();
+  const { empresaAtual } = useEmpresas();
   const { data: bitrixConfig } = useQuery({
     queryKey: ['bitrix24_config'],
     queryFn: () => bitrix24Service.getConfig(),
@@ -639,7 +640,8 @@ export function IntegracoesTab() {
                 className="rounded-xl gap-2 font-body text-xs justify-start h-9 hover:bg-[#00AEEF]/5 hover:border-[#00AEEF]/30 transition-all"
                 onClick={async () => {
                   try {
-                    await edgeFunctionsService.sincronizarBitrix({ action: 'sync_all' });
+                    if (!empresaAtual?.id) throw new Error('Selecione uma empresa para sincronizar.');
+                    await edgeFunctionsService.sincronizarBitrix({ action: 'sync_all', empresaId: empresaAtual.id });
                     toast.success('Sincronização Bitrix24 iniciada!');
                   } catch (err) {
                     toast.error(safeErrorMessage(err, 'Erro na sincronização.'));

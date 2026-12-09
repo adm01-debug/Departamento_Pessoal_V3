@@ -636,6 +636,8 @@ export const edgeFunctionsService = {
   /** Sincronizar Bitrix24 */
   sincronizarBitrix: async (params: {
     action: 'sync_departamentos' | 'sync_colaboradores' | 'sync_cargos' | 'sync_all' | 'status';
+    /** Etapa 213: obrigatório — a Edge recusa sem ele (EMPRESA_OBRIGATORIA). */
+    empresaId: string;
   }) => handleInvoke('sincronizar-bitrix', { body: params }, bitrixBreaker),
 
   /** Verifica rate limit */

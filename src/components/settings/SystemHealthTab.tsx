@@ -144,9 +144,13 @@ export function SystemHealthTab() {
   };
 
   const runSincronizarBitrix = async () => {
+    if (!empresaAtualId) {
+      toast.error('Selecione uma empresa para sincronizar.');
+      return;
+    }
     setLoading('bitrix');
     try {
-      await edgeFunctionsService.sincronizarBitrix({ action: 'sync_all' });
+      await edgeFunctionsService.sincronizarBitrix({ action: 'sync_all', empresaId: empresaAtualId });
       toast.success('Sincronização Bitrix24 iniciada!');
     } catch (err: unknown) {
       const error = err instanceof Error ? err : new Error(String(err));
