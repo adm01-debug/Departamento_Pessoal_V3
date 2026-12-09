@@ -4,7 +4,7 @@ import { createErrorResponse, createValidationErrorResponse, parseJsonBody, secu
 import { captureException } from '../_shared/sentry.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
-import { type ColaboradorChave, classificaErroVinculo, codigosRemovidos, diasAlterados, paresRemovidos, podeReconciliar, envioSchema, sha256Hex, tokenPlausivel, trazCatalogo, vincular } from './logica.ts';
+import { type ColaboradorChave, type FuncionarioEnvio, classificaErroVinculo, codigosRemovidos, diasAlterados, paresRemovidos, podeReconciliar, envioSchema, sha256Hex, tokenPlausivel, trazCatalogo, vincular } from './logica.ts';
 
 /** Lê o catálogo gravado inteiro, página por página: `.limit()` sozinho
  * deixaria de ver linhas num catálogo grande e a reconciliação apagaria o que
@@ -169,17 +169,24 @@ serve(async (req: Request): Promise<Response> => {
       }
 
       // Vínculo automático só de quem ainda não tem.
-      const { data: semVinculo, error: erroSem } = await admin.from('ponto_rep_funcionarios')
-        .select('id, codigo, nome, matricula, cpf, pis, situacao, empresa_codigo, horario_codigo, data_admissao, data_desligamento')
-        .eq('dispositivo_id', dispositivoId).is('colaborador_id', null);
-      if (erroSem) throw new Error(`pendentes: ${erroSem.code ?? 'erro'}`);
-      let pendentesVinculo = semVinculo?.length ?? 0;
+      // Etapa 243: leitura paginada (`.order('id')` é obrigatório para o range
+      // não repetir nem pular linhas). Sem isso, acima de 1000 funcionários do
+      // coletor ou 1000 colaboradores o vínculo ficava incompleto sem aviso.
+      const semVinculo = await lerCatalogo<{ id: string } & FuncionarioEnvio>(
+        (inicio, fim) => admin.from('ponto_rep_funcionarios')
+          .select('id, codigo, nome, matricula, cpf, pis, situacao, empresa_codigo, horario_codigo, data_admissao, data_desligamento')
+          .eq('dispositivo_id', dispositivoId).is('colaborador_id', null).order('id').range(inicio, fim),
+        'pendentes de vinculo',
+      );
+      let pendentesVinculo = semVinculo.length;
       if (pendentesVinculo > 0) {
-        const { data: colaboradores, error: erroColab } = await admin.from('colaboradores')
-          .select('id, cpf, pis_pasep, matricula').eq('empresa_id', empresaId);
-        if (erroColab) throw new Error(`colaboradores: ${erroColab.code ?? 'erro'}`);
-        for (const { id, ...func } of semVinculo ?? []) {
-          const achado = vincular(func, (colaboradores ?? []) as ColaboradorChave[]);
+        const colaboradores = await lerCatalogo<ColaboradorChave>(
+          (inicio, fim) => admin.from('colaboradores')
+            .select('id, cpf, pis_pasep, matricula').eq('empresa_id', empresaId).order('id').range(inicio, fim),
+          'colaboradores',
+        );
+        for (const { id, ...func } of semVinculo) {
+          const achado = vincular(func, colaboradores);
           if (!achado) continue;
           const { error } = await admin.from('ponto_rep_funcionarios')
             .update({ colaborador_id: achado.colaborador_id, vinculo_metodo: achado.metodo, vinculado_em: agora })
