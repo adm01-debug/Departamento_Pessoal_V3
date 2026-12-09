@@ -35,7 +35,7 @@ const actions: QuickAction[] = [
     icon: UserPlus,
     gradient: 'from-primary to-primary-glow',
     path: '/colaboradores/novo',
-    desc: 'Cadastrar funcionário',
+    desc: 'Cadastrar colaborador',
   },
   {
     label: 'Calcular Folha',

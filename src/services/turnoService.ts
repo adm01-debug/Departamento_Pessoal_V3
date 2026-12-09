@@ -158,14 +158,24 @@ export const turnoService = {
   async listarEquipe(empresaId: string): Promise<MembroDaEquipe[]> {
     if (!empresaId) throw new Error('empresa_id obrigatorio para isolamento de tenant');
 
-    const { data, error } = await supabase
-      .from('v_colaboradores_pii_projetada')
-      .select('id, nome_completo, departamento')
-      .eq('empresa_id', empresaId)
-      .eq('status', 'ativo')
-      .order('nome_completo')
-      .limit(1000);
-    if (error) throw error;
-    return (data || []) as unknown as MembroDaEquipe[];
+    // edge-funct-0139: `.limit(1000)` cortava a equipe em silêncio. Empresa com
+    // mais de mil ativos perdia gente do calendário e o KPI de escalados
+    // fechava abaixo de 100%. Passamos a paginar por `range` até acabar.
+    const PAGINA = 1000;
+    const equipe: MembroDaEquipe[] = [];
+    for (let de = 0; ; de += PAGINA) {
+      const { data, error } = await supabase
+        .from('v_colaboradores_pii_projetada')
+        .select('id, nome_completo, departamento')
+        .eq('empresa_id', empresaId)
+        .eq('status', 'ativo')
+        .order('nome_completo')
+        .range(de, de + PAGINA - 1);
+      if (error) throw error;
+      const lote = (data || []) as unknown as MembroDaEquipe[];
+      equipe.push(...lote);
+      if (lote.length < PAGINA) break;
+    }
+    return equipe;
   },
 };

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { PageHeader } from '@/components/layout/PageHeader';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -55,6 +55,7 @@ async function sha256(text: string) {
 }
 
 export default function AdminEpisFichasPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const { user } = useAuth();
@@ -277,9 +278,9 @@ export default function AdminEpisFichasPage() {
               </DialogHeader>
               <div className="space-y-4">
                 <div className="space-y-1">
-                  <Label>Colaborador *</Label>
+                  <Label htmlFor={`colaborador-label-${uid}`}>Colaborador *</Label>
                   <Select value={colaboradorId} onValueChange={setColaboradorId}>
-                    <SelectTrigger>
+                    <SelectTrigger id={`colaborador-label-${uid}`}>
                       <SelectValue placeholder="Selecione o colaborador" />
                     </SelectTrigger>
                     <SelectContent>
@@ -293,9 +294,9 @@ export default function AdminEpisFichasPage() {
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1">
-                    <Label>Movimento</Label>
+                    <Label htmlFor={`movimento-label-${uid}`}>Movimento</Label>
                     <Select value={tipoMovimento} onValueChange={setTipoMovimento}>
-                      <SelectTrigger>
+                      <SelectTrigger id={`movimento-label-${uid}`}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -308,17 +309,21 @@ export default function AdminEpisFichasPage() {
                     </Select>
                   </div>
                   <div className="space-y-1">
-                    <Label>Responsável *</Label>
-                    <Input value={responsavelNome} onChange={(e) => setResponsavelNome(e.target.value)} />
+                    <Label htmlFor={`respons-vel-label-${uid}`}>Responsável *</Label>
+                    <Input
+                      value={responsavelNome}
+                      onChange={(e) => setResponsavelNome(e.target.value)}
+                      id={`respons-vel-label-${uid}`}
+                    />
                   </div>
                 </div>
                 <div className="space-y-3">
-                  <Label>Itens</Label>
+                  <Label htmlFor="epi-ficha-itens">Itens</Label>
                   {itens.map((it, idx) => (
                     <div key={idx} className="space-y-2 rounded-lg border p-3">
                       {epis.length > 0 && (
                         <Select value={it.epi_id} onValueChange={(v) => selecionarEpi(idx, v)}>
-                          <SelectTrigger>
+                          <SelectTrigger id="epi-ficha-itens">
                             <SelectValue placeholder="EPI do catálogo (opcional)" />
                           </SelectTrigger>
                           <SelectContent>

@@ -11,6 +11,8 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   listarJornadas,
   concluirTarefa,
+  criarTarefaJornada,
+  excluirTarefaJornada,
   listarKits,
   criarKit,
   atualizarKit,
@@ -42,6 +44,41 @@ export function useConcluirTarefa(onSettled?: () => void) {
     mutationFn: (tarefaId: string) => concluirTarefa(tarefaId),
     onSuccess: () => qc.invalidateQueries({ queryKey: CHAVE_JORNADAS }),
     onSettled: () => onSettled?.(),
+  });
+}
+
+/** CRIAR TAREFA DA JORNADA — acrescenta um item ao checklist da admissão. */
+export function useCriarTarefaJornada() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      admissaoId,
+      titulo,
+      descricao,
+      prazoDias,
+    }: {
+      admissaoId: string;
+      titulo: string;
+      descricao?: string | null;
+      prazoDias?: number | null;
+    }) => criarTarefaJornada(admissaoId, { titulo, descricao, prazoDias }),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: CHAVE_JORNADAS });
+      // O dossiê do colaborador lê as MESMAS tarefas (modelo A) por outra chave.
+      qc.invalidateQueries({ queryKey: ['onboarding-tarefas-colaborador'] });
+    },
+  });
+}
+
+/** EXCLUIR TAREFA DA JORNADA. */
+export function useExcluirTarefaJornada() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: (tarefaId: string) => excluirTarefaJornada(tarefaId),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: CHAVE_JORNADAS });
+      qc.invalidateQueries({ queryKey: ['onboarding-tarefas-colaborador'] });
+    },
   });
 }
 

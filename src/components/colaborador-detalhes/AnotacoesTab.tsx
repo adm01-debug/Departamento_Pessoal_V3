@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -16,6 +16,10 @@ import { useAnotacoes, useCriarAnotacao, useExcluirAnotacao } from '@/hooks/useC
 const TIPOS = ['geral', 'advertencia', 'elogio', 'feedback', 'disciplinar', 'outro'];
 
 export function AnotacoesTab({ colaboradorId }: { colaboradorId: string }) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+
   const { data, isLoading } = useAnotacoes(colaboradorId);
   const criar = useCriarAnotacao();
   const excluir = useExcluirAnotacao(colaboradorId);
@@ -54,13 +58,17 @@ export function AnotacoesTab({ colaboradorId }: { colaboradorId: string }) {
             </DialogHeader>
             <div className="grid gap-3">
               <div>
-                <Label>Título *</Label>
-                <Input value={form.titulo} onChange={(e) => setForm((f) => ({ ...f, titulo: e.target.value }))} />
+                <Label htmlFor={idCampo1}>Título *</Label>
+                <Input
+                  value={form.titulo}
+                  onChange={(e) => setForm((f) => ({ ...f, titulo: e.target.value }))}
+                  id={idCampo1}
+                />
               </div>
               <div>
-                <Label>Tipo</Label>
+                <Label htmlFor={idCampo2}>Tipo</Label>
                 <Select value={form.tipo} onValueChange={(v) => setForm((f) => ({ ...f, tipo: v }))}>
-                  <SelectTrigger>
+                  <SelectTrigger id={idCampo2}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -73,11 +81,12 @@ export function AnotacoesTab({ colaboradorId }: { colaboradorId: string }) {
                 </Select>
               </div>
               <div>
-                <Label>Conteúdo</Label>
+                <Label htmlFor={idCampo3}>Conteúdo</Label>
                 <Textarea
                   rows={4}
                   value={form.conteudo}
                   onChange={(e) => setForm((f) => ({ ...f, conteudo: e.target.value }))}
+                  id={idCampo3}
                 />
               </div>
               <Button onClick={handleSubmit} disabled={criar.isPending}>
@@ -105,7 +114,12 @@ export function AnotacoesTab({ colaboradorId }: { colaboradorId: string }) {
                     <span className="text-xs text-muted-foreground">{a.data}</span>
                     <ConfirmDialog
                       trigger={
-                        <Button variant="ghost" size="sm" aria-label="Excluir anotação">
+                        <Button
+                          variant="ghost"
+                          size="sm"
+                          aria-label={`Excluir anotação ${a.titulo}`}
+                          title={`Excluir anotação ${a.titulo}`}
+                        >
                           <Trash2 className="h-3 w-3 text-destructive" />
                         </Button>
                       }

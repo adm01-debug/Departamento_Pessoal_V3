@@ -12,6 +12,7 @@ import { toast } from 'sonner';
 import { QRCodeSVG } from 'qrcode.react';
 import { loggerService } from '@/services/loggerService';
 import { useNoReferrer } from '@/hooks/useNoReferrer';
+import { formatarCpfDigitacao } from '@/lib/masks';
 
 interface ContratoInfo {
   contrato_id: string;
@@ -23,13 +24,6 @@ interface ContratoInfo {
   expira_em: string;
 }
 
-function formatCpf(v: string) {
-  const d = v.replace(/\D/g, '').slice(0, 11);
-  return d
-    .replace(/(\d{3})(\d)/, '$1.$2')
-    .replace(/(\d{3})(\d)/, '$1.$2')
-    .replace(/(\d{3})(\d{1,2})$/, '$1-$2');
-}
 
 export default function AssinarContratoPage() {
   const params = useParams<{ token: string }>();
@@ -375,7 +369,7 @@ export default function AssinarContratoPage() {
               inputMode="numeric"
               autoComplete="off"
               value={cpf}
-              onChange={(e) => setCpf(formatCpf(e.target.value))}
+              onChange={(e) => setCpf(formatarCpfDigitacao(e.target.value))}
               placeholder="000.000.000-00"
               maxLength={14}
             />

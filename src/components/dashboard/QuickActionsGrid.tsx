@@ -12,7 +12,7 @@ const actions = [
     icon: UserPlus,
     gradient: 'from-primary to-primary-glow',
     path: '/colaboradores/novo',
-    desc: 'Cadastrar funcionário',
+    desc: 'Cadastrar colaborador',
   },
   { label: 'Lançar Ponto', icon: Clock, gradient: 'from-primary/80 to-primary', path: '/ponto', desc: 'Batida manual' },
   {

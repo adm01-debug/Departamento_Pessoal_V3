@@ -179,7 +179,7 @@ serve(async (req: Request): Promise<Response> => {
       // 2b. Afastamentos nos últimos 90 dias
       const { data: afastamentos, error: afastamentosError } = await supabase
         .from('afastamentos')
-        .select('colaborador_id, tipo, data_inicio, data_fim')
+        .select('colaborador_id, tipo, data_inicio, data_fim_prevista')
         .in('colaborador_id', colabIds)
         .gte('data_inicio', tresMesesAtrasStr);
       if (afastamentosError) throw afastamentosError;
@@ -201,9 +201,9 @@ serve(async (req: Request): Promise<Response> => {
       const trintaDiasAtras = new Date(hoje.getTime() - 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0];
       const { data: pontos, error: pontosError } = await supabase
         .from('registros_ponto')
-        .select('colaborador_id, data_hora')
+        .select('colaborador_id, data')
         .in('colaborador_id', colabIds)
-        .gte('data_hora', trintaDiasAtras);
+        .gte('data', trintaDiasAtras);
       if (pontosError) throw pontosError;
 
       const pontosSet = new Set((pontos ?? []).map(p => p.colaborador_id as string));

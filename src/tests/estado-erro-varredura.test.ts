@@ -12,7 +12,7 @@ import { join } from 'node:path';
  * é corrigida, reduza a cota no mesmo commit; quando a lista crescer, o teste
  * falha e obriga a decisão explícita.
  */
-const COTA_PENDENTES = 46;
+const COTA_PENDENTES = 45;
 
 function arquivosDe(dir: string): string[] {
   return readdirSync(dir).flatMap((nome) => {
@@ -36,7 +36,7 @@ describe('varredura de estado de erro (etapa 078)', () => {
       .sort();
 
     expect(pendentes.length).toBeLessThanOrEqual(COTA_PENDENTES);
-    expect(pendentes.length).toBe(46);
+    expect(pendentes.length).toBe(45);
   });
 
   it('as telas concluídas nas etapas 076 e 077 não voltam a perder o ramo de erro', () => {

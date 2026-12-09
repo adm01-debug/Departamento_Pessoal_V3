@@ -110,8 +110,7 @@ serve(async (req: Request): Promise<Response> => {
     if (body.action === 'status') {
       const query = admin
         .from('integracoes')
-        .select('id, nome, tipo, ativo, ultima_sincronizacao')
-        .eq('empresa_id', body.empresaId);
+        .select('id, nome, tipo, ativa, ultima_sincronizacao');
       if (body.provider) query.eq('tipo', body.provider);
       const { data, error } = await query.limit(50);
       if (error) throw error;
@@ -152,8 +151,9 @@ serve(async (req: Request): Promise<Response> => {
       req,
     );
   } catch (error: unknown) {
+    // IN-25: o detalhe do erro (nome de tabela, URL interna, codigo Postgres)
+    // vai para o Sentry e NAO para o cliente.
     captureException(error, { fn: 'integracao' });
-    const message = error instanceof Error ? error.message : 'Erro desconhecido';
-    return json({ success: false, error: message }, 500);
+    return createErrorResponse('Erro interno ao processar a integracao', 500, 'INTERNAL_ERROR', undefined, req);
   }
 });

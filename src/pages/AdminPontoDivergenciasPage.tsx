@@ -113,7 +113,8 @@ export default function AdminPontoDivergenciasPage() {
   useEffect(() => {
     if (!empresaId) return;
     const channel = supabase
-      .channel(`afdt-div-${empresaId}`)
+      // HK-21: sufixo unico por montagem evita colisao com canal em remocao.
+      .channel(`afdt-div-${empresaId}-${crypto.randomUUID()}`)
       .on(
         'postgres_changes',
         { event: '*', schema: 'public', table: 'afdt_divergencias', filter: `empresa_id=eq.${empresaId}` },

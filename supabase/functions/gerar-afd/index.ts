@@ -9,6 +9,7 @@ import { ArquivoBody, DIAS_MAXIMOS_ARQUIVO, diasDoPeriodo } from '../_shared/arq
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
+import { paginar } from '../_shared/paginar.ts';
 
 const TZ = "America/Sao_Paulo";
 const CRLF = "\r\n";
@@ -142,17 +143,24 @@ Deno.serve(async (req) => {
 
     // Empresa
     const { data: empresa, error: eEmp } = await admin
-      .from("empresas").select("id,cnpj,razao_social,cei").eq("id", empresa_id).maybeSingle();
+      .from("empresas").select("id,cnpj,razao_social").eq("id", empresa_id).maybeSingle();
     if (eEmp || !empresa) throw new Error("Empresa não encontrada");
     const cnpj = onlyDigits((empresa as any).cnpj);
     if (cnpj.length !== 14) throw new Error("CNPJ da empresa inválido");
 
-    // Colaboradores ativos com PIS
-    const { data: colabs } = await admin
-      .from("colaboradores")
-      .select("id,nome_completo,pis_pasep,cpf,data_admissao,matricula")
-      .eq("empresa_id", empresa_id)
-      .in("status", ["ativo", "afastado"]);
+    // Colaboradores ativos com PIS — paginado: o PostgREST corta em 1000 linhas
+    // sem erro e o arquivo legal sairia incompleto em silêncio (etapa 238).
+    const colabs = await paginar(
+      (inicio, fim) =>
+        admin
+          .from("colaboradores")
+          .select("id,nome_completo,pis_pasep,cpf,data_admissao,matricula")
+          .eq("empresa_id", empresa_id)
+          .in("status", ["ativo", "afastado"])
+          .order("id")
+          .range(inicio, fim),
+      "colaboradores do arquivo",
+    );
 
     const colabList = (colabs ?? []) as Array<{
       id: string; nome_completo: string; pis_pasep: string | null;

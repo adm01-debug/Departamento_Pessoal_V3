@@ -17,8 +17,11 @@
  *   `documentos-admissao` → a empresa sai da admissão (`admissoes.empresa_id`),
  *                           aceitando o caminho legado (`admissao_<id>/...`) e o
  *                           vigente (`<empresa_id>/admissao/<id>/...`). RH/admin
- *                           da empresa, ou o próprio candidato quando a
- *                           `admissoes.user_id` dele é o do chamador.
+ *                           da empresa. Não existe coluna ligando a admissão
+ *                           a um usuário do Auth (conferido em produção:
+ *                           `admissoes` só tem `created_by`, que é quem a
+ *                           criou, e está vazio), então o candidato não tem
+ *                           atalho: leitura sempre passa por RH/admin.
  *
  * Por que RH e não "pertence à empresa": documento de identidade de colega é
  * dado pessoal; pertencer ao quadro é pré-requisito de acesso, nunca permissão.
@@ -105,13 +108,13 @@ export async function resolverDonoDoArquivo(
 
     const { data: adm, error: admErr } = await admin
       .from('admissoes')
-      .select('empresa_id, user_id')
+      .select('empresa_id')
       .eq('id', admissaoId)
       .maybeSingle();
     if (admErr || !adm) {
       return { ok: false, status: 403, motivo: 'Admissão não encontrada' };
     }
-    const linha = adm as { empresa_id: string | null; user_id: string | null };
+    const linha = adm as { empresa_id: string | null };
     if (!linha.empresa_id) {
       return { ok: false, status: 403, motivo: 'Admissão sem empresa' };
     }
@@ -121,7 +124,7 @@ export async function resolverDonoDoArquivo(
       return { ok: false, status: 403, motivo: 'Caminho de outra empresa' };
     }
 
-    return { ok: true, empresaId: linha.empresa_id, donoUserId: linha.user_id ?? null };
+    return { ok: true, empresaId: linha.empresa_id, donoUserId: null };
   }
 
   return { ok: false, status: 403, motivo: 'Bucket não permitido' };

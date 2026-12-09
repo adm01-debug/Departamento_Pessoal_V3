@@ -16,6 +16,7 @@ import { useStaggerCards } from '@/hooks/use-stagger-cards';
 import LoginPage from '@/pages/LoginPage';
 import DashboardPage from '@/pages/DashboardPage';
 import AuthCallbackPage from '@/pages/AuthCallbackPage';
+import RedefinirSenhaPage from '@/pages/RedefinirSenhaPage';
 
 // Lazy-loaded pages
 const ColaboradoresPage = lazy(() => import('@/pages/ColaboradoresPage'));
@@ -186,8 +187,9 @@ export default function App() {
   useSessionTimeout();
   useSecureVisibility();
   useSecurityMonitor();
-  useEmpresaTabSync();
   // Etapa 318: troca de empresa ativa numa aba se propaga para as outras.
+  // Uma chamada so: duplicado, o hook registrava dois listeners e cada troca
+  // de empresa era aplicada duas vezes na mesma aba.
   useEmpresaTabSync();
   // Cascata de entrada dos Card. O CSS da `.animate-squash` ja usa `backwards`
   // justamente para suportar `animation-delay` (src/index.css:652-667); sem este
@@ -198,6 +200,7 @@ export default function App() {
     <Routes>
       <Route path="/login" element={<LoginPage />} />
       <Route path="/auth/callback" element={<AuthCallbackPage />} />
+      <Route path="/redefinir-senha" element={<RedefinirSenhaPage />} />
       <Route
         path="/ponto/kiosk"
         element={

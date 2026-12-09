@@ -107,9 +107,9 @@ export function ExameFormDialog({
         </DialogHeader>
         <div className="space-y-3">
           <div>
-            <Label>Colaborador *</Label>
+            <Label htmlFor="exame-colaborador">Colaborador *</Label>
             <Select value={form.colaborador_id} onValueChange={(v) => setForm((p) => ({ ...p, colaborador_id: v }))}>
-              <SelectTrigger>
+              <SelectTrigger id="exame-colaborador">
                 <SelectValue placeholder="Selecione o colaborador" />
               </SelectTrigger>
               <SelectContent>
@@ -123,9 +123,9 @@ export function ExameFormDialog({
           </div>
 
           <div>
-            <Label>Tipo de Exame *</Label>
+            <Label htmlFor="exame-tipo-de-exame">Tipo de Exame *</Label>
             <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v }))}>
-              <SelectTrigger>
+              <SelectTrigger id="exame-tipo-de-exame">
                 <SelectValue placeholder="Selecione o tipo" />
               </SelectTrigger>
               <SelectContent>
@@ -140,16 +140,18 @@ export function ExameFormDialog({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Data do Exame</Label>
+              <Label htmlFor="exame-data-do-exame">Data do Exame</Label>
               <Input
+                id="exame-data-do-exame"
                 type="date"
                 value={form.data_exame}
                 onChange={(e) => setForm((p) => ({ ...p, data_exame: e.target.value }))}
               />
             </div>
             <div>
-              <Label>Validade</Label>
+              <Label htmlFor="exame-validade">Validade</Label>
               <Input
+                id="exame-validade"
                 type="date"
                 value={form.data_validade}
                 onChange={(e) => setForm((p) => ({ ...p, data_validade: e.target.value }))}
@@ -162,16 +164,18 @@ export function ExameFormDialog({
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Médico Responsável</Label>
+              <Label htmlFor="exame-medico-responsavel">Médico Responsável</Label>
               <Input
+                id="exame-medico-responsavel"
                 value={form.medico}
                 onChange={(e) => setForm((p) => ({ ...p, medico: e.target.value }))}
                 placeholder="Dr. Nome"
               />
             </div>
             <div>
-              <Label>CRM</Label>
+              <Label htmlFor="exame-crm">CRM</Label>
               <Input
+                id="exame-crm"
                 value={form.crm}
                 onChange={(e) => setForm((p) => ({ ...p, crm: e.target.value }))}
                 placeholder="12345/UF"
@@ -180,9 +184,9 @@ export function ExameFormDialog({
           </div>
 
           <div>
-            <Label>Resultado</Label>
+            <Label htmlFor="exame-resultado">Resultado</Label>
             <Select value={form.resultado} onValueChange={(v) => setForm((p) => ({ ...p, resultado: v }))}>
-              <SelectTrigger>
+              <SelectTrigger id="exame-resultado">
                 <SelectValue placeholder="Selecione o resultado" />
               </SelectTrigger>
               <SelectContent>

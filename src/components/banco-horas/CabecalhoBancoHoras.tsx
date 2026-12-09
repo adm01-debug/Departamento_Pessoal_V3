@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 /**
  * ============================================================================
  * CABEÇALHO DA PÁGINA — faixa compacta, SEM cartão externo.
@@ -128,6 +129,8 @@ export interface CabecalhoBancoHorasProps {
   onExportar: () => void;
   /** Sem lançamentos no recorte não há o que exportar. */
   podeExportar?: boolean;
+  /** ponto-jorn-0036: ação de lançar horas; ausente = botão não aparece. */
+  acaoLancamento?: ReactNode;
   /** Posição do bloco na fila de entrada (0 = abre a página). */
   index?: number;
 }
@@ -140,6 +143,7 @@ export function CabecalhoBancoHoras({
   onLimparFiltros,
   onExportar,
   podeExportar = true,
+  acaoLancamento,
   index = 0,
 }: CabecalhoBancoHorasProps) {
   return (
@@ -180,6 +184,7 @@ export function CabecalhoBancoHoras({
             <Download className="h-[15px] w-[15px]" aria-hidden />
             Exportar
           </Button>
+          {acaoLancamento}
         </div>
       </motion.header>
     </EntradaPresenca>

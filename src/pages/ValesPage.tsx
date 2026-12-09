@@ -1,6 +1,6 @@
 import { currentCompetenciaLocal, todayLocalISO } from '@/utils/dateLocal';
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Card, CardContent } from '@/components/ui/card';
@@ -22,6 +22,18 @@ import { safeErrorMessage } from '@/utils/safeError';
 import { validateTablePayload } from '@/schemas/validate';
 
 export default function ValesPage() {
+  const idCampo10 = useId();
+  const idCampo11 = useId();
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
+  const idCampo8 = useId();
+  const idCampo9 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
 
@@ -247,9 +259,9 @@ export default function ValesPage() {
     onError: (e: Error) => toast.error(safeErrorMessage(e, 'Erro ao desativar VT.')),
   });
 
-  const colaboradorSelect = (value: string, onChange: (v: string) => void) => (
+  const colaboradorSelect = (value: string, onChange: (v: string) => void, id?: string) => (
     <Select value={value} onValueChange={onChange}>
-      <SelectTrigger>
+      <SelectTrigger id={id}>
         <SelectValue placeholder="Selecione" />
       </SelectTrigger>
       <SelectContent>
@@ -312,13 +324,17 @@ export default function ValesPage() {
                   </DialogHeader>
                   <div className="space-y-4">
                     <div>
-                      <Label>Colaborador</Label>
-                      {colaboradorSelect(vaForm.colaborador_id, (v) => setVaForm((p) => ({ ...p, colaborador_id: v })))}
+                      <Label htmlFor={idCampo10}>Colaborador</Label>
+                      {colaboradorSelect(
+                        vaForm.colaborador_id,
+                        (v) => setVaForm((p) => ({ ...p, colaborador_id: v })),
+                        idCampo10
+                      )}
                     </div>
                     <div>
-                      <Label>Tipo</Label>
+                      <Label htmlFor={idCampo1}>Tipo</Label>
                       <Select value={vaForm.tipo} onValueChange={(v) => setVaForm((p) => ({ ...p, tipo: v }))}>
-                        <SelectTrigger>
+                        <SelectTrigger id={idCampo1}>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -329,19 +345,21 @@ export default function ValesPage() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <Label>Valor por Dia (R$)</Label>
+                        <Label htmlFor={idCampo2}>Valor por Dia (R$)</Label>
                         <Input
                           type="number"
                           value={vaForm.valor_por_dia}
                           onChange={(e) => setVaForm((p) => ({ ...p, valor_por_dia: e.target.value }))}
+                          id={idCampo2}
                         />
                       </div>
                       <div>
-                        <Label>Dias Úteis</Label>
+                        <Label htmlFor={idCampo3}>Dias Úteis</Label>
                         <Input
                           type="number"
                           value={vaForm.dias_uteis}
                           onChange={(e) => setVaForm((p) => ({ ...p, dias_uteis: e.target.value }))}
+                          id={idCampo3}
                         />
                       </div>
                     </div>
@@ -471,13 +489,17 @@ export default function ValesPage() {
                   </DialogHeader>
                   <div className="space-y-4">
                     <div>
-                      <Label>Colaborador</Label>
-                      {colaboradorSelect(vtForm.colaborador_id, (v) => setVtForm((p) => ({ ...p, colaborador_id: v })))}
+                      <Label htmlFor={idCampo11}>Colaborador</Label>
+                      {colaboradorSelect(
+                        vtForm.colaborador_id,
+                        (v) => setVtForm((p) => ({ ...p, colaborador_id: v })),
+                        idCampo11
+                      )}
                     </div>
                     <div>
-                      <Label>Optante</Label>
+                      <Label htmlFor={idCampo4}>Optante</Label>
                       <Select value={vtForm.optante} onValueChange={(v) => setVtForm((p) => ({ ...p, optante: v }))}>
-                        <SelectTrigger>
+                        <SelectTrigger id={idCampo4}>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -488,19 +510,21 @@ export default function ValesPage() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <Label>Valor Diário (R$)</Label>
+                        <Label htmlFor={idCampo5}>Valor Diário (R$)</Label>
                         <Input
                           type="number"
                           value={vtForm.valor_diario}
                           onChange={(e) => setVtForm((p) => ({ ...p, valor_diario: e.target.value }))}
+                          id={idCampo5}
                         />
                       </div>
                       <div>
-                        <Label>Dias Úteis</Label>
+                        <Label htmlFor={idCampo6}>Dias Úteis</Label>
                         <Input
                           type="number"
                           value={vtForm.dias_uteis}
                           onChange={(e) => setVtForm((p) => ({ ...p, dias_uteis: e.target.value }))}
+                          id={idCampo6}
                         />
                       </div>
                     </div>
@@ -619,12 +643,12 @@ export default function ValesPage() {
                   </DialogHeader>
                   <div className="space-y-4">
                     <div>
-                      <Label>Colaborador</Label>
+                      <Label htmlFor={idCampo7}>Colaborador</Label>
                       <Select
                         value={recForm.colaborador_id}
                         onValueChange={(v) => setRecForm((p) => ({ ...p, colaborador_id: v }))}
                       >
-                        <SelectTrigger>
+                        <SelectTrigger id={idCampo7}>
                           <SelectValue placeholder="Selecione" />
                         </SelectTrigger>
                         <SelectContent>
@@ -638,19 +662,21 @@ export default function ValesPage() {
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <Label>Mês de Referência</Label>
+                        <Label htmlFor={idCampo8}>Mês de Referência</Label>
                         <Input
                           type="month"
                           value={recForm.mes_referencia}
                           onChange={(e) => setRecForm((p) => ({ ...p, mes_referencia: e.target.value }))}
+                          id={idCampo8}
                         />
                       </div>
                       <div>
-                        <Label>Valor (R$)</Label>
+                        <Label htmlFor={idCampo9}>Valor (R$)</Label>
                         <Input
                           type="number"
                           value={recForm.valor}
                           onChange={(e) => setRecForm((p) => ({ ...p, valor: e.target.value }))}
+                          id={idCampo9}
                         />
                       </div>
                     </div>

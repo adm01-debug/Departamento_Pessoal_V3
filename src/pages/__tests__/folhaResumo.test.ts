@@ -55,3 +55,29 @@ describe('buildFolhaResumo', () => {
     });
   });
 });
+
+describe('buildFolhaResumo — custo patronal pelo cadastro da empresa', () => {
+  const folha = {
+    id: 'f1',
+    status: 'calculada',
+    folha_itens: [
+      { folha_id: 'f1', total_proventos: 10_000, total_descontos: 0, inss_mes: 0, irrf_mes: 0, fgts_mes: 800 },
+    ],
+  };
+
+  it('usa 20% + RAT*FAP + terceiros do cadastro em vez dos 27,8% fixos', () => {
+    const resumo = buildFolhaResumo(folha, { regime_tributario: 'lucro_real', rat: 0.03, fap: 2, terceiros: 0.058 });
+    // 10.000 + 10.000 * (0,20 + 0,06 + 0,058) + 800 = 13.980
+    expect(resumo.custoTotalEmpresa).toBeCloseTo(13_980, 2);
+  });
+
+  it('zera o patronal no Simples Nacional e no MEI (está no DAS)', () => {
+    expect(buildFolhaResumo(folha, { regime_tributario: 'simples_nacional' }).custoTotalEmpresa).toBeCloseTo(10_800, 2);
+    expect(buildFolhaResumo(folha, { regime_tributario: 'mei' }).custoTotalEmpresa).toBeCloseTo(10_800, 2);
+  });
+
+  it('respeita a alíquota efetiva revisada quando informada', () => {
+    const resumo = buildFolhaResumo(folha, { regime_tributario: 'lucro_presumido', aliquota_encargos_folha: 0.1 });
+    expect(resumo.custoTotalEmpresa).toBeCloseTo(11_800, 2);
+  });
+});

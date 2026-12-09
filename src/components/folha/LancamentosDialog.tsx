@@ -115,9 +115,11 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
 
         <div className="grid grid-cols-2 md:grid-cols-5 gap-2 items-end border rounded-xl p-3">
           <div className="col-span-2 md:col-span-2 space-y-1">
-            <Label className="text-xs">Colaborador</Label>
+            <Label htmlFor="lancamentos-colaborador" className="text-xs">
+              Colaborador
+            </Label>
             <Select value={novo.colaborador_id} onValueChange={(v) => setNovo((p) => ({ ...p, colaborador_id: v }))}>
-              <SelectTrigger className="rounded-xl">
+              <SelectTrigger id="lancamentos-colaborador" className="rounded-xl">
                 <SelectValue placeholder="Selecione" />
               </SelectTrigger>
               <SelectContent>
@@ -130,9 +132,11 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
             </Select>
           </div>
           <div className="col-span-2 md:col-span-2 space-y-1">
-            <Label className="text-xs">Rubrica</Label>
+            <Label htmlFor="lancamentos-rubrica" className="text-xs">
+              Rubrica
+            </Label>
             <Select value={novo.rubrica_id} onValueChange={(v) => setNovo((p) => ({ ...p, rubrica_id: v }))}>
-              <SelectTrigger className="rounded-xl">
+              <SelectTrigger id="lancamentos-rubrica" className="rounded-xl">
                 <SelectValue placeholder="Selecione" />
               </SelectTrigger>
               <SelectContent>
@@ -147,8 +151,11 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
             </Select>
           </div>
           <div className="space-y-1">
-            <Label className="text-xs">Valor (R$)</Label>
+            <Label htmlFor="lancamentos-valor-r" className="text-xs">
+              Valor (R$)
+            </Label>
             <Input
+              id="lancamentos-valor-r"
               className="rounded-xl"
               inputMode="decimal"
               placeholder="0,00"
@@ -157,8 +164,11 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
             />
           </div>
           <div className="col-span-2 space-y-1">
-            <Label className="text-xs">Referência (qtd, opcional)</Label>
+            <Label htmlFor="lancamentos-referencia-qtd-opcional" className="text-xs">
+              Referência (qtd, opcional)
+            </Label>
             <Input
+              id="lancamentos-referencia-qtd-opcional"
               className="rounded-xl"
               inputMode="decimal"
               placeholder="Ex.: 10 (horas)"
@@ -167,8 +177,11 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
             />
           </div>
           <div className="col-span-2 space-y-1">
-            <Label className="text-xs">Observação (opcional)</Label>
+            <Label htmlFor="lancamentos-observacao-opcional" className="text-xs">
+              Observação (opcional)
+            </Label>
             <Input
+              id="lancamentos-observacao-opcional"
               className="rounded-xl"
               value={novo.observacao}
               onChange={(e) => setNovo((p) => ({ ...p, observacao: e.target.value }))}

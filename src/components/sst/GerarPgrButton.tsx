@@ -78,48 +78,84 @@ export function GerarPgrButton() {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="default">
-          <FileText className="h-4 w-4 mr-2" />Gerar PGR (NR-01)
+          <FileText className="h-4 w-4 mr-2" />
+          Gerar PGR (NR-01)
         </Button>
       </DialogTrigger>
       <DialogContent className="max-w-2xl">
         <DialogHeader>
           <DialogTitle className="flex items-center gap-2">
-            <ShieldCheck className="h-5 w-5" />Gerador de PGR — NR-01
+            <ShieldCheck className="h-5 w-5" />
+            Gerador de PGR — NR-01
           </DialogTitle>
         </DialogHeader>
 
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Responsável Técnico *</Label>
-              <Input value={responsavel} onChange={(e) => setResponsavel(e.target.value)} placeholder="Nome completo" />
+              <Label htmlFor="pgr-responsavel-tecnico">Responsável Técnico *</Label>
+              <Input
+                id="pgr-responsavel-tecnico"
+                value={responsavel}
+                onChange={(e) => setResponsavel(e.target.value)}
+                placeholder="Nome completo"
+              />
             </div>
             <div>
-              <Label>Registro Profissional</Label>
-              <Input value={registro} onChange={(e) => setRegistro(e.target.value)} placeholder="CREA / MTE / etc" />
+              <Label htmlFor="pgr-registro-profissional">Registro Profissional</Label>
+              <Input
+                id="pgr-registro-profissional"
+                value={registro}
+                onChange={(e) => setRegistro(e.target.value)}
+                placeholder="CREA / MTE / etc"
+              />
             </div>
           </div>
 
           <Button onClick={() => gerarMut.mutate()} disabled={gerarMut.isPending} className="w-full">
-            {gerarMut.isPending
-              ? <><Loader2 className="h-4 w-4 mr-2 animate-spin" />Gerando PDF...</>
-              : <><FileText className="h-4 w-4 mr-2" />Gerar nova versão</>}
+            {gerarMut.isPending ? (
+              <>
+                <Loader2 className="h-4 w-4 mr-2 animate-spin" />
+                Gerando PDF...
+              </>
+            ) : (
+              <>
+                <FileText className="h-4 w-4 mr-2" />
+                Gerar nova versão
+              </>
+            )}
           </Button>
 
           <div>
             <h3 className="font-semibold text-sm mb-2">Histórico de versões</h3>
             <div className="space-y-2 max-h-64 overflow-y-auto">
-              {(programas ?? []).map(p => (
+              {(programas ?? []).map((p) => (
                 <div key={p.id} className="flex items-center justify-between border rounded p-2 text-sm">
                   <div>
-                    <div className="font-medium">Versão {p.versao} <Badge variant={p.status === 'ativo' ? 'default' : 'outline'} className="ml-2">{p.status}</Badge></div>
-                    <div className="text-xs text-muted-foreground">
-                      Emitido: {new Date(p.data_emissao).toLocaleDateString('pt-BR')} · Validade: {new Date(p.data_validade).toLocaleDateString('pt-BR')}
+                    <div className="font-medium">
+                      Versão {p.versao}{' '}
+                      <Badge variant={p.status === 'ativo' ? 'default' : 'outline'} className="ml-2">
+                        {p.status}
+                      </Badge>
                     </div>
-                    {p.hash_sha256 && <div className="text-[10px] font-mono text-muted-foreground truncate max-w-md">SHA-256: {p.hash_sha256.slice(0, 32)}…</div>}
+                    <div className="text-xs text-muted-foreground">
+                      Emitido: {new Date(p.data_emissao).toLocaleDateString('pt-BR')} · Validade:{' '}
+                      {new Date(p.data_validade).toLocaleDateString('pt-BR')}
+                    </div>
+                    {p.hash_sha256 && (
+                      <div className="text-[10px] font-mono text-muted-foreground truncate max-w-md">
+                        SHA-256: {p.hash_sha256.slice(0, 32)}…
+                      </div>
+                    )}
                   </div>
                   {p.arquivo_url && (
-                    <Button size="sm" variant="ghost" onClick={() => baixar(p.arquivo_url!)}>
+                    <Button
+                      aria-label="Baixar PGR em PDF"
+                      title="Baixar PGR em PDF"
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => baixar(p.arquivo_url!)}
+                    >
                       <Download className="h-4 w-4" />
                     </Button>
                   )}
@@ -133,7 +169,9 @@ export function GerarPgrButton() {
         </div>
 
         <DialogFooter>
-          <Button variant="outline" onClick={() => setOpen(false)}>Fechar</Button>
+          <Button variant="outline" onClick={() => setOpen(false)}>
+            Fechar
+          </Button>
         </DialogFooter>
       </DialogContent>
     </Dialog>

@@ -19,78 +19,28 @@ describe('calculoBeneficiosService', () => {
   });
 
   describe('valeTransporteService.calcularCustoMensal', () => {
-    it('should calculate VT correctly respecting 6% limit', async () => {
-      // Mock colaborador salary
-      const mockSingle = vi.fn().mockResolvedValue({
-        data: { salario_base: 5000 },
-        error: null,
-      });
+    it('deve calcular o VT pelo catalogo da empresa respeitando o limite de 6%', async () => {
+      const chains: Record<string, Record<string, unknown>> = {
+        v_colaboradores_pii_projetada: {
+          single: vi.fn().mockResolvedValue({ data: { empresa_id: 'emp-1' }, error: null }),
+        },
+        beneficios: {
+          then: (resolve: (v: unknown) => unknown) =>
+            resolve({ data: [{ id: 'b1', valor: 5.0, tipo: 'vale_transporte', ativo: true }], error: null }),
+        },
+      };
 
-      // Mock routes (VT benefits)
-      const mockSelectRoutes = vi.fn().mockResolvedValue({
-        data: [
-          {
-            beneficio: { tipo: 'transporte', valor: 5.0 },
-            quantidade_diaria: 2,
-          },
-        ],
-        error: null,
-      });
-
-      (supabase.from as unknown as ReturnType<typeof vi.fn>).mockImplementation((table: string) => {
-        if (table === 'v_colaboradores_pii_projetada') {
-          return { select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(), single: mockSingle };
-        }
-        if (table === 'beneficios_colaborador') {
-          return { select: vi.fn().mockReturnThis(), eq: vi.fn().mockReturnThis(), eq2: vi.fn().mockReturnThis() };
-        }
-        return {
-          select: vi.fn().mockReturnThis(),
-          eq: vi.fn().mockReturnThis(),
-          single: mockSingle,
-          // Handle the chain for benefits
-        };
-      });
-
-      // Override for specific chain
-      (supabase.from as unknown as ReturnType<typeof vi.fn>).mockReturnValue({
+      (supabase.from as unknown as ReturnType<typeof vi.fn>).mockImplementation((table: string) => ({
         select: vi.fn().mockReturnThis(),
         eq: vi.fn().mockReturnThis(),
-        single: mockSingle,
-        not: vi.fn().mockReturnThis(),
-        neq: vi.fn().mockReturnThis(),
-      });
-
-      // Simpler way for this specific test case
-      (supabase.from as unknown as ReturnType<typeof vi.fn>).mockImplementation((table: string) => {
-        const chain = {
-          select: vi.fn().mockReturnThis(),
-          eq: vi.fn().mockReturnThis(),
-          single: vi.fn(),
-        };
-
-        if (table === 'v_colaboradores_pii_projetada') {
-          chain.single.mockResolvedValue({ data: { salario_base: 3000 }, error: null });
-        } else if (table === 'beneficios_colaborador') {
-          chain.eq.mockReturnThis();
-          chain.single = undefined as never; // No single for this one
-          Object.assign(chain, {
-            then: (resolve: (v: unknown) => unknown) =>
-              resolve({
-                data: [{ beneficio: { tipo: 'transporte', valor: 5.0 }, quantidade_diaria: 2 }],
-                error: null,
-              }),
-          });
-        }
-        return chain;
-      });
+        single: chains[table]?.single ?? vi.fn(),
+        then: chains[table]?.then,
+      }));
 
       const result = await valeTransporteService.calcularCustoMensal('colab-1', 20);
 
-      // Total cost: 5.0 * 2 * 20 = 200
-      // Max discount: 3000 * 0.06 = 180
-      // Effective discount: min(200, 180) = 180
-      // Company cost: 200 - 180 = 20
+      // Total: 5,00 x 2 passagens x 20 dias uteis = 200
+      // Teto de desconto: 3000 x 6% = 180
       expect(result.custoTotal).toBe(200);
       expect(result.descontoColaborador).toBe(180);
       expect(result.custoEmpresa).toBe(20);

@@ -72,9 +72,13 @@ export const exportPontoPDF = (
     validateExportData(data);
     const doc = new jsPDF() as JsPdfWithAutoTable;
     const now = new Date();
+    // ponto-jorn-0454: o PDF não pode afirmar sozinho que o relatório é
+    // "CONFORME (MTP 671)" nem que foi "assinado digitalmente" — o sistema não
+    // assina o documento nem certifica a conformidade. Só imprime o que o
+    // chamador declarar de fato.
     const seloSistema = labels.seloSistema ?? 'SISTEMA DE PONTO ELETRÔNICO v2.0';
-    const statusGeral = labels.statusGeral ?? 'CONFORME (MTP 671)';
-    const notaRodape = labels.notaRodape ?? 'Documento assinado digitalmente conforme MP 2.200-2/2001';
+    const statusGeral = labels.statusGeral ?? null;
+    const notaRodape = labels.notaRodape ?? null;
 
     // Header Styling
     doc.setFillColor(34, 197, 94); // Primary Green
@@ -112,7 +116,7 @@ export const exportPontoPDF = (
     doc.setTextColor(30, 41, 59);
     doc.text(String(data.length), 18, 60);
     doc.text(String(uniqueColabs), 80, 60);
-    doc.text(statusGeral, 142, 60);
+    if (statusGeral) doc.text(statusGeral, 142, 60);
 
     const body: string[][] = data.map((item) =>
       columns.map((col) => {
@@ -153,7 +157,8 @@ export const exportPontoPDF = (
       doc.setPage(i);
       doc.setFontSize(8);
       doc.setTextColor(150);
-      doc.text(`Página ${i} de ${totalPages} - ${notaRodape}`, 105, 285, {
+      const rodape = notaRodape ? `Página ${i} de ${totalPages} - ${notaRodape}` : `Página ${i} de ${totalPages}`;
+      doc.text(rodape, 105, 285, {
         align: 'center',
       });
     }

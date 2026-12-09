@@ -10,10 +10,23 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Spinner } from '@/components/ui/spinner';
 import { securityService } from '@/services/securityService';
+import { supabase } from '@/integrations/supabase/client';
 import { PolicyAuditPanel } from '@/components/seguranca/PolicyAuditPanel';
 import { useEmpresa } from '@/contexts/EmpresaContext';
+import { useAuth } from '@/contexts/AuthContext';
+import { safeErrorMessage } from '@/utils/safeError';
 
-import { ShieldAlert, Lock, Unlock, Globe, AlertTriangle, CheckCircle, History, ShieldCheck } from 'lucide-react';
+import {
+  ShieldAlert,
+  Lock,
+  Unlock,
+  Globe,
+  AlertTriangle,
+  CheckCircle,
+  History,
+  ShieldCheck,
+  LogOut,
+} from 'lucide-react';
 import {
   BarChart,
   Bar,
@@ -33,6 +46,28 @@ export default function SegurancaPage() {
   const qc = useQueryClient();
   const { empresaAtualId } = useEmpresa();
   const [activeTab, setActiveTab] = useState('overview');
+  const { signOutOutrasSessoes } = useAuth();
+  const [encerrandoOutras, setEncerrandoOutras] = useState(false);
+  // seguranca--0081: listar as sessões ativas do próprio usuário
+  const { user } = useAuth();
+  const { data: sessoesAtivas = [] } = useQuery({
+    queryKey: ['user_sessions', user?.id],
+    enabled: !!user?.id,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from('user_sessions')
+        .select('id, ip_address, user_agent, last_activity, created_at')
+        .eq('user_id', user!.id)
+        .eq('is_active', true)
+        .order('last_activity', { ascending: false })
+        .limit(10);
+      if (error) {
+        if (error.code === '42P01') return [];
+        throw error;
+      }
+      return data ?? [];
+    },
+  });
 
   // Chaves com o id da empresa: sem o discriminador o cache servia a tela de
   // uma empresa com os alertas/IPs tentativas da anterior.
@@ -219,6 +254,64 @@ export default function SegurancaPage() {
                     )}
                   </div>
                 </CardContent>
+              </Card>
+
+              {/* seguranca--0056: encerrar as sessões abertas em outros
+                  dispositivos sem precisar trocar a senha. */}
+              <Card className="border-border/30 shadow-none">
+                <CardHeader>
+                  <CardTitle className="text-lg font-display flex items-center gap-2">
+                    <LogOut className="h-5 w-5 text-primary" />
+                    Sessões em outros dispositivos
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                  <p className="text-sm text-muted-foreground font-body">
+                    Se você esqueceu a sessão aberta em outro computador ou celular, encerre todas as outras agora. Esta
+                    sessão continua ativa.
+                  </p>
+                  <Button
+                    variant="outline"
+                    className="gap-2 shrink-0"
+                    disabled={encerrandoOutras}
+                    onClick={async () => {
+                      setEncerrandoOutras(true);
+                      try {
+                        await signOutOutrasSessoes();
+                        toast.success('As outras sessões foram encerradas.');
+                      } catch (e) {
+                        toast.error(safeErrorMessage(e, 'Não foi possível encerrar as outras sessões.'));
+                      } finally {
+                        setEncerrandoOutras(false);
+                      }
+                    }}
+                  >
+                    {encerrandoOutras ? <Spinner className="h-4 w-4" /> : <LogOut className="h-4 w-4" />}
+                    Sair dos outros dispositivos
+                  </Button>
+                </CardContent>
+                {sessoesAtivas.length > 0 && (
+                  <CardContent className="pt-0">
+                    <ul className="space-y-2" aria-label="Sessões ativas">
+                      {sessoesAtivas.map((sessao) => (
+                        <li
+                          key={sessao.id}
+                          className="flex flex-col gap-1 rounded-lg border border-border/20 px-3 py-2 text-xs font-body sm:flex-row sm:items-center sm:justify-between"
+                        >
+                          <span className="truncate text-muted-foreground">
+                            {sessao.user_agent || 'Dispositivo desconhecido'}
+                          </span>
+                          <span className="shrink-0 text-muted-foreground">
+                            {sessao.ip_address || 'IP não registrado'} ·{' '}
+                            {sessao.last_activity
+                              ? new Date(sessao.last_activity).toLocaleString('pt-BR')
+                              : 'sem atividade registrada'}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </CardContent>
+                )}
               </Card>
 
               <Card className="border-border/30 shadow-none">

@@ -6,7 +6,8 @@ import { Stethoscope, CheckCircle2, XCircle, AlertTriangle, Clock, ShieldAlert }
 import { isBefore, parseISO, addMonths } from 'date-fns';
 
 interface ExameKPIsProps {
-  data: Tables<'exames'>[];
+  // Só o que os KPIs leem: a tela pagina no servidor e envia uma projeção.
+  data: Pick<Tables<'exames'>, 'resultado' | 'data_validade'>[];
 }
 
 export function ExameKPIs({ data }: ExameKPIsProps) {

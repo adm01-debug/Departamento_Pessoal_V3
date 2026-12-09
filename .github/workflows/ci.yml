@@ -59,6 +59,18 @@ jobs:
               - 'supabase/functions/**'
               - 'deno.lock'
               - 'scripts/typecheck-edge.sh'
+              # Etapa 283: o contrato Edge nao vive so em supabase/functions/.
+              # Mudar o payload que a tela envia quebra a funcao em runtime e o
+              # job pulava -- com um "sem mudancas" verde por omissao.
+              # Medido: `grep -rln 'functions.invoke' src/` devolve arquivos
+              # exatamente nestes 7 diretorios (46 arquivos).
+              - 'src/services/**'
+              - 'src/hooks/**'
+              - 'src/components/**'
+              - 'src/pages/**'
+              - 'src/lib/**'
+              - 'src/utils/**'
+              - 'src/integrations/supabase/**'
               # Codex review (P2, PR #238): sem este arquivo aqui, um PR que
               # só mudasse a própria lógica do job edge-functions (versão do
               # Deno, flags, comando) nunca setava edge=true -- o check
@@ -131,6 +143,12 @@ jobs:
         # gate falha se QUALQUER regra subir (baseline .eslint-warnings-
         # budget.json). Existia desde a auditoria mas nunca rodava no CI.
         run: npm run audit:ratchet-warnings
+      - name: Orçamento de asserção fraca (etapa 281)
+        # `toHaveBeenCalled()` e `toBeDefined()` passam mesmo quando o efeito
+        # real está errado: provam só que "algo aconteceu". Ratchet com
+        # baseline por diretório (scripts/.weak-assertions-baseline.json):
+        # nenhum diretório pode subir a contagem.
+        run: npm run audit:ratchet-weak
       - name: Drift de tipos × migrations
         # Tabela criada por migration sem entrada em types.ts abre janela para
         # queries untyped. Ratchet: baseline lista divergências conhecidas,
@@ -167,11 +185,19 @@ jobs:
           cache-dependency-path: package-lock.json
       - name: Install
         run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Testes dos scripts de CI (etapa 284)
+        # `node --test` sobre scripts/ci/*.unit.mjs: o resumo de testes e os
+        # ratchets de higiene tem teste proprio que so rodava a mao. Medido:
+        # 128 testes em 5,6s, sem rede.
+        run: node --test scripts/ci/*.unit.mjs
       - name: Unit Tests
         # E41: sem RUN_LIVE_RLS_TESTS aqui — o smoke contra o banco canônico
         # vive no job `rls-live` (push main, não bloqueante), para o teste
         # unitário de PR deixar de flutuar com a saúde do Supabase.
-        run: npm run test:coverage
+        # Etapa 284: o log fica salvo para o resumo unificado das suites.
+        run: |
+          set -o pipefail
+          npm run test:coverage 2>&1 | tee vitest.log
       - name: Upload coverage report
         # E42: artefato para inspeção sem abrir o log + resumo no step summary.
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -192,6 +218,15 @@ jobs:
               ["lines","statements","functions","branches"].forEach(k => console.log(row(k)));
             ' >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Resumo unificado das suítes (etapa 284)
+        if: always()
+        # A tabela do step anterior cobre so o vitest. Aqui entra a linha da
+        # suite React com o numero de testes e de skipped, no mesmo formato que
+        # a suite Deno usa no job edge-functions.
+        run: |
+          node scripts/ci/resumo-testes.mjs \
+            --vitest vitest.log \
+            --coverage coverage/coverage-summary.json
 
   rls-live:
     name: RLS live (pós-merge, não bloqueante)
@@ -337,10 +372,20 @@ jobs:
         # `serve()` de topo das funções abre a porta e os contract_test do
         # webhook falam com localhost). Sem eles esses arquivos morriam com
         # NotCapable e derrubavam o job por motivo de permissão, não de código.
-        run: deno test --allow-env --allow-read --allow-net --frozen --node-modules-dir=false supabase/functions/
+        # Etapa 284: log salvo para o resumo unificado das suites.
+        run: |
+          set -o pipefail
+          deno test --allow-env --allow-read --allow-net --frozen --node-modules-dir=false supabase/functions/ 2>&1 | tee deno-edge.log
+      - name: Resumo unificado das suítes (etapa 284)
+        if: always()
+        # As tres suites rodam em runners diferentes; o numero "X testes" do
+        # vitest cobre so src/**. Suite Deno com caso ignorado reprova aqui.
+        run: |
+          node scripts/ci/resumo-testes.mjs \
+            --deno "Edge Functions=deno-edge.log"
       - name: Sem mudanças em supabase/functions/** — sucesso explícito
         if: github.event_name == 'pull_request' && needs.changes.outputs.edge != 'true'
-        run: echo "Nenhum arquivo em supabase/functions/**, deno.lock ou scripts/typecheck-edge.sh mudou neste PR — pulado com sucesso explícito (W45)."
+        run: echo "Nenhum arquivo consumidor de Edge (etapa 283) mudou neste PR — pulado com sucesso explícito (W45)."
 
   security-config:
     name: Config de segurança (E-077, estático)

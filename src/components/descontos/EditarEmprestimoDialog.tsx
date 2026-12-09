@@ -61,9 +61,9 @@ function EditarEmprestimoDialogForm({
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Colaborador</Label>
+            <Label htmlFor="edit-emprestimo-colaborador">Colaborador</Label>
             <Select value={form.colaborador_id} disabled>
-              <SelectTrigger>
+              <SelectTrigger id="edit-emprestimo-colaborador">
                 <SelectValue placeholder="Selecione o colaborador" />
               </SelectTrigger>
               <SelectContent>
@@ -77,8 +77,9 @@ function EditarEmprestimoDialogForm({
           </div>
 
           <div className="space-y-2">
-            <Label>Instituição Financeira</Label>
+            <Label htmlFor="edit-emprestimo-instituicao-financeira">Instituição Financeira</Label>
             <Input
+              id="edit-emprestimo-instituicao-financeira"
               value={form.instituicao_financeira}
               onChange={(e) => setForm((p) => ({ ...p, instituicao_financeira: e.target.value }))}
               placeholder="Ex: Banco do Brasil"
@@ -87,8 +88,9 @@ function EditarEmprestimoDialogForm({
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Valor Total (R$)</Label>
+              <Label htmlFor="edit-emprestimo-valor-total-r">Valor Total (R$)</Label>
               <Input
+                id="edit-emprestimo-valor-total-r"
                 type="number"
                 min={0.01}
                 step="0.01"
@@ -97,8 +99,9 @@ function EditarEmprestimoDialogForm({
               />
             </div>
             <div className="space-y-2">
-              <Label>Número de Parcelas</Label>
+              <Label htmlFor="edit-emprestimo-numero-de-parcelas">Número de Parcelas</Label>
               <Input
+                id="edit-emprestimo-numero-de-parcelas"
                 type="number"
                 min={1}
                 step={1}
@@ -124,8 +127,9 @@ function EditarEmprestimoDialogForm({
           )}
 
           <div className="space-y-2">
-            <Label>Data de Início</Label>
+            <Label htmlFor="edit-emprestimo-data-de-inicio">Data de Início</Label>
             <Input
+              id="edit-emprestimo-data-de-inicio"
               type="date"
               value={form.data_inicio}
               onChange={(e) => setForm((p) => ({ ...p, data_inicio: e.target.value }))}

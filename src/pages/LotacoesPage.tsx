@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -19,6 +19,7 @@ import { Plus, MapPin, Trash2, Pencil } from 'lucide-react';
 import { validateTablePayload } from '@/schemas/validate';
 
 export default function LotacoesPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -127,16 +128,28 @@ export default function LotacoesPage() {
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label>Nome</Label>
-                  <Input value={form.nome} onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))} />
+                  <Label htmlFor={`nome-label-${uid}`}>Nome</Label>
+                  <Input
+                    value={form.nome}
+                    onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
+                    id={`nome-label-${uid}`}
+                  />
                 </div>
                 <div>
-                  <Label>Código</Label>
-                  <Input value={form.codigo} onChange={(e) => setForm((p) => ({ ...p, codigo: e.target.value }))} />
+                  <Label htmlFor={`c-digo-label-${uid}`}>Código</Label>
+                  <Input
+                    value={form.codigo}
+                    onChange={(e) => setForm((p) => ({ ...p, codigo: e.target.value }))}
+                    id={`c-digo-label-${uid}`}
+                  />
                 </div>
                 <div>
-                  <Label>Endereço</Label>
-                  <Input value={form.endereco} onChange={(e) => setForm((p) => ({ ...p, endereco: e.target.value }))} />
+                  <Label htmlFor={`endere-o-label-${uid}`}>Endereço</Label>
+                  <Input
+                    value={form.endereco}
+                    onChange={(e) => setForm((p) => ({ ...p, endereco: e.target.value }))}
+                    id={`endere-o-label-${uid}`}
+                  />
                 </div>
                 <Button
                   onClick={() => (editandoId ? atualizar.mutate({ ...form, id: editandoId }) : criar.mutate(form))}

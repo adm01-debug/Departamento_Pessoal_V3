@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -40,6 +40,12 @@ const SECOES = [
 const emptyForm = { nome: '', tipo: 'texto', secao: 'outros', obrigatorio: false, opcoes: '' };
 
 export function CamposCustomizadosTab() {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -178,19 +184,24 @@ export function CamposCustomizadosTab() {
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label className="font-body">Nome do Campo</Label>
+                  <Label htmlFor={idCampo1} className="font-body">
+                    Nome do Campo
+                  </Label>
                   <Input
                     value={form.nome}
                     onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
                     placeholder="E: Número do Crachá"
                     className="rounded-xl"
+                    id={idCampo1}
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <Label className="font-body">Tipo</Label>
+                    <Label htmlFor={idCampo2} className="font-body">
+                      Tipo
+                    </Label>
                     <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v }))}>
-                      <SelectTrigger className="rounded-xl">
+                      <SelectTrigger className="rounded-xl" id={idCampo2}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -203,9 +214,11 @@ export function CamposCustomizadosTab() {
                     </Select>
                   </div>
                   <div>
-                    <Label className="font-body">Seção</Label>
+                    <Label htmlFor={idCampo3} className="font-body">
+                      Seção
+                    </Label>
                     <Select value={form.secao} onValueChange={(v) => setForm((p) => ({ ...p, secao: v }))}>
-                      <SelectTrigger className="rounded-xl">
+                      <SelectTrigger className="rounded-xl" id={idCampo3}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -220,20 +233,26 @@ export function CamposCustomizadosTab() {
                 </div>
                 {form.tipo === 'selecao' && (
                   <div>
-                    <Label className="font-body">Opções (separadas por vírgula)</Label>
+                    <Label htmlFor={idCampo4} className="font-body">
+                      Opções (separadas por vírgula)
+                    </Label>
                     <Input
                       value={form.opcoes}
                       onChange={(e) => setForm((p) => ({ ...p, opcoes: e.target.value }))}
                       placeholder="Opção 1, Opção 2, Opção 3"
                       className="rounded-xl"
+                      id={idCampo4}
                     />
                   </div>
                 )}
                 <div className="flex items-center justify-between">
-                  <Label className="font-body">Campo obrigatório?</Label>
+                  <Label htmlFor={idCampo5} className="font-body">
+                    Campo obrigatório?
+                  </Label>
                   <Switch
                     checked={form.obrigatorio}
                     onCheckedChange={(v) => setForm((p) => ({ ...p, obrigatorio: v }))}
+                    id={idCampo5}
                   />
                 </div>
                 <Button

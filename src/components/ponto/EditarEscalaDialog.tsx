@@ -89,13 +89,13 @@ export function EditarEscalaDialog({
         <div key="form" className="space-y-3">
           {colaboradorNome && (
             <div>
-              <Label className="text-xs text-muted-foreground">Colaborador</Label>
+              <div className="text-xs text-muted-foreground">Colaborador</div>
               <p className="text-sm font-medium">{colaboradorNome}</p>
             </div>
           )}
 
           <div>
-            <Label className="text-xs text-muted-foreground">Escala atual</Label>
+            <div className="text-xs text-muted-foreground">Escala atual</div>
             <p className="text-sm font-medium">
               {escalaAtual?.turno ? formatTurno(escalaAtual.turno) : 'Não definida'}
             </p>
@@ -115,9 +115,9 @@ export function EditarEscalaDialog({
             </div>
           ) : (
             <div>
-              <Label>Novo turno</Label>
+              <Label htmlFor="escala-novo-turno">Novo turno</Label>
               <Select value={turnoId} onValueChange={setTurnoId}>
-                <SelectTrigger>
+                <SelectTrigger id="escala-novo-turno">
                   <SelectValue placeholder="Selecionar turno" />
                 </SelectTrigger>
                 <SelectContent>

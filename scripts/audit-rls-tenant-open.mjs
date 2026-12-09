@@ -41,6 +41,8 @@
  */
 
 import { execFileSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+import { resolve } from 'node:path';
 
 /**
  * Predicados que NÃO correlacionam com quem está pedindo.
@@ -91,6 +93,14 @@ const CORRELACIONADORES = [
   /\bis_admin\b/i,
   /\bget_auth_empresa_id\b/i,
   /auth\.jwt\s*\(\s*\)/i,
+  // Forma literal da mesma claim que `get_auth_empresa_id()` lê: policy que
+  // deriva o tenant direto de `app_metadata.empresa_id` (gravavel apenas por
+  // service_role, portanto nao forjavel pelo titular do token) correlaciona de
+  // fato -- sem este padrao o gate reprovava a propria policy canonica de
+  // INSERT de `logs_sistema` (migration 20260803000000) so por ela nao usar o
+  // helper. `user_metadata` NAO casa aqui: aquela e editavel pelo usuario e
+  // continua reprovada.
+  /'app_metadata'[\s\S]{0,60}->>\s*'empresa_id'/i,
   // Helpers de tabela-filha: recebem a FK do pai e resolvem o tenant lá dentro,
   // sempre amarrando em auth.uid(). Verificados um a um em pg_get_functiondef.
   /\bpcs_pode_ver_plano\b/i,
@@ -117,6 +127,27 @@ const ALLOWLIST = new Map([
       'Acesso de RH à listagem tem policy própria escopada por empresa_id.',
   ],
 ]);
+
+/**
+ * Exceções por POLÍTICA (não pela tabela), presas ao comando e ao predicado exatos: se o predicado mudar, a política
+ * volta a ser auditada; as outras políticas da tabela seguem auditadas. Mesma exceção de scripts/audit-rls-pii.mjs,
+ * aprovada pelo dono em 06/12/2026 — mesmo padrão de token por link de medidas_ciencia_tokens acima.
+ */
+const POLICY_EXCEPTIONS = new Map([
+  [
+    'admissao_tokens.anon_select_own_token_via_header',
+    {
+      cmd: 'SELECT',
+      predicado:
+        "(token_hash = encode(extensions.digest(COALESCE(((current_setting('request.headers'::text, true))::jsonb ->> " +
+        "'x-admissao-token'::text), ''::text), 'sha256'::text), 'hex'::text))",
+      motivo:
+        'Portal de admissão: candidato sem login (anon) vê só a linha cujo token_hash é o SHA-256 do token do link ' +
+        '(uso único, migration 20261203280000); sem o token o predicado é falso.',
+    },
+  ],
+]);
+const normalizaPredicado = (expr) => (expr ?? '').replace(/\s+/g, ' ').trim();
 
 /**
  * Escopo do gate = tabelas cujo conteúdo pertence a um tenant.
@@ -233,7 +264,7 @@ function main() {
   if (linhas.length === 0) {
     console.error(
       '[rls-tenant-open] ERRO: consulta retornou 0 políticas em tabelas multi-tenant — ' +
-        'schema vazio ou sem permissão em pg_policies.',
+        'schema vazio ou sem permissão em pg_policies.'
     );
     return 1;
   }
@@ -252,6 +283,9 @@ function main() {
     if (papeis.length > 0 && papeis.every((r) => r === 'service_role')) continue;
     if (ALLOWLIST.has(tabela)) continue;
     avaliadas++;
+
+    const excecao = POLICY_EXCEPTIONS.get(`${tabela}.${politica}`);
+    if (excecao && excecao.cmd === cmd && normalizaPredicado(qual) === excecao.predicado) continue;
 
     // INSERT usa with_check; os demais usam qual. Para UPDATE/ALL sem
     // with_check o Postgres reaproveita o qual como check, então avaliar o
@@ -299,4 +333,9 @@ function main() {
   return 1;
 }
 
-process.exit(main());
+export { irrestrito };
+
+const SELF = fileURLToPath(import.meta.url);
+if (process.argv[1] && resolve(process.argv[1]) === SELF) {
+  process.exit(main());
+}

@@ -34,6 +34,7 @@ import { motion } from 'framer-motion';
 import { Badge } from '@/components/ui/badge';
 import { cn } from '@/lib/utils';
 import { ConteudoTooltipRosca, TooltipGrafico } from '@/components/ui/tooltipGrafico';
+import { PontoLeaderboard } from './PontoLeaderboard';
 
 // Os gráficos de barras e de área mantêm o tooltip padrão do Recharts (mesmo visual da referência).
 const TooltipBarras = TooltipGrafico;
@@ -467,6 +468,11 @@ export function GestaoPontoAnalytics({ registros }: { registros: Tables<'registr
             </div>
           </CardContent>
         </Card>
+      </div>
+
+      {/* Ranking de assiduidade da equipe — gamificação que estava só como mock. */}
+      <div className="mt-6">
+        <PontoLeaderboard />
       </div>
     </div>
   );
