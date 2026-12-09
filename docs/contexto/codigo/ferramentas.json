@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2592)",
+   "TypeScript (2593)",
    "SQL (1458)",
    "Markdown (444)",
    "JavaScript (302)",
@@ -2334,7 +2334,8 @@
    "healthcheck",
    "ingest-ponto-rep",
    "metrics",
-   "webhook"
+   "webhook",
+   "webpush-key"
   ],
   "realtime": [
    "afdt-div-${empresaId}-${crypto.randomUUID()}",

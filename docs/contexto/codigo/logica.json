@@ -4711,12 +4711,14 @@
     "pushNotificationService"
    ],
    "export_default": null,
-   "linhas": 194,
+   "linhas": 212,
    "tabelas": [
     "push_subscriptions"
    ],
    "rpcs": [],
-   "edges": [],
+   "edges": [
+    "webpush-key"
+   ],
    "env": [
     "VITE_VAPID_PUBLIC_KEY"
    ],

@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "pasta": "supabase/functions",
- "total": 72,
+ "total": 73,
  "verify_jwt_false": [
   "admissao-publica",
   "auth-gov-br",
@@ -12,7 +12,8 @@
   "healthcheck",
   "ingest-ponto-rep",
   "metrics",
-  "webhook"
+  "webhook",
+  "webpush-key"
  ],
  "shared": [
   "supabase/functions/_shared/aal2.test.ts",
@@ -2980,6 +2981,33 @@
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
    "testes": 1
+  },
+  {
+   "nome": "webpush-key",
+   "entrada": "supabase/functions/webpush-key/index.ts",
+   "arquivos": 1,
+   "linhas": 44,
+   "verify_jwt": false,
+   "metodos": [
+    "GET"
+   ],
+   "tabelas": [],
+   "rpcs": [],
+   "env": [],
+   "buckets": [],
+   "chama_edges": [],
+   "hosts_externos": [],
+   "usa_shared": [
+    "contract.ts",
+    "webPush.ts"
+   ],
+   "chamada_pelo_front": [
+    "src/services/pushNotificationService.ts"
+   ],
+   "chamada_por_edges": [],
+   "chamada_por_sql_ou_cron": false,
+   "orfa": false,
+   "testes": 0
   },
   {
    "nome": "whatsapp-config",

@@ -10568,6 +10568,10 @@
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/schemas/common.ts"
   ],
+  "supabase/functions/webpush-key/index.ts": [
+   "supabase/functions/_shared/contract.ts",
+   "supabase/functions/_shared/webPush.ts"
+  ],
   "supabase/functions/whatsapp-config/index.ts": [
    "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",

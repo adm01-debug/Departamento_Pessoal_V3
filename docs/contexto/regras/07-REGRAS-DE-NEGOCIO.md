@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `c424227b93` · branch `main` · 2026-12-09 19:09 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b95857099b` · branch `main` · 2026-12-09 19:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -6065,7 +6065,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12106 testes em 1060 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12107 testes em 1060 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6138,8 +6138,8 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `supabase/functions/external-db-bridge/validation.test.ts` | 30 | tabela: injeção rejeitada · tabela: nomes legítimos aceitos · denylist: tabelas sensíveis presentes · colunas: injeção/subquery rejeitada … |
 | `src/components/__tests__/GestaoCandidatos.test.tsx` | 29 | GestaoCandidatos · renderiza os quatro KPIs sem mini gráfico lateral · abre na visão de TABELA (padrão) com o cabeçalho completo · lista os candidatos com nome, cargo e o selo de etapa … |
 | `src/services/__tests__/pesquisaService.test.ts` | 29 | pesquisaService.listar · returns pesquisas without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
+| `src/services/__tests__/pushNotificationService.test.ts` | 29 | pushNotificationService.isSupported · returns false when serviceWorker is absent · returns false when PushManager is absent · pushNotificationService.getSubscription … |
 | `src/utils/__tests__/folhaCalc.test.ts` | 29 | Motor de Cálculo de Folha (folhaCalc) · deve processar uma folha simples corretamente · deve incluir horas extras e DSR no cálculo · deve calcular 13º salário quando solicitado … |
-| `src/services/__tests__/pushNotificationService.test.ts` | 28 | pushNotificationService.isSupported · returns false when serviceWorker is absent · returns false when PushManager is absent · pushNotificationService.getSubscription … |
 | `src/services/__tests__/rescisaoService.test.ts` | 28 | rescisaoService · validarTransicao · should block jumping more than one stage · bloqueia a homologação quando a etapa anterior não foi concluída … |
 | `src/utils/__tests__/format.test.ts` | 28 | format — resiliência a entradas inválidas · formatDate(%p) → fallback · formatCurrency(%p) → fallback · respeita fallback customizado … |
 | `src/components/__tests__/PontoGeoEstrutura.test.ts` | 27 | Geofencing · mapa · desenha o perímetro com o raio REAL da unidade e borda tracejada · mantém as três visualizações reais (mapa, satélite e calor) · não usa o renderer de canvas do Leaflet (intercepta o ponteiro) … |
@@ -6426,6 +6426,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `invoke(` | `src/services/esocialService.ts` |
 | `invoke(` | `src/services/folhaPagamentoService.ts` |
 | `invoke(` | `src/services/pontoOfflineService.ts` |
+| `invoke(` | `src/services/pushNotificationService.ts` |
 | `invoke(` | `src/services/rescisaoService.ts` |
 | `invoke(` | `src/services/whatsappService.ts` |
 | `sendEmail` | `supabase/functions/_shared/outboundDelivery.ts` |
@@ -6746,4 +6747,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1396 linhas — lista completa em `context.json` | |
+| … +1395 linhas — lista completa em `context.json` | |

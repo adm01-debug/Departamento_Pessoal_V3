@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "c424227b93ed3ff2654b3c9ab19c6eb4c5f067e0",
+  "sha": "b95857099b2b309b433bc2de75dd388282d7a316",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 19:09 UTC",
-  "files_total": 5060,
-  "code_files": 4357,
-  "code_lines": 643608
+  "generated_at": "2026-12-09 19:43 UTC",
+  "files_total": 5061,
+  "code_files": 4358,
+  "code_lines": 643706
  },
  "version": "1.3.2",
- "facts_hash": "1ed20994a51fa08a",
+ "facts_hash": "bb3eea7d76ac5ef3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -392,7 +392,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1458,
-   ".ts": 1309,
+   ".ts": 1310,
    ".tsx": 1283,
    ".mjs": 275,
    ".js": 15,
@@ -406,6 +406,7 @@
     "auth-gov-br",
     "healthcheck",
     "metrics",
+    "webpush-key",
     "admissao-publica",
     "ingest-ponto-rep",
     "webhook",
@@ -92317,7 +92318,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -92339,7 +92341,9 @@
      "push_subscriptions",
      "v_colaboradores_pii_projetada"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "webpush-key"
+    ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
      "get_my_user_empresas",
@@ -92357,7 +92361,9 @@
      "empresas",
      "push_subscriptions"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "webpush-key"
+    ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
      "get_my_user_empresas",
@@ -92384,7 +92390,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -92412,7 +92419,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -92436,7 +92444,9 @@
      "push_subscriptions",
      "v_colaboradores_pii_projetada"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "webpush-key"
+    ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
      "get_my_user_empresas",
@@ -92456,7 +92466,9 @@
      "push_subscriptions",
      "v_colaboradores_pii_projetada"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "webpush-key"
+    ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
      "get_my_user_empresas",
@@ -92497,7 +92509,9 @@
      "empresas",
      "push_subscriptions"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "webpush-key"
+    ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
      "get_my_user_empresas",
@@ -92516,7 +92530,9 @@
      "push_subscriptions",
      "v_colaboradores_pii_projetada"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "webpush-key"
+    ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
      "get_my_user_empresas",
@@ -92547,7 +92563,9 @@
      "push_subscriptions",
      "v_colaboradores_pii_projetada"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "webpush-key"
+    ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
      "get_my_user_empresas",
@@ -92751,7 +92769,8 @@
      "gerar-contrato-pdf",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -92817,7 +92836,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -92993,7 +93013,8 @@
      "enviar-email-admissao",
      "enviar-esocial",
      "gerar-contrato-pdf",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -93053,7 +93074,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -93081,7 +93103,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -93246,7 +93269,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -93303,7 +93327,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -93465,7 +93490,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -93523,7 +93549,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -93679,7 +93706,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -93732,7 +93760,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -93900,7 +93929,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -94089,7 +94119,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -94142,7 +94173,8 @@
      "versao_banco"
     ],
     "invokes_transitive": [
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -94303,7 +94335,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -94500,7 +94533,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -94691,7 +94725,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -94745,7 +94780,8 @@
      "versao_banco"
     ],
     "invokes_transitive": [
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -94907,7 +94943,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -95111,7 +95148,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -95248,7 +95286,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -95336,7 +95375,8 @@
      "v_contratos_vencendo"
     ],
     "invokes_transitive": [
-     "gerar-contrato-pdf"
+     "gerar-contrato-pdf",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -95362,7 +95402,8 @@
      "push_subscriptions"
     ],
     "invokes_transitive": [
-     "gerar-contrato-pdf"
+     "gerar-contrato-pdf",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -95525,7 +95566,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -95715,7 +95757,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -95782,7 +95825,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -95814,7 +95858,8 @@
      "versao_banco"
     ],
     "invokes_transitive": [
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -95975,7 +96020,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -96046,7 +96092,8 @@
     "invokes_transitive": [
      "calcular-folha",
      "metricas",
-     "pagar-desligamento"
+     "pagar-desligamento",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -96212,7 +96259,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -96352,7 +96400,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -96539,7 +96588,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -96603,7 +96653,8 @@
      "calcular-folha",
      "enviar-esocial",
      "metricas",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -96719,7 +96770,8 @@
      "calcular-folha",
      "consultarCEP",
      "consultarCNPJ",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -96930,7 +96982,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -97120,7 +97173,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -97310,7 +97364,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -97368,7 +97423,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -97489,7 +97545,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -97543,7 +97600,9 @@
      "push_subscriptions",
      "v_colaboradores_pii_projetada"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "webpush-key"
+    ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
      "get_my_user_empresas",
@@ -97657,7 +97716,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -97711,7 +97771,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -97782,7 +97843,8 @@
      "fechar-folha",
      "metricas",
      "reabrir-folha",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -97843,7 +97905,8 @@
      "calcular-folha",
      "fechar-folha",
      "metricas",
-     "reabrir-folha"
+     "reabrir-folha",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -97872,7 +97935,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -97904,7 +97968,8 @@
     "invokes_transitive": [
      "calcular-folha",
      "distribuir-holerites",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -97934,7 +97999,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -97965,7 +98031,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -97993,7 +98060,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -98082,6 +98150,7 @@
      "calcular-folha",
      "metricas",
      "sincronizar-bitrix",
+     "webpush-key",
      "whatsapp-config",
      "whatsapp-send"
     ],
@@ -98134,7 +98203,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -98305,7 +98375,8 @@
      "exportacao",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -98358,7 +98429,8 @@
      "versao_banco"
     ],
     "invokes_transitive": [
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -98520,7 +98592,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -98710,7 +98783,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -98899,7 +98973,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -98959,7 +99034,9 @@
      "v_colaboradores_pii_projetada",
      "vw_feedbacks_360_versao"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "webpush-key"
+    ],
     "rpc_transitive": [
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
@@ -98998,7 +99075,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -99157,7 +99235,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -99219,7 +99298,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -99248,7 +99328,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -99274,7 +99355,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -99436,7 +99518,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -99493,7 +99576,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -99654,7 +99738,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -99717,7 +99802,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -99914,7 +100000,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -99970,7 +100057,8 @@
      "registros_ponto"
     ],
     "invokes_transitive": [
-     "processar-ponto-offline"
+     "processar-ponto-offline",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -100134,7 +100222,8 @@
      "metricas",
      "parse-afdt",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -100277,7 +100366,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -100471,7 +100561,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -100661,7 +100752,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -100799,7 +100891,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -100992,7 +101085,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -101049,7 +101143,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -101214,7 +101309,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -101280,7 +101376,8 @@
      "calcular-folha",
      "gerar-ltcat-os",
      "gerar-pgr",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -101314,7 +101411,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -101509,7 +101607,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -101699,7 +101798,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -101888,7 +101988,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -102078,7 +102179,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -102243,7 +102345,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -102293,7 +102396,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -102453,7 +102557,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -102519,7 +102624,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -102680,7 +102786,8 @@
      "enviar-esocial",
      "metricas",
      "processar-ponto-offline",
-     "upload-certificado"
+     "upload-certificado",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -102919,7 +103026,9 @@
      "push_subscriptions",
      "v_colaboradores_pii_projetada"
     ],
-    "invokes_transitive": [],
+    "invokes_transitive": [
+     "webpush-key"
+    ],
     "rpc_transitive": [
      "get_user_roles",
      "log_frontend_error"
@@ -102954,7 +103063,8 @@
     ],
     "invokes_transitive": [
      "calcular-folha",
-     "metricas"
+     "metricas",
+     "webpush-key"
     ],
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
@@ -104867,6 +104977,25 @@
     "side_effects": [],
     "webhook_events": [],
     "idempotency": true
+   },
+   {
+    "name": "webpush-key",
+    "file": "supabase/functions/webpush-key/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "PÚBLICA (verify_jwt=false em config.toml)",
+    "tables": [
+     "whatsapp_config"
+    ],
+    "env": [],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
    },
    {
     "name": "whatsapp-config",
@@ -107643,7 +107772,7 @@
   {
    "module": "scripts",
    "files": 321,
-   "lines": 56105,
+   "lines": 56109,
    "tables": [
     "a",
     "anexos",
@@ -109137,7 +109266,7 @@
   {
    "module": "src/services",
    "files": 236,
-   "lines": 49493,
+   "lines": 49543,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -109860,8 +109989,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 303,
-   "lines": 37968,
+   "files": 304,
+   "lines": 38012,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -117466,6 +117595,9 @@
    ],
    "upload-certificado": [
     "src/services/esocialService.ts"
+   ],
+   "webpush-key": [
+    "src/services/pushNotificationService.ts"
    ],
    "whatsapp-config": [
     "src/services/whatsappService.ts"
@@ -131780,10 +131912,6 @@
    {
     "file": "src/services/pushNotificationService.ts",
     "text": "* Cancela a inscrição push deste navegador. Usado no logout: não pode travar. */"
-   },
-   {
-    "file": "src/services/pushNotificationService.ts",
-    "text": "apenas admins têm policy de SELECT, então ler a chave de lá funcionaria"
    },
    {
     "file": "src/services/pushNotificationService.ts",
@@ -224066,7 +224194,11 @@
    },
    {
     "file": "src/services/__tests__/pushNotificationService.test.ts",
-    "name": "devolve null quando o env está vazio"
+    "name": "devolve null quando o env está vazio e a edge pública falha"
+   },
+   {
+    "file": "src/services/__tests__/pushNotificationService.test.ts",
+    "name": "cai na edge webpush-key quando o env não define a chave"
    },
    {
     "file": "src/services/__tests__/pushNotificationService.test.ts",
@@ -232338,6 +232470,10 @@
    },
    {
     "file": "src/services/pontoOfflineService.ts",
+    "call": "invoke("
+   },
+   {
+    "file": "src/services/pushNotificationService.ts",
     "call": "invoke("
    },
    {
@@ -273505,6 +273641,7 @@
    "auth-gov-br",
    "healthcheck",
    "metrics",
+   "webpush-key",
    "admissao-publica",
    "ingest-ponto-rep",
    "webhook",
@@ -297059,7 +297196,7 @@
   },
   "scripts/audit-security-config.mjs": {
    "path": "scripts/audit-security-config.mjs",
-   "lines": 244,
+   "lines": 248,
    "env": [
     "EXTRA_ALLOWED_LOCAL_PORTS"
    ],
@@ -297071,6 +297208,7 @@
    ],
    "rule_comments": [
     "cliente sem validação do gateway.",
+    "é cacheável — nenhum dado de negócio, nenhuma escrita.",
     "um comentário citando \"PII_PATH\" não deve satisfazer o gate."
    ],
    "doc": "!/usr/bin/env node"
@@ -359066,7 +359204,7 @@
   },
   "src/services/pushNotificationService.ts": {
    "path": "src/services/pushNotificationService.ts",
-   "lines": 194,
+   "lines": 212,
    "exports": [
     "const pushNotificationService"
    ],
@@ -359089,6 +359227,9 @@
      "user_id"
     ]
    },
+   "invokes": [
+    "webpush-key"
+   ],
    "env": [
     "VITE_VAPID_PUBLIC_KEY"
    ],
@@ -359102,8 +359243,10 @@
    ],
    "rule_comments": [
     "* Cancela a inscrição push deste navegador. Usado no logout: não pode travar. */",
-    "apenas admins têm policy de SELECT, então ler a chave de lá funcionaria",
     "Request permission"
+   ],
+   "side_effects": [
+    "invoke("
    ]
   },
   "src/services/recrutamentoService.ts": {
@@ -362817,7 +362960,7 @@
   },
   "src/services/__tests__/pushNotificationService.test.ts": {
    "path": "src/services/__tests__/pushNotificationService.test.ts",
-   "lines": 326,
+   "lines": 358,
    "is_test": true,
    "params": [
     {
@@ -362834,7 +362977,8 @@
     "returns null when no subscription exists",
     "pushNotificationService.getVapidPublicKey",
     "lê a chave da variável de ambiente",
-    "devolve null quando o env está vazio",
+    "devolve null quando o env está vazio e a edge pública falha",
+    "cai na edge webpush-key quando o env não define a chave",
     "pushNotificationService.hasDeliverableSubscription",
     "é true quando a inscrição usa a chave VAPID vigente",
     "é false quando a inscrição foi criada com outra chave",
@@ -380411,6 +380555,10 @@
     }
    ]
   },
+  "supabase/functions/webpush-key/index.ts": {
+   "path": "supabase/functions/webpush-key/index.ts",
+   "lines": 44
+  },
   "supabase/functions/whatsapp-config/index.ts": {
    "path": "supabase/functions/whatsapp-config/index.ts",
    "lines": 133,
@@ -387090,10 +387238,24 @@
   }
  },
  "git": {
-  "sha": "c424227b93ed3ff2654b3c9ab19c6eb4c5f067e0",
+  "sha": "b95857099b2b309b433bc2de75dd388282d7a316",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b958570",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(push): edge webpush-key serve a chave publica VAPID (recupera #1203) (#1321)",
+    "files": [
+     "docs/ANALISE_FUNCIONALIDADES_PENDENTES.md",
+     "scripts/audit-security-config.mjs",
+     "src/services/__tests__/pushNotificationService.test.ts",
+     "src/services/pushNotificationService.ts",
+     "supabase/config.toml",
+     "supabase/functions/webpush-key/index.ts"
+    ]
+   },
    {
     "sha": "c424227",
     "date": "2026-12-09",
@@ -387414,21 +387576,20 @@
     "files": [
      "src/pages/__tests__/BeneficiosPage.test.tsx"
     ]
-   },
-   {
-    "sha": "b39e3c9",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(automation): registra resumo-testes e seu teste no contrato da automacao (#1220)",
-    "files": [
-     "scripts/automation.config.json"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
     9
+   ],
+   [
+    "scripts/audit-security-config.mjs",
+    2
+   ],
+   [
+    "supabase/config.toml",
+    2
    ],
    [
     "package.json",
@@ -387453,6 +387614,22 @@
    [
     "src/pages/__tests__/BeneficiosPage.test.tsx",
     2
+   ],
+   [
+    "docs/ANALISE_FUNCIONALIDADES_PENDENTES.md",
+    1
+   ],
+   [
+    "src/services/__tests__/pushNotificationService.test.ts",
+    1
+   ],
+   [
+    "src/services/pushNotificationService.ts",
+    1
+   ],
+   [
+    "supabase/functions/webpush-key/index.ts",
+    1
    ],
    [
     "src/hooks/__tests__/useLocalStorage.test.ts",
@@ -387480,30 +387657,6 @@
    ],
    [
     "scripts/audit-embed-hints.mjs",
-    1
-   ],
-   [
-    "scripts/audit-rls-least-privilege.mjs",
-    1
-   ],
-   [
-    "scripts/audit-rls-pii.mjs",
-    1
-   ],
-   [
-    "scripts/audit-rls-tenant-open.mjs",
-    1
-   ],
-   [
-    "scripts/audit-schema-drift.mjs",
-    1
-   ],
-   [
-    "scripts/audit-secdef-authz.mjs",
-    1
-   ],
-   [
-    "scripts/lib/audit-alvo.mjs",
     1
    ]
   ]

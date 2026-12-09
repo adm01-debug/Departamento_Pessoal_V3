@@ -123,7 +123,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -311,7 +312,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -469,7 +471,8 @@
     "set_own_default_empresa"
    ],
    "edges": [
-    "processar-ponto-offline"
+    "processar-ponto-offline",
+    "webpush-key"
    ],
    "canais_realtime": [
     "afdt-div-${empresaId}-${crypto.randomUUID()}"
@@ -643,7 +646,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -714,7 +718,8 @@
     "set_own_default_empresa"
    ],
    "edges": [
-    "processar-ponto-offline"
+    "processar-ponto-offline",
+    "webpush-key"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -776,7 +781,8 @@
     "sst_cat_dashboard"
    ],
    "edges": [
-    "processar-ponto-offline"
+    "processar-ponto-offline",
+    "webpush-key"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -904,7 +910,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -973,7 +980,8 @@
     "sst_dashboard_sla"
    ],
    "edges": [
-    "processar-ponto-offline"
+    "processar-ponto-offline",
+    "webpush-key"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -1038,7 +1046,8 @@
     "set_own_default_empresa"
    ],
    "edges": [
-    "processar-ponto-offline"
+    "processar-ponto-offline",
+    "webpush-key"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -1100,7 +1109,8 @@
     "sst_extintores_dashboard"
    ],
    "edges": [
-    "processar-ponto-offline"
+    "processar-ponto-offline",
+    "webpush-key"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -1166,7 +1176,8 @@
     "sst_regimento_publicar"
    ],
    "edges": [
-    "processar-ponto-offline"
+    "processar-ponto-offline",
+    "webpush-key"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -1827,6 +1838,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -1982,7 +1994,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -2318,6 +2331,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -2442,7 +2456,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -2584,7 +2599,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -3216,6 +3232,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -3301,7 +3318,8 @@
     "validar_potencial_avaliacao"
    ],
    "edges": [
-    "processar-ponto-offline"
+    "processar-ponto-offline",
+    "webpush-key"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -3429,7 +3447,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -4019,6 +4038,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -4311,7 +4331,8 @@
     "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix",
-    "validar-biometria"
+    "validar-biometria",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -4449,7 +4470,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -4587,7 +4609,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -4732,7 +4755,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -5317,6 +5341,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -5454,7 +5479,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -5611,7 +5637,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -6195,6 +6222,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -6390,7 +6418,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -7051,6 +7080,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -7645,6 +7675,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -8236,6 +8267,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -8821,6 +8853,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -9458,6 +9491,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -9551,7 +9585,8 @@
    ],
    "edges": [
     "gerar-contrato-pdf",
-    "processar-ponto-offline"
+    "processar-ponto-offline",
+    "webpush-key"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -9783,7 +9818,8 @@
     "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix",
-    "validar-biometria"
+    "validar-biometria",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -10370,6 +10406,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -10523,7 +10560,8 @@
    ],
    "edges": [
     "gerar-contrato-pdf",
-    "processar-ponto-offline"
+    "processar-ponto-offline",
+    "webpush-key"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -11098,6 +11136,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -11687,6 +11726,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -11886,7 +11926,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "notif-toast-${empresaId}-${Math.random().toString(36).slice(2)}",
@@ -12106,7 +12147,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "notif-toast-${empresaId}-${Math.random().toString(36).slice(2)}",
@@ -12248,7 +12290,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -12836,6 +12879,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -13016,7 +13060,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -13601,6 +13646,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -13850,7 +13896,8 @@
     "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix",
-    "validar-biometria"
+    "validar-biometria",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -13986,7 +14033,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -14238,7 +14286,8 @@
     "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix",
-    "validar-biometria"
+    "validar-biometria",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -14489,7 +14538,8 @@
     "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix",
-    "validar-biometria"
+    "validar-biometria",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -15073,6 +15123,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -15659,6 +15710,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -15810,7 +15862,8 @@
     "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix",
-    "upload-certificado"
+    "upload-certificado",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -16394,6 +16447,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -16979,6 +17033,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -17116,7 +17171,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -17727,6 +17783,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -17818,7 +17875,8 @@
     "set_own_default_empresa"
    ],
    "edges": [
-    "processar-ponto-offline"
+    "processar-ponto-offline",
+    "webpush-key"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -18054,7 +18112,8 @@
     "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix",
-    "validar-biometria"
+    "validar-biometria",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -18227,7 +18286,8 @@
     "processar-ponto-offline",
     "rateLimit",
     "reabrir-folha",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -18837,6 +18897,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -18974,7 +19035,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -19110,7 +19172,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -19250,7 +19313,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -19393,7 +19457,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -19530,7 +19595,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -19667,7 +19733,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -19876,6 +19943,7 @@
     "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -20095,7 +20163,8 @@
     "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix",
-    "validar-biometria"
+    "validar-biometria",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -20683,6 +20752,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -20822,7 +20892,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -20886,7 +20957,8 @@
    ],
    "edges": [
     "auth-gov-br",
-    "processar-ponto-offline"
+    "processar-ponto-offline",
+    "webpush-key"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -21461,6 +21533,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -22050,6 +22123,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -22640,6 +22714,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -22776,7 +22851,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "notificacoes-realtime-page-${crypto.randomUUID()}",
@@ -23367,6 +23443,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -23523,7 +23600,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -23663,7 +23741,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -23801,7 +23880,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -24386,6 +24466,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -24525,7 +24606,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -25111,6 +25193,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -25730,6 +25813,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -26347,6 +26431,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -26434,7 +26519,8 @@
    ],
    "edges": [
     "processar-ponto-offline",
-    "validar-biometria"
+    "validar-biometria",
+    "webpush-key"
    ],
    "canais_realtime": [],
    "flags": [],
@@ -26680,7 +26766,8 @@
     "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix",
-    "validar-biometria"
+    "validar-biometria",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -27281,6 +27368,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -27872,6 +27960,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -28011,7 +28100,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -28256,7 +28346,8 @@
     "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix",
-    "validar-biometria"
+    "validar-biometria",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -28863,6 +28954,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -29047,7 +29139,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -29632,6 +29725,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -29776,7 +29870,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -30395,6 +30490,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -30981,6 +31077,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -31138,7 +31235,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -31723,6 +31821,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -32315,6 +32414,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -32920,6 +33020,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -33060,7 +33161,8 @@
     "processar-ponto",
     "processar-ponto-offline",
     "rateLimit",
-    "sincronizar-bitrix"
+    "sincronizar-bitrix",
+    "webpush-key"
    ],
    "canais_realtime": [
     "sidebar-security-alerts-${Math.random().toString(36).slice(2)}"
@@ -33647,6 +33749,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],
@@ -34306,6 +34409,7 @@
     "sincronizar-bitrix",
     "upload-certificado",
     "validar-biometria",
+    "webpush-key",
     "whatsapp-config",
     "whatsapp-send"
    ],

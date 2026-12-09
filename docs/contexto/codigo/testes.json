@@ -8557,11 +8557,11 @@
   {
    "arquivo": "src/services/__tests__/pushNotificationService.test.ts",
    "tipo": "unit",
-   "linhas": 326,
+   "linhas": 358,
    "testa": [
     "src/services/pushNotificationService.ts"
    ],
-   "casos": 21
+   "casos": 22
   },
   {
    "arquivo": "src/services/__tests__/recrutamentoService.test.ts",
@@ -11401,6 +11401,7 @@
    "tabelas-dominio",
    "training-image-dispatch",
    "training-image-generate",
+   "webpush-key",
    "whatsapp-config",
    "whatsapp-send"
   ],

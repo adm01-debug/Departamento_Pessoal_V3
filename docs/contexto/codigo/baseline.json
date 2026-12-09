@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c424227b93ed3ff2654b3c9ab19c6eb4c5f067e0",
+  "commit": "b95857099b2b309b433bc2de75dd388282d7a316",
   "branch": "main",
-  "data_commit": "2026-12-09T15:59:53-03:00",
+  "data_commit": "2026-12-09T16:21:17-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b958570",
+    "data": "2026-12-09",
+    "assunto": "feat(push): edge webpush-key serve a chave publica VAPID (recupera #1203) (#1321)"
+   },
    {
     "sha": "c424227",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "e73610a",
     "data": "2026-12-09",
     "assunto": "fix(beneficios): inativar com adesoes volta a avisar quantos colaboradores recebem (#1250)"
-   },
-   {
-    "sha": "7765b70",
-    "data": "2026-12-09",
-    "assunto": "chore(docs): etapa 218 aponta para a PR #1249 (#1251)"
    }
   ],
-  "arquivos_mudados_7d": 1491,
+  "arquivos_mudados_7d": 1495,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 160
+    "mudancas": 161
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -203,7 +203,7 @@
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 27
+    "mudancas": 26
    },
    {
     "arquivo": "package.json",
@@ -234,15 +234,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": "scripts/canonical-invariants.sql",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 11
    },
    {
     "arquivo": "scripts/automation.config.json",
+    "mudancas": 10
+   },
+   {
+    "arquivo": "scripts/canonical-invariants.sql",
     "mudancas": 10
    },
    {
@@ -266,6 +266,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 8
+   },
+   {
     "arquivo": "inventario/estado/rotas.json",
     "mudancas": 7
    },
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "src/pages/RubricasPage.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/config.toml",
     "mudancas": 7
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5044,
-  "arquivos_codigo": 2901,
-  "linhas_codigo": 560472,
+  "arquivos_total": 5045,
+  "arquivos_codigo": 2902,
+  "linhas_codigo": 560570,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -324,7 +324,7 @@
   "modulos": 96,
   "componentes": 757,
   "hooks": 143,
-  "edge_functions": 72,
+  "edge_functions": 73,
   "tabelas": 441,
   "migrations": 1381,
   "cron_jobs": 43,
@@ -1072,7 +1072,7 @@
   },
   "scripts/audit-security-config.mjs": {
    "arquivos": 1,
-   "linhas": 244
+   "linhas": 248
   },
   "scripts/audit-types-drift.mjs": {
    "arquivos": 1,
@@ -1344,7 +1344,7 @@
   },
   "src/services": {
    "arquivos": 236,
-   "linhas": 49493
+   "linhas": 49543
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1375,8 +1375,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 303,
-   "linhas": 37968
+   "arquivos": 304,
+   "linhas": 38012
   },
   "supabase/tests": {
    "arquivos": 3,

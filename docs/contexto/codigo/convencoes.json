@@ -43,7 +43,7 @@
   "componentes": "PascalCase (89%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (98%)",
-  "edge_functions": "kebab-case (72%)",
+  "edge_functions": "kebab-case (73%)",
   "tabelas": "snake_case (85%)"
  },
  "barrels_index": 25,
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(push): edge webpush-key serve a chave publica VAPID (recupera #1203) (#1321)",
    "test(hooks): restaura cobertura do useLocalStorage (resgate da #1090) (#1320)",
    "fix(infra): deploy de Edge Functions usa o PAT do projeto e valida antes de publicar (#1319)",
    "fix(healthcheck): preflight da bridge com o Origin do app vira canario (W97) (#1318)",
-   "fix(auditores): banco sem alvo deixa de parecer auditoria aprovada (etapa 267/295/296) (#1317)",
-   "fix(cors): modo local e origens extras exigem sinal positivo de ambiente (QA 057) (#1316)"
+   "fix(auditores): banco sem alvo deixa de parecer auditoria aprovada (etapa 267/295/296) (#1317)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
