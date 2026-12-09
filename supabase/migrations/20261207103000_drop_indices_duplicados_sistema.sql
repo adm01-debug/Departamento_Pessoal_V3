@@ -12,10 +12,6 @@ DROP INDEX CONCURRENTLY IF EXISTS public.idx_auditoria_logs_created;
 -- original: CREATE INDEX idx_idempotency_expires ON public.idempotency_keys USING btree (expires_at)
 DROP INDEX CONCURRENTLY IF EXISTS public.idx_idempotency_expires;
 
--- login_attempts: 272 kB - equivalente a idx_login_attempts_email_hour (fica)
--- original: CREATE INDEX idx_login_attempts_email_created ON public.login_attempts USING btree (email, created_at DESC)
-DROP INDEX CONCURRENTLY IF EXISTS public.idx_login_attempts_email_created;
-
 -- metricas_processamento: 16 kB - equivalente a idx_metricas_processamento_timestamp_desc (fica)
 -- original: CREATE INDEX idx_metricas_processamento_timestamp ON public.metricas_processamento USING btree ("timestamp" DESC)
 DROP INDEX CONCURRENTLY IF EXISTS public.idx_metricas_processamento_timestamp;

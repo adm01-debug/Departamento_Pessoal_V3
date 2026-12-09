@@ -8,7 +8,7 @@ DECLARE
   v_faltando text;
   v_invalidos text;
   v_grupos text;
-  v_mantidos text[] := ARRAY['idx_batidas_ponto_colaborador_data'::text, 'idx_batidas_ponto_empresa_data'::text, 'idx_desligamentos_empresa_data'::text, 'idx_ferias_reconciliacao_logs_empresa_executado'::text, 'idx_folhas_pagamento_empresa_competencia'::text, 'idx_folhas_pagamento_empresa_status'::text, 'idx_holerites_folha_id'::text, 'idx_registros_ponto_colaborador_data'::text, 'idx_registros_ponto_empresa_data'::text];
+  v_mantidos text[] := ARRAY['idx_batidas_ponto_colaborador_data'::text, 'idx_batidas_ponto_empresa_data'::text, 'idx_desligamentos_empresa_data'::text, 'idx_ferias_reconciliacao_logs_empresa_executado'::text, 'idx_folhas_pagamento_empresa_competencia'::text, 'idx_folhas_pagamento_empresa_status'::text, 'idx_holerites_folha_id'::text, 'idx_registros_ponto_colaborador_data'::text, 'idx_registros_ponto_empresa_data'::text, 'registros_ponto_colaborador_data_uq'::text];
   v_tabelas  text[] := ARRAY['batidas_ponto'::text, 'desligamentos'::text, 'ferias_reconciliacao_logs'::text, 'folhas_pagamento'::text, 'holerites'::text, 'registros_ponto'::text];
 BEGIN
   SELECT string_agg(n, ', ' ORDER BY n) INTO v_faltando
