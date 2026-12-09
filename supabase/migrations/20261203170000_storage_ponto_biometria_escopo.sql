@@ -30,7 +30,30 @@ DECLARE
   antigas text[] := ARRAY[
     'Colab upload fotos ponto',
     'Colab ver próprias fotos ponto',
-    'Gestores ver fotos ponto empresa'
+    'Gestores ver fotos ponto empresa',
+    -- Medidas em 09/12/2026 (EX-66): o replay de todas as migrations do
+    -- repositorio num Postgres virgem deixa estas tres vivas no mesmo cofre,
+    -- criadas pela 20260513191020 e nunca derrubadas. Sem elas na lista, a
+    -- pos-condicao abaixo reprovava o replay com "etapa 012: 3 policy(ies)
+    -- de ponto-biometria sem escopo de empresa". Nenhuma existe no canonico
+    -- (pg_policies lido ao vivo em 09/12/2026: o cofre tem exatamente
+    -- `pol_ponto_biometria_insert_tenant`, `ponto_biometria_insert_empresa` e
+    -- `ponto_biometria_select_proprio_ou_empresa`), entao o DROP e no-op lá.
+    --
+    -- Rollback (texto exato da 20260513191020, linhas 8-25):
+    --   "Colaboradores podem dar upload de sua própria biometria"
+    --     INSERT TO authenticated WITH CHECK (bucket_id = 'ponto-biometria'
+    --       AND (storage.foldername(name))[1] = auth.uid()::text)
+    --   "Colaboradores podem ver sua própria biometria"
+    --     SELECT TO authenticated USING (mesmo predicado)
+    --   "Gestores podem ver todas as biometrias"
+    --     SELECT TO authenticated USING (bucket_id = 'ponto-biometria'
+    --       AND (SELECT has_role(auth.uid(),'admin') OR has_role(auth.uid(),'gestor')))
+    -- As tres escopam por usuario ou por papel, nunca por empresa: um gestor
+    -- da empresa A via a biometria da empresa B.
+    'Colaboradores podem dar upload de sua própria biometria',
+    'Colaboradores podem ver sua própria biometria',
+    'Gestores podem ver todas as biometrias'
   ];
   alvo text;
   sem_escopo integer;
@@ -102,7 +125,10 @@ BEGIN
               WHERE schemaname = 'storage' AND tablename = 'objects'
                 AND policyname IN ('Colab upload fotos ponto',
                                    'Colab ver próprias fotos ponto',
-                                   'Gestores ver fotos ponto empresa')) THEN
+                                   'Gestores ver fotos ponto empresa',
+                                   'Colaboradores podem dar upload de sua própria biometria',
+                                   'Colaboradores podem ver sua própria biometria',
+                                   'Gestores podem ver todas as biometrias')) THEN
     RAISE EXCEPTION 'etapa 012: policy antiga de ponto-biometria sobreviveu';
   END IF;
 END
