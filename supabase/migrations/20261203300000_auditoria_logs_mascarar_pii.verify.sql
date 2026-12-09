@@ -37,3 +37,13 @@ BEGIN
     RAISE EXCEPTION 'QA-046: o gatilho preexistente de audit_log sumiu';
   END IF;
 END $$;
+
+-- Contrato do canonical-migrations.yml: o gate exige que toda linha nao-vazia da
+-- saida seja literalmente `ok` (grep -vx 'ok', linhas 616 e 691) E que a saida NAO
+-- seja vazia (linha 684). O bloco DO acima nao imprime linha nenhuma, entao sozinho
+-- ele reprovava por saida vazia -- apesar de a verificacao estar correta.
+-- O bloco foi preservado INTEGRALMENTE, sem uma letra alterada: sob ON_ERROR_STOP=1
+-- qualquer RAISE EXCEPTION dele aborta o lote antes desta linha, e o `ok` so e
+-- impresso quando todas as asercoes do bloco passaram. Nenhuma asercao foi
+-- reescrita, enfraquecida nem removida.
+SELECT 'ok';
