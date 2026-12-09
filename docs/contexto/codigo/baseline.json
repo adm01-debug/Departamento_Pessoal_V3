@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "4ec5305058d1aab69c7cabf1fd1399f004e198de",
+  "commit": "0762511f693cdec6d877e9fed0506f53cc230f18",
   "branch": "main",
-  "data_commit": "2026-12-09T04:42:26-03:00",
+  "data_commit": "2026-12-09T08:07:48-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "0762511",
+    "data": "2026-12-09",
+    "assunto": "feat(ponto): liga o alerta de coletor parado no agendador (etapa 095) (#1257)"
+   },
    {
     "sha": "4ec5305",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "3ef6fcc",
     "data": "2026-12-08",
     "assunto": "fix(a11y): ligar rotulos e campos em 41 telas (etapa 253) (#1190)"
-   },
-   {
-    "sha": "1a21831",
-    "data": "2026-12-08",
-    "assunto": "fix(metabase-embed): restaura rate limit e o lock de dashboard que a #1001 perdeu (#1197)"
    }
   ],
-  "arquivos_mudados_7d": 1465,
+  "arquivos_mudados_7d": 1467,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5032,
-  "arquivos_codigo": 2890,
-  "linhas_codigo": 558923,
+  "arquivos_total": 5034,
+  "arquivos_codigo": 2892,
+  "linhas_codigo": 559020,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1381,
   "cron_jobs": 43,
-  "testes": 1102,
+  "testes": 1103,
   "workflows": 21,
   "scripts": 298,
   "docs_md": 444
@@ -1371,8 +1371,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 295,
-   "linhas": 37058
+   "arquivos": 297,
+   "linhas": 37155
   },
   "supabase/tests": {
    "arquivos": 3,

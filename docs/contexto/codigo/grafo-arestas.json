@@ -10420,6 +10420,7 @@
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/safe-fetch.ts",
    "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/processar-agendamentos/coletoresParados.ts",
    "supabase/functions/processar-agendamentos/filaNotificacoes.ts",
    "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
    "supabase/functions/processar-agendamentos/scheduleContract.ts"

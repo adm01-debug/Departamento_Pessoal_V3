@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "4ec5305058d1aab69c7cabf1fd1399f004e198de",
+  "sha": "0762511f693cdec6d877e9fed0506f53cc230f18",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 07:53 UTC",
-  "files_total": 5048,
-  "code_files": 4346,
-  "code_lines": 642228
+  "generated_at": "2026-12-09 11:15 UTC",
+  "files_total": 5050,
+  "code_files": 4348,
+  "code_lines": 642325
  },
  "version": "1.3.2",
- "facts_hash": "4a987c2ad94cb010",
+ "facts_hash": "cd3a968908359491",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -391,7 +391,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1458,
-   ".ts": 1301,
+   ".ts": 1303,
    ".tsx": 1282,
    ".mjs": 273,
    ".js": 15,
@@ -109852,8 +109852,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 295,
-   "lines": 37058,
+   "files": 297,
+   "lines": 37155,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -116845,6 +116845,9 @@
    ],
    "alert_stale_backup": [
     "src/components/admin/BackupHealthSection.tsx"
+   ],
+   "alertar_coletores_ponto_parados": [
+    "supabase/functions/processar-agendamentos/coletoresParados.ts"
    ],
    "aplicar_medida_folha_ponto": [
     "src/services/medidasDisciplinaresService.ts"
@@ -133321,6 +133324,10 @@
    {
     "file": "supabase/functions/pix-lote/index.ts",
     "text": "era um OU — pertencer à empresa já bastava, e o is_admin apenas somava"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/coletoresParados.ts",
+    "text": "Este modulo so a aciona e traduz o resultado, sem reimplementar Regra."
    },
    {
     "file": "supabase/functions/processar-agendamentos/filaNotificacoes.ts",
@@ -231451,6 +231458,22 @@
    {
     "file": "supabase/functions/parse-afdt/offsetHorario.test.ts",
     "name": "marcação do AFDT vira o instante correto do relógio de parede"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/coletoresParados.test.ts",
+    "name": "chama a RPC de coletor parado uma unica vez, sem argumentos"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/coletoresParados.test.ts",
+    "name": "zero alertas continua sendo sucesso, nao erro"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/coletoresParados.test.ts",
+    "name": "data nula vira zero em vez de NaN"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/coletoresParados.test.ts",
+    "name": "erro da RPC devolve null para o agendador registrar erro sem derrubar o ciclo"
    },
    {
     "file": "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts",
@@ -377710,6 +377733,32 @@
    ],
    "uses_service_role": true
   },
+  "supabase/functions/processar-agendamentos/coletoresParados.test.ts": {
+   "path": "supabase/functions/processar-agendamentos/coletoresParados.test.ts",
+   "lines": 44,
+   "is_test": true,
+   "tests": [
+    "chama a RPC de coletor parado uma unica vez, sem argumentos",
+    "zero alertas continua sendo sucesso, nao erro",
+    "data nula vira zero em vez de NaN",
+    "erro da RPC devolve null para o agendador registrar erro sem derrubar o ciclo"
+   ]
+  },
+  "supabase/functions/processar-agendamentos/coletoresParados.ts": {
+   "path": "supabase/functions/processar-agendamentos/coletoresParados.ts",
+   "lines": 40,
+   "exports": [
+    "interface ResultadoColetores",
+    "function alertarColetoresParados"
+   ],
+   "rpc": [
+    "alertar_coletores_ponto_parados"
+   ],
+   "rule_comments": [
+    "Este modulo so a aciona e traduz o resultado, sem reimplementar Regra."
+   ],
+   "doc": "Etapa 095 (QA O2 / IN-16) — o alerta de coletor de ponto parado tinha funcao no banco e nenhum chamador: quando o coletor de uma unidade parava de enviar batidas, ninguem ficava sabendo. A funcao SQL `public.alertar_coletores_ponto_parados(p_agora)` ja resolve todas as regras (publicada em 202611212 …"
+  },
   "supabase/functions/processar-agendamentos/filaNotificacoes.ts": {
    "path": "supabase/functions/processar-agendamentos/filaNotificacoes.ts",
    "lines": 201,
@@ -377947,7 +377996,7 @@
   },
   "supabase/functions/processar-agendamentos/index.ts": {
    "path": "supabase/functions/processar-agendamentos/index.ts",
-   "lines": 338,
+   "lines": 351,
    "tables": [
     {
      "table": "log_envio_relatorios",
@@ -386302,10 +386351,21 @@
   }
  },
  "git": {
-  "sha": "4ec5305058d1aab69c7cabf1fd1399f004e198de",
+  "sha": "0762511f693cdec6d877e9fed0506f53cc230f18",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "0762511",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(ponto): liga o alerta de coletor parado no agendador (etapa 095) (#1257)",
+    "files": [
+     "supabase/functions/processar-agendamentos/coletoresParados.test.ts",
+     "supabase/functions/processar-agendamentos/coletoresParados.ts",
+     "supabase/functions/processar-agendamentos/index.ts"
+    ]
+   },
    {
     "sha": "4ec5305",
     "date": "2026-12-09",
@@ -386673,30 +386733,6 @@
      "src/pages/RubricasPage.tsx",
      "src/services/lgpdService.ts"
     ]
-   },
-   {
-    "sha": "a61a0cb",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(ci): destrava os três checks herdados da main (ratchet de any, gate de policy permissiva e registro da automação) (#1185)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "infra/github/ruleset-main.json",
-     "package.json",
-     "scripts/audit-rls-tenant-open.mjs",
-     "scripts/automation.config.json",
-     "scripts/tests/audit-rls-tenant-open.test.mjs",
-     "src/components/__tests__/AfastamentoForm.test.tsx",
-     "src/components/__tests__/BeneficiosSettingsTab.test.tsx",
-     "src/components/__tests__/PontoClockRegister.test.tsx",
-     "src/hooks/__tests__/useOrganograma.test.ts",
-     "src/services/__tests__/cnabService.edge.test.ts",
-     "src/services/__tests__/cnabService.pix.edge.test.ts",
-     "src/services/__tests__/departamentoService.strict.test.ts",
-     "src/services/colaboradorService.ts",
-     "src/utils/__tests__/safeError.test.ts",
-     "src/utils/safeError.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -386705,16 +386741,12 @@
     7
    ],
    [
-    "package.json",
-    5
-   ],
-   [
     "package-lock.json",
     4
    ],
    [
-    "scripts/automation.config.json",
-    3
+    "package.json",
+    4
    ],
    [
     "src/components/__tests__/BeneficiosPageAcoes.test.tsx",
@@ -386733,8 +386765,20 @@
     2
    ],
    [
-    ".impeccable/hook.cache.json",
+    "scripts/automation.config.json",
     2
+   ],
+   [
+    "supabase/functions/processar-agendamentos/coletoresParados.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/processar-agendamentos/coletoresParados.ts",
+    1
+   ],
+   [
+    "supabase/functions/processar-agendamentos/index.ts",
+    1
    ],
    [
     "src/components/__tests__/PontoAjusteDecisao.test.ts",
@@ -386770,14 +386814,6 @@
    ],
    [
     "src/pages/LoginPage.tsx",
-    1
-   ],
-   [
-    "supabase/functions/validar-biometria/decisaoBiometria.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/validar-biometria/decisaoBiometria.ts",
     1
    ]
   ]

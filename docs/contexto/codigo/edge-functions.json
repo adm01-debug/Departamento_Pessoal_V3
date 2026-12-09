@@ -2426,8 +2426,8 @@
   {
    "nome": "processar-agendamentos",
    "entrada": "supabase/functions/processar-agendamentos/index.ts",
-   "arquivos": 4,
-   "linhas": 949,
+   "arquivos": 5,
+   "linhas": 1002,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -2438,6 +2438,7 @@
     "push_subscriptions"
    ],
    "rpcs": [
+    "alertar_coletores_ponto_parados",
     "claim_due_report_schedules",
     "empresas_folha_automatica",
     "finish_report_schedule_claim",
@@ -2470,7 +2471,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 3
   },
   {
    "nome": "processar-ponto",

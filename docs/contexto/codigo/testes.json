@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1102,
+ "total": 1103,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1054
+  "unit": 1055
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 128
+   "arquivos": 129
   },
   {
    "padrao": "e2e/",
@@ -10066,6 +10066,15 @@
    "casos": 4
   },
   {
+   "arquivo": "supabase/functions/processar-agendamentos/coletoresParados.test.ts",
+   "tipo": "unit",
+   "linhas": 44,
+   "testa": [
+    "supabase/functions/processar-agendamentos/coletoresParados.ts"
+   ],
+   "casos": 4
+  },
+  {
    "arquivo": "supabase/functions/processar-agendamentos/folhaAutomatica.test.ts",
    "tipo": "unit",
    "linhas": 157,
@@ -11210,6 +11219,7 @@
   "supabase/functions/notificacao/plainText.ts": 1,
   "supabase/functions/pagar-desligamento/rpcErrors.ts": 1,
   "supabase/functions/parse-afdt/offsetHorario.ts": 1,
+  "supabase/functions/processar-agendamentos/coletoresParados.ts": 1,
   "supabase/functions/processar-agendamentos/folhaAutomatica.ts": 1,
   "supabase/functions/processar-agendamentos/scheduleContract.ts": 1,
   "supabase/functions/processar-ponto-offline/janelaRetroativa.ts": 1,

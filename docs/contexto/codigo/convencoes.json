@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (908)",
-   "co-localizado (*.test) (128)",
+   "co-localizado (*.test) (129)",
    "e2e/ (37)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(ponto): liga o alerta de coletor parado no agendador (etapa 095) (#1257)",
    "fix(ponto): trava de concorrência na aprovação de ajuste (etapa 156) (#1252)",
    "fix(despesas): so despesa aprovada pode ser marcada como paga (etapa 157) (#1253)",
    "docs(qa): progresso reflete as etapas ja concluidas na main (030, 031, 048, 247, 274, 313) (#1254)",
-   "fix(beneficios): inativar com adesoes volta a avisar quantos colaboradores recebem (#1250)",
-   "chore(docs): etapa 218 aponta para a PR #1249 (#1251)"
+   "fix(beneficios): inativar com adesoes volta a avisar quantos colaboradores recebem (#1250)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
