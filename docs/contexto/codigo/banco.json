@@ -4774,7 +4774,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 5,
+   "usada_no_front": 6,
    "usada_em_edges": [
     "alertas-preditivos",
     "enviar-relatorio"
@@ -6098,7 +6098,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 4,
+   "usada_no_front": 5,
    "usada_em_edges": [
     "alertas-dp"
    ],
@@ -26539,7 +26539,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 3,
+   "usada_no_front": 4,
    "usada_em_edges": [
     "enviar-esocial",
     "metricas"
@@ -46658,25 +46658,24 @@
     "id": "string",
     "periodo_fim": "string",
     "periodo_inicio": "string",
+    "revogado_em": "string | null",
     "saldo_banco_horas_periodo": "string | null",
     "status_assinatura": "string | null",
     "total_batidas": "number | null",
     "total_horas_trabalhadas": "string | null"
    },
    "drift": {
-    "so_na_migration": [
-     "revogado_em"
-    ],
+    "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [
     "trg_ponto_espelhos_assinados_no_delete",
     "trg_ponto_espelhos_assinados_no_update"
    ],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "ponto_espelhos_papel": {
    "colunas": {
@@ -46906,11 +46905,11 @@
     "so_na_migration": [],
     "so_no_types": []
    },
-   "usada_no_front": 0,
+   "usada_no_front": 1,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "ponto_registros_legacy_003": {
    "colunas": {
@@ -65629,6 +65628,11 @@
    "usada_em": 1
   },
   {
+   "nome": "enfileirar_esocial_medida_disciplinar",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "enviar_avaliacao_ao_gestor",
    "definida": true,
    "usada_em": 1
@@ -65949,6 +65953,11 @@
    "usada_em": 1
   },
   {
+   "nome": "revogar_espelho_ponto",
+   "definida": true,
+   "usada_em": 1
+  },
+  {
    "nome": "rpc_colaboradores_rh",
    "definida": true,
    "usada_em": 5
@@ -66041,7 +66050,7 @@
   {
    "nome": "verificar_espelho_ponto",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "verificar_pin_quiosque",

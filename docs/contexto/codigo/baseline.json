@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b95857099b2b309b433bc2de75dd388282d7a316",
+  "commit": "56290a11e5fb15f8f71f7ffd4b71e8b1cb8c379b",
   "branch": "main",
-  "data_commit": "2026-12-09T16:21:17-03:00",
+  "data_commit": "2026-12-09T16:45:07-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "56290a1",
+    "data": "2026-12-09",
+    "assunto": "feat(ponto): liga a aba de espelhos de ponto assinados (resgate #1273, origem #1011) (#1324)"
+   },
+   {
+    "sha": "04e4b3f",
+    "data": "2026-12-09",
+    "assunto": "feat(medidas): integracao eSocial e teto do Art. 474 na medida disciplinar (resgate #1301) (#1323)"
+   },
+   {
+    "sha": "4e2c530",
+    "data": "2026-12-09",
+    "assunto": "feat(esocial): card de pendencias reais substitui o mock de insights (resgate #1299) (#1322)"
+   },
    {
     "sha": "b958570",
     "data": "2026-12-09",
@@ -116,36 +131,21 @@
     "sha": "4ec5305",
     "data": "2026-12-09",
     "assunto": "fix(ponto): trava de concorrência na aprovação de ajuste (etapa 156) (#1252)"
-   },
-   {
-    "sha": "34cc176",
-    "data": "2026-12-09",
-    "assunto": "fix(despesas): so despesa aprovada pode ser marcada como paga (etapa 157) (#1253)"
-   },
-   {
-    "sha": "2793a9f",
-    "data": "2026-12-09",
-    "assunto": "docs(qa): progresso reflete as etapas ja concluidas na main (030, 031, 048, 247, 274, 313) (#1254)"
-   },
-   {
-    "sha": "e73610a",
-    "data": "2026-12-09",
-    "assunto": "fix(beneficios): inativar com adesoes volta a avisar quantos colaboradores recebem (#1250)"
    }
   ],
-  "arquivos_mudados_7d": 1495,
+  "arquivos_mudados_7d": 1511,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 475
+    "mudancas": 478
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 161
+    "mudancas": 162
    },
    {
     "pasta": "src/hooks/__tests__",
-    "mudancas": 135
+    "mudancas": 136
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 103
+    "mudancas": 105
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 71
+    "mudancas": 72
    },
    {
     "pasta": "src/components/layout",
@@ -215,22 +215,26 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
-   },
-   {
-    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
-    "mudancas": 12
+    "mudancas": 15
    },
    {
     "arquivo": "src/pages/PontoPage.tsx",
-    "mudancas": 12
+    "mudancas": 13
    },
    {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 11
    },
    {
+    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 11
    },
    {
@@ -243,10 +247,6 @@
    },
    {
     "arquivo": "scripts/canonical-invariants.sql",
-    "mudancas": 10
-   },
-   {
-    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 10
    },
    {
@@ -268,10 +268,6 @@
    {
     "arquivo": "supabase/config.toml",
     "mudancas": 8
-   },
-   {
-    "arquivo": "inventario/estado/rotas.json",
-    "mudancas": 7
    },
    {
     "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
@@ -296,6 +292,10 @@
    {
     "arquivo": "supabase/functions/calcular-folha/index.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5045,
-  "arquivos_codigo": 2902,
-  "linhas_codigo": 560570,
+  "arquivos_total": 5059,
+  "arquivos_codigo": 2916,
+  "linhas_codigo": 563302,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
   "itens_menu": 105,
-  "modulos": 96,
-  "componentes": 757,
-  "hooks": 143,
+  "modulos": 97,
+  "componentes": 761,
+  "hooks": 145,
   "edge_functions": 73,
   "tabelas": 441,
   "migrations": 1381,
   "cron_jobs": 43,
-  "testes": 1108,
+  "testes": 1114,
   "workflows": 21,
   "scripts": 299,
   "docs_md": 444
@@ -1295,8 +1295,8 @@
    "linhas": 2739
   },
   "src/components": {
-   "arquivos": 1301,
-   "linhas": 251171
+   "arquivos": 1309,
+   "linhas": 252725
   },
   "src/constants": {
    "arquivos": 7,
@@ -1311,12 +1311,12 @@
    "linhas": 176
   },
   "src/hooks": {
-   "arquivos": 234,
-   "linhas": 27003
+   "arquivos": 237,
+   "linhas": 27579
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 27708
+   "linhas": 27711
   },
   "src/lib": {
    "arquivos": 43,
@@ -1332,19 +1332,19 @@
   },
   "src/pages": {
    "arquivos": 173,
-   "linhas": 58956
+   "linhas": 58994
   },
   "src/providers": {
    "arquivos": 6,
    "linhas": 152
   },
   "src/schemas": {
-   "arquivos": 38,
-   "linhas": 9314
+   "arquivos": 39,
+   "linhas": 9570
   },
   "src/services": {
-   "arquivos": 236,
-   "linhas": 49543
+   "arquivos": 238,
+   "linhas": 49815
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1360,7 +1360,7 @@
   },
   "src/types": {
    "arquivos": 14,
-   "linhas": 994
+   "linhas": 1023
   },
   "src/utils": {
    "arquivos": 95,
@@ -1376,7 +1376,7 @@
   },
   "supabase/functions": {
    "arquivos": 304,
-   "linhas": 38012
+   "linhas": 38016
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1410,11 +1410,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 26226
+   "linhas": 26229
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4391
+   "linhas": 4392
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1510,7 +1510,7 @@
   }
  ],
  "qualidade": {
-  "any": 287,
+  "any": 288,
   "console_log": 701,
   "ts_ignore": 1,
   "eslint_disable": 4,
@@ -1825,7 +1825,6 @@
    "periodos_aquisitivos",
    "pix_itens",
    "pix_lotes",
-   "ponto_espelhos_assinados",
    "profiles",
    "prorrogacoes_afastamento",
    "provisao_auditoria",
@@ -1848,6 +1847,7 @@
    "aplicar_medida_folha_ponto",
    "complete_admission_esocial_event",
    "drenar_fila_limpeza_lgpd",
+   "enfileirar_esocial_medida_disciplinar",
    "fail_admission_esocial_event"
   ],
   "componentes_orfaos": [

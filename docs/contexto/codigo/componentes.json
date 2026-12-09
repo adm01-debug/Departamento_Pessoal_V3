@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 757,
+ "total": 761,
  "orfaos": 22,
  "nomes_duplicados": {
   "AlertasRHWidget": [
@@ -3899,6 +3899,22 @@
    "orfao": false
   },
   {
+   "arquivo": "src/components/esocial/ESocialPendenciasCard.tsx",
+   "exports": [
+    "ESocialPendenciasCard"
+   ],
+   "export_default": null,
+   "linhas": 152,
+   "dominio": "components/esocial",
+   "hooks_locais": [
+    "useESocialPendencias"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/components/esocial/ESocialTimeline.tsx",
    "exports": [
     "ESocialTimeline"
@@ -5370,7 +5386,7 @@
     "MedidaEditarDialog"
    ],
    "export_default": null,
-   "linhas": 60,
+   "linhas": 68,
    "dominio": "components/medidas-disciplinares",
    "hooks_locais": [
     "useAtualizarMedidaDisciplinar"
@@ -5386,12 +5402,45 @@
     "MedidaFormFields"
    ],
    "export_default": null,
-   "linhas": 245,
+   "linhas": 258,
    "dominio": "components/medidas-disciplinares",
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
    "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+   "exports": [
+    "MedidaIntegracoesCard"
+   ],
+   "export_default": null,
+   "linhas": 352,
+   "dominio": "components/medidas-disciplinares",
+   "hooks_locais": [
+    "useEnfileirarEventoESocial",
+    "useIntegrarFolhaPonto",
+    "useMedidaEventoESocial",
+    "useMedidaIntegracoes"
+   ],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/medidas-disciplinares/MedidaIntegracoesDialog.tsx",
+   "exports": [
+    "MedidaIntegracoesDialog"
+   ],
+   "export_default": null,
+   "linhas": 38,
+   "dominio": "components/medidas-disciplinares",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
    "orfao": false
   },
   {
@@ -5414,7 +5463,7 @@
     "MedidasKanban"
    ],
    "export_default": null,
-   "linhas": 325,
+   "linhas": 334,
    "dominio": "components/medidas-disciplinares",
    "hooks_locais": [
     "useEmpresas"
@@ -5444,7 +5493,7 @@
     "MedidasTable"
    ],
    "export_default": null,
-   "linhas": 437,
+   "linhas": 458,
    "dominio": "components/medidas-disciplinares",
    "hooks_locais": [],
    "tabelas": [],
@@ -6029,7 +6078,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 1,
+   "usado_por": 2,
    "orfao": false
   },
   {
@@ -6253,6 +6302,20 @@
    ],
    "export_default": null,
    "linhas": 147,
+   "dominio": "components/ponto",
+   "hooks_locais": [],
+   "tabelas": [],
+   "edges": [],
+   "usado_por": 1,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/components/ponto/EspelhosAssinadosPanel.tsx",
+   "exports": [
+    "EspelhosAssinadosPanel"
+   ],
+   "export_default": null,
+   "linhas": 349,
    "dominio": "components/ponto",
    "hooks_locais": [],
    "tabelas": [],
@@ -8988,7 +9051,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 12,
+   "usado_por": 13,
    "orfao": false
   },
   {
@@ -9067,7 +9130,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 263,
+   "usado_por": 266,
    "orfao": false
   },
   {
@@ -9082,7 +9145,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 445,
+   "usado_por": 447,
    "orfao": false
   },
   {
@@ -9117,7 +9180,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 321,
+   "usado_por": 324,
    "orfao": false
   },
   {
@@ -9366,7 +9429,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 183,
+   "usado_por": 185,
    "orfao": false
   },
   {
@@ -9439,7 +9502,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 21,
+   "usado_por": 22,
    "orfao": false
   },
   {
@@ -9537,7 +9600,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 185,
+   "usado_por": 186,
    "orfao": false
   },
   {
@@ -9746,7 +9809,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 159,
+   "usado_por": 160,
    "orfao": false
   },
   {
@@ -9850,7 +9913,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 37,
+   "usado_por": 38,
    "orfao": false
   },
   {
@@ -9910,7 +9973,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 137,
+   "usado_por": 138,
    "orfao": false
   },
   {
@@ -9988,7 +10051,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 133,
+   "usado_por": 134,
    "orfao": false
   },
   {
@@ -10020,7 +10083,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 62,
+   "usado_por": 63,
    "orfao": false
   },
   {
@@ -11264,7 +11327,7 @@
     "ESocialPage"
    ],
    "export_default": "ESocialPage",
-   "linhas": 801,
+   "linhas": 805,
    "dominio": "pages",
    "hooks_locais": [
     "useESocial",
@@ -11642,7 +11705,7 @@
     "MedidasDisciplinaresPage"
    ],
    "export_default": "MedidasDisciplinaresPage",
-   "linhas": 303,
+   "linhas": 324,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",
@@ -11925,7 +11988,7 @@
     "PontoPage"
    ],
    "export_default": "PontoPage",
-   "linhas": 834,
+   "linhas": 846,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

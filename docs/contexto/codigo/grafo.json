@@ -1,12 +1,12 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "nos": 1796,
- "arestas": 8028,
+ "nos": 1804,
+ "arestas": 8075,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
-   "importado_por": 446
+   "importado_por": 448
   },
   {
    "arquivo": "src/lib/utils.ts",
@@ -14,15 +14,15 @@
   },
   {
    "arquivo": "src/components/ui/card.tsx",
-   "importado_por": 321
+   "importado_por": 324
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 309
+   "importado_por": 311
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
-   "importado_por": 263
+   "importado_por": 266
   },
   {
    "arquivo": "src/components/ui/input.tsx",
@@ -30,31 +30,31 @@
   },
   {
    "arquivo": "src/components/ui/label.tsx",
-   "importado_por": 185
+   "importado_por": 186
   },
   {
    "arquivo": "src/components/ui/dialog.tsx",
-   "importado_por": 183
+   "importado_por": 185
   },
   {
    "arquivo": "src/utils/safeError.ts",
-   "importado_por": 170
+   "importado_por": 172
   },
   {
    "arquivo": "src/components/ui/select.tsx",
-   "importado_por": 160
+   "importado_por": 161
   },
   {
    "arquivo": "src/hooks/useEmpresas.ts",
-   "importado_por": 148
+   "importado_por": 149
   },
   {
    "arquivo": "src/components/ui/spinner.tsx",
-   "importado_por": 137
+   "importado_por": 138
   },
   {
    "arquivo": "src/components/ui/table.tsx",
-   "importado_por": 133
+   "importado_por": 134
   },
   {
    "arquivo": "src/schemas/validate.ts",
@@ -62,14 +62,14 @@
   },
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "importado_por": 109
-  },
-  {
-   "arquivo": "src/integrations/supabase/database.types.ts",
-   "importado_por": 96
+   "importado_por": 110
   },
   {
    "arquivo": "src/utils/dateLocal.ts",
+   "importado_por": 97
+  },
+  {
+   "arquivo": "src/integrations/supabase/database.types.ts",
    "importado_por": 96
   },
   {
@@ -102,7 +102,7 @@
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",
-   "importado_por": 62
+   "importado_por": 63
   },
   {
    "arquivo": "supabase/functions/_shared/csrf.ts",
@@ -113,11 +113,11 @@
    "importado_por": 59
   },
   {
-   "arquivo": "src/components/ui/tabs.tsx",
-   "importado_por": 55
+   "arquivo": "src/utils/format.ts",
+   "importado_por": 56
   },
   {
-   "arquivo": "src/utils/format.ts",
+   "arquivo": "src/components/ui/tabs.tsx",
    "importado_por": 55
   },
   {
@@ -162,7 +162,7 @@
   },
   {
    "arquivo": "src/components/ui/skeleton.tsx",
-   "importado_por": 37
+   "importado_por": 38
   }
  ],
  "ciclos": {
@@ -312,7 +312,7 @@
   {
    "modulo": "integrations/supabase",
    "depende_de": 3,
-   "importado_por": 47
+   "importado_por": 48
   },
   {
    "modulo": "lib",
@@ -326,8 +326,13 @@
   },
   {
    "modulo": "schemas",
-   "depende_de": 5,
-   "importado_por": 16
+   "depende_de": 6,
+   "importado_por": 17
+  },
+  {
+   "modulo": "types",
+   "depende_de": 1,
+   "importado_por": 18
   },
   {
    "modulo": "contexts",
@@ -335,22 +340,17 @@
    "importado_por": 13
   },
   {
-   "modulo": "types",
-   "depende_de": 1,
-   "importado_por": 17
-  },
-  {
    "modulo": "components/avaliacao",
    "depende_de": 7,
    "importado_por": 10
   },
   {
-   "modulo": "components/admissoes",
-   "depende_de": 12,
+   "modulo": "components/ponto",
+   "depende_de": 13,
    "importado_por": 3
   },
   {
-   "modulo": "components/ponto",
+   "modulo": "components/admissoes",
    "depende_de": 12,
    "importado_por": 3
   },

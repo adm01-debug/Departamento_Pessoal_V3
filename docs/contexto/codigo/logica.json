@@ -1,15 +1,15 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 228,
+ "total": 230,
  "por_camada": {
   "contexts": 1,
   "integrations": 7,
   "lib": 26,
   "providers": 1,
   "python": 5,
-  "schemas": 26,
-  "services": 113,
+  "schemas": 27,
+  "services": 114,
   "utils": 48,
   "validators": 1
  },
@@ -354,7 +354,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 276,
+   "usado_por": 278,
    "usado_por_modulos": [
     "components",
     "components/admin",
@@ -392,6 +392,7 @@
     "pages",
     "services",
     "services/folha",
+    "services/ponto",
     "services/relogio",
     "services/seguranca",
     "services/sst",
@@ -510,7 +511,7 @@
     "TablesUpdate"
    ],
    "export_default": null,
-   "linhas": 26226,
+   "linhas": 26229,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -519,7 +520,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 96,
+   "usado_por": 97,
    "usado_por_modulos": [
     "components/admin",
     "components/admissoes",
@@ -539,6 +540,7 @@
     "pages",
     "services",
     "services/folha",
+    "services/ponto",
     "services/relogio",
     "services/seguranca",
     "services/sst",
@@ -1989,6 +1991,53 @@
    "orfao": false
   },
   {
+   "arquivo": "src/schemas/medidasIntegracao.ts",
+   "camada": "schemas",
+   "exports": [
+    "CITACAO_ART_474",
+    "DIAS_SUSPENSAO_MAX",
+    "DecisaoIntegracao",
+    "IntegracoesDaMedida",
+    "MOTIVO_SEM_PAPEL_ESOCIAL",
+    "MOTIVO_SEM_PAPEL_FOLHA",
+    "MedidaParaIntegracao",
+    "STATUS_INTEGRAVEL",
+    "TIPOS_COM_INTEGRACAO_FOLHA",
+    "TIPOS_EVENTO_ESOCIAL_MEDIDA",
+    "derivarIntegracoes",
+    "desligamentoRegistrado",
+    "detalheTexto",
+    "diasSuspensao",
+    "excedeTetoSuspensao",
+    "lerResultadoEnfileiramento",
+    "mensagemEnfileiramento",
+    "mensagemErroEvento",
+    "motivoRecusaDiasSuspensao",
+    "podeEnfileirarESocial",
+    "podeIntegrarFolhaPonto",
+    "tipoEventoESocial"
+   ],
+   "export_default": null,
+   "linhas": 255,
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 7,
+   "usado_por_modulos": [
+    "components/medidas-disciplinares",
+    "hooks",
+    "pages",
+    "services"
+   ],
+   "coberto_por_testes": 1,
+   "orfao": false
+  },
+  {
    "arquivo": "src/schemas/ponto.ts",
    "camada": "schemas",
    "exports": [
@@ -2085,7 +2134,7 @@
     "TABLE_COLUMNS"
    ],
    "export_default": null,
-   "linhas": 4391,
+   "linhas": 4392,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -4246,8 +4295,9 @@
     "medidasDisciplinaresService"
    ],
    "export_default": null,
-   "linhas": 248,
+   "linhas": 283,
    "tabelas": [
+    "esocial_eventos",
     "medidas_disciplinares",
     "medidas_disciplinares_contestacao_anexos",
     "medidas_disciplinares_integracao",
@@ -4255,6 +4305,7 @@
    ],
    "rpcs": [
     "aplicar_medida_folha_ponto",
+    "enfileirar_esocial_medida_disciplinar",
     "medida_aprovar",
     "medida_arquivar",
     "medida_contestar",
@@ -4271,7 +4322,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 3,
+   "usado_por": 4,
    "usado_por_modulos": [
     "components/medidas-disciplinares",
     "hooks",
@@ -4454,6 +4505,48 @@
     "components/sst",
     "pages",
     "services"
+   ],
+   "coberto_por_testes": 2,
+   "orfao": false
+  },
+  {
+   "arquivo": "src/services/ponto/espelhosAssinadosService.ts",
+   "camada": "services",
+   "exports": [
+    "ColaboradorEspelhoAssinado",
+    "EspelhoAssinado",
+    "EspelhoRevogacao",
+    "MOTIVO_REVOGACAO_MIN",
+    "SituacaoEspelho",
+    "VerificacaoEspelho",
+    "competenciaBr",
+    "listarColaboradoresAtivos",
+    "listarEspelhosAssinados",
+    "listarRevogacoes",
+    "revogarEspelho",
+    "situacaoDoEspelho",
+    "verificarEspelho"
+   ],
+   "export_default": null,
+   "linhas": 106,
+   "tabelas": [
+    "ponto_espelhos_assinados",
+    "ponto_espelhos_revogacoes",
+    "v_colaboradores_pii_projetada"
+   ],
+   "rpcs": [
+    "revogar_espelho_ponto",
+    "verificar_espelho_ponto"
+   ],
+   "edges": [],
+   "env": [],
+   "externos": [],
+   "zod_schemas": 0,
+   "flags": [],
+   "papeis": [],
+   "usado_por": 1,
+   "usado_por_modulos": [
+    "components/ponto"
    ],
    "coberto_por_testes": 2,
    "orfao": false
@@ -6254,7 +6347,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 84,
+   "usado_por": 85,
    "usado_por_modulos": [
     "components/admin",
     "components/admissoes",
@@ -6617,7 +6710,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 52,
+   "usado_por": 53,
    "usado_por_modulos": [
     "components/admissoes",
     "components/afastamentos",
@@ -6630,6 +6723,7 @@
     "components/folha",
     "components/horas-extras",
     "components/lgpd",
+    "components/medidas-disciplinares",
     "components/portal",
     "components/premiacoes",
     "components/recrutamento",
@@ -7235,7 +7329,7 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 169,
+   "usado_por": 171,
    "usado_por_modulos": [
     "components/admissoes",
     "components/avaliacao",

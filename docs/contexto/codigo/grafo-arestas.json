@@ -2689,6 +2689,11 @@
    "src/components/esocial/S2400CDP.tsx",
    "src/components/esocial/SSTEvents.tsx"
   ],
+  "src/components/esocial/ESocialPendenciasCard.tsx": [
+   "src/components/ui/card.tsx",
+   "src/components/ui/skeleton.tsx",
+   "src/hooks/useESocialPendencias.ts"
+  ],
   "src/components/esocial/ESocialTimeline.tsx": [
    "src/components/ui/card.tsx",
    "src/lib/utils.ts",
@@ -3530,6 +3535,7 @@
    "src/components/ui/button.tsx",
    "src/components/ui/dialog.tsx",
    "src/hooks/useNovasTabelas.ts",
+   "src/schemas/medidasIntegracao.ts",
    "src/types/medidasDisciplinares.ts"
   ],
   "src/components/medidas-disciplinares/MedidaFormFields.tsx": [
@@ -3540,7 +3546,24 @@
    "src/components/ui/input.tsx",
    "src/components/ui/label.tsx",
    "src/components/ui/select.tsx",
-   "src/components/ui/textarea.tsx"
+   "src/components/ui/textarea.tsx",
+   "src/schemas/medidasIntegracao.ts"
+  ],
+  "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx": [
+   "src/components/ui/alert.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/hooks/useMedidaIntegracoes.ts",
+   "src/schemas/medidasIntegracao.ts",
+   "src/types/medidasDisciplinares.ts",
+   "src/utils/format.ts"
+  ],
+  "src/components/medidas-disciplinares/MedidaIntegracoesDialog.tsx": [
+   "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/types/medidasDisciplinares.ts"
   ],
   "src/components/medidas-disciplinares/MedidaWorkflowTimeline.tsx": [
    "src/components/ui/badge.tsx",
@@ -3567,6 +3590,7 @@
    "src/components/ui/textarea.tsx",
    "src/hooks/useEmpresas.ts",
    "src/lib/utils.ts",
+   "src/schemas/medidasIntegracao.ts",
    "src/services/medidasDisciplinaresService.ts",
    "src/types/medidasDisciplinares.ts"
   ],
@@ -3591,6 +3615,8 @@
    "src/components/medidas-disciplinares/MedidaContestacaoDialog.tsx",
    "src/components/medidas-disciplinares/MedidaEditarDialog.tsx",
    "src/components/medidas-disciplinares/MedidaFormFields.tsx",
+   "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+   "src/components/medidas-disciplinares/MedidaIntegracoesDialog.tsx",
    "src/components/medidas-disciplinares/MedidaWorkflowTimeline.tsx",
    "src/components/medidas-disciplinares/MedidasGravityScale.tsx",
    "src/components/medidas-disciplinares/MedidasKPIs.tsx",
@@ -3969,6 +3995,21 @@
    "src/components/ui/select.tsx",
    "src/components/ui/spinner.tsx",
    "src/services/turnoService.ts",
+   "src/utils/safeError.ts"
+  ],
+  "src/components/ponto/EspelhosAssinadosPanel.tsx": [
+   "src/components/ponto/AssinarEspelhoDialog.tsx",
+   "src/components/ui/badge.tsx",
+   "src/components/ui/button.tsx",
+   "src/components/ui/card.tsx",
+   "src/components/ui/dialog.tsx",
+   "src/components/ui/estado-erro-consulta.tsx",
+   "src/components/ui/label.tsx",
+   "src/components/ui/select.tsx",
+   "src/components/ui/spinner.tsx",
+   "src/components/ui/table.tsx",
+   "src/components/ui/textarea.tsx",
+   "src/services/ponto/espelhosAssinadosService.ts",
    "src/utils/safeError.ts"
   ],
   "src/components/ponto/EspelhosPapelPanel.tsx": [
@@ -6350,6 +6391,11 @@
    "src/hooks/useServerValidation.ts",
    "src/services/esocialService.ts"
   ],
+  "src/hooks/useESocialPendencias.ts": [
+   "src/hooks/useEmpresas.ts",
+   "src/integrations/supabase/client.ts",
+   "src/utils/dateLocal.ts"
+  ],
   "src/hooks/useEmpresaTabSync.ts": [
    "src/hooks/useEmpresas.ts"
   ],
@@ -6485,6 +6531,12 @@
   ],
   "src/hooks/useMediaQuery.ts": [
    "src/hooks/useMountEffects.ts"
+  ],
+  "src/hooks/useMedidaIntegracoes.ts": [
+   "src/schemas/medidasIntegracao.ts",
+   "src/services/medidasDisciplinaresService.ts",
+   "src/types/medidasDisciplinares.ts",
+   "src/utils/safeError.ts"
   ],
   "src/hooks/useNavigationGuard.tsx": [
    "src/components/ui/alert-dialog.tsx"
@@ -7728,6 +7780,7 @@
    "src/components/esocial/ESocialAuditDialog.tsx",
    "src/components/esocial/ESocialComplianceScore.tsx",
    "src/components/esocial/ESocialConciliacao.tsx",
+   "src/components/esocial/ESocialPendenciasCard.tsx",
    "src/components/esocial/ESocialTimeline.tsx",
    "src/components/esocial/tabs.tsx",
    "src/components/layout/index.ts",
@@ -8170,6 +8223,7 @@
    "src/components/ui/tabs.tsx",
    "src/hooks/index.ts",
    "src/integrations/supabase/client.ts",
+   "src/schemas/medidasIntegracao.ts",
    "src/services/index.ts",
    "src/types/medidasDisciplinares.ts",
    "src/utils/safeError.ts",
@@ -8434,6 +8488,7 @@
    "src/components/ponto/ArquivosFiscaisPanel.tsx",
    "src/components/ponto/AssinarEspelhoDialog.tsx",
    "src/components/ponto/AuditoriaPonto.tsx",
+   "src/components/ponto/EspelhosAssinadosPanel.tsx",
    "src/components/ponto/EspelhosPapelPanel.tsx",
    "src/components/ponto/GerarAEJDialog.tsx",
    "src/components/ponto/GerarAFDDialog.tsx",
@@ -9044,6 +9099,9 @@
    "src/schemas/referencias.ts",
    "src/schemas/workflowsPremiacoesCnab.ts"
   ],
+  "src/schemas/medidasIntegracao.ts": [
+   "src/types/medidasDisciplinares.ts"
+  ],
   "src/schemas/recrutamento.ts": [
    "src/schemas/common.ts"
   ],
@@ -9439,6 +9497,7 @@
   ],
   "src/services/medidasDisciplinaresService.ts": [
    "src/integrations/supabase/client.ts",
+   "src/schemas/medidasIntegracao.ts",
    "src/schemas/validate.ts",
    "src/types/medidasDisciplinares.ts",
    "src/utils/hashSeguro.ts",
@@ -9466,6 +9525,10 @@
   ],
   "src/services/piiAccessLogService.ts": [
    "src/integrations/supabase/client.base.ts"
+  ],
+  "src/services/ponto/espelhosAssinadosService.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/integrations/supabase/types.ts"
   ],
   "src/services/pontoAbertoService.ts": [
    "src/integrations/supabase/client.ts"

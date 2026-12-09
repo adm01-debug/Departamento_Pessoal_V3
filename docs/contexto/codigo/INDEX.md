@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b95857099b2b309b433bc2de75dd388282d7a316` (2026-12-09T16:21:17-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `56290a11e5fb15f8f71f7ffd4b71e8b1cb8c379b` (2026-12-09T16:45:07-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2593), SQL (1458), Markdown (444), JavaScript (302), JSON (64), Shell (63), YAML (56), Python (8)
+- linguagens: TypeScript (2607), SQL (1458), Markdown (444), JavaScript (302), JSON (64), Shell (63), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,31 +34,31 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5045 |
-| arquivos_codigo | 2902 |
-| linhas_codigo | 560570 |
+| arquivos_total | 5059 |
+| arquivos_codigo | 2916 |
+| linhas_codigo | 563302 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
 | itens_menu | 105 |
-| modulos | 96 |
-| componentes | 757 |
-| hooks | 143 |
+| modulos | 97 |
+| componentes | 761 |
+| hooks | 145 |
 | edge_functions | 73 |
 | tabelas | 441 |
 | migrations | 1381 |
 | cron_jobs | 43 |
-| testes | 1108 |
+| testes | 1114 |
 | workflows | 21 |
 | scripts | 299 |
 | docs_md | 444 |
 
 ## Onde ficam as coisas
 - telas: src/pages (112), src/components (1)
-- componentes: src/components (636), src/pages (113), src/contexts (3)
-- hooks: src/hooks (119), src/components (13), src/contexts (4)
-- servicos_logica: src/services (113), src/utils (48), src/lib (26)
-- testes: co-localizado (__tests__) (909), co-localizado (*.test) (133), e2e/ (37)
+- componentes: src/components (640), src/pages (113), src/contexts (3)
+- hooks: src/hooks (121), src/components (13), src/contexts (4)
+- servicos_logica: src/services (114), src/utils (48), src/schemas (27)
+- testes: co-localizado (__tests__) (915), co-localizado (*.test) (133), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
@@ -82,35 +82,35 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/descontos | 0 | 0 | 9 | 1 | 1 | 2 |
 | components/desligamentos | 0 | 0 | 19 | 4 | 3 | 9 |
 | components/epis | 0 | 0 | 5 | 0 | 0 | 0 |
-| components/esocial | 0 | 0 | 21 | 2 | 4 | 9 |
+| components/esocial | 0 | 0 | 22 | 5 | 4 | 11 |
 | components/exames | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/ferias | 0 | 0 | 22 | 156 | 41 | 143 |
 | components/folha | 0 | 0 | 23 | 150 | 45 | 151 |
 | components/forms | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/horas-extras | 0 | 0 | 10 | 1 | 0 | 0 |
 | components/layout | 0 | 1 | 15 | 16 | 33 | 8 |
-| components/medidas-disciplinares | 0 | 0 | 13 | 146 | 41 | 138 |
+| components/medidas-disciplinares | 0 | 0 | 15 | 150 | 41 | 138 |
 | components/obrigacoes | 0 | 0 | 7 | 0 | 32 | 1 |
 | components/organograma | 0 | 0 | 10 | 2 | 2 | 4 |
 | components/pcs | 0 | 0 | 6 | 9 | 2 | 10 |
-| components/pesquisas | 0 | 0 | 8 | 7 | 36 | 88 |
-| components/ponto | 0 | 0 | 61 | 159 | 44 | 148 |
-| components/portal | 0 | 0 | 7 | 8 | 36 | 93 |
+| components/pesquisas | 0 | 0 | 8 | 7 | 36 | 89 |
+| components/ponto | 0 | 0 | 62 | 159 | 44 | 150 |
+| components/portal | 0 | 0 | 7 | 8 | 36 | 94 |
 | components/premiacoes | 0 | 0 | 24 | 148 | 41 | 143 |
 | components/recrutamento | 0 | 0 | 42 | 5 | 2 | 10 |
 | components/settings | 0 | 0 | 12 | 150 | 41 | 180 |
 | components/sst | 0 | 0 | 13 | 9 | 4 | 16 |
-| components/treinamentos | 0 | 0 | 47 | 1 | 35 | 88 |
+| components/treinamentos | 0 | 0 | 47 | 1 | 35 | 89 |
 | components/turnos | 0 | 0 | 22 | 152 | 41 | 139 |
 | components/ui | 0 | 0 | 83 | 19 | 4 | 7 |
 | components/workflows | 0 | 0 | 5 | 0 | 0 | 0 |
-| hooks | 0 | 0 | 115 | 230 | 45 | 175 |
+| hooks | 0 | 0 | 117 | 235 | 45 | 175 |
 | hooks/ferias | 0 | 0 | 6 | 11 | 2 | 9 |
 | integrations/supabase | 0 | 0 | 6 | 0 | 1 | 1 |
 | lib | 0 | 0 | 26 | 3 | 1 | 1 |
 | mocks | 0 | 0 | 23 | 0 | 0 | 0 |
-| pages | 104 | 116 | 118 | 245 | 57 | 292 |
-| schemas | 0 | 0 | 20 | 0 | 1 | 1 |
+| pages | 104 | 116 | 118 | 250 | 57 | 294 |
+| schemas | 0 | 0 | 21 | 0 | 1 | 1 |
 | schemas/esocial | 0 | 0 | 6 | 0 | 0 | 0 |
 | services | 0 | 0 | 87 | 0 | 46 | 205 |
 | services/__tests__ | 0 | 3 | 0 | 0 | 0 | 0 |
@@ -405,8 +405,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - edges_chamadas_sem_pasta: 0
 - tabelas_sem_rls: 15 — ex.: cbo, cnae, config_retencao
 - tabelas_usadas_sem_definicao: 0
-- tabelas_com_drift_migration_vs_types: 83 — ex.: admissao_tokens, admissoes, afastamentos
-- rpcs_sem_definicao: 4 — ex.: aplicar_medida_folha_ponto, complete_admission_esocial_event, drenar_fila_limpeza_lgpd
+- tabelas_com_drift_migration_vs_types: 82 — ex.: admissao_tokens, admissoes, afastamentos
+- rpcs_sem_definicao: 5 — ex.: aplicar_medida_folha_ponto, complete_admission_esocial_event, drenar_fila_limpeza_lgpd
 - componentes_orfaos: 22 — ex.: src/components/admissoes/ChipFiltroAuditoria.tsx, src/components/animate-ui/components/animate/tabs.tsx, src/components/calculadoraRescisao/FormularioRescisao.tsx
 - componentes_com_nome_duplicado: 23 — ex.: AlertasRHWidget, CadastroIncompletoWidget, CamposCustomizadosTab
 - scripts_orfaos: 0
@@ -415,9 +415,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35117 nós · 79425 arestas · 3256 comunidades · grafo do commit `b9585709`
-- comunidades maiores: @tanstack/react-query (767), lucide-react (594), button.tsx (558), 20260831_corrected_public.sql (492), canonical_schema.sql (480), cn (443), ref_node_fs (412), vitest (342), contract.ts (297), App.tsx (257), ColaboradorDetalhesPage.tsx (212), react (185)
-- símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
+- 35225 nós · 79921 arestas · 3272 comunidades · grafo do commit `56290a11`
+- comunidades maiores: lucide-react (670), button.tsx (547), @tanstack/react-query (495), 20260831_corrected_public.sql (492), canonical_schema.sql (480), cn (472), useEmpresas (450), ref_node_fs (379), vitest (317), contract.ts (268), AuditoriaAdmissoesContent.tsx (233), react (226)
+- símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
@@ -425,15 +425,15 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/canonical-migrations.yml (26)
 - package.json (21)
 - package-lock.json (17)
-- src/integrations/supabase/types.ts (14)
-- docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (12)
-- src/pages/PontoPage.tsx (12)
+- src/integrations/supabase/types.ts (15)
+- src/pages/PontoPage.tsx (13)
 - .github/workflows/ci.yml (11)
+- docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (11)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
+- src/schemas/tableColumns.ts (11)
 - src/services/edgeFunctionsService.ts (11)
 - scripts/automation.config.json (10)
 - scripts/canonical-invariants.sql (10)
-- src/schemas/tableColumns.ts (10)
 - src/services/pontoOfflineService.ts (9)
 - supabase/functions/ingest-ponto-rep/index.ts (9)
 
@@ -691,6 +691,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-09 `56290a1` feat(ponto): liga a aba de espelhos de ponto assinados (resgate #1273, origem #1011) (#1324)
+- 2026-12-09 `04e4b3f` feat(medidas): integracao eSocial e teto do Art. 474 na medida disciplinar (resgate #1301) (#1323)
+- 2026-12-09 `4e2c530` feat(esocial): card de pendencias reais substitui o mock de insights (resgate #1299) (#1322)
 - 2026-12-09 `b958570` feat(push): edge webpush-key serve a chave publica VAPID (recupera #1203) (#1321)
 - 2026-12-09 `c424227` test(hooks): restaura cobertura do useLocalStorage (resgate da #1090) (#1320)
 - 2026-12-09 `b49c149` fix(infra): deploy de Edge Functions usa o PAT do projeto e valida antes de publicar (#1319)
@@ -703,9 +706,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `b181c58` fix(agendamentos): relatorio deixa de ser retentado para sempre (etapa 209) (#1311)
 - 2026-12-09 `9f6332b` refactor(ingest-ponto-rep): usa o paginar canonico de _shared (#1310)
 - 2026-12-09 `52b6352` fix(bitrix): sincronização exige empresa e nunca sincroniza tenant alheio (etapa 213) (#1309)
-- 2026-12-09 `0da7527` chore(docs): etapa 029 marcada com a evidência de produção (resgate #1231) (#1308)
-- 2026-12-09 `6392e6e` fix(folha): motores respeitam os flags de incidência da rubrica (etapas 129-131) (#1307)
-- 2026-12-09 `7c6fd1d` fix(ingest-ponto-rep): vincula em catálogo paginado (etapa 243) (#1306)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

@@ -1768,6 +1768,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -1859,7 +1860,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 289
+   "arquivos_puxados": 290
   },
   {
    "protegida": true,
@@ -2262,6 +2263,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -2340,7 +2342,7 @@
    "papeis": [
     "user"
    ],
-   "arquivos_puxados": 163
+   "arquivos_puxados": 164
   },
   {
    "protegida": true,
@@ -3163,6 +3165,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -3258,7 +3261,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 343
+   "arquivos_puxados": 344
   },
   {
    "protegida": true,
@@ -3969,6 +3972,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -4061,7 +4065,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 274
+   "arquivos_puxados": 275
   },
   {
    "protegida": true,
@@ -4170,6 +4174,7 @@
     "epis",
     "epis_entregas",
     "escalas_trabalho",
+    "esocial_eventos",
     "esocial_lotes",
     "eventos_variaveis",
     "faltas",
@@ -4268,6 +4273,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "finalizar_feedback",
     "get_audit_trail",
@@ -4350,7 +4356,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 189
+   "arquivos_puxados": 190
   },
   {
    "protegida": true,
@@ -5272,6 +5278,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -5361,7 +5368,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 236
+   "arquivos_puxados": 237
   },
   {
    "protegida": true,
@@ -6153,6 +6160,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -6242,7 +6250,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 238
+   "arquivos_puxados": 239
   },
   {
    "protegida": false,
@@ -7011,6 +7019,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -7103,7 +7112,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 376
+   "arquivos_puxados": 377
   },
   {
    "protegida": true,
@@ -7605,6 +7614,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -7695,7 +7705,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 251
+   "arquivos_puxados": 252
   },
   {
    "protegida": true,
@@ -8197,6 +8207,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -8287,7 +8298,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 251
+   "arquivos_puxados": 252
   },
   {
    "protegida": true,
@@ -8784,6 +8795,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -8874,7 +8886,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 241
+   "arquivos_puxados": 242
   },
   {
    "protegida": true,
@@ -9422,6 +9434,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -9514,7 +9527,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 272
+   "arquivos_puxados": 273
   },
   {
    "protegida": true,
@@ -9691,6 +9704,7 @@
     "epis",
     "epis_entregas",
     "escalas_trabalho",
+    "esocial_eventos",
     "faltas",
     "feedbacks_360",
     "feedbacks_360_aprovacoes_gestor",
@@ -9755,6 +9769,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "finalizar_feedback",
     "get_audit_trail",
@@ -9837,7 +9852,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 166
+   "arquivos_puxados": 167
   },
   {
    "protegida": true,
@@ -10337,6 +10352,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -10426,7 +10442,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 240
+   "arquivos_puxados": 241
   },
   {
    "protegida": false,
@@ -11067,6 +11083,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -11157,7 +11174,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 238
+   "arquivos_puxados": 239
   },
   {
    "protegida": true,
@@ -11657,6 +11674,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -11747,7 +11765,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 244
+   "arquivos_puxados": 245
   },
   {
    "protegida": true,
@@ -12810,6 +12828,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -12899,7 +12918,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 250
+   "arquivos_puxados": 251
   },
   {
    "protegida": true,
@@ -13577,6 +13596,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -13666,7 +13686,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 241
+   "arquivos_puxados": 242
   },
   {
    "protegida": true,
@@ -13769,6 +13789,7 @@
     "epis",
     "epis_entregas",
     "escalas_trabalho",
+    "esocial_eventos",
     "faltas",
     "feedbacks_360",
     "feedbacks_360_aprovacoes_gestor",
@@ -13833,6 +13854,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "finalizar_feedback",
     "get_audit_trail",
@@ -13915,7 +13937,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 175
+   "arquivos_puxados": 176
   },
   {
    "protegida": true,
@@ -14157,6 +14179,7 @@
     "epis",
     "epis_entregas",
     "escalas_trabalho",
+    "esocial_eventos",
     "faltas",
     "feedbacks_360",
     "feedbacks_360_aprovacoes_gestor",
@@ -14221,6 +14244,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "finalizar_feedback",
     "get_audit_trail",
@@ -14305,7 +14329,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 197
+   "arquivos_puxados": 198
   },
   {
    "protegida": true,
@@ -14409,6 +14433,7 @@
     "epis",
     "epis_entregas",
     "escalas_trabalho",
+    "esocial_eventos",
     "faltas",
     "feedbacks_360",
     "feedbacks_360_aprovacoes_gestor",
@@ -14473,6 +14498,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "finalizar_feedback",
     "get_audit_trail",
@@ -14557,7 +14583,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 197
+   "arquivos_puxados": 198
   },
   {
    "protegida": true,
@@ -15054,6 +15080,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -15143,7 +15170,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 246
+   "arquivos_puxados": 247
   },
   {
    "protegida": true,
@@ -15641,6 +15668,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -15730,7 +15758,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 238
+   "arquivos_puxados": 239
   },
   {
    "protegida": true,
@@ -15753,6 +15781,7 @@
     "useContext",
     "useDebounce",
     "useESocial",
+    "useESocialPendencias",
     "useEffect",
     "useEmpresa",
     "useEmpresaStore",
@@ -15784,6 +15813,7 @@
     "useBackGesture",
     "useDebounce",
     "useESocial",
+    "useESocialPendencias",
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
@@ -15800,6 +15830,8 @@
     "useTranslation"
    ],
    "tabelas": [
+    "afastamentos",
+    "asos",
     "certificados_digitais",
     "configuracoes_esocial",
     "empresas",
@@ -15881,7 +15913,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 135
+   "arquivos_puxados": 137
   },
   {
    "protegida": true,
@@ -16378,6 +16410,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -16467,7 +16500,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 246
+   "arquivos_puxados": 247
   },
   {
    "protegida": true,
@@ -16964,6 +16997,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -17053,7 +17087,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 240
+   "arquivos_puxados": 241
   },
   {
    "protegida": true,
@@ -17711,6 +17745,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -17804,7 +17839,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 285
+   "arquivos_puxados": 286
   },
   {
    "protegida": true,
@@ -17985,6 +18020,7 @@
     "epis",
     "epis_entregas",
     "escalas_trabalho",
+    "esocial_eventos",
     "faltas",
     "feedbacks_360",
     "feedbacks_360_aprovacoes_gestor",
@@ -18049,6 +18085,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "finalizar_feedback",
     "get_audit_trail",
@@ -18131,7 +18168,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 170
+   "arquivos_puxados": 171
   },
   {
    "protegida": true,
@@ -18825,6 +18862,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -18917,7 +18955,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 294
+   "arquivos_puxados": 295
   },
   {
    "protegida": true,
@@ -20093,6 +20131,7 @@
     "empresas",
     "epis",
     "epis_entregas",
+    "esocial_eventos",
     "faltas",
     "ferias",
     "jornadas",
@@ -20113,6 +20152,7 @@
    "rpcs": [
     "admin_associar_usuario_empresa",
     "aplicar_medida_folha_ponto",
+    "enfileirar_esocial_medida_disciplinar",
     "get_my_user_empresas",
     "get_security_alerts_summary",
     "get_user_roles",
@@ -20182,7 +20222,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 113
+   "arquivos_puxados": 114
   },
   {
    "protegida": true,
@@ -20683,6 +20723,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -20773,7 +20814,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 247
+   "arquivos_puxados": 248
   },
   {
    "protegida": true,
@@ -21464,6 +21505,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -21553,7 +21595,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 237
+   "arquivos_puxados": 238
   },
   {
    "protegida": true,
@@ -21646,6 +21688,7 @@
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
+    "useEnfileirarEventoESocial",
     "useEpis",
     "useEpisEntregas",
     "useEpisEntregasColaborador",
@@ -21678,11 +21721,14 @@
     "useHorasExtras",
     "useIdentidadesGenero",
     "useIncidentesColaborador",
+    "useIntegrarFolhaPonto",
     "useIsMobile",
     "useJornadaHorarios",
     "useLocaisTrabalho",
     "useLocation",
     "useMediaQuery",
+    "useMedidaEventoESocial",
+    "useMedidaIntegracoes",
     "useMedidasDisciplinares",
     "useMedidasDisciplinaresColaborador",
     "useMemo",
@@ -21816,6 +21862,7 @@
     "useEmpresa",
     "useEmpresaStore",
     "useEmpresas",
+    "useEnfileirarEventoESocial",
     "useEpis",
     "useEpisEntregas",
     "useEpisEntregasColaborador",
@@ -21848,10 +21895,13 @@
     "useHorasExtras",
     "useIdentidadesGenero",
     "useIncidentesColaborador",
+    "useIntegrarFolhaPonto",
     "useIsMobile",
     "useJornadaHorarios",
     "useLocaisTrabalho",
     "useMediaQuery",
+    "useMedidaEventoESocial",
+    "useMedidaIntegracoes",
     "useMedidasDisciplinares",
     "useMedidasDisciplinaresColaborador",
     "useMetasColaborador",
@@ -22053,6 +22103,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -22144,7 +22195,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 259
+   "arquivos_puxados": 263
   },
   {
    "protegida": true,
@@ -22645,6 +22696,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -22734,7 +22786,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 239
+   "arquivos_puxados": 240
   },
   {
    "protegida": true,
@@ -23374,6 +23426,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -23463,7 +23516,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 249
+   "arquivos_puxados": 250
   },
   {
    "protegida": true,
@@ -24397,6 +24450,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -24486,7 +24540,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 238
+   "arquivos_puxados": 239
   },
   {
    "protegida": true,
@@ -25124,6 +25178,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -25213,7 +25268,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 254
+   "arquivos_puxados": 255
   },
   {
    "protegida": true,
@@ -25744,6 +25799,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -25833,7 +25889,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 247
+   "arquivos_puxados": 248
   },
   {
    "protegida": true,
@@ -26305,7 +26361,9 @@
     "plano_contas",
     "planos_saude",
     "ponto_auditoria",
+    "ponto_espelhos_assinados",
     "ponto_espelhos_papel",
+    "ponto_espelhos_revogacoes",
     "pontos_abertos",
     "profiles",
     "prorrogacoes_afastamento",
@@ -26355,6 +26413,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -26382,6 +26441,7 @@
     "registrar_auditoria",
     "registrar_batida_ponto",
     "rejeitar_despesa",
+    "revogar_espelho_ponto",
     "rpc_colaboradores_rh",
     "set_own_default_empresa",
     "sugerir_proxima_medida",
@@ -26458,7 +26518,7 @@
     "tooltip",
     "user"
    ],
-   "arquivos_puxados": 330
+   "arquivos_puxados": 334
   },
   {
    "protegida": true,
@@ -26632,6 +26692,7 @@
     "epis",
     "epis_entregas",
     "escalas_trabalho",
+    "esocial_eventos",
     "faltas",
     "feedbacks_360",
     "feedbacks_360_aprovacoes_gestor",
@@ -26701,6 +26762,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "finalizar_feedback",
     "get_audit_trail",
@@ -26786,7 +26848,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 191
+   "arquivos_puxados": 192
   },
   {
    "protegida": true,
@@ -27299,6 +27361,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -27394,7 +27457,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 292
+   "arquivos_puxados": 293
   },
   {
    "protegida": true,
@@ -27891,6 +27954,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -27980,7 +28044,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 239
+   "arquivos_puxados": 240
   },
   {
    "protegida": true,
@@ -28218,6 +28282,7 @@
     "epis",
     "epis_entregas",
     "escalas_trabalho",
+    "esocial_eventos",
     "faltas",
     "feedbacks_360",
     "feedbacks_360_aprovacoes_gestor",
@@ -28283,6 +28348,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "finalizar_feedback",
     "get_audit_trail",
@@ -28365,7 +28431,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 169
+   "arquivos_puxados": 170
   },
   {
    "protegida": true,
@@ -28885,6 +28951,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -28977,7 +29044,7 @@
     "tabpanel",
     "user"
    ],
-   "arquivos_puxados": 304
+   "arquivos_puxados": 305
   },
   {
    "protegida": false,
@@ -29656,6 +29723,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -29745,7 +29813,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 240
+   "arquivos_puxados": 241
   },
   {
    "protegida": true,
@@ -30421,6 +30489,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -30510,7 +30579,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 247
+   "arquivos_puxados": 248
   },
   {
    "protegida": true,
@@ -31008,6 +31077,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -31097,7 +31167,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 237
+   "arquivos_puxados": 238
   },
   {
    "protegida": true,
@@ -31752,6 +31822,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -31841,7 +31912,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 239
+   "arquivos_puxados": 240
   },
   {
    "protegida": true,
@@ -32345,6 +32416,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -32442,7 +32514,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 312
+   "arquivos_puxados": 313
   },
   {
    "protegida": true,
@@ -32951,6 +33023,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -33043,7 +33116,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 276
+   "arquivos_puxados": 277
   },
   {
    "protegida": true,
@@ -33680,6 +33753,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -33769,7 +33843,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 239
+   "arquivos_puxados": 240
   },
   {
    "protegida": false,
@@ -34340,6 +34414,7 @@
     "criar_feedback_seguro",
     "decidir_aprovacao_gestor",
     "editar_feedback_seguro",
+    "enfileirar_esocial_medida_disciplinar",
     "enviar_avaliacao_ao_gestor",
     "fail_admission_esocial_event",
     "finalizar_feedback",
@@ -34430,7 +34505,7 @@
     "tablist",
     "user"
    ],
-   "arquivos_puxados": 247
+   "arquivos_puxados": 248
   }
  ],
  "rotas_http_backend": [

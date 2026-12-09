@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b95857099b2b309b433bc2de75dd388282d7a316",
+  "sha": "56290a11e5fb15f8f71f7ffd4b71e8b1cb8c379b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 19:43 UTC",
-  "files_total": 5061,
-  "code_files": 4358,
-  "code_lines": 643706
+  "generated_at": "2026-12-09 20:07 UTC",
+  "files_total": 5075,
+  "code_files": 4372,
+  "code_lines": 646435
  },
  "version": "1.3.2",
- "facts_hash": "bb3eea7d76ac5ef3",
+ "facts_hash": "111a41b2eb8752fa",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -392,8 +392,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1458,
-   ".ts": 1310,
-   ".tsx": 1283,
+   ".ts": 1316,
+   ".tsx": 1291,
    ".mjs": 275,
    ".js": 15,
    ".cjs": 12,
@@ -26822,6 +26822,13 @@
       "fk": "",
       "generated": "",
       "src": "supabase/rebaseline/20260831_corrected_public.sql"
+     },
+     {
+      "name": "revogado_em",
+      "type": "string | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -92785,6 +92792,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -92814,7 +92822,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 268
+    "deps_count": 269
    },
    {
     "path": "",
@@ -93029,6 +93037,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -93057,7 +93066,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 140
+    "deps_count": 141
    },
    {
     "path": "",
@@ -93281,6 +93290,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -93310,7 +93320,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 324
+    "deps_count": 325
    },
    {
     "path": "",
@@ -93502,6 +93512,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -93531,7 +93542,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 251
+    "deps_count": 252
    },
    {
     "path": "",
@@ -93613,6 +93624,7 @@
      "epis",
      "epis_entregas",
      "escalas_trabalho",
+     "esocial_eventos",
      "esocial_lotes",
      "eventos_variaveis",
      "faltas",
@@ -93716,6 +93728,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "finalizar_feedback",
      "get_audit_trail",
@@ -93744,7 +93757,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 177
+    "deps_count": 178
    },
    {
     "path": "",
@@ -93941,6 +93954,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -93970,7 +93984,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 212
+    "deps_count": 213
    },
    {
     "path": "",
@@ -94131,6 +94145,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -94160,7 +94175,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 206
+    "deps_count": 207
    },
    {
     "path": "",
@@ -94347,6 +94362,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -94376,7 +94392,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 208
+    "deps_count": 209
    },
    {
     "path": "",
@@ -94545,6 +94561,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -94574,7 +94591,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 329
+    "deps_count": 330
    },
    {
     "path": "",
@@ -94738,6 +94755,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -94767,7 +94785,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 234
+    "deps_count": 235
    },
    {
     "path": "",
@@ -94955,6 +94973,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -94984,7 +95003,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 211
+    "deps_count": 212
    },
    {
     "path": "",
@@ -95162,6 +95181,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -95227,6 +95247,7 @@
      "epis",
      "epis_entregas",
      "escalas_trabalho",
+     "esocial_eventos",
      "faltas",
      "feedbacks_360",
      "feedbacks_360_aprovacoes_gestor",
@@ -95296,6 +95317,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "finalizar_feedback",
      "get_audit_trail",
@@ -95324,7 +95346,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 154
+    "deps_count": 155
    },
    {
     "path": "",
@@ -95578,6 +95600,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -95607,7 +95630,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 220
+    "deps_count": 221
    },
    {
     "path": "",
@@ -95769,6 +95792,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -95798,7 +95822,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 220
+    "deps_count": 221
    },
    {
     "path": "",
@@ -96032,6 +96056,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -96061,7 +96086,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 223
+    "deps_count": 224
    },
    {
     "path": "",
@@ -96271,6 +96296,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -96300,7 +96326,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 224
+    "deps_count": 225
    },
    {
     "path": "",
@@ -96341,6 +96367,7 @@
      "epis",
      "epis_entregas",
      "escalas_trabalho",
+     "esocial_eventos",
      "faltas",
      "feedbacks_360",
      "feedbacks_360_aprovacoes_gestor",
@@ -96410,6 +96437,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "finalizar_feedback",
      "get_audit_trail",
@@ -96438,7 +96466,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 166
+    "deps_count": 167
    },
    {
     "path": "",
@@ -96600,6 +96628,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -96629,13 +96658,15 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 228
+    "deps_count": 229
    },
    {
     "path": "",
     "file": "src/pages/ESocialPage.tsx",
     "component": "ESocialPage",
     "tables_transitive": [
+     "afastamentos",
+     "asos",
      "certificados_digitais",
      "configuracoes_esocial",
      "empresas",
@@ -96669,7 +96700,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 119
+    "deps_count": 121
    },
    {
     "path": "",
@@ -96709,6 +96740,7 @@
      "epis",
      "epis_entregas",
      "escalas_trabalho",
+     "esocial_eventos",
      "faltas",
      "feedbacks_360",
      "feedbacks_360_aprovacoes_gestor",
@@ -96780,6 +96812,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "finalizar_feedback",
      "get_audit_trail",
@@ -96808,7 +96841,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 187
+    "deps_count": 188
    },
    {
     "path": "",
@@ -96994,6 +97027,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -97023,7 +97057,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 208
+    "deps_count": 209
    },
    {
     "path": "",
@@ -97185,6 +97219,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -97214,7 +97249,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 228
+    "deps_count": 229
    },
    {
     "path": "",
@@ -97376,6 +97411,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -97405,7 +97441,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 222
+    "deps_count": 223
    },
    {
     "path": "",
@@ -97478,6 +97514,7 @@
      "epis",
      "epis_entregas",
      "escalas_trabalho",
+     "esocial_eventos",
      "faltas",
      "feedbacks_360",
      "feedbacks_360_aprovacoes_gestor",
@@ -97556,6 +97593,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "finalizar_feedback",
      "get_audit_trail",
@@ -97587,7 +97625,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 247
+    "deps_count": 248
    },
    {
     "path": "",
@@ -97657,6 +97695,7 @@
      "epis",
      "epis_entregas",
      "escalas_trabalho",
+     "esocial_eventos",
      "faltas",
      "feedbacks_360",
      "feedbacks_360_aprovacoes_gestor",
@@ -97726,6 +97765,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "finalizar_feedback",
      "get_audit_trail",
@@ -97754,7 +97794,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 158
+    "deps_count": 159
    },
    {
     "path": "",
@@ -98184,6 +98224,7 @@
      "empresas",
      "epis",
      "epis_entregas",
+     "esocial_eventos",
      "faltas",
      "ferias",
      "jornadas",
@@ -98209,6 +98250,7 @@
     "rpc_transitive": [
      "admin_associar_usuario_empresa",
      "aplicar_medida_folha_ponto",
+     "enfileirar_esocial_medida_disciplinar",
      "get_my_user_empresas",
      "get_security_alerts_summary",
      "get_user_roles",
@@ -98225,7 +98267,7 @@
      "set_own_default_empresa",
      "sugerir_proxima_medida"
     ],
-    "deps_count": 101
+    "deps_count": 102
    },
    {
     "path": "",
@@ -98387,6 +98429,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -98416,7 +98459,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 232
+    "deps_count": 233
    },
    {
     "path": "",
@@ -98604,6 +98647,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -98633,7 +98677,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 207
+    "deps_count": 208
    },
    {
     "path": "",
@@ -98795,6 +98839,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -98825,7 +98870,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 241
+    "deps_count": 246
    },
    {
     "path": "",
@@ -98985,6 +99030,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -99014,7 +99060,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 221
+    "deps_count": 222
    },
    {
     "path": "",
@@ -99247,6 +99293,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -99276,7 +99323,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 223
+    "deps_count": 224
    },
    {
     "path": "",
@@ -99530,6 +99577,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -99559,7 +99607,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 222
+    "deps_count": 223
    },
    {
     "path": "",
@@ -99750,6 +99798,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -99779,7 +99828,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 231
+    "deps_count": 232
    },
    {
     "path": "",
@@ -100012,6 +100061,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -100041,7 +100091,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 218
+    "deps_count": 219
    },
    {
     "path": "",
@@ -100179,7 +100229,9 @@
      "plano_contas",
      "planos_saude",
      "ponto_auditoria",
+     "ponto_espelhos_assinados",
      "ponto_espelhos_papel",
+     "ponto_espelhos_revogacoes",
      "pontos_abertos",
      "profiles",
      "prorrogacoes_afastamento",
@@ -100235,6 +100287,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -100262,13 +100315,14 @@
      "registrar_auditoria",
      "registrar_batida_ponto",
      "rejeitar_despesa",
+     "revogar_espelho_ponto",
      "rpc_colaboradores_rh",
      "set_own_default_empresa",
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao",
      "verificar_espelho_ponto"
     ],
-    "deps_count": 316
+    "deps_count": 320
    },
    {
     "path": "",
@@ -100307,6 +100361,7 @@
      "epis",
      "epis_entregas",
      "escalas_trabalho",
+     "esocial_eventos",
      "faltas",
      "feedbacks_360",
      "feedbacks_360_aprovacoes_gestor",
@@ -100376,6 +100431,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "finalizar_feedback",
      "get_audit_trail",
@@ -100406,7 +100462,7 @@
      "validar_potencial_avaliacao",
      "vincular_colaborador_ao_usuario"
     ],
-    "deps_count": 177
+    "deps_count": 178
    },
    {
     "path": "",
@@ -100573,6 +100629,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -100602,7 +100659,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 264
+    "deps_count": 265
    },
    {
     "path": "",
@@ -100764,6 +100821,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -100793,7 +100851,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 209
+    "deps_count": 210
    },
    {
     "path": "",
@@ -100833,6 +100891,7 @@
      "epis",
      "epis_entregas",
      "escalas_trabalho",
+     "esocial_eventos",
      "faltas",
      "feedbacks_360",
      "feedbacks_360_aprovacoes_gestor",
@@ -100901,6 +100960,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "finalizar_feedback",
      "get_audit_trail",
@@ -100929,7 +100989,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 157
+    "deps_count": 158
    },
    {
     "path": "",
@@ -101097,6 +101157,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -101126,7 +101187,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 276
+    "deps_count": 277
    },
    {
     "path": "",
@@ -101321,6 +101382,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -101350,7 +101412,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 210
+    "deps_count": 211
    },
    {
     "path": "",
@@ -101619,6 +101681,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -101648,7 +101711,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 220
+    "deps_count": 221
    },
    {
     "path": "",
@@ -101810,6 +101873,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -101839,7 +101903,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 207
+    "deps_count": 208
    },
    {
     "path": "",
@@ -102000,6 +102064,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -102029,7 +102094,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 209
+    "deps_count": 210
    },
    {
     "path": "",
@@ -102191,6 +102256,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -102220,7 +102286,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 294
+    "deps_count": 295
    },
    {
     "path": "",
@@ -102356,6 +102422,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -102569,6 +102636,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -102598,7 +102666,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 209
+    "deps_count": 210
    },
    {
     "path": "",
@@ -102798,6 +102866,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "fail_admission_esocial_event",
      "finalizar_feedback",
@@ -102827,7 +102896,7 @@
      "sugerir_proxima_medida",
      "validar_potencial_avaliacao"
     ],
-    "deps_count": 222
+    "deps_count": 223
    },
    {
     "path": "",
@@ -102882,6 +102951,7 @@
      "epis",
      "epis_entregas",
      "escalas_trabalho",
+     "esocial_eventos",
      "etnias",
      "faltas",
      "feedbacks_360",
@@ -102970,6 +103040,7 @@
      "criar_feedback_seguro",
      "decidir_aprovacao_gestor",
      "editar_feedback_seguro",
+     "enfileirar_esocial_medida_disciplinar",
      "enviar_avaliacao_ao_gestor",
      "finalizar_feedback",
      "get_audit_trail",
@@ -106299,7 +106370,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1301,
+  "components_count": 1309,
   "hooks": [
    {
     "name": "useContacts",
@@ -106766,6 +106837,10 @@
     "file": "src/hooks/useESocial.ts"
    },
    {
+    "name": "useESocialPendencias",
+    "file": "src/hooks/useESocialPendencias.ts"
+   },
+   {
     "name": "useEmpresaTabSync",
     "file": "src/hooks/useEmpresaTabSync.ts"
    },
@@ -106912,6 +106987,22 @@
    {
     "name": "usePrefersReducedMotion",
     "file": "src/hooks/useMediaQuery.ts"
+   },
+   {
+    "name": "useMedidaIntegracoes",
+    "file": "src/hooks/useMedidaIntegracoes.ts"
+   },
+   {
+    "name": "useMedidaEventoESocial",
+    "file": "src/hooks/useMedidaIntegracoes.ts"
+   },
+   {
+    "name": "useEnfileirarEventoESocial",
+    "file": "src/hooks/useMedidaIntegracoes.ts"
+   },
+   {
+    "name": "useIntegrarFolhaPonto",
+    "file": "src/hooks/useMedidaIntegracoes.ts"
    },
    {
     "name": "useOnMount",
@@ -108107,8 +108198,8 @@
   },
   {
    "module": "src/components",
-   "files": 1301,
-   "lines": 251171,
+   "files": 1309,
+   "lines": 252725,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108447,12 +108538,13 @@
   },
   {
    "module": "src/hooks",
-   "files": 234,
-   "lines": 27003,
+   "files": 237,
+   "lines": 27579,
    "tables": [
     "admissao_tokens",
     "admissoes",
     "afastamentos",
+    "asos",
     "beneficios_colaborador",
     "colaboradores",
     "configuracoes_ponto",
@@ -108614,6 +108706,7 @@
     "src/hooks/useDocumentOCR.ts",
     "src/hooks/useDocumentos.ts",
     "src/hooks/useESocial.ts",
+    "src/hooks/useESocialPendencias.ts",
     "src/hooks/useEmpresaTabSync.ts",
     "src/hooks/useEmpresas.ts",
     "src/hooks/useEntradaCardConcluida.ts",
@@ -108639,6 +108732,7 @@
     "src/hooks/useLocaisTrabalho.ts",
     "src/hooks/useLocalStorage.ts",
     "src/hooks/useMediaQuery.ts",
+    "src/hooks/useMedidaIntegracoes.ts",
     "src/hooks/useMountEffects.ts",
     "src/hooks/useNavigationGuard.tsx",
     "src/hooks/useNoReferrer.ts",
@@ -108648,9 +108742,7 @@
     "src/hooks/useOrganograma.ts",
     "src/hooks/usePDFExport.ts",
     "src/hooks/usePWA.ts",
-    "src/hooks/usePcs.ts",
-    "src/hooks/usePendencias.ts",
-    "src/hooks/usePendenciasColaborador.ts"
+    "src/hooks/usePcs.ts"
    ]
   },
   {
@@ -108883,7 +108975,7 @@
   {
    "module": "src/pages",
    "files": 173,
-   "lines": 58956,
+   "lines": 58994,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -109174,8 +109266,8 @@
   },
   {
    "module": "src/schemas",
-   "files": 38,
-   "lines": 9314,
+   "files": 39,
+   "lines": 9570,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -109191,6 +109283,7 @@
     "empresa.ts: empresaSchema, EmpresaSchema, EmpresaSchemaInput",
     "ferias.ts: feriasSchemaBase, feriasSchema, FeriasSchema, FERIAS_ERROR_CODES",
     "folha.ts: folhaSchema, FolhaSchema",
+    "medidasIntegracao.ts: DIAS_SUSPENSAO_MAX, CITACAO_ART_474, STATUS_INTEGRAVEL, TIPOS_COM_INTEGRACAO_FOLHA, MedidaParaIntegracao, DecisaoIntegracao",
     "ponto.ts: pontoSchema, PontoSchema",
     "recrutamento.ts: vagaSchema, candidatoSchema, candidaturaSchema",
     "referencias.ts: centroCustoSchema, contaBancariaSchema, dadosEstagiarioSchema, documentoPessoalSchema, feriasAprovacaoSchema, configAfastamentoSchema",
@@ -109220,7 +109313,8 @@
     "src/calculators",
     "src/constants",
     "src/lib",
-    "src/services"
+    "src/services",
+    "src/types"
    ],
    "file_list": [
     "src/schemas/admissao.ts",
@@ -109237,6 +109331,7 @@
     "src/schemas/ferias.ts",
     "src/schemas/folha.ts",
     "src/schemas/index.ts",
+    "src/schemas/medidasIntegracao.ts",
     "src/schemas/ponto.ts",
     "src/schemas/recrutamento.ts",
     "src/schemas/referencias.ts",
@@ -109265,8 +109360,8 @@
   },
   {
    "module": "src/services",
-   "files": 236,
-   "lines": 49543,
+   "files": 238,
+   "lines": 49815,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -109415,7 +109510,9 @@
     "plano_contas",
     "planos_saude",
     "ponto_auditoria",
+    "ponto_espelhos_assinados",
     "ponto_espelhos_papel",
+    "ponto_espelhos_revogacoes",
     "ponto_rep_dispositivos",
     "ponto_rep_funcionarios",
     "ponto_rep_justificativas",
@@ -109724,7 +109821,7 @@
   {
    "module": "src/types",
    "files": 14,
-   "lines": 994,
+   "lines": 1023,
    "tables": [],
    "exports": [
     "afastamentos.ts: AfastamentoRow, AfastamentoInsert, AfastamentoUpdate, ConfigAfastamentoRow, DocumentoAfastamentoRow, ProrrogacaoAfastamentoRow",
@@ -109990,7 +110087,7 @@
   {
    "module": "supabase/functions",
    "files": 304,
-   "lines": 38012,
+   "lines": 38016,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -110534,6 +110631,7 @@
    "afastamentos": {
     "select": [
      "src/components/dashboard/useMorningBriefing.ts",
+     "src/hooks/useESocialPendencias.ts",
      "src/hooks/useExecutiveDashboard.ts",
      "src/pages/DashboardPage.tsx",
      "src/services/afastamentoService.ts",
@@ -110605,6 +110703,7 @@
    },
    "asos": {
     "select": [
+     "src/hooks/useESocialPendencias.ts",
      "src/pages/AdminAsoWorkflowPage.tsx",
      "src/pages/SSTPage.tsx",
      "src/services/automacaoService.ts",
@@ -111783,6 +111882,7 @@
      "src/components/dashboard/useMorningBriefing.ts",
      "src/hooks/useResumoComplianceESocial.ts",
      "src/services/esocialService.ts",
+     "src/services/medidasDisciplinaresService.ts",
      "supabase/functions/enviar-esocial/index.ts",
      "supabase/functions/metricas/index.ts"
     ],
@@ -112862,12 +112962,22 @@
      "src/services/pontoMonitorService.ts"
     ]
    },
+   "ponto_espelhos_assinados": {
+    "select": [
+     "src/services/ponto/espelhosAssinadosService.ts"
+    ]
+   },
    "ponto_espelhos_papel": {
     "select": [
      "src/services/relogio/espelhosPapelService.ts"
     ],
     "upsert": [
      "src/services/relogio/espelhosPapelService.ts"
+    ]
+   },
+   "ponto_espelhos_revogacoes": {
+    "select": [
+     "src/services/ponto/espelhosAssinadosService.ts"
     ]
    },
    "ponto_rep_dias": {
@@ -113785,6 +113895,7 @@
      "src/services/jornadaService.ts",
      "src/services/notificacoesService.ts",
      "src/services/onboardingJornadaService.ts",
+     "src/services/ponto/espelhosAssinadosService.ts",
      "src/services/relogio/espelhosPapelService.ts",
      "src/services/relogio/vinculosService.ts",
      "src/services/sst/documentosTecnicosService.ts",
@@ -114692,9 +114803,15 @@
    ],
    "esocial_eventos": [
     "competencia",
+    "created_at",
     "dados",
+    "data_envio",
     "empresa_id",
+    "erros",
     "id",
+    "id_recibo",
+    "protocolo",
+    "recibo",
     "status",
     "tipo_evento"
    ],
@@ -115207,9 +115324,15 @@
     "percentual_colaborador",
     "valor_mensal"
    ],
+   "ponto_espelhos_assinados": [
+    "empresa_id"
+   ],
    "ponto_espelhos_papel": [
     "competencia",
     "empresa_id"
+   ],
+   "ponto_espelhos_revogacoes": [
+    "espelho_id"
    ],
    "ponto_rep_dias": [
     "data",
@@ -117128,6 +117251,9 @@
    "encrypt_dados_bancarios": [
     "supabase/functions/upload-certificado/index.ts"
    ],
+   "enfileirar_esocial_medida_disciplinar": [
+    "src/services/medidasDisciplinaresService.ts"
+   ],
    "enviar_avaliacao_ao_gestor": [
     "src/services/avaliacaoService.ts"
    ],
@@ -117383,6 +117509,9 @@
    "revogar_coletor_ponto": [
     "src/services/relogio/coletoresService.ts"
    ],
+   "revogar_espelho_ponto": [
+    "src/services/ponto/espelhosAssinadosService.ts"
+   ],
    "rpc_colaboradores_rh": [
     "src/components/ui/command-palette.tsx",
     "src/hooks/useImportacaoColaboradores.ts",
@@ -117458,7 +117587,8 @@
     "src/services/avaliacaoService.ts"
    ],
    "verificar_espelho_ponto": [
-    "src/components/ponto/AssinarEspelhoDialog.tsx"
+    "src/components/ponto/AssinarEspelhoDialog.tsx",
+    "src/services/ponto/espelhosAssinadosService.ts"
    ],
    "verificar_pin_quiosque": [
     "src/pages/PontoKioskPage.tsx"
@@ -118500,8 +118630,6 @@
    "ponto_banco_horas",
    "ponto_compensacoes",
    "ponto_escalas",
-   "ponto_espelhos_assinados",
-   "ponto_espelhos_revogacoes",
    "ponto_registros",
    "ponto_regras_aprovacao",
    "ponto_seguranca_blacklist",
@@ -120315,7 +120443,7 @@
    {
     "file": "src/components/medidas-disciplinares/MedidaFormFields.tsx",
     "field": "medidas-dias-suspensao",
-    "rules": "type=number, min=1, max=30"
+    "rules": "type=number, min=1, max=DIAS_SUSPENSAO_MAX"
    },
    {
     "file": "src/components/obrigacoes/GerarDctfWebDialog.tsx",
@@ -121885,6 +122013,11 @@
     "values": "'rh', 'financeiro', 'juridico', 'colaborador'"
    },
    {
+    "file": "src/services/ponto/espelhosAssinadosService.ts",
+    "name": "SituacaoEspelho",
+    "values": "revogado | assinado | pendente"
+   },
+   {
     "file": "src/services/relogio/vinculosService.ts",
     "name": "VinculoMetodo",
     "values": "cpf | pis | matricula | manual"
@@ -123186,6 +123319,10 @@
     "msg": ";\nimport { Badge } from "
    },
    {
+    "file": "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+    "msg": ";\nimport { Badge } from "
+   },
+   {
     "file": "src/components/medidas-disciplinares/MedidasKanban.tsx",
     "msg": "Transição inválida: ${origem} → ${alvo}"
    },
@@ -123236,6 +123373,10 @@
    {
     "file": "src/components/ponto/DefinirPinQuiosqueDialog.tsx",
     "msg": "PINs não conferem"
+   },
+   {
+    "file": "src/components/ponto/EspelhosAssinadosPanel.tsx",
+    "msg": "Divergência: batidas na assinatura ${v.total_batidas_original ?? "
    },
    {
     "file": "src/components/ponto/EspelhosPapelPanel.tsx",
@@ -125890,6 +126031,14 @@
     "msg": "empresa_id obrigatório para isolamento de tenant"
    },
    {
+    "file": "src/services/ponto/espelhosAssinadosService.ts",
+    "msg": "A verificação não devolveu resultado."
+   },
+   {
+    "file": "src/services/ponto/espelhosAssinadosService.ts",
+    "msg": "O motivo da revogação precisa de pelo menos ${MOTIVO_REVOGACAO_MIN} caracteres."
+   },
+   {
     "file": "src/services/relogio/coletoresService.ts",
     "msg": "O banco não devolveu o token do coletor."
    },
@@ -126974,6 +127123,10 @@
    {
     "file": "supabase/functions/external-db-bridge/access.ts",
     "value": "supabase_admin"
+   },
+   {
+    "file": "supabase/functions/external-db-bridge/validation.ts",
+    "value": "admin"
    },
    {
     "file": "supabase/functions/notificacao/index.ts",
@@ -129434,6 +129587,22 @@
     "text": "apenas o hash, portanto não há como recuperá-lo depois. Ao fechar o diálogo o"
    },
    {
+    "file": "src/components/medidas-disciplinares/MedidaEditarDialog.tsx",
+    "text": "Art. 474 da CLT: corrigir o rascunho não pode reintroduzir suspensão"
+   },
+   {
+    "file": "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+    "text": "passou a `aplicada` — afastamento (ou desligamento), desconto enfileirado em"
+   },
+   {
+    "file": "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+    "text": "idempotente por medida e devolve `reused`, então o clique no máximo"
+   },
+   {
+    "file": "src/components/medidas-disciplinares/MedidaIntegracoesDialog.tsx",
+    "text": "* Integrações da medida: afastamento/desligamento, desconto em folha e evento"
+   },
+   {
     "file": "src/components/metabase/MetabaseEmbed.tsx",
     "text": "Retry apenas 2x, apenas se for erro de rede"
    },
@@ -130454,6 +130623,10 @@
     "text": "').order('created_at', { ascending: false }).limit(500);"
    },
    {
+    "file": "src/hooks/useESocialPendencias.ts",
+    "text": "* Contagens de pendências que exigem evento eSocial. Devolve apenas numeros e"
+   },
+   {
     "file": "src/hooks/useEmpresas.ts",
     "text": "Sincroniza o ID no store apenas se houver uma empresa disponível e NENHUMA seleção ativa"
    },
@@ -130500,6 +130673,18 @@
    {
     "file": "src/hooks/useMediaQuery.ts",
     "text": "Inicializa valor apenas no mount"
+   },
+   {
+    "file": "src/hooks/useMedidaIntegracoes.ts",
+    "text": "(afastamento, desconto em folha, desligamento e os erros do trigger);"
+   },
+   {
+    "file": "src/hooks/useMedidaIntegracoes.ts",
+    "text": "fez, nunca presume. As guardas de negócio ficam em `@/schemas/medidasIntegracao`."
+   },
+   {
+    "file": "src/hooks/useMedidaIntegracoes.ts",
+    "text": "transforma aquele erro em afastamento/desligamento e desconto enfileirado."
    },
    {
     "file": "src/hooks/useMountEffects.ts",
@@ -131390,6 +131575,18 @@
     "text": "ano, que é nulo como \"a prazo\" e vira contrato por prazo indeterminado."
    },
    {
+    "file": "src/schemas/medidasIntegracao.ts",
+    "text": "* REGRAS DE NEGÓCIO da integração MEDIDA DISCIPLINAR → FOLHA/PONTO → eSOCIAL."
+   },
+   {
+    "file": "src/schemas/medidasIntegracao.ts",
+    "text": "desligamento (justa causa) e enfileira o desconto em folha;"
+   },
+   {
+    "file": "src/schemas/medidasIntegracao.ts",
+    "text": "* Desconto proporcional enfileirado para a competência. */"
+   },
+   {
     "file": "src/schemas/validate.ts",
     "text": "* Validação defensiva na fronteira dos services: valida somente os campos"
    },
@@ -131980,6 +132177,14 @@
    {
     "file": "src/services/folha/provisoesService.ts",
     "text": "* Regra contábil (CPC 25 / CLT):"
+   },
+   {
+    "file": "src/services/ponto/espelhosAssinadosService.ts",
+    "text": "* Mínimo que a RPC exige no motivo (`length(trim(_motivo)) < 5` levanta"
+   },
+   {
+    "file": "src/services/ponto/espelhosAssinadosService.ts",
+    "text": "\"Apenas administradores podem revogar assinaturas\"."
    },
    {
     "file": "src/services/tabelas/adminService.ts",
@@ -159961,6 +160166,16 @@
     "value": "5"
    },
    {
+    "file": "src/hooks/useESocialPendencias.ts",
+    "name": "JANELA_AFASTAMENTO_DIAS",
+    "value": "7"
+   },
+   {
+    "file": "src/hooks/useESocialPendencias.ts",
+    "name": "JANELA_ASO_DIAS",
+    "value": "30"
+   },
+   {
     "file": "src/hooks/useEntradaCardConcluida.ts",
     "name": "MARGEM_REDE_SEGURANCA_MS",
     "value": "250"
@@ -160341,6 +160556,21 @@
     "value": "90"
    },
    {
+    "file": "src/schemas/medidasIntegracao.ts",
+    "name": "DIAS_SUSPENSAO_MAX",
+    "value": "30"
+   },
+   {
+    "file": "src/schemas/medidasIntegracao.ts",
+    "name": "STATUS_INTEGRAVEL",
+    "value": "'aplicada'"
+   },
+   {
+    "file": "src/schemas/medidasIntegracao.ts",
+    "name": "MOTIVO_SEM_PAPEL_FOLHA",
+    "value": "'Somente RH ou administrador pode reprocessar a integração.'"
+   },
+   {
     "file": "src/services/assistenteIAService.ts",
     "name": "REQUEST_TIMEOUT_MS",
     "value": "30"
@@ -160484,6 +160714,11 @@
     "file": "src/services/folha/provisoesService.ts",
     "name": "TERCO_CONSTITUCIONAL",
     "value": "1"
+   },
+   {
+    "file": "src/services/ponto/espelhosAssinadosService.ts",
+    "name": "MOTIVO_REVOGACAO_MIN",
+    "value": "5"
    },
    {
     "file": "src/services/relogio/arquivosFiscaisService.ts",
@@ -164107,6 +164342,48 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/esocial/ESocialPendenciasCard.tsx",
+    "field": "type",
+    "value": "warning",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/esocial/ESocialPendenciasCard.tsx",
+    "field": "type",
+    "value": "warning",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/esocial/ESocialPendenciasCard.tsx",
+    "field": "type",
+    "value": "warning",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/esocial/ESocialPendenciasCard.tsx",
+    "field": "type",
+    "value": "info",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/esocial/ESocialPendenciasCard.tsx",
+    "field": "type",
+    "value": "info",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/components/esocial/ESocialPendenciasCard.tsx",
+    "field": "type",
+    "value": "warning",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/esocial/ESocialPendenciasCard.tsx",
+    "field": "type",
+    "value": "warning",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/esocial/ESocialTimeline.tsx",
     "field": "type",
     "value": "creation",
@@ -164821,6 +165098,66 @@
     "kind": "compara"
    },
    {
+    "file": "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+    "field": "status",
+    "value": "aplicado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+    "field": "status",
+    "value": "pendente",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+    "field": "status",
+    "value": "enviado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+    "field": "status",
+    "value": "processado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+    "field": "status",
+    "value": "erro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+    "field": "status",
+    "value": "rejeitado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+    "field": "tipo",
+    "value": "suspensao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+    "field": "tipo",
+    "value": "suspensao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+    "field": "tipo",
+    "value": "suspensao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+    "field": "status",
+    "value": "pendente",
+    "kind": "compara"
+   },
+   {
     "file": "src/components/medidas-disciplinares/MedidasGravityScale.tsx",
     "field": "tipo",
     "value": "advertencia_verbal",
@@ -165095,6 +165432,18 @@
     "field": "status",
     "value": "agendado",
     "kind": "escreve"
+   },
+   {
+    "file": "src/components/ponto/EspelhosAssinadosPanel.tsx",
+    "field": "situacao",
+    "value": "revogado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/components/ponto/EspelhosAssinadosPanel.tsx",
+    "field": "situacao",
+    "value": "revogado",
+    "kind": "compara"
    },
    {
     "file": "src/components/ponto/PontoAdjustmentRequests.tsx",
@@ -167195,6 +167544,12 @@
     "field": "status",
     "value": "validado",
     "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useESocialPendencias.ts",
+    "field": "status",
+    "value": "ativo",
+    "kind": "filtra"
    },
    {
     "file": "src/hooks/useExecutiveDashboard.ts",
@@ -174397,6 +174752,60 @@
     "kind": "compara"
    },
    {
+    "file": "src/schemas/medidasIntegracao.ts",
+    "field": "tipo",
+    "value": "suspensao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/schemas/medidasIntegracao.ts",
+    "field": "tipo",
+    "value": "suspensao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/schemas/medidasIntegracao.ts",
+    "field": "tipo",
+    "value": "justa_causa",
+    "kind": "compara"
+   },
+   {
+    "file": "src/schemas/medidasIntegracao.ts",
+    "field": "tipo",
+    "value": "suspensao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/schemas/medidasIntegracao.ts",
+    "field": "status",
+    "value": "erro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/schemas/medidasIntegracao.ts",
+    "field": "status",
+    "value": "erro",
+    "kind": "compara"
+   },
+   {
+    "file": "src/schemas/medidasIntegracao.ts",
+    "field": "status",
+    "value": "aplicado",
+    "kind": "compara"
+   },
+   {
+    "file": "src/schemas/medidasIntegracao.ts",
+    "field": "tipo",
+    "value": "suspensao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/schemas/medidasIntegracao.ts",
+    "field": "tipo",
+    "value": "string",
+    "kind": "compara"
+   },
+   {
     "file": "src/schemas/esocial/rubricaValidator.ts",
     "field": "tipo",
     "value": "informativa",
@@ -175397,6 +175806,12 @@
     "field": "status",
     "value": "ativo",
     "kind": "compara"
+   },
+   {
+    "file": "src/services/ponto/espelhosAssinadosService.ts",
+    "field": "status",
+    "value": "desligado",
+    "kind": "filtra"
    },
    {
     "file": "src/services/relogio/espelhosPapelService.ts",
@@ -179907,6 +180322,12 @@
     "body": "return c.status_esocial === 'pendente' && !c.protocolo_esocial && !c.data_envio_esocial;"
    },
    {
+    "file": "src/schemas/medidasIntegracao.ts",
+    "name": "podeIntegrarFolhaPonto",
+    "params": "entrada: { medida: MedidaParaIntegracao; isRHOrAdmin: boolean; }",
+    "body": "const { medida, isRHOrAdmin } = entrada; if (!TIPOS_COM_INTEGRACAO_FOLHA.includes(medida.tipo)) { return { permitido: false, motivo: 'Advertência não gera afastamento nem desconto em folha.' }; } const guarda = guardaDaMedida(medida); if (guarda) return guarda; if (medida.tipo === 'suspensao' && diasSuspensao(medida) < 1) { return { permitido: false, motivo: 'Informe os dias de suspensão antes de integrar a folha.' }; } if (!isRHOrAdmin) { return { permitido: false, motivo: MOTIVO_SEM_PAPEL_FOLH …"
+   },
+   {
     "file": "src/schemas/validate.ts",
     "name": "validateInput",
     "params": "schema: z.ZodType, payload: object, contexto: string",
@@ -182513,6 +182934,10 @@
    {
     "file": "src/components/esocial/ESocialAuditDialog.tsx",
     "line": "// Sem eventos não há o que checar: não exibir score 100%/nota A nem \"tudo conforme\"."
+   },
+   {
+    "file": "src/components/esocial/ESocialPendenciasCard.tsx",
+    "line": "transition={{ delay: i * 0.1 }}"
    },
    {
     "file": "src/components/esocial/ESocialTimeline.tsx",
@@ -191373,6 +191798,38 @@
     "name": "renders without crash when no agents"
    },
    {
+    "file": "src/components/__tests__/ESocialPendenciasCard.test.tsx",
+    "name": "ESocialPendenciasCard"
+   },
+   {
+    "file": "src/components/__tests__/ESocialPendenciasCard.test.tsx",
+    "name": "mostra estado vazio quando nao ha pendencia"
+   },
+   {
+    "file": "src/components/__tests__/ESocialPendenciasCard.test.tsx",
+    "name": "mostra erro quando a consulta falha"
+   },
+   {
+    "file": "src/components/__tests__/ESocialPendenciasCard.test.tsx",
+    "name": "mostra skeleton durante o carregamento"
+   },
+   {
+    "file": "src/components/__tests__/ESocialPendenciasCard.test.tsx",
+    "name": "aponta erro de transmissao vindo das estatisticas"
+   },
+   {
+    "file": "src/components/__tests__/ESocialPendenciasCard.test.tsx",
+    "name": "aponta afastamento com retorno proximo"
+   },
+   {
+    "file": "src/components/__tests__/ESocialPendenciasCard.test.tsx",
+    "name": "aponta ASO a vencer"
+   },
+   {
+    "file": "src/components/__tests__/ESocialPendenciasCard.test.tsx",
+    "name": "navega para a aba indicada ao clicar no CTA"
+   },
+   {
     "file": "src/components/__tests__/ESocialPeriodicos.test.tsx",
     "name": "S1200Remuneracao"
    },
@@ -195643,6 +196100,78 @@
    {
     "file": "src/components/__tests__/MedidaContestacaoDialog.test.tsx",
     "name": "shows "
+   },
+   {
+    "file": "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
+    "name": "MedidaIntegracoesCard — estado da integração"
+   },
+   {
+    "file": "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
+    "name": "mostra afastamento gerado, desconto enfileirado e o evento com lote"
+   },
+   {
+    "file": "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
+    "name": "mostra o erro que o trigger gravou e oferece reprocessar folha e ponto"
+   },
+   {
+    "file": "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
+    "name": "advertência informa que não gera integração nenhuma"
+   },
+   {
+    "file": "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
+    "name": "MedidaIntegracoesCard — regras de negócio na UI"
+   },
+   {
+    "file": "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
+    "name": "enfileira o evento quando não existe e a medida está aplicada"
+   },
+   {
+    "file": "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
+    "name": "reenfileirar depois de erro avisa que nada foi duplicado (idempotente)"
+   },
+   {
+    "file": "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
+    "name": "evento já enfileirado: a ação continua liberada e o retorno diz que não duplicou"
+   },
+   {
+    "file": "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
+    "name": "medida não aplicada: ação travada com o motivo na tela"
+   },
+   {
+    "file": "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
+    "name": "suspensão acima de 30 dias: recusa citando o Art. 474 e trava a ação"
+   },
+   {
+    "file": "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
+    "name": "justa causa sem desligamento registrado não enfileira o S-2299"
+   },
+   {
+    "file": "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
+    "name": "justa causa com desligamento registrado libera o S-2299"
+   },
+   {
+    "file": "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
+    "name": "quem não é RH/admin vê o estado e nenhuma ação"
+   },
+   {
+    "file": "src/components/__tests__/MedidaTetoSuspensao.test.tsx",
+    "name": "teto de 30 dias no formulário da medida (Art. 474 da CLT)"
+   },
+   {
+    "file": "src/components/__tests__/MedidaTetoSuspensao.test.tsx",
+    "name": "recusa 45 dias citando o artigo"
+   },
+   {
+    "file": "src/components/__tests__/MedidaTetoSuspensao.test.tsx",
+    "name": "aceita o teto de 30 dias sem recusa"
+   },
+   {
+    "file": "src/components/__tests__/MedidaTetoSuspensao.test.tsx",
+    "name": "campo ainda vazio não vira erro na tela"
+   },
+   {
+    "file": "src/components/__tests__/MedidaTetoSuspensao.test.tsx",
+    "name": "o campo de dias só existe para suspensão"
    },
    {
     "file": "src/components/__tests__/MedidaWorkflowTimeline.test.tsx",
@@ -205137,6 +205666,42 @@
     "name": "atualiza a linha existente em vez de duplicar a escala do dia"
    },
    {
+    "file": "src/components/ponto/__tests__/EspelhosAssinadosPanel.test.tsx",
+    "name": "EspelhosAssinadosPanel"
+   },
+   {
+    "file": "src/components/ponto/__tests__/EspelhosAssinadosPanel.test.tsx",
+    "name": "mostra o espelho com colaborador, competência, batidas e hash curto"
+   },
+   {
+    "file": "src/components/ponto/__tests__/EspelhosAssinadosPanel.test.tsx",
+    "name": "verificar chama a RPC e mostra que o hash confere"
+   },
+   {
+    "file": "src/components/ponto/__tests__/EspelhosAssinadosPanel.test.tsx",
+    "name": "divergência de batidas aparece na linha em vez de passar por íntegro"
+   },
+   {
+    "file": "src/components/ponto/__tests__/EspelhosAssinadosPanel.test.tsx",
+    "name": "revogação exige motivo com 5 caracteres antes de liberar o botão"
+   },
+   {
+    "file": "src/components/ponto/__tests__/EspelhosAssinadosPanel.test.tsx",
+    "name": "espelho revogado mostra o motivo e não oferece revogar de novo"
+   },
+   {
+    "file": "src/components/ponto/__tests__/EspelhosAssinadosPanel.test.tsx",
+    "name": "não afirma "
+   },
+   {
+    "file": "src/components/ponto/__tests__/EspelhosAssinadosPanel.test.tsx",
+    "name": "empresa sem espelhos convida a assinar o primeiro"
+   },
+   {
+    "file": "src/components/ponto/__tests__/EspelhosAssinadosPanel.test.tsx",
+    "name": "o diálogo de assinatura só aparece com colaborador escolhido"
+   },
+   {
     "file": "src/components/ponto/relogio/__tests__/VinculosRelogioTab.test.tsx",
     "name": "VinculosRelogioTab — HK-17"
    },
@@ -211027,6 +211592,158 @@
    {
     "file": "src/hooks/__tests__/useMediaQuery.test.ts",
     "name": "returns true when dark mode is preferred"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "teto do Art. 474 da CLT"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "recusa suspensão acima de 30 dias citando o artigo"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "aceita exatamente o teto e recusa dias ausentes ou não inteiros"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "não interfere em tipo que não é suspensão"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "bloqueia enfileirar eSocial de suspensão acima do teto, mesmo aplicada e com RH"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "bloqueia a integração de folha de suspensão acima do teto"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "só medida aplicada integra"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "recusa eSocial e folha com status %s"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "status nulo é tratado como rascunho"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "libera suspensão aplicada para RH"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "tipo de evento e tipos sem integração"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "mapeia o evento como o banco mapeia"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "advertência não gera evento nem integração de folha"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "justa causa exige o desligamento registrado"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "recusa o S-2299 sem desligamento"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "libera o S-2299 com o desligamento registrado"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "desligamento só conta quando aplicado e com a referência gravada"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "quem não é RH/admin vê o estado mas não age"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "recusa as duas ações"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "derivarIntegracoes"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "separa afastamento, desconto em folha e erros do trigger"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "leitura do retorno da RPC"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "idempotência: "
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "traduz os erros do banco"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "evento novo informa o tipo"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "lê a mensagem de erro do evento eSocial"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "useMedidaIntegracoes"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "lê as linhas da medida e deriva os efeitos"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "não consulta sem medida"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "useMedidaEventoESocial"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "filtra o evento pela medida gravada em dados->>medida_id"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "sem empresa não consulta (isolamento de tenant)"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "useEnfileirarEventoESocial"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "chama a RPC com o id da medida e avisa o evento criado"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "reenfileirar é idempotente: avisa que nada foi duplicado e não cria outro evento"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "erro de negócio devolvido no jsonb vira toast de erro"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "useIntegrarFolhaPonto"
+   },
+   {
+    "file": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+    "name": "reprocessa a integração pela RPC existente, sem mudar o contrato dela"
    },
    {
     "file": "src/hooks/__tests__/useMoreGenericCrudHooks.test.ts",
@@ -221775,6 +222492,74 @@
    {
     "file": "src/services/__tests__/esocialService.test.ts",
     "name": "listarTransmissaoLogs ordena desc, limita 50 e filtra eventoId"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "espelhosAssinadosService"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "lista os espelhos da empresa, mais recentes primeiro"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "propaga erro de leitura em vez de devolver lista vazia"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "busca revogações só dos espelhos informados"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "sem espelhos não consulta revogações"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "verificação devolve o comparativo de hash da RPC"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "verificação sem resultado falha explicitamente"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "revoga enviando motivo aparado e o user agent"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "motivo curto não chega ao banco"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "erro da RPC de revogação sobe para a tela"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "situacaoDoEspelho"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "revogado vence o hash"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "com hash e sem revogação está assinado"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "sem hash não é assinatura"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "competenciaBr"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "data de competência vira mês/ano"
+   },
+   {
+    "file": "src/services/__tests__/espelhosAssinadosService.test.ts",
+    "name": "sem competência não inventa data"
    },
    {
     "file": "src/services/__tests__/exportService.test.ts",
@@ -262443,15 +263228,18 @@
      ],
      "warning": [
       "compara:src/components/esocial/ESocialAuditDialog.tsx",
+      "compara:src/components/esocial/ESocialPendenciasCard.tsx",
       "compara:src/components/ferias/FeriasInsights.tsx",
       "compara:src/components/folha/FolhaValidationAlerts.tsx",
       "escreve:src/components/esocial/ESocialAuditDialog.tsx",
+      "escreve:src/components/esocial/ESocialPendenciasCard.tsx",
       "escreve:src/components/ferias/FeriasInsights.tsx",
       "escreve:src/components/folha/FolhaValidationAlerts.tsx"
      ],
      "info": [
       "compara:src/components/folha/FolhaValidationAlerts.tsx",
       "escreve:src/components/esocial/ESocialAuditDialog.tsx",
+      "escreve:src/components/esocial/ESocialPendenciasCard.tsx",
       "escreve:src/components/ferias/FeriasInsights.tsx",
       "escreve:src/components/folha/FolhaValidationAlerts.tsx"
      ],
@@ -262733,7 +263521,8 @@
       "escreve:src/components/admissoes/ArquivosAdmissaoLista.tsx"
      ],
      "string": [
-      "compara:src/components/admissoes/ArquivosAdmissaoLista.tsx"
+      "compara:src/components/admissoes/ArquivosAdmissaoLista.tsx",
+      "compara:src/schemas/medidasIntegracao.ts"
      ],
      "cancelado": [
       "compara:src/components/avaliacao/historicoFeedback.ts"
@@ -262916,6 +263705,7 @@
       "compara:src/components/desligamentos/desligamentosDerivacoes.ts",
       "compara:src/pages/CalculadoraRescisaoPage.tsx",
       "compara:src/pages/MedidasDisciplinaresPage.tsx",
+      "compara:src/schemas/medidasIntegracao.ts",
       "compara:src/utils/rescisaoCalc.ts",
       "compara:supabase/functions/calcular-rescisao/motor.ts",
       "escreve:src/components/medidas-disciplinares/MedidasGravityScale.tsx"
@@ -262965,8 +263755,10 @@
      ],
      "suspensao": [
       "compara:src/components/medidas-disciplinares/MedidaFormFields.tsx",
+      "compara:src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
       "compara:src/components/medidas-disciplinares/MedidasTable.tsx",
       "compara:src/pages/MedidasDisciplinaresPage.tsx",
+      "compara:src/schemas/medidasIntegracao.ts",
       "compara:supabase/functions/gerar-medida-disciplinar-pdf/index.ts",
       "escreve:src/components/medidas-disciplinares/MedidasGravityScale.tsx",
       "escreve:src/mocks/auditoriaMock.ts"
@@ -263771,6 +264563,7 @@
       "compara:src/components/desligamentos/desligamentosDerivacoes.ts",
       "compara:src/components/esocial/ESocialAuditDialog.tsx",
       "compara:src/components/esocial/tabs.tsx",
+      "compara:src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
       "compara:src/hooks/useAssinaturas.ts",
       "compara:src/hooks/usePontoDashboard.ts",
       "compara:src/mocks/layoutMock/dados.ts",
@@ -263837,6 +264630,7 @@
       "compara:src/components/admissao/AdmissaoChecklist.tsx",
       "compara:src/components/descontos/AdiantamentosTable.tsx",
       "compara:src/components/ferias/FeriasWorkflowStepper.tsx",
+      "compara:src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
       "compara:src/components/premiacoes/PagamentosTabela.tsx",
       "compara:src/components/premiacoes/pagamentosComum.ts",
       "compara:src/mocks/admissoesMock.ts",
@@ -263856,6 +264650,7 @@
       "compara:src/components/esocial/tabs.tsx",
       "compara:src/components/folha/DistribuirHoleritesButton.tsx",
       "compara:src/components/folha/FolhaESocialSync.tsx",
+      "compara:src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
       "compara:src/components/recrutamento/CandidatoTimeline.tsx",
       "compara:src/hooks/usePendenciasColaborador.ts",
       "compara:src/pages/ContratosGeradosPage.tsx",
@@ -264082,6 +264877,7 @@
       "filtra:src/components/sst/SSTNRsTab.tsx",
       "filtra:src/contexts/AuthContext.tsx",
       "filtra:src/hooks/ferias/useGerarComunicadoColetivas.ts",
+      "filtra:src/hooks/useESocialPendencias.ts",
       "filtra:src/hooks/useExecutiveDashboard.ts",
       "filtra:src/hooks/useNotificacoes.ts",
       "filtra:src/hooks/useOrganograma.ts",
@@ -264226,6 +265022,7 @@
       "escreve:src/mocks/colaboradoresMock.ts",
       "filtra:src/services/colaboradorService.ts",
       "filtra:src/services/departamentoService.ts",
+      "filtra:src/services/ponto/espelhosAssinadosService.ts",
       "filtra:src/services/relogio/espelhosPapelService.ts",
       "filtra:src/services/sst/documentosTecnicosService.ts"
      ],
@@ -264296,8 +265093,10 @@
       "compara:src/components/esocial/ESocialAuditDialog.tsx",
       "compara:src/components/esocial/ESocialTimeline.tsx",
       "compara:src/components/folha/FolhaESocialSync.tsx",
+      "compara:src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
       "compara:src/pages/ESocialPage.tsx",
       "compara:src/pages/ImportacaoPage.tsx",
+      "compara:src/schemas/medidasIntegracao.ts",
       "compara:src/services/esocialService.ts",
       "compara:supabase/functions/enviar-relatorio/deliveryStatus.ts",
       "compara:supabase/functions/metricas/index.ts",
@@ -264435,6 +265234,22 @@
      ],
      "aprovadasRejeitadas": [
       "escreve:src/components/horas-extras/horasExtrasComum.ts"
+     ],
+     "aplicado": [
+      "compara:src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+      "compara:src/schemas/medidasIntegracao.ts"
+     ],
+     "processado": [
+      "compara:src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+      "compara:src/pages/ValesPage.tsx",
+      "compara:supabase/functions/processar-agendamentos/scheduleContract.ts",
+      "escreve:src/mocks/desligamentosMock.ts",
+      "escreve:src/mocks/gestaoMock/dados.ts",
+      "escreve:src/pages/ValesPage.tsx",
+      "escreve:src/services/calculoBeneficiosService.ts",
+      "escreve:supabase/functions/ingest-ponto-rep/index.ts",
+      "escreve:supabase/functions/processar-agendamentos/index.ts",
+      "escreve:supabase/functions/processar-agendamentos/scheduleContract.ts"
      ],
      "rascunho": [
       "compara:src/components/medidas-disciplinares/medidaEdicao.ts",
@@ -264638,17 +265453,6 @@
      ],
      "pausado": [
       "escreve:src/mocks/desempenhoMock.ts"
-     ],
-     "processado": [
-      "compara:src/pages/ValesPage.tsx",
-      "compara:supabase/functions/processar-agendamentos/scheduleContract.ts",
-      "escreve:src/mocks/desligamentosMock.ts",
-      "escreve:src/mocks/gestaoMock/dados.ts",
-      "escreve:src/pages/ValesPage.tsx",
-      "escreve:src/services/calculoBeneficiosService.ts",
-      "escreve:supabase/functions/ingest-ponto-rep/index.ts",
-      "escreve:supabase/functions/processar-agendamentos/index.ts",
-      "escreve:supabase/functions/processar-agendamentos/scheduleContract.ts"
      ],
      "revisando": [
       "escreve:src/mocks/premiacoesMock.ts"
@@ -265146,6 +265950,9 @@
      ],
      "concluido": [
       "compara:src/components/avaliacao/pdiComum.ts"
+     ],
+     "revogado": [
+      "compara:src/components/ponto/EspelhosAssinadosPanel.tsx"
      ],
      "futura": [
       "escreve:src/components/premiacoes/premiacoesComum.ts"
@@ -305242,6 +306049,21 @@
     "renders without crash when no agents"
    ]
   },
+  "src/components/__tests__/ESocialPendenciasCard.test.tsx": {
+   "path": "src/components/__tests__/ESocialPendenciasCard.test.tsx",
+   "lines": 75,
+   "is_test": true,
+   "tests": [
+    "ESocialPendenciasCard",
+    "mostra estado vazio quando nao ha pendencia",
+    "mostra erro quando a consulta falha",
+    "mostra skeleton durante o carregamento",
+    "aponta erro de transmissao vindo das estatisticas",
+    "aponta afastamento com retorno proximo",
+    "aponta ASO a vencer",
+    "navega para a aba indicada ao clicar no CTA"
+   ]
+  },
   "src/components/__tests__/ESocialPeriodicos.test.tsx": {
    "path": "src/components/__tests__/ESocialPeriodicos.test.tsx",
    "lines": 114,
@@ -307145,6 +307967,48 @@
     "shows response form when isRHOrAdmin and status is contestada",
     "includes MedidaWorkflowTimeline with correct medidaId",
     "shows "
+   ]
+  },
+  "src/components/__tests__/MedidaIntegracoesCard.test.tsx": {
+   "path": "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
+   "lines": 242,
+   "is_test": true,
+   "params": [
+    {
+     "name": "MEDIDA",
+     "value": "'00000000-0000-0000-0000-0000000a0001'"
+    },
+    {
+     "name": "EMPRESA",
+     "value": "'00000000-0000-0000-0000-0000000000e1'"
+    }
+   ],
+   "tests": [
+    "MedidaIntegracoesCard — estado da integração",
+    "mostra afastamento gerado, desconto enfileirado e o evento com lote",
+    "mostra o erro que o trigger gravou e oferece reprocessar folha e ponto",
+    "advertência informa que não gera integração nenhuma",
+    "MedidaIntegracoesCard — regras de negócio na UI",
+    "enfileira o evento quando não existe e a medida está aplicada",
+    "reenfileirar depois de erro avisa que nada foi duplicado (idempotente)",
+    "evento já enfileirado: a ação continua liberada e o retorno diz que não duplicou",
+    "medida não aplicada: ação travada com o motivo na tela",
+    "suspensão acima de 30 dias: recusa citando o Art. 474 e trava a ação",
+    "justa causa sem desligamento registrado não enfileira o S-2299",
+    "justa causa com desligamento registrado libera o S-2299",
+    "quem não é RH/admin vê o estado e nenhuma ação"
+   ]
+  },
+  "src/components/__tests__/MedidaTetoSuspensao.test.tsx": {
+   "path": "src/components/__tests__/MedidaTetoSuspensao.test.tsx",
+   "lines": 52,
+   "is_test": true,
+   "tests": [
+    "teto de 30 dias no formulário da medida (Art. 474 da CLT)",
+    "recusa 45 dias citando o artigo",
+    "aceita o teto de 30 dias sem recusa",
+    "campo ainda vazio não vira erro na tela",
+    "o campo de dias só existe para suspensão"
    ]
   },
   "src/components/__tests__/MedidaWorkflowTimeline.test.tsx": {
@@ -319810,6 +320674,53 @@
     "function ESocialEventViewer"
    ]
   },
+  "src/components/esocial/ESocialPendenciasCard.tsx": {
+   "path": "src/components/esocial/ESocialPendenciasCard.tsx",
+   "lines": 152,
+   "exports": [
+    "function ESocialPendenciasCard"
+   ],
+   "status_values": [
+    {
+     "field": "type",
+     "value": "warning",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "warning",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "warning",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "info",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "info",
+     "kind": "escreve"
+    },
+    {
+     "field": "type",
+     "value": "warning",
+     "kind": "compara"
+    },
+    {
+     "field": "type",
+     "value": "warning",
+     "kind": "compara"
+    }
+   ],
+   "percents": [
+    "transition={{ delay: i * 0.1 }}"
+   ]
+  },
   "src/components/esocial/ESocialTimeline.tsx": {
    "path": "src/components/esocial/ESocialTimeline.tsx",
    "lines": 107,
@@ -322588,14 +323499,17 @@
   },
   "src/components/medidas-disciplinares/MedidaEditarDialog.tsx": {
    "path": "src/components/medidas-disciplinares/MedidaEditarDialog.tsx",
-   "lines": 60,
+   "lines": 68,
    "exports": [
     "function MedidaEditarDialog"
+   ],
+   "rule_comments": [
+    "Art. 474 da CLT: corrigir o rascunho não pode reintroduzir suspensão"
    ]
   },
   "src/components/medidas-disciplinares/MedidaFormFields.tsx": {
    "path": "src/components/medidas-disciplinares/MedidaFormFields.tsx",
-   "lines": 245,
+   "lines": 258,
    "exports": [
     "function MedidaFormFields"
    ],
@@ -322613,7 +323527,7 @@
     },
     {
      "field": "medidas-dias-suspensao",
-     "rules": "type=number, min=1, max=30"
+     "rules": "type=number, min=1, max=DIAS_SUSPENSAO_MAX"
     }
    ],
    "status_values": [
@@ -322622,6 +323536,82 @@
      "value": "suspensao",
      "kind": "compara"
     }
+   ]
+  },
+  "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx": {
+   "path": "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+   "lines": 352,
+   "exports": [
+    "function MedidaIntegracoesCard"
+   ],
+   "errors": [
+    ";\nimport { Badge } from "
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "aplicado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "enviado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "processado",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "erro",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "rejeitado",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "suspensao",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "suspensao",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "suspensao",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "passou a `aplicada` — afastamento (ou desligamento), desconto enfileirado em",
+    "idempotente por medida e devolve `reused`, então o clique no máximo"
+   ]
+  },
+  "src/components/medidas-disciplinares/MedidaIntegracoesDialog.tsx": {
+   "path": "src/components/medidas-disciplinares/MedidaIntegracoesDialog.tsx",
+   "lines": 38,
+   "exports": [
+    "function MedidaIntegracoesDialog"
+   ],
+   "rule_comments": [
+    "* Integrações da medida: afastamento/desligamento, desconto em folha e evento"
    ]
   },
   "src/components/medidas-disciplinares/MedidaWorkflowTimeline.tsx": {
@@ -322678,7 +323668,7 @@
   },
   "src/components/medidas-disciplinares/MedidasKanban.tsx": {
    "path": "src/components/medidas-disciplinares/MedidasKanban.tsx",
-   "lines": 325,
+   "lines": 334,
    "exports": [
     "function MedidasKanban"
    ],
@@ -322695,7 +323685,7 @@
   },
   "src/components/medidas-disciplinares/MedidasTable.tsx": {
    "path": "src/components/medidas-disciplinares/MedidasTable.tsx",
-   "lines": 437,
+   "lines": 458,
    "exports": [
     "function MedidasTable"
    ],
@@ -322723,7 +323713,7 @@
   },
   "src/components/medidas-disciplinares/index.ts": {
    "path": "src/components/medidas-disciplinares/index.ts",
-   "lines": 13
+   "lines": 15
   },
   "src/components/medidas-disciplinares/medidaEdicao.ts": {
    "path": "src/components/medidas-disciplinares/medidaEdicao.ts",
@@ -324058,6 +325048,28 @@
     }
    ]
   },
+  "src/components/ponto/EspelhosAssinadosPanel.tsx": {
+   "path": "src/components/ponto/EspelhosAssinadosPanel.tsx",
+   "lines": 349,
+   "exports": [
+    "function EspelhosAssinadosPanel"
+   ],
+   "errors": [
+    "Divergência: batidas na assinatura ${v.total_batidas_original ?? "
+   ],
+   "status_values": [
+    {
+     "field": "situacao",
+     "value": "revogado",
+     "kind": "compara"
+    },
+    {
+     "field": "situacao",
+     "value": "revogado",
+     "kind": "compara"
+    }
+   ]
+  },
   "src/components/ponto/EspelhosPapelPanel.tsx": {
    "path": "src/components/ponto/EspelhosPapelPanel.tsx",
    "lines": 266,
@@ -325239,6 +326251,22 @@
     "leva para Turnos & Escalas quando a empresa não tem turno cadastrado",
     "cria a escala do dia quando ainda não existe linha para a data",
     "atualiza a linha existente em vez de duplicar a escala do dia"
+   ]
+  },
+  "src/components/ponto/__tests__/EspelhosAssinadosPanel.test.tsx": {
+   "path": "src/components/ponto/__tests__/EspelhosAssinadosPanel.test.tsx",
+   "lines": 241,
+   "is_test": true,
+   "tests": [
+    "EspelhosAssinadosPanel",
+    "mostra o espelho com colaborador, competência, batidas e hash curto",
+    "verificar chama a RPC e mostra que o hash confere",
+    "divergência de batidas aparece na linha em vez de passar por íntegro",
+    "revogação exige motivo com 5 caracteres antes de liberar o botão",
+    "espelho revogado mostra o motivo e não oferece revogar de novo",
+    "não afirma ",
+    "empresa sem espelhos convida a assinar o primeiro",
+    "o diálogo de assinatura só aparece com colaborador escolhido"
    ]
   },
   "src/components/ponto/relogio/JustificativasRelogioTab.tsx": {
@@ -335114,6 +336142,63 @@
     }
    ]
   },
+  "src/hooks/useESocialPendencias.ts": {
+   "path": "src/hooks/useESocialPendencias.ts",
+   "lines": 78,
+   "exports": [
+    "interface PendenciaAfastamento",
+    "interface PendenciaAso",
+    "function useESocialPendencias"
+   ],
+   "tables": [
+    {
+     "table": "afastamentos",
+     "op": "select"
+    },
+    {
+     "table": "asos",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "afastamentos": [
+     "data_fim_prevista",
+     "data_fim_real",
+     "empresa_id",
+     "id",
+     "status"
+    ],
+    "asos": [
+     "data_validade",
+     "empresa_id",
+     "id",
+     "status"
+    ]
+   },
+   "params": [
+    {
+     "name": "JANELA_AFASTAMENTO_DIAS",
+     "value": "7"
+    },
+    {
+     "name": "JANELA_ASO_DIAS",
+     "value": "30"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ativo",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "* Contagens de pendências que exigem evento eSocial. Devolve apenas numeros e"
+   ],
+   "hooks": [
+    "useESocialPendencias"
+   ]
+  },
   "src/hooks/useEmpresaTabSync.ts": {
    "path": "src/hooks/useEmpresaTabSync.ts",
    "lines": 59,
@@ -335901,6 +336986,31 @@
     "useIsMobile",
     "usePrefersDarkMode",
     "usePrefersReducedMotion"
+   ]
+  },
+  "src/hooks/useMedidaIntegracoes.ts": {
+   "path": "src/hooks/useMedidaIntegracoes.ts",
+   "lines": 134,
+   "exports": [
+    "const chaveIntegracao",
+    "const chaveEventoESocial",
+    "interface MedidaIntegracoesEstado",
+    "function useMedidaIntegracoes",
+    "interface MedidaEventoESocialEstado",
+    "function useMedidaEventoESocial",
+    "function useEnfileirarEventoESocial",
+    "function useIntegrarFolhaPonto"
+   ],
+   "rule_comments": [
+    "(afastamento, desconto em folha, desligamento e os erros do trigger);",
+    "fez, nunca presume. As guardas de negócio ficam em `@/schemas/medidasIntegracao`.",
+    "transforma aquele erro em afastamento/desligamento e desconto enfileirado."
+   ],
+   "hooks": [
+    "useMedidaIntegracoes",
+    "useMedidaEventoESocial",
+    "useEnfileirarEventoESocial",
+    "useIntegrarFolhaPonto"
    ]
   },
   "src/hooks/useMountEffects.ts": {
@@ -338688,6 +339798,61 @@
     "returns true below 768px",
     "usePrefersDarkMode",
     "returns true when dark mode is preferred"
+   ]
+  },
+  "src/hooks/__tests__/useMedidaIntegracoes.test.ts": {
+   "path": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+   "lines": 364,
+   "is_test": true,
+   "params": [
+    {
+     "name": "MEDIDA",
+     "value": "'00000000-0000-0000-0000-0000000a0001'"
+    },
+    {
+     "name": "EMPRESA",
+     "value": "'00000000-0000-0000-0000-0000000000e1'"
+    }
+   ],
+   "tests": [
+    "teto do Art. 474 da CLT",
+    "recusa suspensão acima de 30 dias citando o artigo",
+    "aceita exatamente o teto e recusa dias ausentes ou não inteiros",
+    "não interfere em tipo que não é suspensão",
+    "bloqueia enfileirar eSocial de suspensão acima do teto, mesmo aplicada e com RH",
+    "bloqueia a integração de folha de suspensão acima do teto",
+    "só medida aplicada integra",
+    "recusa eSocial e folha com status %s",
+    "status nulo é tratado como rascunho",
+    "libera suspensão aplicada para RH",
+    "tipo de evento e tipos sem integração",
+    "mapeia o evento como o banco mapeia",
+    "advertência não gera evento nem integração de folha",
+    "justa causa exige o desligamento registrado",
+    "recusa o S-2299 sem desligamento",
+    "libera o S-2299 com o desligamento registrado",
+    "desligamento só conta quando aplicado e com a referência gravada",
+    "quem não é RH/admin vê o estado mas não age",
+    "recusa as duas ações",
+    "derivarIntegracoes",
+    "separa afastamento, desconto em folha e erros do trigger",
+    "leitura do retorno da RPC",
+    "idempotência: ",
+    "traduz os erros do banco",
+    "evento novo informa o tipo",
+    "lê a mensagem de erro do evento eSocial",
+    "useMedidaIntegracoes",
+    "lê as linhas da medida e deriva os efeitos",
+    "não consulta sem medida",
+    "useMedidaEventoESocial",
+    "filtra o evento pela medida gravada em dados->>medida_id",
+    "sem empresa não consulta (isolamento de tenant)",
+    "useEnfileirarEventoESocial",
+    "chama a RPC com o id da medida e avisa o evento criado",
+    "reenfileirar é idempotente: avisa que nada foi duplicado e não cria outro evento",
+    "erro de negócio devolvido no jsonb vira toast de erro",
+    "useIntegrarFolhaPonto",
+    "reprocessa a integração pela RPC existente, sem mudar o contrato dela"
    ]
   },
   "src/hooks/__tests__/useMoreGenericCrudHooks.test.ts": {
@@ -348452,7 +349617,7 @@
   },
   "src/pages/ESocialPage.tsx": {
    "path": "src/pages/ESocialPage.tsx",
-   "lines": 801,
+   "lines": 805,
    "exports": [
     "function ESocialPage"
    ],
@@ -349321,7 +350486,7 @@
   },
   "src/pages/MedidasDisciplinaresPage.tsx": {
    "path": "src/pages/MedidasDisciplinaresPage.tsx",
-   "lines": 303,
+   "lines": 324,
    "exports": [
     "function MedidasDisciplinaresPage"
    ],
@@ -350340,7 +351505,7 @@
   },
   "src/pages/PontoPage.tsx": {
    "path": "src/pages/PontoPage.tsx",
-   "lines": 834,
+   "lines": 846,
    "exports": [
     "function PontoPage"
    ],
@@ -352080,7 +353245,7 @@
   },
   "src/pages/__tests__/MedidasAbrirDocumento.test.tsx": {
    "path": "src/pages/__tests__/MedidasAbrirDocumento.test.tsx",
-   "lines": 170,
+   "lines": 171,
    "is_test": true,
    "tests": [
     "Reabrir o documento da medida disciplinar",
@@ -353103,6 +354268,107 @@
    "path": "src/schemas/index.ts",
    "lines": 18
   },
+  "src/schemas/medidasIntegracao.ts": {
+   "path": "src/schemas/medidasIntegracao.ts",
+   "lines": 255,
+   "exports": [
+    "const DIAS_SUSPENSAO_MAX",
+    "const CITACAO_ART_474",
+    "const STATUS_INTEGRAVEL",
+    "const TIPOS_COM_INTEGRACAO_FOLHA",
+    "type MedidaParaIntegracao",
+    "interface DecisaoIntegracao",
+    "function diasSuspensao",
+    "function excedeTetoSuspensao",
+    "function motivoRecusaDiasSuspensao",
+    "const TIPOS_EVENTO_ESOCIAL_MEDIDA",
+    "function tipoEventoESocial",
+    "interface IntegracoesDaMedida",
+    "function derivarIntegracoes",
+    "function detalheTexto",
+    "function desligamentoRegistrado",
+    "const MOTIVO_SEM_PAPEL_ESOCIAL",
+    "const MOTIVO_SEM_PAPEL_FOLHA",
+    "function podeEnfileirarESocial",
+    "function podeIntegrarFolhaPonto",
+    "function lerResultadoEnfileiramento",
+    "function mensagemErroEvento",
+    "function mensagemEnfileiramento"
+   ],
+   "params": [
+    {
+     "name": "DIAS_SUSPENSAO_MAX",
+     "value": "30"
+    },
+    {
+     "name": "STATUS_INTEGRAVEL",
+     "value": "'aplicada'"
+    },
+    {
+     "name": "MOTIVO_SEM_PAPEL_FOLHA",
+     "value": "'Somente RH ou administrador pode reprocessar a integração.'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "suspensao",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "suspensao",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "justa_causa",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "suspensao",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "erro",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "erro",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "aplicado",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "suspensao",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "string",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* REGRAS DE NEGÓCIO da integração MEDIDA DISCIPLINAR → FOLHA/PONTO → eSOCIAL.",
+    "desligamento (justa causa) e enfileira o desconto em folha;",
+    "* Desconto proporcional enfileirado para a competência. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "podeIntegrarFolhaPonto",
+     "params": "entrada: { medida: MedidaParaIntegracao; isRHOrAdmin: boolean; }",
+     "body": "const { medida, isRHOrAdmin } = entrada; if (!TIPOS_COM_INTEGRACAO_FOLHA.includes(medida.tipo)) { return { permitido: false, motivo: 'Advertência não gera afastamento nem desconto em folha.' }; } const guarda = guardaDaMedida(medida); if (guarda) return guarda; if (medida.tipo === 'suspensao' && diasSuspensao(medida) < 1) { return { permitido: false, motivo: 'Informe os dias de suspensão antes de integrar a folha.' }; } if (!isRHOrAdmin) { return { permitido: false, motivo: MOTIVO_SEM_PAPEL_FOLH …"
+    }
+   ]
+  },
   "src/schemas/ponto.ts": {
    "path": "src/schemas/ponto.ts",
    "lines": 14,
@@ -353272,7 +354538,7 @@
   },
   "src/schemas/tableColumns.ts": {
    "path": "src/schemas/tableColumns.ts",
-   "lines": 4391,
+   "lines": 4392,
    "exports": [
     "const TABLE_COLUMNS"
    ],
@@ -358298,7 +359564,7 @@
   },
   "src/services/medidasDisciplinaresService.ts": {
    "path": "src/services/medidasDisciplinaresService.ts",
-   "lines": 248,
+   "lines": 283,
    "exports": [
     "const medidasDisciplinaresService"
    ],
@@ -358338,6 +359604,10 @@
     {
      "table": "medidas_disciplinares_integracao",
      "op": "select"
+    },
+    {
+     "table": "esocial_eventos",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -358354,10 +359624,24 @@
     ],
     "medidas_disciplinares_integracao": [
      "medida_id"
+    ],
+    "esocial_eventos": [
+     "competencia",
+     "created_at",
+     "data_envio",
+     "empresa_id",
+     "erros",
+     "id",
+     "id_recibo",
+     "protocolo",
+     "recibo",
+     "status",
+     "tipo_evento"
     ]
    },
    "rpc": [
     "aplicar_medida_folha_ponto",
+    "enfileirar_esocial_medida_disciplinar",
     "medida_aprovar",
     "medida_arquivar",
     "medida_contestar",
@@ -362045,6 +363329,33 @@
     "listarTransmissaoLogs ordena desc, limita 50 e filtra eventoId"
    ]
   },
+  "src/services/__tests__/espelhosAssinadosService.test.ts": {
+   "path": "src/services/__tests__/espelhosAssinadosService.test.ts",
+   "lines": 131,
+   "is_test": true,
+   "rule_comments": [
+    "Sem isso, \"permission denied\" da RLS apareceria como \"nenhum espelho\"."
+   ],
+   "tests": [
+    "espelhosAssinadosService",
+    "lista os espelhos da empresa, mais recentes primeiro",
+    "propaga erro de leitura em vez de devolver lista vazia",
+    "busca revogações só dos espelhos informados",
+    "sem espelhos não consulta revogações",
+    "verificação devolve o comparativo de hash da RPC",
+    "verificação sem resultado falha explicitamente",
+    "revoga enviando motivo aparado e o user agent",
+    "motivo curto não chega ao banco",
+    "erro da RPC de revogação sobe para a tela",
+    "situacaoDoEspelho",
+    "revogado vence o hash",
+    "com hash e sem revogação está assinado",
+    "sem hash não é assinatura",
+    "competenciaBr",
+    "data de competência vira mês/ano",
+    "sem competência não inventa data"
+   ]
+  },
   "src/services/__tests__/exportService.test.ts": {
    "path": "src/services/__tests__/exportService.test.ts",
    "lines": 197,
@@ -363906,6 +365217,84 @@
     "upserts correct provisão values for a 3000 salary",
     "queries colaboradores via RPC de RH with empresa_id",
     "handles colaborador with no salario_base (defaults to 0)"
+   ]
+  },
+  "src/services/ponto/espelhosAssinadosService.ts": {
+   "path": "src/services/ponto/espelhosAssinadosService.ts",
+   "lines": 106,
+   "exports": [
+    "type EspelhoAssinado",
+    "type EspelhoRevogacao",
+    "interface ColaboradorEspelhoAssinado",
+    "interface VerificacaoEspelho",
+    "function listarEspelhosAssinados",
+    "function listarRevogacoes",
+    "function listarColaboradoresAtivos",
+    "function verificarEspelho",
+    "const MOTIVO_REVOGACAO_MIN",
+    "function revogarEspelho",
+    "function competenciaBr",
+    "type SituacaoEspelho",
+    "function situacaoDoEspelho"
+   ],
+   "tables": [
+    {
+     "table": "ponto_espelhos_assinados",
+     "op": "select"
+    },
+    {
+     "table": "ponto_espelhos_revogacoes",
+     "op": "select"
+    },
+    {
+     "table": "v_colaboradores_pii_projetada",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "ponto_espelhos_assinados": [
+     "empresa_id"
+    ],
+    "ponto_espelhos_revogacoes": [
+     "espelho_id"
+    ],
+    "v_colaboradores_pii_projetada": [
+     "empresa_id",
+     "id",
+     "nome_completo",
+     "status"
+    ]
+   },
+   "rpc": [
+    "revogar_espelho_ponto",
+    "verificar_espelho_ponto"
+   ],
+   "errors": [
+    "A verificação não devolveu resultado.",
+    "O motivo da revogação precisa de pelo menos ${MOTIVO_REVOGACAO_MIN} caracteres."
+   ],
+   "enums": [
+    {
+     "name": "SituacaoEspelho",
+     "values": "revogado | assinado | pendente"
+    }
+   ],
+   "params": [
+    {
+     "name": "MOTIVO_REVOGACAO_MIN",
+     "value": "5"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "desligado",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "* Mínimo que a RPC exige no motivo (`length(trim(_motivo)) < 5` levanta",
+    "\"Apenas administradores podem revogar assinaturas\"."
    ]
   },
   "src/services/relogio/arquivosFiscaisService.ts": {
@@ -366029,7 +367418,7 @@
   },
   "src/types/medidasDisciplinares.ts": {
    "path": "src/types/medidasDisciplinares.ts",
-   "lines": 44,
+   "lines": 73,
    "exports": [
     "type MedidaDisciplinarRow",
     "type MedidaDisciplinarInsert",
@@ -366037,6 +367426,8 @@
     "type MedidaWorkflowLogRow",
     "type MedidaIntegracaoRow",
     "type MedidaContestacaoAnexoRow",
+    "type MedidaESocialEventoRow",
+    "interface MedidaESocialEnfileiramento",
     "interface ColaboradorResumoMedida",
     "type MedidaDisciplinarComColaborador",
     "interface SugestaoProximaMedida",
@@ -375526,7 +376917,7 @@
   },
   "supabase/functions/external-db-bridge/validation.ts": {
    "path": "supabase/functions/external-db-bridge/validation.ts",
-   "lines": 440,
+   "lines": 444,
    "exports": [
     "const IDENTIFIER_RE",
     "const COLUMNS_RE",
@@ -375560,6 +376951,9 @@
      "name": "NOT_FOUND_CODE",
      "value": "\"PGRST116\""
     }
+   ],
+   "role_checks": [
+    "admin"
    ],
    "rule_comments": [
     "external-db-bridge — camada de validação de segurança (extraída para ser",
@@ -387238,10 +388632,62 @@
   }
  },
  "git": {
-  "sha": "b95857099b2b309b433bc2de75dd388282d7a316",
+  "sha": "56290a11e5fb15f8f71f7ffd4b71e8b1cb8c379b",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "56290a1",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(ponto): liga a aba de espelhos de ponto assinados (resgate #1273, origem #1011) (#1324)",
+    "files": [
+     "src/components/ponto/EspelhosAssinadosPanel.tsx",
+     "src/components/ponto/__tests__/EspelhosAssinadosPanel.test.tsx",
+     "src/integrations/supabase/types.ts",
+     "src/pages/PontoPage.tsx",
+     "src/schemas/tableColumns.ts",
+     "src/services/__tests__/espelhosAssinadosService.test.ts",
+     "src/services/ponto/espelhosAssinadosService.ts",
+     "supabase/functions/external-db-bridge/validation.ts"
+    ]
+   },
+   {
+    "sha": "04e4b3f",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(medidas): integracao eSocial e teto do Art. 474 na medida disciplinar (resgate #1301) (#1323)",
+    "files": [
+     "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
+     "src/components/__tests__/MedidaTetoSuspensao.test.tsx",
+     "src/components/medidas-disciplinares/MedidaEditarDialog.tsx",
+     "src/components/medidas-disciplinares/MedidaFormFields.tsx",
+     "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+     "src/components/medidas-disciplinares/MedidaIntegracoesDialog.tsx",
+     "src/components/medidas-disciplinares/MedidasKanban.tsx",
+     "src/components/medidas-disciplinares/MedidasTable.tsx",
+     "src/components/medidas-disciplinares/index.ts",
+     "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+     "src/hooks/useMedidaIntegracoes.ts",
+     "src/pages/MedidasDisciplinaresPage.tsx",
+     "src/pages/__tests__/MedidasAbrirDocumento.test.tsx",
+     "src/schemas/medidasIntegracao.ts",
+     "src/services/medidasDisciplinaresService.ts",
+     "src/types/medidasDisciplinares.ts"
+    ]
+   },
+   {
+    "sha": "4e2c530",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(esocial): card de pendencias reais substitui o mock de insights (resgate #1299) (#1322)",
+    "files": [
+     "src/components/__tests__/ESocialPendenciasCard.test.tsx",
+     "src/components/esocial/ESocialPendenciasCard.tsx",
+     "src/hooks/useESocialPendencias.ts",
+     "src/pages/ESocialPage.tsx"
+    ]
+   },
    {
     "sha": "b958570",
     "date": "2026-12-09",
@@ -387547,41 +388993,20 @@
      "src/integrations/supabase/client.ts",
      "src/pages/LoginPage.tsx"
     ]
-   },
-   {
-    "sha": "6b0ea6e",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(ci): resumo das suites Edge respeita a condicao do job (#1236)",
-    "files": [
-     ".github/workflows/ci.yml"
-    ]
-   },
-   {
-    "sha": "60380ac",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "test(biometria): prova que ausencia de resultado nao vira reprovacao (etapa 208) (#1221)",
-    "files": [
-     "supabase/functions/validar-biometria/decisaoBiometria.test.ts",
-     "supabase/functions/validar-biometria/decisaoBiometria.ts",
-     "supabase/functions/validar-biometria/index.ts"
-    ]
-   },
-   {
-    "sha": "ed8ba6b",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(beneficios): teste da tela alinhado a etapa 170 (interruptor, sem exclusao) (#1224)",
-    "files": [
-     "src/pages/__tests__/BeneficiosPage.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
     9
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    2
+   ],
+   [
+    "src/schemas/tableColumns.ts",
+    2
    ],
    [
     "scripts/audit-security-config.mjs",
@@ -387593,10 +389018,6 @@
    ],
    [
     "package.json",
-    2
-   ],
-   [
-    ".github/workflows/ci.yml",
     2
    ],
    [
@@ -387612,51 +389033,47 @@
     2
    ],
    [
-    "src/pages/__tests__/BeneficiosPage.test.tsx",
-    2
-   ],
-   [
-    "docs/ANALISE_FUNCIONALIDADES_PENDENTES.md",
+    "src/components/ponto/EspelhosAssinadosPanel.tsx",
     1
    ],
    [
-    "src/services/__tests__/pushNotificationService.test.ts",
+    "src/components/ponto/__tests__/EspelhosAssinadosPanel.test.tsx",
     1
    ],
    [
-    "src/services/pushNotificationService.ts",
+    "src/pages/PontoPage.tsx",
     1
    ],
    [
-    "supabase/functions/webpush-key/index.ts",
+    "src/services/__tests__/espelhosAssinadosService.test.ts",
     1
    ],
    [
-    "src/hooks/__tests__/useLocalStorage.test.ts",
+    "src/services/ponto/espelhosAssinadosService.ts",
     1
    ],
    [
-    "scripts/deploy-functions-novo-projeto.sh",
+    "supabase/functions/external-db-bridge/validation.ts",
     1
    ],
    [
-    "scripts/tests/deploy-token-pat.test.sh",
+    "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
     1
    ],
    [
-    "scripts/healthcheck.sh",
+    "src/components/__tests__/MedidaTetoSuspensao.test.tsx",
     1
    ],
    [
-    "scripts/tests/healthcheck-bridge-cors.test.mjs",
+    "src/components/medidas-disciplinares/MedidaEditarDialog.tsx",
     1
    ],
    [
-    "scripts/audit-db-search-path.mjs",
+    "src/components/medidas-disciplinares/MedidaFormFields.tsx",
     1
    ],
    [
-    "scripts/audit-embed-hints.mjs",
+    "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
     1
    ]
   ]

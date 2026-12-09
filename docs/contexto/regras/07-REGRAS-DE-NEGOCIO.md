@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `b95857099b` · branch `main` · 2026-12-09 19:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `56290a11e5` · branch `main` · 2026-12-09 20:07 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -1472,7 +1472,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `geofencing` | escreve | `src/mocks/dashboardMockData.ts` |
 | `type` | `hour` | compara | `supabase/functions/parse-afdt/offsetHorario.ts` |
 | `type` | `image_url` | escreve | `supabase/functions/OCR/index.ts`<br>`supabase/functions/_shared/ocr.ts` |
-| `type` | `info` | compara, escreve | `src/components/esocial/ESocialAuditDialog.tsx`<br>`src/components/ferias/FeriasInsights.tsx`<br>`src/components/folha/FolhaValidationAlerts.tsx` |
+| `type` | `info` | compara, escreve | `src/components/esocial/ESocialAuditDialog.tsx`<br>`src/components/esocial/ESocialPendenciasCard.tsx`<br>`src/components/ferias/FeriasInsights.tsx`<br>`src/components/folha/FolhaValidationAlerts.tsx` |
 | `type` | `json_object` | escreve | `supabase/functions/_shared/ocr.ts` |
 | `type` | `line` | compara, escreve | `src/components/metabase/MetabaseEmbed.tsx` |
 | `type` | `literal` | compara | `supabase/functions/processar-agendamentos/scheduleContract.ts` |
@@ -1507,7 +1507,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `type` | `treinamento` | escreve | `src/hooks/useHistoricoColaborador.ts`<br>`src/mocks/colaboradoresMock.ts` |
 | `type` | `tween` | escreve | `src/components/layout/PageTransition.tsx` |
 | `type` | `vinculo` | escreve | `src/hooks/useHistoricoColaborador.ts` |
-| `type` | `warning` | compara, escreve | `src/components/esocial/ESocialAuditDialog.tsx`<br>`src/components/ferias/FeriasInsights.tsx`<br>`src/components/folha/FolhaValidationAlerts.tsx` |
+| `type` | `warning` | compara, escreve | `src/components/esocial/ESocialAuditDialog.tsx`<br>`src/components/esocial/ESocialPendenciasCard.tsx`<br>`src/components/ferias/FeriasInsights.tsx`<br>`src/components/folha/FolhaValidationAlerts.tsx` |
 | `type` | `webhook` | compara, escreve | `src/components/workflows/NodeInspector.tsx`<br>`src/components/workflows/WorkflowDesigner.tsx` |
 | `type` | `window` | escreve | `public/sw-custom.js` |
 | `type` | `year` | compara | `supabase/functions/processar-agendamentos/folhaAutomatica.ts` |
@@ -1668,7 +1668,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `integer` | escreve | `src/components/premiacoes/RewardsSimulator.tsx` |
 | `tipo` | `irrf` | escreve | `src/mocks/gestaoMock/dados.ts` |
 | `tipo` | `json` | compara | `src/mocks/gestaoMock/dados.ts` |
-| `tipo` | `justa_causa` | compara, escreve | `src/components/desligamentos/desligamentosDerivacoes.ts`<br>`src/components/medidas-disciplinares/MedidasGravityScale.tsx`<br>`src/pages/CalculadoraRescisaoPage.tsx`<br>`src/pages/MedidasDisciplinaresPage.tsx`<br>`src/utils/rescisaoCalc.ts`<br>… +1 |
+| `tipo` | `justa_causa` | compara, escreve | `src/components/desligamentos/desligamentosDerivacoes.ts`<br>`src/components/medidas-disciplinares/MedidasGravityScale.tsx`<br>`src/pages/CalculadoraRescisaoPage.tsx`<br>`src/pages/MedidasDisciplinaresPage.tsx`<br>`src/schemas/medidasIntegracao.ts`<br>… +2 |
 | `tipo` | `justificada` | compara | `src/pages/FaltasPage.tsx` |
 | `tipo` | `learning_path` | compara | `src/services/trainingImages/briefing.ts`<br>`supabase/functions/_shared/trainingImages/briefing.ts` |
 | `tipo` | `licenca_casamento` | escreve | `src/mocks/layoutMock/dados.ts` |
@@ -1727,7 +1727,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `tipo` | `remoto` | compara, escreve | `src/components/recrutamento/CandidatoTimeline.tsx`<br>`src/mocks/recrutamentoMock.ts` |
 | `tipo` | `retorno_almoco` | compara, escreve | `src/components/ponto/PontoClockRegister.tsx`<br>`src/mocks/layoutMock/dados.ts`<br>`supabase/functions/processar-ponto-offline/index.ts` |
 | `tipo` | `revogar` | compara, escreve | `src/components/ponto/relogio/RelogiosPanel.tsx` |
-| … +335 linhas — lista completa em `context.json` | | | |
+| … +337 linhas — lista completa em `context.json` | | | |
 
 ### E.4 Enums e listas de valores
 
@@ -2001,6 +2001,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | LogLevel | info \| warn \| error \| fatal | `src/services/loggerService.ts` |
 | PiiAcao | select \| export \| print \| download | `src/services/piiAccessLogService.ts` |
 | SEQUENCIA_HOMOLOGACAO | 'rh', 'financeiro', 'juridico', 'colaborador' | `src/services/rescisaoService.ts` |
+| SituacaoEspelho | revogado \| assinado \| pendente | `src/services/ponto/espelhosAssinadosService.ts` |
 | VinculoMetodo | cpf \| pis \| matricula \| manual | `src/services/relogio/vinculosService.ts` |
 | TIPOS_DIA_RELOGIO | 'normal', 'feriado', 'compensado', 'folga', 'falta', 'atestado', 'ferias', 'licenca', | `src/services/relogio/vinculosService.ts` |
 | TipoAgenteNocivo | fisico \| quimico \| biologico \| ergonomico | `src/services/sst/documentosTecnicosService.ts` |
@@ -2032,8 +2033,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | AlertEmailDeliveryStatus | accepted \| not_configured \| no_recipients \| rejected \| not_needed | `supabase/functions/alertas-dp/deliveryStatus.ts` |
 | BACKUP_AUDIT_READ_ACTIONS | 'BACKUP_CREATED', 'BACKUP_RUN' | `supabase/functions/backup-automatico/backupAudit.ts` |
 | BackupSnapshotErrorCode | BACKUP_TABLE_QUERY_FAILED \| BACKUP_INCOMPLETE | `supabase/functions/backup-automatico/backupSnapshot.ts` |
-| ReportDeliveryStatus | sucesso \| erro \| indisponivel | `supabase/functions/enviar-relatorio/deliveryStatus.ts` |
-| … +7 linhas — lista completa em `context.json` | | |
+| … +8 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2764,7 +2764,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `regra-observacao` | max | `src/components/lgpd/RetencaoLogsPanel.tsx` |
 | `medidas-data-ocorrencia` | type=date | `src/components/medidas-disciplinares/MedidaFormFields.tsx` |
 | `medidas-data-conhecimento` | type=date | `src/components/medidas-disciplinares/MedidaFormFields.tsx` |
-| `medidas-dias-suspensao` | type=number, min=1, max=30 | `src/components/medidas-disciplinares/MedidaFormFields.tsx` |
+| `medidas-dias-suspensao` | type=number, min=1, max=DIAS_SUSPENSAO_MAX | `src/components/medidas-disciplinares/MedidaFormFields.tsx` |
 | `dctf-remuneracao` | type=number, step=0.01, min=0 | `src/components/obrigacoes/GerarDctfWebDialog.tsx` |
 | `dctf-fgts` | type=number, step=0.01, min=0 | `src/components/obrigacoes/GerarDctfWebDialog.tsx` |
 | `pcs-encargos` | type=number, min=0, max=200 | `src/components/pcs/PcsEquidadeTab.tsx` |
@@ -4005,6 +4005,10 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
   return c.status_esocial === 'pendente' && !c.protocolo_esocial && !c.data_envio_esocial;
   ```
+- **podeIntegrarFolhaPonto(entrada: { medida: MedidaParaIntegracao; isRHOrAdmin: boolean; })** — `src/schemas/medidasIntegracao.ts`
+  ```
+  const { medida, isRHOrAdmin } = entrada; if (!TIPOS_COM_INTEGRACAO_FOLHA.includes(medida.tipo)) { return { permitido: false, motivo: 'Advertência não gera afastamento nem desconto em folha.' }; } const guarda = guardaDaMedida(medida); if (guarda) return guarda; if (medida.tipo === 'suspensao' && diasSuspensao(medida) < 1) { return { permitido: false, motivo: 'Informe os dias de suspensão antes de integrar a folha.' }; } if (!isRHOrAdmin) { return { permitido: false, motivo: MOTIVO_SEM_PAPEL_FOLH …
+  ```
 - **validateInput(schema: z.ZodType, payload: object, contexto: string)** — `src/schemas/validate.ts`
   ```
   // {} passa por qualquer .partial() sem campo obrigatório — um update/insert // vazio nunca escreve nada útil e esconde bug no caller. if (Object.keys(payload).length === 0) { throw new Error(`${contexto}: payload vazio — nenhum campo informado`); } // Payload completo (todas as chaves obrigatórias presentes): roda o schema // INTEIRO — refinamentos cross-field (ex.: data_inicio < data_fim no // feriasSchema) só existem no schema original; o .partial() os descarta. const raw = shapeOf(schema); i …
@@ -4855,6 +4859,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transition={{ delay: i * 0.03 }}` | `src/components/epis/EpiEntregasTable.tsx` |
 | `transition={{ delay: i * 0.05, duration: 0.3 }}` | `src/components/epis/EpiKPIs.tsx` |
 | `// Sem eventos não há o que checar: não exibir score 100%/nota A nem "tudo conforme".` | `src/components/esocial/ESocialAuditDialog.tsx` |
+| `transition={{ delay: i * 0.1 }}` | `src/components/esocial/ESocialPendenciasCard.tsx` |
 | `transition={{ delay: i * 0.05 }}` | `src/components/esocial/ESocialTimeline.tsx` |
 | `transition={{ delay: i * 0.05, duration: 0.3 }}` | `src/components/exames/ExameKPIs.tsx` |
 | `transition={{ delay: i * 0.02 }}` | `src/components/exames/ExameTable.tsx` |
@@ -5005,8 +5010,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `transition={{ delay: i * 0.03 }}` | `src/components/ui/notification-center.tsx` |
 | `* O valor que chega aqui é o dado real (27,8% de participação, 33,3% de` | `src/components/ui/progressMotion.ts` |
 | `* delay: 0.15 + i * 0.1, ease: 'easeOut' }}` | `src/components/ui/progressMotion.ts` |
-| `* Um `<clipPath>` cujo `<rect>` cresce de 0 a 100% da largura do desenho:` | `src/components/ui/revelacaoGrafico.tsx` |
-| … +184 linhas — lista completa em `context.json` | |
+| … +185 linhas — lista completa em `context.json` | |
 
 ## H. Parâmetros de negócio (constantes, prazos, limites)
 
@@ -5314,7 +5318,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DESLOCAMENTO_ETAPA_UNIDADES` | `24` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_MINI_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +406 linhas — lista completa em `context.json` | | |
+| … +412 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5964,6 +5968,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Não foi possível gerar o link. | `src/components/medidas-disciplinares/GerarLinkCienciaDialog.tsx` |
 | ; import { Badge } from  | `src/components/medidas-disciplinares/MedidaContestacaoDialog.tsx` |
 | ; import { Badge } from  | `src/components/medidas-disciplinares/MedidaFormFields.tsx` |
+| ; import { Badge } from  | `src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx` |
 | Transição inválida: ${origem} → ${alvo} | `src/components/medidas-disciplinares/MedidasKanban.tsx` |
 | HTTP ${res.status}: ${body} | `src/components/metabase/MetabaseEmbed.tsx` |
 | Informe pelo menos um débito com código de receita, descrição e valor. | `src/components/obrigacoes/GerarDctfWebDialog.tsx` |
@@ -5977,6 +5982,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | O navegador bloqueou a cópia. Selecione o texto manualmente. | `src/components/ponto/CentralAuditoriaDetalhes.tsx` |
 | PIN deve ter de 4 a 6 dígitos | `src/components/ponto/DefinirPinQuiosqueDialog.tsx` |
 | PINs não conferem | `src/components/ponto/DefinirPinQuiosqueDialog.tsx` |
+| Divergência: batidas na assinatura ${v.total_batidas_original ??  | `src/components/ponto/EspelhosAssinadosPanel.tsx` |
 | >             {erro}             <Button size= | `src/components/ponto/EspelhosPapelPanel.tsx` |
 | Data inicial não pode ser posterior à final | `src/components/ponto/GerarAEJDialog.tsx` |
 | Falha ao gerar AEJ:  | `src/components/ponto/GerarAEJDialog.tsx` |
@@ -5986,9 +5992,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Falha ao gerar AFD:  | `src/components/ponto/GerarAFDDialog.tsx` |
 | Informe o período completo | `src/components/ponto/GerarAFDDialog.tsx` |
 | Selecione uma empresa | `src/components/ponto/GerarAFDDialog.tsx` |
-| ${aprovados} de ${ids.length} registros aprovados; ${ids.length - aprovados} ignorados (já aprovados ou sem permissão). | `src/components/ponto/GestaoRegistrosPonto.tsx` |
-| Nenhum dado para exportar | `src/components/ponto/GestaoRegistrosPonto.tsx` |
-| … +879 linhas — lista completa em `context.json` | |
+| … +883 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6038,6 +6042,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `null` | `supabase/functions/_shared/webPush.ts` |
 | `service_role` | `supabase/functions/external-db-bridge/access.ts` |
 | `supabase_admin` | `supabase/functions/external-db-bridge/access.ts` |
+| `admin` | `supabase/functions/external-db-bridge/validation.ts` |
 | `true` | `supabase/functions/notificacao/index.ts` |
 | `true` | `supabase/functions/reabrir-folha/index.ts` |
 | `true` | `supabase/functions/relatorio/index.ts` |
@@ -6065,7 +6070,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12107 testes em 1060 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12197 testes em 1066 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6107,6 +6112,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/schemas/esocial/__tests__/helpers.test.ts` | 39 | required · adds no error for a non-empty string · adds error for empty string · adds error for null … |
 | `src/schemas/esocial/__tests__/naoPeriodicosValidators.test.ts` | 39 | validarS2190 · returns valid for complete data · errors when cpfTrab is missing · errors when dtAdm is missing … |
 | `src/services/trainingImages/__tests__/trainingImages.test.ts` | 39 | caminhos do bucket training-images · monta o caminho canônico por tipos de conteúdo · recusa identificadores que quebrariam o escopo do tenant · valida o caminho contra a empresa (isolamento multiempresa) … |
+| `src/hooks/__tests__/useMedidaIntegracoes.test.ts` | 38 | teto do Art. 474 da CLT · recusa suspensão acima de 30 dias citando o artigo · aceita exatamente o teto e recusa dias ausentes ou não inteiros · não interfere em tipo que não é suspensão … |
 | `src/lib/__tests__/organogramaTree.test.ts` | 37 | normalizeText · lowercases and strips accents · countTree · counts departamentos and colaboradores recursively … |
 | `src/services/__tests__/lgpdService.test.ts` | 37 | lgpdService.listarConsentimentos · returns consentimentos without empresa filter · returns empty array when data is null · filters by empresa_id when provided … |
 | `src/components/__tests__/AprovacaoLocal.test.ts` | 35 | chaveLocal / estado vazio · normaliza ids nulos e monta a chave colaborador x ciclo · estadoLocalVazio nao traz decisao nem historico · ler/gravar/limpar … |
@@ -6252,6 +6258,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/pages/__tests__/adminCatEdicao.test.ts` | 17 | podeEditarCat · permite editar CAT pendente sem protocolo nem envio · bloqueia status %s · bloqueia quando já há protocolo ou data de envio … |
 | `src/services/__tests__/automacaoService.test.ts` | 17 | automacaoService.notificarAniversariantes · does nothing when no aniversariantes found · creates notification for each aniversariante · sends WhatsApp message when colaborador has telefone … |
 | `src/services/__tests__/avaliacaoAprovacaoService.test.ts` | 17 | avaliação — RPCs reais de aprovação do gestor · enviar: chama  · enviar: recusa identificador fictício ANTES da rede · aprovar: envia decisão + justificativa + idempotência para a RPC … |
+| `src/services/__tests__/espelhosAssinadosService.test.ts` | 17 | espelhosAssinadosService · lista os espelhos da empresa, mais recentes primeiro · propaga erro de leitura em vez de devolver lista vazia · busca revogações só dos espelhos informados … |
 | `src/services/tabelas/__tests__/adminService.test.ts` | 17 | logEnvioRelatoriosService · listar queries log_envio_relatorios · listar with empresaId filters via relatorios_agendados first · listar with empresaId returns [] when the empresa has no agendamentos … |
 | `src/services/tabelas/__tests__/documentosService.test.ts` | 17 | documentoTemplatesService · listar queries documento_templates · listar returns [] when data is null · criar calls insert on documento_templates … |
 | `src/utils/__tests__/cursorPagination.test.ts` | 17 | cursorPagination · encodeCursor/decodeCursor round-trip · round-trip: ${c.column}=${c.value} · numeric value is preserved as number … |
@@ -6326,6 +6333,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/components/__tests__/ESocialSSTandTSVTermino.test.tsx` | 13 | S2210SST · renders CPF do trabalhador · renders nome do trabalhador · renders data do acidente … |
 | `src/components/__tests__/ESocialTSVComponents.test.tsx` | 13 | S2300TSVInicio · renders trabalhador name · renders CPF · renders data de início … |
 | `src/components/__tests__/EntityPageContainer.test.tsx` | 13 | EntityPageContainer · renders page title and description · shows TableSkeleton when isLoading=true · shows SyncErrorState when error is present … |
+| `src/components/__tests__/MedidaIntegracoesCard.test.tsx` | 13 | MedidaIntegracoesCard — estado da integração · mostra afastamento gerado, desconto enfileirado e o evento com lote · mostra o erro que o trigger gravou e oferece reprocessar folha e ponto · advertência informa que não gera integração nenhuma … |
 | `src/components/__tests__/MetasEtiquetas.test.tsx` | 13 | metasComum — tom do TIPO da meta · mapeia cada tipo real para o tom da sua família de cor · trata o tipo como texto livre: caixa/espaços não mudam o tom · joga o composto  … |
 | `src/components/__tests__/PontoAdjustmentRequests.test.tsx` | 13 | Central de Ajustes (PontoAdjustmentRequests) · renderiza o cabeçalho, a busca e o seletor de período · mostra os quatro KPIs do período · lista as solicitações na tabela com as colunas da referência … |
 | `src/components/__tests__/TrabalhoHierarquiaTab.test.tsx` | 13 | TrabalhoHierarquiaTab · shows cargo from the cargos join when cargo_id is set · falls back to the plain text cargo column when cargo_id is not set · does not invent a gestor direto when supervisor_id is not set … |
@@ -6366,10 +6374,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/authService.test.ts` | 12 | authService.forgotPassword · returns success when supabase auth succeeds · throws when supabase auth returns error · throws with fallback message when error has no message … |
 | `src/services/__tests__/contratacaoService.xss.test.ts` | 12 | contratacaoService.gerarTemplateContrato — regressão XSS · escapa payload malicioso em admissao.nome: %s · escapa payload em admissao.cargo e admissao.departamento · escapa payload dentro de metadata.endereco (input do candidato) … |
 | `src/services/__tests__/controleAcessoService.test.ts` | 12 | controleAcessoService.listar · returns all records without filter · returns empty array when data is null · applies empresa_id filter when provided … |
-| `src/services/__tests__/encryptionService.test.ts` | 12 | validateCPF · aceita CPF válido (com e sem máscara) · rejeita dígito verificador errado · rejeita tamanho errado e sequências repetidas … |
-| `src/services/__tests__/loggerService.test.ts` | 12 | loggerService · should buffer info logs and not call supabase rpc immediately · should flush error logs immediately via rpc · should flush warn logs immediately via rpc for security audit … |
-| `src/services/__tests__/pontosService.test.ts` | 12 | pontosService facade · exposes registrar from pontoService · exposes getSettings from pontoService · exposes buscarRegistroHoje from pontoService … |
-| … +760 linhas — lista completa em `context.json` | | |
+| … +766 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6747,4 +6752,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1395 linhas — lista completa em `context.json` | |
+| … +1408 linhas — lista completa em `context.json` | |

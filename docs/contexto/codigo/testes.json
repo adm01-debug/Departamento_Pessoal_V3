@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1108,
+ "total": 1114,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1060
+  "unit": 1066
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 909
+   "arquivos": 915
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -2143,6 +2143,15 @@
    "casos": 10
   },
   {
+   "arquivo": "src/components/__tests__/ESocialPendenciasCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 75,
+   "testa": [
+    "src/components/esocial/ESocialPendenciasCard.tsx"
+   ],
+   "casos": 7
+  },
+  {
    "arquivo": "src/components/__tests__/ESocialPeriodicos.test.tsx",
    "tipo": "unit",
    "linhas": 114,
@@ -2986,6 +2995,16 @@
    "casos": 10
   },
   {
+   "arquivo": "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
+   "tipo": "unit",
+   "linhas": 242,
+   "testa": [
+    "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
+    "src/types/medidasDisciplinares.ts"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "src/components/__tests__/MedidasDisciplinares.test.tsx",
    "tipo": "unit",
    "linhas": 96,
@@ -3045,6 +3064,16 @@
     "src/types/medidasDisciplinares.ts"
    ],
    "casos": 9
+  },
+  {
+   "arquivo": "src/components/__tests__/MedidaTetoSuspensao.test.tsx",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "src/components/medidas-disciplinares/MedidaFormFields.tsx",
+    "src/components/medidas-disciplinares/medidaFormConstants.ts"
+   ],
+   "casos": 4
   },
   {
    "arquivo": "src/components/__tests__/MedidaWorkflowTimeline.test.tsx",
@@ -4990,6 +5019,16 @@
    "casos": 3
   },
   {
+   "arquivo": "src/components/ponto/__tests__/EspelhosAssinadosPanel.test.tsx",
+   "tipo": "unit",
+   "linhas": 241,
+   "testa": [
+    "src/components/ponto/EspelhosAssinadosPanel.tsx",
+    "src/services/ponto/espelhosAssinadosService.ts"
+   ],
+   "casos": 8
+  },
+  {
    "arquivo": "src/components/ponto/relogio/__tests__/VinculosRelogioTab.test.tsx",
    "tipo": "unit",
    "linhas": 70,
@@ -6397,6 +6436,17 @@
    "casos": 8
   },
   {
+   "arquivo": "src/hooks/__tests__/useMedidaIntegracoes.test.ts",
+   "tipo": "unit",
+   "linhas": 364,
+   "testa": [
+    "src/hooks/useMedidaIntegracoes.ts",
+    "src/schemas/medidasIntegracao.ts",
+    "src/types/medidasDisciplinares.ts"
+   ],
+   "casos": 27
+  },
+  {
    "arquivo": "src/hooks/__tests__/useMoreGenericCrudHooks.test.ts",
    "tipo": "unit",
    "linhas": 214,
@@ -7372,7 +7422,7 @@
   {
    "arquivo": "src/pages/__tests__/MedidasAbrirDocumento.test.tsx",
    "tipo": "unit",
-   "linhas": 170,
+   "linhas": 171,
    "testa": [
     "src/pages/MedidasDisciplinaresPage.tsx"
    ],
@@ -8195,6 +8245,15 @@
     "src/services/esocialService.ts"
    ],
    "casos": 60
+  },
+  {
+   "arquivo": "src/services/__tests__/espelhosAssinadosService.test.ts",
+   "tipo": "unit",
+   "linhas": 131,
+   "testa": [
+    "src/services/ponto/espelhosAssinadosService.ts"
+   ],
+   "casos": 14
   },
   {
    "arquivo": "src/services/__tests__/exportService.test.ts",
@@ -10517,6 +10576,7 @@
   "src/components/esocial/ESocialComplianceScore.tsx": 1,
   "src/components/esocial/ESocialConciliacao.tsx": 2,
   "src/components/esocial/ESocialEventViewer.tsx": 1,
+  "src/components/esocial/ESocialPendenciasCard.tsx": 1,
   "src/components/esocial/ESocialTimeline.tsx": 1,
   "src/components/esocial/NaoPeriodicos.tsx": 3,
   "src/components/esocial/Periodicos.tsx": 3,
@@ -10605,12 +10665,15 @@
   "src/components/lgpd/retencaoRegra.ts": 1,
   "src/components/login/LockoutMessage.tsx": 1,
   "src/components/medidas-disciplinares/MedidaContestacaoDialog.tsx": 1,
+  "src/components/medidas-disciplinares/MedidaFormFields.tsx": 1,
+  "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx": 1,
   "src/components/medidas-disciplinares/MedidaWorkflowTimeline.tsx": 1,
   "src/components/medidas-disciplinares/MedidasGravityScale.tsx": 2,
   "src/components/medidas-disciplinares/MedidasKPIs.tsx": 2,
   "src/components/medidas-disciplinares/MedidasTable.tsx": 2,
   "src/components/medidas-disciplinares/MedidasTimeline.tsx": 2,
   "src/components/medidas-disciplinares/medidaEdicao.ts": 1,
+  "src/components/medidas-disciplinares/medidaFormConstants.ts": 1,
   "src/components/metabase/MetabaseEmbed.tsx": 1,
   "src/components/notifications/NotificationBell.tsx": 1,
   "src/components/notifications/NotificationItem.tsx": 2,
@@ -10646,6 +10709,7 @@
   "src/components/ponto/CentralAjustesPainel.tsx": 1,
   "src/components/ponto/CentralAjustesTabela.tsx": 1,
   "src/components/ponto/EditarEscalaDialog.tsx": 1,
+  "src/components/ponto/EspelhosAssinadosPanel.tsx": 1,
   "src/components/ponto/EspelhosPapelPanel.tsx": 1,
   "src/components/ponto/GerarAEJDialog.tsx": 2,
   "src/components/ponto/GestaoPontoAnalytics.tsx": 1,
@@ -10895,6 +10959,7 @@
   "src/hooks/useLocaisTrabalho.ts": 2,
   "src/hooks/useLocalStorage.ts": 1,
   "src/hooks/useMediaQuery.ts": 1,
+  "src/hooks/useMedidaIntegracoes.ts": 1,
   "src/hooks/useMountEffects.ts": 1,
   "src/hooks/useNavigationGuard.tsx": 1,
   "src/hooks/useNoReferrer.ts": 1,
@@ -11032,6 +11097,7 @@
   "src/schemas/esocial/sstValidators.ts": 2,
   "src/schemas/ferias.ts": 1,
   "src/schemas/folha.ts": 1,
+  "src/schemas/medidasIntegracao.ts": 1,
   "src/schemas/tableColumns.ts": 1,
   "src/schemas/validate.ts": 1,
   "src/services/admissaoService.ts": 1,
@@ -11098,6 +11164,7 @@
   "src/services/pcsService.ts": 1,
   "src/services/pesquisaService.ts": 1,
   "src/services/piiAccessLogService.ts": 2,
+  "src/services/ponto/espelhosAssinadosService.ts": 2,
   "src/services/pontoAbertoService.ts": 1,
   "src/services/pontoAuditService.ts": 1,
   "src/services/pontoMonitorService.ts": 1,
@@ -11133,7 +11200,7 @@
   "src/types/db.ts": 1,
   "src/types/descontos.ts": 1,
   "src/types/entities.ts": 9,
-  "src/types/medidasDisciplinares.ts": 6,
+  "src/types/medidasDisciplinares.ts": 8,
   "src/types/pcs.ts": 1,
   "src/types/recrutamento.ts": 12,
   "src/types/timelineEvent.ts": 1,
@@ -11359,6 +11426,7 @@
    "src/hooks/useBancoHoras.ts",
    "src/hooks/useColetoresPonto.ts",
    "src/hooks/useEntradaCardConcluida.ts",
+   "src/hooks/useESocialPendencias.ts",
    "src/hooks/useFeriasCursor.ts",
    "src/hooks/useIndicadoresPessoal.ts",
    "src/hooks/useJornadaOnboarding.ts",
