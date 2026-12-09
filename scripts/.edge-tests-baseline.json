@@ -13,6 +13,7 @@
     "dctfweb",
     "disparo-webhooks",
     "emprestimo-consignado",
+    "eventos-despachante",
     "exportacao",
     "fgts-digital",
     "gerar-aej",
@@ -29,7 +30,6 @@
     "tabelas-dominio",
     "training-image-dispatch",
     "training-image-generate",
-    "validar-biometria",
     "whatsapp-config",
     "whatsapp-send"
   ]
