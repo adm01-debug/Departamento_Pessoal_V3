@@ -24,10 +24,18 @@ import { join, relative, sep } from 'node:path';
 const ROOT = process.cwd();
 const failures = [];
 const ok = (m) => console.log(`  ✅ ${m}`);
-const fail = (m) => { console.error(`  ❌ ${m}`); failures.push(m); };
+const fail = (m) => {
+  console.error(`  ❌ ${m}`);
+  failures.push(m);
+};
 let sectionStart = 0;
-const section = (title) => { console.log(title); sectionStart = failures.length; };
-const sectionClean = (m) => { if (failures.length === sectionStart) ok(m); };
+const section = (title) => {
+  console.log(title);
+  sectionStart = failures.length;
+};
+const sectionClean = (m) => {
+  if (failures.length === sectionStart) ok(m);
+};
 
 // ── 1. verify_jwt ──────────────────────────────────────────────────────────
 section('1. verify_jwt (config.toml)');
@@ -37,7 +45,17 @@ const toml = readFileSync(join(ROOT, 'supabase/config.toml'), 'utf8');
 // WEBHOOK_DISPATCH_KEY, fail-closed 503 sem ele) — não trafega JWT de usuário.
 // calendario-api: serviço-a-serviço (RB-005), HMAC de x-timestamp + corpo com
 // CALENDARIO_API_SECRETS, fail-closed 503 sem ele — só leitura do calendário.
-const JWT_PUBLIC_ALLOWLIST = new Set(['auth-login', 'auth-gov-br', 'healthcheck', 'metrics', 'webhook', 'admissao-publica', 'ingest-ponto-rep', 'disparo-webhooks', 'calendario-api']);
+const JWT_PUBLIC_ALLOWLIST = new Set([
+  'auth-login',
+  'auth-gov-br',
+  'healthcheck',
+  'metrics',
+  'webhook',
+  'admissao-publica',
+  'ingest-ponto-rep',
+  'disparo-webhooks',
+  'calendario-api',
+]);
 // Parser por linha, não regex de bloco: comentário ou outra chave entre o cabeçalho e o
 // verify_jwt, nome entre aspas e indentação escondiam a função do gate.
 const fnBlocks = [];
@@ -70,8 +88,9 @@ section('2. CORS wildcard');
 const FN_DIR = join(ROOT, 'supabase/functions');
 // Guard de false-green: sem funções não há nada para auditar — diretório vazio
 // seria um build incompleto silencioso.
-const edgeFnDirs = readdirSync(FN_DIR, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && d.name !== '_shared' && existsSync(join(FN_DIR, d.name, 'index.ts')));
+const edgeFnDirs = readdirSync(FN_DIR, { withFileTypes: true }).filter(
+  (d) => d.isDirectory() && d.name !== '_shared' && existsSync(join(FN_DIR, d.name, 'index.ts'))
+);
 if (edgeFnDirs.length === 0) {
   fail('supabase/functions/ não contém nenhuma função com index.ts — build incompleto?');
 }
@@ -85,8 +104,14 @@ const edgeSources = [...walkTs(FN_DIR)]
 const corsWild = /Access-Control-Allow-Origin["'`]?\s*\]?\s*[:=,]\s*[^;,\n)}]*?["'`]\*["'`]/i;
 // Valor vindo de constante do mesmo arquivo: const ANY = '*' ... 'Access-Control-Allow-Origin': ANY
 const corsIdent = /Access-Control-Allow-Origin["'`]?\s*\]?\s*[:=,]\s*([A-Za-z_$][\w$]*)/gi;
-const hasCorsWildcard = (src) => corsWild.test(src) || [...src.matchAll(corsIdent)].some(([, id]) =>
-  new RegExp(`\\b(?:const|let|var)\\s+${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b[^;\\n]*["'\`]\\*["'\`]\\s*;?\\s*$`, 'm').test(src));
+const hasCorsWildcard = (src) =>
+  corsWild.test(src) ||
+  [...src.matchAll(corsIdent)].some(([, id]) =>
+    new RegExp(
+      `\\b(?:const|let|var)\\s+${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b[^;\\n]*["'\`]\\*["'\`]\\s*;?\\s*$`,
+      'm'
+    ).test(src)
+  );
 for (const { rel, src } of edgeSources) {
   if (hasCorsWildcard(src)) fail(`CORS '*' em ${rel}`);
 }
@@ -96,7 +121,10 @@ sectionClean('nenhum CORS wildcard em edge functions');
 section('3. Security headers (_shared/contract.ts)');
 const contract = readFileSync(join(FN_DIR, '_shared/contract.ts'), 'utf8');
 const csrf = readFileSync(join(FN_DIR, '_shared/csrf.ts'), 'utf8');
-if (/\?\s*[^:]+:\s*["']\*["']/.test(contract) || /getCorsHeaders\(\)\s*;[\s\S]*Access-Control-Allow-Origin[^\n]*\*/.test(contract)) {
+if (
+  /\?\s*[^:]+:\s*["']\*["']/.test(contract) ||
+  /getCorsHeaders\(\)\s*;[\s\S]*Access-Control-Allow-Origin[^\n]*\*/.test(contract)
+) {
   fail('fallback CORS wildcard presente em _shared/contract.ts');
 }
 if (contract.includes('LOVABLE_HOST_RE') || csrf.includes('LOVABLE_HOST_RE')) {
@@ -140,12 +168,12 @@ if (existsSync(swPath)) {
 // Qualquer NOVO consumidor precisa de revisão de segurança antes de entrar aqui.
 section('6. client.base (bypass do bridge)');
 const CLIENT_BASE_ALLOWLIST = new Set([
-  'src/integrations/supabase/client.ts',        // o próprio wrapper principal
-  'src/pages/AdminSecurityPage.tsx',            // auditoria/segurança (IP blocking, logs)
-  'src/hooks/useDataAccessLog.ts',              // trilha LGPD — RPC commentada
-  'src/services/securityService.ts',            // IP blocking / sessões
-  'src/services/piiAccessLogService.ts',        // record_pii_access via RPC
-  'src/components/settings/IPBlockingTab.tsx',  // bloqueio de IPs
+  'src/integrations/supabase/client.ts', // o próprio wrapper principal
+  'src/pages/AdminSecurityPage.tsx', // auditoria/segurança (IP blocking, logs)
+  'src/hooks/useDataAccessLog.ts', // trilha LGPD — RPC commentada
+  'src/services/securityService.ts', // IP blocking / sessões
+  'src/services/piiAccessLogService.ts', // record_pii_access via RPC
+  'src/components/settings/IPBlockingTab.tsx', // bloqueio de IPs
 ]);
 function* walkTs(dir) {
   for (const e of readdirSync(dir, { withFileTypes: true })) {
@@ -187,6 +215,25 @@ for (const file of walkTs(join(ROOT, 'src'))) {
   }
 }
 sectionClean(`client.base restrito a ${baseConsumers} arquivo(s) da allowlist`);
+
+// ── 7. Variáveis de conveniência não afrouxam o CORS (QA 057) ──────────────
+// O furo era: `IS_LOCAL_DEV = ... || !!Deno.env.get("EXTRA_ALLOWED_LOCAL_PORTS")`.
+// Basta DEFINIR a variável no projeto de produção para o modo local ligar e
+// `http://localhost:<porta>` virar origem válida. O gate trava a regressão:
+// a decisão de ambiente tem de passar por `ehAmbienteLocal`, e as origens
+// extras por `origensExtrasPermitidas`.
+section('7. CORS: modo local e origens extras (QA 057)');
+const contractSrc = readFileSync(join(ROOT, 'supabase/functions/_shared/contract.ts'), 'utf8');
+if (/IS_LOCAL_DEV\s*=[^;]*EXTRA_ALLOWED_LOCAL_PORTS/s.test(contractSrc)) {
+  fail('contract.ts liga IS_LOCAL_DEV pelo isset de EXTRA_ALLOWED_LOCAL_PORTS — modo local em produção');
+}
+if (!/IS_LOCAL_DEV\s*=\s*ehAmbienteLocal\(/.test(contractSrc)) {
+  fail('contract.ts não deriva IS_LOCAL_DEV de ehAmbienteLocal()');
+}
+if (!/origensExtrasPermitidas\(/.test(contractSrc)) {
+  fail('contract.ts não filtra EXTRA_ALLOWED_ORIGINS por origensExtrasPermitidas()');
+}
+sectionClean('modo local e origens extras exigem sinal positivo de ambiente');
 
 // ── Resultado ──────────────────────────────────────────────────────────────
 if (failures.length) {

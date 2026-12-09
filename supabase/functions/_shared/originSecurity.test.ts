@@ -1,5 +1,11 @@
 import { assertEquals } from 'https://deno.land/std@0.208.0/assert/mod.ts';
-import { enforceOrigin, getCorsHeaders, handlePreflight } from './contract.ts';
+import {
+  ehAmbienteLocal,
+  enforceOrigin,
+  getCorsHeaders,
+  handlePreflight,
+  origensExtrasPermitidas,
+} from './contract.ts';
 import { hasValidServiceSecret, isCsrfEnforced, verifyCsrf } from './csrf.ts';
 
 const CANONICAL_ORIGIN = 'https://departamento-pessoal-v3.vercel.app';
@@ -132,4 +138,31 @@ Deno.test('CSRF_DOUBLE_SUBMIT=enforce exige token em mutação de navegador', as
   } finally {
     Deno.env.delete('CSRF_DOUBLE_SUBMIT');
   }
+});
+
+// ── QA 057: variáveis de conveniência não podem afrouxar o CORS ─────────────
+Deno.test('modo local exige sinal positivo de ambiente', () => {
+  const prod = {
+    supabaseUrl: 'https://frjbfeamybqsejlvmqbl.supabase.co',
+    supabaseEnv: '',
+    dpEnv: '',
+  };
+  // Definir EXTRA_ALLOWED_LOCAL_PORTS não muda nada aqui: a decisão só olha
+  // SUPABASE_ENV/DP_ENV e a URL do projeto.
+  assertEquals(ehAmbienteLocal(prod), false);
+  assertEquals(ehAmbienteLocal({ ...prod, dpEnv: 'production' }), false);
+  assertEquals(ehAmbienteLocal({ ...prod, supabaseEnv: 'local' }), true);
+  assertEquals(ehAmbienteLocal({ ...prod, dpEnv: 'local' }), true);
+  assertEquals(
+    ehAmbienteLocal({ ...prod, supabaseUrl: 'http://127.0.0.1:54321' }),
+    true,
+  );
+});
+
+Deno.test('EXTRA_ALLOWED_ORIGINS só vale fora de produção', () => {
+  assertEquals(origensExtrasPermitidas(''), false);
+  assertEquals(origensExtrasPermitidas('production'), false);
+  assertEquals(origensExtrasPermitidas('local'), true);
+  assertEquals(origensExtrasPermitidas('staging'), true);
+  assertEquals(origensExtrasPermitidas('test'), true);
 });
