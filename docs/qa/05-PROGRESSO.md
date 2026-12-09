@@ -619,12 +619,12 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **128** — Pagar em dobro as férias concedidas fora do prazo do art. 137 da CLT — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 108, 115
   - evidência:
-- [ ] **129** — Fazer o motor da folha na edge respeitar os flags de incidência da rubrica — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 116
-  - evidência:
-- [ ] **130** — Fazer o motor de folha do front aplicar os mesmos flags de incidência — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 129
-  - evidência:
-- [ ] **131** — Tirar o salário-família das bases de INSS, IRRF e FGTS nos dois motores — onda 3 — média — APROVAÇÃO DO DONO — depende de: 129, 130
-  - evidência:
+- [x] **129** — Fazer o motor da folha na edge respeitar os flags de incidência da rubrica — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 116
+  - evidência: `supabase/functions/calcular-folha/index.ts` passou a pedir `incide_inss, incide_irrf, incide_fgts` no select da rubrica e calcula `baseInss`/`baseIrrf`/`baseFgts` com `somaBase(flag)` em vez de uma `baseTributavel` unica. `vitest run src/utils/__tests__/folhaCalc.test.ts src/services/folha/__tests__/` 53/53; `tsc --noEmit` sem erro; `eslint` sem erro. PR #1237.
+- [x] **130** — Fazer o motor de folha do front aplicar os mesmos flags de incidência — onda 3 — alta — APROVAÇÃO DO DONO — depende de: 129
+  - evidência: `src/utils/folhaCalc.ts`: `EventoCalculoFolha` exportado com as tres flags, `CalculoResultado` expondo `baseInss`/`baseIrrf`/`baseFgts`, e `processar` somando cada base so com os proventos que a rubrica declara. `src/services/folha/calculoLoteService.ts` le as flags da rubrica. Flag ausente = incide, entao evento legado sem rubrica nao muda. PR #1237.
+- [x] **131** — Tirar o salário-família das bases de INSS, IRRF e FGTS nos dois motores — onda 3 — média — APROVAÇÃO DO DONO — depende de: 129, 130
+  - evidência: Salario-familia (rubrica `1010`) marcado `false` nas tres bases nos dois motores e em `calculoLoteService`. Teste novo prova que o provento de 130 nao move INSS/IRRF/FGTS e que os proventos seguem em 3.130. PR #1237 + catalogo canonico na #1238.
 - [x] **132** — Unificar a base de comparação e o arredondamento do salário-família nas três implementações — onda 3 — baixa — merge direto — depende de: 114, 131
   - evidência: Critério fixado como SALÁRIO-BASE (o que a edge `calcular-folha/index.ts:471` e o `calculoLoteService.ts:439` já usavam). `src/calculators/beneficios.ts:151` deixou de comparar o bruto e de truncar: agora recebe `salarioBase`, compara com `SALARIO_FAMILIA_TETO` e arredonda com `roundCents`. Novo `salario-familia-132.test.ts` 4/4 (inclui o caso discriminante base 1.900 → 67,54 vs bruto 2.050 → 0 e a comparação com o espelho dos dois motores). `npx vitest run src/calculators` → 419/419.
 - [ ] **133** — Unificar os códigos de rubrica dos motores com a tabela canônica — onda 3 — média — APROVAÇÃO DO DONO — depende de: 129
