@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "10f9b278ed3ad76ef0e8ae9f001e6c53eb257613",
+  "commit": "e73610ad3f4424ce81bdd0a034dbb203009de91d",
   "branch": "main",
-  "data_commit": "2026-12-09T05:24:51Z",
+  "data_commit": "2026-12-09T06:37:39Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "e73610a",
+    "data": "2026-12-09",
+    "assunto": "fix(beneficios): inativar com adesoes volta a avisar quantos colaboradores recebem (#1250)"
+   },
+   {
+    "sha": "7765b70",
+    "data": "2026-12-09",
+    "assunto": "chore(docs): etapa 218 aponta para a PR #1249 (#1251)"
+   },
    {
     "sha": "10f9b27",
     "data": "2026-12-09",
@@ -121,23 +131,13 @@
     "sha": "63fc068",
     "data": "2026-12-07",
     "assunto": "fix(a11y): liga rotulo e campo nas quatro areas da etapa 254 (#1174)"
-   },
-   {
-    "sha": "234f942",
-    "data": "2026-12-07",
-    "assunto": "fix(ui): paginar e filtrar no servidor as listas de Exames, Rubricas, Canal de Etica, LGPD e Promo Brindes (etapas 249 e"
-   },
-   {
-    "sha": "a61a0cb",
-    "data": "2026-12-07",
-    "assunto": "fix(ci): destrava os três checks herdados da main (ratchet de any, gate de policy permissiva e registro da automação) (#"
    }
   ],
   "arquivos_mudados_7d": 1463,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 475
+    "mudancas": 476
    },
    {
     "pasta": "src/services/__tests__",
@@ -169,7 +169,7 @@
    },
    {
     "pasta": "src/components/recrutamento",
-    "mudancas": 88
+    "mudancas": 87
    },
    {
     "pasta": "src/components/treinamentos",
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 70
+    "mudancas": 71
    },
    {
     "pasta": "src/components/layout",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 43
+    "mudancas": 44
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 43
+    "mudancas": 44
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5030,
   "arquivos_codigo": 2888,
-  "linhas_codigo": 558709,
+  "linhas_codigo": 558738,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1292,7 +1292,7 @@
   },
   "src/components": {
    "arquivos": 1298,
-   "linhas": 250924
+   "linhas": 250947
   },
   "src/constants": {
    "arquivos": 7,
@@ -1328,7 +1328,7 @@
   },
   "src/pages": {
    "arquivos": 173,
-   "linhas": 58943
+   "linhas": 58949
   },
   "src/providers": {
    "arquivos": 6,

@@ -10709,7 +10709,7 @@
     "BeneficiosPage"
    ],
    "export_default": "BeneficiosPage",
-   "linhas": 300,
+   "linhas": 305,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"

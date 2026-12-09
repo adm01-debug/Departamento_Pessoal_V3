@@ -1264,12 +1264,12 @@
   {
    "arquivo": "src/components/__tests__/BeneficiosPageAcoes.test.tsx",
    "tipo": "unit",
-   "linhas": 157,
+   "linhas": 180,
    "testa": [
     "src/pages/BeneficiosPage.tsx",
     "src/services/index.ts"
    ],
-   "casos": 3
+   "casos": 4
   },
   {
    "arquivo": "src/components/__tests__/BeneficiosSettingsTab.test.tsx",
@@ -7115,7 +7115,7 @@
   {
    "arquivo": "src/pages/__tests__/BeneficiosPage.test.tsx",
    "tipo": "unit",
-   "linhas": 162,
+   "linhas": 163,
    "testa": [
     "src/pages/BeneficiosPage.tsx",
     "src/services/index.ts"
