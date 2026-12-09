@@ -25,6 +25,11 @@ export interface CalculoResultado {
     tipo: 'provento' | 'desconto';
     valor: number;
   }>;
+  // Bases efetivamente tributadas — podem diferir do bruto quando a rubrica
+  // nao incide em uma das tres (ex.: salario-familia nao incide em nenhuma).
+  baseInss?: number;
+  baseIrrf?: number;
+  baseFgts?: number;
 }
 
 export interface CalculoParams {
@@ -45,7 +50,20 @@ export interface CalculoParams {
   deducoesIrrf?: number;
   // Ano-calendário da competência — seleciona a tabela INSS/IRRF correta.
   ano?: number;
-  eventos?: Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number }>;
+  // Etapa 129/130/131 (rubricas_folha.incide_*): a rubrica declara em qual base
+  // o provento entra. Ausente = incide (comportamento historico), para que
+  // evento sem rubrica cadastrada nao mude de resultado.
+  eventos?: EventoCalculoFolha[];
+}
+
+export interface EventoCalculoFolha {
+  codigo: string;
+  descricao: string;
+  tipo: 'provento' | 'desconto';
+  valor: number;
+  incideInss?: boolean;
+  incideIrrf?: boolean;
+  incideFgts?: boolean;
 }
 
 const TETO_INSS = FAIXAS_INSS_2026[FAIXAS_INSS_2026.length - 1].limite;
@@ -112,8 +130,7 @@ export const folhaCalc = {
       eventos = [],
     } = params;
 
-    const detalheEventos: Array<{ codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number }> =
-      [];
+    const detalheEventos: EventoCalculoFolha[] = [];
 
     // 1. Proventos Fixos
     detalheEventos.push({ codigo: '1000', descricao: 'Salário Base', tipo: 'provento', valor: salarioBase });
@@ -185,13 +202,25 @@ export const folhaCalc = {
       .toNumber();
 
     // 8. Cálculo de Impostos
-    const baseTributavel = Decimal.max(0, new Decimal(proventos).minus(valorFaltas)).toNumber();
+    // Etapa 129/130/131: cada base soma só os proventos cuja rubrica incide
+    // nela. `flag !== false` mantém o comportamento anterior para evento sem
+    // rubrica cadastrada (o campo não vem) — nada muda fora do que a rubrica
+    // declara. Faltas reduzem a remuneração, então saem das três bases.
+    const somaBase = (flag: 'incideInss' | 'incideIrrf' | 'incideFgts') => {
+      const bruto = detalheEventos
+        .filter((e) => e.tipo === 'provento' && (e as EventoCalculoFolha)[flag] !== false)
+        .reduce((acc, curr) => acc.plus(curr.valor), new Decimal(0));
+      return Decimal.max(0, bruto.minus(valorFaltas)).toDecimalPlaces(2).toNumber();
+    };
+    const baseInss = somaBase('incideInss');
+    const baseIrrf = somaBase('incideIrrf');
+    const baseFgts = somaBase('incideFgts');
 
-    const { valor: inss, faixa: faixaInss } = folhaCalc.calcularINSS(baseTributavel, ano);
+    const { valor: inss, faixa: faixaInss } = folhaCalc.calcularINSS(baseInss, ano);
     detalheEventos.push({ codigo: '5000', descricao: 'Desconto INSS', tipo: 'desconto', valor: inss });
 
     const { valor: irrf, faixa: faixaIrrf } = folhaCalc.calcularIRRF(
-      baseTributavel,
+      baseIrrf,
       inss,
       dependentes,
       descontosExtras + deducoesIrrf,
@@ -200,7 +229,7 @@ export const folhaCalc = {
     if (irrf > 0) detalheEventos.push({ codigo: '5001', descricao: 'Desconto IRRF', tipo: 'desconto', valor: irrf });
 
     // 9. FGTS (Encargo)
-    const fgts = folhaCalc.calcularFGTS(baseTributavel);
+    const fgts = folhaCalc.calcularFGTS(baseFgts);
 
     // 10. Descontos Extras
     if (descontosExtras > 0) {
@@ -226,6 +255,9 @@ export const folhaCalc = {
       inss,
       irrf,
       fgts,
+      baseInss,
+      baseIrrf,
+      baseFgts,
       horasExtras: totalHE,
       horasFalta,
       dsr,
