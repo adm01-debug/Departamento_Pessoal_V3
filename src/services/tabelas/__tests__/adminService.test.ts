@@ -27,6 +27,14 @@ function makeChain(data: unknown = [], error: { message: string; code?: string }
   const deleteEq = vi.fn().mockReturnValue(deleteEqResult);
   deleteEqResult.eq = deleteEq;
   const delete_ = vi.fn().mockReturnValue({ eq: deleteEq });
+  // `update` encadeia dois `.eq` (id e user_id) e so entao resolve — e o
+  // formato que savedFiltersService.atualizar/definirPadrao usam.
+  const updateEqResult: Record<string, unknown> = {
+    then: (fn: (v?: unknown) => unknown) => Promise.resolve(result).then(fn),
+  };
+  const updateEq = vi.fn().mockReturnValue(updateEqResult);
+  updateEqResult.eq = updateEq;
+  const update = vi.fn().mockReturnValue({ eq: updateEq });
   const upsert = vi.fn().mockResolvedValue(result);
   const insert = vi.fn().mockResolvedValue(result);
   const select = vi.fn().mockReturnValue({
@@ -36,7 +44,7 @@ function makeChain(data: unknown = [], error: { message: string; code?: string }
     limit,
     then: (fn: (v?: unknown) => unknown) => Promise.resolve(result).then(fn),
   });
-  return { select, eq, order, upsert, insert, delete: delete_, maybeSingle, limit };
+  return { select, eq, order, upsert, insert, update, updateEq, delete: delete_, maybeSingle, limit };
 }
 
 import {
@@ -160,6 +168,42 @@ describe('savedFiltersService', () => {
     mockFrom.mockReturnValue(chain);
     await savedFiltersService.excluir('filter-1', 'user-1');
     expect(chain.delete).toHaveBeenCalled();
+  });
+
+  // Etapa 237: as duas operacoes que faltavam para o fluxo deixar de ser
+  // "cria sem editar" — atualizar o filtro e eleger o padrao.
+  it('atualizar manda update filtrando por id E por user_id', async () => {
+    const chain = makeChain();
+    mockFrom.mockReturnValue(chain);
+    await savedFiltersService.atualizar('filter-1', 'user-1', { name: 'Novo nome' });
+    expect(mockFrom).toHaveBeenCalledWith('saved_filters');
+    expect(chain.update).toHaveBeenCalledWith(expect.objectContaining({ name: 'Novo nome' }));
+    expect(chain.updateEq).toHaveBeenCalledWith('id', 'filter-1');
+    expect(chain.updateEq).toHaveBeenCalledWith('user_id', 'user-1');
+  });
+
+  it('definirPadrao manda UM update com is_default true (a regra de exclusividade e do banco)', async () => {
+    const chain = makeChain();
+    mockFrom.mockReturnValue(chain);
+    await savedFiltersService.definirPadrao('filter-2', 'user-1');
+    expect(chain.update).toHaveBeenCalledTimes(1);
+    expect(chain.update).toHaveBeenCalledWith({ is_default: true });
+    expect(chain.updateEq).toHaveBeenCalledWith('id', 'filter-2');
+    expect(chain.updateEq).toHaveBeenCalledWith('user_id', 'user-1');
+  });
+
+  it('atualizar e definirPadrao recusam user_id vazio (isolamento de tenant)', async () => {
+    mockFrom.mockReturnValue(makeChain());
+    await expect(savedFiltersService.atualizar('filter-1', '', { name: 'x' })).rejects.toThrow('user_id obrigatório');
+    await expect(savedFiltersService.definirPadrao('filter-1', '')).rejects.toThrow('user_id obrigatório');
+  });
+
+  it('atualizar propaga o erro do PostgREST (23505 de nome repetido)', async () => {
+    const chain = makeChain(null, { message: 'duplicate key value violates unique constraint', code: '23505' });
+    mockFrom.mockReturnValue(chain);
+    await expect(savedFiltersService.atualizar('filter-1', 'user-1', { name: 'repetido' })).rejects.toMatchObject({
+      code: '23505',
+    });
   });
 });
 
