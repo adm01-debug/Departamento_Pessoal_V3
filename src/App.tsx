@@ -123,6 +123,11 @@ const FinanceiroBancarioPage = lazy(() => import('@/pages/FinanceiroBancarioPage
 const ContabilidadePage = lazy(() => import('@/pages/ContabilidadePage'));
 const CanalContabilidadePage = lazy(() => import('@/pages/CanalContabilidadePage'));
 const SegurancaPage = lazy(() => import('@/pages/SegurancaPage'));
+const GovernancaDadosPage = lazy(() => import('@/pages/GovernancaDadosPage'));
+const AmbientesDrPage = lazy(() => import('@/pages/AmbientesDrPage'));
+const AdministracaoPapeisPage = lazy(() => import('@/pages/AdministracaoPapeisPage'));
+const MedidasAnalyticsPage = lazy(() => import('@/pages/MedidasAnalyticsPage'));
+const AdminManutencaoObservabilidadePage = lazy(() => import('@/pages/AdminManutencaoObservabilidadePage'));
 const PontoKioskPage = lazy(() => import('@/pages/PontoKioskPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 const PremiacoesPage = lazy(() => import('@/pages/PremiacoesPage'));
@@ -352,6 +357,12 @@ export default function App() {
             </AdminRoute>
           }
         />
+        {/* Governança de dados fica fora do AdminRoute de propósito: quem não
+            fosse admin levaria "Acesso Restrito" e a tela ficaria sem dono. A
+            tela já falha fechado por conta própria (abre em modo leitura e só
+            libera escrita com papel dpo/admin, via useDataCatalog/useAuditConfig)
+            e a RLS de dp_data_catalog/dp_audit_config decide no banco. */}
+        <Route path="governanca-dados" element={<LazyPage Component={GovernancaDadosPage} />} />
 
         {/* Utilitários */}
         <Route path="assistente-ia" element={<LazyPage Component={AssistenteIAPage} />} />
@@ -406,6 +417,37 @@ export default function App() {
           element={
             <AdminRoute>
               <LazyPage Component={AdminOperacaoPage} />
+            </AdminRoute>
+          }
+        />
+        <Route
+          path="admin/ambientes-dr"
+          element={
+            <AdminRoute>
+              <LazyPage Component={AmbientesDrPage} />
+            </AdminRoute>
+          }
+        />
+        {/* Papéis de acesso (dp_user_roles) + painel do gateway MCP. AdminRoute:
+            conceder/revogar papel e ler a configuração do gateway são ações de
+            administrador; a página também falha fechado quando dp_user_roles não
+            traz papel admin para o usuário. */}
+        <Route
+          path="administracao-papeis"
+          element={
+            <AdminRoute>
+              <LazyPage Component={AdministracaoPapeisPage} />
+            </AdminRoute>
+          }
+        />
+        {/* Manutenção e observabilidade: objetos que só a chave de serviço
+            alcança. Tela de leitura pura, atrás do mesmo AdminRoute de
+            /admin/operacao. */}
+        <Route
+          path="admin/manutencao"
+          element={
+            <AdminRoute>
+              <LazyPage Component={AdminManutencaoObservabilidadePage} />
             </AdminRoute>
           }
         />
@@ -516,6 +558,14 @@ export default function App() {
           }
         />
         <Route path="medidas-disciplinares" element={<LazyPage Component={MedidasDisciplinaresPage} />} />
+        <Route
+          path="medidas-disciplinares/analytics"
+          element={
+            <PermissionRoute permission="auditoria.read">
+              <LazyPage Component={MedidasAnalyticsPage} />
+            </PermissionRoute>
+          }
+        />
         <Route path="movimentacoes" element={<LazyPage Component={MovimentacoesPage} />} />
         <Route path="sindicatos" element={<LazyPage Component={SindicatosPage} />} />
         <Route path="planos-saude" element={<LazyPage Component={PlanosSaudePage} />} />
