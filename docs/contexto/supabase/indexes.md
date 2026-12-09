@@ -1157,6 +1157,7 @@ Uso e tamanho em `stats.md`.
 | public.role_permissions | role_permissions_role_permission_code_key | btree | role, permission_code | sim | sim |  |
 | public.rubricas_folha | rubricas_folha_empresa_codigo_unique | btree | empresa_id, codigo | sim | sim |  |
 | public.rubricas_folha | rubricas_folha_pkey | btree | id | sim | sim |  |
+| public.rubricas_folha | ux_rubricas_folha_codigo_global | btree | codigo | sim | sim | `(empresa_id IS NULL)` |
 | public.saved_filters | saved_filters_pkey | btree | id | sim | sim |  |
 | public.sec_policy_regressions | idx_sec_policy_regressions_scan_at | btree | scan_at | não | sim |  |
 | public.sec_policy_regressions | sec_policy_regressions_pkey | btree | id | sim | sim |  |

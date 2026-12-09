@@ -2,6 +2,11 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-09 14:44 UTC
+
+- **functions** alterado (2): `public.alertar_coletores_ponto_parados(p_agora timestamp with time zone)`, `public.processar_ajuste_aprovado(p_solicitacao_id uuid)`
+- **indexes** adicionado (1): `public.ux_rubricas_folha_codigo_global`
+
 ## 2026-12-09 02:02 UTC
 
 - **functions** alterado (2): `public.eh_dia_util_br(p_data date)`, `public.eh_feriado_fixo_br(p_data date)`

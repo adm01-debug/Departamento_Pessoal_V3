@@ -95150,6 +95150,10 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/processar-agendamentos/coletoresParados.ts",
+              "hits": 2
+            },
+            {
               "file": "supabase/migrations/20261121223000_ponto_rep_alerta_coletor_parado.sql",
               "hits": 1
             },
@@ -95158,7 +95162,7 @@
               "hits": 6
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -107632,7 +107636,7 @@
         "callers": {
           "code": [
             {
-              "file": "src/components/ponto/PontoAdjustmentRequests.tsx",
+              "file": "src/components/ponto/decisaoAjuste.ts",
               "hits": 1
             },
             {
@@ -141849,6 +141853,20 @@
         "method": "btree",
         "name": "rubricas_folha_pkey",
         "predicate": null,
+        "schema": "public",
+        "table": "rubricas_folha"
+      },
+      {
+        "columns": [
+          "codigo"
+        ],
+        "definition": "CREATE UNIQUE INDEX ux_rubricas_folha_codigo_global ON public.rubricas_folha USING btree (codigo) WHERE (empresa_id IS NULL)",
+        "is_primary": false,
+        "is_unique": true,
+        "is_valid": true,
+        "method": "btree",
+        "name": "ux_rubricas_folha_codigo_global",
+        "predicate": "(empresa_id IS NULL)",
         "schema": "public",
         "table": "rubricas_folha"
       },

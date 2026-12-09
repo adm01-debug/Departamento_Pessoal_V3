@@ -58,6 +58,7 @@
 |---|---|---|---|---|---|---|
 | rubricas_folha_empresa_codigo_unique | btree | empresa_id, codigo | sim | sim |  | `CREATE UNIQUE INDEX rubricas_folha_empresa_codigo_unique ON public.rubricas_folha USING btree (empresa_id, codigo)` |
 | rubricas_folha_pkey | btree | id | sim | sim |  | `CREATE UNIQUE INDEX rubricas_folha_pkey ON public.rubricas_folha USING btree (id)` |
+| ux_rubricas_folha_codigo_global | btree | codigo | sim | sim | `(empresa_id IS NULL)` | `CREATE UNIQUE INDEX ux_rubricas_folha_codigo_global ON public.rubricas_folha USING btree (codigo) WHERE (empresa_id IS NULL)` |
 
 
 ## Policies (RLS)
