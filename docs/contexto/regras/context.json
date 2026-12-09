@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2f45808d4e05541046d51c2d09a0e439bd39a6ec",
+  "sha": "ba9cd0720b18e0e40772c67065da825d88cd4eb9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 16:51 UTC",
-  "files_total": 5050,
-  "code_files": 4348,
-  "code_lines": 642354
+  "generated_at": "2026-12-09 17:20 UTC",
+  "files_total": 5054,
+  "code_files": 4352,
+  "code_lines": 642597
  },
  "version": "1.3.2",
- "facts_hash": "fafcf7b927688dd8",
+ "facts_hash": "a5d354732fae34a4",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -391,7 +391,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1458,
-   ".ts": 1303,
+   ".ts": 1307,
    ".tsx": 1282,
    ".mjs": 273,
    ".js": 15,
@@ -104554,7 +104554,6 @@
     "invokes": [],
     "doc": "",
     "errors": [
-     "Campos obrigatórios ausentes (empresa_id, colaborador_id, timestamp, tipo, dispositivoId)",
      "Colaborador sem empresa associada — batida rejeitada"
     ],
     "side_effects": [],
@@ -109129,7 +109128,7 @@
   {
    "module": "src/services",
    "files": 236,
-   "lines": 49444,
+   "lines": 49453,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -109852,8 +109851,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 297,
-   "lines": 37184,
+   "files": 301,
+   "lines": 37418,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -119605,6 +119604,16 @@
     "chain": []
    },
    {
+    "file": "supabase/functions/processar-ponto-offline/schemaBatida.ts",
+    "name": "schemaBatidaOffline",
+    "kind": "object",
+    "body": "{ id: z.string().min(1), empresa_id: z.string().uuid(), colaborador_id: z.string().uuid(), timestamp: z.string().min(1).refine((v) => !separarTimestampDataHora(v).erro, { message: 'timestamp deve ser ISO 8601 (2026-11-20T08:00:00Z) ou AAAA-MM-DD HH:MM', }), tipo: z.enum(TIPOS_BATIDA), dispositivoId: z.string().min(1), hash: z.string().optional(), latitude: z.number().finite().optional(), longitude: z.number().finite().optional(), precisao: z.number().finite().optional(), foto_base64: z.string().nullable().optional(), has_photo_in_idb: z.boolean().optional(), criado_em: z.string().optional(), tentativas: z.number().int().nonnegative().optional(), }",
+    "refines": [
+     "timestamp deve ser ISO 8601 (2026-11-20T08:00:00Z) ou AAAA-MM-DD HH:MM"
+    ],
+    "chain": []
+   },
+   {
     "file": "supabase/functions/rateLimit/index.ts",
     "name": "BodySchema",
     "kind": "object",
@@ -121893,6 +121902,16 @@
     "file": "supabase/functions/processar-ponto/banco-horas.ts",
     "name": "AcaoBancoHoras",
     "values": "update | insert | delete | none"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/conflitoBatida.ts",
+    "name": "AcaoConflitoBatida",
+    "values": "duplicada | reordenar | falha"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/schemaBatida.ts",
+    "name": "TIPOS_BATIDA",
+    "values": "'entrada', 'saida_almoco', 'retorno_almoco', 'saida'"
    },
    {
     "file": "supabase/functions/validar-biometria/decisaoBiometria.ts",
@@ -126236,10 +126255,6 @@
    {
     "file": "supabase/functions/processar-agendamentos/scheduleContract.ts",
     "msg": "hora_envio inválida"
-   },
-   {
-    "file": "supabase/functions/processar-ponto-offline/index.ts",
-    "msg": "Campos obrigatórios ausentes (empresa_id, colaborador_id, timestamp, tipo, dispositivoId)"
    },
    {
     "file": "supabase/functions/processar-ponto-offline/index.ts",
@@ -133414,12 +133429,28 @@
     "text": "0 quando não há obrigação ou o praticado alcança o mínimo."
    },
    {
+    "file": "supabase/functions/processar-ponto-offline/conflitoBatida.ts",
+    "text": "Não é erro; o app deve tirar o item da fila."
+   },
+   {
     "file": "supabase/functions/processar-ponto-offline/index.ts",
     "text": "cliente é obrigatório apenas como vínculo de integridade e deve casar."
    },
    {
+    "file": "supabase/functions/processar-ponto-offline/index.ts",
+    "text": "porque não é erro: o app deve tirar o item da fila."
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/index.ts",
+    "text": "QA 204: validação do item inteiro. Campo presente com valor errado"
+   },
+   {
     "file": "supabase/functions/processar-ponto-offline/janelaRetroativa.ts",
     "text": "horário. Os números são decisão de negócio do dono — trocar só as constantes,"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/schemaBatida.ts",
+    "text": "* QA 204: a validação do item era `if (!reg.campo)` — campo presente com valor"
    },
    {
     "file": "supabase/functions/rateLimit/index.ts",
@@ -161167,6 +161198,16 @@
     "file": "supabase/functions/processar-ponto/logica.ts",
     "name": "INTERJORNADA_MIN",
     "value": "11"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/conflitoBatida.ts",
+    "name": "CONSTRAINT_BATIDA",
+    "value": "\"batidas_ponto_no_duplicate_batida\""
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/conflitoBatida.ts",
+    "name": "CONSTRAINT_ORDEM",
+    "value": "\"batidas_ponto_colaborador_id_data_ordem_key\""
    },
    {
     "file": "supabase/functions/processar-ponto-offline/janelaRetroativa.ts",
@@ -231660,6 +231701,26 @@
     "name": "etapa 70 — dia corrente com zero batidas nao vira falta pelo calculo"
    },
    {
+    "file": "supabase/functions/processar-ponto-offline/conflitoBatida.test.ts",
+    "name": "23505 na batida já existente é duplicata, não erro"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/conflitoBatida.test.ts",
+    "name": "23505 na ordem pede releitura do MAX e regravação"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/conflitoBatida.test.ts",
+    "name": "outro erro do banco é falha"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/conflitoBatida.test.ts",
+    "name": "23505 em constraint desconhecida não vira duplicata"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/conflitoBatida.test.ts",
+    "name": "erro sem código nem mensagem é falha"
+   },
+   {
     "file": "supabase/functions/processar-ponto-offline/janelaRetroativa.test.ts",
     "name": "partirTimestamp aceita ISO e formato com espaço"
    },
@@ -231678,6 +231739,30 @@
    {
     "file": "supabase/functions/processar-ponto-offline/janelaRetroativa.test.ts",
     "name": "precisaConferencia marca só o atraso acima da janela retroativa"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/schemaBatida.test.ts",
+    "name": "aceita o payload que o app enfileira"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/schemaBatida.test.ts",
+    "name": "aceita timestamp sem "
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/schemaBatida.test.ts",
+    "name": "recusa timestamp que não é data/hora — antes virava TypeError"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/schemaBatida.test.ts",
+    "name": "recusa tipo fora do enum"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/schemaBatida.test.ts",
+    "name": "recusa UUID malformado em empresa_id"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/schemaBatida.test.ts",
+    "name": "recusa campo desconhecido (cliente desatualizado ou adulteração)"
    },
    {
     "file": "supabase/functions/reabrir-folha/guardas.test.ts",
@@ -260161,6 +260246,10 @@
    },
    {
     "file": "supabase/functions/processar-ponto/index.ts",
+    "limit": "1"
+   },
+   {
+    "file": "supabase/functions/processar-ponto-offline/index.ts",
     "limit": "1"
    },
    {
@@ -358284,7 +358373,7 @@
   },
   "src/services/pontoOfflineService.ts": {
    "path": "src/services/pontoOfflineService.ts",
-   "lines": 604,
+   "lines": 613,
    "exports": [
     "const TAMANHO_LOTE",
     "const RETENCAO_MAX_DIAS",
@@ -378570,6 +378659,55 @@
     "folga?: boolean; // grade marca o dia como não trabalhado → tudo é HE 100%"
    ]
   },
+  "supabase/functions/processar-ponto-offline/conflitoBatida.test.ts": {
+   "path": "supabase/functions/processar-ponto-offline/conflitoBatida.test.ts",
+   "lines": 33,
+   "is_test": true,
+   "params": [
+    {
+     "name": "MSG_BATIDA",
+     "value": "'duplicate key value violates unique constraint \""
+    },
+    {
+     "name": "MSG_ORDEM",
+     "value": "'duplicate key value violates unique constraint \""
+    }
+   ],
+   "tests": [
+    "23505 na batida já existente é duplicata, não erro",
+    "23505 na ordem pede releitura do MAX e regravação",
+    "outro erro do banco é falha",
+    "23505 em constraint desconhecida não vira duplicata",
+    "erro sem código nem mensagem é falha"
+   ]
+  },
+  "supabase/functions/processar-ponto-offline/conflitoBatida.ts": {
+   "path": "supabase/functions/processar-ponto-offline/conflitoBatida.ts",
+   "lines": 32,
+   "exports": [
+    "type AcaoConflitoBatida",
+    "function classificarConflitoInsert"
+   ],
+   "enums": [
+    {
+     "name": "AcaoConflitoBatida",
+     "values": "duplicada | reordenar | falha"
+    }
+   ],
+   "params": [
+    {
+     "name": "CONSTRAINT_BATIDA",
+     "value": "\"batidas_ponto_no_duplicate_batida\""
+    },
+    {
+     "name": "CONSTRAINT_ORDEM",
+     "value": "\"batidas_ponto_colaborador_id_data_ordem_key\""
+    }
+   ],
+   "rule_comments": [
+    "Não é erro; o app deve tirar o item da fila."
+   ]
+  },
   "supabase/functions/processar-ponto-offline/e2e_assinatura.test.ts": {
    "path": "supabase/functions/processar-ponto-offline/e2e_assinatura.test.ts",
    "lines": 114,
@@ -378590,7 +378728,7 @@
   },
   "supabase/functions/processar-ponto-offline/index.ts": {
    "path": "supabase/functions/processar-ponto-offline/index.ts",
-   "lines": 450,
+   "lines": 524,
    "tables": [
     {
      "table": "colaboradores",
@@ -378611,6 +378749,10 @@
     {
      "table": "batidas_ponto",
      "op": "insert,select"
+    },
+    {
+     "table": "batidas_ponto",
+     "op": "select"
     }
    ],
    "table_cols": {
@@ -378645,7 +378787,6 @@
     "SUPABASE_URL"
    ],
    "errors": [
-    "Campos obrigatórios ausentes (empresa_id, colaborador_id, timestamp, tipo, dispositivoId)",
     "Colaborador sem empresa associada — batida rejeitada"
    ],
    "status_values": [
@@ -378671,7 +378812,9 @@
     }
    ],
    "rule_comments": [
-    "cliente é obrigatório apenas como vínculo de integridade e deve casar."
+    "cliente é obrigatório apenas como vínculo de integridade e deve casar.",
+    "porque não é erro: o app deve tirar o item da fila.",
+    "QA 204: validação do item inteiro. Campo presente com valor errado"
    ],
    "calc_fns": [
     {
@@ -378679,6 +378822,9 @@
      "params": "payload: { colaborador_id: string; empresa_id: string; timestamp: string; tipo: string; dispositivoId: string; }",
      "body": "const secret = Deno.env.get(\"PONTO_HASH_SECRET\") ?? \"\"; const canonical = `${payload.empresa_id}|${payload.colaborador_id}|${payload.timestamp}|${payload.tipo}|${payload.dispositivoId}`; if (!secret) return sha256Hex(canonical); const key = await crypto.subtle.importKey( \"raw\", new TextEncoder().encode(secret), { name: \"HMAC\", hash: \"SHA-256\" }, false, [\"sign\"], ); const sig = await crypto.subtle.sign( \"HMAC\", key, new TextEncoder().encode(canonical), ); return Array.from(new Uint8Array(sig)).ma …"
     }
+   ],
+   "pagination": [
+    "1"
    ],
    "uses_service_role": true
   },
@@ -378727,6 +378873,48 @@
     "horário. Os números são decisão de negócio do dono — trocar só as constantes,"
    ],
    "doc": "Janela de retroatividade da batida offline (etapa 313). Módulo puro de propósito: `index.ts` sobe o `serve()` do Deno ao ser importado, o que o `deno test` da CI recusa (NotCapable: net access) e faria o teste precisar de listener aberto. Aqui a lógica de faixas pode ser testada sem tocar na rede. O …"
+  },
+  "supabase/functions/processar-ponto-offline/schemaBatida.test.ts": {
+   "path": "supabase/functions/processar-ponto-offline/schemaBatida.test.ts",
+   "lines": 54,
+   "is_test": true,
+   "tests": [
+    "aceita o payload que o app enfileira",
+    "aceita timestamp sem ",
+    "recusa timestamp que não é data/hora — antes virava TypeError",
+    "recusa tipo fora do enum",
+    "recusa UUID malformado em empresa_id",
+    "recusa campo desconhecido (cliente desatualizado ou adulteração)"
+   ]
+  },
+  "supabase/functions/processar-ponto-offline/schemaBatida.ts": {
+   "path": "supabase/functions/processar-ponto-offline/schemaBatida.ts",
+   "lines": 41,
+   "exports": [
+    "const TIPOS_BATIDA",
+    "const schemaBatidaOffline",
+    "type BatidaOffline"
+   ],
+   "zod": [
+    {
+     "name": "schemaBatidaOffline",
+     "kind": "object",
+     "body": "{ id: z.string().min(1), empresa_id: z.string().uuid(), colaborador_id: z.string().uuid(), timestamp: z.string().min(1).refine((v) => !separarTimestampDataHora(v).erro, { message: 'timestamp deve ser ISO 8601 (2026-11-20T08:00:00Z) ou AAAA-MM-DD HH:MM', }), tipo: z.enum(TIPOS_BATIDA), dispositivoId: z.string().min(1), hash: z.string().optional(), latitude: z.number().finite().optional(), longitude: z.number().finite().optional(), precisao: z.number().finite().optional(), foto_base64: z.string().nullable().optional(), has_photo_in_idb: z.boolean().optional(), criado_em: z.string().optional(), tentativas: z.number().int().nonnegative().optional(), }",
+     "refines": [
+      "timestamp deve ser ISO 8601 (2026-11-20T08:00:00Z) ou AAAA-MM-DD HH:MM"
+     ],
+     "chain": []
+    }
+   ],
+   "enums": [
+    {
+     "name": "TIPOS_BATIDA",
+     "values": "'entrada', 'saida_almoco', 'retorno_almoco', 'saida'"
+    }
+   ],
+   "rule_comments": [
+    "* QA 204: a validação do item era `if (!reg.campo)` — campo presente com valor"
+   ]
   },
   "supabase/functions/rateLimit/index.ts": {
    "path": "supabase/functions/rateLimit/index.ts",
@@ -386363,10 +386551,24 @@
   }
  },
  "git": {
-  "sha": "2f45808d4e05541046d51c2d09a0e439bd39a6ec",
+  "sha": "ba9cd0720b18e0e40772c67065da825d88cd4eb9",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "ba9cd07",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(ponto-offline): dedupe de corrida e schema do payload no mesmo lote (#1304)",
+    "files": [
+     "src/services/pontoOfflineService.ts",
+     "supabase/functions/processar-ponto-offline/conflitoBatida.test.ts",
+     "supabase/functions/processar-ponto-offline/conflitoBatida.ts",
+     "supabase/functions/processar-ponto-offline/index.ts",
+     "supabase/functions/processar-ponto-offline/schemaBatida.test.ts",
+     "supabase/functions/processar-ponto-offline/schemaBatida.ts"
+    ]
+   },
    {
     "sha": "2f45808",
     "date": "2026-12-09",
@@ -386722,16 +386924,6 @@
      "supabase/functions/metabase-embed/dashboardAccess.ts",
      "supabase/functions/metabase-embed/index.ts"
     ]
-   },
-   {
-    "sha": "a551d18",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(edge): derruba o import duplicado de escapeHtml e fecha o deno.lock dos testes (#1189)",
-    "files": [
-     "deno.lock",
-     "supabase/functions/alertas-dp/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -386746,10 +386938,6 @@
    [
     "package.json",
     3
-   ],
-   [
-    "deno.lock",
-    2
    ],
    [
     "src/components/__tests__/BeneficiosPageAcoes.test.tsx",
@@ -386772,6 +386960,30 @@
     2
    ],
    [
+    "src/services/pontoOfflineService.ts",
+    1
+   ],
+   [
+    "supabase/functions/processar-ponto-offline/conflitoBatida.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/processar-ponto-offline/conflitoBatida.ts",
+    1
+   ],
+   [
+    "supabase/functions/processar-ponto-offline/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/processar-ponto-offline/schemaBatida.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/processar-ponto-offline/schemaBatida.ts",
+    1
+   ],
+   [
     "supabase/functions/_shared/csrf.ts",
     1
    ],
@@ -386784,35 +386996,15 @@
     1
    ],
    [
+    "deno.lock",
+    1
+   ],
+   [
     ".env.example",
     1
    ],
    [
     "docs/agentes/arquitetura.md",
-    1
-   ],
-   [
-    "supabase/functions/processar-agendamentos/coletoresParados.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/processar-agendamentos/coletoresParados.ts",
-    1
-   ],
-   [
-    "supabase/functions/processar-agendamentos/index.ts",
-    1
-   ],
-   [
-    "src/components/__tests__/PontoAjusteDecisao.test.ts",
-    1
-   ],
-   [
-    "src/components/ponto/PontoAdjustmentRequests.tsx",
-    1
-   ],
-   [
-    "src/components/ponto/decisaoAjuste.ts",
     1
    ]
   ]

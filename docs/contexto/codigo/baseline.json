@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2f45808d4e05541046d51c2d09a0e439bd39a6ec",
+  "commit": "ba9cd0720b18e0e40772c67065da825d88cd4eb9",
   "branch": "main",
-  "data_commit": "2026-12-09T13:49:59-03:00",
+  "data_commit": "2026-12-09T14:17:05-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "ba9cd07",
+    "data": "2026-12-09",
+    "assunto": "fix(ponto-offline): dedupe de corrida e schema do payload no mesmo lote (#1304)"
+   },
    {
     "sha": "2f45808",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "be8f2c0",
     "data": "2026-12-08",
     "assunto": "fix(ci): testes de Edge disparam quando so o consumidor muda e resumo unico das suites (etapas 283 e 284) (#1179)"
-   },
-   {
-    "sha": "0781413",
-    "data": "2026-12-08",
-    "assunto": "fix(segredos): gitleaks ignora o manifesto .promo-tarefas.lock (só hashes SHA-256) (#1201)"
    }
   ],
-  "arquivos_mudados_7d": 1467,
+  "arquivos_mudados_7d": 1471,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -250,15 +250,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "src/services/pontoOfflineService.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/ponto/PontoClockRegister.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "src/pages/LGPDPage.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "src/services/pontoOfflineService.ts",
     "mudancas": 8
    },
    {
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5034,
-  "arquivos_codigo": 2892,
-  "linhas_codigo": 559049,
+  "arquivos_total": 5038,
+  "arquivos_codigo": 2896,
+  "linhas_codigo": 559292,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1381,
   "cron_jobs": 43,
-  "testes": 1103,
+  "testes": 1105,
   "workflows": 21,
   "scripts": 298,
   "docs_md": 444
@@ -1340,7 +1340,7 @@
   },
   "src/services": {
    "arquivos": 236,
-   "linhas": 49444
+   "linhas": 49453
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1371,8 +1371,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 297,
-   "linhas": 37184
+   "arquivos": 301,
+   "linhas": 37418
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1511,7 +1511,7 @@
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 34,
-  "arquivos_acima_500_linhas": 156
+  "arquivos_acima_500_linhas": 157
  },
  "todos": [
   {

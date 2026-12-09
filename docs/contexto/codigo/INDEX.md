@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `2f45808d4e05541046d51c2d09a0e439bd39a6ec` (2026-12-09T13:49:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `ba9cd0720b18e0e40772c67065da825d88cd4eb9` (2026-12-09T14:17:05-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2585), SQL (1458), Markdown (444), JavaScript (300), JSON (64), Shell (62), YAML (56), Python (8)
+- linguagens: TypeScript (2589), SQL (1458), Markdown (444), JavaScript (300), JSON (64), Shell (62), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5034 |
-| arquivos_codigo | 2892 |
-| linhas_codigo | 559049 |
+| arquivos_total | 5038 |
+| arquivos_codigo | 2896 |
+| linhas_codigo | 559292 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 441 |
 | migrations | 1381 |
 | cron_jobs | 43 |
-| testes | 1103 |
+| testes | 1105 |
 | workflows | 21 |
 | scripts | 298 |
 | docs_md | 444 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (636), src/pages (113), src/contexts (3)
 - hooks: src/hooks (119), src/components (13), src/contexts (4)
 - servicos_logica: src/services (113), src/utils (48), src/lib (26)
-- testes: co-localizado (__tests__) (908), co-localizado (*.test) (129), e2e/ (37)
+- testes: co-localizado (__tests__) (908), co-localizado (*.test) (131), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
@@ -414,8 +414,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35065 nós · 79311 arestas · 3267 comunidades · grafo do commit `2f45808d`
-- comunidades maiores: react (580), useEmpresas (554), ref_node_fs (521), 20260831_corrected_public.sql (492), cn (485), canonical_schema.sql (480), @tanstack/react-query (440), client.ts (428), vitest (358), contract.ts (264), DashboardPage.tsx (214), ref_node_path (187)
+- 35075 nós · 79331 arestas · 3238 comunidades · grafo do commit `ba9cd072`
+- comunidades maiores: cn (609), button.tsx (587), vitest (527), 20260831_corrected_public.sql (492), canonical_schema.sql (480), @tanstack/react-query (459), useEmpresas (386), contract.ts (332), @playwright/test (280), react (246), App.tsx (226), ref_node_fs (224)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -433,8 +433,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - .github/workflows/ci.yml (10)
 - src/services/edgeFunctionsService.ts (10)
 - src/schemas/tableColumns.ts (9)
+- src/services/pontoOfflineService.ts (9)
 - src/components/ponto/PontoClockRegister.tsx (8)
-- src/pages/LGPDPage.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -689,6 +689,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-09 `ba9cd07` fix(ponto-offline): dedupe de corrida e schema do payload no mesmo lote (#1304)
 - 2026-12-09 `2f45808` fix(seguranca): CSRF de duplo envio deixa de reprovar a SPA em origem cruzada (#1303)
 - 2026-12-09 `88fb6b3` fix(ci): deno.lock com as chaves %5E do esm.sh exigidas pelo Deno 2.9.9 (#1284)
 - 2026-12-09 `626bbe5` docs(env): documenta os nomes das variaveis de servidor das Edge Functions (etapa 210) (#1261)
@@ -703,7 +704,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `60380ac` test(biometria): prova que ausencia de resultado nao vira reprovacao (etapa 208) (#1221)
 - 2026-12-08 `ed8ba6b` fix(beneficios): teste da tela alinhado a etapa 170 (interruptor, sem exclusao) (#1224)
 - 2026-12-09 `b39e3c9` fix(automation): registra resumo-testes e seu teste no contrato da automacao (#1220)
-- 2026-12-08 `c2057b1` feat(beneficios): interruptor de ativo e exclusao restrita na propria tela (etapa 170) (#1204)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

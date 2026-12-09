@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1103,
+ "total": 1105,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1055
+  "unit": 1057
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 129
+   "arquivos": 131
   },
   {
    "padrao": "e2e/",
@@ -10093,6 +10093,15 @@
    "casos": 8
   },
   {
+   "arquivo": "supabase/functions/processar-ponto-offline/conflitoBatida.test.ts",
+   "tipo": "unit",
+   "linhas": 33,
+   "testa": [
+    "supabase/functions/processar-ponto-offline/conflitoBatida.ts"
+   ],
+   "casos": 5
+  },
+  {
    "arquivo": "supabase/functions/processar-ponto-offline/e2e_assinatura.test.ts",
    "tipo": "unit",
    "linhas": 114,
@@ -10107,6 +10116,15 @@
     "supabase/functions/processar-ponto-offline/janelaRetroativa.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "supabase/functions/processar-ponto-offline/schemaBatida.test.ts",
+   "tipo": "unit",
+   "linhas": 54,
+   "testa": [
+    "supabase/functions/processar-ponto-offline/schemaBatida.ts"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "supabase/functions/processar-ponto/banco-horas.test.ts",
@@ -11222,7 +11240,9 @@
   "supabase/functions/processar-agendamentos/coletoresParados.ts": 1,
   "supabase/functions/processar-agendamentos/folhaAutomatica.ts": 1,
   "supabase/functions/processar-agendamentos/scheduleContract.ts": 1,
+  "supabase/functions/processar-ponto-offline/conflitoBatida.ts": 1,
   "supabase/functions/processar-ponto-offline/janelaRetroativa.ts": 1,
+  "supabase/functions/processar-ponto-offline/schemaBatida.ts": 1,
   "supabase/functions/processar-ponto/banco-horas.ts": 1,
   "supabase/functions/processar-ponto/fatiamento.ts": 1,
   "supabase/functions/processar-ponto/logica.ts": 2,

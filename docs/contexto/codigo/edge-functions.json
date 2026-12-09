@@ -2527,8 +2527,8 @@
   {
    "nome": "processar-ponto-offline",
    "entrada": "supabase/functions/processar-ponto-offline/index.ts",
-   "arquivos": 2,
-   "linhas": 483,
+   "arquivos": 4,
+   "linhas": 630,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2569,7 +2569,7 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 2
+   "testes": 4
   },
   {
    "nome": "rateLimit",

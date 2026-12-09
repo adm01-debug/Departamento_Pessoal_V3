@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (908)",
-   "co-localizado (*.test) (129)",
+   "co-localizado (*.test) (131)",
    "e2e/ (37)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ponto-offline): dedupe de corrida e schema do payload no mesmo lote (#1304)",
    "fix(seguranca): CSRF de duplo envio deixa de reprovar a SPA em origem cruzada (#1303)",
    "fix(ci): deno.lock com as chaves %5E do esm.sh exigidas pelo Deno 2.9.9 (#1284)",
    "docs(env): documenta os nomes das variaveis de servidor das Edge Functions (etapa 210) (#1261)",
-   "feat(ponto): liga o alerta de coletor parado no agendador (etapa 095) (#1257)",
-   "fix(ponto): trava de concorrência na aprovação de ajuste (etapa 156) (#1252)"
+   "feat(ponto): liga o alerta de coletor parado no agendador (etapa 095) (#1257)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -10432,6 +10432,11 @@
    "supabase/functions/_shared/janelaPontoOffline.ts",
    "supabase/functions/_shared/rateLimit.ts",
    "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/_shared/timestamp.ts",
+   "supabase/functions/processar-ponto-offline/conflitoBatida.ts",
+   "supabase/functions/processar-ponto-offline/schemaBatida.ts"
+  ],
+  "supabase/functions/processar-ponto-offline/schemaBatida.ts": [
    "supabase/functions/_shared/timestamp.ts"
   ],
   "supabase/functions/processar-ponto/index.ts": [

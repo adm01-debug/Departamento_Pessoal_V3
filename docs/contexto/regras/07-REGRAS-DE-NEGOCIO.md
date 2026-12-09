@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2f45808d4e` · branch `main` · 2026-12-09 16:51 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ba9cd0720b` · branch `main` · 2026-12-09 17:20 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2033,7 +2033,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | BACKUP_AUDIT_READ_ACTIONS | 'BACKUP_CREATED', 'BACKUP_RUN' | `supabase/functions/backup-automatico/backupAudit.ts` |
 | BackupSnapshotErrorCode | BACKUP_TABLE_QUERY_FAILED \| BACKUP_INCOMPLETE | `supabase/functions/backup-automatico/backupSnapshot.ts` |
 | ReportDeliveryStatus | sucesso \| erro \| indisponivel | `supabase/functions/enviar-relatorio/deliveryStatus.ts` |
-| … +5 linhas — lista completa em `context.json` | | |
+| … +7 linhas — lista completa em `context.json` | | |
 
 ## F. Validações de entrada
 
@@ -2618,6 +2618,11 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   { fileUrl: z.string().url().max(2048).refine(isAllowedFileUrl, { message: 'URL de arquivo não permitida' }), docType: z.enum(OCR_DOC_TYPES).optional().default('generic'), }
   ```
   - Regras cruzadas (refine): “URL de arquivo não permitida”
+- **schemaBatidaOffline** (`supabase/functions/processar-ponto-offline/schemaBatida.ts`, z.object):
+  ```ts
+  { id: z.string().min(1), empresa_id: z.string().uuid(), colaborador_id: z.string().uuid(), timestamp: z.string().min(1).refine((v) => !separarTimestampDataHora(v).erro, { message: 'timestamp deve ser ISO 8601 (2026-11-20T08:00:00Z) ou AAAA-MM-DD HH:MM', }), tipo: z.enum(TIPOS_BATIDA), dispositivoId: z.string().min(1), hash: z.string().optional(), latitude: z.number().finite().optional(), longitude: z.number().finite().optional(), precisao: z.number().finite().optional(), foto_base64: z.string().nullable().optional(), has_photo_in_idb: z.boolean().optional(), criado_em: z.string().optional(), tentativas: z.number().int().nonnegative().optional(), }
+  ```
+  - Regras cruzadas (refine): “timestamp deve ser ISO 8601 (2026-11-20T08:00:00Z) ou AAAA-MM-DD HH:MM”
 - **BodySchema** (`supabase/functions/rateLimit/index.ts`, z.object):
   ```ts
   { key: z.string().min(1).max(128).regex(/^[a-zA-Z0-9:_.-]+$/, 'chave inválida'), // Depreciados: aceitos para não quebrar chamadores antigos, ignorados abaixo. limit: z.number().int().min(1).max(1_000_000).optional(), window_seconds: z.number().int().min(1).max(86_400).optional(), }
@@ -5309,7 +5314,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DESLOCAMENTO_ETAPA_UNIDADES` | `24` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_MINI_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +401 linhas — lista completa em `context.json` | | |
+| … +403 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5673,6 +5678,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | 50 | `supabase/functions/notificacao/index.ts` |
 | 10 | `supabase/functions/processar-agendamentos/filaNotificacoes.ts` |
 | 1 | `supabase/functions/processar-ponto/index.ts` |
+| 1 | `supabase/functions/processar-ponto-offline/index.ts` |
 | 1 | `supabase/functions/reabrir-folha/index.ts` |
 | 1 | `supabase/functions/sincronizar-bitrix/index.ts` |
 | 1 | `supabase/functions/upload-certificado/duplicata.ts` |
@@ -5981,7 +5987,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | ${aprovados} de ${ids.length} registros aprovados; ${ids.length - aprovados} ignorados (já aprovados ou sem permissão). | `src/components/ponto/GestaoRegistrosPonto.tsx` |
 | Nenhum dado para exportar | `src/components/ponto/GestaoRegistrosPonto.tsx` |
 | Nenhum registro foi aprovado: os selecionados já estavam aprovados ou você não tem permissão de RH nesta empresa. | `src/components/ponto/GestaoRegistrosPonto.tsx` |
-| … +880 linhas — lista completa em `context.json` | |
+| … +879 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6058,7 +6064,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12055 testes em 1055 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12066 testes em 1057 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6362,7 +6368,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/pontosService.test.ts` | 12 | pontosService facade · exposes registrar from pontoService · exposes getSettings from pontoService · exposes buscarRegistroHoje from pontoService … |
 | `src/services/__tests__/webhookService.test.ts` | 12 | webhookService · listar · returns paginated records when found · applies empresa_id filter when provided … |
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
-| … +755 linhas — lista completa em `context.json` | | |
+| … +757 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 
@@ -6739,4 +6745,4 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | A demonstração é apenas de VISUALIZAÇÃO: ela não bloqueia gravações reais. | `src/components/avaliacao/escritaOperacional.ts` |
 | Quem protege o banco é a regra de ID FICTÍCIO (`mock-*`), checada logo | `src/components/avaliacao/escritaOperacional.ts` |
 | depende SOMENTE do registro: | `src/components/avaliacao/execucaoFeedback.ts` |
-| … +1391 linhas — lista completa em `context.json` | |
+| … +1395 linhas — lista completa em `context.json` | |
