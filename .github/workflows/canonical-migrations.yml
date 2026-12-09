@@ -484,7 +484,8 @@ jobs:
                       20261124090000_pagar_desligamento_etapa_concluido.sql \
                       20261204090000_admin_remove_user_role.sql \
                       20261205090000_pdi_progresso.sql \
-                      20261205091000_medida_ciencia_ip_do_gateway.sql
+                      20261205091000_medida_ciencia_ip_do_gateway.sql \
+                      20261210040000_telemetria_rpc_admin.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
