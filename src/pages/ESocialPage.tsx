@@ -40,6 +40,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from 
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Checkbox } from '@/components/ui/checkbox';
 import { ESocialComplianceScore } from '@/components/esocial/ESocialComplianceScore';
+import { ESocialPendenciasCard } from '@/components/esocial/ESocialPendenciasCard';
 import { RadioGroup, RadioGroupItem } from '@/components/ui/radio-group';
 import { formatDate } from '@/utils/format';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -107,6 +108,7 @@ export default function ESocialPage() {
   const [selectedCompetencia, setSelectedCompetencia] = useState(currentCompetenciaLocal());
   const [isValidating, setIsValidating] = useState<string | null>(null);
   const [auditOpen, setAuditOpen] = useState(false);
+  const [activeTab, setActiveTab] = useState('eventos');
   const [agora] = useState(() => Date.now());
 
   const certificadoAtivo = certificados.find((c) => c.ativo);
@@ -288,7 +290,7 @@ export default function ESocialPage() {
               ))}
             </div>
 
-            <Tabs defaultValue="eventos" className="space-y-6">
+            <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-6">
               <TabsList className="bg-muted/30 p-1 rounded-2xl border border-border/20 flex-wrap h-auto">
                 <TabsTrigger
                   value="eventos"
@@ -755,6 +757,8 @@ export default function ESocialPage() {
 
           <div className="lg:col-span-1 space-y-6">
             <ESocialComplianceScore stats={stats} />
+
+            <ESocialPendenciasCard stats={stats} onNavigate={setActiveTab} />
 
             <Card className="border border-border/30 rounded-2xl overflow-hidden bg-gradient-to-br from-background to-muted/20">
               <CardHeader className="pb-2">
