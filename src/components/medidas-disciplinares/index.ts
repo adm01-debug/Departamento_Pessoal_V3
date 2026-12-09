@@ -7,6 +7,8 @@ export { MedidaWorkflowTimeline } from './MedidaWorkflowTimeline';
 export { MedidaContestacaoDialog } from './MedidaContestacaoDialog';
 export { GerarLinkCienciaDialog } from './GerarLinkCienciaDialog';
 export { MedidaEditarDialog } from './MedidaEditarDialog';
+export { MedidaIntegracoesCard } from './MedidaIntegracoesCard';
+export { MedidaIntegracoesDialog } from './MedidaIntegracoesDialog';
 export { MedidaFormFields } from './MedidaFormFields';
 export { initialForm, tipoLabels, type MedidaFormState } from './medidaFormConstants';
 export { podeEditarMedida, motivoBloqueioEdicao, inicializarForm, formParaAtualizacao } from './medidaEdicao';

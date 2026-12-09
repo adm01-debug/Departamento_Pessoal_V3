@@ -51,6 +51,11 @@ import {
   Activity,
   ShieldAlert,
   HardHat,
+  Database,
+  ServerCog,
+  UserCog,
+  Repeat,
+  Wrench,
 } from 'lucide-react';
 import { supabase } from '@/integrations/supabase/client';
 import { NotificationBell } from '@/components/notifications/NotificationBell';
@@ -123,6 +128,12 @@ export const menuGroups: MenuGroup[] = [
       { icon: UserSearch, label: 'Recrutamento', path: '/recrutamento', color: 'text-success' },
       { icon: ClipboardList, label: 'Pesquisas Clima', path: '/pesquisas-clima', color: 'text-info' },
       { icon: ShieldAlert, label: 'Medidas Disciplinares', path: '/medidas-disciplinares', color: 'text-destructive' },
+      {
+        icon: Repeat,
+        label: 'Reincidência (Analytics)',
+        path: '/medidas-disciplinares/analytics',
+        color: 'text-destructive',
+      },
       { icon: TrendingUp, label: 'Movimentações', path: '/movimentacoes', color: 'text-info' },
       { icon: Users, label: 'Times', path: '/times', color: 'text-primary' },
       { icon: Scale, label: 'Sindicatos', path: '/sindicatos', color: 'text-warning' },
@@ -211,6 +222,7 @@ export const menuGroups: MenuGroup[] = [
       { icon: FileCheck, label: 'eSocial', path: '/esocial', color: 'text-success' },
       { icon: History, label: 'Auditoria', path: '/auditoria', color: 'text-primary', adminOnly: true },
       { icon: ShieldCheck, label: 'LGPD', path: '/lgpd', color: 'text-primary', adminOnly: true },
+      { icon: Database, label: 'Governança de Dados', path: '/governanca-dados', color: 'text-primary' },
       {
         icon: FileCheck,
         label: 'Contratos Gerados',
@@ -291,6 +303,13 @@ export const menuGroups: MenuGroup[] = [
       { icon: Megaphone, label: 'Comunicação', path: '/comunicacao-interna', color: 'text-warning' },
       { icon: Shield, label: 'Usuários', path: '/usuarios', color: 'text-warning', adminOnly: true },
       {
+        icon: UserCog,
+        label: 'Papéis de Acesso',
+        path: '/administracao-papeis',
+        color: 'text-warning',
+        adminOnly: true,
+      },
+      {
         icon: Settings,
         label: 'Configurações',
         path: '/configuracoes',
@@ -303,6 +322,20 @@ export const menuGroups: MenuGroup[] = [
       { icon: Activity, label: 'Telemetria', path: '/admin/telemetria', color: 'text-primary', adminOnly: true },
       { icon: ShieldCheck, label: 'Idempotência', path: '/admin/idempotencia', color: 'text-success', adminOnly: true },
       { icon: Activity, label: 'Operação (Painel)', path: '/admin/operacao', color: 'text-primary', adminOnly: true },
+      {
+        icon: ServerCog,
+        label: 'Ambientes e DR',
+        path: '/admin/ambientes-dr',
+        color: 'text-primary',
+        adminOnly: true,
+      },
+      {
+        icon: Wrench,
+        label: 'Manutenção e Observabilidade',
+        path: '/admin/manutencao',
+        color: 'text-primary',
+        adminOnly: true,
+      },
       {
         icon: ShieldAlert,
         label: 'Segurança (Alertas)',
