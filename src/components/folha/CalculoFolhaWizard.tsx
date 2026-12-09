@@ -420,7 +420,13 @@ export function CalculoFolhaWizard({ competencia }: { competencia: string }) {
                     onClick={async () => {
                       if (currentFolhaId && empresaAtualId) {
                         try {
-                          const cnab = await cnabService.generateCNAB240(empresaAtualId, currentFolhaId);
+                          // Etapa 071: mesmo gate de PagamentoBancarioWizard.tsx —
+                          // com a flag ligada, a remessa passa pela edge (que não
+                          // expõe dado bancário no navegador).
+                          const cnab =
+                            import.meta.env.VITE_PAGAMENTO_VIA_EDGE === 'true'
+                              ? await cnabService.generateCNAB240ViaEdge(empresaAtualId, currentFolhaId)
+                              : await cnabService.generateCNAB240(empresaAtualId, currentFolhaId);
                           const blob = new Blob([cnab], { type: 'text/plain' });
                           const url = URL.createObjectURL(blob);
                           const a = document.createElement('a');
