@@ -33,7 +33,24 @@ export const TABLE_ALLOWLIST = new Set<string>([
   "descricoes_logradouro", "desligamentos", "despesas", "despesas_aprovacoes_log",
   "documento_templates", "documentos", "documentos_admissao", "documentos_afastamento",
   "documentos_assinatura", "documentos_colaborador", "documentos_historico",
-  "documentos_pessoais_arquivos", "empresas", "emprestimos_consignados", "epis", "epis_entregas",
+  "documentos_pessoais_arquivos",
+  // Catálogo de infra lido pela tela de Ambientes e DR (/admin/ambientes-dr):
+  // ambientes com RTO/RPO e o runbook de backup/DR. Sem empresa_id (não são
+  // tenant-scoped); quem limita linha e escrita é a RLS das duas tabelas.
+  "dp_backup_runbook", "dp_environments",
+  // Subsistema dp_* de governanca (telas /governanca-dados e /admin/papeis-dp):
+  // catalogo LGPD, politica de auditoria e a matriz de papeis. Entram aqui
+  // porque a bridge e deny-by-default — sem a linha o front leva
+  // 403 TABLE_NOT_CATALOGED. A RLS de cada uma (dp_has_role) continua
+  // decidindo quem le e quem grava; a allowlist nao afrouxa nada.
+  "dp_audit_config", "dp_data_catalog", "dp_user_roles",
+  // View segura do gateway MCP: anula o valor das chaves sensiveis
+  // (dp_mcp_config_chave_sensivel) e exige papel admin|rh|auditoria.
+  // A tabela base dp_mcp_config fica FORA do catalogo e na TABLE_DENYLIST.
+  "dp_mcp_config_safe",
+  // Trilha de acesso a PII (tela LGPD): view agregada, security_invoker.
+  "v_pii_access_suspeitos",
+  "empresas", "emprestimos_consignados", "epis", "epis_entregas",
   "epis_fichas", "epis_fichas_assinaturas", "epis_fichas_itens", "escalas", "escalas_trabalho",
   "esocial_eventos", "esocial_lotes", "esocial_transmissao_logs", "etnias", "eventos_variaveis",
   "exames", "exames_agendamentos", "faixas_inss", "faixas_irrf", "faltas", "feedbacks_360",

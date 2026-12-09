@@ -447,6 +447,30 @@ jobs:
           #   treinamento_certificados fica com 5 policies: a leitura do proprio
           #   colaborador ('Colaboradores veem seus proprios certificados') e
           #   PRESERVADA -- derrubar cegaria o Portal do Colaborador.
+          # 09/12/2026 (EX-66/EX-70): as tres ultimas linhas da lista.
+          # A posicao na lista nao decide a ordem de execucao -- o apply itera
+          # "$stage_dir"/supabase/migrations/*.sql, que o shell expande em ordem
+          # lexicografica -- entao a 20261126085900 entra primeiro de todo modo,
+          # que e o que ela precisa.
+          #  - 20261126085900_storage_buckets_do_sistema.sql: cria os 3 buckets
+          #    (medidas-disciplinares, medidas-contestacoes, contratos-trabalho)
+          #    que a 20261126090000 exige e que NENHUMA migration criava. Sem
+          #    ela o replay do repositorio num Postgres virgem morria em
+          #    "buckets ausentes no canonico" e levava a 20261126120000 junto.
+          #    E NO-OP no canonico, medido ao vivo em 09/12/2026: os 3 buckets
+          #    ja existem, todos public=false, file_size_limit=10485760 e com
+          #    3/6/6 mime types -- exatamente o que a migration declara.
+          #  - 20261209235000_dp_governanca_dados_escrita_dpo.sql: libera a
+          #    escrita do catalogo LGPD para o papel `dpo` (e para admin). Sem
+          #    ela a tela /governanca-dados abre em leitura e nunca libera
+          #    escrita, porque a policy de escrita nao existe.
+          #  - 20261210003000_dp_mcp_config_view_segura.sql: cria a view
+          #    `dp_mcp_config_safe`, que anula o valor das chaves sensiveis.
+          #    Sem ela a aba "Gateway MCP" de /administracao-papeis nao tem o
+          #    que ler -- e a bridge nega `dp_mcp_config` de proposito, porque
+          #    a tabela guarda bearer em texto claro.
+          #    Depende da 20261209230000 (mesmo lote, executa antes por ordem
+          #    lexicografica).
           for migration in \
                       20261203150000_storage_drop_policies_sem_escopo.sql \
                       20261203160000_admissao_documento_path_por_empresa.sql \
@@ -508,7 +532,11 @@ jobs:
                       20261209200100_versiona_mcp_query_sql.sql \
                       20261209210000_dp_autorizacao_por_papel.sql \
                       20261209220000_revoke_truncate_anon_authenticated.sql \
-                      20261209230000_dp_mcp_config_segredo_no_vault.sql
+                      20261209230000_dp_mcp_config_segredo_no_vault.sql \
+                      20261126085900_storage_buckets_do_sistema.sql \
+                      20261209235000_dp_governanca_dados_escrita_dpo.sql \
+                      20261210003000_dp_mcp_config_view_segura.sql \
+                      20261210010000_rls_dropa_policies_legadas_sem_escopo.sql
           # 09/12/2026 (etapas 232 e 233 do QA): as duas ultimas linhas fecham a
           # familia de indices das PRs #1048/#1049/#1084/#1085. Nenhuma das quatro
           # pode ser mergeada como esta, por dois motivos independentes do merito
@@ -639,6 +667,20 @@ jobs:
           #    tabelas concediam TRUNCATE a chave publica -- medido, e
           #    reproduzido isolando DELETE (bloqueado) de TRUNCATE (executou).
           #    Vai depois das que criam tabela, para alcancar todas.
+          #  - 20261210010000: dropa 65 policies legadas que o replay deste repo
+          #    cria e que PRODUCAO JA NAO TEM -- conferidas uma por uma em
+          #    pg_policies do canonico em 09/12/2026, cada tabela com a
+          #    substituta `authenticated` nomeada no cabecalho da migration.
+          #    Em producao as 65 nao existem, logo o efeito la e NO-OP (todos os
+          #    DROP sao IF EXISTS); o ganho e no banco reconstruido, que passa a
+          #    nascer igual a producao. Medido num clone de shadow_v2 com a
+          #    20261206240000 antes dela (a ordem de aplicacao e lexicografica):
+          #    audit:rls-tenant 61 -> 0, audit:rls-roles 20 -> 0, audit:rls-pii
+          #    27 -> 2 (as 2 que sobram sao de `folhas`, tabela que nao existe em
+          #    producao, e dependem de trocar a fonte do tenant -- decisao do
+          #    dono, regra 7.8). Tabelas com RLS e zero policies: 26 antes, 26
+          #    depois -- nenhuma tabela perdeu a ultima policy. Sidecar imprime
+          #    exatamente `ok`, e idempotente e passa em modo read-only.
           #  - 20261209230000: troca por referencia ao Vault os 3 segredos em
           #    texto claro de dp_mcp_config, cada um so se a copia no Vault
           #    existir e for byte a byte igual, e instala o gatilho que recusa

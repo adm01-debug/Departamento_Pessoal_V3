@@ -83,6 +83,10 @@ export const TABLE_DENYLIST = new Set<string>([
   "audit_log_unified",
   "pii_access_logs",
   "pii_access_alerts",
+  // Gateway MCP: dp_mcp_config guarda credenciais bearer. O painel le a view
+  // dp_mcp_config_safe (valor anulado nas chaves sensiveis); a tabela base
+  // nunca passa pela bridge.
+  "dp_mcp_config",
   // PINs de quiosque de ponto — mutação só via RPCs dedicadas.
   "colaboradores_pin",
   "geo_blocking_config",
@@ -227,6 +231,15 @@ export const RPC_ALLOWLIST = new Set<string>([
   // 20261203290000_whatsapp_config_api_key_cifrada.sql e
   // 20261203330000_colaboradores_projecao_pii_por_papel.sql.
   "admissao_anexar_documento_rh", "whatsapp_config_publica", "rpc_colaboradores_rh",
+  // analitico de medidas disciplinares (tela /medidas-analytics): a funcao e
+  // STABLE, so le e agrega, e faz a autorizacao fina por dentro. Versionada em
+  // 20261209200000_versiona_funcoes_orfas.sql.
+  "medidas_analytics_reincidencia",
+  // porta de entrada do fluxo medida disciplinar -> eSocial (bloco "Integracoes"
+  // da tela /medidas-disciplinares). Medida no canonico em 09/12/2026:
+  // SECURITY DEFINER, retorna jsonb, EXECUTE para `authenticated` e NAO para
+  // `anon` -- a propria funcao faz a autorizacao fina por dentro.
+  "enfileirar_esocial_medida_disciplinar",
 ]);
 
 // -------------------- Allowlist de operadores --------------------

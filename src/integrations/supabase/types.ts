@@ -22965,6 +22965,18 @@ export type Database = {
         }
         Relationships: []
       }
+      dp_mcp_config_safe: {
+        Row: {
+          config_key: string | null
+          config_val: string | null
+          description: string | null
+          sensivel: boolean | null
+          tamanho_valor: number | null
+          updated_at: string | null
+          valor_definido: boolean | null
+        }
+        Relationships: []
+      }
       dp_security_advisors: {
         Row: {
           category: string | null

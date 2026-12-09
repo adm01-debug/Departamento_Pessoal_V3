@@ -32,6 +32,7 @@ function setupListChain(data: unknown, error: { message: string; code?: string }
   const response = { data, error };
   const chain: Record<string, unknown> = {};
   chain.eq = vi.fn().mockReturnValue(chain);
+  chain.in = vi.fn().mockReturnValue(chain);
   chain.order = vi.fn().mockReturnValue(chain);
   chain.returns = vi.fn().mockReturnValue(chain);
   chain.then = (fn: (v?: unknown) => unknown) => Promise.resolve(response).then(fn);
@@ -291,6 +292,13 @@ describe('medidasDisciplinaresService — RPCs do workflow CLT', () => {
       message: 'boom',
     });
   });
+
+  it('enfileirarEventoESocial: chama a RPC do eSocial e normaliza o jsonb', async () => {
+    mockRpc.mockResolvedValue({ data: { ok: true, evento_id: 'ev-1', reused: true }, error: null });
+    const r = await medidasDisciplinaresService.enfileirarEventoESocial('m1');
+    expect(mockRpc).toHaveBeenCalledWith('enfileirar_esocial_medida_disciplinar', { p_medida_id: 'm1' });
+    expect(r).toEqual({ ok: true, evento_id: 'ev-1', tipo: undefined, reused: true, erro: undefined });
+  });
 });
 
 describe('medidasDisciplinaresService — PDF e URLs assinadas', () => {
@@ -400,6 +408,18 @@ describe('medidasDisciplinaresService — anexos e histórico', () => {
     const r = await fn('m1');
     expect(mockFrom).toHaveBeenCalledWith(tabela);
     expect(r).toEqual([{ id: 'x1' }]);
+  });
+
+  it('listarEventosESocial: exige empresa_id e filtra pelo medida_id gravado em dados', async () => {
+    await expect(medidasDisciplinaresService.listarEventosESocial('m1', '')).rejects.toThrow(/empresa_id/);
+
+    const { chain } = setupListChain([{ id: 'ev-1' }]);
+    const r = await medidasDisciplinaresService.listarEventosESocial('m1', EMPRESA_ID);
+    expect(mockFrom).toHaveBeenCalledWith('esocial_eventos');
+    expect(chain.eq).toHaveBeenCalledWith('empresa_id', EMPRESA_ID);
+    expect(chain.eq).toHaveBeenCalledWith('dados->>medida_id', 'm1');
+    expect(chain.in).toHaveBeenCalledWith('tipo_evento', ['S-2206', 'S-2299']);
+    expect(r).toEqual([{ id: 'ev-1' }]);
   });
 });
 

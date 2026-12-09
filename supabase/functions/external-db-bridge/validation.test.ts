@@ -335,7 +335,14 @@ Deno.test("listas: sanidade e disjunção", () => {
   // Operação) + as 3 RPCs de triagem de PII do QA (RH anexa documento à
   // admissão, whatsapp_config_publica sem o segredo, rpc_colaboradores_rh com
   // CPF/PIS/salário reais) — subir este número exige justificar a RPC nova.
-  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 130, "rpc allowlist com tamanho esperado");
+  // 09/12/2026 (EX-66): 130 -> 131. A lista tem 131 entradas desde que as duas
+  // funções órfãs ganharam porta de entrada: `medidas_analytics_reincidencia`
+  // (tela /medidas-disciplinares/analytics; STABLE, só lê e agrega) e
+  // `enfileirar_esocial_medida_disciplinar` (bloco "Integrações" da tela de
+  // medidas; medida no canônico: SECURITY DEFINER, EXECUTE para `authenticated`
+  // e NÃO para `anon`). O teto fica colado no tamanho atual de propósito: é
+  // alarme, não orçamento — a próxima RPC volta a exigir esta justificativa.
+  ok(RPC_ALLOWLIST.size >= 75 && RPC_ALLOWLIST.size <= 131, "rpc allowlist com tamanho esperado");
   ok(ADMIN_ONLY_WRITE_TABLES.has("empresas"), "empresas exige escopo administrativo para escrita");
   // nenhuma tabela de negócio (tenant-scoped) pode estar simultaneamente na denylist
 });

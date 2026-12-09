@@ -29,6 +29,43 @@
 --     USING (bucket_id = 'afastamentos');
 --     (supabase/migrations/20260619150830_34f9cfef-7240-434f-82f0-08c6759a322d.sql:3)
 --
+--   CREATE POLICY "Auth users upload documentos-colaboradores"
+--     ON storage.objects FOR INSERT TO authenticated
+--     WITH CHECK (bucket_id = 'documentos-colaboradores');
+--     (supabase/migrations/20260712214124_67343278-b8c1-4404-988f-4eb9e39d2fe7.sql:69)
+--   CREATE POLICY "Auth users delete documentos-colaboradores"
+--     ON storage.objects FOR DELETE TO authenticated
+--     USING (bucket_id = 'documentos-colaboradores');
+--     (supabase/migrations/20260712214124_67343278-b8c1-4404-988f-4eb9e39d2fe7.sql:63)
+--   CREATE POLICY "Auth users upload afastamentos"
+--     ON storage.objects FOR INSERT TO authenticated
+--     WITH CHECK (bucket_id = 'afastamentos');
+--     (supabase/migrations/20260712214124_67343278-b8c1-4404-988f-4eb9e39d2fe7.sql:56)
+--   CREATE POLICY "afastamentos_delete_rh_admin"
+--     ON storage.objects FOR DELETE TO authenticated
+--     USING (bucket_id = 'afastamentos'
+--            AND auth.uid() IN (SELECT user_id FROM user_roles
+--                                WHERE role = ANY (ARRAY['admin','rh']::app_role[])));
+--     (supabase/migrations/20260719150000_storage_bucket_security_hardening.sql:30)
+--
+-- Lista completa (medida em 09/12/2026, EX-66): o replay de TODAS as
+-- migrations do repositorio num Postgres virgem deixa SEIS policies sem
+-- escopo de empresa nos dois cofres -- as duas do texto original mais as
+-- quatro acima. Sem as quatro, a propria pos-condicao deste bloco reprovava o
+-- replay com "etapa 009: 4 policy(ies) ... sem escopo de empresa": o
+-- repositorio nao conseguia reconstruir o proprio banco.
+--
+-- Estado-alvo, lido ao vivo no canonico em 09/12/2026 (pg_policies de
+-- storage.objects): os dois cofres tem EXATAMENTE seis policies, todas
+-- escopadas -- `docs_colab_select_authenticated`,
+-- `docs_colab_insert_authenticated`, `docs_colab_delete_rh_admin`,
+-- `afastamentos_select_authenticated`, `afastamentos_insert_authenticated`,
+-- `afastamentos_update_authenticated`. Nenhum dos seis nomes antigos aparece
+-- lá, e nao existe DELETE em `afastamentos` no canonico -- por isso
+-- `afastamentos_delete_rh_admin` (que restringe por papel, nunca por empresa:
+-- um RH da empresa A apagava arquivo da empresa B) sai da lista e nao e
+-- recriado.
+--
 -- Nao toca: bucket `documentos` (as tres policies sem escopo foram recriadas
 -- COM escopo sob o MESMO nome pela 20261117193000 e ja nao existem) nem as
 -- duas `TO service_role` (`relatorios_service_role_all`,
@@ -45,7 +82,15 @@ DO $migration$
 DECLARE
   abertas text[] := ARRAY[
     'Auth users view documentos-colaboradores',
-    'Autenticados podem ver arquivos de afastamento'
+    'Autenticados podem ver arquivos de afastamento',
+    -- Medidas de 09/12/2026 (ver bloco "Lista completa" no cabecalho): as
+    -- quatro abaixo tambem citam os dois cofres SEM escopo de empresa e o
+    -- repositorio nunca as derrubou. Nao existem no canonico -- o DROP e
+    -- no-op lá e fecha o buraco em qualquer ambiente reconstruido.
+    'Auth users upload documentos-colaboradores',
+    'Auth users delete documentos-colaboradores',
+    'Auth users upload afastamentos',
+    'afastamentos_delete_rh_admin'
   ];
   alvo text;
   sem_escopo integer;

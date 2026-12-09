@@ -2,12 +2,12 @@
   "format_version": 1,
   "fonte": "scripts/inventario/gerar-rotas.mjs (le src/App.tsx, src/components/layout/AppSidebar.tsx e os imports de cada tela)",
   "resumo": {
-    "urls": 118,
-    "telas": 112,
-    "itens_de_menu": 92,
-    "urls_admin": 22,
+    "urls": 123,
+    "telas": 117,
+    "itens_de_menu": 97,
+    "urls_admin": 25,
     "urls_publicas": 8,
-    "hooks_distintos": 183,
+    "hooks_distintos": 205,
     "problemas": 0
   },
   "urls": [
@@ -39,6 +39,15 @@
       "redireciona": null
     },
     {
+      "caminho": "/admin/ambientes-dr",
+      "componente": "AmbientesDrPage",
+      "arquivo": "src/pages/AmbientesDrPage.tsx",
+      "layout": false,
+      "protegida": true,
+      "admin": true,
+      "redireciona": null
+    },
+    {
       "caminho": "/admin/diagnostico-migracao",
       "componente": "AdminDiagnosticoMigracaoPage",
       "arquivo": "src/pages/AdminDiagnosticoMigracaoPage.tsx",
@@ -51,6 +60,15 @@
       "caminho": "/admin/idempotencia",
       "componente": "AdminIdempotenciaPage",
       "arquivo": "src/pages/AdminIdempotenciaPage.tsx",
+      "layout": false,
+      "protegida": true,
+      "admin": true,
+      "redireciona": null
+    },
+    {
+      "caminho": "/admin/manutencao",
+      "componente": "AdminManutencaoObservabilidadePage",
+      "arquivo": "src/pages/AdminManutencaoObservabilidadePage.tsx",
       "layout": false,
       "protegida": true,
       "admin": true,
@@ -159,6 +177,15 @@
       "caminho": "/admin/telemetria",
       "componente": "AdminTelemetriaPage",
       "arquivo": "src/pages/AdminTelemetriaPage.tsx",
+      "layout": false,
+      "protegida": true,
+      "admin": true,
+      "redireciona": null
+    },
+    {
+      "caminho": "/administracao-papeis",
+      "componente": "AdministracaoPapeisPage",
+      "arquivo": "src/pages/AdministracaoPapeisPage.tsx",
       "layout": false,
       "protegida": true,
       "admin": true,
@@ -678,6 +705,15 @@
       "redireciona": null
     },
     {
+      "caminho": "/governanca-dados",
+      "componente": "GovernancaDadosPage",
+      "arquivo": "src/pages/GovernancaDadosPage.tsx",
+      "layout": false,
+      "protegida": true,
+      "admin": false,
+      "redireciona": null
+    },
+    {
       "caminho": "/holerites",
       "componente": "HoleritesPage",
       "arquivo": "src/pages/HoleritesPage.tsx",
@@ -771,6 +807,15 @@
       "caminho": "/medidas-disciplinares",
       "componente": "MedidasDisciplinaresPage",
       "arquivo": "src/pages/MedidasDisciplinaresPage.tsx",
+      "layout": false,
+      "protegida": true,
+      "admin": false,
+      "redireciona": null
+    },
+    {
+      "caminho": "/medidas-disciplinares/analytics",
+      "componente": "MedidasAnalyticsPage",
+      "arquivo": "src/pages/MedidasAnalyticsPage.tsx",
       "layout": false,
       "protegida": true,
       "admin": false,
@@ -1157,6 +1202,11 @@
     },
     {
       "grupo": "Gestão de Pessoas",
+      "rotulo": "Reincidência (Analytics)",
+      "caminho": "/medidas-disciplinares/analytics"
+    },
+    {
+      "grupo": "Gestão de Pessoas",
       "rotulo": "Movimentações",
       "caminho": "/movimentacoes"
     },
@@ -1386,6 +1436,11 @@
     },
     {
       "grupo": "Documentos & Compliance",
+      "rotulo": "Governança de Dados",
+      "caminho": "/governanca-dados"
+    },
+    {
+      "grupo": "Documentos & Compliance",
       "rotulo": "Contratos Gerados",
       "caminho": "/contratos-gerados",
       "so_admin": true
@@ -1502,6 +1557,12 @@
     },
     {
       "grupo": "Administração",
+      "rotulo": "Papéis de Acesso",
+      "caminho": "/administracao-papeis",
+      "so_admin": true
+    },
+    {
+      "grupo": "Administração",
       "rotulo": "Configurações",
       "caminho": "/configuracoes",
       "so_admin": true
@@ -1537,6 +1598,18 @@
       "grupo": "Administração",
       "rotulo": "Operação (Painel)",
       "caminho": "/admin/operacao",
+      "so_admin": true
+    },
+    {
+      "grupo": "Administração",
+      "rotulo": "Ambientes e DR",
+      "caminho": "/admin/ambientes-dr",
+      "so_admin": true
+    },
+    {
+      "grupo": "Administração",
+      "rotulo": "Manutenção e Observabilidade",
+      "caminho": "/admin/manutencao",
       "so_admin": true
     },
     {
@@ -1627,6 +1700,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -1796,6 +1870,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -1894,6 +1969,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -1929,7 +2005,7 @@
           "rotulo": "Fichas de EPI"
         }
       ],
-      "arquivos_lidos": 19,
+      "arquivos_lidos": 20,
       "hooks": [
         {
           "nome": "useAuth",
@@ -2019,6 +2095,232 @@
         "get_idempotency_health"
       ],
       "tabelas": [],
+      "imports_quebrados": []
+    },
+    {
+      "arquivo": "src/pages/AdministracaoPapeisPage.tsx",
+      "componente": "AdministracaoPapeisPage",
+      "urls": [
+        "/administracao-papeis"
+      ],
+      "menu": [
+        {
+          "grupo": "Administração",
+          "rotulo": "Papéis de Acesso"
+        }
+      ],
+      "arquivos_lidos": 30,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useDpUserRoles",
+          "arquivo": "src/hooks/useDpUserRoles.ts"
+        },
+        {
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useMcpConfig",
+          "arquivo": "src/hooks/useMcpConfig.ts"
+        },
+        {
+          "nome": "useNow",
+          "arquivo": "src/hooks/useNow.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "healthcheck",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit",
+        "sincronizar-bitrix"
+      ],
+      "rpcs": [
+        "admin_associar_usuario_empresa",
+        "admin_list_user_roles",
+        "get_my_user_empresas",
+        "get_security_alerts_summary",
+        "log_frontend_error",
+        "set_own_default_empresa"
+      ],
+      "tabelas": [
+        "dp_mcp_config_safe",
+        "dp_user_roles",
+        "empresas",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
+      ],
+      "imports_quebrados": []
+    },
+    {
+      "arquivo": "src/pages/AdminManutencaoObservabilidadePage.tsx",
+      "componente": "AdminManutencaoObservabilidadePage",
+      "urls": [
+        "/admin/manutencao"
+      ],
+      "menu": [
+        {
+          "grupo": "Administração",
+          "rotulo": "Manutenção e Observabilidade"
+        }
+      ],
+      "arquivos_lidos": 34,
+      "hooks": [
+        {
+          "nome": "useAcessoBancarioAuditoria",
+          "arquivo": "src/hooks/useAcessoBancarioAuditoria.ts"
+        },
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useManutencaoRotinas",
+          "arquivo": "src/hooks/useManutencaoRotinas.ts"
+        },
+        {
+          "nome": "useNineboxHomologacao",
+          "arquivo": "src/hooks/useNineboxHomologacao.ts"
+        },
+        {
+          "nome": "useNow",
+          "arquivo": "src/hooks/useNow.ts"
+        },
+        {
+          "nome": "useObservabilidadeDp",
+          "arquivo": "src/hooks/useObservabilidadeDp.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
+        },
+        {
+          "nome": "useTrilhaAuditoriaUnificada",
+          "arquivo": "src/hooks/useTrilhaAuditoriaUnificada.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "healthcheck",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit",
+        "sincronizar-bitrix"
+      ],
+      "rpcs": [
+        "admin_associar_usuario_empresa",
+        "get_my_user_empresas",
+        "get_security_alerts_summary",
+        "log_frontend_error",
+        "set_own_default_empresa"
+      ],
+      "tabelas": [
+        "dp_security_advisors",
+        "dp_slow_queries",
+        "empresas",
+        "v_audit_events_unified",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
+      ],
       "imports_quebrados": []
     },
     {
@@ -2240,7 +2542,7 @@
           "rotulo": "Admissões"
         }
       ],
-      "arquivos_lidos": 195,
+      "arquivos_lidos": 198,
       "hooks": [
         {
           "nome": "useAdmissaoWorkflow",
@@ -2341,6 +2643,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -2367,6 +2670,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -2514,6 +2818,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -2532,6 +2837,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -2584,7 +2890,7 @@
           "rotulo": "Afastamentos"
         }
       ],
-      "arquivos_lidos": 51,
+      "arquivos_lidos": 52,
       "hooks": [
         {
           "nome": "useAfastamentos",
@@ -2663,6 +2969,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -2693,13 +3000,126 @@
       "imports_quebrados": []
     },
     {
+      "arquivo": "src/pages/AmbientesDrPage.tsx",
+      "componente": "AmbientesDrPage",
+      "urls": [
+        "/admin/ambientes-dr"
+      ],
+      "menu": [
+        {
+          "grupo": "Administração",
+          "rotulo": "Ambientes e DR"
+        }
+      ],
+      "arquivos_lidos": 26,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useBackupRunbook",
+          "arquivo": "src/hooks/useBackupRunbook.ts"
+        },
+        {
+          "nome": "useEditarPassoRunbook",
+          "arquivo": "src/hooks/useBackupRunbook.ts"
+        },
+        {
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useEnsaioDr",
+          "arquivo": "src/hooks/useBackupRunbook.ts"
+        },
+        {
+          "nome": "useEnvironments",
+          "arquivo": "src/hooks/useEnvironments.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "healthcheck",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit",
+        "sincronizar-bitrix"
+      ],
+      "rpcs": [
+        "admin_associar_usuario_empresa",
+        "get_my_user_empresas",
+        "get_security_alerts_summary",
+        "listar_auditoria",
+        "log_frontend_error",
+        "registrar_auditoria",
+        "set_own_default_empresa"
+      ],
+      "tabelas": [
+        "backup_logs",
+        "dp_backup_runbook",
+        "dp_environments",
+        "empresas",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "arquivo": "src/pages/AssinarContratoPage.tsx",
       "componente": "AssinarContratoPage",
       "urls": [
         "/assinar-contrato/:token"
       ],
       "menu": [],
-      "arquivos_lidos": 4,
+      "arquivos_lidos": 5,
       "hooks": [
         {
           "nome": "useNoReferrer",
@@ -2729,7 +3149,7 @@
           "rotulo": "Assinaturas"
         }
       ],
-      "arquivos_lidos": 117,
+      "arquivos_lidos": 120,
       "hooks": [
         {
           "nome": "useAdmissaoWorkflow",
@@ -2794,6 +3214,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -2819,6 +3240,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -2944,6 +3366,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
@@ -2955,6 +3378,7 @@
         "saved_filters",
         "seguros_colaboradores",
         "solicitacoes_hora_extra",
+        "tipos_beneficio",
         "treinamento_certificados",
         "treinamento_feedback",
         "treinamento_instancias",
@@ -3060,6 +3484,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -3159,6 +3584,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -3215,7 +3641,7 @@
           "rotulo": "Avaliação & Performance"
         }
       ],
-      "arquivos_lidos": 233,
+      "arquivos_lidos": 236,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3297,6 +3723,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -3319,6 +3746,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -3450,6 +3878,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -3464,6 +3893,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -3556,6 +3986,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -3591,7 +4022,7 @@
           "rotulo": "Banco de Horas"
         }
       ],
-      "arquivos_lidos": 191,
+      "arquivos_lidos": 194,
       "hooks": [
         {
           "nome": "useAuth",
@@ -3685,6 +4116,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -3707,6 +4139,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -3838,6 +4271,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -3852,6 +4286,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -3949,6 +4384,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -3985,7 +4421,7 @@
           "rotulo": "Benefícios"
         }
       ],
-      "arquivos_lidos": 110,
+      "arquivos_lidos": 113,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4049,6 +4485,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -4065,6 +4502,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "finalizar_feedback",
         "get_audit_trail",
@@ -4137,6 +4575,7 @@
         "epis",
         "epis_entregas",
         "escalas_trabalho",
+        "esocial_eventos",
         "esocial_lotes",
         "eventos_variaveis",
         "faltas",
@@ -4182,6 +4621,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
@@ -4193,6 +4633,7 @@
         "saved_filters",
         "seguros_colaboradores",
         "solicitacoes_hora_extra",
+        "tipos_beneficio",
         "treinamento_certificados",
         "treinamento_feedback",
         "treinamento_instancias",
@@ -4300,6 +4741,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -4342,7 +4784,7 @@
           "rotulo": "Canal Contabilidade"
         }
       ],
-      "arquivos_lidos": 169,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4421,6 +4863,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -4443,6 +4886,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -4577,6 +5021,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -4591,6 +5036,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -4627,7 +5073,7 @@
           "rotulo": "Canal Ética"
         }
       ],
-      "arquivos_lidos": 167,
+      "arquivos_lidos": 170,
       "hooks": [
         {
           "nome": "useAuth",
@@ -4705,6 +5151,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -4727,6 +5174,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -4858,6 +5306,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -4872,6 +5321,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -4953,7 +5403,7 @@
           "rotulo": "Centros de Custo"
         }
       ],
-      "arquivos_lidos": 167,
+      "arquivos_lidos": 170,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5031,6 +5481,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -5053,6 +5504,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -5184,6 +5636,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -5198,6 +5651,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -5252,7 +5706,7 @@
         "/colaboradores/:id"
       ],
       "menu": [],
-      "arquivos_lidos": 220,
+      "arquivos_lidos": 223,
       "hooks": [
         {
           "nome": "useAfastamentosRecentes",
@@ -5622,6 +6076,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -5644,6 +6099,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -5779,6 +6235,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -5833,7 +6290,7 @@
           "rotulo": "Colaboradores"
         }
       ],
-      "arquivos_lidos": 36,
+      "arquivos_lidos": 37,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5896,7 +6353,7 @@
         "/colaboradores/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 179,
       "hooks": [
         {
           "nome": "useAuth",
@@ -5990,6 +6447,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -6013,6 +6471,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -6144,6 +6603,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -6158,6 +6618,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -6194,7 +6655,7 @@
           "rotulo": "Comunicação"
         }
       ],
-      "arquivos_lidos": 167,
+      "arquivos_lidos": 170,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6272,6 +6733,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -6294,6 +6756,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -6425,6 +6888,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -6439,6 +6903,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -6475,7 +6940,7 @@
           "rotulo": "Configurações"
         }
       ],
-      "arquivos_lidos": 194,
+      "arquivos_lidos": 197,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6573,6 +7038,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -6598,6 +7064,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -6748,6 +7215,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "portal_notificacoes_settings",
@@ -6767,6 +7235,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -6821,7 +7290,7 @@
           "rotulo": "Contabilidade"
         }
       ],
-      "arquivos_lidos": 97,
+      "arquivos_lidos": 100,
       "hooks": [
         {
           "nome": "useAuth",
@@ -6885,6 +7354,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -6901,6 +7371,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "finalizar_feedback",
         "get_audit_trail",
@@ -6962,6 +7433,7 @@
         "epis",
         "epis_entregas",
         "escalas_trabalho",
+        "esocial_eventos",
         "faltas",
         "feedbacks_360",
         "feedbacks_360_aprovacoes_gestor",
@@ -6994,6 +7466,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
@@ -7001,6 +7474,7 @@
         "recargas_vale",
         "registros_ponto",
         "solicitacoes_hora_extra",
+        "tipos_beneficio",
         "treinamento_certificados",
         "treinamento_feedback",
         "treinamento_instancias",
@@ -7199,7 +7673,7 @@
           "rotulo": "Controle Acesso"
         }
       ],
-      "arquivos_lidos": 167,
+      "arquivos_lidos": 170,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7277,6 +7751,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -7299,6 +7774,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -7430,6 +7906,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -7444,6 +7921,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -7480,7 +7958,7 @@
           "rotulo": "Convênios"
         }
       ],
-      "arquivos_lidos": 169,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7558,6 +8036,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -7580,6 +8059,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -7714,6 +8194,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -7728,6 +8209,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -7764,7 +8246,7 @@
           "rotulo": "Dashboard Executivo"
         }
       ],
-      "arquivos_lidos": 72,
+      "arquivos_lidos": 73,
       "hooks": [
         {
           "nome": "useAuth",
@@ -7877,6 +8359,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -8024,6 +8507,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -8171,7 +8655,7 @@
           "rotulo": "Descontos & Consignados"
         }
       ],
-      "arquivos_lidos": 176,
+      "arquivos_lidos": 179,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8253,6 +8737,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -8275,6 +8760,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -8408,6 +8894,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -8422,6 +8909,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -8546,6 +9034,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pagar-desligamento",
@@ -8591,7 +9080,7 @@
           "rotulo": "Despesas"
         }
       ],
-      "arquivos_lidos": 169,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8669,6 +9158,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -8691,6 +9181,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -8822,6 +9313,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -8836,6 +9328,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -8872,7 +9365,7 @@
           "rotulo": "Documentos"
         }
       ],
-      "arquivos_lidos": 102,
+      "arquivos_lidos": 105,
       "hooks": [
         {
           "nome": "useAuth",
@@ -8945,6 +9438,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -8961,6 +9455,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "finalizar_feedback",
         "get_audit_trail",
@@ -9023,6 +9518,7 @@
         "epis",
         "epis_entregas",
         "escalas_trabalho",
+        "esocial_eventos",
         "faltas",
         "feedbacks_360",
         "feedbacks_360_aprovacoes_gestor",
@@ -9055,6 +9551,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
@@ -9062,6 +9559,7 @@
         "recargas_vale",
         "registros_ponto",
         "solicitacoes_hora_extra",
+        "tipos_beneficio",
         "treinamento_certificados",
         "treinamento_feedback",
         "treinamento_instancias",
@@ -9087,7 +9585,7 @@
         "/empresas/novo"
       ],
       "menu": [],
-      "arquivos_lidos": 111,
+      "arquivos_lidos": 115,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9163,6 +9661,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -9179,6 +9678,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "finalizar_feedback",
         "get_audit_trail",
@@ -9240,6 +9740,7 @@
         "epis",
         "epis_entregas",
         "escalas_trabalho",
+        "esocial_eventos",
         "faltas",
         "feedbacks_360",
         "feedbacks_360_aprovacoes_gestor",
@@ -9272,6 +9773,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
@@ -9279,6 +9781,7 @@
         "recargas_vale",
         "registros_ponto",
         "solicitacoes_hora_extra",
+        "tipos_beneficio",
         "treinamento_certificados",
         "treinamento_feedback",
         "treinamento_instancias",
@@ -9308,7 +9811,7 @@
           "rotulo": "Empresas"
         }
       ],
-      "arquivos_lidos": 14,
+      "arquivos_lidos": 15,
       "hooks": [
         {
           "nome": "useGenericCrud",
@@ -9340,7 +9843,7 @@
           "rotulo": "EPIs"
         }
       ],
-      "arquivos_lidos": 172,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAtualizarEpi",
@@ -9422,6 +9925,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -9444,6 +9948,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -9575,6 +10080,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -9589,6 +10095,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -9625,7 +10132,7 @@
           "rotulo": "Escalas"
         }
       ],
-      "arquivos_lidos": 167,
+      "arquivos_lidos": 170,
       "hooks": [
         {
           "nome": "useAuth",
@@ -9703,6 +10210,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -9725,6 +10233,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -9857,6 +10366,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -9871,6 +10381,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -9973,6 +10484,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -10017,7 +10529,7 @@
           "rotulo": "Exames"
         }
       ],
-      "arquivos_lidos": 172,
+      "arquivos_lidos": 175,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10026,6 +10538,10 @@
         {
           "nome": "useBackGesture",
           "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useDebounce",
+          "arquivo": "src/hooks/index.ts"
         },
         {
           "nome": "useEmpresa",
@@ -10095,6 +10611,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -10117,6 +10634,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -10249,6 +10767,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -10263,6 +10782,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -10299,7 +10819,7 @@
           "rotulo": "Faltas"
         }
       ],
-      "arquivos_lidos": 167,
+      "arquivos_lidos": 170,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10377,6 +10897,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -10399,6 +10920,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -10530,6 +11052,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -10544,6 +11067,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -10641,6 +11165,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -10676,7 +11201,7 @@
           "rotulo": "Férias"
         }
       ],
-      "arquivos_lidos": 198,
+      "arquivos_lidos": 201,
       "hooks": [
         {
           "nome": "useAlertasPagamentoD2",
@@ -10808,6 +11333,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -10831,6 +11357,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -10966,6 +11493,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -10981,6 +11509,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -11014,7 +11543,7 @@
         "/ferias/programacao"
       ],
       "menu": [],
-      "arquivos_lidos": 26,
+      "arquivos_lidos": 27,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11080,7 +11609,7 @@
           "rotulo": "Bancário (CNAB/Pix)"
         }
       ],
-      "arquivos_lidos": 97,
+      "arquivos_lidos": 100,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11144,6 +11673,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -11160,6 +11690,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "finalizar_feedback",
         "get_audit_trail",
@@ -11221,6 +11752,7 @@
         "epis",
         "epis_entregas",
         "escalas_trabalho",
+        "esocial_eventos",
         "faltas",
         "feedbacks_360",
         "feedbacks_360_aprovacoes_gestor",
@@ -11253,6 +11785,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
@@ -11260,6 +11793,7 @@
         "recargas_vale",
         "registros_ponto",
         "solicitacoes_hora_extra",
+        "tipos_beneficio",
         "treinamento_certificados",
         "treinamento_feedback",
         "treinamento_instancias",
@@ -11350,6 +11884,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -11381,7 +11916,7 @@
         "/folha/calcular"
       ],
       "menu": [],
-      "arquivos_lidos": 213,
+      "arquivos_lidos": 216,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11485,6 +12020,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -11508,6 +12044,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -11647,6 +12184,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -11663,6 +12201,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -11701,7 +12240,7 @@
           "rotulo": "Folha de Pagamento"
         }
       ],
-      "arquivos_lidos": 72,
+      "arquivos_lidos": 73,
       "hooks": [
         {
           "nome": "useAuth",
@@ -11783,6 +12322,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -11911,6 +12451,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -11935,6 +12476,113 @@
       "imports_quebrados": []
     },
     {
+      "arquivo": "src/pages/GovernancaDadosPage.tsx",
+      "componente": "GovernancaDadosPage",
+      "urls": [
+        "/governanca-dados"
+      ],
+      "menu": [
+        {
+          "grupo": "Documentos & Compliance",
+          "rotulo": "Governança de Dados"
+        }
+      ],
+      "arquivos_lidos": 27,
+      "hooks": [
+        {
+          "nome": "useAuditConfig",
+          "arquivo": "src/hooks/useAuditConfig.ts"
+        },
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useDataCatalog",
+          "arquivo": "src/hooks/useDataCatalog.ts"
+        },
+        {
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePapeisGovernanca",
+          "arquivo": "src/hooks/useDataCatalog.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "healthcheck",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit",
+        "sincronizar-bitrix"
+      ],
+      "rpcs": [
+        "admin_associar_usuario_empresa",
+        "get_my_user_empresas",
+        "get_security_alerts_summary",
+        "log_frontend_error",
+        "set_own_default_empresa"
+      ],
+      "tabelas": [
+        "dp_audit_config",
+        "dp_data_catalog",
+        "dp_user_roles",
+        "empresas",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "arquivo": "src/pages/HoleritesPage.tsx",
       "componente": "HoleritesPage",
       "urls": [
@@ -11946,7 +12594,7 @@
           "rotulo": "Holerites"
         }
       ],
-      "arquivos_lidos": 31,
+      "arquivos_lidos": 32,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12008,6 +12656,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -12046,7 +12695,7 @@
           "rotulo": "Horas Extras"
         }
       ],
-      "arquivos_lidos": 50,
+      "arquivos_lidos": 51,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12119,6 +12768,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -12225,6 +12875,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -12322,6 +12973,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -12430,6 +13082,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -12530,7 +13183,7 @@
           "rotulo": "Jornadas"
         }
       ],
-      "arquivos_lidos": 43,
+      "arquivos_lidos": 44,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12603,6 +13256,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -12615,6 +13269,7 @@
       "rpcs": [
         "admin_associar_usuario_empresa",
         "aplicar_medida_folha_ponto",
+        "enfileirar_esocial_medida_disciplinar",
         "get_my_user_empresas",
         "get_security_alerts_summary",
         "log_frontend_error",
@@ -12638,6 +13293,7 @@
         "empresas",
         "epis",
         "epis_entregas",
+        "esocial_eventos",
         "faltas",
         "jornadas",
         "jornadas_horarios",
@@ -12665,7 +13321,7 @@
           "rotulo": "LGPD"
         }
       ],
-      "arquivos_lidos": 171,
+      "arquivos_lidos": 176,
       "hooks": [
         {
           "nome": "useAuth",
@@ -12751,6 +13407,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -12766,6 +13423,8 @@
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "admin_list_pii_access",
+        "admin_list_profiles",
         "aplicar_medida_folha_ponto",
         "aprovar_despesa",
         "claim_admission_esocial_event",
@@ -12773,6 +13432,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -12905,6 +13565,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -12919,6 +13580,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -12928,6 +13590,7 @@
         "trilhas_cursos",
         "turnos",
         "v_colaboradores_pii_projetada",
+        "v_pii_access_suspeitos",
         "valores_campos_customizados",
         "versao_banco",
         "vw_feedbacks_360_versao",
@@ -13030,7 +13693,7 @@
           "rotulo": "Lotações"
         }
       ],
-      "arquivos_lidos": 167,
+      "arquivos_lidos": 170,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13108,6 +13771,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -13130,6 +13794,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -13262,6 +13927,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -13276,6 +13942,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -13301,6 +13968,109 @@
       "imports_quebrados": []
     },
     {
+      "arquivo": "src/pages/MedidasAnalyticsPage.tsx",
+      "componente": "MedidasAnalyticsPage",
+      "urls": [
+        "/medidas-disciplinares/analytics"
+      ],
+      "menu": [
+        {
+          "grupo": "Gestão de Pessoas",
+          "rotulo": "Reincidência (Analytics)"
+        }
+      ],
+      "arquivos_lidos": 30,
+      "hooks": [
+        {
+          "nome": "useAuth",
+          "arquivo": "src/hooks/useAuth.ts"
+        },
+        {
+          "nome": "useBackGesture",
+          "arquivo": "src/hooks/useBackGesture.ts"
+        },
+        {
+          "nome": "useEmpresas",
+          "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useExcelExport",
+          "arquivo": "src/hooks/useExcelExport.ts"
+        },
+        {
+          "nome": "useGrupo",
+          "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useMedidasAnalytics",
+          "arquivo": "src/hooks/useMedidasAnalytics.ts"
+        },
+        {
+          "nome": "useOnMount",
+          "arquivo": "src/hooks/useMountEffects.ts"
+        },
+        {
+          "nome": "usePWA",
+          "arquivo": "src/hooks/usePWA.ts"
+        },
+        {
+          "nome": "useSystemHealth",
+          "arquivo": "src/hooks/useSystemHealth.ts"
+        }
+      ],
+      "buckets": [],
+      "edges": [
+        "OCR",
+        "adiantamento-salarial",
+        "admin-usuarios",
+        "alertas-dp",
+        "assinaturaDigital",
+        "auditoria",
+        "backup-automatico",
+        "cache",
+        "calcular-ferias",
+        "calcular-folha",
+        "calcular-rescisao",
+        "cnab-remessa",
+        "criptografia",
+        "dctfweb",
+        "emprestimo-consignado",
+        "enviar-relatorio",
+        "exportacao",
+        "external-db-bridge",
+        "fgts-digital",
+        "gerar-guias",
+        "gerar-holerite",
+        "healthcheck",
+        "importacao",
+        "limpeza",
+        "manutencao-observabilidade",
+        "metricas",
+        "notificacao",
+        "pix-lote",
+        "processar-agendamentos",
+        "processar-ponto",
+        "rateLimit",
+        "sincronizar-bitrix"
+      ],
+      "rpcs": [
+        "admin_associar_usuario_empresa",
+        "get_my_user_empresas",
+        "get_security_alerts_summary",
+        "log_frontend_error",
+        "medidas_analytics_reincidencia",
+        "set_own_default_empresa"
+      ],
+      "tabelas": [
+        "colaboradores",
+        "empresas",
+        "medidas_disciplinares",
+        "v_colaboradores_pii_projetada",
+        "versao_banco"
+      ],
+      "imports_quebrados": []
+    },
+    {
       "arquivo": "src/pages/MedidasDisciplinaresPage.tsx",
       "componente": "MedidasDisciplinaresPage",
       "urls": [
@@ -13312,7 +14082,7 @@
           "rotulo": "Medidas Disciplinares"
         }
       ],
-      "arquivos_lidos": 181,
+      "arquivos_lidos": 187,
       "hooks": [
         {
           "nome": "useAtualizarMedidaDisciplinar",
@@ -13335,12 +14105,28 @@
           "arquivo": "src/hooks/index.ts"
         },
         {
+          "nome": "useEnfileirarEventoESocial",
+          "arquivo": "src/hooks/useMedidaIntegracoes.ts"
+        },
+        {
           "nome": "useGenericCrud",
           "arquivo": "src/hooks/useGenericCrud.ts"
         },
         {
           "nome": "useGrupo",
           "arquivo": "src/hooks/useGrupo.ts"
+        },
+        {
+          "nome": "useIntegrarFolhaPonto",
+          "arquivo": "src/hooks/useMedidaIntegracoes.ts"
+        },
+        {
+          "nome": "useMedidaEventoESocial",
+          "arquivo": "src/hooks/useMedidaIntegracoes.ts"
+        },
+        {
+          "nome": "useMedidaIntegracoes",
+          "arquivo": "src/hooks/useMedidaIntegracoes.ts"
         },
         {
           "nome": "useNow",
@@ -13398,6 +14184,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -13420,6 +14207,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -13553,6 +14341,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -13567,6 +14356,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -13603,7 +14393,7 @@
           "rotulo": "Movimentações"
         }
       ],
-      "arquivos_lidos": 167,
+      "arquivos_lidos": 170,
       "hooks": [
         {
           "nome": "useAuth",
@@ -13681,6 +14471,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -13703,6 +14494,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -13836,6 +14628,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -13851,6 +14644,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "transferencias",
         "treinamento_certificados",
@@ -14001,6 +14795,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -14039,7 +14834,7 @@
           "rotulo": "Obrigações Fiscais"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 180,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14117,6 +14912,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -14139,6 +14935,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -14274,6 +15071,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -14290,6 +15088,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -14349,8 +15148,16 @@
           "arquivo": "src/hooks/useJornadaOnboarding.ts"
         },
         {
+          "nome": "useCriarTarefaJornada",
+          "arquivo": "src/hooks/useJornadaOnboarding.ts"
+        },
+        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useExcluirTarefaJornada",
+          "arquivo": "src/hooks/useJornadaOnboarding.ts"
         },
         {
           "nome": "useGrupo",
@@ -14403,6 +15210,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -14420,6 +15228,7 @@
       ],
       "tabelas": [
         "admissoes",
+        "colaboradores",
         "empresas",
         "onboarding_kits",
         "profiles",
@@ -14441,7 +15250,7 @@
           "rotulo": "Organograma"
         }
       ],
-      "arquivos_lidos": 34,
+      "arquivos_lidos": 35,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14502,6 +15311,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -14594,6 +15404,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -14632,7 +15443,7 @@
           "rotulo": "Pensões"
         }
       ],
-      "arquivos_lidos": 169,
+      "arquivos_lidos": 172,
       "hooks": [
         {
           "nome": "useAuth",
@@ -14714,6 +15525,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -14736,6 +15548,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -14868,6 +15681,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -14882,6 +15696,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -14976,13 +15791,15 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
         "rateLimit",
-        "sincronizar-bitrix"
+        "sincronizar-bitrix",
+        "webpush-key"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
@@ -15012,7 +15829,7 @@
           "rotulo": "Pesquisas Clima"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 180,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15094,6 +15911,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -15116,6 +15934,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -15247,6 +16066,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -15261,6 +16081,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -15378,6 +16199,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -15422,7 +16244,7 @@
           "rotulo": "Planos de Saúde"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 180,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15504,6 +16326,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -15526,6 +16349,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -15690,6 +16514,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -15789,7 +16614,7 @@
           "rotulo": "Ponto"
         }
       ],
-      "arquivos_lidos": 229,
+      "arquivos_lidos": 235,
       "hooks": [
         {
           "nome": "useAuth",
@@ -15910,6 +16735,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "parse-afdt",
@@ -15935,6 +16761,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -15961,6 +16788,7 @@
         "registrar_auditoria",
         "registrar_batida_ponto",
         "rejeitar_despesa",
+        "revogar_espelho_ponto",
         "rpc_colaboradores_rh",
         "set_own_default_empresa",
         "sugerir_proxima_medida",
@@ -16074,8 +16902,11 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
+        "ponto_espelhos_assinados",
         "ponto_espelhos_papel",
+        "ponto_espelhos_revogacoes",
         "pontos_abertos",
         "profiles",
         "prorrogacoes_afastamento",
@@ -16090,6 +16921,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -16126,7 +16958,7 @@
           "rotulo": "Meu Portal"
         }
       ],
-      "arquivos_lidos": 110,
+      "arquivos_lidos": 113,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16199,6 +17031,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -16215,6 +17048,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "finalizar_feedback",
         "get_audit_trail",
@@ -16279,6 +17113,7 @@
         "epis",
         "epis_entregas",
         "escalas_trabalho",
+        "esocial_eventos",
         "faltas",
         "feedbacks_360",
         "feedbacks_360_aprovacoes_gestor",
@@ -16312,6 +17147,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "portal_notificacoes_settings",
@@ -16323,6 +17159,7 @@
         "solicitacoes_hora_extra",
         "sst_regimento_assinaturas",
         "sst_regimento_documentos",
+        "tipos_beneficio",
         "treinamento_certificados",
         "treinamento_feedback",
         "treinamento_instancias",
@@ -16352,7 +17189,7 @@
           "rotulo": "Premiações 10/10"
         }
       ],
-      "arquivos_lidos": 198,
+      "arquivos_lidos": 201,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16438,6 +17275,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -16460,6 +17298,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -16591,6 +17430,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "premiacoes_auditoria",
@@ -16610,6 +17450,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -16646,7 +17487,7 @@
           "rotulo": "Promo Brindes"
         }
       ],
-      "arquivos_lidos": 24,
+      "arquivos_lidos": 170,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16657,8 +17498,20 @@
           "arquivo": "src/hooks/useBackGesture.ts"
         },
         {
+          "nome": "useDebounce",
+          "arquivo": "src/hooks/index.ts"
+        },
+        {
+          "nome": "useEmpresa",
+          "arquivo": "src/contexts/EmpresaContext.tsx"
+        },
+        {
           "nome": "useEmpresas",
           "arquivo": "src/hooks/useEmpresas.ts"
+        },
+        {
+          "nome": "useGenericCrud",
+          "arquivo": "src/hooks/useGenericCrud.ts"
         },
         {
           "nome": "useGrupo",
@@ -16673,11 +17526,20 @@
           "arquivo": "src/hooks/usePWA.ts"
         },
         {
+          "nome": "useServerValidation",
+          "arquivo": "src/hooks/useServerValidation.ts"
+        },
+        {
           "nome": "useSystemHealth",
           "arquivo": "src/hooks/useSystemHealth.ts"
         }
       ],
-      "buckets": [],
+      "buckets": [
+        "afastamentos",
+        "comprovantes-despesas",
+        "medidas-contestacoes",
+        "medidas-disciplinares"
+      ],
       "edges": [
         "OCR",
         "adiantamento-salarial",
@@ -16689,40 +17551,217 @@
         "cache",
         "calcular-ferias",
         "calcular-folha",
+        "calcular-provisoes",
         "calcular-rescisao",
         "cnab-remessa",
         "criptografia",
         "dctfweb",
         "emprestimo-consignado",
+        "enviar-email-admissao",
+        "enviar-esocial",
         "enviar-relatorio",
         "exportacao",
         "external-db-bridge",
         "fgts-digital",
         "gerar-guias",
         "gerar-holerite",
+        "gerar-medida-disciplinar-pdf",
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
         "processar-agendamentos",
         "processar-ponto",
+        "processar-ponto-offline",
         "rateLimit",
-        "sincronizar-bitrix"
+        "sincronizar-bitrix",
+        "upload-certificado",
+        "validar-biometria",
+        "whatsapp-config",
+        "whatsapp-send"
       ],
       "rpcs": [
         "admin_associar_usuario_empresa",
+        "aplicar_medida_folha_ponto",
+        "aprovar_despesa",
+        "claim_admission_esocial_event",
+        "complete_admission_esocial_event",
+        "criar_feedback_seguro",
+        "decidir_aprovacao_gestor",
+        "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
+        "enviar_avaliacao_ao_gestor",
+        "fail_admission_esocial_event",
+        "finalizar_feedback",
+        "get_audit_trail",
+        "get_empresa_admin_ids",
         "get_my_user_empresas",
         "get_security_alerts_summary",
+        "listar_auditoria",
+        "listar_historico_feedback",
         "log_frontend_error",
-        "set_own_default_empresa"
+        "medida_aprovar",
+        "medida_arquivar",
+        "medida_contestar",
+        "medida_enviar_aprovacao",
+        "medida_rejeitar",
+        "medida_responder_contestacao",
+        "next_cnab_sequencial",
+        "pode_aprovar_colaborador",
+        "pode_gerir_avaliacoes",
+        "record_pii_access",
+        "registrar_auditoria",
+        "registrar_batida_ponto",
+        "rejeitar_despesa",
+        "rpc_colaboradores_rh",
+        "set_own_default_empresa",
+        "sugerir_proxima_medida",
+        "validar_potencial_avaliacao",
+        "whatsapp_config_publica"
       ],
       "tabelas": [
+        "admissao_tokens",
+        "admissoes",
+        "afastamentos",
+        "anotacoes_colaborador",
+        "asos",
+        "auditoria",
+        "banco_horas",
+        "banco_horas_config",
+        "batidas_ponto",
+        "beneficiarios_plano",
+        "beneficios",
+        "beneficios_colaborador",
+        "campos_customizados",
+        "canal_etica",
+        "catalogo_cursos",
+        "centros_custo",
+        "certificados_digitais",
+        "ciclos_avaliacao",
+        "cid10",
+        "cnab_configuracoes",
+        "cnab_itens",
+        "cnab_remessas",
+        "colaboradores",
+        "competencias_config",
+        "comunicados",
+        "comunicados_leituras",
+        "config_afastamentos",
+        "configuracoes_esocial",
+        "configuracoes_intervalo",
+        "configuracoes_ponto",
+        "contas_bancarias",
+        "contatos_emergencia",
+        "contratos",
+        "controle_acesso",
+        "dados_estagiario",
+        "dados_estrangeiro",
+        "deficiencias",
+        "dependentes",
+        "dependentes_beneficios",
+        "despesas",
+        "despesas_aprovacoes_log",
+        "documentos",
+        "documentos_afastamento",
+        "documentos_pessoais_arquivos",
         "empresas",
+        "epis",
+        "epis_entregas",
+        "escalas_trabalho",
+        "esocial_eventos",
+        "esocial_transmissao_logs",
+        "etnias",
+        "faltas",
+        "feedbacks_360",
+        "feedbacks_360_aprovacoes_gestor",
+        "feedbacks_360_consolidacoes",
+        "feedbacks_360_validacoes_potencial",
+        "ferias",
+        "ferias_aprovacoes",
+        "ferias_aprovacoes_log",
+        "ferias_arquivos",
+        "ferias_coletivas",
+        "ferias_solicitacoes",
+        "folha_itens",
+        "folhas_pagamento",
+        "formacoes_academicas",
+        "historico_cargo",
+        "historico_contratos",
+        "historico_ferias",
+        "historico_salarial",
+        "holerites",
+        "identidades_genero",
+        "inscricoes_cursos",
+        "jornadas",
+        "jornadas_horarios",
+        "lancamentos_contabeis",
+        "lgpd_consentimentos",
+        "lgpd_retencao_logs",
+        "lgpd_solicitacoes",
+        "linhas_transporte",
+        "medidas_disciplinares",
+        "medidas_disciplinares_contestacao_anexos",
+        "medidas_disciplinares_integracao",
+        "medidas_disciplinares_workflow_log",
+        "metas_okrs",
+        "notificacoes",
+        "notificacoes_admissao",
+        "onboarding_colaborador",
+        "onboarding_kits",
+        "onboarding_tarefas",
+        "onboarding_template_tarefas",
+        "onboarding_templates",
+        "pdi_plano_desenvolvimento",
+        "periodos_aquisitivos",
+        "periodos_experiencia",
+        "periodos_ponto",
+        "pesquisas",
+        "pesquisas_perguntas",
+        "pesquisas_respostas",
+        "pix_itens",
+        "pix_lotes",
+        "plano_contas",
+        "planos_saude",
+        "ponto_auditoria",
+        "pontos_abertos",
+        "profiles",
         "promo_brindes",
+        "prorrogacoes_afastamento",
+        "provisoes_mensais",
+        "recargas_vale",
+        "registros_ponto",
+        "solicitacoes_hora_extra",
+        "sst_cat",
+        "sst_exposicao_riscos",
+        "sst_incidentes",
+        "tarefas_onboarding",
+        "times",
+        "tipos_admissao",
+        "tipos_beneficio",
+        "tipos_estabilidade",
+        "treinamento_certificados",
+        "treinamento_feedback",
+        "treinamento_instancias",
+        "treinamento_participantes",
+        "trilhas_aprendizado",
+        "trilhas_cursos",
+        "turnos",
         "v_colaboradores_pii_projetada",
-        "versao_banco"
+        "valores_campos_customizados",
+        "versao_banco",
+        "vw_feedbacks_360_versao",
+        "webhook_logs",
+        "webhooks_config",
+        "whatsapp_config",
+        "whatsapp_mensagens_logs",
+        "whatsapp_templates",
+        "workflows_definicoes",
+        "workflows_etapas",
+        "workflows_execucoes",
+        "workflows_historico"
       ],
       "imports_quebrados": []
     },
@@ -16738,7 +17777,7 @@
           "rotulo": "Provisões"
         }
       ],
-      "arquivos_lidos": 99,
+      "arquivos_lidos": 102,
       "hooks": [
         {
           "nome": "useAuth",
@@ -16802,6 +17841,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -16818,6 +17858,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "finalizar_feedback",
         "get_audit_trail",
@@ -16879,6 +17920,7 @@
         "epis",
         "epis_entregas",
         "escalas_trabalho",
+        "esocial_eventos",
         "faltas",
         "feedbacks_360",
         "feedbacks_360_aprovacoes_gestor",
@@ -16911,6 +17953,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "prorrogacoes_afastamento",
@@ -16919,6 +17962,7 @@
         "recargas_vale",
         "registros_ponto",
         "solicitacoes_hora_extra",
+        "tipos_beneficio",
         "treinamento_certificados",
         "treinamento_feedback",
         "treinamento_instancias",
@@ -16948,7 +17992,7 @@
           "rotulo": "Recrutamento"
         }
       ],
-      "arquivos_lidos": 206,
+      "arquivos_lidos": 209,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17042,6 +18086,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -17064,6 +18109,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -17197,6 +18243,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -17214,6 +18261,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -17266,7 +18314,7 @@
           "rotulo": "Relatórios"
         }
       ],
-      "arquivos_lidos": 37,
+      "arquivos_lidos": 38,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17335,6 +18383,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -17380,7 +18429,7 @@
           "rotulo": "Rubricas"
         }
       ],
-      "arquivos_lidos": 167,
+      "arquivos_lidos": 170,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17458,6 +18507,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -17480,6 +18530,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -17611,6 +18662,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -17626,6 +18678,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -17718,6 +18771,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -17760,7 +18814,7 @@
           "rotulo": "Seguros de Vida"
         }
       ],
-      "arquivos_lidos": 177,
+      "arquivos_lidos": 180,
       "hooks": [
         {
           "nome": "useAuth",
@@ -17842,6 +18896,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -17864,6 +18919,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -18008,6 +19064,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -18028,6 +19085,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -18080,7 +19138,7 @@
           "rotulo": "Sindicatos"
         }
       ],
-      "arquivos_lidos": 167,
+      "arquivos_lidos": 170,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18158,6 +19216,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -18180,6 +19239,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -18311,6 +19371,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -18326,6 +19387,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -18447,6 +19509,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -18494,7 +19557,7 @@
           "rotulo": "Times"
         }
       ],
-      "arquivos_lidos": 167,
+      "arquivos_lidos": 170,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18572,6 +19635,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -18594,6 +19658,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -18725,6 +19790,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -18739,6 +19805,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -18775,7 +19842,7 @@
           "rotulo": "Treinamentos"
         }
       ],
-      "arquivos_lidos": 225,
+      "arquivos_lidos": 228,
       "hooks": [
         {
           "nome": "useAuth",
@@ -18861,6 +19928,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -18883,6 +19951,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -19014,6 +20083,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -19028,6 +20098,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "training_images",
         "treinamento_certificados",
@@ -19066,7 +20137,7 @@
           "rotulo": "Turnos & Escalas"
         }
       ],
-      "arquivos_lidos": 187,
+      "arquivos_lidos": 190,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19164,6 +20235,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -19186,6 +20258,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -19318,6 +20391,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -19332,6 +20406,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -19429,6 +20504,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -19464,7 +20540,7 @@
           "rotulo": "Vales"
         }
       ],
-      "arquivos_lidos": 167,
+      "arquivos_lidos": 170,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19542,6 +20618,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -19564,6 +20641,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -19695,6 +20773,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -19709,6 +20788,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -19822,6 +20902,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -19859,7 +20940,7 @@
           "rotulo": "Workflows"
         }
       ],
-      "arquivos_lidos": 171,
+      "arquivos_lidos": 174,
       "hooks": [
         {
           "nome": "useAuth",
@@ -19941,6 +21022,7 @@
         "healthcheck",
         "importacao",
         "limpeza",
+        "manutencao-observabilidade",
         "metricas",
         "notificacao",
         "pix-lote",
@@ -19963,6 +21045,7 @@
         "criar_feedback_seguro",
         "decidir_aprovacao_gestor",
         "editar_feedback_seguro",
+        "enfileirar_esocial_medida_disciplinar",
         "enviar_avaliacao_ao_gestor",
         "fail_admission_esocial_event",
         "finalizar_feedback",
@@ -20094,6 +21177,7 @@
         "pix_itens",
         "pix_lotes",
         "plano_contas",
+        "planos_saude",
         "ponto_auditoria",
         "pontos_abertos",
         "profiles",
@@ -20108,6 +21192,7 @@
         "tarefas_onboarding",
         "times",
         "tipos_admissao",
+        "tipos_beneficio",
         "tipos_estabilidade",
         "treinamento_certificados",
         "treinamento_feedback",
@@ -20138,6 +21223,12 @@
       "arquivo": "src/hooks/useColaboradorDetalhes.ts",
       "telas": [
         "src/pages/ColaboradorDetalhesPage.tsx"
+      ]
+    },
+    "useAcessoBancarioAuditoria": {
+      "arquivo": "src/hooks/useAcessoBancarioAuditoria.ts",
+      "telas": [
+        "src/pages/AdminManutencaoObservabilidadePage.tsx"
       ]
     },
     "useAdmissaoWorkflow": {
@@ -20232,6 +21323,12 @@
         "src/pages/MedidasDisciplinaresPage.tsx"
       ]
     },
+    "useAuditConfig": {
+      "arquivo": "src/hooks/useAuditConfig.ts",
+      "telas": [
+        "src/pages/GovernancaDadosPage.tsx"
+      ]
+    },
     "useAuth": {
       "arquivo": "src/contexts/AuthContext.tsx",
       "telas": [
@@ -20242,11 +21339,14 @@
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
         "src/pages/AdminEpisFichasPage.tsx",
         "src/pages/AdminExtintoresPage.tsx",
+        "src/pages/AdminManutencaoObservabilidadePage.tsx",
         "src/pages/AdminPontoDivergenciasPage.tsx",
         "src/pages/AdminRegimentoInternoPage.tsx",
         "src/pages/AdminSstDashboardPage.tsx",
+        "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
+        "src/pages/AmbientesDrPage.tsx",
         "src/pages/AssinaturasPage.tsx",
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
@@ -20291,6 +21391,7 @@
         "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/FolhaPage.tsx",
         "src/pages/GeradorDocumentosPage.tsx",
+        "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
         "src/pages/ImportacaoPage.tsx",
@@ -20301,6 +21402,7 @@
         "src/pages/LocaisTrabalhoPage.tsx",
         "src/pages/LoginPage.tsx",
         "src/pages/LotacoesPage.tsx",
+        "src/pages/MedidasAnalyticsPage.tsx",
         "src/pages/MedidasDisciplinaresPage.tsx",
         "src/pages/MovimentacoesPage.tsx",
         "src/pages/NineBoxPreviewPage.tsx",
@@ -20342,8 +21444,11 @@
         "src/pages/AdminAgendamentoExamesPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+        "src/pages/AdminManutencaoObservabilidadePage.tsx",
+        "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
+        "src/pages/AmbientesDrPage.tsx",
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
@@ -20380,6 +21485,7 @@
         "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/FolhaPage.tsx",
         "src/pages/GeradorDocumentosPage.tsx",
+        "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
         "src/pages/ImportacaoPage.tsx",
@@ -20388,6 +21494,7 @@
         "src/pages/JornadasPage.tsx",
         "src/pages/LGPDPage.tsx",
         "src/pages/LotacoesPage.tsx",
+        "src/pages/MedidasAnalyticsPage.tsx",
         "src/pages/MedidasDisciplinaresPage.tsx",
         "src/pages/MovimentacoesPage.tsx",
         "src/pages/NotificacoesPage.tsx",
@@ -20419,6 +21526,12 @@
         "src/pages/ValesPage.tsx",
         "src/pages/VinculosPromoPage.tsx",
         "src/pages/WorkflowsPage.tsx"
+      ]
+    },
+    "useBackupRunbook": {
+      "arquivo": "src/hooks/useBackupRunbook.ts",
+      "telas": [
+        "src/pages/AmbientesDrPage.tsx"
       ]
     },
     "useBancoHoras": {
@@ -20642,6 +21755,12 @@
         "src/pages/ColaboradorDetalhesPage.tsx"
       ]
     },
+    "useCriarTarefaJornada": {
+      "arquivo": "src/hooks/useJornadaOnboarding.ts",
+      "telas": [
+        "src/pages/OnboardingPage.tsx"
+      ]
+    },
     "useDadosEstagiario": {
       "arquivo": "src/hooks/useTabelasReferencia.ts",
       "telas": [
@@ -20662,6 +21781,19 @@
         "src/pages/DesligamentosPage.tsx",
         "src/pages/FeriasPage.tsx",
         "src/pages/FolhaPagamentoPage.tsx"
+      ]
+    },
+    "useDataCatalog": {
+      "arquivo": "src/hooks/useDataCatalog.ts",
+      "telas": [
+        "src/pages/GovernancaDadosPage.tsx"
+      ]
+    },
+    "useDebounce": {
+      "arquivo": "src/hooks/index.ts",
+      "telas": [
+        "src/pages/ExamesPage.tsx",
+        "src/pages/PromoBrindesPage.tsx"
       ]
     },
     "useDeficiencia": {
@@ -20721,10 +21853,22 @@
         "src/pages/ColaboradorDetalhesPage.tsx"
       ]
     },
+    "useDpUserRoles": {
+      "arquivo": "src/hooks/useDpUserRoles.ts",
+      "telas": [
+        "src/pages/AdministracaoPapeisPage.tsx"
+      ]
+    },
     "useESocial": {
       "arquivo": "src/hooks/useESocial.ts",
       "telas": [
         "src/pages/ESocialPage.tsx"
+      ]
+    },
+    "useEditarPassoRunbook": {
+      "arquivo": "src/hooks/useBackupRunbook.ts",
+      "telas": [
+        "src/pages/AmbientesDrPage.tsx"
       ]
     },
     "useEmpresa": {
@@ -20764,6 +21908,7 @@
         "src/pages/PlanosSaudePage.tsx",
         "src/pages/PontoPage.tsx",
         "src/pages/PremiacoesPage.tsx",
+        "src/pages/PromoBrindesPage.tsx",
         "src/pages/RecrutamentoPage.tsx",
         "src/pages/RubricasPage.tsx",
         "src/pages/SSTPage.tsx",
@@ -20795,11 +21940,14 @@
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
         "src/pages/AdminEpisFichasPage.tsx",
         "src/pages/AdminExtintoresPage.tsx",
+        "src/pages/AdminManutencaoObservabilidadePage.tsx",
         "src/pages/AdminPontoDivergenciasPage.tsx",
         "src/pages/AdminRegimentoInternoPage.tsx",
         "src/pages/AdminSstDashboardPage.tsx",
+        "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
+        "src/pages/AmbientesDrPage.tsx",
         "src/pages/AssinaturasPage.tsx",
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
@@ -20844,6 +21992,7 @@
         "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/FolhaPage.tsx",
         "src/pages/GeradorDocumentosPage.tsx",
+        "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
         "src/pages/ImportacaoPage.tsx",
@@ -20853,6 +22002,7 @@
         "src/pages/LGPDPage.tsx",
         "src/pages/LocaisTrabalhoPage.tsx",
         "src/pages/LotacoesPage.tsx",
+        "src/pages/MedidasAnalyticsPage.tsx",
         "src/pages/MedidasDisciplinaresPage.tsx",
         "src/pages/MovimentacoesPage.tsx",
         "src/pages/NotificacoesPage.tsx",
@@ -20887,6 +22037,18 @@
         "src/pages/WorkflowsPage.tsx"
       ]
     },
+    "useEnfileirarEventoESocial": {
+      "arquivo": "src/hooks/useMedidaIntegracoes.ts",
+      "telas": [
+        "src/pages/MedidasDisciplinaresPage.tsx"
+      ]
+    },
+    "useEnsaioDr": {
+      "arquivo": "src/hooks/useBackupRunbook.ts",
+      "telas": [
+        "src/pages/AmbientesDrPage.tsx"
+      ]
+    },
     "useEntradaCardConcluida": {
       "arquivo": "src/hooks/useEntradaCardConcluida.ts",
       "telas": [
@@ -20910,12 +22072,19 @@
         "src/pages/RecrutamentoPage.tsx"
       ]
     },
+    "useEnvironments": {
+      "arquivo": "src/hooks/useEnvironments.ts",
+      "telas": [
+        "src/pages/AmbientesDrPage.tsx"
+      ]
+    },
     "useExcelExport": {
       "arquivo": "src/hooks/useExcelExport.ts",
       "telas": [
         "src/pages/AuditoriaPage.tsx",
         "src/pages/ColaboradoresPage.tsx",
         "src/pages/FolhaPage.tsx",
+        "src/pages/MedidasAnalyticsPage.tsx",
         "src/pages/RelatoriosPage.tsx"
       ]
     },
@@ -20953,6 +22122,12 @@
       "arquivo": "src/hooks/useColaboradorDetalhes.ts",
       "telas": [
         "src/pages/ColaboradorDetalhesPage.tsx"
+      ]
+    },
+    "useExcluirTarefaJornada": {
+      "arquivo": "src/hooks/useJornadaOnboarding.ts",
+      "telas": [
+        "src/pages/OnboardingPage.tsx"
       ]
     },
     "useExecutiveKPIs": {
@@ -21068,6 +22243,7 @@
         "src/pages/PlanosSaudePage.tsx",
         "src/pages/PontoPage.tsx",
         "src/pages/PremiacoesPage.tsx",
+        "src/pages/PromoBrindesPage.tsx",
         "src/pages/RecrutamentoPage.tsx",
         "src/pages/RubricasPage.tsx",
         "src/pages/SSTPage.tsx",
@@ -21098,8 +22274,11 @@
         "src/pages/AdminAgendamentoExamesPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+        "src/pages/AdminManutencaoObservabilidadePage.tsx",
+        "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
+        "src/pages/AmbientesDrPage.tsx",
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
@@ -21136,6 +22315,7 @@
         "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/FolhaPage.tsx",
         "src/pages/GeradorDocumentosPage.tsx",
+        "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
         "src/pages/ImportacaoPage.tsx",
@@ -21144,6 +22324,7 @@
         "src/pages/JornadasPage.tsx",
         "src/pages/LGPDPage.tsx",
         "src/pages/LotacoesPage.tsx",
+        "src/pages/MedidasAnalyticsPage.tsx",
         "src/pages/MedidasDisciplinaresPage.tsx",
         "src/pages/MovimentacoesPage.tsx",
         "src/pages/NotificacoesPage.tsx",
@@ -21231,6 +22412,12 @@
         "src/pages/IndicadoresPessoalPage.tsx"
       ]
     },
+    "useIntegrarFolhaPonto": {
+      "arquivo": "src/hooks/useMedidaIntegracoes.ts",
+      "telas": [
+        "src/pages/MedidasDisciplinaresPage.tsx"
+      ]
+    },
     "useJornadaHorarios": {
       "arquivo": "src/hooks/useNovasTabelas.ts",
       "telas": [
@@ -21275,16 +22462,46 @@
         "src/pages/IntegracoesPage.tsx"
       ]
     },
+    "useManutencaoRotinas": {
+      "arquivo": "src/hooks/useManutencaoRotinas.ts",
+      "telas": [
+        "src/pages/AdminManutencaoObservabilidadePage.tsx"
+      ]
+    },
     "useMargemConsignavel": {
       "arquivo": "src/components/descontos/emprestimoEdicao.tsx",
       "telas": [
         "src/pages/DescontosPage.tsx"
       ]
     },
+    "useMcpConfig": {
+      "arquivo": "src/hooks/useMcpConfig.ts",
+      "telas": [
+        "src/pages/AdministracaoPapeisPage.tsx"
+      ]
+    },
     "useMediaQuery": {
       "arquivo": "src/hooks/useMediaQuery.ts",
       "telas": [
         "src/pages/PontoPage.tsx"
+      ]
+    },
+    "useMedidaEventoESocial": {
+      "arquivo": "src/hooks/useMedidaIntegracoes.ts",
+      "telas": [
+        "src/pages/MedidasDisciplinaresPage.tsx"
+      ]
+    },
+    "useMedidaIntegracoes": {
+      "arquivo": "src/hooks/useMedidaIntegracoes.ts",
+      "telas": [
+        "src/pages/MedidasDisciplinaresPage.tsx"
+      ]
+    },
+    "useMedidasAnalytics": {
+      "arquivo": "src/hooks/useMedidasAnalytics.ts",
+      "telas": [
+        "src/pages/MedidasAnalyticsPage.tsx"
       ]
     },
     "useMedidasDisciplinaresColaborador": {
@@ -21318,6 +22535,12 @@
         "src/pages/TurnosPage.tsx"
       ]
     },
+    "useNineboxHomologacao": {
+      "arquivo": "src/hooks/useNineboxHomologacao.ts",
+      "telas": [
+        "src/pages/AdminManutencaoObservabilidadePage.tsx"
+      ]
+    },
     "useNoReferrer": {
       "arquivo": "src/hooks/useNoReferrer.ts",
       "telas": [
@@ -21344,10 +22567,18 @@
     "useNow": {
       "arquivo": "src/hooks/useNow.ts",
       "telas": [
+        "src/pages/AdminManutencaoObservabilidadePage.tsx",
+        "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/LGPDPage.tsx",
         "src/pages/MedidasDisciplinaresPage.tsx",
         "src/pages/TurnosPage.tsx",
         "src/pages/WorkflowsPage.tsx"
+      ]
+    },
+    "useObservabilidadeDp": {
+      "arquivo": "src/hooks/useObservabilidadeDp.ts",
+      "telas": [
+        "src/pages/AdminManutencaoObservabilidadePage.tsx"
       ]
     },
     "useOnMount": {
@@ -21356,8 +22587,11 @@
         "src/pages/AdminAgendamentoExamesPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+        "src/pages/AdminManutencaoObservabilidadePage.tsx",
+        "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
+        "src/pages/AmbientesDrPage.tsx",
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
@@ -21394,6 +22628,7 @@
         "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/FolhaPage.tsx",
         "src/pages/GeradorDocumentosPage.tsx",
+        "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
         "src/pages/ImportacaoPage.tsx",
@@ -21402,6 +22637,7 @@
         "src/pages/JornadasPage.tsx",
         "src/pages/LGPDPage.tsx",
         "src/pages/LotacoesPage.tsx",
+        "src/pages/MedidasAnalyticsPage.tsx",
         "src/pages/MedidasDisciplinaresPage.tsx",
         "src/pages/MovimentacoesPage.tsx",
         "src/pages/NotificacoesPage.tsx",
@@ -21463,8 +22699,11 @@
         "src/pages/AdminAgendamentoExamesPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+        "src/pages/AdminManutencaoObservabilidadePage.tsx",
+        "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
+        "src/pages/AmbientesDrPage.tsx",
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
@@ -21501,6 +22740,7 @@
         "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/FolhaPage.tsx",
         "src/pages/GeradorDocumentosPage.tsx",
+        "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
         "src/pages/ImportacaoPage.tsx",
@@ -21509,6 +22749,7 @@
         "src/pages/JornadasPage.tsx",
         "src/pages/LGPDPage.tsx",
         "src/pages/LotacoesPage.tsx",
+        "src/pages/MedidasAnalyticsPage.tsx",
         "src/pages/MedidasDisciplinaresPage.tsx",
         "src/pages/MovimentacoesPage.tsx",
         "src/pages/NotificacoesPage.tsx",
@@ -21540,6 +22781,12 @@
         "src/pages/ValesPage.tsx",
         "src/pages/VinculosPromoPage.tsx",
         "src/pages/WorkflowsPage.tsx"
+      ]
+    },
+    "usePapeisGovernanca": {
+      "arquivo": "src/hooks/useDataCatalog.ts",
+      "telas": [
+        "src/pages/GovernancaDadosPage.tsx"
       ]
     },
     "usePcsAvaliacoes": {
@@ -21829,6 +23076,7 @@
         "src/pages/PlanosSaudePage.tsx",
         "src/pages/PontoPage.tsx",
         "src/pages/PremiacoesPage.tsx",
+        "src/pages/PromoBrindesPage.tsx",
         "src/pages/RecrutamentoPage.tsx",
         "src/pages/RubricasPage.tsx",
         "src/pages/SegurosVidaPage.tsx",
@@ -21899,8 +23147,11 @@
         "src/pages/AdminAgendamentoExamesPage.tsx",
         "src/pages/AdminClinicasPartnersPage.tsx",
         "src/pages/AdminDiagnosticoMigracaoPage.tsx",
+        "src/pages/AdminManutencaoObservabilidadePage.tsx",
+        "src/pages/AdministracaoPapeisPage.tsx",
         "src/pages/AdmissoesPage.tsx",
         "src/pages/AfastamentosPage.tsx",
+        "src/pages/AmbientesDrPage.tsx",
         "src/pages/AssistenteIAPage.tsx",
         "src/pages/AuditoriaPage.tsx",
         "src/pages/AvaliacaoPage.tsx",
@@ -21938,6 +23189,7 @@
         "src/pages/FolhaPagamentoPage.tsx",
         "src/pages/FolhaPage.tsx",
         "src/pages/GeradorDocumentosPage.tsx",
+        "src/pages/GovernancaDadosPage.tsx",
         "src/pages/HoleritesPage.tsx",
         "src/pages/HorasExtrasPage.tsx",
         "src/pages/ImportacaoPage.tsx",
@@ -21946,6 +23198,7 @@
         "src/pages/JornadasPage.tsx",
         "src/pages/LGPDPage.tsx",
         "src/pages/LotacoesPage.tsx",
+        "src/pages/MedidasAnalyticsPage.tsx",
         "src/pages/MedidasDisciplinaresPage.tsx",
         "src/pages/MovimentacoesPage.tsx",
         "src/pages/NotificacoesPage.tsx",
@@ -22021,6 +23274,12 @@
       "arquivo": "src/hooks/useDesenvolvimentoColaborador.ts",
       "telas": [
         "src/pages/ColaboradorDetalhesPage.tsx"
+      ]
+    },
+    "useTrilhaAuditoriaUnificada": {
+      "arquivo": "src/hooks/useTrilhaAuditoriaUnificada.ts",
+      "telas": [
+        "src/pages/AdminManutencaoObservabilidadePage.tsx"
       ]
     },
     "useTurnosEscalas": {
