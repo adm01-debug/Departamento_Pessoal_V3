@@ -3,26 +3,26 @@
  "format_version": 2,
  "onde_ficam": {
   "telas": [
-   "src/pages (112)",
+   "src/pages (117)",
    "src/components (1)"
   ],
   "componentes": [
    "src/components (640)",
-   "src/pages (113)",
+   "src/pages (118)",
    "src/contexts (3)"
   ],
   "hooks": [
-   "src/hooks (121)",
+   "src/hooks (133)",
    "src/components (13)",
    "src/contexts (4)"
   ],
   "servicos_logica": [
    "src/services (114)",
    "src/utils (48)",
-   "src/schemas (27)"
+   "src/schemas (31)"
   ],
   "testes": [
-   "co-localizado (__tests__) (915)",
+   "co-localizado (__tests__) (921)",
    "co-localizado (*.test) (134)",
    "e2e/ (37)"
   ],
@@ -40,7 +40,7 @@
   ]
  },
  "nomenclatura": {
-  "componentes": "PascalCase (89%)",
+  "componentes": "PascalCase (90%)",
   "hooks": "use + PascalCase",
   "servicos": "camelCase (98%)",
   "edge_functions": "kebab-case (73%)",
@@ -48,7 +48,7 @@
  },
  "barrels_index": 25,
  "extensao_componentes": [
-  ".tsx (761)"
+  ".tsx (766)"
  ],
  "alias_imports": {
   "(raiz)": {
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(admin): resgata 5 telas administrativas orfas e a edge manutencao-observabilidade (#1331)",
    "chore(qa): diagnostico repo x lote x ledger das migrations (etapa 289) (#1330)",
    "chore(qa): meta de reducao e aviso de estagnacao no baseline de drift (etapa 287) (#1329)",
    "chore(deploy): remove o bloco builds legado do vercel.json (etapa 298) (#1328)",
-   "docs(qa): marca 11 etapas ja entregues na main (087, 092, 124, 126, 137, 156, 157, 242, 244, 246, 275) (#1327)",
-   "fix: resgata 6 correções de escopo comum de PRs abertas (etapas 146, 204, 206, 209, 213, 265) (#1270)"
+   "docs(qa): marca 11 etapas ja entregues na main (087, 092, 124, 126, 137, 156, 157, 242, 244, 246, 275) (#1327)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

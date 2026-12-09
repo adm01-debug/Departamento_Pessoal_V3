@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1115,
+ "total": 1121,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1067
+  "unit": 1073
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 915
+   "arquivos": 921
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -7163,6 +7163,25 @@
    "casos": 3
   },
   {
+   "arquivo": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 327,
+   "testa": [
+    "src/pages/AdministracaoPapeisPage.tsx"
+   ],
+   "casos": 12
+  },
+  {
+   "arquivo": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+   "tipo": "unit",
+   "linhas": 394,
+   "testa": [
+    "src/pages/AdminManutencaoObservabilidadePage.tsx",
+    "src/schemas/manutencaoObservabilidade.ts"
+   ],
+   "casos": 15
+  },
+  {
    "arquivo": "src/pages/__tests__/adminOperacao-dlq-096.test.ts",
    "tipo": "unit",
    "linhas": 29,
@@ -7186,6 +7205,15 @@
     "src/pages/AdmissoesPage.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 353,
+   "testa": [
+    "src/pages/AmbientesDrPage.tsx"
+   ],
+   "casos": 14
   },
   {
    "arquivo": "src/pages/__tests__/BackupPage.test.tsx",
@@ -7401,6 +7429,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/pages/__tests__/GovernancaDadosPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 304,
+   "testa": [
+    "src/pages/GovernancaDadosPage.tsx"
+   ],
+   "casos": 11
+  },
+  {
    "arquivo": "src/pages/__tests__/ImportacaoPage.test.tsx",
    "tipo": "unit",
    "linhas": 173,
@@ -7436,6 +7473,15 @@
     "src/pages/MedidasDisciplinaresPage.tsx"
    ],
    "casos": 2
+  },
+  {
+   "arquivo": "src/pages/__tests__/MedidasAnalyticsPage.test.tsx",
+   "tipo": "unit",
+   "linhas": 214,
+   "testa": [
+    "src/pages/MedidasAnalyticsPage.tsx"
+   ],
+   "casos": 8
   },
   {
    "arquivo": "src/pages/__tests__/ObrigacoesFiscaisPage.dctfweb.test.tsx",
@@ -7682,6 +7728,15 @@
     "src/schemas/colaborador.ts"
    ],
    "casos": 5
+  },
+  {
+   "arquivo": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+   "tipo": "unit",
+   "linhas": 210,
+   "testa": [
+    "src/schemas/manutencaoObservabilidade.ts"
+   ],
+   "casos": 24
   },
   {
    "arquivo": "src/schemas/__tests__/periodoExperiencia.test.ts",
@@ -11046,8 +11101,11 @@
   "src/mocks/pontoGeoMock.ts": 2,
   "src/pages/AdminAgendamentoExamesPage.tsx": 1,
   "src/pages/AdminExtintoresPage.tsx": 1,
+  "src/pages/AdminManutencaoObservabilidadePage.tsx": 1,
   "src/pages/AdminRegimentoInternoPage.tsx": 1,
+  "src/pages/AdministracaoPapeisPage.tsx": 1,
   "src/pages/AdmissoesPage.tsx": 1,
+  "src/pages/AmbientesDrPage.tsx": 1,
   "src/pages/AuditoriaPage.tsx": 1,
   "src/pages/BackupPage.tsx": 1,
   "src/pages/BancoHorasPage.tsx": 1,
@@ -11067,10 +11125,12 @@
   "src/pages/DespesasPage.tsx": 1,
   "src/pages/FeriadosPage.tsx": 1,
   "src/pages/FolhaPage.tsx": 1,
+  "src/pages/GovernancaDadosPage.tsx": 1,
   "src/pages/HoleritesPage.tsx": 1,
   "src/pages/ImportacaoPage.tsx": 1,
   "src/pages/IndicadoresPessoalPage.tsx": 1,
   "src/pages/LoginPage.tsx": 2,
+  "src/pages/MedidasAnalyticsPage.tsx": 1,
   "src/pages/MedidasDisciplinaresPage.tsx": 1,
   "src/pages/NineBoxPreviewPage.tsx": 1,
   "src/pages/NotFoundPage.tsx": 1,
@@ -11107,6 +11167,7 @@
   "src/schemas/esocial/sstValidators.ts": 2,
   "src/schemas/ferias.ts": 1,
   "src/schemas/folha.ts": 1,
+  "src/schemas/manutencaoObservabilidade.ts": 2,
   "src/schemas/medidasIntegracao.ts": 1,
   "src/schemas/tableColumns.ts": 1,
   "src/schemas/validate.ts": 1,
@@ -11433,17 +11494,29 @@
    "src/components/ui/sidebar.tsx",
    "src/components/ui/use-toast.ts",
    "src/contexts/index.ts",
+   "src/hooks/useAcessoBancarioAuditoria.ts",
+   "src/hooks/useAuditConfig.ts",
+   "src/hooks/useBackupRunbook.ts",
    "src/hooks/useBancoHoras.ts",
    "src/hooks/useColetoresPonto.ts",
+   "src/hooks/useDataCatalog.ts",
+   "src/hooks/useDpUserRoles.ts",
    "src/hooks/useEntradaCardConcluida.ts",
+   "src/hooks/useEnvironments.ts",
    "src/hooks/useESocialPendencias.ts",
    "src/hooks/useFeriasCursor.ts",
    "src/hooks/useIndicadoresPessoal.ts",
    "src/hooks/useJornadaOnboarding.ts",
    "src/hooks/useJornadas.ts",
+   "src/hooks/useManutencaoRotinas.ts",
+   "src/hooks/useMcpConfig.ts",
+   "src/hooks/useMedidasAnalytics.ts",
+   "src/hooks/useNineboxHomologacao.ts",
+   "src/hooks/useObservabilidadeDp.ts",
    "src/hooks/usePontoGeofencing.ts",
    "src/hooks/usePreferenciasNotificacao.ts",
    "src/hooks/useResumoComplianceESocial.ts",
+   "src/hooks/useTrilhaAuditoriaUnificada.ts",
    "src/hooks/useVinculos.ts",
    "src/providers/index.ts",
    "src/providers/ThemeProvider.tsx"
@@ -11471,6 +11544,7 @@
    "gerar-pgr",
    "healthcheck",
    "integracao",
+   "manutencao-observabilidade",
    "metricas",
    "pix-lote",
    "process-document-ocr",

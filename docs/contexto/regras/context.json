@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "339bef8c07bb03cff46fcc1de734f121cb948f56",
+  "sha": "efe3700ee9dcfbbfe62252dfd4036e4eb7f29d01",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 20:54 UTC",
-  "files_total": 5077,
-  "code_files": 4374,
-  "code_lines": 646962
+  "generated_at": "2026-12-09 21:17 UTC",
+  "files_total": 5106,
+  "code_files": 4403,
+  "code_lines": 655704
  },
  "version": "1.3.2",
- "facts_hash": "b027ea3d48d5af15",
+ "facts_hash": "ba866ef765487585",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -393,8 +393,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1458,
-   ".ts": 1316,
-   ".tsx": 1291,
+   ".ts": 1335,
+   ".tsx": 1301,
    ".mjs": 277,
    ".js": 15,
    ".cjs": 12,
@@ -6837,6 +6837,13 @@
       "fk": "empresas.id",
       "generated": "",
       "src": "supabase/rebaseline/20260831_corrected_public.sql"
+     },
+     {
+      "name": "percentual_adicional",
+      "type": "number | null",
+      "fk": "",
+      "generated": "",
+      "src": "src/integrations/supabase/types.ts"
      }
     ],
     "constraints": [
@@ -67384,6 +67391,39 @@
      "_asserts"
     ]
    },
+   "dp_telemetria_listar": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "dp_telemetria_purgar": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "admin_list_pii_access": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "complete_admission_esocial_event": {
     "args": "",
     "returns": "?",
@@ -92497,6 +92537,38 @@
    },
    {
     "path": "",
+    "file": "src/pages/AdminManutencaoObservabilidadePage.tsx",
+    "component": "AdminManutencaoObservabilidadePage",
+    "tables_transitive": [
+     "dp_security_advisors",
+     "dp_slow_queries",
+     "empresas",
+     "ferias",
+     "notificacoes",
+     "periodos_aquisitivos",
+     "push_subscriptions",
+     "v_audit_events_unified",
+     "v_colaboradores_pii_projetada",
+     "versao_banco"
+    ],
+    "invokes_transitive": [
+     "calcular-folha",
+     "metricas",
+     "webpush-key"
+    ],
+    "rpc_transitive": [
+     "admin_associar_usuario_empresa",
+     "get_my_user_empresas",
+     "get_security_alerts_summary",
+     "get_user_roles",
+     "log_frontend_error",
+     "rpc_colaboradores_rh",
+     "set_own_default_empresa"
+    ],
+    "deps_count": 94
+   },
+   {
+    "path": "",
     "file": "src/pages/AdminOperacaoPage.tsx",
     "component": "AdminOperacaoPage",
     "tables_transitive": [
@@ -92591,6 +92663,38 @@
     "invokes_transitive": [],
     "rpc_transitive": [],
     "deps_count": 22
+   },
+   {
+    "path": "",
+    "file": "src/pages/AdministracaoPapeisPage.tsx",
+    "component": "AdministracaoPapeisPage",
+    "tables_transitive": [
+     "dp_mcp_config_safe",
+     "dp_user_roles",
+     "empresas",
+     "ferias",
+     "notificacoes",
+     "periodos_aquisitivos",
+     "push_subscriptions",
+     "v_colaboradores_pii_projetada",
+     "versao_banco"
+    ],
+    "invokes_transitive": [
+     "calcular-folha",
+     "metricas",
+     "webpush-key"
+    ],
+    "rpc_transitive": [
+     "admin_associar_usuario_empresa",
+     "admin_list_user_roles",
+     "get_my_user_empresas",
+     "get_security_alerts_summary",
+     "get_user_roles",
+     "log_frontend_error",
+     "rpc_colaboradores_rh",
+     "set_own_default_empresa"
+    ],
+    "deps_count": 89
    },
    {
     "path": "",
@@ -92860,6 +92964,40 @@
      "set_own_default_empresa"
     ],
     "deps_count": 116
+   },
+   {
+    "path": "",
+    "file": "src/pages/AmbientesDrPage.tsx",
+    "component": "AmbientesDrPage",
+    "tables_transitive": [
+     "backup_logs",
+     "dp_backup_runbook",
+     "dp_environments",
+     "empresas",
+     "ferias",
+     "notificacoes",
+     "periodos_aquisitivos",
+     "push_subscriptions",
+     "v_colaboradores_pii_projetada",
+     "versao_banco"
+    ],
+    "invokes_transitive": [
+     "calcular-folha",
+     "metricas",
+     "webpush-key"
+    ],
+    "rpc_transitive": [
+     "admin_associar_usuario_empresa",
+     "get_my_user_empresas",
+     "get_security_alerts_summary",
+     "get_user_roles",
+     "listar_auditoria",
+     "log_frontend_error",
+     "registrar_auditoria",
+     "rpc_colaboradores_rh",
+     "set_own_default_empresa"
+    ],
+    "deps_count": 84
    },
    {
     "path": "",
@@ -97993,6 +98131,38 @@
    },
    {
     "path": "",
+    "file": "src/pages/GovernancaDadosPage.tsx",
+    "component": "GovernancaDadosPage",
+    "tables_transitive": [
+     "dp_audit_config",
+     "dp_data_catalog",
+     "dp_user_roles",
+     "empresas",
+     "ferias",
+     "notificacoes",
+     "periodos_aquisitivos",
+     "push_subscriptions",
+     "v_colaboradores_pii_projetada",
+     "versao_banco"
+    ],
+    "invokes_transitive": [
+     "calcular-folha",
+     "metricas",
+     "webpush-key"
+    ],
+    "rpc_transitive": [
+     "admin_associar_usuario_empresa",
+     "get_my_user_empresas",
+     "get_security_alerts_summary",
+     "get_user_roles",
+     "log_frontend_error",
+     "rpc_colaboradores_rh",
+     "set_own_default_empresa"
+    ],
+    "deps_count": 87
+   },
+   {
+    "path": "",
     "file": "src/pages/HoleritesPage.tsx",
     "component": "HoleritesPage",
     "tables_transitive": [
@@ -98679,6 +98849,38 @@
      "validar_potencial_avaliacao"
     ],
     "deps_count": 208
+   },
+   {
+    "path": "",
+    "file": "src/pages/MedidasAnalyticsPage.tsx",
+    "component": "MedidasAnalyticsPage",
+    "tables_transitive": [
+     "colaboradores",
+     "empresas",
+     "ferias",
+     "medidas_disciplinares",
+     "notificacoes",
+     "periodos_aquisitivos",
+     "push_subscriptions",
+     "v_colaboradores_pii_projetada",
+     "versao_banco"
+    ],
+    "invokes_transitive": [
+     "calcular-folha",
+     "metricas",
+     "webpush-key"
+    ],
+    "rpc_transitive": [
+     "admin_associar_usuario_empresa",
+     "get_my_user_empresas",
+     "get_security_alerts_summary",
+     "get_user_roles",
+     "log_frontend_error",
+     "medidas_analytics_reincidencia",
+     "rpc_colaboradores_rh",
+     "set_own_default_empresa"
+    ],
+    "deps_count": 86
    },
    {
     "path": "",
@@ -104481,6 +104683,31 @@
     "idempotency": false
    },
    {
+    "name": "manutencao-observabilidade",
+    "file": "supabase/functions/manutencao-observabilidade/index.ts",
+    "methods": [
+     "POST?"
+    ],
+    "auth": "service_role (ignora RLS) + valida JWT do usuário",
+    "tables": [
+     "auditoria",
+     "auditoria_acesso_bancario",
+     "ninebox_permissoes_homologacao"
+    ],
+    "env": [
+     "SUPABASE_ANON_KEY",
+     "SUPABASE_SERVICE_ROLE_KEY",
+     "SUPABASE_URL"
+    ],
+    "external": [],
+    "invokes": [],
+    "doc": "",
+    "errors": [],
+    "side_effects": [],
+    "webhook_events": [],
+    "idempotency": false
+   },
+   {
     "name": "metabase-embed",
     "file": "supabase/functions/metabase-embed/index.ts",
     "methods": [
@@ -105462,6 +105689,13 @@
     "file": "scripts/ai-context/cenarios.mjs"
    },
    {
+    "path": "admin/ambientes-dr",
+    "component": "LazyPage",
+    "guard": "AdminRoute",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
     "path": "admin/diagnostico-migracao",
     "component": "LazyPage",
     "guard": "AdminRoute",
@@ -105470,6 +105704,13 @@
    },
    {
     "path": "admin/idempotencia",
+    "component": "LazyPage",
+    "guard": "AdminRoute",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
+    "path": "admin/manutencao",
     "component": "LazyPage",
     "guard": "AdminRoute",
     "roles": [],
@@ -105554,6 +105795,13 @@
    },
    {
     "path": "admin/telemetria",
+    "component": "LazyPage",
+    "guard": "AdminRoute",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
+    "path": "administracao-papeis",
     "component": "LazyPage",
     "guard": "AdminRoute",
     "roles": [],
@@ -105973,6 +106221,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "governanca-dados",
+    "component": "LazyPage",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
     "path": "holerites",
     "component": "LazyPage",
     "guard": "",
@@ -106038,6 +106293,13 @@
    {
     "path": "medidas-disciplinares",
     "component": "LazyPage",
+    "guard": "",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
+    "path": "medidas-disciplinares/analytics",
+    "component": "PermissionRoute",
     "guard": "",
     "roles": [],
     "file": "src/App.tsx"
@@ -106316,6 +106578,16 @@
     "file": "scripts/regras_negocio/test_generate.py"
    },
    {
+    "kind": "cron (código)",
+    "detail": "15 7 * * *",
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx"
+   },
+   {
+    "kind": "cron (código)",
+    "detail": "0 7 * * *",
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx"
+   },
+   {
     "kind": "GitHub Actions cron",
     "detail": "56 7 * * 1",
     "file": ".github/workflows/branch-hygiene-audit.yml"
@@ -106470,6 +106742,10 @@
     "file": "src/hooks/use-stagger-cards.ts"
    },
    {
+    "name": "useAcessoBancarioAuditoria",
+    "file": "src/hooks/useAcessoBancarioAuditoria.ts"
+   },
+   {
     "name": "useFormActionState",
     "file": "src/hooks/useActionStateHelper.ts"
    },
@@ -106514,8 +106790,24 @@
     "file": "src/hooks/useAssinaturas.ts"
    },
    {
+    "name": "useAuditConfig",
+    "file": "src/hooks/useAuditConfig.ts"
+   },
+   {
     "name": "useBackGesture",
     "file": "src/hooks/useBackGesture.ts"
+   },
+   {
+    "name": "useBackupRunbook",
+    "file": "src/hooks/useBackupRunbook.ts"
+   },
+   {
+    "name": "useEnsaioDr",
+    "file": "src/hooks/useBackupRunbook.ts"
+   },
+   {
+    "name": "useEditarPassoRunbook",
+    "file": "src/hooks/useBackupRunbook.ts"
    },
    {
     "name": "useBancoHoras",
@@ -106786,6 +107078,14 @@
     "file": "src/hooks/useDataAccessLog.ts"
    },
    {
+    "name": "usePapeisGovernanca",
+    "file": "src/hooks/useDataCatalog.ts"
+   },
+   {
+    "name": "useDataCatalog",
+    "file": "src/hooks/useDataCatalog.ts"
+   },
+   {
     "name": "useDebounce",
     "file": "src/hooks/useDebounce.ts"
    },
@@ -106834,6 +107134,10 @@
     "file": "src/hooks/useDocumentos.ts"
    },
    {
+    "name": "useDpUserRoles",
+    "file": "src/hooks/useDpUserRoles.ts"
+   },
+   {
     "name": "useESocial",
     "file": "src/hooks/useESocial.ts"
    },
@@ -106856,6 +107160,10 @@
    {
     "name": "useEntradaCardConcluida",
     "file": "src/hooks/useEntradaCardConcluida.ts"
+   },
+   {
+    "name": "useEnvironments",
+    "file": "src/hooks/useEnvironments.ts"
    },
    {
     "name": "useExcelExport",
@@ -106970,6 +107278,14 @@
     "file": "src/hooks/useLocalStorage.ts"
    },
    {
+    "name": "useManutencaoRotinas",
+    "file": "src/hooks/useManutencaoRotinas.ts"
+   },
+   {
+    "name": "useMcpConfig",
+    "file": "src/hooks/useMcpConfig.ts"
+   },
+   {
     "name": "useMediaQuery",
     "file": "src/hooks/useMediaQuery.ts"
    },
@@ -107006,12 +107322,20 @@
     "file": "src/hooks/useMedidaIntegracoes.ts"
    },
    {
+    "name": "useMedidasAnalytics",
+    "file": "src/hooks/useMedidasAnalytics.ts"
+   },
+   {
     "name": "useOnMount",
     "file": "src/hooks/useMountEffects.ts"
    },
    {
     "name": "useNavigationGuard",
     "file": "src/hooks/useNavigationGuard.tsx"
+   },
+   {
+    "name": "useNineboxHomologacao",
+    "file": "src/hooks/useNineboxHomologacao.ts"
    },
    {
     "name": "useNoReferrer",
@@ -107128,6 +107452,10 @@
    {
     "name": "useNow",
     "file": "src/hooks/useNow.ts"
+   },
+   {
+    "name": "useObservabilidadeDp",
+    "file": "src/hooks/useObservabilidadeDp.ts"
    },
    {
     "name": "useOrganograma",
@@ -107458,6 +107786,10 @@
     "file": "src/hooks/useTranslation.ts"
    },
    {
+    "name": "useTrilhaAuditoriaUnificada",
+    "file": "src/hooks/useTrilhaAuditoriaUnificada.ts"
+   },
+   {
     "name": "useValeTransporte",
     "file": "src/hooks/useValeTransporte.ts"
    },
@@ -107538,6 +107870,18 @@
    },
    {
     "guard": "ProtectedRoute",
+    "file": "src/App.tsx"
+   },
+   {
+    "guard": "AdminRoute",
+    "file": "src/App.tsx"
+   },
+   {
+    "guard": "AdminRoute",
+    "file": "src/App.tsx"
+   },
+   {
+    "guard": "AdminRoute",
     "file": "src/App.tsx"
    },
    {
@@ -108084,7 +108428,7 @@
   {
    "module": "src",
    "files": 4,
-   "lines": 894,
+   "lines": 944,
    "tables": [],
    "exports": [
     "App.tsx: App"
@@ -108200,7 +108544,7 @@
   {
    "module": "src/components",
    "files": 1309,
-   "lines": 252829,
+   "lines": 252869,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108539,19 +108883,28 @@
   },
   {
    "module": "src/hooks",
-   "files": 237,
-   "lines": 27579,
+   "files": 249,
+   "lines": 29758,
    "tables": [
     "admissao_tokens",
     "admissoes",
     "afastamentos",
     "asos",
+    "backup_logs",
     "beneficios_colaborador",
     "colaboradores",
     "configuracoes_ponto",
     "departamentos",
     "desligamentos",
     "documentos",
+    "dp_audit_config",
+    "dp_backup_runbook",
+    "dp_data_catalog",
+    "dp_environments",
+    "dp_mcp_config_safe",
+    "dp_security_advisors",
+    "dp_slow_queries",
+    "dp_user_roles",
     "empresas",
     "esocial_eventos",
     "ferias",
@@ -108562,6 +108915,7 @@
     "folha_itens",
     "folhas_pagamento",
     "locais_trabalho",
+    "medidas_disciplinares",
     "notificacoes",
     "pendencias",
     "periodos_aquisitivos",
@@ -108573,6 +108927,7 @@
     "sst_cat",
     "sst_exposicao_riscos",
     "sst_incidentes",
+    "v_audit_events_unified",
     "v_colaboradores_pii_projetada",
     "v_contrato_token_timeline",
     "v_contratos_assinatura_kpi",
@@ -108590,6 +108945,7 @@
     "calculo13Payload.ts: Dados13SalarioEntrada, montarPayload13Salario",
     "use-mobile.tsx: useIsMobile, useMobile",
     "use-stagger-cards.ts: useStaggerCards",
+    "useAcessoBancarioAuditoria.ts: CHAVE_ACESSO_BANCARIO, useAcessoBancarioAuditoria",
     "useActionStateHelper.ts: ActionState, FormState, ActionFunction, UseFormActionStateReturn, useFormActionState",
     "useAdmissaoWorkflow.ts: useAdmissaoWorkflow",
     "useAdmissoes.ts: useAdmissoes",
@@ -108598,7 +108954,9 @@
     "useAssinarAvisoFerias.ts: useAssinarAvisoFerias",
     "useAssinaturaDigital.ts: useAssinaturaDigital",
     "useAssinaturas.ts: DocumentoAssinatura, useAssinaturas",
+    "useAuditConfig.ts: ConfigAuditoria, CHAVE_AUDIT_CONFIG, ERRO_TABELA_INEXISTENTE, useAuditConfig",
     "useBackGesture.ts: useBackGesture",
+    "useBackupRunbook.ts: PassoRunbook, RUNBOOK_STALE_MS, ENTIDADE_RUNBOOK, ACAO_ENSAIO, FaseRunbook, FASES_RUNBOOK",
     "useBancoHoras.ts: useBancoHoras",
     "useBeneficios.ts: useBeneficios",
     "useBeneficiosColaborador.ts: useBeneficiosColaborador",
@@ -108621,20 +108979,17 @@
     "useContratosAssinaturaKPI.ts: ContratoAssinaturaKPI, ContratoTokenPendente, useContratosAssinaturaKPI",
     "useContratosVencendo.ts: SeveridadeContrato, ContratoVencendoRow, useContratosVencendo",
     "useDataAccessLog.ts: useDataAccessLog",
+    "useDataCatalog.ts: PapelGovernanca, EntradaCatalogo, EntradaCatalogoComEstado, CHAVE_CATALOGO, ERRO_SEM_PAPEL_DPO, usePapeisGovernanca",
     "useDebounce.ts: useDebounce",
-    "useDepartamentos.ts: useDepartamentos",
-    "useDesenvolvimentoColaborador.ts: useMetasColaborador, usePDIsColaborador, useFeedbacksColaborador, useCertificadosColaborador, useCompetenciasColaborador, useTreinamentosColaborador",
-    "useDesligamentos.ts: useDesligamentos",
-    "useDocumentOCR.ts: OCRResult, useDocumentOCR",
-    "useDocumentos.ts: useDocumentos"
+    "useDepartamentos.ts: useDepartamentos"
    ],
    "docs": [
     "calculo13Payload.ts: folha-paga-0020. A edge `calcular-13-salario` valida o corpo com Zod em snake_case (`colaborador_id`, `empresa_id`, `competencia`, `parcela`, `salario_base`...). O hook mandava camelCase e sem `empresa_id`, então TODA simulação respondia 400 — o simulador nunca funcionou de verdade. `colaboradorId: …",
     "useActionStateHelper.ts: P2-039 (Etapa 55 — execução real): Helper para actions de form (React 19). Substitui useFormState (deprecated em React 19) por useActionState. Suporta React 18 via fallback local (sem useTransition reativo). Auditoria 26/07: zero usos de useFormState e zero usos de useFormActionState em src/. O hook …",
     "useAlertasPreditivos.ts: useAlertasPreditivos — porta de entrada da edge `alertas-preditivos`. A edge existe e esta publicada em producao (sonda em 18/11/2026: POST /functions/v1/alertas-preditivos devolve 405 para GET, ou seja esta no ar), mas nenhum arquivo do `src` a invocava: o RH nunca via esses alertas. Deliberadament …",
+    "useAuditConfig.ts: POLÍTICA DE AUDITORIA POR TABELA — leitura e escrita de `public.dp_audit_config` (LGPD Art. 37 e 39), a outra tabela do subsistema dp_* que existe no canônico com dado real e não tinha porta de entrada. O que cada linha significa está no `COMMENT ON TABLE` do canônico: ela diz o que auditar (leitura …",
     "useAuth.ts: V19: useAuth hook - Re-export do context",
-    "useComplianceColaborador.ts: PARTE I — Dossiê do Colaborador, aba Documentos & Compliance.",
-    "useDesenvolvimentoColaborador.ts: PARTE G — Dossiê do Colaborador, aba Desenvolvimento (+ Onboarding). Hooks finos por colaborador_id sobre services já existentes (avaliacaoService, catalogoCursoService, rhService), sem duplicar lógica."
+    "useComplianceColaborador.ts: PARTE I — Dossiê do Colaborador, aba Documentos & Compliance."
    ],
    "deps": [
     "@supabase/supabase-js",
@@ -108668,6 +109023,7 @@
     "src/hooks/index.ts",
     "src/hooks/use-mobile.tsx",
     "src/hooks/use-stagger-cards.ts",
+    "src/hooks/useAcessoBancarioAuditoria.ts",
     "src/hooks/useActionStateHelper.ts",
     "src/hooks/useAdmissaoWorkflow.ts",
     "src/hooks/useAdmissoes.ts",
@@ -108676,8 +109032,10 @@
     "src/hooks/useAssinarAvisoFerias.ts",
     "src/hooks/useAssinaturaDigital.ts",
     "src/hooks/useAssinaturas.ts",
+    "src/hooks/useAuditConfig.ts",
     "src/hooks/useAuth.ts",
     "src/hooks/useBackGesture.ts",
+    "src/hooks/useBackupRunbook.ts",
     "src/hooks/useBancoHoras.ts",
     "src/hooks/useBeneficios.ts",
     "src/hooks/useBeneficiosColaborador.ts",
@@ -108700,17 +109058,20 @@
     "src/hooks/useContratosAssinaturaKPI.ts",
     "src/hooks/useContratosVencendo.ts",
     "src/hooks/useDataAccessLog.ts",
+    "src/hooks/useDataCatalog.ts",
     "src/hooks/useDebounce.ts",
     "src/hooks/useDepartamentos.ts",
     "src/hooks/useDesenvolvimentoColaborador.ts",
     "src/hooks/useDesligamentos.ts",
     "src/hooks/useDocumentOCR.ts",
     "src/hooks/useDocumentos.ts",
+    "src/hooks/useDpUserRoles.ts",
     "src/hooks/useESocial.ts",
     "src/hooks/useESocialPendencias.ts",
     "src/hooks/useEmpresaTabSync.ts",
     "src/hooks/useEmpresas.ts",
     "src/hooks/useEntradaCardConcluida.ts",
+    "src/hooks/useEnvironments.ts",
     "src/hooks/useExcelExport.ts",
     "src/hooks/useExecutiveDashboard.ts",
     "src/hooks/useExportacaoDados.ts",
@@ -108732,18 +109093,12 @@
     "src/hooks/useJornadas.ts",
     "src/hooks/useLocaisTrabalho.ts",
     "src/hooks/useLocalStorage.ts",
+    "src/hooks/useManutencaoRotinas.ts",
+    "src/hooks/useMcpConfig.ts",
     "src/hooks/useMediaQuery.ts",
     "src/hooks/useMedidaIntegracoes.ts",
-    "src/hooks/useMountEffects.ts",
-    "src/hooks/useNavigationGuard.tsx",
-    "src/hooks/useNoReferrer.ts",
-    "src/hooks/useNotificacoes.ts",
-    "src/hooks/useNovasTabelas.ts",
-    "src/hooks/useNow.ts",
-    "src/hooks/useOrganograma.ts",
-    "src/hooks/usePDFExport.ts",
-    "src/hooks/usePWA.ts",
-    "src/hooks/usePcs.ts"
+    "src/hooks/useMedidasAnalytics.ts",
+    "src/hooks/useMountEffects.ts"
    ]
   },
   {
@@ -108975,8 +109330,8 @@
   },
   {
    "module": "src/pages",
-   "files": 173,
-   "lines": 59067,
+   "files": 183,
+   "lines": 64040,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -109069,14 +109424,17 @@
     "AdminEpisFichasPage.tsx: AdminEpisFichasPage",
     "AdminExtintoresPage.tsx: AdminExtintoresPage",
     "AdminIdempotenciaPage.tsx: AdminIdempotenciaPage",
+    "AdminManutencaoObservabilidadePage.tsx: AdminManutencaoObservabilidadePage",
     "AdminOperacaoPage.tsx: AdminOperacaoPage",
     "AdminPontoDivergenciasPage.tsx: AdminPontoDivergenciasPage",
     "AdminRegimentoInternoPage.tsx: AdminRegimentoInternoPage",
     "AdminSecurityPage.tsx: AdminSecurityPage",
     "AdminSstDashboardPage.tsx: AdminSstDashboardPage",
     "AdminTelemetriaPage.tsx: AdminTelemetriaPage",
+    "AdministracaoPapeisPage.tsx: AdministracaoPapeisPage",
     "AdmissoesPage.tsx: AdmissoesPage",
     "AfastamentosPage.tsx: AfastamentosPage",
+    "AmbientesDrPage.tsx: AmbientesDrPage",
     "AssinarContratoPage.tsx: AssinarContratoPage",
     "AssinaturasPage.tsx: AssinaturasPage",
     "AssistenteIAPage.tsx: AssistenteIAPage",
@@ -109097,18 +109455,15 @@
     "ColaboradorFormPage.tsx: ColaboradorFormPage",
     "ColaboradoresPage.tsx: ColaboradoresPage",
     "ComunicacaoInternaPage.tsx: ComunicacaoInternaPage",
-    "ConfiguracoesPage.tsx: ConfiguracoesPage",
-    "ContabilidadePage.tsx: ContabilidadePage",
-    "ContratacaoPage.tsx: ContratacaoPage",
-    "ContratoTemplatesPage.tsx: ContratoTemplatesPage"
+    "ConfiguracoesPage.tsx: ConfiguracoesPage"
    ],
    "docs": [
     "DashboardPage.tsx: DashboardPage — Modular Executive Dashboard (V26)",
     "FeriadosPage.tsx: ponto-jorn-0023: a regra \"feriado próprio + nacional\" mora em `feriadoService` (a folha usa a mesma), não mais no SQL desta tela. Não recrie `useFeriados`: existiu sem consumidor e foi removido na QA 182.",
     "FolhaCompliancePage.tsx: FolhaCompliancePage — Painel de auditoria não-repudiável da folha (Fase 5) Consome `vw_folha_compliance` (security_invoker=true → herda RLS de audit_log). Mostra timeline de eventos PAYROLL_CALC / PAYROLL_CLOSE / PAYROLL_REOPEN por competência, com: - filtro por competência, ação e busca livre (auto …",
+    "GovernancaDadosPage.tsx: GOVERNANÇA DE DADOS PESSOAIS — porta de entrada do catálogo LGPD (`public.dp_data_catalog`) e da política de auditoria (`public.dp_audit_config`). Rota sugerida: `/governanca-dados` (registrada pelo orquestrador).",
     "NotFoundPage.tsx: V15-472",
-    "AdmissoesConsolidacao.test.tsx: REGRESSÃO DA CONSOLIDAÇÃO — Admissões NÃO tem mais onboarding. Prova o critério de aceite principal: a aba \"Onboarding\" saiu da tablist do módulo (Admissões termina no processo admissionAL) e o único vínculo que sobrou é o ATALHO contextual do cabeçalho, que navega para a Jornada (`/onboarding`) em …",
-    "OnboardingJornada.test.tsx: REGRESSÃO DA CONSOLIDAÇÃO — Jornada de Onboarding (`/onboarding`). A aba \"Onboarding\" de Admissões foi REMOVIDA e esta é a única superfície de onboarding. O arquivo ABSORVE os testes que existiam para `OnboardingPageContent.test.tsx` (o card, a régua, o detalhe, o loading e os estados vazios continu …"
+    "AdmissoesConsolidacao.test.tsx: REGRESSÃO DA CONSOLIDAÇÃO — Admissões NÃO tem mais onboarding. Prova o critério de aceite principal: a aba \"Onboarding\" saiu da tablist do módulo (Admissões termina no processo admissionAL) e o único vínculo que sobrou é o ATALHO contextual do cabeçalho, que navega para a Jornada (`/onboarding`) em …"
    ],
    "deps": [
     "@hookform/resolvers",
@@ -109155,14 +109510,17 @@
     "src/pages/AdminEpisFichasPage.tsx",
     "src/pages/AdminExtintoresPage.tsx",
     "src/pages/AdminIdempotenciaPage.tsx",
+    "src/pages/AdminManutencaoObservabilidadePage.tsx",
     "src/pages/AdminOperacaoPage.tsx",
     "src/pages/AdminPontoDivergenciasPage.tsx",
     "src/pages/AdminRegimentoInternoPage.tsx",
     "src/pages/AdminSecurityPage.tsx",
     "src/pages/AdminSstDashboardPage.tsx",
     "src/pages/AdminTelemetriaPage.tsx",
+    "src/pages/AdministracaoPapeisPage.tsx",
     "src/pages/AdmissoesPage.tsx",
     "src/pages/AfastamentosPage.tsx",
+    "src/pages/AmbientesDrPage.tsx",
     "src/pages/AssinarContratoPage.tsx",
     "src/pages/AssinaturasPage.tsx",
     "src/pages/AssistenteIAPage.tsx",
@@ -109213,6 +109571,7 @@
     "src/pages/FolhaPagamentoPage.tsx",
     "src/pages/FolhaPage.tsx",
     "src/pages/GeradorDocumentosPage.tsx",
+    "src/pages/GovernancaDadosPage.tsx",
     "src/pages/HoleritesPage.tsx",
     "src/pages/HorasExtrasPage.tsx",
     "src/pages/ImportacaoPage.tsx",
@@ -109222,11 +109581,7 @@
     "src/pages/LGPDPage.tsx",
     "src/pages/LocaisTrabalhoPage.tsx",
     "src/pages/LoginPage.tsx",
-    "src/pages/LotacoesPage.tsx",
-    "src/pages/MedidasDisciplinaresPage.tsx",
-    "src/pages/MovimentacoesPage.tsx",
-    "src/pages/NineBoxPreviewPage.tsx",
-    "src/pages/NotFoundPage.tsx"
+    "src/pages/LotacoesPage.tsx"
    ]
   },
   {
@@ -109267,8 +109622,8 @@
   },
   {
    "module": "src/schemas",
-   "files": 39,
-   "lines": 9570,
+   "files": 44,
+   "lines": 10541,
    "tables": [],
    "exports": [
     "admissao.ts: admissaoSchema, AdmissaoSchema",
@@ -109284,7 +109639,11 @@
     "empresa.ts: empresaSchema, EmpresaSchema, EmpresaSchemaInput",
     "ferias.ts: feriasSchemaBase, feriasSchema, FeriasSchema, FERIAS_ERROR_CODES",
     "folha.ts: folhaSchema, FolhaSchema",
+    "gatewayMcp.ts: PADROES_CHAVE_SENSIVEL, chaveSensivel, GRUPOS_CONFIG_MCP, GRUPO_OUTROS, IdGrupoConfigMcp, grupoDaChave",
+    "governancaDados.ts: SENSIBILIDADES_PII, SensibilidadePii, SENSIBILIDADES_COM_BASE_LEGAL_OBRIGATORIA, BASES_LEGAIS_LGPD, BaseLegalLgpd, TITULARES_DADOS",
+    "manutencaoObservabilidade.ts: IdRotinaManutencao, DefinicaoRotina, ROTINAS_MANUTENCAO, rotinaPorId, ERRO_EXECUTAR_EXIGE_ADMIN, descreverResultado",
     "medidasIntegracao.ts: DIAS_SUSPENSAO_MAX, CITACAO_ART_474, STATUS_INTEGRAVEL, TIPOS_COM_INTEGRACAO_FOLHA, MedidaParaIntegracao, DecisaoIntegracao",
+    "papeisAcesso.ts: PapelDp, PAPEIS_DP, PAPEL_LABEL, PAPEL_DESCRICAO, PAPEL_ESCRITA_CATALOGO_LGPD, PAPEL_ADMINISTRADOR",
     "ponto.ts: pontoSchema, PontoSchema",
     "recrutamento.ts: vagaSchema, candidatoSchema, candidaturaSchema",
     "referencias.ts: centroCustoSchema, contaBancariaSchema, dadosEstagiarioSchema, documentoPessoalSchema, feriasAprovacaoSchema, configAfastamentoSchema",
@@ -109300,11 +109659,11 @@
    ],
    "docs": [
     "common.ts: @fileoverview Schemas canônicos para Edge Functions e bridge. Canonico: src/schemas/common.ts Re-exportado por: - supabase/functions/_shared/schemas/common.ts (via copy)",
+    "governancaDados.ts: GOVERNANÇA DE DADOS PESSOAIS — regras de negócio do catálogo LGPD (`public.dp_data_catalog`) e da política de auditoria (`public.dp_audit_config`). As duas tabelas existem no canônico com dado real desde o replay das órfãs (`supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql`) e …",
     "tableColumns.ts: GERADO por scripts/gen-table-columns.mjs — não editar à mão. Rodar `npm run gen:table-columns` após regenerar types.ts.",
     "helpers.ts: Helpers de validação eSocial",
     "index.ts: Barrel re-export — validadores eSocial",
-    "naoPeriodicosValidators.ts: Validadores eSocial — eventos não periódicos Regras cross-field adicionadas conforme Manual do eSocial v2.5.01 / layout S-1.3. Princípio de projeto: os campos historicamente obrigatórios permanecem como `required` (erro), enquanto campos novos são validados de forma CONDICIONAL — só geram erro quand …",
-    "sstValidators.ts: Validadores eSocial — Eventos SST (S-2210, S-2220, S-2240) Endurecidos conforme Manual do eSocial v2.5.01 e a NR-07 (PCMSO). Regra de compatibilidade: campos historicamente obrigatórios seguem como erro; campos novos só são validados quando presentes, e recomendações viram warnings."
+    "naoPeriodicosValidators.ts: Validadores eSocial — eventos não periódicos Regras cross-field adicionadas conforme Manual do eSocial v2.5.01 / layout S-1.3. Princípio de projeto: os campos historicamente obrigatórios permanecem como `required` (erro), enquanto campos novos são validados de forma CONDICIONAL — só geram erro quand …"
    ],
    "deps": [
     "vitest",
@@ -109313,9 +109672,11 @@
    "imports_modules": [
     "src/calculators",
     "src/constants",
+    "src/integrations",
     "src/lib",
     "src/services",
-    "src/types"
+    "src/types",
+    "src/utils"
    ],
    "file_list": [
     "src/schemas/admissao.ts",
@@ -109331,8 +109692,12 @@
     "src/schemas/empresa.ts",
     "src/schemas/ferias.ts",
     "src/schemas/folha.ts",
+    "src/schemas/gatewayMcp.ts",
+    "src/schemas/governancaDados.ts",
     "src/schemas/index.ts",
+    "src/schemas/manutencaoObservabilidade.ts",
     "src/schemas/medidasIntegracao.ts",
+    "src/schemas/papeisAcesso.ts",
     "src/schemas/ponto.ts",
     "src/schemas/recrutamento.ts",
     "src/schemas/referencias.ts",
@@ -109341,6 +109706,7 @@
     "src/schemas/workflowsPremiacoesCnab.ts",
     "src/schemas/__tests__/admissao-cpf.test.ts",
     "src/schemas/__tests__/documentos-139.test.ts",
+    "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
     "src/schemas/__tests__/periodoExperiencia.test.ts",
     "src/schemas/__tests__/piso-idade-140.test.ts",
     "src/schemas/__tests__/validate.test.ts",
@@ -109362,7 +109728,7 @@
   {
    "module": "src/services",
    "files": 238,
-   "lines": 49859,
+   "lines": 49945,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -109821,8 +110187,8 @@
   },
   {
    "module": "src/types",
-   "files": 14,
-   "lines": 1023,
+   "files": 15,
+   "lines": 1108,
    "tables": [],
    "exports": [
     "afastamentos.ts: AfastamentoRow, AfastamentoInsert, AfastamentoUpdate, ConfigAfastamentoRow, DocumentoAfastamentoRow, ProrrogacaoAfastamentoRow",
@@ -109831,6 +110197,7 @@
     "descontos.ts: EmprestimoComColaborador, AdiantamentoComColaborador, NovoEmprestimoInput, NovoAdiantamentoInput, ColaboradorResumoBasico, EmprestimoItem",
     "entities.ts: Cargo, Departamento, Empresa, Colaborador, Ferias, AsoComColaborador",
     "index.ts: Beneficio, ColaboradorFilters, Documento, ItemFolha, FolhaPagamento, RegistroPonto",
+    "medidasAnalytics.ts: MedidasAnalyticsPeriodo, MedidasAnalyticsResumo, MedidasAnalyticsColaborador, MedidasAnalyticsSetor, MedidasAnalyticsGestor, MedidasAnalyticsHeatmapCelula",
     "medidasDisciplinares.ts: MedidaDisciplinarRow, MedidaDisciplinarInsert, MedidaDisciplinarUpdate, MedidaWorkflowLogRow, MedidaIntegracaoRow, MedidaContestacaoAnexoRow",
     "pagination.ts: CursorInfo, FeriasRow, ColaboradorRow, PaginatedResponse, encodeCursor, decodeCursor",
     "pcs.ts: PcsPlano, PcsPlanoInsert, PcsPlanoUpdate, PcsFator, PcsFatorInsert, PcsAvaliacaoCargo",
@@ -109861,6 +110228,7 @@
     "src/types/descontos.ts",
     "src/types/entities.ts",
     "src/types/index.ts",
+    "src/types/medidasAnalytics.ts",
     "src/types/medidasDisciplinares.ts",
     "src/types/pagination.ts",
     "src/types/pcs.ts",
@@ -110087,8 +110455,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 304,
-   "lines": 38016,
+   "files": 305,
+   "lines": 38374,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -110101,6 +110469,7 @@
     "asos",
     "audit_log",
     "auditoria",
+    "auditoria_acesso_bancario",
     "auditoria_logs",
     "banco_horas",
     "banco_horas_config",
@@ -110158,6 +110527,7 @@
     "metricas_processamento",
     "mv_folha_summary",
     "mv_telemetry_dashboard",
+    "ninebox_permissoes_homologacao",
     "notificacoes",
     "notificacoes_admissao",
     "parametros_sistema",
@@ -110767,6 +111137,7 @@
    "auditoria": {
     "ref": [
      "src/services/cnabService.ts",
+     "supabase/functions/manutencao-observabilidade/index.ts",
      "supabase/functions/pix-lote/index.ts"
     ],
     "insert": [
@@ -110777,12 +111148,19 @@
      "supabase/functions/emprestimo-consignado/index.ts",
      "supabase/functions/fgts-digital/index.ts",
      "supabase/functions/limpeza/index.ts",
+     "supabase/functions/manutencao-observabilidade/index.ts",
      "supabase/functions/pix-lote/index.ts",
      "supabase/functions/webhook/index.ts"
     ],
     "select": [
      "supabase/functions/auditoria/index.ts",
+     "supabase/functions/manutencao-observabilidade/index.ts",
      "supabase/functions/pix-lote/index.ts"
+    ]
+   },
+   "auditoria_acesso_bancario": {
+    "select": [
+     "supabase/functions/manutencao-observabilidade/index.ts"
     ]
    },
    "auditoria_logs": {
@@ -110792,7 +111170,8 @@
    },
    "backup_logs": {
     "select": [
-     "src/components/admin/BackupHealthSection.tsx"
+     "src/components/admin/BackupHealthSection.tsx",
+     "src/hooks/useEnvironments.ts"
     ]
    },
    "backups": {
@@ -111207,6 +111586,7 @@
      "scripts/e2e/seed.mjs",
      "scripts/e2e/verify-seed.mjs",
      "src/components/sst/SSTNRsTab.tsx",
+     "src/hooks/useMedidasAnalytics.ts",
      "src/integrations/supabase/__tests__/client.bridge401.test.ts",
      "src/integrations/supabase/__tests__/clientBridge.test.ts",
      "src/pages/CalculadoraRescisaoPage.tsx",
@@ -111737,6 +112117,71 @@
     ],
     "delete": [
      "src/services/tabelasReferenciaService.ts"
+    ]
+   },
+   "dp_audit_config": {
+    "select": [
+     "src/hooks/useAuditConfig.ts"
+    ],
+    "insert": [
+     "src/hooks/useAuditConfig.ts"
+    ],
+    "update": [
+     "src/hooks/useAuditConfig.ts"
+    ]
+   },
+   "dp_backup_runbook": {
+    "select": [
+     "src/hooks/useBackupRunbook.ts"
+    ],
+    "update": [
+     "src/hooks/useBackupRunbook.ts"
+    ]
+   },
+   "dp_data_catalog": {
+    "select": [
+     "src/hooks/useDataCatalog.ts"
+    ],
+    "ref": [
+     "src/hooks/useDataCatalog.ts"
+    ],
+    "update": [
+     "src/hooks/useDataCatalog.ts"
+    ],
+    "delete": [
+     "src/hooks/useDataCatalog.ts"
+    ]
+   },
+   "dp_environments": {
+    "select": [
+     "src/hooks/useEnvironments.ts"
+    ]
+   },
+   "dp_mcp_config_safe": {
+    "select": [
+     "src/hooks/useMcpConfig.ts"
+    ]
+   },
+   "dp_security_advisors": {
+    "select": [
+     "src/hooks/useObservabilidadeDp.ts"
+    ]
+   },
+   "dp_slow_queries": {
+    "select": [
+     "src/hooks/useObservabilidadeDp.ts"
+    ]
+   },
+   "dp_user_roles": {
+    "select": [
+     "src/hooks/useDataCatalog.ts",
+     "src/hooks/useDpUserRoles.ts"
+    ],
+    "update": [
+     "src/hooks/useDpUserRoles.ts"
+    ],
+    "insert": [
+     "src/hooks/useDpUserRoles.ts"
     ]
    },
    "emails": {
@@ -112560,6 +113005,7 @@
    },
    "medidas_disciplinares": {
     "select": [
+     "src/hooks/useMedidasAnalytics.ts",
      "src/services/medidasDisciplinaresService.ts",
      "supabase/functions/gerar-medida-disciplinar-pdf/index.ts"
     ],
@@ -112625,6 +113071,11 @@
     "select": [
      "supabase/functions/metricas/index.ts",
      "supabase/functions/metrics/index.ts"
+    ]
+   },
+   "ninebox_permissoes_homologacao": {
+    "select": [
+     "supabase/functions/manutencao-observabilidade/index.ts"
     ]
    },
    "notificacoes": {
@@ -113853,6 +114304,11 @@
      "supabase/functions/limpeza/index.ts"
     ]
    },
+   "v_audit_events_unified": {
+    "select": [
+     "src/hooks/useTrilhaAuditoriaUnificada.ts"
+    ]
+   },
    "v_colaboradores_pii_projetada": {
     "select": [
      "src/components/dashboard/useMorningBriefing.ts",
@@ -114320,6 +114776,7 @@
    "auditoria": [
     "acao",
     "created_at",
+    "dados_novos",
     "descricao",
     "empresa_id",
     "entidade",
@@ -114327,6 +114784,16 @@
     "id",
     "usuario_id",
     "usuario_nome"
+   ],
+   "auditoria_acesso_bancario": [
+    "action",
+    "campos",
+    "created_at",
+    "id",
+    "ip_address",
+    "record_id",
+    "table_name",
+    "user_id"
    ],
    "auditoria_logs": [
     "created_at",
@@ -114738,6 +115205,39 @@
    "documentos_pessoais_arquivos": [
     "colaborador_id",
     "id"
+   ],
+   "dp_audit_config": [
+    "id"
+   ],
+   "dp_backup_runbook": [
+    "id"
+   ],
+   "dp_data_catalog": [
+    "id"
+   ],
+   "dp_mcp_config_safe": [
+    "sensivel"
+   ],
+   "dp_security_advisors": [
+    "category",
+    "fix_sql",
+    "object_name",
+    "severity"
+   ],
+   "dp_slow_queries": [
+    "avg_ms",
+    "cache_hit_pct",
+    "calls",
+    "query_snippet",
+    "rows",
+    "stddev_ms",
+    "total_ms"
+   ],
+   "dp_user_roles": [
+    "active",
+    "id",
+    "role",
+    "user_id"
    ],
    "empresas": [
     "aliquota_encargos_folha",
@@ -115156,8 +115656,10 @@
    ],
    "medidas_disciplinares": [
     "colaborador_id",
+    "data_ocorrencia",
     "empresa_id",
-    "id"
+    "id",
+    "status_workflow"
    ],
    "medidas_disciplinares_contestacao_anexos": [
     "medida_id"
@@ -115190,6 +115692,12 @@
     "empresa_id",
     "hour",
     "p95_ms"
+   ],
+   "ninebox_permissoes_homologacao": [
+    "criado_em",
+    "expira_em",
+    "habilitado",
+    "user_id"
    ],
    "notificacoes": [
     "created_at",
@@ -115793,6 +116301,14 @@
     "is_active",
     "last_activity",
     "user_agent",
+    "user_id"
+   ],
+   "v_audit_events_unified": [
+    "acao",
+    "created_at",
+    "entidade",
+    "entidade_id",
+    "source_table",
     "user_id"
    ],
    "v_colaboradores_pii_projetada": [
@@ -116610,6 +117126,7 @@
     "supabase/functions/importacao/index.ts",
     "supabase/functions/integracao/index.ts",
     "supabase/functions/limpeza/index.ts",
+    "supabase/functions/manutencao-observabilidade/index.ts",
     "supabase/functions/metabase-embed/index.ts",
     "supabase/functions/metricas/index.ts",
     "supabase/functions/notificacao/index.ts",
@@ -116715,6 +117232,7 @@
     "supabase/functions/ingest-ponto-rep/index.ts",
     "supabase/functions/integracao/index.ts",
     "supabase/functions/limpeza/index.ts",
+    "supabase/functions/manutencao-observabilidade/index.ts",
     "supabase/functions/metabase-embed/index.ts",
     "supabase/functions/metricas/index.ts",
     "supabase/functions/metrics/index.ts",
@@ -116804,6 +117322,7 @@
     "supabase/functions/ingest-ponto-rep/index.ts",
     "supabase/functions/integracao/index.ts",
     "supabase/functions/limpeza/index.ts",
+    "supabase/functions/manutencao-observabilidade/index.ts",
     "supabase/functions/metabase-embed/index.ts",
     "supabase/functions/metricas/index.ts",
     "supabase/functions/metrics/index.ts",
@@ -117097,7 +117616,8 @@
     "src/pages/UsuariosPage.tsx"
    ],
    "admin_list_user_roles": [
-    "src/components/settings/UserRolesTab.tsx"
+    "src/components/settings/UserRolesTab.tsx",
+    "src/hooks/useDpUserRoles.ts"
    ],
    "admin_remove_user_role": [
     "src/components/settings/UserRolesTab.tsx"
@@ -117173,6 +117693,9 @@
    "claim_training_image_requests": [
     "src/services/trainingImages/__tests__/guardrails.test.ts",
     "supabase/functions/training-image-dispatch/index.ts"
+   ],
+   "cleanup_ciencia_rate_limits": [
+    "supabase/functions/manutencao-observabilidade/index.ts"
    ],
    "clinicas_proximas": [
     "src/pages/AdminAgendamentoExamesPage.tsx"
@@ -117305,7 +117828,8 @@
    ],
    "get_cron_jobs_health": [
     "src/pages/AdminDiagnosticoMigracaoPage.tsx",
-    "src/pages/AdminOperacaoPage.tsx"
+    "src/pages/AdminOperacaoPage.tsx",
+    "supabase/functions/manutencao-observabilidade/index.ts"
    ],
    "get_dlq_stats": [
     "src/pages/AdminOperacaoPage.tsx"
@@ -117367,6 +117891,7 @@
     "supabase/functions/sincronizar-bitrix/index.ts"
    ],
    "listar_auditoria": [
+    "src/hooks/useBackupRunbook.ts",
     "src/services/auditoriaService.ts"
    ],
    "listar_historico_feedback": [
@@ -117401,6 +117926,9 @@
    ],
    "medida_responder_contestacao": [
     "src/services/medidasDisciplinaresService.ts"
+   ],
+   "medidas_analytics_reincidencia": [
+    "src/hooks/useMedidasAnalytics.ts"
    ],
    "missing_rpc": [
     "scripts/regras_negocio/test_generate.py"
@@ -117460,6 +117988,9 @@
    "programacao_ferias_rejeitar": [
     "src/hooks/ferias/useProgramacaoFerias.ts"
    ],
+   "purgar_ferias_reconciliacao_logs_antigos": [
+    "supabase/functions/manutencao-observabilidade/index.ts"
+   ],
    "r1": [
     "scripts/ai-context/cenarios.mjs"
    ],
@@ -117477,6 +118008,7 @@
     "src/services/piiAccessLogService.ts"
    ],
    "registrar_auditoria": [
+    "src/hooks/useBackupRunbook.ts",
     "src/hooks/useDataAccessLog.ts",
     "src/services/auditoriaService.ts",
     "src/utils/auditLogger.ts"
@@ -118484,6 +119016,7 @@
    "comentada_jsx",
    "contacts",
    "dashboard_table",
+   "dp_mcp_config_safe",
    "emails",
    "fantasma",
    "fixture_table",
@@ -118514,7 +119047,6 @@
    "audit_log_unified_archive",
    "audit_log_unified_falhas",
    "audit_logs",
-   "auditoria_acesso_bancario",
    "auditoria_contratual",
    "auth_gov_br_sessions",
    "automacao_logs",
@@ -118551,7 +119083,6 @@
    "descricoes_logradouro",
    "documentos_assinaturas",
    "documentos_versoes",
-   "dp_audit_config",
    "dp_audit_log",
    "dp_audit_log_2026_07",
    "dp_audit_log_2026_08",
@@ -118560,12 +119091,8 @@
    "dp_audit_log_2026_11",
    "dp_audit_log_2026_12",
    "dp_audit_log_default",
-   "dp_backup_runbook",
-   "dp_data_catalog",
-   "dp_environments",
    "dp_mcp_config",
    "dp_retention_policy",
-   "dp_user_roles",
    "entity_versions",
    "esocial_retornos",
    "eventos_rh",
@@ -118612,7 +119139,6 @@
    "motivos_afastamento",
    "mv_refresh_log",
    "nacionalidades",
-   "ninebox_permissoes_homologacao",
    "notificacoes_templates",
    "oauth_authorizations",
    "oauth_client_states",
@@ -119057,6 +119583,36 @@
     "body": "{ competencia: z.string().regex(/^\\d{4}-(?:0[1-9]|1[0-2])$/, 'Competência deve estar no formato AAAA-MM'), empresa_id: uuidPg().optional(), status: z.enum(FOLHA_STATUS).default('aberta'), }",
     "refines": [],
     "chain": []
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "name": "catalogoEntradaSchema",
+    "kind": "object",
+    "body": "camposCatalogo",
+    "refines": [],
+    "chain": [
+     "superRefine"
+    ]
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "name": "catalogoEdicaoSchema",
+    "kind": "object",
+    "body": "{ ...camposCatalogo, retention_days_anterior: z.number().int().nullable(), justificativa: z.string().trim().max(1000, 'Justificativa longa demais'), }",
+    "refines": [],
+    "chain": [
+     "superRefine"
+    ]
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "name": "auditoriaConfigSchema",
+    "kind": "object",
+    "body": "{ table_name: z.string().trim().min(1, 'Tabela obrigatória').max(120, 'Nome de tabela longo demais'), audit_reads: z.boolean(), audit_writes: z.boolean(), audit_ddl: z.boolean(), enabled: z.boolean(), notes: z.string().trim().max(1000, 'Observação longa demais').nullable(), }",
+    "refines": [],
+    "chain": [
+     "superRefine"
+    ]
    },
    {
     "file": "src/schemas/ponto.ts",
@@ -119856,6 +120412,14 @@
     "name": "BodySchema",
     "kind": "discriminatedUnion",
     "body": "'action', [ z.object({ action: z.literal('ping'), empresaId: z.string().uuid(), }), z.object({ action: z.literal('sync'), empresaId: z.string().uuid(), provider: z.enum(['bitrix24', 'esocial', 'resend', 'webhook_generic']), payload: z.record(z.unknown()).optional(), }), z.object({ action: z.literal('status'), empresaId: z.string().uuid(), provider: z.enum(['bitrix24', 'esocial', 'resend', 'webhook_generic']).optional(), }), ]",
+    "refines": [],
+    "chain": []
+   },
+   {
+    "file": "supabase/functions/manutencao-observabilidade/index.ts",
+    "name": "CorpoSchema",
+    "kind": "discriminatedUnion",
+    "body": "'acao', [ z.object({ acao: z.literal('estado') }).strict(), z.object({ acao: z.literal('acesso_bancario'), limite: z.number().int().min(1).max(LIMITE_LINHAS).optional() }).strict(), z.object({ acao: z.literal('ninebox_homologacao') }).strict(), z.object({ acao: z.literal('executar_rotina'), rotina: z.enum(ROTINAS) }).strict(), ]",
     "refines": [],
     "chain": []
    },
@@ -120706,6 +121270,21 @@
     "rules": "type=number, min=0"
    },
    {
+    "file": "src/pages/AdminManutencaoObservabilidadePage.tsx",
+    "field": "trilha-de",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/pages/AdminManutencaoObservabilidadePage.tsx",
+    "field": "trilha-ate",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/pages/AdministracaoPapeisPage.tsx",
+    "field": "idVencimento",
+    "rules": "type=date"
+   },
+   {
     "file": "src/pages/CargosPage.tsx",
     "field": "cargo-nivel",
     "rules": "type=number, min=1, step=1"
@@ -120751,6 +121330,11 @@
     "rules": "required"
    },
    {
+    "file": "src/pages/GovernancaDadosPage.tsx",
+    "field": "idRetencao",
+    "rules": "type=number, min=1"
+   },
+   {
     "file": "src/pages/LoginPage.tsx",
     "field": "totp",
     "rules": "pattern=[0-9 ]*, max"
@@ -120764,6 +121348,16 @@
     "file": "src/pages/LoginPage.tsx",
     "field": "email",
     "rules": "type=email"
+   },
+   {
+    "file": "src/pages/MedidasAnalyticsPage.tsx",
+    "field": "inicio-analytics",
+    "rules": "type=date"
+   },
+   {
+    "file": "src/pages/MedidasAnalyticsPage.tsx",
+    "field": "fim-analytics",
+    "rules": "type=date"
    },
    {
     "file": "src/pages/PerfilPage.tsx",
@@ -121768,9 +122362,24 @@
     "values": "info | warning | error | critical"
    },
    {
+    "file": "src/hooks/useAcessoBancarioAuditoria.ts",
+    "name": "CHAVE_ACESSO_BANCARIO",
+    "values": "'manutencao-observabilidade', 'acesso-bancario'"
+   },
+   {
     "file": "src/hooks/useAlertasPreditivos.ts",
     "name": "NivelAlertaPreditivo",
     "values": "critica | alta | media"
+   },
+   {
+    "file": "src/hooks/useAuditConfig.ts",
+    "name": "CHAVE_AUDIT_CONFIG",
+    "values": "'dp-audit-config'"
+   },
+   {
+    "file": "src/hooks/useBackupRunbook.ts",
+    "name": "MotivoRecusa",
+    "values": "sem-empresa | fase-bloqueada | ja-concluido | confirmacao-invalida | producao-exige-admin"
    },
    {
     "file": "src/hooks/useContratosVencendo.ts",
@@ -121778,9 +122387,29 @@
     "values": "vencido | critico | atencao | ok"
    },
    {
+    "file": "src/hooks/useDataCatalog.ts",
+    "name": "CHAVE_CATALOGO",
+    "values": "'dp-data-catalog'"
+   },
+   {
+    "file": "src/hooks/useDpUserRoles.ts",
+    "name": "CHAVE_PAPEIS_DP",
+    "values": "'dp-user-roles', 'todos'"
+   },
+   {
+    "file": "src/hooks/useDpUserRoles.ts",
+    "name": "CHAVE_PAPEIS_LEGADOS",
+    "values": "'user-roles-list'"
+   },
+   {
     "file": "src/hooks/useEmpresas.ts",
     "name": "EmpresaModo",
     "values": "consolidado | empresa_unica"
+   },
+   {
+    "file": "src/hooks/useEnvironments.ts",
+    "name": "STATUS_BACKUP_VALIDO",
+    "values": "'success', 'partial'"
    },
    {
     "file": "src/hooks/useExportacaoDados.ts",
@@ -121811,6 +122440,31 @@
     "file": "src/hooks/useJornadaOnboarding.ts",
     "name": "CHAVE_KITS",
     "values": "'onboarding-kits'"
+   },
+   {
+    "file": "src/hooks/useManutencaoRotinas.ts",
+    "name": "CHAVE_ESTADO_MANUTENCAO",
+    "values": "'manutencao-observabilidade', 'estado'"
+   },
+   {
+    "file": "src/hooks/useMcpConfig.ts",
+    "name": "CHAVE_CONFIG_MCP",
+    "values": "'dp-mcp-config'"
+   },
+   {
+    "file": "src/hooks/useNineboxHomologacao.ts",
+    "name": "CHAVE_NINEBOX_HOMOLOGACAO",
+    "values": "'manutencao-observabilidade', 'ninebox-homologacao'"
+   },
+   {
+    "file": "src/hooks/useObservabilidadeDp.ts",
+    "name": "CHAVE_ADVISORS",
+    "values": "'dp-security-advisors'"
+   },
+   {
+    "file": "src/hooks/useObservabilidadeDp.ts",
+    "name": "CHAVE_SLOW_QUERIES",
+    "values": "'dp-slow-queries'"
    },
    {
     "file": "src/hooks/usePendenciasColaborador.ts",
@@ -121936,6 +122590,41 @@
     "file": "src/pages/colaboradorPayload.ts",
     "name": "NULLABLE_TEXT_FIELDS",
     "values": "'nome_social', 'telefone', 'celular', 'nome_pai', 'cep', 'logradouro', 'numero', 'complemento', 'bairro', 'cidade', 'uf', 'matricula', 'banco_codigo', 'agencia', 'conta', 'pix_chave', 'rg', 'rg_orgao_emissor', 'pis_pasep', 'ctps_numero', 'ctps_serie',"
+   },
+   {
+    "file": "src/schemas/gatewayMcp.ts",
+    "name": "EstadoConexaoGateway",
+    "values": "ativo | pronto_para_ativar | pendente | desconhecido"
+   },
+   {
+    "file": "src/schemas/gatewayMcp.ts",
+    "name": "PADROES_CHAVE_SENSIVEL",
+    "values": "'token', 'key', 'api_key', 'secret', 'password', 'senha', 'pwd', 'bearer', 'credential', 'credencial', 'url',"
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "name": "SENSIBILIDADES_PII",
+    "values": "'publico', 'interno', 'confidencial', 'sensivel', 'critico'"
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "name": "BASES_LEGAIS_LGPD",
+    "values": "'consentimento', 'cumprimento_obrigacao_legal', 'execucao_contrato', 'exercicio_direitos', 'protecao_vida', 'tutela_saude', 'legitimo_interesse', 'protecao_credito',"
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "name": "TITULARES_DADOS",
+    "values": "'colaborador', 'candidato', 'dependente', 'terceiro'"
+   },
+   {
+    "file": "src/schemas/manutencaoObservabilidade.ts",
+    "name": "IdRotinaManutencao",
+    "values": "purgar_ferias_reconciliacao_logs_antigos | cleanup_ciencia_rate_limits"
+   },
+   {
+    "file": "src/schemas/papeisAcesso.ts",
+    "name": "PAPEIS_DP",
+    "values": "'colaborador', 'gestor', 'rh', 'auditoria', 'admin', 'dpo',"
    },
    {
     "file": "src/services/auditoriaAdmissoesService.ts",
@@ -123900,12 +124589,36 @@
     "msg": "Férias sem ID"
    },
    {
+    "file": "src/hooks/useAuditConfig.ts",
+    "msg": "Configuração não encontrada ou sem permissão."
+   },
+   {
+    "file": "src/hooks/useBackupRunbook.ts",
+    "msg": "Apenas administradores podem editar o runbook."
+   },
+   {
+    "file": "src/hooks/useBackupRunbook.ts",
+    "msg": "O título do passo não pode ficar vazio."
+   },
+   {
     "file": "src/hooks/useCalcular13Salario.ts",
     "msg": "Erro ao calcular 13º: ${safeErrorMessage(err, "
    },
    {
     "file": "src/hooks/useColaboradorLotacao.ts",
     "msg": "Não foi possível atualizar a lotação principal: ${mensagem}"
+   },
+   {
+    "file": "src/hooks/useDataCatalog.ts",
+    "msg": "A tabela ${tableName} ainda existe no banco: a entrada não pode ser apagada. Desative a auditoria dessa tabela em "
+   },
+   {
+    "file": "src/hooks/useDataCatalog.ts",
+    "msg": "Entrada não encontrada ou sem permissão."
+   },
+   {
+    "file": "src/hooks/useDpUserRoles.ts",
+    "msg": "Papel não encontrado ou sem permissão."
    },
    {
     "file": "src/hooks/useESocial.ts",
@@ -123966,6 +124679,10 @@
    {
     "file": "src/hooks/useLocalStorage.ts",
     "msg": "Erro ao salvar dados localmente. Verifique o armazenamento do navegador."
+   },
+   {
+    "file": "src/hooks/useManutencaoRotinas.ts",
+    "msg": "Rotina de manutenção desconhecida."
    },
    {
     "file": "src/hooks/useNotificacoes.ts",
@@ -124042,6 +124759,10 @@
    {
     "file": "src/hooks/useTabelasReferencia.ts",
     "msg": "Nenhuma empresa selecionada. Selecione uma empresa antes de editar uma conta bancária."
+   },
+   {
+    "file": "src/hooks/useTrilhaAuditoriaUnificada.ts",
+    "msg": "Período inválido."
    },
    {
     "file": "src/hooks/useVinculos.ts",
@@ -124136,6 +124857,10 @@
     "msg": "Registro não encontrado ou sem permissão."
    },
    {
+    "file": "src/pages/AdminManutencaoObservabilidadePage.tsx",
+    "msg": " className="
+   },
+   {
     "file": "src/pages/AdminPontoDivergenciasPage.tsx",
     "msg": "Nova divergência crítica AFDT (PIS não cadastrado)"
    },
@@ -124172,6 +124897,10 @@
     "msg": "Nenhum dado para exportar"
    },
    {
+    "file": "src/pages/AdministracaoPapeisPage.tsx",
+    "msg": ";\nimport { ConfirmDialog } from "
+   },
+   {
     "file": "src/pages/AdmissoesPage.tsx",
     "msg": "Admissão sem empresa vinculada — impossível enviar e-mail."
    },
@@ -124194,6 +124923,18 @@
    {
     "file": "src/pages/AfastamentosPage.tsx",
     "msg": "Selecione uma empresa para exportar o relatório"
+   },
+   {
+    "file": "src/pages/AmbientesDrPage.tsx",
+    "msg": "\n            className="
+   },
+   {
+    "file": "src/pages/AmbientesDrPage.tsx",
+    "msg": " className="
+   },
+   {
+    "file": "src/pages/AmbientesDrPage.tsx",
+    "msg": "Escolha o ambiente do ensaio antes de marcar um passo."
    },
    {
     "file": "src/pages/AssinarContratoPage.tsx",
@@ -124506,6 +125247,14 @@
    {
     "file": "src/pages/GeradorDocumentosPage.tsx",
     "msg": "Selecione um colaborador"
+   },
+   {
+    "file": "src/pages/GovernancaDadosPage.tsx",
+    "msg": "A retenção deve ser informada em dias inteiros."
+   },
+   {
+    "file": "src/pages/GovernancaDadosPage.tsx",
+    "msg": "A tabela ${tableName} não está na política de auditoria."
    },
    {
     "file": "src/pages/HoleritesPage.tsx",
@@ -127034,6 +127783,10 @@
     "value": "role"
    },
    {
+    "file": "src/hooks/useDpUserRoles.ts",
+    "value": "valores"
+   },
+   {
     "file": "src/hooks/usePiiMask.ts",
     "value": "admin"
    },
@@ -127102,6 +127855,18 @@
     "value": "rh"
    },
    {
+    "file": "src/pages/MedidasAnalyticsPage.tsx",
+    "value": "admin"
+   },
+   {
+    "file": "src/pages/MedidasAnalyticsPage.tsx",
+    "value": "gestor"
+   },
+   {
+    "file": "src/pages/MedidasAnalyticsPage.tsx",
+    "value": "rh"
+   },
+   {
     "file": "src/pages/PensoesPage.tsx",
     "value": "rh"
    },
@@ -127120,6 +127885,14 @@
    {
     "file": "src/pages/SegurosVidaPage.tsx",
     "value": "rh"
+   },
+   {
+    "file": "src/schemas/papeisAcesso.ts",
+    "value": "PAPEL_ADMINISTRADOR"
+   },
+   {
+    "file": "src/schemas/papeisAcesso.ts",
+    "value": "papel"
    },
    {
     "file": "src/services/pushNotificationService.ts",
@@ -130580,12 +131353,40 @@
     "text": "derivado estável: a edge exige `uuid()` e a simulação não pode inventar um"
    },
    {
+    "file": "src/hooks/useAcessoBancarioAuditoria.ts",
+    "text": "* REGRAS DE NEGÓCIO"
+   },
+   {
+    "file": "src/hooks/useAcessoBancarioAuditoria.ts",
+    "text": "• SOMENTE LEITURA: este hook não expõe criar, editar nem excluir. A tabela"
+   },
+   {
+    "file": "src/hooks/useAcessoBancarioAuditoria.ts",
+    "text": "Abertura explícita: abrir a trilha é um acesso auditado, então não pode"
+   },
+   {
     "file": "src/hooks/useActionStateHelper.ts",
     "text": "<input name=\"email\" type=\"email\" required />"
    },
    {
     "file": "src/hooks/useBackGesture.ts",
     "text": "Inicia apenas se o toque for próximo à borda esquerda (UX padrão)"
+   },
+   {
+    "file": "src/hooks/useBackupRunbook.ts",
+    "text": "a tela registra em vez de executar. Já verificação, validação e comunicação"
+   },
+   {
+    "file": "src/hooks/useBackupRunbook.ts",
+    "text": "* REGRAS DE NEGÓCIO do ensaio, em um único lugar e à prova de UI:"
+   },
+   {
+    "file": "src/hooks/useBackupRunbook.ts",
+    "text": "O sistema não executa comando: o passo é apenas atestado."
+   },
+   {
+    "file": "src/hooks/useBackupRunbook.ts",
+    "text": "── Edição do runbook (somente admin) ───────────────────────────────────────"
    },
    {
     "file": "src/hooks/useBeneficios.ts",
@@ -130636,6 +131437,18 @@
     "text": "').order('created_at', { ascending: false }).limit(500);"
    },
    {
+    "file": "src/hooks/useDpUserRoles.ts",
+    "text": "* ISO 8601 ou `null` para papel sem vencimento. */"
+   },
+   {
+    "file": "src/hooks/useDpUserRoles.ts",
+    "text": "evita apenas travar a tela no intervalo entre as duas tabelas. Qualquer"
+   },
+   {
+    "file": "src/hooks/useDpUserRoles.ts",
+    "text": "Papel vencido reativado sem tirar o vencimento voltaria vencido."
+   },
+   {
     "file": "src/hooks/useESocialPendencias.ts",
     "text": "* Contagens de pendências que exigem evento eSocial. Devolve apenas numeros e"
    },
@@ -130650,6 +131463,10 @@
    {
     "file": "src/hooks/useEntradaCardConcluida.ts",
     "text": "Identidade estável: o `MotionCard` não pode receber um handler novo a cada"
+   },
+   {
+    "file": "src/hooks/useEnvironments.ts",
+    "text": "* AMBIENTES (`public.dp_environments`) — RTO/RPO e permissão de CI."
    },
    {
     "file": "src/hooks/useFeriasCursor.ts",
@@ -130684,6 +131501,22 @@
     "text": "Comparar CPF exige o valor real; a RPC recusa quem nao pode gerir RH."
    },
    {
+    "file": "src/hooks/useManutencaoRotinas.ts",
+    "text": "* REGRAS DE NEGÓCIO IMPLEMENTADAS AQUI"
+   },
+   {
+    "file": "src/hooks/useManutencaoRotinas.ts",
+    "text": "* `null` quando a rotina é `void` — a tela não deve escrever \"0 linhas\". */"
+   },
+   {
+    "file": "src/hooks/useMcpConfig.ts",
+    "text": "não tem dono nem prazo."
+   },
+   {
+    "file": "src/hooks/useMcpConfig.ts",
+    "text": "* Colunas das chaves SENSÍVEIS. A ausência de `config_val` aqui é a regra de"
+   },
+   {
     "file": "src/hooks/useMediaQuery.ts",
     "text": "Inicializa valor apenas no mount"
    },
@@ -130700,8 +131533,28 @@
     "text": "transforma aquele erro em afastamento/desligamento e desconto enfileirado."
    },
    {
+    "file": "src/hooks/useMedidasAnalytics.ts",
+    "text": "REINCIDÊNCIA. A regra de negócio é que só medida efetivamente aplicada"
+   },
+   {
+    "file": "src/hooks/useMedidasAnalytics.ts",
+    "text": "só no filtro da consulta): é a regra de negócio, não um detalhe da query."
+   },
+   {
     "file": "src/hooks/useMountEffects.ts",
     "text": "* useOnMount: Hook para efeitos que devem executar apenas no mount"
+   },
+   {
+    "file": "src/hooks/useNineboxHomologacao.ts",
+    "text": "* SOMENTE LEITURA: conceder ou revogar homologação não passa por aqui. Sem"
+   },
+   {
+    "file": "src/hooks/useNineboxHomologacao.ts",
+    "text": "permissão vencida só mudaria de estado no próximo refetch."
+   },
+   {
+    "file": "src/hooks/useObservabilidadeDp.ts",
+    "text": "dado de empresa envolvido, e `authenticated` tem apenas SELECT"
    },
    {
     "file": "src/hooks/usePWA.ts",
@@ -130786,6 +131639,14 @@
    {
     "file": "src/hooks/useTrainingImages.ts",
     "text": "* Invalida apenas as capas da empresa informada. Chamar quando uma geração"
+   },
+   {
+    "file": "src/hooks/useTrilhaAuditoriaUnificada.ts",
+    "text": "║ SOMENTE LEITURA — regra de negócio, não detalhe de implementação         ║"
+   },
+   {
+    "file": "src/hooks/useTrilhaAuditoriaUnificada.ts",
+    "text": "║ Este módulo exporta UMA consulta e os filtros. Não existe, e não pode    ║"
    },
    {
     "file": "src/hooks/useWebhooksAvancados.ts",
@@ -131280,8 +132141,28 @@
     "text": "', { count: 'exact', head: true }).limit(1);"
    },
    {
+    "file": "src/pages/AdminManutencaoObservabilidadePage.tsx",
+    "text": "extraídas; as cinco seções daqui dobrariam o arquivo, contra a regra de"
+   },
+   {
+    "file": "src/pages/AdminManutencaoObservabilidadePage.tsx",
+    "text": "diff mínimo do AGENTS.md §2.4."
+   },
+   {
+    "file": "src/pages/AdminManutencaoObservabilidadePage.tsx",
+    "text": "alcança, e a regra de que a trilha de auditoria não tem caminho de"
+   },
+   {
+    "file": "src/pages/AdminManutencaoObservabilidadePage.tsx",
+    "text": "(c) Trilha unificada de auditoria — somente leitura */}"
+   },
+   {
     "file": "src/pages/AdminSecurityPage.tsx",
     "text": "').order('created_at', { ascending: false }).limit(200);"
+   },
+   {
+    "file": "src/pages/AdministracaoPapeisPage.tsx",
+    "text": "O motivo exato (regra de negócio ou recusa do banco) já foi para a tela"
    },
    {
     "file": "src/pages/AdmissoesPage.tsx",
@@ -131424,12 +132305,24 @@
     "text": "- validação client-side do `integrity_hash` (badge de conformidade)"
    },
    {
+    "file": "src/pages/GovernancaDadosPage.tsx",
+    "text": "retenção, e o prazo do dado é o que está declarado em `dp_data_catalog`."
+   },
+   {
+    "file": "src/pages/GovernancaDadosPage.tsx",
+    "text": "Bloqueio de regra de negócio e falha de banco já foram informados na tela."
+   },
+   {
     "file": "src/pages/HorasExtrasPage.tsx",
     "text": "que tela e teste leiam a MESMA regra."
    },
    {
     "file": "src/pages/LoginPage.tsx",
     "text": "O limite autoritativo é aplicado pelo endpoint de Auth. A antiga RPC"
+   },
+   {
+    "file": "src/pages/MedidasAnalyticsPage.tsx",
+    "text": "Sem permissão de ver nome, o export sai sem o bloco nominal — igual à tela."
    },
    {
     "file": "src/pages/MedidasDisciplinaresPage.tsx",
@@ -131588,6 +132481,58 @@
     "text": "ano, que é nulo como \"a prazo\" e vira contrato por prazo indeterminado."
    },
    {
+    "file": "src/schemas/gatewayMcp.ts",
+    "text": "* PAINEL DO GATEWAY MCP — regras de negócio de `public.dp_mcp_config`, a"
+   },
+   {
+    "file": "src/schemas/gatewayMcp.ts",
+    "text": "║ A REGRA QUE MANDA AQUI: VALOR DE CHAVE SENSÍVEL NÃO CHEGA AO NAVEGADOR   ║"
+   },
+   {
+    "file": "src/schemas/gatewayMcp.ts",
+    "text": "║ Para essas chaves a tela mostra apenas: a chave, \"definido\"/\"não         ║"
+   },
+   {
+    "file": "src/schemas/gatewayMcp.ts",
+    "text": "* Verdadeiro quando o valor desta chave não pode chegar ao navegador. */"
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "text": "* GOVERNANÇA DE DADOS PESSOAIS — regras de negócio do catálogo LGPD"
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "text": "* Retenção em dias: teto de 100 anos, o bastante para prazo trabalhista/previdenciário. */"
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "text": "* Tamanho mínimo da justificativa de redução de retenção — texto curto não é justificativa. */"
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "text": "* Redução de retenção = prazo novo menor que o vigente. Entrada sem prazo"
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "text": "(`null` anterior) não tem o que reduzir; tirar o prazo também não é redução."
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "text": "é o prazo vigente lido do banco — sem ele não há como saber se houve redução."
+   },
+   {
+    "file": "src/schemas/manutencaoObservabilidade.ts",
+    "text": "É exigência de negócio, não enfeite — execução sem confirmação explícita"
+   },
+   {
+    "file": "src/schemas/manutencaoObservabilidade.ts",
+    "text": "folha com CPF na tela. Aqui a regra é outra: dado bancário aparece sempre"
+   },
+   {
+    "file": "src/schemas/manutencaoObservabilidade.ts",
+    "text": "* `habilitado` e dentro do prazo. */"
+   },
+   {
     "file": "src/schemas/medidasIntegracao.ts",
     "text": "* REGRAS DE NEGÓCIO da integração MEDIDA DISCIPLINAR → FOLHA/PONTO → eSOCIAL."
    },
@@ -131598,6 +132543,22 @@
    {
     "file": "src/schemas/medidasIntegracao.ts",
     "text": "* Desconto proporcional enfileirado para a competência. */"
+   },
+   {
+    "file": "src/schemas/papeisAcesso.ts",
+    "text": "* ADMINISTRAÇÃO DE PAPÉIS DO SUBSISTEMA dp_* — regras de negócio puras de"
+   },
+   {
+    "file": "src/schemas/papeisAcesso.ts",
+    "text": "cobrem cada regra sem precisar de banco."
+   },
+   {
+    "file": "src/schemas/papeisAcesso.ts",
+    "text": "* Shape mínimo que as regras usam — qualquer linha de `dp_user_roles` serve. */"
+   },
+   {
+    "file": "src/schemas/papeisAcesso.ts",
+    "text": "papel vencido que ainda conta em tela é permissão fantasma."
    },
    {
     "file": "src/schemas/validate.ts",
@@ -131886,6 +132847,10 @@
    {
     "file": "src/services/edgeFunctionsService.ts",
     "text": "edge é técnica; o usuário não pode ver \"SEGREGATION_OF_DUTIES\" na tela."
+   },
+   {
+    "file": "src/services/edgeFunctionsService.ts",
+    "text": "* `false` para função `void`: a tela não pode exibir \"0 linhas\" nesse caso. */"
    },
    {
     "file": "src/services/edgeFunctionsService.ts",
@@ -132314,6 +133279,10 @@
    {
     "file": "src/services/trainingImages/types.ts",
     "text": "* Nomes dos cursos vinculados (apenas trilhas). */"
+   },
+   {
+    "file": "src/types/medidasAnalytics.ts",
+    "text": "reincidência (regra de negócio: só medida aplicada conta) é apurada em"
    },
    {
     "file": "src/types/pcs.ts",
@@ -133618,6 +134587,10 @@
    {
     "file": "supabase/functions/limpeza/index.ts",
     "text": "Cleanup old rate limit logs (>7 days)"
+   },
+   {
+    "file": "supabase/functions/manutencao-observabilidade/index.ts",
+    "text": "aconteceu no banco) e não pode ser escondida: vai para o log do servidor,"
    },
    {
     "file": "supabase/functions/metabase-embed/index.ts",
@@ -160169,6 +161142,31 @@
     "value": "'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'"
    },
    {
+    "file": "src/hooks/useAuditConfig.ts",
+    "name": "ERRO_TABELA_INEXISTENTE",
+    "value": "'Não existe tabela com esse nome no banco: nada a auditar.'"
+   },
+   {
+    "file": "src/hooks/useBackupRunbook.ts",
+    "name": "RUNBOOK_STALE_MS",
+    "value": "60"
+   },
+   {
+    "file": "src/hooks/useBackupRunbook.ts",
+    "name": "ENTIDADE_RUNBOOK",
+    "value": "'dp_backup_runbook'"
+   },
+   {
+    "file": "src/hooks/useBackupRunbook.ts",
+    "name": "ACAO_ENSAIO",
+    "value": "'SIGN'"
+   },
+   {
+    "file": "src/hooks/useBackupRunbook.ts",
+    "name": "ENSAIO_LIMITE_EVENTOS",
+    "value": "500"
+   },
+   {
     "file": "src/hooks/useBruteForceProtection.ts",
     "name": "LOCAL_MAX_ATTEMPTS",
     "value": "5"
@@ -160176,6 +161174,11 @@
    {
     "file": "src/hooks/useBruteForceProtection.ts",
     "name": "LOCAL_LOCKOUT_MS",
+    "value": "5"
+   },
+   {
+    "file": "src/hooks/useDataCatalog.ts",
+    "name": "PAPEIS_STALE_MS",
     "value": "5"
    },
    {
@@ -160194,14 +161197,49 @@
     "value": "250"
    },
    {
+    "file": "src/hooks/useEnvironments.ts",
+    "name": "AMBIENTES_STALE_MS",
+    "value": "60"
+   },
+   {
     "file": "src/hooks/useExecutiveDashboard.ts",
     "name": "PAGE_SIZE",
     "value": "1000"
    },
    {
+    "file": "src/hooks/useMedidasAnalytics.ts",
+    "name": "STATUS_MEDIDA_APLICADA",
+    "value": "'aplicada'"
+   },
+   {
+    "file": "src/hooks/useMedidasAnalytics.ts",
+    "name": "CASO_ATENCAO_MIN_MEDIDAS",
+    "value": "3"
+   },
+   {
+    "file": "src/hooks/useMedidasAnalytics.ts",
+    "name": "JANELA_PADRAO_MESES",
+    "value": "12"
+   },
+   {
+    "file": "src/hooks/useMedidasAnalytics.ts",
+    "name": "SETOR_SEM",
+    "value": "'Sem setor'"
+   },
+   {
+    "file": "src/hooks/useMedidasAnalytics.ts",
+    "name": "GESTOR_SEM",
+    "value": "'Sem gestor'"
+   },
+   {
     "file": "src/hooks/useNoReferrer.ts",
     "name": "NO_REFERRER_META",
     "value": "'dp-no-referrer'"
+   },
+   {
+    "file": "src/hooks/useObservabilidadeDp.ts",
+    "name": "LIMITE_QUERIES_LENTAS",
+    "value": "50"
    },
    {
     "file": "src/hooks/usePermissions.ts",
@@ -160257,6 +161295,16 @@
     "file": "src/hooks/useToast.ts",
     "name": "TOAST_REMOVE_DELAY",
     "value": "1000000"
+   },
+   {
+    "file": "src/hooks/useTrilhaAuditoriaUnificada.ts",
+    "name": "CHAVE_TRILHA_UNIFICADA",
+    "value": "'trilha-auditoria-unificada'"
+   },
+   {
+    "file": "src/hooks/useTrilhaAuditoriaUnificada.ts",
+    "name": "LIMITE_TRILHA_UNIFICADA",
+    "value": "200"
    },
    {
     "file": "src/hooks/ferias/useGerarComunicadoColetivas.ts",
@@ -160484,6 +161532,16 @@
     "value": "'pendente'"
    },
    {
+    "file": "src/pages/GovernancaDadosPage.tsx",
+    "name": "TODOS",
+    "value": "'__todos__'"
+   },
+   {
+    "file": "src/pages/GovernancaDadosPage.tsx",
+    "name": "SEM_BASE_LEGAL",
+    "value": "'__sem_base__'"
+   },
+   {
     "file": "src/pages/LGPDPage.tsx",
     "name": "PAGE_SIZE",
     "value": "25"
@@ -160569,6 +161627,46 @@
     "value": "90"
    },
    {
+    "file": "src/schemas/governancaDados.ts",
+    "name": "RETENCAO_MAXIMA_DIAS",
+    "value": "36500"
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "name": "JUSTIFICATIVA_MINIMA_CARACTERES",
+    "value": "20"
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "name": "ERRO_BASE_LEGAL_OBRIGATORIA",
+    "value": "'Dado sensível ou crítico exige base legal da LGPD.'"
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "name": "ERRO_RETENCAO_POSITIVA",
+    "value": "'A retenção deve ser maior que zero.'"
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "name": "ERRO_MASCARA_SEM_REGRA",
+    "value": "'Informe a regra de máscara aplicada à coluna.'"
+   },
+   {
+    "file": "src/schemas/manutencaoObservabilidade.ts",
+    "name": "ERRO_EXECUTAR_EXIGE_ADMIN",
+    "value": "'Executar rotina de manutenção exige papel de administrador.'"
+   },
+   {
+    "file": "src/schemas/manutencaoObservabilidade.ts",
+    "name": "VAZIO_ACESSO_BANCARIO_TITULO",
+    "value": "'Nenhum acesso a dado bancário registrado'"
+   },
+   {
+    "file": "src/schemas/manutencaoObservabilidade.ts",
+    "name": "FILTRO_TODOS",
+    "value": "'__todos__'"
+   },
+   {
     "file": "src/schemas/medidasIntegracao.ts",
     "name": "DIAS_SUSPENSAO_MAX",
     "value": "30"
@@ -160582,6 +161680,36 @@
     "file": "src/schemas/medidasIntegracao.ts",
     "name": "MOTIVO_SEM_PAPEL_FOLHA",
     "value": "'Somente RH ou administrador pode reprocessar a integração.'"
+   },
+   {
+    "file": "src/schemas/papeisAcesso.ts",
+    "name": "PAPEL_ESCRITA_CATALOGO_LGPD",
+    "value": "'dpo'"
+   },
+   {
+    "file": "src/schemas/papeisAcesso.ts",
+    "name": "PAPEL_ADMINISTRADOR",
+    "value": "'admin'"
+   },
+   {
+    "file": "src/schemas/papeisAcesso.ts",
+    "name": "ERRO_PAPEL_JA_ATIVO",
+    "value": "'Este usuário já tem esse papel ativo.'"
+   },
+   {
+    "file": "src/schemas/papeisAcesso.ts",
+    "name": "ERRO_PAPEL_JA_REVOGADO",
+    "value": "'Este papel já está revogado.'"
+   },
+   {
+    "file": "src/schemas/papeisAcesso.ts",
+    "name": "ERRO_PAPEL_JA_VIGENTE",
+    "value": "'Este papel já está vigente: não há o que reativar.'"
+   },
+   {
+    "file": "src/schemas/papeisAcesso.ts",
+    "name": "ERRO_USUARIO_OBRIGATORIO",
+    "value": "'Informe o usuário que recebe o papel.'"
    },
    {
     "file": "src/services/assistenteIAService.ts",
@@ -161482,6 +162610,21 @@
     "file": "supabase/functions/limpeza/triagem.ts",
     "name": "SUFIXO_ERRO",
     "value": "'_erro'"
+   },
+   {
+    "file": "supabase/functions/manutencao-observabilidade/index.ts",
+    "name": "ACAO_EXECUCAO",
+    "value": "'EXECUCAO_ROTINA_MANUTENCAO'"
+   },
+   {
+    "file": "supabase/functions/manutencao-observabilidade/index.ts",
+    "name": "ACAO_CONSULTA_BANCARIO",
+    "value": "'CONSULTA_TRILHA_ACESSO_BANCARIO'"
+   },
+   {
+    "file": "supabase/functions/manutencao-observabilidade/index.ts",
+    "name": "LIMITE_LINHAS",
+    "value": "200"
    },
    {
     "file": "supabase/functions/metabase-embed/index.ts",
@@ -167565,6 +168708,36 @@
     "kind": "filtra"
    },
    {
+    "file": "src/hooks/useEnvironments.ts",
+    "field": "status",
+    "value": "ok",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useEnvironments.ts",
+    "field": "status",
+    "value": "indisponivel",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useEnvironments.ts",
+    "field": "status",
+    "value": "indisponivel",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useEnvironments.ts",
+    "field": "status",
+    "value": "ok",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/hooks/useEnvironments.ts",
+    "field": "status",
+    "value": "indisponivel",
+    "kind": "compara"
+   },
+   {
     "file": "src/hooks/useExecutiveDashboard.ts",
     "field": "status",
     "value": "fulfilled",
@@ -167730,6 +168903,30 @@
     "file": "src/hooks/useImportacaoColaboradores.ts",
     "field": "status",
     "value": "parcial",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useMedidasAnalytics.ts",
+    "field": "tipo",
+    "value": "advertencia_verbal",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useMedidasAnalytics.ts",
+    "field": "tipo",
+    "value": "advertencia_escrita",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useMedidasAnalytics.ts",
+    "field": "tipo",
+    "value": "suspensao",
+    "kind": "compara"
+   },
+   {
+    "file": "src/hooks/useMedidasAnalytics.ts",
+    "field": "tipo",
+    "value": "justa_causa",
     "kind": "compara"
    },
    {
@@ -174765,6 +175962,12 @@
     "kind": "compara"
    },
    {
+    "file": "src/schemas/gatewayMcp.ts",
+    "field": "estado",
+    "value": "desconhecido",
+    "kind": "compara"
+   },
+   {
     "file": "src/schemas/medidasIntegracao.ts",
     "field": "tipo",
     "value": "suspensao",
@@ -179927,6 +181130,30 @@
     "body": "queryClient.invalidateQueries({ queryKey: ['admissoes', empresaId] }); // A aba Auditoria da mesma página lê a trilha por OUTRA chave // (['auditoria-admissoes', empresaId]) e o botão \"Nova Admissão\" continua // disponível com ela aberta. Sem invalidar as duas, o RH cria a admissão e // a trilha segue afirmando que nenhum evento foi registrado. queryClient.invalidateQueries({ queryKey: ['auditoria-admissoes', empresaId] });"
    },
    {
+    "file": "src/hooks/useAuditConfig.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "void queryClient.invalidateQueries({ queryKey: CHAVE_AUDIT_CONFIG });"
+   },
+   {
+    "file": "src/hooks/useAuditConfig.ts",
+    "name": "validar",
+    "params": "valores: AuditoriaConfigValores",
+    "body": "if (!podeEscrever) throw new Error(ERRO_SEM_PAPEL_DPO); const parsed = auditoriaConfigSchema.safeParse(valores); if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? 'Valor fora do domínio.'); return parsed.data;"
+   },
+   {
+    "file": "src/hooks/useBackupRunbook.ts",
+    "name": "podeAvancarDeFase",
+    "params": "grupo: GrupoFase, concluidos: ReadonlySet<string>",
+    "body": "return passosObrigatoriosPendentes(grupo, concluidos).length === 0;"
+   },
+   {
+    "file": "src/hooks/useBackupRunbook.ts",
+    "name": "validarMarcacao",
+    "params": "params: MarcarPassoParams, ctx: ContextoMarcacao",
+    "body": "const { passo, ambiente, confirmacaoAmbiente } = params; if (!ctx.empresaId) { return { ok: false, motivo: 'sem-empresa', mensagem: 'Selecione uma empresa antes de registrar o ensaio.' }; } if (!ctx.faseLiberada) { return { ok: false, motivo: 'fase-bloqueada', mensagem: 'Conclua os passos obrigatórios das fases anteriores antes de avançar.', }; } if (ctx.concluidos.has(passo.id)) { return { ok: false, motivo: 'ja-concluido', mensagem: 'Este passo já foi registrado como concluído.' }; } if (passo …"
+   },
+   {
     "file": "src/hooks/useBancoHoras.ts",
     "name": "invalidar",
     "params": "",
@@ -179957,6 +181184,18 @@
     "body": "queryClient.invalidateQueries({ queryKey: ['contratos-assinatura-kpi'] }); queryClient.invalidateQueries({ queryKey: ['contratos-tokens-pendentes'] });"
    },
    {
+    "file": "src/hooks/useDataCatalog.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "void queryClient.invalidateQueries({ queryKey: CHAVE_CATALOGO });"
+   },
+   {
+    "file": "src/hooks/useDpUserRoles.ts",
+    "name": "invalidar",
+    "params": "",
+    "body": "void queryClient.invalidateQueries({ queryKey: CHAVE_PAPEIS_DP });"
+   },
+   {
     "file": "src/hooks/useESocial.ts",
     "name": "invalidate",
     "params": "",
@@ -179985,6 +181224,12 @@
     "name": "invalidar",
     "params": "",
     "body": "queryClient.invalidateQueries({ queryKey: ['jornadas'] });"
+   },
+   {
+    "file": "src/hooks/useMedidasAnalytics.ts",
+    "name": "periodoValido",
+    "params": "inicio: string, fim: string",
+    "body": "if (!inicio || !fim) return false; return inicio <= fim;"
    },
    {
     "file": "src/hooks/useNotificacoes.ts",
@@ -180147,6 +181392,12 @@
     "name": "semearDescontos",
     "params": "semear: Semear",
     "body": "semear( 'adiantamentos_salariais', ATIVOS.slice(0, 6).map((c, i) => ({ id: `adiantamento-${i + 1}`, colaborador_id: c.id, valor_solicitado: brl(c.salario_base * 0.4), data_solicitacao: dia(-12 + i), data_pagamento: i < 4 ? dia(-10 + i) : null, competencia_desconto: competencia(0), status: i < 4 ? 'aprovado' : 'pendente', motivo: 'Adiantamento quinzenal solicitado pelo colaborador (demonstração).', aprovado_por: i < 4 ? RH : null, created_at: instante(-12 + i, '08:20'), updated_at: instante(-9 + …"
+   },
+   {
+    "file": "src/pages/AdministracaoPapeisPage.tsx",
+    "name": "celulaValor",
+    "params": "item: ItemConfigMcp",
+    "body": "if (item.sensivel) { return ( <div className=\"flex flex-wrap items-center gap-2\"> <Badge variant={item.valor_definido ? 'secondary' : 'outline'}> {item.valor_definido ? 'definido' : 'não definido'} </Badge> <span className=\"text-xs text-muted-foreground\"> {item.tamanho_valor === null ? 'tamanho não informado' : `${item.tamanho_valor} caracteres`} </span> <span className=\"text-xs text-muted-foreground\">valor não exibido</span> </div> ); } if (!item.valor_definido) return <span className=\"text-xs …"
    },
    {
     "file": "src/pages/AvaliacaoPage.tsx",
@@ -180335,10 +181586,34 @@
     "body": "return c.status_esocial === 'pendente' && !c.protocolo_esocial && !c.data_envio_esocial;"
    },
    {
+    "file": "src/schemas/gatewayMcp.ts",
+    "name": "valorDe",
+    "params": "chave: string",
+    "body": "const item = itens.find((i) => i.config_key === chave); return item?.config_val?.trim() ?? '';"
+   },
+   {
+    "file": "src/schemas/governancaDados.ts",
+    "name": "aplicarRegrasCatalogo",
+    "params": "valores: ValoresCatalogo, ctx: z.RefinementCtx",
+    "body": "const baseLegalDeclarada = (BASES_LEGAIS_LGPD as readonly string[]).includes(valores.legal_basis); if (SENSIBILIDADES_COM_BASE_LEGAL_OBRIGATORIA.includes(valores.sensitivity) && !baseLegalDeclarada) { ctx.addIssue({ code: 'custom', path: ['legal_basis'], message: ERRO_BASE_LEGAL_OBRIGATORIA }); } if (valores.mascarada && !valores.masking_rule) { ctx.addIssue({ code: 'custom', path: ['masking_rule'], message: ERRO_MASCARA_SEM_REGRA }); }"
+   },
+   {
     "file": "src/schemas/medidasIntegracao.ts",
     "name": "podeIntegrarFolhaPonto",
     "params": "entrada: { medida: MedidaParaIntegracao; isRHOrAdmin: boolean; }",
     "body": "const { medida, isRHOrAdmin } = entrada; if (!TIPOS_COM_INTEGRACAO_FOLHA.includes(medida.tipo)) { return { permitido: false, motivo: 'Advertência não gera afastamento nem desconto em folha.' }; } const guarda = guardaDaMedida(medida); if (guarda) return guarda; if (medida.tipo === 'suspensao' && diasSuspensao(medida) < 1) { return { permitido: false, motivo: 'Informe os dias de suspensão antes de integrar a folha.' }; } if (!isRHOrAdmin) { return { permitido: false, motivo: MOTIVO_SEM_PAPEL_FOLH …"
+   },
+   {
+    "file": "src/schemas/papeisAcesso.ts",
+    "name": "papeisVigentesDoUsuario",
+    "params": "atribuicoes: readonly AtribuicaoPapel[], userId: string, agora: Date",
+    "body": "const papeis = new Set(atribuicoes.filter((a) => a.user_id === userId && papelVigente(a, agora)).map((a) => a.role)); return PAPEIS_DP.filter((papel) => papeis.has(papel));"
+   },
+   {
+    "file": "src/schemas/papeisAcesso.ts",
+    "name": "podeEscreverCatalogoLgpd",
+    "params": "papeis: readonly PapelDp[]",
+    "body": "return papeis.includes(PAPEL_ESCRITA_CATALOGO_LGPD);"
    },
    {
     "file": "src/schemas/validate.ts",
@@ -181635,6 +182910,10 @@
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
+    "file": "src/hooks/useDataCatalog.ts",
+    "line": "const PAPEIS_STALE_MS = 5 * 60 * 1000;"
+   },
+   {
     "file": "src/hooks/useEmpresas.ts",
     "line": "gcTime: 30 * 60 * 1000,"
    },
@@ -181663,6 +182942,14 @@
     "line": "staleTime: 5 * 60 * 1000,"
    },
    {
+    "file": "src/hooks/useMedidasAnalytics.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/useNineboxHomologacao.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
     "file": "src/hooks/useNotificacoes.ts",
     "line": "const dataFimConcessivo = addMonths(parseISO(periodo.data_fim), 12);"
    },
@@ -181673,6 +182960,10 @@
    {
     "file": "src/hooks/useNotificacoes.ts",
     "line": "staleTime: 2 * 60 * 1000,"
+   },
+   {
+    "file": "src/hooks/useObservabilidadeDp.ts",
+    "line": "staleTime: 5 * 60 * 1000,"
    },
    {
     "file": "src/hooks/usePermissions.ts",
@@ -183843,6 +185134,14 @@
    {
     "file": "src/pages/LoginPage.tsx",
     "line": "transition={{ delay: 0.3 + i * 0.1 }}"
+   },
+   {
+    "file": "src/pages/MedidasAnalyticsPage.tsx",
+    "line": "? `hsl(var(--destructive) / ${0.15 + intensidade * 0.65})`"
+   },
+   {
+    "file": "src/pages/MedidasAnalyticsPage.tsx",
+    "line": "transition={{ delay: i * 0.05, duration: 0.3 }}"
    },
    {
     "file": "src/pages/NotificacoesPage.tsx",
@@ -215291,6 +216590,82 @@
     "name": "não mostra sucesso quando a exclusão não afeta nenhuma linha"
    },
    {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "AdminManutencaoObservabilidadePage — observabilidade"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "mostra advisor com severidade e o que fazer"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "o gatilho rls_auto_enable é apresentado pelo efeito, não como botão"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "mostra as consultas lentas com média e cache"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "AdminManutencaoObservabilidadePage — trilha somente leitura"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "oferece filtro por período, ator e tipo de evento"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "não existe caminho de escrita na trilha: nenhum botão de editar, excluir ou salvar na página"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "erro na trilha não é apresentado como ausência de eventos"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "AdminManutencaoObservabilidadePage — trilha de acesso bancário"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "abrir a trilha é ato explícito e avisa que o acesso fica registrado"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "vazio é explicado como estado esperado"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "mostra só o valor mascarado do registro e do IP"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "AdminManutencaoObservabilidadePage — rotinas de manutenção"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "cada rotina diz o que faz e quando rodou por último"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "rotina sem execução manual não finge ter rodado por aqui"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "nada executa ao carregar a página: o expurgo nunca é automático"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "pede confirmação dizendo em texto o que vai acontecer antes de executar"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "depois da execução mostra quantas linhas foram afetadas"
+   },
+   {
+    "file": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+    "name": "sem papel admin o botão fica travado e o motivo aparece escrito"
+   },
+   {
     "file": "src/pages/__tests__/AdminRegimentoInternoPage.test.tsx",
     "name": "AdminRegimentoInternoPage — editar rascunho e arquivar publicado"
    },
@@ -215307,6 +216682,58 @@
     "name": "arquiva o publicado após confirmação"
    },
    {
+    "file": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
+    "name": "AdministracaoPapeisPage"
+   },
+   {
+    "file": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
+    "name": "lista usuários com os papéis vigentes e o histórico de quem concedeu"
+   },
+   {
+    "file": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
+    "name": "avisa que ninguém vê governança quando a tabela de papéis está vazia"
+   },
+   {
+    "file": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
+    "name": "em modo leitura não oferece conceder, revogar nem reativar"
+   },
+   {
+    "file": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
+    "name": "declara a regra de quem concede e quem escreve no catálogo LGPD"
+   },
+   {
+    "file": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
+    "name": "marca o usuário que escreve o catálogo LGPD somente quando tem o papel dpo"
+   },
+   {
+    "file": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
+    "name": "concede papel pelo formulário com usuário, papel e justificativa"
+   },
+   {
+    "file": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
+    "name": "revoga pedindo confirmação e dizendo que a linha fica no histórico"
+   },
+   {
+    "file": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
+    "name": "reativa papel revogado"
+   },
+   {
+    "file": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
+    "name": "mostra erro de leitura em vez de lista vazia"
+   },
+   {
+    "file": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
+    "name": "gateway: chave sensível mostra só definido, tamanho e data — nunca o valor"
+   },
+   {
+    "file": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
+    "name": "gateway: configuração comum aparece com valor, agrupada, com estado declarado da conexão"
+   },
+   {
+    "file": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
+    "name": "gateway: sem papel vigente, explica por que não há configuração visível"
+   },
+   {
     "file": "src/pages/__tests__/AdmissoesConsolidacao.test.tsx",
     "name": "Admissões — onboarding consolidado fora do módulo"
    },
@@ -215317,6 +216744,70 @@
    {
     "file": "src/pages/__tests__/AdmissoesConsolidacao.test.tsx",
     "name": "o cabeçalho leva à Jornada de Onboarding em vez de reproduzir o conteúdo"
+   },
+   {
+    "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+    "name": "AmbientesDrPage — ambientes e RPO"
+   },
+   {
+    "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+    "name": "lista os ambientes com RTO/RPO e o selo de CI"
+   },
+   {
+    "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+    "name": "ambiente com RPO estourado aparece em alerta"
+   },
+   {
+    "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+    "name": "erro de leitura mostra estado de erro, não lista vazia"
+   },
+   {
+    "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+    "name": "sem ambientes mostra estado de vazio"
+   },
+   {
+    "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+    "name": "runbook vazio mostra estado de vazio próprio"
+   },
+   {
+    "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+    "name": "AmbientesDrPage — runbook e ensaio de DR"
+   },
+   {
+    "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+    "name": "agrupa o runbook por fase, em ordem de execução"
+   },
+   {
+    "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+    "name": "fase com passo obrigatório pendente bloqueia a próxima"
+   },
+   {
+    "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+    "name": "marca passo não destrutivo e registra quem marcou na trilha"
+   },
+   {
+    "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+    "name": "passo destrutivo só é registrado depois de digitar o nome do ambiente"
+   },
+   {
+    "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+    "name": "em produção, quem não é admin não marca passo destrutivo"
+   },
+   {
+    "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+    "name": "a edição do runbook só aparece para papel admin"
+   },
+   {
+    "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+    "name": "admin edita o passo do runbook"
+   },
+   {
+    "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+    "name": "AmbientesDrPage — a tela registra, não executa"
+   },
+   {
+    "file": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+    "name": "marcar um passo destrutivo não executa o comando: só grava a auditoria"
    },
    {
     "file": "src/pages/__tests__/BackupPage.test.tsx",
@@ -215739,6 +217230,54 @@
     "name": "exclui feriado da empresa filtrando por empresa_id"
    },
    {
+    "file": "src/pages/__tests__/GovernancaDadosPage.test.tsx",
+    "name": "GovernancaDadosPage"
+   },
+   {
+    "file": "src/pages/__tests__/GovernancaDadosPage.test.tsx",
+    "name": "lista o catálogo e sinaliza a entrada cuja tabela não existe mais"
+   },
+   {
+    "file": "src/pages/__tests__/GovernancaDadosPage.test.tsx",
+    "name": "filtra o catálogo pela busca"
+   },
+   {
+    "file": "src/pages/__tests__/GovernancaDadosPage.test.tsx",
+    "name": "em modo leitura não oferece criar, editar nem excluir"
+   },
+   {
+    "file": "src/pages/__tests__/GovernancaDadosPage.test.tsx",
+    "name": "abre o formulário de edição com os valores da entrada e salva"
+   },
+   {
+    "file": "src/pages/__tests__/GovernancaDadosPage.test.tsx",
+    "name": "entrada de tabela viva não é apagada: oferece desativar a auditoria"
+   },
+   {
+    "file": "src/pages/__tests__/GovernancaDadosPage.test.tsx",
+    "name": "apaga resíduo de catálogo cuja tabela não existe mais"
+   },
+   {
+    "file": "src/pages/__tests__/GovernancaDadosPage.test.tsx",
+    "name": "mostra o estado de erro da leitura em vez de tabela vazia"
+   },
+   {
+    "file": "src/pages/__tests__/GovernancaDadosPage.test.tsx",
+    "name": "mostra o estado vazio quando não há nada catalogado"
+   },
+   {
+    "file": "src/pages/__tests__/GovernancaDadosPage.test.tsx",
+    "name": "mostra o estado de carregando, sem afirmar catálogo vazio"
+   },
+   {
+    "file": "src/pages/__tests__/GovernancaDadosPage.test.tsx",
+    "name": "liga a auditoria de leitura da tabela na aba de política"
+   },
+   {
+    "file": "src/pages/__tests__/GovernancaDadosPage.test.tsx",
+    "name": "mostra a retenção do catálogo na política de auditoria"
+   },
+   {
     "file": "src/pages/__tests__/ImportacaoPage.test.tsx",
     "name": "ImportacaoPage (integração)"
    },
@@ -215825,6 +217364,42 @@
    {
     "file": "src/pages/__tests__/MedidasAbrirDocumento.test.tsx",
     "name": "avisa quando o storage recusa a assinatura"
+   },
+   {
+    "file": "src/pages/__tests__/MedidasAnalyticsPage.test.tsx",
+    "name": "MedidasAnalyticsPage"
+   },
+   {
+    "file": "src/pages/__tests__/MedidasAnalyticsPage.test.tsx",
+    "name": "mostra os totais das medidas aplicadas e o registrado da função do banco"
+   },
+   {
+    "file": "src/pages/__tests__/MedidasAnalyticsPage.test.tsx",
+    "name": "escreve o critério na tela e destaca o colaborador com 3 ou mais medidas"
+   },
+   {
+    "file": "src/pages/__tests__/MedidasAnalyticsPage.test.tsx",
+    "name": "consulta a RPC e a base de aplicadas com empresa e período"
+   },
+   {
+    "file": "src/pages/__tests__/MedidasAnalyticsPage.test.tsx",
+    "name": "recusa período invertido na própria tela"
+   },
+   {
+    "file": "src/pages/__tests__/MedidasAnalyticsPage.test.tsx",
+    "name": "sem papel de RH, gestor ou admin mostra só o agregado, sem nome de colaborador"
+   },
+   {
+    "file": "src/pages/__tests__/MedidasAnalyticsPage.test.tsx",
+    "name": "exporta o que está na tela"
+   },
+   {
+    "file": "src/pages/__tests__/MedidasAnalyticsPage.test.tsx",
+    "name": "não exporta nome de colaborador sem permissão de papel"
+   },
+   {
+    "file": "src/pages/__tests__/MedidasAnalyticsPage.test.tsx",
+    "name": "avisa quando a função do banco recusa o papel, mantendo a apuração das aplicadas"
    },
    {
     "file": "src/pages/__tests__/ObrigacoesFiscaisPage.dctfweb.test.tsx",
@@ -216757,6 +218332,130 @@
    {
     "file": "src/schemas/__tests__/documentos-139.test.ts",
     "name": "admissão: recusa CPF preenchido inválido e aceita CPF vazio"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "catálogo de rotinas de manutenção"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "cobre exatamente as duas rotinas sem porta de entrada"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "marca como expurgo só a rotina que apaga linha"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "toda rotina traz o texto de confirmação dizendo o que vai acontecer"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "não reconhece rotina fora do catálogo"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "a mensagem de admin é a mesma usada pelo hook"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "descreverResultado — quantas linhas foram afetadas"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "informa o número de linhas do expurgo"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "usa singular com uma linha"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "diz que nada se encaixava em vez de "
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "rotina void nunca inventa contagem"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "advisors de segurança"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "ordena por risco, não por nome"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "severidade desconhecida vai para o fim e tem rótulo honesto"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "cada categoria tem uma recomendação em português e nenhuma promete aplicar DDL"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "efeito observável do gatilho rls_auto_enable"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "sem advisor de RLS o efeito é coerente com o gatilho ligado"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "tabela dp_* sem RLS acusa o gatilho"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "máscara da trilha de acesso bancário"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "mascara identificador de registro e IP, guardando só os últimos 4"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "a máscara é incondicional: não existe parâmetro de papel para desligá-la"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "autor fica identificável sem expor o id inteiro"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "linha gravada por rotina do servidor não finge ter autor"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "homologação do Nine Box"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "habilitada e no prazo é vigente"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "habilitada com prazo no passado é vencida, não vigente"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "desabilitada não é vigente nem vencida"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "filtros da trilha unificada"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "lista atores e tipos de evento sem nulo e sem repetição"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "sem filtro devolve tudo"
+   },
+   {
+    "file": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+    "name": "filtra por ator e por tipo de evento ao mesmo tempo"
    },
    {
     "file": "src/schemas/__tests__/periodoExperiencia.test.ts",
@@ -257923,6 +259622,39 @@
      "_asserts"
     ]
    },
+   "dp_telemetria_listar": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "dp_telemetria_purgar": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
+   "admin_list_pii_access": {
+    "args": "",
+    "returns": "?",
+    "lang": "",
+    "src": "src/integrations/supabase/types.ts",
+    "security_definer": false,
+    "search_path": false,
+    "body": "",
+    "raises": [],
+    "tables": []
+   },
    "complete_admission_esocial_event": {
     "args": "",
     "returns": "?",
@@ -261135,6 +262867,10 @@
     "limit": "500"
    },
    {
+    "file": "src/hooks/useEnvironments.ts",
+    "limit": "1"
+   },
+   {
     "file": "src/hooks/useExecutiveDashboard.ts",
     "limit": "1"
    },
@@ -261469,6 +263205,10 @@
    {
     "file": "supabase/functions/limpeza/index.ts",
     "limit": "1"
+   },
+   {
+    "file": "supabase/functions/manutencao-observabilidade/index.ts",
+    "limit": "100"
    },
    {
     "file": "supabase/functions/metricas/index.ts",
@@ -263764,6 +265504,7 @@
      ],
      "justa_causa": [
       "compara:src/components/desligamentos/desligamentosDerivacoes.ts",
+      "compara:src/hooks/useMedidasAnalytics.ts",
       "compara:src/pages/CalculadoraRescisaoPage.tsx",
       "compara:src/pages/MedidasDisciplinaresPage.tsx",
       "compara:src/schemas/medidasIntegracao.ts",
@@ -263818,6 +265559,7 @@
       "compara:src/components/medidas-disciplinares/MedidaFormFields.tsx",
       "compara:src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
       "compara:src/components/medidas-disciplinares/MedidasTable.tsx",
+      "compara:src/hooks/useMedidasAnalytics.ts",
       "compara:src/pages/MedidasDisciplinaresPage.tsx",
       "compara:src/schemas/medidasIntegracao.ts",
       "compara:supabase/functions/gerar-medida-disciplinar-pdf/index.ts",
@@ -263825,12 +265567,14 @@
       "escreve:src/mocks/auditoriaMock.ts"
      ],
      "advertencia_verbal": [
+      "compara:src/hooks/useMedidasAnalytics.ts",
       "compara:src/pages/MedidasDisciplinaresPage.tsx",
       "escreve:src/components/medidas-disciplinares/MedidasGravityScale.tsx",
       "escreve:src/components/medidas-disciplinares/medidaFormConstants.ts",
       "escreve:src/mocks/auditoriaMock.ts"
      ],
      "advertencia_escrita": [
+      "compara:src/hooks/useMedidasAnalytics.ts",
       "compara:src/pages/MedidasDisciplinaresPage.tsx",
       "escreve:src/components/medidas-disciplinares/MedidasGravityScale.tsx"
      ],
@@ -265429,6 +267173,7 @@
       "compara:src/services/dominioAlterdataService.ts",
       "compara:supabase/functions/external-db-bridge/index.ts",
       "escreve:src/components/settings/SystemHealthTab.tsx",
+      "escreve:src/hooks/useEnvironments.ts",
       "escreve:src/pages/AdminDiagnosticoMigracaoPage.tsx",
       "escreve:src/services/dominioAlterdataService.ts",
       "escreve:supabase/functions/external-db-bridge/index.ts"
@@ -265451,6 +267196,12 @@
      ],
      "expirado": [
       "compara:src/hooks/useAssinaturas.ts"
+     ],
+     "indisponivel": [
+      "compara:src/hooks/useEnvironments.ts",
+      "compara:supabase/functions/enviar-relatorio/deliveryStatus.ts",
+      "escreve:src/hooks/useEnvironments.ts",
+      "escreve:supabase/functions/enviar-relatorio/index.ts"
      ],
      "fulfilled": [
       "compara:src/hooks/useExecutiveDashboard.ts",
@@ -265744,10 +267495,6 @@
      "simulado": [
       "escreve:supabase/functions/enviar-esocial/index.ts"
      ],
-     "indisponivel": [
-      "compara:supabase/functions/enviar-relatorio/deliveryStatus.ts",
-      "escreve:supabase/functions/enviar-relatorio/index.ts"
-     ],
      "very_slow": [
       "compara:supabase/functions/external-db-bridge/index.ts"
      ],
@@ -265842,6 +267589,9 @@
      "revisao": [
       "compara:src/components/ponto/centralAuditoria.ts",
       "escreve:src/components/ponto/centralAuditoria.ts"
+     ],
+     "desconhecido": [
+      "compara:src/schemas/gatewayMcp.ts"
      ]
     },
     "etapa": {
@@ -266282,6 +268032,7 @@
    "dpo",
    "gestor",
    "granted",
+   "papel",
    "pendente",
    "rh",
    "role",
@@ -266289,7 +268040,8 @@
    "supabase_admin",
    "super_admin",
    "supervisor",
-   "user"
+   "user",
+   "valores"
   ],
   "role_tables": [
    "controle_acesso",
@@ -273675,6 +275427,11 @@
     ]
    },
    {
+    "table": "ninebox_permissoes_homologacao",
+    "issue": "RLS ligado sem nenhuma política → só service_role acessa",
+    "files": []
+   },
+   {
     "table": "pcs_avaliacoes_cargo",
     "issue": "RLS ligado sem nenhuma política → só service_role acessa",
     "files": [
@@ -273804,10 +275561,14 @@
    "src/components/lgpd/AlertasPiiPanel.tsx",
    "src/components/usuarios/BloqueiosLoginCard.tsx",
    "src/hooks/__tests__/useBruteForceProtection.test.ts",
+   "src/hooks/useAcessoBancarioAuditoria.ts",
    "src/hooks/useBruteForceProtection.ts",
    "src/hooks/useDocumentOCR.ts",
+   "src/hooks/useManutencaoRotinas.ts",
+   "src/hooks/useMcpConfig.ts",
    "src/hooks/usePontoDashboard.ts",
    "src/pages/ContratacaoPage.tsx",
+   "src/schemas/manutencaoObservabilidade.ts",
    "src/services/__tests__/rescisaoService.test.ts",
    "src/services/edgeFunctionsService.ts",
    "src/services/esocialService.ts",
@@ -273879,6 +275640,7 @@
    "supabase/functions/ingest-ponto-rep/index.ts",
    "supabase/functions/integracao/index.ts",
    "supabase/functions/limpeza/index.ts",
+   "supabase/functions/manutencao-observabilidade/index.ts",
    "supabase/functions/metabase-embed/index.ts",
    "supabase/functions/metricas/index.ts",
    "supabase/functions/metrics/index.ts",
@@ -288066,6 +289828,18 @@
    },
    {
     "guard": "AdminRoute",
+    "file": "src/App.tsx"
+   },
+   {
+    "guard": "AdminRoute",
+    "file": "src/App.tsx"
+   },
+   {
+    "guard": "AdminRoute",
+    "file": "src/App.tsx"
+   },
+   {
+    "guard": "AdminRoute",
     "file": "src/components/__tests__/AdminRoute.test.tsx"
    },
    {
@@ -288171,6 +289945,13 @@
     "file": "src/App.tsx"
    },
    {
+    "path": "admin/ambientes-dr",
+    "component": "LazyPage",
+    "guard": "AdminRoute",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
     "path": "admin/diagnostico-migracao",
     "component": "LazyPage",
     "guard": "AdminRoute",
@@ -288179,6 +289960,13 @@
    },
    {
     "path": "admin/idempotencia",
+    "component": "LazyPage",
+    "guard": "AdminRoute",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
+    "path": "admin/manutencao",
     "component": "LazyPage",
     "guard": "AdminRoute",
     "roles": [],
@@ -288263,6 +290051,13 @@
    },
    {
     "path": "admin/telemetria",
+    "component": "LazyPage",
+    "guard": "AdminRoute",
+    "roles": [],
+    "file": "src/App.tsx"
+   },
+   {
+    "path": "administracao-papeis",
     "component": "LazyPage",
     "guard": "AdminRoute",
     "roles": [],
@@ -292385,6 +294180,13 @@
     "where": []
    },
    {
+    "kind": "tabela",
+    "msg": "tabela `dp_mcp_config_safe` usada no código não existe nas migrations/types do repo",
+    "where": [
+     "src/hooks/useMcpConfig.ts"
+    ]
+   },
+   {
     "kind": "rls",
     "msg": "`config_afastamentos`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
     "where": [
@@ -292411,6 +294213,11 @@
     "where": [
      "src/services/contabilidadeService.ts"
     ]
+   },
+   {
+    "kind": "rls",
+    "msg": "`ninebox_permissoes_homologacao`: RLS ligado sem nenhuma política → só service_role acessa",
+    "where": []
    },
    {
     "kind": "rls",
@@ -294321,7 +296128,8 @@
    "`afd_geracoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`ponto_rep_funcionarios.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
    "`feedbacks_360_consolidacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.",
-   "401/481 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …"
+   "401/481 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …",
+   "Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel."
   ]
  },
  "manual": [],
@@ -301892,7 +303700,7 @@
   },
   "src/App.tsx": {
    "path": "src/App.tsx",
-   "lines": 567,
+   "lines": 617,
    "exports": [
     "function App"
    ],
@@ -302291,6 +304099,12 @@
      "roles": []
     },
     {
+     "path": "governanca-dados",
+     "component": "LazyPage",
+     "guard": "",
+     "roles": []
+    },
+    {
      "path": "assistente-ia",
      "component": "LazyPage",
      "guard": "",
@@ -302352,6 +304166,24 @@
     },
     {
      "path": "admin/operacao",
+     "component": "LazyPage",
+     "guard": "AdminRoute",
+     "roles": []
+    },
+    {
+     "path": "admin/ambientes-dr",
+     "component": "LazyPage",
+     "guard": "AdminRoute",
+     "roles": []
+    },
+    {
+     "path": "administracao-papeis",
+     "component": "LazyPage",
+     "guard": "AdminRoute",
+     "roles": []
+    },
+    {
+     "path": "admin/manutencao",
      "component": "LazyPage",
      "guard": "AdminRoute",
      "roles": []
@@ -302483,6 +304315,12 @@
      "roles": []
     },
     {
+     "path": "medidas-disciplinares/analytics",
+     "component": "PermissionRoute",
+     "guard": "",
+     "roles": []
+    },
+    {
      "path": "movimentacoes",
      "component": "LazyPage",
      "guard": "",
@@ -302600,6 +304438,9 @@
    "guards": [
     "ProtectedRoute",
     "ProtectedRoute",
+    "AdminRoute",
+    "AdminRoute",
+    "AdminRoute",
     "AdminRoute",
     "AdminRoute",
     "AdminRoute",
@@ -323198,7 +325039,7 @@
   },
   "src/components/layout/AppSidebar.tsx": {
    "path": "src/components/layout/AppSidebar.tsx",
-   "lines": 834,
+   "lines": 874,
    "exports": [
     "const menuGroups",
     "function AppSidebar"
@@ -335278,6 +337119,29 @@
     }
    ]
   },
+  "src/hooks/useAcessoBancarioAuditoria.ts": {
+   "path": "src/hooks/useAcessoBancarioAuditoria.ts",
+   "lines": 76,
+   "exports": [
+    "const CHAVE_ACESSO_BANCARIO",
+    "function useAcessoBancarioAuditoria"
+   ],
+   "enums": [
+    {
+     "name": "CHAVE_ACESSO_BANCARIO",
+     "values": "'manutencao-observabilidade', 'acesso-bancario'"
+    }
+   ],
+   "rule_comments": [
+    "* REGRAS DE NEGÓCIO",
+    "• SOMENTE LEITURA: este hook não expõe criar, editar nem excluir. A tabela",
+    "Abertura explícita: abrir a trilha é um acesso auditado, então não pode"
+   ],
+   "hooks": [
+    "useAcessoBancarioAuditoria"
+   ],
+   "uses_service_role": true
+  },
   "src/hooks/useActionStateHelper.ts": {
    "path": "src/hooks/useActionStateHelper.ts",
    "lines": 115,
@@ -335537,6 +337401,66 @@
     "useAssinaturas"
    ]
   },
+  "src/hooks/useAuditConfig.ts": {
+   "path": "src/hooks/useAuditConfig.ts",
+   "lines": 132,
+   "exports": [
+    "type ConfigAuditoria",
+    "const CHAVE_AUDIT_CONFIG",
+    "const ERRO_TABELA_INEXISTENTE",
+    "function useAuditConfig"
+   ],
+   "tables": [
+    {
+     "table": "dp_audit_config",
+     "op": "select"
+    },
+    {
+     "table": "dp_audit_config",
+     "op": "insert"
+    },
+    {
+     "table": "dp_audit_config",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "dp_audit_config": [
+     "id"
+    ]
+   },
+   "errors": [
+    "Configuração não encontrada ou sem permissão."
+   ],
+   "enums": [
+    {
+     "name": "CHAVE_AUDIT_CONFIG",
+     "values": "'dp-audit-config'"
+    }
+   ],
+   "params": [
+    {
+     "name": "ERRO_TABELA_INEXISTENTE",
+     "value": "'Não existe tabela com esse nome no banco: nada a auditar.'"
+    }
+   ],
+   "doc": "POLÍTICA DE AUDITORIA POR TABELA — leitura e escrita de `public.dp_audit_config` (LGPD Art. 37 e 39), a outra tabela do subsistema dp_* que existe no canônico com dado real e não tinha porta de entrada. O que cada linha significa está no `COMMENT ON TABLE` do canônico: ela diz o que auditar (leitura …",
+   "hooks": [
+    "useAuditConfig"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "void queryClient.invalidateQueries({ queryKey: CHAVE_AUDIT_CONFIG });"
+    },
+    {
+     "name": "validar",
+     "params": "valores: AuditoriaConfigValores",
+     "body": "if (!podeEscrever) throw new Error(ERRO_SEM_PAPEL_DPO); const parsed = auditoriaConfigSchema.safeParse(valores); if (!parsed.success) throw new Error(parsed.error.issues[0]?.message ?? 'Valor fora do domínio.'); return parsed.data;"
+    }
+   ]
+  },
   "src/hooks/useAuth.ts": {
    "path": "src/hooks/useAuth.ts",
    "lines": 3,
@@ -335553,6 +337477,107 @@
    ],
    "hooks": [
     "useBackGesture"
+   ]
+  },
+  "src/hooks/useBackupRunbook.ts": {
+   "path": "src/hooks/useBackupRunbook.ts",
+   "lines": 396,
+   "exports": [
+    "type PassoRunbook",
+    "const RUNBOOK_STALE_MS",
+    "const ENTIDADE_RUNBOOK",
+    "const ACAO_ENSAIO",
+    "interface FaseRunbook",
+    "const FASES_RUNBOOK",
+    "function faseDoPasso",
+    "interface GrupoFase",
+    "function agruparPorFase",
+    "function passoObrigatorio",
+    "function passosObrigatoriosPendentes",
+    "function podeAvancarDeFase",
+    "function fasesLiberadas",
+    "function useBackupRunbook",
+    "interface MarcacaoPasso",
+    "interface ContextoMarcacao",
+    "interface MarcarPassoParams",
+    "type MotivoRecusa",
+    "type VeredictoMarcacao",
+    "function validarMarcacao",
+    "const ENSAIO_LIMITE_EVENTOS",
+    "interface AutorEnsaio",
+    "function useEnsaioDr",
+    "interface EdicaoPassoRunbook",
+    "function useEditarPassoRunbook"
+   ],
+   "tables": [
+    {
+     "table": "dp_backup_runbook",
+     "op": "select"
+    },
+    {
+     "table": "dp_backup_runbook",
+     "op": "update"
+    }
+   ],
+   "table_cols": {
+    "dp_backup_runbook": [
+     "id"
+    ]
+   },
+   "rpc": [
+    "listar_auditoria",
+    "registrar_auditoria"
+   ],
+   "errors": [
+    "Apenas administradores podem editar o runbook.",
+    "O título do passo não pode ficar vazio."
+   ],
+   "enums": [
+    {
+     "name": "MotivoRecusa",
+     "values": "sem-empresa | fase-bloqueada | ja-concluido | confirmacao-invalida | producao-exige-admin"
+    }
+   ],
+   "params": [
+    {
+     "name": "RUNBOOK_STALE_MS",
+     "value": "60"
+    },
+    {
+     "name": "ENTIDADE_RUNBOOK",
+     "value": "'dp_backup_runbook'"
+    },
+    {
+     "name": "ACAO_ENSAIO",
+     "value": "'SIGN'"
+    },
+    {
+     "name": "ENSAIO_LIMITE_EVENTOS",
+     "value": "500"
+    }
+   ],
+   "rule_comments": [
+    "a tela registra em vez de executar. Já verificação, validação e comunicação",
+    "* REGRAS DE NEGÓCIO do ensaio, em um único lugar e à prova de UI:",
+    "O sistema não executa comando: o passo é apenas atestado.",
+    "── Edição do runbook (somente admin) ───────────────────────────────────────"
+   ],
+   "hooks": [
+    "useBackupRunbook",
+    "useEnsaioDr",
+    "useEditarPassoRunbook"
+   ],
+   "calc_fns": [
+    {
+     "name": "podeAvancarDeFase",
+     "params": "grupo: GrupoFase, concluidos: ReadonlySet<string>",
+     "body": "return passosObrigatoriosPendentes(grupo, concluidos).length === 0;"
+    },
+    {
+     "name": "validarMarcacao",
+     "params": "params: MarcarPassoParams, ctx: ContextoMarcacao",
+     "body": "const { passo, ambiente, confirmacaoAmbiente } = params; if (!ctx.empresaId) { return { ok: false, motivo: 'sem-empresa', mensagem: 'Selecione uma empresa antes de registrar o ensaio.' }; } if (!ctx.faseLiberada) { return { ok: false, motivo: 'fase-bloqueada', mensagem: 'Conclua os passos obrigatórios das fases anteriores antes de avançar.', }; } if (ctx.concluidos.has(passo.id)) { return { ok: false, motivo: 'ja-concluido', mensagem: 'Este passo já foi registrado como concluído.' }; } if (passo …"
+    }
    ]
   },
   "src/hooks/useBancoHoras.ts": {
@@ -336110,6 +338135,81 @@
     "useDataAccessLog"
    ]
   },
+  "src/hooks/useDataCatalog.ts": {
+   "path": "src/hooks/useDataCatalog.ts",
+   "lines": 241,
+   "exports": [
+    "type PapelGovernanca",
+    "type EntradaCatalogo",
+    "interface EntradaCatalogoComEstado",
+    "const CHAVE_CATALOGO",
+    "const ERRO_SEM_PAPEL_DPO",
+    "function usePapeisGovernanca",
+    "function useDataCatalog"
+   ],
+   "tables": [
+    {
+     "table": "dp_user_roles",
+     "op": "select"
+    },
+    {
+     "table": "dp_data_catalog",
+     "op": "select"
+    },
+    {
+     "table": "dp_data_catalog",
+     "op": "ref"
+    },
+    {
+     "table": "dp_data_catalog",
+     "op": "select,update"
+    },
+    {
+     "table": "dp_data_catalog",
+     "op": "delete,select"
+    }
+   ],
+   "table_cols": {
+    "dp_user_roles": [
+     "active",
+     "role",
+     "user_id"
+    ],
+    "dp_data_catalog": [
+     "id"
+    ]
+   },
+   "errors": [
+    "A tabela ${tableName} ainda existe no banco: a entrada não pode ser apagada. Desative a auditoria dessa tabela em ",
+    "Entrada não encontrada ou sem permissão."
+   ],
+   "enums": [
+    {
+     "name": "CHAVE_CATALOGO",
+     "values": "'dp-data-catalog'"
+    }
+   ],
+   "params": [
+    {
+     "name": "PAPEIS_STALE_MS",
+     "value": "5"
+    }
+   ],
+   "hooks": [
+    "usePapeisGovernanca",
+    "useDataCatalog"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "void queryClient.invalidateQueries({ queryKey: CHAVE_CATALOGO });"
+    }
+   ],
+   "temporal": [
+    "const PAPEIS_STALE_MS = 5 * 60 * 1000;"
+   ]
+  },
   "src/hooks/useDebounce.ts": {
    "path": "src/hooks/useDebounce.ts",
    "lines": 18,
@@ -336229,6 +338329,80 @@
    ],
    "pagination": [
     "500"
+   ]
+  },
+  "src/hooks/useDpUserRoles.ts": {
+   "path": "src/hooks/useDpUserRoles.ts",
+   "lines": 336,
+   "exports": [
+    "type AtribuicaoPapelDp",
+    "interface AtribuicaoComEstado",
+    "interface UsuarioComPapeis",
+    "const CHAVE_PAPEIS_DP",
+    "const CHAVE_PAPEIS_LEGADOS",
+    "interface ValoresConcessao",
+    "function useDpUserRoles"
+   ],
+   "tables": [
+    {
+     "table": "dp_user_roles",
+     "op": "select"
+    },
+    {
+     "table": "dp_user_roles",
+     "op": "select,update"
+    },
+    {
+     "table": "dp_user_roles",
+     "op": "insert"
+    },
+    {
+     "table": "dp_user_roles",
+     "op": "select,update"
+    },
+    {
+     "table": "dp_user_roles",
+     "op": "select,update"
+    }
+   ],
+   "table_cols": {
+    "dp_user_roles": [
+     "id"
+    ]
+   },
+   "rpc": [
+    "admin_list_user_roles"
+   ],
+   "errors": [
+    "Papel não encontrado ou sem permissão."
+   ],
+   "enums": [
+    {
+     "name": "CHAVE_PAPEIS_DP",
+     "values": "'dp-user-roles', 'todos'"
+    },
+    {
+     "name": "CHAVE_PAPEIS_LEGADOS",
+     "values": "'user-roles-list'"
+    }
+   ],
+   "role_checks": [
+    "valores"
+   ],
+   "rule_comments": [
+    "* ISO 8601 ou `null` para papel sem vencimento. */",
+    "evita apenas travar a tela no intervalo entre as duas tabelas. Qualquer",
+    "Papel vencido reativado sem tirar o vencimento voltaria vencido."
+   ],
+   "hooks": [
+    "useDpUserRoles"
+   ],
+   "calc_fns": [
+    {
+     "name": "invalidar",
+     "params": "",
+     "body": "void queryClient.invalidateQueries({ queryKey: CHAVE_PAPEIS_DP });"
+    }
    ]
   },
   "src/hooks/useESocial.ts": {
@@ -336404,6 +338578,84 @@
    ],
    "hooks": [
     "useEntradaCardConcluida"
+   ]
+  },
+  "src/hooks/useEnvironments.ts": {
+   "path": "src/hooks/useEnvironments.ts",
+   "lines": 132,
+   "exports": [
+    "type Ambiente",
+    "const STATUS_BACKUP_VALIDO",
+    "const AMBIENTES_STALE_MS",
+    "type LeituraUltimoBackup",
+    "interface SituacaoRpo",
+    "interface AmbienteComRpo",
+    "function avaliarRpo",
+    "function useEnvironments"
+   ],
+   "tables": [
+    {
+     "table": "dp_environments",
+     "op": "select"
+    },
+    {
+     "table": "backup_logs",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "backup_logs": [
+     "started_at",
+     "status"
+    ]
+   },
+   "enums": [
+    {
+     "name": "STATUS_BACKUP_VALIDO",
+     "values": "'success', 'partial'"
+    }
+   ],
+   "params": [
+    {
+     "name": "AMBIENTES_STALE_MS",
+     "value": "60"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "indisponivel",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "indisponivel",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "ok",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "indisponivel",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* AMBIENTES (`public.dp_environments`) — RTO/RPO e permissão de CI."
+   ],
+   "hooks": [
+    "useEnvironments"
+   ],
+   "pagination": [
+    "1"
    ]
   },
   "src/hooks/useExcelExport.ts": {
@@ -337080,6 +339332,72 @@
     "useLocalStorage"
    ]
   },
+  "src/hooks/useManutencaoRotinas.ts": {
+   "path": "src/hooks/useManutencaoRotinas.ts",
+   "lines": 120,
+   "exports": [
+    "const CHAVE_ESTADO_MANUTENCAO",
+    "interface RotinaComEstado",
+    "interface ResultadoExecucao",
+    "function useManutencaoRotinas"
+   ],
+   "errors": [
+    "Rotina de manutenção desconhecida."
+   ],
+   "enums": [
+    {
+     "name": "CHAVE_ESTADO_MANUTENCAO",
+     "values": "'manutencao-observabilidade', 'estado'"
+    }
+   ],
+   "rule_comments": [
+    "* REGRAS DE NEGÓCIO IMPLEMENTADAS AQUI",
+    "* `null` quando a rotina é `void` — a tela não deve escrever \"0 linhas\". */"
+   ],
+   "hooks": [
+    "useManutencaoRotinas"
+   ],
+   "uses_service_role": true
+  },
+  "src/hooks/useMcpConfig.ts": {
+   "path": "src/hooks/useMcpConfig.ts",
+   "lines": 135,
+   "exports": [
+    "const CHAVE_CONFIG_MCP",
+    "const SELECT_SENSIVEL",
+    "const SELECT_COMUM",
+    "function useMcpConfig"
+   ],
+   "tables": [
+    {
+     "table": "dp_mcp_config_safe",
+     "op": "select"
+    },
+    {
+     "table": "dp_mcp_config_safe",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "dp_mcp_config_safe": [
+     "sensivel"
+    ]
+   },
+   "enums": [
+    {
+     "name": "CHAVE_CONFIG_MCP",
+     "values": "'dp-mcp-config'"
+    }
+   ],
+   "rule_comments": [
+    "não tem dono nem prazo.",
+    "* Colunas das chaves SENSÍVEIS. A ausência de `config_val` aqui é a regra de"
+   ],
+   "hooks": [
+    "useMcpConfig"
+   ],
+   "uses_service_role": true
+  },
   "src/hooks/useMediaQuery.ts": {
    "path": "src/hooks/useMediaQuery.ts",
    "lines": 55,
@@ -337127,6 +339445,108 @@
     "useIntegrarFolhaPonto"
    ]
   },
+  "src/hooks/useMedidasAnalytics.ts": {
+   "path": "src/hooks/useMedidasAnalytics.ts",
+   "lines": 314,
+   "exports": [
+    "const STATUS_MEDIDA_APLICADA",
+    "const CASO_ATENCAO_MIN_MEDIDAS",
+    "const JANELA_PADRAO_MESES",
+    "interface MedidaAplicadaLinha",
+    "interface MedidasAnalyticsAplicado",
+    "function janelaPadrao",
+    "function periodoValido",
+    "function mesesDoPeriodo",
+    "function agregarMedidasAplicadas",
+    "interface UseMedidasAnalyticsParams",
+    "function useMedidasAnalytics"
+   ],
+   "tables": [
+    {
+     "table": "colaboradores",
+     "op": "select"
+    },
+    {
+     "table": "medidas_disciplinares",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "colaboradores": [
+     "id",
+     "nome_completo"
+    ],
+    "medidas_disciplinares": [
+     "data_ocorrencia",
+     "empresa_id",
+     "status_workflow"
+    ]
+   },
+   "rpc": [
+    "medidas_analytics_reincidencia"
+   ],
+   "params": [
+    {
+     "name": "STATUS_MEDIDA_APLICADA",
+     "value": "'aplicada'"
+    },
+    {
+     "name": "CASO_ATENCAO_MIN_MEDIDAS",
+     "value": "3"
+    },
+    {
+     "name": "JANELA_PADRAO_MESES",
+     "value": "12"
+    },
+    {
+     "name": "SETOR_SEM",
+     "value": "'Sem setor'"
+    },
+    {
+     "name": "GESTOR_SEM",
+     "value": "'Sem gestor'"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "advertencia_verbal",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "advertencia_escrita",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "suspensao",
+     "kind": "compara"
+    },
+    {
+     "field": "tipo",
+     "value": "justa_causa",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "REINCIDÊNCIA. A regra de negócio é que só medida efetivamente aplicada",
+    "só no filtro da consulta): é a regra de negócio, não um detalhe da query."
+   ],
+   "hooks": [
+    "useMedidasAnalytics"
+   ],
+   "calc_fns": [
+    {
+     "name": "periodoValido",
+     "params": "inicio: string, fim: string",
+     "body": "if (!inicio || !fim) return false; return inicio <= fim;"
+    }
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
+   ]
+  },
   "src/hooks/useMountEffects.ts": {
    "path": "src/hooks/useMountEffects.ts",
    "lines": 29,
@@ -337156,6 +339576,30 @@
    ],
    "hooks": [
     "useNavigationGuard"
+   ]
+  },
+  "src/hooks/useNineboxHomologacao.ts": {
+   "path": "src/hooks/useNineboxHomologacao.ts",
+   "lines": 62,
+   "exports": [
+    "const CHAVE_NINEBOX_HOMOLOGACAO",
+    "function useNineboxHomologacao"
+   ],
+   "enums": [
+    {
+     "name": "CHAVE_NINEBOX_HOMOLOGACAO",
+     "values": "'manutencao-observabilidade', 'ninebox-homologacao'"
+    }
+   ],
+   "rule_comments": [
+    "* SOMENTE LEITURA: conceder ou revogar homologação não passa por aqui. Sem",
+    "permissão vencida só mudaria de estado no próximo refetch."
+   ],
+   "hooks": [
+    "useNineboxHomologacao"
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
    ]
   },
   "src/hooks/useNoReferrer.ts": {
@@ -337422,6 +339866,69 @@
    ],
    "hooks": [
     "useNow"
+   ]
+  },
+  "src/hooks/useObservabilidadeDp.ts": {
+   "path": "src/hooks/useObservabilidadeDp.ts",
+   "lines": 109,
+   "exports": [
+    "const CHAVE_ADVISORS",
+    "const CHAVE_SLOW_QUERIES",
+    "interface LinhaQueryLenta",
+    "const LIMITE_QUERIES_LENTAS",
+    "function useObservabilidadeDp"
+   ],
+   "tables": [
+    {
+     "table": "dp_security_advisors",
+     "op": "select"
+    },
+    {
+     "table": "dp_slow_queries",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "dp_security_advisors": [
+     "category",
+     "fix_sql",
+     "object_name",
+     "severity"
+    ],
+    "dp_slow_queries": [
+     "avg_ms",
+     "cache_hit_pct",
+     "calls",
+     "query_snippet",
+     "rows",
+     "stddev_ms",
+     "total_ms"
+    ]
+   },
+   "enums": [
+    {
+     "name": "CHAVE_ADVISORS",
+     "values": "'dp-security-advisors'"
+    },
+    {
+     "name": "CHAVE_SLOW_QUERIES",
+     "values": "'dp-slow-queries'"
+    }
+   ],
+   "params": [
+    {
+     "name": "LIMITE_QUERIES_LENTAS",
+     "value": "50"
+    }
+   ],
+   "rule_comments": [
+    "dado de empresa envolvido, e `authenticated` tem apenas SELECT"
+   ],
+   "hooks": [
+    "useObservabilidadeDp"
+   ],
+   "temporal": [
+    "staleTime: 5 * 60 * 1000,"
    ]
   },
   "src/hooks/useOrganograma.ts": {
@@ -338691,6 +341198,52 @@
    ],
    "hooks": [
     "useTranslation"
+   ]
+  },
+  "src/hooks/useTrilhaAuditoriaUnificada.ts": {
+   "path": "src/hooks/useTrilhaAuditoriaUnificada.ts",
+   "lines": 126,
+   "exports": [
+    "const CHAVE_TRILHA_UNIFICADA",
+    "const LIMITE_TRILHA_UNIFICADA",
+    "interface LinhaTrilhaComChave",
+    "function useTrilhaAuditoriaUnificada"
+   ],
+   "tables": [
+    {
+     "table": "v_audit_events_unified",
+     "op": "select"
+    }
+   ],
+   "table_cols": {
+    "v_audit_events_unified": [
+     "acao",
+     "created_at",
+     "entidade",
+     "entidade_id",
+     "source_table",
+     "user_id"
+    ]
+   },
+   "errors": [
+    "Período inválido."
+   ],
+   "params": [
+    {
+     "name": "CHAVE_TRILHA_UNIFICADA",
+     "value": "'trilha-auditoria-unificada'"
+    },
+    {
+     "name": "LIMITE_TRILHA_UNIFICADA",
+     "value": "200"
+    }
+   ],
+   "rule_comments": [
+    "║ SOMENTE LEITURA — regra de negócio, não detalhe de implementação         ║",
+    "║ Este módulo exporta UMA consulta e os filtros. Não existe, e não pode    ║"
+   ],
+   "hooks": [
+    "useTrilhaAuditoriaUnificada"
    ]
   },
   "src/hooks/useValeTransporte.ts": {
@@ -347747,6 +350300,32 @@
     "get_idempotency_health"
    ]
   },
+  "src/pages/AdminManutencaoObservabilidadePage.tsx": {
+   "path": "src/pages/AdminManutencaoObservabilidadePage.tsx",
+   "lines": 625,
+   "exports": [
+    "function AdminManutencaoObservabilidadePage"
+   ],
+   "errors": [
+    " className="
+   ],
+   "html_constraints": [
+    {
+     "field": "trilha-de",
+     "rules": "type=date"
+    },
+    {
+     "field": "trilha-ate",
+     "rules": "type=date"
+    }
+   ],
+   "rule_comments": [
+    "extraídas; as cinco seções daqui dobrariam o arquivo, contra a regra de",
+    "diff mínimo do AGENTS.md §2.4.",
+    "alcança, e a regra de que a trilha de auditoria não tem caminho de",
+    "(c) Trilha unificada de auditoria — somente leitura */}"
+   ]
+  },
   "src/pages/AdminOperacaoPage.tsx": {
    "path": "src/pages/AdminOperacaoPage.tsx",
    "lines": 478,
@@ -348012,6 +350591,32 @@
     "500"
    ]
   },
+  "src/pages/AdministracaoPapeisPage.tsx": {
+   "path": "src/pages/AdministracaoPapeisPage.tsx",
+   "lines": 613,
+   "exports": [
+    "function AdministracaoPapeisPage"
+   ],
+   "errors": [
+    ";\nimport { ConfirmDialog } from "
+   ],
+   "html_constraints": [
+    {
+     "field": "idVencimento",
+     "rules": "type=date"
+    }
+   ],
+   "rule_comments": [
+    "O motivo exato (regra de negócio ou recusa do banco) já foi para a tela"
+   ],
+   "calc_fns": [
+    {
+     "name": "celulaValor",
+     "params": "item: ItemConfigMcp",
+     "body": "if (item.sensivel) { return ( <div className=\"flex flex-wrap items-center gap-2\"> <Badge variant={item.valor_definido ? 'secondary' : 'outline'}> {item.valor_definido ? 'definido' : 'não definido'} </Badge> <span className=\"text-xs text-muted-foreground\"> {item.tamanho_valor === null ? 'tamanho não informado' : `${item.tamanho_valor} caracteres`} </span> <span className=\"text-xs text-muted-foreground\">valor não exibido</span> </div> ); } if (!item.valor_definido) return <span className=\"text-xs …"
+    }
+   ]
+  },
   "src/pages/AdmissoesPage.tsx": {
    "path": "src/pages/AdmissoesPage.tsx",
    "lines": 233,
@@ -348087,6 +350692,18 @@
      "value": "ativo",
      "kind": "compara"
     }
+   ]
+  },
+  "src/pages/AmbientesDrPage.tsx": {
+   "path": "src/pages/AmbientesDrPage.tsx",
+   "lines": 577,
+   "exports": [
+    "function AmbientesDrPage"
+   ],
+   "errors": [
+    "\n            className=",
+    " className=",
+    "Escolha o ambiente do ensaio antes de marcar um passo."
    ]
   },
   "src/pages/AssinarContratoPage.tsx": {
@@ -350248,6 +352865,38 @@
     "transition={{ delay: i * 0.05 }}"
    ]
   },
+  "src/pages/GovernancaDadosPage.tsx": {
+   "path": "src/pages/GovernancaDadosPage.tsx",
+   "lines": 946,
+   "exports": [
+    "function GovernancaDadosPage"
+   ],
+   "errors": [
+    "A retenção deve ser informada em dias inteiros.",
+    "A tabela ${tableName} não está na política de auditoria."
+   ],
+   "html_constraints": [
+    {
+     "field": "idRetencao",
+     "rules": "type=number, min=1"
+    }
+   ],
+   "params": [
+    {
+     "name": "TODOS",
+     "value": "'__todos__'"
+    },
+    {
+     "name": "SEM_BASE_LEGAL",
+     "value": "'__sem_base__'"
+    }
+   ],
+   "rule_comments": [
+    "retenção, e o prazo do dado é o que está declarado em `dp_data_catalog`.",
+    "Bloqueio de regra de negócio e falha de banco já foram informados na tela."
+   ],
+   "doc": "GOVERNANÇA DE DADOS PESSOAIS — porta de entrada do catálogo LGPD (`public.dp_data_catalog`) e da política de auditoria (`public.dp_audit_config`). Rota sugerida: `/governanca-dados` (registrada pelo orquestrador)."
+  },
   "src/pages/HoleritesPage.tsx": {
    "path": "src/pages/HoleritesPage.tsx",
    "lines": 290,
@@ -350597,6 +353246,35 @@
    },
    "errors": [
     "Lotação não encontrada ou sem permissão para editar."
+   ]
+  },
+  "src/pages/MedidasAnalyticsPage.tsx": {
+   "path": "src/pages/MedidasAnalyticsPage.tsx",
+   "lines": 620,
+   "exports": [
+    "function MedidasAnalyticsPage"
+   ],
+   "html_constraints": [
+    {
+     "field": "inicio-analytics",
+     "rules": "type=date"
+    },
+    {
+     "field": "fim-analytics",
+     "rules": "type=date"
+    }
+   ],
+   "role_checks": [
+    "admin",
+    "gestor",
+    "rh"
+   ],
+   "rule_comments": [
+    "Sem permissão de ver nome, o export sai sem o bloco nominal — igual à tela."
+   ],
+   "percents": [
+    "? `hsl(var(--destructive) / ${0.15 + intensidade * 0.65})`",
+    "transition={{ delay: i * 0.05, duration: 0.3 }}"
    ]
   },
   "src/pages/MedidasDisciplinaresPage.tsx": {
@@ -353030,6 +355708,40 @@
     "não mostra sucesso quando a exclusão não afeta nenhuma linha"
    ]
   },
+  "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx": {
+   "path": "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+   "lines": 394,
+   "is_test": true,
+   "rule_comments": [
+    "* Regras de negócio provadas pela TELA:",
+    "5. a trilha de auditoria é somente leitura — a tela não tem botão de"
+   ],
+   "cron": [
+    "15 7 * * *",
+    "0 7 * * *"
+   ],
+   "tests": [
+    "AdminManutencaoObservabilidadePage — observabilidade",
+    "mostra advisor com severidade e o que fazer",
+    "o gatilho rls_auto_enable é apresentado pelo efeito, não como botão",
+    "mostra as consultas lentas com média e cache",
+    "AdminManutencaoObservabilidadePage — trilha somente leitura",
+    "oferece filtro por período, ator e tipo de evento",
+    "não existe caminho de escrita na trilha: nenhum botão de editar, excluir ou salvar na página",
+    "erro na trilha não é apresentado como ausência de eventos",
+    "AdminManutencaoObservabilidadePage — trilha de acesso bancário",
+    "abrir a trilha é ato explícito e avisa que o acesso fica registrado",
+    "vazio é explicado como estado esperado",
+    "mostra só o valor mascarado do registro e do IP",
+    "AdminManutencaoObservabilidadePage — rotinas de manutenção",
+    "cada rotina diz o que faz e quando rodou por último",
+    "rotina sem execução manual não finge ter rodado por aqui",
+    "nada executa ao carregar a página: o expurgo nunca é automático",
+    "pede confirmação dizendo em texto o que vai acontecer antes de executar",
+    "depois da execução mostra quantas linhas foram afetadas",
+    "sem papel admin o botão fica travado e o motivo aparece escrito"
+   ]
+  },
   "src/pages/__tests__/AdminRegimentoInternoPage.test.tsx": {
    "path": "src/pages/__tests__/AdminRegimentoInternoPage.test.tsx",
    "lines": 110,
@@ -353041,6 +355753,33 @@
     "arquiva o publicado após confirmação"
    ]
   },
+  "src/pages/__tests__/AdministracaoPapeisPage.test.tsx": {
+   "path": "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
+   "lines": 327,
+   "is_test": true,
+   "calc_fns": [
+    {
+     "name": "papeisPadrao",
+     "params": "extra: Record<string, unknown> = {}",
+     "body": "return { atribuicoes: [ADMIN, RH, AUDITORIA_REVOGADA], usuarios: [ { userId: 'u-admin', papeis: ['admin'], atribuicoes: [ADMIN], papeisLegados: ['admin'], euMesmo: true }, { userId: 'u-rh', papeis: ['rh'], atribuicoes: [RH, AUDITORIA_REVOGADA], papeisLegados: ['rh'], euMesmo: false, }, ], isLoading: false, isError: false, erro: null, erroUsuarios: null, refetch: vi.fn(), tabelaVazia: false, usuarioCorrente: 'u-admin', papeisDoUsuarioCorrente: ['admin'], temPapel: (papel: string) => papel === 'ad …"
+    }
+   ],
+   "tests": [
+    "AdministracaoPapeisPage",
+    "lista usuários com os papéis vigentes e o histórico de quem concedeu",
+    "avisa que ninguém vê governança quando a tabela de papéis está vazia",
+    "em modo leitura não oferece conceder, revogar nem reativar",
+    "declara a regra de quem concede e quem escreve no catálogo LGPD",
+    "marca o usuário que escreve o catálogo LGPD somente quando tem o papel dpo",
+    "concede papel pelo formulário com usuário, papel e justificativa",
+    "revoga pedindo confirmação e dizendo que a linha fica no histórico",
+    "reativa papel revogado",
+    "mostra erro de leitura em vez de lista vazia",
+    "gateway: chave sensível mostra só definido, tamanho e data — nunca o valor",
+    "gateway: configuração comum aparece com valor, agrupada, com estado declarado da conexão",
+    "gateway: sem papel vigente, explica por que não há configuração visível"
+   ]
+  },
   "src/pages/__tests__/AdmissoesConsolidacao.test.tsx": {
    "path": "src/pages/__tests__/AdmissoesConsolidacao.test.tsx",
    "lines": 140,
@@ -353050,6 +355789,38 @@
     "Admissões — onboarding consolidado fora do módulo",
     "não exibe mais a aba ",
     "o cabeçalho leva à Jornada de Onboarding em vez de reproduzir o conteúdo"
+   ]
+  },
+  "src/pages/__tests__/AmbientesDrPage.test.tsx": {
+   "path": "src/pages/__tests__/AmbientesDrPage.test.tsx",
+   "lines": 353,
+   "is_test": true,
+   "errors": [
+    ")).toBeNull();\n  });\n\n  it("
+   ],
+   "params": [
+    {
+     "name": "COMANDO_DESTRUTIVO",
+     "value": "'docker stop dp-restore-test && docker rm dp-restore-test'"
+    }
+   ],
+   "tests": [
+    "AmbientesDrPage — ambientes e RPO",
+    "lista os ambientes com RTO/RPO e o selo de CI",
+    "ambiente com RPO estourado aparece em alerta",
+    "erro de leitura mostra estado de erro, não lista vazia",
+    "sem ambientes mostra estado de vazio",
+    "runbook vazio mostra estado de vazio próprio",
+    "AmbientesDrPage — runbook e ensaio de DR",
+    "agrupa o runbook por fase, em ordem de execução",
+    "fase com passo obrigatório pendente bloqueia a próxima",
+    "marca passo não destrutivo e registra quem marcou na trilha",
+    "passo destrutivo só é registrado depois de digitar o nome do ambiente",
+    "em produção, quem não é admin não marca passo destrutivo",
+    "a edição do runbook só aparece para papel admin",
+    "admin edita o passo do runbook",
+    "AmbientesDrPage — a tela registra, não executa",
+    "marcar um passo destrutivo não executa o comando: só grava a auditoria"
    ]
   },
   "src/pages/__tests__/BackupPage.test.tsx": {
@@ -353318,6 +356089,25 @@
     "exclui feriado da empresa filtrando por empresa_id"
    ]
   },
+  "src/pages/__tests__/GovernancaDadosPage.test.tsx": {
+   "path": "src/pages/__tests__/GovernancaDadosPage.test.tsx",
+   "lines": 304,
+   "is_test": true,
+   "tests": [
+    "GovernancaDadosPage",
+    "lista o catálogo e sinaliza a entrada cuja tabela não existe mais",
+    "filtra o catálogo pela busca",
+    "em modo leitura não oferece criar, editar nem excluir",
+    "abre o formulário de edição com os valores da entrada e salva",
+    "entrada de tabela viva não é apagada: oferece desativar a auditoria",
+    "apaga resíduo de catálogo cuja tabela não existe mais",
+    "mostra o estado de erro da leitura em vez de tabela vazia",
+    "mostra o estado vazio quando não há nada catalogado",
+    "mostra o estado de carregando, sem afirmar catálogo vazio",
+    "liga a auditoria de leitura da tabela na aba de política",
+    "mostra a retenção do catálogo na política de auditoria"
+   ]
+  },
   "src/pages/__tests__/ImportacaoPage.test.tsx": {
    "path": "src/pages/__tests__/ImportacaoPage.test.tsx",
    "lines": 173,
@@ -353366,6 +356156,22 @@
     "Reabrir o documento da medida disciplinar",
     "assina o caminho do storage e abre em nova aba",
     "avisa quando o storage recusa a assinatura"
+   ]
+  },
+  "src/pages/__tests__/MedidasAnalyticsPage.test.tsx": {
+   "path": "src/pages/__tests__/MedidasAnalyticsPage.test.tsx",
+   "lines": 214,
+   "is_test": true,
+   "tests": [
+    "MedidasAnalyticsPage",
+    "mostra os totais das medidas aplicadas e o registrado da função do banco",
+    "escreve o critério na tela e destaca o colaborador com 3 ou mais medidas",
+    "consulta a RPC e a base de aplicadas com empresa e período",
+    "recusa período invertido na própria tela",
+    "sem papel de RH, gestor ou admin mostra só o agregado, sem nome de colaborador",
+    "exporta o que está na tela",
+    "não exporta nome de colaborador sem permissão de papel",
+    "avisa quando a função do banco recusa o papel, mantendo a apuração das aplicadas"
    ]
   },
   "src/pages/__tests__/ObrigacoesFiscaisPage.dctfweb.test.tsx": {
@@ -354379,9 +357185,223 @@
     }
    ]
   },
+  "src/schemas/gatewayMcp.ts": {
+   "path": "src/schemas/gatewayMcp.ts",
+   "lines": 180,
+   "exports": [
+    "const PADROES_CHAVE_SENSIVEL",
+    "function chaveSensivel",
+    "const GRUPOS_CONFIG_MCP",
+    "const GRUPO_OUTROS",
+    "type IdGrupoConfigMcp",
+    "function grupoDaChave",
+    "function rotuloDoGrupo",
+    "interface ItemConfigMcp",
+    "interface GrupoConfigMcp",
+    "function agruparConfigMcp",
+    "type EstadoConexaoGateway",
+    "interface ConexaoGateway",
+    "function estadoConexaoGateway"
+   ],
+   "enums": [
+    {
+     "name": "EstadoConexaoGateway",
+     "values": "ativo | pronto_para_ativar | pendente | desconhecido"
+    },
+    {
+     "name": "PADROES_CHAVE_SENSIVEL",
+     "values": "'token', 'key', 'api_key', 'secret', 'password', 'senha', 'pwd', 'bearer', 'credential', 'credencial', 'url',"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "estado",
+     "value": "desconhecido",
+     "kind": "compara"
+    }
+   ],
+   "rule_comments": [
+    "* PAINEL DO GATEWAY MCP — regras de negócio de `public.dp_mcp_config`, a",
+    "║ A REGRA QUE MANDA AQUI: VALOR DE CHAVE SENSÍVEL NÃO CHEGA AO NAVEGADOR   ║",
+    "║ Para essas chaves a tela mostra apenas: a chave, \"definido\"/\"não         ║",
+    "* Verdadeiro quando o valor desta chave não pode chegar ao navegador. */"
+   ],
+   "calc_fns": [
+    {
+     "name": "valorDe",
+     "params": "chave: string",
+     "body": "const item = itens.find((i) => i.config_key === chave); return item?.config_val?.trim() ?? '';"
+    }
+   ]
+  },
+  "src/schemas/governancaDados.ts": {
+   "path": "src/schemas/governancaDados.ts",
+   "lines": 153,
+   "exports": [
+    "const SENSIBILIDADES_PII",
+    "type SensibilidadePii",
+    "const SENSIBILIDADES_COM_BASE_LEGAL_OBRIGATORIA",
+    "const BASES_LEGAIS_LGPD",
+    "type BaseLegalLgpd",
+    "const TITULARES_DADOS",
+    "type TitularDados",
+    "const JUSTIFICATIVA_MINIMA_CARACTERES",
+    "const ERRO_BASE_LEGAL_OBRIGATORIA",
+    "const ERRO_RETENCAO_POSITIVA",
+    "const ERRO_MASCARA_SEM_REGRA",
+    "const ERRO_JUSTIFICATIVA_REDUCAO",
+    "const ERRO_POLITICA_AUDITORIA_VAZIA",
+    "function tabelaExisteNoBanco",
+    "function exigeJustificativaDeRetencao",
+    "const catalogoEntradaSchema",
+    "type CatalogoEntradaValores",
+    "const catalogoEdicaoSchema",
+    "type CatalogoEdicaoValores",
+    "const auditoriaConfigSchema",
+    "type AuditoriaConfigValores"
+   ],
+   "zod": [
+    {
+     "name": "catalogoEntradaSchema",
+     "kind": "object",
+     "body": "camposCatalogo",
+     "refines": [],
+     "chain": [
+      "superRefine"
+     ]
+    },
+    {
+     "name": "catalogoEdicaoSchema",
+     "kind": "object",
+     "body": "{ ...camposCatalogo, retention_days_anterior: z.number().int().nullable(), justificativa: z.string().trim().max(1000, 'Justificativa longa demais'), }",
+     "refines": [],
+     "chain": [
+      "superRefine"
+     ]
+    },
+    {
+     "name": "auditoriaConfigSchema",
+     "kind": "object",
+     "body": "{ table_name: z.string().trim().min(1, 'Tabela obrigatória').max(120, 'Nome de tabela longo demais'), audit_reads: z.boolean(), audit_writes: z.boolean(), audit_ddl: z.boolean(), enabled: z.boolean(), notes: z.string().trim().max(1000, 'Observação longa demais').nullable(), }",
+     "refines": [],
+     "chain": [
+      "superRefine"
+     ]
+    }
+   ],
+   "enums": [
+    {
+     "name": "SENSIBILIDADES_PII",
+     "values": "'publico', 'interno', 'confidencial', 'sensivel', 'critico'"
+    },
+    {
+     "name": "BASES_LEGAIS_LGPD",
+     "values": "'consentimento', 'cumprimento_obrigacao_legal', 'execucao_contrato', 'exercicio_direitos', 'protecao_vida', 'tutela_saude', 'legitimo_interesse', 'protecao_credito',"
+    },
+    {
+     "name": "TITULARES_DADOS",
+     "values": "'colaborador', 'candidato', 'dependente', 'terceiro'"
+    }
+   ],
+   "params": [
+    {
+     "name": "RETENCAO_MAXIMA_DIAS",
+     "value": "36500"
+    },
+    {
+     "name": "JUSTIFICATIVA_MINIMA_CARACTERES",
+     "value": "20"
+    },
+    {
+     "name": "ERRO_BASE_LEGAL_OBRIGATORIA",
+     "value": "'Dado sensível ou crítico exige base legal da LGPD.'"
+    },
+    {
+     "name": "ERRO_RETENCAO_POSITIVA",
+     "value": "'A retenção deve ser maior que zero.'"
+    },
+    {
+     "name": "ERRO_MASCARA_SEM_REGRA",
+     "value": "'Informe a regra de máscara aplicada à coluna.'"
+    }
+   ],
+   "rule_comments": [
+    "* GOVERNANÇA DE DADOS PESSOAIS — regras de negócio do catálogo LGPD",
+    "* Retenção em dias: teto de 100 anos, o bastante para prazo trabalhista/previdenciário. */",
+    "* Tamanho mínimo da justificativa de redução de retenção — texto curto não é justificativa. */",
+    "* Redução de retenção = prazo novo menor que o vigente. Entrada sem prazo",
+    "(`null` anterior) não tem o que reduzir; tirar o prazo também não é redução.",
+    "é o prazo vigente lido do banco — sem ele não há como saber se houve redução."
+   ],
+   "doc": "GOVERNANÇA DE DADOS PESSOAIS — regras de negócio do catálogo LGPD (`public.dp_data_catalog`) e da política de auditoria (`public.dp_audit_config`). As duas tabelas existem no canônico com dado real desde o replay das órfãs (`supabase/migrations/20260912141000_versiona_orfas_dp_tabelas_views.sql`) e …",
+   "calc_fns": [
+    {
+     "name": "aplicarRegrasCatalogo",
+     "params": "valores: ValoresCatalogo, ctx: z.RefinementCtx",
+     "body": "const baseLegalDeclarada = (BASES_LEGAIS_LGPD as readonly string[]).includes(valores.legal_basis); if (SENSIBILIDADES_COM_BASE_LEGAL_OBRIGATORIA.includes(valores.sensitivity) && !baseLegalDeclarada) { ctx.addIssue({ code: 'custom', path: ['legal_basis'], message: ERRO_BASE_LEGAL_OBRIGATORIA }); } if (valores.mascarada && !valores.masking_rule) { ctx.addIssue({ code: 'custom', path: ['masking_rule'], message: ERRO_MASCARA_SEM_REGRA }); }"
+    }
+   ]
+  },
   "src/schemas/index.ts": {
    "path": "src/schemas/index.ts",
    "lines": 18
+  },
+  "src/schemas/manutencaoObservabilidade.ts": {
+   "path": "src/schemas/manutencaoObservabilidade.ts",
+   "lines": 263,
+   "exports": [
+    "type IdRotinaManutencao",
+    "interface DefinicaoRotina",
+    "const ROTINAS_MANUTENCAO",
+    "function rotinaPorId",
+    "const ERRO_EXECUTAR_EXIGE_ADMIN",
+    "function descreverResultado",
+    "interface LinhaAdvisor",
+    "function ordemSeveridade",
+    "function rotuloSeveridade",
+    "function recomendacaoAdvisor",
+    "function ordenarAdvisors",
+    "function efeitoRlsAutoEnable",
+    "interface LinhaAcessoBancario",
+    "interface LinhaAcessoBancarioMascarada",
+    "function mascararLinhaAcessoBancario",
+    "const VAZIO_ACESSO_BANCARIO_TITULO",
+    "const VAZIO_ACESSO_BANCARIO_DESCRICAO",
+    "interface LinhaNineboxHomologacao",
+    "interface LinhaNineboxComEstado",
+    "function estadoNinebox",
+    "interface LinhaTrilhaUnificada",
+    "const FILTRO_TODOS",
+    "function tiposDeEvento",
+    "function atoresDaTrilha",
+    "function filtrarTrilha"
+   ],
+   "enums": [
+    {
+     "name": "IdRotinaManutencao",
+     "values": "purgar_ferias_reconciliacao_logs_antigos | cleanup_ciencia_rate_limits"
+    }
+   ],
+   "params": [
+    {
+     "name": "ERRO_EXECUTAR_EXIGE_ADMIN",
+     "value": "'Executar rotina de manutenção exige papel de administrador.'"
+    },
+    {
+     "name": "VAZIO_ACESSO_BANCARIO_TITULO",
+     "value": "'Nenhum acesso a dado bancário registrado'"
+    },
+    {
+     "name": "FILTRO_TODOS",
+     "value": "'__todos__'"
+    }
+   ],
+   "rule_comments": [
+    "É exigência de negócio, não enfeite — execução sem confirmação explícita",
+    "folha com CPF na tela. Aqui a regra é outra: dado bancário aparece sempre",
+    "* `habilitado` e dentro do prazo. */"
+   ],
+   "uses_service_role": true
   },
   "src/schemas/medidasIntegracao.ts": {
    "path": "src/schemas/medidasIntegracao.ts",
@@ -354481,6 +357501,88 @@
      "name": "podeIntegrarFolhaPonto",
      "params": "entrada: { medida: MedidaParaIntegracao; isRHOrAdmin: boolean; }",
      "body": "const { medida, isRHOrAdmin } = entrada; if (!TIPOS_COM_INTEGRACAO_FOLHA.includes(medida.tipo)) { return { permitido: false, motivo: 'Advertência não gera afastamento nem desconto em folha.' }; } const guarda = guardaDaMedida(medida); if (guarda) return guarda; if (medida.tipo === 'suspensao' && diasSuspensao(medida) < 1) { return { permitido: false, motivo: 'Informe os dias de suspensão antes de integrar a folha.' }; } if (!isRHOrAdmin) { return { permitido: false, motivo: MOTIVO_SEM_PAPEL_FOLH …"
+    }
+   ]
+  },
+  "src/schemas/papeisAcesso.ts": {
+   "path": "src/schemas/papeisAcesso.ts",
+   "lines": 165,
+   "exports": [
+    "type PapelDp",
+    "const PAPEIS_DP",
+    "const PAPEL_LABEL",
+    "const PAPEL_DESCRICAO",
+    "const PAPEL_ESCRITA_CATALOGO_LGPD",
+    "const PAPEL_ADMINISTRADOR",
+    "const ERRO_CONCEDER_EXIGE_ADMIN",
+    "const ERRO_REVOGAR_EXIGE_ADMIN",
+    "const ERRO_REVOGAR_PROPRIO_ADMIN",
+    "const ERRO_ULTIMO_ADMIN",
+    "const ERRO_PAPEL_JA_ATIVO",
+    "const ERRO_PAPEL_JA_REVOGADO",
+    "const ERRO_PAPEL_JA_VIGENTE",
+    "const ERRO_USUARIO_OBRIGATORIO",
+    "interface AtribuicaoPapel",
+    "function papelVigente",
+    "function administradoresVigentes",
+    "function papeisVigentesDoUsuario",
+    "function podeEscreverCatalogoLgpd",
+    "function motivoBloqueioRevogacao",
+    "function motivoBloqueioConcessao",
+    "function notaDeHistorico"
+   ],
+   "enums": [
+    {
+     "name": "PAPEIS_DP",
+     "values": "'colaborador', 'gestor', 'rh', 'auditoria', 'admin', 'dpo',"
+    }
+   ],
+   "params": [
+    {
+     "name": "PAPEL_ESCRITA_CATALOGO_LGPD",
+     "value": "'dpo'"
+    },
+    {
+     "name": "PAPEL_ADMINISTRADOR",
+     "value": "'admin'"
+    },
+    {
+     "name": "ERRO_PAPEL_JA_ATIVO",
+     "value": "'Este usuário já tem esse papel ativo.'"
+    },
+    {
+     "name": "ERRO_PAPEL_JA_REVOGADO",
+     "value": "'Este papel já está revogado.'"
+    },
+    {
+     "name": "ERRO_PAPEL_JA_VIGENTE",
+     "value": "'Este papel já está vigente: não há o que reativar.'"
+    },
+    {
+     "name": "ERRO_USUARIO_OBRIGATORIO",
+     "value": "'Informe o usuário que recebe o papel.'"
+    }
+   ],
+   "role_checks": [
+    "PAPEL_ADMINISTRADOR",
+    "papel"
+   ],
+   "rule_comments": [
+    "* ADMINISTRAÇÃO DE PAPÉIS DO SUBSISTEMA dp_* — regras de negócio puras de",
+    "cobrem cada regra sem precisar de banco.",
+    "* Shape mínimo que as regras usam — qualquer linha de `dp_user_roles` serve. */",
+    "papel vencido que ainda conta em tela é permissão fantasma."
+   ],
+   "calc_fns": [
+    {
+     "name": "papeisVigentesDoUsuario",
+     "params": "atribuicoes: readonly AtribuicaoPapel[], userId: string, agora: Date",
+     "body": "const papeis = new Set(atribuicoes.filter((a) => a.user_id === userId && papelVigente(a, agora)).map((a) => a.role)); return PAPEIS_DP.filter((papel) => papeis.has(papel));"
+    },
+    {
+     "name": "podeEscreverCatalogoLgpd",
+     "params": "papeis: readonly PapelDp[]",
+     "body": "return papeis.includes(PAPEL_ESCRITA_CATALOGO_LGPD);"
     }
    ]
   },
@@ -354780,6 +357882,44 @@
     "colaborador: recusa PIS preenchido com dígito errado",
     "colaborador: PIS em branco continua aceito",
     "admissão: recusa CPF preenchido inválido e aceita CPF vazio"
+   ]
+  },
+  "src/schemas/__tests__/manutencaoObservabilidade.test.ts": {
+   "path": "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+   "lines": 210,
+   "is_test": true,
+   "tests": [
+    "catálogo de rotinas de manutenção",
+    "cobre exatamente as duas rotinas sem porta de entrada",
+    "marca como expurgo só a rotina que apaga linha",
+    "toda rotina traz o texto de confirmação dizendo o que vai acontecer",
+    "não reconhece rotina fora do catálogo",
+    "a mensagem de admin é a mesma usada pelo hook",
+    "descreverResultado — quantas linhas foram afetadas",
+    "informa o número de linhas do expurgo",
+    "usa singular com uma linha",
+    "diz que nada se encaixava em vez de ",
+    "rotina void nunca inventa contagem",
+    "advisors de segurança",
+    "ordena por risco, não por nome",
+    "severidade desconhecida vai para o fim e tem rótulo honesto",
+    "cada categoria tem uma recomendação em português e nenhuma promete aplicar DDL",
+    "efeito observável do gatilho rls_auto_enable",
+    "sem advisor de RLS o efeito é coerente com o gatilho ligado",
+    "tabela dp_* sem RLS acusa o gatilho",
+    "máscara da trilha de acesso bancário",
+    "mascara identificador de registro e IP, guardando só os últimos 4",
+    "a máscara é incondicional: não existe parâmetro de papel para desligá-la",
+    "autor fica identificável sem expor o id inteiro",
+    "linha gravada por rotina do servidor não finge ter autor",
+    "homologação do Nine Box",
+    "habilitada e no prazo é vigente",
+    "habilitada com prazo no passado é vencida, não vigente",
+    "desabilitada não é vigente nem vencida",
+    "filtros da trilha unificada",
+    "lista atores e tipos de evento sem nulo e sem repetição",
+    "sem filtro devolve tudo",
+    "filtra por ator e por tipo de evento ao mesmo tempo"
    ]
   },
   "src/schemas/__tests__/periodoExperiencia.test.ts": {
@@ -358530,7 +361670,7 @@
   },
   "src/services/edgeFunctionsService.ts": {
    "path": "src/services/edgeFunctionsService.ts",
-   "lines": 702,
+   "lines": 788,
    "exports": [
     "class EdgeFunctionInvokeError",
     "function isDefinitiveIdempotencyFailure",
@@ -358544,6 +361684,12 @@
     "type AlertaPii",
     "type BloqueioLogin",
     "type PerfilConvidavel",
+    "type UltimaExecucaoRotina",
+    "type EstadoRotinaManutencao",
+    "type EstadoManutencao",
+    "type ResultadoRotinaManutencao",
+    "type LinhaAcessoBancarioEdge",
+    "type LinhaNineboxEdge",
     "const edgeFunctionsService"
    ],
    "errors": [
@@ -358583,6 +361729,7 @@
     "não pode contar como falha no circuit breaker compartilhado. 408/429 seguem contando.",
     "* Somente dígitos (11 = CPF, 14 = CNPJ) — a edge recusa máscara. */",
     "edge é técnica; o usuário não pode ver \"SEGREGATION_OF_DUTIES\" na tela.",
+    "* `false` para função `void`: a tela não pode exibir \"0 linhas\" nesse caso. */",
     "nunca manda parcela nem valor total, só o principal, a taxa e o prazo.",
     "Chave por CLIQUE: um novo processamento deliberado deve reapurar (novas",
     "* Verifica rate limit */",
@@ -367532,6 +370679,22 @@
     "interface Empresa"
    ],
    "doc": "V25: Types Index - Active exports only"
+  },
+  "src/types/medidasAnalytics.ts": {
+   "path": "src/types/medidasAnalytics.ts",
+   "lines": 85,
+   "exports": [
+    "interface MedidasAnalyticsPeriodo",
+    "interface MedidasAnalyticsResumo",
+    "interface MedidasAnalyticsColaborador",
+    "interface MedidasAnalyticsSetor",
+    "interface MedidasAnalyticsGestor",
+    "interface MedidasAnalyticsHeatmapCelula",
+    "interface MedidasAnalyticsReincidencia"
+   ],
+   "rule_comments": [
+    "reincidência (regra de negócio: só medida aplicada conta) é apurada em"
+   ]
   },
   "src/types/medidasDisciplinares.ts": {
    "path": "src/types/medidasDisciplinares.ts",
@@ -379079,6 +382242,105 @@
    ],
    "doc": "Etapa 195 do QA (ER-15): a rotina de limpeza lia só `data` nos cinco DELETE. Delete recusado devolve `error` com `data` nulo, que o código traduzia como \"nada havia para limpar\" — a rotina podia falhar há meses relatando sucesso. A limpeza precisa tentar TODAS as tabelas mesmo quando uma falha, entã …"
   },
+  "supabase/functions/manutencao-observabilidade/index.ts": {
+   "path": "supabase/functions/manutencao-observabilidade/index.ts",
+   "lines": 358,
+   "tables": [
+    {
+     "table": "auditoria",
+     "op": "select"
+    },
+    {
+     "table": "auditoria_acesso_bancario",
+     "op": "select"
+    },
+    {
+     "table": "ninebox_permissoes_homologacao",
+     "op": "select"
+    },
+    {
+     "table": "auditoria_acesso_bancario",
+     "op": "select"
+    },
+    {
+     "table": "auditoria",
+     "op": "ref"
+    },
+    {
+     "table": "ninebox_permissoes_homologacao",
+     "op": "select"
+    },
+    {
+     "table": "auditoria",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "auditoria": [
+     "acao",
+     "created_at",
+     "dados_novos",
+     "entidade_id",
+     "usuario_id"
+    ],
+    "auditoria_acesso_bancario": [
+     "action",
+     "campos",
+     "created_at",
+     "id",
+     "ip_address",
+     "record_id",
+     "table_name",
+     "user_id"
+    ],
+    "ninebox_permissoes_homologacao": [
+     "criado_em",
+     "expira_em",
+     "habilitado",
+     "user_id"
+    ]
+   },
+   "rpc": [
+    "cleanup_ciencia_rate_limits",
+    "get_cron_jobs_health",
+    "purgar_ferias_reconciliacao_logs_antigos"
+   ],
+   "env": [
+    "SUPABASE_ANON_KEY",
+    "SUPABASE_SERVICE_ROLE_KEY",
+    "SUPABASE_URL"
+   ],
+   "zod": [
+    {
+     "name": "CorpoSchema",
+     "kind": "discriminatedUnion",
+     "body": "'acao', [ z.object({ acao: z.literal('estado') }).strict(), z.object({ acao: z.literal('acesso_bancario'), limite: z.number().int().min(1).max(LIMITE_LINHAS).optional() }).strict(), z.object({ acao: z.literal('ninebox_homologacao') }).strict(), z.object({ acao: z.literal('executar_rotina'), rotina: z.enum(ROTINAS) }).strict(), ]",
+     "refines": [],
+     "chain": []
+    }
+   ],
+   "params": [
+    {
+     "name": "ACAO_EXECUCAO",
+     "value": "'EXECUCAO_ROTINA_MANUTENCAO'"
+    },
+    {
+     "name": "ACAO_CONSULTA_BANCARIO",
+     "value": "'CONSULTA_TRILHA_ACESSO_BANCARIO'"
+    },
+    {
+     "name": "LIMITE_LINHAS",
+     "value": "200"
+    }
+   ],
+   "rule_comments": [
+    "aconteceu no banco) e não pode ser escondida: vai para o log do servidor,"
+   ],
+   "pagination": [
+    "100"
+   ],
+   "uses_service_role": true
+  },
   "supabase/functions/metabase-embed/contract_test.ts": {
    "path": "supabase/functions/metabase-embed/contract_test.ts",
    "lines": 35
@@ -388749,10 +392011,52 @@
   }
  },
  "git": {
-  "sha": "339bef8c07bb03cff46fcc1de734f121cb948f56",
+  "sha": "efe3700ee9dcfbbfe62252dfd4036e4eb7f29d01",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "efe3700",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(admin): resgata 5 telas administrativas orfas e a edge manutencao-observabilidade (#1331)",
+    "files": [
+     "scripts/.types-drift-baseline.json",
+     "src/App.tsx",
+     "src/components/layout/AppSidebar.tsx",
+     "src/hooks/useAcessoBancarioAuditoria.ts",
+     "src/hooks/useAuditConfig.ts",
+     "src/hooks/useBackupRunbook.ts",
+     "src/hooks/useDataCatalog.ts",
+     "src/hooks/useDpUserRoles.ts",
+     "src/hooks/useEnvironments.ts",
+     "src/hooks/useManutencaoRotinas.ts",
+     "src/hooks/useMcpConfig.ts",
+     "src/hooks/useMedidasAnalytics.ts",
+     "src/hooks/useNineboxHomologacao.ts",
+     "src/hooks/useObservabilidadeDp.ts",
+     "src/hooks/useTrilhaAuditoriaUnificada.ts",
+     "src/integrations/supabase/types.ts",
+     "src/pages/AdminManutencaoObservabilidadePage.tsx",
+     "src/pages/AdministracaoPapeisPage.tsx",
+     "src/pages/AmbientesDrPage.tsx",
+     "src/pages/GovernancaDadosPage.tsx",
+     "src/pages/MedidasAnalyticsPage.tsx",
+     "src/pages/__tests__/AdminManutencaoObservabilidadePage.test.tsx",
+     "src/pages/__tests__/AdministracaoPapeisPage.test.tsx",
+     "src/pages/__tests__/AmbientesDrPage.test.tsx",
+     "src/pages/__tests__/GovernancaDadosPage.test.tsx",
+     "src/pages/__tests__/MedidasAnalyticsPage.test.tsx",
+     "src/schemas/__tests__/manutencaoObservabilidade.test.ts",
+     "src/schemas/gatewayMcp.ts",
+     "src/schemas/governancaDados.ts",
+     "src/schemas/manutencaoObservabilidade.ts",
+     "src/schemas/papeisAcesso.ts",
+     "src/services/edgeFunctionsService.ts",
+     "src/types/medidasAnalytics.ts",
+     "supabase/functions/manutencao-observabilidade/index.ts"
+    ]
+   },
    {
     "sha": "339bef8",
     "date": "2026-12-09",
@@ -389103,34 +392407,27 @@
     "files": [
      "deno.lock"
     ]
-   },
-   {
-    "sha": "626bbe5",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "docs(env): documenta os nomes das variaveis de servidor das Edge Functions (etapa 210) (#1261)",
-    "files": [
-     ".env.example",
-     "docs/agentes/arquitetura.md",
-     "docs/qa/05-PROGRESSO.md"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    13
+    12
+   ],
+   [
+    "scripts/.types-drift-baseline.json",
+    3
+   ],
+   [
+    "src/integrations/supabase/types.ts",
+    3
    ],
    [
     "package.json",
     3
    ],
    [
-    "scripts/.types-drift-baseline.json",
-    2
-   ],
-   [
-    "src/integrations/supabase/types.ts",
+    "src/services/edgeFunctionsService.ts",
     2
    ],
    [
@@ -389154,47 +392451,43 @@
     2
    ],
    [
-    "scripts/audit-migrations-ledger.mjs",
+    "src/App.tsx",
     1
    ],
    [
-    "scripts/audit-migrations-ledger.test.mjs",
+    "src/components/layout/AppSidebar.tsx",
     1
    ],
    [
-    "scripts/automation.config.json",
+    "src/hooks/useAcessoBancarioAuditoria.ts",
     1
    ],
    [
-    "scripts/audit-types-drift.mjs",
+    "src/hooks/useAuditConfig.ts",
     1
    ],
    [
-    "src/test/securityHeadersParity.test.ts",
+    "src/hooks/useBackupRunbook.ts",
     1
    ],
    [
-    "vercel.json",
+    "src/hooks/useDataCatalog.ts",
     1
    ],
    [
-    "src/components/__tests__/InlineTabs.test.tsx",
+    "src/hooks/useDpUserRoles.ts",
     1
    ],
    [
-    "supabase/migrations/20260509181501_4a2d0f1d-ae8b-44db-a4cf-1979dd0f353a.sql",
+    "src/hooks/useEnvironments.ts",
     1
    ],
    [
-    "src/components/__tests__/ColaboradorTable.test.tsx",
+    "src/hooks/useManutencaoRotinas.ts",
     1
    ],
    [
-    "src/components/colaboradores/ColaboradorTable.tsx",
-    1
-   ],
-   [
-    "src/pages/ColaboradoresPage.tsx",
+    "src/hooks/useMcpConfig.ts",
     1
    ]
   ]

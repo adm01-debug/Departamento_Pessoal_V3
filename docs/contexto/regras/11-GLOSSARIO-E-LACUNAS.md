@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `339bef8c07` · branch `main` · 2026-12-09 20:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `efe3700ee9` · branch `main` · 2026-12-09 21:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -59,7 +59,7 @@
 | `automacao_logs` | _(sem COMMENT ON TABLE — significado não documentado)_ | 7 colunas | migration |
 | `avaliacoes` | _(sem COMMENT ON TABLE — significado não documentado)_ | 16 colunas | migration |
 | `backup_logs` |      \|\| quote_literal( | 13 colunas | migration |
-| `banco_horas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
+| `banco_horas` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
 | `banco_horas_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 9 colunas | migration |
 | `batidas_ponto` | _(sem COMMENT ON TABLE — significado não documentado)_ | 38 colunas | migration |
 | `beneficiarios_plano` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
@@ -307,7 +307,7 @@
 | `password_policies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `password_reset_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| … +489 linhas — lista completa em `context.json` | | | |
+| … +508 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 
@@ -435,10 +435,12 @@
 | status | valor `encrypt_arquivo` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/upload-certificado/index.ts` |
 | coluna | coluna `metadata` usada no código não existe no schema de `colaboradores` |  |
 | coluna | coluna `empresa_id` usada no código não existe no schema de `bitrix24_config` |  |
+| tabela | tabela `dp_mcp_config_safe` usada no código não existe nas migrations/types do repo | `src/hooks/useMcpConfig.ts` |
 | rls | `config_afastamentos`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/services/tabelas/rhService.ts` |
 | rls | `config_alertas_indicadores`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/settings/InlineTabs.tsx` |
 | rls | `configuracoes`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/settings/ConfiguracoesGeraisTab.tsx` |
 | rls | `lancamentos_contabeis`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/services/contabilidadeService.ts` |
+| rls | `ninebox_permissoes_homologacao`: RLS ligado sem nenhuma política → só service_role acessa |  |
 | rls | `pcs_avaliacoes_cargo`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
 | rls | `pcs_fatores`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
 | rls | `pcs_grades`: RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
@@ -645,9 +647,7 @@
 | segurança | função `sst_regimento_notificar_pendentes` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sst_regimento_pendentes_lista` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `sst_regimento_publicar` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `sugerir_proxima_medida` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `trg_audit_status_change` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +50 linhas — lista completa em `context.json` | | |
+| … +52 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 
@@ -765,6 +765,7 @@
 - `ponto_rep_funcionarios.situacao` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - `feedbacks_360_consolidacoes.status` é uma coluna de status sem enum/CHECK — os valores válidos e as transições permitidas não estão no banco.
 - 401/481 tabelas sem `COMMENT ON TABLE` — o significado de negócio não está no schema: `auth.custom_oauth_providers`, `auth.oauth_authorizations`, `auth.oauth_clients`, `auth.oauth_consents`, `auth.one_time_tokens`, `auth.webauthn_challenges`, `auth.webauthn_credentials`, `despesas`, `medidas_disciplinares`, `desligamentos`, `ferias`, `ferias_reconciliacao_logs` …
+- Há tabelas usadas no código sem migration no repo — o schema real pode ter sido alterado pelo painel.
 
 ## Regras manuais presentes
 

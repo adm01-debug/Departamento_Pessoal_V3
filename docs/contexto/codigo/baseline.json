@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "339bef8c07bb03cff46fcc1de734f121cb948f56",
+  "commit": "efe3700ee9dcfbbfe62252dfd4036e4eb7f29d01",
   "branch": "main",
-  "data_commit": "2026-12-09T17:51:41-03:00",
+  "data_commit": "2026-12-09T18:13:42-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "efe3700",
+    "data": "2026-12-09",
+    "assunto": "feat(admin): resgata 5 telas administrativas orfas e a edge manutencao-observabilidade (#1331)"
+   },
    {
     "sha": "339bef8",
     "data": "2026-12-09",
@@ -126,18 +131,13 @@
     "sha": "6392e6e",
     "data": "2026-12-09",
     "assunto": "fix(folha): motores respeitam os flags de incidência da rubrica (etapas 129-131) (#1307)"
-   },
-   {
-    "sha": "7c6fd1d",
-    "data": "2026-12-09",
-    "assunto": "fix(ingest-ponto-rep): vincula em catálogo paginado (etapa 243) (#1306)"
    }
   ],
-  "arquivos_mudados_7d": 1521,
+  "arquivos_mudados_7d": 1550,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 480
+    "mudancas": 478
    },
    {
     "pasta": "src/services/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 105
+    "mudancas": 103
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -172,12 +172,12 @@
     "mudancas": 87
    },
    {
-    "pasta": "src/components/treinamentos",
-    "mudancas": 77
+    "pasta": "src/pages/__tests__",
+    "mudancas": 78
    },
    {
-    "pasta": "src/pages/__tests__",
-    "mudancas": 73
+    "pasta": "src/components/treinamentos",
+    "mudancas": 77
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "src/components/layout",
-    "mudancas": 52
+    "mudancas": 53
    },
    {
     "pasta": "src/components/dashboard",
@@ -219,7 +219,11 @@
    },
    {
     "arquivo": "src/pages/PontoPage.tsx",
-    "mudancas": 13
+    "mudancas": 12
+   },
+   {
+    "arquivo": "src/services/edgeFunctionsService.ts",
+    "mudancas": 12
    },
    {
     "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
@@ -227,10 +231,6 @@
    },
    {
     "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 11
    },
    {
@@ -258,23 +258,15 @@
     "mudancas": 9
    },
    {
-    "arquivo": "src/components/ponto/PontoClockRegister.tsx",
-    "mudancas": 8
-   },
-   {
     "arquivo": "src/pages/LGPDPage.tsx",
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/__tests__/PontoClockRegister.test.tsx",
+    "arquivo": "src/components/ponto/PontoClockRegister.tsx",
     "mudancas": 7
    },
    {
     "arquivo": "src/pages/DashboardPage.tsx",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "src/pages/PontoKioskPage.tsx",
     "mudancas": 7
    },
    {
@@ -296,6 +288,14 @@
    {
     "arquivo": "supabase/functions/processar-ponto/index.ts",
     "mudancas": 7
+   },
+   {
+    "arquivo": ".env.example",
+    "mudancas": 6
+   },
+   {
+    "arquivo": "inventario/estado/rotas.json",
+    "mudancas": 6
    }
   ],
   "autores_30d": [
@@ -314,21 +314,21 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5061,
-  "arquivos_codigo": 2918,
-  "linhas_codigo": 563816,
-  "rotas": 118,
+  "arquivos_total": 5090,
+  "arquivos_codigo": 2947,
+  "linhas_codigo": 573008,
+  "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
-  "itens_menu": 105,
+  "itens_menu": 110,
   "modulos": 97,
-  "componentes": 761,
-  "hooks": 145,
-  "edge_functions": 73,
-  "tabelas": 441,
+  "componentes": 766,
+  "hooks": 157,
+  "edge_functions": 74,
+  "tabelas": 447,
   "migrations": 1381,
   "cron_jobs": 43,
-  "testes": 1115,
+  "testes": 1121,
   "workflows": 21,
   "scripts": 300,
   "docs_md": 444
@@ -1292,7 +1292,7 @@
   },
   "src/App.tsx": {
    "arquivos": 1,
-   "linhas": 567
+   "linhas": 617
   },
   "src/assets": {
    "arquivos": 1,
@@ -1304,7 +1304,7 @@
   },
   "src/components": {
    "arquivos": 1309,
-   "linhas": 252829
+   "linhas": 252869
   },
   "src/constants": {
    "arquivos": 7,
@@ -1319,12 +1319,12 @@
    "linhas": 176
   },
   "src/hooks": {
-   "arquivos": 237,
-   "linhas": 27579
+   "arquivos": 249,
+   "linhas": 29758
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 27711
+   "linhas": 28161
   },
   "src/lib": {
    "arquivos": 43,
@@ -1339,20 +1339,20 @@
    "linhas": 15242
   },
   "src/pages": {
-   "arquivos": 173,
-   "linhas": 59067
+   "arquivos": 183,
+   "linhas": 64040
   },
   "src/providers": {
    "arquivos": 6,
    "linhas": 152
   },
   "src/schemas": {
-   "arquivos": 39,
-   "linhas": 9570
+   "arquivos": 44,
+   "linhas": 10541
   },
   "src/services": {
    "arquivos": 238,
-   "linhas": 49859
+   "linhas": 49945
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1367,8 +1367,8 @@
    "linhas": 449
   },
   "src/types": {
-   "arquivos": 14,
-   "linhas": 1023
+   "arquivos": 15,
+   "linhas": 1108
   },
   "src/utils": {
    "arquivos": 95,
@@ -1383,8 +1383,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 304,
-   "linhas": 38016
+   "arquivos": 305,
+   "linhas": 38374
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1418,7 +1418,7 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 26229
+   "linhas": 26679
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
@@ -1522,8 +1522,8 @@
   "console_log": 713,
   "ts_ignore": 1,
   "eslint_disable": 4,
-  "todos": 34,
-  "arquivos_acima_500_linhas": 157
+  "todos": 35,
+  "arquivos_acima_500_linhas": 162
  },
  "todos": [
   {
@@ -1707,6 +1707,12 @@
    "texto": "(Tabela 24)',"
   },
   {
+   "arquivo": "src/schemas/papeisAcesso.ts",
+   "linha": 4,
+   "tipo": "TODO",
+   "texto": "o subsistema dp_*."
+  },
+  {
    "arquivo": "src/services/__tests__/contratacaoService.xss.test.ts",
    "linha": 7,
    "tipo": "TODO",
@@ -1766,7 +1772,12 @@
    "vaga_entrevistas",
    "vaga_etapas"
   ],
-  "tabelas_usadas_sem_definicao": [],
+  "tabelas_usadas_sem_definicao": [
+   "dp_mcp_config_safe",
+   "dp_security_advisors",
+   "dp_slow_queries",
+   "v_audit_events_unified"
+  ],
   "tabelas_com_drift_migration_vs_types": [
    "admissao_tokens",
    "admissoes",
@@ -1780,6 +1791,7 @@
    "auth_gov_br_sessions",
    "automacao_logs",
    "backup_logs",
+   "banco_horas",
    "beneficios",
    "blocked_ips",
    "cargos",
@@ -1853,10 +1865,13 @@
   ],
   "rpcs_sem_definicao": [
    "aplicar_medida_folha_ponto",
+   "cleanup_ciencia_rate_limits",
    "complete_admission_esocial_event",
    "drenar_fila_limpeza_lgpd",
    "enfileirar_esocial_medida_disciplinar",
-   "fail_admission_esocial_event"
+   "fail_admission_esocial_event",
+   "medidas_analytics_reincidencia",
+   "purgar_ferias_reconciliacao_logs_antigos"
   ],
   "componentes_orfaos": [
    "src/components/admissoes/ChipFiltroAuditoria.tsx",

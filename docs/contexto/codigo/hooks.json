@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 145,
+ "total": 157,
  "hooks": [
   {
    "arquivo": "scripts/ai-context/cenarios.mjs",
@@ -892,6 +892,29 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useAcessoBancarioAuditoria.ts",
+   "hooks_exportados": [
+    "useAcessoBancarioAuditoria"
+   ],
+   "linhas": 76,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useQuery",
+    "useState"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/AdminManutencaoObservabilidadePage.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useActionStateHelper.ts",
    "hooks_exportados": [
     "useActionState",
@@ -1092,6 +1115,32 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useAuditConfig.ts",
+   "hooks_exportados": [
+    "useAuditConfig"
+   ],
+   "linhas": 132,
+   "dominio": "hooks",
+   "tabelas": [
+    "dp_audit_config"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMutation",
+    "usePapeisGovernanca",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/GovernancaDadosPage.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useAuth.ts",
    "hooks_exportados": [
     "useAuth"
@@ -1103,7 +1152,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 25,
+   "usado_por": 36,
    "usado_por_arquivos": [
     "src/components/AdminRoute.tsx",
     "src/components/MfaGate.tsx",
@@ -1119,17 +1168,22 @@
     "src/components/recrutamento/RegistrarEventoHistorico.tsx",
     "src/components/turnos/TurnosConteudo.tsx",
     "src/hooks/index.ts",
+    "src/hooks/useAcessoBancarioAuditoria.ts",
     "src/hooks/useAssinaturas.ts",
+    "src/hooks/useAuditConfig.ts",
+    "src/hooks/useDataCatalog.ts",
+    "src/hooks/useDpUserRoles.ts",
     "src/hooks/useHorasExtras.ts",
+    "src/hooks/useManutencaoRotinas.ts",
+    "src/hooks/useMcpConfig.ts",
+    "src/hooks/useNineboxHomologacao.ts",
+    "src/hooks/useObservabilidadeDp.ts",
     "src/hooks/usePcs.ts",
     "src/hooks/usePermissions.ts",
+    "src/hooks/useTrilhaAuditoriaUnificada.ts",
     "src/pages/AdminAsoWorkflowPage.tsx",
-    "src/pages/AvaliacaoPage.tsx",
-    "src/pages/CalculadoraRescisaoPage.tsx",
-    "src/pages/ColaboradoresPage.tsx",
-    "src/pages/ConfiguracoesPage.tsx",
-    "src/pages/FeriasProgramacaoPage.tsx",
-    "src/pages/PremiacoesPage.tsx"
+    "src/pages/AmbientesDrPage.tsx",
+    "src/pages/AvaliacaoPage.tsx"
    ],
    "coberto_por_testes": 2
   },
@@ -1154,6 +1208,36 @@
     "src/components/layout/MainLayout.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useBackupRunbook.ts",
+   "hooks_exportados": [
+    "useBackupRunbook",
+    "useEditarPassoRunbook",
+    "useEnsaioDr"
+   ],
+   "linhas": 396,
+   "dominio": "hooks",
+   "tabelas": [
+    "dp_backup_runbook"
+   ],
+   "rpcs": [
+    "listar_auditoria",
+    "registrar_auditoria"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMemo",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/AmbientesDrPage.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useBancoHoras.ts",
@@ -1739,6 +1823,35 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useDataCatalog.ts",
+   "hooks_exportados": [
+    "useDataCatalog",
+    "usePapeisGovernanca"
+   ],
+   "linhas": 241,
+   "dominio": "hooks",
+   "tabelas": [
+    "dp_data_catalog",
+    "dp_user_roles"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMemo",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/hooks/useAuditConfig.ts",
+    "src/pages/GovernancaDadosPage.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useDebounce.ts",
    "hooks_exportados": [
     "useDebounce"
@@ -1885,6 +1998,36 @@
    "coberto_por_testes": 2
   },
   {
+   "arquivo": "src/hooks/useDpUserRoles.ts",
+   "hooks_exportados": [
+    "useDpUserRoles"
+   ],
+   "linhas": 336,
+   "dominio": "hooks",
+   "tabelas": [
+    "dp_user_roles"
+   ],
+   "rpcs": [
+    "admin_list_user_roles"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useMemo",
+    "useMutation",
+    "useNow",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/AdministracaoPapeisPage.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useEmpresas.ts",
    "hooks_exportados": [
     "useEmpresaStore",
@@ -1909,7 +2052,7 @@
     "useQueryClient"
    ],
    "canais_realtime": [],
-   "usado_por": 143,
+   "usado_por": 145,
    "usado_por_arquivos": [
     "src/components/admissoes/AdmissoesKanban.tsx",
     "src/components/admissoes/DetalhesAdmissaoDialog.tsx",
@@ -1997,6 +2140,30 @@
    "coberto_por_testes": 0
   },
   {
+   "arquivo": "src/hooks/useEnvironments.ts",
+   "hooks_exportados": [
+    "useEnvironments"
+   ],
+   "linhas": 132,
+   "dominio": "hooks",
+   "tabelas": [
+    "backup_logs",
+    "dp_environments"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 2,
+   "usado_por_arquivos": [
+    "src/hooks/useBackupRunbook.ts",
+    "src/pages/AmbientesDrPage.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useESocial.ts",
    "hooks_exportados": [
     "useESocial"
@@ -2059,12 +2226,13 @@
     "useCallback"
    ],
    "canais_realtime": [],
-   "usado_por": 5,
+   "usado_por": 6,
    "usado_por_arquivos": [
     "src/hooks/index.ts",
     "src/pages/AuditoriaPage.tsx",
     "src/pages/ColaboradoresPage.tsx",
     "src/pages/FolhaPage.tsx",
+    "src/pages/MedidasAnalyticsPage.tsx",
     "src/pages/RelatoriosPage.tsx"
    ],
    "coberto_por_testes": 1
@@ -2559,6 +2727,54 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useManutencaoRotinas.ts",
+   "hooks_exportados": [
+    "useManutencaoRotinas"
+   ],
+   "linhas": 120,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useMutation",
+    "useQuery",
+    "useQueryClient"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/AdminManutencaoObservabilidadePage.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
+   "arquivo": "src/hooks/useMcpConfig.ts",
+   "hooks_exportados": [
+    "useMcpConfig"
+   ],
+   "linhas": 135,
+   "dominio": "hooks",
+   "tabelas": [
+    "dp_mcp_config_safe"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMemo",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/AdministracaoPapeisPage.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useMediaQuery.ts",
    "hooks_exportados": [
     "useBreakpoint",
@@ -2612,6 +2828,32 @@
    "coberto_por_testes": 1
   },
   {
+   "arquivo": "src/hooks/useMedidasAnalytics.ts",
+   "hooks_exportados": [
+    "useMedidasAnalytics"
+   ],
+   "linhas": 314,
+   "dominio": "hooks",
+   "tabelas": [
+    "colaboradores",
+    "medidas_disciplinares"
+   ],
+   "rpcs": [
+    "medidas_analytics_reincidencia"
+   ],
+   "edges": [],
+   "hooks_internos": [
+    "useMemo",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/MedidasAnalyticsPage.tsx"
+   ],
+   "coberto_por_testes": 0
+  },
+  {
    "arquivo": "src/hooks/useMountEffects.ts",
    "hooks_exportados": [
     "useOnMount"
@@ -2659,6 +2901,29 @@
     "src/hooks/index.ts"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useNineboxHomologacao.ts",
+   "hooks_exportados": [
+    "useNineboxHomologacao"
+   ],
+   "linhas": 62,
+   "dominio": "hooks",
+   "tabelas": [],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMemo",
+    "useNow",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/AdminManutencaoObservabilidadePage.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useNoReferrer.ts",
@@ -2781,13 +3046,40 @@
     "useState"
    ],
    "canais_realtime": [],
-   "usado_por": 3,
+   "usado_por": 5,
    "usado_por_arquivos": [
     "src/hooks/index.ts",
+    "src/hooks/useDpUserRoles.ts",
+    "src/hooks/useNineboxHomologacao.ts",
     "src/pages/LGPDPage.tsx",
     "src/pages/WorkflowsPage.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useObservabilidadeDp.ts",
+   "hooks_exportados": [
+    "useObservabilidadeDp"
+   ],
+   "linhas": 109,
+   "dominio": "hooks",
+   "tabelas": [
+    "dp_security_advisors",
+    "dp_slow_queries"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useMemo",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/AdminManutencaoObservabilidadePage.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useOrganograma.ts",
@@ -3728,6 +4020,31 @@
     "src/components/i18n/LanguageSelector.tsx"
    ],
    "coberto_por_testes": 1
+  },
+  {
+   "arquivo": "src/hooks/useTrilhaAuditoriaUnificada.ts",
+   "hooks_exportados": [
+    "useTrilhaAuditoriaUnificada"
+   ],
+   "linhas": 126,
+   "dominio": "hooks",
+   "tabelas": [
+    "v_audit_events_unified"
+   ],
+   "rpcs": [],
+   "edges": [],
+   "hooks_internos": [
+    "useAuth",
+    "useCallback",
+    "useMemo",
+    "useQuery"
+   ],
+   "canais_realtime": [],
+   "usado_por": 1,
+   "usado_por_arquivos": [
+    "src/pages/AdminManutencaoObservabilidadePage.tsx"
+   ],
+   "coberto_por_testes": 0
   },
   {
    "arquivo": "src/hooks/useValeTransporte.ts",

@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2607)",
+   "TypeScript (2636)",
    "SQL (1458)",
    "Markdown (444)",
    "JavaScript (304)",
@@ -2352,7 +2352,11 @@
   "papeis_no_codigo": [
    {
     "papel": "dialog",
-    "ocorrencias": 65
+    "ocorrencias": 67
+   },
+   {
+    "papel": "rh",
+    "ocorrencias": 36
    },
    {
     "papel": "tablist",
@@ -2360,19 +2364,15 @@
    },
    {
     "papel": "alert",
-    "ocorrencias": 32
-   },
-   {
-    "papel": "rh",
-    "ocorrencias": 32
+    "ocorrencias": 34
    },
    {
     "papel": "status",
-    "ocorrencias": 28
+    "ocorrencias": 30
    },
    {
     "papel": "admin",
-    "ocorrencias": 22
+    "ocorrencias": 25
    },
    {
     "papel": "user",
@@ -2380,7 +2380,7 @@
    },
    {
     "papel": "gestor",
-    "ocorrencias": 17
+    "ocorrencias": 18
    },
    {
     "papel": "combobox",
@@ -2399,6 +2399,10 @@
     "ocorrencias": 10
    },
    {
+    "papel": "alertdialog",
+    "ocorrencias": 8
+   },
+   {
     "papel": "row",
     "ocorrencias": 8
    },
@@ -2413,10 +2417,6 @@
    {
     "papel": "option",
     "ocorrencias": 6
-   },
-   {
-    "papel": "alertdialog",
-    "ocorrencias": 5
    },
    {
     "papel": "switch",
@@ -2463,6 +2463,10 @@
     "ocorrencias": 2
    },
    {
+    "papel": "auditoria",
+    "ocorrencias": 2
+   },
+   {
     "papel": "checkbox",
     "ocorrencias": 2
    },
@@ -2504,6 +2508,10 @@
    },
    {
     "papel": "coordenador",
+    "ocorrencias": 1
+   },
+   {
+    "papel": "dpo",
     "ocorrencias": 1
    },
    {
@@ -2585,7 +2593,7 @@
    "src/components/ProtectedRoute.tsx",
    "src/components/RouteErrorBoundary.tsx"
   ],
-  "rotas_protegidas": 111,
+  "rotas_protegidas": 116,
   "rotas_publicas": [
    "/assinar-contrato/:token",
    "/ciencia-medida/:token",

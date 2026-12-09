@@ -1,11 +1,11 @@
 # 10 · ACESSO E SEGURANÇA — quem pode o quê
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `339bef8c07` · branch `main` · 2026-12-09 20:54 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `efe3700ee9` · branch `main` · 2026-12-09 21:17 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Perfis / roles identificados
 
-`admin`, `assistant`, `auditoria`, `colaborador`, `coordenador`, `dpo`, `gestor`, `granted`, `pendente`, `rh`, `role`, `service_role`, `supabase_admin`, `super_admin`, `supervisor`, `user`
+`admin`, `assistant`, `auditoria`, `colaborador`, `coordenador`, `dpo`, `gestor`, `granted`, `papel`, `pendente`, `rh`, `role`, `service_role`, `supabase_admin`, `super_admin`, `supervisor`, `user`, `valores`
 
 - Tabelas de perfil/permissão: `controle_acesso`, `dp_user_roles`, `permissao_perfis`, `permissao_recursos`, `permissions`, `role_permissions`, `user_roles`, `ninebox_permissoes_homologacao`
 - Colunas de perfil: `auth.users.role` (character varying(255)), `dp_user_roles.role` ("public"."dp_user_role" NOT NULL), `permissao_perfis.is_admin` (boolean DEFAULT false), `permissions.role` ("public"."app_role" NOT NULL), `role_permissions.role` ("text" NOT NULL), `user_roles.role` (public.app_role NOT NULL DEFAULT 'user')
@@ -320,7 +320,7 @@
 
 > `—` com RLS ligado = ninguém além de service_role. `sem RLS` = qualquer chave anon lê/escreve tudo.
 
-## Onde o RLS é IGNORADO (service_role) — 401 arquivo(s)
+## Onde o RLS é IGNORADO (service_role) — 406 arquivo(s)
 
 - `docs/auditoria/sql-preservado/20260820000000_p0_fix_auditoria_rpc.sql`
 - `docs/auditoria/sql-preservado/FIX_APLICAR_REGISTRAR_AUDITORIA.sql`
@@ -357,10 +357,14 @@
 - `src/components/lgpd/AlertasPiiPanel.tsx`
 - `src/components/usuarios/BloqueiosLoginCard.tsx`
 - `src/hooks/__tests__/useBruteForceProtection.test.ts`
+- `src/hooks/useAcessoBancarioAuditoria.ts`
 - `src/hooks/useBruteForceProtection.ts`
 - `src/hooks/useDocumentOCR.ts`
+- `src/hooks/useManutencaoRotinas.ts`
+- `src/hooks/useMcpConfig.ts`
 - `src/hooks/usePontoDashboard.ts`
 - `src/pages/ContratacaoPage.tsx`
+- `src/schemas/manutencaoObservabilidade.ts`
 - `src/services/__tests__/rescisaoService.test.ts`
 - `src/services/edgeFunctionsService.ts`
 - `src/services/esocialService.ts`
@@ -432,6 +436,7 @@
 - `supabase/functions/ingest-ponto-rep/index.ts`
 - `supabase/functions/integracao/index.ts`
 - `supabase/functions/limpeza/index.ts`
+- `supabase/functions/manutencao-observabilidade/index.ts`
 - `supabase/functions/metabase-embed/index.ts`
 - `supabase/functions/metricas/index.ts`
 - `supabase/functions/metrics/index.ts`
@@ -467,12 +472,7 @@
 - `supabase/migrations/20260711150513_069a9179-c986-4be9-bfdc-e3bbbf1d3c70.sql`
 - `supabase/migrations/20260711152748_c98d7ea6-3c0c-48e5-92e2-ca19ac9f63f4.sql`
 - `supabase/migrations/20260711153603_cff03a04-94c1-410e-862c-b8929436ad6a.sql`
-- `supabase/migrations/20260711175817_6126e8a8-8d94-4919-991b-7fd7b4d58655.sql`
-- `supabase/migrations/20260711182246_c4e2ce56-93c3-45f7-a1c3-41d8cfa6436e.sql`
-- `supabase/migrations/20260712184140_0536e2cb-6844-417e-86f6-23fe7e74656a.sql`
-- `supabase/migrations/20260712193819_94a9da9f-81b4-4737-867a-bc078939a53e.sql`
-- `supabase/migrations/20260712202725_b309f560-f8b7-4061-866d-e8fb64779274.sql`
-- … +251 (lista completa em `context.json`)
+- … +256 (lista completa em `context.json`)
 
 ## Funções SQL `SECURITY DEFINER` (rodam com privilégio do dono, ignoram RLS)
 
@@ -829,8 +829,10 @@
 | / | ProtectedRoute |  | `src/App.tsx` |
 | /app | ProtectedRoute |  | `scripts/ai-context/gerar.unit.mjs` |
 | /ponto/kiosk | ProtectedRoute |  | `src/App.tsx` |
+| admin/ambientes-dr | AdminRoute |  | `src/App.tsx` |
 | admin/diagnostico-migracao | AdminRoute |  | `src/App.tsx` |
 | admin/idempotencia | AdminRoute |  | `src/App.tsx` |
+| admin/manutencao | AdminRoute |  | `src/App.tsx` |
 | admin/operacao | AdminRoute |  | `src/App.tsx` |
 | admin/ponto/divergencias | AdminRoute |  | `src/App.tsx` |
 | admin/security | AdminRoute |  | `src/App.tsx` |
@@ -843,6 +845,7 @@
 | admin/sst/extintores | AdminRoute |  | `src/App.tsx` |
 | admin/sst/regimento | AdminRoute |  | `src/App.tsx` |
 | admin/telemetria | AdminRoute |  | `src/App.tsx` |
+| administracao-papeis | AdminRoute |  | `src/App.tsx` |
 | backup | AdminRoute |  | `src/App.tsx` |
 | configuracoes | AdminRoute |  | `src/App.tsx` |
 | configuracoes/contratos-templates | AdminRoute |  | `src/App.tsx` |
@@ -946,6 +949,7 @@ Middleware matcher (Next.js): nenhum
 | `config_alertas_indicadores` | front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/settings/InlineTabs.tsx` |
 | `configuracoes` | front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/settings/ConfiguracoesGeraisTab.tsx` |
 | `lancamentos_contabeis` | front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/services/contabilidadeService.ts` |
+| `ninebox_permissoes_homologacao` | RLS ligado sem nenhuma política → só service_role acessa |  |
 | `pcs_avaliacoes_cargo` | RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
 | `pcs_fatores` | RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |
 | `pcs_grades` | RLS ligado sem nenhuma política → só service_role acessa | `src/services/pcsService.ts` |

@@ -7299,6 +7299,7 @@
     "emprestimo-consignado",
     "fgts-digital",
     "limpeza",
+    "manutencao-observabilidade",
     "pix-lote",
     "webhook"
    ],
@@ -7382,11 +7383,27 @@
     "user_id->auth"
    ],
    "criada_em": "20260818000000_p1_025_encryption_dados_bancarios.sql",
+   "colunas_types": {
+    "action": "string",
+    "campos": "string[] | null",
+    "created_at": "string | null",
+    "id": "string",
+    "ip_address": "string | null",
+    "record_id": "string | null",
+    "table_name": "string",
+    "user_id": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "manutencao-observabilidade"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "auditoria_contratual": {
    "colunas": {
@@ -8364,7 +8381,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [],
    "triggers": [],
    "sem_rls": false,
@@ -8506,6 +8523,7 @@
     "horas": "string",
     "id": "string",
     "motivo": "string | null",
+    "percentual_adicional": "number | null",
     "registro_ponto_id": "string | null",
     "saldo_anterior": "string | null",
     "saldo_atual": "string | null",
@@ -8513,7 +8531,9 @@
    },
    "drift": {
     "so_na_migration": [],
-    "so_no_types": []
+    "so_no_types": [
+     "percentual_adicional"
+    ]
    },
    "usada_no_front": 3,
    "usada_em_edges": [
@@ -15900,7 +15920,7 @@
     ],
     "so_no_types": []
    },
-   "usada_no_front": 9,
+   "usada_no_front": 10,
    "usada_em_edges": [
     "adiantamento-salarial",
     "alertas-dp",
@@ -23852,6 +23872,30 @@
    "sem_rls": false,
    "nao_usada": true
   },
+  "dp_audit_config": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": null,
+   "colunas_types": {
+    "audit_ddl": "boolean",
+    "audit_reads": "boolean",
+    "audit_writes": "boolean",
+    "configured_at": "string",
+    "configured_by": "string",
+    "enabled": "boolean",
+    "id": "string",
+    "notes": "string | null",
+    "table_name": "string"
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
   "dp_audit_log": {
    "colunas": {
     "actor_role": {
@@ -23985,6 +24029,22 @@
    ],
    "fks": [],
    "criada_em": "20261019235900_versiona_ddl_orfao_dp.sql",
+   "colunas_types": {
+    "actor_role": "string | null",
+    "actor_user_id": "string | null",
+    "created_at": "string",
+    "event": "string",
+    "event_type": "string",
+    "id": "string",
+    "ip_address": "unknown",
+    "payload": "Json | null",
+    "request_id": "string | null",
+    "session_id": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [
@@ -24002,6 +24062,101 @@
    "indices": [],
    "fks": [],
    "criada_em": "20261019235900_versiona_ddl_orfao_dp.sql",
+   "usada_no_front": 0,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": true
+  },
+  "dp_backup_runbook": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": null,
+   "colunas_types": {
+    "created_at": "string",
+    "id": "string",
+    "is_destructive": "boolean",
+    "step_command": "string | null",
+    "step_notes": "string | null",
+    "step_number": "number",
+    "step_title": "string"
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "dp_data_catalog": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": null,
+   "colunas_types": {
+    "column_name": "string",
+    "created_at": "string",
+    "data_subject": "string",
+    "encrypted": "boolean",
+    "id": "string",
+    "legal_basis": "string",
+    "lgpd_category": "string",
+    "masking_rule": "string | null",
+    "notes": "string | null",
+    "retention_days": "number | null",
+    "sensitivity": "Database[\"public\"][\"Enums\"][\"dp_pii_sensitivity\"]",
+    "table_name": "string",
+    "updated_at": "string"
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "dp_environments": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": null,
+   "colunas_types": {
+    "ci_allowed": "boolean",
+    "created_at": "string",
+    "description": "string | null",
+    "env_name": "string",
+    "id": "string",
+    "is_production": "boolean",
+    "notes": "string | null",
+    "rpo_minutes": "number | null",
+    "rto_minutes": "number | null",
+    "supabase_ref": "string | null"
+   },
+   "usada_no_front": 1,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
+  },
+  "dp_mcp_config": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": null,
+   "colunas_types": {
+    "config_key": "string",
+    "config_val": "string",
+    "description": "string | null",
+    "id": "string",
+    "updated_at": "string"
+   },
    "usada_no_front": 0,
    "usada_em_edges": [],
    "triggers": [],
@@ -24111,6 +24266,29 @@
    "triggers": [],
    "sem_rls": false,
    "nao_usada": true
+  },
+  "dp_user_roles": {
+   "colunas": {},
+   "rls": false,
+   "policies": [],
+   "indices": [],
+   "fks": [],
+   "criada_em": null,
+   "colunas_types": {
+    "active": "boolean",
+    "expires_at": "string | null",
+    "granted_at": "string",
+    "granted_by": "string | null",
+    "id": "string",
+    "notes": "string | null",
+    "role": "Database[\"public\"][\"Enums\"][\"dp_user_role\"]",
+    "user_id": "string"
+   },
+   "usada_no_front": 2,
+   "usada_em_edges": [],
+   "triggers": [],
+   "sem_rls": false,
+   "nao_usada": false
   },
   "empresas": {
    "colunas": {
@@ -39747,7 +39925,7 @@
      "data_inicio_efeito"
     ]
    },
-   "usada_no_front": 1,
+   "usada_no_front": 2,
    "usada_em_edges": [
     "gerar-medida-disciplinar-pdf"
    ],
@@ -40768,11 +40946,23 @@
     "user_id->auth"
    ],
    "criada_em": "20261020120000_ninebox_permissoes_homologacao_versiona_tabela.sql",
+   "colunas_types": {
+    "criado_em": "string",
+    "expira_em": "string",
+    "habilitado": "boolean",
+    "user_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
-   "usada_em_edges": [],
+   "usada_em_edges": [
+    "manutencao-observabilidade"
+   ],
    "triggers": [],
    "sem_rls": false,
-   "nao_usada": true
+   "nao_usada": false
   },
   "notificacoes": {
    "colunas": {
@@ -65365,7 +65555,12 @@
    "nao_usada": false
   }
  },
- "tabelas_usadas_no_codigo_sem_definicao": [],
+ "tabelas_usadas_no_codigo_sem_definicao": [
+  "dp_mcp_config_safe",
+  "dp_security_advisors",
+  "dp_slow_queries",
+  "v_audit_events_unified"
+ ],
  "rpcs_usadas_no_codigo": [
   {
    "nome": "admin_associar_usuario_empresa",
@@ -65385,7 +65580,7 @@
   {
    "nome": "admin_list_user_roles",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "admin_remove_user_role",
@@ -65505,6 +65700,11 @@
   {
    "nome": "claim_training_image_requests",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "cleanup_ciencia_rate_limits",
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -65685,7 +65885,7 @@
   {
    "nome": "get_cron_jobs_health",
    "definida": true,
-   "usada_em": 2
+   "usada_em": 3
   },
   {
    "nome": "get_dlq_stats",
@@ -65745,7 +65945,7 @@
   {
    "nome": "listar_auditoria",
    "definida": true,
-   "usada_em": 1
+   "usada_em": 2
   },
   {
    "nome": "listar_historico_feedback",
@@ -65800,6 +66000,11 @@
   {
    "nome": "medida_responder_contestacao",
    "definida": true,
+   "usada_em": 1
+  },
+  {
+   "nome": "medidas_analytics_reincidencia",
+   "definida": false,
    "usada_em": 1
   },
   {
@@ -65883,6 +66088,11 @@
    "usada_em": 1
   },
   {
+   "nome": "purgar_ferias_reconciliacao_logs_antigos",
+   "definida": false,
+   "usada_em": 1
+  },
+  {
    "nome": "reconciliar_afdt",
    "definida": true,
    "usada_em": 1
@@ -65905,7 +66115,7 @@
   {
    "nome": "registrar_auditoria",
    "definida": true,
-   "usada_em": 3
+   "usada_em": 4
   },
   {
    "nome": "registrar_batida_ponto",
