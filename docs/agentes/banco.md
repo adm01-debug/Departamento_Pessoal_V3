@@ -55,6 +55,15 @@ Produtos). Nome parecido, banco diferente: antes de qualquer escrita confira o r
     `infra/runbooks/MIGRATIONS.md` ("O que fazer quando a verificação falhar depois do `COMMIT`") e
     `ROLLBACK_SCHEMA.md`.
 
+11. **`CREATE TABLE IF NOT EXISTS` não redefine tabela existente.** Ele é silencioso: se a tabela já existe, o
+    bloco inteiro é ignorado — inclusive as colunas que você "declarou". Foi assim que
+    `supabase/migrations/20260509181501_4a2d0f1d-ae8b-44db-a4cf-1979dd0f353a.sql:27-34` passou a descrever um
+    `audit_log` (`usuario_id`, `dados_antigos`, `timestamp`) que nunca existiu no schema vivo (`user_id`,
+    `dados_anteriores`, `created_at`). O mesmo arquivo redefine `process_audit_log()` com um corpo que também
+    não é o vivo (a função real grava em `public.auditoria_logs`). Antes de mexer em objeto existente, leia o
+    catálogo (`information_schema.columns`, `pg_get_functiondef`) e escreva `ALTER TABLE` idempotente — nunca
+    `CREATE TABLE IF NOT EXISTS` esperando mudança.
+
 Checklist de PR que toca `supabase/migrations/`: `infra/runbooks/MIGRATIONS.md`.
 
 ## RLS e isolamento por empresa
@@ -86,7 +95,6 @@ papel da conexão: validate run 44950842956 (`GRANT ROLE`, `CANONICAL_MIGRATION_
 e diagnóstico com `allow_pii=false` run 44951290182, os três success. O guard W27 continua valendo: escreva a
 consulta como manda a seção "Duas armadilhas" abaixo (o run 44951154557 reprovou por usar alias e `'public'`
 literal em comparação; o 44951397125, por `pg_class.oid`). O texto a seguir é o histórico do defeito.
-
 
 Até 21/11/2026, com `allow_pii=false`, o
 `scripts/diag/run-sql-diag.mjs` prefixa a consulta com `SET LOCAL ROLE ci_auditor;`
