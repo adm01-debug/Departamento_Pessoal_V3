@@ -23248,6 +23248,19 @@ export type Database = {
         }
         Relationships: []
       }
+      v_pii_access_suspeitos: {
+        Row: {
+          acao: string | null
+          empresa_id: string | null
+          janela: string | null
+          tabela: string | null
+          total_eventos: number | null
+          total_registros: number | null
+          ultimo_evento: string | null
+          user_id: string | null
+        }
+        Relationships: []
+      }
       v_slow_queries_top50: {
         Row: {
           cache_hit_pct: number | null
@@ -24076,6 +24089,29 @@ export type Database = {
       }
     }
     Functions: {
+      admin_list_pii_access: {
+        Args: {
+          _empresa_id: string
+          _de?: string
+          _ate?: string
+          _acao?: string
+          _tabela?: string
+          _user_id?: string
+          _limite?: number
+        }
+        Returns: {
+          acao: string
+          created_at: string
+          empresa_id: string
+          id: string
+          ip: string | null
+          registro_count: number
+          registro_id: string | null
+          tabela: string
+          user_agent: string | null
+          user_id: string
+        }[]
+      }
       rpc_colaboradores_rh: {
         Args: { _empresa_id: string }
         Returns: {
