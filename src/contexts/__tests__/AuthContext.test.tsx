@@ -231,6 +231,21 @@ describe('useAuth', () => {
     expect(mockSignOut).toHaveBeenCalled();
   });
 
+  it('signOut esvazia o cache do react-query (etapa 006)', async () => {
+    const { queryClient } = await import('@/lib/queryClient');
+    queryClient.setQueryData(['qa-etapa-006', 'dado-do-usuario-anterior'], { secreto: true });
+    expect(queryClient.getQueryCache().getAll().length).toBeGreaterThan(0);
+
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    await waitFor(() => expect(result.current.loading).toBe(false));
+    await act(async () => {
+      await result.current.signOut();
+    });
+
+    expect(queryClient.getQueryCache().getAll()).toHaveLength(0);
+    expect(queryClient.getQueryData(['qa-etapa-006', 'dado-do-usuario-anterior'])).toBeUndefined();
+  });
+
   it('signOut desativa o push do usuario logado (closure nao pode congelar user)', async () => {
     mockGetSession.mockResolvedValue({
       data: {

@@ -419,6 +419,7 @@ describe('AlertasKpiTab', () => {
     captured.queryData.set('config-alertas-indicadores', { data: ALERTAS, isLoading: false });
     render(<AlertasKpiTab />);
     fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Excluir' }));
     await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Configuração removida'));
     expect(chain.delete).toHaveBeenCalled();
     expect(chain.eq).toHaveBeenCalledWith('id', 'a1');

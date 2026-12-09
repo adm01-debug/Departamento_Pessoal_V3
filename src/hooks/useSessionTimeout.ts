@@ -78,6 +78,9 @@ export function useSessionTimeout() {
       if (!session) return;
 
       logoutInProgressRef.current = true;
+      // `removeQueries()` aborta fetches em voo e descarta resultado mesmo com
+      // observer montado; `clear()` sozinho não faz isso.
+      queryClient.removeQueries();
       queryClient.clear();
 
       // Tenta revogar a sessão no servidor, mas não deixa uma falha de rede

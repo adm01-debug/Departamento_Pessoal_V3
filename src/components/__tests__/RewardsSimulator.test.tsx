@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { waitFor } from '@testing-library/react';
 import { render, screen, fireEvent } from '@testing-library/react';
 
 vi.mock('recharts', () => ({
@@ -165,14 +166,15 @@ describe('RewardsSimulator', () => {
     );
   });
 
-  it('exclui o cenário salvo pelo serviço, com o id do cenário', () => {
+  it('exclui o cenário salvo pelo serviço, com o id do cenário', async () => {
     comCenarios([CENARIO]);
     render(<RewardsSimulator />);
 
     fireEvent.click(screen.getByRole('button', { name: `Ações de ${CENARIO.nome}` }));
     fireEvent.click(screen.getByRole('button', { name: /Excluir cenário/ }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Excluir' }));
 
-    expect(premiacoesService.excluirCenariosROI).toHaveBeenCalledWith(['cen-001']);
+    await waitFor(() => expect(premiacoesService.excluirCenariosROI).toHaveBeenCalledWith(['cen-001']));
   });
 
   it('mostra "—" no ROI do cenário salvo sem payout, nunca "0,00x"', () => {

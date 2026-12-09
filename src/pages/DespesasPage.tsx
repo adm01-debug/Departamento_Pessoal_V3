@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogFooter } from '@/components/ui/dialog';
@@ -406,15 +407,17 @@ export default function DespesasPage() {
                               <DollarIcon className="h-4 w-4" />
                             </Button>
                           )}
-                          <Button
-                            size="sm"
-                            variant="ghost"
-                            className="text-destructive"
-                            title="Excluir"
-                            onClick={() => excluir.mutate(d.id)}
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
+                          <ConfirmDialog
+                            trigger={
+                              <Button size="sm" variant="ghost" className="text-destructive" title="Excluir">
+                                <Trash2 className="h-4 w-4" />
+                              </Button>
+                            }
+                            titulo="Excluir esta despesa?"
+                            descricao="A despesa sai do reembolso e do financeiro. Esta ação não pode ser desfeita."
+                            onConfirm={() => excluir.mutate(d.id)}
+                            pendente={excluir.isPending}
+                          />
                         </div>
                       </TableCell>
                     </TableRow>

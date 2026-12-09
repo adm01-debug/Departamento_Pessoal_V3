@@ -1,5 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   FileText,
   DollarSign,
@@ -372,16 +373,23 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
                     >
                       <Download className="h-4 w-4 text-muted-foreground hover:text-success" />
                     </Button>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      aria-label="Excluir"
-                      className="h-8 w-8 rounded-lg"
-                      onClick={() => deleteMutation.mutate(doc)}
-                      title="Excluir"
-                    >
-                      <Trash2 className="h-4 w-4 text-muted-foreground hover:text-destructive" />
-                    </Button>
+                    <ConfirmDialog
+                      titulo="Excluir documento"
+                      descricao="O documento será removido do portal do colaborador, incluindo o arquivo guardado. Esta ação não pode ser desfeita."
+                      onConfirm={() => deleteMutation.mutate(doc)}
+                      pendente={deleteMutation.isPending}
+                      trigger={
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          aria-label="Excluir"
+                          className="h-8 w-8 rounded-lg"
+                          title="Excluir"
+                        >
+                          <Trash2 className="h-4 w-4 text-muted-foreground hover:text-destructive" />
+                        </Button>
+                      }
+                    />
                   </div>
                 </div>
               ))}

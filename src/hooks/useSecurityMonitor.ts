@@ -20,6 +20,9 @@ function computeSessionFingerprint(): string {
 }
 
 function forceLogout(reason: string) {
+  // `removeQueries()` aborta os fetches pendentes e descarta o resultado mesmo
+  // com observer montado; `clear()` sozinho não faz isso.
+  queryClient.removeQueries();
   queryClient.clear();
   // Remove somente token/verifier do Supabase e o fingerprint de sessao: nunca
   // localStorage.clear(), que apagaria a fila offline do ponto e rascunhos.

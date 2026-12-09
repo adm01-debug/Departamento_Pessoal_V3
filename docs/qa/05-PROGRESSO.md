@@ -34,18 +34,18 @@ Anotações livres (problema novo encontrado no caminho, decisão tomada, númer
   - evidência:
 - [ ] **317** — Derivar do gateway o IP da evidência de ciência da medida disciplinar, em vez de aceitá-lo do cliente _(Fase 3 — cenários)_ — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **001** — Criar o hook e o componente únicos de confirmação de exclusão (`useConfirm` + `ConfirmDialog`) — onda 1 — crítica — merge direto — depende de: —
-  - evidência:
-- [ ] **002** — Exigir confirmação antes de apagar documento de RH em `/documentos` — onda 1 — crítica — merge direto — depende de: 001
-  - evidência:
-- [ ] **003** — Exigir confirmação nas 21 exclusões diretas das páginas (`src/pages`) — onda 1 — crítica — merge direto — depende de: 001
-  - evidência:
-- [ ] **004** — Exigir confirmação nas 12 exclusões diretas dos componentes (`src/components`) — onda 1 — crítica — merge direto — depende de: 001
-  - evidência:
-- [ ] **005** — Unificar os dois `QueryClient` em uma única instância — onda 1 — alta — merge direto — depende de: —
-  - evidência:
-- [ ] **006** — Garantir que sair do sistema apague de fato o cache da sessão anterior — onda 1 — alta — merge direto — depende de: 005
-  - evidência:
+- [x] **001** — Criar o hook e o componente únicos de confirmação de exclusão (`useConfirm` + `ConfirmDialog`) — onda 1 — crítica — merge direto — depende de: —
+  - evidência: `src/components/ui/confirm-dialog.tsx` criado (`ConfirmDialog` sobre `AlertDialog`, props `trigger`/`titulo`/`descricao`/`textoConfirmar`/`onConfirm`/`pendente`) e exportado em `src/components/ui/index.ts`. `npx vitest run src/components/ui/__tests__/confirm-dialog.test.tsx` → **3 passed**. `npx tsc --noEmit` → exit 0.
+- [x] **002** — Exigir confirmação antes de apagar documento de RH em `/documentos` — onda 1 — crítica — merge direto — depende de: 001
+  - evidência: `src/pages/DocumentosPage.tsx:11` (import) e `:408` (uso) — exclusão agora abre `ConfirmDialog`. `npx vitest run src/pages` → **33 files / 241 tests passed**.
+- [x] **003** — Exigir confirmação nas 21 exclusões diretas das páginas (`src/pages`) — onda 1 — crítica — merge direto — depende de: 001
+  - evidência: 19 páginas convertidas — `CentrosCustoPage:190`, `LotacoesPage:191`, `JornadasPage:385`, `EscalasPage:291`, `SindicatosPage:201`, `PlanosSaudePage:138`, `PensoesPage:311`, `ComunicacaoInternaPage:274`, `RubricasPage:411`, `FaltasPage:463`, `WorkflowsPage:388`, `DespesasPage:414`, `NotificacoesPage:381`, `LocaisTrabalhoPage`, `LGPDPage:382`, `ValesPage:419` e `:568`, `ConveniosPage:460`, `PesquisasClimaPage:768`, mais a 002. `npx vitest run src/pages` → **33 files / 241 tests passed**; `npx eslint` nos tocados → 0 erros.
+- [x] **004** — Exigir confirmação nas 12 exclusões diretas dos componentes (`src/components`) — onda 1 — crítica — merge direto — depende de: 001
+  - evidência: 12 componentes convertidos — `colaborador-detalhes/HistoricoContratosTab`, `ferias/GerenciamentoPeriodos`, `folha/LancamentosDialog`, `pcs/PcsBenchmarkTab`, `pcs/PcsFatoresTab`, `portal/PortalDocumentosTab`, `premiacoes/RewardsSimulator`, `relatorios/RelatoriosAgendadosTab`, `settings/CamposCustomizadosTab`, `settings/ConfiguracoesGeraisTab`, `settings/InlineTabs`, `colaborador-detalhes/EditarJornadaDialog`. `npx vitest run src/components` → **439 files / 4342 tests passed**; `npx tsc --noEmit` → exit 0; `npx eslint` nos tocados → 0 erros.
+- [x] **005** — Unificar os dois `QueryClient` em uma única instância — onda 1 — alta — merge direto — depende de: —
+  - evidência: já resolvido na `main` (commit anterior à branch) — nada a codar. `src/providers/QueryProvider.tsx` só faz `<QueryClientProvider client={queryClient}>` com o singleton de `@/lib/queryClient` (comentário `V15-348`). `grep -rn "new QueryClient" src` → **1 linha de produção** (`src/lib/queryClient.ts:3`) + as de teste (`src/test/queryWrapper.tsx:10,19` e ~90 arquivos de teste com client isolado, intocados). `refetchOnReconnect: true` do passo 2 **não foi adicionado**: a divergência está anotada em Anotações da execução. `npx vitest run src/providers` → **1 file / 1 test passed**.
+- [x] **006** — Garantir que sair do sistema apague de fato o cache da sessão anterior — onda 1 — alta — merge direto — depende de: 005
+  - evidência: `removeQueries()` antes de `clear()` em `AuthContext.tsx:340` (finally do `signOut`), `useSessionTimeout.ts:83` e `useSecurityMonitor.ts:23`. Teste novo em `src/contexts/__tests__/AuthContext.test.tsx` ("signOut esvazia o cache do react-query (etapa 006)") semeia o cache, chama `signOut()` e afirma `getQueryCache().getAll()` vazio — falha sem a mudança. `npx vitest run src/contexts src/hooks/__tests__/useSessionTimeout.test.ts src/hooks/__tests__/useSecurityMonitor.test.ts src/providers` → **6 files / 46 tests passed**; `npx tsc --noEmit` → exit 0.
 - [ ] **007** — Colocar `empresa_id` em toda chave de cache por empresa e descartar o cache na troca de empresa — onda 1 — média — merge direto — depende de: 005
   - evidência:
 - [ ] **008** — Levantar no banco canônico o estado real dos buckets e das policies de `storage.objects` — onda 1 — alta — merge direto — depende de: —
@@ -743,3 +743,19 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   está malformado desde 26/11: produz host `@db.<ref>.supabase.co`, que o libpq lê como socket Unix. Nenhuma
   migration pode ser aplicada em produção enquanto isso durar, inclusive a de `ferias` já mergeada em
   `25cec79`. Gate endurecido para recusar esse formato em `c67f826`.
+- 03/12/2026 — etapa 005 — **divergência entre plano e código**: o plano descreve dois clients vivos
+  (`QueryProvider.tsx` criando o seu em `useState` e `lib/queryClient.ts` órfão). No código atual da `main` a
+  unificação **já está feita**: `src/providers/QueryProvider.tsx` importa o singleton de `@/lib/queryClient`
+  e só o repassa ao `QueryClientProvider` (comentário `V15-348`). O passo 2 do plano (`mover
+  refetchOnReconnect: true` do provider para o singleton) **não foi aplicado**: o provider não tem mais
+  opções próprias, então não existe nada a mover — adicionar a opção seria mudança de comportamento não
+  pedida pelo defeito. Fica registrado para quem for revisar o plano: as linhas citadas
+  (`QueryProvider.tsx:12-26`, `AuthContext.tsx:283`, `:295`, `:328`) não correspondem mais ao arquivo.
+- 03/12/2026 — etapa 003 — durante a conversão apareceu `TS2339` em `PensoesPage.tsx:314`: o campo lido era
+  `r.nome`, mas o tipo de retorno expõe `r.beneficiario`. Corrigido no mesmo arquivo porque o erro novo era
+  do código convertido (o texto do diálogo lia o campo errado e mostraria `undefined`).
+- 03/12/2026 — etapa 004 — `HistoricoContratosTab.tsx:156` não aceita `pendente`: `useHistoricoContratos.excluir`
+  devolve `mutateAsync` e o hook **não expõe** `isPending`, então a prop foi omitida em vez de inventada.
+- 03/12/2026 — fora do escopo, não corrigido — `src/pages/ContratoTemplatesPage.tsx:102` ainda apaga usando
+  `window.confirm`. Não é exclusão "direta" (tem confirmação, só nativa e fora do padrão visual) e não estava
+  na lista das etapas 002/003/004; fica como candidato de padronização.

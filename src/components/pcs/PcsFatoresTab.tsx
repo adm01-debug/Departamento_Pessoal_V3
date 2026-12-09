@@ -1,6 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Spinner } from '@/components/ui/spinner';
 import { Trash2, Scale } from 'lucide-react';
 import { usePcsFatores } from '@/hooks/usePcs';
@@ -38,15 +39,23 @@ export function PcsFatoresTab({ planoId }: { planoId: string | null }) {
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
                   <Badge variant="outline" className="text-[10px]">Peso {Number(fator.peso)}</Badge>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    aria-label={`Remover fator ${fator.nome}`}
-                    className="h-8 w-8"
-                    onClick={() => excluir.mutate(fator.id)}
-                  >
-                    <Trash2 className="h-4 w-4 text-destructive" />
-                  </Button>
+                  <ConfirmDialog
+                    titulo="Remover fator de avaliação"
+                    descricao="O fator e os graus associados serão apagados permanentemente. Esta ação não pode ser desfeita."
+                    textoConfirmar="Remover"
+                    onConfirm={() => excluir.mutate(fator.id)}
+                    pendente={excluir.isPending}
+                    trigger={
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Remover fator ${fator.nome}`}
+                        className="h-8 w-8"
+                      >
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                      </Button>
+                    }
+                  />
                 </div>
               </CardHeader>
               <CardContent className="flex flex-wrap gap-2">

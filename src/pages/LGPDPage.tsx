@@ -7,6 +7,7 @@ import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -375,14 +376,18 @@ export default function LGPDPage() {
                           </TableCell>
                           <TableCell>
                             {c.aceito && (
-                              <Button
-                                size="sm"
-                                variant="ghost"
-                                className="text-destructive text-xs h-7 rounded-lg"
-                                onClick={() => revogar.mutate(c.id)}
-                              >
-                                Revogar
-                              </Button>
+                              <ConfirmDialog
+                                trigger={
+                                  <Button size="sm" variant="ghost" className="text-destructive text-xs h-7 rounded-lg">
+                                    Revogar
+                                  </Button>
+                                }
+                                titulo="Revogar este consentimento?"
+                                descricao="O titular deixa de constar como consentido para esta versão do termo. O histórico da revogação fica registrado."
+                                textoConfirmar="Revogar"
+                                onConfirm={() => revogar.mutate(c.id)}
+                                pendente={revogar.isPending}
+                              />
                             )}
                           </TableCell>
                         </TableRow>
