@@ -305,9 +305,12 @@ export function MetabaseEmbed({
       // Produção usa URL absoluta; em dev, VITE_SUPABASE_FUNCTIONS_BASE roteia
       // pela bridge do Vite (mesmo padrão de assistenteIAService.ts). O caminho
       // relativo só funciona atrás de rewrite e falhava no build de produção.
-      const functionsBase =
-        import.meta.env.VITE_SUPABASE_FUNCTIONS_BASE?.trim() ||
-        `${import.meta.env.VITE_SUPABASE_URL ?? ''}/functions/v1`;
+      // Etapa 101: gate por `import.meta.env.DEV`, não só por ausência do
+      // valor — a variável pode chegar ao build de produção.
+      const functionsBase = import.meta.env.DEV
+        ? import.meta.env.VITE_SUPABASE_FUNCTIONS_BASE?.trim() ||
+          `${import.meta.env.VITE_SUPABASE_URL ?? ''}/functions/v1`
+        : `${import.meta.env.VITE_SUPABASE_URL ?? ''}/functions/v1`;
       const res = await fetch(`${functionsBase}/metabase-embed`, {
         method: 'POST',
         headers: {
