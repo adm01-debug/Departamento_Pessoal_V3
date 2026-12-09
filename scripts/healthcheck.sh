@@ -2,7 +2,8 @@
 # ============================================================================
 # E-095 · Healthcheck de ambiente — Departamento Pessoal
 # Verifica: app web, build-sha do deploy, edge `healthcheck`, auth (settings
-# + login E2E opcional), bridge (method-gate) e endpoint de métricas.
+# + login E2E opcional), bridge (method-gate + CORS do Origin real) e endpoint
+# de métricas.
 # Uso:  APP_URL=... SUPABASE_URL=... ./scripts/healthcheck.sh
 # APP_URL é opcional até a hospedagem canônica ser definida; REQUIRE_APP=1 a torna obrigatória.
 # W91: REQUIRE_LOGIN=1 torna falha de login E2E não-admin fatal (default: só avisa).
@@ -10,6 +11,8 @@
 #      tag NUNCA é fatal — ver nota no check_build_sha).
 # REQUIRE_METRICS=1 torna HTTP != 200 em /functions/v1/metrics fatal (default:
 #      só avisa — ver nota no checkpoint "bridge metrics" abaixo, Codex review PR #242).
+# W97: REQUIRE_BRIDGE_CORS=0 desliga o preflight com o Origin do app (default 1:
+#      o apagão de CORS não pode mais passar como ambiente saudável).
 # Exit: 0 = tudo saudável · 1 = pelo menos uma falha
 # ============================================================================
 set -uo pipefail
@@ -29,6 +32,15 @@ E2E_NON_ADMIN_PASSWORD="${E2E_NON_ADMIN_PASSWORD:-}"
 REQUIRE_LOGIN="${REQUIRE_LOGIN:-0}"
 REQUIRE_BUILD_SHA="${REQUIRE_BUILD_SHA:-0}"
 REQUIRE_METRICS="${REQUIRE_METRICS:-0}"
+# W97: preflight da bridge com o Origin real do app é fatal por padrão — o
+# apagão de CORS não pode mais passar como ambiente saudável. BRIDGE_CORS_ORIGIN
+# existe só para o post-deploy-smoke fixar uma origem quando APP_URL for vazio.
+REQUIRE_BRIDGE_CORS="${REQUIRE_BRIDGE_CORS:-1}"
+BRIDGE_CORS_ORIGIN="${BRIDGE_CORS_ORIGIN:-}"
+# Origens que o código declara (supabase/functions/_shared/contract.ts, mais
+# EXTRA_ALLOWED_ORIGINS quando existir). Só uma origem declarada vira canário:
+# uma URL efêmera de deployment recebendo 403 não é falha de produção.
+BRIDGE_CORS_ORIGINS="${BRIDGE_CORS_ORIGINS:-https://departamento-pessoal-v3.vercel.app}"
 # W91a: SHA esperado no <meta name="build-sha"> do deploy sob teste.
 EXPECTED_BUILD_SHA="${EXPECTED_BUILD_SHA:-${GITHUB_SHA:-}}"
 TIMEOUT="${HEALTHCHECK_TIMEOUT:-10}"
@@ -124,6 +136,67 @@ check_login() {
   fi
 }
 
+# W97: smoke de CORS da bridge com o Origin REAL do app. O method-gate (GET
+# 405) só prova que a função está no ar; não prova que o preflight aceita a
+# origem servida em produção. Quando a allowlist divergiu do domínio real, o
+# browser recebeu 403 e nada funcionou — e nenhum check automático percebeu,
+# porque o curl sem "Origin" passa livremente. Fatal por padrão
+# (REQUIRE_BRIDGE_CORS=0 desliga).
+check_bridge_cors() {
+  local base="$1" app_origin="$2" code acao
+  # Sem APP_URL não há origem real para testar (projeto recém-criado): nada a
+  # afirmar, não é falha.
+  if [[ -z "$app_origin" ]]; then
+    echo "⚠️  bridge CORS → APP_URL/BRIDGE_CORS_ORIGIN não definido — pulando"
+    return 0
+  fi
+  code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time "$TIMEOUT" \
+    -X OPTIONS \
+    -H "Origin: $app_origin" \
+    -H "Access-Control-Request-Method: POST" \
+    -D /tmp/hc-bridge-cors.$$ \
+    -H "apikey: $SUPABASE_PUBLISHABLE_KEY" \
+    "$base/functions/v1/external-db-bridge" 2>/dev/null)
+  acao=$(tr -d '\r' < /tmp/hc-bridge-cors.$$ 2>/dev/null | grep -i '^access-control-allow-origin:' | head -1 | cut -d' ' -f2-)
+  rm -f /tmp/hc-bridge-cors.$$
+  [[ -z "$code" ]] && code="000"
+  local declarada=0 o
+  local IFS=','
+  for o in $BRIDGE_CORS_ORIGINS; do
+    [[ "${o// /}" = "$app_origin" ]] && declarada=1
+  done
+  unset IFS
+  if [[ "$code" = "204" ]] && [[ "$acao" = "$app_origin" ]]; then
+    echo "✅ bridge CORS → HTTP 204, ACAO=$app_origin"
+  elif [[ "$declarada" = "0" ]]; then
+    # URL efêmera de deployment (post-deploy-smoke) não está na allowlist por
+    # design — afirmar falha aqui seria falso positivo.
+    echo "⚠️  bridge CORS → HTTP $code, ACAO=${acao:-<ausente>} — $app_origin não é origem declarada em BRIDGE_CORS_ORIGINS (não é canário)"
+  elif [[ "$REQUIRE_BRIDGE_CORS" = "1" ]]; then
+    echo "❌ bridge CORS → HTTP $code, ACAO=${acao:-<ausente>} (esperado 204 + $app_origin) — $base/functions/v1/external-db-bridge"
+    FAILURES=$((FAILURES + 1))
+  else
+    echo "⚠️  bridge CORS → HTTP $code, ACAO=${acao:-<ausente>} (REQUIRE_BRIDGE_CORS=0 — não bloqueante)"
+  fi
+  # Origem estrangeira precisa continuar recusada: garante que "consertar" o
+  # CORS não vire wildcard/allowlist aberta.
+  local foreign_code
+  foreign_code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time "$TIMEOUT" \
+    -X OPTIONS \
+    -H "Origin: https://origem-nao-autorizada.invalid" \
+    -H "Access-Control-Request-Method: POST" \
+    "$base/functions/v1/external-db-bridge" 2>/dev/null)
+  [[ -z "$foreign_code" ]] && foreign_code="000"
+  if [[ "$foreign_code" = "403" ]]; then
+    echo "✅ bridge CORS fail-closed → origem estrangeira recebe 403"
+  elif [[ "$REQUIRE_BRIDGE_CORS" = "1" ]]; then
+    echo "❌ bridge CORS fail-closed → origem estrangeira recebeu HTTP $foreign_code (esperado 403)"
+    FAILURES=$((FAILURES + 1))
+  else
+    echo "⚠️  bridge CORS fail-closed → origem estrangeira recebeu HTTP $foreign_code (REQUIRE_BRIDGE_CORS=0 — não bloqueante)"
+  fi
+}
+
 echo "== Healthcheck $(date -u +%FT%TZ) =="
 [[ -n "$APP_URL" ]] && echo "App: $APP_URL" || echo "App: (APP_URL não definida — pulando check do frontend)"
 [[ -n "$SUPABASE_URL" ]] && echo "Supabase: $SUPABASE_URL" || echo "Supabase: (SUPABASE_URL não definida — pulando checks de backend)"
@@ -161,6 +234,8 @@ if [[ -n "$SUPABASE_URL" ]]; then
   check "auth settings" "$SUPABASE_URL/auth/v1/settings" "200" "1"
   # Bridge exige POST: GET deve responder 405 (prova que está no ar e fail-closed)
   check "bridge method-gate" "$SUPABASE_URL/functions/v1/external-db-bridge" "405" "1"
+  # W97: preflight com o Origin do app — ver check_bridge_cors.
+  check_bridge_cors "$SUPABASE_URL" "${BRIDGE_CORS_ORIGIN:-${APP_URL:+$(printf '%s' "$APP_URL" | sed -E 's#^(https?://[^/]+).*#\1#')}}"
   # W91c: métricas Prometheus do bridge — 503 = scrape incompleto/degradado
   # (fail-closed por design, ver supabase/functions/metrics/index.ts).
   # Codex review (P1, PR #242): a função consulta a tabela health_checks,
