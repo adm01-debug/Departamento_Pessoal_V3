@@ -56,6 +56,7 @@
  */
 
 import { execFileSync } from 'node:child_process';
+import { semAlvo } from './lib/audit-alvo.mjs';
 import { readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
@@ -63,7 +64,7 @@ import path from 'node:path';
 // --since=YYYYMMDD  — ignora migrations com versão < cutoff (históricas, pré-convenção).
 // Permite ligar o gate para migrations novas sem reprovar 40% do histórico.
 // Exemplo: --since=20260924 (data em que a convenção de ledger foi adotada).
-const sinceArg = process.argv.find(a => a.startsWith('--since='));
+const sinceArg = process.argv.find((a) => a.startsWith('--since='));
 const SINCE_VERSION = sinceArg ? sinceArg.split('=')[1] : null;
 
 // --warn-only  — achado de migration sem registro vira aviso, sem exit 1.
@@ -80,12 +81,7 @@ if (sinceArg && !/^\d{8,14}$/.test(SINCE_VERSION)) {
   process.exit(1);
 }
 
-const MIGRATIONS_DIR = path.join(
-  path.dirname(fileURLToPath(import.meta.url)),
-  '..',
-  'supabase',
-  'migrations'
-);
+const MIGRATIONS_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'supabase', 'migrations');
 
 function hasDatabase() {
   return Boolean(process.env.PGHOST || process.env.DATABASE_URL || process.env.SUPABASE_DB_URL);
@@ -106,17 +102,16 @@ function localVersions() {
 }
 
 function ledgerVersions() {
-  const saida = runQuery(
-    'SELECT version FROM supabase_migrations.schema_migrations ORDER BY version;'
-  );
-  return saida.split('\n').map((l) => l.trim()).filter(Boolean);
+  const saida = runQuery('SELECT version FROM supabase_migrations.schema_migrations ORDER BY version;');
+  return saida
+    .split('\n')
+    .map((l) => l.trim())
+    .filter(Boolean);
 }
 
 function main() {
   if (!hasDatabase()) {
-    console.warn('[schema-drift] Banco indisponível neste ambiente — verificação ignorada.');
-    console.warn('[schema-drift] Defina PGHOST/PG* ou DATABASE_URL para habilitar o gate.');
-    return 0;
+    return semAlvo('schema-drift');
   }
 
   const local = new Set(localVersions());
@@ -131,9 +126,7 @@ function main() {
     return 1;
   }
 
-  const localFiltrado = SINCE_VERSION
-    ? new Set([...local].filter(v => v >= SINCE_VERSION))
-    : local;
+  const localFiltrado = SINCE_VERSION ? new Set([...local].filter((v) => v >= SINCE_VERSION)) : local;
   if (SINCE_VERSION) {
     const ignoradas = local.size - localFiltrado.size;
     console.log(`[schema-drift] Filtro --since=${SINCE_VERSION}: ignorando ${ignoradas} migration(ões) históricas.`);
@@ -141,7 +134,9 @@ function main() {
 
   // Guard de falso verde: sem nenhuma migration no escopo não há o que aprovar.
   if (localFiltrado.size === 0) {
-    console.error(`[schema-drift] ERRO: nenhuma migration avaliada em ${MIGRATIONS_DIR} — diretório vazio ou --since além da última versão.`);
+    console.error(
+      `[schema-drift] ERRO: nenhuma migration avaliada em ${MIGRATIONS_DIR} — diretório vazio ou --since além da última versão.`
+    );
     return 1;
   }
 
@@ -157,14 +152,12 @@ function main() {
 
   if (naoAplicadas.length > 0) {
     const log = WARN_ONLY ? console.warn : console.error;
-    log(
-      `[schema-drift] ${naoAplicadas.length} migration(ões) no repositório sem registro no ledger de produção:`
-    );
+    log(`[schema-drift] ${naoAplicadas.length} migration(ões) no repositório sem registro no ledger de produção:`);
     naoAplicadas.forEach((v) => log(`  ✖ ${v}`));
     log(
       '\n  Isso não prova ausência de aplicação (ver limitação no topo do arquivo), mas é o sinal' +
-      '\n  mais forte disponível sem uma auditoria semântica por objeto. Investigar antes de tratar' +
-      '\n  qualquer achado corrigido nessas migrations como resolvido em produção.'
+        '\n  mais forte disponível sem uma auditoria semântica por objeto. Investigar antes de tratar' +
+        '\n  qualquer achado corrigido nessas migrations como resolvido em produção.'
     );
     if (!WARN_ONLY) return 1;
     console.warn(

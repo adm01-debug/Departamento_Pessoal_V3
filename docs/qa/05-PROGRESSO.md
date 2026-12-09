@@ -958,8 +958,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 
 ## Onda 8 — Higiene: código morto, CI e observabilidade · 34 etapas · 0C / 8A / 20M / 6B · 25 com aprovação do dono
 
-- [ ] **267** — Tornar obrigatório o check que de fato audita o banco (RLS, PII, SECURITY DEFINER) — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **267** — Tornar obrigatório o check que de fato audita o banco (RLS, PII, SECURITY DEFINER) — onda 8 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência: o check Integridade do banco canônico (live) está na lista de required de infra/github/ruleset-main.json desde a61a0cbad6 (#1185) — conferido nesta data com git log origin/main -S naquele arquivo, que aponta para a61a0cbad6, e o JSON hoje lista o contexto ao lado dos outros 8 checks. Trabalho de origem: branch claude/chore-qa-267-required-live-261207 (PR #1159, fechada sem merge) — o cherry-pick 0095a962ca virou no-op por já estar aplicado. Remanescente: o ruleset vive no GitHub, não no arquivo; se o ruleset publicado divergir do JSON, conferir na aba Rules do repositório.
 - [x] **268** — Fazer `ci:verify` rodar o mesmo conjunto de gates que o CI — onda 8 — média — merge direto — depende de: —
   - evidência:
 - [ ] **269** — Criar um projeto E2E autenticado somente-leitura e torná-lo check obrigatório de PR — onda 8 — alta — APROVAÇÃO DO DONO — depende de: 267
@@ -1022,9 +1022,13 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **294** — Decidir o destino do zizmor: ligar o bloqueio ou registrar a dispensa com data — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **295** — Zerar as 5 vulnerabilidades HIGH de devDependency e fechar a faixa aberta do `sharp` — onda 8 — média — APROVAÇÃO DO DONO — depende de: 292
+- [x] **295** — Zerar as 5 vulnerabilidades HIGH de devDependency e fechar a faixa aberta do `sharp` — onda 8 — média — APROVAÇÃO DO DONO — depende de: 292
+  - evidência: as 5 HIGH do plano (`@lhci/cli` + `basic-ftp`/`get-uri`/`pac-proxy-agent`/`proxy-agent`) **já estavam zeradas** na `main` — `@lhci/cli` está em `0.16.1` e `npm audit` mede `{moderate: 8, high: 0, critical: 0}`; nada a bumpar. O que restava era o mascaramento e a faixa aberta: `ci.yml` rodava o passo de devDeps com `--audit-level=critical` e `continue-on-error: true`, e `overrides.sharp` era `>=0.35.5`. Corrigido: `overrides.sharp` → `0.35.5` (a instalada; `vite-imagetools` pede `^0.35.3`, compatível — `npm ls sharp` = `sharp@0.35.5 overridden`) e o passo virou bloqueante com `--audit-level=high`. Provas: `npm ci --ignore-scripts` → 907 pacotes, EXIT=0; `npm audit --audit-level=high` → EXIT=0; `npm audit --omit=dev --audit-level=high` → EXIT=0; `actionlint ci.yml` OK; `prettier --check` limpo; `node --test "scripts/tests/*.test.mjs"` com `node_modules` → **185/185**. Observação medida (não é regressão desta etapa): produção tem hoje **6 moderadas** (`archiver`, `archiver-utils`, `exceljs`, `glob`, `rimraf`, `zip-stream`); o plano dizia "found 0" — advisories novos entraram como moderate.
+  - PR: #1154
   - evidência:
-- [ ] **296** — Fazer os auditores de banco falharem fechados também fora do CI — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 267
+- [x] **296** — Fazer os auditores de banco falharem fechados também fora do CI — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 267
+  - evidência: sete auditores saíam 0 sem credencial com saída idêntica a uma auditoria aprovada — o riso era local, não no CI (com `DATABASE_URL` inalcançável os sete já reprovavam, e a barreira `skip_live` de `ci.yml:531-536` já barrava PR interno sem segredo). Contrato comum em `scripts/lib/audit-alvo.mjs` (`semAlvo`: marca `NAO AUDITADO — nada foi verificado` e devolve 0; com `--require-db` devolve 1); aplicado nos 7 scripts. `ci.yml`: `--require-db` nos 7 passos de `db-integrity-live`. `scripts/tests/db-audit-fail-closed.sh` ganhou a terceira metade (flag sem alvo → exit 1) — roda no CI em `ci.yml:485`. Prova: 7/7 `--require-db` sem alvo → EXIT=1; 7/7 sem flag → EXIT=0; teste shell → exit 0 com a mensagem de 7 auditores (6 com flag). `node --test "scripts/tests/*.test.mjs"` → 184/185; a única falha é `audit-edge-audit-log-contract`, que importa `typescript` e a worktree não tem `node_modules` (herdada). `audit-schema-drift-warn-only.test.mjs` ajustado para a nova linha do `ci.yml` e para copiar o helper (4/4 verde). `actionlint` no `ci.yml` OK; `prettier --check` limpo.
+  - PR: #1152
   - evidência:
 - [ ] **297** — Remover os dois jobs de CI duplicados (npm audit de produção e OSSF Scorecard) — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 295
   - evidência:
