@@ -467,7 +467,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência: `GuiasTable` ganhou coluna Pagamento: sem `codigo_barras` mostra "Sem código de barras — não pagável" e a guia continua visível. Teste `guias-sem-codigo-barras-090.test.tsx` 2/2.
 - [ ] **091** — Montar código de barras e linha digitável FEBRABAN para a guia de arrecadação — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 090
   - evidência:
-- [ ] **092** — eSocial: impedir que o modo simulado passe por transmissão e rotular protocolos de sandbox — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
+- [x] **092** — eSocial: impedir que o modo simulado passe por transmissão e rotular protocolos de sandbox — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência: verificada na `main` em 09/12/2026 — `supabase/functions/enviar-esocial/index.ts` fail-closed: sem `ESOCIAL_SIMULATE` devolve 503 `ESOCIAL_TRANSPORT_UNAVAILABLE` antes de assinar (`:148-156`); com simulação, `assertSandboxAmbiente(ambiente)` (`transmissionStatus.ts:10-12`) recusa ambiente de produção com `ESOCIAL_PRODUCTION_SIMULATION_FORBIDDEN`, o protocolo sai prefixado `SANDBOX-PRT-` e a assinatura é declarada não homologada. Teste Deno em `transmissionStatus.test.ts:10-11`. No projeto canônico a variável `ESOCIAL_SIMULATE` **não existe** entre os segredos (conferido nos 19 segredos em 09/12/2026), então o caminho vivo é o 503.
   - evidência:
 - [x] **093** — A função integracao parar de responder queued:true sem enfileirar nada — onda 2 — alta — merge direto — depende de: —
   - evidência: `supabase/functions/integracao/index.ts` — ação `sync` responde HTTP 501 `NOT_IMPLEMENTED` e grava o rastro como `nao_implementado` em vez de `queued:true`/`received`. **Causa:** nada consome `integracao_logs`, não há fila nem provedor; a rota confirmava sincronização inexistente. Ação `status` e auditoria preservadas. `deno test sync_093_test.ts` 4/4.
