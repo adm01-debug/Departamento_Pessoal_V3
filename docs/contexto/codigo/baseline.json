@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6b0ea6e06f9dfce7e7f84a735dd28a40021b03af",
+  "commit": "10f9b278ed3ad76ef0e8ae9f001e6c53eb257613",
   "branch": "main",
-  "data_commit": "2026-12-09T04:17:24Z",
+  "data_commit": "2026-12-09T05:24:51Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "10f9b27",
+    "data": "2026-12-09",
+    "assunto": "fix(sessao): 401 no caminho de dados renova e cai no login com o formulario guardado (etapa 218) (#1249)"
+   },
    {
     "sha": "6b0ea6e",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "a61a0cb",
     "data": "2026-12-07",
     "assunto": "fix(ci): destrava os três checks herdados da main (ratchet de any, gate de policy permissiva e registro da automação) (#"
-   },
-   {
-    "sha": "032494e",
-    "data": "2026-12-07",
-    "assunto": "test(qa): gate de XSS para dangerouslySetInnerHTML e innerHTML (etapa 300) (#1149)"
    }
   ],
-  "arquivos_mudados_7d": 1461,
+  "arquivos_mudados_7d": 1463,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 42
+    "mudancas": 43
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 42
+    "mudancas": 43
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5029,
-  "arquivos_codigo": 2887,
-  "linhas_codigo": 558401,
+  "arquivos_total": 5030,
+  "arquivos_codigo": 2888,
+  "linhas_codigo": 558709,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1381,
   "cron_jobs": 43,
-  "testes": 1100,
+  "testes": 1101,
   "workflows": 21,
   "scripts": 298,
   "docs_md": 444
@@ -1311,8 +1311,8 @@
    "linhas": 26904
   },
   "src/integrations": {
-   "arquivos": 11,
-   "linhas": 27268
+   "arquivos": 12,
+   "linhas": 27539
   },
   "src/lib": {
    "arquivos": 43,
@@ -1328,7 +1328,7 @@
   },
   "src/pages": {
    "arquivos": 173,
-   "linhas": 58906
+   "linhas": 58943
   },
   "src/providers": {
    "arquivos": 6,
@@ -1511,7 +1511,7 @@
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 34,
-  "arquivos_acima_500_linhas": 155
+  "arquivos_acima_500_linhas": 156
  },
  "todos": [
   {

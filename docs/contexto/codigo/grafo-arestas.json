@@ -6669,6 +6669,7 @@
    "src/integrations/supabase/previewAuthStorage.ts",
    "src/integrations/supabase/types.ts",
    "src/lib/csrf.ts",
+   "src/lib/sessaoLocal.ts",
    "src/lib/tracing.ts",
    "src/services/loggerService.ts",
    "src/utils/secureJson.ts"

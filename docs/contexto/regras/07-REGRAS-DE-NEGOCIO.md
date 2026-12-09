@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6b0ea6e06f` · branch `main` · 2026-12-09 04:22 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `10f9b278ed` · branch `main` · 2026-12-09 05:30 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5309,7 +5309,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `DESLOCAMENTO_ETAPA_UNIDADES` | `24` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_ETAPA_MOBILE_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
 | `DESLOCAMENTO_MINI_PX` | `12` | `src/components/recrutamento/analyticsFunilAnimacao.ts` |
-| … +399 linhas — lista completa em `context.json` | | |
+| … +401 linhas — lista completa em `context.json` | | |
 
 ### H.2 Prazos, expirações e janelas de tempo
 
@@ -5393,6 +5393,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `staleTime: 30 * 60 * 1000,` | `src/hooks/useSignedUrl.ts` |
 | `gcTime: 30 * 60 * 1000,` | `src/hooks/ferias/useReconciliacaoLogs.ts` |
 | `staleTime: 5 * 60 * 1000,` | `src/hooks/ferias/useReconciliacaoLogs.ts` |
+| `const RASCUNHO_VALIDADE_MS = 60 * 60 * 1000;` | `src/integrations/supabase/client.ts` |
 | `const TIMEOUT = 2000;` | `src/integrations/supabase/previewAuthStorage.ts` |
 | `window.setTimeout(() => verificar(true), 5000);` | `src/lib/detectorReactDuplicado.ts` |
 | `const hoursAgo = Math.round((Date.now() - d.getTime()) / (60 * 60 * 1000));` | `src/mocks/dashboardMockData.ts` |
@@ -6057,7 +6058,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12035 testes em 1052 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12039 testes em 1053 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6361,7 +6362,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/services/__tests__/pontosService.test.ts` | 12 | pontosService facade · exposes registrar from pontoService · exposes getSettings from pontoService · exposes buscarRegistroHoje from pontoService … |
 | `src/services/__tests__/webhookService.test.ts` | 12 | webhookService · listar · returns paginated records when found · applies empresa_id filter when provided … |
 | `src/utils/__tests__/csv.test.ts` | 12 | csvSafeValue · não altera texto comum · trata nulos como célula vazia · csvEscapeCell … |
-| … +752 linhas — lista completa em `context.json` | | |
+| … +753 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

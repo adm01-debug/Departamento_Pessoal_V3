@@ -11605,7 +11605,7 @@
     "LoginPage"
    ],
    "export_default": "LoginPage",
-   "linhas": 608,
+   "linhas": 645,
    "dominio": "pages",
    "hooks_locais": [
     "useAuth",

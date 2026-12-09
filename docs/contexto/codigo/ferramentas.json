@@ -3,7 +3,7 @@
  "format_version": 2,
  "stack": {
   "linguagens": [
-   "TypeScript (2580)",
+   "TypeScript (2581)",
    "SQL (1458)",
    "Markdown (444)",
    "JavaScript (300)",
@@ -1993,11 +1993,11 @@
     "arquivos": 7
    },
    {
-    "host": "lovable.app",
-    "arquivos": 5
+    "host": "test.supabase.co",
+    "arquivos": 6
    },
    {
-    "host": "test.supabase.co",
+    "host": "lovable.app",
     "arquivos": 5
    },
    {

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6b0ea6e06f9dfce7e7f84a735dd28a40021b03af` (2026-12-09T04:17:24Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `10f9b278ed3ad76ef0e8ae9f001e6c53eb257613` (2026-12-09T05:24:51Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2580), SQL (1458), Markdown (444), JavaScript (300), JSON (64), Shell (62), YAML (56), Python (8)
+- linguagens: TypeScript (2581), SQL (1458), Markdown (444), JavaScript (300), JSON (64), Shell (62), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5029 |
-| arquivos_codigo | 2887 |
-| linhas_codigo | 558401 |
+| arquivos_total | 5030 |
+| arquivos_codigo | 2888 |
+| linhas_codigo | 558709 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 441 |
 | migrations | 1381 |
 | cron_jobs | 43 |
-| testes | 1100 |
+| testes | 1101 |
 | workflows | 21 |
 | scripts | 298 |
 | docs_md | 444 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (636), src/pages (113), src/contexts (3)
 - hooks: src/hooks (119), src/components (13), src/contexts (4)
 - servicos_logica: src/services (113), src/utils (48), src/lib (26)
-- testes: co-localizado (__tests__) (906), co-localizado (*.test) (128), e2e/ (37)
+- testes: co-localizado (__tests__) (907), co-localizado (*.test) (128), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
@@ -69,55 +69,55 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Módulos (menu → domínio)
 | módulo | itens de menu | telas/rotas | arquivos | hooks locais | edges | tabelas |
 |---|---|---|---|---|---|---|
-| calculators | 0 | 0 | 10 | 0 | 0 | 0 |
-| components | 0 | 0 | 8 | 18 | 31 | 8 |
-| components/admin | 0 | 0 | 9 | 1 | 0 | 2 |
+| calculators | 0 | 0 | 10 | 0 | 1 | 1 |
+| components | 0 | 0 | 8 | 18 | 32 | 9 |
+| components/admin | 0 | 0 | 9 | 1 | 1 | 3 |
 | components/admissoes | 0 | 0 | 22 | 148 | 41 | 174 |
-| components/afastamentos | 0 | 0 | 6 | 9 | 0 | 8 |
-| components/avaliacao | 0 | 0 | 84 | 5 | 0 | 12 |
-| components/banco-horas | 0 | 0 | 12 | 5 | 0 | 3 |
+| components/afastamentos | 0 | 0 | 6 | 9 | 1 | 9 |
+| components/avaliacao | 0 | 0 | 84 | 5 | 1 | 13 |
+| components/banco-horas | 0 | 0 | 12 | 5 | 1 | 4 |
 | components/colaborador-detalhes | 0 | 0 | 64 | 159 | 40 | 178 |
-| components/colaboradores | 0 | 0 | 10 | 12 | 0 | 4 |
-| components/dashboard | 0 | 0 | 34 | 18 | 32 | 67 |
-| components/descontos | 0 | 0 | 9 | 1 | 0 | 1 |
-| components/desligamentos | 0 | 0 | 19 | 4 | 1 | 8 |
+| components/colaboradores | 0 | 0 | 10 | 12 | 1 | 5 |
+| components/dashboard | 0 | 0 | 34 | 18 | 33 | 68 |
+| components/descontos | 0 | 0 | 9 | 1 | 1 | 2 |
+| components/desligamentos | 0 | 0 | 19 | 4 | 2 | 9 |
 | components/epis | 0 | 0 | 5 | 0 | 0 | 0 |
-| components/esocial | 0 | 0 | 21 | 2 | 2 | 8 |
+| components/esocial | 0 | 0 | 21 | 2 | 3 | 9 |
 | components/exames | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/ferias | 0 | 0 | 22 | 156 | 40 | 143 |
 | components/folha | 0 | 0 | 23 | 150 | 44 | 151 |
 | components/forms | 0 | 0 | 5 | 0 | 0 | 0 |
 | components/horas-extras | 0 | 0 | 10 | 1 | 0 | 0 |
-| components/layout | 0 | 1 | 15 | 16 | 31 | 7 |
+| components/layout | 0 | 1 | 15 | 16 | 32 | 8 |
 | components/medidas-disciplinares | 0 | 0 | 13 | 146 | 40 | 138 |
-| components/obrigacoes | 0 | 0 | 7 | 0 | 31 | 0 |
-| components/organograma | 0 | 0 | 10 | 2 | 0 | 3 |
-| components/pcs | 0 | 0 | 6 | 9 | 0 | 9 |
-| components/pesquisas | 0 | 0 | 8 | 7 | 34 | 88 |
+| components/obrigacoes | 0 | 0 | 7 | 0 | 32 | 1 |
+| components/organograma | 0 | 0 | 10 | 2 | 1 | 4 |
+| components/pcs | 0 | 0 | 6 | 9 | 1 | 10 |
+| components/pesquisas | 0 | 0 | 8 | 7 | 35 | 88 |
 | components/ponto | 0 | 0 | 60 | 159 | 43 | 148 |
-| components/portal | 0 | 0 | 7 | 8 | 34 | 93 |
+| components/portal | 0 | 0 | 7 | 8 | 35 | 93 |
 | components/premiacoes | 0 | 0 | 24 | 148 | 40 | 143 |
-| components/recrutamento | 0 | 0 | 42 | 5 | 0 | 9 |
+| components/recrutamento | 0 | 0 | 42 | 5 | 1 | 10 |
 | components/settings | 0 | 0 | 12 | 150 | 40 | 180 |
-| components/sst | 0 | 0 | 13 | 9 | 2 | 15 |
-| components/treinamentos | 0 | 0 | 47 | 1 | 34 | 88 |
+| components/sst | 0 | 0 | 13 | 9 | 3 | 16 |
+| components/treinamentos | 0 | 0 | 47 | 1 | 35 | 88 |
 | components/turnos | 0 | 0 | 22 | 152 | 40 | 139 |
-| components/ui | 0 | 0 | 83 | 19 | 2 | 6 |
+| components/ui | 0 | 0 | 83 | 19 | 3 | 7 |
 | components/workflows | 0 | 0 | 5 | 0 | 0 | 0 |
 | hooks | 0 | 0 | 115 | 230 | 44 | 175 |
-| hooks/ferias | 0 | 0 | 6 | 11 | 0 | 8 |
-| integrations/supabase | 0 | 0 | 6 | 0 | 0 | 0 |
+| hooks/ferias | 0 | 0 | 6 | 11 | 1 | 9 |
+| integrations/supabase | 0 | 0 | 6 | 0 | 1 | 1 |
 | lib | 0 | 0 | 26 | 3 | 1 | 1 |
 | mocks | 0 | 0 | 23 | 0 | 0 | 0 |
 | pages | 104 | 116 | 118 | 245 | 56 | 292 |
-| schemas | 0 | 0 | 20 | 0 | 0 | 0 |
+| schemas | 0 | 0 | 20 | 0 | 1 | 1 |
 | schemas/esocial | 0 | 0 | 6 | 0 | 0 | 0 |
 | services | 0 | 0 | 87 | 0 | 45 | 205 |
 | services/__tests__ | 0 | 3 | 0 | 0 | 0 | 0 |
-| services/tabelas | 0 | 0 | 8 | 0 | 0 | 47 |
-| services/trainingImages | 0 | 0 | 10 | 0 | 0 | 1 |
+| services/tabelas | 0 | 0 | 8 | 0 | 1 | 48 |
+| services/trainingImages | 0 | 0 | 10 | 0 | 1 | 2 |
 | types | 0 | 0 | 14 | 0 | 0 | 0 |
-| utils | 0 | 0 | 39 | 0 | 2 | 7 |
+| utils | 0 | 0 | 39 | 0 | 3 | 8 |
 | utils/importacao | 0 | 0 | 6 | 0 | 0 | 0 |
 
 ## Rotas (url → arquivo)
@@ -386,7 +386,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Sentry, Supabase, react-query, zod
-- hosts mais citados: departamento-pessoal-v3.vercel.app, example.test, lovable.app, test.supabase.co, api.resend.com, unified-harmony-hub.lovable.app, api.openai.com, example.invalid, frjbfeamybqsejlvmqbl.supabase.co, hooks.test, randomuser.me, tile.openstreetmap.org, api.deepseek.com, brasilapi.com.br, fcm.googleapis.com
+- hosts mais citados: departamento-pessoal-v3.vercel.app, example.test, test.supabase.co, lovable.app, api.resend.com, unified-harmony-hub.lovable.app, api.openai.com, example.invalid, frjbfeamybqsejlvmqbl.supabase.co, hooks.test, randomuser.me, tile.openstreetmap.org, api.deepseek.com, brasilapi.com.br, fcm.googleapis.com
 - webhooks recebidos: admissao-publica, auth-gov-br, auth-login, calendario-api, disparo-webhooks, healthcheck, ingest-ponto-rep, metrics, webhook
 - env de integração (só nomes): AI_GATEWAY_API_KEY, CALENDARIO_API_SECRETS, CRON_SECRET, DEEPSEEK_API_KEY, E2E_PONTO_HASH_SECRET, GOVBR_CLIENT_ID, GOVBR_CLIENT_SECRET, METABASE_SECRET_KEY, OPENAI_API_KEY, POINT_COLLECTOR_SECRET, PONTO_HASH_SECRET, REPORT_SCHEDULER_SECRET, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE, SLACK_WEBHOOK_URL, TRAINING_IMAGE_DISPATCH_SECRET, TURNSTILE_SECRET_KEY, VITE_AUTH_GOOGLE_ENABLED, VITE_METABASE_SECRET_KEY, VITE_SENTRY_DSN, VITE_SENTRY_ORG, VITE_SENTRY_PROJECT, VITE_SENTRY_RELEASE, WEBHOOK_DISPATCH_KEY, WEBHOOK_REQUIRE_TIMESTAMP, WEBHOOK_SECRET
 
@@ -414,13 +414,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35040 nós · 79265 arestas · 3199 comunidades · grafo do commit `6b0ea6e0`
-- comunidades maiores: cn (748), useEmpresas (736), vitest (583), react (545), @tanstack/react-query (509), 20260831_corrected_public.sql (492), canonical_schema.sql (480), ref_node_fs (426), contract.ts (309), Plano Exaustivo de Correções e Melhorias — 100 Etapas (248), hooks/index.ts (225), esocialService.ts (181)
+- 35052 nós · 79286 arestas · 3314 comunidades · grafo do commit `10f9b278`
+- comunidades maiores: lucide-react (598), react (509), ref_node_fs (499), 20260831_corrected_public.sql (492), vitest (487), canonical_schema.sql (480), useEmpresas (465), cn (458), @tanstack/react-query (451), client.ts (429), contract.ts (302), DetalhesAdmissaoDialog.tsx (237)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (42)
+- docs/qa/05-PROGRESSO.md (43)
 - .github/workflows/canonical-migrations.yml (28)
 - package.json (19)
 - package-lock.json (17)
@@ -689,6 +689,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-09 `10f9b27` fix(sessao): 401 no caminho de dados renova e cai no login com o formulario guardado (etapa 218) (#1249)
 - 2026-12-09 `6b0ea6e` fix(ci): resumo das suites Edge respeita a condicao do job (#1236)
 - 2026-12-09 `60380ac` test(biometria): prova que ausencia de resultado nao vira reprovacao (etapa 208) (#1221)
 - 2026-12-08 `ed8ba6b` fix(beneficios): teste da tela alinhado a etapa 170 (interruptor, sem exclusao) (#1224)
@@ -703,7 +704,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `98deb1f` chore(deps-dev): bump vitest (#1142)
 - 2026-12-08 `0f54e6b` chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#1141)
 - 2026-12-08 `be8f2c0` fix(ci): testes de Edge disparam quando so o consumidor muda e resumo unico das suites (etapas 283 e 284) (#1179)
-- 2026-12-08 `0781413` fix(segredos): gitleaks ignora o manifesto .promo-tarefas.lock (só hashes SHA-256) (#1201)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

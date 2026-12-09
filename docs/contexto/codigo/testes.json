@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1100,
+ "total": 1101,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1052
+  "unit": 1053
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 906
+   "arquivos": 907
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -6809,6 +6809,15 @@
    "casos": 5
   },
   {
+   "arquivo": "src/integrations/supabase/__tests__/client.bridge401.test.ts",
+   "tipo": "unit",
+   "linhas": 183,
+   "testa": [
+    "src/integrations/supabase/client.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "src/integrations/supabase/__tests__/clientBridge.test.ts",
    "tipo": "unit",
    "linhas": 261,
@@ -10868,7 +10877,7 @@
   "src/hooks/useWebhooksAvancados.ts": 2,
   "src/hooks/validators.ts": 1,
   "src/integrations/lovable/index.ts": 1,
-  "src/integrations/supabase/client.ts": 32,
+  "src/integrations/supabase/client.ts": 33,
   "src/integrations/supabase/database.types.ts": 13,
   "src/integrations/supabase/previewAuthStorage.ts": 1,
   "src/integrations/supabase/types.ts": 13,

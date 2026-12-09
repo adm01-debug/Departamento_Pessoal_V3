@@ -22,7 +22,7 @@
    "src/lib (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (906)",
+   "co-localizado (__tests__) (907)",
    "co-localizado (*.test) (128)",
    "e2e/ (37)"
   ],
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(sessao): 401 no caminho de dados renova e cai no login com o formulario guardado (etapa 218) (#1249)",
    "fix(ci): resumo das suites Edge respeita a condicao do job (#1236)",
    "test(biometria): prova que ausencia de resultado nao vira reprovacao (etapa 208) (#1221)",
    "fix(beneficios): teste da tela alinhado a etapa 170 (interruptor, sem exclusao) (#1224)",
-   "fix(automation): registra resumo-testes e seu teste no contrato da automacao (#1220)",
-   "feat(beneficios): interruptor de ativo e exclusao restrita na propria tela (etapa 170) (#1204)"
+   "fix(automation): registra resumo-testes e seu teste no contrato da automacao (#1220)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -331,12 +331,14 @@
    "camada": "integrations",
    "exports": [
     "QueryBuilderType",
+    "SESSAO_EXPIRADA_MSG",
     "fetchWithRetry",
+    "lerRascunhoSessaoExpirada",
     "supabase",
     "supabaseBase"
    ],
    "export_default": null,
-   "linhas": 478,
+   "linhas": 566,
    "tabelas": [],
    "rpcs": [],
    "edges": [],
@@ -398,7 +400,7 @@
     "utils",
     "utils/folha"
    ],
-   "coberto_por_testes": 32,
+   "coberto_por_testes": 33,
    "orfao": false
   },
   {
@@ -1174,9 +1176,10 @@
    "zod_schemas": 0,
    "flags": [],
    "papeis": [],
-   "usado_por": 2,
+   "usado_por": 3,
    "usado_por_modulos": [
-    "hooks"
+    "hooks",
+    "integrations/supabase"
    ],
    "coberto_por_testes": 1,
    "orfao": false

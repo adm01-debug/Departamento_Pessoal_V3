@@ -42,8 +42,12 @@
    "componentes": 0,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
+   "tabelas": [
+    "ponto_auditoria"
+   ],
    "rpcs": [
     "log_frontend_error",
     "registrar_auditoria"
@@ -135,6 +139,7 @@
     "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
+    "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix"
    ],
@@ -144,6 +149,7 @@
     "notificacoes",
     "periodos_aquisitivos",
     "permissions",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -250,9 +256,12 @@
     "useSystemHealthHistory"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "backup_logs",
+    "ponto_auditoria",
     "versao_banco"
    ],
    "rpcs": [
@@ -842,13 +851,16 @@
     "useProrrogacoesAfastamento"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "afastamentos",
     "cid10",
     "config_afastamentos",
     "documentos_afastamento",
     "empresas",
+    "ponto_auditoria",
     "prorrogacoes_afastamento",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
@@ -1001,7 +1013,9 @@
    "hooks_definidos": [
     "useHistoricoFeedback"
    ],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "ciclos_avaliacao",
     "competencias_config",
@@ -1012,6 +1026,7 @@
     "feedbacks_360_validacoes_potencial",
     "metas_okrs",
     "pdi_plano_desenvolvimento",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "vw_feedbacks_360_versao"
@@ -1111,9 +1126,12 @@
     "useMovimentoReduzido"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "empresas",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -1180,7 +1198,9 @@
    "componentes": 4,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "ajustes_ponto",
     "beneficiarios_plano",
@@ -1210,6 +1230,7 @@
     "onboarding_template_tarefas",
     "onboarding_templates",
     "periodos_ponto",
+    "ponto_auditoria",
     "relatorios_agendados",
     "rubricas_folha",
     "saved_filters",
@@ -1292,8 +1313,12 @@
     "useTabs"
    ],
    "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
+   "tabelas": [
+    "ponto_auditoria"
+   ],
    "rpcs": [
     "log_frontend_error",
     "registrar_auditoria"
@@ -1342,10 +1367,13 @@
    "componentes": 1,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "clinicas_partners_horarios",
-    "clinicas_partners_servicos"
+    "clinicas_partners_servicos",
+    "ponto_auditoria"
    ],
    "rpcs": [
     "log_frontend_error"
@@ -1900,10 +1928,13 @@
     "useVinculosResumo"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "empresas",
     "notificacoes",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -1977,8 +2008,12 @@
    "componentes": 1,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
+   "tabelas": [
+    "ponto_auditoria"
+   ],
    "rpcs": [
     "get_admissao_por_token",
     "log_frontend_error"
@@ -2031,13 +2066,15 @@
    ],
    "hooks_definidos": [],
    "edges": [
-    "gerar-contrato-pdf"
+    "gerar-contrato-pdf",
+    "processar-ponto-offline"
    ],
    "tabelas": [
     "contrato_templates",
     "contrato_token_eventos",
     "contratos_gerados",
     "empresas",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "v_contrato_token_timeline",
@@ -2129,13 +2166,15 @@
     "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
+    "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix"
    ],
    "tabelas": [
     "colaboradores",
     "convenios",
-    "emprestimos_consignados"
+    "emprestimos_consignados",
+    "ponto_auditoria"
    ],
    "rpcs": [
     "log_frontend_error",
@@ -2236,6 +2275,7 @@
     "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
+    "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix"
    ],
@@ -2282,6 +2322,7 @@
     "periodos_aquisitivos",
     "periodos_ponto",
     "personnel_budget",
+    "ponto_auditoria",
     "push_subscriptions",
     "relatorios_agendados",
     "rubricas_folha",
@@ -2407,9 +2448,12 @@
     "useSyncedState"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "empresas",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -2469,8 +2513,11 @@
    "hooks_definidos": [
     "useMargemConsignavel"
    ],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
+    "ponto_auditoria",
     "v_colaboradores_pii_projetada"
    ],
    "rpcs": [
@@ -2524,7 +2571,8 @@
    ],
    "hooks_definidos": [],
    "edges": [
-    "pagar-desligamento"
+    "pagar-desligamento",
+    "processar-ponto-offline"
    ],
    "tabelas": [
     "dependentes",
@@ -2532,6 +2580,7 @@
     "empresas",
     "homologacoes_rescisao",
     "notificacoes",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "verbas_rescisorias"
@@ -2604,11 +2653,14 @@
    "componentes": 1,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "despesas",
     "despesas_aprovacoes_log",
-    "folhas_pagamento"
+    "folhas_pagamento",
+    "ponto_auditoria"
    ],
    "rpcs": [
     "aprovar_despesa",
@@ -2653,9 +2705,12 @@
    "componentes": 2,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
-    "documentos_historico"
+    "documentos_historico",
+    "ponto_auditoria"
    ],
    "rpcs": [
     "log_frontend_error"
@@ -2707,9 +2762,12 @@
     "useEmpresas"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "empresas",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -2803,6 +2861,7 @@
    "hooks_definidos": [],
    "edges": [
     "enviar-esocial",
+    "processar-ponto-offline",
     "upload-certificado"
    ],
    "tabelas": [
@@ -2812,6 +2871,7 @@
     "esocial_eventos",
     "esocial_transmissao_logs",
     "folha_itens",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -3962,6 +4022,7 @@
    ],
    "hooks_definidos": [],
    "edges": [
+    "processar-ponto-offline",
     "sincronizar-bitrix",
     "whatsapp-config",
     "whatsapp-send"
@@ -3999,6 +4060,7 @@
     "onboarding_templates",
     "periodos_aquisitivos",
     "periodos_ponto",
+    "ponto_auditoria",
     "push_subscriptions",
     "relatorios_agendados",
     "rubricas_folha",
@@ -4169,6 +4231,7 @@
     "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
+    "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix"
    ],
@@ -4177,6 +4240,7 @@
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "versao_banco"
@@ -4294,6 +4358,7 @@
     "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
+    "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix"
    ],
@@ -4302,6 +4367,7 @@
     "lgpd_consentimentos",
     "lgpd_retencao_logs",
     "lgpd_solicitacoes",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -4822,8 +4888,12 @@
    "componentes": 1,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
+   "tabelas": [
+    "ponto_auditoria"
+   ],
    "rpcs": [
     "log_frontend_error"
    ],
@@ -4873,12 +4943,15 @@
     "useNotificacoes"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -4960,10 +5033,13 @@
     "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
+    "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "ponto_auditoria"
+   ],
    "rpcs": [
     "log_frontend_error",
     "registrar_auditoria"
@@ -5054,9 +5130,12 @@
     "usePiiMask"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "empresas",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -5120,7 +5199,9 @@
     "usePcsPlanos"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "cargos",
     "empresas",
@@ -5129,6 +5210,7 @@
     "pcs_grades",
     "pcs_pesquisa_salarial",
     "pcs_planos",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -5231,6 +5313,7 @@
     "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
+    "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix",
     "validar-biometria"
@@ -5963,6 +6046,7 @@
     "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
+    "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix",
     "validar-biometria"
@@ -6613,11 +6697,14 @@
     "usePiiMask"
    ],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "candidatos",
     "candidaturas",
     "empresas",
+    "ponto_auditoria",
     "push_subscriptions",
     "recrutamento_anotacoes",
     "recrutamento_entrevistas",
@@ -6697,9 +6784,12 @@
    "componentes": 3,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "log_envio_relatorios",
+    "ponto_auditoria",
     "relatorios_agendados"
    ],
    "rpcs": [
@@ -6752,8 +6842,11 @@
    "componentes": 2,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
+    "ponto_auditoria",
     "sec_policy_regressions"
    ],
    "rpcs": [
@@ -7321,7 +7414,8 @@
    "hooks_definidos": [],
    "edges": [
     "gerar-ltcat-os",
-    "gerar-pgr"
+    "gerar-pgr",
+    "processar-ponto-offline"
    ],
    "tabelas": [
     "cargos",
@@ -7332,6 +7426,7 @@
     "locais_trabalho",
     "notificacoes",
     "periodos_aquisitivos",
+    "ponto_auditoria",
     "push_subscriptions",
     "sst_incidentes",
     "sst_ltcat_laudos",
@@ -7448,6 +7543,7 @@
     "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
+    "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix",
     "validar-biometria"
@@ -8105,13 +8201,15 @@
    ],
    "edges": [
     "consultarCEP",
-    "consultarCNPJ"
+    "consultarCNPJ",
+    "processar-ponto-offline"
    ],
    "tabelas": [
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -8293,10 +8391,13 @@
     "pix-lote",
     "processar-agendamentos",
     "processar-ponto",
+    "processar-ponto-offline",
     "rateLimit",
     "sincronizar-bitrix"
    ],
-   "tabelas": [],
+   "tabelas": [
+    "ponto_auditoria"
+   ],
    "rpcs": [
     "log_frontend_error",
     "registrar_auditoria"
@@ -8432,12 +8533,15 @@
     "useNotification",
     "useNotifications"
    ],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "empresas",
     "ferias",
     "notificacoes",
     "periodos_aquisitivos",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada"
    ],
@@ -8538,8 +8642,12 @@
    "componentes": 1,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
+   "tabelas": [
+    "ponto_auditoria"
+   ],
    "rpcs": [
     "log_frontend_error"
    ],
@@ -9706,12 +9814,15 @@
     "useReconciliacaoFolha",
     "useReconciliacaoLogs"
    ],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "empresas",
     "ferias_coletivas",
     "ferias_programacao",
     "ferias_reconciliacao_logs",
+    "ponto_auditoria",
     "push_subscriptions",
     "v_colaboradores_pii_projetada",
     "v_ferias_alerta_pagamento_d2",
@@ -9793,8 +9904,12 @@
    "componentes": 0,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
+   "tabelas": [
+    "ponto_auditoria"
+   ],
    "rpcs": [
     "log_frontend_error"
    ],
@@ -9824,16 +9939,20 @@
   {
    "modulo": "integrations/supabase",
    "arquivos": 6,
-   "testes": 4,
-   "linhas": 26721,
+   "testes": 5,
+   "linhas": 26809,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],
    "componentes": 0,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
+   "tabelas": [
+    "ponto_auditoria"
+   ],
    "rpcs": [
     "log_frontend_error"
    ],
@@ -10115,7 +10234,7 @@
    "modulo": "pages",
    "arquivos": 118,
    "testes": 0,
-   "linhas": 50879,
+   "linhas": 50916,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -11381,8 +11500,12 @@
     "useTheme",
     "useTheme"
    ],
-   "edges": [],
-   "tabelas": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
+   "tabelas": [
+    "ponto_auditoria"
+   ],
    "rpcs": [
     "log_frontend_error"
    ],
@@ -11453,8 +11576,12 @@
    "componentes": 0,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
-   "tabelas": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
+   "tabelas": [
+    "ponto_auditoria"
+   ],
    "rpcs": [
     "log_frontend_error"
    ],
@@ -12270,7 +12397,9 @@
    "componentes": 0,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "adiantamentos_salariais",
     "beneficios_colaborador",
@@ -12281,6 +12410,7 @@
     "folha_itens",
     "folhas_pagamento",
     "pensoes",
+    "ponto_auditoria",
     "provisoes_folha",
     "registros_ponto",
     "solicitacoes_hora_extra",
@@ -12351,11 +12481,14 @@
    "componentes": 0,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "aej_geracoes",
     "afd_geracoes",
     "afdt_importacoes",
+    "ponto_auditoria",
     "ponto_espelhos_papel",
     "ponto_rep_dispositivos",
     "ponto_rep_funcionarios",
@@ -12424,8 +12557,11 @@
    "componentes": 0,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
+    "ponto_auditoria",
     "sec_policy_regressions"
    ],
    "rpcs": [
@@ -12468,10 +12604,13 @@
    "componentes": 0,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "cargos",
     "epis",
+    "ponto_auditoria",
     "sst_ltcat_laudos",
     "sst_ordens_servico",
     "sst_riscos_ambientais",
@@ -12521,7 +12660,9 @@
    "componentes": 0,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "ajustes_ponto",
     "beneficiarios_plano",
@@ -12549,6 +12690,7 @@
     "onboarding_template_tarefas",
     "onboarding_templates",
     "periodos_ponto",
+    "ponto_auditoria",
     "relatorios_agendados",
     "rubricas_folha",
     "saved_filters",
@@ -12663,8 +12805,11 @@
    "componentes": 0,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
+    "ponto_auditoria",
     "training_images"
    ],
    "rpcs": [
@@ -12819,6 +12964,7 @@
    "hooks_definidos": [],
    "edges": [
     "enviar-esocial",
+    "processar-ponto-offline",
     "upload-certificado"
    ],
    "tabelas": [
@@ -12828,7 +12974,8 @@
     "esocial_eventos",
     "esocial_transmissao_logs",
     "folha_itens",
-    "notificacoes"
+    "notificacoes",
+    "ponto_auditoria"
    ],
    "rpcs": [
     "claim_admission_esocial_event",
@@ -12968,9 +13115,12 @@
    "componentes": 0,
    "hooks_locais": [],
    "hooks_definidos": [],
-   "edges": [],
+   "edges": [
+    "processar-ponto-offline"
+   ],
    "tabelas": [
     "folha_itens",
+    "ponto_auditoria",
     "rubricas_folha"
    ],
    "rpcs": [

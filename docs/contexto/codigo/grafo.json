@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1789,
- "arestas": 8011,
+ "arestas": 8012,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -18,7 +18,7 @@
   },
   {
    "arquivo": "src/integrations/supabase/client.ts",
-   "importado_por": 307
+   "importado_por": 308
   },
   {
    "arquivo": "src/components/ui/badge.tsx",
@@ -169,17 +169,21 @@
   "total": 2,
   "maiores": [
    {
-    "tamanho": 2,
+    "tamanho": 6,
     "arquivos": [
-     "src/components/dashboard/ResumoOperacionalCard.tsx",
-     "src/pages/DashboardPage.tsx"
+     "src/integrations/supabase/client.ts",
+     "src/lib/sessaoLocal.ts",
+     "src/schemas/validate.ts",
+     "src/services/loggerService.ts",
+     "src/services/pontoMonitorService.ts",
+     "src/services/pontoOfflineService.ts"
     ]
    },
    {
     "tamanho": 2,
     "arquivos": [
-     "src/integrations/supabase/client.ts",
-     "src/services/loggerService.ts"
+     "src/components/dashboard/ResumoOperacionalCard.tsx",
+     "src/pages/DashboardPage.tsx"
     ]
    }
   ]

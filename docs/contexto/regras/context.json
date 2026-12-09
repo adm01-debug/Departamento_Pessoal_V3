@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6b0ea6e06f9dfce7e7f84a735dd28a40021b03af",
+  "sha": "10f9b278ed3ad76ef0e8ae9f001e6c53eb257613",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 04:22 UTC",
-  "files_total": 5045,
-  "code_files": 4343,
-  "code_lines": 641706
+  "generated_at": "2026-12-09 05:30 UTC",
+  "files_total": 5046,
+  "code_files": 4344,
+  "code_lines": 642014
  },
  "version": "1.3.2",
- "facts_hash": "f54981ffc7aa3c15",
+ "facts_hash": "51c1715252af20f9",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -391,7 +391,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1458,
-   ".ts": 1298,
+   ".ts": 1299,
    ".tsx": 1282,
    ".mjs": 273,
    ".js": 15,
@@ -108518,8 +108518,8 @@
   },
   {
    "module": "src/integrations",
-   "files": 10,
-   "lines": 1211,
+   "files": 11,
+   "lines": 1482,
    "tables": [
     "colaboradores",
     "empresas",
@@ -108529,7 +108529,7 @@
    ],
    "exports": [
     "index.ts: lovable",
-    "client.ts: supabaseBase, fetchWithRetry, QueryBuilderType, supabase",
+    "client.ts: supabaseBase, fetchWithRetry, SESSAO_EXPIRADA_MSG, lerRascunhoSessaoExpirada, QueryBuilderType, supabase",
     "database.types.ts: Json, Database, Tables, Insertable, Updatable, Enums",
     "previewAuthStorage.ts: brokeredPreviewStorage"
    ],
@@ -108557,6 +108557,7 @@
     "src/integrations/supabase/database.types.ts",
     "src/integrations/supabase/index.ts",
     "src/integrations/supabase/previewAuthStorage.ts",
+    "src/integrations/supabase/__tests__/client.bridge401.test.ts",
     "src/integrations/supabase/__tests__/clientBridge.test.ts",
     "src/integrations/supabase/__tests__/clientFunctionsProxy.test.ts",
     "src/integrations/supabase/__tests__/idempotency.test.ts",
@@ -108745,7 +108746,7 @@
   {
    "module": "src/pages",
    "files": 173,
-   "lines": 58906,
+   "lines": 58943,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -110969,6 +110970,7 @@
      "scripts/e2e/seed.mjs",
      "scripts/e2e/verify-seed.mjs",
      "src/components/sst/SSTNRsTab.tsx",
+     "src/integrations/supabase/__tests__/client.bridge401.test.ts",
      "src/integrations/supabase/__tests__/clientBridge.test.ts",
      "src/pages/CalculadoraRescisaoPage.tsx",
      "src/pages/MovimentacoesPage.tsx",
@@ -111012,6 +111014,7 @@
      "scripts/e2e/ensure-fixtures.mjs",
      "scripts/e2e/seed.mjs",
      "src/hooks/useImportacaoColaboradores.ts",
+     "src/integrations/supabase/__tests__/client.bridge401.test.ts",
      "src/services/admissaoService.ts"
     ],
     "upsert": [
@@ -159822,6 +159825,16 @@
     "value": "'ferias-coletivas-comunicados'"
    },
    {
+    "file": "src/integrations/supabase/client.ts",
+    "name": "SESSAO_EXPIRADA_MSG",
+    "value": "'Sua sessão expirou. Entre novamente.'"
+   },
+   {
+    "file": "src/integrations/supabase/client.ts",
+    "name": "RASCUNHO_VALIDADE_MS",
+    "value": "60"
+   },
+   {
     "file": "src/integrations/supabase/previewAuthStorage.ts",
     "name": "RESULT",
     "value": "'lovable-preview-auth:result'"
@@ -180948,6 +180961,10 @@
    {
     "file": "src/hooks/ferias/useReconciliacaoLogs.ts",
     "line": "staleTime: 5 * 60 * 1000,"
+   },
+   {
+    "file": "src/integrations/supabase/client.ts",
+    "line": "const RASCUNHO_VALIDADE_MS = 60 * 60 * 1000;"
    },
    {
     "file": "src/integrations/supabase/previewAuthStorage.ts",
@@ -212648,6 +212665,22 @@
    {
     "file": "src/hooks/ferias/__tests__/useReconciliacaoLogs.test.ts",
     "name": "passes queryFn to useQuery"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/client.bridge401.test.ts",
+    "name": "client.ts — 401 no callBridge (etapa 218)"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/client.bridge401.test.ts",
+    "name": "401 com refresh válido repete a escrita uma vez com o token novo"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/client.bridge401.test.ts",
+    "name": "401 com refresh falhando encerra a sessão, guarda o payload e vai ao login com redirect"
+   },
+   {
+    "file": "src/integrations/supabase/__tests__/client.bridge401.test.ts",
+    "name": "500 mantém o comportamento anterior: só o backoff de retry, sem redirect"
    },
    {
     "file": "src/integrations/supabase/__tests__/clientBridge.test.ts",
@@ -339122,10 +339155,12 @@
   },
   "src/integrations/supabase/client.ts": {
    "path": "src/integrations/supabase/client.ts",
-   "lines": 478,
+   "lines": 566,
    "exports": [
     "const supabaseBase",
     "function fetchWithRetry",
+    "const SESSAO_EXPIRADA_MSG",
+    "function lerRascunhoSessaoExpirada",
     "type QueryBuilderType",
     "const supabase"
    ],
@@ -339138,6 +339173,16 @@
    "errors": [
     "Erro ao processar operação no banco de dados.",
     "[SUPABASE] VITE_SUPABASE_URL e VITE_SUPABASE_PUBLISHABLE_KEY "
+   ],
+   "params": [
+    {
+     "name": "SESSAO_EXPIRADA_MSG",
+     "value": "'Sua sessão expirou. Entre novamente.'"
+    },
+    {
+     "name": "RASCUNHO_VALIDADE_MS",
+     "value": "60"
+    }
    ],
    "status_values": [
     {
@@ -339153,7 +339198,10 @@
     "(o cliente que gerou a key deve evitar reuse). Fail fast.",
     "Apenas propagamos o erro para quem chamou tratar (ou ignorar)."
    ],
-   "doc": "This file is automatically generated. Do not edit it directly."
+   "doc": "This file is automatically generated. Do not edit it directly.",
+   "temporal": [
+    "const RASCUNHO_VALIDADE_MS = 60 * 60 * 1000;"
+   ]
   },
   "src/integrations/supabase/database.types.ts": {
    "path": "src/integrations/supabase/database.types.ts",
@@ -339205,6 +339253,37 @@
    "doc": "This file is automatically generated. Do not edit it directly.",
    "temporal": [
     "const TIMEOUT = 2000;"
+   ]
+  },
+  "src/integrations/supabase/__tests__/client.bridge401.test.ts": {
+   "path": "src/integrations/supabase/__tests__/client.bridge401.test.ts",
+   "lines": 183,
+   "is_test": true,
+   "tables": [
+    {
+     "table": "colaboradores",
+     "op": "insert,select"
+    },
+    {
+     "table": "colaboradores",
+     "op": "insert,select"
+    },
+    {
+     "table": "colaboradores",
+     "op": "insert,select"
+    }
+   ],
+   "params": [
+    {
+     "name": "EMPRESA",
+     "value": "'11111111-1111-4111-8111-111111111111'"
+    }
+   ],
+   "tests": [
+    "client.ts — 401 no callBridge (etapa 218)",
+    "401 com refresh válido repete a escrita uma vez com o token novo",
+    "401 com refresh falhando encerra a sessão, guarda o payload e vai ao login com redirect",
+    "500 mantém o comportamento anterior: só o backoff de retry, sem redirect"
    ]
   },
   "src/integrations/supabase/__tests__/clientBridge.test.ts": {
@@ -348470,7 +348549,7 @@
   },
   "src/pages/LoginPage.tsx": {
    "path": "src/pages/LoginPage.tsx",
-   "lines": 608,
+   "lines": 645,
    "exports": [
     "function LoginPage"
    ],
@@ -348479,9 +348558,6 @@
    ],
    "env": [
     "VITE_AUTH_GOOGLE_ENABLED"
-   ],
-   "navigates": [
-    "/dashboard"
    ],
    "errors": [
     "\n                              aria-live=",
@@ -386124,10 +386200,22 @@
   }
  },
  "git": {
-  "sha": "6b0ea6e06f9dfce7e7f84a735dd28a40021b03af",
+  "sha": "10f9b278ed3ad76ef0e8ae9f001e6c53eb257613",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "10f9b27",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(sessao): 401 no caminho de dados renova e cai no login com o formulario guardado (etapa 218) (#1249)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/integrations/supabase/__tests__/client.bridge401.test.ts",
+     "src/integrations/supabase/client.ts",
+     "src/pages/LoginPage.tsx"
+    ]
+   },
    {
     "sha": "6b0ea6e",
     "date": "2026-12-09",
@@ -386514,17 +386602,6 @@
      "e2e/cleanup/seed-cleanup.spec.ts",
      "src/tests/e2e-seed-guards.test.ts"
     ]
-   },
-   {
-    "sha": "05db1b8",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(testes): contrato da Edge Function pública admissao-publica (etapa 277) (#1135)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "supabase/functions/admissao-publica/contract_test.ts",
-     "supabase/functions/admissao-publica/index.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -386555,6 +386632,18 @@
    [
     "src/services/__tests__/departamentoService.strict.test.ts",
     2
+   ],
+   [
+    "src/integrations/supabase/__tests__/client.bridge401.test.ts",
+    1
+   ],
+   [
+    "src/integrations/supabase/client.ts",
+    1
+   ],
+   [
+    "src/pages/LoginPage.tsx",
+    1
    ],
    [
     "supabase/functions/validar-biometria/decisaoBiometria.test.ts",
@@ -386594,18 +386683,6 @@
    ],
    [
     "supabase/functions/alertas-preditivos/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/enviar-relatorio/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/exportacao/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/gerar-aej/index.ts",
     1
    ]
   ]
