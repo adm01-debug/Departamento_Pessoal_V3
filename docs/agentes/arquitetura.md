@@ -152,6 +152,20 @@ git fetch --prune · git branch -d <branch>
 docker build -t dp-v2 . · docker compose up
 ```
 
+**Variáveis de servidor das Edge Functions (etapa 210).** O `.env.example` lista, só por nome e
+comentadas, todas as chaves que as funções leem com `Deno.env.get(...)`. A conferência é o diff
+entre o código e o arquivo:
+
+```bash
+comm -23 \
+  <(grep -rhoE "Deno\.env\.get\(.[A-Z0-9_]+" supabase/functions --include=*.ts \
+     | grep -oE "[A-Z0-9_]{3,}" | sort -u) \
+  <(grep -oE "^#? ?[A-Z0-9_]{3,}" .env.example | tr -d "# " | sort -u)
+```
+
+Saída vazia = documentação em dia. Qualquer nome listado ali é uma variável de produção que
+ninguém documentou.
+
 ## Rótulo de campo acessível
 
 Todo campo de formulário tem um rótulo lido por leitor de tela e clicável. O padrão do projeto é:

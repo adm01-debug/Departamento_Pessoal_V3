@@ -827,8 +827,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **209** — Dar limite de tentativas e estado terminal ao envio de relatório agendado — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **210** — Documentar no .env.example os nomes de todas as variáveis de servidor das Edge Functions — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **210** — Documentar no .env.example os nomes de todas as variáveis de servidor das Edge Functions — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: `.env.example` ganhou o bloco "VARIÁVEIS DE SERVIDOR DAS EDGE FUNCTIONS" com as 56 chaves que o código lê e o arquivo não listava (`grep -rhoE "Deno\.env\.get\(.[A-Z0-9_]+" supabase/functions --include=*.ts` → 67 nomes, 49 documentados antes). Todas comentadas, sem valor, agrupadas por integração e com o arquivo que as lê: gateway externo (`EXTERNAL_DB_URL/KEY/PUBLISHABLE_KEY`, `BRIDGE_*`), agendadores (`CRON_SECRET`, `REPORT_SCHEDULER_SECRET`), e-mail (`RESEND_API_KEY`, `EMAIL_FROM`), IA (`DEEPSEEK_*`, `AI_GATEWAY_*`, `TRAINING_IMAGE_ALLOWED_*`), gov.br (`GOVBR_*`, `ALLOWED_REDIRECT_ORIGINS`), login (`TURNSTILE_SECRET_KEY`, `CSRF_DOUBLE_SUBMIT`), criptografia (`ENCRYPTION_MASTER_KEY`, `PONTO_HASH_SECRET`, `POINT_COLLECTOR_SECRET`), webhooks (`WEBHOOK_*`), CORS (`EXTRA_ALLOWED_*`), alertas (`SLACK_WEBHOOK_URL`, `FOLHA_ALERT_*`), Metabase, calendário, PIX, eSocial e o bloco de teste (`E2E_*`, `RUN_LOCAL_EDGE_TESTS`). As 5 do runtime do Supabase (`SUPABASE_URL/ANON_KEY/SERVICE_ROLE_KEY/PUBLISHABLE_KEY/ENV`) ficaram marcadas como injetadas — não configurar. `docs/agentes/arquitetura.md` (seção Comandos úteis) registra que a conferência é o `comm -23` entre o grep do código e o arquivo. Verificado: `comm -23` de código contra `.env.example` → saída **vazia**.
 - [ ] **211** — Extrair emissor e validade do próprio arquivo PKCS#12 no upload de certificado — onda 5 — média — APROVAÇÃO DO DONO — depende de: 201
   - evidência:
 - [ ] **212** — Exigir sessão com segundo fator (AAL2) nas funções fiscais — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
