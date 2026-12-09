@@ -55,6 +55,23 @@
       "callers": ["scripts/verificar-escala-global.mjs"]
     },
     {
+      "id": "helper-audit-alvo",
+      "kind": "helper",
+      "files": ["scripts/lib/audit-alvo.mjs"],
+      "manual": ["node", "scripts/lib/audit-alvo.mjs"],
+      "triggers": ["manual"],
+      "callers": [
+        "scripts/audit-db-search-path.mjs",
+        "scripts/audit-embed-hints.mjs",
+        "scripts/audit-rls-least-privilege.mjs",
+        "scripts/audit-rls-pii.mjs",
+        "scripts/audit-rls-tenant-open.mjs",
+        "scripts/audit-schema-drift.mjs",
+        "scripts/audit-secdef-authz.mjs",
+        "scripts/tests/audit-schema-drift-warn-only.test.mjs"
+      ]
+    },
+    {
       "id": "design-system-escala",
       "kind": "test",
       "files": ["scripts/verificar-escala-global.mjs", "scripts/escala-global.unit.mjs"],

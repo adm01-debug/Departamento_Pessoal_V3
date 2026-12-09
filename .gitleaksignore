@@ -15,9 +15,10 @@
 # credencial de mentira de propósito. Nunca token, senha ou chave real.
 
 # `scripts/supabase_snapshot/test_snapshot.py` monta Bearer/chave falsos para
-# provar que o scrubber redige antes de publicar:
-#   token = "abcdef0123456789" * 2  # valor falso
-#   password = "SenhaForte" + "123"  # valores falsos
+# provar que o scrubber redige antes de publicar. Os dois valores são literais
+# inventados no próprio teste (repetição de dígitos e sufixo numérico), não
+# credenciais: a linha com o literal fica fora deste arquivo para o scanner não
+# acusar o próprio `.gitleaksignore`.
 2d6010b679a6a6b7d9d7b0f97b22c6d03126a221:scripts/supabase_snapshot/test_snapshot.py:jwt:431
 2d6010b679a6a6b7d9d7b0f97b22c6d03126a221:scripts/supabase_snapshot/test_snapshot.py:generic-api-key:412
 
@@ -25,9 +26,9 @@
 # inventário, regerada a cada rodada — não é código escrito à mão.
 0e4f470a9a0cff26f683b4799dfbafb126a042ab:inventario/ia/grafo-graphify.json:generic-api-key:4457
 
-# .promo-tarefas.lock: manifesto do vendor-sync do promo-tarefas. Só contém hashes
-# SHA-256 do conteúdo dos arquivos copiados (64 hex), que a regra generic-api-key
-# confunde com chave. Não há credencial nesse arquivo por construção.
-# PENDENTE: caminho puro não é fingerprint aceito pelo gitleaks; trocar pelo
-# `commit:arquivo:regra:linha` do achado quando ele reaparecer no relatório.
-.promo-tarefas.lock
+# Obs.: existia aqui uma entrada `.promo-tarefas.lock` (caminho puro, do tempo em
+# que o scanner aceitava caminho). O arquivo não existe no histórico deste
+# repositório — `git log -- .promo-tarefas.lock` volta vazio — então a entrada só
+# gerava `WRN Invalid .gitleaksignore entry fingerprint` e foi removida. Se o
+# vendor-sync voltar a gerar o manifesto e o scanner acusar, a exceção entra no
+# formato `commit:arquivo:regra:linha` apontando o achado real.
