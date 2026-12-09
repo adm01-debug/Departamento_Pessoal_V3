@@ -34,6 +34,7 @@ import { useAuth } from '@/contexts';
 
 export function Bitrix24ConfigPanel() {
   const qc = useQueryClient();
+  const { empresaAtual } = useEmpresas();
   const [tab, setTab] = useState('config');
 
   const { data: config, isLoading: loadConfig } = useQuery({
@@ -98,8 +99,11 @@ export function Bitrix24ConfigPanel() {
 
   const sincronizar = useMutation({
     mutationFn: async () => {
+      // Etapa 213: a empresa vai explícita — sem ela a Edge recusa
+      // (EMPRESA_OBRIGATORIA) em vez de sincronizar para uma empresa qualquer.
+      if (!empresaAtual?.id) throw new Error('Selecione uma empresa para sincronizar.');
       const { data, error } = await supabase.functions.invoke('sincronizar-bitrix', {
-        body: { action: 'sync_all' },
+        body: { action: 'sync_all', empresaId: empresaAtual.id },
       });
       if (error) throw error;
       return data;
@@ -206,7 +210,8 @@ export function Bitrix24ConfigPanel() {
             <Button
               variant="outline"
               onClick={() => sincronizar.mutate()}
-              disabled={!config?.habilitado || sincronizar.isPending}
+              disabled={!config?.habilitado || !empresaAtual?.id || sincronizar.isPending}
+              title={!empresaAtual?.id ? 'Selecione uma empresa para sincronizar' : 'Sincronizar agora'}
             >
               {sincronizar.isPending ? (
                 <RefreshCw className="h-4 w-4 animate-spin" />
