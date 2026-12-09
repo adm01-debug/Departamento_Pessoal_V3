@@ -41,8 +41,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
+          # QA-294: o token fica fora do .git/config do runner (artipacked). O
+          # push abaixo autentica pela URL, montada a partir de `GH_TOKEN` no
+          # ambiente do step — o token não é escrito em lugar nenhum do disco.
+          persist-credentials: false
 
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
 
@@ -83,7 +87,7 @@ jobs:
           git checkout -B "$BRANCH"
           git add docs/auditoria/estado/WORKFLOWS_STATUS.md
           git commit -m "docs: atualizar WORKFLOWS_STATUS.md (relatório automático W92)"
-          git push --force origin "$BRANCH"
+          git push --force "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "$BRANCH"
           if [ -z "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number' 2>/dev/null)" ]; then
             gh pr create \
               --title "docs: atualizar WORKFLOWS_STATUS.md (relatório automático)" \

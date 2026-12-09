@@ -55,6 +55,24 @@
       "callers": ["scripts/verificar-escala-global.mjs"]
     },
     {
+      "id": "helper-audit-alvo",
+      "kind": "helper",
+      "files": ["scripts/lib/audit-alvo.mjs"],
+      "manual": ["node", "scripts/lib/audit-alvo.mjs"],
+      "triggers": ["manual"],
+      "callers": [
+        "scripts/audit-db-search-path.mjs",
+        "scripts/audit-embed-hints.mjs",
+        "scripts/audit-rls-least-privilege.mjs",
+        "scripts/audit-rls-pii.mjs",
+        "scripts/audit-rls-tenant-open.mjs",
+        "scripts/audit-schema-drift.mjs",
+        "scripts/audit-secdef-authz.mjs",
+        "scripts/smoke-hash-triggers.mjs",
+        "scripts/tests/audit-schema-drift-warn-only.test.mjs"
+      ]
+    },
+    {
       "id": "design-system-escala",
       "kind": "test",
       "files": ["scripts/verificar-escala-global.mjs", "scripts/escala-global.unit.mjs"],
@@ -646,6 +664,14 @@
       "manual": ["node", "scripts/ratchet-any.mjs"],
       "triggers": ["manual"],
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-ratchet-edge-tests",
+      "kind": "legacy",
+      "files": ["scripts/ratchet-edge-tests.mjs"],
+      "manual": ["node", "scripts/ratchet-edge-tests.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts (audit:edge-tests). O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-6033684b1ec7583a",
@@ -1487,6 +1513,22 @@
       "reason": "pacote de higiene de branches (PR #397); chamado literal: .github/workflows/notifica-falha-main.yml (run: node scripts/ci/notifica-falha.mjs). O dispatcher nao executa esta operacao."
     },
     {
+      "id": "legacy-2249f8288451bf7c",
+      "kind": "legacy",
+      "files": ["scripts/ci/canario-silencio.mjs"],
+      "manual": ["node", "scripts/ci/canario-silencio.mjs"],
+      "triggers": ["manual"],
+      "reason": "alarme de canario pos-deploy em silencio (etapa 272); chamado literal: .github/workflows/healthcheck.yml (run: node scripts/ci/canario-silencio.mjs). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-bb21a36a66ea05b1",
+      "kind": "legacy",
+      "files": ["scripts/ci/canario-silencio.unit.mjs"],
+      "manual": ["node", "--test", "scripts/ci/canario-silencio.unit.mjs"],
+      "triggers": ["manual"],
+      "reason": "teste node --test do alarme de canario em silencio (etapa 272). O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-c2d16dd633e47947",
       "kind": "legacy",
       "files": ["scripts/ci/sla-code-scanning.mjs"],
@@ -1774,6 +1816,38 @@
       "manual": ["node", "scripts/ratchet-weak-assertions.mjs"],
       "triggers": ["manual"],
       "reason": "Ratchet de asserções fracas, executado por npm run audit:ratchet-weak dentro de ci:verify. O dispatcher não executa esta operação; package.json continua sendo o gatilho."
+    },
+    {
+      "id": "legacy-audit-migrations-ledger",
+      "kind": "legacy",
+      "files": ["scripts/audit-migrations-ledger.mjs"],
+      "manual": ["node", "scripts/audit-migrations-ledger.mjs", "--since=20261001"],
+      "triggers": ["manual"],
+      "reason": "Relatório informativo da etapa 289 (migrations da main × lote do workflow × ledger); executado por npm run audit:ledger. Não é gate. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-audit-migrations-ledger-test",
+      "kind": "legacy",
+      "files": ["scripts/audit-migrations-ledger.test.mjs"],
+      "manual": ["node", "--test", "scripts/audit-migrations-ledger.test.mjs"],
+      "triggers": ["manual"],
+      "reason": "Teste node --test do relatório de ledger (etapa 289). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-audit-migration-sidecar",
+      "kind": "legacy",
+      "files": ["scripts/audit-migration-sidecar.mjs"],
+      "manual": ["node", "scripts/audit-migration-sidecar.mjs"],
+      "triggers": ["manual"],
+      "reason": "Gate da etapa 288: migration nova exige o par .verify.sql; executado por npm run audit:sidecar no job Lint do ci.yml. O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-audit-migration-sidecar-test",
+      "kind": "legacy",
+      "files": ["scripts/audit-migration-sidecar.test.mjs"],
+      "manual": ["node", "--test", "scripts/audit-migration-sidecar.test.mjs"],
+      "triggers": ["manual"],
+      "reason": "Teste node --test do gate de sidecar (etapa 288). O dispatcher não executa esta operação."
     },
     {
       "id": "legacy-audit-rls-tenant-open-test",

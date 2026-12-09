@@ -7,16 +7,26 @@ concurrency:
   group: post-deploy-smoke-${{ github.sha }}
   cancel-in-progress: true
 
+# E44: bloco de nivel top obrigatorio (contrato do repo). Aqui fica so o
+# minimo de leitura; as permissoes de escrita vivem no job que as usa, para
+# nao dar poder de escrita ao workflow inteiro (zizmor excessive-permissions).
 permissions:
   contents: read
-  issues: write
 
 jobs:
   smoke:
+    permissions:
+      contents: read
+      issues: write
     name: Smoke pós-deploy
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    if: github.event.deployment_status.state == 'success' && github.event.deployment.environment == 'Production'
+    # Etapa 272: o rotulo que a integracao Git da Vercel publica e 'production'
+    # (minusculo) -- medido em `gh api repos/.../deployments`: os ambientes reais
+    # sao 'production' e 'Preview'. Com a comparacao exata em 'Production' este
+    # canario NUNCA rodou: os runs apareciam como 'skipped'. Agora o filtro aceita
+    # os rotulos conhecidos sem transformar preview em producao.
+    if: github.event.deployment_status.state == 'success' && contains(fromJSON('["Production","production","Production – departamento-pessoal-v3"]'), github.event.deployment.environment)
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -57,7 +67,7 @@ jobs:
       # suíte pública de verdade contra o deployment recém-publicado, não só
       # HTTP 200/405. Playwright detecta que APP_URL já está servindo e pula
       # `npm run dev` (ver webServer em playwright.config.ts).
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
           cache: 'npm'

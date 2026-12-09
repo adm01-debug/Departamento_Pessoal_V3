@@ -36,12 +36,17 @@ concurrency:
   group: canonical-probes
   cancel-in-progress: true
 
+# E44: bloco de nivel top obrigatorio (contrato do repo). Aqui fica so o
+# minimo de leitura; as permissoes de escrita vivem no job que as usa, para
+# nao dar poder de escrita ao workflow inteiro (zizmor excessive-permissions).
 permissions:
   contents: read
-  issues: write
 
 jobs:
   security-probes:
+    permissions:
+      contents: read
+      issues: write
     name: probes RV-01/02/03/04 no canônico
     runs-on: ubuntu-24.04 # ubuntu-latest=26.04 não tem postgresql-client-16 (W41)
     timeout-minutes: 10
@@ -76,7 +81,7 @@ jobs:
           sudo apt-get install -y -qq postgresql-client-16 # W41: versão major fixa
 
       - name: Instalar Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
 

@@ -12,12 +12,20 @@ concurrency:
   group: healthcheck
   cancel-in-progress: false
 
+# E44: bloco de nivel top obrigatorio (contrato do repo). Aqui fica so o
+# minimo de leitura; as permissoes de escrita vivem no job que as usa, para
+# nao dar poder de escrita ao workflow inteiro (zizmor excessive-permissions).
 permissions:
   contents: read
-  issues: write
 
 jobs:
   healthcheck:
+    permissions:
+      contents: read
+      issues: write
+      # Etapa 272: o alarme de canario em silencio le os runs e os deployments.
+      actions: read
+      deployments: read
     name: Healthcheck produção
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -25,6 +33,13 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
+
+      - name: Canario pos-deploy nao pode estar parado (etapa 272)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          LIMITE_HORAS: '72'
+        run: node scripts/ci/canario-silencio.mjs
 
       - name: Rodar healthcheck
         id: hc
