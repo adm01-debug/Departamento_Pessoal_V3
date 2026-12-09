@@ -20,6 +20,26 @@ const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
 const NO_STORE = { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' };
 const jsonOk = (b: Record<string, unknown>) => new Response(JSON.stringify(b), { status: 200, headers: NO_STORE });
 
+/** Acima disto a contagem sai do banco em vez de ser somada em JavaScript —
+ * o teto do PostgREST (1000, ver docs/agentes/arquitetura.md) cortaria a
+ * leitura em silêncio e o painel mostraria número menor que o real. */
+const TETO_LEITURA = 500;
+/** Valores do CHECK de public.idempotency_keys (medido no catálogo). */
+const IDEMPOTENCY_STATUS = ['in_progress', 'completed', 'failed'] as const;
+/** Endpoints que chamam beginIdempotency (grep em supabase/functions). */
+const ENDPOINTS_MONITORADOS = [
+  'calcular-folha',
+  'fechar-folha',
+  'reabrir-folha',
+  'processar-ponto',
+  'distribuir-holerites',
+  'cnab-remessa',
+  'pix-lote:criar',
+  'enviar-esocial',
+  'upload-certificado',
+  'importacao:importar',
+] as const;
+
 Deno.serve(async (req: Request) => {
   if (req.method === 'OPTIONS') return new Response(null, { status: 204, headers: corsHeaders });
   if (req.method !== 'GET' && req.method !== 'POST') {
@@ -71,31 +91,73 @@ Deno.serve(async (req: Request) => {
       .from('idempotency_keys')
       .select('status, endpoint')
       .eq('empresa_id', empresaId)
-      .gte('created_at', since);
+      .gte('created_at', since)
+      .limit(TETO_LEITURA);
     if (idempErr) return createErrorResponse('Falha ao ler idempotency', 500, 'IDEMP_ERROR');
 
+    // Acima do teto, somar em JavaScript daria número truncado. Em vez de
+    // mentir, conta no banco por valor conhecido (head + count exato): são
+    // poucas combinações de status e endpoint, então N consultas baratas.
     const idempByStatus: Record<string, number> = {};
     const idempByEndpoint: Record<string, number> = {};
-    for (const r of idemp ?? []) {
-      idempByStatus[r.status ?? 'unknown'] = (idempByStatus[r.status ?? 'unknown'] ?? 0) + 1;
-      idempByEndpoint[r.endpoint ?? 'unknown'] = (idempByEndpoint[r.endpoint ?? 'unknown'] ?? 0) + 1;
+    let idempTotal = (idemp ?? []).length;
+    if (idempTotal >= TETO_LEITURA) {
+      idempTotal = 0;
+      for (const status of IDEMPOTENCY_STATUS) {
+        const { count } = await admin
+          .from('idempotency_keys')
+          .select('id', { count: 'exact', head: true })
+          .eq('empresa_id', empresaId)
+          .eq('status', status)
+          .gte('created_at', since);
+        if (count) idempByStatus[status] = count;
+        idempTotal += count ?? 0;
+      }
+      // Endpoint é aberto (nome da função), mas o conjunto é pequeno e estável.
+      for (const endpoint of ENDPOINTS_MONITORADOS) {
+        const { count } = await admin
+          .from('idempotency_keys')
+          .select('id', { count: 'exact', head: true })
+          .eq('empresa_id', empresaId)
+          .eq('endpoint', endpoint)
+          .gte('created_at', since);
+        if (count) idempByEndpoint[endpoint] = count;
+      }
+    } else {
+      for (const r of idemp ?? []) {
+        idempByStatus[r.status ?? 'unknown'] = (idempByStatus[r.status ?? 'unknown'] ?? 0) + 1;
+        idempByEndpoint[r.endpoint ?? 'unknown'] = (idempByEndpoint[r.endpoint ?? 'unknown'] ?? 0) + 1;
+      }
     }
 
-    // Métricas de compliance da folha (últimas 24h)
-    const { data: audit, error: auditErr } = await admin
-      .from('audit_log')
-      .select('acao')
-      .eq('empresa_id', empresaId)
-      .eq('tabela', 'folhas_pagamento')
-      .in('acao', [...PAYROLL_AUDIT_READ_ACTIONS])
-      .gte('created_at', since);
+    // Métricas de compliance da folha (últimas 24h).
+    // Contado no banco (head + count exato), não em JavaScript: a janela não
+    // tem limite e a audit_log cresce, então baixar as linhas para somar dava
+    // lento/estouro e o painel não carregava. Cinco `count` em paralelo, um por
+    // ação, porque o PostgREST não faz GROUP BY. As duas ações legadas
+    // (CLOSE/REOPEN) somam no nome atual, igual à normalização de antes.
+    const contagens = await Promise.all(
+      PAYROLL_AUDIT_READ_ACTIONS.map((acao) =>
+        admin
+          .from('audit_log')
+          .select('id', { count: 'exact', head: true })
+          .eq('empresa_id', empresaId)
+          .eq('tabela', 'folhas_pagamento')
+          .eq('acao', acao)
+          .gte('created_at', since)
+      ),
+    );
+    const auditErr = contagens.find((c) => c.error)?.error;
     if (auditErr) return createErrorResponse('Falha ao ler audit', 500, 'AUDIT_ERROR');
 
     const auditByAcao: Record<string, number> = {};
-    for (const r of audit ?? []) {
-      const action = normalizePayrollAuditAction(r.acao);
-      auditByAcao[action] = (auditByAcao[action] ?? 0) + 1;
-    }
+    let auditTotal = 0;
+    contagens.forEach(({ count, error }, i) => {
+      if (error || !count) return;
+      const acao = normalizePayrollAuditAction(PAYROLL_AUDIT_READ_ACTIONS[i]);
+      auditByAcao[acao] = (auditByAcao[acao] ?? 0) + count;
+      auditTotal += count;
+    });
 
     // Alertas Slack (opt-in via SLACK_WEBHOOK_URL). No-op se não configurado.
     // Thresholds conservadores; ajustar via env se necessário.
@@ -131,12 +193,12 @@ Deno.serve(async (req: Request) => {
       window_hours: 24,
       generated_at: new Date().toISOString(),
       idempotency: {
-        total: (idemp ?? []).length,
+        total: idempTotal,
         by_status: idempByStatus,
         by_endpoint: idempByEndpoint,
       },
       folha_audit: {
-        total: (audit ?? []).length,
+        total: auditTotal,
         by_acao: auditByAcao,
       },
       alerts: {

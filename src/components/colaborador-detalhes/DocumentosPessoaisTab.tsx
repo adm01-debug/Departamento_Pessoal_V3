@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -19,6 +19,7 @@ import {
 import { usePiiMask } from '@/hooks/usePiiMask';
 import { safeHref } from '@/utils/safeUrl';
 import { safeErrorMessage } from '@/utils/safeError';
+import { loggerService } from '@/services/loggerService';
 import { FileUploadField } from './documentos/FileUploadField';
 import { uploadDocumentFile, removeDocumentFile, resolveDocumentUrl } from '@/services/documentUploadService';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -41,6 +42,13 @@ const TIPOS = [
 ];
 
 export function DocumentosPessoaisTab({ colaboradorId }: { colaboradorId: string }) {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo6 = useId();
+  const idCampo5 = useId();
+
   const pii = usePiiMask();
   const { data, isLoading } = useDocumentosPessoais(colaboradorId);
   const criar = useCriarDocumentoPessoal();
@@ -121,7 +129,16 @@ export function DocumentosPessoaisTab({ colaboradorId }: { colaboradorId: string
       setUploading(false);
       // Arquivo subiu e a linha nao entrou: sem rollback o objeto fica no
       // bucket sem nada no banco apontando para ele.
-      if (enviado) await removeDocumentFile(BUCKET, enviado.storage_path).catch(() => {});
+      if (enviado) {
+        const pathOrfao = enviado.storage_path;
+        await removeDocumentFile(BUCKET, pathOrfao).catch((errOrfao) => {
+          loggerService.error(
+            'STORAGE_ORFAO: rollback do upload falhou',
+            { bucket: BUCKET, path: pathOrfao, erro: safeErrorMessage(errOrfao) },
+            errOrfao instanceof Error ? errOrfao : new Error(String(errOrfao))
+          );
+        });
+      }
       toast.error(safeErrorMessage(e, 'Erro ao adicionar documento.'));
     }
   };
@@ -167,12 +184,12 @@ export function DocumentosPessoaisTab({ colaboradorId }: { colaboradorId: string
             </DialogHeader>
             <div className="grid gap-3">
               <div>
-                <Label>Tipo *</Label>
+                <Label htmlFor={idCampo1}>Tipo *</Label>
                 <Select
                   value={form.tipo_documento}
                   onValueChange={(v) => setForm((f) => ({ ...f, tipo_documento: v }))}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id={idCampo1}>
                     <SelectValue placeholder="Selecione" />
                   </SelectTrigger>
                   <SelectContent>
@@ -185,37 +202,50 @@ export function DocumentosPessoaisTab({ colaboradorId }: { colaboradorId: string
                 </Select>
               </div>
               <div>
-                <Label>Número</Label>
-                <Input value={form.numero} onChange={(e) => setForm((f) => ({ ...f, numero: e.target.value }))} />
+                <Label htmlFor={idCampo2}>Número</Label>
+                <Input
+                  value={form.numero}
+                  onChange={(e) => setForm((f) => ({ ...f, numero: e.target.value }))}
+                  id={idCampo2}
+                />
               </div>
               <div>
-                <Label>Órgão Emissor</Label>
+                <Label htmlFor={idCampo3}>Órgão Emissor</Label>
                 <Input
                   value={form.orgao_emissor}
                   onChange={(e) => setForm((f) => ({ ...f, orgao_emissor: e.target.value }))}
+                  id={idCampo3}
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label>Data Emissão</Label>
+                  <Label htmlFor={idCampo4}>Data Emissão</Label>
                   <Input
                     type="date"
                     value={form.data_emissao}
                     onChange={(e) => setForm((f) => ({ ...f, data_emissao: e.target.value }))}
+                    id={idCampo4}
                   />
                 </div>
                 <div>
-                  <Label>Data Validade</Label>
+                  <Label htmlFor={idCampo5}>Data Validade</Label>
                   <Input
                     type="date"
                     value={form.data_validade}
                     onChange={(e) => setForm((f) => ({ ...f, data_validade: e.target.value }))}
+                    id={idCampo5}
                   />
                 </div>
               </div>
               <div>
-                <Label>Arquivo (opcional)</Label>
-                <FileUploadField file={file} onFileChange={setFile} uploading={uploading} disabled={criar.isPending} />
+                <Label htmlFor={idCampo6}>Arquivo (opcional)</Label>
+                <FileUploadField
+                  id={idCampo6}
+                  file={file}
+                  onFileChange={setFile}
+                  uploading={uploading}
+                  disabled={criar.isPending}
+                />
               </div>
               <Button onClick={handleSubmit} disabled={criar.isPending || uploading}>
                 Salvar

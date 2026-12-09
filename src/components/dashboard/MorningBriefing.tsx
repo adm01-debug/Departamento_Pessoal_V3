@@ -33,6 +33,7 @@ import { useState } from 'react';
 
 import { useMorningBriefing } from './useMorningBriefing';
 import type { BriefingData } from './useMorningBriefing';
+import { mensagemDeEntrega } from './mensagemEntrega';
 
 function BriefingItem({
   icon: Icon,
@@ -92,16 +93,25 @@ export function MorningBriefing({ empresaId }: { empresaId?: string }) {
       toast.error('Selecione uma empresa antes de disparar alertas.');
       return;
     }
-    await handleAction(
-      'alertas',
-      async () => {
-        const result = await edgeFunctionsService.dispararAlertasDP(empresaId);
-        if (!result.success) {
-          throw new Error('O provedor não confirmou a entrega dos alertas.');
-        }
-      },
-      'O provedor confirmou a entrega dos alertas.'
-    );
+    // Item edge-funct-0578: `success` só diz que a função rodou. A entrega
+    // real vem em `email_delivery`, e "not_needed"/"no_recipients"/
+    // "not_configured" NÃO são envio confirmado — antes a UI afirmava
+    // "provedor confirmou a entrega" mesmo quando nada foi enviado.
+    setRunningAction('alertas');
+    try {
+      const result = await edgeFunctionsService.dispararAlertasDP(empresaId);
+      if (!result.success) {
+        throw new Error('O provedor não confirmou a entrega dos alertas.');
+      }
+      if (result.email_delivery === 'rejected') {
+        throw new Error('O provedor de e-mail recusou os alertas.');
+      }
+      toast.success(mensagemDeEntrega(result.email_delivery, result.alertas_processados));
+    } catch (err) {
+      toast.error(safeErrorMessage(err, 'Erro ao disparar alertas.'));
+    } finally {
+      setRunningAction(null);
+    }
   };
   if (isLoading) return <CardSkeleton className="h-64" />;
 

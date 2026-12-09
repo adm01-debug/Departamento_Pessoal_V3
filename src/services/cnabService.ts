@@ -3,6 +3,7 @@ import { formatDateLocalISO } from '@/utils/dateLocal';
 import { validateInput, validateTablePayload } from '@/schemas/validate';
 import { cnabConfiguracaoSchema } from '@/schemas/workflowsPremiacoesCnab';
 import { validarCPF } from '@/lib/documentos';
+import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 import {
   edgeFunctionsService,
   mensagemPagamento,
@@ -47,6 +48,28 @@ interface CnabRemessaRecord {
   arquivo_remessa?: string;
   folha_id?: string;
   created_at?: string;
+}
+
+/**
+ * Contas bancárias dos colaboradores em lotes de LOTE_IN: .in() com 1000+
+ * valores estoura a URL do PostgREST e volta truncado sem erro — a remessa
+ * saía com favorecidos faltando (etapa 247/TR-20).
+ */
+const LOTE_IN = 200;
+async function lerContasPorColaborador(colaboradorIds: string[]): Promise<ContaBancariaRecord[]> {
+  const ids = [...new Set(colaboradorIds.filter(Boolean))];
+  if (!ids.length) return [];
+  const contas: ContaBancariaRecord[] = [];
+  for (let i = 0; i < ids.length; i += LOTE_IN) {
+    const { data, error } = await supabase
+      .from('contas_bancarias')
+      .select('*')
+      .in('colaborador_id', ids.slice(i, i + LOTE_IN))
+      .eq('principal', true);
+    if (error) throw error;
+    if (data?.length) contas.push(...(data as ContaBancariaRecord[]));
+  }
+  return contas;
 }
 
 interface ContaBancariaRecord {
@@ -381,29 +404,30 @@ export function formatarCnab240(params: {
  * antigo, para que o arquivo não perca ninguém.
  */
 export async function montarFavorecidosRemessa(folhaId: string, dataPagamento: string): Promise<FavorecidoRemessa[]> {
-  const { data: itens, error: hError } = await supabase
-    .from('folha_itens')
-    .select(
-      `
+  // Paginado: a consulta sem range voltava no máximo o teto do PostgREST
+  // (1000) e a remessa saía sem os pagamentos seguintes, sem erro nenhum
+  // (etapa 247/TR-20). `order('id')` é o desempate estável entre páginas.
+  const itens = await lerTodasAsPaginas<FolhaItemRecord>(
+    (inicio, fim) =>
+      supabase
+        .from('folha_itens')
+        .select(
+          `
       *,
       colaborador:colaboradores(id, nome_completo, cpf)
     `
-    )
-    .eq('folha_id', folhaId);
-  if (hError) throw hError;
-  if (!itens?.length) throw new Error('Nenhum pagamento encontrado para gerar CNAB.');
+        )
+        .eq('folha_id', folhaId)
+        .order('id')
+        .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<FolhaItemRecord>>,
+    'itens da folha'
+  );
+  if (!itens.length) throw new Error('Nenhum pagamento encontrado para gerar CNAB.');
 
   const typedItens = itens as FolhaItemRecord[];
-  const { data: contas, error: cError } = await supabase
-    .from('contas_bancarias')
-    .select('*')
-    .in(
-      'colaborador_id',
-      typedItens.map((i) => i.colaborador_id)
-    )
-    .eq('principal', true);
-  if (cError) throw cError;
-  const typedContas = (contas as ContaBancariaRecord[]) || [];
+  // Contas em lotes de ids: `.in()` com 1000+ valores estoura a URL do
+  // PostgREST e volta truncado/sem erro (etapa 247/TR-20).
+  const typedContas = await lerContasPorColaborador(typedItens.map((i) => i.colaborador_id));
 
   const favorecidos: FavorecidoRemessa[] = [];
   for (const item of typedItens) {
@@ -474,29 +498,27 @@ function normalizarTipoChavePix(bruto: unknown, chave: string): TipoChavePix {
  * principal com chave PIX — a mesma regra do caminho antigo.
  */
 export async function montarItensPix(folhaId: string): Promise<FavorecidoPix[]> {
-  const { data: itens, error: hError } = await supabase
-    .from('folha_itens')
-    .select(
-      `
+  // Ver comentário em montarFavorecidosRemessa: sem range a lista era cortada
+  // no teto do PostgREST em silêncio (etapa 247/TR-20).
+  const itens = await lerTodasAsPaginas<FolhaItemRecord>(
+    (inicio, fim) =>
+      supabase
+        .from('folha_itens')
+        .select(
+          `
       *,
       colaborador:colaboradores(id, nome_completo, cpf)
     `
-    )
-    .eq('folha_id', folhaId);
-  if (hError) throw hError;
-  if (!itens?.length) throw new Error('Nenhum pagamento encontrado para gerar lote PIX.');
+        )
+        .eq('folha_id', folhaId)
+        .order('id')
+        .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<FolhaItemRecord>>,
+    'itens da folha'
+  );
+  if (!itens.length) throw new Error('Nenhum pagamento encontrado para gerar lote PIX.');
 
   const typedItens = itens as FolhaItemRecord[];
-  const { data: contas, error: cError } = await supabase
-    .from('contas_bancarias')
-    .select('*')
-    .in(
-      'colaborador_id',
-      typedItens.map((i) => i.colaborador_id)
-    )
-    .eq('principal', true);
-  if (cError) throw cError;
-  const typedContas = (contas as ContaBancariaRecord[]) || [];
+  const typedContas = await lerContasPorColaborador(typedItens.map((i) => i.colaborador_id));
 
   const favorecidos: FavorecidoPix[] = [];
   for (const item of typedItens) {
@@ -626,28 +648,28 @@ export const cnabService = {
       }
     }
 
-    const { data: itens, error: hError } = await supabase
-      .from('folha_itens')
-      .select(
-        `
+    // Ver comentário em montarFavorecidosRemessa (etapa 247/TR-20).
+    const itens = await lerTodasAsPaginas<FolhaItemRecord>(
+      (inicio, fim) =>
+        supabase
+          .from('folha_itens')
+          .select(
+            `
         *,
         colaborador:colaboradores(id, nome_completo, cpf)
       `
-      )
-      .eq('folha_id', folhaId);
+          )
+          .eq('folha_id', folhaId)
+          .order('id')
+          .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<FolhaItemRecord>>,
+      'itens da folha'
+    );
 
-    if (hError) throw hError;
-    if (!itens?.length) throw new Error('Nenhum pagamento encontrado para gerar CNAB.');
+    if (!itens.length) throw new Error('Nenhum pagamento encontrado para gerar CNAB.');
 
     const typedItens = itens as FolhaItemRecord[];
     const colaboradorIds = typedItens.map((i) => i.colaborador_id);
-    const { data: contas, error: cError } = await supabase
-      .from('contas_bancarias')
-      .select('*')
-      .in('colaborador_id', colaboradorIds)
-      .eq('principal', true);
-
-    if (cError) throw cError;
+    const typedContas = await lerContasPorColaborador(colaboradorIds);
 
     // Fetch monotonically increasing sequence per (empresa, banco) — fixes C46
     // hardcoded=1. Alocado antes do insert: sequencial_arquivo é NOT NULL sem
@@ -789,8 +811,6 @@ export const cnabService = {
       dateStr + // 223-230
       pad('', 10); // 231-240 uso FEBRABAN
     lines.push(lotHeader.padEnd(240, ' '));
-
-    const typedContas = (contas as ContaBancariaRecord[]) || [];
 
     for (const item of typedItens) {
       const colab = item.colaborador;
@@ -1371,15 +1391,7 @@ export const cnabService = {
 
     const typedItens = itens as FolhaItemRecord[];
     const colaboradorIds = typedItens.map((i) => i.colaborador_id);
-    const { data: contas, error: cError } = await supabase
-      .from('contas_bancarias')
-      .select('*')
-      .in('colaborador_id', colaboradorIds)
-      .eq('principal', true);
-
-    if (cError) throw cError;
-
-    const typedContas = (contas as ContaBancariaRecord[]) || [];
+    const typedContas = await lerContasPorColaborador(colaboradorIds);
 
     // QA-r4: campos concatenados crus permitiam injeção — ';' criava coluna
     // extra e '\n' na chave PIX injetava uma linha pagável no arquivo.
@@ -1498,25 +1510,23 @@ export const cnabService = {
     }
 
     // ── 3. Carregar itens ─────────────────────────────────────────────
-    const { data: itens, error: hError } = await supabase
-      .from('folha_itens')
-      .select('*, colaborador:colaboradores(id, nome_completo, cpf)')
-      .eq('folha_id', folhaId);
+    const itens = await lerTodasAsPaginas<FolhaItemRecord>(
+      (inicio, fim) =>
+        supabase
+          .from('folha_itens')
+          .select('*, colaborador:colaboradores(id, nome_completo, cpf)')
+          .eq('folha_id', folhaId)
+          .order('id')
+          .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<FolhaItemRecord>>,
+      'itens da folha'
+    );
 
-    if (hError) throw hError;
-    if (!itens?.length) throw new Error('Nenhum pagamento encontrado.');
+    if (!itens.length) throw new Error('Nenhum pagamento encontrado.');
 
     const typedItens = itens as FolhaItemRecord[];
     const colaboradorIds = typedItens.map((i) => i.colaborador_id);
 
-    const { data: contas, error: cError } = await supabase
-      .from('contas_bancarias')
-      .select('*')
-      .in('colaborador_id', colaboradorIds)
-      .eq('principal', true);
-
-    if (cError) throw cError;
-    const typedContas = (contas as ContaBancariaRecord[]) || [];
+    const typedContas = await lerContasPorColaborador(colaboradorIds);
 
     // ── 4. Sequencial + remessa pendente ────────────────────────────
     // sequencial_arquivo é NOT NULL sem default no canônico — alocar via RPC

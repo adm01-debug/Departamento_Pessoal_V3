@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useId, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
@@ -43,21 +43,26 @@ const tipoLabels: Record<string, string> = {
   acompanhamento_filho: 'Acomp. Filho Médico',
 };
 
+// Item ponto-jorn-0317: a tela usava 'registrada', 'aprovada' e 'descontada',
+// que não existem no CHECK de `faltas` (pendente, justificada, abonada,
+// injustificada, em_analise, rejeitada). O filtro ficava vazio e "Aprovar"
+// gravava status recusado pelo banco.
+const STATUS_PENDENTE = 'pendente';
 const statusLabels: Record<string, string> = {
-  registrada: 'Registrada',
+  pendente: 'Registrada',
+  em_analise: 'Em análise',
   justificada: 'Justificada',
   abonada: 'Abonada',
-  descontada: 'Descontada',
-  aprovada: 'Aprovada',
+  injustificada: 'Injustificada',
   rejeitada: 'Rejeitada',
 };
 
 const statusVariant: Record<string, 'secondary' | 'default' | 'destructive' | 'outline'> = {
-  registrada: 'outline',
+  pendente: 'outline',
+  em_analise: 'secondary',
   justificada: 'secondary',
   abonada: 'secondary',
-  descontada: 'destructive',
-  aprovada: 'default',
+  injustificada: 'destructive',
   rejeitada: 'destructive',
 };
 
@@ -75,6 +80,17 @@ const initialForm = {
 };
 
 export default function FaltasPage() {
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+  const idCampo4 = useId();
+  const idCampo5 = useId();
+  const idCampo6 = useId();
+  const idCampo7 = useId();
+  const idCampo8 = useId();
+  const idCampo9 = useId();
+  const idCampo10 = useId();
+
   const { empresaAtual } = useEmpresas();
   const qc = useQueryClient();
   const [open, setOpen] = useState(false);
@@ -98,6 +114,7 @@ export default function FaltasPage() {
         ...d,
         empresa_id: empresaAtual?.id,
         horas_falta: d.horas_falta ? `${d.horas_falta} hours` : null,
+        status: STATUS_PENDENTE,
         data_fim: d.data_fim || null,
         cid: d.cid || null,
         medico_nome: d.medico_nome || null,
@@ -122,7 +139,8 @@ export default function FaltasPage() {
 
   const aprovar = useMutation({
     mutationFn: (id: string) =>
-      faltasService.atualizar(id, { status: 'aprovada', aprovado_em: new Date().toISOString() }, empresaAtual!.id),
+      // CLT: aprovar uma falta é aceitá-la como justificada (não desconta).
+      faltasService.atualizar(id, { status: 'justificada', aprovado_em: new Date().toISOString() }, empresaAtual!.id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['faltas'] });
       toast.success('Falta aprovada!');
@@ -139,7 +157,8 @@ export default function FaltasPage() {
 
   const marcarDesconto = useMutation({
     mutationFn: (id: string) =>
-      faltasService.atualizar(id, { desconto_aplicado: true, status: 'descontada' }, empresaAtual!.id),
+      // O desconto mora em `desconto_aplicado`; não há status equivalente no CHECK.
+      faltasService.atualizar(id, { desconto_aplicado: true }, empresaAtual!.id),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ['faltas'] });
       toast.success('Desconto aplicado!');
@@ -167,7 +186,7 @@ export default function FaltasPage() {
     total: faltas.length,
     justificadas: faltas.filter((f) => f.tipo === 'justificada' || f.tipo === 'atestado_medico').length,
     injustificadas: faltas.filter((f) => f.tipo === 'injustificada').length,
-    pendentes: faltas.filter((f) => f.status === 'registrada').length,
+    pendentes: faltas.filter((f) => !f.status || f.status === STATUS_PENDENTE).length,
     descontadas: faltas.filter((f) => f.desconto_aplicado).length,
   };
 
@@ -241,14 +260,14 @@ export default function FaltasPage() {
                     <TabsTrigger value="todos" className="text-xs px-2 h-6">
                       Todos
                     </TabsTrigger>
-                    <TabsTrigger value="registrada" className="text-xs px-2 h-6">
+                    <TabsTrigger value={STATUS_PENDENTE} className="text-xs px-2 h-6">
                       Pendentes
                     </TabsTrigger>
-                    <TabsTrigger value="aprovada" className="text-xs px-2 h-6">
+                    <TabsTrigger value="justificada" className="text-xs px-2 h-6">
                       Aprovadas
                     </TabsTrigger>
-                    <TabsTrigger value="descontada" className="text-xs px-2 h-6">
-                      Descontadas
+                    <TabsTrigger value="injustificada" className="text-xs px-2 h-6">
+                      Injustificadas
                     </TabsTrigger>
                   </TabsList>
                 </Tabs>
@@ -266,12 +285,12 @@ export default function FaltasPage() {
                   </DialogHeader>
                   <div className="space-y-3">
                     <div>
-                      <Label>Colaborador *</Label>
+                      <Label htmlFor={idCampo1}>Colaborador *</Label>
                       <Select
                         value={form.colaborador_id}
                         onValueChange={(v) => setForm((p) => ({ ...p, colaborador_id: v }))}
                       >
-                        <SelectTrigger>
+                        <SelectTrigger id={idCampo1}>
                           <SelectValue placeholder="Selecione" />
                         </SelectTrigger>
                         <SelectContent>
@@ -285,26 +304,28 @@ export default function FaltasPage() {
                     </div>
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <Label>Data Início *</Label>
+                        <Label htmlFor={idCampo2}>Data Início *</Label>
                         <Input
                           type="date"
                           value={form.data}
                           onChange={(e) => setForm((p) => ({ ...p, data: e.target.value }))}
+                          id={idCampo2}
                         />
                       </div>
                       <div>
-                        <Label>Data Fim</Label>
+                        <Label htmlFor={idCampo3}>Data Fim</Label>
                         <Input
                           type="date"
                           value={form.data_fim}
                           onChange={(e) => setForm((p) => ({ ...p, data_fim: e.target.value }))}
+                          id={idCampo3}
                         />
                       </div>
                     </div>
                     <div>
-                      <Label>Tipo *</Label>
+                      <Label htmlFor={idCampo4}>Tipo *</Label>
                       <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v }))}>
-                        <SelectTrigger>
+                        <SelectTrigger id={idCampo4}>
                           <SelectValue />
                         </SelectTrigger>
                         <SelectContent>
@@ -317,12 +338,13 @@ export default function FaltasPage() {
                       </Select>
                     </div>
                     <div>
-                      <Label>Horas Falta (parcial)</Label>
+                      <Label htmlFor={idCampo5}>Horas Falta (parcial)</Label>
                       <Input
                         type="number"
                         value={form.horas_falta}
                         onChange={(e) => setForm((p) => ({ ...p, horas_falta: e.target.value }))}
                         placeholder="Ex: 4"
+                        id={idCampo5}
                       />
                     </div>
 
@@ -332,26 +354,29 @@ export default function FaltasPage() {
                           <Stethoscope className="h-4 w-4" /> Dados Médicos
                         </div>
                         <div>
-                          <Label>CID</Label>
+                          <Label htmlFor={idCampo6}>CID</Label>
                           <Input
                             value={form.cid}
                             onChange={(e) => setForm((p) => ({ ...p, cid: e.target.value }))}
                             placeholder="Ex: J06.9"
+                            id={idCampo6}
                           />
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                           <div>
-                            <Label>Médico</Label>
+                            <Label htmlFor={idCampo7}>Médico</Label>
                             <Input
                               value={form.medico_nome}
                               onChange={(e) => setForm((p) => ({ ...p, medico_nome: e.target.value }))}
+                              id={idCampo7}
                             />
                           </div>
                           <div>
-                            <Label>CRM</Label>
+                            <Label htmlFor={idCampo8}>CRM</Label>
                             <Input
                               value={form.medico_crm}
                               onChange={(e) => setForm((p) => ({ ...p, medico_crm: e.target.value }))}
+                              id={idCampo8}
                             />
                           </div>
                         </div>
@@ -359,18 +384,20 @@ export default function FaltasPage() {
                     )}
 
                     <div>
-                      <Label>URL Documento/Atestado</Label>
+                      <Label htmlFor={idCampo9}>URL Documento/Atestado</Label>
                       <Input
                         value={form.documento_anexo}
                         onChange={(e) => setForm((p) => ({ ...p, documento_anexo: e.target.value }))}
                         placeholder="https://..."
+                        id={idCampo9}
                       />
                     </div>
                     <div>
-                      <Label>Motivo</Label>
+                      <Label htmlFor={idCampo10}>Motivo</Label>
                       <Textarea
                         value={form.motivo}
                         onChange={(e) => setForm((p) => ({ ...p, motivo: e.target.value }))}
+                        id={idCampo10}
                       />
                     </div>
                     <Button
@@ -420,7 +447,7 @@ export default function FaltasPage() {
                     <TableCell className="max-w-[150px] truncate font-body text-sm">{f.motivo || '—'}</TableCell>
                     <TableCell>
                       <div className="flex gap-1">
-                        {(!f.status || f.status === 'registrada') && (
+                        {(!f.status || f.status === STATUS_PENDENTE) && (
                           <>
                             <Button
                               size="icon"

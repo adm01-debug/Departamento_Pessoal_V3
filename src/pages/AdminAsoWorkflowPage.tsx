@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useId, useMemo, useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks/useEmpresas';
@@ -61,6 +61,11 @@ const NEXT_STATUS: Record<StatusAso, StatusAso[]> = {
 };
 
 export default function AdminAsoWorkflowPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
+  const idCampo1 = useId();
+  const idCampo2 = useId();
+  const idCampo3 = useId();
+
   const { empresaAtual } = useEmpresas();
   const { user } = useAuth();
   const qc = useQueryClient();
@@ -295,45 +300,68 @@ export default function AdminAsoWorkflowPage() {
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-4 text-sm">
                 <div>
-                  <Label className="text-muted-foreground">Tipo</Label>
-                  <div className="capitalize font-medium">{selected.tipo}</div>
+                  <Label className="text-muted-foreground" htmlFor={`tipo-label-${uid}`}>
+                    Tipo
+                  </Label>
+                  <div className="capitalize font-medium" id={`tipo-label-${uid}`}>
+                    {selected.tipo}
+                  </div>
                 </div>
                 <div>
-                  <Label className="text-muted-foreground">Resultado</Label>
-                  <div className="capitalize font-medium">{selected.resultado ?? '—'}</div>
+                  <Label className="text-muted-foreground" htmlFor={`resultado-label-${uid}`}>
+                    Resultado
+                  </Label>
+                  <div className="capitalize font-medium" id={`resultado-label-${uid}`}>
+                    {selected.resultado ?? '—'}
+                  </div>
                 </div>
                 <div>
-                  <Label className="text-muted-foreground">Médico</Label>
-                  <div>
+                  <Label className="text-muted-foreground" htmlFor={`m-dico-label-${uid}`}>
+                    Médico
+                  </Label>
+                  <div id={`m-dico-label-${uid}`}>
                     {selected.medico_nome ?? '—'} {selected.medico_crm ? `(CRM ${selected.medico_crm})` : ''}
                   </div>
                 </div>
                 <div>
-                  <Label className="text-muted-foreground">Clínica</Label>
-                  <div>{selected.clinicas_partners?.razao_social ?? '—'}</div>
+                  <Label className="text-muted-foreground" htmlFor={`cl-nica-label-${uid}`}>
+                    Clínica
+                  </Label>
+                  <div id={`cl-nica-label-${uid}`}>{selected.clinicas_partners?.razao_social ?? '—'}</div>
                 </div>
               </div>
 
               {selected.resultado === 'apto_com_restricoes' && (
                 <div className="space-y-3 border rounded-lg p-3 bg-muted/30">
                   <div>
-                    <Label>Descrição das restrições (mín. 5 caracteres)</Label>
-                    <Textarea value={restricoesEdit} onChange={(e) => setRestricoesEdit(e.target.value)} rows={3} />
+                    <Label htmlFor={idCampo1}>Descrição das restrições (mín. 5 caracteres)</Label>
+                    <Textarea
+                      value={restricoesEdit}
+                      onChange={(e) => setRestricoesEdit(e.target.value)}
+                      rows={3}
+                      id={idCampo1}
+                    />
                   </div>
                   <div>
-                    <Label>Data-fim da restrição</Label>
-                    <Input type="date" value={restricaoDataFim} onChange={(e) => setRestricaoDataFim(e.target.value)} />
+                    <Label htmlFor={idCampo2}>Data-fim da restrição</Label>
+                    <Input
+                      type="date"
+                      value={restricaoDataFim}
+                      onChange={(e) => setRestricaoDataFim(e.target.value)}
+                      id={idCampo2}
+                    />
                   </div>
                 </div>
               )}
 
               {NEXT_STATUS[selected.status].includes('cancelado') && (
                 <div>
-                  <Label>Motivo (obrigatório para cancelar)</Label>
+                  <Label htmlFor={idCampo3}>Motivo (obrigatório para cancelar)</Label>
                   <Input
                     value={motivoCancelamento}
                     onChange={(e) => setMotivoCancelamento(e.target.value)}
                     placeholder="Descreva o motivo do cancelamento..."
+                    id={idCampo3}
                   />
                 </div>
               )}

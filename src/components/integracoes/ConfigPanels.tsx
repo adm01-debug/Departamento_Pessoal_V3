@@ -142,40 +142,58 @@ export function Bitrix24ConfigPanel() {
       <TabsContent value="config">
         <div className="grid gap-4 max-w-lg">
           <div>
-            <Label>Webhook URL *</Label>
+            <Label htmlFor="integracoes-webhook-url">Webhook URL *</Label>
             <Input
+              id="integracoes-webhook-url"
               value={form.webhook_url}
               onChange={(e) => setForm((p) => ({ ...p, webhook_url: e.target.value }))}
               placeholder="https://seu-bitrix.bitrix24.com.br/rest/..."
             />
           </div>
           <div className="flex items-center gap-3">
-            <Switch checked={form.habilitado} onCheckedChange={(v) => setForm((p) => ({ ...p, habilitado: v }))} />
-            <Label>Integração Habilitada</Label>
+            <Switch
+              id="integracoes-integracao-habilitada"
+              checked={form.habilitado}
+              onCheckedChange={(v) => setForm((p) => ({ ...p, habilitado: v }))}
+            />
+            <Label htmlFor="integracoes-integracao-habilitada">Integração Habilitada</Label>
           </div>
           <div className="grid grid-cols-3 gap-3">
             <div className="flex items-center gap-2">
               <Switch
+                id="integracoes-colaboradores"
                 checked={form.sync_colaboradores}
                 onCheckedChange={(v) => setForm((p) => ({ ...p, sync_colaboradores: v }))}
               />
-              <Label className="text-sm">Colaboradores</Label>
+              <Label htmlFor="integracoes-colaboradores" className="text-sm">
+                Colaboradores
+              </Label>
             </div>
             <div className="flex items-center gap-2">
               <Switch
+                id="integracoes-departamentos"
                 checked={form.sync_departamentos}
                 onCheckedChange={(v) => setForm((p) => ({ ...p, sync_departamentos: v }))}
               />
-              <Label className="text-sm">Departamentos</Label>
+              <Label htmlFor="integracoes-departamentos" className="text-sm">
+                Departamentos
+              </Label>
             </div>
             <div className="flex items-center gap-2">
-              <Switch checked={form.sync_cargos} onCheckedChange={(v) => setForm((p) => ({ ...p, sync_cargos: v }))} />
-              <Label className="text-sm">Cargos</Label>
+              <Switch
+                id="integracoes-cargos"
+                checked={form.sync_cargos}
+                onCheckedChange={(v) => setForm((p) => ({ ...p, sync_cargos: v }))}
+              />
+              <Label htmlFor="integracoes-cargos" className="text-sm">
+                Cargos
+              </Label>
             </div>
           </div>
           <div>
-            <Label>Intervalo de Sincronização (min)</Label>
+            <Label htmlFor="integracoes-intervalo-minutos">Intervalo de Sincronização (min)</Label>
             <Input
+              id="integracoes-intervalo-minutos"
               type="number"
               value={form.intervalo_minutos}
               onChange={(e) => setForm((p) => ({ ...p, intervalo_minutos: Number(e.target.value) }))}
@@ -438,42 +456,73 @@ export function CnabConfigPanel() {
           <div className="grid gap-6 max-w-2xl">
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Nome da Empresa</Label>
+                <Label htmlFor="integracoes-cnab-nome-empresa">Nome da Empresa</Label>
                 <Input
+                  id="integracoes-cnab-nome-empresa"
                   placeholder="Razão social no arquivo CNAB"
                   value={form.nome_empresa}
                   onChange={setCampo('nome_empresa')}
                 />
               </div>
               <div className="space-y-2">
-                <Label>Código do Banco</Label>
-                <Input placeholder="Ex: 341" value={form.banco_codigo} onChange={setCampo('banco_codigo')} />
+                <Label htmlFor="integracoes-codigo-do-banco">Código do Banco</Label>
+                <Input
+                  id="integracoes-codigo-do-banco"
+                  placeholder="Ex: 341"
+                  value={form.banco_codigo}
+                  onChange={setCampo('banco_codigo')}
+                />
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Agência</Label>
-                <Input placeholder="0000" value={form.agencia} onChange={setCampo('agencia')} />
+                <Label htmlFor="integracoes-agencia">Agência</Label>
+                <Input
+                  id="integracoes-agencia"
+                  placeholder="0000"
+                  value={form.agencia}
+                  onChange={setCampo('agencia')}
+                />
               </div>
               <div className="grid grid-cols-[1fr_5rem] gap-2">
                 <div className="space-y-2">
-                  <Label>Conta Corrente</Label>
-                  <Input placeholder="00000" value={form.conta} onChange={setCampo('conta')} />
+                  <Label htmlFor="integracoes-conta-corrente">Conta Corrente</Label>
+                  <Input
+                    id="integracoes-conta-corrente"
+                    placeholder="00000"
+                    value={form.conta}
+                    onChange={setCampo('conta')}
+                  />
                 </div>
                 <div className="space-y-2">
-                  <Label>Dígito</Label>
-                  <Input placeholder="0" value={form.conta_digito} onChange={setCampo('conta_digito')} />
+                  <Label htmlFor="integracoes-digito">Dígito</Label>
+                  <Input
+                    id="integracoes-digito"
+                    placeholder="0"
+                    value={form.conta_digito}
+                    onChange={setCampo('conta_digito')}
+                  />
                 </div>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-2">
-                <Label>Código da Empresa (CNAB)</Label>
-                <Input placeholder="Ex: 0001" value={form.codigo_empresa} onChange={setCampo('codigo_empresa')} />
+                <Label htmlFor="integracoes-codigo-da-empresa-cnab">Código da Empresa (CNAB)</Label>
+                <Input
+                  id="integracoes-codigo-da-empresa-cnab"
+                  placeholder="Ex: 0001"
+                  value={form.codigo_empresa}
+                  onChange={setCampo('codigo_empresa')}
+                />
               </div>
               <div className="space-y-2">
-                <Label>Convênio</Label>
-                <Input placeholder="Código de convênio" value={form.convenio} onChange={setCampo('convenio')} />
+                <Label htmlFor="integracoes-convenio">Convênio</Label>
+                <Input
+                  id="integracoes-convenio"
+                  placeholder="Código de convênio"
+                  value={form.convenio}
+                  onChange={setCampo('convenio')}
+                />
               </div>
             </div>
             <Button
@@ -842,8 +891,9 @@ export function WhatsAppConfigPanel() {
     <div className="p-6 space-y-6">
       <div className="grid gap-4 max-w-lg">
         <div className="space-y-2">
-          <Label>URL da Instância (Evolution API)</Label>
+          <Label htmlFor="whatsapp-instancia-url">URL da Instância (Evolution API)</Label>
           <Input
+            id="whatsapp-instancia-url"
             value={config.instancia_url || ''}
             onChange={(e) => setConfig((p) => ({ ...p, instancia_url: e.target.value }))}
             placeholder="https://sua-api.com"
@@ -876,8 +926,9 @@ export function WhatsAppConfigPanel() {
           )}
         </div>
         <div className="space-y-2">
-          <Label>Nome da Instância</Label>
+          <Label htmlFor="whatsapp-instancia-nome">Nome da Instância</Label>
           <Input
+            id="whatsapp-instancia-nome"
             value={config.instancia_nome || ''}
             onChange={(e) => setConfig((p) => ({ ...p, instancia_nome: e.target.value }))}
             placeholder="default"
@@ -887,22 +938,25 @@ export function WhatsAppConfigPanel() {
         <div className="pt-4 space-y-4">
           <h4 className="text-sm font-semibold border-b pb-2">Notificações Automáticas</h4>
           <div className="flex items-center justify-between">
-            <Label>Notificar registro de ponto</Label>
+            <Label htmlFor="whatsapp-notificar-ponto">Notificar registro de ponto</Label>
             <Switch
+              id="whatsapp-notificar-ponto"
               checked={!!config.notificar_ponto}
               onCheckedChange={(v) => setConfig((p) => ({ ...p, notificar_ponto: v }))}
             />
           </div>
           <div className="flex items-center justify-between">
-            <Label>Notificar aviso de férias</Label>
+            <Label htmlFor="whatsapp-notificar-ferias">Notificar aviso de férias</Label>
             <Switch
+              id="whatsapp-notificar-ferias"
               checked={!!config.notificar_ferias}
               onCheckedChange={(v) => setConfig((p) => ({ ...p, notificar_ferias: v }))}
             />
           </div>
           <div className="flex items-center justify-between">
-            <Label>Notificar liberação de holerite</Label>
+            <Label htmlFor="whatsapp-notificar-holerite">Notificar liberação de holerite</Label>
             <Switch
+              id="whatsapp-notificar-holerite"
               checked={!!config.notificar_holerite}
               onCheckedChange={(v) => setConfig((p) => ({ ...p, notificar_holerite: v }))}
             />

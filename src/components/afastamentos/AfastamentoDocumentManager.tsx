@@ -126,9 +126,9 @@ export function AfastamentoDocumentManager({ afastamentoId }: AfastamentoDocumen
         <CardContent className="p-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-end">
             <div className="space-y-2">
-              <Label>Tipo de Documento</Label>
+              <Label htmlFor="afast-doc-tipo-de-documento">Tipo de Documento</Label>
               <Select value={tipo} onValueChange={setTipo}>
-                <SelectTrigger>
+                <SelectTrigger id="afast-doc-tipo-de-documento">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -140,7 +140,7 @@ export function AfastamentoDocumentManager({ afastamentoId }: AfastamentoDocumen
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Arquivo</Label>
+              <Label htmlFor="file-upload">Arquivo</Label>
               <Input
                 id="file-upload"
                 type="file"
@@ -203,7 +203,13 @@ export function AfastamentoDocumentManager({ afastamentoId }: AfastamentoDocumen
                   </div>
                 </div>
                 <div className="flex items-center gap-1">
-                  <Button variant="ghost" size="icon" asChild>
+                  <Button
+                    aria-label="Abrir documento do afastamento em nova aba"
+                    title="Abrir documento em nova aba"
+                    variant="ghost"
+                    size="icon"
+                    asChild
+                  >
                     <a href={safeHref(doc.url)} target="_blank" rel="noopener noreferrer">
                       <Eye className="h-4 w-4" />
                     </a>

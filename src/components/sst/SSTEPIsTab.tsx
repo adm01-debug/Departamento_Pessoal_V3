@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -20,13 +21,19 @@ interface SSTEPIsTabProps {
   entregas: EpiEntrega[];
 }
 
-function mesesRestantes(dataIso: string | null): number | null {
+// ui-ux-desi-0005: Date.now() dentro do render nao e puro — o mesmo props
+// podia renderizar valores diferentes. O "agora" e capturado uma vez por
+// render em `agoraMs` e passado adiante.
+function mesesRestantes(dataIso: string | null, agoraMs: number): number | null {
   if (!dataIso) return null;
-  const ms = new Date(dataIso).getTime() - Date.now();
+  const ms = new Date(dataIso).getTime() - agoraMs;
   return Math.max(0, ms / (1000 * 60 * 60 * 24 * 30.4));
 }
 
 export function SSTEPIsTab({ epis, entregas }: SSTEPIsTabProps) {
+  // `useState` com inicializador roda uma vez por montagem — o relogio nao
+  // muda no meio de um render e a regra de pureza do React fica satisfeita.
+  const [agoraMs] = useState(() => Date.now());
   return (
     <>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -66,7 +73,10 @@ export function SSTEPIsTab({ epis, entregas }: SSTEPIsTabProps) {
                         Validade CA: {format(parseISO((epi.validade_ca ?? epi.ca_validade) as string), 'dd/MM/yyyy')}
                       </p>
                       <Progress
-                        value={Math.min(100, ((mesesRestantes(epi.validade_ca ?? epi.ca_validade) ?? 0) / 12) * 100)}
+                        value={Math.min(
+                          100,
+                          ((mesesRestantes(epi.validade_ca ?? epi.ca_validade, agoraMs) ?? 0) / 12) * 100
+                        )}
                         className="h-1.5 mt-1"
                       />
                     </div>

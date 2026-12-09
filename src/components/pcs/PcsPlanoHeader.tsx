@@ -34,7 +34,8 @@ export function PcsPlanoHeader({ planos, planoId, onSelect, onCriar, onStatus, i
     const ovl = Number(overlap);
     const stp = Number(steps);
     if (nome.trim().length < 3) return;
-    if (!Number.isFinite(amp) || amp <= 0 || !Number.isFinite(ovl) || ovl < 0 || !Number.isFinite(stp) || stp < 1) return;
+    if (!Number.isFinite(amp) || amp <= 0 || !Number.isFinite(ovl) || ovl < 0 || !Number.isFinite(stp) || stp < 1)
+      return;
     onCriar({ nome: nome.trim(), amplitude_pct: amp, overlap_pct: ovl, num_steps: Math.trunc(stp) });
     setNome('');
     setOpen(false);
@@ -45,9 +46,14 @@ export function PcsPlanoHeader({ planos, planoId, onSelect, onCriar, onStatus, i
       <CardContent className="flex flex-col gap-4 p-4 md:flex-row md:items-end md:justify-between">
         <div className="flex flex-col gap-3 md:flex-row md:items-end">
           <div className="space-y-1.5">
-            <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">Plano vigente</Label>
+            <Label
+              htmlFor="pcs-plano-plano-vigente"
+              className="text-[10px] uppercase tracking-widest text-muted-foreground"
+            >
+              Plano vigente
+            </Label>
             <Select value={planoId ?? ''} onValueChange={onSelect}>
-              <SelectTrigger className="w-full md:w-72">
+              <SelectTrigger id="pcs-plano-plano-vigente" className="w-full md:w-72">
                 <SelectValue placeholder="Selecione um plano" />
               </SelectTrigger>
               <SelectContent>
@@ -62,9 +68,11 @@ export function PcsPlanoHeader({ planos, planoId, onSelect, onCriar, onStatus, i
 
           {plano && (
             <div className="space-y-1.5">
-              <Label className="text-[10px] uppercase tracking-widest text-muted-foreground">Status</Label>
+              <Label htmlFor="pcs-plano-status" className="text-[10px] uppercase tracking-widest text-muted-foreground">
+                Status
+              </Label>
               <Select value={statusAtual} onValueChange={(v) => onStatus(v as PcsStatus)}>
-                <SelectTrigger className="w-full md:w-44">
+                <SelectTrigger id="pcs-plano-status" className="w-full md:w-44">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -80,9 +88,15 @@ export function PcsPlanoHeader({ planos, planoId, onSelect, onCriar, onStatus, i
 
           {plano && (
             <div className="flex flex-wrap gap-2 pb-1">
-              <Badge variant="outline" className="text-[10px]">Amplitude {plano.amplitude_pct}%</Badge>
-              <Badge variant="outline" className="text-[10px]">Overlap {plano.overlap_pct}%</Badge>
-              <Badge variant="outline" className="text-[10px]">{plano.num_steps} steps</Badge>
+              <Badge variant="outline" className="text-[10px]">
+                Amplitude {plano.amplitude_pct}%
+              </Badge>
+              <Badge variant="outline" className="text-[10px]">
+                Overlap {plano.overlap_pct}%
+              </Badge>
+              <Badge variant="outline" className="text-[10px]">
+                {plano.num_steps} steps
+              </Badge>
             </div>
           )}
         </div>
@@ -106,11 +120,23 @@ export function PcsPlanoHeader({ planos, planoId, onSelect, onCriar, onStatus, i
               <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                 <div className="space-y-1.5">
                   <Label htmlFor="pcs-amp">Amplitude (%)</Label>
-                  <Input id="pcs-amp" type="number" min={1} value={amplitude} onChange={(e) => setAmplitude(e.target.value)} />
+                  <Input
+                    id="pcs-amp"
+                    type="number"
+                    min={1}
+                    value={amplitude}
+                    onChange={(e) => setAmplitude(e.target.value)}
+                  />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="pcs-ovl">Overlap (%)</Label>
-                  <Input id="pcs-ovl" type="number" min={0} value={overlap} onChange={(e) => setOverlap(e.target.value)} />
+                  <Input
+                    id="pcs-ovl"
+                    type="number"
+                    min={0}
+                    value={overlap}
+                    onChange={(e) => setOverlap(e.target.value)}
+                  />
                 </div>
                 <div className="space-y-1.5">
                   <Label htmlFor="pcs-stp">Steps</Label>
@@ -118,7 +144,8 @@ export function PcsPlanoHeader({ planos, planoId, onSelect, onCriar, onStatus, i
                 </div>
               </div>
               <p className="text-xs text-muted-foreground">
-                O plano nasce com os 6 fatores da metodologia clássica de avaliação por pontos. Você pode ajustar pesos e graus depois.
+                O plano nasce com os 6 fatores da metodologia clássica de avaliação por pontos. Você pode ajustar pesos
+                e graus depois.
               </p>
               <Button className="w-full" onClick={submit} disabled={isCriando}>
                 Criar plano

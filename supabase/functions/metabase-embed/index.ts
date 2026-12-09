@@ -20,6 +20,8 @@
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2.112.4';
 import { corsHeaders, createErrorResponse } from '../_shared/contract.ts';
+import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
+import { isConfiguredDashboard } from './dashboardAccess.ts';
 
 const TTL_SEGUNDOS = 600;
 const ID_MAXIMO = 10_000_000;
@@ -112,6 +114,17 @@ export async function handler(req: Request): Promise<Response> {
     admin.rpc('is_admin', { _user_id: userId }),
   ]);
   if (!belongs && !isAdm) return createErrorResponse('Sem acesso a esta empresa', 403, 'FORBIDDEN');
+
+  const rl = await checkRateLimit(admin, {
+    key: `metabase-embed:${userId}`,
+    limit: 60,
+    windowSec: 60,
+  });
+  if (!rl.allowed) return rateLimitResponse(rl, req);
+
+  if (!isConfiguredDashboard(dashboardId)) {
+    return createErrorResponse('Dashboard não habilitado para embed', 422, 'VALIDATION_ERROR');
+  }
 
   const siteUrl = (Deno.env.get('METABASE_SITE_URL') ?? '').replace(/\/+$/, '');
   const secret = Deno.env.get('METABASE_SECRET_KEY') ?? '';

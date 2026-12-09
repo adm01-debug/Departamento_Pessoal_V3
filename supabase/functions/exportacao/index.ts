@@ -113,7 +113,7 @@ serve(async (req) => {
 
     if (action === 'colaboradores') {
       let q = admin.from('colaboradores')
-        .select('nome_completo, cpf, cargo, departamento, data_admissao, salario, status, email, telefone')
+        .select('nome_completo, cpf, cargo, departamento, data_admissao, salario_base, status, email, telefone')
         .limit(HARD_CAP + 1);
       if (empresaId) q = q.eq('empresa_id', empresaId);
       if (filters?.status) q = q.eq('status', filters.status);
@@ -139,7 +139,7 @@ serve(async (req) => {
       if (format === 'csv') {
         const hdr = 'Nome,CPF,Cargo,Departamento,Admissão,Salário,Status,Email,Telefone';
         const csvRows = rows.map((c: any) =>
-          [c.nome_completo, c.cpf, c.cargo, c.departamento, c.data_admissao, c.salario, c.status, c.email, c.telefone]
+          [c.nome_completo, c.cpf, c.cargo, c.departamento, c.data_admissao, c.salario_base, c.status, c.email, c.telefone]
             .map(csvEscape).join(',')
         );
         return csvResponse([hdr, ...csvRows].join('\r\n'), 'colaboradores.csv');

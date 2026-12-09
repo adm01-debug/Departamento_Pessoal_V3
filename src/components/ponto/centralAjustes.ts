@@ -119,8 +119,11 @@ export function statusAjuste(status: string | null | undefined): StatusAjusteRes
   const chave = String(status ?? '')
     .trim()
     .toLowerCase();
-  if (chave === 'aprovado') return 'aprovado';
-  if (chave === 'recusado' || chave === 'rejeitado') return 'rejeitado';
+  // Item ponto-jorn-0314: o banco grava o feminino (CHECK e trigger de transição
+  // só aceitam 'aprovada'/'rejeitada'); o masculino é aceito por compatibilidade
+  // com registros antigos.
+  if (chave === 'aprovado' || chave === 'aprovada') return 'aprovado';
+  if (chave === 'recusado' || chave === 'rejeitado' || chave === 'rejeitada') return 'rejeitado';
   return 'pendente';
 }
 

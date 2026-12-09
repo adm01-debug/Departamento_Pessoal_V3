@@ -39,6 +39,10 @@ vi.mock('framer-motion', () => {
   };
 });
 
+// PontoLeaderboard consulta o proprio dado (React Query) e tem teste proprio;
+// aqui so interessa o painel de analiticos.
+vi.mock('../ponto/PontoLeaderboard', () => ({ PontoLeaderboard: () => <div /> }));
+
 import { GestaoPontoAnalytics } from '../ponto/GestaoPontoAnalytics';
 import type { Tables } from '@/integrations/supabase/types';
 

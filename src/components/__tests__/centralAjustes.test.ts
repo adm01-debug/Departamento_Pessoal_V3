@@ -42,6 +42,9 @@ describe('statusAjuste', () => {
     expect(statusAjuste('aprovado')).toBe('aprovado');
     expect(statusAjuste('recusado')).toBe('rejeitado');
     expect(statusAjuste('rejeitado')).toBe('rejeitado');
+    // Item ponto-jorn-0314: são estes os valores que o CHECK do banco aceita.
+    expect(statusAjuste('aprovada')).toBe('aprovado');
+    expect(statusAjuste('rejeitada')).toBe('rejeitado');
   });
 
   it('trata valores sem decisão como pendente', () => {

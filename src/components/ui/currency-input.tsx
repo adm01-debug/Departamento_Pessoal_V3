@@ -9,12 +9,15 @@ interface CurrencyInputProps {
   placeholder?: string;
   className?: string;
   disabled?: boolean;
+  /** QA 252 (UI-22): permite ligar o rótulo ao campo (`htmlFor`/`id`). */
+  id?: string;
   /**
    * O prefixo "R$" já vem de `formatCurrency`; aceito por compatibilidade com
    * o formulário de rescisão. Não duplica o símbolo.
    */
   showPrefix?: boolean;
   inputMode?: 'numeric' | 'decimal';
+  /** Id do campo, para o `<Label htmlFor>` se associar a ele (UI-22). */
 }
 
 const formatCurrency = (value: number): string => {
@@ -32,6 +35,7 @@ export function CurrencyInput({
   placeholder = 'R$ 0,00',
   className,
   disabled,
+  id,
   inputMode = 'numeric',
 }: CurrencyInputProps) {
   const [displayValue, setDisplayValue] = useState(
@@ -54,6 +58,7 @@ export function CurrencyInput({
 
   return (
     <Input
+      id={id}
       value={displayValue}
       onChange={handleChange}
       placeholder={placeholder}

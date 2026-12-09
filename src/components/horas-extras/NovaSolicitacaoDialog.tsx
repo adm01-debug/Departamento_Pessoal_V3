@@ -39,6 +39,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { formatarHoras } from './horasExtrasComum';
+import { erroHorasSolicitadas, HORAS_MAXIMAS_POR_DIA } from './validacaoHoras';
 
 export interface NovaSolicitacaoDados {
   colaborador_id: string;
@@ -93,12 +94,15 @@ export function NovaSolicitacaoDialog({ open, onOpenChange, colaboradores, onCri
   }
 
   const horas = Number(rascunho.horas_solicitadas.replace(',', '.'));
+  const erroHoras = erroHorasSolicitadas(rascunho.horas_solicitadas);
   const preenchido =
     rascunho.colaborador_id !== '' &&
     rascunho.data !== '' &&
     rascunho.motivo.trim() !== '' &&
     Number.isFinite(horas) &&
-    horas > 0;
+    horas > 0 &&
+    // Item ponto-jorn-0246: nada impedia 30h num único dia.
+    horas <= HORAS_MAXIMAS_POR_DIA;
 
   const handleSubmit = async (evento: FormEvent<HTMLFormElement>) => {
     evento.preventDefault();
@@ -192,12 +196,16 @@ export function NovaSolicitacaoDialog({ open, onOpenChange, colaboradores, onCri
                 inputMode="decimal"
                 step="0.5"
                 min="0.5"
+                max={HORAS_MAXIMAS_POR_DIA}
+                aria-invalid={erroHoras !== null}
+                aria-describedby="he-horas-ajuda"
                 placeholder="2.5"
                 value={rascunho.horas_solicitadas}
                 onChange={(e) => setRascunho((r) => ({ ...r, horas_solicitadas: e.target.value }))}
               />
-              <p className="text-[11px] text-muted-foreground">
-                {horas > 0 ? `Equivale a ${formatarHoras(horas)}` : 'Passo de meia hora (ex.: 2.5 = 2h30)'}
+              <p id="he-horas-ajuda" className="text-[11px] text-muted-foreground" aria-live="polite">
+                {erroHoras ??
+                  (horas > 0 ? `Equivale a ${formatarHoras(horas)}` : 'Passo de meia hora (ex.: 2.5 = 2h30)')}
               </p>
             </div>
           </div>

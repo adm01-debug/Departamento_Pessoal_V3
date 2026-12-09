@@ -13,10 +13,14 @@
  * FUNCIONALIDADE: cada tarefa pendente tem "Concluir" (a MESMA mutation do
  * módulo) e o rodapé tem "Copiar mensagem de boas-vindas" + "Fechar".
  */
+import { useState } from 'react';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { AnimatePresence, motion } from 'framer-motion';
-import { CalendarClock, CheckCircle2, Circle, Mail, X } from 'lucide-react';
+import { CalendarClock, CheckCircle2, Circle, Mail, Plus, Trash2, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
+import { Input } from '@/components/ui/input';
+import { Label } from '@/components/ui/label';
 import { Spinner } from '@/components/ui/spinner';
 import { cn } from '@/lib/utils';
 import { iniciais, inicioDoDia } from './admissoesDerivacoes';
@@ -51,6 +55,18 @@ export interface OnboardingDetalheDialogProps {
   tarefaConcluindo?: string | null;
   /** Copia a mensagem de boas-vindas do colaborador do modal. */
   onCopiarMensagemBoasVindas: (colaborador: ColaboradorOnboarding) => void;
+  /**
+   * Acrescenta uma tarefa ao checklist desta admissão. Pode devolver a Promise
+   * da gravação: o formulário só se limpa e recolhe quando ela resolve, então
+   * um erro de banco não faz o RH redigitar.
+   */
+  onCriarTarefa?: (dados: { titulo: string; descricao?: string; prazoDias?: number }) => void | Promise<unknown>;
+  /** `true` enquanto a tarefa nova está sendo gravada. */
+  criandoTarefa?: boolean;
+  /** Remove a tarefa (id) do checklist. */
+  onExcluirTarefa?: (tarefaId: string) => void;
+  /** Id da tarefa em exclusão (spinner + bloqueio). */
+  tarefaExcluindo?: string | null;
 }
 
 /** Linha de tarefa do checklist (com "Concluir" quando ainda pendente). */
@@ -59,11 +75,15 @@ function LinhaTarefa({
   hoje,
   concluindo,
   onConcluir,
+  onExcluir,
+  excluindo,
 }: {
   tarefa: TarefaOnboarding;
   hoje: number;
   concluindo: boolean;
   onConcluir: (tarefaId: string) => void;
+  onExcluir?: (tarefaId: string) => void;
+  excluindo?: boolean;
 }) {
   const feito = tarefa.concluida === true;
   const prazo = formatarPrazo(prazoDaTarefa(tarefa), hoje);
@@ -119,7 +139,148 @@ function LinhaTarefa({
           {concluindo ? <Spinner size="sm" /> : <CheckCircle2 className="h-3.5 w-3.5" />} Concluir
         </Button>
       )}
+
+      {onExcluir && tarefa.id != null && (
+        <ConfirmDialog
+          titulo={`Excluir "${tarefa.titulo || 'tarefa sem título'}"?`}
+          descricao="A tarefa sai do checklist desta admissão. Não há como desfazer."
+          pendente={!!excluindo}
+          onConfirm={() => onExcluir(String(tarefa.id))}
+          trigger={
+            <Button
+              size="sm"
+              variant="ghost"
+              className="h-7 w-7 shrink-0 p-0 text-muted-foreground hover:bg-destructive/10 hover:text-destructive"
+              aria-label={`Excluir tarefa ${tarefa.titulo || ''}`.trim()}
+              disabled={!!excluindo}
+            >
+              {excluindo ? <Spinner size="sm" /> : <Trash2 className="h-3.5 w-3.5" />}
+            </Button>
+          }
+        />
+      )}
     </div>
+  );
+}
+
+/** Formulário de tarefa nova (título obrigatório; descrição e prazo opcionais). */
+function NovaTarefa({
+  onCriar,
+  pendente,
+}: {
+  onCriar: (dados: { titulo: string; descricao?: string; prazoDias?: number }) => void | Promise<unknown>;
+  pendente: boolean;
+}) {
+  const [aberto, setAberto] = useState(false);
+  const [titulo, setTitulo] = useState('');
+  const [descricao, setDescricao] = useState('');
+  const [prazo, setPrazo] = useState('');
+
+  const limpar = () => {
+    setTitulo('');
+    setDescricao('');
+    setPrazo('');
+    setAberto(false);
+  };
+
+  if (!aberto) {
+    return (
+      <Button
+        size="sm"
+        variant="outline"
+        className="mt-1 h-8 w-full gap-1.5 border-dashed text-[11.5px] font-semibold"
+        onClick={() => setAberto(true)}
+        data-testid="abrir-nova-tarefa"
+      >
+        <Plus className="h-3.5 w-3.5" aria-hidden /> Nova tarefa
+      </Button>
+    );
+  }
+
+  const prazoDias = Number.parseInt(prazo, 10);
+
+  return (
+    <form
+      data-testid="nova-tarefa-jornada"
+      className="mt-1 space-y-2.5 rounded-xl border border-border/40 bg-background/40 p-3"
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!titulo.trim() || pendente) return;
+        const resultado = onCriar({
+          titulo: titulo.trim(),
+          ...(descricao.trim() ? { descricao: descricao.trim() } : {}),
+          ...(Number.isFinite(prazoDias) && prazoDias > 0 ? { prazoDias } : {}),
+        });
+        // Gravou: limpa e recolhe. Falhou: o texto fica onde está (o aviso de
+        // erro é do chamador) para o RH tentar de novo sem redigitar.
+        if (resultado && typeof (resultado as Promise<unknown>).then === 'function') {
+          (resultado as Promise<unknown>).then(limpar, () => undefined);
+          return;
+        }
+        limpar();
+      }}
+    >
+      <div className="space-y-1">
+        <Label htmlFor="tarefa-titulo" className="text-[11px]">
+          Título
+        </Label>
+        <Input
+          id="tarefa-titulo"
+          value={titulo}
+          onChange={(e) => setTitulo(e.target.value)}
+          placeholder="Exame médico admissional"
+          className="h-8 text-[12.5px]"
+        />
+      </div>
+      <div className="grid gap-2.5 sm:grid-cols-[1fr_7rem]">
+        <div className="space-y-1">
+          <Label htmlFor="tarefa-descricao" className="text-[11px]">
+            Descrição (opcional)
+          </Label>
+          <Input
+            id="tarefa-descricao"
+            value={descricao}
+            onChange={(e) => setDescricao(e.target.value)}
+            placeholder="ASO na clínica conveniada"
+            className="h-8 text-[12.5px]"
+          />
+        </div>
+        <div className="space-y-1">
+          <Label htmlFor="tarefa-prazo" className="text-[11px]">
+            Prazo (dias)
+          </Label>
+          <Input
+            id="tarefa-prazo"
+            type="number"
+            min={1}
+            value={prazo}
+            onChange={(e) => setPrazo(e.target.value)}
+            placeholder="5"
+            className="h-8 text-[12.5px]"
+          />
+        </div>
+      </div>
+      <div className="flex items-center justify-end gap-2">
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
+          className="h-8 text-[11.5px]"
+          disabled={pendente}
+          onClick={limpar}
+        >
+          Cancelar
+        </Button>
+        <Button
+          type="submit"
+          size="sm"
+          className="h-8 text-[11.5px] font-semibold"
+          disabled={!titulo.trim() || pendente}
+        >
+          {pendente ? 'Adicionando…' : 'Adicionar tarefa'}
+        </Button>
+      </div>
+    </form>
   );
 }
 
@@ -130,6 +291,10 @@ export function OnboardingDetalheDialog({
   onConcluirTarefa,
   tarefaConcluindo,
   onCopiarMensagemBoasVindas,
+  onCriarTarefa,
+  criandoTarefa = false,
+  onExcluirTarefa,
+  tarefaExcluindo,
 }: OnboardingDetalheDialogProps) {
   const tarefas = colaborador?.tarefas ?? [];
   const progresso = progressoOnboarding(tarefas);
@@ -244,9 +409,12 @@ export function OnboardingDetalheDialog({
                           hoje={hoje}
                           concluindo={tarefaConcluindo != null && String(tarefa.id) === String(tarefaConcluindo)}
                           onConcluir={onConcluirTarefa}
+                          onExcluir={onExcluirTarefa}
+                          excluindo={tarefaExcluindo != null && String(tarefa.id) === String(tarefaExcluindo)}
                         />
                       ))
                     )}
+                    {onCriarTarefa && <NovaTarefa onCriar={onCriarTarefa} pendente={criandoTarefa} />}
                   </motion.div>
 
                   {/* RODAPÉ — e-mail + fechar */}

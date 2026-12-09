@@ -405,9 +405,11 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
           </DialogHeader>
           <div className="space-y-4 pt-4">
             <div className="space-y-2">
-              <Label className="font-body text-xs">Tipo de Documento</Label>
+              <Label htmlFor="portal-doc-tipo-de-documento" className="font-body text-xs">
+                Tipo de Documento
+              </Label>
               <Select value={tipo} onValueChange={setTipo}>
-                <SelectTrigger className="rounded-xl">
+                <SelectTrigger id="portal-doc-tipo-de-documento" className="rounded-xl">
                   <SelectValue placeholder="Selecione o tipo" />
                 </SelectTrigger>
                 <SelectContent>
@@ -420,7 +422,7 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
               </Select>
             </div>
             <div className="space-y-2">
-              <Label className="font-body text-xs">Arquivo</Label>
+              <div className="font-body text-xs">Arquivo</div>
               <div
                 onClick={() => fileRef.current?.click()}
                 className="border-2 border-dashed border-border/50 rounded-xl p-8 text-center cursor-pointer hover:border-primary/50 transition-colors bg-muted/20"

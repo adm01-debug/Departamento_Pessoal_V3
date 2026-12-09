@@ -48,6 +48,7 @@ import { normalizarTipoRescisao } from '@/utils/rescisaoCalc';
 import { cn } from '@/lib/utils';
 import { motion } from 'framer-motion';
 import { entradaCard, EntradaPresenca } from './entradaCards';
+import { AssinaturaRescisao } from './AssinaturaRescisao';
 
 /**
  * ============================================================================
@@ -159,6 +160,8 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
   const [paramsLoaded, setParamsLoaded] = useState('');
   const [calculating, setCalculating] = useState(false);
   const [homologating, setHomologating] = useState(false);
+  const [pagando, setPagando] = useState(false);
+  const [comprovanteUrl, setComprovanteUrl] = useState('');
   const [mostrarBaseCalculo, setMostrarBaseCalculo] = useState(false);
   const d = desligamento;
   if (d && paramsLoaded !== d.id) {
@@ -182,6 +185,7 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
   // Próxima conferência da homologação vem do que está gravado (não do clique):
   // sem isso o botão reaplicava sempre "rh" e o fluxo nunca avançava.
   const homologacaoFinalizada = d?.status === 'homologado' || d?.status === 'finalizado' || d?.status === 'pago';
+  const pagamentoRegistrado = d?.status === 'pago' || Boolean(d?.data_pagamento);
   const { data: etapaHomologacao } = useQuery({
     queryKey: ['rescisao-homologacao-etapa', d?.id],
     queryFn: () => (d ? rescisaoService.proximaEtapaHomologacao(d.id, d.empresa_id ?? '') : Promise.resolve(null)),
@@ -254,10 +258,11 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
 
       if (key === 'checklist_comunicacao' && value) {
         updates.etapa = 'documentacao';
-        updates.status = 'comunicado';
+        // Item rescisao-d-0177: 'comunicado' está fora de chk_desligamentos_status.
+        updates.status = 'em_andamento';
       } else if (key === 'checklist_documentacao' && value) {
         // Se concluiu documentação, habilita etapa de cálculo
-        if (d.etapa === 'documentacao') updates.etapa = 'calculo';
+        if (d.etapa === 'documentacao') updates.etapa = 'calculo_rescisao';
       }
 
       await desligamentoService.atualizar(d.id, updates, d.empresa_id ?? '');
@@ -286,10 +291,10 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
     let etapa = d.etapa || 'comunicacao';
     if (updates.checklist_comunicacao === true && etapa === 'comunicacao') {
       etapa = 'documentacao';
-      updates.status = 'comunicado';
+      updates.status = 'em_andamento';
     }
     const documentacaoConcluida = updates.checklist_documentacao === true || d.checklist_documentacao === true;
-    if (documentacaoConcluida && etapa === 'documentacao') etapa = 'calculo';
+    if (documentacaoConcluida && etapa === 'documentacao') etapa = 'calculo_rescisao';
     if (etapa !== (d.etapa || 'comunicacao')) updates.etapa = etapa;
 
     try {
@@ -298,6 +303,26 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
       toast.success('Pendências do checklist concluídas');
     } catch (err) {
       toast.error(safeErrorMessage(err, 'Erro ao concluir as pendências.'));
+    }
+  };
+
+  /**
+   * Item rescisao-d-0001: `rescisaoService.processarPagamento` existia, chamava
+   * a edge `pagar-desligamento` (CSRF + RPC transacional) e não era chamado por
+   * nenhuma tela — o desligamento homologado ficava 'homologado' para sempre e
+   * o colaborador nunca saía de 'ativo'. Este é o botão que fecha o fluxo.
+   */
+  const handlePagar = async () => {
+    setPagando(true);
+    try {
+      await rescisaoService.processarPagamento(d.id, d.empresa_id ?? '', comprovanteUrl.trim() || undefined);
+      queryClient.invalidateQueries({ queryKey: ['desligamentos'] });
+      queryClient.invalidateQueries({ queryKey: ['colaboradores'] });
+      toast.success('Pagamento registrado — colaborador desligado');
+    } catch (err) {
+      toast.error(safeErrorMessage(err, 'Erro ao registrar o pagamento da rescisão.'));
+    } finally {
+      setPagando(false);
     }
   };
 
@@ -864,6 +889,42 @@ export function DesligamentoDetailSheet({ desligamento, open, onClose }: DetailS
                   )}
                   Aprovar conferência {etapaHomologacao ? rotuloEtapaHomologacao(etapaHomologacao) : 'da próxima etapa'}
                 </Button>
+                {homologacaoFinalizada && !pagamentoRegistrado && (
+                  <AssinaturaRescisao
+                    desligamentoId={d.id}
+                    empresaId={d.empresa_id ?? ''}
+                    assinadoEmpresa={Boolean(d.assinado_empresa)}
+                    assinadoColaborador={Boolean(d.assinado_colaborador)}
+                  />
+                )}
+                {homologacaoFinalizada && !pagamentoRegistrado && d.assinado_empresa && d.assinado_colaborador && (
+                  <div className="space-y-2 rounded-md border border-border/60 p-2.5">
+                    <Label htmlFor="comprovante-pagamento" className="text-[11px] font-body">
+                      Comprovante do pagamento (opcional)
+                    </Label>
+                    <Input
+                      id="comprovante-pagamento"
+                      value={comprovanteUrl}
+                      onChange={(e) => setComprovanteUrl(e.target.value)}
+                      placeholder="Link do comprovante (Drive, banco…)"
+                      className="h-8 text-xs"
+                    />
+                    <Button
+                      type="button"
+                      data-testid="pagar-rescisao"
+                      onClick={handlePagar}
+                      disabled={pagando}
+                      className="w-full gap-2 font-body text-xs"
+                    >
+                      {pagando ? (
+                        <RefreshCw className="h-3.5 w-3.5 animate-spin" />
+                      ) : (
+                        <Wallet className="h-3.5 w-3.5" />
+                      )}
+                      Registrar pagamento da rescisão
+                    </Button>
+                  </div>
+                )}
               </div>
             </TabsContent>
           </div>

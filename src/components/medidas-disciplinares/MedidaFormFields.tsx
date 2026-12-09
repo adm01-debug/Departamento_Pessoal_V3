@@ -20,13 +20,13 @@ export function MedidaFormFields({
   return (
     <div className="space-y-3">
       <div>
-        <Label>Colaborador *</Label>
+        <Label htmlFor="medidas-colaborador">Colaborador *</Label>
         <Select
           value={form.colaborador_id}
           disabled={colaboradorTravado}
           onValueChange={(v) => setForm((p) => ({ ...p, colaborador_id: v }))}
         >
-          <SelectTrigger>
+          <SelectTrigger id="medidas-colaborador">
             <SelectValue placeholder="Selecione o colaborador" />
           </SelectTrigger>
           <SelectContent>
@@ -64,9 +64,9 @@ export function MedidaFormFields({
       )}
 
       <div>
-        <Label>Tipo *</Label>
+        <Label htmlFor="medidas-tipo">Tipo *</Label>
         <Select value={form.tipo} onValueChange={(v) => setForm((p) => ({ ...p, tipo: v }))}>
-          <SelectTrigger>
+          <SelectTrigger id="medidas-tipo">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
@@ -80,9 +80,9 @@ export function MedidaFormFields({
       </div>
 
       <div>
-        <Label>Gravidade</Label>
+        <Label htmlFor="medidas-gravidade">Gravidade</Label>
         <Select value={form.gravidade} onValueChange={(v) => setForm((p) => ({ ...p, gravidade: v }))}>
-          <SelectTrigger>
+          <SelectTrigger id="medidas-gravidade">
             <SelectValue placeholder="Selecione a gravidade" />
           </SelectTrigger>
           <SelectContent>
@@ -96,16 +96,18 @@ export function MedidaFormFields({
 
       <div className="grid grid-cols-2 gap-3">
         <div>
-          <Label>Data Ocorrência *</Label>
+          <Label htmlFor="medidas-data-ocorrencia">Data Ocorrência *</Label>
           <Input
+            id="medidas-data-ocorrencia"
             type="date"
             value={form.data_ocorrencia}
             onChange={(e) => setForm((p) => ({ ...p, data_ocorrencia: e.target.value }))}
           />
         </div>
         <div>
-          <Label>Data Conhecimento</Label>
+          <Label htmlFor="medidas-data-conhecimento">Data Conhecimento</Label>
           <Input
+            id="medidas-data-conhecimento"
             type="date"
             value={form.data_conhecimento_fato}
             onChange={(e) => setForm((p) => ({ ...p, data_conhecimento_fato: e.target.value }))}
@@ -118,8 +120,9 @@ export function MedidaFormFields({
 
       {form.tipo === 'suspensao' && (
         <div>
-          <Label>Dias de Suspensão (máx. 30 dias — CLT Art. 474)</Label>
+          <Label htmlFor="medidas-dias-suspensao">Dias de Suspensão (máx. 30 dias — CLT Art. 474)</Label>
           <Input
+            id="medidas-dias-suspensao"
             type="number"
             min={1}
             max={30}
@@ -134,9 +137,9 @@ export function MedidaFormFields({
           <Scale className="h-4 w-4" /> Embasamento Legal
         </div>
         <div>
-          <Label>Artigo CLT</Label>
+          <Label htmlFor="medidas-artigo-clt">Artigo CLT</Label>
           <Select value={form.artigo_clt} onValueChange={(v) => setForm((p) => ({ ...p, artigo_clt: v }))}>
-            <SelectTrigger>
+            <SelectTrigger id="medidas-artigo-clt">
               <SelectValue placeholder="Selecione o artigo" />
             </SelectTrigger>
             <SelectContent>
@@ -156,15 +159,17 @@ export function MedidaFormFields({
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <Label>Nome 1</Label>
+            <Label htmlFor="medidas-testemunha-1-nome">Nome 1</Label>
             <Input
+              id="medidas-testemunha-1-nome"
               value={form.testemunha_1_nome}
               onChange={(e) => setForm((p) => ({ ...p, testemunha_1_nome: e.target.value }))}
             />
           </div>
           <div>
-            <Label>CPF 1</Label>
+            <Label htmlFor="medidas-testemunha-1-cpf">CPF 1</Label>
             <Input
+              id="medidas-testemunha-1-cpf"
               value={form.testemunha_1_cpf}
               onChange={(e) => setForm((p) => ({ ...p, testemunha_1_cpf: e.target.value }))}
               placeholder="000.000.000-00"
@@ -173,15 +178,17 @@ export function MedidaFormFields({
         </div>
         <div className="grid grid-cols-2 gap-3">
           <div>
-            <Label>Nome 2</Label>
+            <Label htmlFor="medidas-testemunha-2-nome">Nome 2</Label>
             <Input
+              id="medidas-testemunha-2-nome"
               value={form.testemunha_2_nome}
               onChange={(e) => setForm((p) => ({ ...p, testemunha_2_nome: e.target.value }))}
             />
           </div>
           <div>
-            <Label>CPF 2</Label>
+            <Label htmlFor="medidas-testemunha-2-cpf">CPF 2</Label>
             <Input
+              id="medidas-testemunha-2-cpf"
               value={form.testemunha_2_cpf}
               onChange={(e) => setForm((p) => ({ ...p, testemunha_2_cpf: e.target.value }))}
               placeholder="000.000.000-00"
@@ -191,8 +198,9 @@ export function MedidaFormFields({
       </div>
 
       <div>
-        <Label>URL Documento Assinado</Label>
+        <Label htmlFor="medidas-documento-url">URL Documento Assinado</Label>
         <Input
+          id="medidas-documento-url"
           value={form.documento_url}
           onChange={(e) => setForm((p) => ({ ...p, documento_url: e.target.value }))}
           placeholder="https://..."
@@ -201,15 +209,19 @@ export function MedidaFormFields({
 
       <div className="flex items-center gap-2">
         <Checkbox
+          id="medidas-recusa-assinatura"
           checked={form.recusa_assinatura}
           onCheckedChange={(c) => setForm((p) => ({ ...p, recusa_assinatura: !!c }))}
         />
-        <Label className="cursor-pointer">Colaborador recusou assinar</Label>
+        <Label htmlFor="medidas-recusa-assinatura" className="cursor-pointer">
+          Colaborador recusou assinar
+        </Label>
       </div>
       {form.recusa_assinatura && (
         <div>
-          <Label>Motivo da Recusa *</Label>
+          <Label htmlFor="medidas-motivo-recusa">Motivo da Recusa *</Label>
           <Textarea
+            id="medidas-motivo-recusa"
             value={form.motivo_recusa}
             onChange={(e) => setForm((p) => ({ ...p, motivo_recusa: e.target.value }))}
             placeholder="Descreva o motivo da recusa para segurança jurídica"
@@ -218,8 +230,9 @@ export function MedidaFormFields({
       )}
 
       <div>
-        <Label>Descrição da Ocorrência *</Label>
+        <Label htmlFor="medidas-descricao">Descrição da Ocorrência *</Label>
         <Textarea
+          id="medidas-descricao"
           value={form.descricao}
           onChange={(e) => setForm((p) => ({ ...p, descricao: e.target.value }))}
           placeholder="Descreva detalhadamente a ocorrência..."

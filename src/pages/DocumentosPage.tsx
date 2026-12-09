@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState, useRef } from 'react';
+import { useState, useRef, useId } from 'react';
 import { useSyncedState } from '@/hooks/useSyncedState';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
@@ -65,6 +65,7 @@ const TIPOS_DOCUMENTO = [
 ];
 
 export default function DocumentosPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const [searchParams] = useSearchParams();
   const urlColaboradorId = searchParams.get('colaborador');
   const [search, setSearch] = useState('');
@@ -394,6 +395,7 @@ export default function DocumentosPage() {
                     <TableCell className="text-right">
                       <div className="flex gap-1">
                         <Button
+                          aria-label={`Analisar ${doc.nome || doc.nome_arquivo || 'documento'} com IA`}
                           variant="ghost"
                           size="icon"
                           className="rounded-xl hover:bg-primary/10 text-primary"
@@ -403,6 +405,7 @@ export default function DocumentosPage() {
                           <Sparkles className="h-4 w-4" />
                         </Button>
                         <Button
+                          aria-label={`Visualizar ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
                           size="icon"
                           className="rounded-xl hover:bg-info/10"
@@ -412,6 +415,7 @@ export default function DocumentosPage() {
                           <Eye className="h-4 w-4" />
                         </Button>
                         <Button
+                          aria-label={`Abrir arquivo ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
                           size="icon"
                           className="rounded-xl hover:bg-info/10"
@@ -421,6 +425,7 @@ export default function DocumentosPage() {
                           <ExternalLink className="h-4 w-4" />
                         </Button>
                         <Button
+                          aria-label={`Ver histórico de ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
                           size="icon"
                           className="rounded-xl hover:bg-success/10"
@@ -430,6 +435,7 @@ export default function DocumentosPage() {
                           <History className="h-4 w-4" />
                         </Button>
                         <Button
+                          aria-label={`Baixar ${doc.nome || doc.nome_arquivo || 'documento'}`}
                           variant="ghost"
                           size="icon"
                           className="rounded-xl hover:bg-success/10"
@@ -444,7 +450,8 @@ export default function DocumentosPage() {
                               variant="ghost"
                               size="icon"
                               className="rounded-xl hover:bg-destructive/10"
-                              title="Excluir"
+                              aria-label={`Excluir documento ${doc.nome || doc.nome_arquivo || ''}`}
+                              title={`Excluir documento ${doc.nome || doc.nome_arquivo || ''}`}
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
@@ -578,9 +585,11 @@ export default function DocumentosPage() {
             <div className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
-                  <Label className="font-body text-xs">Tipo de Documento</Label>
+                  <Label className="font-body text-xs" htmlFor={`tipo-de-documento-label-${uid}`}>
+                    Tipo de Documento
+                  </Label>
                   <Select value={tipo} onValueChange={setTipo}>
-                    <SelectTrigger className="rounded-xl">
+                    <SelectTrigger className="rounded-xl" id={`tipo-de-documento-label-${uid}`}>
                       <SelectValue placeholder="Selecione" />
                     </SelectTrigger>
                     <SelectContent>
@@ -593,9 +602,11 @@ export default function DocumentosPage() {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label className="font-body text-xs">Colaborador (Opcional)</Label>
+                  <Label className="font-body text-xs" htmlFor={`colaborador-opcional-label-${uid}`}>
+                    Colaborador (Opcional)
+                  </Label>
                   <Select value={colaboradorId} onValueChange={setColaboradorId}>
-                    <SelectTrigger className="rounded-xl">
+                    <SelectTrigger className="rounded-xl" id={`colaborador-opcional-label-${uid}`}>
                       <SelectValue placeholder="Geral" />
                     </SelectTrigger>
                     <SelectContent>
@@ -610,10 +621,13 @@ export default function DocumentosPage() {
                 </div>
               </div>
               <div className="space-y-2">
-                <Label className="font-body">Arquivo</Label>
+                <Label className="font-body" htmlFor={`arquivo-label-${uid}`}>
+                  Arquivo
+                </Label>
                 <div
                   onClick={() => fileRef.current?.click()}
                   className="border-2 border-dashed border-border/50 rounded-xl p-6 text-center cursor-pointer hover:border-primary/50 transition-colors"
+                  id={`arquivo-label-${uid}`}
                 >
                   {file ? (
                     <div className="flex items-center justify-center gap-2">

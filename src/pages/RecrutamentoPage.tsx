@@ -31,7 +31,7 @@ import {
 import { MotionConfig } from 'framer-motion';
 import { MOTION_REDUCED_MODE } from '@/lib/motionMode';
 import { Spinner } from '@/components/ui/spinner';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, useId } from 'react';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -106,6 +106,7 @@ const TABS_PIPELINE = [
 ] as const;
 
 export default function RecrutamentoPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const pii = usePiiMask();
   const qc = useQueryClient();
@@ -435,39 +436,43 @@ export default function RecrutamentoPage() {
                 </DialogHeader>
                 <div className="grid grid-cols-2 gap-4 pt-4">
                   <div className="grid gap-1">
-                    <Label>Título da Vaga</Label>
+                    <Label htmlFor={`t-tulo-da-vaga-label-${uid}`}>Título da Vaga</Label>
                     <Input
                       placeholder="Ex: Desenvolvedor Senior"
                       value={vagaForm.titulo}
                       onChange={(e) => setVagaForm((f) => ({ ...f, titulo: e.target.value }))}
+                      id={`t-tulo-da-vaga-label-${uid}`}
                     />
                   </div>
                   <div className="grid gap-1">
-                    <Label>Cargo</Label>
+                    <Label htmlFor={`cargo-label-${uid}`}>Cargo</Label>
                     <Input
                       placeholder="Ex: Desenvolvedor Full Stack"
                       value={vagaForm.cargo}
                       onChange={(e) => setVagaForm((f) => ({ ...f, cargo: e.target.value }))}
+                      id={`cargo-label-${uid}`}
                     />
                   </div>
                   <div className="grid gap-1">
-                    <Label>Departamento</Label>
+                    <Label htmlFor={`departamento-label-${uid}`}>Departamento</Label>
                     <Input
                       placeholder="Ex: Tecnologia"
                       value={vagaForm.departamento}
                       onChange={(e) => setVagaForm((f) => ({ ...f, departamento: e.target.value }))}
+                      id={`departamento-label-${uid}`}
                     />
                   </div>
                   <div className="grid gap-1">
-                    <Label>Modalidade</Label>
+                    <Label htmlFor={`modalidade-label-${uid}`}>Modalidade</Label>
                     <Input
                       placeholder="Remoto, Híbrido, Presencial"
                       value={vagaForm.modalidade}
                       onChange={(e) => setVagaForm((f) => ({ ...f, modalidade: e.target.value }))}
+                      id={`modalidade-label-${uid}`}
                     />
                   </div>
                   <div className="grid gap-1">
-                    <Label>Tipo de contrato</Label>
+                    <Label htmlFor={`tipo-de-contrato-label-${uid}`}>Tipo de contrato</Label>
                     <Select
                       value={vagaForm.tipoContrato || TIPO_CONTRATO_NAO_INFORMADO}
                       onValueChange={(valor) =>
@@ -477,7 +482,7 @@ export default function RecrutamentoPage() {
                         }))
                       }
                     >
-                      <SelectTrigger>
+                      <SelectTrigger id={`tipo-de-contrato-label-${uid}`}>
                         <SelectValue placeholder="Não informado" />
                       </SelectTrigger>
                       <SelectContent>
@@ -491,16 +496,17 @@ export default function RecrutamentoPage() {
                     </Select>
                   </div>
                   <div className="grid gap-1">
-                    <Label>Quantidade</Label>
+                    <Label htmlFor={`quantidade-label-${uid}`}>Quantidade</Label>
                     <Input
                       type="number"
                       min={1}
                       value={vagaForm.quantidade}
                       onChange={(e) => setVagaForm((f) => ({ ...f, quantidade: e.target.value }))}
+                      id={`quantidade-label-${uid}`}
                     />
                   </div>
                   <div className="grid gap-1">
-                    <Label>Faixa salarial — mínima (R$)</Label>
+                    <Label htmlFor={`faixa-salarial-m-nima-r-label-${uid}`}>Faixa salarial — mínima (R$)</Label>
                     <Input
                       type="number"
                       min={0}
@@ -508,10 +514,11 @@ export default function RecrutamentoPage() {
                       placeholder="4500"
                       value={vagaForm.faixaMin}
                       onChange={(e) => setVagaForm((f) => ({ ...f, faixaMin: e.target.value }))}
+                      id={`faixa-salarial-m-nima-r-label-${uid}`}
                     />
                   </div>
                   <div className="grid gap-1">
-                    <Label>Faixa salarial — máxima (R$)</Label>
+                    <Label htmlFor={`faixa-salarial-m-xima-r-label-${uid}`}>Faixa salarial — máxima (R$)</Label>
                     <Input
                       type="number"
                       min={0}
@@ -519,6 +526,7 @@ export default function RecrutamentoPage() {
                       placeholder="6000"
                       value={vagaForm.faixaMax}
                       onChange={(e) => setVagaForm((f) => ({ ...f, faixaMax: e.target.value }))}
+                      id={`faixa-salarial-m-xima-r-label-${uid}`}
                     />
                   </div>
                   {faixaInvalida ? (
@@ -527,29 +535,34 @@ export default function RecrutamentoPage() {
                     </p>
                   ) : null}
                   <div className="grid gap-1 col-span-2">
-                    <Label>Descrição da vaga</Label>
+                    <Label htmlFor={`descri-o-da-vaga-label-${uid}`}>Descrição da vaga</Label>
                     <Textarea
                       rows={3}
                       placeholder="Contexto da área, escopo da posição e o dia a dia de quem ocupar a vaga."
                       value={vagaForm.descricao}
                       onChange={(e) => setVagaForm((f) => ({ ...f, descricao: e.target.value }))}
+                      id={`descri-o-da-vaga-label-${uid}`}
                     />
                   </div>
                   <div className="grid gap-1 col-span-2">
-                    <Label>Benefícios oferecidos</Label>
+                    <Label htmlFor={`benef-cios-oferecidos-label-${uid}`}>Benefícios oferecidos</Label>
                     <Textarea
                       rows={2}
                       placeholder="Plano de saúde, vale-refeição, home office..."
                       value={vagaForm.beneficios}
                       onChange={(e) => setVagaForm((f) => ({ ...f, beneficios: e.target.value }))}
+                      id={`benef-cios-oferecidos-label-${uid}`}
                     />
                   </div>
                   <div className="grid gap-1 col-span-2">
-                    <Label>Requisitos (separados por vírgula)</Label>
+                    <Label htmlFor={`requisitos-separados-por-v-rgula-label-${uid}`}>
+                      Requisitos (separados por vírgula)
+                    </Label>
                     <Input
                       placeholder="React, TypeScript, Node.js..."
                       value={vagaForm.requisitos}
                       onChange={(e) => setVagaForm((f) => ({ ...f, requisitos: e.target.value }))}
+                      id={`requisitos-separados-por-v-rgula-label-${uid}`}
                     />
                   </div>
                   <Button
@@ -941,9 +954,9 @@ export default function RecrutamentoPage() {
             </DialogHeader>
             <div className="grid gap-4 pt-2">
               <div className="grid gap-1">
-                <Label>Vaga</Label>
+                <Label htmlFor={`vaga-label-${uid}`}>Vaga</Label>
                 <Select value={vagaDaCandidatura} onValueChange={setVagaDaCandidatura}>
-                  <SelectTrigger className="rounded-xl">
+                  <SelectTrigger className="rounded-xl" id={`vaga-label-${uid}`}>
                     <SelectValue placeholder="Selecione a vaga" />
                   </SelectTrigger>
                   <SelectContent>

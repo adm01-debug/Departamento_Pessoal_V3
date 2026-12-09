@@ -1,5 +1,5 @@
 import { PageTitle } from '@/components/PageTitle';
-import { useState } from 'react';
+import { useState, useId } from 'react';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
@@ -22,6 +22,7 @@ import { usePiiMask } from '@/hooks/usePiiMask';
 import { registrarAcessoPII } from '@/services/piiAccessLogService';
 import { RelatoriosAgendadosTab } from '@/components/relatorios/RelatoriosAgendadosTab';
 import { currentCompetenciaLocal, formatDateLocalISO } from '@/utils/dateLocal';
+import { lerTodasAsPaginas, type RespostaPagina } from '@/lib/paginacao';
 import { auditoriaService } from '@/services/auditoriaService';
 import { toCsv } from '@/utils/csv';
 
@@ -82,21 +83,43 @@ const EMAIL_REPORT_TYPE = {
   ferias: 'ferias_proximas',
 } as const;
 
+/**
+ * Leitura paginada do PostgREST — sem `.range()` a consulta para no teto de
+ * 1000 linhas sem erro e o relatório sai faltando linhas (etapa 247/TR-20).
+ * `consultar` já deve trazer `order` com desempate único (`id`).
+ */
+function lerPaginado<T>(consultar: (inicio: number, fim: number) => unknown, rotulo: string): Promise<T[]> {
+  return lerTodasAsPaginas<T>((inicio, fim) => consultar(inicio, fim) as PromiseLike<RespostaPagina<T>>, rotulo);
+}
+
 async function fetchReportData(id: string, empresaId?: string) {
   if (!empresaId) throw new Error('Selecione uma empresa');
 
   switch (id) {
     case 'colaboradores': {
-      const { data, error } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('nome_completo, cpf_proj, cargo, departamento, status, data_admissao, salario_proj')
-        .eq('empresa_id', empresaId)
-        .eq('status', 'ativo')
-        .order('nome_completo');
-      if (error) throw error;
+      const data = await lerPaginado<{
+        nome_completo: string | null;
+        cpf_proj: string | null;
+        cargo: string | null;
+        departamento: string | null;
+        status: string | null;
+        data_admissao: string | null;
+        salario_proj: number | string | null;
+      }>(
+        (inicio, fim) =>
+          supabase
+            .from('v_colaboradores_pii_projetada')
+            .select('nome_completo, cpf_proj, cargo, departamento, status, data_admissao, salario_proj')
+            .eq('empresa_id', empresaId)
+            .eq('status', 'ativo')
+            .order('nome_completo')
+            .order('id')
+            .range(inicio, fim),
+        'colaboradores ativos'
+      );
       return {
         title: 'Colaboradores Ativos',
-        rows: data || [],
+        rows: data,
         columns: ['nome_completo', 'cpf_proj', 'cargo', 'departamento', 'salario_proj', 'data_admissao'],
       };
     }
@@ -138,13 +161,23 @@ async function fetchReportData(id: string, empresaId?: string) {
     }
     case 'aniversariantes': {
       const mes = new Date().getMonth() + 1;
-      const { data, error } = await supabase
-        .from('v_colaboradores_pii_projetada')
-        .select('nome_completo, data_nascimento, departamento, cargo')
-        .eq('empresa_id', empresaId)
-        .eq('status', 'ativo');
-      if (error) throw error;
-      const rows = (data || []).filter((c) => {
+      const data = await lerPaginado<{
+        nome_completo: string | null;
+        data_nascimento: string | null;
+        departamento: string | null;
+        cargo: string | null;
+      }>(
+        (inicio, fim) =>
+          supabase
+            .from('v_colaboradores_pii_projetada')
+            .select('nome_completo, data_nascimento, departamento, cargo')
+            .eq('empresa_id', empresaId)
+            .eq('status', 'ativo')
+            .order('id')
+            .range(inicio, fim),
+        'aniversariantes'
+      );
+      const rows = data.filter((c) => {
         if (!c.data_nascimento) return false;
         return new Date(c.data_nascimento).getUTCMonth() + 1 === mes;
       });
@@ -160,35 +193,50 @@ async function fetchReportData(id: string, empresaId?: string) {
       inicio.setFullYear(inicio.getFullYear() - 1);
       const inicioISO = formatDateLocalISO(inicio);
 
-      const [desligRes, ativosRes, admRes] = await Promise.all([
-        supabase
-          .from('desligamentos')
-          .select('data_desligamento')
-          .eq('empresa_id', empresaId)
-          .gte('data_desligamento', inicioISO),
+      const [ativosRes] = await Promise.all([
         supabase
           .from('v_colaboradores_pii_projetada')
           .select('id', { count: 'exact', head: true })
           .eq('empresa_id', empresaId)
           .eq('status', 'ativo'),
-        supabase
-          .from('v_colaboradores_pii_projetada')
-          .select('data_admissao')
-          .eq('empresa_id', empresaId)
-          .gte('data_admissao', inicioISO),
       ]);
-      if (desligRes.error) throw desligRes.error;
-      if (admRes.error) throw admRes.error;
+      if (ativosRes.error) throw ativosRes.error;
 
+      // Os dois lados abaixo contam mês a mês: sem paginação o mês perdido
+      // aparece como taxa de turnover errada (etapa 247/TR-20).
+      const [desligados, admitidos] = await Promise.all([
+        lerPaginado<{ data_desligamento: string | null }>(
+          (inicio, fim) =>
+            supabase
+              .from('desligamentos')
+              .select('data_desligamento')
+              .eq('empresa_id', empresaId)
+              .gte('data_desligamento', inicioISO)
+              .order('id')
+              .range(inicio, fim),
+          'desligamentos do período'
+        ),
+        lerPaginado<{ data_admissao: string | null }>(
+          (inicio, fim) =>
+            supabase
+              .from('v_colaboradores_pii_projetada')
+              .select('data_admissao')
+              .eq('empresa_id', empresaId)
+              .gte('data_admissao', inicioISO)
+              .order('id')
+              .range(inicio, fim),
+          'admissões do período'
+        ),
+      ]);
       const ativos = ativosRes.count ?? 0;
       const byMes = new Map<string, { admissoes: number; desligamentos: number }>();
-      (desligRes.data || []).forEach((d) => {
+      desligados.forEach((d) => {
         const m = String(d.data_desligamento).slice(0, 7);
         const cur = byMes.get(m) || { admissoes: 0, desligamentos: 0 };
         cur.desligamentos += 1;
         byMes.set(m, cur);
       });
-      (admRes.data || []).forEach((a) => {
+      admitidos.forEach((a) => {
         const m = String(a.data_admissao).slice(0, 7);
         const cur = byMes.get(m) || { admissoes: 0, desligamentos: 0 };
         cur.admissoes += 1;
@@ -245,6 +293,7 @@ function exportCSV(title: string, rows: Record<string, unknown>[], columns: stri
 }
 
 export default function RelatoriosPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { empresaAtual } = useEmpresas();
   const [generating, setGenerating] = useState<string | null>(null);
   const { exportarExcel } = useExcelExport();
@@ -259,13 +308,44 @@ export default function RelatoriosPage() {
     queryKey: ['relatorios_analytics', empresaAtual?.id],
     enabled: !!empresaAtual?.id,
     queryFn: async () => {
-      const [{ data: cols }, { data: deslig }, { data: admissoes }] = await Promise.all([
-        supabase
-          .from('v_colaboradores_pii_projetada')
-          .select('departamento, status, data_admissao, salario_proj')
-          .eq('empresa_id', empresaAtual!.id),
-        supabase.from('desligamentos').select('data_desligamento, motivo').eq('empresa_id', empresaAtual!.id),
-        supabase.from('admissoes').select('data_prevista, departamento').eq('empresa_id', empresaAtual!.id),
+      // Paginado (etapa 247/TR-20): as três listas alimentam os gráficos
+      // inteiros; cortadas no teto de 1000 produziam contagem errada calada.
+      const [cols, deslig, admissoes] = await Promise.all([
+        lerPaginado<{
+          departamento: string | null;
+          status: string | null;
+          data_admissao: string | null;
+          salario_proj: number | string | null;
+        }>(
+          (inicio, fim) =>
+            supabase
+              .from('v_colaboradores_pii_projetada')
+              .select('departamento, status, data_admissao, salario_proj')
+              .eq('empresa_id', empresaAtual!.id)
+              .order('id')
+              .range(inicio, fim),
+          'colaboradores para analytics'
+        ),
+        lerPaginado<{ data_desligamento: string | null; motivo: string | null }>(
+          (inicio, fim) =>
+            supabase
+              .from('desligamentos')
+              .select('data_desligamento, motivo')
+              .eq('empresa_id', empresaAtual!.id)
+              .order('id')
+              .range(inicio, fim),
+          'desligamentos para analytics'
+        ),
+        lerPaginado<{ data_prevista: string | null; departamento: string | null }>(
+          (inicio, fim) =>
+            supabase
+              .from('admissoes')
+              .select('data_prevista, departamento')
+              .eq('empresa_id', empresaAtual!.id)
+              .order('id')
+              .range(inicio, fim),
+          'admissões para analytics'
+        ),
       ]);
       const deptMap = new Map<string, number>();
       (cols || [])
@@ -450,13 +530,16 @@ export default function RelatoriosPage() {
             </DialogHeader>
             <div className="space-y-4">
               <div className="space-y-2">
-                <Label className="font-body">Destinatário</Label>
+                <Label className="font-body" htmlFor={`destinat-rio-label-${uid}`}>
+                  Destinatário
+                </Label>
                 <Input
                   type="email"
                   placeholder="email@empresa.com"
                   value={emailTo}
                   onChange={(e) => setEmailTo(e.target.value)}
                   className="rounded-xl"
+                  id={`destinat-rio-label-${uid}`}
                 />
               </div>
               <p className="text-sm text-muted-foreground font-body">

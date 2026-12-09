@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { Plus, X } from 'lucide-react';
 import { useAdmissoes } from '@/hooks/useAdmissoes';
+import { validarCPF } from '@/lib/documentos';
 import type { Tables } from '@/integrations/supabase/types';
 import {
   cascadeContainerVariants,
@@ -105,6 +106,10 @@ export function NovaAdmissaoDialog({
   const { criar, atualizar } = useAdmissoes();
 
   const [form, setForm] = useState(() => formDe(admissao));
+  // Item admissao-o-0074: o CPF ia para o banco sem dígito verificador. Mesmo
+  // validador de `src/lib/documentos.ts` e do `admissaoSchema`; aqui é só para
+  // a mensagem aparecer no formulário em vez do erro do banco.
+  const [erroCpf, setErroCpf] = useState<string | null>(null);
 
   const setOpen = (valor: boolean) => {
     setOpenInterno(valor);
@@ -120,6 +125,11 @@ export function NovaAdmissaoDialog({
     if (!form.nome || !form.cargo || !form.departamento || !form.data_prevista || !form.salario_proposto) {
       return;
     }
+    if (form.cpf && !validarCPF(form.cpf)) {
+      setErroCpf('CPF inválido — confira os 11 dígitos.');
+      return;
+    }
+    setErroCpf(null);
     setLoading(true);
     try {
       const dados = {
@@ -233,7 +243,7 @@ export function NovaAdmissaoDialog({
                         <div>
                           <Label htmlFor="departamento">Departamento *</Label>
                           <Select value={form.departamento} onValueChange={(v) => handleChange('departamento', v)}>
-                            <SelectTrigger>
+                            <SelectTrigger id="departamento">
                               <SelectValue placeholder="Selecione" />
                             </SelectTrigger>
                             <SelectContent>
@@ -292,9 +302,20 @@ export function NovaAdmissaoDialog({
                           <Input
                             id="cpf"
                             value={form.cpf}
-                            onChange={(e) => handleChange('cpf', e.target.value)}
+                            onChange={(e) => {
+                              handleChange('cpf', e.target.value);
+                              if (erroCpf) setErroCpf(null);
+                            }}
                             placeholder="000.000.000-00"
+                            aria-invalid={!!erroCpf}
+                            aria-describedby={erroCpf ? 'cpf-erro' : undefined}
+                            className={erroCpf ? 'border-destructive' : undefined}
                           />
+                          {erroCpf && (
+                            <p id="cpf-erro" className="mt-1 text-xs text-destructive">
+                              {erroCpf}
+                            </p>
+                          )}
                         </div>
                         <div>
                           <Label htmlFor="data_nascimento">Data de nascimento</Label>
@@ -308,7 +329,7 @@ export function NovaAdmissaoDialog({
                         <div>
                           <Label htmlFor="sexo">Sexo</Label>
                           <Select value={form.sexo} onValueChange={(v) => handleChange('sexo', v)}>
-                            <SelectTrigger>
+                            <SelectTrigger id="sexo">
                               <SelectValue placeholder="Selecione" />
                             </SelectTrigger>
                             <SelectContent>

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useId } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
@@ -39,6 +39,7 @@ const EMPTY: Partial<ContratoTemplate> = {
 };
 
 export default function ContratoTemplatesPage() {
+  const uid = useId().replace(/:/g, ''); // QA 253 (UI-22)
   const { templates, isLoading, salvar, duplicar, excluir } = useContratoTemplates();
   const [openEditor, setOpenEditor] = useState(false);
   const [openPreview, setOpenPreview] = useState<ContratoTemplate | null>(null);
@@ -151,16 +152,20 @@ export default function ContratoTemplatesPage() {
           <div className="grid md:grid-cols-2 gap-4">
             <div className="space-y-3">
               <div>
-                <Label>Nome</Label>
-                <Input value={form.nome ?? ''} onChange={(e) => setForm({ ...form, nome: e.target.value })} />
+                <Label htmlFor={`nome-label-${uid}`}>Nome</Label>
+                <Input
+                  value={form.nome ?? ''}
+                  onChange={(e) => setForm({ ...form, nome: e.target.value })}
+                  id={`nome-label-${uid}`}
+                />
               </div>
               <div>
-                <Label>Tipo</Label>
+                <Label htmlFor={`tipo-label-${uid}`}>Tipo</Label>
                 <Select
                   value={form.tipo_contrato}
                   onValueChange={(v) => setForm({ ...form, tipo_contrato: v as TipoContrato })}
                 >
-                  <SelectTrigger>
+                  <SelectTrigger id={`tipo-label-${uid}`}>
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -173,12 +178,16 @@ export default function ContratoTemplatesPage() {
                 </Select>
               </div>
               <div>
-                <Label>Descrição (opcional)</Label>
-                <Input value={form.descricao ?? ''} onChange={(e) => setForm({ ...form, descricao: e.target.value })} />
+                <Label htmlFor={`descri-o-opcional-label-${uid}`}>Descrição (opcional)</Label>
+                <Input
+                  value={form.descricao ?? ''}
+                  onChange={(e) => setForm({ ...form, descricao: e.target.value })}
+                  id={`descri-o-opcional-label-${uid}`}
+                />
               </div>
               <div>
-                <Label>Variáveis disponíveis</Label>
-                <div className="flex flex-wrap gap-1 mt-1">
+                <Label htmlFor={`vari-veis-dispon-veis-label-${uid}`}>Variáveis disponíveis</Label>
+                <div className="flex flex-wrap gap-1 mt-1" id={`vari-veis-dispon-veis-label-${uid}`}>
                   {PLACEHOLDERS.map((p) => (
                     <Button
                       key={p.key}
@@ -194,12 +203,13 @@ export default function ContratoTemplatesPage() {
               </div>
             </div>
             <div>
-              <Label>Corpo HTML</Label>
+              <Label htmlFor={`corpo-html-label-${uid}`}>Corpo HTML</Label>
               <Textarea
                 value={form.corpo_html ?? ''}
                 onChange={(e) => setForm({ ...form, corpo_html: e.target.value })}
                 rows={16}
                 className="font-mono text-xs"
+                id={`corpo-html-label-${uid}`}
               />
               <p className="text-xs text-muted-foreground mt-1">
                 Use <code>{'{{caminho.variavel}}'}</code> para inserir dados dinâmicos.

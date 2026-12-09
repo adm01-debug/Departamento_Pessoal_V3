@@ -426,3 +426,14 @@ function stripNestedSecretColumns(relation: string, value: unknown): void {
     }
   }
 }
+
+/**
+ * Item edge-funct-0468: `.single()` devolve PGRST116 quando o resultado tem 0
+ * linhas. Isso significa "não encontrado", não falha de banco — a bridge não
+ * pode converter em QUERY_ERROR (400), senão o cliente trata ausência de dado
+ * como erro de servidor.
+ */
+export const NOT_FOUND_CODE = "PGRST116";
+export function isNotFoundError(error: { code?: string } | null | undefined): boolean {
+  return !!error && error.code === NOT_FOUND_CODE;
+}

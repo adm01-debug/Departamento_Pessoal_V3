@@ -4,9 +4,16 @@ import React from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 const {
-  mockAprovarGestor, mockAprovarRH, mockEnviarContabilidade, mockRejeitar, mockCancelar,
+  mockAprovarGestor,
+  mockAprovarRH,
+  mockEnviarContabilidade,
+  mockRejeitar,
+  mockCancelar,
   mockCriarNotificacao,
-  mockToastSuccess, mockToastError, mockToastWarning, mockToastInfo,
+  mockToastSuccess,
+  mockToastError,
+  mockToastWarning,
+  mockToastInfo,
 } = vi.hoisted(() => ({
   mockAprovarGestor: vi.fn(),
   mockAprovarRH: vi.fn(),
@@ -30,12 +37,14 @@ vi.mock('@/services', () => ({
   },
 }));
 
+const { mockUser } = vi.hoisted(() => ({ mockUser: { current: { id: 'user-1' } as { id: string } | null } }));
+
 vi.mock('@/contexts', () => ({
-  useAuth: () => ({ user: { id: 'user-1' } }),
+  useAuth: () => ({ user: mockUser.current }),
 }));
 
 vi.mock('@/contexts/AuthContext', () => ({
-  useAuth: () => ({ user: { id: 'user-1' } }),
+  useAuth: () => ({ user: mockUser.current }),
 }));
 
 vi.mock('@/hooks/useEmpresas', () => ({
@@ -65,7 +74,27 @@ function wrapper({ children }: { children: React.ReactNode }) {
 describe('useFeriasAprovacao', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    mockUser.current = { id: 'user-1' };
     mockCriarNotificacao.mockResolvedValue(undefined);
+  });
+
+  // Item ferias-afa-0139: sem usuário o service gravava aprovador nulo.
+  it('aborta a aprovação sem gravar aprovador nulo quando não há sessão', async () => {
+    mockUser.current = null;
+    const { result } = renderHook(() => useFeriasAprovacao(), { wrapper });
+    // Este repo devolve a mensagem vazia em rejects.toThrow; captura direto.
+    const capturar = async (fn: () => Promise<unknown>) => {
+      try {
+        await fn();
+        return '';
+      } catch (e) {
+        return (e as Error).message;
+      }
+    };
+    expect(await capturar(() => result.current.aprovarGestor('f1'))).toContain('Sessão expirada');
+    expect(await capturar(() => result.current.aprovarRH('f1'))).toContain('Sessão expirada');
+    expect(mockAprovarGestor).not.toHaveBeenCalled();
+    expect(mockAprovarRH).not.toHaveBeenCalled();
   });
 
   it('starts with isLoading=false', () => {
@@ -114,10 +143,14 @@ describe('useFeriasAprovacao', () => {
       await result.current.aprovarRH('f1');
     });
 
-    await waitFor(() => expect(mockCriarNotificacao).toHaveBeenCalledWith(expect.objectContaining({
-      tipo: 'ferias_aprovada',
-      entidade_id: 'f1',
-    })));
+    await waitFor(() =>
+      expect(mockCriarNotificacao).toHaveBeenCalledWith(
+        expect.objectContaining({
+          tipo: 'ferias_aprovada',
+          entidade_id: 'f1',
+        })
+      )
+    );
   });
 
   it('rejeitar calls feriasService.rejeitar', async () => {

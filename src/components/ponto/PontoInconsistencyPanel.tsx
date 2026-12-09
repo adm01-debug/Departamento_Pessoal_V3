@@ -11,6 +11,7 @@ import { cn } from '@/lib/utils';
 import { supabase } from '@/integrations/supabase/client';
 import { validateTablePayload } from '@/schemas/validate';
 import { criarNotificacao } from '@/services/notificacoesService';
+import { safeErrorMessage } from '@/utils/safeError';
 import { useAuth } from '@/contexts';
 
 interface Inconsistency {
@@ -165,7 +166,7 @@ export function PontoInconsistencyPanel({ registros }: { registros: RegistroComC
       setResolvedIds((prev) => [...prev, inc.id]);
       setTratadosIds((prev) => [...prev, inc.id]);
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : 'Não foi possível concluir a ação.');
+      toast.error(safeErrorMessage(e, 'Não foi possível concluir a ação.'));
     } finally {
       setBusyId(null);
     }

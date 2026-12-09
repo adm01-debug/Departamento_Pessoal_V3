@@ -154,9 +154,15 @@ export function PontoAdjustmentRequests() {
 
   const mutation = useMutation({
     mutationFn: async ({ id, status: novoStatus }: { id: string; status: string }) => {
-      // O ENUM da tabela usa `recusado`: `rejeitado` (nome de tela) é traduzido
-      // aqui para não gravar um valor que a RPC não reconhece.
-      const finalStatus = novoStatus === 'rejeitado' ? 'recusado' : novoStatus;
+      // Item ponto-jorn-0314: o CHECK (`chk_solicitacoes_ajuste_ponto_status`) e o
+      // trigger de transição só aceitam 'aprovada'/'rejeitada'. Gravar
+      // 'aprovado'/'recusado' fazia a aprovação falhar.
+      const finalStatus =
+        novoStatus === 'aprovado' || novoStatus === 'aprovada'
+          ? 'aprovada'
+          : novoStatus === 'recusado' || novoStatus === 'rejeitado' || novoStatus === 'rejeitada'
+            ? 'rejeitada'
+            : novoStatus;
 
       const { error: updateError } = await supabase
         .from('solicitacoes_ajuste_ponto')
@@ -174,7 +180,7 @@ export function PontoAdjustmentRequests() {
 
       if (updateError) throw updateError;
 
-      if (finalStatus === 'aprovado') {
+      if (finalStatus === 'aprovada') {
         const { error: applyError } = await supabase.rpc('processar_ajuste_aprovado', {
           p_solicitacao_id: id,
         });
