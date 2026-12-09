@@ -7106,7 +7106,7 @@
   {
    "arquivo": "src/pages/__tests__/BeneficiosPage.test.tsx",
    "tipo": "unit",
-   "linhas": 163,
+   "linhas": 162,
    "testa": [
     "src/pages/BeneficiosPage.tsx",
     "src/services/index.ts"

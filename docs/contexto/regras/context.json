@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "b39e3c9fee7a210f0c9b5640f19518c6685a6419",
+  "sha": "ed8ba6bca75c87ab5f7944f5774dabd8d6884266",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 01:59 UTC",
+  "generated_at": "2026-12-09 02:43 UTC",
   "files_total": 5043,
   "code_files": 4341,
-  "code_lines": 641636
+  "code_lines": 641635
  },
  "version": "1.3.2",
- "facts_hash": "5ddd534084c43200",
+ "facts_hash": "a99852cd83f36b61",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -108745,7 +108745,7 @@
   {
    "module": "src/pages",
    "files": 173,
-   "lines": 58907,
+   "lines": 58906,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -214102,7 +214102,7 @@
    },
    {
     "file": "src/pages/__tests__/BeneficiosPage.test.tsx",
-    "name": "com adesões, inativa em vez de excluir e diz quantos colaboradores recebem"
+    "name": "com adesões, inativa pelo interruptor e esconde a exclusão"
    },
    {
     "file": "src/pages/__tests__/BeneficiosPage.test.tsx",
@@ -350997,12 +350997,12 @@
   },
   "src/pages/__tests__/BeneficiosPage.test.tsx": {
    "path": "src/pages/__tests__/BeneficiosPage.test.tsx",
-   "lines": 163,
+   "lines": 162,
    "is_test": true,
    "tests": [
     "BeneficiosPage — remover plano",
     "exclui o benefício sem nenhuma adesão, pela empresa atual",
-    "com adesões, inativa em vez de excluir e diz quantos colaboradores recebem",
+    "com adesões, inativa pelo interruptor e esconde a exclusão",
     "abre as adesões do plano pela linha",
     "não oferece ação para benefício já inativo que ainda tem adesões",
     "falha na exclusão aparece como erro, não como sucesso"
@@ -386076,10 +386076,19 @@
   }
  },
  "git": {
-  "sha": "b39e3c9fee7a210f0c9b5640f19518c6685a6419",
+  "sha": "ed8ba6bca75c87ab5f7944f5774dabd8d6884266",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "ed8ba6b",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(beneficios): teste da tela alinhado a etapa 170 (interruptor, sem exclusao) (#1224)",
+    "files": [
+     "src/pages/__tests__/BeneficiosPage.test.tsx"
+    ]
+   },
    {
     "sha": "b39e3c9",
     "date": "2026-12-08",
@@ -386563,35 +386572,12 @@
      "supabase/functions/processar-ponto/fatiamento.ts",
      "supabase/functions/processar-ponto/index.ts"
     ]
-   },
-   {
-    "sha": "2b2e546",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix: liga rótulo e campo nas telas de SST, admin, pessoas e treinamento (etapa 253) (#1132)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/ui/cep-input.tsx",
-     "src/components/ui/cpf-input.tsx",
-     "src/pages/AdminAgendamentoExamesPage.tsx",
-     "src/pages/AdminAsoWorkflowPage.tsx",
-     "src/pages/AdminCatPage.tsx",
-     "src/pages/AdminClinicasPartnersPage.tsx",
-     "src/pages/AdminExtintoresPage.tsx",
-     "src/pages/CanalContabilidadePage.tsx",
-     "src/pages/ContratacaoPage.tsx",
-     "src/pages/EPIsPage.tsx",
-     "src/pages/EscalasPage.tsx",
-     "src/pages/FaltasPage.tsx",
-     "src/pages/JornadasPage.tsx",
-     "src/pages/TreinamentosPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    13
+    12
    ],
    [
     "package.json",

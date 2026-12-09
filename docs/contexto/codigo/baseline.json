@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "b39e3c9fee7a210f0c9b5640f19518c6685a6419",
+  "commit": "ed8ba6bca75c87ab5f7944f5774dabd8d6884266",
   "branch": "main",
-  "data_commit": "2026-12-09T01:02:23Z",
+  "data_commit": "2026-12-08T23:32:04-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "ed8ba6b",
+    "data": "2026-12-08",
+    "assunto": "fix(beneficios): teste da tela alinhado a etapa 170 (interruptor, sem exclusao) (#1224)"
+   },
    {
     "sha": "b39e3c9",
     "data": "2026-12-09",
@@ -126,11 +131,6 @@
     "sha": "5a5d6c1",
     "data": "2026-12-07",
     "assunto": "test(qa): mock do Supabase em modo strict recusa tabela e coluna inexistente (etapa 279) (#1146)"
-   },
-   {
-    "sha": "bc27d21",
-    "data": "2026-12-07",
-    "assunto": "chore(docs): etapa 280 ja esta na main, progresso atualizado (#1137)"
    }
   ],
   "arquivos_mudados_7d": 1459,
@@ -177,7 +177,7 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 69
+    "mudancas": 70
    },
    {
     "pasta": "src/components/layout",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5027,
   "arquivos_codigo": 2885,
-  "linhas_codigo": 558331,
+  "linhas_codigo": 558330,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1328,7 +1328,7 @@
   },
   "src/pages": {
    "arquivos": 173,
-   "linhas": 58907
+   "linhas": 58906
   },
   "src/providers": {
    "arquivos": 6,
