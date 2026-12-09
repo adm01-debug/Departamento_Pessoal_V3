@@ -59,8 +59,11 @@ const allowedActions = new Set([
 // v_payroll_audit and similar reports, but no Edge Function may write them —
 // the AST scan below still checks writer values against `allowedActions`
 // only, never this set.
-// CALCULATE, TERMINATION_CALC e FOLHA_*: medidas no CHECK vivo de produção em 05/12/2026 (migration 20261205092000);
-// nenhum código do repositório as grava — só linhas antigas.
+// CALCULATE, TERMINATION_CALC e FOLHA_*: medidas no CHECK vivo de produção em
+// 05/12/2026 e reconferidas em 07/12/2026 via pg_get_constraintdef (duas
+// medições independentes, por agentes diferentes, com o mesmo resultado).
+// Preservadas pela migration 20261205092000. Nenhum código do repositório as
+// grava — só linhas antigas; o gate acima continua cobrindo os escritores.
 const legacyReadOnlyActions = new Set([
   'CLOSE',
   'REOPEN',
