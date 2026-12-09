@@ -1781,6 +1781,7 @@
    "CSRF_DOUBLE_SUBMIT",
    "DEEPSEEK_API_KEY",
    "DEEPSEEK_MODEL",
+   "DP_ENV",
    "E2E_ANON_KEY",
    "E2E_COLABORADOR_ID",
    "E2E_COMPETENCIA",
@@ -2005,6 +2006,10 @@
     "arquivos": 4
    },
    {
+    "host": "frjbfeamybqsejlvmqbl.supabase.co",
+    "arquivos": 4
+   },
+   {
     "host": "unified-harmony-hub.lovable.app",
     "arquivos": 4
    },
@@ -2014,10 +2019,6 @@
    },
    {
     "host": "example.invalid",
-    "arquivos": 3
-   },
-   {
-    "host": "frjbfeamybqsejlvmqbl.supabase.co",
     "arquivos": 3
    },
    {

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(cors): modo local e origens extras exigem sinal positivo de ambiente (QA 057) (#1316)",
+   "fix(tipos): tabelas orfas entram nos tipos e no schema de colunas (etapa 265) (#1315)",
    "test(avaliacao): cobre o painel de ciclo ativo (#1314)",
    "fix(processar-ponto): periodo incoerente vira recusa explicita (etapa 206) (#1313)",
-   "fix(agendamentos): relatorio deixa de ser retentado para sempre (etapa 209) (#1311)",
-   "refactor(ingest-ponto-rep): usa o paginar canonico de _shared (#1310)",
-   "fix(bitrix): sincronização exige empresa e nunca sincroniza tenant alheio (etapa 213) (#1309)"
+   "fix(agendamentos): relatorio deixa de ser retentado para sempre (etapa 209) (#1311)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "c15073657408e45d6b45e0fbeaa7216e7848f115",
+  "commit": "054baded9e836f09f4ff1e174bdaed034ba9536e",
   "branch": "main",
-  "data_commit": "2026-12-09T14:55:34-03:00",
+  "data_commit": "2026-12-09T15:01:59-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "054bade",
+    "data": "2026-12-09",
+    "assunto": "fix(cors): modo local e origens extras exigem sinal positivo de ambiente (QA 057) (#1316)"
+   },
+   {
+    "sha": "586c2a9",
+    "data": "2026-12-09",
+    "assunto": "fix(tipos): tabelas orfas entram nos tipos e no schema de colunas (etapa 265) (#1315)"
+   },
    {
     "sha": "c150736",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "ed8ba6b",
     "data": "2026-12-08",
     "assunto": "fix(beneficios): teste da tela alinhado a etapa 170 (interruptor, sem exclusao) (#1224)"
-   },
-   {
-    "sha": "b39e3c9",
-    "data": "2026-12-09",
-    "assunto": "fix(automation): registra resumo-testes e seu teste no contrato da automacao (#1220)"
-   },
-   {
-    "sha": "c2057b1",
-    "data": "2026-12-08",
-    "assunto": "feat(beneficios): interruptor de ativo e exclusao restrita na propria tela (etapa 170) (#1204)"
    }
   ],
-  "arquivos_mudados_7d": 1478,
+  "arquivos_mudados_7d": 1480,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -165,7 +165,7 @@
    },
    {
     "pasta": "supabase/functions/_shared",
-    "mudancas": 92
+    "mudancas": 94
    },
    {
     "pasta": "src/components/recrutamento",
@@ -184,12 +184,12 @@
     "mudancas": 52
    },
    {
-    "pasta": "src/components/dashboard",
+    "pasta": "docs/qa/05-PROGRESSO.md",
     "mudancas": 50
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 48
+    "pasta": "src/components/dashboard",
+    "mudancas": 50
    },
    {
     "pasta": "src/utils/__tests__",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 48
+    "mudancas": 50
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -219,7 +219,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 13
+    "mudancas": 14
    },
    {
     "arquivo": "src/pages/PontoPage.tsx",
@@ -227,10 +227,6 @@
    },
    {
     "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
-    "mudancas": 11
-   },
-   {
-    "arquivo": "scripts/automation.config.json",
     "mudancas": 11
    },
    {
@@ -246,8 +242,12 @@
     "mudancas": 10
    },
    {
+    "arquivo": "scripts/automation.config.json",
+    "mudancas": 10
+   },
+   {
     "arquivo": "src/schemas/tableColumns.ts",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "src/services/pontoOfflineService.ts",
@@ -286,15 +286,15 @@
     "mudancas": 7
    },
    {
+    "arquivo": "supabase/config.toml",
+    "mudancas": 7
+   },
+   {
     "arquivo": "supabase/functions/alertas-dp/index.ts",
     "mudancas": 7
    },
    {
     "arquivo": "supabase/functions/calcular-folha/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/processar-ponto/index.ts",
     "mudancas": 7
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5041,
   "arquivos_codigo": 2899,
-  "linhas_codigo": 559965,
+  "linhas_codigo": 560297,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1072,7 +1072,7 @@
   },
   "scripts/audit-security-config.mjs": {
    "arquivos": 1,
-   "linhas": 197
+   "linhas": 244
   },
   "scripts/audit-types-drift.mjs": {
    "arquivos": 1,
@@ -1312,7 +1312,7 @@
   },
   "src/integrations": {
    "arquivos": 12,
-   "linhas": 27539
+   "linhas": 27708
   },
   "src/lib": {
    "arquivos": 43,
@@ -1336,7 +1336,7 @@
   },
   "src/schemas": {
    "arquivos": 38,
-   "linhas": 9266
+   "linhas": 9314
   },
   "src/services": {
    "arquivos": 236,
@@ -1372,7 +1372,7 @@
   },
   "supabase/functions": {
    "arquivos": 303,
-   "linhas": 37900
+   "linhas": 37968
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1406,11 +1406,11 @@
  "maiores_arquivos": [
   {
    "arquivo": "src/integrations/supabase/types.ts",
-   "linhas": 26057
+   "linhas": 26226
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4343
+   "linhas": 4391
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",

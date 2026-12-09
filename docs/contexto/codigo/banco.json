@@ -45277,6 +45277,22 @@
    ],
    "fks": [],
    "criada_em": "20260830000002_plano100_e036_pii_access_logs.sql",
+   "colunas_types": {
+    "acao": "string",
+    "created_at": "string",
+    "empresa_id": "string",
+    "id": "string",
+    "ip": "string | null",
+    "registro_count": "number",
+    "registro_id": "string | null",
+    "tabela": "string",
+    "user_agent": "string | null",
+    "user_id": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [
     "gerar-aej",
@@ -50370,6 +50386,19 @@
     "empresa_id->empresas"
    ],
    "criada_em": "20261116120000_provisoes_registra_aliquota_aplicada.sql",
+   "colunas_types": {
+    "competencia": "string",
+    "empresa_id": "string",
+    "encargos_aliquota_bps": "number",
+    "regime_tributario": "Database[\"public\"][\"Enums\"][\"regime_tributario\"] | null",
+    "registrado_em": "string",
+    "registrado_por": "string | null",
+    "simples_anexo": "string | null"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 0,
    "usada_em_edges": [
     "calcular-provisoes"
@@ -60227,6 +60256,37 @@
     "empresa_id->empresas"
    ],
    "criada_em": "20261023120000_training_images_infrastructure.sql",
+   "colunas_types": {
+    "attempts": "number",
+    "completed_at": "string | null",
+    "content_hash": "string | null",
+    "content_id": "string",
+    "content_type": "string",
+    "created_at": "string",
+    "empresa_id": "string",
+    "failures": "number",
+    "generations": "number",
+    "id": "string",
+    "last_attempt_at": "string | null",
+    "last_error": "string | null",
+    "model": "string | null",
+    "operation_id": "string | null",
+    "prompt_version": "string | null",
+    "provider": "string",
+    "reconciled_at": "string | null",
+    "reconciled_by": "string | null",
+    "reconciliation_notes": "string | null",
+    "requested_at": "string",
+    "source_content_id": "string | null",
+    "status": "string",
+    "storage_path": "string",
+    "unknown_outcomes": "number",
+    "updated_at": "string"
+   },
+   "drift": {
+    "so_na_migration": [],
+    "so_no_types": []
+   },
    "usada_no_front": 1,
    "usada_em_edges": [
     "trainingImages"

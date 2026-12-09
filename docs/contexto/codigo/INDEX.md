@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c15073657408e45d6b45e0fbeaa7216e7848f115` (2026-12-09T14:55:34-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `054baded9e836f09f4ff1e174bdaed034ba9536e` (2026-12-09T15:01:59-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5041 |
 | arquivos_codigo | 2899 |
-| linhas_codigo | 559965 |
+| linhas_codigo | 560297 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -386,7 +386,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 
 ## Integrações externas
 - SDKs: Sentry, Supabase, react-query, zod
-- hosts mais citados: departamento-pessoal-v3.vercel.app, example.test, test.supabase.co, lovable.app, api.resend.com, unified-harmony-hub.lovable.app, api.openai.com, example.invalid, frjbfeamybqsejlvmqbl.supabase.co, hooks.test, randomuser.me, tile.openstreetmap.org, api.deepseek.com, brasilapi.com.br, fcm.googleapis.com
+- hosts mais citados: departamento-pessoal-v3.vercel.app, example.test, test.supabase.co, lovable.app, api.resend.com, frjbfeamybqsejlvmqbl.supabase.co, unified-harmony-hub.lovable.app, api.openai.com, example.invalid, hooks.test, randomuser.me, tile.openstreetmap.org, api.deepseek.com, brasilapi.com.br, fcm.googleapis.com
 - webhooks recebidos: admissao-publica, auth-gov-br, auth-login, calendario-api, disparo-webhooks, healthcheck, ingest-ponto-rep, metrics, webhook
 - env de integração (só nomes): AI_GATEWAY_API_KEY, CALENDARIO_API_SECRETS, CRON_SECRET, DEEPSEEK_API_KEY, E2E_PONTO_HASH_SECRET, GOVBR_CLIENT_ID, GOVBR_CLIENT_SECRET, METABASE_SECRET_KEY, OPENAI_API_KEY, POINT_COLLECTOR_SECRET, PONTO_HASH_SECRET, REPORT_SCHEDULER_SECRET, RESEND_API_KEY, SENTRY_DSN, SENTRY_ENVIRONMENT, SENTRY_RELEASE, SLACK_WEBHOOK_URL, TRAINING_IMAGE_DISPATCH_SECRET, TURNSTILE_SECRET_KEY, VITE_AUTH_GOOGLE_ENABLED, VITE_METABASE_SECRET_KEY, VITE_SENTRY_DSN, VITE_SENTRY_ORG, VITE_SENTRY_PROJECT, VITE_SENTRY_RELEASE, WEBHOOK_DISPATCH_KEY, WEBHOOK_REQUIRE_TIMESTAMP, WEBHOOK_SECRET
 
@@ -414,25 +414,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35097 nós · 79371 arestas · 3226 comunidades · grafo do commit `c1507365`
-- comunidades maiores: lucide-react (573), button.tsx (542), safeErrorMessage (527), ref_node_fs (496), 20260831_corrected_public.sql (492), canonical_schema.sql (480), vitest (414), @tanstack/react-query (313), contract.ts (301), entradaCard (207), TabelaCandidatos.tsx (204), App.tsx (200)
+- 35102 nós · 79379 arestas · 3207 comunidades · grafo do commit `054baded`
+- comunidades maiores: lucide-react (601), @tanstack/react-query (599), cn (531), 20260831_corrected_public.sql (492), canonical_schema.sql (480), ref_node_fs (451), App.tsx (450), button.tsx (402), vitest (388), contract.ts (289), useEmpresas (236), hooks/index.ts (218)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (48)
+- docs/qa/05-PROGRESSO.md (50)
 - .github/workflows/canonical-migrations.yml (27)
 - package.json (19)
 - package-lock.json (17)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
-- src/integrations/supabase/types.ts (13)
+- src/integrations/supabase/types.ts (14)
 - src/pages/PontoPage.tsx (12)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
-- scripts/automation.config.json (11)
 - scripts/canonical-invariants.sql (11)
 - src/services/edgeFunctionsService.ts (11)
 - .github/workflows/ci.yml (10)
-- src/schemas/tableColumns.ts (9)
+- scripts/automation.config.json (10)
+- src/schemas/tableColumns.ts (10)
 - src/services/pontoOfflineService.ts (9)
 - supabase/functions/ingest-ponto-rep/index.ts (9)
 
@@ -689,6 +689,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-09 `054bade` fix(cors): modo local e origens extras exigem sinal positivo de ambiente (QA 057) (#1316)
+- 2026-12-09 `586c2a9` fix(tipos): tabelas orfas entram nos tipos e no schema de colunas (etapa 265) (#1315)
 - 2026-12-09 `c150736` test(avaliacao): cobre o painel de ciclo ativo (#1314)
 - 2026-12-09 `b27c686` fix(processar-ponto): periodo incoerente vira recusa explicita (etapa 206) (#1313)
 - 2026-12-09 `b181c58` fix(agendamentos): relatorio deixa de ser retentado para sempre (etapa 209) (#1311)
@@ -702,8 +704,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `2f45808` fix(seguranca): CSRF de duplo envio deixa de reprovar a SPA em origem cruzada (#1303)
 - 2026-12-09 `88fb6b3` fix(ci): deno.lock com as chaves %5E do esm.sh exigidas pelo Deno 2.9.9 (#1284)
 - 2026-12-09 `626bbe5` docs(env): documenta os nomes das variaveis de servidor das Edge Functions (etapa 210) (#1261)
-- 2026-12-09 `0762511` feat(ponto): liga o alerta de coletor parado no agendador (etapa 095) (#1257)
-- 2026-12-09 `4ec5305` fix(ponto): trava de concorrência na aprovação de ajuste (etapa 156) (#1252)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`
