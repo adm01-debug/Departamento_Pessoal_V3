@@ -91,3 +91,21 @@ verify_jwt = false
 # a chave de serviço só existe no ambiente da função.
 [functions.admin-usuarios]
 verify_jwt = true
+
+# eventos-despachante (RB-006, kit de eventos do promo-tarefas RB-004): entrega
+# a outbox do DP (colaborador.criado/atualizado/desligado) aos sistemas
+# assinantes. Chamado pelo pg_cron a cada minuto, sem usuário nem JWT;
+# autenticação própria por x-cron-secret (PROMO_EVENTOS_CRON_SECRET),
+# comparação em tempo constante, fail-closed (500) sem o segredo. Cada entrega
+# sai assinada (HMAC-SHA256 de "<x-timestamp>.<corpo>") com o segredo do destino.
+[functions.eventos-despachante]
+verify_jwt = false
+
+# colaboradores-api (RB-006, V4-14): leitura de colaborador, cargo,
+# departamento, chefe e e-mail corporativo pelos outros sistemas, máquina-a-
+# máquina, no lugar da chave de administrador do DP. Autenticação própria por
+# HMAC-SHA256 de "<x-timestamp>.<corpo>" (x-webhook-signature) com um dos
+# segredos de DP_COLABORADORES_API_SECRETS, janela de ±300 s contra replay,
+# contrato estrito; fail-closed (500) sem segredo. Só leitura, sem PII.
+[functions.colaboradores-api]
+verify_jwt = false
