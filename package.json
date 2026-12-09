@@ -70,6 +70,7 @@
     "test:drift-gate": "node --test scripts/tests/audit-schema-drift-warn-only.test.mjs",
     "test:rls-tenant-open": "node --test scripts/tests/audit-rls-tenant-open.test.mjs",
     "test:db-audit-contract": "bash scripts/tests/db-audit-fail-closed.sh",
+    "test:deploy-pat": "bash scripts/tests/deploy-token-pat.test.sh",
     "test:canonical-db-url": "node scripts/tests/validate-canonical-db-url.test.mjs",
     "test:migrations:pcs": "bash scripts/tests/migrations-p1-pcs-contract.sh",
     "test:migrations:security-cron": "bash scripts/tests/migrations-p1-security-cron-contract.sh",
