@@ -99319,9 +99319,13 @@
             {
               "file": "supabase/migrations/20261111000000_ferias_art145_antecipacao_oj123.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql",
+              "hits": 3
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.deadline_legal_pagamento_ferias"
@@ -99397,9 +99401,13 @@
             {
               "file": "supabase/migrations/20261114000000_remediate_ferias_art145_11_20.verify.sql",
               "hits": 2
+            },
+            {
+              "file": "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql",
+              "hits": 2
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [
             "public.eh_dia_util_br"

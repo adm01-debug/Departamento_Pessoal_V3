@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c2057b179da6c6e5a316eac07deaefa99434926b` (2026-12-08T19:54:20-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `b39e3c9fee7a210f0c9b5640f19518c6685a6419` (2026-12-09T01:02:23Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -414,14 +414,14 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35035 nós · 79257 arestas · 3236 comunidades · grafo do commit `c2057b17`
+- 35035 nós · 79257 arestas · 3236 comunidades · grafo do commit `b39e3c9f`
 - comunidades maiores: @tanstack/react-query (703), lucide-react (612), vitest (581), button.tsx (523), 20260831_corrected_public.sql (492), canonical_schema.sql (480), ref_node_fs (372), cn (322), contract.ts (315), App.tsx (260), ref_node_path (234), deepChain.ts (234)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
 - docs/qa/05-PROGRESSO.md (42)
-- .github/workflows/canonical-migrations.yml (29)
+- .github/workflows/canonical-migrations.yml (28)
 - package.json (19)
 - package-lock.json (17)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
@@ -429,7 +429,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - scripts/canonical-invariants.sql (12)
 - src/pages/PontoPage.tsx (12)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
-- scripts/automation.config.json (10)
+- scripts/automation.config.json (11)
 - src/services/edgeFunctionsService.ts (10)
 - .github/workflows/ci.yml (9)
 - src/schemas/tableColumns.ts (9)
@@ -689,6 +689,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-09 `b39e3c9` fix(automation): registra resumo-testes e seu teste no contrato da automacao (#1220)
 - 2026-12-08 `c2057b1` feat(beneficios): interruptor de ativo e exclusao restrita na propria tela (etapa 170) (#1204)
 - 2026-12-08 `b389a10` fix(edge): corrige colunas inexistentes que derrubavam 9 funcoes em producao (#1200)
 - 2026-12-08 `9306de8` fix(bridge): cataloga as relacoes novas que o front ja usa e fecha o gate (#1198)
@@ -703,7 +704,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `6e80243` fix(beneficios): alinha calculos ao modelo real de beneficios e corrige dossie de jornada (#1202)
 - 2026-12-08 `289408d` feat(calendario): DP vira a fonte única de feriados e horas úteis por leitura assinada (RB-005) — lote DP onda 0, AGUARD
 - 2026-12-08 `3ef6fcc` fix(a11y): ligar rotulos e campos em 41 telas (etapa 253) (#1190)
-- 2026-12-08 `1a21831` fix(metabase-embed): restaura rate limit e o lock de dashboard que a #1001 perdeu (#1197)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

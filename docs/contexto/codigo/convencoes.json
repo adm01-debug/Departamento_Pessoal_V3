@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(automation): registra resumo-testes e seu teste no contrato da automacao (#1220)",
    "feat(beneficios): interruptor de ativo e exclusao restrita na propria tela (etapa 170) (#1204)",
    "fix(edge): corrige colunas inexistentes que derrubavam 9 funcoes em producao (#1200)",
    "fix(bridge): cataloga as relacoes novas que o front ja usa e fecha o gate (#1198)",
-   "feat(ponto): liga o ranking de assiduidade da equipe com dado real (#1196)",
-   "fix(forms): anuncia o erro do FormSelect ao leitor de tela (#1195)"
+   "feat(ponto): liga o ranking de assiduidade da equipe com dado real (#1196)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

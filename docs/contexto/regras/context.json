@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "c2057b179da6c6e5a316eac07deaefa99434926b",
+  "sha": "b39e3c9fee7a210f0c9b5640f19518c6685a6419",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-08 23:10 UTC",
+  "generated_at": "2026-12-09 01:59 UTC",
   "files_total": 5043,
   "code_files": 4341,
   "code_lines": 641636
@@ -386076,10 +386076,19 @@
   }
  },
  "git": {
-  "sha": "c2057b179da6c6e5a316eac07deaefa99434926b",
+  "sha": "b39e3c9fee7a210f0c9b5640f19518c6685a6419",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b39e3c9",
+    "date": "2026-12-08",
+    "author": "adm01-debug",
+    "subject": "fix(automation): registra resumo-testes e seu teste no contrato da automacao (#1220)",
+    "files": [
+     "scripts/automation.config.json"
+    ]
+   },
    {
     "sha": "c2057b1",
     "date": "2026-12-08",
@@ -386577,20 +386586,6 @@
      "src/pages/JornadasPage.tsx",
      "src/pages/TreinamentosPage.tsx"
     ]
-   },
-   {
-    "sha": "9168aeb",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(storage): registrar falha do rollback de arquivo orfao (HK-23) (#1131)",
-    "files": [
-     "src/components/colaborador-detalhes/ColaboradorDocuments.tsx",
-     "src/components/colaborador-detalhes/DocumentosPessoaisTab.tsx",
-     "src/components/colaborador-detalhes/documentos/DocumentosDigitaisCard.tsx",
-     "src/components/colaborador-detalhes/documentos/DocumentosPessoaisCard.tsx",
-     "src/services/relogio/__tests__/espelhosPapelService.test.ts",
-     "src/services/relogio/espelhosPapelService.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -386605,6 +386600,10 @@
    [
     "package-lock.json",
     4
+   ],
+   [
+    "scripts/automation.config.json",
+    3
    ],
    [
     "src/components/settings/BeneficiosSettingsTab.tsx",
@@ -386624,10 +386623,6 @@
    ],
    [
     ".github/workflows/ci.yml",
-    2
-   ],
-   [
-    "scripts/automation.config.json",
     2
    ],
    [
