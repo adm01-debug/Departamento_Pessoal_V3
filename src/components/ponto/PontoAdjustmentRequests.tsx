@@ -1,4 +1,4 @@
-/**
+﻿/**
  * ============================================================================
  * CENTRAL DE AJUSTES — conteúdo da aba **Registros** do Controle de Ponto
  * (Gestão da Equipe → Registros).
@@ -67,7 +67,6 @@ import { supabase } from '@/integrations/supabase/client';
 import { useEmpresas } from '@/hooks';
 import { toast } from 'sonner';
 import { safeErrorMessage } from '@/utils/safeError';
-import { validateTablePayload } from '@/schemas/validate';
 import { intervaloAnterior, intervaloDoPeriodo } from '@/utils/pontoGeofencing';
 import {
   AlertDialog,
@@ -103,6 +102,7 @@ import {
   type PeriodoAjustes,
   type SolicitacaoAjustePonto,
 } from './centralAjustes';
+import { AjusteJaDecididoError, decidirSolicitacaoAjuste } from './decisaoAjuste';
 
 /** Resultado por item de uma decisão em lote. */
 interface BatchMutationResult {
@@ -154,37 +154,15 @@ export function PontoAdjustmentRequests() {
 
   const mutation = useMutation({
     mutationFn: async ({ id, status: novoStatus }: { id: string; status: string }) => {
-      // Item ponto-jorn-0314: o CHECK (`chk_solicitacoes_ajuste_ponto_status`) e o
-      // trigger de transição só aceitam 'aprovada'/'rejeitada'. Gravar
-      // 'aprovado'/'recusado' fazia a aprovação falhar.
-      const finalStatus =
-        novoStatus === 'aprovado' || novoStatus === 'aprovada'
-          ? 'aprovada'
-          : novoStatus === 'recusado' || novoStatus === 'rejeitado' || novoStatus === 'rejeitada'
-            ? 'rejeitada'
-            : novoStatus;
-
-      const { error: updateError } = await supabase
-        .from('solicitacoes_ajuste_ponto')
-        // Validação de payload herdada do componente anterior: o mesmo
-        // `validateTablePayload` gateia o UPDATE de `status` que a main já fazia
-        // antes do redesign — sem ele, um status fora do ENUM iria ao banco.
-        .update(
-          validateTablePayload(
-            'solicitacoes_ajuste_ponto',
-            { status: finalStatus, updated_at: new Date().toISOString() },
-            'PontoAdjustmentRequests:solicitacoes_ajuste_ponto'
-          )
-        )
-        .eq('id', id);
-
-      if (updateError) throw updateError;
-
-      if (finalStatus === 'aprovada') {
-        const { error: applyError } = await supabase.rpc('processar_ajuste_aprovado', {
-          p_solicitacao_id: id,
-        });
-        if (applyError) throw applyError;
+      try {
+        await decidirSolicitacaoAjuste(supabase, id, novoStatus);
+      } catch (erro) {
+        // Decidida por outra pessoa: nada foi gravado, mas a lista em tela está
+        // velha — recarrega antes de mostrar o aviso.
+        if (erro instanceof AjusteJaDecididoError) {
+          queryClient.invalidateQueries({ queryKey: ['solicitacoes-ajuste-ponto'] });
+        }
+        throw erro;
       }
     },
     onSuccess: () => {
