@@ -24464,6 +24464,29 @@ export type Database = {
       }
     }
     Functions: {
+      dp_telemetria_listar: {
+        Args: { _de: string; _ate: string; _severidade?: string | null; _limite?: number }
+        Returns: {
+          id: string
+          operation: string
+          table_name: string | null
+          rpc_name: string | null
+          duration_ms: number
+          record_count: number | null
+          query_limit: number | null
+          query_offset: number | null
+          count_mode: string | null
+          severity: string
+          error_message: string | null
+          user_id: string | null
+          created_at: string
+          trace_id: string | null
+        }[]
+      }
+      dp_telemetria_purgar: {
+        Args: { _antes: string }
+        Returns: number
+      }
       admin_list_pii_access: {
         Args: {
           _empresa_id: string

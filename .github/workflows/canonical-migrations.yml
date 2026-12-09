@@ -537,7 +537,9 @@ jobs:
                       20261209235000_dp_governanca_dados_escrita_dpo.sql \
                       20261210003000_dp_mcp_config_view_segura.sql \
                       20261210010000_rls_dropa_policies_legadas_sem_escopo.sql \
-                      20261210020000_drop_indices_duplicados_de_unique.sql
+                      20261210020000_drop_indices_duplicados_de_unique.sql \
+                      20261210030000_grant_authenticated_policy_sem_privilegio.sql \
+                      20261210040000_telemetria_rpc_admin.sql
           # 09/12/2026 (etapas 232 e 233 do QA): as duas ultimas linhas fecham a
           # familia de indices das PRs #1048/#1049/#1084/#1085. Nenhuma das quatro
           # pode ser mergeada como esta, por dois motivos independentes do merito
@@ -703,6 +705,35 @@ jobs:
           #    ip_whitelist, login_rate_limits, user_mfa, user_sessions,
           #    verification_tokens, webauthn_credentials) levam escrita a cada
           #    login ou MFA e mantinham duas copias identicas do mesmo btree.
+          #  - 20261210030000 (etapa 235): devolve privilegio a `authenticated`
+          #    em backup_logs (SELECT) e colaborador_lotacoes (SELECT, INSERT,
+          #    UPDATE), e troca backup_logs_tenant_all (FOR ALL) por
+          #    backup_logs_tenant_select (FOR SELECT). No Postgres o
+          #    privilegio e checado ANTES do RLS: sem GRANT a policy nunca e
+          #    avaliada e o PostgREST devolve 42501. Estas duas tem policy
+          #    escrita PARA `authenticated` e sao lidas pelo navegador
+          #    (BackupHealthSection, useEnvironments, colaboradorLotacaoService),
+          #    e tinham has_column_privilege = false em TODAS as colunas:
+          #    as telas estao mortas hoje. Nenhuma migration as revoga -- as
+          #    duas nasceram de CREATE TABLE sem GRANT, fora das 375 de 403 que
+          #    receberam. Verificado em PostgreSQL 16 local com fixture fiel:
+          #    SELECT do tenant passa, INSERT/UPDATE/DELETE em backup_logs dao
+          #    permission denied, INSERT em colaborador_lotacoes de outro tenant
+          #    viola a policy, DELETE da permission denied, e a migration e
+          #    idempotente em 3 aplicacoes seguidas.
+          #  - 20261210040000 (etapa 236): cria dp_telemetria_listar e
+          #    dp_telemetria_purgar para /admin/telemetria. Aqui o REVOKE de
+          #    `authenticated` em query_telemetry e DELIBERADO (20260912209000,
+          #    'prevent cross-company KPIs') e a policy que sobrou nao filtra
+          #    empresa -- um GRANT faria todo admin ler a telemetria de todas as
+          #    empresas. get_query_telemetry nao serve: devolve agregado de
+          #    pg_stat_statements, nao linha da tabela. As duas funcoes exigem
+          #    is_admin(auth.uid()), filtram por pertence_a_empresa, mascaram
+          #    user_id nas linhas historicas sem empresa, tem teto de 2000
+          #    linhas e recusam purga com corte mais novo que 24h. Verificado
+          #    no PostgreSQL 16 local: admin do tenant A ve a linha dele e a sem
+          #    empresa e NUNCA a do tenant B; nao-admin, sessao vazia e anon sao
+          #    recusados; a tabela segue sem privilegio para authenticated.
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
