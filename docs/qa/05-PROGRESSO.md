@@ -689,10 +689,10 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **155** — Fechar duas pendências de DDL: `security_invoker` nas views novas e a guarda do DROP de `ferias_programacao` — onda 3 — baixa — APROVAÇÃO DO DONO — depende de: 147
   - evidência:
-- [ ] **156** — Travar a aprovação de ajuste de ponto: filtro por status no UPDATE e botões de lote desabilitados — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
-- [ ] **157** — Exigir estado aprovado para marcar despesa como paga — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **156** — Travar a aprovação de ajuste de ponto: filtro por status no UPDATE e botões de lote desabilitados — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência: verificada na `main` em 09/12/2026 (commit `4ec5305058`, PR #1252) — o UPDATE passou a ser condicional: `src/components/ponto/decisaoAjuste.ts:61` filtra `.or('status.is.null,status.in.(pendente,em_analise)')` **no banco** e lê `.select('id')`; zero linhas lança `AjusteJaDecididoError` e a RPC `processar_ajuste_aprovado` só roda depois de a linha ser realmente atualizada (`:68-73`). A UI está ligada — `PontoAdjustmentRequests.tsx` chama `decidirSolicitacaoAjuste` no `mutationFn`, invalida a lista e avisa quando já foi decidida em outra aba. Os botões de lote desabilitam por `MutationButton.tsx:25` (`disabled={disabled || pendente}`), com `processando = mutation.isPending || batchMutation.isPending`. Teste `src/components/__tests__/PontoAjusteDecisao.test.ts` → 7 passed.
+- [x] **157** — Exigir estado aprovado para marcar despesa como paga — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
+  - evidência: verificada na `main` em 09/12/2026 (commit `34cc17612e`, PR #1253) — `src/services/despesaService.ts:88-113` (`marcarPago`) filtra `.eq('status','aprovado')` no próprio UPDATE, lê `.select().maybeSingle()` e, quando o banco devolve zero linhas, lança erro explícito ("Nada foi pago: a despesa não está mais aprovada…") em vez de falhar em silêncio. A tela desabilita o botão enquanto a mutação roda (`src/pages/DespesasPage.tsx:467` `disabled={marcarPago.isPending}`). Testes de `marcarPago` em `src/services/__tests__/despesaService.test.ts` passam.
 - [x] **158** — Escopar por empresa as consultas e as chaves de cache das telas multiempresa — onda 3 — alta — merge direto — depende de: —
   - evidência: `RubricasPage` (`['rubricas_folha', empresaAtual?.id]` + `.eq('empresa_id')` + `enabled`), `BeneficiosSettingsTab` (`['configuracoes-beneficios', empresaAtual?.id]` + filtro) e o contador da sidebar (`['sidebar-colaboradores-count', empresaAtual?.id]` + filtro) deixam de somar empresas do usuário. `CalculadoraRescisaoPage` ganhou `empresaAtual` e `queryClient` nas deps do `salvarHistorico` (o `eslint-disable` de `:412` saiu), fechando a janela em que o save gravava no CNPJ anterior. Conferido em `types.ts` que `exames`, `configuracoes`, `promo_brindes`, `times_brindes`, `lgpd_politicas_retencao` e `vinculos` **não têm** `empresa_id` — chave global ali é intencional, filtro não se aplica. eslint limpo nos 4 arquivos; `tsc` sem erro neles; testes de `src/pages`/`src/components/settings` 256/271, com as 15 falhas em testes **não rastreados** de outro agente (Dashboard/Passivo/Recrutamento) que dependem de telas ainda não commitadas.
   - evidência:
@@ -903,16 +903,16 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **241** — Fatiar a gravação dos itens de folha e enxugar o corpo de resposta de calcular-folha — onda 6 — média — merge direto — depende de: —
   - evidência:
-- [ ] **242** — Impedir que backup-automatico monte o snapshot inteiro em memória — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **242** — Impedir que backup-automatico monte o snapshot inteiro em memória — onda 6 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: verificada na `main` em 09/12/2026 (commit `1a95d96487`, PR #1123) — `supabase/functions/backup-automatico/index.ts:14` importa `buildPart, deveParar` de `backupParts.ts`; a leitura passou a ser paginada por tabela (`.limit(BACKUP_PAGE_SIZE)`, `:206`), o laço corta pelo teto de bytes (`deveParar(bytesTotal)`, `:191`) e cada tabela é gravada como parte própria via `buildPart` (`:216`), sem montar o snapshot inteiro em memória. `backupParts.ts` define o teto (`BACKUP_MAX_BYTES`, `:15`). Teste Deno `backupParts.test.ts` → 11 passed, 0 failed.
 - [ ] **243** — Paginar o vínculo automático de ingest-ponto-rep e trocar o UPDATE por iteração por gravação em lote — onda 6 — média — merge direto — depende de: 237, 238
   - evidência:
-- [ ] **244** — Fazer as agregações de folha-metrics serem contadas pelo banco, não em JavaScript — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 237
-  - evidência:
+- [x] **244** — Fazer as agregações de folha-metrics serem contadas pelo banco, não em JavaScript — onda 6 — alta — APROVAÇÃO DO DONO — depende de: 237
+  - evidência: verificada na `main` em 09/12/2026 (commit `e641606ec1`, PR #1095) — `supabase/functions/folha-metrics/index.ts:109`, `:120` e `:143` usam `.select('id', { count: 'exact', head: true })` em paralelo, então auditoria, idempotência e as demais agregações voltam como `count` do Postgres: nenhuma linha é baixada para contar em JavaScript. A solução ficou no caminho sem DDL do plano (função/view de contagem não foi necessária).
 - [x] **245** — Fazer colaboradorService.list deixar de cortar a lista em 1.000 registros — onda 6 — média — merge direto — depende de: 237
   - evidência:
-- [ ] **246** — Dar limite e escopo aos seletores de colaborador do organograma, convênios e seguros de vida — onda 6 — alta — merge direto — depende de: 237, 245
-  - evidência:
+- [x] **246** — Dar limite e escopo aos seletores de colaborador do organograma, convênios e seguros de vida — onda 6 — alta — merge direto — depende de: 237, 245
+  - evidência: verificada na `main` em 09/12/2026 (commit `3d9d078e95`, PR #1097) — os três seletores deixaram de usar o `select` cortado em 1.000 e passaram a paginar com `lerTodasAsPaginas` (`src/lib/paginacao.ts:25`): `src/hooks/useOrganograma.ts:36`, `src/pages/ConveniosPage.tsx:160` e `src/pages/SegurosVidaPage.tsx:326`, todos com `.eq('empresa_id')` no escopo. Teste `src/hooks/__tests__/useOrganograma.test.ts` → 5 passed.
 - [x] **247** — Paginar as consultas de relatórios, holerites e remessa bancária, que hoje montam tudo em memória — onda 6 — alta — merge direto — depende de: 237
 
   - evidência: `src/pages/RelatoriosPage.tsx` pagina por `.range(inicio, fim)` em 8 pontos (`:117`, `:177`, `:216`, `:227`, `:326`, `:336`…) e `HoleritesPage.tsx:68` idem — nenhuma consulta monta tudo em memória.
