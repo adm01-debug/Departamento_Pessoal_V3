@@ -87,6 +87,29 @@ jobs:
             exit 1
           }
           node scripts/validate-canonical-db-url.mjs
+          # Senha com `@` (ou `/`, `:`, `#`, `?`) crua na connection string que o
+          # painel do Supabase gera: o libpq corta no PRIMEIRO `@` e tenta um
+          # socket Unix `@host/.s.PGSQL.5432` em vez do servidor (mesma falha de
+          # canonical-migrations.yml, 26/11 a 01/12 — é por isso que este
+          # diagnóstico não roda hoje). Reexporta a mesma conexão com a senha
+          # percent-encoded, mascarada, sem reescrever o secret. AUDIT_DB_URL
+          # (credencial separada da escrita em audit_log) recebe o mesmo tratamento.
+          normalized="$(node scripts/validate-canonical-db-url.mjs --emit-normalized)"
+          test -n "$normalized" || {
+            echo '::error::Normalização da SUPABASE_DB_URL devolveu vazio.'
+            exit 1
+          }
+          echo "::add-mask::$normalized"
+          printf 'SUPABASE_DB_URL=%s\n' "$normalized" >> "$GITHUB_ENV"
+          if [ -n "$AUDIT_DB_URL" ]; then
+            audit_normalized="$(SUPABASE_DB_URL="$AUDIT_DB_URL" node scripts/validate-canonical-db-url.mjs --emit-normalized)"
+            test -n "$audit_normalized" || {
+              echo '::error::Normalização da AUDIT_DB_URL devolveu vazio.'
+              exit 1
+            }
+            echo "::add-mask::$audit_normalized"
+            printf 'AUDIT_DB_URL=%s\n' "$audit_normalized" >> "$GITHUB_ENV"
+          fi
 
       - name: Instalar cliente PostgreSQL
         run: |
