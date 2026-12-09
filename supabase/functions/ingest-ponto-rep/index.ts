@@ -4,25 +4,8 @@ import { createErrorResponse, createValidationErrorResponse, parseJsonBody, secu
 import { captureException } from '../_shared/sentry.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
+import { paginar } from '../_shared/paginar.ts';
 import { type ColaboradorChave, type FuncionarioEnvio, classificaErroVinculo, codigosRemovidos, diasAlterados, paresRemovidos, podeReconciliar, envioSchema, sha256Hex, tokenPlausivel, trazCatalogo, vincular } from './logica.ts';
-
-/** Lê o catálogo gravado inteiro, página por página: `.limit()` sozinho
- * deixaria de ver linhas num catálogo grande e a reconciliação apagaria o que
- * só não coube na consulta. */
-async function lerCatalogo<T>(
-  consultar: (inicio: number, fim: number) => PromiseLike<{ data: T[] | null; error: { code?: string } | null }>,
-  rotulo: string,
-): Promise<T[]> {
-  const PAGINA = 1000;
-  const linhas: T[] = [];
-  for (let inicio = 0; ; inicio += PAGINA) {
-    const { data, error } = await consultar(inicio, inicio + PAGINA - 1);
-    if (error) throw new Error(`${rotulo} gravados: ${error.code ?? 'erro'}`);
-    linhas.push(...(data ?? []));
-    if (!data || data.length < PAGINA) break;
-  }
-  return linhas;
-}
 
 /**
  * ingest-ponto-rep — recebe o envio do coletor do Ponto AtecSoft (um por
@@ -133,7 +116,7 @@ serve(async (req: Request): Promise<Response> => {
           if (error) throw new Error(`feriados: ${error.code ?? 'erro'}`);
         }
         if (podeReconciliar(envio.versao_coletor, body, 'feriados')) {
-          const gravados = await lerCatalogo<{ codigo: number }>(
+          const gravados = await paginar<{ codigo: number }>(
             (inicio, fim) => admin.from('ponto_rep_feriados').select('codigo')
               .eq('dispositivo_id', dispositivoId).order('id').range(inicio, fim),
             'feriados',
@@ -155,7 +138,7 @@ serve(async (req: Request): Promise<Response> => {
           if (error) throw new Error(`horarios: ${error.code ?? 'erro'}`);
         }
         if (podeReconciliar(envio.versao_coletor, body, 'horarios')) {
-          const gravados = await lerCatalogo<{ codigo: number; dia_semana: number }>(
+          const gravados = await paginar<{ codigo: number; dia_semana: number }>(
             (inicio, fim) => admin.from('ponto_rep_horarios').select('codigo, dia_semana')
               .eq('dispositivo_id', dispositivoId).order('id').range(inicio, fim),
             'horarios',
@@ -172,7 +155,7 @@ serve(async (req: Request): Promise<Response> => {
       // Etapa 243: leitura paginada (`.order('id')` é obrigatório para o range
       // não repetir nem pular linhas). Sem isso, acima de 1000 funcionários do
       // coletor ou 1000 colaboradores o vínculo ficava incompleto sem aviso.
-      const semVinculo = await lerCatalogo<{ id: string } & FuncionarioEnvio>(
+      const semVinculo = await paginar<{ id: string } & FuncionarioEnvio>(
         (inicio, fim) => admin.from('ponto_rep_funcionarios')
           .select('id, codigo, nome, matricula, cpf, pis, situacao, empresa_codigo, horario_codigo, data_admissao, data_desligamento')
           .eq('dispositivo_id', dispositivoId).is('colaborador_id', null).order('id').range(inicio, fim),
@@ -180,7 +163,7 @@ serve(async (req: Request): Promise<Response> => {
       );
       let pendentesVinculo = semVinculo.length;
       if (pendentesVinculo > 0) {
-        const colaboradores = await lerCatalogo<ColaboradorChave>(
+        const colaboradores = await paginar<ColaboradorChave>(
           (inicio, fim) => admin.from('colaboradores')
             .select('id, cpf, pis_pasep, matricula').eq('empresa_id', empresaId).order('id').range(inicio, fim),
           'colaboradores',
