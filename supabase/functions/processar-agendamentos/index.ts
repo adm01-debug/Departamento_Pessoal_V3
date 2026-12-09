@@ -12,6 +12,7 @@ import {
 } from "./scheduleContract.ts";
 import { drenarFilaNotificacoes } from "./filaNotificacoes.ts";
 import { processarFolhaAutomatica } from "./folhaAutomatica.ts";
+import { alertarColetoresParados } from "./coletoresParados.ts";
 import { checkRateLimit, rateLimitResponse } from "../_shared/rateLimit.ts";
 
 serve(async (req: Request): Promise<Response> => {
@@ -305,12 +306,24 @@ serve(async (req: Request): Promise<Response> => {
       return null;
     });
 
+    // Etapa 095: alerta de coletor de ponto parado. Best-effort como as
+    // anteriores — a funcao no banco ja limita horario comercial e evita
+    // duplicar o mesmo dispositivo no mesmo dia.
+    const coletores = await alertarColetoresParados(supabase).catch((e) => {
+      console.error("[processar-agendamentos] alerta de coletor parado falhou:", e);
+      try {
+        captureException(e, { fn: "processar-agendamentos:coletores-parados" });
+      } catch { /* noop */ }
+      return null;
+    });
+
     const resumo = summarizeScheduleResults(resultados);
     return new Response(
       JSON.stringify({
         ...resumo,
         filas: filas ? { fila_notificacoes: filas } : { fila_notificacoes: "erro_no_dreno" },
         folha_automatica: folhaAutomatica ?? "erro",
+        coletores_parados: coletores ?? "erro",
         resultados,
       }),
       {
