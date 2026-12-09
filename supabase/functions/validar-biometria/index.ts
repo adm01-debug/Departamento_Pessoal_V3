@@ -12,6 +12,7 @@ import { requireDonoDoColaboradorOuRh, type AdminClient } from '../_shared/authz
 import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, parseJsonBody } from '../_shared/contract.ts';
 import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
+import { decidirBiometria } from './decisaoBiometria.ts';
 
 const BiometriaBody = z
   .object({
@@ -116,24 +117,26 @@ serve(async (req: Request): Promise<Response> => {
     );
     if (authz.denied) return authz.denied;
 
+    const decisao = decidirBiometria(Boolean(colaborador.foto_referencia_url));
+
     if (!colaborador.foto_referencia_url) {
       await supabase
         .from('batidas_ponto')
         .update({
-          biometria_status: 'pendente',
+          biometria_status: decisao.status,
           biometria_score: 0,
           device_metadata: {
-            biometria_analise: 'Foto de referencia nao cadastrada. Necessario atualizacao cadastral.',
-            validado_por: 'System Guard'
+            biometria_analise: decisao.analise,
+            validado_por: decisao.validadoPor
           }
         })
         .eq('id', batidaId)
         .eq('colaborador_id', colaboradorId);
 
       return new Response(JSON.stringify({
-        status: 'pendente',
+        status: decisao.status,
         verificadoAutomaticamente: false,
-        requerConferenciaHumana: true,
+        requerConferenciaHumana: decisao.requerConferenciaHumana,
         message: 'Foto de referencia nao cadastrada. Batida requer validacao manual.'
       }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } });
     }
@@ -144,8 +147,8 @@ serve(async (req: Request): Promise<Response> => {
     // A foto continua sendo gravada e a batida registrada; o resultado agora
     // e explicitamente NAO decisorio: fica pendente de conferencia humana do
     // RH. Nada e enviado a provedor de IA por este caminho (LGPD art. 5, II).
-    const status = 'pendente';
-    const analysis = 'Foto registrada para conferencia humana. Nao ha verificacao automatica de identidade.';
+    const status = decisao.status;
+    const analysis = decisao.analise;
 
     const { error: updError } = await supabase
       .from('batidas_ponto')
@@ -154,7 +157,7 @@ serve(async (req: Request): Promise<Response> => {
         biometria_score: 0,
         device_metadata: {
           biometria_analise: analysis,
-          validado_por: 'Fila de conferencia humana (RH)',
+          validado_por: decisao.validadoPor,
         }
       })
       .eq('id', batidaId)
