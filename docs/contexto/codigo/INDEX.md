@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `60380ac1073bea3a722540ab6f30ebee579806b8` (2026-12-09T03:25:56Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6b0ea6e06f9dfce7e7f84a735dd28a40021b03af` (2026-12-09T04:17:24Z).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -414,7 +414,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35040 nós · 79265 arestas · 3199 comunidades · grafo do commit `60380ac1`
+- 35040 nós · 79265 arestas · 3199 comunidades · grafo do commit `6b0ea6e0`
 - comunidades maiores: cn (748), useEmpresas (736), vitest (583), react (545), @tanstack/react-query (509), 20260831_corrected_public.sql (492), canonical_schema.sql (480), ref_node_fs (426), contract.ts (309), Plano Exaustivo de Correções e Melhorias — 100 Etapas (248), hooks/index.ts (225), esocialService.ts (181)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
@@ -430,8 +430,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/pages/PontoPage.tsx (12)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
 - scripts/automation.config.json (11)
+- .github/workflows/ci.yml (10)
 - src/services/edgeFunctionsService.ts (10)
-- .github/workflows/ci.yml (9)
 - src/schemas/tableColumns.ts (9)
 - src/components/ponto/PontoClockRegister.tsx (8)
 - src/pages/LGPDPage.tsx (8)
@@ -689,6 +689,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-09 `6b0ea6e` fix(ci): resumo das suites Edge respeita a condicao do job (#1236)
 - 2026-12-09 `60380ac` test(biometria): prova que ausencia de resultado nao vira reprovacao (etapa 208) (#1221)
 - 2026-12-08 `ed8ba6b` fix(beneficios): teste da tela alinhado a etapa 170 (interruptor, sem exclusao) (#1224)
 - 2026-12-09 `b39e3c9` fix(automation): registra resumo-testes e seu teste no contrato da automacao (#1220)
@@ -703,7 +704,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `0f54e6b` chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#1141)
 - 2026-12-08 `be8f2c0` fix(ci): testes de Edge disparam quando so o consumidor muda e resumo unico das suites (etapas 283 e 284) (#1179)
 - 2026-12-08 `0781413` fix(segredos): gitleaks ignora o manifesto .promo-tarefas.lock (só hashes SHA-256) (#1201)
-- 2026-12-08 `6e80243` fix(beneficios): alinha calculos ao modelo real de beneficios e corrige dossie de jornada (#1202)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

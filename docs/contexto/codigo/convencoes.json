@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ci): resumo das suites Edge respeita a condicao do job (#1236)",
    "test(biometria): prova que ausencia de resultado nao vira reprovacao (etapa 208) (#1221)",
    "fix(beneficios): teste da tela alinhado a etapa 170 (interruptor, sem exclusao) (#1224)",
    "fix(automation): registra resumo-testes e seu teste no contrato da automacao (#1220)",
-   "feat(beneficios): interruptor de ativo e exclusao restrita na propria tela (etapa 170) (#1204)",
-   "fix(edge): corrige colunas inexistentes que derrubavam 9 funcoes em producao (#1200)"
+   "feat(beneficios): interruptor de ativo e exclusao restrita na propria tela (etapa 170) (#1204)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

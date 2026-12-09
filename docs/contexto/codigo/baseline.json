@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "60380ac1073bea3a722540ab6f30ebee579806b8",
+  "commit": "6b0ea6e06f9dfce7e7f84a735dd28a40021b03af",
   "branch": "main",
-  "data_commit": "2026-12-09T03:25:56Z",
+  "data_commit": "2026-12-09T04:17:24Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "6b0ea6e",
+    "data": "2026-12-09",
+    "assunto": "fix(ci): resumo das suites Edge respeita a condicao do job (#1236)"
+   },
    {
     "sha": "60380ac",
     "data": "2026-12-09",
@@ -126,11 +131,6 @@
     "sha": "032494e",
     "data": "2026-12-07",
     "assunto": "test(qa): gate de XSS para dangerouslySetInnerHTML e innerHTML (etapa 300) (#1149)"
-   },
-   {
-    "sha": "4758fa0",
-    "data": "2026-12-07",
-    "assunto": "chore(qa): piso de cobertura documentado com o número medido (etapa 285) (#1147)"
    }
   ],
   "arquivos_mudados_7d": 1461,
@@ -238,12 +238,12 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/services/edgeFunctionsService.ts",
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 9
+    "arquivo": "src/services/edgeFunctionsService.ts",
+    "mudancas": 10
    },
    {
     "arquivo": "src/schemas/tableColumns.ts",
