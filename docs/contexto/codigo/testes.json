@@ -5,17 +5,17 @@
   "vitest",
   "playwright"
  ],
- "total": 1101,
+ "total": 1102,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1053
+  "unit": 1054
  },
  "onde_ficam": [
   {
    "padrao": "co-localizado (__tests__)",
-   "arquivos": 907
+   "arquivos": 908
   },
   {
    "padrao": "co-localizado (*.test)",
@@ -3651,6 +3651,15 @@
     "src/utils/dateLocal.ts"
    ],
    "casos": 12
+  },
+  {
+   "arquivo": "src/components/__tests__/PontoAjusteDecisao.test.ts",
+   "tipo": "unit",
+   "linhas": 103,
+   "testa": [
+    "src/components/ponto/decisaoAjuste.ts"
+   ],
+   "casos": 7
   },
   {
    "arquivo": "src/components/__tests__/pontoAuditoriaMock.test.ts",
@@ -10615,6 +10624,7 @@
   "src/components/ponto/acoesCardsPonto.ts": 1,
   "src/components/ponto/centralAjustes.ts": 5,
   "src/components/ponto/centralAuditoria.ts": 3,
+  "src/components/ponto/decisaoAjuste.ts": 1,
   "src/components/ponto/pontoRanking.ts": 1,
   "src/components/ponto/relogio/JustificativasRelogioTab.tsx": 1,
   "src/components/ponto/relogio/RelogiosPanel.tsx": 1,

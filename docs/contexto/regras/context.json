@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "34cc17612ea87a3dbd569ad22bdb295b15986d28",
+  "sha": "4ec5305058d1aab69c7cabf1fd1399f004e198de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 07:49 UTC",
-  "files_total": 5046,
-  "code_files": 4344,
-  "code_lines": 642073
+  "generated_at": "2026-12-09 07:53 UTC",
+  "files_total": 5048,
+  "code_files": 4346,
+  "code_lines": 642228
  },
  "version": "1.3.2",
- "facts_hash": "68f6445b9cd586b2",
+ "facts_hash": "4a987c2ad94cb010",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -391,7 +391,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1458,
-   ".ts": 1299,
+   ".ts": 1301,
    ".tsx": 1282,
    ".mjs": 273,
    ".js": 15,
@@ -100178,7 +100178,7 @@
      "validar_potencial_avaliacao",
      "verificar_espelho_ponto"
     ],
-    "deps_count": 315
+    "deps_count": 316
    },
    {
     "path": "",
@@ -106163,7 +106163,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1298,
+  "components_count": 1300,
   "hooks": [
    {
     "name": "useContacts",
@@ -107970,8 +107970,8 @@
   },
   {
    "module": "src/components",
-   "files": 1298,
-   "lines": 250947,
+   "files": 1300,
+   "lines": 251102,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -113220,7 +113220,7 @@
      "src/pages/DashboardPage.tsx"
     ],
     "ref": [
-     "src/components/ponto/PontoAdjustmentRequests.tsx",
+     "src/components/ponto/decisaoAjuste.ts",
      "src/hooks/usePontoMelhorado.ts"
     ],
     "insert": [
@@ -117159,7 +117159,7 @@
     "supabase/functions/ingest-ponto-rep/index.ts"
    ],
    "processar_ajuste_aprovado": [
-    "src/components/ponto/PontoAdjustmentRequests.tsx"
+    "src/components/ponto/decisaoAjuste.ts"
    ],
    "programacao_ferias_aprovar_gestor": [
     "src/hooks/ferias/useProgramacaoFerias.ts"
@@ -129363,10 +129363,6 @@
     "text": "apenas abre os detalhes."
    },
    {
-    "file": "src/components/ponto/PontoAdjustmentRequests.tsx",
-    "text": "Validação de payload herdada do componente anterior: o mesmo"
-   },
-   {
     "file": "src/components/ponto/PontoBancoHorasCard.tsx",
     "text": "embaixo, separados apenas por fios discretos (`border-border`)."
    },
@@ -129469,6 +129465,18 @@
    {
     "file": "src/components/ponto/centralAuditoria.ts",
     "text": "* Botões de página do rodapé: no máximo CINCO números, com `null` marcando o"
+   },
+   {
+    "file": "src/components/ponto/decisaoAjuste.ts",
+    "text": "* Cliente mínimo que a decisão precisa — permite testar sem a rede. */"
+   },
+   {
+    "file": "src/components/ponto/decisaoAjuste.ts",
+    "text": "O `.select('id')` devolve a linha apenas quando o UPDATE casou; zero linhas"
+   },
+   {
+    "file": "src/components/ponto/decisaoAjuste.ts",
+    "text": "Validação de payload herdada do componente anterior: o mesmo"
    },
    {
     "file": "src/components/ponto/indicadoresPonto.ts",
@@ -198623,6 +198631,38 @@
    {
     "file": "src/components/__tests__/PontoAdjustmentRequests.test.tsx",
     "name": "mostra o estado vazio quando não há solicitações no período"
+   },
+   {
+    "file": "src/components/__tests__/PontoAjusteDecisao.test.ts",
+    "name": "decidirSolicitacaoAjuste (etapa 156)"
+   },
+   {
+    "file": "src/components/__tests__/PontoAjusteDecisao.test.ts",
+    "name": "grava apenas solicitações sem decisão — filtra o status no UPDATE"
+   },
+   {
+    "file": "src/components/__tests__/PontoAjusteDecisao.test.ts",
+    "name": "traduz recusado para o status que o CHECK aceita"
+   },
+   {
+    "file": "src/components/__tests__/PontoAjusteDecisao.test.ts",
+    "name": "chama a RPC de aplicação quando a aprovação realmente casou a linha"
+   },
+   {
+    "file": "src/components/__tests__/PontoAjusteDecisao.test.ts",
+    "name": "NÃO chama a RPC quando outra pessoa já decidiu (zero linhas)"
+   },
+   {
+    "file": "src/components/__tests__/PontoAjusteDecisao.test.ts",
+    "name": "na rejeição concorrida também falha alto, sem chamar RPC"
+   },
+   {
+    "file": "src/components/__tests__/PontoAjusteDecisao.test.ts",
+    "name": "propaga o erro do UPDATE sem tentar a RPC"
+   },
+   {
+    "file": "src/components/__tests__/PontoAjusteDecisao.test.ts",
+    "name": "propaga o erro da RPC depois de gravar o status"
    },
    {
     "file": "src/components/__tests__/PontoAuditTimeline.test.tsx",
@@ -308011,6 +308051,22 @@
     "mostra o estado vazio quando não há solicitações no período"
    ]
   },
+  "src/components/__tests__/PontoAjusteDecisao.test.ts": {
+   "path": "src/components/__tests__/PontoAjusteDecisao.test.ts",
+   "lines": 103,
+   "is_test": true,
+   "doc": "Etapa 156 — trava de concorrência na aprovação do ajuste de ponto. `decidirSolicitacaoAjuste` só pode gravar quando a solicitação ainda está sem decisão. O teste usa um cliente falso que registra a cadeia do PostgREST e simula o banco devolvendo 0 linhas (outra pessoa decidiu primeiro) para provar q …",
+   "tests": [
+    "decidirSolicitacaoAjuste (etapa 156)",
+    "grava apenas solicitações sem decisão — filtra o status no UPDATE",
+    "traduz recusado para o status que o CHECK aceita",
+    "chama a RPC de aplicação quando a aprovação realmente casou a linha",
+    "NÃO chama a RPC quando outra pessoa já decidiu (zero linhas)",
+    "na rejeição concorrida também falha alto, sem chamar RPC",
+    "propaga o erro do UPDATE sem tentar a RPC",
+    "propaga o erro da RPC depois de gravar o status"
+   ]
+  },
   "src/components/__tests__/PontoAuditTimeline.test.tsx": {
    "path": "src/components/__tests__/PontoAuditTimeline.test.tsx",
    "lines": 138,
@@ -323581,7 +323637,7 @@
   },
   "src/components/ponto/PontoAdjustmentRequests.tsx": {
    "path": "src/components/ponto/PontoAdjustmentRequests.tsx",
-   "lines": 566,
+   "lines": 544,
    "exports": [
     "function PontoAdjustmentRequests"
    ],
@@ -323589,10 +323645,6 @@
     {
      "table": "solicitacoes_ajuste_ponto",
      "op": "select"
-    },
-    {
-     "table": "solicitacoes_ajuste_ponto",
-     "op": "ref"
     }
    ],
    "table_cols": {
@@ -323600,9 +323652,6 @@
      "empresa_id"
     ]
    },
-   "rpc": [
-    "processar_ajuste_aprovado"
-   ],
    "status_values": [
     {
      "field": "status",
@@ -323646,8 +323695,7 @@
     }
    ],
    "rule_comments": [
-    "apenas abre os detalhes.",
-    "Validação de payload herdada do componente anterior: o mesmo"
+    "apenas abre os detalhes."
    ],
    "percents": [
     "// 1860) — na prática entre 27% e 30% da largura útil, com piso de 320px. O",
@@ -324465,6 +324513,29 @@
      "body": "return Math.max(1, Math.ceil(Math.max(0, total) / Math.max(1, tamanho)));"
     }
    ]
+  },
+  "src/components/ponto/decisaoAjuste.ts": {
+   "path": "src/components/ponto/decisaoAjuste.ts",
+   "lines": 74,
+   "exports": [
+    "class AjusteJaDecididoError",
+    "function decidirSolicitacaoAjuste"
+   ],
+   "tables": [
+    {
+     "table": "solicitacoes_ajuste_ponto",
+     "op": "ref"
+    }
+   ],
+   "rpc": [
+    "processar_ajuste_aprovado"
+   ],
+   "rule_comments": [
+    "* Cliente mínimo que a decisão precisa — permite testar sem a rede. */",
+    "O `.select('id')` devolve a linha apenas quando o UPDATE casou; zero linhas",
+    "Validação de payload herdada do componente anterior: o mesmo"
+   ],
+   "doc": "Decisão de uma solicitação de ajuste de ponto — extraída do componente na etapa 156 para poder ser exercitada sem montar a tela."
   },
   "src/components/ponto/indicadoresPonto.ts": {
    "path": "src/components/ponto/indicadoresPonto.ts",
@@ -386231,10 +386302,21 @@
   }
  },
  "git": {
-  "sha": "34cc17612ea87a3dbd569ad22bdb295b15986d28",
+  "sha": "4ec5305058d1aab69c7cabf1fd1399f004e198de",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "4ec5305",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(ponto): trava de concorrência na aprovação de ajuste (etapa 156) (#1252)",
+    "files": [
+     "src/components/__tests__/PontoAjusteDecisao.test.ts",
+     "src/components/ponto/PontoAdjustmentRequests.tsx",
+     "src/components/ponto/decisaoAjuste.ts"
+    ]
+   },
    {
     "sha": "34cc176",
     "date": "2026-12-09",
@@ -386615,22 +386697,12 @@
      "src/utils/__tests__/safeError.test.ts",
      "src/utils/safeError.ts"
     ]
-   },
-   {
-    "sha": "032494e",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "test(qa): gate de XSS para dangerouslySetInnerHTML e innerHTML (etapa 300) (#1149)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/tests/xss-guards.test.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    8
+    7
    ],
    [
     "package.json",
@@ -386665,6 +386737,18 @@
     2
    ],
    [
+    "src/components/__tests__/PontoAjusteDecisao.test.ts",
+    1
+   ],
+   [
+    "src/components/ponto/PontoAdjustmentRequests.tsx",
+    1
+   ],
+   [
+    "src/components/ponto/decisaoAjuste.ts",
+    1
+   ],
+   [
     "src/pages/DespesasPage.tsx",
     1
    ],
@@ -386694,18 +386778,6 @@
    ],
    [
     "supabase/functions/validar-biometria/decisaoBiometria.ts",
-    1
-   ],
-   [
-    "supabase/functions/validar-biometria/index.ts",
-    1
-   ],
-   [
-    "src/components/settings/BeneficiosSettingsTab.tsx",
-    1
-   ],
-   [
-    "supabase/functions/OCR/authz.test.ts",
     1
    ]
   ]

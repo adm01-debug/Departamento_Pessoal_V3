@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `34cc17612ea87a3dbd569ad22bdb295b15986d28` (2026-12-09T04:42:22-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `4ec5305058d1aab69c7cabf1fd1399f004e198de` (2026-12-09T04:42:26-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2581), SQL (1458), Markdown (444), JavaScript (300), JSON (64), Shell (62), YAML (56), Python (8)
+- linguagens: TypeScript (2583), SQL (1458), Markdown (444), JavaScript (300), JSON (64), Shell (62), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5030 |
-| arquivos_codigo | 2888 |
-| linhas_codigo | 558768 |
+| arquivos_total | 5032 |
+| arquivos_codigo | 2890 |
+| linhas_codigo | 558923 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 441 |
 | migrations | 1381 |
 | cron_jobs | 43 |
-| testes | 1101 |
+| testes | 1102 |
 | workflows | 21 |
 | scripts | 298 |
 | docs_md | 444 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (636), src/pages (113), src/contexts (3)
 - hooks: src/hooks (119), src/components (13), src/contexts (4)
 - servicos_logica: src/services (113), src/utils (48), src/lib (26)
-- testes: co-localizado (__tests__) (907), co-localizado (*.test) (128), e2e/ (37)
+- testes: co-localizado (__tests__) (908), co-localizado (*.test) (128), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
@@ -94,7 +94,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | components/organograma | 0 | 0 | 10 | 2 | 1 | 4 |
 | components/pcs | 0 | 0 | 6 | 9 | 1 | 10 |
 | components/pesquisas | 0 | 0 | 8 | 7 | 35 | 88 |
-| components/ponto | 0 | 0 | 60 | 159 | 43 | 148 |
+| components/ponto | 0 | 0 | 61 | 159 | 43 | 148 |
 | components/portal | 0 | 0 | 7 | 8 | 35 | 93 |
 | components/premiacoes | 0 | 0 | 24 | 148 | 40 | 143 |
 | components/recrutamento | 0 | 0 | 42 | 5 | 1 | 10 |
@@ -414,8 +414,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35051 nós · 79285 arestas · 3255 comunidades · grafo do commit `34cc1761`
-- comunidades maiores: cn (751), @tanstack/react-query (652), button.tsx (555), 20260831_corrected_public.sql (492), ref_node_fs (480), canonical_schema.sql (480), vitest (456), entradaCard (317), react-router-dom (278), contract.ts (275), react (203), AuditoriaAdmissoesContent.tsx (195)
+- 35058 nós · 79301 arestas · 3285 comunidades · grafo do commit `4ec53050`
+- comunidades maiores: lucide-react (658), button.tsx (527), vitest (514), 20260831_corrected_public.sql (492), canonical_schema.sql (480), @tanstack/react-query (424), useEmpresas (411), ref_node_fs (395), cn (351), contract.ts (331), react (297), App.tsx (256)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -689,6 +689,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-09 `4ec5305` fix(ponto): trava de concorrência na aprovação de ajuste (etapa 156) (#1252)
 - 2026-12-09 `34cc176` fix(despesas): so despesa aprovada pode ser marcada como paga (etapa 157) (#1253)
 - 2026-12-09 `2793a9f` docs(qa): progresso reflete as etapas ja concluidas na main (030, 031, 048, 247, 274, 313) (#1254)
 - 2026-12-09 `e73610a` fix(beneficios): inativar com adesoes volta a avisar quantos colaboradores recebem (#1250)
@@ -703,7 +704,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `9306de8` fix(bridge): cataloga as relacoes novas que o front ja usa e fecha o gate (#1198)
 - 2026-12-08 `1c4a879` feat(ponto): liga o ranking de assiduidade da equipe com dado real (#1196)
 - 2026-12-08 `03b3a72` fix(forms): anuncia o erro do FormSelect ao leitor de tela (#1195)
-- 2026-12-08 `5ba6671` fix(calcular-folha): grava itens por chunk e enxuga a resposta (etapa 241/ER-22) (#1194)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

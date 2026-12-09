@@ -218,7 +218,7 @@
   {
    "modulo": "components/__tests__",
    "arquivos": 0,
-   "testes": 370,
+   "testes": 371,
    "linhas": 0,
    "itens_menu": [],
    "telas": [],
@@ -5496,9 +5496,9 @@
   },
   {
    "modulo": "components/ponto",
-   "arquivos": 60,
+   "arquivos": 61,
    "testes": 3,
-   "linhas": 14919,
+   "linhas": 14971,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

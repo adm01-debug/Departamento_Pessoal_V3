@@ -6371,7 +6371,7 @@
     "PontoAdjustmentRequests"
    ],
    "export_default": null,
-   "linhas": 566,
+   "linhas": 544,
    "dominio": "components/ponto",
    "hooks_locais": [
     "useEmpresas",

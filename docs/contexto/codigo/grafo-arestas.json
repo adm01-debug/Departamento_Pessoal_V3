@@ -4030,12 +4030,12 @@
    "src/components/ponto/CentralAjustesPainel.tsx",
    "src/components/ponto/CentralAjustesTabela.tsx",
    "src/components/ponto/centralAjustes.ts",
+   "src/components/ponto/decisaoAjuste.ts",
    "src/components/ui/alert-dialog.tsx",
    "src/components/ui/sheet.tsx",
    "src/hooks/index.ts",
    "src/hooks/useMediaQuery.ts",
    "src/integrations/supabase/client.ts",
-   "src/schemas/validate.ts",
    "src/utils/pontoGeofencing.ts",
    "src/utils/safeError.ts"
   ],
@@ -4255,6 +4255,10 @@
    "src/utils/dateLocal.ts",
    "src/utils/hashSeguro.ts",
    "src/utils/pontoGeofencing.ts"
+  ],
+  "src/components/ponto/decisaoAjuste.ts": [
+   "src/integrations/supabase/client.ts",
+   "src/schemas/validate.ts"
   ],
   "src/components/ponto/indicadoresPonto.ts": [
    "src/components/dashboard/MetricCard.tsx",

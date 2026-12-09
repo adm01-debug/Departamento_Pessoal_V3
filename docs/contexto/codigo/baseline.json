@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "34cc17612ea87a3dbd569ad22bdb295b15986d28",
+  "commit": "4ec5305058d1aab69c7cabf1fd1399f004e198de",
   "branch": "main",
-  "data_commit": "2026-12-09T04:42:22-03:00",
+  "data_commit": "2026-12-09T04:42:26-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "4ec5305",
+    "data": "2026-12-09",
+    "assunto": "fix(ponto): trava de concorrência na aprovação de ajuste (etapa 156) (#1252)"
+   },
    {
     "sha": "34cc176",
     "data": "2026-12-09",
@@ -126,18 +131,13 @@
     "sha": "1a21831",
     "data": "2026-12-08",
     "assunto": "fix(metabase-embed): restaura rate limit e o lock de dashboard que a #1001 perdeu (#1197)"
-   },
-   {
-    "sha": "a551d18",
-    "data": "2026-12-08",
-    "assunto": "fix(edge): derruba o import duplicado de escapeHtml e fecha o deno.lock dos testes (#1189)"
    }
   ],
-  "arquivos_mudados_7d": 1463,
+  "arquivos_mudados_7d": 1465,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 475
+    "mudancas": 476
    },
    {
     "pasta": "src/services/__tests__",
@@ -153,15 +153,15 @@
    },
    {
     "pasta": "src/components/ui",
-    "mudancas": 119
+    "mudancas": 118
    },
    {
     "pasta": "src/components/avaliacao",
-    "mudancas": 112
+    "mudancas": 111
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 101
+    "mudancas": 103
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5030,
-  "arquivos_codigo": 2888,
-  "linhas_codigo": 558768,
+  "arquivos_total": 5032,
+  "arquivos_codigo": 2890,
+  "linhas_codigo": 558923,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1381,
   "cron_jobs": 43,
-  "testes": 1101,
+  "testes": 1102,
   "workflows": 21,
   "scripts": 298,
   "docs_md": 444
@@ -1291,8 +1291,8 @@
    "linhas": 2739
   },
   "src/components": {
-   "arquivos": 1298,
-   "linhas": 250947
+   "arquivos": 1300,
+   "linhas": 251102
   },
   "src/constants": {
    "arquivos": 7,
