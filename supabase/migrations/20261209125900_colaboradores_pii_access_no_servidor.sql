@@ -24,12 +24,20 @@
 -- gerir o RH dela e exatamente o caso que a trilha precisa capturar, nao o
 -- caso que ela deve tolerar.
 --
+-- VOLATILE, de proposito: a versao da etapa 052 era STABLE, mas agora a funcao
+-- ESCREVE (record_pii_access faz INSERT em pii_access_logs). STABLE e errado
+-- aqui por dois motivos: (1) o PostgREST executa funcao STABLE/IMMUTABLE em
+-- transacao READ ONLY, entao o INSERT falharia ("cannot execute INSERT in a
+-- read-only transaction") e, sendo fail-closed, a RPC de RH pararia de
+-- responder; (2) o planner pode deduplicar/reordenar chamadas STABLE, o que
+-- poderia suprimir o registro. O verify.sql confere provolatile = 'v'.
+--
 -- Idempotente: `CREATE OR REPLACE` da mesma assinatura; nao mexe em grants.
 
 CREATE OR REPLACE FUNCTION public.rpc_colaboradores_rh(_empresa_id uuid)
 RETURNS SETOF public.colaboradores
 LANGUAGE plpgsql
-STABLE
+VOLATILE
 SECURITY DEFINER
 SET search_path = public
 AS $$

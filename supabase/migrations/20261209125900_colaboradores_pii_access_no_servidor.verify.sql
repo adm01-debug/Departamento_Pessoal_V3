@@ -34,6 +34,12 @@ BEGIN
     RAISE EXCEPTION 'QA-056: o registro acontece depois da entrega -- nao protege nada';
   END IF;
 
+  -- A RPC escreve (INSERT via record_pii_access): STABLE a poria em transacao
+  -- READ ONLY no PostgREST e, sendo fail-closed, a derrubaria.
+  IF (SELECT provolatile FROM pg_proc WHERE oid = 'public.rpc_colaboradores_rh(uuid)'::regprocedure) <> 'v' THEN
+    RAISE EXCEPTION 'QA-056: rpc_colaboradores_rh precisa ser VOLATILE (ela grava em pii_access_logs)';
+  END IF;
+
   IF NOT has_function_privilege('authenticated', 'public.rpc_colaboradores_rh(uuid)', 'EXECUTE') THEN
     RAISE EXCEPTION 'QA-056: authenticated perdeu o EXECUTE da RPC de RH';
   END IF;
