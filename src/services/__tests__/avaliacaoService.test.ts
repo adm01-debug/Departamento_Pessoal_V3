@@ -362,7 +362,8 @@ describe('avaliacaoService.listarAprovacoesEmLote (etapa 248)', () => {
   });
 });
 
-describe('avaliacaoService.criarFeedback', () => {  beforeEach(() => {
+describe('avaliacaoService.criarFeedback', () => {
+  beforeEach(() => {
     vi.clearAllMocks();
   });
 

@@ -1,8 +1,9 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
+import type { HTMLAttributes } from 'react';
 
 vi.mock('framer-motion', () => ({
-  motion: { div: ({ children, ...rest }: any) => <div {...rest}>{children}</div> },
+  motion: { div: ({ children, ...rest }: HTMLAttributes<HTMLDivElement>) => <div {...rest}>{children}</div> },
 }));
 
 const pendencias = {

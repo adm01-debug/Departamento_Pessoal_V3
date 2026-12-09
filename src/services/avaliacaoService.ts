@@ -175,26 +175,22 @@ export const avaliacaoService = {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
     // Paginado (etapa 248/HK-06): sem range a lista parava no teto do
     // PostgREST (1000) sem erro. `id` desempata — created_at não é único.
-    return lerTodasAsPaginas<Record<string, unknown>>(
-      (inicio, fim) => {
-        let q = supabase
-          .from('feedbacks_360')
-          .select(
-            `
+    return lerTodasAsPaginas<Record<string, unknown>>((inicio, fim) => {
+      let q = supabase
+        .from('feedbacks_360')
+        .select(
+          `
       *,
       avaliado:colaboradores!feedbacks_360_avaliado_id_fkey(nome_completo),
       avaliador:colaboradores!feedbacks_360_avaliador_id_fkey(nome_completo)
     `
-          )
-          .eq('empresa_id', empresaId);
-        if (avaliadoId) q = q.eq('avaliado_id', avaliadoId);
-        return q
-          .order('created_at', { ascending: false })
-          .order('id')
-          .range(inicio, fim) as unknown as PromiseLike<RespostaPagina<Record<string, unknown>>>;
-      },
-      'feedbacks 360',
-    ) as Promise<any[]>;
+        )
+        .eq('empresa_id', empresaId);
+      if (avaliadoId) q = q.eq('avaliado_id', avaliadoId);
+      return q.order('created_at', { ascending: false }).order('id').range(inicio, fim) as unknown as PromiseLike<
+        RespostaPagina<Record<string, unknown>>
+      >;
+    }, 'feedbacks 360') as Promise<any[]>;
   },
   /**
    * HISTÓRICO AUTORIZADO DE UM FEEDBACK.
