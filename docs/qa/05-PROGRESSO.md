@@ -1003,7 +1003,10 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **291** — Fechar o buraco real do scanner de segredos (padrões não-provedor) e tornar o gitleaks obrigatório — onda 8 — média — APROVAÇÃO DO DONO — depende de: 267
   - evidência:
-- [ ] **292** — Pôr dono no lockfile e na lista de exceções do scanner de segredos — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+- [x] **292** — Pôr dono no lockfile e na lista de exceções do scanner de segredos — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: `.github/CODEOWNERS` não listava `package.json`, `package-lock.json` nem `.gitleaksignore` e não tem regra `*` (a própria linha 3 diz isso), então com `required_approving_review_count: 0` uma PR que só acrescentasse dependência nova ou exceção no detector de segredos entrava com os checks verdes e zero humano envolvido. Acrescentado bloco de supply chain com os três caminhos; `/.npmrc` conferido e não duplicado; `gh api .../codeowners/errors` → **0**.
+  - evidência: o `.gitleaksignore` do `main` **não silenciava nada** — as três linhas de caminho puro são lidas como SHA de commit e descartadas. Medido em 2026-12-10 com gitleaks 8.28.0 (mesma versão do `gitleaks-action@v3` do repo): **3 avisos** `Invalid .gitleaksignore entry` e **165 achados** no histórico. Trocado pelas **159** fingerprints reais — depois: **0 avisos e 0 achados**. As 159 foram conferidas uma a uma: fixtures de teste, nomes de RPC `contrato_*_token`, o literal `cipher-algo=aes256` de `pgp_sym_encrypt`, saída gerada de inventário e o JWT `anon` do Supabase (público por construção); nenhuma credencial real.
+  - PR: #1234 — substitui a #1153 (fechada em favor dela). O `.gitleaksignore` da #1162 foi medido e **não** reaproveitado: cobria 3 fingerprints de 159, mantinha a entrada inválida `.promo-tarefas.lock` e apontava offsets que não batem.
   - evidência:
 - [ ] **293** — Enxergar quem pode furar a proteção da `main` e conferir o perímetro todo dia — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
