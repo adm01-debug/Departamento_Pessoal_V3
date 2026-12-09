@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "884514e587b2e4626dc6156bc29e83aa5f9e8880",
+  "sha": "c20d7546ae5da14dfc7cb51cf50ceb2eb5a02669",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 20:15 UTC",
+  "generated_at": "2026-12-09 20:27 UTC",
   "files_total": 5075,
   "code_files": 4372,
-  "code_lines": 646656
+  "code_lines": 646669
  },
  "version": "1.3.2",
- "facts_hash": "b6e0da3b8cc9727f",
+ "facts_hash": "a43b53dab02044bc",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -110350,7 +110350,7 @@
   {
    "module": "supabase/migrations",
    "files": 1381,
-   "lines": 96553,
+   "lines": 96566,
    "tables": [
     "profiles",
     "recibos_ferias",
@@ -382955,7 +382955,7 @@
   },
   "supabase/migrations/20260509181501_4a2d0f1d-ae8b-44db-a4cf-1979dd0f353a.sql": {
    "path": "supabase/migrations/20260509181501_4a2d0f1d-ae8b-44db-a4cf-1979dd0f353a.sql",
-   "lines": 69
+   "lines": 82
   },
   "supabase/migrations/20260509182643_bd40ae34-d8ba-4e0c-bbcc-59570dbaaf21.sql": {
    "path": "supabase/migrations/20260509182643_bd40ae34-d8ba-4e0c-bbcc-59570dbaaf21.sql",
@@ -388674,10 +388674,21 @@
   }
  },
  "git": {
-  "sha": "884514e587b2e4626dc6156bc29e83aa5f9e8880",
+  "sha": "c20d7546ae5da14dfc7cb51cf50ceb2eb5a02669",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "c20d754",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix: resgata 6 correções de escopo comum de PRs abertas (etapas 146, 204, 206, 209, 213, 265) (#1270)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/__tests__/InlineTabs.test.tsx",
+     "supabase/migrations/20260509181501_4a2d0f1d-ae8b-44db-a4cf-1979dd0f353a.sql"
+    ]
+   },
    {
     "sha": "884514e",
     "date": "2026-12-09",
@@ -389026,23 +389037,12 @@
     "files": [
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "e73610a",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(beneficios): inativar com adesoes volta a avisar quantos colaboradores recebem (#1250)",
-    "files": [
-     "src/components/__tests__/BeneficiosPageAcoes.test.tsx",
-     "src/pages/BeneficiosPage.tsx",
-     "src/pages/__tests__/BeneficiosPage.test.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    9
+    10
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -389075,6 +389075,14 @@
    [
     "supabase/functions/ingest-ponto-rep/index.ts",
     2
+   ],
+   [
+    "src/components/__tests__/InlineTabs.test.tsx",
+    1
+   ],
+   [
+    "supabase/migrations/20260509181501_4a2d0f1d-ae8b-44db-a4cf-1979dd0f353a.sql",
+    1
    ],
    [
     "src/components/__tests__/ColaboradorTable.test.tsx",
@@ -389110,14 +389118,6 @@
    ],
    [
     "src/services/__tests__/espelhosAssinadosService.test.ts",
-    1
-   ],
-   [
-    "src/services/ponto/espelhosAssinadosService.ts",
-    1
-   ],
-   [
-    "supabase/functions/external-db-bridge/validation.ts",
     1
    ]
   ]

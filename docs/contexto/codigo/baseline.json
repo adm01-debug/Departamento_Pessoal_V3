@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "884514e587b2e4626dc6156bc29e83aa5f9e8880",
+  "commit": "c20d7546ae5da14dfc7cb51cf50ceb2eb5a02669",
   "branch": "main",
-  "data_commit": "2026-12-09T17:03:36-03:00",
+  "data_commit": "2026-12-09T17:23:41-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "c20d754",
+    "data": "2026-12-09",
+    "assunto": "fix: resgata 6 correções de escopo comum de PRs abertas (etapas 146, 204, 206, 209, 213, 265) (#1270)"
+   },
    {
     "sha": "884514e",
     "data": "2026-12-09",
@@ -126,18 +131,13 @@
     "sha": "88fb6b3",
     "data": "2026-12-09",
     "assunto": "fix(ci): deno.lock com as chaves %5E do esm.sh exigidas pelo Deno 2.9.9 (#1284)"
-   },
-   {
-    "sha": "626bbe5",
-    "data": "2026-12-09",
-    "assunto": "docs(env): documenta os nomes das variaveis de servidor das Edge Functions (etapa 210) (#1261)"
    }
   ],
-  "arquivos_mudados_7d": 1515,
+  "arquivos_mudados_7d": 1516,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 479
+    "mudancas": 480
    },
    {
     "pasta": "src/services/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "pasta": "src/components/layout",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 53
+    "mudancas": 54
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 26
+    "mudancas": 25
    },
    {
     "arquivo": "package.json",
@@ -215,7 +215,7 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 15
+    "mudancas": 14
    },
    {
     "arquivo": "src/pages/PontoPage.tsx",
@@ -234,10 +234,6 @@
     "mudancas": 11
    },
    {
-    "arquivo": "src/schemas/tableColumns.ts",
-    "mudancas": 11
-   },
-   {
     "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 11
    },
@@ -246,8 +242,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "scripts/canonical-invariants.sql",
+    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 10
+   },
+   {
+    "arquivo": "scripts/canonical-invariants.sql",
+    "mudancas": 9
    },
    {
     "arquivo": "src/services/pontoOfflineService.ts",

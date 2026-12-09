@@ -1,17 +1,17 @@
 # Graph Report - Departamento_Pessoal_V3  (2026-12-09)
 
 ## Corpus Check
-- 4951 files · ~5,670,228 words
+- 4951 files · ~5,670,623 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 42 file(s) not represented in the graph (top: (none) 17, .toml 5, .csv 5)
 
 ## Summary
-- 35229 nodes · 79939 edges · 3247 communities (1611 shown, 1636 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 3030 edges (avg confidence: 0.93)
+- 35229 nodes · 79940 edges · 3247 communities (1611 shown, 1636 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 3031 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `884514e5`
+- Built from commit: `c20d7546`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -2393,7 +2393,7 @@ Nodes (314): QA-162 — Registrar laudo de SST emitido fora do sistema na aba Pr
 
 ### Community 10 - "contract.ts"
 Cohesion: 0.02
-Nodes (185): 1. Cobertura, `IN-22` — Funções fiscais sem exigência de MFA, ao contrário das financeiras equivalentes, Etapa 039 — Fechar os quatro pontos de endurecimento que sobraram nas Edge Functions (origem em GET, rate limit no upload de certificado, exceção contraditória do bridge, método livre no healthcheck), Etapa 057 — Impedir que `EXTRA_ALLOWED_ORIGINS` e `EXTRA_ALLOWED_LOCAL_PORTS` afrouxem o CORS de produção, Etapa 083 — Webhook: parar de engolir o erro do registro de desfecho, Etapa 166 — Criar a edge function que convida usuário e desativa acesso, Etapa 205 — Padronizar as respostas de erro de processar-ponto e processar-ponto-offline pelo contrato compartilhado, Etapa 206 — Validar com Zod o corpo das funções de negócio que gravam dado sem schema (+177 more)
+Nodes (186): 1. Cobertura, RV-12 — P1: CORS e contratos de erro ainda não estão fechados, `IN-22` — Funções fiscais sem exigência de MFA, ao contrário das financeiras equivalentes, Etapa 039 — Fechar os quatro pontos de endurecimento que sobraram nas Edge Functions (origem em GET, rate limit no upload de certificado, exceção contraditória do bridge, método livre no healthcheck), Etapa 057 — Impedir que `EXTRA_ALLOWED_ORIGINS` e `EXTRA_ALLOWED_LOCAL_PORTS` afrouxem o CORS de produção, Etapa 083 — Webhook: parar de engolir o erro do registro de desfecho, Etapa 166 — Criar a edge function que convida usuário e desativa acesso, Etapa 205 — Padronizar as respostas de erro de processar-ponto e processar-ponto-offline pelo contrato compartilhado (+178 more)
 
 ### Community 11 - "hooks/index.ts"
 Cohesion: 0.03
@@ -2609,7 +2609,7 @@ Nodes (78): "public"."audit_log_append_only", "trg_audit_archive_append_only", "
 
 ### Community 64 - "processar-agendamentos/index.ts"
 Cohesion: 0.04
-Nodes (65): 3. Achados que impedem encerrar o plano, RV-01 — P0: tenant ainda derivado de metadata controlável pelo usuário, RV-02 — P0: tokens públicos enumeráveis e falso negativo na allowlist do auditor, RV-03 — P0: policies permissivas preservam leituras amplas, RV-04 — P1: callers atuais dependem de RPCs não implantadas, RV-05 — P0/P1: Auth ainda não tem cadeia completa de proteção, RV-06 — P1: fechamento de views deixou uma regressão funcional, RV-07 — P1: provisões e cálculo em lote continuam incompatíveis com o catálogo (+57 more)
+Nodes (64): 3. Achados que impedem encerrar o plano, RV-01 — P0: tenant ainda derivado de metadata controlável pelo usuário, RV-02 — P0: tokens públicos enumeráveis e falso negativo na allowlist do auditor, RV-03 — P0: policies permissivas preservam leituras amplas, RV-04 — P1: callers atuais dependem de RPCs não implantadas, RV-05 — P0/P1: Auth ainda não tem cadeia completa de proteção, RV-06 — P1: fechamento de views deixou uma regressão funcional, RV-07 — P1: provisões e cálculo em lote continuam incompatíveis com o catálogo (+56 more)
 
 ### Community 65 - "PontoGeofencingPainel.tsx"
 Cohesion: 0.06

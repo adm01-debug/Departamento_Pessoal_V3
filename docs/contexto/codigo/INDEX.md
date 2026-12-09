@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `884514e587b2e4626dc6156bc29e83aa5f9e8880` (2026-12-09T17:03:36-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c20d7546ae5da14dfc7cb51cf50ceb2eb5a02669` (2026-12-09T17:23:41-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -415,25 +415,25 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35229 nós · 79939 arestas · 3247 comunidades · grafo do commit `884514e5`
-- comunidades maiores: lucide-react (619), @tanstack/react-query (563), cn (507), 20260831_corrected_public.sql (492), canonical_schema.sql (480), button.tsx (454), vitest (447), App.tsx (441), ref_node_fs (423), useEmpresas (373), contract.ts (316), hooks/index.ts (212)
+- 35229 nós · 79940 arestas · 3247 comunidades · grafo do commit `c20d7546`
+- comunidades maiores: lucide-react (619), @tanstack/react-query (563), cn (507), 20260831_corrected_public.sql (492), canonical_schema.sql (480), button.tsx (454), vitest (447), App.tsx (441), ref_node_fs (423), useEmpresas (373), contract.ts (317), hooks/index.ts (212)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (53)
-- .github/workflows/canonical-migrations.yml (26)
+- docs/qa/05-PROGRESSO.md (54)
+- .github/workflows/canonical-migrations.yml (25)
 - package.json (21)
 - package-lock.json (17)
-- src/integrations/supabase/types.ts (15)
+- src/integrations/supabase/types.ts (14)
 - src/pages/PontoPage.tsx (13)
 - .github/workflows/ci.yml (11)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (11)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
-- src/schemas/tableColumns.ts (11)
 - src/services/edgeFunctionsService.ts (11)
 - scripts/automation.config.json (10)
-- scripts/canonical-invariants.sql (10)
+- src/schemas/tableColumns.ts (10)
+- scripts/canonical-invariants.sql (9)
 - src/services/pontoOfflineService.ts (9)
 - supabase/functions/ingest-ponto-rep/index.ts (9)
 
@@ -691,6 +691,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-09 `c20d754` fix: resgata 6 correções de escopo comum de PRs abertas (etapas 146, 204, 206, 209, 213, 265) (#1270)
 - 2026-12-09 `884514e` feat(colaboradores): excluir cadastro duplicado, so admin e sem historico (resgate #1206, etapa 171) (#1326)
 - 2026-12-09 `7c53979` chore(docs): registra a fila de resgates de 09/12 e o que esta bloqueado por DDL/infra (#1325)
 - 2026-12-09 `56290a1` feat(ponto): liga a aba de espelhos de ponto assinados (resgate #1273, origem #1011) (#1324)
@@ -705,7 +706,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `586c2a9` fix(tipos): tabelas orfas entram nos tipos e no schema de colunas (etapa 265) (#1315)
 - 2026-12-09 `c150736` test(avaliacao): cobre o painel de ciclo ativo (#1314)
 - 2026-12-09 `b27c686` fix(processar-ponto): periodo incoerente vira recusa explicita (etapa 206) (#1313)
-- 2026-12-09 `b181c58` fix(agendamentos): relatorio deixa de ser retentado para sempre (etapa 209) (#1311)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

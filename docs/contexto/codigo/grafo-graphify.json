@@ -4,10 +4,10 @@
  "presente": true,
  "como_gerar": "uvx --from \"graphifyy[sql]\" graphify update .  (ou: npm run graph:update); saída em graphify-out/ — graph.json e graph.html NÃO são versionados (dezenas de MB); use `graphify query/path/explain` localmente",
  "relatorio": null,
- "commit_do_grafo": "884514e587b2e4626dc6156bc29e83aa5f9e8880",
+ "commit_do_grafo": "c20d7546ae5da14dfc7cb51cf50ceb2eb5a02669",
  "grafo_atual": true,
  "nos": 35229,
- "arestas": 79939,
+ "arestas": 79940,
  "comunidades_total": 3247,
  "relacoes": {
   "calls": 7978,
@@ -25,12 +25,12 @@
   "rationale_for": 43,
   "re_exports": 911,
   "reads_from": 1374,
-  "references": 5034,
+  "references": 5035,
   "triggers": 1031
  },
  "origem": {
   "EXTRACTED": 76909,
-  "INFERRED": 3030
+  "INFERRED": 3031
  },
  "comunidades": [
   {
@@ -192,18 +192,18 @@
   {
    "id": 10,
    "nome": "contract.ts",
-   "nos": 316,
+   "nos": 317,
    "callables": 135,
-   "arquivos": 76,
+   "arquivos": 77,
    "exemplos_arquivos": [
+    "docs/auditoria/REVISAO_POS_EXECUCAO_PLANO_50_2026-09-12.md",
     "docs/auditoria/estado/08-edge-functions.md",
     "docs/qa/03-ACHADOS.md",
     "docs/qa/04-PLANO.md",
     "docs/qa/05-PROGRESSO.md",
     "docs/treinamentos-imagens.md",
     "src/integrations/supabase/types.ts",
-    "src/services/pontoService.ts",
-    "supabase/functions/_shared/aal2.ts"
+    "src/services/pontoService.ts"
    ]
   },
   {
@@ -1000,7 +1000,7 @@
   {
    "id": 64,
    "nome": "processar-agendamentos/index.ts",
-   "nos": 77,
+   "nos": 76,
    "callables": 44,
    "arquivos": 10,
    "exemplos_arquivos": [
@@ -2389,7 +2389,7 @@
   "docs/auditoria/REVISAO_IMPLEMENTACAO_PLANO_50_2026-09-10.md": "integracao",
   "docs/auditoria/REVISAO_IMPLEMENTACAO_PLANO_50_2026-09-11.md": "1. Achados prioritários confirmados",
   "docs/auditoria/REVISAO_IMPLEMENTACAO_PLANO_50_2026-09-12.md": "ativo",
-  "docs/auditoria/REVISAO_POS_EXECUCAO_PLANO_50_2026-09-12.md": "Revisão pós-execução das 50 etapas — 12/09/2026",
+  "docs/auditoria/REVISAO_POS_EXECUCAO_PLANO_50_2026-09-12.md": "contract.ts",
   "docs/auditoria/SIMULACAO_E_EXECUCAO_E51_2026-09-13.md": "Onda 6 — Performance",
   "docs/auditoria/SIMULACAO_PRE_EXECUCAO_2026-09-10.md": "auditoria/README.md",
   "docs/auditoria/STORAGE_POLICIES_CANONICO_2026-12-03.md": "afastamentos",
