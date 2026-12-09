@@ -1098,3 +1098,45 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   está malformado desde 26/11: produz host `@db.<ref>.supabase.co`, que o libpq lê como socket Unix. Nenhuma
   migration pode ser aplicada em produção enquanto isso durar, inclusive a de `ferias` já mergeada em
   `25cec79`. Gate endurecido para recusar esse formato em `c67f826`.
+
+## Resgates de PRs órfãs — 09/12/2026
+
+Fila de resgate: cada PR aberta de agente anterior foi reaplicada sobre a `main` atual (a original estava atrás e
+revertia trechos da `main`), validada e mergeada por squash. As PRs originais foram fechadas com o comentário de
+evidência. Nenhuma branch foi descartada sem comparação três-pontos do diff (`git diff origin/main...origin/<branch>`).
+
+- **#1319** `b49c149f31` — `fix(infra)` deploy de Edge Functions usa o PAT do projeto (`sbp_`) e valida na Management
+  API antes de publicar (`exit 77` sem publicar). Teste de contrato `scripts/tests/deploy-token-pat.test.sh` 7/7.
+- **#1320** `c424227b93` — restaura a cobertura do `useLocalStorage` (11 testes resgatados da #1090) → 13/13.
+- **#1321** `b95857099b` — edge `webpush-key` serve a chave pública VAPID (recupera #1203/#1242). Deploy confirmado:
+  `GET` com Origin do app → 200 + `publicKey`, Origin estranho → 403, `POST` → 405.
+- **#1322** `4e2c530f3d` — card de pendências reais do eSocial substitui o mock de insights (resgate #1299).
+  Colunas conferidas em produção: `afastamentos` (`status` enum com `ativo`, `data_fim_prevista`, `data_fim_real`) e
+  `asos` (`status`, `data_validade`). 7/7 testes.
+- **#1323** `04e4b3f95f` — integração eSocial + teto do Art. 474 na medida disciplinar (resgate #1301). Conferido em
+  produção: `esocial_eventos` e `rpc enfileirar_esocial_medida_disciplinar(p_medida_id uuid)`. 49/49 testes.
+- **#1324** `56290a11e5` — aba de espelhos de ponto assinados com verificação e revogação (resgate #1273/#1011).
+  Conferido em produção: `ponto_espelhos_assinados.revogado_em`, `ponto_espelhos_revogacoes`,
+  `v_colaboradores_pii_projetada` e as RPCs `verificar_espelho_ponto`/`revogar_espelho_ponto`. 22/22 testes.
+  `external-db-bridge` redeployado com `revogar_espelho_ponto` na allowlist (OPTIONS 204, POST sem auth 400).
+
+### Bloqueadas — aguardando decisão do dono (regra 8)
+
+- **#1300** (5 telas administrativas + edge `manutencao-observabilidade`): 14 dos 15 objetos de banco que o front lê
+  existem em produção **e** as 6 RPCs existem, mas a view **`dp_mcp_config_safe` não existe** — ela nasce na migration
+  `20261209230000` de outra PR. Sem ela, o painel do gateway MCP fica em erro: a tela não pode ir para a `main` antes
+  da migration.
+- **#1263** (banco de horas com adicional): a migration adiciona `banco_horas.percentual_adicional numeric(5,2)`.
+  Conferido por `information_schema`: **a coluna não existe** em produção, então o serviço e o `processar-ponto`
+  quebram sem o DDL. Bloqueada na migration.
+- **#1272** (holerite + banco de horas + crédito por natureza): traz migrations e `canonical-migrations.yml`.
+- **#1293** (gates/auditores/pins de actions) e **#1282** (pins): só `.github/**` + `infra/github/**` — regra 8.
+- **#1255** (`folha_itens` bloquear escrita paga) e **#1274** (eventos/kit): migrations + workflow.
+- **#1289**, **#1302**: migrations.
+
+### Bloqueio de infraestrutura ainda de pé
+
+- `SUPABASE_DB_URL` do environment `production` continua malformado (host `@db.<ref>.supabase.co` lido como socket
+  Unix): **nenhuma migration pode ser aplicada** pelo workflow canônico enquanto isso durar, inclusive as que
+  destravariam as PRs acima. Issue #1078 (runners de CI ausentes) também segue aberta — por isso os merges desta fila
+  foram administrativos e o deploy foi manual.
