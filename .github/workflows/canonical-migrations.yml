@@ -505,7 +505,10 @@ jobs:
                       20261207130100_colaborador_eventos_e_leitura.sql \
                       20261207130200_calendario_feriado_eventos.sql \
                       20261209130000_rls_roles_public_para_authenticated.sql \
-                      20261209141000_drop_indices_duplicados_complemento.sql
+                      20261209141000_drop_indices_duplicados_complemento.sql \
+                      20261209080000_folha_itens_bloquear_escrita_paga.sql \
+                      20261209140000_rubricas_catalogo_canonico.sql \
+                      20261210090000_banco_horas_percentual_adicional.sql
           # 09/12/2026 (etapas 232 e 233 do QA): familia de indices da PR #1248
           # (20261207100000..103000 + 20261209141000), verificada contra o catalogo
           # vivo do canonico: 31 indices de FK + 26 drops + 1 constraint UNIQUE
