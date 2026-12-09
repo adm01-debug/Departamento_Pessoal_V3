@@ -114,6 +114,21 @@ describe('despesaService — escritas e storage', () => {
     expect(d?.status).toBe('pago');
   });
 
+  // Etapa 157: o filtro de status mora no banco, não na tela. Sem ele, uma aba
+  // aberta antes da rejeição pagava a despesa que já havia sido recusada.
+  it('marcarPago: restringe o UPDATE a despesa aprovada', async () => {
+    const chain = makeChain({ data: { id: 'd1', status: 'pago' }, error: null });
+    from().mockReturnValue(chain);
+    await despesaService.marcarPago('d1', 'e1');
+    expect(chain.eq).toHaveBeenCalledWith('status', 'aprovado');
+    expect(chain.eq).toHaveBeenCalledWith('empresa_id', 'e1');
+  });
+
+  it('marcarPago: falha alto quando a despesa já não está aprovada (zero linhas)', async () => {
+    from().mockReturnValue(makeChain({ data: null, error: null }));
+    await expect(despesaService.marcarPago('d1', 'e1')).rejects.toThrow();
+  });
+
   // `integrarFolha` lê a folha antes de escrever (folha fechada não recebe
   // reembolso) e depois exige que o UPDATE case com uma despesa aprovada.
   it('integrarFolha: grava folha_id quando a folha está aberta', async () => {
