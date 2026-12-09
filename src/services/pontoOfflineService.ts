@@ -236,6 +236,8 @@ interface OfflineSyncResponse {
   rejected_usa_relogio?: { id?: string }[];
   /** Batidas recusadas pelo relógio do servidor (futuro, formato inválido ou além de 30 dias) — não voltam à fila. */
   rejected_fora_da_janela?: { id?: string; code?: string }[];
+  /** QA 204: payload fora do schema (campo errado, UUID malformado, tipo desconhecido) — recusa definitiva, não volta à fila. */
+  rejected_invalid_payload?: { id?: string; code?: string; campo?: string }[];
   /** Batidas antigas gravadas, mas marcadas para o RH conferir. */
   marcadas_para_conferencia?: { id?: string; atraso_horas?: number }[];
 }
@@ -404,14 +406,21 @@ async function executarSync(): Promise<{
     recusadasRelogio += data.rejected_usa_relogio?.length ?? 0;
     foraDaJanela += data.rejected_fora_da_janela?.length ?? 0;
     retroativas += data.marcadas_para_conferencia?.length ?? 0;
-    // Recusas definitivas (relógio da unidade ou fora da janela) NÃO voltam à
-    // fila e não contam como erro: o servidor as recusou de propósito.
-    const recusas = (data.rejected_usa_relogio?.length ?? 0) + (data.rejected_fora_da_janela?.length ?? 0);
+    // Recusas definitivas (relógio da unidade, fora da janela ou payload inválido)
+    // NÃO voltam à fila e não contam como erro: o servidor as recusou de propósito.
+    const recusas =
+      (data.rejected_usa_relogio?.length ?? 0) +
+      (data.rejected_fora_da_janela?.length ?? 0) +
+      (data.rejected_invalid_payload?.length ?? 0);
     errors += Math.max(0, (data.error_count || data.errors || 0) - recusas);
 
     // Mantém na fila apenas os registros desta fatia que falharam de verdade.
     const definitivas = new Set(
-      [...(data.rejected_usa_relogio ?? []), ...(data.rejected_fora_da_janela ?? [])]
+      [
+        ...(data.rejected_usa_relogio ?? []),
+        ...(data.rejected_fora_da_janela ?? []),
+        ...(data.rejected_invalid_payload ?? []),
+      ]
         .map((r) => r.id)
         .filter((id): id is string => !!id)
     );
