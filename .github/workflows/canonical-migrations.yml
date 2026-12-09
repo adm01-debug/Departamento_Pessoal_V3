@@ -493,29 +493,29 @@ jobs:
                       20261206230000_banco_horas_config_empresa_unica.sql \
                       20261207120000_calendario_dias_e_horas_uteis.sql \
                       20261209120000_reparo_documentos_afastamento_validacao.sql \
-                      20261209130000_indices_fks_sem_indice.sql \
-                      20261209130100_drop_indices_duplicados.sql
-          # 09/12/2026 (etapas 232 e 233 do QA): as duas ultimas linhas fecham a
-          # familia de indices das PRs #1048/#1049/#1084/#1085. Nenhuma das quatro
-          # pode ser mergeada como esta, por dois motivos independentes do merito
-          # da analise de indices de cada uma:
-          #  1. as quatro usam CREATE/DROP INDEX CONCURRENTLY, que o Postgres
-          #     recusa dentro de bloco de transacao -- e este workflow aplica o
-          #     lote inteiro dentro de BEGIN/COMMIT (linhas 592 e 653, as duas com
-          #     ON_ERROR_STOP=1). Uma delas abortaria as 47 migrations do lote.
-          #     Aqui o DDL e simples: a maior das 24 tabelas e login_attempts, com
-          #     4.241 linhas / 2.576 kB, e o SHARE lock dura milissegundos.
-          #  2. a #1048 e a #1049 acrescentam a esta lista nomes de arquivo que
-          #     nao existem em branch nenhuma do repo
-          #     (versoes 20261205100200_drop_indices_duplicados_folha e
-          #     20261205100300_drop_indices_duplicados_cadastro), e ainda mantem a
-          #     versao 20261128120000_ferias_status_ciclo_de_vida. E
-          #     exatamente o defeito que parou este workflow por 10 dias: o `cp`
-          #     da linha 530 roda sob `set -e` e o run 47576242756 (05/12/2026)
-          #     morreu com "cp: cannot stat .../20261128120000_ferias_status_
-          #     ciclo_de_vida...: No such file or directory". Mergear qualquer
-          #     uma das duas reabriria o
-          #     bloqueio que a #1003 fechou.
+                      20261206050000_admin_list_pii_access.sql \
+                      20261207090000_rpc_pode_aprovar_colaboradores_lote.sql \
+                      20261207100000_indices_fks_sem_indice.sql \
+                      20261207101000_drop_indices_duplicados_ponto_folha.sql \
+                      20261207102000_drop_indices_duplicados_cadastro.sql \
+                      20261207103000_drop_indices_duplicados_sistema.sql \
+                      20261207104000_fix_purge_old_records_row_count.sql \
+                      20261207105000_retencao_logs_ampliar_config.sql \
+                      20261207130000_promo_eventos_kit.sql \
+                      20261207130100_colaborador_eventos_e_leitura.sql \
+                      20261207130200_calendario_feriado_eventos.sql \
+                      20261209130000_rls_roles_public_para_authenticated.sql \
+                      20261209141000_drop_indices_duplicados_complemento.sql
+          # 09/12/2026 (etapas 232 e 233 do QA): familia de indices da PR #1248
+          # (20261207100000..103000 + 20261209141000), verificada contra o catalogo
+          # vivo do canonico: 31 indices de FK + 26 drops + 1 constraint UNIQUE
+          # duplicada de registros_ponto. A familia 20261209130000/130100 (22 drops,
+          # outro criterio) foi removida: nunca coexistem. As migrations desta
+          # familia NAO usam CREATE/DROP INDEX CONCURRENTLY porque o Postgres o
+          # recusa dentro do BEGIN/COMMIT que aplica este lote inteiro (uma unica
+          # ocorrencia abortaria todas as migrations).
+          # Versao 20261206240000 fica reservada a colaboradores_pii_access_no_servidor
+          # (#1246); a migration de RLS role public usa 20261209130000 (#1247).
           # 09/12/2026: as 7 linhas acima fecham o lote. Medido no canonico
           # (max(version) em supabase_migrations.schema_migrations =
           # 20261126163000, 1.146 registros): o repo tem 43 migrations depois
