@@ -20,6 +20,7 @@ import { supabase } from '@/integrations/supabase/client';
 import { lgpdService } from '@/services/lgpdService';
 import { RetencaoLogsPanel } from '@/components/lgpd/RetencaoLogsPanel';
 import { AlertasPiiPanel } from '@/components/lgpd/AlertasPiiPanel';
+import { TrilhaAcessoPiiTab } from '@/components/lgpd/TrilhaAcessoPiiTab';
 import { colaboradorService } from '@/services';
 import { useEmpresas } from '@/hooks';
 import { useExportacaoDados } from '@/hooks/useExportacaoDados';
@@ -41,6 +42,7 @@ import {
   Clock,
   ShieldAlert,
   Download,
+  Fingerprint,
 } from 'lucide-react';
 
 const statusColors: Record<string, string> = {
@@ -390,6 +392,10 @@ export default function LGPDPage() {
             <TabsTrigger value="alertas" className="rounded-lg font-body">
               <ShieldAlert className="mr-1 h-4 w-4" />
               Alertas de acesso
+            </TabsTrigger>
+            <TabsTrigger value="trilha" className="rounded-lg font-body">
+              <Fingerprint className="mr-1 h-4 w-4" />
+              Trilha de acesso
             </TabsTrigger>
           </TabsList>
 
@@ -766,6 +772,11 @@ export default function LGPDPage() {
           {/* Alertas de leitura em massa de dado pessoal */}
           <TabsContent value="alertas">
             <AlertasPiiPanel empresaId={empresaAtual?.id} />
+          </TabsContent>
+
+          {/* Trilha de acesso a PII (art. 37) */}
+          <TabsContent value="trilha">
+            <TrilhaAcessoPiiTab />
           </TabsContent>
         </Tabs>
       </PageLayout>

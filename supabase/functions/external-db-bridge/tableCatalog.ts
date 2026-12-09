@@ -97,7 +97,7 @@ export const TABLE_ALLOWLIST = new Set<string>([
   "user_sessions", "v_colaboradores_pii_projetada", "v_contrato_token_timeline",
   "v_contratos_assinatura_kpi",
   "v_contratos_tokens_pendentes", "v_contratos_vencendo", "v_ferias_alerta_pagamento_d2",
-  "v_ferias_folha_reconciliacao", "vaga_entrevistas", "vaga_etapas", "vagas", "vales_alimentacao",
+  "v_ferias_folha_reconciliacao", "v_pii_access_suspeitos", "vaga_entrevistas", "vaga_etapas", "vagas", "vales_alimentacao",
   "vales_transporte", "valores_campos_customizados", "verbas_rescisorias", "verification_tokens",
   "versao_banco", "vinculos", "vw_alertas_compensacao", "vw_alertas_rh", "vw_banco_horas_saldo",
   "vw_batidas_dia", "vw_batidas_resumo", "vw_cadastro_incompleto", "vw_colaboradores_completo",
