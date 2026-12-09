@@ -835,7 +835,7 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **217** — Alinhar quem pode ver a auditoria: matriz de permissões do front x regra da RPC — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **218** — Tratar sessão expirada no caminho de dados: renovar o token e, falhando, levar ao login sem perder o formulário — onda 5 — média — merge direto — depende de: —
+- [x] **218** — Tratar sessão expirada no caminho de dados: renovar o token e, falhando, levar ao login sem perder o formulário — onda 5 — média — merge direto — depende de: — · `src/integrations/supabase/client.ts` (401 → 1 refresh + 1 repetição; falhando, guarda payload, `limparSessaoLocalComSync` e `/login?reason=sessao_expirada&redirect=`) · `src/pages/LoginPage.tsx` (`reason` + retorno à rota segura) · `client.bridge401.test.ts` 3 casos
   - evidência:
 - [ ] **219** — Validar o conteúdo das escritas no gateway external-db-bridge, por tabela — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:

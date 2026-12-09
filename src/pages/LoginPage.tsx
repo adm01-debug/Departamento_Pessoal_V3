@@ -27,7 +27,36 @@ const features = [
 const SECURITY_REASONS: Record<string, string> = {
   session_anomaly: 'Sessão encerrada por motivos de segurança. Faça login novamente.',
   idle_timeout: 'Sessão expirada por inatividade. Faça login novamente.',
+  // Etapa 218: o callBridge chega aqui quando o refresh da sessão falha no meio
+  // de uma escrita. O formulário em edição fica em sessionStorage.
+  sessao_expirada: 'Sua sessão expirou. Entre novamente — voltaremos para onde você estava.',
 };
+
+const RASCUNHO_SESSAO_EXPIRADA_PREFIX = 'dp_rascunho_sessao_expirada:';
+
+/** Só aceita caminho interno — nunca `//host` nem URL absoluta (open redirect). */
+function destinoInternoSeguro(destino: string | null): string | null {
+  if (!destino || !destino.startsWith('/') || destino.startsWith('//') || destino.startsWith('/login')) return null;
+  return destino;
+}
+
+function ultimoRascunhoDeSessao(): { rota: string; quando: number } | null {
+  try {
+    let maisRecente: { rota: string; quando: number } | null = null;
+    for (let i = 0; i < sessionStorage.length; i++) {
+      const chave = sessionStorage.key(i);
+      if (!chave?.startsWith(RASCUNHO_SESSAO_EXPIRADA_PREFIX)) continue;
+      const dado = JSON.parse(sessionStorage.getItem(chave) ?? '{}') as { em?: number };
+      if (!dado?.em) continue;
+      if (!maisRecente || dado.em > maisRecente.quando) {
+        maisRecente = { rota: chave.slice(RASCUNHO_SESSAO_EXPIRADA_PREFIX.length), quando: dado.em };
+      }
+    }
+    return maisRecente;
+  } catch {
+    return null;
+  }
+}
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -46,6 +75,8 @@ export default function LoginPage() {
   const [searchParams] = useSearchParams();
   const { lockState, checkLock, recordFailedAttempt, resetAttempts, applyServerLock } = useBruteForceProtection();
   const securityNotice = SECURITY_REASONS[searchParams.get('reason') ?? ''] ?? '';
+  // Etapa 218: depois de entrar, volta para a rota onde a sessão expirou.
+  const destinoPosLogin = destinoInternoSeguro(searchParams.get('redirect')) ?? ultimoRascunhoDeSessao()?.rota ?? null;
   // Google OAuth só aparece quando o provider está habilitado no Supabase (senão /authorize devolve 400).
   const googleAuthEnabled = import.meta.env.VITE_AUTH_GOOGLE_ENABLED === 'true';
 
@@ -104,7 +135,7 @@ export default function LoginPage() {
       }
       await signIn(email, password);
       await resetAttempts(email);
-      navigate('/dashboard');
+      navigate(destinoPosLogin ?? '/dashboard');
     } catch (err) {
       // Narrowing defensivo: o erro pode vir de fontes distintas (SDK, edge function, rede)
       const errObj: Record<string, unknown> = err && typeof err === 'object' ? (err as Record<string, unknown>) : {};
@@ -140,7 +171,7 @@ export default function LoginPage() {
       });
       if (challengeError) throw challengeError;
       await resetAttempts(email);
-      navigate('/dashboard');
+      navigate(destinoPosLogin ?? '/dashboard');
     } catch (err) {
       setError('Código inválido. Tente novamente.');
     } finally {
@@ -361,6 +392,12 @@ export default function LoginPage() {
                         <Shield className="h-4 w-4 shrink-0 text-warning" />
                         <span className="font-body">{securityNotice}</span>
                       </motion.div>
+                    )}
+                    {securityNotice && destinoPosLogin && (
+                      <p className="mb-4 text-xs font-body text-muted-foreground">
+                        Seu envio não foi concluído. Depois de entrar, revise o formulário em{' '}
+                        <span className="font-medium text-foreground">{destinoPosLogin}</span> e salve novamente.
+                      </p>
                     )}
                     {forgotMode ? (
                       forgotSent ? (
