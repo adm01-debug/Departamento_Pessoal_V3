@@ -1504,6 +1504,22 @@
       "reason": "pacote de higiene de branches (PR #397); chamado literal: .github/workflows/notifica-falha-main.yml (run: node scripts/ci/notifica-falha.mjs). O dispatcher nao executa esta operacao."
     },
     {
+      "id": "legacy-2249f8288451bf7c",
+      "kind": "legacy",
+      "files": ["scripts/ci/canario-silencio.mjs"],
+      "manual": ["node", "scripts/ci/canario-silencio.mjs"],
+      "triggers": ["manual"],
+      "reason": "alarme de canario pos-deploy em silencio (etapa 272); chamado literal: .github/workflows/healthcheck.yml (run: node scripts/ci/canario-silencio.mjs). O dispatcher nao executa esta operacao."
+    },
+    {
+      "id": "legacy-bb21a36a66ea05b1",
+      "kind": "legacy",
+      "files": ["scripts/ci/canario-silencio.unit.mjs"],
+      "manual": ["node", "--test", "scripts/ci/canario-silencio.unit.mjs"],
+      "triggers": ["manual"],
+      "reason": "teste node --test do alarme de canario em silencio (etapa 272). O dispatcher nao executa esta operacao."
+    },
+    {
       "id": "legacy-c2d16dd633e47947",
       "kind": "legacy",
       "files": ["scripts/ci/sla-code-scanning.mjs"],
