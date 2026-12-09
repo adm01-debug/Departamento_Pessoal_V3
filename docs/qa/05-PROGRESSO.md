@@ -1040,8 +1040,9 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **297** — Remover os dois jobs de CI duplicados (npm audit de produção e OSSF Scorecard) — onda 8 — baixa — APROVAÇÃO DO DONO — depende de: 295
   - evidência:
-- [ ] **298** — Tirar o bloco `builds` legado do `vercel.json` — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
-  - evidência:
+- [x] **298** — Tirar o bloco `builds` legado do `vercel.json` — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
+  - evidência: `builds` removido de `vercel.json` (restam `version`, `headers`, `rewrites`); guard em `src/test/securityHeadersParity.test.ts` falha se `builds` voltar. Provas: `vite build` → `dist/` EXIT=0; `VERCEL_GIT_COMMIT_SHA=<sha> vite build` → `<meta name="build-sha">` injetado; `vitest run src/test/securityHeadersParity.test.ts` → 6/6; `tsc --noEmit` EXIT=0; parse do JSON → `builds` ausente, `version: 2`, 3 blocos de `headers`. Pendente do dono: conferir no painel Vercel (Framework Preset = Vite, Build Command = `npm run build`, Output Directory = `dist`, Install Command = `npm ci`)
+  - PR: #1156
 - [ ] **299** — Resolver o caminho Docker, que está quebrado e não é usado por nada — onda 8 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
 - [x] **300** — Travar por teste a proteção contra XSS e SQL dinâmico que hoje está correta — onda 8 — baixa — merge direto — depende de: —
