@@ -16,7 +16,9 @@ project_id = "frjbfeamybqsejlvmqbl"
 # o modo local só liga com `DP_ENV=local`, `SUPABASE_ENV=local` ou URL do
 # Supabase local; origens extras só valem com `DP_ENV` em local/staging/test.
 # `EXTRA_ALLOWED_LOCAL_PORTS` apenas escolhe QUAIS portas valem, não liga o modo
-# local. Gate estático: `scripts/audit-security-config.mjs` seção 7 (E-077).
+# local. Gate estático: `scripts/audit-security-config.mjs` seções 7 e 8 (E-077):
+# a regra única vive em `_shared/contract.ts` e `_shared/csrf.ts` a reutiliza. A allowlist
+# de produção é fechada e vive no código (`ALLOWED_ORIGINS`, origem canônica da Vercel).
 
 # ── verify_jwt ───────────────────────────────────────────────────────────────
 # PLANO_100 · E-029/E-031. Regra: deny-by-default — toda função NÃO listada

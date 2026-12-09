@@ -53,7 +53,10 @@ const intervalParaHoras = (v: unknown): number => {
 
 
 
-Deno.serve(async (req) => {
+// Etapa 275: handler exportado + servidor só como entrypoint (mesmo padrão da
+// etapa 277 em `admissao-publica/index.ts`). O teste de contrato precisa chamar
+// o handler direto; antes, importar o módulo abria um listener.
+export async function handler(req: Request): Promise<Response> {
   if (req.method === 'OPTIONS') return new Response(null, { headers: corsHeaders });
 
   let idempotencyId: string | undefined;
@@ -897,4 +900,6 @@ Deno.serve(async (req) => {
     }
     return createErrorResponse('Erro interno no cálculo de folha', 500, 'INTERNAL_SERVER_ERROR');
   }
-});
+}
+
+if (import.meta.main) Deno.serve(handler);

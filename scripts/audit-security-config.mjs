@@ -15,6 +15,12 @@
  *   6. Bypass do bridge: PostgREST cru via `client.base` fora da allowlist —
  *      import relativo, namespace (`import * as`) ou arquivo novo que use o
  *      cliente sem validação do gateway.
+ *   7. Bypass de MFA do E2E (QA-058 / CI-19) escapando da guarda de build de
+ *      desenvolvimento — leitura direta da variável fora do helper ou guarda
+ *      `import.meta.env.DEV` removida de `src/lib/e2eBypassMfa.ts`.
+ *   8. CORS afrouxado por variável de ambiente (QA-057 / CI-18):
+ *      `EXTRA_ALLOWED_LOCAL_PORTS` ligando o modo local só por existir, ou
+ *      `EXTRA_ALLOWED_ORIGINS` ampliando a allowlist fora de ambiente local.
  *
  * Uso: node scripts/audit-security-config.mjs   (exit 1 = reprovado)
  */
@@ -242,6 +248,177 @@ if (!/origensExtrasPermitidas\(/.test(contractSrc)) {
   fail('contract.ts não filtra EXTRA_ALLOWED_ORIGINS por origensExtrasPermitidas()');
 }
 sectionClean('modo local e origens extras exigem sinal positivo de ambiente');
+
+// ── 8. Bypass de MFA do E2E (QA-058) ───────────────────────────────────────
+section('8. bypass de MFA do E2E');
+// A porta de saída do segundo fator só pode existir atrás de UMA guarda: o
+// helper `src/lib/e2eBypassMfa.ts`, que exige `import.meta.env.DEV === true`.
+// O bypass era ligado só pela variável existir no build — uma variável marcada
+// por engano no painel da Vercel desligava o MFA de TODOS os usuários em
+// produção, inclusive nas rotas de admin. Este gate impede a regressão por
+// dois caminhos: (i) alguém apaga a guarda do helper; (ii) um arquivo novo lê
+// a variável direto, sem passar pelo helper.
+const BYPASS_HELPER = 'src/lib/e2eBypassMfa.ts';
+const bypassHelperPath = join(ROOT, BYPASS_HELPER);
+if (!existsSync(bypassHelperPath)) {
+  fail(`${BYPASS_HELPER} não existe — a guarda do bypass de MFA do E2E sumiu`);
+} else {
+  const helperSrc = readFileSync(bypassHelperPath, 'utf8');
+  const semComentariosHelper = (src) =>
+    src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+  if (!/import\.meta\.env\.DEV\s*===\s*true/.test(semComentariosHelper(helperSrc))) {
+    fail(`${BYPASS_HELPER} não exige import.meta.env.DEV — o bypass passaria a valer em produção`);
+  }
+  if (!/VITE_E2E_BYPASS_MFA/.test(semComentariosHelper(helperSrc))) {
+    fail(`${BYPASS_HELPER} não lê VITE_E2E_BYPASS_MFA — o helper está morto e o bypass foi para outro lugar`);
+  }
+
+  // Comentário não executa: `AdminRoute.tsx` e `MfaGate.tsx` citam a variável
+  // em docblock para registrar que o bypass mora no helper. Só conta leitura
+  // que não está comentada.
+  const semComentarios = (src) =>
+    src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+
+  let leitores = 0;
+  for (const file of walkTs(join(ROOT, 'src'))) {
+    const rel = relative(ROOT, file).split(sep).join('/');
+    if (rel === BYPASS_HELPER || rel.includes('__tests__') || rel.endsWith('.test.ts') || rel.endsWith('.test.tsx')) continue;
+    const src = readFileSync(file, 'utf8');
+    if (!/VITE_E2E_BYPASS_MFA/.test(semComentarios(src))) continue;
+    leitores++;
+    fail(`${rel} lê VITE_E2E_BYPASS_MFA fora de ${BYPASS_HELPER} — bypass de MFA sem a guarda de build`);
+  }
+  sectionClean(`bypass de MFA do E2E restrito a ${BYPASS_HELPER} (${leitores} leitor(es) externo(s))`);
+}
+
+// ── 9. CORS afrouxado por variável de ambiente (QA-057) ─────────────────────
+// Complementa a seção 7 (estrutural, contract.ts) com contagem de usos e cobre o csrf.ts.
+section('9. CORS por variável de ambiente');
+// O furo: `IS_LOCAL_DEV = … || !!Deno.env.get("EXTRA_ALLOWED_LOCAL_PORTS")` —
+// bastava DEFINIR a variável no projeto de produção para o modo "dev local"
+// ligar inteiro e `http://localhost:<porta>` passar a ser origem aceita.
+// O conserto é o código deixar de confiar no `isset`; este gate impede a volta.
+// Contagem, não expressão regular de estrutura: cada variável tem UM único uso
+// legítimo (`_extraLocalPorts` escolhe portas, `_extraOrigins` lê as origens).
+// Se alguém a usar para ligar `IS_LOCAL_DEV`, a contagem vira 2 e o gate reprova.
+const SHARED_CONTRACT = 'supabase/functions/_shared/contract.ts';
+const SHARED_CSRF = 'supabase/functions/_shared/csrf.ts';
+const semComentarios = (src) =>
+  src.replace(/\/\*[\s\S]*?\*\//g, '').replace(/(^|[^:])\/\/.*$/gm, '$1');
+const contar = (src, agulha) => semComentarios(src).split(agulha).length - 1;
+const declaracao = (src, nome) => {
+  const m = new RegExp(`(?:const|let|var)\\s+${nome}\\s*=\\s*([\\s\\S]*?);`).exec(src);
+  return m ? m[1] : null;
+};
+
+if (!existsSync(join(ROOT, SHARED_CONTRACT))) {
+  fail(`${SHARED_CONTRACT} não existe — o contrato CORS sumiu`);
+} else {
+  const src = readFileSync(join(ROOT, SHARED_CONTRACT), 'utf8');
+
+  const portas = contar(src, 'EXTRA_ALLOWED_LOCAL_PORTS');
+  if (portas > 1) {
+    fail(`${SHARED_CONTRACT} usa EXTRA_ALLOWED_LOCAL_PORTS ${portas}x — a variável só pode escolher portas, não ligar o modo local`);
+  }
+
+  const origens = contar(src, 'EXTRA_ALLOWED_ORIGINS');
+  if (origens > 1) {
+    fail(`${SHARED_CONTRACT} usa EXTRA_ALLOWED_ORIGINS ${origens}x — a allowlist extra não pode ganhar um segundo caminho`);
+  }
+
+  const extraOrigins = declaracao(src, '_extraOrigins');
+  if (extraOrigins === null) {
+    fail(`${SHARED_CONTRACT} não declara _extraOrigins — a allowlist extra foi para outro lugar, sem a trava`);
+  } else if (!/IS_LOCAL_DEV|origensExtrasPermitidas/.test(extraOrigins)) {
+    fail(`${SHARED_CONTRACT} aplica EXTRA_ALLOWED_ORIGINS sem a trava de ambiente — amplia o CORS de produção`);
+  }
+
+  const localDev = declaracao(src, 'IS_LOCAL_DEV');
+  if (localDev === null && !/function\s+ehAmbienteLocal/.test(src)) {
+    fail(`${SHARED_CONTRACT} não declara IS_LOCAL_DEV nem a regra pura — o modo local virou implícito`);
+  } else {
+    const regra = /function\s+ehAmbienteLocal[\s\S]*?\n\}/.exec(src)?.[0] ?? localDev ?? '';
+    if (/EXTRA_ALLOWED/.test(regra)) {
+      fail(`${SHARED_CONTRACT} liga o modo local por EXTRA_ALLOWED* — a variável só pode escolher portas`);
+    }
+    if (!/localhost|127\.0\.0\.1|DP_ENV|SUPABASE_ENV/.test(regra)) {
+      fail(`${SHARED_CONTRACT} não tem sinal positivo de ambiente local na regra do modo local`);
+    }
+  }
+}
+
+if (existsSync(join(ROOT, SHARED_CSRF))) {
+  const src = readFileSync(join(ROOT, SHARED_CSRF), 'utf8');
+  if (contar(src, 'EXTRA_ALLOWED_ORIGINS') > 1) {
+    fail(`${SHARED_CSRF} usa EXTRA_ALLOWED_ORIGINS mais de uma vez — caminho paralelo à trava`);
+  }
+  const extra = declaracao(src, '_extraOrigins');
+  if (extra !== null && !/IS_LOCAL_DEV|origensExtrasPermitidas/.test(extra)) {
+    fail(`${SHARED_CSRF} aplica EXTRA_ALLOWED_ORIGINS sem a trava de ambiente`);
+  }
+}
+sectionClean('EXTRA_ALLOWED_* restritas a ambiente local');
+
+// ── 10. Segredo hardcoded em código de aplicação e automação (QA-060 / CI-24) ─
+// A seção 4 nasceu do incidente A-015 e olhava só `supabase/functions/` e uma
+// forma de segredo (hex de 32+). O segredo real que motivou a etapa 059 estava
+// em `supabase/functions/migrate-helper/`, mas o gate prometia "ausência de
+// segredos hardcoded" para o repositório inteiro. Aqui a varredura passa a
+// cobrir `src/`, `scripts/` e `e2e/` (onde um segredo de verdade entra) e
+// reconhece as formas que a regex antiga não via: JWT, chave nova do Supabase
+// (`sb_secret_`/`sbp_`), base64 longo e cabeçalho PEM.
+section('10. Segredo hardcoded em src/, scripts/ e e2e/');
+const SEGREDO_EXCECOES = new Set([
+  // O próprio gate: os padrões abaixo são regex, não segredo — mas o texto de
+  // `sb_secret__` e o cabeçalho PEM aparecem literalmente no arquivo.
+  'scripts/audit-security-config.mjs',
+  // Fixtures sintéticos e documentação: valores de exemplo, nunca credencial.
+  'scripts/tests/auditSecurityConfig.test.mjs',
+  // Cenário que PROVA que o detector do auditor acha JWT: o token é o exemplo
+  // canônico do jwt.io (`sub: 1234567890`), string didática, não assinatura válida.
+  'scripts/ai-context/cenarios.mjs',
+  // PNG de 1×1 em base64 usado como imagem de homologação (data URI), não chave.
+  'scripts/training-images-homolog/homolog.mjs',
+]);
+const SEGREDO_PADROES = [
+  [/(?:KEY|SECRET|TOKEN|PASSWORD)\s*(?::\s*[\w.<>[\]| ]+?)?\s*=\s*["'`][0-9a-f]{32,}["'`]/i, 'padrão A-015 (hex longo atribuído a nome de credencial)'],
+  [/\beyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\./, 'JWT literal (header.payload.) — inclui service_role'],
+  [/\bsb_secret_[A-Za-z0-9_-]{10,}/, 'chave secreta nova do Supabase (sb_secret_)'],
+  [/\bsbp_[a-f0-9]{40,}/, 'token pessoal do Supabase (sbp_)'],
+  [/["'`][A-Za-z0-9+/]{60,}={0,2}["'`]/, 'base64 longo literal (>=60) — candidato a chave/blob de credencial'],
+  [/-----BEGIN (?:RSA |EC |OPENSSH |DSA )?PRIVATE KEY-----/, 'chave privada PEM no código'],
+];
+function* walkSegredo(dir, exts) {
+  if (!existsSync(dir)) return;
+  for (const e of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, e.name);
+    if (e.isDirectory()) {
+      if (e.name === 'node_modules' || e.name.startsWith('.') || e.name === 'dist') continue;
+      yield* walkSegredo(p, exts);
+    } else if (exts.test(e.name) && !/\.(test|spec|d)\./.test(e.name)) {
+      yield p;
+    }
+  }
+}
+const segredoRaizes = [
+  [join(ROOT, 'src'), /\.(ts|tsx)$/],
+  [join(ROOT, 'scripts'), /\.(mjs|js|ts)$/],
+  [join(ROOT, 'e2e'), /\.(ts|tsx|js|mjs)$/],
+];
+let segredoVarridos = 0;
+for (const [raiz, exts] of segredoRaizes) {
+  for (const file of walkSegredo(raiz, exts)) {
+    const rel = relative(ROOT, file).split(sep).join('/');
+    if (SEGREDO_EXCECOES.has(rel)) continue;
+    segredoVarridos++;
+    const src = readFileSync(file, 'utf8');
+    for (const [re, motivo] of SEGREDO_PADROES) {
+      if (re.test(src)) fail(`possível segredo hardcoded em ${rel} — ${motivo}`);
+    }
+  }
+}
+if (segredoVarridos === 0) fail('nenhum arquivo varrido em src/, scripts/ e e2e/ — o gate de segredo ficou vazio');
+sectionClean(`nenhum segredo hardcoded em ${segredoVarridos} arquivos de src/, scripts/ e e2e/`);
 
 // ── Resultado ──────────────────────────────────────────────────────────────
 if (failures.length) {

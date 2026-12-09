@@ -60,10 +60,12 @@ jobs:
       SUPABASE_DB_URL: ${{ inputs.allow_pii == true && secrets.SUPABASE_DB_URL || secrets.SUPABASE_DB_URL_READONLY }}
       # O registro em audit_log é escrita: sempre pela credencial admin.
       # QA 147: SUPABASE_DB_URL só existe no environment Production, que tem
-      # revisor obrigatório — no escopo do repositório ele resolve vazio e o
-      # job morria em "SUPABASE_DB_URL ausente" antes de rodar a consulta. O
-      # registro em audit_log é gravado com `|| true` (linha ~137), logo vazio
-      # aqui só dispensa a trilha de auditoria, não o diagnóstico.
+      # revisor obrigatório — no escopo do repositório ele resolve vazio.
+      # QA-060: desde que o `|| true` saiu, o registro FALHA o run quando não
+      # consegue gravar — de propósito. Se este segredo estiver vazio e o
+      # environment Production não estiver configurado, o diagnóstico roda e o
+      # run termina vermelho por falta de trilha. Configure o environment antes
+      # de disparar, ou o rastro é a primeira coisa a consertar.
       AUDIT_DB_URL: ${{ secrets.SUPABASE_DB_URL || secrets.SUPABASE_DB_URL_READONLY }}
       CANONICAL_REF: frjbfeamybqsejlvmqbl
       CONFIRM_PROJECT_REF: ${{ inputs.confirm_project_ref }}
@@ -128,6 +130,10 @@ jobs:
 
       - name: Registrar execução no audit_log
         if: always()
+        # QA-060 / CI-26: sem `|| true`. Consulta em produção que pode não aparecer
+        # no rastro é pior que diagnóstico não entregue, então a falha do INSERT
+        # derruba o run de propósito — `if: always()` continua garantindo que o
+        # passo é tentado mesmo quando o diagnóstico falhou antes.
         # W28: registra hash da query (não a query em si) + metadados de rastreabilidade.
         # audit_log é a tabela de auditoria de negócio (trigger-based row audit) — não
         # tem detalhes/nivel/fonte, e 'acao' é restrito por CHECK a uma lista fechada.
@@ -139,7 +145,7 @@ jobs:
           RUN_ID: ${{ github.run_id }}
         run: |
           QUERY_HASH="$(sha256sum <<< "$DIAG_QUERY" | awk '{print $1}')"
-          psql "$AUDIT_DB_URL" -X -v ON_ERROR_STOP=1 -q <<SQL || true
+          psql "$AUDIT_DB_URL" -X -v ON_ERROR_STOP=1 -q <<SQL
           INSERT INTO audit_log(acao, tabela, registro_id, dados_novos)
           VALUES (
             'SYSTEM_ACTION',

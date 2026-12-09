@@ -510,6 +510,7 @@ jobs:
                       20261207130000_promo_eventos_kit.sql \
                       20261207130100_colaborador_eventos_e_leitura.sql \
                       20261207130200_calendario_feriado_eventos.sql \
+                      20261209125900_colaboradores_pii_access_no_servidor.sql \
                       20261209130000_rls_roles_public_para_authenticated.sql \
                       20261209141000_drop_indices_duplicados_complemento.sql \
                       20261209080000_folha_itens_bloquear_escrita_paga.sql \
@@ -540,8 +541,10 @@ jobs:
           # familia NAO usam CREATE/DROP INDEX CONCURRENTLY porque o Postgres o
           # recusa dentro do BEGIN/COMMIT que aplica este lote inteiro (uma unica
           # ocorrencia abortaria todas as migrations).
-          # Versao 20261206240000 fica reservada a colaboradores_pii_access_no_servidor
-          # (#1246); a migration de RLS role public usa 20261209130000 (#1247).
+          # Trilha de PII no servidor (#1246): 20261209125900_colaboradores_pii_access_no_servidor
+          # (rpc_colaboradores_rh VOLATILE, porque grava em pii_access_logs via
+          # record_pii_access; o sidecar confere provolatile = 'v'). A migration de RLS
+          # role public usa 20261209130000 (#1247). Existe UMA migration da trilha PII.
           # 09/12/2026: as 7 linhas acima fecham o lote. Medido no canonico
           # (max(version) em supabase_migrations.schema_migrations =
           # 20261126163000, 1.146 registros): o repo tem 43 migrations depois
