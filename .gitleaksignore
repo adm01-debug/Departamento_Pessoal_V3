@@ -85,7 +85,7 @@ c2cf142bda74c1131ba3ec97b78e470534706811:.github/workflows/e2e.yml:jwt:20
 ba190fa55db7c39ca0ce51677cfd0313176fb86a:.gitleaksignore:generic-api-key:19
 
 # .promo-tarefas.lock
-4317f5fbe432fdf4d882cd3f287871d797e01b4c:.promo-tarefas.lock:generic-api-key:10
+591d9171ac7da1e92c1df3b5ce855988cabd2eb6:.promo-tarefas.lock:generic-api-key:10
 
 # SECURITY_AUDIT_REPORT.md
 0698372db72195b04d36f64b704e1025e72abe99:SECURITY_AUDIT_REPORT.md:jwt:373
