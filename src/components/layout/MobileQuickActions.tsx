@@ -18,6 +18,7 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/useAuth';
+import { usePermissions } from '@/hooks/usePermissions';
 
 interface QuickAction {
   label: string;
@@ -27,6 +28,12 @@ interface QuickAction {
   gradient: string;
   /** Só admin/RH: RLS de `ferias` só permite INSERT com pode_gerir_rh. */
   somenteRh?: boolean;
+  /**
+   * Permissão da matriz `public.permissions` exigida pela ação — mesmo par
+   * `resource.action` que o `PermissionRoute` usa na rota equivalente.
+   * Fecha o atalho do mobile para quem a rota já negaria.
+   */
+  permissao?: string;
 }
 
 const actions: QuickAction[] = [
@@ -43,6 +50,8 @@ const actions: QuickAction[] = [
     gradient: 'from-primary/80 to-primary',
     path: '/folha/calcular',
     desc: 'Processamento mensal',
+    // A matriz concede `folha.create` só a admin; o cálculo grava folha.
+    permissao: 'folha.create',
   },
   {
     label: 'Registrar Ponto',
@@ -100,8 +109,18 @@ const actions: QuickAction[] = [
 export function MobileQuickActions({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const navigate = useNavigate();
   const { isAdmin, hasRole } = useAuth();
+  const { pode } = usePermissions();
   const podeSolicitarFerias = isAdmin || hasRole('rh');
-  const visibleActions = actions.filter((action) => !action.somenteRh || podeSolicitarFerias);
+  // Falha fechada: sem permissão resolvida (`pode` devolve false enquanto
+  // carrega), o atalho não aparece — nunca libera por omissão.
+  const visibleActions = actions.filter((action) => {
+    if (action.somenteRh && !podeSolicitarFerias) return false;
+    if (action.permissao) {
+      const [resource, acao] = action.permissao.split('.');
+      if (!isAdmin && !pode(resource, acao)) return false;
+    }
+    return true;
+  });
 
   const handleAction = (path: string) => {
     onOpenChange(false);
