@@ -8,7 +8,7 @@
     },
     "949feb2413d6458794dcd2491c4babbbce0c15c1": {
       "action": "actions/setup-node",
-      "version": "v7"
+      "version": "v7.1.0"
     },
     "cf430e030ddbb5b0abf93d22962f4752f3646cd9": {
       "action": "actions/upload-artifact",
