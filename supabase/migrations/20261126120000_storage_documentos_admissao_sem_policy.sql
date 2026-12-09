@@ -48,37 +48,3 @@ END $$;
 
 DROP POLICY IF EXISTS "pol_admissao_docs_insert_tenant_ou_temp" ON storage.objects;
 DROP POLICY IF EXISTS "pol_admissao_docs_select_tenant_ou_temp" ON storage.objects;
-
--- =============================================================================
--- Medido em 09/12/2026 (EX-66): "sem policy" nao era verdade num ambiente
--- reconstruido do zero.
---
--- O canonico tem ZERO policy citando `documentos-admissao` (pg_policies de
--- storage.objects lido ao vivo em 09/12/2026). O replay de TODAS as migrations
--- do repositorio num Postgres virgem deixava SEIS, nenhuma com escopo de
--- empresa, criadas antes da 20261117193000 e nunca derrubadas:
---
---   20260619150830: "Autenticados podem ver documentos de admissao"
---                   SELECT TO authenticated USING (bucket_id = 'documentos-admissao')
---   20260712214124: "Auth users upload admissao documents"
---                   INSERT TO authenticated WITH CHECK (bucket_id = 'documentos-admissao')
---   20260712214124: "Auth users delete admissao documents"
---                   DELETE TO authenticated USING (bucket_id = 'documentos-admissao')
---   20260719150000: "admissao_docs_select_authenticated" SELECT TO authenticated
---   20260719150000: "admissao_docs_delete_rh_admin"      DELETE TO authenticated
---   20260719150000: "admissao_docs_insert_public"        INSERT TO public  <-- aberta a anon
---
--- A ultima e a grave: `TO public` alcanca `anon`, logo um ambiente novo
--- (preview, restore, DR) nascia aceitando upload anonimo no cofre de
--- documento de candidato, o oposto do deny-by-default que esta migration
--- declara. Como o canonico nao tem nenhuma das seis, cada DROP e no-op lá --
--- o efeito e so sobre ambiente reconstruido.
---
--- Rollback: recriar as seis com os textos acima (fontes citadas linha a linha).
--- =============================================================================
-DROP POLICY IF EXISTS "Autenticados podem ver documentos de admissao" ON storage.objects;
-DROP POLICY IF EXISTS "Auth users upload admissao documents" ON storage.objects;
-DROP POLICY IF EXISTS "Auth users delete admissao documents" ON storage.objects;
-DROP POLICY IF EXISTS "admissao_docs_select_authenticated" ON storage.objects;
-DROP POLICY IF EXISTS "admissao_docs_delete_rh_admin" ON storage.objects;
-DROP POLICY IF EXISTS "admissao_docs_insert_public" ON storage.objects;
