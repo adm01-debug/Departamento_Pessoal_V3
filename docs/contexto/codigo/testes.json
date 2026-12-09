@@ -6381,11 +6381,11 @@
   {
    "arquivo": "src/hooks/__tests__/useLocalStorage.test.ts",
    "tipo": "unit",
-   "linhas": 34,
+   "linhas": 133,
    "testa": [
     "src/hooks/useLocalStorage.ts"
    ],
-   "casos": 2
+   "casos": 13
   },
   {
    "arquivo": "src/hooks/__tests__/useMediaQuery.test.ts",
