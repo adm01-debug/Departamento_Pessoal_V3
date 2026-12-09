@@ -95,6 +95,7 @@ export type Database = {
           },
         ]
       }
+
       admissao_tokens: {
         Row: {
           admissao_id: string
@@ -164,6 +165,7 @@ export type Database = {
           },
         ]
       }
+
       admissoes: {
         Row: {
           cargo: string
@@ -274,6 +276,7 @@ export type Database = {
           },
         ]
       }
+
       aej_geracoes: {
         Row: {
           colaboradores_sem_pis: number
@@ -330,6 +333,7 @@ export type Database = {
           },
         ]
       }
+
       afastamentos: {
         Row: {
           aprovado_em: string | null
@@ -478,6 +482,7 @@ export type Database = {
           },
         ]
       }
+
       afd_geracoes: {
         Row: {
           colaboradores_sem_pis: number | null
@@ -534,6 +539,7 @@ export type Database = {
           },
         ]
       }
+
       afdt_divergencias: {
         Row: {
           batida_id: string | null
@@ -597,6 +603,7 @@ export type Database = {
           },
         ]
       }
+
       afdt_importacoes: {
         Row: {
           cnpj_empregador: string | null
@@ -660,6 +667,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       afdt_registros_raw: {
         Row: {
           colaborador_id: string | null
@@ -716,6 +724,7 @@ export type Database = {
           },
         ]
       }
+
       ajustes_ponto: {
         Row: {
           aprovado_em: string | null
@@ -804,6 +813,7 @@ export type Database = {
           },
         ]
       }
+
       anotacoes_colaborador: {
         Row: {
           colaborador_id: string
@@ -869,6 +879,7 @@ export type Database = {
           },
         ]
       }
+
       asos: {
         Row: {
           agendamento_id: string | null
@@ -1015,6 +1026,7 @@ export type Database = {
           },
         ]
       }
+
       audit_log: {
         Row: {
           acao: string
@@ -1072,6 +1084,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       audit_log_unified: {
         Row: {
           action: string | null
@@ -1120,6 +1133,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       audit_log_unified_falhas: {
         Row: {
           dia: string
@@ -1144,6 +1158,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       audit_log_unified_archive: {
         Row: {
           action: string | null
@@ -1192,6 +1207,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       audit_logs: {
         Row: {
           action: string
@@ -1245,6 +1261,7 @@ export type Database = {
           },
         ]
       }
+
       auditoria: {
         Row: {
           acao: string
@@ -1290,6 +1307,41 @@ export type Database = {
         }
         Relationships: []
       }
+
+      auditoria_acesso_bancario: {
+        Row: {
+          action: string
+          campos: string[] | null
+          created_at: string | null
+          id: string
+          ip_address: string | null
+          record_id: string | null
+          table_name: string
+          user_id: string | null
+        }
+        Insert: {
+          action: string
+          campos?: string[] | null
+          created_at?: string | null
+          id?: string
+          ip_address?: string | null
+          record_id?: string | null
+          table_name: string
+          user_id?: string | null
+        }
+        Update: {
+          action?: string
+          campos?: string[] | null
+          created_at?: string | null
+          id?: string
+          ip_address?: string | null
+          record_id?: string | null
+          table_name?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+
       auditoria_contratual: {
         Row: {
           alterado_por: string | null
@@ -1349,6 +1401,7 @@ export type Database = {
           },
         ]
       }
+
       auditoria_logs: {
         Row: {
           acao: string
@@ -1402,6 +1455,7 @@ export type Database = {
           },
         ]
       }
+
       auth_gov_br_sessions: {
         Row: {
           access_token: string
@@ -1438,6 +1492,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       automacao_logs: {
         Row: {
           created_at: string | null
@@ -1468,6 +1523,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       backup_logs: {
         Row: {
           acao: string
@@ -1516,6 +1572,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       banco_horas: {
         Row: {
           colaborador_id: string
@@ -1611,6 +1668,7 @@ export type Database = {
           },
         ]
       }
+
       banco_horas_config: {
         Row: {
           acordo_tipo: string | null
@@ -1655,6 +1713,7 @@ export type Database = {
           },
         ]
       }
+
       batidas_ponto: {
         Row: {
           ajustado: boolean | null
@@ -1814,6 +1873,7 @@ export type Database = {
           },
         ]
       }
+
       beneficiarios_plano: {
         Row: {
           colaborador_id: string | null
@@ -1895,6 +1955,7 @@ export type Database = {
           },
         ]
       }
+
       beneficiarios_seguro: {
         Row: {
           colaborador_id: string | null
@@ -1967,6 +2028,7 @@ export type Database = {
           },
         ]
       }
+
       beneficio_arquivos: {
         Row: {
           beneficio_id: string | null
@@ -2015,6 +2077,7 @@ export type Database = {
           },
         ]
       }
+
       beneficio_movimentacoes: {
         Row: {
           beneficio_id: string | null
@@ -2084,6 +2147,7 @@ export type Database = {
           },
         ]
       }
+
       beneficio_regras_elegibilidade: {
         Row: {
           automatico: boolean | null
@@ -2149,6 +2213,7 @@ export type Database = {
           },
         ]
       }
+
       beneficio_utilizacao: {
         Row: {
           beneficio_colaborador_id: string | null
@@ -2190,6 +2255,7 @@ export type Database = {
           },
         ]
       }
+
       beneficios: {
         Row: {
           ativo: boolean | null
@@ -2310,6 +2376,7 @@ export type Database = {
           },
         ]
       }
+
       beneficios_colaborador: {
         Row: {
           ativo: boolean | null
@@ -2406,6 +2473,7 @@ export type Database = {
           },
         ]
       }
+
       beneficios_colaboradores: {
         Row: {
           ativo: boolean | null
@@ -2475,6 +2543,7 @@ export type Database = {
           },
         ]
       }
+
       bitrix24_config: {
         Row: {
           created_at: string | null
@@ -2535,6 +2604,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       bitrix24_sync_logs: {
         Row: {
           conflitos: number | null
@@ -2577,6 +2647,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       blocked_ips: {
         Row: {
           blocked_at: string | null
@@ -2613,6 +2684,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       campos_customizados: {
         Row: {
           ativo: boolean | null
@@ -2663,6 +2735,7 @@ export type Database = {
           },
         ]
       }
+
       canal_etica: {
         Row: {
           anonimo: boolean | null
@@ -2713,6 +2786,7 @@ export type Database = {
           },
         ]
       }
+
       candidatos: {
         Row: {
           cpf: string | null
@@ -2775,6 +2849,7 @@ export type Database = {
           },
         ]
       }
+
       candidaturas: {
         Row: {
           candidato_id: string
@@ -2854,6 +2929,7 @@ export type Database = {
           },
         ]
       }
+
       cargo_faixas_salariais: {
         Row: {
           cargo_id: string | null
@@ -2892,6 +2968,7 @@ export type Database = {
           },
         ]
       }
+
       cargos: {
         Row: {
           ativo: boolean | null
@@ -2955,6 +3032,7 @@ export type Database = {
           },
         ]
       }
+
       catalogo_cursos: {
         Row: {
           ativo: boolean | null
@@ -3008,6 +3086,7 @@ export type Database = {
           },
         ]
       }
+
       catalogo_infracoes: {
         Row: {
           artigo_clt_sugerido: string | null
@@ -3058,6 +3137,7 @@ export type Database = {
           },
         ]
       }
+
       categorias_trabalhador: {
         Row: {
           codigo_esocial: string | null
@@ -3079,6 +3159,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       cbo: {
         Row: {
           codigo: string
@@ -3097,6 +3178,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       cnae: {
         Row: {
           codigo: string
@@ -3115,6 +3197,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       centros_custo: {
         Row: {
           ativo: boolean | null
@@ -3156,6 +3239,7 @@ export type Database = {
           },
         ]
       }
+
       certificados_digitais: {
         Row: {
           arquivo_base64: string | null
@@ -3209,6 +3293,7 @@ export type Database = {
           },
         ]
       }
+
       ciclos_avaliacao: {
         Row: {
           created_at: string
@@ -3256,6 +3341,7 @@ export type Database = {
           },
         ]
       }
+
       cid10: {
         Row: {
           codigo: string
@@ -3277,6 +3363,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       ciencia_rate_limits: {
         Row: {
           created_at: string
@@ -3304,6 +3391,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       clinicas_partners: {
         Row: {
           aceita_convenio: boolean
@@ -3397,6 +3485,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       clinicas_partners_horarios: {
         Row: {
           ativo: boolean
@@ -3444,6 +3533,7 @@ export type Database = {
           },
         ]
       }
+
       clinicas_partners_servicos: {
         Row: {
           ativo: boolean
@@ -3485,6 +3575,7 @@ export type Database = {
           },
         ]
       }
+
       cnab_configuracoes: {
         Row: {
           agencia: string
@@ -3538,6 +3629,7 @@ export type Database = {
           },
         ]
       }
+
       cnab_itens: {
         Row: {
           agencia_favorecido: string | null
@@ -3641,6 +3733,7 @@ export type Database = {
           },
         ]
       }
+
       cnab_remessas: {
         Row: {
           arquivo_remessa: string | null
@@ -3707,6 +3800,7 @@ export type Database = {
           },
         ]
       }
+
       colaborador_beneficios: {
         Row: {
           beneficio_id: string
@@ -3764,6 +3858,7 @@ export type Database = {
           },
         ]
       }
+
       colaborador_lotacoes: {
         Row: {
           colaborador_id: string
@@ -3837,6 +3932,7 @@ export type Database = {
           },
         ]
       }
+
       colaboradores: {
         Row: {
           agencia: string | null
@@ -4413,6 +4509,7 @@ export type Database = {
           },
         ]
       }
+
       competencias_config: {
         Row: {
           ativo: boolean | null
@@ -4454,6 +4551,7 @@ export type Database = {
           },
         ]
       }
+
       competencias_matriz: {
         Row: {
           ativo: boolean | null
@@ -4498,6 +4596,7 @@ export type Database = {
           },
         ]
       }
+
       colaboradores_pin_origem: {
         Row: {
           colaborador_id: string
@@ -4530,6 +4629,7 @@ export type Database = {
         },
       ]
       }
+
       comunicados: {
         Row: {
           ativo: boolean | null
@@ -4580,6 +4680,7 @@ export type Database = {
           },
         ]
       }
+
       comunicados_leituras: {
         Row: {
           comunicado_id: string
@@ -4609,6 +4710,7 @@ export type Database = {
           },
         ]
       }
+
       condicoes_ingresso: {
         Row: {
           created_at: string | null
@@ -4627,6 +4729,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       config_afastamentos: {
         Row: {
           created_at: string
@@ -4666,6 +4769,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       config_alertas_indicadores: {
         Row: {
           created_at: string
@@ -4693,6 +4797,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       configuracoes: {
         Row: {
           chave: string
@@ -4723,6 +4828,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       configuracoes_alertas: {
         Row: {
           ativa: boolean | null
@@ -4747,6 +4853,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       configuracoes_esocial: {
         Row: {
           ambiente: string | null
@@ -4789,6 +4896,7 @@ export type Database = {
           },
         ]
       }
+
       configuracoes_intervalo: {
         Row: {
           ativo: boolean | null
@@ -4839,6 +4947,7 @@ export type Database = {
           },
         ]
       }
+
       configuracoes_ponto: {
         Row: {
           created_at: string | null
@@ -4886,6 +4995,7 @@ export type Database = {
           },
         ]
       }
+
       conformidade_ponto_logs: {
         Row: {
           batida_id: string | null
@@ -4941,6 +5051,7 @@ export type Database = {
           },
         ]
       }
+
       contabilidade_contatos: {
         Row: {
           ativo: boolean
@@ -4985,6 +5096,7 @@ export type Database = {
           },
         ]
       }
+
       contabilidade_mensagens: {
         Row: {
           anexos: Json
@@ -5039,6 +5151,7 @@ export type Database = {
           },
         ]
       }
+
       contabilidade_threads: {
         Row: {
           aberto_por: string | null
@@ -5099,6 +5212,7 @@ export type Database = {
           },
         ]
       }
+
       contas_bancarias: {
         Row: {
           agencia: string | null
@@ -5195,6 +5309,7 @@ export type Database = {
           },
         ]
       }
+
       contatos_emergencia: {
         Row: {
           celular: string | null
@@ -5273,6 +5388,7 @@ export type Database = {
           },
         ]
       }
+
       contrato_assinatura_tokens: {
         Row: {
           assinado_ip: unknown
@@ -5361,6 +5477,7 @@ export type Database = {
           },
         ]
       }
+
       contrato_templates: {
         Row: {
           ativo: boolean
@@ -5437,6 +5554,7 @@ export type Database = {
           },
         ]
       }
+
       contrato_token_eventos: {
         Row: {
           ator_id: string | null
@@ -5512,6 +5630,7 @@ export type Database = {
           },
         ]
       }
+
       contratos: {
         Row: {
           colaborador_id: string | null
@@ -5587,6 +5706,7 @@ export type Database = {
           },
         ]
       }
+
       contratos_gerados: {
         Row: {
           admissao_id: string | null
@@ -5723,6 +5843,7 @@ export type Database = {
           },
         ]
       }
+
       controle_acesso: {
         Row: {
           area: string | null
@@ -5807,6 +5928,7 @@ export type Database = {
           },
         ]
       }
+
       convenios: {
         Row: {
           ativo: boolean | null
@@ -5845,6 +5967,7 @@ export type Database = {
           },
         ]
       }
+
       convenios_colaboradores: {
         Row: {
           ativo: boolean | null
@@ -5911,6 +6034,7 @@ export type Database = {
           },
         ]
       }
+
       curriculos_arquivos: {
         Row: {
           candidato_id: string
@@ -5950,6 +6074,7 @@ export type Database = {
           },
         ]
       }
+
       dados_estagiario: {
         Row: {
           area_atuacao: string | null
@@ -6104,6 +6229,7 @@ export type Database = {
           },
         ]
       }
+
       dados_estrangeiro: {
         Row: {
           casado_brasileiro: boolean | null
@@ -6234,6 +6360,7 @@ export type Database = {
           },
         ]
       }
+
       dctfweb_declaracoes: {
         Row: {
           competencia: string
@@ -6284,6 +6411,7 @@ export type Database = {
           },
         ]
       }
+
       deficiencias: {
         Row: {
           cid: string | null
@@ -6352,6 +6480,7 @@ export type Database = {
           },
         ]
       }
+
       departamentos: {
         Row: {
           ativo: boolean | null
@@ -6434,6 +6563,7 @@ export type Database = {
           },
         ]
       }
+
       dependentes: {
         Row: {
           colaborador_id: string
@@ -6546,6 +6676,7 @@ export type Database = {
           },
         ]
       }
+
       dependentes_beneficios: {
         Row: {
           ativo: boolean | null
@@ -6591,6 +6722,7 @@ export type Database = {
           },
         ]
       }
+
       descricoes_logradouro: {
         Row: {
           created_at: string | null
@@ -6609,6 +6741,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       desligamentos: {
         Row: {
           assinado_colaborador: boolean | null
@@ -6815,6 +6948,7 @@ export type Database = {
           },
         ]
       }
+
       despesas: {
         Row: {
           aprovado_em: string | null
@@ -6924,6 +7058,7 @@ export type Database = {
           },
         ]
       }
+
       despesas_aprovacoes_log: {
         Row: {
           acao: string
@@ -6968,6 +7103,7 @@ export type Database = {
           },
         ]
       }
+
       documento_templates: {
         Row: {
           ativo: boolean | null
@@ -7018,6 +7154,7 @@ export type Database = {
           },
         ]
       }
+
       documentos: {
         Row: {
           colaborador_id: string | null
@@ -7104,6 +7241,7 @@ export type Database = {
           },
         ]
       }
+
       documentos_admissao: {
         Row: {
           admissao_id: string
@@ -7160,6 +7298,7 @@ export type Database = {
           },
         ]
       }
+
       documentos_afastamento: {
         Row: {
           afastamento_id: string
@@ -7210,6 +7349,7 @@ export type Database = {
           },
         ]
       }
+
       documentos_assinatura: {
         Row: {
           assinado_em: string | null
@@ -7303,6 +7443,7 @@ export type Database = {
           },
         ]
       }
+
       documentos_colaborador: {
         Row: {
           colaborador_id: string
@@ -7374,6 +7515,7 @@ export type Database = {
           },
         ]
       }
+
       documentos_historico: {
         Row: {
           alteracoes: string | null
@@ -7415,6 +7557,7 @@ export type Database = {
           },
         ]
       }
+
       documentos_pessoais_arquivos: {
         Row: {
           arquivo_nome: string | null
@@ -7498,6 +7641,263 @@ export type Database = {
           },
         ]
       }
+
+      dp_audit_config: {
+        Row: {
+          audit_ddl: boolean
+          audit_reads: boolean
+          audit_writes: boolean
+          configured_at: string
+          configured_by: string
+          enabled: boolean
+          id: string
+          notes: string | null
+          table_name: string
+        }
+        Insert: {
+          audit_ddl?: boolean
+          audit_reads?: boolean
+          audit_writes?: boolean
+          configured_at?: string
+          configured_by?: string
+          enabled?: boolean
+          id?: string
+          notes?: string | null
+          table_name: string
+        }
+        Update: {
+          audit_ddl?: boolean
+          audit_reads?: boolean
+          audit_writes?: boolean
+          configured_at?: string
+          configured_by?: string
+          enabled?: boolean
+          id?: string
+          notes?: string | null
+          table_name?: string
+        }
+        Relationships: []
+      }
+
+      dp_audit_log: {
+        Row: {
+          actor_role: string | null
+          actor_user_id: string | null
+          created_at: string
+          event: string
+          event_type: string
+          id: string
+          ip_address: unknown
+          payload: Json | null
+          request_id: string | null
+          session_id: string | null
+        }
+        Insert: {
+          actor_role?: string | null
+          actor_user_id?: string | null
+          created_at?: string
+          event: string
+          event_type?: string
+          id?: string
+          ip_address?: unknown
+          payload?: Json | null
+          request_id?: string | null
+          session_id?: string | null
+        }
+        Update: {
+          actor_role?: string | null
+          actor_user_id?: string | null
+          created_at?: string
+          event?: string
+          event_type?: string
+          id?: string
+          ip_address?: unknown
+          payload?: Json | null
+          request_id?: string | null
+          session_id?: string | null
+        }
+        Relationships: []
+      }
+
+      dp_backup_runbook: {
+        Row: {
+          created_at: string
+          id: string
+          is_destructive: boolean
+          step_command: string | null
+          step_notes: string | null
+          step_number: number
+          step_title: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_destructive?: boolean
+          step_command?: string | null
+          step_notes?: string | null
+          step_number: number
+          step_title: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_destructive?: boolean
+          step_command?: string | null
+          step_notes?: string | null
+          step_number?: number
+          step_title?: string
+        }
+        Relationships: []
+      }
+
+      dp_data_catalog: {
+        Row: {
+          column_name: string
+          created_at: string
+          data_subject: string
+          encrypted: boolean
+          id: string
+          legal_basis: string
+          lgpd_category: string
+          masking_rule: string | null
+          notes: string | null
+          retention_days: number | null
+          sensitivity: Database["public"]["Enums"]["dp_pii_sensitivity"]
+          table_name: string
+          updated_at: string
+        }
+        Insert: {
+          column_name: string
+          created_at?: string
+          data_subject?: string
+          encrypted?: boolean
+          id?: string
+          legal_basis: string
+          lgpd_category: string
+          masking_rule?: string | null
+          notes?: string | null
+          retention_days?: number | null
+          sensitivity: Database["public"]["Enums"]["dp_pii_sensitivity"]
+          table_name: string
+          updated_at?: string
+        }
+        Update: {
+          column_name?: string
+          created_at?: string
+          data_subject?: string
+          encrypted?: boolean
+          id?: string
+          legal_basis?: string
+          lgpd_category?: string
+          masking_rule?: string | null
+          notes?: string | null
+          retention_days?: number | null
+          sensitivity?: Database["public"]["Enums"]["dp_pii_sensitivity"]
+          table_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+
+      dp_environments: {
+        Row: {
+          ci_allowed: boolean
+          created_at: string
+          description: string | null
+          env_name: string
+          id: string
+          is_production: boolean
+          notes: string | null
+          rpo_minutes: number | null
+          rto_minutes: number | null
+          supabase_ref: string | null
+        }
+        Insert: {
+          ci_allowed?: boolean
+          created_at?: string
+          description?: string | null
+          env_name: string
+          id?: string
+          is_production?: boolean
+          notes?: string | null
+          rpo_minutes?: number | null
+          rto_minutes?: number | null
+          supabase_ref?: string | null
+        }
+        Update: {
+          ci_allowed?: boolean
+          created_at?: string
+          description?: string | null
+          env_name?: string
+          id?: string
+          is_production?: boolean
+          notes?: string | null
+          rpo_minutes?: number | null
+          rto_minutes?: number | null
+          supabase_ref?: string | null
+        }
+        Relationships: []
+      }
+
+      dp_mcp_config: {
+        Row: {
+          config_key: string
+          config_val: string
+          description: string | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          config_key: string
+          config_val: string
+          description?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Update: {
+          config_key?: string
+          config_val?: string
+          description?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+
+      dp_user_roles: {
+        Row: {
+          active: boolean
+          expires_at: string | null
+          granted_at: string
+          granted_by: string | null
+          id: string
+          notes: string | null
+          role: Database["public"]["Enums"]["dp_user_role"]
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          expires_at?: string | null
+          granted_at?: string
+          granted_by?: string | null
+          id?: string
+          notes?: string | null
+          role: Database["public"]["Enums"]["dp_user_role"]
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          expires_at?: string | null
+          granted_at?: string
+          granted_by?: string | null
+          id?: string
+          notes?: string | null
+          role?: Database["public"]["Enums"]["dp_user_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
+
       empresas: {
         Row: {
           aliquota_encargos_folha: number | null
@@ -7594,6 +7994,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       emprestimos_consignados: {
         Row: {
           colaborador_id: string
@@ -7681,6 +8082,7 @@ export type Database = {
           },
         ]
       }
+
       epis: {
         Row: {
           ativo: boolean | null
@@ -7743,6 +8145,7 @@ export type Database = {
           },
         ]
       }
+
       epis_entregas: {
         Row: {
           assinatura_url: string | null
@@ -7834,6 +8237,7 @@ export type Database = {
           },
         ]
       }
+
       epis_fichas: {
         Row: {
           assinada_em: string | null
@@ -7917,6 +8321,7 @@ export type Database = {
           },
         ]
       }
+
       epis_fichas_assinaturas: {
         Row: {
           assinado_em: string
@@ -7958,6 +8363,7 @@ export type Database = {
           },
         ]
       }
+
       epis_fichas_itens: {
         Row: {
           ca: string | null
@@ -8015,6 +8421,7 @@ export type Database = {
           },
         ]
       }
+
       escalas: {
         Row: {
           ativo: boolean | null
@@ -8068,6 +8475,7 @@ export type Database = {
           },
         ]
       }
+
       escalas_trabalho: {
         Row: {
           colaborador_id: string
@@ -8150,6 +8558,7 @@ export type Database = {
           },
         ]
       }
+
       esocial_eventos: {
         Row: {
           admissao_id: string | null
@@ -8249,6 +8658,7 @@ export type Database = {
           },
         ]
       }
+
       esocial_lotes: {
         Row: {
           ambiente: string | null
@@ -8293,6 +8703,7 @@ export type Database = {
           },
         ]
       }
+
       esocial_transmissao_logs: {
         Row: {
           created_at: string | null
@@ -8337,6 +8748,7 @@ export type Database = {
           },
         ]
       }
+
       etnias: {
         Row: {
           codigo_esocial: number | null
@@ -8358,6 +8770,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       eventos_variaveis: {
         Row: {
           colaborador_id: string
@@ -8471,6 +8884,7 @@ export type Database = {
           },
         ]
       }
+
       exames: {
         Row: {
           colaborador_id: string | null
@@ -8539,6 +8953,7 @@ export type Database = {
           },
         ]
       }
+
       exames_agendamentos: {
         Row: {
           aso_id: string | null
@@ -8601,6 +9016,7 @@ export type Database = {
           },
         ]
       }
+
       faltas: {
         Row: {
           aprovado_em: string | null
@@ -8731,6 +9147,7 @@ export type Database = {
           },
         ]
       }
+
       feedbacks_360: {
         Row: {
           avaliado_id: string | null
@@ -8856,6 +9273,7 @@ export type Database = {
           },
         ]
       }
+
       feedbacks_360_aprovacoes_gestor: {
         Row: {
           ciclo_id: string
@@ -8929,6 +9347,7 @@ export type Database = {
           },
         ]
       }
+
       feedbacks_360_consolidacoes: {
         Row: {
           atualizado_em: string
@@ -8977,6 +9396,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       feedbacks_360_operacoes: {
         Row: {
           criada_em: string
@@ -9015,6 +9435,7 @@ export type Database = {
           },
         ]
       }
+
       feedbacks_360_validacoes_potencial: {
         Row: {
           ciclo_id: string | null
@@ -9062,6 +9483,7 @@ export type Database = {
           },
         ]
       }
+
       faixas_inss: {
         Row: {
           aliquota: number
@@ -9083,6 +9505,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       faixas_irrf: {
         Row: {
           aliquota: number
@@ -9104,6 +9527,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       feriados: {
         Row: {
           cidade: string | null
@@ -9145,6 +9569,7 @@ export type Database = {
           },
         ]
       }
+
       ferias: {
         Row: {
           abono_pecuniario: boolean | null
@@ -9401,6 +9826,7 @@ export type Database = {
           },
         ]
       }
+
       ferias_aprovacoes: {
         Row: {
           aprovador_id: string | null
@@ -9473,6 +9899,7 @@ export type Database = {
           },
         ]
       }
+
       ferias_aprovacoes_log: {
         Row: {
           aprovador_id: string | null
@@ -9539,6 +9966,7 @@ export type Database = {
           },
         ]
       }
+
       ferias_arquivos: {
         Row: {
           arquivo_url: string | null
@@ -9605,6 +10033,7 @@ export type Database = {
           },
         ]
       }
+
       ferias_audit_log: {
         Row: {
           acao: string
@@ -9652,6 +10081,7 @@ export type Database = {
           },
         ]
       }
+
       ferias_coletivas: {
         Row: {
           aprovado_por: string | null
@@ -9726,6 +10156,7 @@ export type Database = {
           },
         ]
       }
+
       ferias_programacao: {
         Row: {
           ano: number
@@ -9879,6 +10310,7 @@ export type Database = {
           },
         ]
       }
+
       ferias_reconciliacao_logs: {
         Row: {
           corrigidas: number
@@ -9920,6 +10352,7 @@ export type Database = {
           },
         ]
       }
+
       ferias_solicitacoes: {
         Row: {
           abono_pecuniario: boolean | null
@@ -10004,6 +10437,7 @@ export type Database = {
           },
         ]
       }
+
       fgts_digital_logs: {
         Row: {
           acao: string
@@ -10042,6 +10476,7 @@ export type Database = {
           },
         ]
       }
+
       fila_notificacoes: {
         Row: {
           conteudo: string
@@ -10084,6 +10519,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       fila_processamento: {
         Row: {
           created_at: string | null
@@ -10144,6 +10580,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       folha_assinaturas: {
         Row: {
           assinante_id: string | null
@@ -10188,6 +10625,7 @@ export type Database = {
           },
         ]
       }
+
       folha_auditoria: {
         Row: {
           colaborador_id: string | null
@@ -10260,6 +10698,7 @@ export type Database = {
           },
         ]
       }
+
       folha_eventos_auditoria: {
         Row: {
           created_at: string | null
@@ -10295,6 +10734,7 @@ export type Database = {
           },
         ]
       }
+
       folha_itens: {
         Row: {
           colaborador_id: string
@@ -10379,6 +10819,7 @@ export type Database = {
           },
         ]
       }
+
       folha_lock_conflicts: {
         Row: {
           competencia: string | null
@@ -10412,6 +10853,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       folhas_pagamento: {
         Row: {
           alerta_calculo: Json | null
@@ -10507,6 +10949,7 @@ export type Database = {
           },
         ]
       }
+
       formacoes_academicas: {
         Row: {
           ano_conclusao: number | null
@@ -10572,6 +11015,7 @@ export type Database = {
           },
         ]
       }
+
       generos_documento: {
         Row: {
           codigo_esocial: string | null
@@ -10593,6 +11037,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       geo_allowed_countries: {
         Row: {
           added_by: string | null
@@ -10617,6 +11062,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       geo_blocked_attempts: {
         Row: {
           country_code: string | null
@@ -10644,6 +11090,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       geo_blocking_config: {
         Row: {
           block_unknown_countries: boolean | null
@@ -10671,6 +11118,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       govbr_auth_state: {
         Row: {
           created_at: string | null
@@ -10698,6 +11146,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       guias_fgts: {
         Row: {
           codigo_barras: string | null
@@ -10751,6 +11200,7 @@ export type Database = {
           },
         ]
       }
+
       guias_fgts_digital: {
         Row: {
           competencia: string
@@ -10799,6 +11249,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       guias_inss: {
         Row: {
           codigo_barras: string | null
@@ -10852,6 +11303,7 @@ export type Database = {
           },
         ]
       }
+
       health_checks: {
         Row: {
           created_at: string
@@ -10873,6 +11325,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       historico_alertas: {
         Row: {
           created_at: string
@@ -10903,6 +11356,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       historico_calculos_folha: {
         Row: {
           created_at: string | null
@@ -10945,6 +11399,7 @@ export type Database = {
           },
         ]
       }
+
       historico_cargo: {
         Row: {
           cargo_anterior: string | null
@@ -11016,6 +11471,7 @@ export type Database = {
           },
         ]
       }
+
       historico_contratos: {
         Row: {
           carga_horaria_semanal: number | null
@@ -11106,6 +11562,7 @@ export type Database = {
           },
         ]
       }
+
       historico_ferias: {
         Row: {
           created_at: string
@@ -11172,6 +11629,7 @@ export type Database = {
           },
         ]
       }
+
       historico_rescisoes: {
         Row: {
           aviso_trabalhado: boolean | null
@@ -11243,6 +11701,7 @@ export type Database = {
           },
         ]
       }
+
       historico_salarial: {
         Row: {
           ativo: boolean | null
@@ -11339,6 +11798,7 @@ export type Database = {
           },
         ]
       }
+
       holerite_distribuicoes: {
         Row: {
           canal: string
@@ -11393,6 +11853,7 @@ export type Database = {
           },
         ]
       }
+
       holerites: {
         Row: {
           assinado: boolean | null
@@ -11525,6 +11986,7 @@ export type Database = {
           },
         ]
       }
+
       homologacoes_rescisao: {
         Row: {
           created_at: string | null
@@ -11566,6 +12028,7 @@ export type Database = {
           },
         ]
       }
+
       ia_provisoes_alertas: {
         Row: {
           created_at: string | null
@@ -11604,6 +12067,7 @@ export type Database = {
           },
         ]
       }
+
       idempotency_keys: {
         Row: {
           completed_at: string | null
@@ -11649,6 +12113,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       identidades_genero: {
         Row: {
           created_at: string
@@ -11667,6 +12132,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       inscricoes_cursos: {
         Row: {
           certificado_url: string | null
@@ -11752,6 +12218,7 @@ export type Database = {
           },
         ]
       }
+
       integracao_logs: {
         Row: {
           created_at: string | null
@@ -11788,6 +12255,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       integracoes: {
         Row: {
           ativa: boolean | null
@@ -11824,6 +12292,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       ip_whitelist: {
         Row: {
           added_by: string | null
@@ -11848,6 +12317,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       itens_folha: {
         Row: {
           colaborador_id: string
@@ -11924,6 +12394,7 @@ export type Database = {
           },
         ]
       }
+
       jornadas: {
         Row: {
           ativa: boolean | null
@@ -11974,6 +12445,7 @@ export type Database = {
           },
         ]
       }
+
       jornadas_horarios: {
         Row: {
           created_at: string | null
@@ -12018,6 +12490,7 @@ export type Database = {
           },
         ]
       }
+
       lancamentos_contabeis: {
         Row: {
           conta_credito_id: string | null
@@ -12092,6 +12565,7 @@ export type Database = {
           },
         ]
       }
+
       lancamentos_folha: {
         Row: {
           automatico: boolean | null
@@ -12146,6 +12620,7 @@ export type Database = {
           },
         ]
       }
+
       lgpd_consentimentos: {
         Row: {
           aceito: boolean | null
@@ -12224,6 +12699,7 @@ export type Database = {
           },
         ]
       }
+
       lgpd_fila_limpeza: {
         Row: {
           created_at: string | null
@@ -12257,6 +12733,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       lgpd_politicas_retencao: {
         Row: {
           acao_final: string | null
@@ -12284,6 +12761,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       lgpd_retencao_logs: {
         Row: {
           ativo: boolean
@@ -12317,6 +12795,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       lgpd_solicitacoes: {
         Row: {
           colaborador_id: string | null
@@ -12398,6 +12877,7 @@ export type Database = {
           },
         ]
       }
+
       linhas_transporte: {
         Row: {
           created_at: string
@@ -12436,6 +12916,7 @@ export type Database = {
           },
         ]
       }
+
       locais_trabalho: {
         Row: {
           ativo: boolean | null
@@ -12495,6 +12976,7 @@ export type Database = {
           },
         ]
       }
+
       log_envio_relatorios: {
         Row: {
           agendamento_id: string
@@ -12527,6 +13009,7 @@ export type Database = {
           },
         ]
       }
+
       login_attempts: {
         Row: {
           created_at: string | null
@@ -12563,6 +13046,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       login_lockouts: {
         Row: {
           attempts: number
@@ -12599,6 +13083,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       login_rate_limits: {
         Row: {
           created_at: string
@@ -12632,6 +13117,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       logs_integracoes: {
         Row: {
           created_at: string
@@ -12670,6 +13156,7 @@ export type Database = {
           },
         ]
       }
+
       logs_sincronizacao: {
         Row: {
           created_at: string | null
@@ -12714,6 +13201,7 @@ export type Database = {
           },
         ]
       }
+
       logs_sistema: {
         Row: {
           contexto: Json | null
@@ -12750,6 +13238,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       lotacoes: {
         Row: {
           ativa: boolean | null
@@ -12822,6 +13311,7 @@ export type Database = {
           },
         ]
       }
+
       medidas_ciencia_tokens: {
         Row: {
           acao: string | null
@@ -12884,6 +13374,7 @@ export type Database = {
           },
         ]
       }
+
       medidas_disciplinares: {
         Row: {
           aplicado_por: string | null
@@ -13103,6 +13594,7 @@ export type Database = {
           },
         ]
       }
+
       medidas_disciplinares_anexos: {
         Row: {
           created_at: string | null
@@ -13150,6 +13642,7 @@ export type Database = {
           },
         ]
       }
+
       medidas_disciplinares_contestacao_anexos: {
         Row: {
           created_at: string
@@ -13197,6 +13690,7 @@ export type Database = {
           },
         ]
       }
+
       medidas_disciplinares_integracao: {
         Row: {
           colaborador_id: string
@@ -13288,6 +13782,7 @@ export type Database = {
           },
         ]
       }
+
       medidas_disciplinares_workflow_log: {
         Row: {
           acao: string
@@ -13332,6 +13827,7 @@ export type Database = {
           },
         ]
       }
+
       metas_okrs: {
         Row: {
           ciclo_id: string | null
@@ -13426,6 +13922,7 @@ export type Database = {
           },
         ]
       }
+
       metricas_processamento: {
         Row: {
           funcao_nome: string
@@ -13450,6 +13947,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       motivos_afastamento: {
         Row: {
           created_at: string | null
@@ -13471,6 +13969,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       nacionalidades: {
         Row: {
           codigo_esocial: string | null
@@ -13492,6 +13991,29 @@ export type Database = {
         }
         Relationships: []
       }
+
+      ninebox_permissoes_homologacao: {
+        Row: {
+          criado_em: string
+          expira_em: string
+          habilitado: boolean
+          user_id: string
+        }
+        Insert: {
+          criado_em?: string
+          expira_em: string
+          habilitado?: boolean
+          user_id: string
+        }
+        Update: {
+          criado_em?: string
+          expira_em?: string
+          habilitado?: boolean
+          user_id?: string
+        }
+        Relationships: []
+      }
+
       notificacoes: {
         Row: {
           created_at: string
@@ -13545,6 +14067,7 @@ export type Database = {
           },
         ]
       }
+
       notificacoes_admissao: {
         Row: {
           admissao_id: string
@@ -13589,6 +14112,7 @@ export type Database = {
           },
         ]
       }
+
       onboarding_colaborador: {
         Row: {
           colaborador_id: string
@@ -13674,6 +14198,7 @@ export type Database = {
           },
         ]
       }
+
       onboarding_documentos_obrigatorios: {
         Row: {
           created_at: string | null
@@ -13719,6 +14244,7 @@ export type Database = {
           },
         ]
       }
+
       onboarding_kits: {
         Row: {
           ativo: boolean | null
@@ -13746,6 +14272,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       onboarding_tarefas: {
         Row: {
           categoria: string
@@ -13822,6 +14349,7 @@ export type Database = {
           },
         ]
       }
+
       onboarding_template_tarefas: {
         Row: {
           categoria: string
@@ -13869,6 +14397,7 @@ export type Database = {
           },
         ]
       }
+
       onboarding_templates: {
         Row: {
           ativo: boolean | null
@@ -13910,6 +14439,7 @@ export type Database = {
           },
         ]
       }
+
       paises: {
         Row: {
           codigo_iso: string | null
@@ -13931,6 +14461,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       parametros_fiscais: {
         Row: {
           aliquota: number | null
@@ -13976,6 +14507,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       parametros_sistema: {
         Row: {
           created_at: string | null
@@ -14014,6 +14546,7 @@ export type Database = {
           },
         ]
       }
+
       password_history: {
         Row: {
           created_at: string | null
@@ -14035,6 +14568,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       password_policies: {
         Row: {
           created_at: string | null
@@ -14080,6 +14614,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       password_reset_config: {
         Row: {
           auto_expire_hours: number | null
@@ -14113,6 +14648,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       password_reset_requests: {
         Row: {
           created_at: string | null
@@ -14161,6 +14697,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       pcs_avaliacoes_cargo: {
         Row: {
           avaliado_em: string
@@ -14215,6 +14752,7 @@ export type Database = {
           },
         ]
       }
+
       pcs_fatores: {
         Row: {
           created_at: string
@@ -14259,6 +14797,7 @@ export type Database = {
           },
         ]
       }
+
       pcs_grades: {
         Row: {
           created_at: string
@@ -14309,6 +14848,7 @@ export type Database = {
           },
         ]
       }
+
       pcs_pesquisa_salarial: {
         Row: {
           amostra: number | null
@@ -14375,6 +14915,7 @@ export type Database = {
           },
         ]
       }
+
       pcs_planos: {
         Row: {
           amplitude_pct: number
@@ -14437,6 +14978,7 @@ export type Database = {
           },
         ]
       }
+
       pdi_plano_desenvolvimento: {
         Row: {
           acao_desenvolvimento: string | null
@@ -14515,6 +15057,7 @@ export type Database = {
           },
         ]
       }
+
       pdis: {
         Row: {
           acao: string | null
@@ -14596,6 +15139,7 @@ export type Database = {
           },
         ]
       }
+
       pendencias: {
         Row: {
           atualizado_at: string | null
@@ -14646,6 +15190,7 @@ export type Database = {
           },
         ]
       }
+
       pensoes: {
         Row: {
           agencia: string | null
@@ -14723,6 +15268,7 @@ export type Database = {
           },
         ]
       }
+
       periodos_aquisitivos: {
         Row: {
           colaborador_id: string
@@ -14803,6 +15349,7 @@ export type Database = {
           },
         ]
       }
+
       periodos_experiencia: {
         Row: {
           colaborador_id: string
@@ -14874,6 +15421,7 @@ export type Database = {
           },
         ]
       }
+
       periodos_ponto: {
         Row: {
           competencia: string
@@ -14910,6 +15458,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       permissao_perfis: {
         Row: {
           created_at: string | null
@@ -14948,6 +15497,7 @@ export type Database = {
           },
         ]
       }
+
       permissao_recursos: {
         Row: {
           created_at: string | null
@@ -14975,6 +15525,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       permissions: {
         Row: {
           action: string
@@ -15002,6 +15553,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       personnel_budget: {
         Row: {
           ano: number
@@ -15046,6 +15598,7 @@ export type Database = {
           },
         ]
       }
+
       pesquisas: {
         Row: {
           anonima: boolean | null
@@ -15099,6 +15652,7 @@ export type Database = {
           },
         ]
       }
+
       pesquisas_perguntas: {
         Row: {
           created_at: string | null
@@ -15140,6 +15694,7 @@ export type Database = {
           },
         ]
       }
+
       pesquisas_respostas: {
         Row: {
           colaborador_id: string | null
@@ -15213,6 +15768,47 @@ export type Database = {
           },
         ]
       }
+
+      pii_access_logs: {
+        Row: {
+          id: string
+          user_id: string
+          empresa_id: string
+          tabela: string
+          acao: string
+          registro_id: string | null
+          registro_count: number
+          ip: string | null
+          user_agent: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          empresa_id?: string
+          tabela?: string
+          acao?: string
+          registro_id?: string | null
+          registro_count?: number
+          ip?: string | null
+          user_agent?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          empresa_id?: string
+          tabela?: string
+          acao?: string
+          registro_id?: string | null
+          registro_count?: number
+          ip?: string | null
+          user_agent?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      },
+
       pix_itens: {
         Row: {
           chave_pix: string
@@ -15288,6 +15884,7 @@ export type Database = {
           },
         ]
       }
+
       pix_lotes: {
         Row: {
           created_at: string | null
@@ -15329,6 +15926,7 @@ export type Database = {
           },
         ]
       }
+
       plano_contas: {
         Row: {
           codigo: string
@@ -15370,6 +15968,7 @@ export type Database = {
           },
         ]
       }
+
       planos_saude: {
         Row: {
           abrangencia: string | null
@@ -15466,6 +16065,38 @@ export type Database = {
           },
         ]
       }
+
+      provisoes_competencia_tributaria: {
+        Row: {
+          empresa_id: string
+          competencia: string
+          encargos_aliquota_bps: number
+          regime_tributario: string | null
+          simples_anexo: string | null
+          registrado_em: string
+          registrado_por: string | null
+        }
+        Insert: {
+          empresa_id?: string
+          competencia?: string
+          encargos_aliquota_bps?: number
+          regime_tributario?: string | null
+          simples_anexo?: string | null
+          registrado_em?: string
+          registrado_por?: string | null
+        }
+        Update: {
+          empresa_id?: string
+          competencia?: string
+          encargos_aliquota_bps?: number
+          regime_tributario?: string | null
+          simples_anexo?: string | null
+          registrado_em?: string
+          registrado_por?: string | null
+        }
+        Relationships: []
+      },
+
       qa148_backfill_log: {
         Row: {
           aplicado_em: string
@@ -15490,6 +16121,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       ponto_ajustes: {
         Row: {
           anexo_url: string | null
@@ -15550,6 +16182,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       ponto_auditoria: {
         Row: {
           acao: string
@@ -15592,6 +16225,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       ponto_auditoria_fraude: {
         Row: {
           batida_id: string | null
@@ -15634,6 +16268,7 @@ export type Database = {
           },
         ]
       }
+
       ponto_espelhos_assinados: {
         Row: {
           arquivo_espelho_url: string | null
@@ -15651,6 +16286,7 @@ export type Database = {
           hash_assinatura_colaborador: string | null
           hash_assinatura_rh: string | null
           hash_sha256: string | null
+          revogado_em: string | null
           id: string
           periodo_fim: string
           periodo_inicio: string
@@ -15675,6 +16311,7 @@ export type Database = {
           hash_assinatura_colaborador?: string | null
           hash_assinatura_rh?: string | null
           hash_sha256?: string | null
+          revogado_em?: string | null
           id?: string
           periodo_fim: string
           periodo_inicio: string
@@ -15699,6 +16336,7 @@ export type Database = {
           hash_assinatura_colaborador?: string | null
           hash_assinatura_rh?: string | null
           hash_sha256?: string | null
+          revogado_em?: string | null
           id?: string
           periodo_fim?: string
           periodo_inicio?: string
@@ -15738,6 +16376,7 @@ export type Database = {
           },
         ]
       }
+
       ponto_espelhos_papel: {
         Row: {
           arquivo_path: string | null
@@ -15792,6 +16431,7 @@ export type Database = {
           },
         ]
       }
+
       ponto_espelhos_revogacoes: {
         Row: {
           espelho_id: string
@@ -15830,6 +16470,7 @@ export type Database = {
           },
         ]
       }
+
       ponto_regras_aprovacao: {
         Row: {
           created_at: string | null
@@ -15866,6 +16507,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       ponto_rep_dias: {
         Row: {
           abono: string | null
@@ -15951,6 +16593,7 @@ export type Database = {
           },
         ]
       }
+
       ponto_rep_dispositivos: {
         Row: {
           ativo: boolean
@@ -16010,6 +16653,7 @@ export type Database = {
           },
         ]
       }
+
       ponto_rep_funcionarios: {
         Row: {
           codigo: number
@@ -16101,6 +16745,7 @@ export type Database = {
           },
         ]
       }
+
       ponto_rep_horarios: {
         Row: {
           ajuste: boolean
@@ -16176,6 +16821,7 @@ export type Database = {
           },
         ]
       }
+
       ponto_rep_feriados: {
         Row: {
           codigo: number
@@ -16236,6 +16882,7 @@ export type Database = {
           },
         ]
       }
+
       ponto_rep_justificativas: {
         Row: {
           codigo: number
@@ -16290,6 +16937,7 @@ export type Database = {
           },
         ]
       }
+
       ponto_rep_lotes: {
         Row: {
           dias_alterados: number
@@ -16356,6 +17004,7 @@ export type Database = {
           },
         ]
       }
+
       ponto_seguranca_blacklist: {
         Row: {
           bloqueado_ate: string | null
@@ -16412,6 +17061,7 @@ export type Database = {
           },
         ]
       }
+
       portal_notificacoes_settings: {
         Row: {
           alertar_ferias: boolean | null
@@ -16442,6 +17092,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       premiacoes_alertas: {
         Row: {
           created_at: string | null
@@ -16472,6 +17123,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       premiacoes_auditoria: {
         Row: {
           acao: string
@@ -16508,6 +17160,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       premiacoes_campanhas: {
         Row: {
           comentarios_aprovacao: Json | null
@@ -16564,6 +17217,7 @@ export type Database = {
           },
         ]
       }
+
       premiacoes_cenarios_simulacao: {
         Row: {
           configuracoes: Json
@@ -16599,6 +17253,7 @@ export type Database = {
           },
         ]
       }
+
       premiacoes_pagamentos: {
         Row: {
           campanha_id: string
@@ -16708,6 +17363,7 @@ export type Database = {
           },
         ]
       }
+
       premiacoes_regras: {
         Row: {
           campanha_id: string
@@ -16756,6 +17412,7 @@ export type Database = {
           },
         ]
       }
+
       premiacoes_roi_cenarios: {
         Row: {
           configuracoes: Json
@@ -16786,6 +17443,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       profiles: {
         Row: {
           avatar_url: string | null
@@ -16849,6 +17507,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       promo_brindes: {
         Row: {
           categoria: string | null
@@ -16882,6 +17541,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       promocoes: {
         Row: {
           cargo_anterior_id: string | null
@@ -16961,6 +17621,7 @@ export type Database = {
           },
         ]
       }
+
       prorrogacoes_afastamento: {
         Row: {
           afastamento_id: string
@@ -17008,6 +17669,7 @@ export type Database = {
           },
         ]
       }
+
       provisao_auditoria: {
         Row: {
           created_at: string | null
@@ -17038,6 +17700,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       provisao_logs: {
         Row: {
           competencia: string
@@ -17083,6 +17746,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       provisoes_folha: {
         Row: {
           colaborador_id: string
@@ -17155,6 +17819,7 @@ export type Database = {
           },
         ]
       }
+
       provisoes_mensais: {
         Row: {
           colaborador_id: string
@@ -17243,6 +17908,7 @@ export type Database = {
           },
         ]
       }
+
       push_subscriptions: {
         Row: {
           active: boolean | null
@@ -17273,6 +17939,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       query_telemetry: {
         Row: {
           count_mode: string | null
@@ -17327,6 +17994,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       rate_limit_config: {
         Row: {
           block_duration_seconds: number
@@ -17360,6 +18028,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       rate_limit_logs: {
         Row: {
           blocked: boolean | null
@@ -17393,6 +18062,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       rate_limits: {
         Row: {
           created_at: string | null
@@ -17414,6 +18084,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       recargas_vale: {
         Row: {
           colaborador_id: string | null
@@ -17486,6 +18157,7 @@ export type Database = {
           },
         ]
       }
+
       recrutamento_agendamentos: {
         Row: {
           candidatura_id: string | null
@@ -17539,6 +18211,7 @@ export type Database = {
           },
         ]
       }
+
       recrutamento_anotacoes: {
         Row: {
           anotacao: string
@@ -17574,6 +18247,7 @@ export type Database = {
           },
         ]
       }
+
       recrutamento_entrevistas: {
         Row: {
           candidatura_id: string
@@ -17624,6 +18298,7 @@ export type Database = {
           },
         ]
       }
+
       recrutamento_testes: {
         Row: {
           candidatura_id: string
@@ -17674,6 +18349,7 @@ export type Database = {
           },
         ]
       }
+
       recibos_ferias: {
         Row: {
           ativo: boolean | null
@@ -17737,6 +18413,7 @@ export type Database = {
           },
         ]
       }
+
       registros_ponto: {
         Row: {
           aprovado: boolean | null
@@ -17920,6 +18597,7 @@ export type Database = {
           },
         ]
       }
+
       relacionamentos_contato_emergencia: {
         Row: {
           created_at: string | null
@@ -17938,6 +18616,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       relacionamentos_dependentes: {
         Row: {
           codigo_esocial: string | null
@@ -17962,6 +18641,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       report_dispatch_attempts: {
         Row: {
           accepted_at: string | null
@@ -18030,6 +18710,7 @@ export type Database = {
           },
         ]
       }
+
       relatorios_agendados: {
         Row: {
           ativo: boolean | null
@@ -18104,6 +18785,7 @@ export type Database = {
           },
         ]
       }
+
       role_permissions: {
         Row: {
           created_at: string
@@ -18128,6 +18810,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       rubricas_folha: {
         Row: {
           ativo: boolean | null
@@ -18190,6 +18873,7 @@ export type Database = {
           },
         ]
       }
+
       saved_filters: {
         Row: {
           created_at: string
@@ -18223,6 +18907,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       sec_policy_regressions: {
         Row: {
           cmd: string | null
@@ -18253,6 +18938,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       sec_seal_events: {
         Row: {
           ator: string | null
@@ -18283,6 +18969,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       security_alerts: {
         Row: {
           created_at: string | null
@@ -18322,6 +19009,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       sefip_arquivos: {
         Row: {
           competencia: string
@@ -18372,6 +19060,7 @@ export type Database = {
           },
         ]
       }
+
       seguros_colaboradores: {
         Row: {
           colaborador_id: string | null
@@ -18435,6 +19124,7 @@ export type Database = {
           },
         ]
       }
+
       seguros_vida: {
         Row: {
           apolice_numero: string | null
@@ -18525,6 +19215,7 @@ export type Database = {
           },
         ]
       }
+
       simulacoes_fiscais: {
         Row: {
           configuracao: Json
@@ -18566,6 +19257,7 @@ export type Database = {
           },
         ]
       }
+
       sindicatos: {
         Row: {
           cnpj: string | null
@@ -18599,6 +19291,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       sinistros_seguro: {
         Row: {
           colaborador_id: string | null
@@ -18668,6 +19361,7 @@ export type Database = {
           },
         ]
       }
+
       solicitacoes_ajuste_ponto: {
         Row: {
           analisado_por: string | null
@@ -18771,6 +19465,7 @@ export type Database = {
           },
         ]
       }
+
       solicitacoes_hora_extra: {
         Row: {
           aprovado_em: string | null
@@ -18855,6 +19550,7 @@ export type Database = {
           },
         ]
       }
+
       sst_cat: {
         Row: {
           agente_causador: string | null
@@ -19031,6 +19727,7 @@ export type Database = {
           },
         ]
       }
+
       sst_cat_anexos: {
         Row: {
           cat_id: string
@@ -19072,6 +19769,7 @@ export type Database = {
           },
         ]
       }
+
       sst_cat_testemunhas: {
         Row: {
           cat_id: string
@@ -19113,6 +19811,7 @@ export type Database = {
           },
         ]
       }
+
       sst_exposicao_riscos: {
         Row: {
           agente_nocivo_codigo: string | null
@@ -19184,6 +19883,7 @@ export type Database = {
           },
         ]
       }
+
       sst_extintores: {
         Row: {
           capacidade_kg: number
@@ -19277,6 +19977,7 @@ export type Database = {
           },
         ]
       }
+
       sst_extintores_inspecoes: {
         Row: {
           acesso_desobstruido: boolean
@@ -19361,6 +20062,7 @@ export type Database = {
           },
         ]
       }
+
       sst_incidentes: {
         Row: {
           colaborador_id: string | null
@@ -19438,6 +20140,7 @@ export type Database = {
           },
         ]
       }
+
       sst_ltcat_laudos: {
         Row: {
           agentes_nocivos: Json
@@ -19510,6 +20213,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       sst_ordens_servico: {
         Row: {
           arquivo_path: string | null
@@ -19624,6 +20328,7 @@ export type Database = {
           },
         ]
       }
+
       sst_programas: {
         Row: {
           arquivo_url: string | null
@@ -19681,6 +20386,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       sst_regimento_assinaturas: {
         Row: {
           assinado_em: string
@@ -19763,6 +20469,7 @@ export type Database = {
           },
         ]
       }
+
       sst_regimento_documentos: {
         Row: {
           conteudo_html: string
@@ -19819,6 +20526,7 @@ export type Database = {
           },
         ]
       }
+
       sst_regimento_interno: {
         Row: {
           artigo_clt_base: string | null
@@ -19849,6 +20557,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       sst_riscos_ambientais: {
         Row: {
           agente: string
@@ -19893,6 +20602,7 @@ export type Database = {
           },
         ]
       }
+
       tarefas_onboarding: {
         Row: {
           admissao_id: string | null
@@ -19937,6 +20647,7 @@ export type Database = {
           },
         ]
       }
+
       taxas_cambio: {
         Row: {
           created_at: string | null
@@ -19964,6 +20675,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       tempos_residencia: {
         Row: {
           created_at: string | null
@@ -19982,6 +20694,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       times: {
         Row: {
           ativo: boolean | null
@@ -20061,6 +20774,7 @@ export type Database = {
           },
         ]
       }
+
       times_brindes: {
         Row: {
           brinde_id: string
@@ -20100,6 +20814,7 @@ export type Database = {
           },
         ]
       }
+
       tipos_admissao: {
         Row: {
           codigo_esocial: number | null
@@ -20121,6 +20836,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       tipos_aviso_previo: {
         Row: {
           created_at: string | null
@@ -20139,6 +20855,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       tipos_beneficio: {
         Row: {
           ativo: boolean | null
@@ -20178,6 +20895,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       tipos_deficiencia: {
         Row: {
           created_at: string | null
@@ -20196,6 +20914,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       tipos_desligamento: {
         Row: {
           codigo_esocial: string | null
@@ -20217,6 +20936,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       tipos_estabilidade: {
         Row: {
           created_at: string
@@ -20241,6 +20961,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       tipos_pagamento: {
         Row: {
           created_at: string | null
@@ -20259,6 +20980,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       tipos_salario: {
         Row: {
           codigo_esocial: string | null
@@ -20280,6 +21002,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       tipos_visto: {
         Row: {
           created_at: string | null
@@ -20298,6 +21021,92 @@ export type Database = {
         }
         Relationships: []
       }
+
+      training_images: {
+        Row: {
+          id: string
+          empresa_id: string
+          content_type: string
+          content_id: string
+          source_content_id: string | null
+          storage_path: string
+          content_hash: string | null
+          status: string
+          provider: string
+          model: string | null
+          attempts: number
+          generations: number
+          failures: number
+          unknown_outcomes: number
+          last_attempt_at: string | null
+          operation_id: string | null
+          reconciled_at: string | null
+          reconciled_by: string | null
+          reconciliation_notes: string | null
+          last_error: string | null
+          prompt_version: string | null
+          requested_at: string
+          completed_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          empresa_id?: string
+          content_type?: string
+          content_id?: string
+          source_content_id?: string | null
+          storage_path?: string
+          content_hash?: string | null
+          status?: string
+          provider?: string
+          model?: string | null
+          attempts?: number
+          generations?: number
+          failures?: number
+          unknown_outcomes?: number
+          last_attempt_at?: string | null
+          operation_id?: string | null
+          reconciled_at?: string | null
+          reconciled_by?: string | null
+          reconciliation_notes?: string | null
+          last_error?: string | null
+          prompt_version?: string | null
+          requested_at?: string
+          completed_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          content_type?: string
+          content_id?: string
+          source_content_id?: string | null
+          storage_path?: string
+          content_hash?: string | null
+          status?: string
+          provider?: string
+          model?: string | null
+          attempts?: number
+          generations?: number
+          failures?: number
+          unknown_outcomes?: number
+          last_attempt_at?: string | null
+          operation_id?: string | null
+          reconciled_at?: string | null
+          reconciled_by?: string | null
+          reconciliation_notes?: string | null
+          last_error?: string | null
+          prompt_version?: string | null
+          requested_at?: string
+          completed_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      },
+
       transferencias: {
         Row: {
           colaborador_id: string
@@ -20371,6 +21180,7 @@ export type Database = {
           },
         ]
       }
+
       treinamento_certificados: {
         Row: {
           arquivo_url: string | null
@@ -20450,6 +21260,7 @@ export type Database = {
           },
         ]
       }
+
       treinamento_feedback: {
         Row: {
           aplicabilidade_nota: number | null
@@ -20485,6 +21296,7 @@ export type Database = {
           },
         ]
       }
+
       treinamento_feedbacks: {
         Row: {
           comentario: string | null
@@ -20523,6 +21335,7 @@ export type Database = {
           },
         ]
       }
+
       treinamento_instancias: {
         Row: {
           capacidade_maxima: number | null
@@ -20598,6 +21411,7 @@ export type Database = {
           },
         ]
       }
+
       treinamento_participantes: {
         Row: {
           colaborador_id: string
@@ -20658,6 +21472,7 @@ export type Database = {
           },
         ]
       }
+
       treinamentos: {
         Row: {
           carga_horaria: number | null
@@ -20699,6 +21514,7 @@ export type Database = {
           },
         ]
       }
+
       triagem_notas: {
         Row: {
           candidatura_id: string
@@ -20741,6 +21557,7 @@ export type Database = {
           },
         ]
       }
+
       trilha_auditoria_ponto: {
         Row: {
           acao: string
@@ -20795,6 +21612,7 @@ export type Database = {
           },
         ]
       }
+
       trilhas_aprendizado: {
         Row: {
           ativo: boolean | null
@@ -20836,6 +21654,7 @@ export type Database = {
           },
         ]
       }
+
       trilhas_cursos: {
         Row: {
           curso_id: string
@@ -20875,6 +21694,7 @@ export type Database = {
           },
         ]
       }
+
       turnos: {
         Row: {
           ativo: boolean | null
@@ -20922,6 +21742,7 @@ export type Database = {
           },
         ]
       }
+
       user_empresas: {
         Row: {
           created_at: string
@@ -20954,6 +21775,7 @@ export type Database = {
           },
         ]
       }
+
       user_mfa: {
         Row: {
           backup_codes: string[] | null
@@ -20996,6 +21818,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       user_roles: {
         Row: {
           created_at: string
@@ -21020,6 +21843,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       user_sessions: {
         Row: {
           created_at: string | null
@@ -21062,6 +21886,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       vaga_entrevistas: {
         Row: {
           candidatura_id: string
@@ -21117,6 +21942,7 @@ export type Database = {
           },
         ]
       }
+
       vaga_etapas: {
         Row: {
           created_at: string | null
@@ -21162,6 +21988,7 @@ export type Database = {
           },
         ]
       }
+
       vagas: {
         Row: {
           beneficios_oferecidos: string | null
@@ -21236,6 +22063,7 @@ export type Database = {
           },
         ]
       }
+
       vales_alimentacao: {
         Row: {
           ativo: boolean | null
@@ -21317,6 +22145,7 @@ export type Database = {
           },
         ]
       }
+
       vales_transporte: {
         Row: {
           colaborador_id: string | null
@@ -21388,6 +22217,7 @@ export type Database = {
           },
         ]
       }
+
       valores_campos_customizados: {
         Row: {
           campo_customizado_id: string
@@ -21451,6 +22281,7 @@ export type Database = {
           },
         ]
       }
+
       verbas_rescisorias: {
         Row: {
           codigo: string | null
@@ -21508,6 +22339,7 @@ export type Database = {
           },
         ]
       }
+
       verification_tokens: {
         Row: {
           created_at: string | null
@@ -21538,6 +22370,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       versao_banco: {
         Row: {
           descricao: string | null
@@ -21559,6 +22392,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       vinculos: {
         Row: {
           categoria: string | null
@@ -21624,6 +22458,7 @@ export type Database = {
           },
         ]
       }
+
       webauthn_challenges: {
         Row: {
           challenge: string
@@ -21651,6 +22486,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       webauthn_credentials: {
         Row: {
           counter: number
@@ -21690,6 +22526,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       webhook_logs: {
         Row: {
           created_at: string
@@ -21749,6 +22586,7 @@ export type Database = {
           },
         ]
       }
+
       webhooks: {
         Row: {
           ativo: boolean | null
@@ -21817,6 +22655,7 @@ export type Database = {
           },
         ]
       }
+
       webhooks_config: {
         Row: {
           ativo: boolean | null
@@ -21864,6 +22703,7 @@ export type Database = {
           },
         ]
       }
+
       webhooks_logs: {
         Row: {
           created_at: string
@@ -21902,6 +22742,7 @@ export type Database = {
           },
         ]
       }
+
       whatsapp_config: {
         Row: {
           api_key: string | null
@@ -21955,6 +22796,7 @@ export type Database = {
           },
         ]
       }
+
       whatsapp_mensagens_logs: {
         Row: {
           colaborador_id: string | null
@@ -22030,6 +22872,7 @@ export type Database = {
           },
         ]
       }
+
       whatsapp_templates: {
         Row: {
           categoria: string | null
@@ -22060,6 +22903,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       workflows_config: {
         Row: {
           acao_tipo: string
@@ -22101,6 +22945,7 @@ export type Database = {
           },
         ]
       }
+
       workflows_definicoes: {
         Row: {
           ativo: boolean | null
@@ -22145,6 +22990,7 @@ export type Database = {
           },
         ]
       }
+
       workflows_etapas: {
         Row: {
           aprovador_id: string | null
@@ -22189,6 +23035,7 @@ export type Database = {
           },
         ]
       }
+
       workflows_execucoes: {
         Row: {
           created_at: string | null
@@ -22265,6 +23112,7 @@ export type Database = {
           },
         ]
       }
+
       workflows_historico: {
         Row: {
           acao: string
@@ -22312,6 +23160,84 @@ export type Database = {
       }
     }
     Views: {
+      dp_audit_log_colaborador: {
+        Row: {
+          actor_user_id: string | null
+          created_at: string | null
+          event: string | null
+          event_type: string | null
+          id: string | null
+          ip_address_masked: unknown
+          payload: Json | null
+        }
+        Relationships: []
+      }
+
+      dp_audit_log_rh: {
+        Row: {
+          actor_role: string | null
+          actor_user_id: string | null
+          created_at: string | null
+          event: string | null
+          event_type: string | null
+          id: string | null
+          ip_address_masked: string | null
+          payload: Json | null
+          request_id: string | null
+        }
+        Relationships: []
+      }
+
+      dp_data_catalog_public: {
+        Row: {
+          column_name: string | null
+          encrypted: boolean | null
+          legal_basis: string | null
+          lgpd_category: string | null
+          masking_rule: string | null
+          retention_days: number | null
+          sensitivity: string | null
+          table_name: string | null
+        }
+        Relationships: []
+      }
+
+      dp_mcp_config_safe: {
+        Row: {
+          config_key: string | null
+          config_val: string | null
+          description: string | null
+          sensivel: boolean | null
+          tamanho_valor: number | null
+          updated_at: string | null
+          valor_definido: boolean | null
+        }
+        Relationships: []
+      }
+
+      dp_security_advisors: {
+        Row: {
+          category: string | null
+          fix_sql: string | null
+          object_name: unknown
+          severity: string | null
+        }
+        Relationships: []
+      }
+
+      dp_slow_queries: {
+        Row: {
+          avg_ms: number | null
+          cache_hit_pct: number | null
+          calls: number | null
+          query_snippet: string | null
+          rows: number | null
+          stddev_ms: number | null
+          total_ms: number | null
+        }
+        Relationships: []
+      }
+
       v_colaboradores_pii_projetada: {
         Row: {
           agencia: string | null
@@ -22466,6 +23392,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       excecoes_ponto: {
         Row: {
           colaborador_id: string | null
@@ -22505,6 +23432,7 @@ export type Database = {
           },
         ]
       }
+
       mv_telemetry_dashboard: {
         Row: {
           avg_ms: number | null
@@ -22525,6 +23453,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       pontos_abertos: {
         Row: {
           colaborador_id: string | null
@@ -22575,6 +23504,7 @@ export type Database = {
           },
         ]
       }
+
       v_alertas_timeout: {
         Row: {
           funcao_nome: string | null
@@ -22584,6 +23514,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       v_audit_events_unified: {
         Row: {
           acao: string | null
@@ -22597,6 +23528,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       v_audit_legacy: {
         Row: {
           action: string | null
@@ -22645,6 +23577,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       v_audit_trail: {
         Row: {
           acao: string | null
@@ -22663,6 +23596,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       v_contrato_token_timeline: {
         Row: {
           ator_id: string | null
@@ -22715,6 +23649,7 @@ export type Database = {
           },
         ]
       }
+
       v_contratos_assinatura_kpi: {
         Row: {
           empresa_id: string | null
@@ -22735,6 +23670,7 @@ export type Database = {
           },
         ]
       }
+
       v_contratos_tokens_pendentes: {
         Row: {
           colaborador_id: string | null
@@ -22806,6 +23742,7 @@ export type Database = {
           },
         ]
       }
+
       v_contratos_vencendo: {
         Row: {
           admissao_id: string | null
@@ -22866,6 +23803,7 @@ export type Database = {
           },
         ]
       }
+
       v_ferias_adiant13_elegibilidade: {
         Row: {
           ano_exercicio: number | null
@@ -22935,6 +23873,7 @@ export type Database = {
           },
         ]
       }
+
       v_ferias_alerta_pagamento_d2: {
         Row: {
           colaborador_id: string | null
@@ -23007,6 +23946,7 @@ export type Database = {
           },
         ]
       }
+
       v_ferias_alertas_criticos: {
         Row: {
           aquisitivo_fim: string | null
@@ -23024,6 +23964,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       v_ferias_folha_reconciliacao: {
         Row: {
           colaborador_id: string | null
@@ -23077,6 +24018,7 @@ export type Database = {
           },
         ]
       }
+
       v_idempotency_metrics: {
         Row: {
           completed_24h: number | null
@@ -23091,6 +24033,21 @@ export type Database = {
         }
         Relationships: []
       }
+
+      v_pii_access_suspeitos: {
+        Row: {
+          acao: string | null
+          empresa_id: string | null
+          janela: string | null
+          tabela: string | null
+          total_eventos: number | null
+          total_registros: number | null
+          ultimo_evento: string | null
+          user_id: string | null
+        }
+        Relationships: []
+      }
+
       v_slow_queries_top50: {
         Row: {
           cache_hit_pct: number | null
@@ -23104,6 +24061,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       v_system_health: {
         Row: {
           audit_events_total: number | null
@@ -23116,6 +24074,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       v_telemetry_last_hour: {
         Row: {
           avg_ms: number | null
@@ -23129,6 +24088,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       v_telemetry_slow_queries: {
         Row: {
           created_at: string | null
@@ -23142,6 +24102,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       vw_alertas_compensacao: {
         Row: {
           colaborador_id: string | null
@@ -23188,6 +24149,7 @@ export type Database = {
           },
         ]
       }
+
       vw_alertas_rh: {
         Row: {
           created_at: string | null
@@ -23238,6 +24200,7 @@ export type Database = {
           },
         ]
       }
+
       vw_banco_horas_saldo: {
         Row: {
           colaborador_id: string | null
@@ -23284,6 +24247,7 @@ export type Database = {
           },
         ]
       }
+
       vw_batidas_dia: {
         Row: {
           ajustado: boolean | null
@@ -23340,6 +24304,7 @@ export type Database = {
           },
         ]
       }
+
       vw_batidas_resumo: {
         Row: {
           batidas: Json | null
@@ -23389,6 +24354,7 @@ export type Database = {
           },
         ]
       }
+
       vw_cadastro_incompleto: {
         Row: {
           campos_faltantes: string[] | null
@@ -23424,6 +24390,7 @@ export type Database = {
           },
         ]
       }
+
       vw_colaboradores_completo: {
         Row: {
           cargo_nome: string | null
@@ -23447,6 +24414,7 @@ export type Database = {
           },
         ]
       }
+
       vw_dashboard_time: {
         Row: {
           afastados: number | null
@@ -23464,6 +24432,7 @@ export type Database = {
           },
         ]
       }
+
       vw_espelho_ponto_mensal: {
         Row: {
           colaborador_id: string | null
@@ -23511,6 +24480,7 @@ export type Database = {
           },
         ]
       }
+
       vw_faltas_mensal: {
         Row: {
           dias_total: number | null
@@ -23531,6 +24501,7 @@ export type Database = {
           },
         ]
       }
+
       vw_ferias_resumo: {
         Row: {
           cargo: string | null
@@ -23584,6 +24555,7 @@ export type Database = {
           },
         ]
       }
+
       vw_folha_compliance: {
         Row: {
           acao: string | null
@@ -23656,6 +24628,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       vw_folha_ponto_mensal: {
         Row: {
           colaborador_id: string | null
@@ -23704,6 +24677,7 @@ export type Database = {
           },
         ]
       }
+
       vw_kpi_absenteismo: {
         Row: {
           dias_faltados: number | null
@@ -23721,6 +24695,7 @@ export type Database = {
           },
         ]
       }
+
       vw_kpi_beneficios_custo: {
         Row: {
           colaboradores_vinculados: number | null
@@ -23741,6 +24716,7 @@ export type Database = {
           },
         ]
       }
+
       vw_kpi_ponto_resumo: {
         Row: {
           colaborador_id: string | null
@@ -23789,6 +24765,7 @@ export type Database = {
           },
         ]
       }
+
       vw_kpi_turnover: {
         Row: {
           ativos_atual: number | null
@@ -23798,6 +24775,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       vw_matriz_nine_box: {
         Row: {
           avaliado_id: string | null
@@ -23845,6 +24823,7 @@ export type Database = {
           },
         ]
       }
+
       vw_metricas_fila: {
         Row: {
           falhas: number | null
@@ -23854,6 +24833,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       vw_passivo_trabalhista_consolidado: {
         Row: {
           colaborador_id: string | null
@@ -23868,6 +24848,7 @@ export type Database = {
         }
         Relationships: []
       }
+
       vw_saldo_compensacao_mensal: {
         Row: {
           colaborador_id: string | null
@@ -23919,6 +24900,30 @@ export type Database = {
       }
     }
     Functions: {
+      admin_list_pii_access: {
+        Args: {
+          _empresa_id: string
+          _de?: string
+          _ate?: string
+          _acao?: string
+          _tabela?: string
+          _user_id?: string
+          _limite?: number
+        }
+        Returns: {
+          acao: string
+          created_at: string
+          empresa_id: string
+          id: string
+          ip: string | null
+          registro_count: number
+          registro_id: string | null
+          tabela: string
+          user_agent: string | null
+          user_id: string
+        }[]
+      }
+
       rpc_colaboradores_rh: {
         Args: { _empresa_id: string }
         Returns: {
@@ -25756,6 +26761,22 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "gestor" | "rh" | "user" | "supervisor" | "coordenador"
+
+      dp_pii_sensitivity:
+        | "publico"
+        | "interno"
+        | "confidencial"
+        | "sensivel"
+        | "critico"
+
+      dp_user_role:
+        | "colaborador"
+        | "gestor"
+        | "rh"
+        | "auditoria"
+        | "admin"
+        | "dpo"
+
       escolaridade:
         | "fundamental_incompleto"
         | "fundamental_completo"
@@ -25766,6 +26787,7 @@ export type Database = {
         | "pos_graduacao"
         | "mestrado"
         | "doutorado"
+
       estado_civil:
         | "solteiro"
         | "casado"
@@ -25773,6 +26795,7 @@ export type Database = {
         | "viuvo"
         | "separado"
         | "uniao_estavel"
+
       etapa_admissao:
         | "solicitacao"
         | "documentos"
@@ -25784,6 +26807,7 @@ export type Database = {
         | "esocial"
         | "concluida"
         | "cancelada"
+
       programacao_ferias_status:
         | "rascunho"
         | "sugerido_gestor"
@@ -25792,20 +26816,26 @@ export type Database = {
         | "convertido"
         | "rejeitado"
         | "cancelado"
+
       regime_tributario:
         | "simples_nacional"
         | "lucro_presumido"
         | "lucro_real"
         | "mei"
+
       sexo: "masculino" | "feminino"
+
       status_afastamento: "ativo" | "encerrado" | "cancelado" | "prorrogado"
+
       status_colaborador:
         | "ativo"
         | "ferias"
         | "afastado"
         | "desligado"
         | "pendente"
+
       status_folha: "aberta" | "calculada" | "fechada" | "paga"
+
       tipo_afastamento:
         | "doenca"
         | "acidente_trabalho"
@@ -25819,7 +26849,9 @@ export type Database = {
         | "mandato_sindical"
         | "suspensao_disciplinar"
         | "outros"
+
       tipo_conta: "corrente" | "poupanca" | "salario"
+
       tipo_contrato:
         | "clt"
         | "pj"
@@ -25827,6 +26859,7 @@ export type Database = {
         | "temporario"
         | "intermitente"
         | "aprendiz"
+
       tipo_desligamento:
         | "sem_justa_causa"
         | "justa_causa"
@@ -25834,6 +26867,7 @@ export type Database = {
         | "acordo"
         | "fim_contrato"
         | "falecimento"
+
       tipo_evento_folha: "provento" | "desconto" | "informativo"
     }
     CompositeTypes: {
