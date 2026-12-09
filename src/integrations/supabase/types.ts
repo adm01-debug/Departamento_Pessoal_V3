@@ -15213,6 +15213,45 @@ export type Database = {
           },
         ]
       }
+      pii_access_logs: {
+        Row: {
+          id: string
+          user_id: string
+          empresa_id: string
+          tabela: string
+          acao: string
+          registro_id: string | null
+          registro_count: number
+          ip: string | null
+          user_agent: string | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id?: string
+          empresa_id?: string
+          tabela?: string
+          acao?: string
+          registro_id?: string | null
+          registro_count?: number
+          ip?: string | null
+          user_agent?: string | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          empresa_id?: string
+          tabela?: string
+          acao?: string
+          registro_id?: string | null
+          registro_count?: number
+          ip?: string | null
+          user_agent?: string | null
+          created_at?: string
+        }
+        Relationships: []
+      },
       pix_itens: {
         Row: {
           chave_pix: string
@@ -17086,6 +17125,36 @@ export type Database = {
         }
         Relationships: []
       }
+      provisoes_competencia_tributaria: {
+        Row: {
+          empresa_id: string
+          competencia: string
+          encargos_aliquota_bps: number
+          regime_tributario: string | null
+          simples_anexo: string | null
+          registrado_em: string
+          registrado_por: string | null
+        }
+        Insert: {
+          empresa_id?: string
+          competencia?: string
+          encargos_aliquota_bps?: number
+          regime_tributario?: string | null
+          simples_anexo?: string | null
+          registrado_em?: string
+          registrado_por?: string | null
+        }
+        Update: {
+          empresa_id?: string
+          competencia?: string
+          encargos_aliquota_bps?: number
+          regime_tributario?: string | null
+          simples_anexo?: string | null
+          registrado_em?: string
+          registrado_por?: string | null
+        }
+        Relationships: []
+      },
       provisoes_folha: {
         Row: {
           colaborador_id: string
@@ -20301,6 +20370,91 @@ export type Database = {
         }
         Relationships: []
       }
+      training_images: {
+        Row: {
+          id: string
+          empresa_id: string
+          content_type: string
+          content_id: string
+          source_content_id: string | null
+          storage_path: string
+          content_hash: string | null
+          status: string
+          provider: string
+          model: string | null
+          attempts: number
+          generations: number
+          failures: number
+          unknown_outcomes: number
+          last_attempt_at: string | null
+          operation_id: string | null
+          reconciled_at: string | null
+          reconciled_by: string | null
+          reconciliation_notes: string | null
+          last_error: string | null
+          prompt_version: string | null
+          requested_at: string
+          completed_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          empresa_id?: string
+          content_type?: string
+          content_id?: string
+          source_content_id?: string | null
+          storage_path?: string
+          content_hash?: string | null
+          status?: string
+          provider?: string
+          model?: string | null
+          attempts?: number
+          generations?: number
+          failures?: number
+          unknown_outcomes?: number
+          last_attempt_at?: string | null
+          operation_id?: string | null
+          reconciled_at?: string | null
+          reconciled_by?: string | null
+          reconciliation_notes?: string | null
+          last_error?: string | null
+          prompt_version?: string | null
+          requested_at?: string
+          completed_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          empresa_id?: string
+          content_type?: string
+          content_id?: string
+          source_content_id?: string | null
+          storage_path?: string
+          content_hash?: string | null
+          status?: string
+          provider?: string
+          model?: string | null
+          attempts?: number
+          generations?: number
+          failures?: number
+          unknown_outcomes?: number
+          last_attempt_at?: string | null
+          operation_id?: string | null
+          reconciled_at?: string | null
+          reconciled_by?: string | null
+          reconciliation_notes?: string | null
+          last_error?: string | null
+          prompt_version?: string | null
+          requested_at?: string
+          completed_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      },
+
       transferencias: {
         Row: {
           colaborador_id: string
