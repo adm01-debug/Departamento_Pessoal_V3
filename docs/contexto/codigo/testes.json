@@ -8080,12 +8080,12 @@
   {
    "arquivo": "src/services/__tests__/despesaService.test.ts",
    "tipo": "unit",
-   "linhas": 291,
+   "linhas": 306,
    "testa": [
     "src/integrations/supabase/client.ts",
     "src/services/despesaService.ts"
    ],
-   "casos": 31
+   "casos": 33
   },
   {
    "arquivo": "src/services/__tests__/documentoService.test.ts",

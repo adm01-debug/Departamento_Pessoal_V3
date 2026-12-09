@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(despesas): so despesa aprovada pode ser marcada como paga (etapa 157) (#1253)",
+   "docs(qa): progresso reflete as etapas ja concluidas na main (030, 031, 048, 247, 274, 313) (#1254)",
    "fix(beneficios): inativar com adesoes volta a avisar quantos colaboradores recebem (#1250)",
    "chore(docs): etapa 218 aponta para a PR #1249 (#1251)",
-   "fix(sessao): 401 no caminho de dados renova e cai no login com o formulario guardado (etapa 218) (#1249)",
-   "fix(ci): resumo das suites Edge respeita a condicao do job (#1236)",
-   "test(biometria): prova que ausencia de resultado nao vira reprovacao (etapa 208) (#1221)"
+   "fix(sessao): 401 no caminho de dados renova e cai no login com o formulario guardado (etapa 218) (#1249)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

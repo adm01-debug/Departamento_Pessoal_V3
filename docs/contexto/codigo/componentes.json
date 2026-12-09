@@ -11162,7 +11162,7 @@
     "DespesasPage"
    ],
    "export_default": "DespesasPage",
-   "linhas": 554,
+   "linhas": 561,
    "dominio": "pages",
    "hooks_locais": [
     "useEmpresas"

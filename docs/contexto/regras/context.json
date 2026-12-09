@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "e73610ad3f4424ce81bdd0a034dbb203009de91d",
+  "sha": "34cc17612ea87a3dbd569ad22bdb295b15986d28",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 06:47 UTC",
+  "generated_at": "2026-12-09 07:49 UTC",
   "files_total": 5046,
   "code_files": 4344,
-  "code_lines": 642043
+  "code_lines": 642073
  },
  "version": "1.3.2",
- "facts_hash": "37afdb4baa313cfd",
+ "facts_hash": "68f6445b9cd586b2",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -108746,7 +108746,7 @@
   {
    "module": "src/pages",
    "files": 173,
-   "lines": 58949,
+   "lines": 58956,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -109129,7 +109129,7 @@
   {
    "module": "src/services",
    "files": 236,
-   "lines": 49421,
+   "lines": 49444,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -125041,6 +125041,10 @@
    {
     "file": "src/services/despesaService.ts",
     "msg": "Nada foi integrado: a despesa não está mais aprovada ou você não tem permissão sobre ela."
+   },
+   {
+    "file": "src/services/despesaService.ts",
+    "msg": "Nada foi pago: a despesa não está mais aprovada (pode ter sido rejeitada ou já paga) ou você não tem permissão sobre ela."
    },
    {
     "file": "src/services/despesaService.ts",
@@ -174635,6 +174639,12 @@
     "kind": "filtra"
    },
    {
+    "file": "src/services/despesaService.ts",
+    "field": "status",
+    "value": "aprovado",
+    "kind": "filtra"
+   },
+   {
     "file": "src/services/dominioAlterdataService.ts",
     "field": "tipo",
     "value": "dominio",
@@ -220409,6 +220419,14 @@
    {
     "file": "src/services/__tests__/despesaService.test.ts",
     "name": "marcarPago: atualiza status para pago e retorna a linha"
+   },
+   {
+    "file": "src/services/__tests__/despesaService.test.ts",
+    "name": "marcarPago: restringe o UPDATE a despesa aprovada"
+   },
+   {
+    "file": "src/services/__tests__/despesaService.test.ts",
+    "name": "marcarPago: falha alto quando a despesa já não está aprovada (zero linhas)"
    },
    {
     "file": "src/services/__tests__/despesaService.test.ts",
@@ -347687,7 +347705,7 @@
   },
   "src/pages/DespesasPage.tsx": {
    "path": "src/pages/DespesasPage.tsx",
-   "lines": 554,
+   "lines": 561,
    "exports": [
     "function DespesasPage"
    ],
@@ -356180,7 +356198,7 @@
   },
   "src/services/despesaService.ts": {
    "path": "src/services/despesaService.ts",
-   "lines": 191,
+   "lines": 199,
    "exports": [
     "type DespesaStatus",
     "type DespesaTipo",
@@ -356258,6 +356276,7 @@
     "Folha não encontrada ou sem permissão",
     "Informe o motivo da rejeição (mínimo 3 caracteres).",
     "Nada foi integrado: a despesa não está mais aprovada ou você não tem permissão sobre ela.",
+    "Nada foi pago: a despesa não está mais aprovada (pode ter sido rejeitada ou já paga) ou você não tem permissão sobre ela.",
     "Nenhum registro de despesa foi retornado.",
     "empresaId é obrigatório para listar despesas (multi-tenant).",
     "empresa_id obrigatório para isolamento de tenant"
@@ -356286,6 +356305,11 @@
      "field": "status",
      "value": "integrado_folha",
      "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "aprovado",
+     "kind": "filtra"
     },
     {
      "field": "status",
@@ -360997,7 +361021,7 @@
   },
   "src/services/__tests__/despesaService.test.ts": {
    "path": "src/services/__tests__/despesaService.test.ts",
-   "lines": 291,
+   "lines": 306,
    "is_test": true,
    "rule_comments": [
     "reembolso) e depois exige que o UPDATE case com uma despesa aprovada.",
@@ -361014,6 +361038,8 @@
     "rejeitar: exige motivo com 3+ caracteres",
     "rejeitar: chama RPC rejeitar_despesa",
     "marcarPago: atualiza status para pago e retorna a linha",
+    "marcarPago: restringe o UPDATE a despesa aprovada",
+    "marcarPago: falha alto quando a despesa já não está aprovada (zero linhas)",
     "integrarFolha: grava folha_id quando a folha está aberta",
     "integrarFolha: recusa folha fechada",
     "integrarFolha: recusa folha de outra empresa (sem match na pré-checagem)",
@@ -386205,10 +386231,30 @@
   }
  },
  "git": {
-  "sha": "e73610ad3f4424ce81bdd0a034dbb203009de91d",
+  "sha": "34cc17612ea87a3dbd569ad22bdb295b15986d28",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "34cc176",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(despesas): so despesa aprovada pode ser marcada como paga (etapa 157) (#1253)",
+    "files": [
+     "src/pages/DespesasPage.tsx",
+     "src/services/__tests__/despesaService.test.ts",
+     "src/services/despesaService.ts"
+    ]
+   },
+   {
+    "sha": "2793a9f",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(qa): progresso reflete as etapas ja concluidas na main (030, 031, 048, 247, 274, 313) (#1254)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "e73610a",
     "date": "2026-12-09",
@@ -386579,52 +386625,20 @@
      "docs/qa/05-PROGRESSO.md",
      "src/tests/xss-guards.test.ts"
     ]
-   },
-   {
-    "sha": "4758fa0",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "chore(qa): piso de cobertura documentado com o número medido (etapa 285) (#1147)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "vitest.config.ts"
-    ]
-   },
-   {
-    "sha": "5a5d6c1",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "test(qa): mock do Supabase em modo strict recusa tabela e coluna inexistente (etapa 279) (#1146)",
-    "files": [
-     ".github/workflows/ci.yml",
-     "docs/qa/05-PROGRESSO.md",
-     "package.json",
-     "scripts/.weak-assertions-baseline.json",
-     "scripts/ratchet-weak-assertions.mjs",
-     "src/components/__tests__/CalculoFolhaWizard.test.tsx",
-     "src/components/__tests__/GerarPgrButton.test.tsx",
-     "src/hooks/__tests__/useContratoTemplates.test.ts",
-     "src/services/__tests__/departamentoService.strict.test.ts",
-     "src/test/supabaseMock.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    9
+    8
    ],
    [
     "package.json",
-    6
+    5
    ],
    [
     "package-lock.json",
     4
-   ],
-   [
-    ".github/workflows/ci.yml",
-    3
    ],
    [
     "scripts/automation.config.json",
@@ -386643,12 +386657,24 @@
     2
    ],
    [
+    ".github/workflows/ci.yml",
+    2
+   ],
+   [
     ".impeccable/hook.cache.json",
     2
    ],
    [
-    "src/services/__tests__/departamentoService.strict.test.ts",
-    2
+    "src/pages/DespesasPage.tsx",
+    1
+   ],
+   [
+    "src/services/__tests__/despesaService.test.ts",
+    1
+   ],
+   [
+    "src/services/despesaService.ts",
+    1
    ],
    [
     "src/integrations/supabase/__tests__/client.bridge401.test.ts",
@@ -386680,14 +386706,6 @@
    ],
    [
     "supabase/functions/OCR/authz.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/OCR/authz.ts",
-    1
-   ],
-   [
-    "supabase/functions/alertas-preditivos/index.ts",
     1
    ]
   ]

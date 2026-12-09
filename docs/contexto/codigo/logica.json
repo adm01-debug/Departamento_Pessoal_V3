@@ -3238,7 +3238,7 @@
     "despesaService"
    ],
    "export_default": null,
-   "linhas": 191,
+   "linhas": 199,
    "tabelas": [
     "despesas",
     "despesas_aprovacoes_log",

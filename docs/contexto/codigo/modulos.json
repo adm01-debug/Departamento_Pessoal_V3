@@ -10234,7 +10234,7 @@
    "modulo": "pages",
    "arquivos": 118,
    "testes": 0,
-   "linhas": 50921,
+   "linhas": 50928,
    "itens_menu": [
     "Admissões",
     "Afastamentos",
@@ -11697,7 +11697,7 @@
    "modulo": "services",
    "arquivos": 87,
    "testes": 0,
-   "linhas": 17848,
+   "linhas": 17856,
    "itens_menu": [],
    "telas": [],
    "rotas_http": [],

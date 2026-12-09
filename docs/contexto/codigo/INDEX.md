@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `e73610ad3f4424ce81bdd0a034dbb203009de91d` (2026-12-09T06:37:39Z).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `34cc17612ea87a3dbd569ad22bdb295b15986d28` (2026-12-09T04:42:22-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5030 |
 | arquivos_codigo | 2888 |
-| linhas_codigo | 558738 |
+| linhas_codigo | 558768 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -414,13 +414,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35052 nós · 79286 arestas · 3314 comunidades · grafo do commit `e73610ad`
-- comunidades maiores: lucide-react (598), react (509), ref_node_fs (499), 20260831_corrected_public.sql (492), vitest (487), canonical_schema.sql (480), useEmpresas (465), cn (458), @tanstack/react-query (451), client.ts (429), contract.ts (302), DetalhesAdmissaoDialog.tsx (237)
+- 35051 nós · 79285 arestas · 3255 comunidades · grafo do commit `34cc1761`
+- comunidades maiores: cn (751), @tanstack/react-query (652), button.tsx (555), 20260831_corrected_public.sql (492), ref_node_fs (480), canonical_schema.sql (480), vitest (456), entradaCard (317), react-router-dom (278), contract.ts (275), react (203), AuditoriaAdmissoesContent.tsx (195)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (44)
+- docs/qa/05-PROGRESSO.md (45)
 - .github/workflows/canonical-migrations.yml (28)
 - package.json (19)
 - package-lock.json (17)
@@ -689,6 +689,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-09 `34cc176` fix(despesas): so despesa aprovada pode ser marcada como paga (etapa 157) (#1253)
+- 2026-12-09 `2793a9f` docs(qa): progresso reflete as etapas ja concluidas na main (030, 031, 048, 247, 274, 313) (#1254)
 - 2026-12-09 `e73610a` fix(beneficios): inativar com adesoes volta a avisar quantos colaboradores recebem (#1250)
 - 2026-12-09 `7765b70` chore(docs): etapa 218 aponta para a PR #1249 (#1251)
 - 2026-12-09 `10f9b27` fix(sessao): 401 no caminho de dados renova e cai no login com o formulario guardado (etapa 218) (#1249)
@@ -702,8 +704,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-08 `1c4a879` feat(ponto): liga o ranking de assiduidade da equipe com dado real (#1196)
 - 2026-12-08 `03b3a72` fix(forms): anuncia o erro do FormSelect ao leitor de tela (#1195)
 - 2026-12-08 `5ba6671` fix(calcular-folha): grava itens por chunk e enxuga a resposta (etapa 241/ER-22) (#1194)
-- 2026-12-08 `aaa37d5` chore(deps): bump the minor-patch group across 1 directory with 10 updates (#1143)
-- 2026-12-08 `98deb1f` chore(deps-dev): bump vitest (#1142)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

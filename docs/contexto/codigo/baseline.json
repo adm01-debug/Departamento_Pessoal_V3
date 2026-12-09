@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "e73610ad3f4424ce81bdd0a034dbb203009de91d",
+  "commit": "34cc17612ea87a3dbd569ad22bdb295b15986d28",
   "branch": "main",
-  "data_commit": "2026-12-09T06:37:39Z",
+  "data_commit": "2026-12-09T04:42:22-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "34cc176",
+    "data": "2026-12-09",
+    "assunto": "fix(despesas): so despesa aprovada pode ser marcada como paga (etapa 157) (#1253)"
+   },
+   {
+    "sha": "2793a9f",
+    "data": "2026-12-09",
+    "assunto": "docs(qa): progresso reflete as etapas ja concluidas na main (030, 031, 048, 247, 274, 313) (#1254)"
+   },
    {
     "sha": "e73610a",
     "data": "2026-12-09",
@@ -121,27 +131,17 @@
     "sha": "a551d18",
     "data": "2026-12-08",
     "assunto": "fix(edge): derruba o import duplicado de escapeHtml e fecha o deno.lock dos testes (#1189)"
-   },
-   {
-    "sha": "8ef076f",
-    "data": "2026-12-08",
-    "assunto": "fix(deps): forcar unzipper>=0.12.5 para zerar as 2 vulns high do audit (#1191)"
-   },
-   {
-    "sha": "63fc068",
-    "data": "2026-12-07",
-    "assunto": "fix(a11y): liga rotulo e campo nas quatro areas da etapa 254 (#1174)"
    }
   ],
   "arquivos_mudados_7d": 1463,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 476
+    "mudancas": 475
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 159
+    "mudancas": 160
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -193,13 +193,13 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 44
+    "mudancas": 45
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 44
+    "mudancas": 45
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5030,
   "arquivos_codigo": 2888,
-  "linhas_codigo": 558738,
+  "linhas_codigo": 558768,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1328,7 +1328,7 @@
   },
   "src/pages": {
    "arquivos": 173,
-   "linhas": 58949
+   "linhas": 58956
   },
   "src/providers": {
    "arquivos": 6,
@@ -1340,7 +1340,7 @@
   },
   "src/services": {
    "arquivos": 236,
-   "linhas": 49421
+   "linhas": 49444
   },
   "src/setupTests.ts": {
    "arquivos": 1,
