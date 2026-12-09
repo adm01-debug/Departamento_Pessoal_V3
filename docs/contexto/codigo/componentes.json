@@ -5055,7 +5055,7 @@
     "WhatsAppConfigPanel"
    ],
    "export_default": null,
-   "linhas": 973,
+   "linhas": 978,
    "dominio": "components/integracoes",
    "hooks_locais": [
     "useAuth",
@@ -7768,7 +7768,7 @@
     "WebhooksLogsTab"
    ],
    "export_default": null,
-   "linhas": 832,
+   "linhas": 834,
    "dominio": "components/settings",
    "hooks_locais": [
     "useAuth",
@@ -7866,7 +7866,7 @@
     "SystemHealthTab"
    ],
    "export_default": null,
-   "linhas": 376,
+   "linhas": 380,
    "dominio": "components/settings",
    "hooks_locais": [
     "useEmpresaStore"

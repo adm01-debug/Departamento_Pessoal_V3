@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "6392e6e37ea2a327eeba4a992fcae0aa3f3444df",
+  "commit": "52b63528220ef50dc1808ae77a5625477cb9b67c",
   "branch": "main",
-  "data_commit": "2026-12-09T14:28:30-03:00",
+  "data_commit": "2026-12-09T14:36:46-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "52b6352",
+    "data": "2026-12-09",
+    "assunto": "fix(bitrix): sincronização exige empresa e nunca sincroniza tenant alheio (etapa 213) (#1309)"
+   },
+   {
+    "sha": "0da7527",
+    "data": "2026-12-09",
+    "assunto": "chore(docs): etapa 029 marcada com a evidência de produção (resgate #1231) (#1308)"
+   },
    {
     "sha": "6392e6e",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "03b3a72",
     "data": "2026-12-08",
     "assunto": "fix(forms): anuncia o erro do FormSelect ao leitor de tela (#1195)"
-   },
-   {
-    "sha": "5ba6671",
-    "data": "2026-12-08",
-    "assunto": "fix(calcular-folha): grava itens por chunk e enxuga a resposta (etapa 241/ER-22) (#1194)"
-   },
-   {
-    "sha": "aaa37d5",
-    "data": "2026-12-08",
-    "assunto": "chore(deps): bump the minor-patch group across 1 directory with 10 updates (#1143)"
    }
   ],
-  "arquivos_mudados_7d": 1473,
+  "arquivos_mudados_7d": 1474,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 159
+    "mudancas": 160
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -189,7 +189,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "pasta": "src/utils/__tests__",
@@ -199,11 +199,11 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 47
+    "mudancas": 48
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
-    "mudancas": 28
+    "mudancas": 27
    },
    {
     "arquivo": "package.json",
@@ -222,10 +222,6 @@
     "mudancas": 13
    },
    {
-    "arquivo": "scripts/canonical-invariants.sql",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/pages/PontoPage.tsx",
     "mudancas": 12
    },
@@ -238,11 +234,15 @@
     "mudancas": 11
    },
    {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
+    "arquivo": "scripts/canonical-invariants.sql",
+    "mudancas": 11
    },
    {
     "arquivo": "src/services/edgeFunctionsService.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5038,
   "arquivos_codigo": 2896,
-  "linhas_codigo": 559522,
+  "linhas_codigo": 559547,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1292,7 +1292,7 @@
   },
   "src/components": {
    "arquivos": 1300,
-   "linhas": 251102
+   "linhas": 251113
   },
   "src/constants": {
    "arquivos": 7,
@@ -1340,7 +1340,7 @@
   },
   "src/services": {
    "arquivos": 236,
-   "linhas": 49488
+   "linhas": 49493
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1372,7 +1372,7 @@
   },
   "supabase/functions": {
    "arquivos": 301,
-   "linhas": 37531
+   "linhas": 37540
   },
   "supabase/tests": {
    "arquivos": 3,

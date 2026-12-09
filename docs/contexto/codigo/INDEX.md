@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6392e6e37ea2a327eeba4a992fcae0aa3f3444df` (2026-12-09T14:28:30-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `52b63528220ef50dc1808ae77a5625477cb9b67c` (2026-12-09T14:36:46-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5038 |
 | arquivos_codigo | 2896 |
-| linhas_codigo | 559522 |
+| linhas_codigo | 559547 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -414,24 +414,24 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35077 nós · 79331 arestas · 3162 comunidades · grafo do commit `6392e6e3`
-- comunidades maiores: lucide-react (639), button.tsx (533), 20260831_corrected_public.sql (492), vitest (490), ref_node_fs (485), canonical_schema.sql (480), cn (457), @tanstack/react-query (448), useEmpresas (415), contract.ts (313), supabase (273), react (249)
+- 35077 nós · 79335 arestas · 3160 comunidades · grafo do commit `52b63528`
+- comunidades maiores: @tanstack/react-query (682), lucide-react (647), button.tsx (546), 20260831_corrected_public.sql (492), vitest (490), ref_node_fs (485), canonical_schema.sql (480), contract.ts (313), cn (274), supabase (273), RewardsSimulator.tsx (258), DetalhesAdmissaoDialog.tsx (241)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (47)
-- .github/workflows/canonical-migrations.yml (28)
+- docs/qa/05-PROGRESSO.md (48)
+- .github/workflows/canonical-migrations.yml (27)
 - package.json (19)
 - package-lock.json (17)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
 - src/integrations/supabase/types.ts (13)
-- scripts/canonical-invariants.sql (12)
 - src/pages/PontoPage.tsx (12)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
 - scripts/automation.config.json (11)
+- scripts/canonical-invariants.sql (11)
+- src/services/edgeFunctionsService.ts (11)
 - .github/workflows/ci.yml (10)
-- src/services/edgeFunctionsService.ts (10)
 - src/schemas/tableColumns.ts (9)
 - src/services/pontoOfflineService.ts (9)
 - src/components/ponto/PontoClockRegister.tsx (8)
@@ -689,6 +689,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-09 `52b6352` fix(bitrix): sincronização exige empresa e nunca sincroniza tenant alheio (etapa 213) (#1309)
+- 2026-12-09 `0da7527` chore(docs): etapa 029 marcada com a evidência de produção (resgate #1231) (#1308)
 - 2026-12-09 `6392e6e` fix(folha): motores respeitam os flags de incidência da rubrica (etapas 129-131) (#1307)
 - 2026-12-09 `7c6fd1d` fix(ingest-ponto-rep): vincula em catálogo paginado (etapa 243) (#1306)
 - 2026-12-09 `226d352` fix(holerite): documento lê o resultado gravado da folha em vez de recalcular (#1305)
@@ -702,8 +704,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `2793a9f` docs(qa): progresso reflete as etapas ja concluidas na main (030, 031, 048, 247, 274, 313) (#1254)
 - 2026-12-09 `e73610a` fix(beneficios): inativar com adesoes volta a avisar quantos colaboradores recebem (#1250)
 - 2026-12-09 `7765b70` chore(docs): etapa 218 aponta para a PR #1249 (#1251)
-- 2026-12-09 `10f9b27` fix(sessao): 401 no caminho de dados renova e cai no login com o formulario guardado (etapa 218) (#1249)
-- 2026-12-09 `6b0ea6e` fix(ci): resumo das suites Edge respeita a condicao do job (#1236)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

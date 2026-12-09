@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6392e6e37e` · branch `main` · 2026-12-09 17:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `52b6352822` · branch `main` · 2026-12-09 17:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -433,6 +433,7 @@
 | status | valor `encrypt_senha` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/upload-certificado/index.ts` |
 | status | valor `encrypt_arquivo` para `step` usado no código não existe em nenhum enum do banco/TS | `escreve:supabase/functions/upload-certificado/index.ts` |
 | coluna | coluna `metadata` usada no código não existe no schema de `colaboradores` |  |
+| coluna | coluna `empresa_id` usada no código não existe no schema de `bitrix24_config` |  |
 | rls | `config_afastamentos`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários | `src/services/tabelas/rhService.ts` |
 | rls | `config_alertas_indicadores`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/settings/InlineTabs.tsx` |
 | rls | `configuracoes`: front faz DELETE mas nenhuma política RLS permite DELETE → vai falhar/retornar vazio para usuários | `src/components/settings/ConfiguracoesGeraisTab.tsx` |
@@ -646,8 +647,7 @@
 | segurança | função `trg_audit_status_change` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `trg_contab_msg_bump_thread` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
 | segurança | função `trg_contrato_token_auditar` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| segurança | função `trg_detect_status_anomaly` é SECURITY DEFINER sem `set search_path` (risco de escalação) | `supabase/rebaseline/20260831_corrected_public.sql` |
-| … +47 linhas — lista completa em `context.json` | | |
+| … +48 linhas — lista completa em `context.json` | | |
 
 ## Lacunas — o que este contexto NÃO consegue responder (perguntas para o dono do negócio)
 

@@ -1,34 +1,35 @@
 # Graph Report - Departamento_Pessoal_V3  (2026-12-09)
 
 ## Corpus Check
-- 4930 files · ~5,652,065 words
+- 4930 files · ~5,652,351 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 42 file(s) not represented in the graph (top: (none) 17, .toml 5, .csv 5)
 
 ## Summary
-- 35077 nodes · 79331 edges · 3162 communities (1531 shown, 1631 thin omitted)
+- 35077 nodes · 79335 edges · 3160 communities (1529 shown, 1631 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 2921 edges (avg confidence: 0.93)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `6392e6e3`
+- Built from commit: `52b63528`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
+- @tanstack/react-query
 - lucide-react
 - button.tsx
 - 20260831_corrected_public.sql
 - vitest
 - ref_node_fs
 - canonical_schema.sql
-- cn
-- @tanstack/react-query
-- useEmpresas
 - contract.ts
+- cn
 - supabase
-- react
+- RewardsSimulator.tsx
 - DetalhesAdmissaoDialog.tsx
+- react
+- useAuth
 - validateTablePayload
 - supabase/types.ts
 - AvaliacaoPage.tsx
@@ -40,6 +41,7 @@
 - pontoOfflineService.ts
 - "public"."empresas"
 - edgeFunctionsService.ts
+- CalculadoraRescisaoPage.tsx
 - "public"."colaboradores"
 - Onda 4 — Funcionalidades incompletas
 - deepChain.ts
@@ -48,7 +50,6 @@
 - useGenericCrud
 - ref_https
 - Onda 1 — Segurança e risco de perda de dado
-- ColaboradoresPage.tsx
 - loggerService.ts
 - anon
 - auth.users
@@ -65,7 +66,6 @@
 - AdminRoute
 - entradaCard
 - turmasDerivacoes.ts
-- CalculadoraRescisaoPage.tsx
 - external-db-bridge/index.ts
 - colaboradoresMock.ts
 - snapshot.py
@@ -135,7 +135,6 @@
 - "public"."contratos_gerados"
 - "public"."contratos_gerados"
 - hooks/index.ts
-- HistoricoColaborador.tsx
 - certificadosDerivacoes.ts
 - workflow-status.ts
 - ocr.ts
@@ -191,6 +190,7 @@
 - JustificativasRelogioTab.test.tsx
 - 20260912140000_replay_backfill_canonical_routines.sql
 - tabelas.ts
+- SSTPage.tsx
 - onboardingJornadaService.ts
 - premiacoesComum.ts
 - canonical_storage_schema.sql
@@ -344,6 +344,7 @@
 - 20261017090000_ninebox_aprovacao_gestor.sql
 - desligamentosComum.ts
 - progressMotion.ts
+- PontoAcoesCabecalho.test.tsx
 - arquivosFiscaisService.ts
 - analyticsFunilAnimacao.ts
 - novaVagaRascunho.ts
@@ -374,7 +375,6 @@
 - issue-rotativa.unit.mjs
 - _tmp-roteiro-demo.mjs
 - highlight.tsx
-- PontoAcoesCabecalho.test.tsx
 - PontoUltimasBatidasCard.tsx
 - src/schemas/colaborador.ts
 - "public"."onboarding_colaborador"
@@ -434,7 +434,6 @@
 - 📋 Code Review Automatizado — Cline
 - 20260817000000_p4_071_indices_compostos_top20.sql
 - 2.1 Testes de Components (280 itens) - 280h
-- PcsEquidadeTab.tsx
 - LoginPage
 - ContasBancariasTab.test.tsx
 - Revisão de Implementação do Plano de 50 Etapas
@@ -1110,7 +1109,6 @@
 - _tmp-validar-interacao-auditoria.mjs
 - _tmp-validar-pagamentos-tab.mjs
 - AnimacaoNovaSolicitacao.test.tsx
-- GuiasTable.tsx
 - DesenvolvimentoResumoTab.test.tsx
 - masked-input.tsx
 - .then
@@ -2244,7 +2242,7 @@
 5. `@testing-library/react` - 581 edges
 6. `Button` - 446 edges
 7. `@tanstack/react-query` - 439 edges
-8. `useEmpresas()` - 423 edges
+8. `useEmpresas()` - 425 edges
 9. `safeErrorMessage()` - 375 edges
 10. `framer-motion` - 349 edges
 
@@ -2263,73 +2261,77 @@
 ## Import Cycles
 - None detected.
 
-## Communities (3162 total, 1631 thin omitted)
+## Communities (3160 total, 1631 thin omitted)
 
-### Community 0 - "lucide-react"
+### Community 0 - "@tanstack/react-query"
 Cohesion: 0.01
-Nodes (402): Não implementados, 5. Perdas reais encontradas nesta reauditoria, e o que foi feito, Cards de composição do Dashboard (uma tela só), 3.1 Sem perda (11 arquivos), Fase 0 — Simulação de cenários (matriz), class-variance-authority, date-fns, framer-motion (+394 more)
+Nodes (528): 3.7 Hooks com Queries sem Guarda (8 achados), 4.6 [MÉDIO] 3 páginas importadas em `App.tsx` sem nenhuma rota — órfãs com link de entrada, 1. Cobertura, 2. Tabela de funcionalidades, 4. Lacunas (o que não consegui verificar e por quê), Frontend — Páginas, lote 2/3 (`src/pages/`, arquivos D–M), 1. Cobertura, 2. Tabela de funcionalidades (+520 more)
 
-### Community 1 - "button.tsx"
+### Community 1 - "lucide-react"
+Cohesion: 0.01
+Nodes (408): Não implementados, 5. Perdas reais encontradas nesta reauditoria, e o que foi feito, Cards de composição do Dashboard (uma tela só), 3.1 Sem perda (11 arquivos), Fase 0 — Simulação de cenários (matriz), class-variance-authority, date-fns, framer-motion (+400 more)
+
+### Community 2 - "button.tsx"
 Cohesion: 0.03
-Nodes (337): @radix-ui/react-dialog, sonner, OVERLAY_CASCATA, SHELL_CASCATA, departamentos, MotionDialogHeader, OVERLAY_CASCATA, SHELL_CASCATA (+329 more)
+Nodes (344): @radix-ui/react-dialog, sonner, OVERLAY_CASCATA, SHELL_CASCATA, departamentos, MotionDialogHeader, OVERLAY_CASCATA, SHELL_CASCATA (+336 more)
 
-### Community 2 - "20260831_corrected_public.sql"
+### Community 3 - "20260831_corrected_public.sql"
 Cohesion: 0.01
 Nodes (299): "ajuste_ponto_status_transition", "audit_status_change", "ciclos_status_transition", "detect_status_anomaly", dp_audit_config_enabled_idx, dp_audit_log_2026_07_actor_user_id_idx, dp_audit_log_2026_07_created_at_idx, dp_audit_log_2026_07_event_idx (+291 more)
 
-### Community 3 - "vitest"
+### Community 4 - "vitest"
 Cohesion: 0.01
 Nodes (264): Etapa 179 — Remover os painéis duplicados mortos que convivem com a versão viva, react-helmet-async, @testing-library/react, vitest, LoginForm, CompetenciasTab(), COMUNICACAO, mocks (+256 more)
 
-### Community 4 - "ref_node_fs"
+### Community 5 - "ref_node_fs"
 Cohesion: 0.00
 Nodes (219): AUTH_FILE, ROTAS_CRITICAS, rotasAdmin, rotasProtegidas, ref_node_fs, @playwright/test, lines, missing (+211 more)
 
-### Community 5 - "canonical_schema.sql"
+### Community 6 - "canonical_schema.sql"
 Cohesion: 0.01
 Nodes (291): dp_audit_config_enabled_idx, dp_audit_log_2026_07_actor_user_id_idx, dp_audit_log_2026_07_created_at_idx, dp_audit_log_2026_07_event_idx, dp_audit_log_2026_07_event_type_idx, dp_audit_log_2026_07_ip_address_idx, dp_audit_log_2026_07_payload_idx, dp_audit_log_2026_07_request_id_idx (+283 more)
 
-### Community 6 - "cn"
-Cohesion: 0.01
-Nodes (341): Descartado nesta área, 9. Janelas — uma única coreografia (`CascadeDialogFrame`), @radix-ui/react-alert-dialog, AfastamentosPage, ContratosGeradosPage, HorasExtrasPage, PerfilPage, CandidatoAvatar() (+333 more)
-
-### Community 7 - "@tanstack/react-query"
-Cohesion: 0.01
-Nodes (329): 2.7 Itens do plano de 30/08 (EXECUCAO_PLANO_100) ainda abertos — pontos não cobertos por E-0xx de 10/09, AnimatedDossieTabs (abas animadas do dossiê), Colaboradores: diretório em tabela/grade com KPIs e chips, Hooks de Exportação, 2.2 Componentes de UI (`src/components`), @hookform/resolvers, react-hook-form, react-router-dom (+321 more)
-
-### Community 8 - "useEmpresas"
-Cohesion: 0.01
-Nodes (332): QA-167 — Convite e desativação na tela de Usuários, QA-181 — Dois sistemas de layout: fica o adotado; primitivos de `ui/` ficam (03/12/2026), 3.7 Hooks com Queries sem Guarda (8 achados), 4.6 [MÉDIO] 3 páginas importadas em `App.tsx` sem nenhuma rota — órfãs com link de entrada, 5. Lacunas — o que NÃO consegui verificar, 1. Cobertura, 2. Tabela de funcionalidades, 4. Lacunas (o que não consegui verificar e por quê) (+324 more)
-
-### Community 9 - "contract.ts"
+### Community 7 - "contract.ts"
 Cohesion: 0.02
 Nodes (189): RFC-4918, 057 — Contrato HTTP compartilhado pelas 68 edges, 1. Cobertura, RV-12 — P1: CORS e contratos de erro ainda não estão fechados, P2/P3 (E-072..E-100) — itens desta sessão, `IN-22` — Funções fiscais sem exigência de MFA, ao contrário das financeiras equivalentes, Etapa 037 — Consertar os três furos do freio de requisições (IP forjável, teto escolhido pelo cliente, fallback por isolate), Etapa 039 — Fechar os quatro pontos de endurecimento que sobraram nas Edge Functions (origem em GET, rate limit no upload de certificado, exceção contraditória do bridge, método livre no healthcheck) (+181 more)
 
-### Community 10 - "supabase"
+### Community 8 - "cn"
+Cohesion: 0.01
+Nodes (211): Descartado nesta área, ContratosGeradosPage, HorasExtrasPage, CandidatoAvatar(), EtapaBadge(), FiltroSelect(), InfoCandidato(), VisualizacaoToggle() (+203 more)
+
+### Community 9 - "supabase"
 Cohesion: 0.02
 Nodes (135): A-012 · [P1] · colaboradores — formulário omite `empresa_id` e viola o contrato do service, LGPD / workflows, Descartado nesta área, Etapa 169 — Fazer os seletores de cadastro pararem de oferecer departamento inativo, E50-23 · [P1] · colaboradores — passar `empresa_id` no formulário, ESCALA_EXISTENTE, TURNOS, FeriasFormProps (+127 more)
 
-### Community 11 - "react"
-Cohesion: 0.01
-Nodes (156): 2.10 Funcionalidades Fake/Placeholder, react, FeriasProgramacaoPage, formatDuration(), TelemetryStatsCards(), TelemetryStatsCardsProps, SignaturePad(), SignaturePadProps (+148 more)
-
-### Community 12 - "DetalhesAdmissaoDialog.tsx"
+### Community 10 - "RewardsSimulator.tsx"
 Cohesion: 0.02
-Nodes (191): Domínio 20/37 — Hooks e estado React (ESLint: 15 erros, 71 warnings), 6. Testes da muri — por que cada um entrou ou não, AdmissaoChecklist(), Documento, ArquivosAdmissaoLista(), ArquivosAdmissaoListaProps, EXTENSOES, formatarTamanho() (+183 more)
+Nodes (188): 9. Janelas — uma única coreografia (`CascadeDialogFrame`), @radix-ui/react-alert-dialog, AfastamentosPage, ColaboradoresPage, PerfilPage, AfastamentoDocumentManager(), AfastamentoForm(), AfastamentoItem (+180 more)
 
-### Community 13 - "validateTablePayload"
+### Community 11 - "DetalhesAdmissaoDialog.tsx"
+Cohesion: 0.02
+Nodes (188): Domínio 20/37 — Hooks e estado React (ESLint: 15 erros, 71 warnings), 6. Testes da muri — por que cada um entrou ou não, AdmissaoChecklist(), Documento, ArquivosAdmissaoLista(), ArquivosAdmissaoListaProps, EXTENSOES, formatarTamanho() (+180 more)
+
+### Community 12 - "react"
+Cohesion: 0.01
+Nodes (146): 2.10 Funcionalidades Fake/Placeholder, react, FeriasProgramacaoPage, formatDuration(), TelemetryStatsCards(), TelemetryStatsCardsProps, SignaturePad(), SignaturePadProps (+138 more)
+
+### Community 13 - "useAuth"
+Cohesion: 0.02
+Nodes (162): QA-167 — Convite e desativação na tela de Usuários, QA-181 — Dois sistemas de layout: fica o adotado; primitivos de `ui/` ficam (03/12/2026), 5. Lacunas — o que NÃO consegui verificar, 2. Tabela de funcionalidades (por domínio), 3. Achados graves, 2.7 Achados adicionais de fluxo/cadastros sem efeito (formato oficial), AGENDAMENTO — quem dispara as funções periódicas hoje, Funções desenhadas para rodar periodicamente (e o que as dispara hoje) (+154 more)
+
+### Community 14 - "validateTablePayload"
 Cohesion: 0.02
 Nodes (142): Diálogo de recontratação de colaborador, Descartado nesta área, G10 — Upload de documentos do colaborador para bucket privado, G11 — Kits de onboarding e jornada efetiva do colaborador, G13 — Consentimentos LGPD filtrados por colaborador, G14 — Multiplas lotacoes por colaborador (exige DDL — decisao do dono), G16 — Cascata de entrada dos cards (polimento visual), G2 — Testes do Nine-Box sobre codigo byte-identico (+134 more)
 
-### Community 14 - "supabase/types.ts"
+### Community 15 - "supabase/types.ts"
 Cohesion: 0.01
 Nodes (118): MÓDULO: Benefícios / Premiações, G12 — Permissoes por recurso/acao lidas da matriz do banco, G6 — Aba Turmas / Instâncias completa (agenda, calendário, criar turma) — ganho puro, sem nada a reenxertar, Camada 14/14 — Atores, papéis, permissões e jornadas (`inv-papeis-jornadas.md` §5), NovaAdmissaoDialogProps, AfastamentoFormProps, ChecklistProps, EpiCatalogoTableProps (+110 more)
 
-### Community 15 - "AvaliacaoPage.tsx"
+### Community 16 - "AvaliacaoPage.tsx"
 Cohesion: 0.03
 Nodes (154): G6 — Busca de colaborador por matricula/cargo/CPF formatado e dropdowns de filtro reais, 6.1 Roteiro de teste na vitrine (mocks), 6. Demonstração: as decisões ficam SALVAS LOCALMENTE (novo), 8.8 Integração aprovação → Nine-Box (correção de 19/10/2026), 3. Componentes que consomem cada fonte, 14.4 Fase E — integração local preparada (DESLIGADA por padrão) ✅, 14.5 Procedimento de ativação (após aprovação), 15. CONTROLES VISUAIS NECESSÁRIOS (PARA APROVAÇÃO — NADA IMPLEMENTADO) (+146 more)
 
-### Community 16 - "esocialService.ts"
+### Community 17 - "esocialService.ts"
 Cohesion: 0.02
 Nodes (127): 8.3 Código órfão (nenhum import), após a limpeza de 11/10, PARTE 1 — Tabela das 100 etapas (PLANO_100_ETAPAS_2026-09-10.md), MÓDULO: eSocial, dompurify, ESocialConfigTab(), ESocialConfigTabProps, {
   mockListarEventos,
@@ -2347,137 +2349,133 @@ Nodes (127): 8.3 Código órfão (nenhum import), após a limpeza de 11/10, PART
   mockHandleServerError,
 }, useESocial() (+119 more)
 
-### Community 17 - "ref_node_path"
+### Community 18 - "ref_node_path"
 Cohesion: 0.02
 Nodes (121): ref_node_assert, ref_node_child_process, ref_node_os, ref_node_path, ref_node_test, ref_node_url, fixture(), GERADOR (+113 more)
 
-### Community 18 - ""public"."colaboradores""
+### Community 19 - ""public"."colaboradores""
 Cohesion: 0.01
 Nodes (168): idx_ajustes_ponto_colaborador_id, idx_ajustes_ponto_registro_ponto_id, idx_anotacoes_col, idx_anotacoes_colaborador_colaborador_id, idx_banco_horas_colaborador_data, idx_banco_horas_colaborador_id, idx_banco_horas_empresa_id, idx_banco_horas_registro_ponto_id (+160 more)
 
-### Community 19 - "client.ts"
+### Community 20 - "client.ts"
 Cohesion: 0.01
 Nodes (100): Etapa 225 — Dar nome único aos canais realtime com nome fixo, @supabase/supabase-js, admin, missing, required, BACKUP_RUNS_LIMIT, from, rpc (+92 more)
 
-### Community 20 - ""public"."empresas""
+### Community 21 - ""public"."empresas""
 Cohesion: 0.01
 Nodes (157): idx_banco_horas_config_empresa_id, idx_campos_customizados_empresa_id, idx_canal_etica_empresa_id, idx_catalogo_infracoes_empresa, idx_centros_custo_empresa_id, idx_certificados_digitais_empresa_id, idx_cnab_configuracoes_empresa_id, idx_competencias_config_empresa_id (+149 more)
 
-### Community 21 - "pontoOfflineService.ts"
+### Community 22 - "pontoOfflineService.ts"
 Cohesion: 0.02
 Nodes (94): RFC-1321, QA-313 — Janela de retroatividade das batidas offline, 11. [BAIXO] `notificacoesService.notificarAjustePonto` nunca endereça o destinatário, Etapa 080 — Parar de perder batidas enfileiradas durante a sincronização do ponto offline, Etapa 082 — Preservar a fila de ponto quando a descriptografia falha, em vez de apagá-la em silêncio, Onda 2 — Fluxos principais quebrados · 49 etapas · 5C / 32A / 11M / 1B · 16 com aprovação do dono, PontoClockRegister(), fakeStream (+86 more)
 
-### Community 22 - ""public"."empresas""
+### Community 23 - ""public"."empresas""
 Cohesion: 0.01
 Nodes (156): idx_banco_horas_config_empresa_id, idx_campos_customizados_empresa_id, idx_canal_etica_empresa_id, idx_candidatos_empresa_id, idx_catalogo_infracoes_empresa, idx_centros_custo_empresa_id, idx_certificados_digitais_empresa_id, idx_cnab_configuracoes_empresa_id (+148 more)
 
-### Community 23 - "edgeFunctionsService.ts"
+### Community 24 - "edgeFunctionsService.ts"
 Cohesion: 0.02
 Nodes (106): QA-068 — Contrato de pagamento (`cnab-remessa` / `pix-lote`) no front (etapa 068), QA-069 — Remessa CNAB pela edge `cnab-remessa`, atrás de flag (etapa 069), QA-070 — Lote PIX pela edge `pix-lote` (criação e aprovação separadas), QA-162 — Registrar laudo de SST emitido fora do sistema na aba Programas, QA-163 — Selo das NRs derivado do dado da empresa, QA-164 — RPC `admin_remove_user_role` para retirar perfil de usuário, QA-165 — Remover perfil de acesso pela tela de Perfis de Usuário, 10 subetapas (+98 more)
 
-### Community 24 - ""public"."colaboradores""
+### Community 25 - "CalculadoraRescisaoPage.tsx"
+Cohesion: 0.02
+Nodes (108): 3.2 Resgatado nesta sessão (2 capacidades), 3. PR #546 (muri) — 17 arquivos que nunca chegaram à `main`, react-day-picker, SeverityFilter, TelemetryFilters(), TelemetryFiltersProps, TimeFilter, schema (+100 more)
+
+### Community 26 - ""public"."colaboradores""
 Cohesion: 0.02
 Nodes (152): colaboradores_user_id_empresa_uniq, colaboradores_user_id_idx, idx_ajustes_ponto_colaborador_id, idx_ajustes_ponto_registro_ponto_id, idx_anotacoes_col, idx_anotacoes_colaborador_colaborador_id, idx_banco_horas_colaborador_data, idx_banco_horas_colaborador_id (+144 more)
 
-### Community 25 - "Onda 4 — Funcionalidades incompletas"
+### Community 27 - "Onda 4 — Funcionalidades incompletas"
 Cohesion: 0.02
 Nodes (113): QA-032 / QA-033 — OCR resolve o dono do documento antes de assinar a URL, QA-180 — Dois módulos de tradução: fica o hook, sai a pasta `src/i18n` (03/12/2026), Branch e worktree, Fluxo Git — dicas de ferramenta (complemento à seção 7 do `AGENTS.md`), Listar PRs abertas tocando os mesmos arquivos (regra 3), Um commit atômico (regra 5), Anexo — Estado factual dos portões de qualidade (2026-07-18, neste sandbox), Auditoria Exaustiva — Falhas e Gaps (+105 more)
 
-### Community 26 - "deepChain.ts"
+### Community 28 - "deepChain.ts"
 Cohesion: 0.02
 Nodes (50): buildChains(), { mockFrom, mockToastSuccess, mockToastError }, buildListChain(), chain, { mockFrom, mockToastSuccess, mockToastError }, { mockListar }, usePontosAbertos(), LancamentoComContas (+42 more)
 
-### Community 27 - "feedbacksComum.ts"
+### Community 29 - "feedbacksComum.ts"
 Cohesion: 0.03
 Nodes (112): 10.6 O que reduz a gravidade, e foi medido, Como validar, Escala global do Design System (base rem + px→rem), Histórico, O que define a densidade do produto, O que isso significa para as áreas congeladas, Regras ao mexer em UI, 1. Código já implementado (o que existe e o que falta) (+104 more)
 
-### Community 28 - ""public"."update_updated_at_column""
+### Community 30 - ""public"."update_updated_at_column""
 Cohesion: 0.02
 Nodes (129): "set_candidatos_updated_at", "set_candidaturas_updated_at", "set_timestamp_beneficio_regras", "set_timestamp_cargo_faixas", "set_timestamp_documento_templates", "set_timestamp_documentos_assinatura", "set_timestamp_instancias", "set_timestamp_metas_okrs" (+121 more)
 
-### Community 29 - "useGenericCrud"
+### Community 31 - "useGenericCrud"
 Cohesion: 0.02
 Nodes (84): QA-160 — Cadastro, edição e exclusão de riscos ambientais na aba Riscos da SST, 3. Tabela de funcionalidades — páginas A–C (43 arquivos), 2. Tabela de funcionalidades, 4.1 Achados de integração (formato oficial; detalhes na matriz da Parte 4), MÉTRICAS, PARTE 3 — PÁGINAS (src/pages, 109 arquivos; só as NÃO completas), PARTE 4 — INTEGRAÇÕES VISTAS PELO FRONT (real / simulado / parcial), 10 subetapas (+76 more)
 
-### Community 30 - "ref_https"
+### Community 32 - "ref_https"
 Cohesion: 0.02
 Nodes (62): ref_https, ADIANTAMENTO_PCT_TETO, calcularLimiteCentavos(), resolverPctMax(), ALERT_EMAIL_UNAVAILABLE_MESSAGE, alertDeliveryHttpStatus(), AlertEmailDeliveryStatus, LockoutState (+54 more)
 
-### Community 31 - "Onda 1 — Segurança e risco de perda de dado"
+### Community 33 - "Onda 1 — Segurança e risco de perda de dado"
 Cohesion: 0.02
 Nodes (122): Aberto com o dono — E2E autenticado vermelho na main desde 18/11/2026, QA-030 — Papel por empresa: decisão pendente do dono (03/12/2026), QA-043 — Biometria do ponto: foto para conferencia humana (03/12/2026), QA-044 — Base legal do envio de documento ao provedor de IA: aberto com o dono (03/12/2026), QA-047 — Session Replay do Sentry: tratamento de PII por fornecedor externo (03/12/2026), QA-050 — Criptografia de CPF: decisão pendente com o dono (03/12/2026), QA-052 — O que cada papel vê de CPF, PIS e salário: decidido no servidor (03/12/2026), QA-053 — Quem enxerga o cadastro de pessoal: só quem cuida de pessoas (03/12/2026) (+114 more)
 
-### Community 32 - "ColaboradoresPage.tsx"
-Cohesion: 0.03
-Nodes (93): ColaboradoresPage, DepartamentosPage, SSTPage, ActiveFilter, ColaboradorActiveFilterChips(), ColaboradorActiveFilterChipsProps, ColaboradorDirectoryGrid(), ColaboradorDirectoryGridProps (+85 more)
-
-### Community 33 - "loggerService.ts"
+### Community 34 - "loggerService.ts"
 Cohesion: 0.02
 Nodes (83): makeFile(), makeImage(), mockInvoke, buildSelectChain(), chain, { mockFrom, mockRpc, mockParseWorkbook, mockNormalizarCPF, mockToastSuccess, mockToastError }, { mockFrom, mockToastFn }, mockPendencias (+75 more)
 
-### Community 34 - "anon"
+### Community 35 - "anon"
 Cohesion: 0.02
 Nodes (120): 2. Resumo por documento, D-01 · `AUDIT_REPORT.md` — Auditoria Enterprise (14/05/2026), D-02 · `CONTRACT_AUDIT_REPORT.md` — Auditoria de Contratos (23/05/2026), D-03 · `SECURITY_AUDIT_REPORT.md` — Auditoria de Segurança (2025-06), D-04 · `QA_SIMULATION_REPORT.md` — QA Report (14/06/2026), D-05 · `CODE_REVIEW.md` — Code Review Cline (28/05/2026), D-06 · `AUDITORIA.md` — Auditoria Total (30/08/2026), D-07 · `PLANO_100.md` — Plano de 100 Etapas (30/08/2026) (+112 more)
 
-### Community 35 - "auth.users"
+### Community 36 - "auth.users"
 Cohesion: 0.02
 Nodes (121): idx_adiantamentos_salariais_aprovado_por, idx_adiantamentos_salariais_colaborador_id, idx_adiantamentos_salariais_empresa_id, idx_aej_geracoes_empresa_periodo, idx_aej_geracoes_gerado_por, idx_auditoria_contratual_alterado_por, idx_auditoria_contratual_colaborador_id, idx_auth_gov_br_sessions_user_id (+113 more)
 
-### Community 36 - "Onda 3 — Integridade de dados e regras de negócio"
+### Community 37 - "Onda 3 — Integridade de dados e regras de negócio"
 Cohesion: 0.03
 Nodes (96): Etapa 106 — Substituir a tabela de IRRF local de `gerar-guias` pelo módulo compartilhado `_shared/irrf.ts`, Etapa 107 — Calcular a DARF a partir de `folha_itens` da competência, não do salário cadastrado, Etapa 108 — Fazer `calcular-ferias` importar o IRRF compartilhado em vez da tabela de 2025 local, Etapa 109 — Fazer `calcular-13-salario` importar o IRRF compartilhado e parar de aplicar o desconto simplificado sobre base líquida, Etapa 110 — Corrigir os avos do 13º na edge: fração de 15 dias ou mais conta o mês inteiro, Etapa 111 — Fazer o motor do front falhar fechado quando o ano não tem tabela de INSS/IRRF homologada, Etapa 112 — Dar ano às constantes fiscais: salário mínimo da rescisão e a tabela `parametros_fiscais` de 2024, Etapa 113 — Criar o teste que proíbe qualquer tabela de imposto fora dos módulos canônicos (+88 more)
 
-### Community 37 - "bancoHorasComum.ts"
+### Community 38 - "bancoHorasComum.ts"
 Cohesion: 0.04
 Nodes (93): 2.3 Folha / Cálculo / Ponto (itens de 01_FALHAS ainda abertos e não cobertos por E-CAL/E-FLX), BancoHorasPage, apuracoesComVencimento(), apurarBancoHoras(), barrasDeTotais(), BarraTotais, chaveCascataExtrato(), chaveDoColaborador() (+85 more)
 
-### Community 38 - "FeedbackAcoesRodape.tsx"
+### Community 39 - "FeedbackAcoesRodape.tsx"
 Cohesion: 0.04
 Nodes (100): 7.1 Diagnóstico (leitura no banco em 16/10/2026 — nenhuma escrita), 7.2 A CAUSA (100% no front, não no banco), 7.3 A CORREÇÃO (mínima, sem mexer em layout nem em permissões), 7.4 Validação no navegador (A/B, mesma sessão), 7.5 O que falta para a APROVAÇÃO REAL (parado, aguardando autorização), 7. Conta com VÁRIOS papéis (causa exata do "tratado só como admin"), Autorização e proteção, Arquivos (+92 more)
 
-### Community 39 - "feedbackCanonico.ts"
+### Community 40 - "feedbackCanonico.ts"
 Cohesion: 0.03
 Nodes (94): 2. Migration pendente (o bloqueio real), 3. Vínculo necessário para a conta de homologação, 4. Procedimento mínimo (após autorização), 5. O que precisa ser autorizado (explicitamente), 8.1 Causa exata dos botões desabilitados, 8.2 Correções no backend (migration aditiva), 8.3 Card "Aguardando gestor" (única alteração visual autorizada), 8.5 Edição nos filtros normais (19/10/2026) (+86 more)
 
-### Community 40 - "horasExtrasComum.ts"
+### Community 41 - "horasExtrasComum.ts"
 Cohesion: 0.04
 Nodes (86): 8. Entrada de card — régua global de FILA ÚNICA, AcoesDaLinhaProps, AprovacoesPendentes(), AprovacoesPendentesProps, CartaoPendente(), rotuloQuantidade(), CabecalhoSolicitacoes(), HistoricoSolicitacoes() (+78 more)
 
-### Community 41 - "PerformanceAuditTimeline.tsx"
+### Community 42 - "PerformanceAuditTimeline.tsx"
 Cohesion: 0.03
 Nodes (89): ChipFiltroAuditoria(), ChipFiltroAuditoriaProps, AuditoriaChips(), AuditoriaChipsProps, ItemChip, agruparPorDia(), aplicarFiltros(), comoObjeto() (+81 more)
 
-### Community 42 - ""public"."medida_gerar_link_ciencia""
+### Community 43 - ""public"."medida_gerar_link_ciencia""
 Cohesion: 0.02
 Nodes (112): idx_afdt_div_emp_tipo, idx_afdt_div_imp, idx_afdt_div_pis_unresolved, idx_afdt_diverg_registro_raw_id, idx_afdt_imp_empresa, idx_afdt_raw_cpf, idx_afdt_raw_data, idx_afdt_raw_imp (+104 more)
 
-### Community 43 - "auth.users"
+### Community 44 - "auth.users"
 Cohesion: 0.02
 Nodes (110): idx_adiantamentos_salariais_aprovado_por, idx_adiantamentos_salariais_colaborador_id, idx_adiantamentos_salariais_empresa_id, idx_aej_geracoes_empresa_periodo, idx_aej_geracoes_gerado_por, idx_auditoria_contratual_alterado_por, idx_auditoria_contratual_colaborador_id, idx_auth_gov_br_sessions_user_id (+102 more)
 
-### Community 44 - "centralAuditoria.ts"
+### Community 45 - "centralAuditoria.ts"
 Cohesion: 0.05
 Nodes (97): AuditoriaPonto(), ResultadoTrilha, RESUMO_VAZIO, TABELAS_PONTO, capitalizar(), dataBR(), dataHoraDoEvento(), dataLocalDoEvento() (+89 more)
 
-### Community 45 - "safe-fetch.ts"
+### Community 46 - "safe-fetch.ts"
 Cohesion: 0.04
 Nodes (77): RFC-2606, RFC-8188, RFC-8292, `IN-03` — Token do webhook Bitrix24 vaza na resposta HTTP e no log do banco, `TR-21` — `distribuir-holerites` monta o produto holerites × canais em memória e dispara todos os envios em paralelo, sem fatiar, Etapa 240 — Limitar a concorrência e permitir reprocessar falhas em `distribuir-holerites`, assinar(), Corpo (+69 more)
 
-### Community 46 - "AdminRoute"
+### Community 47 - "AdminRoute"
 Cohesion: 0.03
 Nodes (91): QA-216 — AdminRoute: esperar os papéis e separar falha técnica de negativa (etapa 216), A. Decomposição da Missão Global em 30 Etapas de Auditoria, B. Plano de Execução em 50 Passos, C. Limitações desta auditoria (transparência), Fase I — Reconhecimento, Fase II — Segurança, Fase III — Correção de Cálculo (auditoria; correção adiada), Fase IV — Domínios de Negócio (+83 more)
 
-### Community 47 - "entradaCard"
+### Community 48 - "entradaCard"
 Cohesion: 0.04
 Nodes (87): 10. Revelação de gráfico (clip-path da esquerda para a direita), Etapa 176 — Ligar o acompanhamento de progresso do PDI e tirar o mock visual da tela, AlertasDesempenho(), AlertasDesempenhoProps, AuditoriaFiltros(), src_components_avaliacao_entradacards_entradacard, MotionCard, FeedbacksFocoBanner() (+79 more)
 
-### Community 48 - "turmasDerivacoes.ts"
+### Community 49 - "turmasDerivacoes.ts"
 Cohesion: 0.04
 Nodes (82): AgendaSemanal(), CabecalhoColunaTurma(), CabecalhoColunaTurmaProps, TomCabecalhoTurma, CalendarioTurmasDialog(), chaveDia(), rotuloMes(), MaisTurmasCard() (+74 more)
-
-### Community 49 - "CalculadoraRescisaoPage.tsx"
-Cohesion: 0.04
-Nodes (72): 3.2 Resgatado nesta sessão (2 capacidades), 3. PR #546 (muri) — 17 arquivos que nunca chegaram à `main`, react-day-picker, SeverityFilter, TelemetryFilters(), TelemetryFiltersProps, TimeFilter, schema (+64 more)
 
 ### Community 50 - "external-db-bridge/index.ts"
 Cohesion: 0.04
@@ -2765,111 +2763,107 @@ Nodes (57): idx_admissao_tokens_admissao_id, idx_admissoes_created_by, idx_admis
 Cohesion: 0.12
 Nodes (49): 2.2 Hooks com dado real no banco, 2.3 Hooks cujo alvo no banco está VAZIO, 2.4 `MORTO_OU_ABANDONADO` — provado (nenhum caminho de execução chega), 2. Tabela de funcionalidades, ContasBancariasTab(), EstagiarioTab(), MOCK_DOCS, ESTAGIARIO_DATA (+41 more)
 
-### Community 119 - "HistoricoColaborador.tsx"
-Cohesion: 0.07
-Nodes (44): anoLocalDoEvento(), dataLocalDoEvento(), buildEventTypeColorMap(), EVENT_TYPE_CONFIG, EventTypeConfig, EventTypesSummary(), EventTypesSummaryProps, HistoricoColaborador() (+36 more)
-
-### Community 120 - "certificadosDerivacoes.ts"
+### Community 119 - "certificadosDerivacoes.ts"
 Cohesion: 0.07
 Nodes (47): CertificadoRegistro, certificadosBaseDosContadores(), classificarValidade(), ColaboradorCertificado, compararColaborador(), compararCurso(), contarSituacoesCertificado(), CursoCertificado (+39 more)
 
-### Community 121 - "workflow-status.ts"
+### Community 120 - "workflow-status.ts"
 Cohesion: 0.05
 Nodes (42): AJUSTE_PONTO_STATUS, AjustePontoStatus, CICLO_AVALIACAO_STATUS, CICLO_AVALIACAO_TIPO, CicloAvaliacaoStatus, CicloAvaliacaoTipo, DESLIGAMENTO_ETAPA, DESLIGAMENTO_STATUS (+34 more)
 
-### Community 122 - "ocr.ts"
+### Community 121 - "ocr.ts"
 Cohesion: 0.07
 Nodes (38): BodyAssistenteIA, BodySchema, HistoricoItem, LIMITE_MENSAGEM, MAX_HISTORY, AdminLike, admissaoIdDoPath(), autorizarLeituraDeDocumento() (+30 more)
 
-### Community 123 - "Decisões técnicas e gaps conhecidos"
+### Community 122 - "Decisões técnicas e gaps conhecidos"
 Cohesion: 0.04
 Nodes (50): 031 — Auditores de RLS no CI, 058 (gate pendente) — Barrar o bypass de MFA no build, 059(b) — Rodada do gitleaks sobre o histórico, 060 — Ampliar o regex de `audit-security-config.mjs` e o `canonical-sql-diag.yml`, 061 — Job `rls-pre-merge` + branch protection, Aberto com o dono — teto da margem consignável (19/11/2026), Bridge `external-db-bridge`, Build (+42 more)
 
-### Community 124 - "workflowService.ts"
+### Community 123 - "workflowService.ts"
 Cohesion: 0.04
 Nodes (42): Categoria 2 — os 7 "pendentes" (todos resolvidos), Categoria 3 — os 5 "mencionado sem código" (4 resolvidos, 1 por decisão de produto), Como reconferir, O que continua realmente aberto, Simulador de ROI redesenhado (4 regioes, 4 visoes analiticas, comparacao de 2 cenarios) sobre o motor extraido, nomeDoCenario(), rascunho, { roles } (+34 more)
 
-### Community 125 - "📦 MÓDULOS DO SISTEMA"
+### Community 124 - "📦 MÓDULOS DO SISTEMA"
 Cohesion: 0.04
 Nodes (53): 10. DOCUMENTOS, 11. RELATÓRIOS, 12. AUDITORIA, 13. BACKUP, 14. INTEGRAÇÕES, 15. EMPRESAS (Multi-tenant), 16. USUÁRIOS & PERMISSÕES, 17. CARGOS & DEPARTAMENTOS (+45 more)
 
-### Community 126 - "coletor.py"
+### Community 125 - "coletor.py"
 Cohesion: 0.08
 Nodes (47): Fase 4 — Coletor Windows (47–62), hashlib, logging, logging_handlers, _Blob, carregar_config(), conectar(), configurar() (+39 more)
 
-### Community 127 - ""public"."sst_cat""
+### Community 126 - ""public"."sst_cat""
 Cohesion: 0.04
 Nodes (54): idx_afastamentos_ativo, idx_afastamentos_cid, idx_afastamentos_cid_id, idx_afastamentos_colab_status, idx_afastamentos_colaborador_id, idx_afastamentos_empresa_id, idx_afastamentos_empresa_inicio, idx_cnab_data (+46 more)
 
-### Community 128 - "🔴 FASE 1: CRÍTICA (Testes - 355 itens)"
+### Community 127 - "🔴 FASE 1: CRÍTICA (Testes - 355 itens)"
 Cohesion: 0.04
 Nodes (53): 1.10 Beneficios Sem Testes (2 itens), 1.11 Bitrix24 Sem Testes (2 itens), 1.12 Button Sem Testes (3 itens), 1.13 Calendar Sem Testes (4 itens), 1.14 Card/Cards Sem Testes (12 itens), 1.15 Cargo/Departamento Sem Testes (8 itens), 1.16 Charts Sem Testes (6 itens), 1.17 Contabil Sem Testes (2 itens) (+45 more)
 
-### Community 129 - "Onda 2 — Fluxos principais quebrados"
+### Community 128 - "Onda 2 — Fluxos principais quebrados"
 Cohesion: 0.04
 Nodes (49): Implementados (confirmados, só para registro), Implementados parcialmente, Integrações externas, Não implementados, Não verificáveis neste ambiente, R12-08 — P1 a validar dinamicamente: autoria confiada ao registro de agendamento, 2.13 Webhooks de entrada e de saída, Etapa 063 — Trocar `etapa = 'finalizado'` por `'concluido'` na RPC `pagar_desligamento` (+41 more)
 
-### Community 130 - "_tmp-validar-animacao-alinhamento.mjs"
+### Community 129 - "_tmp-validar-animacao-alinhamento.mjs"
 Cohesion: 0.04
 Nodes (40): 5.1 Tabelas (195) — agrupamentos principais, 5.2 Views (17), 5.3 DB Functions (20), 5.4 Edge Functions (34), 5.5 Storage Buckets, 5. Backend (Lovable Cloud), Banco — advisors e migrations, BLOQUEADO / aguardando o dono (+32 more)
 
-### Community 131 - "maintenance/lib.mjs"
+### Community 130 - "maintenance/lib.mjs"
 Cohesion: 0.13
 Nodes (49): ref_node_events, ref_node_string_decoder, acquire(), activeChildren, checked(), commitWithHooks(), dependencyFingerprint(), digest() (+41 more)
 
-### Community 132 - "OrganogramaNode.test.tsx"
+### Community 131 - "OrganogramaNode.test.tsx"
 Cohesion: 0.09
 Nodes (44): CASCADE_DURATION, CASCADE_EASE, CASCADE_ENTER_MAX_WINDOW, CASCADE_EXIT_DURATION, CASCADE_EXIT_EASE, CASCADE_EXIT_MAX_WINDOW, CASCADE_EXIT_OFFSET_Y, CASCADE_EXIT_STEP (+36 more)
 
-### Community 133 - "Fase 3B — preparação final (relatório)"
+### Community 132 - "Fase 3B — preparação final (relatório)"
 Cohesion: 0.04
 Nodes (47): 1. Camadas, 1. Correções de schema (Turmas e Trilhas), 2. Cobrança duplicada após timeout (política conservadora), 2. Estrutura de armazenamento, 3. Controle de custo, 3. Migration (preparada, NÃO aplicada), 4. Execuções locais (aprovadas), 5. Pendências de infraestrutura (não aprovadas) (+39 more)
 
-### Community 134 - "dados.mjs"
+### Community 133 - "dados.mjs"
 Cohesion: 0.06
 Nodes (37): ADMISSOES, regras, AVISO_REPLAY, corpoParenteses(), dividirStatements(), fkey(), nomeDe(), norm() (+29 more)
 
-### Community 135 - "TreinamentoBadges.tsx"
+### Community 134 - "TreinamentoBadges.tsx"
 Cohesion: 0.06
 Nodes (43): CertificadoCard(), TOM_DETALHE, CertificadoDetalheDialog(), SituacaoRealCertificado, CertificadoStatusBadge(), ESTILOS, CURSO, CURSOS_TURMA (+35 more)
 
-### Community 136 - "AUDITORIA MASTER - RELATÓRIO COMPLETO DO SISTEMA"
+### Community 135 - "AUDITORIA MASTER - RELATÓRIO COMPLETO DO SISTEMA"
 Cohesion: 0.04
 Nodes (49): 1.1 Multi-Tenancy Quebrado (empresa_id ausente), 1.2 Cálculos Financeiros Incorretos, 1.3 Escalação de Privilégios e Autorização, 1.4 Race Conditions em Operações Financeiras, 1.5 Dados Sensíveis Expostos, 2.1 Validação de Input Ausente, 2.2 Auditoria e Logging Ausente, 2.3 Segurança de Autenticação (+41 more)
 
-### Community 137 - "5. Análise das 22 dimensões"
+### Community 136 - "5. Análise das 22 dimensões"
 Cohesion: 0.04
 Nodes (50): 0. Resumo executivo, 10. Nota final de maturidade, 10. Observabilidade — 3,5/10, 11. Lógica de negócio — 6,5/10, 12. Manutenibilidade — 4,5/10, 13. Operacionalidade — 4,0/10, 14. Performance — 5,0/10, 15. Qualidade de código — 5,0/10 (+42 more)
 
-### Community 138 - "OrganogramaPage.tsx"
+### Community 137 - "OrganogramaPage.tsx"
 Cohesion: 0.08
 Nodes (38): Organograma navegável (árvore + busca + expandir/recolher), OrganogramaPage, DepartmentRow(), DepartmentRowProps, EmployeeRow(), EmployeeRowProps, getInitials(), OrganogramaNodeProps (+30 more)
 
-### Community 139 - "relatorio/index.ts"
+### Community 138 - "relatorio/index.ts"
 Cohesion: 0.04
 Nodes (44): 04 — Plano de correção: 318 etapas, Como ler uma etapa, Etapa 254 — Ligar rótulo e campo nos componentes de dossiê, eSocial, configurações e avaliação, Etapa 255 — Dar nome acessível aos botões de ícone que apagam dado, Etapa 256 — Dar nome acessível aos demais botões de ícone (navegação, zoom, ações auxiliares), Etapa 257 — Unificar a confirmação de exclusão no componente único, eliminando o `confirm()` do navegador, Etapa 260 — Padronizar o vocabulário: a entidade é "colaborador" em todos os pontos de entrada, Etapa 261 — Fechar a rota de vitrine do design system e corrigir o link que recarrega o aplicativo (+36 more)
 
-### Community 140 - "Plano de correção em 50 etapas — Departamento Pessoal V3"
+### Community 139 - "Plano de correção em 50 etapas — Departamento Pessoal V3"
 Cohesion: 0.04
 Nodes (49): Bloco B — Reconciliação entre migrations e banco vivo (P0 estrutural), Bloco C — Autorização por papel (P1), Bloco D — Regressões funcionais em produção (P1), Bloco E — Autenticação (P1), Bloco F — Integrações externas (P1), Bloco G — Modelo de dados multiempresa (P1), Bloco H — Backup e resiliência (P1), Bloco I — Governança do pipeline (P0/P1) (+41 more)
 
-### Community 141 - "desligamentosDerivacoes.ts"
+### Community 140 - "desligamentosDerivacoes.ts"
 Cohesion: 0.07
 Nodes (39): Desligamentos: vocabulário, derivações puras, Gestão e faixa de atenção, 12.4 Ativação do filtro de status (depois do fluxo em produção), 5. ETAPA 5 — integração com o Nine-Box (sem ativar nada agora), Props, proximaAcaoDaEtapa(), cancelado(), classificarAtencao(), concluido() (+31 more)
 
-### Community 142 - "pesquisasComum.ts"
+### Community 141 - "pesquisasComum.ts"
 Cohesion: 0.07
 Nodes (43): @radix-ui/react-progress, BarraAdesao(), BarraAdesaoProps, Preenchimento, CardPesquisa(), CardPesquisaProps, MenuAcoes(), Metadados() (+35 more)
 
-### Community 143 - "test_snapshot.py"
+### Community 142 - "test_snapshot.py"
 Cohesion: 0.06
 Nodes (36): argparse, contextlib, copy, datetime, importlib_util, io, json, os (+28 more)
 
-### Community 144 - "pagamentosComum.ts"
+### Community 143 - "pagamentosComum.ts"
 Cohesion: 0.10
 Nodes (44): Aba Pagamentos completa (fluxo, KPIs financeiros, tabela, lateral, dialogos) — substitui o quadro RewardsApprovalHub, acaoPrincipalPagamento, casaBusca(), chaveMes(), contarEtapasPagamento(), dataDePagamento(), DefinicaoEtapa, divergenciaDoPagamento() (+36 more)
 
-### Community 145 - "pcs.ts"
+### Community 144 - "pcs.ts"
 Cohesion: 0.08
 Nodes (44): R12-04 — P1 confirmado: agendador permite falso sucesso e efeitos duplicados, PcsAvaliacaoTab(), PcsFatoresTab(), brl(), PcsGradesTab(), {
   listarPlanos,
@@ -2892,121 +2886,125 @@ Nodes (44): R12-04 — P1 confirmado: agendador permite falso sucesso e efeitos 
   toastError,
 }, erro(), usePcsAvaliacoes() (+36 more)
 
-### Community 146 - ""public"."audit_log""
+### Community 145 - ""public"."audit_log""
 Cohesion: 0.04
 Nodes (48): idx_audit_log_acao, idx_audit_log_created_at, idx_audit_log_empresa_id, idx_audit_log_registro_created, idx_audit_log_registro_id, idx_audit_log_status_change, idx_audit_log_status_change_scan, idx_audit_log_tabela (+40 more)
 
-### Community 147 - ""public"."asos""
+### Community 146 - ""public"."asos""
 Cohesion: 0.04
 Nodes (48): idx_asos_agendamento, idx_asos_clinica_partner, idx_asos_col, idx_asos_colaborador_id, idx_asos_emitido_por_partner_user, idx_asos_empresa_id, idx_asos_empresa_tipo, idx_asos_recebido_rh_por (+40 more)
 
-### Community 148 - ""public"."audit_log""
+### Community 147 - ""public"."audit_log""
 Cohesion: 0.04
 Nodes (48): idx_audit_log_acao, idx_audit_log_created_at, idx_audit_log_empresa_id, idx_audit_log_registro_created, idx_audit_log_registro_id, idx_audit_log_status_change, idx_audit_log_status_change_scan, idx_audit_log_tabela (+40 more)
 
-### Community 149 - "📋 CHECKLIST MASTER V18"
+### Community 148 - "📋 CHECKLIST MASTER V18"
 Cohesion: 0.04
 Nodes (46): 1.1 Qualidade dos Services .real.ts (CRÍTICO), 1.2 Cobertura de Testes (CRÍTICO), 1.3 Tabelas Trabalhistas Desatualizadas (CORRIGIDO), 1.4 Falta de Error Boundaries em Páginas, 2.1 Services que Precisam Expansão, 2.2 Hooks que Precisam Implementação Real, 2.3 Calculadoras que Precisam Refinamento, 3.1 Testes de Calculadoras (25 arquivos, 0 testes) (+38 more)
 
-### Community 150 - "Plano Exaustivo de Correções e Melhorias — 100 Etapas"
+### Community 149 - "Plano Exaustivo de Correções e Melhorias — 100 Etapas"
 Cohesion: 0.04
 Nodes (47): 10 subetapas, 10 subetapas, 10 subetapas, 10 subetapas, 10 subetapas, 10 subetapas, 10 subetapas, 10 subetapas (+39 more)
 
-### Community 151 - "Transversais — storage, injeção, carga e código morto · 33 achados (0C / 13A / 16M / 4B)"
+### Community 150 - "Transversais — storage, injeção, carga e código morto · 33 achados (0C / 13A / 16M / 4B)"
 Cohesion: 0.05
 Nodes (46): 10 subetapas, Checkpoints de conclusão, E-015 — Exigir step-up MFA nas operações sensíveis, `TR-01` — Bucket `assinaturas`: policy de SELECT para PUBLIC (anon) sem nenhum escopo — qualquer pessoa na internet le todas as assinaturas eletronicas, `TR-04` — URL assinada de documento de RH com 1 ANO de validade, gravada na coluna `url` do banco, `TR-05` — Validação de upload só olha extensão e o MIME que o navegador manda; o verificador de magic bytes existe no repo e é usado em 1 de 12 pontos de upload, `TR-08` — OCR de documento de identidade manda o arquivo para IA externa por URL pública de um bucket que é privado, e nunca apaga o temporário, `TR-09` — Documentos do portal de admissão são gravados num path que as policies do bucket `documentos` não conseguem autorizar — RH nunca consegue ler o que o candidato enviou (+38 more)
 
-### Community 152 - "treinamentosMock.ts"
+### Community 151 - "treinamentosMock.ts"
 Cohesion: 0.07
 Nodes (45): Descartado nesta área, G0 — Núcleo compartilhado da área (derivações, badges, abas, KPIs, shell de cascata), G10 — TreinamentosCard do detalhe do colaborador (não pertence a esta área; morto sozinho), G1 — Página TreinamentosPage + aba Treinamentos (o ponto onde as correções da main têm de ser reenxertadas), G2 — Aba Catálogo (grid de cards de curso), G4 — Aba Certificados, G5 — Aba Trilhas + TrilhaCursosSection (único arquivo da pasta que existe nas duas pontas), G7 — TrainingCover (capa dos cards) — acoplamento com trainingImages é só de tipo (+37 more)
 
-### Community 153 - "KanbanCard.tsx"
+### Community 152 - "KanbanCard.tsx"
 Cohesion: 0.08
 Nodes (38): @dnd-kit/core, AdmissoesKanbanProps, EtapaAdmissao, AvatarIniciais(), COR_LINHA, DraggableCard(), KanbanAcoes, KanbanCard() (+30 more)
 
-### Community 154 - "afastamentos.ts"
+### Community 153 - "afastamentos.ts"
 Cohesion: 0.07
 Nodes (25): { listarHistoricoRecente }, user, afastamentoService, sel(), { mockFrom, mockUpload, mockSignedUrl }, queueTables(), setupListarChain(), setupThenabledChain() (+17 more)
 
-### Community 155 - "metrics/index.ts"
+### Community 154 - "metrics/index.ts"
 Cohesion: 0.06
 Nodes (39): RFC-7233, Achados de Parte 2/3 (itens abertos relevantes) — formato padrão, Métricas, PARTE 3 — CICLO E51 (PLANO_MELHORIAS_50_ETAPAS_2026-09-13.md + SIMULACAO_E_EXECUCAO_E51_2026-09-13.md), ACHADOS (agrupados por módulo), Alertas, notificações e relatórios agendados, Cobertura (final, rodadas 1+2; HEAD bb6756cb5, produção consultada em 12/10/2026), CONTINUAÇÃO (rodada 2, HEAD bb6756cb5, 12/10/2026) — funções restantes, bridge, agendamento, tabela-resumo (+31 more)
 
-### Community 156 - "Resgate do trabalho do agente Muri — 2026-11-25"
+### Community 155 - "Resgate do trabalho do agente Muri — 2026-11-25"
 Cohesion: 0.05
 Nodes (44): 4.7 [MÉDIO] `/ponto/kiosk` e `/contratacao` são públicas e sem proteção de rota, 12.2 PRs fechadas sem merge, 12.4 Prova, 12.5 Fora de `src/` — as fatias que ainda não tinham sido cruzadas, 12.6 Branches de preservação (sem PR), 12. Re-auditoria exaustiva do port e dos resgates (26/11/2026), 13.1 Sintoma, 13.2 Causa raiz, com reprodução (+36 more)
 
-### Community 157 - "rescisaoPDF.ts"
+### Community 156 - "rescisaoPDF.ts"
 Cohesion: 0.07
 Nodes (32): MÓDULO: Recrutamento / Treinamento & Desenvolvimento / Desempenho / Clima, jspdf, jspdf-autotable, AdminTelemetriaPage(), AfastamentoPDFData, gerarAfastamentosPDF(), AvisoFeriasInput, AvisoFeriasResult (+24 more)
 
-### Community 158 - "contagens"
+### Community 157 - "contagens"
 Cohesion: 0.04
 Nodes (44): arquivos, banco.json, baseline.json, componentes.json, convencoes.json, edge-functions.json, ferramentas.json, grafo-arestas.json (+36 more)
 
-### Community 159 - "training-image-generate/index.ts"
+### Community 158 - "training-image-generate/index.ts"
 Cohesion: 0.08
 Nodes (37): RFC-4122, CONFIG_VALIDA, checkRateLimitDuplo(), isValidRpcDuploResult(), ALLOWLIST_CONTENT_ENV, ALLOWLIST_EMPRESA_ENV, ConfigAllowlist, EntradaAllowlist (+29 more)
 
-### Community 160 - "O resultado que importa: os 15 vêm de UM único ref"
+### Community 159 - "O resultado que importa: os 15 vêm de UM único ref"
 Cohesion: 0.05
 Nodes (35): 1. Veredito, 2. As 90 branches locais — verificação byte a byte, e por função, 3. A `muri` — 2 526 caminhos só dela, 4. Os 111 arquivos de `src/` da `muri`, 5. O padrão que explicava a maior parte do "trabalho perdido", 5b. As PRs fechadas sem merge — 38, verificadas uma a uma, 6. O que fica para o dono, 7b. Refeito em 2026-11-18 sobre TODAS as 634 cabeças de PR (não só as branches apagadas) (+27 more)
 
-### Community 161 - "Runbook E-026 — Promoção de migrations para produção"
+### Community 160 - "Runbook E-026 — Promoção de migrations para produção"
 Cohesion: 0.05
 Nodes (40): A regra que este runbook existe para não deixar esquecer, Checklist de PR que toca `supabase/migrations/`, O processo, passo a passo, O que fazer quando a verificação falhar depois do `COMMIT`, Quem aplica, por qual canal, Risco conhecido, Runbook — aplicação auditável de migrations em produção (E50-14), 0. Princípios (+32 more)
 
-### Community 162 - "P0 — contenção e correção de exposição ativa"
+### Community 161 - "P0 — contenção e correção de exposição ativa"
 Cohesion: 0.05
 Nodes (43): E-001 · [P0] · Cloudflare — bloquear imediatamente a rota pública atual do MCP, E-002 · [P0] · credenciais — rotacionar a URL-capability e invalidar o path vazado, E-003 · [P0] · Cloudflare Access — exigir identidade forte antes do MCP, E-004 · [P0] · MCP — separar ferramentas read-only das administrativas, E-005 · [P0] · banco — revogar imediatamente `SELECT` de `anon` nas 42 views vulneráveis, E-006 · [P0] · banco — converter views tenant para `security_invoker=true`, E-007 · [P0] · banco — criar policies substitutas para as cinco tabelas abertas, E-008 · [P0] · banco — remover as cinco policies universais legadas (+35 more)
 
-### Community 163 - "run-tests.mjs"
+### Community 162 - "run-tests.mjs"
 Cohesion: 0.08
 Nodes (39): args, arquivo(), cenarioConcorrencia(), cenarioFilaConcorrencia(), cenarioQuotaDupla(), cenarioRateLimit(), DATA, DIR (+31 more)
 
-### Community 164 - "As dez migrations órfãs da branch `muri` — classificação com evidência"
+### Community 163 - "As dez migrations órfãs da branch `muri` — classificação com evidência"
 Cohesion: 0.05
 Nodes (42): 10. `20261026090000_ciclos_exclusao_autorizada` — já está em produção, 11. Eixo que faltava: repo x ledger de produção (medido em 2026-11-18), 12. RETRATAÇÃO da §11: as 52 NÃO estão todas aplicadas (medido 2026-11-18), 13. Triagem das 26 restantes, em lotes de decisão (2026-11-18), 15. Dos 3 casos sem veredito da §13: um cai, um é o maior risco aberto (2026-11-18), 16. RETRATAÇÃO da §15: a policy `public` é inerte, não permissiva (medido 2026-11-18), 17. Item 2 do bloco: a lição da §16 achou um defeito real em `public.faltas`, 1. `20260819000000_p0_fix_user_empresa_id_rls` — obsoleta e perigosa (+34 more)
 
-### Community 165 - "3. Gráficos cobertos"
+### Community 164 - "3. Gráficos cobertos"
 Cohesion: 0.07
 Nodes (36): 12. Cards do Controle de Ponto (barras, hover e indicadores), Arquivos, Colunas do gráfico de distância, Contraste sobre o mapa, Dados, Dica do gráfico de distância, Filtros do card do mapa, Mapa (+28 more)
 
-### Community 166 - "supabaseMock.ts"
+### Community 165 - "supabaseMock.ts"
 Cohesion: 0.06
 Nodes (28): Etapa 279 — Fazer o mock global do Supabase recusar tabela e coluna que não existem, historico, LinhaHistorico, ATIVOS, buildersColaboradores, buildersDesligamentos, MESES_ABREV, builders (+20 more)
 
-### Community 167 - "CampanhaLateral.tsx"
+### Community 166 - "CampanhaLateral.tsx"
 Cohesion: 0.08
 Nodes (37): APARENCIA_ACAO, CampanhaLateral(), CampanhaLateralProps, ROTULO_TIPO_ACAO, CampanhaTabela(), AcaoPagamento, etapaAtual(), ETAPAS_FLUXO (+29 more)
 
-### Community 168 - "processar-agendamentos/index.ts"
+### Community 167 - "processar-agendamentos/index.ts"
 Cohesion: 0.09
 Nodes (34): alertarColetoresParados(), ResultadoColetores, RpcCliente, Chamada, competenciaDe(), competenciaSeguinte(), dataPagamentoDa(), diaDoMes() (+26 more)
 
-### Community 169 - "6. Pendências por módulo de negócio"
+### Community 168 - "6. Pendências por módulo de negócio"
 Cohesion: 0.05
 Nodes (41): 10. Documentação que diz o contrário do código, 11. Ordem recomendada de ataque, 12.1 Anexos (evidência completa, arquivo:linha), 12.2 O que foi verificado, 12.3 Não verificado / limitações, 12. Anexos, cobertura e limitações, 1. Veredito, 2. Legenda e método (+33 more)
 
-### Community 170 - "Cenários — defeitos que só aparecem percorrendo a jornada inteira · 41 achados (2C / 12A / 19M / 8B)"
+### Community 169 - "Cenários — defeitos que só aparecem percorrendo a jornada inteira · 41 achados (2C / 12A / 19M / 8B)"
 Cohesion: 0.05
 Nodes (42): `CEN-01` — LoginPage so reconhece bloqueio por substring 'bloqueada'; o 503 cai no else, chama recordFailedAttempt e exibe 'Email ou senha invalidos.' - conta um, `CEN-02` — O Supabase Auth JA emitiu access_token+refresh_token, mas a edge descarta e devolve 503; a sessao emitida fica viva no servidor sem nunca chegar ao cl, `CEN-03` — auth-gov-br modo login resolve a conta pelo CPF e emite magiclink sem consultar check_account_lockout; o unico freio e o rate limit por IP/usuario, `CEN-04` — usuariosPorCpf busca colaboradores por cpf_hash/cpf em TODAS as empresas com .limit(5) e resolverLogin decide; o filtro por empresa nao existe nessa c, `CEN-05` — nivel e so registrado em profiles.govbr_nivel_autenticacao; nenhuma policy nem edge le esse campo para decidir acesso, `CEN-06` — MAX_FILE_BYTES 10 MB verificado depois de req.formData() ja ter materializado o arquivo na memoria do isolate, `CEN-07` — upsert:false faz o segundo upload falhar por caminho existente apenas se o nome coincidir; o nome usa Date.now(), entao dois cliques no mesmo milisseg, `CEN-08` — O duplo-envio e OPCIONAL: so e verificado se o cliente ENVIAR x-csrf-token. Omitir o cabecalho pula a verificacao por completo, em todas as funcoes qu (+34 more)
 
-### Community 171 - "📋 PLANO DE MELHORIAS EXAUSTIVO - DEPARTAMENTO PESSOAL"
+### Community 170 - "📋 PLANO DE MELHORIAS EXAUSTIVO - DEPARTAMENTO PESSOAL"
 Cohesion: 0.05
 Nodes (40): 1.1 Services Stubs/Vazios (14 itens) - 56h, 1.2 Pages Vazias (2 itens) - 8h, 1.3 Integrações Vazias/Críticas (12 itens) - 48h, 2.1 UI-Advanced Components Stubs (76 itens) - 152h, 2.2 Schemas Zod Stubs (24 itens) - 48h, 3.1 Hooks Stubs (77 itens) - 154h, 3.2 Types Parciais (52 itens) - 104h, 4.1 Contexts Parciais (28 itens) - 56h (+32 more)
 
-### Community 172 - "JustificativasRelogioTab.test.tsx"
+### Community 171 - "JustificativasRelogioTab.test.tsx"
 Cohesion: 0.05
 Nodes (37): 1. Objetivo, 3. Arquitetura, 4. Decisões do dono (bloqueiam as etapas indicadas), 5. Legenda, 6. Etapas, 7. Progresso, 8. Riscos, Fase 0 — Decisões e insumos (1–8) (+29 more)
 
-### Community 173 - "20260912140000_replay_backfill_canonical_routines.sql"
+### Community 172 - "20260912140000_replay_backfill_canonical_routines.sql"
 Cohesion: 0.05
 Nodes (26): dp_mcp_config, public.dp_user_roles, public.contrato_assinar_por_token(), "public"."dp_assert_rls"(), "public"."dp_check_rls_index_coverage"(), "public"."dp_connection_health"(), "public"."dp_has_role"(), "public"."dp_missing_indexes"() (+18 more)
 
-### Community 174 - "tabelas.ts"
+### Community 173 - "tabelas.ts"
 Cohesion: 0.09
 Nodes (31): decimal.js, src_calculators_index_calcular13salario, src_calculators_index_calculardsr, src_calculators_index_calcularhorasextras, ALIQUOTA_ENCARGOS_PROVISAO, ALIQUOTA_FGTS, DEDUCAO_DEPENDENTE_IRRF, DEDUCAO_SIMPLIFICADA_IRRF_2026 (+23 more)
+
+### Community 174 - "SSTPage.tsx"
+Cohesion: 0.08
+Nodes (30): SSTPage, EmpresaItem, GlobalAuditLogTab(), GerarPgrButton(), mesesRestantes(), SSTEPIsTab(), SSTExamesTab(), SSTIncidentesTab() (+22 more)
 
 ### Community 175 - "onboardingJornadaService.ts"
 Cohesion: 0.09
@@ -3626,129 +3624,129 @@ Nodes (15): ETAPA_BADGE, ETAPA_FLUXO, ETAPA_LABELS, ETAPA_PROXIMA_ACAO, etapaDaT
 Cohesion: 0.21
 Nodes (16): atrasoPreenchimento(), deslocamentoPreenchimento(), percentualAdesao(), propsPreenchimentoAdesao(), animacao(), FONTE_MODULO, inicial(), Transicao (+8 more)
 
-### Community 328 - "arquivosFiscaisService.ts"
+### Community 328 - "PontoAcoesCabecalho.test.tsx"
+Cohesion: 0.10
+Nodes (14): ACAO_ESPELHO_671, ACAO_GERAR_AEJ, ACAO_IMPORTAR_AFDT, ACAO_MAIS_ACOES, ACOES_CABECALHO_PONTO, BASE_ACAO_CABECALHO, TOM_ESPELHO_671, TOM_GERAR_AEJ (+6 more)
+
+### Community 329 - "arquivosFiscaisService.ts"
 Cohesion: 0.16
 Nodes (16): ArquivosFiscaisPanel(), dataHora(), periodo(), StatusBadge(), AFD, { listarGeracoesAfd, listarGeracoesAej, listarImportacoesAfdt }, AejGeracao, AfdGeracao (+8 more)
 
-### Community 329 - "analyticsFunilAnimacao.ts"
+### Community 330 - "analyticsFunilAnimacao.ts"
 Cohesion: 0.17
 Nodes (17): AjusteDeslize, AjusteMiniCard, atrasoEtapa(), atrasoMiniCard(), DESLOCAMENTO_ETAPA_MOBILE_PX, DESLOCAMENTO_ETAPA_UNIDADES, DESLOCAMENTO_MINI_PX, deslocamentoEmPorcentagem() (+9 more)
 
-### Community 330 - "novaVagaRascunho.ts"
+### Community 331 - "novaVagaRascunho.ts"
 Cohesion: 0.16
 Nodes (18): CampoMoeda(), bloco(), EtapaNovaVaga, formatarMoedaDigitada(), lerMoedaDigitada(), LIMITACOES_SCHEMA, LIMITES, MOEDA (+10 more)
 
-### Community 331 - "useGerarComunicadoColetivas.ts"
+### Community 332 - "useGerarComunicadoColetivas.ts"
 Cohesion: 0.20
 Nodes (17): { mockUseMutation, mockUseQueryClient, mockStorage }, baixarComunicadoColetivas(), GerarComunicadoParams, uploadPDF(), useGerarComunicadoColetivas(), baseDoc(), cabecalhoEmpresa(), ComunicadoColetivasInput (+9 more)
 
-### Community 332 - "useActionStateHelper.ts"
+### Community 333 - "useActionStateHelper.ts"
 Cohesion: 0.19
 Nodes (15): CustomState, ActionFunction, ActionState, FormState, useFormActionState(), useFormActionStateFallback(), UseFormActionStateReturn, isPositiveNumber() (+7 more)
 
-### Community 333 - "calendario-api/index.ts"
+### Community 334 - "calendario-api/index.ts"
 Cohesion: 0.17
 Nodes (17): negar(), assinar(), assinaturaConfere(), dataIso, EXPEDIENTE, hmacHex(), iguaisTempoConstante(), instanteIso (+9 more)
 
-### Community 334 - "tabelas-dominio/index.ts"
+### Community 335 - "tabelas-dominio/index.ts"
 Cohesion: 0.11
 Nodes (14): cache, cachedFetch(), CacheEntry, CachePolicy, cachePublic(), CacheStats, getCacheStats(), inFlight (+6 more)
 
-### Community 335 - "20260717195217_24203a95-6ec6-41db-8637-874cb06077d6.sql"
+### Community 336 - "20260717195217_24203a95-6ec6-41db-8637-874cb06077d6.sql"
 Cohesion: 0.14
 Nodes (18): idx_extintores_empresa, idx_extintores_hidro, idx_extintores_recarga, idx_extintores_status, idx_insp_empresa_data, idx_insp_extintor, public.sst_extintores, public.sst_extintores_dashboard() (+10 more)
 
-### Community 336 - "20260723144527_fb44f2dd-b72b-4eda-887c-50447d75b2b0.sql"
+### Community 337 - "20260723144527_fb44f2dd-b72b-4eda-887c-50447d75b2b0.sql"
 Cohesion: 0.19
 Nodes (20): idx_contrato_templates_cargo, idx_contrato_templates_empresa, idx_contratos_gerados_admissao, idx_contratos_gerados_colaborador, idx_contratos_gerados_empresa, idx_contratos_gerados_hash, public.contrato_montar_variaveis(), public.contrato_resolver_template() (+12 more)
 
-### Community 337 - "20261013152000_onda4b_vinculo_documentos_lgpd_crypto.sql"
+### Community 338 - "20261013152000_onda4b_vinculo_documentos_lgpd_crypto.sql"
 Cohesion: 0.10
 Nodes (12): colaboradores_user_id_empresa_uniq, colaboradores_user_id_idx, documentos_empresa_id_idx, public.auditoria_acesso_bancario, public.contas_bancarias_decrypted, public.run_lgpd_purge(), public.vincular_colaborador_ao_usuario(), auth.users (+4 more)
 
-### Community 338 - "PageTransition.tsx"
+### Community 339 - "PageTransition.tsx"
 Cohesion: 0.12
 Nodes (18): 11. Dobra do detalhe (accordion dentro de linha de tabela), 2. Escala adotada, 3. Curvas, 4. Como usar, 5. Barras de progresso (preenchimento em 1200 ms), 7. Como validar depois de mexer, Régua global de motion (durações e curvas), buildVariants() (+10 more)
 
-### Community 339 - "20261023130000_training_image_autoqueue.sql"
+### Community 340 - "20261023130000_training_image_autoqueue.sql"
 Cohesion: 0.13
 Nodes (17): public.enqueue_training_image_request, public.training_images, enqueue_training_image_course, enqueue_training_image_learning_path, idx_training_image_requests_empresa, idx_training_image_requests_status, public.backfill_training_image_requests(), public.claim_training_image_requests() (+9 more)
 
-### Community 340 - "20261027090000_ninebox_reconciliacao_incremental.sql"
+### Community 341 - "20261027090000_ninebox_reconciliacao_incremental.sql"
 Cohesion: 0.14
 Nodes (19): public.ninebox_permissoes_homologacao, ciclos_bloqueio_exclusao_com_dependencias, public.bloquear_exclusao_ciclo_com_dependencias(), public.editar_feedback_seguro(), public.finalizar_feedback(), public.pode_editar_colaborador(), public.pode_editar_feedback(), public.pode_finalizar_feedback() (+11 more)
 
-### Community 341 - "verify_irrf_fix.cjs"
+### Community 342 - "verify_irrf_fix.cjs"
 Cohesion: 0.11
 Nodes (17): ref_module, ref_swc_core, fs, Module, path, REPO_ROOT, { transformSync }, tsRequire() (+9 more)
 
-### Community 342 - "audit-security-config.mjs"
+### Community 343 - "audit-security-config.mjs"
 Cohesion: 0.11
 Nodes (16): CLIENT_BASE_ALLOWLIST, contract, csrf, edgeFnDirs, edgeSources, failures, FN_DIR, fnBlocks (+8 more)
 
-### Community 343 - "_tmp-verificar-migration-aprovacao.mjs"
+### Community 344 - "_tmp-verificar-migration-aprovacao.mjs"
 Cohesion: 0.10
 Nodes (18): aplicada, aplicadaStmts, conhecidas, criadasAntes, criadasAqui, desconhecidas, dmlFora, fonte (+10 more)
 
-### Community 344 - "bootstrap.sql"
+### Community 345 - "bootstrap.sql"
 Cohesion: 0.17
 Nodes (16): auth.users, idx_rate_limits_key_timestamp, public.catalogo_cursos, public.colaboradores, public.empresas, public.is_admin(), public.rate_limits, public.treinamento_certificados (+8 more)
 
-### Community 345 - "usePendenciasColaborador.ts"
+### Community 346 - "usePendenciasColaborador.ts"
 Cohesion: 0.17
 Nodes (17): AbaPrincipal, DestinoDossie, destinoEvento(), destinoPendencia(), dataBR(), dataHoraBR(), diasDesde(), LinhaAjustePonto (+9 more)
 
-### Community 346 - "public.ferias_programacao"
+### Community 347 - "public.ferias_programacao"
 Cohesion: 0.16
 Nodes (18): idx_fprog_colaborador, idx_fprog_empresa_ano_mes, idx_fprog_ferias, idx_fprog_status, public.ferias_programacao, public.programacao_ferias_aprovar_gestor(), public.programacao_ferias_aprovar_rh(), public.programacao_ferias_converter() (+10 more)
 
-### Community 347 - "20260924220000_p0_secdef_authz_remediation.sql"
+### Community 348 - "20260924220000_p0_secdef_authz_remediation.sql"
 Cohesion: 0.11
 Nodes (16): public.clinicas_proximas(), public.consumir_pendencias_medida_no_holerite(), public.fn_link_gov_br_account(), public.garantir_rubrica_suspensao(), public.get_colaborador_banco_horas(), public.get_user_roles(), public.processar_ajuste_aprovado(), public.registrar_batida_ponto() (+8 more)
 
-### Community 348 - "🎯 RELATÓRIO ULTIMATE QA V8.4 - ZERO TOLERANCE"
+### Community 349 - "🎯 RELATÓRIO ULTIMATE QA V8.4 - ZERO TOLERANCE"
 Cohesion: 0.11
 Nodes (18): admissoesService.ts, Antes, Arquitetura, backupService.ts, 📋 CHECKLIST PRÉ-DEPLOY, 🚨 CORREÇÕES APLICADAS (V8.4), 🚀 DEPLOY, Depois (+10 more)
 
-### Community 349 - "WorkflowDesigner"
+### Community 350 - "WorkflowDesigner"
 Cohesion: 0.11
 Nodes (15): 1. Backup e recuperação, 2. Replay das 644 migrations, 3. Diff físico: replay 528 versus canônico, 4. Gates de segurança no canônico restaurado, 5. Baseline candidato e decisão sobre o ledger, 6. Estado de produção ao encerrar, Auditoria de drift e ensaio de recuperação — 31/08/2026, Decisão executiva (+7 more)
 
-### Community 350 - "calculoFerias.ts"
+### Community 351 - "calculoFerias.ts"
 Cohesion: 0.13
 Nodes (14): Férias e afastamentos, Implementados (confirmados, só para registro), Implementados parcialmente, Não implementados, Não verificáveis neste ambiente, MÓDULO: Férias, Execução (1 melhoria por vez), MOCK_RESULT (+6 more)
 
-### Community 351 - "2. Arquivos e trechos protegidos"
+### Community 352 - "2. Arquivos e trechos protegidos"
 Cohesion: 0.11
 Nodes (17): 18.7 Devin Review no PR da migration: um vermelho real e uma asserção fraca, 1. O defeito corrigido (registro histórico), 2.1 Feedbacks (cards, timeline, filtros, modais), 2.2 Demais layouts aprovados de Gestão de Desempenho, 2.3 Mocks e fixtures demonstrativas, 2.4 Chrome da área, 2.5 Subaba "Aguardando gestor" (alteração AUTORIZADA em 16/10/2026), 2.6 Padronização da interface (AUTORIZADA em 19/10/2026) (+9 more)
 
-### Community 352 - "02 — Matriz de cenários por jornada"
+### Community 353 - "02 — Matriz de cenários por jornada"
 Cohesion: 0.11
 Nodes (18): 02 — Matriz de cenários por jornada, Cobertura declarada, Como ler, J-01 — Login por senha + lockout, J-02 — Login gov.br, J-03 — Admissao de funcionario e portal publico /contratacao, J-04 — Calculo de folha, J-05 — Fechamento e reabertura de folha (+10 more)
 
-### Community 353 - "Edge Functions — autenticação e autorização · 18 achados (0C / 2A / 11M / 5B)"
+### Community 354 - "Edge Functions — autenticação e autorização · 18 achados (0C / 2A / 11M / 5B)"
 Cohesion: 0.11
 Nodes (19): `EA-01` — OCR: qualquer usuario autenticado le documento de identidade de qualquer empresa (IDOR com service_role no Storage), `EA-02` — Autorizacao por vinculo (user_empresas) em vez de papel, seguida de escrita com service_role em 4 funcoes, `EA-03` — external-db-bridge: embed com alias (`apelido:tabela(col)`) escapa da denylist, do catalogo e das colunas secretas, `EA-04` — auth-gov-br: rate limit anonimo usa IP forjavel, contrariando o controle declarado no config.toml, `EA-05` — ingest-ponto-rep: o coletor de uma empresa dispara o processamento do staging de TODAS as empresas e recebe os contadores globais, `EA-06` — Mensagem de erro do Postgres devolvida ao cliente em 4 pontos, `EA-07` — auth-gov-br: o state do OAuth nao e de uso unico quando a troca de token falha, `EA-08` — Edge rateLimit: o proprio cliente escolhe o limite e a janela (+11 more)
 
-### Community 354 - "20260726120000_p4_068_connection_pooling.sql"
+### Community 355 - "20260726120000_p4_068_connection_pooling.sql"
 Cohesion: 0.13
 Nodes (16): public.ajustes_ponto, admin.v_long_running_queries, admin.v_open_transactions, admin.v_pgbouncer_stats, admin.v_slow_queries, idx_ajustes_ponto_status_sw, idx_colaboradores_empresa_ativo_sw, idx_folhas_pagamento_competencia_sw (+8 more)
 
-### Community 355 - "issue-rotativa.unit.mjs"
+### Community 356 - "issue-rotativa.unit.mjs"
 Cohesion: 0.16
 Nodes (13): abrirOuRotacionar(), contarComentarios(), encontrarIssue(), fecharSeAberta(), garantirLabel(), LIMITE_COMENTARIOS, corpo, [owner, repo] (+5 more)
 
-### Community 356 - "_tmp-roteiro-demo.mjs"
+### Community 357 - "_tmp-roteiro-demo.mjs"
 Cohesion: 0.12
 Nodes (7): abrirFila(), chipAguardando(), contadorAguardando(), fecharModais(), page, passo(), relatorio
 
-### Community 357 - "highlight.tsx"
+### Community 358 - "highlight.tsx"
 Cohesion: 0.12
 Nodes (18): BaseHighlightProps, Bounds, ControlledChildrenModeHighlightProps, ControlledParentModeHighlightProps, DEFAULT_BOUNDS_OFFSET, ExtendedChildProps, getNonOverridingDataAttributes(), Highlight() (+10 more)
-
-### Community 358 - "PontoAcoesCabecalho.test.tsx"
-Cohesion: 0.11
-Nodes (13): ACAO_ESPELHO_671, ACAO_GERAR_AEJ, ACAO_IMPORTAR_AFDT, ACAO_MAIS_ACOES, ACOES_CABECALHO_PONTO, BASE_ACAO_CABECALHO, TOM_ESPELHO_671, TOM_GERAR_AEJ (+5 more)
 
 ### Community 359 - "PontoUltimasBatidasCard.tsx"
 Cohesion: 0.14
@@ -3982,4463 +3980,4455 @@ Nodes (15): contratos, desligamentos, holerites, lancamentos_contabeis, provisoe
 Cohesion: 0.12
 Nodes (16): 2.1.10 Testes de Components/Forms (40 itens), 2.1.11 Testes de Components/Layout (20 itens), 2.1.12 Testes de Components/Modals (15 itens), 2.1.13 Testes de Components/Navigation (10 itens), 2.1.14 Testes de Components/Tables (20 itens), 2.1.15 Testes de Components/UI (42 itens), 2.1.1 Testes de Components/Admissao (14 itens), 2.1.2 Testes de Components/Auth (10 itens) (+8 more)
 
-### Community 418 - "PcsEquidadeTab.tsx"
-Cohesion: 0.16
-Nodes (12): 4. Lacunas (não verificado e por quê), Etapa 074 — Portal do colaborador: carregando e erro em vez de tela vazia, brl(), COLUNAS_EXPORT, linhasExport(), PcsEquidadeTab(), SITUACAO_CLASS, situacaoDe() (+4 more)
-
-### Community 419 - "LoginPage"
+### Community 418 - "LoginPage"
 Cohesion: 0.15
 Nodes (16): 10 subetapas, 10 subetapas, 10 subetapas, Checkpoints de conclusão, Checkpoints de conclusão, Checkpoints de conclusão, E-012 — Aplicar CAPTCHA e rate limit distribuído no login, E-013 — Tornar lockout atômico e recuperável (+8 more)
 
-### Community 420 - "ContasBancariasTab.test.tsx"
+### Community 419 - "ContasBancariasTab.test.tsx"
 Cohesion: 0.22
 Nodes (11): 12.1 Mapa do port (`296a01873`) contra a `main` (`1d76c0224`), 3. Regra de resgate: o Muri **não** é mais novo em tudo, COLAB, registrarAcessoPII, MOCK_CONTAS, MOCK_LOGS, maskBankAccount(), maskCpfDisplay() (+3 more)
 
-### Community 421 - "Revisão de Implementação do Plano de 50 Etapas"
+### Community 420 - "Revisão de Implementação do Plano de 50 Etapas"
 Cohesion: 0.12
 Nodes (16): 1. Veredito, 2. Critério usado, 3. Matriz completa das 50 etapas, 4.1 Segurança e banco — bloqueadores absolutos, 4.2 Fluxos que ainda exibem sucesso ou dado sem lastro, 4.3 Folha, benefícios, ponto e documentos, 4.4 Integrações e roadmap, 4.5 Edge Functions sem caminho funcional comprovado (+8 more)
 
-### Community 422 - "3. Achados que impedem encerrar o plano"
+### Community 421 - "3. Achados que impedem encerrar o plano"
 Cohesion: 0.12
 Nodes (16): 3. Achados que impedem encerrar o plano, RV-01 — P0: tenant ainda derivado de metadata controlável pelo usuário, RV-02 — P0: tokens públicos enumeráveis e falso negativo na allowlist do auditor, RV-03 — P0: policies permissivas preservam leituras amplas, RV-04 — P1: callers atuais dependem de RPCs não implantadas, RV-05 — P0/P1: Auth ainda não tem cadeia completa de proteção, RV-06 — P1: fechamento de views deixou uma regressão funcional, RV-07 — P1: provisões e cálculo em lote continuam incompatíveis com o catálogo (+8 more)
 
-### Community 423 - "SQL preservado da branch `muri`"
+### Community 422 - "SQL preservado da branch `muri`"
 Cohesion: 0.12
 Nodes (15): `20260820000000_p0_fix_auditoria_rpc` — provado: derrubaria as funções vigentes, `20260821000000_p0_rls_dashboard_audit` — provado: duas portas abertas, `20260929120000_colaborador_lotacoes.sql`, A ordem obrigatória, e por que a tela vem depois, Correção de uma afirmação anterior deste README, Inventário: as 14 migrations que só existiam na `muri`, Mais dois arquivos de SQL que só existiam na `muri`, O que FOI integrado destes arquivos: a lição, como guarda de CI (+7 more)
 
-### Community 424 - "Nine-Box — estabilização e reconciliação com o Supabase principal"
+### Community 423 - "Nine-Box — estabilização e reconciliação com o Supabase principal"
 Cohesion: 0.12
 Nodes (15): Compatibilidade do rollback com o frontend, Encerramento da estabilização — 21/10/2026, Estado do banco, Homologação funcional confirmada, Migration incremental preparada, Nine-Box — estabilização e reconciliação com o Supabase principal, O que já estava implantado e NÃO será reaplicado, Painel de origem (+7 more)
 
-### Community 425 - "Nine-Box — Roteiro de homologação (ambiente isolado)"
+### Community 424 - "Nine-Box — Roteiro de homologação (ambiente isolado)"
 Cohesion: 0.12
 Nodes (15): 10. Concorrência e idempotência, 11. KPIs × dados persistidos, 12. Isolamento entre empresas, 13. Rollback, 14. Critérios de aceite, 2. Verificação das permissões, 2b. Matriz de autorização de ESCRITA direta (correções R2/R3), 3. Criação de registros de teste (só em homologação) (+7 more)
 
-### Community 426 - "20260817010000_p4_072_materialized_views_dashboards.sql"
+### Community 425 - "20260817010000_p4_072_materialized_views_dashboards.sql"
 Cohesion: 0.13
 Nodes (15): mv_absenteismo_mensal, mv_dashboard_headcount, mv_esocial_status, mv_kpi_turnover_absenteismo, mv_passivo_trabalhista, pg_matviews, feriados_brasileiros, idx_feriados_empresa_data (+7 more)
 
-### Community 427 - "20260724140000_p4_072_mv_dashboards.sql"
+### Community 426 - "20260724140000_p4_072_mv_dashboards.sql"
 Cohesion: 0.13
 Nodes (14): mv_afastamento_summary, mv_ferias_balance, mv_headcount_daily, mv_turnover_rate, idx_mv_afastamento_summary_pk, idx_mv_ferias_balance_dept, idx_mv_ferias_balance_pk, idx_mv_folha_summary_pk (+6 more)
 
-### Community 428 - "20260725130000_p5_077_passivo_trabalhista.sql"
+### Community 427 - "20260725130000_p5_077_passivo_trabalhista.sql"
 Cohesion: 0.17
 Nodes (14): public.mv_fgts_passivo, public.mv_passivo_trabalhista, public.mv_provisao_13, public.mv_saldo_ferias, idx_mv_fgts_passivo_empresa, idx_mv_fgts_passivo_pk, idx_mv_passivo_colab, idx_mv_passivo_empresa (+6 more)
 
-### Community 429 - "3. Causas raiz → correções"
+### Community 428 - "3. Causas raiz → correções"
 Cohesion: 0.12
 Nodes (15): 1. Inventário (última execução de cada workflow na main), 2. Baseline local (antes do merge), 3.1 Dependências com CVE (ci.yml `npm audit`, security.yml `CodeQL & Audit`), 3.2 Funções SECDEF órfãs (ci.yml `Integridade do banco canônico (live)`), 3.3 Post-deploy smoke apontando para preview com SSO, 3.4 E2E autenticado — conta de teste sem MFA (causa real), 3.5 Ruleset sync — drift de `bypass_actors`, 3.6 Workflows report — Actions sem permissão de abrir PR (+7 more)
 
-### Community 430 - "has"
+### Community 429 - "has"
 Cohesion: 0.16
 Nodes (16): aliasesFor(), baseOf(), componentFile(), convencoes, dirOf(), edges, exists(), has() (+8 more)
 
-### Community 431 - "uniq"
+### Community 430 - "uniq"
 Cohesion: 0.18
 Nodes (16): allMatches(), byCount(), dockerfiles, envNames(), flags, git(), gitInfo, gitInfoCommit() (+8 more)
 
-### Community 432 - "audit-types-drift.mjs"
+### Community 431 - "audit-types-drift.mjs"
 Cohesion: 0.13
 Nodes (15): baselinePath, baselineSet, collect(), created, dropped, KEYWORDS, live, missing (+7 more)
 
-### Community 433 - "autocommit-local.sh"
+### Community 432 - "autocommit-local.sh"
 Cohesion: 0.24
 Nodes (15): backup_valido(), cabeca(), excluir(), GIT_CONFIG_COUNT, GIT_TERMINAL_PROMPT, instala_backup(), MOTIVO, PATH (+7 more)
 
-### Community 434 - "components/animate/tabs.tsx"
+### Community 433 - "components/animate/tabs.tsx"
 Cohesion: 0.12
 Nodes (14): Tabs(), TabsContent(), TabsContentProps, TabsContentsProps, TabsList(), TabsListProps, TabsProps, TabsTrigger() (+6 more)
 
-### Community 435 - "OrganogramaToolbar.tsx"
+### Community 434 - "OrganogramaToolbar.tsx"
 Cohesion: 0.13
 Nodes (8): ICONE_EXPANDIR, ICONE_RECOLHER, LIME_DESTAQUE, MICRO_ACAO, OrganogramaToolbar(), OrganogramaToolbarProps, TAP_ACAO, PONTEIRO
 
-### Community 436 - "timelineReveal.ts"
+### Community 435 - "timelineReveal.ts"
 Cohesion: 0.13
 Nodes (12): ATRASO_INFO_TIMELINE, atrasoMarcadorTimeline(), DURACAO_INFO_TIMELINE, DURACAO_MARCADOR_TIMELINE, DURACAO_TRACO_TIMELINE, EASE_INFO_TIMELINE, EASE_MARCADOR_TIMELINE, FRACAO_ULTIMO_MARCADOR_TIMELINE (+4 more)
 
-### Community 437 - ""public"."epis_fichas""
+### Community 436 - ""public"."epis_fichas""
 Cohesion: 0.12
 Nodes (16): idx_epis_empresa_id, idx_epis_entregas_colaborador_id, idx_epis_entregas_empresa_id, idx_epis_entregas_epi_id, idx_epis_fichas_colab, idx_epis_fichas_empresa, idx_epis_fichas_itens_epi_id, idx_epis_fichas_responsavel_id (+8 more)
 
-### Community 438 - ""public"."sst_extintores""
+### Community 437 - ""public"."sst_extintores""
 Cohesion: 0.12
 Nodes (16): idx_extintores_empresa, idx_extintores_hidro, idx_extintores_recarga, idx_extintores_status, idx_insp_empresa_data, idx_insp_extintor, idx_locais_trabalho_empresa_id, idx_sst_extint_insp_inspetor (+8 more)
 
-### Community 439 - "20240101000000_crud_improvements.sql"
+### Community 438 - "20240101000000_crud_improvements.sql"
 Cohesion: 0.23
 Nodes (15): create_entity_version(), entity_versions, get_default_filter(), idx_saved_filters_default, idx_saved_filters_entity, idx_saved_filters_user, idx_versions_date, idx_versions_entity (+7 more)
 
-### Community 440 - "20260317002431_d47cf6c1-6edb-4f49-b716-fb1fc1278505.sql"
+### Community 439 - "20260317002431_d47cf6c1-6edb-4f49-b716-fb1fc1278505.sql"
 Cohesion: 0.17
 Nodes (15): public.batidas_ponto, public.jornadas_horarios, public.vw_batidas_dia, public.vw_faltas_mensal, public.vw_ferias_resumo, public.vw_folha_ponto_mensal, public.vw_kpi_beneficios_custo, public.vw_kpi_ponto_resumo (+7 more)
 
-### Community 441 - "20260717174205_5f52b019-c350-47af-881e-54b3e2f56712.sql"
+### Community 440 - "20260717174205_5f52b019-c350-47af-881e-54b3e2f56712.sql"
 Cohesion: 0.21
 Nodes (14): idx_contab_contatos_empresa, idx_contab_msgs_thread, idx_contab_threads_empresa_ativ, idx_contab_threads_status, public.contabilidade_contatos, public.contabilidade_mensagens, public.contabilidade_threads, auth.users (+6 more)
 
-### Community 442 - "20260806000000_p0_011_indices_empresa_id.sql"
+### Community 441 - "20260806000000_p0_011_indices_empresa_id.sql"
 Cohesion: 0.13
 Nodes (15): idx_colaboradores_empresa_admissao, idx_colaboradores_empresa_status, idx_desligamentos_empresa_data, idx_faltas_empresa_data, idx_ferias_empresa_colab_status, idx_folhas_pagamento_empresa_competencia, idx_holerites_folha_colaborador, idx_registros_ponto_empresa_colab_data (+7 more)
 
-### Community 443 - "20261019235900_versiona_ddl_orfao_dp.sql"
+### Community 442 - "20261019235900_versiona_ddl_orfao_dp.sql"
 Cohesion: 0.20
 Nodes (15): dp_audit_log_actor_idx, dp_audit_log_created_at_idx, dp_audit_log_event_idx, dp_audit_log_event_type_idx, dp_audit_log_integrity_check, dp_audit_log_ip_idx, dp_audit_log_no_delete, dp_audit_log_no_update (+7 more)
 
-### Community 444 - ""public"."sst_extintores""
+### Community 443 - ""public"."sst_extintores""
 Cohesion: 0.12
 Nodes (16): idx_extintores_empresa, idx_extintores_hidro, idx_extintores_recarga, idx_extintores_status, idx_insp_empresa_data, idx_insp_extintor, idx_locais_trabalho_empresa_id, idx_sst_extint_insp_inspetor (+8 more)
 
-### Community 445 - "Auditoria total — Departamento Pessoal V3"
+### Community 444 - "Auditoria total — Departamento Pessoal V3"
 Cohesion: 0.13
 Nodes (14): 1. Estado geral, 2. Mapa de conexões, 3a. Reverificação delta — 24/09/2026 (commit `6594b9af79ca587475a2b7370fd2c6b97cce1be9`), 4. Não verificado, 5. Reprodutibilidade, A-035 · [P0] · banco/segurança — RLS ativa em produção falha isolamento de tenant em 5 tabelas, incluindo uma sem correlação nenhuma, A-036 · [P0] · governança/migrations — lote de hardening de RLS (19–31/07/2026, 12 arquivos) está no repositório mas não foi aplicado ao banco de produção, A-037 · [P1] · banco/segurança — `is_admin(uuid)` não verifica identidade do chamador (+6 more)
 
-### Community 446 - "🚀 Instruções de Build - Sistema Departamento Pessoal"
+### Community 445 - "🚀 Instruções de Build - Sistema Departamento Pessoal"
 Cohesion: 0.13
 Nodes (14): Build lento, ✅ Build Otimizado (RECOMENDADO), 🔧 Configurações de Build, Erro: "Cannot find module", Erro relacionado a testes, .eslintignore, 🚀 Instruções de Build - Sistema Departamento Pessoal, 🔗 Mais Informações (+6 more)
 
-### Community 447 - "📋 PLANO DE IMPLEMENTAÇÃO V15 - DEPARTAMENTO PESSOAL"
+### Community 446 - "📋 PLANO DE IMPLEMENTAÇÃO V15 - DEPARTAMENTO PESSOAL"
 Cohesion: 0.13
 Nodes (14): Análise Exaustiva, Perfeccionista e Plano de Implementação Definitivo, ✅ CHECKLIST DE QUALIDADE, KPIs de Qualidade, 🎯 MELHORIAS IDENTIFICADAS - V15, Metas de Completude, 📊 MÉTRICAS DE SUCESSO, 📝 NOTAS FINAIS, 🔧 PADRÕES DE IMPLEMENTAÇÃO (+6 more)
 
-### Community 448 - "🎯 PLANO DE IMPLEMENTAÇÃO V6 - DEPARTAMENTO PESSOAL"
+### Community 447 - "🎯 PLANO DE IMPLEMENTAÇÃO V6 - DEPARTAMENTO PESSOAL"
 Cohesion: 0.13
 Nodes (14): 14.1 Stories para UI Components, 15.1 PWA (2 itens), 📅 CRONOGRAMA DE IMPLEMENTAÇÃO, 🔴 FASE 10: SEGURANÇA (8 itens), 🟡 FASE 11: AUDITORIA E LOGS (8 itens), 🟡 FASE 12: MOBILE COMPONENTS (8 itens), 🟠 FASE 13: CI/CD WORKFLOWS (7 itens), 🟢 FASE 14: STORYBOOK E UI (53 itens) (+6 more)
 
-### Community 449 - "📅 PLANO DE IMPLEMENTAÇÃO POR SPRINTS"
+### Community 448 - "📅 PLANO DE IMPLEMENTAÇÃO POR SPRINTS"
 Cohesion: 0.13
 Nodes (15): 📅 PLANO DE IMPLEMENTAÇÃO POR SPRINTS, 🗓️ SPRINT 10 (Semana 19-20) - HOOKS & WIZARDS, 🗓️ SPRINT 11 (Semana 21-22) - INTEGRAÇÕES PONTO, 🗓️ SPRINT 12 (Semana 23-24) - INTEGRAÇÕES BENEFÍCIOS, 🗓️ SPRINT 13 (Semana 25-26) - COMUNICAÇÃO, 🗓️ SPRINT 14 (Semana 27-28) - DOCUMENTAÇÃO & TESTES, 🗓️ SPRINT 1 (Semana 1-2) - CRÍTICOS, 🗓️ SPRINT 2 (Semana 3-4) - SERVIÇOS (+7 more)
 
-### Community 450 - "APIs Externas Identificadas"
+### Community 449 - "APIs Externas Identificadas"
 Cohesion: 0.13
 Nodes (14): 1. OpenAI / LLM — `gerar_alertas_preditivos_ia`, 2. Gov.br OAuth — `auth-gov-br`, 3. Webhook WhatsApp — `evolution-api` (n8n), 4. ICP-Brasil — `assinaturaDigital`, 5. PDF Generation — `gotenberg`, 6. External DB Bridge — self-reference (Edge → Edge), APIs Externas Identificadas, Ações de Implementação (+6 more)
 
-### Community 451 - "🔍 RELATÓRIO DE AUDITORIA GITHUB - DEPARTAMENTO-PESSOAL"
+### Community 450 - "🔍 RELATÓRIO DE AUDITORIA GITHUB - DEPARTAMENTO-PESSOAL"
 Cohesion: 0.13
 Nodes (14): ✅ CONCLUSÃO, 📈 ESTATÍSTICAS GERAIS, 📊 ESTRUTURA DO REPOSITÓRIO, ✅ HOOKS CRÍTICOS - VERIFICADOS, 📋 INFORMAÇÕES DO REPOSITÓRIO, ✅ LIBS CRÍTICAS - VERIFICADAS, ✅ PÁGINAS IMPLEMENTADAS - TODAS UPADAS, ✅ PÁGINAS PRINCIPAIS - VERIFICADAS (+6 more)
 
-### Community 452 - "7. A prova byte a byte, depois de as branches terem sido apagadas"
+### Community 451 - "7. A prova byte a byte, depois de as branches terem sido apagadas"
 Cohesion: 0.18
 Nodes (13): 7. A prova byte a byte, depois de as branches terem sido apagadas, Etapa 6: descendo de símbolo exportado para identificador e literal, Refeito ao vivo em 2026-11-18: os objetos das branches apagadas ainda existem, Um limite honesto desta prova, itensParaTexto(), KitOnboardingDialog(), textoParaItens(), ABSOLUTE_FUNCTIONS_BASE (+5 more)
 
-### Community 453 - "Achados por camada"
+### Community 452 - "Achados por camada"
 Cohesion: 0.13
 Nodes (14): 03 — Achados da auditoria de QA, Achados por camada, Causas raiz, CR-1 — O repositório não é o banco: o SQL declarado divergiu do que está em produção, CR-2 — A mesma regra implementada várias vezes, com resultados diferentes, CR-3 — Erro que não vira erro: a falha é engolida e a tela mostra sucesso ou zero, CR-4 — Autorização pelo lugar errado: vínculo em vez de papel, e decisão só no navegador, CR-5 — Gate que não bloqueia e teste que não testa (+6 more)
 
-### Community 454 - "form.tsx"
+### Community 453 - "form.tsx"
 Cohesion: 0.17
 Nodes (14): Etapa 251 — Definir e documentar o padrão de rótulo acessível e aplicá-lo nos componentes de formulário base, @radix-ui/react-label, @radix-ui/react-slot, FormControl, FormDescription, FormField(), FormFieldContext, FormFieldContextValue (+6 more)
 
-### Community 455 - "🟢 P3 — OBSERVABILIDADE E OPERACIONAL (14 itens, ~3 semanas)"
+### Community 454 - "🟢 P3 — OBSERVABILIDADE E OPERACIONAL (14 itens, ~3 semanas)"
 Cohesion: 0.13
 Nodes (15): P3-053 ✅ Sentry — beforeSend, source maps, alertas, P3-054 🟢 Telemetria do bridge sem agregação em dashboard, P3-055 🟢 Sem métricas de negócio em tempo real, P3-056 ✅ Healthcheck com Promise.allSettled e 3 checks internos, P3-057 🟢 Sem alerta de brute-force para tentativas de login, P3-058 🟢 Prometheus não tem scrape config para o bridge, P3-059 ✅ Responsabilidades APM Sentry/Datadog/New Relic + cross-link trace_id, P3-060 ✅ backup_logs + alert_stale_backup() + retenção 90d (+7 more)
 
-### Community 456 - "20261203280000_admissao_tokens_hash_uso_unico.sql"
+### Community 455 - "20261203280000_admissao_tokens_hash_uso_unico.sql"
 Cohesion: 0.16
 Nodes (9): public._admissao_tokens_set_hash, admissao_tokens_set_hash, admissao_tokens_token_hash_uidx, public.admissao_assinar_contrato(), public._admissao_token_row(), public.get_admissao_por_token(), pg_policies, public.admissao_tokens (+1 more)
 
-### Community 457 - "20260724130001_p3_065b_retencao_indices.sql"
+### Community 456 - "20260724130001_p3_065b_retencao_indices.sql"
 Cohesion: 0.13
 Nodes (14): public.lgpd_purge_log, idx_audit_log_created_at, idx_auditoria_created_at, idx_auditoria_logs_created_at, idx_lgpd_fila_limpeza_data_programada, idx_lgpd_purge_log_executed_at, idx_login_attempts_created_at, idx_query_telemetry_created_at (+6 more)
 
-### Community 458 - "20260912204000_p1_admission_esocial_claim.sql"
+### Community 457 - "20260912204000_p1_admission_esocial_claim.sql"
 Cohesion: 0.17
 Nodes (13): public.protect_esocial_transport_fields, public.claim_admission_esocial_event(), public.complete_admission_esocial_event(), public.contrato_assinar_por_token(), public.contrato_gerar_token_assinatura(), public.fail_admission_esocial_event(), public.admissoes, public.colaboradores (+5 more)
 
-### Community 459 - "Relatório de QA — Simulação e Auditoria Exaustiva"
+### Community 458 - "Relatório de QA — Simulação e Auditoria Exaustiva"
 Cohesion: 0.13
 Nodes (14): 1. Resumo executivo, 2. Validação do núcleo de cálculo (crown jewel), 3.1 Camada de cálculo duplicada (shims órfãos), 3.2 Arquivos de configuração órfãos/duplicados, 3. Correções aplicadas neste PR (seguras, verificadas), 4.1 Código morto remanescente — `src/utils/folha/`, 4.2 Warnings de lint genuínos (80 no total; 0 erros), 4.3 Inconsistência de configuração — lint-staged (+6 more)
 
-### Community 460 - "ref_path"
+### Community 459 - "ref_path"
 Cohesion: 0.18
 Nodes (8): ref_path, ref_rollup_plugin_visualizer, @sentry/vite-plugin, vite, vite-imagetools, ref_vite_plugin_pwa, @vitejs/plugin-react, @vitejs/plugin-react-swc
 
-### Community 461 - "simulate_art145.cjs"
+### Community 460 - "simulate_art145.cjs"
 Cohesion: 0.18
 Nodes (13): addDays(), base, classificar(), deadlineLegal(), diffDays(), dowNomes, exemplosViolacao, FERIADOS_FIXOS (+5 more)
 
-### Community 462 - "autocommit-lab.test.sh"
+### Community 461 - "autocommit-lab.test.sh"
 Cohesion: 0.23
 Nodes (11): bk(), check(), G(), HOME, ko(), nomaster(), novo(), ok() (+3 more)
 
-### Community 463 - "feriasPeriodosAquisitivosMock.ts"
+### Community 462 - "feriasPeriodosAquisitivosMock.ts"
 Cohesion: 0.15
 Nodes (13): ColaboradorSpec, dataOffset(), FeriasColaboradorMock, HOJE, LISTA, MOCK_FERIAS_COLABORADORES, MOCK_PERIODOS_AQUISITIVOS, montarPeriodos() (+5 more)
 
-### Community 464 - ""public"."sst_cat""
+### Community 463 - ""public"."sst_cat""
 Cohesion: 0.13
 Nodes (15): idx_sst_cat_anexos_cat, idx_sst_cat_anexos_uploaded_by, idx_sst_cat_cat_origem_id, idx_sst_cat_colaborador_id, idx_sst_cat_created_by, idx_sst_cat_data, idx_sst_cat_empresa_id, idx_sst_cat_prazo (+7 more)
 
-### Community 465 - "_shared/trainingImages/briefing.ts"
+### Community 464 - "_shared/trainingImages/briefing.ts"
 Cohesion: 0.19
 Nodes (14): BriefingVisual, cenaPorTipo(), DESCRICAO_MAX, EntradaBriefing, identificarTema(), montarBriefingVisual(), montarPromptDeImagem(), NOME_MAX (+6 more)
 
-### Community 466 - "20251220140409_c447a74a-cabb-4b49-adf8-c26dd6c204fc.sql"
+### Community 465 - "20251220140409_c447a74a-cabb-4b49-adf8-c26dd6c204fc.sql"
 Cohesion: 0.19
 Nodes (14): idx_admissoes_empresa, idx_colaboradores_empresa, idx_user_empresas_empresa, idx_user_empresas_user, public.empresas, public.get_user_default_empresa(), public.get_user_empresas(), public.user_belongs_to_empresa() (+6 more)
 
-### Community 467 - "20260306005302_f32c0b56-1cbb-48ce-bc2c-382d06d6be88.sql"
+### Community 466 - "20260306005302_f32c0b56-1cbb-48ce-bc2c-382d06d6be88.sql"
 Cohesion: 0.27
 Nodes (14): public.comunicados, public.contratos, public.dctfweb_declaracoes, public.exames, public.ferias_solicitacoes, public.jornadas, public.lotacoes, public.pensoes (+6 more)
 
-### Community 468 - "20260315202706_461eeabb-aa34-47a9-a210-b644267eeb44.sql"
+### Community 467 - "20260315202706_461eeabb-aa34-47a9-a210-b644267eeb44.sql"
 Cohesion: 0.24
 Nodes (14): public.configuracoes_intervalo, public.historico_contratos, public.locais_trabalho, public.solicitacoes_hora_extra, public.webhook_logs, public.webhooks, public.colaboradores, public.empresas (+6 more)
 
-### Community 469 - "20260317125552_ab20d4cd-5708-41d7-b798-7b69d9b87917.sql"
+### Community 468 - "20260317125552_ab20d4cd-5708-41d7-b798-7b69d9b87917.sql"
 Cohesion: 0.13
 Nodes (14): idx_afastamentos_colab_status, idx_batidas_ponto_colab_data, idx_ferias_colab_status, idx_folhas_pagamento_empresa_competencia, idx_registros_ponto_colab_data, on_auth_user_created_role, public.afastamentos, public.batidas_ponto (+6 more)
 
-### Community 470 - "public.contrato_token_eventos"
+### Community 469 - "public.contrato_token_eventos"
 Cohesion: 0.18
 Nodes (13): idx_ctk_eventos_contrato, idx_ctk_eventos_empresa, idx_ctk_eventos_token, public.contrato_token_evento_registrar(), public.contrato_token_eventos, public.v_contrato_token_timeline, auth.users, public.contrato_assinatura_tokens (+5 more)
 
-### Community 471 - "20261018130000_onda4e_objetos_ausentes.sql"
+### Community 470 - "20261018130000_onda4e_objetos_ausentes.sql"
 Cohesion: 0.19
 Nodes (14): idx_login_attempts_email_hour, idx_login_attempts_ip_hour, idx_login_attempts_success_hour, idx_mv_folha_summary_pk, public.cbo, public.cnae, public.faixas_inss, public.faixas_irrf (+6 more)
 
-### Community 472 - "Conversao"
+### Community 471 - "Conversao"
 Cohesion: 0.19
 Nodes (4): Consultas, execute(), Conversao, linha_cp()
 
-### Community 473 - "[18.0.1] - 2026-07-23"
+### Community 472 - "[18.0.1] - 2026-07-23"
 Cohesion: 0.14
 Nodes (13): [18.0.1] - 2026-07-23, [21.0.0] - 2026-01-20, [22.0.0] - 2026-07-27, Banco — migrations SQL, Bug fix — `useGenericCrud.enabled` quebrado em hooks tenant-scoped, Changelog - Sistema Departamento Pessoal, CI/CD, Contexto da versão (+5 more)
 
-### Community 474 - "🟡 SPRINT 3: MÉDIA PRIORIDADE (226 itens) - 452h"
+### Community 473 - "🟡 SPRINT 3: MÉDIA PRIORIDADE (226 itens) - 452h"
 Cohesion: 0.14
 Nodes (14): 3.10 Types (5 itens) - 10h, 3.11 Pages (3 itens) - 6h, 3.12 Dashboard (1 item) - 2h, 3.13 eSocial (1 item) - 2h, 3.1 Stories (76 itens) - 152h, 3.2 E2E (36 itens) - 72h, 3.3 Services (34 itens) - 68h, 3.4 Integrations (17 itens) - 34h (+6 more)
 
-### Community 475 - "Revisão de implementação — 50 etapas, código, GitHub e canônico"
+### Community 474 - "Revisão de implementação — 50 etapas, código, GitHub e canônico"
 Cohesion: 0.16
 Nodes (12): 2. Sincronização e contratos físicos, 3. Matriz completa das 50 etapas, 4. Funcionalidades sugeridas ou parcialmente implementadas, 5. Validações realizadas e limites, 6. Ajustes e ordem de conclusão recomendada, Revisão de implementação — 50 etapas, código, GitHub e canônico, Veredito e alcance, fmt() (+4 more)
 
-### Community 476 - "Revisão pós-execução das 50 etapas — 12/09/2026"
+### Community 475 - "Revisão pós-execução das 50 etapas — 12/09/2026"
 Cohesion: 0.14
 Nodes (14): 1. O que está comprovadamente entregue, 2. Banco: progresso real e divergências remanescentes, 4. Matriz completa de revisão das 50 etapas, 5. Funções sugeridas, não entregues e parcialmente entregues, 6. Ajustes do plano e ordem recomendada de retomada, 7. Verificações executadas e limites finais, Atualização executiva — lote de remediação validado às 22:23 UTC, Estado dos 16 impedimentos após a remediação (+6 more)
 
-### Community 477 - "acao"
+### Community 476 - "acao"
 Cohesion: 0.14
 Nodes (10): Bugs reais encontrados ao rodar os scripts (não eram gaps de plano — eram defeitos), 0. Pré-requisitos, 0b. Validar o banco ANTES de aplicar (script `docs/ninebox-validacao-banco.sql`, blocos Q1–Q16), Checklist de decisão antes de seguir para o §1, O que cada bloco responde e o que deve aparecer, O que compartilhar comigo, Etapa 084 — Registrar o desfecho do webhook em `auditoria`, que aceita escrita, ACOES_APROVACAO (+2 more)
 
-### Community 478 - "ColaboradorFormPage.test.tsx"
+### Community 477 - "ColaboradorFormPage.test.tsx"
 Cohesion: 0.16
 Nodes (10): QA-FIX-004: src/types/colaborador.ts, ColaboradorFormData, ColaboradorFormInput, colaboradorFormSchema, atualizar, buscarPorId, COLABORADOR, criar (+2 more)
 
-### Community 479 - "Testes End-to-End (E2E) — Playwright"
+### Community 478 - "Testes End-to-End (E2E) — Playwright"
 Cohesion: 0.14
 Nodes (10): Arquitetura — projetos Playwright, Execução local, Filosofia de seletores, Integração CI/CD (GitHub Actions), Padrão de erros tolerados, Próximas ondas, Testes End-to-End (E2E) — Playwright, Variáveis de ambiente (+2 more)
 
-### Community 480 - "FAQ - Perguntas Frequentes"
+### Community 479 - "FAQ - Perguntas Frequentes"
 Cohesion: 0.14
 Nodes (13): Colaboradores, Como cadastrar um novo colaborador?, Como enviar eventos?, Como faço login?, Como gerar a folha de pagamento?, Como reportar um bug?, Como solicitar uma feature?, eSocial (+5 more)
 
-### Community 481 - "20260818000000_p1_025_encryption_dados_bancarios.sql"
+### Community 480 - "20260818000000_p1_025_encryption_dados_bancarios.sql"
 Cohesion: 0.15
 Nodes (11): public.encrypt_contas_bancarias_fields, public.encrypt_pix_itens_fields, public.auditoria_acesso_bancario, public.contas_bancarias_decrypted, public.decrypt_dados_bancarios(), public.encrypt_dados_bancarios(), auth.users, public.contas_bancarias (+3 more)
 
-### Community 482 - "audit-rls-least-privilege.mjs"
+### Community 481 - "audit-rls-least-privilege.mjs"
 Cohesion: 0.21
 Nodes (13): AUTO_ACESSO, AUTO_SERVICO_ESCRITA, CMDS_AUDITADOS, hasDatabase(), inlineFunctions(), ISENCOES, main(), parseRows() (+5 more)
 
-### Community 483 - "verify-seed.mjs"
+### Community 482 - "verify-seed.mjs"
 Cohesion: 0.16
 Nodes (11): missing, required, SEED_COLABORADORES, admin, failures, findUserByEmail(), main(), missing (+3 more)
 
-### Community 484 - "_tmp-diagnostico-aprovacao-gestor.mjs"
+### Community 483 - "_tmp-diagnostico-aprovacao-gestor.mjs"
 Cohesion: 0.14
 Nodes (7): gestores, idsColab, porId, relatorio, sessao, supabase, { url, anon }
 
-### Community 485 - "auditoriaAdmissoesService.ts"
+### Community 484 - "auditoriaAdmissoesService.ts"
 Cohesion: 0.26
 Nodes (11): EtapaAdmissao, detalheDoEvento(), LinhaAuditoria, listarTrilhaAdmissoes(), mapearEvento(), statusDoEvento(), TABELAS_TRILHA_ADMISSAO, texto() (+3 more)
 
-### Community 486 - "GestaoCandidatos.test.tsx"
+### Community 485 - "GestaoCandidatos.test.tsx"
 Cohesion: 0.15
 Nodes (6): UserRoleRow, ADMISSOES, base(), MUITOS, PropsDeAnimacao, Enums
 
-### Community 487 - "SSTNRsTab.test.tsx"
+### Community 486 - "SSTNRsTab.test.tsx"
 Cohesion: 0.15
 Nodes (9): AvaliacaoNr, avaliarNRs(), CATALOGO_NR, DadosEmpresaNr, SituacaoNr, TEXTO_NAO_AVALIADO, mockColabs, mockEpis (+1 more)
 
-### Community 488 - ""auth"."users""
+### Community 487 - ""auth"."users""
 Cohesion: 0.14
 Nodes (14): "auth"."users", confirmation_token_idx, email_change_token_current_idx, email_change_token_new_idx, idx_users_created_at_desc, idx_users_email, idx_users_last_sign_in_at_desc, idx_users_name (+6 more)
 
-### Community 489 - "backupSnapshot.ts"
+### Community 488 - "backupSnapshot.ts"
 Cohesion: 0.23
 Nodes (8): BACKUP_AUDIT_READ_ACTIONS, BACKUP_PAGE_SIZE, BACKUP_TABLE_ROW_LIMIT, BackupSnapshotError, BackupSnapshotErrorCode, BackupTableQueryResult, fetchAllRowsPaginated(), requireCompleteBackupTable()
 
-### Community 490 - "public.beneficios_colaborador"
+### Community 489 - "public.beneficios_colaborador"
 Cohesion: 0.19
 Nodes (13): audit_beneficios_colaborador, idx_beneficios_colaborador_ativo, idx_beneficios_colaborador_colaborador, idx_beneficios_colaborador_tipo, public.beneficios_colaborador, public.tipos_beneficio, auth, auth.users (+5 more)
 
-### Community 491 - "public.beneficio_movimentacoes"
+### Community 490 - "public.beneficio_movimentacoes"
 Cohesion: 0.18
 Nodes (13): public.beneficio_arquivos, public.beneficio_movimentacoes, public.beneficio_regras_elegibilidade, set_timestamp_beneficio_regras, auth, auth.users, public, public.beneficios (+5 more)
 
-### Community 492 - "20260516150858_5f9a23d8-eecc-4ef1-a3e1-5f916d38daca.sql"
+### Community 491 - "20260516150858_5f9a23d8-eecc-4ef1-a3e1-5f916d38daca.sql"
 Cohesion: 0.24
 Nodes (11): public.cargos, public.check_login_lock(), public.colaboradores, public.departamentos, public.empresas, public.get_user_roles(), public.has_role(), public.login_attempts (+3 more)
 
-### Community 493 - "20260516173554_9fff8648-88fc-419f-976b-5e0f2b6eade3.sql"
+### Community 492 - "20260516173554_9fff8648-88fc-419f-976b-5e0f2b6eade3.sql"
 Cohesion: 0.24
 Nodes (12): public.beneficios, public.beneficios_colaboradores, public.folhas_pagamento, public.itens_folha, public.rubricas_folha, public.vw_colaboradores_completo, public.vw_espelho_ponto_mensal, public.colaboradores (+4 more)
 
-### Community 494 - "20260717185207_78f95876-9b1b-4823-9b8e-fb239c27fc88.sql"
+### Community 493 - "20260717185207_78f95876-9b1b-4823-9b8e-fb239c27fc88.sql"
 Cohesion: 0.24
 Nodes (13): idx_clinicas_horarios_clinica_dia, idx_clinicas_partners_cidade_uf, idx_clinicas_partners_empresa_status, idx_clinicas_partners_geo, idx_clinicas_servicos_clinica, public.clinicas_partners, public.clinicas_partners_horarios, public.clinicas_partners_servicos (+5 more)
 
-### Community 495 - "20260717193331_7b88a5fd-a759-445e-b55b-33f0d5653688.sql"
+### Community 494 - "20260717193331_7b88a5fd-a759-445e-b55b-33f0d5653688.sql"
 Cohesion: 0.16
 Nodes (10): idx_asos_agendamento, idx_asos_clinica_partner, idx_asos_status, public.asos, public.asos_auto_marcar_agendamento_realizado, public.asos_validar_restricoes, public.asos_validar_transicao_status, tr_asos_auto_marcar_agendamento (+2 more)
 
-### Community 496 - "20260723131308_9ce49b12-6741-430d-8799-7b15f8f5bd6a.sql"
+### Community 495 - "20260723131308_9ce49b12-6741-430d-8799-7b15f8f5bd6a.sql"
 Cohesion: 0.18
 Nodes (11): idx_catalogo_infracoes_empresa, idx_medidas_aprovador, idx_medidas_status_workflow, public.catalogo_infracoes, public.fn_validar_medida_disciplinar_clt(), public.empresas, public.fn_validar_medida_disciplinar_clt, public.medidas_disciplinares (+3 more)
 
-### Community 497 - "20260723132449_b52999aa-8472-4e61-bd80-79446dadcbae.sql"
+### Community 496 - "20260723132449_b52999aa-8472-4e61-bd80-79446dadcbae.sql"
 Cohesion: 0.22
 Nodes (12): idx_medida_contest_anexos_empresa, idx_medida_contest_anexos_medida, public.medida_contestar(), public.medida_responder_contestacao(), public.medidas_disciplinares_contestacao_anexos, public.trg_medida_contestacao_notify(), public.colaboradores, public.medidas_disciplinares (+4 more)
 
-### Community 498 - "20261121210000_ponto_rep_ingestao.sql"
+### Community 497 - "20261121210000_ponto_rep_ingestao.sql"
 Cohesion: 0.31
 Nodes (13): idx_ponto_rep_dias_empresa_data, idx_ponto_rep_dias_pendentes, idx_ponto_rep_funcionarios_colaborador, idx_ponto_rep_funcionarios_empresa, idx_ponto_rep_justificativas_empresa, idx_ponto_rep_lotes_dispositivo_recebido, public.ponto_rep_dias, public.ponto_rep_dispositivos (+5 more)
 
-### Community 499 - "20260902_secdef_authz_remediation.sql"
+### Community 498 - "20260902_secdef_authz_remediation.sql"
 Cohesion: 0.15
 Nodes (10): public.clinicas_proximas(), public.consumir_pendencias_medida_no_holerite(), public.garantir_rubrica_suspensao(), public.gerar_canonical_espelho_ponto(), public.batidas_ponto, public.clinicas_partners, public.colaboradores, public.medidas_disciplinares_integracao (+2 more)
 
-### Community 500 - "Conteúdo por área (40 arquivos, 1174 adições)"
+### Community 499 - "Conteúdo por área (40 arquivos, 1174 adições)"
 Cohesion: 0.15
 Nodes (12): Avaliação de impacto, Caminho alternativo (sem aprovação de workflow), Conteúdo por área (40 arquivos, 1174 adições), Documentação, Dossiê PR #315, E2E Tests, Edge Functions — AAL2 enforcement, External DB Bridge — hardening (+4 more)
 
-### Community 501 - "Arquitetura, CI/CD e governança — referência para agentes"
+### Community 500 - "Arquitetura, CI/CD e governança — referência para agentes"
 Cohesion: 0.15
 Nodes (12): Arquitetura, CI/CD e governança — referência para agentes, Comandos úteis, Consequência prática, Estrutura de pastas, Governança do `main`, Headers de produção, Regra, Rótulo de campo acessível (+4 more)
 
-### Community 502 - "Banco de dados — referência para agentes"
+### Community 501 - "Banco de dados — referência para agentes"
 Cohesion: 0.15
 Nodes (12): Banco CANÔNICO, Banco de dados — referência para agentes, Bancos que NÃO são deste projeto (não escrever neles), `canonical-sql-diag.yml` em modo não-PII: consertado em 21/11/2026, Duas armadilhas do guard W27, para quem for escrever uma consulta ali, Edge Functions, Onde se trabalha, Pré-requisitos do `mode=verify` como alternativa (não é consulta livre) (+4 more)
 
-### Community 503 - "AssinarContratoPage"
+### Community 502 - "AssinarContratoPage"
 Cohesion: 0.21
 Nodes (8): QA-056 — Token de assinatura fora do `Referer` (parte b resolvida em parte; parte a pendente), NO_REFERRER_META, useNoReferrer(), AssinarContratoPage(), CienciaMedidaPage(), handleSubmit(), formatDate(), mensagemErro()
 
-### Community 504 - "API de Admissões"
+### Community 503 - "API de Admissões"
 Cohesion: 0.15
 Nodes (12): API de Admissões, Criar novo, Códigos de Erro, DELETE /admissoes/:id, Endpoints, Exemplos de Uso, GET /admissoes, Listar todos (+4 more)
 
-### Community 505 - "API de Auditoria"
+### Community 504 - "API de Auditoria"
 Cohesion: 0.15
 Nodes (12): API de Auditoria, Criar novo, Códigos de Erro, DELETE /auditoria/:id, Endpoints, Exemplos de Uso, GET /auditoria, Listar todos (+4 more)
 
-### Community 506 - "API de Benefícios"
+### Community 505 - "API de Benefícios"
 Cohesion: 0.15
 Nodes (12): API de Benefícios, Criar novo, Códigos de Erro, DELETE /beneficios/:id, Endpoints, Exemplos de Uso, GET /beneficios, Listar todos (+4 more)
 
-### Community 507 - "API de Cálculos"
+### Community 506 - "API de Cálculos"
 Cohesion: 0.15
 Nodes (12): API de Cálculos, Criar novo, Códigos de Erro, DELETE /calculos/:id, Endpoints, Exemplos de Uso, GET /calculos, Listar todos (+4 more)
 
-### Community 508 - "API de Cargos"
+### Community 507 - "API de Cargos"
 Cohesion: 0.15
 Nodes (12): API de Cargos, Criar novo, Códigos de Erro, DELETE /cargos/:id, Endpoints, Exemplos de Uso, GET /cargos, Listar todos (+4 more)
 
-### Community 509 - "API de Colaboradores"
+### Community 508 - "API de Colaboradores"
 Cohesion: 0.15
 Nodes (12): API de Colaboradores, Criar novo, Códigos de Erro, DELETE /colaboradores/:id, Endpoints, Exemplos de Uso, GET /colaboradores, Listar todos (+4 more)
 
-### Community 510 - "API de Configurações"
+### Community 509 - "API de Configurações"
 Cohesion: 0.15
 Nodes (12): API de Configurações, Criar novo, Códigos de Erro, DELETE /configuracoes/:id, Endpoints, Exemplos de Uso, GET /configuracoes, Listar todos (+4 more)
 
-### Community 511 - "API de Departamentos"
+### Community 510 - "API de Departamentos"
 Cohesion: 0.15
 Nodes (12): API de Departamentos, Criar novo, Códigos de Erro, DELETE /departamentos/:id, Endpoints, Exemplos de Uso, GET /departamentos, Listar todos (+4 more)
 
-### Community 512 - "API de Documentos"
+### Community 511 - "API de Documentos"
 Cohesion: 0.15
 Nodes (12): API de Documentos, Criar novo, Códigos de Erro, DELETE /documentos/:id, Endpoints, Exemplos de Uso, GET /documentos, Listar todos (+4 more)
 
-### Community 513 - "API de Empresas"
+### Community 512 - "API de Empresas"
 Cohesion: 0.15
 Nodes (12): API de Empresas, Criar novo, Códigos de Erro, DELETE /empresas/:id, Endpoints, Exemplos de Uso, GET /empresas, Listar todos (+4 more)
 
-### Community 514 - "API do eSocial"
+### Community 513 - "API do eSocial"
 Cohesion: 0.15
 Nodes (12): API do eSocial, Criar novo, Códigos de Erro, DELETE /esocial/:id, Endpoints, Exemplos de Uso, GET /esocial, Listar todos (+4 more)
 
-### Community 515 - "API de Exportação"
+### Community 514 - "API de Exportação"
 Cohesion: 0.15
 Nodes (12): API de Exportação, Criar novo, Códigos de Erro, DELETE /exportacao/:id, Endpoints, Exemplos de Uso, GET /exportacao, Listar todos (+4 more)
 
-### Community 516 - "API de Férias"
+### Community 515 - "API de Férias"
 Cohesion: 0.15
 Nodes (12): API de Férias, Criar novo, Códigos de Erro, DELETE /ferias/:id, Endpoints, Exemplos de Uso, GET /ferias, Listar todos (+4 more)
 
-### Community 517 - "API de Folha de Pagamento"
+### Community 516 - "API de Folha de Pagamento"
 Cohesion: 0.15
 Nodes (12): API de Folha de Pagamento, Criar novo, Códigos de Erro, DELETE /folhaPagamento/:id, Endpoints, Exemplos de Uso, GET /folhaPagamento, Listar todos (+4 more)
 
-### Community 518 - "API de Guias"
+### Community 517 - "API de Guias"
 Cohesion: 0.15
 Nodes (12): API de Guias, Criar novo, Códigos de Erro, DELETE /guias/:id, Endpoints, Exemplos de Uso, GET /guias, Listar todos (+4 more)
 
-### Community 519 - "API de Importação"
+### Community 518 - "API de Importação"
 Cohesion: 0.15
 Nodes (12): API de Importação, Criar novo, Códigos de Erro, DELETE /importacao/:id, Endpoints, Exemplos de Uso, GET /importacao, Listar todos (+4 more)
 
-### Community 520 - "API de Integrações"
+### Community 519 - "API de Integrações"
 Cohesion: 0.15
 Nodes (12): API de Integrações, Criar novo, Códigos de Erro, DELETE /integracoes/:id, Endpoints, Exemplos de Uso, GET /integracoes, Listar todos (+4 more)
 
-### Community 521 - "API de Notificações"
+### Community 520 - "API de Notificações"
 Cohesion: 0.15
 Nodes (12): API de Notificações, Criar novo, Códigos de Erro, DELETE /notificacoes/:id, Endpoints, Exemplos de Uso, GET /notificacoes, Listar todos (+4 more)
 
-### Community 522 - "API de Ponto Eletrônico"
+### Community 521 - "API de Ponto Eletrônico"
 Cohesion: 0.15
 Nodes (12): API de Ponto Eletrônico, Criar novo, Códigos de Erro, DELETE /ponto/:id, Endpoints, Exemplos de Uso, GET /ponto, Listar todos (+4 more)
 
-### Community 523 - "API de Relatórios"
+### Community 522 - "API de Relatórios"
 Cohesion: 0.15
 Nodes (12): API de Relatórios, Criar novo, Códigos de Erro, DELETE /relatorios/:id, Endpoints, Exemplos de Uso, GET /relatorios, Listar todos (+4 more)
 
-### Community 524 - "API de Rescisões"
+### Community 523 - "API de Rescisões"
 Cohesion: 0.15
 Nodes (12): API de Rescisões, Criar novo, Códigos de Erro, DELETE /rescisoes/:id, Endpoints, Exemplos de Uso, GET /rescisoes, Listar todos (+4 more)
 
-### Community 525 - "API de SST"
+### Community 524 - "API de SST"
 Cohesion: 0.15
 Nodes (12): API de SST, Criar novo, Códigos de Erro, DELETE /sst/:id, Endpoints, Exemplos de Uso, GET /sst, Listar todos (+4 more)
 
-### Community 526 - "API de Treinamentos"
+### Community 525 - "API de Treinamentos"
 Cohesion: 0.15
 Nodes (12): API de Treinamentos, Criar novo, Códigos de Erro, DELETE /treinamentos/:id, Endpoints, Exemplos de Uso, GET /treinamentos, Listar todos (+4 more)
 
-### Community 527 - "API de Usuários"
+### Community 526 - "API de Usuários"
 Cohesion: 0.15
 Nodes (12): API de Usuários, Criar novo, Códigos de Erro, DELETE /usuarios/:id, Endpoints, Exemplos de Uso, GET /usuarios, Listar todos (+4 more)
 
-### Community 528 - "API de Webhooks"
+### Community 527 - "API de Webhooks"
 Cohesion: 0.15
 Nodes (12): API de Webhooks, Criar novo, Códigos de Erro, DELETE /webhooks/:id, Endpoints, Exemplos de Uso, GET /webhooks, Listar todos (+4 more)
 
-### Community 529 - "Endpoints"
+### Community 528 - "Endpoints"
 Cohesion: 0.15
 Nodes (12): 📚 API Reference - V15, Autenticação, Calcular Folha, Colaboradores, Criar Colaborador, Empresas, Endpoints, Exemplos (+4 more)
 
-### Community 530 - "🔴 SPRINT 1: CRÍTICOS (96 itens) - 384h"
+### Community 529 - "🔴 SPRINT 1: CRÍTICOS (96 itens) - 384h"
 Cohesion: 0.15
 Nodes (13): 1.10 Import Críticos (4 itens) - 16h, 1.11 Services Críticos (3 itens) - 12h, 1.12 Utils Crítico (1 item) - 4h, 1.1 Dashboard Components (24 itens) - 96h, 1.2 Integrations Críticas (15 itens) - 60h, 1.3 Pages Críticas (15 itens) - 60h, 1.4 eSocial Críticos (7 itens) - 28h, 1.5 Charts Críticos (7 itens) - 28h (+5 more)
 
-### Community 531 - "📋 RELATÓRIO DE AUDITORIA - DEPARTAMENTO PESSOAL"
+### Community 530 - "📋 RELATÓRIO DE AUDITORIA - DEPARTAMENTO PESSOAL"
 Cohesion: 0.15
 Nodes (12): 📋 CONCLUSÃO, DevOps ✅, 📦 ESTATÍSTICAS DO REPOSITÓRIO, 🏗️ INFRAESTRUTURA VERIFICADA, GitHub ✅, 📋 RELATÓRIO DE AUDITORIA - DEPARTAMENTO PESSOAL, 📊 RESUMO GERAL, ✅ STATUS: 100% COMPLETO E SINCRONIZADO (+4 more)
 
-### Community 532 - "Admissoes, onboarding e kanban"
+### Community 531 - "Admissoes, onboarding e kanban"
 Cohesion: 0.15
 Nodes (13): Admissoes, onboarding e kanban, Ajuste de tom do checklist e da assinatura (cosmetico), Casca da AdmissoesPage (abas com estado e atalho para a Jornada), Dashboard analitico de Admissoes, Gestao de Candidatos (aba Gestao do modulo de Admissoes), Gestao de Kits de Onboarding, Jornada de Onboarding consolidada (pagina /onboarding + camada de dominio), Kanban redesenhado (colunas, cards e animacao de entrada) (+5 more)
 
-### Community 533 - "Simulação pré-execução — plano de melhorias em 50 etapas"
+### Community 532 - "Simulação pré-execução — plano de melhorias em 50 etapas"
 Cohesion: 0.15
 Nodes (12): Comandos de reprodução seguros, Critério para sair da simulação, Evidências locais já produzidas, Falhas de ordem evitadas pela simulação, Matriz de cenários simulados, P00 — Pré-requisitos externos (bloqueantes), P01 — Correções reversíveis, em branch protegida, P02 — Banco e controles de acesso (+4 more)
 
-### Community 534 - "Monitoramento e Alertas de Performance"
+### Community 533 - "Monitoramento e Alertas de Performance"
 Cohesion: 0.15
 Nodes (11): Boas Práticas, Como Configurar Alertas, Monitoramento da Fila (PGMQ), Monitoramento e Alertas de Performance, Métricas Disponíveis, Prometheus Metrics (P3-058), Retry Exponencial com Idempotência (P3-061), View de Alertas: `v_alertas_timeout` (+3 more)
 
-### Community 535 - "Homologação REAL da Aprovação do Gestor — runbook de implantação"
+### Community 534 - "Homologação REAL da Aprovação do Gestor — runbook de implantação"
 Cohesion: 0.15
 Nodes (12): 1. Estado real verificado agora (somente leitura), 2. Migration para revisão, 3. Procedimento mínimo de implantação (após a SUA autorização), 4.1 A migration existe no banco? (PostgREST, com a sessão do app), 4.2 O vínculo de responsabilidade está correto? (SQL), 4.3 Efeitos observáveis (depois do roteiro real), 4.4 Integridade do SQL (sem banco), 4. Comandos de verificação (+4 more)
 
-### Community 536 - "Nine-Box — Roteiro de homologação funcional (v2 — corrigido)"
+### Community 535 - "Nine-Box — Roteiro de homologação funcional (v2 — corrigido)"
 Cohesion: 0.15
 Nodes (12): 0. Contexto (somente leitura), 1. Fixtures descartáveis (colaborador + ciclo), 2. Bloco L1 — T1 a T10 (lógica · SQL Editor), 3. PAUSA — visualizar na matriz (antes de reabrir/cancelar), 4. Bloco L2 — T11 (lógica · SQL Editor), 6. Admin SEM papel RH (manual), 7.1 Inventário do que foi criado (somente leitura), 7.2 Limpeza (opcional — **padrão é preservar**) (+4 more)
 
-### Community 537 - "Roadmap - Departamento Pessoal"
+### Community 536 - "Roadmap - Departamento Pessoal"
 Cohesion: 0.15
 Nodes (11): Correções, Features, Melhorias, Próximas Versões, Release Notes, v1.0.0 (2025-01-XX), Q1 2025, Q2 2025 (+3 more)
 
-### Community 538 - "📐 Plano Fase 2 — Atacar os 1077 `any` restantes"
+### Community 537 - "📐 Plano Fase 2 — Atacar os 1077 `any` restantes"
 Cohesion: 0.15
 Nodes (12): 📋 As 5 etapas, Etapa 1 — `tabelasReferenciaService.ts` (cauda da Fase 1), Etapa 2 — Hooks principais (useNovasTabelas + useTabelasReferencia), Etapa 3 — Pages top 7 (Afastamentos, Treinamentos, EPIs, Documentos, Workflows, MedidasDisciplinares, ComunicacaoInterna) **[PUSH AQUI]**, Etapa 4 — Limpeza de `useState<any>`, `any[]` e generics, Etapa 5 — Cleanup final + PR **[PUSH FINAL + PR]**, 📊 Foco da Fase 2 (o que a Fase 1 deixou), 🎯 Meta da Fase 2 (+4 more)
 
-### Community 539 - "public.reconciliar_afdt"
+### Community 538 - "public.reconciliar_afdt"
 Cohesion: 0.21
 Nodes (12): public.afdt_registros_raw, idx_afdt_div_emp_tipo, idx_afdt_div_imp, public.afdt_divergencias, public.reconciliar_afdt(), ins, matched, public.afdt_importacoes (+4 more)
 
-### Community 540 - "20261121222000_batidas_relogio_protecao.sql"
+### Community 539 - "20261121222000_batidas_relogio_protecao.sql"
 Cohesion: 0.15
 Nodes (9): public.bloquear_autoatendimento_quem_usa_relogio, public.proteger_batida_relogio, public.colaborador_usa_relogio(), public.ponto_rep_colaborador_usa_relogio(), public.colaboradores, public.ponto_rep_dispositivos, public.ponto_rep_funcionarios, trg_batida_relogio_autoatendimento (+1 more)
 
-### Community 541 - "public.colaborador_lotacoes"
+### Community 540 - "public.colaborador_lotacoes"
 Cohesion: 0.23
 Nodes (12): public.colaborador_lotacoes_valida_tenant, colaborador_lotacoes_principal_unica, idx_colaborador_lotacoes_colaborador, idx_colaborador_lotacoes_empresa, idx_colaborador_lotacoes_lotacao, public.colaborador_lotacoes, public.colaborador_lotacoes_valida_tenant(), public (+4 more)
 
-### Community 542 - "seed.mjs"
+### Community 541 - "seed.mjs"
 Cohesion: 0.24
 Nodes (12): admin, ensureSeedEmpresa(), ensureUserLinkedToEmpresa(), findUserByEmail(), main(), missing, required, SEED_COLABORADORES (+4 more)
 
-### Community 543 - "run-exhaustive.mjs"
+### Community 542 - "run-exhaustive.mjs"
 Cohesion: 0.23
 Nodes (11): args, callBridge(), CONTRACT_LOOPS, CONTRACT_SCENARIOS, env, LATENCY_SAMPLES, percentile(), runContract() (+3 more)
 
-### Community 544 - "_tmp-validar-animacao-treinamentos.mjs"
+### Community 543 - "_tmp-validar-animacao-treinamentos.mjs"
 Cohesion: 0.23
 Nodes (7): escala(), INSTALAR_GRAVADOR(), LER_GRAVADOR(), medirAbertura(), relatorio, resumoAbertura(), resumoFechamento()
 
-### Community 545 - "trilhaReveal.ts"
+### Community 544 - "trilhaReveal.ts"
 Cohesion: 0.28
 Nodes (11): atrasoDoGrupo(), coordenarTrilhaPorGrupo(), TRILHA_EASE, TRILHA_EVENTO_DURACAO, TRILHA_EVENTO_PASSO, TRILHA_PASSO, TRILHA_PASSOS_MAX, TRILHA_SAIDA_DURACAO (+3 more)
 
-### Community 546 - "FolhaDashboard.tsx"
+### Community 545 - "FolhaDashboard.tsx"
 Cohesion: 0.37
 Nodes (9): FolhaDashboard(), FolhaDashboardProps, competenciaAnterior(), competenciaParaBanco(), criarDadosComposicao(), criarDadosTendencia(), FolhaDashboardResumo, FolhaHistoricoRow (+1 more)
 
-### Community 547 - "animacaoDetalheVaga.ts"
+### Community 546 - "animacaoDetalheVaga.ts"
 Cohesion: 0.28
 Nodes (11): CURVA_DOBRA, DOBRA_CONTEUDO_ATRASO_S, DOBRA_CONTEUDO_DURACAO_S, DOBRA_DURACAO_REDUZIDA_S, DOBRA_DURACAO_S, DOBRA_SAIDA_DURACAO_S, ETAPA_ATRASO_S, ETAPA_DESLOCAMENTO_PX (+3 more)
 
-### Community 548 - "NovaVagaDialog"
+### Community 547 - "NovaVagaDialog"
 Cohesion: 0.29
 Nodes (11): NovaVagaDialog(), avancar(), irPara(), irParaEtapa(), publicar(), salvarRascunho(), voltar(), errosDaPublicacao() (+3 more)
 
-### Community 549 - "AdmissoesDashboard.test.tsx"
+### Community 548 - "AdmissoesDashboard.test.tsx"
 Cohesion: 0.18
 Nodes (10): AREAS_SETE, CHECKLIST_COMPLETO, emDias(), LinhaAdmissao, MOCK_ADMISSOES, MOCK_ADMISSOES_CINCO, MOCK_ADMISSOES_COM_DATA, MOCK_ADMISSOES_PRIORIDADES (+2 more)
 
-### Community 550 - "RubricasDialog.test.tsx"
+### Community 549 - "RubricasDialog.test.tsx"
 Cohesion: 0.27
 Nodes (6): CorrigirOpts, RubricaPadrao, RUBRICAS_PADRAO, TipoRubrica, sugerirCorrecaoRubrica(), validarRubricaESocial()
 
-### Community 551 - "ordenarEtapas.test.ts"
+### Community 550 - "ordenarEtapas.test.ts"
 Cohesion: 0.23
 Nodes (7): NodeInspectorProps, ordenarNosPorConexoes(), NodeTemplate, WfDesignerProps, WfConnection, WfNode, WfNodeType
 
-### Community 552 - "useNotificacoes.test.ts"
+### Community 551 - "useNotificacoes.test.ts"
 Cohesion: 0.24
 Nodes (7): buildSelectChain(), chain, esperarSemInserir(), { mockFrom, mockGetUser }, setupGeracao(), c, wrapper()
 
-### Community 553 - "dashboardMockData.ts"
+### Community 552 - "dashboardMockData.ts"
 Cohesion: 0.17
 Nodes (10): DEPARTAMENTOS, EVOLUCAO_6_MESES, formatRelativeLabel(), mockAlertasRH, mockDashboardStats, mockEvolucao, mockMorningBriefing, mockPendencias (+2 more)
 
-### Community 554 - "medidasDisciplinares.ts"
+### Community 553 - "medidasDisciplinares.ts"
 Cohesion: 0.26
 Nodes (11): ColaboradorResumoMedida, MedidaContestacaoAnexoRow, MedidaDisciplinarInsert, MedidaDisciplinarRow, MedidaDisciplinarUpdate, MedidaIntegracaoRow, MedidaPdfResultado, MedidaWorkflowLogRow (+3 more)
 
-### Community 555 - ""public"."log_audit_change""
+### Community 554 - ""public"."log_audit_change""
 Cohesion: 0.15
 Nodes (13): "audit_admissoes", "audit_afastamentos", "audit_beneficios", "audit_beneficios_colaborador", "audit_cargos", "audit_colaboradores", "audit_departamentos", "audit_desligamentos" (+5 more)
 
-### Community 556 - ""public"."afastamentos""
+### Community 555 - ""public"."afastamentos""
 Cohesion: 0.15
 Nodes (13): idx_afastamentos_ativo, idx_afastamentos_cid, idx_afastamentos_cid_id, idx_afastamentos_colab_status, idx_afastamentos_colaborador_id, idx_afastamentos_empresa_id, idx_afastamentos_empresa_inicio, idx_documentos_afastamento_afastamento_id (+5 more)
 
-### Community 557 - "003_folha_ferias_ponto.sql"
+### Community 556 - "003_folha_ferias_ponto.sql"
 Cohesion: 0.27
 Nodes (12): ferias, folha_itens, folha_pagamento, idx_ferias_colab, idx_ferias_status, idx_folha_competencia, idx_folha_empresa, idx_folha_itens_folha (+4 more)
 
-### Community 558 - ""public"."log_audit_change""
+### Community 557 - ""public"."log_audit_change""
 Cohesion: 0.15
 Nodes (13): "audit_admissoes", "audit_afastamentos", "audit_beneficios", "audit_beneficios_colaborador", "audit_cargos", "audit_colaboradores", "audit_departamentos", "audit_desligamentos" (+5 more)
 
-### Community 559 - "RELATÓRIO FINAL DE PRs — Departamento_Pessoal_V3"
+### Community 558 - "RELATÓRIO FINAL DE PRs — Departamento_Pessoal_V3"
 Cohesion: 0.17
 Nodes (11): Achados de Auditoria — Situação Final, Arquivos de Rastreamento Produzidos, Branch sem PR — `muri`, Estado de Produção (confirmado via D-37, 12/10/2026), Gaps Críticos Confirmados e Pendentes (top 5), PR #315 — fix(security): bridge hardening, aal2 nas edges, cert via edge, PR Aberta — DECISÃO HUMANA, PRs Fechadas sem Merge (+3 more)
 
-### Community 560 - "Tabelas de log sem política de retenção — levantamento real (TR-22 / etapa 235)"
+### Community 559 - "Tabelas de log sem política de retenção — levantamento real (TR-22 / etapa 235)"
 Cohesion: 0.17
 Nodes (11): Armadilha confirmada: `audit_log_unified` não é fonte de verdade, é cópia, Cobertura medida, Consulta 1 — volume real (saída colada), Consulta 2 — coluna de data de cada tabela, Divergências do plano (medidas), O achado que muda a etapa, Próximos passos gerados por este levantamento, Resumo (+3 more)
 
-### Community 561 - "Análise Exaustiva: Backend vs Frontend"
+### Community 560 - "Análise Exaustiva: Backend vs Frontend"
 Cohesion: 0.17
 Nodes (11): ✅ 100% das DB functions são usadas (triggers automáticos ou RPC/RLS), 1. TABELAS DO BANCO DE DADOS, 2. VIEWS DO BANCO DE DADOS, 3. DATABASE FUNCTIONS (20), 4. EDGE FUNCTIONS (34), 5. PONTUAÇÃO FINAL, 6. SERVIÇO CENTRALIZADO, Análise Exaustiva: Backend vs Frontend (+3 more)
 
-### Community 562 - "API Reference V16"
+### Community 561 - "API Reference V16"
 Cohesion: 0.17
 Nodes (11): API Reference V16, AuthService, ColaboradorService, Error Handling, FeriasService, FolhaService, Hooks, Overview (+3 more)
 
-### Community 563 - "📋 PLANO COMPLETO DE MELHORIAS - DEPARTAMENTO PESSOAL"
+### Community 562 - "📋 PLANO COMPLETO DE MELHORIAS - DEPARTAMENTO PESSOAL"
 Cohesion: 0.17
 Nodes (11): 3.1 Hooks Faltantes (32 itens), 3.2 Páginas Faltantes (10 itens), 3.3 Contexts Faltantes (13 itens), 4.1 Constantes Faltantes (13 itens), 4.2 Utils/Helpers Faltantes (23 itens), 🎯 CONCLUSÃO, 🟡 FASE 3: MÉDIA PRIORIDADE (Hooks, Pages, Contexts), 🟢 FASE 4: BAIXA PRIORIDADE (Constantes, Utils) (+3 more)
 
-### Community 564 - "🟠 SPRINT 2: ALTA PRIORIDADE (132 itens) - 396h"
+### Community 563 - "🟠 SPRINT 2: ALTA PRIORIDADE (132 itens) - 396h"
 Cohesion: 0.17
 Nodes (12): 2.10 Wizards Alta (1 item) - 4h, 2.11 Contexts Alta (1 item) - 4h, 2.1 Integrations Alta (33 itens) - 132h, 2.2 Pages Alta (34 itens) - 68h, 2.3 UI-Advanced Alta (20 itens) - 40h, 2.4 Constants Alta (9 itens) - 18h, 2.5 Utils Alta (9 itens) - 18h, 2.6 Stories Alta (9 itens) - 18h (+4 more)
 
-### Community 565 - "📋 PLANO DE MELHORIAS V13 - DEPARTAMENTO PESSOAL"
+### Community 564 - "📋 PLANO DE MELHORIAS V13 - DEPARTAMENTO PESSOAL"
 Cohesion: 0.17
 Nodes (11): 4.1 Cobertura de Testes Completa, Análise Exaustiva, Perfeccionista e Plano de Implementação Definitivo, 🏁 CONCLUSÃO, 🎯 CRITÉRIOS DE ACEITAÇÃO, 📋 CRONOGRAMA EXECUTIVO, Estado Atual, Meta Após V13, 📈 MÉTRICAS DE SUCESSO (+3 more)
 
-### Community 566 - "📊 SPRINT 5: FUNCIONALIDADES AVANÇADAS (186 itens)"
+### Community 565 - "📊 SPRINT 5: FUNCIONALIDADES AVANÇADAS (186 itens)"
 Cohesion: 0.17
 Nodes (12): 5.10 Print Templates (20 itens) - 40h, 5.11 Chart Components (10 itens) - 20h, 5.1 IA e Machine Learning (10 itens) - 40h, 5.2 Relatórios Avançados (15 itens) - 60h, 5.3 Dashboards Especializados (10 itens) - 40h, 5.4 Workflows Automatizados (20 itens) - 80h, 5.5 Mobile PWA Components (30 itens) - 60h, 5.6 Accessibility (A11y) Completo (20 itens) - 40h (+4 more)
 
-### Community 567 - "SEÇÃO 3: FALHAS MEDIUM (82 achados)"
+### Community 566 - "SEÇÃO 3: FALHAS MEDIUM (82 achados)"
 Cohesion: 0.18
 Nodes (11): 3.1 Information Leakage (15 achados), 3.2 Tipos Inseguros (90+ instâncias), 3.3 Paginação Ausente (18 services), 3.4 Memory Leaks e Race Conditions em Hooks (20 achados), 3.5 Datas e Timezone (5 achados), 3.6 CSRF e CORS (3 achados), 3.8 URL/Protocol Safety (4 achados), 3.9 Stored XSS (1 achado) (+3 more)
 
-### Community 568 - "PLANO_RESGATE_POR_AREA_2026-11-16.md"
+### Community 567 - "PLANO_RESGATE_POR_AREA_2026-11-16.md"
 Cohesion: 0.17
 Nodes (4): Plano de resgate por área — branch `muri`, Por que não existe atalho, Regra que vale para todos os grupos, Áreas
 
-### Community 569 - "Dossiê do colaborador"
+### Community 568 - "Dossiê do colaborador"
 Cohesion: 0.17
 Nodes (12): Aba Desenvolvimento (formação, treinamentos, PDI, jornada interna), Aba Documentos & Compliance com anexo real de arquivo, Aba Financeiro (KPIs, remuneração, holerites, dados bancários com edição), Aba Férias (resumo com prazos legais), Aba Jornada & Ponto, Campos customizados por colaborador (fecha fluxo pela metade na main), Casca da página + aba Resumo (shell, abas animadas, pendências e próximos eventos), Descartado nesta área (+4 more)
 
-### Community 570 - "Simulação Exaustiva — Fluxo de Folha de Pagamento"
+### Community 569 - "Simulação Exaustiva — Fluxo de Folha de Pagamento"
 Cohesion: 0.18
 Nodes (9): Moldura em cascata do dialogo de nova campanha (so a casca visual do CampaignWizard), 1. Idempotência (40 cenários), 2. Concorrência (30 cenários), 3. Integridade financeira (35 cenários), 4. Estado da folha (25 cenários), 5. Auditoria & observabilidade (25 cenários), 6. Edge cases (25 cenários), Meta 10/10 — checklist (+1 more)
 
-### Community 571 - "Recrutamento e selecao"
+### Community 570 - "Recrutamento e selecao"
 Cohesion: 0.17
 Nodes (12): Descartado nesta área, G0 — Infra de entrada do kanban (pre-requisito de G1), G1 — Nucleo do pipeline: kanban com arrastar-e-soltar e etapas compartilhadas, G2 — Aba Analytics derivada dos dados reais, G3 — Painel de Vagas com indicadores e filtros, G4 — Painel de Candidatos: tabela, filtros, selecao e paginacao, G5 — Dossie do candidato: janela de detalhes e timeline honesta, G6 — RecrutamentoPage.tsx: a orquestracao (ponto de colisao) (+4 more)
 
-### Community 572 - "Revisão da Implementação — Plano 100 Workflows"
+### Community 571 - "Revisão da Implementação — Plano 100 Workflows"
 Cohesion: 0.17
 Nodes (11): Decisões do Owner — Resolvidas, Itens avaliados e conscientemente adiados (não é "não fiz", é "não é seguro fazer agora"), Revisão da Implementação — Plano 100 Workflows, Score Atual: 8.5/10 → revisão após Wave 6 (PR #238, squash `56a24a104`), Wave 0 — Concluído (PR #231, merged 14/10/2026), Wave 1 — Concluído (branch claude/happy-cori-3z9h7f), Wave 2 — Concluído (branch claude/happy-cori-3z9h7f, 15/10/2026), Wave 3 — Concluído (branch claude/happy-cori-3z9h7f, 15/10/2026) (+3 more)
 
-### Community 573 - "PerformanceAuditTimelineCascata.test.tsx"
+### Community 572 - "PerformanceAuditTimelineCascata.test.tsx"
 Cohesion: 0.20
 Nodes (7): Bugs reais encontrados só no CI (não no `ci:verify` local), Etapa 241 — Fatiar a gravação dos itens de folha e enxugar o corpo de resposta de `calcular-folha`, DOIS_DIAS, esperarEstadoFinal(), estado, estaVisivel(), itens()
 
-### Community 574 - "Processo de Admissão"
+### Community 573 - "Processo de Admissão"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Introdução, Passo a Passo, Processo de Admissão (+3 more)
 
-### Community 575 - "Usando a API"
+### Community 574 - "Usando a API"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Introdução, Passo a Passo, Pré-requisitos (+3 more)
 
-### Community 576 - "Arquitetura do Sistema"
+### Community 575 - "Arquitetura do Sistema"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Arquitetura do Sistema, Dicas e Melhores Práticas, Introdução, Passo a Passo (+3 more)
 
-### Community 577 - "Backup e Restauração"
+### Community 576 - "Backup e Restauração"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Backup e Restauração, Dicas e Melhores Práticas, Introdução, Passo a Passo (+3 more)
 
-### Community 578 - "Gestão de Benefícios"
+### Community 577 - "Gestão de Benefícios"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Gestão de Benefícios, Introdução, Passo a Passo (+3 more)
 
-### Community 579 - "Histórico de Versões"
+### Community 578 - "Histórico de Versões"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Histórico de Versões, Introdução, Passo a Passo (+3 more)
 
-### Community 580 - "Guia de Estilo de Código"
+### Community 579 - "Guia de Estilo de Código"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Guia de Estilo de Código, Introdução, Passo a Passo (+3 more)
 
-### Community 581 - "Contribuindo"
+### Community 580 - "Contribuindo"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Contribuindo, Dicas e Melhores Práticas, Introdução, Passo a Passo (+3 more)
 
-### Community 582 - "Deploy"
+### Community 581 - "Deploy"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Deploy, Dicas e Melhores Práticas, Introdução, Passo a Passo (+3 more)
 
-### Community 583 - "eSocial - Guia Completo"
+### Community 582 - "eSocial - Guia Completo"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, eSocial - Guia Completo, Introdução, Passo a Passo (+3 more)
 
-### Community 584 - "Perguntas Frequentes"
+### Community 583 - "Perguntas Frequentes"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Introdução, Passo a Passo, Perguntas Frequentes (+3 more)
 
-### Community 585 - "Gestão de Férias"
+### Community 584 - "Gestão de Férias"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Gestão de Férias, Introdução, Passo a Passo (+3 more)
 
-### Community 586 - "Folha de Pagamento"
+### Community 585 - "Folha de Pagamento"
 Cohesion: 0.17
 Nodes (11): 1. Cálculo de Impostos (2026), 2. Integração com Ponto, 3. Fechamento e Assinatura, 4. Relatórios e Guias, Dicas e Melhores Práticas, Folha de Pagamento, Introdução, Operações de Folha (+3 more)
 
-### Community 587 - "Primeiros Passos"
+### Community 586 - "Primeiros Passos"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Introdução, Passo a Passo, Primeiros Passos (+3 more)
 
-### Community 588 - "Glossário de Termos"
+### Community 587 - "Glossário de Termos"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Glossário de Termos, Introdução, Passo a Passo (+3 more)
 
-### Community 589 - "Instalação e Configuração"
+### Community 588 - "Instalação e Configuração"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Instalação e Configuração, Introdução, Passo a Passo (+3 more)
 
-### Community 590 - "Integrações"
+### Community 589 - "Integrações"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Integrações, Introdução, Passo a Passo (+3 more)
 
-### Community 591 - "Conformidade LGPD"
+### Community 590 - "Conformidade LGPD"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Conformidade LGPD, Dicas e Melhores Práticas, Introdução, Passo a Passo (+3 more)
 
-### Community 592 - "Migração de Dados"
+### Community 591 - "Migração de Dados"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Introdução, Migração de Dados, Passo a Passo (+3 more)
 
-### Community 593 - "App Mobile"
+### Community 592 - "App Mobile"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, App Mobile, Dicas e Melhores Práticas, Introdução, Passo a Passo (+3 more)
 
-### Community 594 - "Monitoramento"
+### Community 593 - "Monitoramento"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Introdução, Monitoramento, Passo a Passo (+3 more)
 
-### Community 595 - "Otimização de Performance"
+### Community 594 - "Otimização de Performance"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Introdução, Otimização de Performance, Passo a Passo (+3 more)
 
-### Community 596 - "Controle de Permissões"
+### Community 595 - "Controle de Permissões"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Controle de Permissões, Dicas e Melhores Práticas, Introdução, Passo a Passo (+3 more)
 
-### Community 597 - "PWA"
+### Community 596 - "PWA"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Introdução, Passo a Passo, Pré-requisitos (+3 more)
 
-### Community 598 - "Geração de Relatórios"
+### Community 597 - "Geração de Relatórios"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Geração de Relatórios, Introdução, Passo a Passo (+3 more)
 
-### Community 599 - "Processo de Rescisão"
+### Community 598 - "Processo de Rescisão"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Introdução, Passo a Passo, Processo de Rescisão (+3 more)
 
-### Community 600 - "Escalabilidade"
+### Community 599 - "Escalabilidade"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Escalabilidade, Introdução, Passo a Passo (+3 more)
 
-### Community 601 - "Segurança"
+### Community 600 - "Segurança"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Introdução, Passo a Passo, Pré-requisitos (+3 more)
 
-### Community 602 - "Guia de Testes"
+### Community 601 - "Guia de Testes"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Guia de Testes, Introdução, Passo a Passo (+3 more)
 
-### Community 603 - "Solução de Problemas"
+### Community 602 - "Solução de Problemas"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Introdução, Passo a Passo, Pré-requisitos (+3 more)
 
-### Community 604 - "Gestão de Usuários"
+### Community 603 - "Gestão de Usuários"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Dicas e Melhores Práticas, Gestão de Usuários, Introdução, Passo a Passo (+3 more)
 
-### Community 605 - "Configurando Webhooks"
+### Community 604 - "Configurando Webhooks"
 Cohesion: 0.17
 Nodes (11): 1. Acessando o Módulo, 2. Configuração Inicial, 3. Operações Básicas, 4. Relatórios, Configurando Webhooks, Dicas e Melhores Práticas, Introdução, Passo a Passo (+3 more)
 
-### Community 606 - "6. REGISTRO DE COBERTURA"
+### Community 605 - "6. REGISTRO DE COBERTURA"
 Cohesion: 0.17
 Nodes (12): 6.1 O que NÃO foi coberto na auditoria inteira, 6. REGISTRO DE COBERTURA, Camada 10/14 — Testes (`inv-testes.md` §6), Camada 11/14 — Regras de negócio (`inv-regras-negocio.md` §5), Camada 13/14 — Integrações externas, webhooks e coletor (`inv-integracoes.md` §10), Camada 2/14 — Componentes (`inv-componentes.md` §13), Camada 5/14 — Edge Functions: auth/authz (`inv-edge-auth.md` §1), Camada 6/14 — Edge Functions: lógica e robustez (`inv-edge-logica.md` §4) (+4 more)
 
-### Community 607 - "QA Exaustivo V27 — Relatório Final"
+### Community 606 - "QA Exaustivo V27 — Relatório Final"
 Cohesion: 0.17
 Nodes (11): 1. Inventário, 2. Análise Estática, 3. Vitest — Resultados, 4. Banco de Dados, 5. Supabase Linter, 6. Score Final, 7. Checklist de prontidão para produção, 8. Melhorias futuras (não-bloqueantes) (+3 more)
 
-### Community 608 - "overrides"
+### Community 607 - "overrides"
 Cohesion: 0.17
 Nodes (12): uuid, uuid, overrides, brace-expansion@<1.1.21, brace-expansion@>=2.0.0 <2.1.7, brace-expansion@>=4.0.0 <5.0.12, exceljs, fast-uri@>=3.0.0 <3.1.9 (+4 more)
 
-### Community 609 - "🔄 P5 — FEATURES FALTANTES E ROADMAP (12 itens, ~6 semanas)"
+### Community 608 - "🔄 P5 — FEATURES FALTANTES E ROADMAP (12 itens, ~6 semanas)"
 Cohesion: 0.17
 Nodes (12): P5-078 🟣 Integração de Folha (CNAB/CSV) — EXPORT completo, P5-079 🟣 App Mobile Nativo (PWA + Capacitor), P5-080 🟣 Integração com contabilidades externas (Dominio, Alterdata, etc.), P5-081 🟢 IA para análise de dados (predição de turnover, absenteísmo), P5-082 🟣 eSocial completo (todos os eventos), P5-083 🟢 Workflow engine completa (BPMN-like), P5-084 🟢 Gov.br OAuth completo (integração oficial), P5-085 🟣 Assinatura digital ICP-Brasil (+4 more)
 
-### Community 610 - "types/index.ts"
+### Community 609 - "types/index.ts"
 Cohesion: 0.17
 Nodes (11): Etapa 17 — components/ponto + components/settings, Etapa 18 — components/esocial + ferias + colaborador-detalhes, Etapa 19 — components: portal + folha + desligamentos + dashboard, FASE 5 — Components (Etapas 17-19), Beneficio, ColaboradorFilters, Documento, Empresa (+3 more)
 
-### Community 611 - "api.ts"
+### Community 610 - "api.ts"
 Cohesion: 0.17
 Nodes (8): Etapa 1 — Tipos auxiliares centrais, ApiError, ApiResponse, ApiResult, PaginatedResponse, Dependente, Endereco, Periodo
 
-### Community 612 - "20261122090000_recibos_ferias_criar_tabela_ausente.sql"
+### Community 611 - "20261122090000_recibos_ferias_criar_tabela_ausente.sql"
 Cohesion: 0.21
 Nodes (11): public.recibos_ferias_validar, idx_recibos_ferias_colaborador, idx_recibos_ferias_empresa_data, public.recibos_ferias, public.recibos_ferias_validar(), auth.users, public.colaboradores, public.empresas (+3 more)
 
-### Community 613 - "readText"
+### Community 612 - "readText"
 Cohesion: 0.20
 Nodes (12): changelogTopo, composes, countLines(), docsRaiz, docTitle(), envExample, pyImportados, pyReqs (+4 more)
 
-### Community 614 - "audit-rls-pii.mjs"
+### Community 613 - "audit-rls-pii.mjs"
 Cohesion: 0.27
 Nodes (11): ALLOWLIST, hasDatabase(), inlineFunctions(), isCorrelated(), main(), normalizaPredicado(), parseRows(), POLICY_EXCEPTIONS (+3 more)
 
-### Community 615 - "simulate_irrf.cjs"
+### Community 614 - "simulate_irrf.cjs"
 Cohesion: 0.24
 Nodes (11): assertErrors, calcularINSS(), calcularIRRFCorreto(), calcularIRRFEdgeAtual(), dependentesOptions, exemplos, faixaIRRF(), FAIXAS_INSS (+3 more)
 
-### Community 616 - "supabase-snapshot"
+### Community 615 - "supabase-snapshot"
 Cohesion: 0.17
 Nodes (11): Como interpretar referências a funções, Comportamento, Credencial usada: `SUPABASE_DB_URL_READONLY` (role `ci_auditor`), Estatísticas de consultas, O que é coletado, Onde está o resultado (neste repo), Rodar localmente, Role somente leitura (opcional — não enxerga pg_cron) (+3 more)
 
-### Community 617 - "sync-lab.test.sh"
+### Community 616 - "sync-lab.test.sh"
 Cohesion: 0.29
 Nodes (10): bk(), check(), fail(), HOME, mirror(), mklab(), ok(), remoto() (+2 more)
 
-### Community 618 - "primitives/animate/tabs.tsx"
+### Community 617 - "primitives/animate/tabs.tsx"
 Cohesion: 0.18
 Nodes (10): BaseTabsProps, ControlledTabsProps, TabsContextType, TabsHighlightItemProps, TabsHighlightProps, TabsProps, [TabsProvider, useTabs], TabsTriggerProps (+2 more)
 
-### Community 619 - "regrasSolicitacaoFerias.ts"
+### Community 618 - "regrasSolicitacaoFerias.ts"
 Cohesion: 0.29
 Nodes (10): calcularDataFimFerias(), FeriasFormBody(), avisoAntecedenciaFerias(), DIAS_AVISO_FERIAS, FeriasLancada, resumirUsoPorPeriodo(), USO_VAZIO, UsoPeriodo (+2 more)
 
-### Community 620 - "useBruteForceProtection.ts"
+### Community 619 - "useBruteForceProtection.ts"
 Cohesion: 0.27
 Nodes (9): rpcSpy, clearLocal(), INITIAL, LOCAL_KEY(), LocalCounter, LockState, readLocal(), useBruteForceProtection() (+1 more)
 
-### Community 621 - "turnoService.test.ts"
+### Community 620 - "turnoService.test.ts"
 Cohesion: 0.29
 Nodes (7): { mockFrom }, setupDeleteChain(), setupInsertChain(), setupListChain(), chain, setupUpdateChain(), setupWriteChain()
 
-### Community 622 - ""public"."workflows_execucoes""
+### Community 621 - ""public"."workflows_execucoes""
 Cohesion: 0.20
 Nodes (12): idx_workflows_definicoes_empresa_id, idx_workflows_etapas_workflow_id, idx_workflows_execucoes_empresa_id, idx_workflows_execucoes_etapa_atual_id, idx_workflows_execucoes_workflow_id, idx_workflows_historico_etapa_id, idx_workflows_historico_execucao_id, "public"."fn_workflow_admissao_auto"() (+4 more)
 
-### Community 623 - "004_beneficios_afastamentos.sql"
+### Community 622 - "004_beneficios_afastamentos.sql"
 Cohesion: 0.27
 Nodes (11): afastamentos, beneficios, colaborador_beneficios, eventos_rh, feriados, idx_afastamentos_colab, idx_afastamentos_status, idx_beneficios_empresa (+3 more)
 
-### Community 624 - "20241231000000_saved_filters.sql"
+### Community 623 - "20241231000000_saved_filters.sql"
 Cohesion: 0.26
 Nodes (11): ensure_single_default_filter(), idx_saved_filters_default, idx_saved_filters_entity_type, idx_saved_filters_user_entity, idx_saved_filters_user_id, public.saved_filters, auth, auth.users (+3 more)
 
-### Community 625 - "public.onboarding_colaborador"
+### Community 624 - "public.onboarding_colaborador"
 Cohesion: 0.26
 Nodes (11): public.onboarding_colaborador, public.onboarding_tarefas, public.onboarding_template_tarefas, public.onboarding_templates, auth, auth.users, public, public.colaboradores (+3 more)
 
-### Community 626 - "20260317001935_1663bc94-c134-4084-9b08-4b4257a48256.sql"
+### Community 625 - "20260317001935_1663bc94-c134-4084-9b08-4b4257a48256.sql"
 Cohesion: 0.24
 Nodes (11): public.vw_alertas_rh, public.vw_banco_horas_saldo, public.vw_cadastro_incompleto, public.vw_colaboradores_completo, public.vw_dashboard_time, public.vw_kpi_absenteismo, public.vw_kpi_turnover, public.banco_horas (+3 more)
 
-### Community 627 - "20260513191939_debf0e40-10a1-46a1-80a8-f0cdb01d7505.sql"
+### Community 626 - "20260513191939_debf0e40-10a1-46a1-80a8-f0cdb01d7505.sql"
 Cohesion: 0.20
 Nodes (9): public.documentos_admissao, public.onboarding_kits, public.tarefas_onboarding, auth.users, public.admissoes, public.fn_create_default_onboarding_tasks, public.fn_update_admissao_checklist, tr_create_onboarding_tasks (+1 more)
 
-### Community 628 - "20260522142643_20bfed52-b56e-48b5-a471-0dcea23a3274.sql"
+### Community 627 - "20260522142643_20bfed52-b56e-48b5-a471-0dcea23a3274.sql"
 Cohesion: 0.17
 Nodes (11): idx_batidas_ponto_empresa_data, idx_colaboradores_empresa_status, idx_folhas_pagamento_empresa_competencia, idx_logs_sistema_created_at, idx_registros_ponto_colaborador_data, public.query_telemetry, public.batidas_ponto, public.colaboradores (+3 more)
 
-### Community 629 - "20260712212452_5801f12c-747a-4d40-93c3-aaf7f2c961c3.sql"
+### Community 628 - "20260712212452_5801f12c-747a-4d40-93c3-aaf7f2c961c3.sql"
 Cohesion: 0.18
 Nodes (9): public.impedir_alteracao_batida_em_periodo_fechado(), public.impedir_alteracao_batida_em_periodo_fechado, public.impedir_alteracao_periodo_ponto_fechado, public.periodos_ponto, public.proibir_delete_periodo_ponto_fechado, trg_impedir_alteracao_batida_periodo_fechado_upd, trg_impedir_alteracao_periodo_ponto_fechado, trg_impedir_delete_batida_periodo_fechado (+1 more)
 
-### Community 630 - "20260717173733_6bde8bbd-bc8f-4f97-bbb8-6154dec14762.sql"
+### Community 629 - "20260717173733_6bde8bbd-bc8f-4f97-bbb8-6154dec14762.sql"
 Cohesion: 0.23
 Nodes (8): idx_despesas_colaborador, idx_despesas_empresa_status, idx_despesas_folha, idx_despesas_log_despesa, public.despesas_aprovacoes_log, public.despesas, public.log_despesa_status_change, trg_despesas_log
 
-### Community 631 - "20260719000000_bloqueio_pagamento_rescisao_lgpd.sql"
+### Community 630 - "20260719000000_bloqueio_pagamento_rescisao_lgpd.sql"
 Cohesion: 0.17
 Nodes (6): public.assinar_desligamento(), public.pagar_desligamento(), public.desligamentos, public.lgpd_fila_limpeza, public.trg_protect_assinatura_rescisao, trg_protect_assinatura
 
-### Community 632 - "20260728215236_1d4fc6b8-d299-4e89-9c17-1947254e65fd.sql"
+### Community 631 - "20260728215236_1d4fc6b8-d299-4e89-9c17-1947254e65fd.sql"
 Cohesion: 0.18
 Nodes (11): idx_colaboradores_empresa_id, idx_dependentes_colaborador_id, idx_ferias_empresa_id, idx_provisoes_folha_empresa_id, idx_user_empresas_user_empresa, public.pertence_a_empresa(), public.colaboradores, public.dependentes (+3 more)
 
-### Community 633 - "00_setup_stubs.sql"
+### Community 632 - "00_setup_stubs.sql"
 Cohesion: 0.26
 Nodes (9): auth._test_uid, auth.uid(), public.get_my_permissions(), public.has_role(), public.user_belongs_to_empresa(), public.user_empresas, public.user_roles, storage.buckets (+1 more)
 
-### Community 634 - "AGENTS.md — Departamento_Pessoal_V3"
+### Community 633 - "AGENTS.md — Departamento_Pessoal_V3"
 Cohesion: 0.18
 Nodes (10): 1. Contexto, 2. Como trabalhar, 3. Bugs e funcionalidades, 4. Comunicação, 5. Banco — ler `docs/agentes/banco.md` antes de SQL, migration ou deploy de banco, 6. Serviços — ler `docs/agentes/arquitetura.md` ao mexer em CI, workflows, deploy ou no gateway, 7. Fluxo Git (vários agentes ao mesmo tempo), 8. Específico deste repositório (+2 more)
 
-### Community 635 - "Infraestrutura, deploy, backup e observabilidade"
+### Community 634 - "Infraestrutura, deploy, backup e observabilidade"
 Cohesion: 0.18
 Nodes (11): A-018 · [P1] · backup — não há agendamento real e o “backup” é parcial, A-019 · [P2] · observabilidade — métricas do bridge estão stale e calculadas incorretamente, A-020 · [P1] · CI — lint do commit atual aborta por TypeScript 7 incompatível, A-021 · [P1] · CI/deploy — E2E e preview usam variável removida e não têm secrets, A-022 · [P1] · CI/banco — sete gates SQL passam verdes sem acessar o banco, A-023 · [P2] · segurança de dependências — audit é ignorado e CodeQL não publica resultados, A-024 · [P1] · governança/segurança — `main` não tem proteção apesar de checks vermelhos, A-028 · [P2] · infraestrutura/segurança — Nginx não envia headers de endurecimento (+3 more)
 
-### Community 636 - "Endpoints"
+### Community 635 - "Endpoints"
 Cohesion: 0.18
 Nodes (10): API de Alertas, Autenticação, Códigos de Status, DELETE /alertas/:id, Endpoints, GET /alertas, GET /alertas/:id, POST /alertas (+2 more)
 
-### Community 637 - "Endpoints"
+### Community 636 - "Endpoints"
 Cohesion: 0.18
 Nodes (10): API de Aprovações, Autenticação, Códigos de Status, DELETE /aprovacoes/:id, Endpoints, GET /aprovacoes, GET /aprovacoes/:id, POST /aprovacoes (+2 more)
 
-### Community 638 - "Endpoints"
+### Community 637 - "Endpoints"
 Cohesion: 0.18
 Nodes (10): API de Autenticação, Autenticação, Códigos de Status, DELETE /autenticacao/:id, Endpoints, GET /autenticacao, GET /autenticacao/:id, POST /autenticacao (+2 more)
 
-### Community 639 - "Endpoints"
+### Community 638 - "Endpoints"
 Cohesion: 0.18
 Nodes (10): API de Comentários, Autenticação, Códigos de Status, DELETE /comentarios/:id, Endpoints, GET /comentarios, GET /comentarios/:id, POST /comentarios (+2 more)
 
-### Community 640 - "Endpoints"
+### Community 639 - "Endpoints"
 Cohesion: 0.18
 Nodes (10): API de Dashboard, Autenticação, Códigos de Status, DELETE /dashboard/:id, Endpoints, GET /dashboard, GET /dashboard/:id, POST /dashboard (+2 more)
 
-### Community 641 - "Endpoints"
+### Community 640 - "Endpoints"
 Cohesion: 0.18
 Nodes (10): API de Histórico, Autenticação, Códigos de Status, DELETE /historico/:id, Endpoints, GET /historico, GET /historico/:id, POST /historico (+2 more)
 
-### Community 642 - "Endpoints"
+### Community 641 - "Endpoints"
 Cohesion: 0.18
 Nodes (10): API de Integração, Autenticação, Códigos de Status, DELETE /integracao/:id, Endpoints, GET /integracao, GET /integracao/:id, POST /integracao (+2 more)
 
-### Community 643 - "Endpoints"
+### Community 642 - "Endpoints"
 Cohesion: 0.18
 Nodes (10): API de KPIs, Autenticação, Códigos de Status, DELETE /kpis/:id, Endpoints, GET /kpis, GET /kpis/:id, POST /kpis (+2 more)
 
-### Community 644 - "Endpoints"
+### Community 643 - "Endpoints"
 Cohesion: 0.18
 Nodes (10): API de Permissões, Autenticação, Códigos de Status, DELETE /permissoes/:id, Endpoints, GET /permissoes, GET /permissoes/:id, POST /permissoes (+2 more)
 
-### Community 645 - "Endpoints"
+### Community 644 - "Endpoints"
 Cohesion: 0.18
 Nodes (10): API de Tarefas, Autenticação, Códigos de Status, DELETE /tarefas/:id, Endpoints, GET /tarefas, GET /tarefas/:id, POST /tarefas (+2 more)
 
-### Community 646 - "Endpoints"
+### Community 645 - "Endpoints"
 Cohesion: 0.18
 Nodes (10): API de Upload de Arquivos, Autenticação, Códigos de Status, DELETE /upload/:id, Endpoints, GET /upload, GET /upload/:id, POST /upload (+2 more)
 
-### Community 647 - "Endpoints"
+### Community 646 - "Endpoints"
 Cohesion: 0.18
 Nodes (10): API de Workflow, Autenticação, Códigos de Status, DELETE /workflow/:id, Endpoints, GET /workflow, GET /workflow/:id, POST /workflow (+2 more)
 
-### Community 648 - "1.1 Testes de Componentes (250 itens)"
+### Community 647 - "1.1 Testes de Componentes (250 itens)"
 Cohesion: 0.18
 Nodes (11): 1.1.10 Componentes Restantes (200 itens), 1.1.1 Componentes Core (50 itens), 1.1.2 Componentes A11y (9 itens), 1.1.3 Componentes Accordion (4 itens), 1.1.4 Componentes Actions (3 itens), 1.1.5 Componentes Adicionais (5 itens), 1.1.6 Componentes Admissão (5 itens), 1.1.7 Componentes Afastamentos (3 itens) (+3 more)
 
-### Community 649 - "PLANO_IMPLEMENTACAO_V8_COMPLETO.md"
+### Community 648 - "PLANO_IMPLEMENTACAO_V8_COMPLETO.md"
 Cohesion: 0.18
 Nodes (10): 11.1 Relatórios Obrigatórios [🔴 CRÍTICO], 11.2 Relatórios Gerenciais [🟡 MÉDIO], 12.1 PWA Completo [🟠 ALTO], 12.2 Componentes Mobile [🟡 MÉDIO], 13.1 WCAG 2.2 AA [🟠 ALTO], 8.1 Stories com Variantes Reais [🟡 MÉDIO], 📊 FASE 11: RELATÓRIOS REAIS (2-3 semanas), 📱 FASE 12: MOBILE/PWA FUNCIONAL (2-3 semanas) (+2 more)
 
-### Community 650 - "📋 SPRINT 4: FUNCIONALIDADES FALTANTES (32 itens) - 128h"
+### Community 649 - "📋 SPRINT 4: FUNCIONALIDADES FALTANTES (32 itens) - 128h"
 Cohesion: 0.18
 Nodes (11): 4.10 Colaborador (1 item) - 4h, 4.1 Autenticação (3 itens) - 12h, 4.2 Folha de Pagamento (6 itens) - 24h, 4.3 Férias (3 itens) - 12h, 4.4 Ponto (3 itens) - 12h, 4.5 eSocial (3 itens) - 12h, 4.6 Rescisão (4 itens) - 16h, 4.7 Admissão (3 itens) - 12h (+3 more)
 
-### Community 651 - "Cálculo de Rescisão Trabalhista"
+### Community 650 - "Cálculo de Rescisão Trabalhista"
 Cohesion: 0.18
 Nodes (10): 13º Proporcional, 1. Sem Justa Causa, 2. Por Justa Causa, 3. Pedido de Demissão, Aviso Prévio, Cálculo de Rescisão Trabalhista, Documentos Gerados, Férias Proporcionais (+2 more)
 
-### Community 652 - "Regras de negócio — preencha o que o código não diz"
+### Community 651 - "Regras de negócio — preencha o que o código não diz"
 Cohesion: 0.18
 Nodes (10): 1. O que o sistema faz e para quem (1 parágrafo), 2. Atores / perfis e o que cada um pode fazer, 3. Entidades principais e o que significam (glossário do negócio), 4. Ciclo de vida / estados e transições permitidas, 5. Regras de cálculo (fórmulas, arredondamento, moeda, impostos, comissões, descontos máximos), 6. Prazos, limites e quotas (ex.: expira em 7 dias, máximo 3 tentativas, limite por plano), 7. Integrações: o que entra, o que sai, o que acontece se falhar, 8. Exceções comerciais e decisões já tomadas (o que NÃO mudar e por quê) (+2 more)
 
-### Community 653 - "Banco — RLS e policies · 10 achados (1C / 2A / 5M / 2B)"
+### Community 652 - "Banco — RLS e policies · 10 achados (1C / 2A / 5M / 2B)"
 Cohesion: 0.18
 Nodes (11): Banco — RLS e policies · 10 achados (1C / 2A / 5M / 2B), `RLS-01` — Vazamento entre empresas: 9 tabelas cuja unica policy e checagem de papel GLOBAL, sem empresa_id, `RLS-02` — sst_incidentes: FOR ALL sem WITH CHECK permite criar, alterar e apagar acidentes de trabalho de outras empresas, `RLS-03` — logs_sistema: policy de leitura de admin derivada de raw_user_meta_data, metadado que o proprio usuario edita, `RLS-04` — Papel 'admin' e global: o trilho de auditoria de todas as empresas e legivel por qualquer admin, `RLS-05` — ponto_espelhos_assinados: unica policy compara auth.uid() com colaboradores.id e nao ha policy de escrita — assinatura do espelho de ponto inalcancavel pela API, `RLS-06` — Duas convencoes contraditorias de vinculo login-colaborador: sou_o_colaborador() compara colaboradores.id = auth.uid() enquanto colaboradores.user_id existe no canonico, `RLS-07` — login_attempts e rate_limit_logs: qualquer usuario logado pode inserir linhas arbitrarias na telemetria antifraude (+3 more)
 
-### Community 654 - "Fase 3A.2 — finalização da integração do Hub de imagens"
+### Community 653 - "Fase 3A.2 — finalização da integração do Hub de imagens"
 Cohesion: 0.18
 Nodes (11): 1. Docker/WSL2 — impedimento documentado, 2. Certificados — `empresa_id` inexistente, 3. Disparo automático — fila persistente + worker, 4. Quotas multiempresa, 5. `attempts` e contadores por conceito, 6. Resultado desconhecido — política e reconciliação, 7. Testes executados, 8. Bloqueios remanescentes (+3 more)
 
-### Community 655 - "P4-068 — Read Replicas para Queries Analíticas"
+### Community 654 - "P4-068 — Read Replicas para Queries Analíticas"
 Cohesion: 0.18
 Nodes (10): Checklist de Ativação, Código Bridge (feature-flag ready), Métricas para Monitorar, Opções por Tier, P4-068 — Read Replicas para Queries Analíticas, Quando Ativar, Riscos e Mitigações, Self-hosted (Docker/ARM) (+2 more)
 
-### Community 656 - "public.ponto_rep_converter_dia"
+### Community 655 - "public.ponto_rep_converter_dia"
 Cohesion: 0.18
 Nodes (6): p.ordem, public.ponto_rep_converter_dia(), public.batidas_ponto, public.periodos_ponto, public.ponto_rep_dias, v_ordem
 
-### Community 657 - "20260712215942_0c45a861-8424-4178-936a-cae1ebe129b2.sql"
+### Community 656 - "20260712215942_0c45a861-8424-4178-936a-cae1ebe129b2.sql"
 Cohesion: 0.24
 Nodes (9): pg_stat_statements, idx_fila_dlq, idx_fila_ready_to_process, public.get_dlq_stats(), public.get_query_telemetry(), public.v_slow_queries_top50, public.fila_processamento, public.fn_fila_dlq_check (+1 more)
 
-### Community 658 - "🔵 P4 — PERFORMANCE E ESCALABILIDADE (10 itens, ~3 semanas)"
+### Community 657 - "🔵 P4 — PERFORMANCE E ESCALABILIDADE (10 itens, ~3 semanas)"
 Cohesion: 0.18
 Nodes (11): P4-067 🔵 Implementar cache de tabelas estáticas no bridge, P4-068 ✅ Runbook read replica feature-flag ready (infra/runbooks/READ_REPLICA.md), P4-069 ✅ Runbook PgBouncer — transaction mode, 200+ connections (infra/runbooks/PGBOUNCER_CONFIG.md), P4-070 🔵 Keyset pagination no bridge (parcialmente coberto), P4-071 ✅ Índices compostos para top-20 queries (15 índices com CONCURRENTLY), P4-072 🔵 Materialized views para dashboards, P4-073 🔵 Compressão de payloads grandes no bridge, P4-074 ✅ React.lazy + Suspense em 60+ pages (LazyPage + PageLoader) (+3 more)
 
-### Community 659 - "public/manifest.json"
+### Community 658 - "public/manifest.json"
 Cohesion: 0.18
 Nodes (10): background_color, categories, description, display, icons, name, orientation, short_name (+2 more)
 
-### Community 660 - "20260721204519_2cb3dd62-2499-4b2c-8ea5-380ef36e38bc.sql"
+### Community 659 - "20260721204519_2cb3dd62-2499-4b2c-8ea5-380ef36e38bc.sql"
 Cohesion: 0.18
 Nodes (10): public.metricas_processamento, idx_colaboradores_empresa_status, idx_empresas_razao_social, idx_metricas_processamento_timestamp, idx_notificacoes_empresa_created, idx_query_telemetry_severity_created, public.colaboradores, public.empresas (+2 more)
 
-### Community 661 - "public.fn_colaborador_sync_cargo_texto"
+### Community 660 - "public.fn_colaborador_sync_cargo_texto"
 Cohesion: 0.27
 Nodes (9): public.pcs_avaliacoes_cargo, public.pcs_grades, public.pcs_pesquisa_salarial, idx_colaboradores_cargo_id, public.fn_colaborador_sync_cargo_texto(), public.pcs_grades_mercado(), public.cargos, public.colaboradores (+1 more)
 
-### Community 662 - "sync-lockfiles.cjs"
+### Community 661 - "sync-lockfiles.cjs"
 Cohesion: 0.27
 Nodes (10): ref_child_process, compareLockfiles(), CRITICAL_PACKAGES, extractMajor(), fs, main(), path, readBunLock() (+2 more)
 
-### Community 663 - "run-sql-diag.mjs"
+### Community 662 - "run-sql-diag.mjs"
 Cohesion: 0.20
 Nodes (9): callCheck, child, codeOnly, lines, MAX_ROWS, QUERY, rejectAmbiguous(), stripped (+1 more)
 
-### Community 664 - "gerar-repo.mjs"
+### Community 663 - "gerar-repo.mjs"
 Cohesion: 0.22
 Nodes (9): edges, existentes(), FDIR, inventario, OUT, RAIZ, rgCount(), rgFiles() (+1 more)
 
-### Community 665 - "simulate_rescisao.cjs"
+### Community 664 - "simulate_rescisao.cjs"
 Cohesion: 0.24
 Nodes (10): admissoesBase, assertErrors, calcularAvosCorreto(), desligamentosBase, exemplos, rescisaoCorreta(), rescisaoEdgeAtual(), round2() (+2 more)
 
-### Community 667 - "_tmp-validar-encaminhamento-automatico.mjs"
+### Community 666 - "_tmp-validar-encaminhamento-automatico.mjs"
 Cohesion: 0.31
 Nodes (7): abrirFila(), criarAvaliacao(), fecharModais(), irFeedbacks(), R, removerOverlay(), voltarLista()
 
-### Community 668 - "adicionalNoturno.ts"
+### Community 667 - "adicionalNoturno.ts"
 Cohesion: 0.27
 Nodes (7): calcularAdicionalNoturnoPorJanela(), FATOR_HORA_REDUZIDA, HORA_NOTURNA_FIM_MIN, HORA_NOTURNA_INICIO_MIN, horaParaMinutos(), minutosNoturnos(), ResultadoAdicionalNoturno
 
-### Community 669 - "documentFileType.ts"
+### Community 668 - "documentFileType.ts"
 Cohesion: 0.24
 Nodes (9): FileTypeIcon(), FileTypeIconProps, DOC_KIND_STYLE, DocFileKind, EXTENSION_KIND, getDocumentFileType(), getUrlExtension(), MIME_EXTENSION (+1 more)
 
-### Community 670 - "ColaboradorViewSwitcher.tsx"
+### Community 669 - "ColaboradorViewSwitcher.tsx"
 Cohesion: 0.22
 Nodes (6): ColaboradorViewMode, ColaboradorViewSwitcher(), ColaboradorViewSwitcherProps, MOLA_VISUALIZACAO, OPCOES, TRANSICAO_REDUZIDA
 
-### Community 671 - "anelDonut.tsx"
+### Community 670 - "anelDonut.tsx"
 Cohesion: 0.29
 Nodes (6): AnelDonut(), AnelDonutProps, SegmentoAnel, OpcoesArcoDonut, propsArcoDonut(), ANIMACAO_DONUT_CARD
 
-### Community 672 - "PontoGeoEstrutura.test.ts"
+### Community 671 - "PontoGeoEstrutura.test.ts"
 Cohesion: 0.18
 Nodes (9): CSS, DISTANCIA, HOOK, MAPA, PAGINA, PAINEL, raiz, REGISTROS (+1 more)
 
-### Community 673 - "useGrupo.ts"
+### Community 672 - "useGrupo.ts"
 Cohesion: 0.35
 Nodes (8): getRegimeInfo(), RegimeInfo, REGIMES_OPTIONS, REGIMES_TRIBUTARIOS, RegimeTributario, EmpresaGrupo, EMPTY, UseGrupoReturn
 
-### Community 674 - "folhaResumo.ts"
+### Community 673 - "folhaResumo.ts"
 Cohesion: 0.27
 Nodes (7): aliquotasPatronais, EncargosEmpresa, num(), buildFolhaResumo(), FolhaCabecalhoResumo, FolhaItemResumo, FolhaResumo
 
-### Community 675 - "timelineService.test.ts"
+### Community 674 - "timelineService.test.ts"
 Cohesion: 0.27
 Nodes (8): ListChain, { mockFrom }, PostgrestResult, listarAfastamentosTimeline(), listarDesligamentoTimeline(), listarHistoricoCargoTimeline(), listarPromocoesTimeline(), listarTransferenciasTimeline()
 
-### Community 676 - "e2e_assinatura.test.ts"
+### Community 675 - "e2e_assinatura.test.ts"
 Cohesion: 0.22
 Nodes (10): anon, canRun, colaboradorId, empresaId, fn(), headers(), hmac(), jwt (+2 more)
 
-### Community 677 - "20250102000000_dp_production.sql"
+### Community 676 - "20250102000000_dp_production.sql"
 Cohesion: 0.33
 Nodes (10): colaboradores_updated_at, idx_colaboradores_status, idx_ferias_status, idx_folhas_mes, idx_pontos_data, public.colaboradores, public.ferias, public.folhas (+2 more)
 
-### Community 678 - "20251216165741_dedf6534-1b03-46eb-83f9-c17869c12ab6.sql"
+### Community 677 - "20251216165741_dedf6534-1b03-46eb-83f9-c17869c12ab6.sql"
 Cohesion: 0.29
 Nodes (10): public.eventos_variaveis, public.folhas_pagamento, public.holerites, public.lancamentos_folha, public.parametros_fiscais, public.rubricas_folha, auth.users, public.colaboradores (+2 more)
 
-### Community 679 - "20260306004534_e06d975c-bcbb-4658-9bbe-0a16c707ac52.sql"
+### Community 678 - "20260306004534_e06d975c-bcbb-4658-9bbe-0a16c707ac52.sql"
 Cohesion: 0.33
 Nodes (10): public.auditoria, public.cargos, public.departamentos, public.sefip_arquivos, public.transferencias, public.treinamento_participantes, public.treinamentos, public.vinculos (+2 more)
 
-### Community 680 - "20260512142106_1f4ccc51-b612-41e0-960c-ac851d1c5f4f.sql"
+### Community 679 - "20260512142106_1f4ccc51-b612-41e0-960c-ac851d1c5f4f.sql"
 Cohesion: 0.24
 Nodes (10): public.documento_templates, public.documentos_assinatura, public.documentos_historico, set_timestamp_documento_templates, set_timestamp_documentos_assinatura, auth.users, public.colaboradores, public.documentos (+2 more)
 
-### Community 681 - "20260512143657_88d18f35-2446-4cfa-93a4-b07f95b503b5.sql"
+### Community 680 - "20260512143657_88d18f35-2446-4cfa-93a4-b07f95b503b5.sql"
 Cohesion: 0.20
 Nodes (10): public.treinamento_feedback, public.treinamento_instancias, public.trilhas_aprendizado, set_timestamp_instancias, set_timestamp_trilhas, public.catalogo_cursos, public.colaboradores, public.empresas (+2 more)
 
-### Community 682 - "20260513182833_20a60acc-3e79-4009-bf96-f286bedb9c60.sql"
+### Community 681 - "20260513182833_20a60acc-3e79-4009-bf96-f286bedb9c60.sql"
 Cohesion: 0.20
 Nodes (9): public.auditoria_logs, public.cnab_itens, public.cnab_remessas, public.fn_workflow_admissao_auto(), auth.users, public.colaboradores, public.empresas, public.folha_itens (+1 more)
 
-### Community 683 - "20260516174149_54b994a0-12f2-458c-8b62-1a9d72b3cab6.sql"
+### Community 682 - "20260516174149_54b994a0-12f2-458c-8b62-1a9d72b3cab6.sql"
 Cohesion: 0.22
 Nodes (10): idx_banco_horas_colaborador_data, idx_batidas_ponto_colaborador_data, idx_folhas_pagamento_empresa_status, public.vw_colaboradores_completo, public.vw_espelho_ponto_mensal, public.banco_horas, public.batidas_ponto, public.colaboradores (+2 more)
 
-### Community 684 - "20260712214929_4971f364-3f69-48cd-9150-a55524b1025d.sql"
+### Community 683 - "20260712214929_4971f364-3f69-48cd-9150-a55524b1025d.sql"
 Cohesion: 0.22
 Nodes (9): idx_folha_lock_conflicts_folha, idx_folhas_pagamento_id_version, public.folha_conflict_stats(), public.folha_lock_conflicts, public.audit_log_append_only, public.fn_folha_optimistic_lock, public.folhas_pagamento, trg_folha_lock_conflicts_ao (+1 more)
 
-### Community 685 - "20260717182238_3ecc597a-1b95-4f4e-904d-48f5edd204cc.sql"
+### Community 684 - "20260717182238_3ecc597a-1b95-4f4e-904d-48f5edd204cc.sql"
 Cohesion: 0.27
 Nodes (7): idx_espelho_empresa_comp, idx_revogacoes_espelho, public.gerar_canonical_espelho_ponto(), public.ponto_espelhos_revogacoes, public.ponto_espelhos_assinados, public.user_empresas, uq_espelho_colab_competencia
 
-### Community 686 - "20260717193052_200bcc63-2c75-402b-8511-8095e2ed32f9.sql"
+### Community 685 - "20260717193052_200bcc63-2c75-402b-8511-8095e2ed32f9.sql"
 Cohesion: 0.27
 Nodes (9): idx_exames_agend_clinica, idx_exames_agend_colaborador, idx_exames_agend_data, idx_exames_agend_empresa_status, public.clinicas_proximas(), public.exames_agendamentos, public.clinicas_partners, public.update_updated_at_column (+1 more)
 
-### Community 687 - "public.v_documentos_unificado"
+### Community 686 - "public.v_documentos_unificado"
 Cohesion: 0.24
 Nodes (10): public.documento_listar(), public.documento_registrar(), public.v_documentos_unificado, public.admissoes, public.afastamentos, public.colaboradores, public.documentos, public.documentos_admissao (+2 more)
 
-### Community 688 - "storage_documentos_tenant_isolation.test.ts"
+### Community 687 - "storage_documentos_tenant_isolation.test.ts"
 Cohesion: 0.24
 Nodes (10): admin(), anonClient(), anonKey, BUCKETS, canRun, fn(), PDF_BYTES, serviceKey (+2 more)
 
-### Community 689 - "compilerOptions"
+### Community 688 - "compilerOptions"
 Cohesion: 0.18
 Nodes (10): compilerOptions, allowSyntheticDefaultImports, composite, declaration, emitDeclarationOnly, module, moduleResolution, noEmit (+2 more)
 
-### Community 690 - "Relatório de Auditoria Técnica e Conformidade de Contratos"
+### Community 689 - "Relatório de Auditoria Técnica e Conformidade de Contratos"
 Cohesion: 0.20
 Nodes (9): 1. Visão Geral, 2. Problemas Identificados (Auditados), 3.1. Padronização de Contratos (v1/v2), 3.2. Validação com Zod, 3.3. Testes Automatizados, 3. Implementações Realizadas, 4. Recomendações de Melhoria (UX/Performance), 5. Riscos Identificados (+1 more)
 
-### Community 691 - "auth.setup.ts"
+### Community 690 - "auth.setup.ts"
 Cohesion: 0.36
 Nodes (9): RFC-6238, AUTH_FILE, AUTH_FILE_MOBILE, elevateToAal2IfNeeded(), login(), requirePassword(), totpCode(), waitForEmpresaStorage() (+1 more)
 
-### Community 692 - "🏗️ Arquitetura - V15"
+### Community 691 - "🏗️ Arquitetura - V15"
 Cohesion: 0.20
 Nodes (9): 🏗️ Arquitetura - V15, Backend, Component Pattern, Estrutura de Pastas, Feature Module, Fluxo de Dados, Frontend, Padrões (+1 more)
 
-### Community 693 - "📁 Estrutura Detalhada"
+### Community 692 - "📁 Estrutura Detalhada"
 Cohesion: 0.20
 Nodes (9): Componentes (1.452 arquivos), 🏆 Conclusão, 📁 Estrutura Detalhada, IA/ML (28 módulos), Integrações (55 pastas), 🔍 Relatório de Auditoria do Repositório, 📊 Resumo Geral, Segurança (42 módulos) (+1 more)
 
-### Community 694 - "🚀 Guia de Deploy - V15"
+### Community 693 - "🚀 Guia de Deploy - V15"
 Cohesion: 0.20
 Nodes (9): Ambientes, Checklist Pré-Deploy, CI/CD Pipeline, Deploy Manual, Docker, Environment Variables, 🚀 Guia de Deploy - V15, Kubernetes (+1 more)
 
-### Community 695 - "📋 PLANO DE IMPLEMENTAÇÃO V7 - DEPARTAMENTO PESSOAL"
+### Community 694 - "📋 PLANO DE IMPLEMENTAÇÃO V7 - DEPARTAMENTO PESSOAL"
 Cohesion: 0.20
 Nodes (9): 13.1 Novas Edge Functions (32 itens), 14.1 Stories Faltantes para Componentes DP (50 itens), ⏱️ ESTIMATIVA DE TEMPO, 📊 FASE 13: EDGE FUNCTIONS AVANÇADAS (32 itens), 📈 FASE 14: STORYBOOK E STORIES (50 itens), 🎯 ORDEM DE EXECUÇÃO RECOMENDADA, 📋 PLANO DE IMPLEMENTAÇÃO V7 - DEPARTAMENTO PESSOAL, 📊 RESUMO EXECUTIVO (+1 more)
 
-### Community 696 - "📋 PLANO DE MELHORIAS V11 - DEPARTAMENTO PESSOAL"
+### Community 695 - "📋 PLANO DE MELHORIAS V11 - DEPARTAMENTO PESSOAL"
 Cohesion: 0.20
 Nodes (9): Antes da Implementação, Análise Exaustiva e Plano de Implementação Completo, Após Implementação (Meta), 🏁 CONCLUSÃO, 🎯 CRITÉRIOS DE ACEITAÇÃO, 📊 CRONOGRAMA EXECUTIVO, 📈 MÉTRICAS DE SUCESSO, 📋 PLANO DE MELHORIAS V11 - DEPARTAMENTO PESSOAL (+1 more)
 
-### Community 697 - "🟡 SPRINT 3: MÉDIA PRIORIDADE - ARQUIVOS PEQUENOS (474 itens)"
+### Community 696 - "🟡 SPRINT 3: MÉDIA PRIORIDADE - ARQUIVOS PEQUENOS (474 itens)"
 Cohesion: 0.20
 Nodes (10): 3.1 Testes de Pages (28 itens) - 56h, 3.2 Testes de Services (16 itens) - 64h, 3.3 Schemas Incompletos (12 itens) - 48h, 3.4 Types Incompletos (20 itens) - 40h, 3.5 Constants Incompletos (18 itens) - 36h, 3.6 Utils Incompletos (15 itens) - 30h, 3.7 Integrations Config/Types (30 itens) - 60h, 3.8 E2E Tests (36 itens) - 72h (+2 more)
 
-### Community 698 - "Resgate das branches remotas — inventário e decisões (2026-11-16)"
+### Community 697 - "Resgate das branches remotas — inventário e decisões (2026-11-16)"
 Cohesion: 0.20
 Nodes (9): 1. Estado das branches remotas, 2. Por que a `muri` não pode ser mergeada inteira, 3.1 Capas de treinamento — camada de aplicação, 3.2 Rollbacks das migrations ninebox, 3.3 Documentação, 3. O que já foi recuperado, 4. Migrations órfãs da `muri` — pendentes de decisão, 5. Regra de exclusão de branch (+1 more)
 
-### Community 699 - "Camada de aplicacao de training images (edge functions, services, hook, scripts)"
+### Community 698 - "Camada de aplicacao de training images (edge functions, services, hook, scripts)"
 Cohesion: 0.20
 Nodes (10): Camada de aplicacao de training images (edge functions, services, hook, scripts), Descartado nesta área, G10 — Onde a capa aparece na tela (TrainingCover + ligacao na TreinamentosPage), G1 — Nucleo compartilhado do pipeline (Deno, _shared/trainingImages), G2 — Edge Functions training-image-generate e training-image-dispatch + registro no config.toml, G6 — Testes Vitest que cobrem o pipeline do servidor e o SQL ja aplicado, G7 — Bateria de testes SQL em Postgres efemero local, G8 — Roteiro de homologacao (scripts + pg_cron + e2e Playwright) (+2 more)
 
-### Community 700 - "Documentacao"
+### Community 699 - "Documentacao"
 Cohesion: 0.20
 Nodes (10): Contrato de layout congelado de /avaliacao (inventario + baseline verificavel), Descartado nesta área, Documentacao, Hub de imagens de Treinamentos: especificacao, quotas e homologacao das 3 tabelas que estao vivas em producao, Mapa das fontes de dados do Nine-Box e a view vw_matriz_nine_box invalida, Modelo B de onboarding marcado como DEPRECATED (convergencia que a main nao fez), Perda se a área for descartada inteira, Regras operacionais do Nine-Box (concluir != aprovar, fail-closed, fila do gestor) (+2 more)
 
-### Community 701 - "NineBoxFiltros"
+### Community 700 - "NineBoxFiltros"
 Cohesion: 0.20
 Nodes (9): 1. Docs normativas indevidamente descartadas — RESGATADAS, 2.1 `e2e/authenticated/ninebox-aprovacao.spec.ts` (85 linhas), 2.2 `e2e/authenticated/premiacoes-auditoria.spec.ts` (66 linhas), 2. E2E que existem so nas branches — NAO portados, 3. Seletor "Ciclo em visao" no Nine-Box — SUPERADO, 4. Codigo sem consumidor nem na propria branch — MORTO, 5. Camada de mocks/fixtures da branch (~8.500 linhas) — NAO portada, Vereditos dos descartes do resgate — 2026-11-26 (+1 more)
 
-### Community 702 - "Componentes do Cálculo"
+### Community 701 - "Componentes do Cálculo"
 Cohesion: 0.20
 Nodes (9): 1. Salário Base, 2. Adicionais, 3. Descontos Legais, 4. Encargos Empregador, Componentes do Cálculo, Cálculo de Folha de Pagamento, Fórmulas, Referências (+1 more)
 
-### Community 703 - "🚀 Guia de Deploy - V15"
+### Community 702 - "🚀 Guia de Deploy - V15"
 Cohesion: 0.20
 Nodes (9): Ambientes, Checklist Pré-Deploy, CI/CD Pipeline, Deploy Manual, Docker, Environment Variables, 🚀 Guia de Deploy - V15, Kubernetes (+1 more)
 
-### Community 704 - "Férias — Matriz de Conformidade CLT (v31)"
+### Community 703 - "Férias — Matriz de Conformidade CLT (v31)"
 Cohesion: 0.20
 Nodes (9): Alertas Críticos, Cron Jobs, Cálculo (motor canônico `src/calculators/beneficios.ts`), Códigos de Erro (frontend), Frontend, Férias — Matriz de Conformidade CLT (v31), Integração com Folha, Pendências para próxima onda (+1 more)
 
-### Community 705 - "MODELO B DE ONBOARDING — DEPRECATED"
+### Community 704 - "MODELO B DE ONBOARDING — DEPRECATED"
 Cohesion: 0.20
 Nodes (9): Compatibilidade temporária (o que ainda falta), Conferência obrigatória antes de remover o fallback, Conferência também pendente em `onboarding_kits`, Convergência aplicada (FASE 9.3), Migrations do fechamento (aditivas, idempotentes), MODELO B DE ONBOARDING — DEPRECATED, O que NÃO foi feito (e por quê), O que é o MODELO B (+1 more)
 
-### Community 706 - "Exames Obrigatórios"
+### Community 705 - "Exames Obrigatórios"
 Cohesion: 0.20
 Nodes (9): Admissional, ASO - Atestado de Saúde Ocupacional, Demissional, Exames Obrigatórios, Mudança de Função, PCMSO, Periódico, Retorno ao Trabalho (+1 more)
 
-### Community 707 - "public.replace_monthly_provisions"
+### Community 706 - "public.replace_monthly_provisions"
 Cohesion: 0.20
 Nodes (9): pg_attribute, pg_policy, public.provisoes_competencia_tributaria, public.replace_monthly_provisions(), pg_class, pg_constraint, pg_namespace, pg_proc (+1 more)
 
-### Community 708 - "public.sst_dashboard_sla"
+### Community 707 - "public.sst_dashboard_sla"
 Cohesion: 0.20
 Nodes (9): public.exames_agendamentos, public.sst_dashboard_sla(), agenda_stats, aso_stats, colab_sem_aso, epi_stats, public.asos, public.epis (+1 more)
 
-### Community 709 - "20260912209000_p1_tenant_telemetry_contract.sql"
+### Community 708 - "20260912209000_p1_tenant_telemetry_contract.sql"
 Cohesion: 0.29
 Nodes (8): public.mv_telemetry_dashboard, idx_mv_telemetry_tenant_key, idx_mv_telemetry_tenant_p95, idx_query_telemetry_empresa_created, idx_query_telemetry_trace_id, public.v_telemetry_last_hour, public.v_telemetry_slow_queries, public.query_telemetry
 
-### Community 710 - "20261121224000_ponto_espelhos_papel.sql"
+### Community 709 - "20261121224000_ponto_espelhos_papel.sql"
 Cohesion: 0.24
 Nodes (9): public.ponto_espelhos_papel_validar, idx_ponto_espelhos_papel_empresa_competencia, public.ponto_espelhos_papel, public.ponto_espelhos_papel_validar(), public.colaboradores, public.empresas, public.update_updated_at_column, trg_ponto_espelhos_papel_updated_at (+1 more)
 
-### Community 711 - "audit-edge-authz.mjs"
+### Community 710 - "audit-edge-authz.mjs"
 Cohesion: 0.24
 Nodes (9): HARD_ADMIN, lerFuncoes(), LITERAL_OU_COMENTARIO, main(), OR_ADMIN, semComentarios(), SENSIVEIS, TEM_AUTH (+1 more)
 
-### Community 712 - "audit-embed-hints.mjs"
+### Community 711 - "audit-embed-hints.mjs"
 Cohesion: 0.29
 Nodes (9): collectHints(), EXTS, hasDatabase(), JOIN_MODIFIERS, main(), ROOTS, runQuery(), SKIP_DIRS (+1 more)
 
-### Community 713 - "audit-required-checks.mjs"
+### Community 712 - "audit-required-checks.mjs"
 Cohesion: 0.22
 Nodes (9): canonical(), divergentSections(), FULL, jobNames, requiredChecks, RULESET_FILE, SECTIONS, workflows (+1 more)
 
-### Community 714 - "backup.sh"
+### Community 713 - "backup.sh"
 Cohesion: 0.56
 Nodes (9): backup_database(), backup_files(), cleanup_old_backups(), error(), full_backup(), log(), backup.sh script, upload_to_s3() (+1 more)
 
-### Community 715 - "check-bundle-budget.mjs"
+### Community 714 - "check-bundle-budget.mjs"
 Cohesion: 0.20
 Nodes (9): baselinePath, budget, css, dirBytes(), distAssets, js, measured, root (+1 more)
 
-### Community 716 - "run-exhaustive-v3.mjs"
+### Community 715 - "run-exhaustive-v3.mjs"
 Cohesion: 0.33
 Nodes (8): call(), env, percentile(), testEnforceOriginEndpoints(), testFuzz(), testIdempotencyReplay(), testMalformedOrigins(), testSustainedBurst()
 
-### Community 717 - "simulate_notif_d3.cjs"
+### Community 716 - "simulate_notif_d3.cjs"
 Cohesion: 0.22
 Nodes (9): ANTECEDENCIAS, deveNotificar(), EMPRESA_IDS, exemplosViolacao, hoje, notifPorAntecedencia, severidade(), STATUS_ELEGIVEIS (+1 more)
 
-### Community 718 - "sync-lockfiles.sh"
+### Community 717 - "sync-lockfiles.sh"
 Cohesion: 0.36
 Nodes (9): bun_get_version(), DRIFT, error(), has_bun(), has_npm(), info(), npm_get_version(), sync-lockfiles.sh script (+1 more)
 
-### Community 719 - "_tmp-cascata-sequencia.mjs"
+### Community 718 - "_tmp-cascata-sequencia.mjs"
 Cohesion: 0.22
 Nodes (7): abrirTrilha(), capturas, falhas, grupos, instalarAmostrador(), marcos, tabela
 
-### Community 720 - "useMoreGenericCrudHooks.test.ts"
+### Community 719 - "useMoreGenericCrudHooks.test.ts"
 Cohesion: 0.29
 Nodes (4): { mockUseGenericCrud, mockListarLogs, mockListarConfiguracoes, mockListarProrrogacoes }, { mockWebhookService }, useWebhookLogs(), useWebhooksAvancados()
 
-### Community 721 - "cursor.ts"
+### Community 720 - "cursor.ts"
 Cohesion: 0.38
 Nodes (7): buildCursorQuery(), CursorParams, CursorResult, encodeCursor(), extractNextCursor(), parseCursor(), useCursorPagination()
 
-### Community 722 - "calculadoraRescisaoMock.ts"
+### Community 721 - "calculadoraRescisaoMock.ts"
 Cohesion: 0.38
 Nodes (9): ativosParaRescisao(), bloquearEscritaCalculadora(), ColaboradorDoSelectMock, ColaboradorParaRescisaoMock, ehColaboradorFicticio(), fgtsEstimado(), getMockColaboradoresParaRescisao(), getMockColaboradorParaRescisao() (+1 more)
 
-### Community 723 - "SegurosVidaPage.test.tsx"
+### Community 722 - "SegurosVidaPage.test.tsx"
 Cohesion: 0.20
 Nodes (7): builder(), b, Call, calls, roles, seguro, updateRows
 
-### Community 724 - "medidasDisciplinaresService.test.ts"
+### Community 723 - "medidasDisciplinaresService.test.ts"
 Cohesion: 0.27
 Nodes (4): { mockFrom, mockRpc, mockInvoke, mockStorageUpload, mockSignedUrl, mockGetUser }, setupDeleteChain(), setupListChain(), chain
 
-### Community 725 - ""auth"."sessions""
+### Community 724 - ""auth"."sessions""
 Cohesion: 0.20
 Nodes (10): "auth"."mfa_amr_claims", "auth"."oauth_authorizations", "auth"."oauth_clients", "auth"."sessions", oauth_auth_pending_exp_idx, oauth_clients_deleted_at_idx, sessions_not_after_idx, sessions_oauth_client_id_idx (+2 more)
 
-### Community 726 - "e2e_idempotencia.test.ts"
+### Community 725 - "e2e_idempotencia.test.ts"
 Cohesion: 0.22
 Nodes (9): anon, canRun, colaboradorId, empresaId, fn(), headers(), jwt, N (+1 more)
 
-### Community 727 - "empresas"
+### Community 726 - "empresas"
 Cohesion: 0.38
 Nodes (9): cargos, departamentos, empresas, idx_cargos_empresa, idx_departamentos_empresa, idx_empresas_cnpj, idx_empresas_status, idx_sindicatos_empresa (+1 more)
 
-### Community 728 - "20251220135248_07ac8a88-5e83-476f-900f-e6ea9bc68ff2.sql"
+### Community 727 - "20251220135248_07ac8a88-5e83-476f-900f-e6ea9bc68ff2.sql"
 Cohesion: 0.27
 Nodes (8): on_auth_user_created_role, public.get_user_roles(), public.has_role(), public.is_admin(), public.permissions, public.user_roles, auth.users, public.handle_new_user_role
 
-### Community 729 - "public.jornadas"
+### Community 728 - "public.jornadas"
 Cohesion: 0.29
 Nodes (9): idx_jornadas_colaborador, idx_jornadas_created, idx_jornadas_empresa, public.jornadas, auth.users, public.colaboradores, public.empresas, trigger_jornadas_updated_at (+1 more)
 
-### Community 730 - "public.escalas"
+### Community 729 - "public.escalas"
 Cohesion: 0.29
 Nodes (9): idx_escalas_colaborador, idx_escalas_created, idx_escalas_empresa, public.escalas, auth.users, public.colaboradores, public.empresas, trigger_escalas_updated_at (+1 more)
 
-### Community 731 - "public.turnos"
+### Community 730 - "public.turnos"
 Cohesion: 0.29
 Nodes (9): idx_turnos_colaborador, idx_turnos_created, idx_turnos_empresa, public.turnos, auth.users, public.colaboradores, public.empresas, trigger_turnos_updated_at (+1 more)
 
-### Community 732 - "20260402112748_b18ef88b-ec9d-4690-b15b-b99e1aa75a75.sql"
+### Community 731 - "20260402112748_b18ef88b-ec9d-4690-b15b-b99e1aa75a75.sql"
 Cohesion: 0.31
 Nodes (9): public.candidatos, public.candidaturas, public.vagas, set_candidatos_updated_at, set_candidaturas_updated_at, set_vagas_updated_at, public, public.empresas (+1 more)
 
-### Community 733 - "20260508204629_983340fb-37b8-43fd-b5ec-01f4eb3ae24e.sql"
+### Community 732 - "20260508204629_983340fb-37b8-43fd-b5ec-01f4eb3ae24e.sql"
 Cohesion: 0.31
 Nodes (9): public.cnab_itens, public.cnab_remessas, public.pix_itens, public.pix_lotes, public.colaboradores, public.empresas, public.update_updated_at_column, update_cnab_remessas_updated_at (+1 more)
 
-### Community 734 - "20260513193042_b86a4a4c-b171-48a9-b576-41802c9ef3cc.sql"
+### Community 733 - "20260513193042_b86a4a4c-b171-48a9-b576-41802c9ef3cc.sql"
 Cohesion: 0.20
 Nodes (9): public.fn_alert_severe_disciplinary_measure(), public.medidas_disciplinares_anexos, public.sst_regimento_interno, auth.users, public.colaboradores, public.fn_alert_severe_disciplinary_measure, public.medidas_disciplinares, public.user_roles (+1 more)
 
-### Community 735 - "public.treinamento_certificados"
+### Community 734 - "public.treinamento_certificados"
 Cohesion: 0.22
 Nodes (8): public.treinamento_certificados, public.treinamento_feedbacks, public, public.catalogo_cursos, public.colaboradores, public.fn_auto_generate_training_certificate, public.inscricoes_cursos, tr_auto_generate_certificate
 
-### Community 736 - "20260513194531_d3108e34-3444-4cc9-8c6d-3a05039b9616.sql"
+### Community 735 - "20260513194531_d3108e34-3444-4cc9-8c6d-3a05039b9616.sql"
 Cohesion: 0.24
 Nodes (8): public.sst_cat, public.sst_exposicao_riscos, auth.users, public.colaboradores, public.empresas, public.registrar_auditoria_sst, trigger_auditoria_sst_cat, trigger_auditoria_sst_riscos
 
-### Community 737 - "20260712222818_0ca2a3f1-2171-4072-bfce-14a5714f35e9.sql"
+### Community 736 - "20260712222818_0ca2a3f1-2171-4072-bfce-14a5714f35e9.sql"
 Cohesion: 0.36
 Nodes (9): idx_audit_unified_empresa_occurred, idx_audit_unified_entity, idx_audit_unified_occurred_desc, idx_audit_unified_source, idx_audit_unified_user_occurred, public.audit_log_unified, public.fwd_to_audit_unified(), public.search_audit_unified() (+1 more)
 
-### Community 738 - "20261014120000_fix_cron_jobs_onda3b.sql"
+### Community 737 - "20261014120000_fix_cron_jobs_onda3b.sql"
 Cohesion: 0.20
 Nodes (6): public.notificar_ferias_pagamento_d5(), public._purge_audit_log_internal(), cron.job, public.user_empresas, public.user_roles, public.v_ferias_alerta_pagamento_d2
 
-### Community 739 - "public.situacao_aprovacao"
+### Community 738 - "public.situacao_aprovacao"
 Cohesion: 0.24
 Nodes (7): public.sincronizar_consolidacao_avaliacao(), public.situacao_aprovacao(), public.colaboradores, public.feedbacks_360_aprovacoes_gestor, public.feedbacks_360_consolidacoes, public.feedbacks_360_validacoes_potencial, public.user_roles
 
-### Community 740 - "20260831_security_remediation.sql"
+### Community 739 - "20260831_security_remediation.sql"
 Cohesion: 0.20
 Nodes (7): public.next_cnab_sequencial(), public.sou_o_colaborador(), public.user_belongs_to_empresa(), auth.users, public.colaboradores, public.solicitacoes_ajuste_ponto, public.user_empresas
 
-### Community 741 - "Coletor do Ponto AtecSoft"
+### Community 740 - "Coletor do Ponto AtecSoft"
 Cohesion: 0.20
 Nodes (9): Coletor do Ponto AtecSoft, Comandos, Decisões de desenho, Estado, Instalar, O que precisa no PC, O que é enviado, Onde ficam os segredos (+1 more)
 
-### Community 742 - "Baseline CI — Departamento_Pessoal_V3"
+### Community 741 - "Baseline CI — Departamento_Pessoal_V3"
 Cohesion: 0.22
 Nodes (8): Baseline CI — Departamento_Pessoal_V3, Build / Deploy, Falhas de Negócio (NÃO VERIFICADO por CI — requer execução real), Lint, Segurança e Qualidade, Testes, Type Check, Versões Inferidas (package.json no main)
 
-### Community 743 - "Decisões Pendentes — Departamento_Pessoal_V3"
+### Community 742 - "Decisões Pendentes — Departamento_Pessoal_V3"
 Cohesion: 0.22
 Nodes (8): Conteúdo de alto valor (bloqueado junto):, D-001 · PR #315 — Revisão humana obrigatória, D-002 · Branch `muri` — Feature stream sem PR, D-003 · Migration de rotinas agendadas (PR #209 fechada), D-004 · LEV-01 — Crash em calculoLoteService (colunas inexistentes), D-005 · LEV-02 — Status mismatch folha de pagamento, Decisões Pendentes — Departamento_Pessoal_V3, Opções:
 
-### Community 744 - "Auditoria Enterprise e Inventário de Funcionalidades - Sistema de Gestão de RH"
+### Community 743 - "Auditoria Enterprise e Inventário de Funcionalidades - Sistema de Gestão de RH"
 Cohesion: 0.22
 Nodes (8): 1.1 Módulo: Gestão de Ponto (Time Tracking), 1.2 Módulo: Gestão de Benefícios, 1.3 Módulo: Recrutamento e Seleção (ATS), 1. Inventário de Módulos e Funcionalidades, 2. Matriz de Riscos (Probabilidade x Impacto), 3. Checklist Operacional de Auditoria Contínua, 4. Gaps e Melhorias Prioritárias, Auditoria Enterprise e Inventário de Funcionalidades - Sistema de Gestão de RH
 
-### Community 745 - "ADR 0007: Arquitetura V18"
+### Community 744 - "ADR 0007: Arquitetura V18"
 Cohesion: 0.22
 Nodes (8): ADR 0007: Arquitetura V18, Consequencias, Contexto, Data, Decisao, Negativas, Positivas, Status
 
-### Community 746 - "ADR-001: Arquitetura V18"
+### Community 745 - "ADR-001: Arquitetura V18"
 Cohesion: 0.22
 Nodes (8): ADR-001: Arquitetura V18, Consequencias, Contexto, Data, Decisao, Negativas, Positivas, Status
+
+### Community 746 - "API_REFERENCE"
+Cohesion: 0.22
+Nodes (8): API_REFERENCE, Configuração, Conteúdo, Exemplos, FAQ, Introdução, Uso, Visão Geral
 
 ### Community 747 - "API_REFERENCE"
 Cohesion: 0.22
 Nodes (8): API_REFERENCE, Configuração, Conteúdo, Exemplos, FAQ, Introdução, Uso, Visão Geral
 
-### Community 748 - "API_REFERENCE"
-Cohesion: 0.22
-Nodes (8): API_REFERENCE, Configuração, Conteúdo, Exemplos, FAQ, Introdução, Uso, Visão Geral
-
-### Community 749 - "Guia de Deploy - Sistema DP V18"
+### Community 748 - "Guia de Deploy - Sistema DP V18"
 Cohesion: 0.22
 Nodes (8): Ambientes, Checklist Pre-Deploy, Deploy Automatico (CI/CD), Deploy Manual, Guia de Deploy - Sistema DP V18, Pre-requisitos, Rollback, Variaveis de Ambiente
 
-### Community 750 - "📋 PLANO DE IMPLEMENTAÇÃO 1 A 1"
+### Community 749 - "📋 PLANO DE IMPLEMENTAÇÃO 1 A 1"
 Cohesion: 0.22
 Nodes (9): 📋 PLANO DE IMPLEMENTAÇÃO 1 A 1, Sprint 1 (Semana 1-2): Testes Críticos, Sprint 2 (Semana 3-4): Testes Componentes, Sprint 3 (Semana 5-6): Testes Componentes, Sprint 4 (Semana 7-8): Testes Layout e UI, Sprint 5 (Semana 9-10): Types e Schemas, Sprint 6 (Semana 11-12): Hooks, Sprint 7 (Semana 13-14): Contexts e Constantes (+1 more)
 
-### Community 751 - "Versões no ledger sem arquivo no repositório — medição de 16/11/2026"
+### Community 750 - "Versões no ledger sem arquivo no repositório — medição de 16/11/2026"
 Cohesion: 0.22
 Nodes (8): 8 são recuperáveis; 264 não têm fonte, Apêndice — onde está o SQL da `20261107203000`, Como refazer a medição, Hipótese dos pares — NÃO VERIFICADA, Lacuna real de detecção — leia antes de desconectar o `Supabase Preview`, Os números medidos, Por que este documento existe, Versões no ledger sem arquivo no repositório — medição de 16/11/2026
 
-### Community 752 - "Reconciliação do ledger — repo × produção (13/10/2026)"
+### Community 751 - "Reconciliação do ledger — repo × produção (13/10/2026)"
 Cohesion: 0.22
 Nodes (8): Achados corrigidos na mesma onda (20261014160000), Método (verificação de efeitos, não de nomes), Números, Pendências reais (44 versões NÃO marcadas), Por que versões foram marcadas como aplicadas, Reconciliação do ledger — repo × produção (13/10/2026), Tabelas referenciadas pelo app que não existem em prod nem no repo, Veredito
 
-### Community 753 - "Reconferência das pendências dos docs — 2026-12-05"
+### Community 752 - "Reconferência das pendências dos docs — 2026-12-05"
 Cohesion: 0.22
 Nodes (8): Bloqueios que travam vários itens ao mesmo tempo, Catálogos cobertos, Críticos pendentes, Implementados errado (plano QA e auditoria 28/11), Paralisados (PR aberta ou aguardando o dono), Pendências por área (levantamento 29/11: não reconferidos + reconferidos ainda pendentes), Reconferência das pendências dos docs — 2026-12-05, Resultado
 
-### Community 754 - "public.bloquear_exclusao_ciclo_com_dependencias"
+### Community 753 - "public.bloquear_exclusao_ciclo_com_dependencias"
 Cohesion: 0.22
 Nodes (8): ciclos_bloqueio_exclusao_com_dependencias, public.bloquear_exclusao_ciclo_com_dependencias(), public.bloquear_exclusao_ciclo_com_dependencias, public.feedbacks_360, public.feedbacks_360_aprovacoes_gestor, public.feedbacks_360_consolidacoes, public.feedbacks_360_validacoes_potencial, public.metas_okrs
 
-### Community 755 - "Common Components"
+### Community 754 - "Common Components"
 Cohesion: 0.22
 Nodes (8): Avatar, ColaboradorForm, Common Components, Documentação de Componentes, EmptyState, Forms, LoadingSpinner, StatusBadge
 
-### Community 756 - "DATABASE"
+### Community 755 - "DATABASE"
 Cohesion: 0.22
 Nodes (8): Configuração, Conteúdo, DATABASE, Exemplos, FAQ, Introdução, Uso, Visão Geral
 
-### Community 757 - "Guia de Deploy - Sistema DP V18"
+### Community 756 - "Guia de Deploy - Sistema DP V18"
 Cohesion: 0.22
 Nodes (8): Ambientes, Checklist Pre-Deploy, Deploy Automatico (CI/CD), Deploy Manual, Guia de Deploy - Sistema DP V18, Pre-requisitos, Rollback, Variaveis de Ambiente
 
-### Community 758 - "Design System — Tipografia oficial"
+### Community 757 - "Design System — Tipografia oficial"
 Cohesion: 0.22
 Nodes (8): 1. Fontes oficiais, 2. Pesos permitidos, 3. Escala tipográfica (tokens), 4. Tipografia numérica, 5. Herança, portais e janelas, 7. Regras para componentes novos, 8. Verificação automática, Design System — Tipografia oficial
 
-### Community 759 - "INTEGRATIONS"
+### Community 758 - "INTEGRATIONS"
 Cohesion: 0.22
 Nodes (8): Configuração, Conteúdo, Exemplos, FAQ, INTEGRATIONS, Introdução, Uso, Visão Geral
 
-### Community 760 - "QA Férias v31 — Etapa 10"
+### Community 759 - "QA Férias v31 — Etapa 10"
 Cohesion: 0.22
 Nodes (8): Complementares, Críticos CLT, Detalhes por gap, Paridade Convenia, Pendências (próxima onda — escopo UI/Storage), QA Férias v31 — Etapa 10, Selo, Warns do linter (27 total, delta +6)
 
-### Community 761 - "README_FINAL"
+### Community 760 - "README_FINAL"
 Cohesion: 0.22
 Nodes (8): Configuração, Conteúdo, Exemplos, FAQ, Introdução, README_FINAL, Uso, Visão Geral
 
-### Community 762 - "Recuperação — feedbacks do ciclo TESTE DEFINITIVO"
+### Community 761 - "Recuperação — feedbacks do ciclo TESTE DEFINITIVO"
 Cohesion: 0.22
 Nodes (8): Armazenamento demonstrativo, Backup, Causa da persistência demonstrativa, Diagnóstico (2026-10-20), Evidência de persistência real, Persistência de leitura e sessão, Recuperação — feedbacks do ciclo TESTE DEFINITIVO, Regra de dados
 
-### Community 763 - "📚 V17 - ÍNDICE DE DOCUMENTAÇÃO"
+### Community 762 - "📚 V17 - ÍNDICE DE DOCUMENTAÇÃO"
 Cohesion: 0.22
 Nodes (8): 🔴 Alta Prioridade (Implementar Primeiro), 🟢 Baixa Prioridade, Cronograma, Documentos de Planejamento, 🟡 Média Prioridade, Métricas Atuais vs Meta, Resumo Executivo, 📚 V17 - ÍNDICE DE DOCUMENTAÇÃO
 
-### Community 764 - "20260728180353_8aa2e680-c495-4784-8f95-0dddd27bc56e.sql"
+### Community 763 - "20260728180353_8aa2e680-c495-4784-8f95-0dddd27bc56e.sql"
 Cohesion: 0.25
 Nodes (7): information_schema.columns, public.drenar_fila_limpeza_lgpd(), public.lgpd_retencao_logs, public.run_lgpd_purge(), public.lgpd_fila_limpeza, public.update_updated_at_column, trg_lgpd_retencao_logs_updated_at
 
-### Community 765 - "P4-069 — PgBouncer: Configuração para 100+ Tenants"
+### Community 764 - "P4-069 — PgBouncer: Configuração para 100+ Tenants"
 Cohesion: 0.22
 Nodes (8): Auditoria do Estado Atual, Checklist, Configurações Recomendadas, Cálculo de Conexões needed, Monitoramento (Datadog), P4-069 — PgBouncer: Configuração para 100+ Tenants, Para Supabase Cloud (Pro Tier), Validação
 
-### Community 766 - "PENDENCIAS.md — Itens que dependem do Joaquim ou de ação externa"
+### Community 765 - "PENDENCIAS.md — Itens que dependem do Joaquim ou de ação externa"
 Cohesion: 0.22
 Nodes (8): Decisões registradas (não reabrir), Dependências que só o Joaquim executa, Depois de mergear os PRs V3/V4 — ações pendentes, Gaps reais restantes do levantamento (backlog de engenharia), Não implementado — depende de fornecedor/escopo maior, PENDENCIAS.md — Itens que dependem do Joaquim ou de ação externa, Resolvido nesta rodada (28/10), URGENTE — bloqueia deploy de edge functions
 
-### Community 767 - "public.v_system_health"
+### Community 766 - "public.v_system_health"
 Cohesion: 0.22
 Nodes (8): pg_index, public.v_system_health, pg_class, pg_constraint, pg_namespace, pg_tables, public.audit_log_unified, public.security_alerts
 
-### Community 768 - "20261005160000_wave7_audit_fixes.sql"
+### Community 767 - "20261005160000_wave7_audit_fixes.sql"
 Cohesion: 0.22
 Nodes (6): pg_roles, public.admissao_assinar_contrato(), public.contrato_assinar_por_token(), pg_constraint, public.contrato_assinatura_tokens, public.contratos_gerados
 
-### Community 769 - "20251216163151_1ee162ed-592a-4876-9937-e7ef9eeb40ab.sql"
+### Community 768 - "20251216163151_1ee162ed-592a-4876-9937-e7ef9eeb40ab.sql"
 Cohesion: 0.22
 Nodes (6): public.handle_new_user, on_auth_user_created, public.profiles, auth.users, public.update_updated_at_column, update_profiles_updated_at
 
-### Community 770 - "20260317001900_77c4e14f-abaa-4ae2-b6f0-ac0e6ff1ac57.sql"
+### Community 769 - "20260317001900_77c4e14f-abaa-4ae2-b6f0-ac0e6ff1ac57.sql"
 Cohesion: 0.42
 Nodes (8): public.motivos_afastamento, public.banco_horas_config, public.epis, public.epis_entregas, public.faltas, public.medidas_disciplinares, public.colaboradores, public.empresas
 
-### Community 771 - "20261013150000_onda4a_security_lockdown.sql"
+### Community 770 - "20261013150000_onda4a_security_lockdown.sql"
 Cohesion: 0.25
 Nodes (8): public.provisao_auditoria_set_empresa, public.get_user_scope_empresas(), public.is_admin(), public.provisao_auditoria_set_empresa(), public.provisoes_mensais, public.user_empresas, public.user_roles, trg_provisao_auditoria_empresa
 
-### Community 772 - "20260830000002_plano100_e036_pii_access_logs.sql"
+### Community 771 - "20260830000002_plano100_e036_pii_access_logs.sql"
 Cohesion: 0.31
 Nodes (6): public.v_pii_access_suspeitos, idx_pii_access_logs_empresa_ts, idx_pii_access_logs_tabela_ts, idx_pii_access_logs_user_ts, public.pii_access_logs, public.record_pii_access()
 
-### Community 773 - "audit-migration-style.mjs"
+### Community 772 - "audit-migration-style.mjs"
 Cohesion: 0.36
 Nodes (8): analisarPolicies(), escapeRegex(), hasFailClosedGuardFor(), limparPreservandoPosicao(), mascarar(), migrationFiles, migrationsDir, temAnotacaoPara()
 
-### Community 774 - "audit-schema-drift.mjs"
+### Community 773 - "audit-schema-drift.mjs"
 Cohesion: 0.33
 Nodes (8): hasDatabase(), ledgerVersions(), localVersions(), main(), MIGRATIONS_DIR, runQuery(), sinceArg, WARN_ONLY
 
-### Community 775 - "mirror-github.sh"
+### Community 774 - "mirror-github.sh"
 Cohesion: 0.36
 Nodes (8): byte_drift(), GIT_CONFIG_COUNT, GIT_TERMINAL_PROMPT, normaliza_bytes(), PATH, say(), mirror-github.sh script, snap_tree()
 
-### Community 776 - "_tmp-probe-real-encaminhamento.mjs"
+### Community 775 - "_tmp-probe-real-encaminhamento.mjs"
 Cohesion: 0.22
 Nodes (6): cabecalhos, chave, env, estado, relatorio, token
 
-### Community 777 - "_tmp-validar-entrada-pagamentos.mjs"
+### Community 776 - "_tmp-validar-entrada-pagamentos.mjs"
 Cohesion: 0.33
 Nodes (8): ALVOS, analisar(), instalarRecorder(), LER_OPACIDADE_KPI(), medir(), portaAtiva(), resultados, servidorPronto()
 
-### Community 778 - "_tmp-validar-entrada-premiacoes.mjs"
+### Community 777 - "_tmp-validar-entrada-premiacoes.mjs"
 Cohesion: 0.33
 Nodes (8): ALVOS, analisar(), instalarRecorder(), LER_OPACIDADE_KPI(), medir(), portaAtiva(), resultados, servidorPronto()
 
-### Community 780 - "update-workflows-status.mjs"
+### Community 779 - "update-workflows-status.mjs"
 Cohesion: 0.22
 Nodes (8): after, before, endIdx, existingBlock, prevReport, startIdx, status, today
 
-### Community 781 - "TelemetryTable.tsx"
+### Community 780 - "TelemetryTable.tsx"
 Cohesion: 0.33
 Nodes (7): formatDuration(), formatTime(), getSeverityBadge(), TelemetryRow, TelemetryTable(), TelemetryTableProps, MOCK_ROW
 
-### Community 782 - "animated-tabs.tsx"
+### Community 781 - "animated-tabs.tsx"
 Cohesion: 0.22
 Nodes (8): Tabs(), TabsHighlight(), TabsHighlightItem(), TabsList(), TabsTrigger(), ANIMATED_TABS_SPRING, AnimatedTabsListProps, AnimatedTabsTransition
 
-### Community 783 - "FeriasForm.test.tsx"
+### Community 782 - "FeriasForm.test.tsx"
 Cohesion: 0.25
 Nodes (8): FeriasForm(), MESES_ABREV, periodoAdquirido, PeriodoFixture, periodosFixture, preencher(), selecionarData(), UsoFixture
 
-### Community 784 - "MedidasDisciplinares.test.tsx"
+### Community 783 - "MedidasDisciplinares.test.tsx"
 Cohesion: 0.22
 Nodes (6): MedidasGravityScale(), MedidasKPIs(), MEDIDAS, STATS, MEDIDAS, STATS
 
-### Community 785 - "competenciasComum.ts"
+### Community 784 - "competenciasComum.ts"
 Cohesion: 0.31
 Nodes (7): CORES_APROVADAS, FamiliaCompetencia, FAMILIAS_RESERVA, normalizarCompetencia(), TemaCompetencia, temaDaCompetencia(), TEMAS
 
-### Community 786 - "EmpresaSwitcher.test.tsx"
+### Community 785 - "EmpresaSwitcher.test.tsx"
 Cohesion: 0.25
 Nodes (5): MOCK_EMPRESA, setupEmpresas(), mockEmpresas, { mockFrom }, useGrupo()
 
-### Community 787 - "ErrorBoundary"
+### Community 786 - "ErrorBoundary"
 Cohesion: 0.22
 Nodes (3): ErrorBoundary, Props, State
 
-### Community 788 - "useGrupo.test.ts"
+### Community 787 - "useGrupo.test.ts"
 Cohesion: 0.22
 Nodes (4): chain, sampleEmpresas, buildChain(), { mockFrom }
 
-### Community 789 - "xss-guards.test.ts"
+### Community 788 - "xss-guards.test.ts"
 Cohesion: 0.22
 Nodes (5): ARQUIVOS, arquivosDe(), FONTES, SANITIZADOR_RE, SANITIZADORES
 
-### Community 790 - ""public"."beneficios_colaborador""
+### Community 789 - ""public"."beneficios_colaborador""
 Cohesion: 0.22
 Nodes (9): idx_beneficio_utilizacao_beneficio_colaborador_id, idx_beneficios_colaborador_ativo, idx_beneficios_colaborador_colaborador, idx_beneficios_colaborador_colaborador_id, idx_beneficios_colaborador_created_by, idx_beneficios_colaborador_tipo, "public"."beneficio_utilizacao", "public"."beneficios_colaborador" (+1 more)
 
-### Community 791 - ""public"."faltas""
+### Community 790 - ""public"."faltas""
 Cohesion: 0.22
 Nodes (9): idx_faltas_colab_data, idx_faltas_colaborador_id, idx_faltas_empresa_data, idx_faltas_empresa_id, idx_faltas_motivo_afastamento_id, "public"."faltas", "public"."motivos_afastamento", "public"."vw_faltas_mensal" (+1 more)
 
-### Community 792 - "`training-image-dispatch`"
+### Community 791 - "`training-image-dispatch`"
 Cohesion: 0.22
 Nodes (8): Ativação (somente após autorização), Backfill (Risco A), Como o trabalho chega aqui, Fluxo por item, Reconciliação de resultado desconhecido, Requisição, `training-image-dispatch`, Variáveis de ambiente (servidor)
 
-### Community 793 - "`training-image-generate`"
+### Community 792 - "`training-image-generate`"
 Cohesion: 0.22
 Nodes (8): Ativação (Fase 3B — requer autorização), Controle de custo, Limites da plataforma (Supabase), Requisição, Respostas, Testes sem custo, `training-image-generate`, Variáveis de ambiente (servidor)
 
-### Community 794 - "colaboradores"
+### Community 793 - "colaboradores"
 Cohesion: 0.42
 Nodes (8): colaboradores, dependentes, idx_colaboradores_cargo, idx_colaboradores_cpf, idx_colaboradores_depto, idx_colaboradores_empresa, idx_colaboradores_status, idx_dependentes_colab
 
-### Community 795 - "20251216170303_ade849cc-a455-493d-8d48-dae7d9f7e5d0.sql"
+### Community 794 - "20251216170303_ade849cc-a455-493d-8d48-dae7d9f7e5d0.sql"
 Cohesion: 0.33
 Nodes (8): public.ajustes_ponto, public.banco_horas, public.feriados, public.periodos_ponto, public.registros_ponto, public.colaboradores, public.update_updated_at_column, update_registros_ponto_updated_at
 
-### Community 796 - "20260512142601_9fe295a6-5736-4c05-9ca5-d4c4c0552d8a.sql"
+### Community 795 - "20260512142601_9fe295a6-5736-4c05-9ca5-d4c4c0552d8a.sql"
 Cohesion: 0.33
 Nodes (8): public.recrutamento_anotacoes, public.recrutamento_entrevistas, public.recrutamento_testes, set_timestamp_recrutamento_entrevistas, set_timestamp_recrutamento_testes, auth.users, public.candidaturas, public.update_updated_at_column
 
-### Community 797 - "20260512143254_b2edd72e-33da-46cc-b941-c5cf175a6ef8.sql"
+### Community 796 - "20260512143254_b2edd72e-33da-46cc-b941-c5cf175a6ef8.sql"
 Cohesion: 0.33
 Nodes (8): public.competencias_config, public.metas_okrs, public.pdi_plano_desenvolvimento, set_timestamp_metas_okrs, set_timestamp_pdi_plano, public.colaboradores, public.empresas, public.update_updated_at_column
 
-### Community 798 - "20260513192749_b5058fc2-d067-4afe-a3d1-95ef70138970.sql"
+### Community 797 - "20260513192749_b5058fc2-d067-4afe-a3d1-95ef70138970.sql"
 Cohesion: 0.22
 Nodes (7): public.ferias_aprovacoes_log, public.fn_calculate_periodo_aquisitivo(), auth.users, public.colaboradores, public.ferias, public.fn_update_ferias_status_by_date, tr_update_ferias_status
 
-### Community 799 - "20260520131308_278e1ff0-fe3b-47e9-af8e-38b653755457.sql"
+### Community 798 - "20260520131308_278e1ff0-fe3b-47e9-af8e-38b653755457.sql"
 Cohesion: 0.31
 Nodes (8): public.premiacoes_campanhas, public.premiacoes_pagamentos, public.premiacoes_regras, public.colaboradores, public.empresas, public.metas_okrs, update_premiacoes_campanhas_updated_at, update_premiacoes_pagamentos_updated_at
 
-### Community 800 - "20260717175126_5bd9a75c-b238-4140-8865-f10764a5ad68.sql"
+### Community 799 - "20260717175126_5bd9a75c-b238-4140-8865-f10764a5ad68.sql"
 Cohesion: 0.36
 Nodes (8): idx_afdt_imp_empresa, idx_afdt_raw_cpf, idx_afdt_raw_data, idx_afdt_raw_imp, public.afdt_importacoes, public.afdt_registros_raw, public.update_updated_at_column, trg_afdt_imp_updated
 
-### Community 801 - "20260722200130_0807a971-868e-4de4-8286-a4492fed8656.sql"
+### Community 800 - "20260722200130_0807a971-868e-4de4-8286-a4492fed8656.sql"
 Cohesion: 0.25
 Nodes (7): idx_eventos_variaveis_origem_ferias, public.gerar_rubricas_ferias(), public.eventos_variaveis, public.ferias, public.trg_ferias_gerar_rubricas, trg_ferias_gerar_rubricas, uq_eventos_variaveis_ferias_rubrica
 
-### Community 802 - "20260723132038_ae3826cf-5c15-4734-83d7-4cded0187f59.sql"
+### Community 801 - "20260723132038_ae3826cf-5c15-4734-83d7-4cded0187f59.sql"
 Cohesion: 0.36
 Nodes (8): idx_medidas_wf_log_medida, public.medida_aprovar(), public.medida_arquivar(), public.medida_enviar_aprovacao(), public.medida_rejeitar(), public.medidas_disciplinares_workflow_log, auth.users, public.medidas_disciplinares
 
-### Community 803 - "public.v_contratos_tokens_pendentes"
+### Community 802 - "public.v_contratos_tokens_pendentes"
 Cohesion: 0.36
 Nodes (8): idx_contrato_tokens_pending_reminder, public.contratos_enviar_lembretes_assinatura(), public.v_contratos_assinatura_kpi, public.v_contratos_tokens_pendentes, public.colaboradores, public.contrato_assinatura_tokens, public.contrato_templates, public.contratos_gerados
 
-### Community 804 - "public.v_contratos_tokens_pendentes"
+### Community 803 - "public.v_contratos_tokens_pendentes"
 Cohesion: 0.31
 Nodes (8): idx_contrato_tokens_ativo, public.contrato_revogar_token(), public.v_contratos_assinatura_kpi, public.v_contratos_tokens_pendentes, public.colaboradores, public.contrato_assinatura_tokens, public.contrato_templates, public.contratos_gerados
 
-### Community 805 - "public.contrato_lembretes_pendentes"
+### Community 804 - "public.contrato_lembretes_pendentes"
 Cohesion: 0.22
 Nodes (5): public.contrato_lembretes_pendentes(), public.contrato_assinatura_tokens, public.contratos_gerados, public.user_empresas, public.user_roles
 
-### Community 806 - "20260728172359_1df12741-473a-4e8d-92cd-7b0821eb4203.sql"
+### Community 805 - "20260728172359_1df12741-473a-4e8d-92cd-7b0821eb4203.sql"
 Cohesion: 0.28
 Nodes (8): idx_pensoes_colaborador_id, idx_pensoes_empresa_ativo, idx_pensoes_empresa_id, public.fn_pensoes_set_empresa(), public.colaboradores, public.fn_pensoes_set_empresa, public.pensoes, trg_pensoes_set_empresa
 
-### Community 807 - "20260728204123_9ec83f4d-ddf8-4c37-9300-1567a812b4b9.sql"
+### Community 806 - "20260728204123_9ec83f4d-ddf8-4c37-9300-1567a812b4b9.sql"
 Cohesion: 0.22
 Nodes (8): idx_log_envio_relatorios_agendamento, idx_recr_anotacoes_candidatura, idx_recr_entrevistas_candidatura, idx_recr_testes_candidatura, public.log_envio_relatorios, public.recrutamento_anotacoes, public.recrutamento_entrevistas, public.recrutamento_testes
 
-### Community 808 - "20260912190000_p0_identity_rls_authz.sql"
+### Community 807 - "20260912190000_p0_identity_rls_authz.sql"
 Cohesion: 0.33
 Nodes (6): public.get_user_scope_empresas(), public.next_cnab_sequencial(), public.pode_gerir_pessoas_para(), public.pode_gerir_rh_para(), public.user_empresa_id(), public.user_empresas
 
-### Community 809 - "20260912203000_p1_security_cron_contract.sql"
+### Community 808 - "20260912203000_p1_security_cron_contract.sql"
 Cohesion: 0.28
 Nodes (6): idx_sec_policy_regressions_scan_at, idx_sec_seal_events_tabela_data, public.sec_audit_policies_scan(), public.sec_policy_regressions, public.sec_seal_events, pg_catalog.pg_policies
 
-### Community 810 - "public.bloquear_exclusao_ciclo_com_dependencias"
+### Community 809 - "public.bloquear_exclusao_ciclo_com_dependencias"
 Cohesion: 0.22
 Nodes (8): ciclos_bloqueio_exclusao_com_dependencias, public.bloquear_exclusao_ciclo_com_dependencias(), public.bloquear_exclusao_ciclo_com_dependencias, public.feedbacks_360, public.feedbacks_360_aprovacoes_gestor, public.feedbacks_360_consolidacoes, public.feedbacks_360_validacoes_potencial, public.metas_okrs
 
-### Community 811 - "public.tg_audit_log_enriquecer_feedback"
+### Community 810 - "public.tg_audit_log_enriquecer_feedback"
 Cohesion: 0.22
 Nodes (6): public.tg_audit_log_enriquecer_feedback(), public.audit_log, public.colaboradores, public.feedbacks_360, public.feedbacks_360_aprovacoes_gestor, public.feedbacks_360_consolidacoes
 
-### Community 812 - "20261114000500_pensoes_empresa_id_drift.sql"
+### Community 811 - "20261114000500_pensoes_empresa_id_drift.sql"
 Cohesion: 0.28
 Nodes (8): idx_pensoes_colaborador_id, idx_pensoes_empresa_ativo, idx_pensoes_empresa_id, public.fn_pensoes_set_empresa(), public.colaboradores, public.fn_pensoes_set_empresa, public.pensoes, trg_pensoes_set_empresa
 
-### Community 813 - ""public"."beneficios_colaborador""
+### Community 812 - ""public"."beneficios_colaborador""
 Cohesion: 0.22
 Nodes (9): idx_beneficio_utilizacao_beneficio_colaborador_id, idx_beneficios_colaborador_ativo, idx_beneficios_colaborador_colaborador, idx_beneficios_colaborador_colaborador_id, idx_beneficios_colaborador_created_by, idx_beneficios_colaborador_tipo, "public"."beneficio_utilizacao", "public"."beneficios_colaborador" (+1 more)
 
-### Community 814 - ""public"."faltas""
+### Community 813 - ""public"."faltas""
 Cohesion: 0.22
 Nodes (9): idx_faltas_colab_data, idx_faltas_colaborador_id, idx_faltas_empresa_data, idx_faltas_empresa_id, idx_faltas_motivo_afastamento_id, "public"."faltas", "public"."motivos_afastamento", "public"."vw_faltas_mensal" (+1 more)
 
-### Community 815 - "Contribuindo"
+### Community 814 - "Contribuindo"
 Cohesion: 0.25
 Nodes (7): Comandos, Commits, Contribuindo, DB Bridge, PRs, Setup, Stack
 
-### Community 816 - "Retenção de logs — diagnóstico das etapas 234 e 236"
+### Community 815 - "Retenção de logs — diagnóstico das etapas 234 e 236"
 Cohesion: 0.25
 Nodes (7): Defeitos reais encontrados em `dp_run_retention`, Etapa 234 — `purge_old_records` não existe no banco, Etapa 236 — prazos de retenção pendentes de decisão do dono, O que faz a retenção de verdade hoje, O que fica pendente, Retenção de logs — diagnóstico das etapas 234 e 236, Situação das tabelas de log
 
-### Community 817 - "🤝 Guia de Contribuição - V15"
+### Community 816 - "🤝 Guia de Contribuição - V15"
 Cohesion: 0.25
 Nodes (7): Branches, Code Review, Commits, 🤝 Guia de Contribuição - V15, Padrões de Código, Pull Requests, Setup Local
 
-### Community 818 - "🟠 SPRINT 2: ALTA PRIORIDADE - TESTES PEQUENOS (407 itens)"
+### Community 817 - "🟠 SPRINT 2: ALTA PRIORIDADE - TESTES PEQUENOS (407 itens)"
 Cohesion: 0.25
 Nodes (8): 2.2 Testes de Pages (30 itens) - 30h, 2.3 Testes de Hooks (25 itens) - 25h, 2.4 Testes de Services (20 itens) - 20h, 2.5 Testes de Lib (25 itens) - 25h, 2.6 Testes de Utils (17 itens) - 17h, 2.7 Testes de Integrations (10 itens) - 10h, Descrição, 🟠 SPRINT 2: ALTA PRIORIDADE - TESTES PEQUENOS (407 itens)
 
-### Community 819 - "Priorização Recomendada"
+### Community 818 - "Priorização Recomendada"
 Cohesion: 0.25
 Nodes (8): Priorização Recomendada, 🎯 PRÓXIMO PASSO IMEDIATO, 📋 RESUMO QUANTITATIVO, Sprint 13+ (Semanas 13+): BAIXO, Sprint 1-2 (Semanas 1-2): CRÍTICO, Sprint 3-6 (Semanas 3-6): ALTO, Sprint 7-12 (Semanas 7-12): MÉDIO, Total de Itens por Fase
 
-### Community 820 - "E47 — Triagem dos 18 testes E2E vermelhos na `main`"
+### Community 819 - "E47 — Triagem dos 18 testes E2E vermelhos na `main`"
 Cohesion: 0.25
 Nodes (7): Causa raiz (hipótese confirmada por padrão de falha), Causas prováveis (em ordem de probabilidade), E47 — Triagem dos 18 testes E2E vermelhos na `main`, Evidência coletada, Impacto, Próximo passo (E48 — requer APROVADO), Rotas com falha
 
-### Community 821 - "Relatório de Workflows"
+### Community 820 - "Relatório de Workflows"
 Cohesion: 0.25
 Nodes (7): Artifacts — Limpeza (W56), Automação (W92), Próximos passos, Relatório de Workflows, Script de relatório, Workflows registrados (13 no total), Workflows — Status de Duração
 
-### Community 822 - "Reauditoria dos descartes — 18/11/2026"
+### Community 821 - "Reauditoria dos descartes — 18/11/2026"
 Cohesion: 0.25
 Nodes (7): 1. O erro de método da auditoria anterior, 2. Universo real, fechado por consulta e não por amostragem, 3. PR #546 (`muri`) — os 258 arquivos ausentes da main, 4. As 10 migrations órfãs da muri — conferidas contra o banco de produção, 7. Decisões de não resgatar, com o motivo, 8. O que esta reauditoria NÃO prova, Reauditoria dos descartes — 18/11/2026
 
-### Community 823 - "Simulação e execução da Onda 0 do E51 — 13/09/2026"
+### Community 822 - "Simulação e execução da Onda 0 do E51 — 13/09/2026"
 Cohesion: 0.25
 Nodes (7): Bloqueado por decisão deliberada, não pelo classificador, Bloqueado por design — precisa de uma pessoa, Correções de premissa (evitaram retrabalho), Estado real após esta sessão, O que foi executado com sucesso (evidência), Por que este documento existe, Simulação e execução da Onda 0 do E51 — 13/09/2026
 
-### Community 824 - "Veredito das branches restantes — auditoria byte a byte (2026-11-27)"
+### Community 823 - "Veredito das branches restantes — auditoria byte a byte (2026-11-27)"
 Cohesion: 0.25
 Nodes (7): Caminhos citados pelo código e ausentes da main, `claude/feat-lote-aditivo-observabilidade-261124-1215`, `claude/feat-ponto-utils-resgate-261125-0100`, Método, O que este PR resgata, Resultado por branch, Veredito das branches restantes — auditoria byte a byte (2026-11-27)
 
-### Community 825 - "UI Components"
+### Community 824 - "UI Components"
 Cohesion: 0.25
 Nodes (7): Button, Card, Components, DataTable, Form, Modal, UI Components
 
-### Community 826 - "🤝 Guia de Contribuição - V15"
+### Community 825 - "🤝 Guia de Contribuição - V15"
 Cohesion: 0.25
 Nodes (7): Branches, Code Review, Commits, 🤝 Guia de Contribuição - V15, Padrões de Código, Pull Requests, Setup Local
 
-### Community 827 - "Eventos Suportados"
+### Community 826 - "Eventos Suportados"
 Cohesion: 0.25
 Nodes (7): Eventos Suportados, Geração de Eventos, Integração eSocial, S-1000 - Informações do Empregador, S-2200 - Cadastramento Inicial/Admissão, S-2206 - Alteração de Contrato, S-2299 - Desligamento
 
-### Community 828 - "Funcionalidades"
+### Community 827 - "Funcionalidades"
 Cohesion: 0.25
 Nodes (7): Benefícios, Colaboradores, eSocial, Folha de Pagamento, Funcionalidades, Férias, Ponto Eletrônico
 
-### Community 829 - "Guias e Impostos"
+### Community 828 - "Guias e Impostos"
 Cohesion: 0.25
 Nodes (7): Calendário Fiscal, FGTS (GFIP/SEFIP), GPS (INSS), Guias e Impostos, Guias Mensais, IRRF, Obrigações Acessórias
 
-### Community 830 - "Custom Hooks"
+### Community 829 - "Custom Hooks"
 Cohesion: 0.25
 Nodes (7): Custom Hooks, useAsync, useDebounce, useFilter, useLocalStorage, useModal, usePagination
 
-### Community 831 - "Integracoes Externas - Sistema DP V18"
+### Community 830 - "Integracoes Externas - Sistema DP V18"
 Cohesion: 0.25
 Nodes (7): Bancos, Contabilidade, eSocial, FGTS Digital, Integracoes Externas - Sistema DP V18, RAIS/CAGED, Receita Federal
 
-### Community 832 - "00 — Resumo para o dono"
+### Community 831 - "00 — Resumo para o dono"
 Cohesion: 0.25
 Nodes (7): 00 — Resumo para o dono, Estado geral, sem rodeio, O plano, O que foi feito, em números, O que não foi verificado, Os 10 maiores riscos, Quantidade por gravidade
 
-### Community 833 - "🧪 Guia de Testes - V15"
+### Community 832 - "🧪 Guia de Testes - V15"
 Cohesion: 0.25
 Nodes (7): Cobertura Mínima, Comandos, Component Tests (Testing Library), E2E Tests (Playwright), 🧪 Guia de Testes - V15, Tipos de Testes, Unit Tests (Vitest)
 
-### Community 834 - "Problemas Comuns"
+### Community 833 - "Problemas Comuns"
 Cohesion: 0.25
 Nodes (7): Build falha, Erro de CORS, eSocial rejeitado, Gráficos não renderizam, Problemas Comuns, Sessão expira rápido, 🔧 TROUBLESHOOTING.md
 
-### Community 835 - "recrutamento-pipeline.spec.ts"
+### Community 834 - "recrutamento-pipeline.spec.ts"
 Cohesion: 0.36
 Nodes (3): arrastarPrimeiroCard(), COLUNA(), LISTA()
 
-### Community 836 - "Runbook E-079 — Acesso break-glass (emergência)"
+### Community 835 - "Runbook E-079 — Acesso break-glass (emergência)"
 Cohesion: 0.25
 Nodes (7): 1. Princípios, 2. Como funciona, 3. Procedimento de uso, 4. Pós-incidente (obrigatório), 5. Se o MFA da conta break-glass falhar, 6. Teste trimestral, Runbook E-079 — Acesso break-glass (emergência)
 
-### Community 837 - "Runbook — Rollback de Schema (migrations forward-only)"
+### Community 836 - "Runbook — Rollback de Schema (migrations forward-only)"
 Cohesion: 0.25
 Nodes (7): 1) Migration compensadora (caminho padrão), 2) PITR (Point-in-Time Recovery), 3) Estado intermediário (migration falhou no meio), 4) Depreciação sem drop, Anti-padrões, Decisão rápida, Runbook — Rollback de Schema (migrations forward-only)
 
-### Community 838 - "Runbook E-056 — Rotação de segredos"
+### Community 837 - "Runbook E-056 — Rotação de segredos"
 Cohesion: 0.25
 Nodes (7): 1. Inventário de segredos, 2. Procedimento padrão (por segredo), 3. Incidente A-015 — ACCESS_KEY do migrate-helper (30/08/2026), 4. Regras permanentes, 5. Log de rotações, 6. Incidente A-016 — Resultados de SQL canônico em logs públicos de CI (18/10/2026), Runbook E-056 — Rotação de segredos
 
-### Community 839 - "20260724100000_p3_054_mv_telemetry_dashboard.sql"
+### Community 838 - "20260724100000_p3_054_mv_telemetry_dashboard.sql"
 Cohesion: 0.32
 Nodes (6): mv_telemetry_dashboard, query_telemetry, idx_mv_telemetry_errors, idx_mv_telemetry_hour, v_telemetry_last_hour, v_telemetry_slow_queries
 
-### Community 840 - "20260723130000_fix_ferias_prog_coletivas_audit_bucket_priv.sql"
+### Community 839 - "20260723130000_fix_ferias_prog_coletivas_audit_bucket_priv.sql"
 Cohesion: 0.25
 Nodes (5): public.audit_log_unified_default_source, public.registrar_comunicado_ferias_coletivas(), public.ferias_programacao, public.periodos_aquisitivos, trg_audit_default_source
 
-### Community 841 - "public.fn_enqueue_notification"
+### Community 840 - "public.fn_enqueue_notification"
 Cohesion: 0.25
 Nodes (6): public.fn_sync_holerite_from_folha_item, public.fn_enqueue_notification(), auth.users, public.colaboradores, public.folhas_pagamento, trg_sync_holerite_folha_item
 
-### Community 842 - "20260715173728_392ca7e2-2bbc-474b-8158-ccbc730c890b.sql"
+### Community 841 - "20260715173728_392ca7e2-2bbc-474b-8158-ccbc730c890b.sql"
 Cohesion: 0.32
 Nodes (6): public.mv_anomalies_hourly, public.mv_status_change_daily, ix_mv_anomalies_hourly_tipo, ix_mv_status_change_daily_tabela, ux_mv_anomalies_hourly, ux_mv_status_change_daily
 
-### Community 843 - "20260719160000_security_hardening_audit_retention.sql"
+### Community 842 - "20260719160000_security_hardening_audit_retention.sql"
 Cohesion: 0.29
 Nodes (3): public.prevent_audit_log_modification, trg_audit_log_no_delete, trg_audit_log_no_update
 
-### Community 844 - "build-rebaseline.mjs"
+### Community 843 - "build-rebaseline.mjs"
 Cohesion: 0.25
 Nodes (7): output, publicDumpPath, remediationPaths, result, root, sanitizedDump, storagePath
 
-### Community 845 - "scripts/graphify — Instalação do grafo de código"
+### Community 844 - "scripts/graphify — Instalação do grafo de código"
 Cohesion: 0.25
 Nodes (7): Consultas após instalação, O que faz, Portado de, Pré-requisitos, scripts/graphify — Instalação do grafo de código, Uso, Variável de controle
 
-### Community 846 - "migrations-ponto-rep-etapa41.sh"
+### Community 845 - "migrations-ponto-rep-etapa41.sh"
 Cohesion: 0.50
 Nodes (6): as_user(), expect_denied(), expect_eq(), run_psql(), migrations-ponto-rep-etapa41.sh script, sql_val()
 
-### Community 847 - "_tmp-cascata-validacao.mjs"
+### Community 846 - "_tmp-cascata-validacao.mjs"
 Cohesion: 0.36
 Nodes (5): capturarEstagios(), coletar(), instalarAmostrador(), medirSequencia(), resultado
 
-### Community 848 - "_tmp-diagnostico-conta-abner.mjs"
+### Community 847 - "_tmp-diagnostico-conta-abner.mjs"
 Cohesion: 0.25
 Nodes (5): env, estado, headers, rel, token
 
-### Community 850 - "_tmp-validar-animacao-auditoria.mjs"
+### Community 849 - "_tmp-validar-animacao-auditoria.mjs"
 Cohesion: 0.25
 Nodes (4): amostraFiltros, amostraLinhas, falhas, relatorio
 
-### Community 851 - "slot.tsx"
+### Community 850 - "slot.tsx"
 Cohesion: 0.32
 Nodes (7): AnyProps, DOMMotionProps, mergeProps(), mergeRefs(), Slot(), SlotProps, WithAsChild
 
-### Community 852 - "CardPesquisa.test.tsx"
+### Community 851 - "CardPesquisa.test.tsx"
 Cohesion: 0.32
 Nodes (6): CapturarProps, CLASSES(), PESQUISA, preenchimento(), temClasse(), trilho()
 
-### Community 853 - "reportScheduleContract.ts"
+### Community 852 - "reportScheduleContract.ts"
 Cohesion: 0.32
 Nodes (6): buildReportScheduleInsert(), REPORT_SCHEDULE_TYPES, ReportScheduleForm, ReportScheduleFrequency, ReportScheduleType, base
 
-### Community 854 - "AnimatedTabs.test.tsx"
+### Community 853 - "AnimatedTabs.test.tsx"
 Cohesion: 0.32
 Nodes (5): expectLeft(), leftOf(), rectFor(), stubTabRects(), TAB_VALUES
 
-### Community 855 - "IndicadorPesquisa.test.tsx"
+### Community 854 - "IndicadorPesquisa.test.tsx"
 Cohesion: 0.36
 Nodes (5): card(), CLASSES(), pilula(), PropsMotion, temClasse()
 
-### Community 856 - "useTurnosEscalas.ts"
+### Community 855 - "useTurnosEscalas.ts"
 Cohesion: 0.29
 Nodes (7): CalendarioSemanalProps, LinhaCalendario, MembroEquipe, DIAS_PROXIMAS_ESCALAS, useTurnosEscalas(), UseTurnosEscalasArgs, UseTurnosEscalasResult
 
-### Community 857 - "CalendarioSemanal.test.tsx"
+### Community 856 - "CalendarioSemanal.test.tsx"
 Cohesion: 0.29
 Nodes (7): EQUIPE, ESCALAS, PERIODO, renderizar(), TURNOS, FILTROS_ESCALAS_INICIAIS, montarLinhasCalendario()
 
-### Community 858 - "filter-chip.tsx"
+### Community 857 - "filter-chip.tsx"
 Cohesion: 0.29
 Nodes (6): FilterChipProps, TEMA_CHIP_BRILHO, TemaChipBrilho, TomChipBrilho, VarianteFilterChip, Familia
 
-### Community 859 - "useMediaQuery"
+### Community 858 - "useMediaQuery"
 Cohesion: 0.54
 Nodes (5): useBreakpoint(), useIsMobile(), useMediaQuery(), usePrefersDarkMode(), usePrefersReducedMotion()
 
-### Community 860 - "useOrganograma.test.ts"
+### Community 859 - "useOrganograma.test.ts"
 Cohesion: 0.25
 Nodes (3): buildChain(), chain, { mockFrom }
 
-### Community 861 - "usePeriodosAquisitivos.test.ts"
+### Community 860 - "usePeriodosAquisitivos.test.ts"
 Cohesion: 0.25
 Nodes (3): buildChain(), chain, { mockFrom }
 
-### Community 862 - "cursorPagination.ts"
+### Community 861 - "cursorPagination.ts"
 Cohesion: 0.46
 Nodes (6): CursorFilter, cursorToFilter(), decodeCursor(), encodeCursor(), fromBase64(), toBase64()
 
-### Community 863 - "mensagensFechamento.ts"
+### Community 862 - "mensagensFechamento.ts"
 Cohesion: 0.39
 Nodes (6): codigoDoErro(), CodigoFechamento, ehCodigoFechamento(), mensagemFechamento(), OrientacaoFechamento, ORIENTACOES
 
-### Community 864 - ""auth"."saml_relay_states""
+### Community 863 - ""auth"."saml_relay_states""
 Cohesion: 0.25
 Nodes (8): "auth"."flow_state", "auth"."saml_relay_states", flow_state_created_at_idx, idx_auth_code, idx_user_id_auth_method, saml_relay_states_created_at_idx, saml_relay_states_for_email_idx, saml_relay_states_sso_provider_id_idx
 
-### Community 865 - ""auth"."sso_providers""
+### Community 864 - ""auth"."sso_providers""
 Cohesion: 0.25
 Nodes (8): "auth"."saml_providers", "auth"."sso_domains", "auth"."sso_providers", saml_providers_sso_provider_id_idx, sso_domains_domain_idx, sso_domains_sso_provider_id_idx, sso_providers_resource_id_idx, sso_providers_resource_id_pattern_idx
 
-### Community 866 - ""public"."pesquisas_respostas""
+### Community 865 - ""public"."pesquisas_respostas""
 Cohesion: 0.29
 Nodes (8): idx_pesquisas_empresa_id, idx_pesquisas_perguntas_pesquisa_id, idx_pesquisas_respostas_colaborador_id, idx_pesquisas_respostas_pergunta_id, idx_pesquisas_respostas_pesquisa_id, "public"."pesquisas", "public"."pesquisas_perguntas", "public"."pesquisas_respostas"
 
-### Community 867 - "Guia de Integração Gov.br (SERPRO)"
+### Community 866 - "Guia de Integração Gov.br (SERPRO)"
 Cohesion: 0.25
 Nodes (7): 1. Variáveis de Ambiente (Secrets), 2. Checklist de Configuração por Ambiente, 3. Fluxo de Autenticação, 4. Troubleshooting, Desenvolvimento (Local/Staging), Guia de Integração Gov.br (SERPRO), Produção
 
-### Community 868 - "calcular-folha/e2e_concorrencia.test.ts"
+### Community 867 - "calcular-folha/e2e_concorrencia.test.ts"
 Cohesion: 0.25
 Nodes (7): anon, canRun, empresaId, fn(), jwt, N, url
 
-### Community 869 - "admissaoLink.ts"
+### Community 868 - "admissaoLink.ts"
 Cohesion: 0.36
 Nodes (6): montarLinkAdmissao(), normalizarEmail(), agora, tok, TokenRow, validarToken()
 
-### Community 870 - "20251216164756_5e9236cb-9e7a-4cfc-b4af-28fd14b33aab.sql"
+### Community 869 - "20251216164756_5e9236cb-9e7a-4cfc-b4af-28fd14b33aab.sql"
 Cohesion: 0.43
 Nodes (7): public.colaboradores, public.dependentes, public.documentos_colaborador, public.historico_cargo, auth.users, public.update_updated_at_column, update_colaboradores_updated_at
 
-### Community 871 - "20251216170845_18c2435e-fbb6-401a-971a-f97691721229.sql"
+### Community 870 - "20251216170845_18c2435e-fbb6-401a-971a-f97691721229.sql"
 Cohesion: 0.36
 Nodes (6): public.ferias, public.historico_ferias, public.periodos_aquisitivos, public.colaboradores, public.update_updated_at_column, update_ferias_updated_at
 
-### Community 872 - "20251216171524_dd34c46d-8a2b-48b3-ad7e-84a858cf4532.sql"
+### Community 871 - "20251216171524_dd34c46d-8a2b-48b3-ad7e-84a858cf4532.sql"
 Cohesion: 0.32
 Nodes (7): public.afastamentos, public.config_afastamentos, public.documentos_afastamento, public.prorrogacoes_afastamento, public.colaboradores, public.update_updated_at_column, update_afastamentos_updated_at
 
-### Community 873 - "20251216185708_a4a94e99-8f20-4d56-96a1-ce4bc3608e95.sql"
+### Community 872 - "20251216185708_a4a94e99-8f20-4d56-96a1-ce4bc3608e95.sql"
 Cohesion: 0.32
 Nodes (7): public.admissoes, public.desligamentos, auth.users, public.colaboradores, public.update_updated_at_column, update_admissoes_updated_at, update_desligamentos_updated_at
 
-### Community 874 - "public.jornadas"
+### Community 873 - "public.jornadas"
 Cohesion: 0.36
 Nodes (7): idx_jornadas_colaborador, idx_jornadas_empresa, idx_jornadas_status, public.jornadas, public.colaboradores, public.empresas, update_jornadas_updated_at
 
-### Community 875 - "public.escalas"
+### Community 874 - "public.escalas"
 Cohesion: 0.36
 Nodes (7): idx_escalas_colaborador, idx_escalas_empresa, idx_escalas_status, public.escalas, public.colaboradores, public.empresas, update_escalas_updated_at
 
-### Community 876 - "public.turnos"
+### Community 875 - "public.turnos"
 Cohesion: 0.36
 Nodes (7): idx_turnos_colaborador, idx_turnos_empresa, idx_turnos_status, public.turnos, public.colaboradores, public.empresas, update_turnos_updated_at
 
-### Community 877 - "public.recibos_rescisao"
+### Community 876 - "public.recibos_rescisao"
 Cohesion: 0.36
 Nodes (7): idx_recibos_rescisao_colaborador, idx_recibos_rescisao_empresa, idx_recibos_rescisao_status, public.recibos_rescisao, auth.users, public.colaboradores, public.empresas
 
-### Community 878 - "public.guias_inss"
+### Community 877 - "public.guias_inss"
 Cohesion: 0.36
 Nodes (7): idx_guias_inss_colaborador, idx_guias_inss_empresa, idx_guias_inss_status, public.guias_inss, auth.users, public.colaboradores, public.empresas
 
-### Community 879 - "public.guias_fgts"
+### Community 878 - "public.guias_fgts"
 Cohesion: 0.36
 Nodes (7): idx_guias_fgts_colaborador, idx_guias_fgts_empresa, idx_guias_fgts_status, public.guias_fgts, auth.users, public.colaboradores, public.empresas
 
-### Community 880 - "public.darfs"
+### Community 879 - "public.darfs"
 Cohesion: 0.36
 Nodes (7): idx_darfs_colaborador, idx_darfs_empresa, idx_darfs_status, public.darfs, auth.users, public.colaboradores, public.empresas
 
-### Community 881 - "public.exames_medicos"
+### Community 880 - "public.exames_medicos"
 Cohesion: 0.36
 Nodes (7): idx_exames_medicos_colaborador, idx_exames_medicos_empresa, idx_exames_medicos_status, public.exames_medicos, auth.users, public.colaboradores, public.empresas
 
-### Community 882 - "public.asos"
+### Community 881 - "public.asos"
 Cohesion: 0.36
 Nodes (7): idx_asos_colaborador, idx_asos_empresa, idx_asos_status, public.asos, auth.users, public.colaboradores, public.empresas
 
-### Community 883 - "public.epis"
+### Community 882 - "public.epis"
 Cohesion: 0.36
 Nodes (7): idx_epis_colaborador, idx_epis_empresa, idx_epis_status, public.epis, auth.users, public.colaboradores, public.empresas
 
-### Community 884 - "public.cas"
+### Community 883 - "public.cas"
 Cohesion: 0.36
 Nodes (7): idx_cas_colaborador, idx_cas_empresa, idx_cas_status, public.cas, auth.users, public.colaboradores, public.empresas
 
-### Community 885 - "public.treinamentos"
+### Community 884 - "public.treinamentos"
 Cohesion: 0.36
 Nodes (7): idx_treinamentos_colaborador, idx_treinamentos_empresa, idx_treinamentos_status, public.treinamentos, auth.users, public.colaboradores, public.empresas
 
-### Community 886 - "public.avaliacoes"
+### Community 885 - "public.avaliacoes"
 Cohesion: 0.36
 Nodes (7): idx_avaliacoes_colaborador, idx_avaliacoes_empresa, idx_avaliacoes_status, public.avaliacoes, auth.users, public.colaboradores, public.empresas
 
-### Community 887 - "20251231132429_b93cf26f-825e-4c56-a5c0-6cefdcc24bb8.sql"
+### Community 886 - "20251231132429_b93cf26f-825e-4c56-a5c0-6cefdcc24bb8.sql"
 Cohesion: 0.36
 Nodes (4): idx_login_rate_limits_identifier, idx_login_rate_limits_locked_until, public.check_login_lock(), public.login_rate_limits
 
-### Community 888 - "20260306005901_26c3c73c-a102-4dd0-9a79-68ab94792f06.sql"
+### Community 887 - "20260306005901_26c3c73c-a102-4dd0-9a79-68ab94792f06.sql"
 Cohesion: 0.32
 Nodes (7): public.audit_logs, public.beneficiarios_plano, public.linhas_transporte, public.vales_transporte, public, public.colaboradores, public.planos_saude
 
-### Community 889 - "20260315220807_4e9f2068-94a3-4e7d-9916-c4eb39f3ced0.sql"
+### Community 888 - "20260315220807_4e9f2068-94a3-4e7d-9916-c4eb39f3ced0.sql"
 Cohesion: 0.54
 Nodes (7): public.ciclos_avaliacao, public.competencias_matriz, public.feedbacks_360, public.metas_okrs, public.pdis, public.colaboradores, public.empresas
 
-### Community 890 - "20260508204832_5d11ffba-c81c-42c4-a91d-afc861621b7d.sql"
+### Community 889 - "20260508204832_5d11ffba-c81c-42c4-a91d-afc861621b7d.sql"
 Cohesion: 0.36
 Nodes (7): public.lancamentos_contabeis, public.plano_contas, public.empresas, public.folhas_pagamento, public.update_updated_at_column, update_lancamentos_contabeis_updated_at, update_plano_contas_updated_at
 
-### Community 891 - "public.folha_auditoria"
+### Community 890 - "public.folha_auditoria"
 Cohesion: 0.36
 Nodes (7): idx_folha_auditoria_colaborador, idx_folha_auditoria_created_at, idx_folha_auditoria_folha, public.folha_auditoria, auth.users, public.colaboradores, public.folhas_pagamento
 
-### Community 892 - "20260509153953_8b84a5bc-7b3a-4025-bdf3-32ae07bdd70c.sql"
+### Community 891 - "20260509153953_8b84a5bc-7b3a-4025-bdf3-32ae07bdd70c.sql"
 Cohesion: 0.29
 Nodes (6): public.provisao_logs, public.provisoes_mensais, public.calcular_total_provisao, public.colaboradores, public.empresas, tr_calcular_total_provisao
 
-### Community 893 - "20260509182643_bd40ae34-d8ba-4e0c-bbcc-59570dbaaf21.sql"
+### Community 892 - "20260509182643_bd40ae34-d8ba-4e0c-bbcc-59570dbaaf21.sql"
 Cohesion: 0.25
 Nodes (7): public.conformidade_ponto_logs, public.validate_ponto_compliance(), public.batidas_ponto, public.configuracoes_ponto, public.empresas, public.validate_ponto_compliance, tr_validate_ponto
 
-### Community 894 - "public.afastamentos"
+### Community 893 - "public.afastamentos"
 Cohesion: 0.39
 Nodes (7): public.afastamentos, public.cid10, public.config_afastamentos, public.documentos_afastamento, public.prorrogacoes_afastamento, public.colaboradores, public.empresas
 
-### Community 895 - "20260512194353_47a935ed-b2c9-4422-865a-e8526a4adbc0.sql"
+### Community 894 - "20260512194353_47a935ed-b2c9-4422-865a-e8526a4adbc0.sql"
 Cohesion: 0.36
 Nodes (7): idx_homologacoes_desligamento, idx_verbas_desligamento, public.homologacoes_rescisao, public.verbas_rescisorias, auth.users, public.desligamentos, public.rubricas_folha
 
-### Community 896 - "20260513194122_4a8b85e3-3965-47e8-8323-62f12e479070.sql"
+### Community 895 - "20260513194122_4a8b85e3-3965-47e8-8323-62f12e479070.sql"
 Cohesion: 0.32
 Nodes (6): public.folha_assinaturas, public.folha_eventos_auditoria, auth.users, public.folhas_pagamento, public.impedir_alteracao_folha_fechada, trigger_protecao_folha_fechada
 
-### Community 897 - "20260513194306_67ab5170-5496-494b-8daf-55f56d44af9f.sql"
+### Community 896 - "20260513194306_67ab5170-5496-494b-8daf-55f56d44af9f.sql"
 Cohesion: 0.25
 Nodes (6): public.ponto_auditoria_fraude, public.ponto_espelhos_assinados, public.batidas_ponto, public.colaboradores, public.proibir_delete_ponto, trigger_imutabilidade_ponto
 
-### Community 898 - "20260520144308_cb1245dc-0ae4-4fb6-a04c-a6b74738b0e7.sql"
+### Community 897 - "20260520144308_cb1245dc-0ae4-4fb6-a04c-a6b74738b0e7.sql"
 Cohesion: 0.32
 Nodes (7): idx_premiacoes_auditoria_entidade, idx_premiacoes_pagamentos_folha, public.premiacoes_auditoria, public.premiacoes_cenarios_simulacao, auth.users, public.empresas, public.premiacoes_pagamentos
 
-### Community 899 - "20260619205621_3a99bd41-5d32-4b65-ac90-6f6610ad707b.sql"
+### Community 898 - "20260619205621_3a99bd41-5d32-4b65-ac90-6f6610ad707b.sql"
 Cohesion: 0.25
 Nodes (7): public.auto_vincular_admins_empresa(), public.get_user_scope_empresas(), public.auto_vincular_admins_empresa, public.empresas, public.user_empresas, public.user_roles, trg_auto_vincular_admins
 
-### Community 900 - "20260712205624_271b19b2-c825-4331-a42e-ee8ed3c9ed37.sql"
+### Community 899 - "20260712205624_271b19b2-c825-4331-a42e-ee8ed3c9ed37.sql"
 Cohesion: 0.25
 Nodes (4): public.impedir_alteracao_folha_fechada, public.proibir_delete_folha_fechada, trg_impedir_alteracao_folha_fechada, trg_proibir_delete_folha_fechada
 
-### Community 901 - "20260712211719_e90f14f4-f5a0-4be9-b2f8-64cb6c4cec8c.sql"
+### Community 900 - "20260712211719_e90f14f4-f5a0-4be9-b2f8-64cb6c4cec8c.sql"
 Cohesion: 0.25
 Nodes (4): public.impedir_alteracao_holerite_assinado, public.proibir_delete_holerite_assinado, trg_impedir_alteracao_holerite_assinado, trg_proibir_delete_holerite_assinado
 
-### Community 902 - "20260712211818_d725dfe0-bd03-404e-9fdf-f24b250680b2.sql"
+### Community 901 - "20260712211818_d725dfe0-bd03-404e-9fdf-f24b250680b2.sql"
 Cohesion: 0.25
 Nodes (4): public.impedir_alteracao_esocial_transmitido, public.proibir_delete_esocial_transmitido, trg_impedir_alteracao_esocial_transmitido, trg_proibir_delete_esocial_transmitido
 
-### Community 903 - "20260712212039_d00bd73d-5336-4dc3-add0-12032006ed54.sql"
+### Community 902 - "20260712212039_d00bd73d-5336-4dc3-add0-12032006ed54.sql"
 Cohesion: 0.25
 Nodes (4): public.impedir_alteracao_cnab_transmitida, public.proibir_delete_cnab_transmitida, trg_impedir_alteracao_cnab_transmitida, trg_proibir_delete_cnab_transmitida
 
-### Community 904 - "20260712212218_c692263b-72aa-41b9-a72c-ee07698c5723.sql"
+### Community 903 - "20260712212218_c692263b-72aa-41b9-a72c-ee07698c5723.sql"
 Cohesion: 0.25
 Nodes (4): public.impedir_alteracao_desligamento_homologado, public.proibir_delete_desligamento_homologado, trg_impedir_alteracao_desligamento_homologado, trg_proibir_delete_desligamento_homologado
 
-### Community 905 - "20260712212325_3e455108-6227-4b98-92b1-86f54bcda510.sql"
+### Community 904 - "20260712212325_3e455108-6227-4b98-92b1-86f54bcda510.sql"
 Cohesion: 0.25
 Nodes (4): public.impedir_alteracao_ferias_concluidas, public.proibir_delete_ferias_concluidas, trg_impedir_alteracao_ferias_concluidas, trg_proibir_delete_ferias_concluidas
 
-### Community 906 - "20260712212615_55ae5f57-0022-4662-9e43-765fc46fa039.sql"
+### Community 905 - "20260712212615_55ae5f57-0022-4662-9e43-765fc46fa039.sql"
 Cohesion: 0.25
 Nodes (4): public.impedir_alteracao_medida_aplicada, public.proibir_delete_medida_aplicada, tr_impedir_alteracao_medida_aplicada, tr_proibir_delete_medida_aplicada
 
-### Community 907 - "20260712212733_63fa24a8-821c-43f5-bb44-b58a0bd81da2.sql"
+### Community 906 - "20260712212733_63fa24a8-821c-43f5-bb44-b58a0bd81da2.sql"
 Cohesion: 0.25
 Nodes (4): public.impedir_alteracao_aso_emitido, public.proibir_delete_aso_emitido, tr_impedir_alteracao_aso_emitido, tr_proibir_delete_aso_emitido
 
-### Community 908 - "20260712212841_b1877f49-57bf-4aec-9c48-bc33d212289d.sql"
+### Community 907 - "20260712212841_b1877f49-57bf-4aec-9c48-bc33d212289d.sql"
 Cohesion: 0.25
 Nodes (4): public.impedir_alteracao_cat_transmitida, public.proibir_delete_cat_transmitida, tr_impedir_alteracao_cat_transmitida, tr_proibir_delete_cat_transmitida
 
-### Community 909 - "20260712213138_d047bbd8-ce51-4489-ba34-cca9843e27a6.sql"
+### Community 908 - "20260712213138_d047bbd8-ce51-4489-ba34-cca9843e27a6.sql"
 Cohesion: 0.25
 Nodes (4): public.impedir_alteracao_epi_entrega_assinada, public.proibir_delete_epi_entrega_assinada, tr_impedir_alteracao_epi_entrega_assinada, tr_proibir_delete_epi_entrega_assinada
 
-### Community 910 - "20260712213253_6b730cf1-b93d-4117-8b98-7ff65a2820aa.sql"
+### Community 909 - "20260712213253_6b730cf1-b93d-4117-8b98-7ff65a2820aa.sql"
 Cohesion: 0.25
 Nodes (4): public.impedir_alteracao_documento_assinado, public.proibir_delete_documento_assinado, tr_impedir_alteracao_documento_assinado, tr_proibir_delete_documento_assinado
 
-### Community 911 - "20260712213407_20d37218-3f4b-4337-a867-a6b356d472c2.sql"
+### Community 910 - "20260712213407_20d37218-3f4b-4337-a867-a6b356d472c2.sql"
 Cohesion: 0.25
 Nodes (4): public.impedir_alteracao_afastamento_encerrado, public.proibir_delete_afastamento_encerrado, tr_impedir_alteracao_afastamento_encerrado, tr_proibir_delete_afastamento_encerrado
 
-### Community 912 - "20260712232544_936c8e57-5bce-4539-80fa-e174ecf3ac9b.sql"
+### Community 911 - "20260712232544_936c8e57-5bce-4539-80fa-e174ecf3ac9b.sql"
 Cohesion: 0.32
 Nodes (7): idx_audit_archive_empresa, idx_audit_archive_occurred_at, public.audit_log_unified_archive, public.maintenance_archive_old_audit(), public.audit_log_append_only, public.audit_log_unified, trg_audit_archive_append_only
 
-### Community 913 - "public.holerite_distribuicoes"
+### Community 912 - "public.holerite_distribuicoes"
 Cohesion: 0.32
 Nodes (7): idx_holerite_dist_folha, idx_holerite_dist_status, public.holerite_distribuicoes, public.folhas_pagamento, public.holerites, public.update_updated_at_column, trg_holerite_dist_updated
 
-### Community 914 - "public.v_ferias_alertas_criticos"
+### Community 913 - "public.v_ferias_alertas_criticos"
 Cohesion: 0.25
 Nodes (6): public.v_ferias_alertas_criticos, public.colaboradores, public.ferias, public.periodos_aquisitivos, public.trg_periodos_aquisitivos_dobra, trg_periodos_aquisitivos_dobra
 
-### Community 915 - "20260723112647_68130105-b66a-48de-b25a-5c3558e72745.sql"
+### Community 914 - "20260723112647_68130105-b66a-48de-b25a-5c3558e72745.sql"
 Cohesion: 0.32
 Nodes (6): ferias_bloquear_gozo_sem_pagamento, idx_ferias_pagamento_pend, public.registrar_pagamento_ferias(), public.v_ferias_alerta_pagamento_d2, public.ferias, public.trg_ferias_bloquear_gozo_sem_pagamento
 
-### Community 916 - "20260723120853_5f0b855d-6703-4cda-836a-d929e4729ee7.sql"
+### Community 915 - "20260723120853_5f0b855d-6703-4cda-836a-d929e4729ee7.sql"
 Cohesion: 0.36
 Nodes (7): idx_ferias_adiant13_empresa, public.solicitar_adiantamento_13_ferias(), public.v_ferias_adiant13_elegibilidade, public.colaboradores, public.ferias, public.user_empresas, uq_ferias_adiant13_ano
 
-### Community 917 - "20260723170000_fix_contratos_clt_trigger_e_revogado_em.sql"
+### Community 916 - "20260723170000_fix_contratos_clt_trigger_e_revogado_em.sql"
 Cohesion: 0.29
 Nodes (6): public.contrato_assinar_por_token(), public.contrato_consultar_por_token(), public.validar_contrato_clt(), public.contrato_assinatura_tokens, public.contrato_templates, public.contratos_gerados
 
-### Community 918 - "20260724110000_p3_057_v_login_anomalies.sql"
+### Community 917 - "20260724110000_p3_057_v_login_anomalies.sql"
 Cohesion: 0.46
 Nodes (7): idx_login_attempts_email_hour, idx_login_attempts_ip_hour, idx_login_attempts_success_hour, public.login_attempts, v_login_anomalies, v_login_anomalies_email, v_login_anomalies_ip
 
-### Community 919 - "20260726100000_p1_025_encryption_pgcrypto.NAO_APLICADA.sql"
+### Community 918 - "20260726100000_p1_025_encryption_pgcrypto.NAO_APLICADA.sql"
 Cohesion: 0.25
 Nodes (4): idx_colaboradores_cpf_hash_sw, idx_dependentes_cpf_hash_sw, public.colaboradores, public.dependentes
 
-### Community 920 - "20260729151433_50fe31f1-d6f8-48fb-8015-3a90e7c6da74.sql"
+### Community 919 - "20260729151433_50fe31f1-d6f8-48fb-8015-3a90e7c6da74.sql"
 Cohesion: 0.36
 Nodes (7): idx_colaboradores_user_id, public.empresa_do_colaborador(), public.pode_gerir_pessoas(), public.pode_gerir_rh(), public.sou_o_colaborador(), public.colaboradores, public.user_empresas
 
-### Community 921 - "20261014160000_onda4c_review_fixes_empresa_id.sql"
+### Community 920 - "20261014160000_onda4c_review_fixes_empresa_id.sql"
 Cohesion: 0.29
 Nodes (6): public.decrypt_dados_bancarios(), public.encrypt_dados_bancarios(), public.vincular_colaborador_ao_usuario(), auth.users, public.colaboradores, vault.decrypted_secrets
 
-### Community 922 - "20261022000000_qa5_db_fixes.sql"
+### Community 921 - "20261022000000_qa5_db_fixes.sql"
 Cohesion: 0.25
 Nodes (4): public.gerar_canonical_espelho_ponto(), public.batidas_ponto, public.ponto_espelhos_assinados, uq_espelho_colab_competencia
 
-### Community 923 - "public.ponto_rep_feriados"
+### Community 922 - "public.ponto_rep_feriados"
 Cohesion: 0.39
 Nodes (7): idx_ponto_rep_feriados_empresa_data, idx_ponto_rep_horarios_empresa, public.ponto_rep_feriados, public.ponto_rep_horarios, public, public.empresas, public.ponto_rep_dispositivos
 
-### Community 924 - ""public"."pesquisas_respostas""
+### Community 923 - ""public"."pesquisas_respostas""
 Cohesion: 0.29
 Nodes (8): idx_pesquisas_empresa_id, idx_pesquisas_perguntas_pesquisa_id, idx_pesquisas_respostas_colaborador_id, idx_pesquisas_respostas_pergunta_id, idx_pesquisas_respostas_pesquisa_id, "public"."pesquisas", "public"."pesquisas_perguntas", "public"."pesquisas_respostas"
 
-### Community 925 - "migration_consistency.test.ts"
+### Community 924 - "migration_consistency.test.ts"
 Cohesion: 0.29
 Nodes (7): admin(), anonKey, canRun, empresaId, fn(), serviceKey, url
 
-### Community 926 - "tsconfig.build.json"
+### Community 925 - "tsconfig.build.json"
 Cohesion: 0.25
 Nodes (7): compilerOptions, noEmit, skipLibCheck, sourceMap, exclude, extends, ./tsconfig.json
 
-### Community 927 - "tsconfig.e2e.json"
+### Community 926 - "tsconfig.e2e.json"
 Cohesion: 0.25
 Nodes (7): compilerOptions, noEmit, types, exclude, extends, include, ./tsconfig.json
 
-### Community 928 - "Código de Conduta"
+### Community 927 - "Código de Conduta"
 Cohesion: 0.29
 Nodes (6): Aplicação, Comportamento Esperado, Comportamento Inaceitável, Código de Conduta, Nosso Compromisso, Padrões
 
-### Community 929 - "ADR 0001: Padronização de Serviços com o Padrão Result"
+### Community 928 - "ADR 0001: Padronização de Serviços com o Padrão Result"
 Cohesion: 0.29
 Nodes (6): ADR 0001: Padronização de Serviços com o Padrão Result, Consequências, Contexto, Decisão, Exemplo, Status
 
-### Community 930 - "ADR 0005: Padronização de Serviços com o Padrão Result"
+### Community 929 - "ADR 0005: Padronização de Serviços com o Padrão Result"
 Cohesion: 0.29
 Nodes (6): ADR 0005: Padronização de Serviços com o Padrão Result, Consequências, Contexto, Decisão, Exemplo, Status
 
-### Community 931 - "API Documentation"
+### Community 930 - "API Documentation"
 Cohesion: 0.29
 Nodes (6): API Documentation, Folha, Férias, Colaboradores, Empresas, Ponto
 
-### Community 932 - "Architecture V16"
+### Community 931 - "Architecture V16"
 Cohesion: 0.29
 Nodes (6): Architecture V16, Data Flow, Folder Structure, PWA, Security, Stack
 
-### Community 933 - "API Documentation"
+### Community 932 - "API Documentation"
 Cohesion: 0.29
 Nodes (6): API Documentation, Colaboradores, Empresas, Folha, Férias, Ponto
 
-### Community 934 - "🔴 FASE 4: RELATÓRIOS DP (22 itens)"
+### Community 933 - "🔴 FASE 4: RELATÓRIOS DP (22 itens)"
 Cohesion: 0.29
 Nodes (7): 4.1 Relatórios de Folha (4 itens), 4.2 Relatórios de Encargos (2 itens), 4.3 Relatórios de Férias (3 itens), 4.4 Relatórios de Ponto (3 itens), 4.5 Relatórios de RH (4 itens), 4.6 Relatórios Fiscais (6 itens), 🔴 FASE 4: RELATÓRIOS DP (22 itens)
 
-### Community 935 - "🟡 FASE 3: FUNCIONALIDADES DP FALTANTES (89 itens)"
+### Community 934 - "🟡 FASE 3: FUNCIONALIDADES DP FALTANTES (89 itens)"
 Cohesion: 0.29
 Nodes (7): 3.1 Cálculos Trabalhistas Avançados (15 itens), 3.2 Componentes eSocial Faltantes (18 itens), 3.3 Relatórios Avançados Faltantes (16 itens), 3.4 Guias e Declarações Faltantes (12 itens), 3.5 Gestão de Benefícios Avançada (14 itens), 3.6 Gestão de SST Avançada (14 itens), 🟡 FASE 3: FUNCIONALIDADES DP FALTANTES (89 itens)
 
-### Community 936 - "🎯 PLANO DE IMPLEMENTAÇÃO V8 - ANÁLISE EXAUSTIVA E COMPLETA"
+### Community 935 - "🎯 PLANO DE IMPLEMENTAÇÃO V8 - ANÁLISE EXAUSTIVA E COMPLETA"
 Cohesion: 0.29
 Nodes (7): 📋 CATEGORIAS DE IMPLEMENTAÇÃO, 🔍 DIAGNÓSTICO COMPLETO, LEGENDA DE ESFORÇO, LEGENDA DE PRIORIDADE, O QUE FOI ENCONTRADO NA AUDITORIA, 🎯 PLANO DE IMPLEMENTAÇÃO V8 - ANÁLISE EXAUSTIVA E COMPLETA, 📊 SUMÁRIO EXECUTIVO
 
-### Community 937 - "AUDITORIA EXAUSTIVA V2 - Sistema Departamento Pessoal"
+### Community 936 - "AUDITORIA EXAUSTIVA V2 - Sistema Departamento Pessoal"
 Cohesion: 0.29
 Nodes (6): AUDITORIA EXAUSTIVA V2 - Sistema Departamento Pessoal, NOTA SOBRE TESTES, Priorização Recomendada:, RESUMO EXECUTIVO, TEMPO TOTAL ESTIMADO: ~14 horas de desenvolvimento, Top 10 Padrões Sistêmicos
 
-### Community 938 - "SEÇÃO 5: EDGE FUNCTIONS - FALHAS ESPECÍFICAS"
+### Community 937 - "SEÇÃO 5: EDGE FUNCTIONS - FALHAS ESPECÍFICAS"
 Cohesion: 0.29
 Nodes (7): 5.1 Batch 1 (adiantamento-salarial, alertas-dp, assinaturaDigital, assistente-ia, auditoria, auth-gov-br, backup, backup-automatico), 5.2 Batch 2 (cnab-remessa, consultarCEP, consultarCNPJ, criptografia, dctfweb, distribuir-holerites, emprestimo-consignado, enviar-esocial), 5.3 Batch 3 (enviar-relatorio, exportacao, external-db-bridge, fechar-folha, fgts-digital, folha-metrics, gerar-aej, gerar-guias), 5.4 Batch 4 (gerar-holerite, gerar-ltcat-os, gerar-pgr, healthcheck, importacao, integracao, limpeza, metricas), 5.5 Batch 5 (validar-biometria, OCR, warmup, sincronizar-bitrix, webhook, relatorio, reabrir-folha, cache), 5.6 Batch 6 (process-document-ocr, processar-ponto-offline, processar-agendamentos, processar-ponto, pix-lote, parse-afdt, rateLimit, notificacao), SEÇÃO 5: EDGE FUNCTIONS - FALHAS ESPECÍFICAS
 
-### Community 939 - "Evidências de execução — 11/09/2026"
+### Community 938 - "Evidências de execução — 11/09/2026"
 Cohesion: 0.29
 Nodes (6): Escopo e proteção aplicada, Evidências de execução — 11/09/2026, Exposições reproduzidas e artefato de correção, Inventário vivo (MCP, 11/09/2026), Próxima promoção permitida, Simulações concluídas nesta execução
 
-### Community 940 - "Migrations no ledger sem arquivo no repositório — 17/11/2026"
+### Community 939 - "Migrations no ledger sem arquivo no repositório — 17/11/2026"
 Cohesion: 0.29
 Nodes (6): A divergência vai nos DOIS sentidos, Decisão que depende do dono, Migrations no ledger sem arquivo no repositório — 17/11/2026, O que são esses 8 arquivos, Por que isto importa, Reversão do caso inverso: arquivo na `main` sem versão no ledger — 21/11/2026
 
-### Community 941 - "Política de Backup"
+### Community 940 - "Política de Backup"
 Cohesion: 0.29
 Nodes (6): Armazenamento, 💾 BACKUP.md - Estratégia de Backup, Frequência, Política de Backup, Recovery, Retenção
 
-### Community 942 - "Convenções"
+### Community 941 - "Convenções"
 Cohesion: 0.29
 Nodes (6): Branches, Commits, Convenções, Código, Guia de Desenvolvimento, Setup
 
-### Community 943 - "eSocial - Eventos"
+### Community 942 - "eSocial - Eventos"
 Cohesion: 0.29
 Nodes (6): eSocial - Eventos, Não Periódicos (S-2xxx), Periódicos (S-1xxx), Prazos de Envio, Retificações, Tabelas (S-1xxx)
 
-### Community 944 - "Ponto eletrônico — relógio Henry + Ponto AtecSoft"
+### Community 943 - "Ponto eletrônico — relógio Henry + Ponto AtecSoft"
 Cohesion: 0.29
 Nodes (6): Como funciona, Fim do mês, O que ainda não está ligado, O que conferir em Integrações > Relógios de ponto, Ponto eletrônico — relógio Henry + Ponto AtecSoft, Regras
 
-### Community 945 - "Homologação — cancelamento de feedback REAL"
+### Community 944 - "Homologação — cancelamento de feedback REAL"
 Cohesion: 0.29
 Nodes (6): 1. Origem atual na interface, 2. Identificação visual temporária, 3. Feedback real pendente, 4. Procedimento exato, 5. Regras, Homologação — cancelamento de feedback REAL
 
-### Community 946 - "Integrações Disponíveis"
+### Community 945 - "Integrações Disponíveis"
 Cohesion: 0.29
 Nodes (6): Bancos, Bitrix24, Contabilidade, eSocial, 🔗 INTEGRATION.md - Guia de Integrações, Integrações Disponíveis
 
-### Community 947 - "Responsabilidades APM — Sentry / Datadog / New Relic (P3-059)"
+### Community 946 - "Responsabilidades APM — Sentry / Datadog / New Relic (P3-059)"
 Cohesion: 0.29
 Nodes (7): Alertas Recomendados, Configuração de Cross-Link via trace_id, Datadog — APM, Logs e Métricas de Infraestrutura, New Relic — Agentes de Servidor (infraestrutura legada), Responsabilidades APM — Sentry / Datadog / New Relic (P3-059), Sentry — Erros e Performance de Frontend, Tabela Consolidada de Correlação
 
-### Community 948 - "Otimizações Implementadas"
+### Community 947 - "Otimizações Implementadas"
 Cohesion: 0.29
 Nodes (6): Backend, Frontend, Monitoramento, Métricas Alvo, Otimizações Implementadas, ⚡ PERFORMANCE.md - Guia de Performance
 
-### Community 949 - "Registro de Ponto"
+### Community 948 - "Registro de Ponto"
 Cohesion: 0.29
 Nodes (6): Banco de Horas, Horas Extras, Modalidades, ⏰ PONTO.md - Guia de Ponto, Registro de Ponto, Tolerância
 
-### Community 950 - "Relatórios Disponíveis"
+### Community 949 - "Relatórios Disponíveis"
 Cohesion: 0.29
 Nodes (6): Compliance, Folha, Formatos, 📊 RELATORIOS.md - Guia de Relatórios, Relatórios Disponíveis, RH
 
-### Community 951 - "Tipos"
+### Community 950 - "Tipos"
 Cohesion: 0.29
 Nodes (6): Acordo (Art. 484-A), Justa Causa, Pedido de Demissão, Rescisão, Sem Justa Causa, Tipos
 
-### Community 952 - "Visão futura — E-100"
+### Community 951 - "Visão futura — E-100"
 Cohesion: 0.29
 Nodes (6): 1. De protótipo grande para produto operável, 2. Arquitetura alvo, 3. Segurança contínua, 4. Integrações governamentais reais, 5. Indicadores (E-098), Visão futura — E-100
 
-### Community 953 - "Workflows Configurados"
+### Community 952 - "Workflows Configurados"
 Cohesion: 0.29
 Nodes (6): Admissão, Desligamento, Férias, Notificações, Workflows Configurados, 🔄 WORKFLOWS.md - Fluxos de Trabalho
 
-### Community 954 - "recrutamento-pipeline-animacao.spec.ts"
+### Community 953 - "recrutamento-pipeline-animacao.spec.ts"
 Cohesion: 0.38
 Nodes (5): abrirAdmissaoNoInicio(), abrirRecrutamentoNoInicio(), LeituraAnimacao, LeituraColuna, medirEntrada()
 
-### Community 955 - "Departamento_Pessoal_V3 — Regras da Casa (Hermes) — suplemento"
+### Community 954 - "Departamento_Pessoal_V3 — Regras da Casa (Hermes) — suplemento"
 Cohesion: 0.29
 Nodes (6): Barreiras (cadeado físico), Comandos usuais, Departamento_Pessoal_V3 — Regras da Casa (Hermes) — suplemento, Identidade, Padrão de Chat (Hermes) — subpasta por sessão, Regra de Ouro (casa do Joaquim)
 
-### Community 956 - "20260513165148_dba8acd2-8fa3-4894-9e35-5cd1e3954394.sql"
+### Community 955 - "20260513165148_dba8acd2-8fa3-4894-9e35-5cd1e3954394.sql"
 Cohesion: 0.33
 Nodes (6): profiles, public.fn_processar_workflow_admissao(), public.workflows_config, public.empresas, public.fn_processar_workflow_admissao, trg_workflow_admissao
 
-### Community 957 - "20260720030000_add_empresa_id_tenant_tables.sql"
+### Community 956 - "20260720030000_add_empresa_id_tenant_tables.sql"
 Cohesion: 0.29
 Nodes (6): public.colaborador_beneficios, public.historico_cargo, idx_colaborador_beneficios_empresa, idx_documentos_colaborador_empresa, idx_historico_cargo_empresa, public.documentos_colaborador
 
-### Community 958 - "20260912194000_p1_report_schedule_authorship.sql"
+### Community 957 - "20260912194000_p1_report_schedule_authorship.sql"
 Cohesion: 0.29
 Nodes (5): public.enforce_report_schedule_authorship, public.report_destination_is_allowed(), auth.users, public.user_empresas, tr_enforce_report_schedule_authorship
 
-### Community 959 - "public.notificar_ferias_reconciliacao_sla_baixo"
+### Community 958 - "public.notificar_ferias_reconciliacao_sla_baixo"
 Cohesion: 0.33
 Nodes (6): public.ferias_reconciliacao_logs, idx_ferias_reconciliacao_logs_empresa, public.notificar_ferias_reconciliacao_sla_baixo(), public.notificacoes, public.user_empresas, public.user_roles
 
-### Community 960 - "20260724002800_fix_guias_fgts_inss_missing_competencia.sql"
+### Community 959 - "20260724002800_fix_guias_fgts_inss_missing_competencia.sql"
 Cohesion: 0.38
 Nodes (6): public.guias_fgts, public.guias_inss, idx_guias_fgts_empresa_competencia, idx_guias_fgts_status, idx_guias_inss_empresa_competencia, idx_guias_inss_status
 
-### Community 962 - "sw-custom.js"
+### Community 961 - "sw-custom.js"
 Cohesion: 0.52
 Nodes (6): ASSETS_TO_PRECACHE, networkFirst(), openCache(), respostaCompativel(), safeFetch(), staleWhileRevalidate()
 
-### Community 963 - "reciboAssinaturaPdf.ts"
+### Community 962 - "reciboAssinaturaPdf.ts"
 Cohesion: 0.38
 Nodes (5): qrcode, gerarReciboAssinaturaPDF(), ReciboAssinaturaData, MOCK_DATA, { MockJsPDF, mockSave }
 
-### Community 964 - "Roadmap - Sistema Departamento Pessoal"
+### Community 963 - "Roadmap - Sistema Departamento Pessoal"
 Cohesion: 0.29
 Nodes (6): Próximas Versões, Roadmap - Sistema Departamento Pessoal, 📊 TOTAL: 1754 arquivos, ✅ V13 - Base Foundation (1145 arquivos), ✅ V14 - Core Features (77 arquivos), ✅ V15 - Complete System (532 arquivos)
 
-### Community 965 - "migrations-p1-rotinas-agendadas.sh"
+### Community 964 - "migrations-p1-rotinas-agendadas.sh"
 Cohesion: 0.57
 Nodes (5): expect_eq(), expect_sql_error(), q(), run_psql(), migrations-p1-rotinas-agendadas.sh script
 
-### Community 966 - "migrations-ponto-rep.sh"
+### Community 965 - "migrations-ponto-rep.sh"
 Cohesion: 0.52
 Nodes (5): as_user(), expect_denied(), expect_eq(), run_psql(), migrations-ponto-rep.sh script
 
-### Community 967 - "_tmp-auditar-tipografia.mjs"
+### Community 966 - "_tmp-auditar-tipografia.mjs"
 Cohesion: 0.33
 Nodes (5): global, portaAtiva(), pronto(), relatorio, ROTAS
 
-### Community 968 - "_tmp-prova-rpc-feedback.mjs"
+### Community 967 - "_tmp-prova-rpc-feedback.mjs"
 Cohesion: 0.29
 Nodes (4): CICLO_FALSO, consoles, posts, saida
 
-### Community 969 - "_tmp-validar-animacao-auditoria-v2.mjs"
+### Community 968 - "_tmp-validar-animacao-auditoria-v2.mjs"
 Cohesion: 0.38
 Nodes (5): abrir(), etapa(), falhas, garantirLogin(), relatorio
 
-### Community 970 - "_tmp-validar-encaminhamento-alinhamento.mjs"
+### Community 969 - "_tmp-validar-encaminhamento-alinhamento.mjs"
 Cohesion: 0.33
 Nodes (3): irFeedbacks(), relatorio, removerOverlayVite()
 
-### Community 971 - "_tmp-validar-hover-proximas-acoes.mjs"
+### Community 970 - "_tmp-validar-hover-proximas-acoes.mjs"
 Cohesion: 0.29
 Nodes (5): card, cardAcoes, erros, itens, resultados
 
-### Community 972 - "verificar-escala-global.mjs"
+### Community 971 - "verificar-escala-global.mjs"
 Cohesion: 0.29
 Nodes (4): falhas, indexCss, oks, pageLayout
 
-### Community 973 - "PontoGeoDistancia.test.tsx"
+### Community 972 - "PontoGeoDistancia.test.tsx"
 Cohesion: 0.33
 Nodes (6): PontoGeoDistanciaProps, barras(), colunaDaBarra(), FAIXAS, PropsDeAnimacao, FaixaDistancia
 
-### Community 974 - "TurnosConteudo.test.tsx"
+### Community 973 - "TurnosConteudo.test.tsx"
 Cohesion: 0.33
 Nodes (6): Envolver(), EQUIPE_MOCK, ESCALAS_MOCK, hojeMock, renderizar(), TURNOS_MOCK
 
-### Community 975 - "bankBrand.ts"
+### Community 974 - "bankBrand.ts"
 Cohesion: 0.33
 Nodes (6): BANK_CATALOG, BankBrand, CatalogEntry, NOME_PARA_CODIGO, normalizar(), resolveBankBrand()
 
-### Community 976 - "lib/money.ts"
+### Community 975 - "lib/money.ts"
 Cohesion: 0.52
 Nodes (5): centavos, reais(), roundCents(), somaCents(), truncCents()
 
-### Community 977 - "auditoriaMock.ts"
+### Community 976 - "auditoriaMock.ts"
 Cohesion: 0.29
 Nodes (3): agora, AuditoriaMockRow, REGISTROS
 
-### Community 978 - "pontoFluxoMock.ts"
+### Community 977 - "pontoFluxoMock.ts"
 Cohesion: 0.52
 Nodes (5): EntradaFluxoHora, FLUXO_ENTRADAS_DEMONSTRATIVO, HORARIOS_FLUXO_ENTRADAS, isPontoFluxoMockEnabled(), serieFluxoEntradasDemonstrativa()
 
-### Community 979 - "PesquisasClimaPerguntas.test.tsx"
+### Community 978 - "PesquisasClimaPerguntas.test.tsx"
 Cohesion: 0.29
 Nodes (3): PERGUNTA, RASCUNHO, { svc, toastErro }
 
-### Community 980 - "guardrails.test.ts"
+### Community 979 - "guardrails.test.ts"
 Cohesion: 0.33
 Nodes (6): ARQUIVOS, ARQUIVOS_DO_FRONTEND, CODIGO, CODIGO_BRUTO, listarArquivos(), RAIZ
 
-### Community 981 - "passwordPolicy.ts"
+### Community 980 - "passwordPolicy.ts"
 Cohesion: 0.57
 Nodes (5): checkPasswordBreach(), PasswordValidation, sha1(), validatePassword(), validatePasswordFull()
 
-### Community 982 - ""auth"."mfa_factors""
+### Community 981 - ""auth"."mfa_factors""
 Cohesion: 0.29
 Nodes (7): "auth"."mfa_challenges", "auth"."mfa_factors", factor_id_created_at_idx, mfa_challenge_created_at_idx, mfa_factors_user_friendly_name_unique, mfa_factors_user_id_idx, unique_phone_factor_per_user
 
-### Community 983 - ""public"."esocial_eventos""
+### Community 982 - ""public"."esocial_eventos""
 Cohesion: 0.29
 Nodes (7): idx_esocial_eventos_empresa_id, idx_esocial_eventos_medida, idx_esocial_status_comp, idx_esocial_tipo, idx_esocial_transmissao_logs_evento_id, "public"."esocial_eventos", "public"."esocial_transmissao_logs"
 
-### Community 984 - "parseAFDT"
+### Community 983 - "parseAFDT"
 Cohesion: 0.33
 Nodes (5): parseAFDT(), parseData(), parseHora(), offsetHorarioBrasilia(), TZ_BRASILIA
 
-### Community 985 - "public.documentos_assinatura"
+### Community 984 - "public.documentos_assinatura"
 Cohesion: 0.43
 Nodes (6): idx_documentos_assinatura_colaborador, idx_documentos_assinatura_created, idx_documentos_assinatura_status, public.documentos_assinatura, public.colaboradores, public.empresas
 
-### Community 986 - "20251220151012_8b801cd7-7ca6-4978-807f-9d741b8ca4ea.sql"
+### Community 985 - "20251220151012_8b801cd7-7ca6-4978-807f-9d741b8ca4ea.sql"
 Cohesion: 0.38
 Nodes (6): public.admissao_tokens, public.documentos_admissao, public.notificacoes_admissao, public.admissoes, public.update_updated_at_column, update_admissao_tokens_updated_at
 
-### Community 987 - "20251231124528_43e243cd-475a-4405-b4d9-77b4bfde5fdf.sql"
+### Community 986 - "20251231124528_43e243cd-475a-4405-b4d9-77b4bfde5fdf.sql"
 Cohesion: 0.48
 Nodes (6): idx_webauthn_challenges_expires, idx_webauthn_credentials_credential_id, idx_webauthn_credentials_user_id, public.webauthn_challenges, public.webauthn_credentials, auth.users
 
-### Community 988 - "20251231131249_a44794d3-9ff9-45af-bdf9-68bc1af6d101.sql"
+### Community 987 - "20251231131249_a44794d3-9ff9-45af-bdf9-68bc1af6d101.sql"
 Cohesion: 0.48
 Nodes (6): idx_password_reset_expires, idx_password_reset_status, idx_password_reset_user, public.password_reset_config, public.password_reset_requests, auth.users
 
-### Community 989 - "20260306004825_da5427d3-7482-4bdf-9c20-fac8d457be98.sql"
+### Community 988 - "20260306004825_da5427d3-7482-4bdf-9c20-fac8d457be98.sql"
 Cohesion: 0.43
 Nodes (6): public.escalas, public.recargas_vale, public.saved_filters, public.vales_alimentacao, public.colaboradores, public.empresas
 
-### Community 990 - "public.solicitacoes_ajuste_ponto"
+### Community 989 - "public.solicitacoes_ajuste_ponto"
 Cohesion: 0.33
 Nodes (6): public.excecoes_ponto, public.solicitacoes_ajuste_ponto, public.batidas_ponto, public.colaboradores, public.empresas, public.profiles
 
-### Community 991 - "20260509115302_2ef117de-b8d7-4af9-bced-335a2839baa2.sql"
+### Community 990 - "20260509115302_2ef117de-b8d7-4af9-bced-335a2839baa2.sql"
 Cohesion: 0.33
 Nodes (5): public.ponto_ajustes, public.ponto_auditoria, auth.users, public.registrar_auditoria_ponto, tr_auditoria_registros_ponto
 
-### Community 992 - "20260509122856_42dba63d-6414-446b-84a7-bb9371442b22.sql"
+### Community 991 - "20260509122856_42dba63d-6414-446b-84a7-bb9371442b22.sql"
 Cohesion: 0.33
 Nodes (5): idx_fila_notificacoes_status_scheduled, public.fila_notificacoes, auth.users, public.trigger_workflow_automation, tr_workflows_automation_start
 
-### Community 993 - "20260509153525_5bf8f9c0-7b46-443c-9d80-07c769f965dc.sql"
+### Community 992 - "20260509153525_5bf8f9c0-7b46-443c-9d80-07c769f965dc.sql"
 Cohesion: 0.38
 Nodes (6): public.folha_itens, public.folhas_pagamento, public.colaboradores, public.empresas, tr_folhas_updated_at, update_folha_updated_at()
 
-### Community 994 - "20260509182847_274ae2b8-4b8b-4b81-87d7-e0669c73a295.sql"
+### Community 993 - "20260509182847_274ae2b8-4b8b-4b81-87d7-e0669c73a295.sql"
 Cohesion: 0.29
 Nodes (5): public.ferias_audit_log, auth.users, public.empresas, public.process_ferias_audit, tr_audit_periodos_aquisitivos
 
-### Community 995 - "20260511141842_16270fe4-a92f-422c-ab3e-292568e6fadc.sql"
+### Community 994 - "20260511141842_16270fe4-a92f-422c-ab3e-292568e6fadc.sql"
 Cohesion: 0.29
 Nodes (5): public.provisoes_folha, public.calcular_provisao_mensal, public.colaboradores, public.empresas, trigger_gerar_provisao
 
-### Community 996 - "20260513191300_63701bda-a368-45cb-ab56-fcd978755c32.sql"
+### Community 995 - "20260513191300_63701bda-a368-45cb-ab56-fcd978755c32.sql"
 Cohesion: 0.33
 Nodes (5): public.whatsapp_mensagens_logs, public.whatsapp_templates, public.colaboradores, public.fn_trigger_whatsapp_on_event, tr_whatsapp_on_new_hiring
 
-### Community 997 - "20260513191802_19b650ee-2412-4e5b-b436-7e7be32777c9.sql"
+### Community 996 - "20260513191802_19b650ee-2412-4e5b-b436-7e7be32777c9.sql"
 Cohesion: 0.29
 Nodes (5): public.recrutamento_agendamentos, auth.users, public.candidaturas, public.fn_update_candidatura_history, tr_update_candidatura_history
 
-### Community 998 - "20260513194019_e00d6be3-3052-421c-9f9c-736b123cc767.sql"
+### Community 997 - "20260513194019_e00d6be3-3052-421c-9f9c-736b123cc767.sql"
 Cohesion: 0.29
 Nodes (5): public.auditoria_contratual, auth.users, public.colaboradores, public.registrar_auditoria_contratual, trigger_auditoria_admissao
 
-### Community 999 - "20260513194604_d9a9515d-c19d-4c95-9be2-50e5d2c70c92.sql"
+### Community 998 - "20260513194604_d9a9515d-c19d-4c95-9be2-50e5d2c70c92.sql"
 Cohesion: 0.29
 Nodes (4): public.lgpd_fila_limpeza, public.lgpd_politicas_retencao, public.agendar_limpeza_pos_desligamento, trigger_lgpd_limpeza_desligamento
 
-### Community 1000 - "20260513194716_08d6ad29-65c2-4c81-8d8d-a2b3032f056a.sql"
+### Community 999 - "20260513194716_08d6ad29-65c2-4c81-8d8d-a2b3032f056a.sql"
 Cohesion: 0.38
 Nodes (6): public.gerar_alertas_preditivos_ia(), public.ia_provisoes_alertas, public.vw_passivo_trabalhista_consolidado, public.colaboradores, public.empresas, public.periodos_aquisitivos
 
-### Community 1001 - "20260522150310_36e079ea-f24e-4e0a-886b-67e8e0095365.sql"
+### Community 1000 - "20260522150310_36e079ea-f24e-4e0a-886b-67e8e0095365.sql"
 Cohesion: 0.43
 Nodes (6): idx_fila_processamento_status, idx_fila_processamento_usuario, public.fila_processamento, auth.users, tr_update_fila_processamento_updated_at, update_fila_processamento_updated_at()
 
-### Community 1002 - "public.v_audit_trail"
+### Community 1001 - "public.v_audit_trail"
 Cohesion: 0.29
 Nodes (6): public.purge_audit_log_old(), public.v_audit_trail, auth.users, del, public.audit_log, public.profiles
 
-### Community 1003 - "public.notificar_ferias_pagamento_d5"
+### Community 1002 - "public.notificar_ferias_pagamento_d5"
 Cohesion: 0.29
 Nodes (6): public.notificar_ferias_pagamento_d5(), public.notificacoes, public.user_empresas, public.user_roles, public.v_ferias_alerta_pagamento_d2, uq_notif_ferias_d5_dia
 
-### Community 1004 - "20260724130000_p3_065_lgpd_retencao_purge.sql"
+### Community 1003 - "20260724130000_p3_065_lgpd_retencao_purge.sql"
 Cohesion: 0.48
 Nodes (6): idx_config_retencao_tabela, idx_purge_log_tabela, public.config_retencao, public.lgpd_purge_log, public.purge_old_records(), public.run_lgpd_purge()
 
-### Community 1005 - "20260728205814_184878ad-cf8c-4222-b6a5-c39e35e48b30.sql"
+### Community 1004 - "20260728205814_184878ad-cf8c-4222-b6a5-c39e35e48b30.sql"
 Cohesion: 0.43
 Nodes (4): idx_medidas_ciencia_tokens_ativos, public.medida_gerar_link_ciencia(), public.medidas_ciencia_tokens, uq_medidas_ciencia_tokens_hash
 
-### Community 1006 - "20260728214059_f758bff1-d9d2-4272-8672-58d3ea97932e.sql"
+### Community 1005 - "20260728214059_f758bff1-d9d2-4272-8672-58d3ea97932e.sql"
 Cohesion: 0.29
 Nodes (6): idx_afastamentos_empresa_id, idx_documentos_afastamento_afastamento_id, idx_prorrogacoes_afastamento_afastamento_id, public.afastamentos, public.documentos_afastamento, public.prorrogacoes_afastamento
 
-### Community 1007 - "20260728214736_6f87ab99-f387-4e38-8da3-ecf0822b2d58.sql"
+### Community 1006 - "20260728214736_6f87ab99-f387-4e38-8da3-ecf0822b2d58.sql"
 Cohesion: 0.29
 Nodes (6): idx_audit_log_user_id, idx_folha_auditoria_folha_id, idx_sst_regimento_interno_empresa_id, public.audit_log, public.folha_auditoria, public.sst_regimento_interno
 
-### Community 1008 - "20260730130749_bbc1ca15-e8aa-4e28-bf27-cb810b5b396a.sql"
+### Community 1007 - "20260730130749_bbc1ca15-e8aa-4e28-bf27-cb810b5b396a.sql"
 Cohesion: 0.33
 Nodes (6): public.calcular_provisao_mensal(), public.fn_enqueue_notification(), public.verificar_divergencias_folha(), public.colaboradores, public.folhas_pagamento, public.holerites
 
-### Community 1009 - "public.fwd_to_audit_unified"
+### Community 1008 - "public.fwd_to_audit_unified"
 Cohesion: 0.29
 Nodes (4): public.fwd_to_audit_unified(), public.audit_log, public.audit_log_unified, public.profiles
 
-### Community 1011 - "20261012130000_rotinas_agendadas_falhando.sql"
+### Community 1010 - "20261012130000_rotinas_agendadas_falhando.sql"
 Cohesion: 0.29
 Nodes (4): public.drenar_fila_limpeza_lgpd(), public.fn_atualizar_status_ferias_diario(), public.ferias, public.lgpd_fila_limpeza
 
-### Community 1013 - "public.decidir_aprovacao_gestor"
+### Community 1012 - "public.decidir_aprovacao_gestor"
 Cohesion: 0.29
 Nodes (6): public.decidir_aprovacao_gestor(), public.sincronizar_consolidacao_avaliacao(), public.colaboradores, public.feedbacks_360, public.feedbacks_360_consolidacoes, public.feedbacks_360_operacoes
 
-### Community 1014 - "20261113000000_remediate_rv04_missing_rpcs.sql"
+### Community 1013 - "20261113000000_remediate_rv04_missing_rpcs.sql"
 Cohesion: 0.43
 Nodes (5): public.get_my_user_empresas(), public.pode_gerir_pessoas_para(), public.pode_gerir_rh_para(), public.set_own_default_empresa(), public.user_empresas
 
-### Community 1015 - "public.alertar_coletores_ponto_parados"
+### Community 1014 - "public.alertar_coletores_ponto_parados"
 Cohesion: 0.29
 Nodes (6): public.alertar_coletores_ponto_parados(), auth.users, public.notificacoes, public.ponto_rep_dispositivos, public.user_empresas, public.user_roles
 
-### Community 1016 - "20261122130000_indices_fk_join_ponto_pix.sql"
+### Community 1015 - "20261122130000_indices_fk_join_ponto_pix.sql"
 Cohesion: 0.29
 Nodes (6): idx_pix_lotes_folha_id, idx_ponto_rep_dias_lote_id, idx_ponto_rep_lotes_empresa_id, public.pix_lotes, public.ponto_rep_dias, public.ponto_rep_lotes
 
-### Community 1017 - "20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql"
+### Community 1016 - "20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql"
 Cohesion: 0.33
 Nodes (6): public.audit_log_unified_falhas, public.colaboradores_pin_origem, public.fwd_to_audit_unified(), public.verificar_pin_quiosque(), public.colaboradores, public.profiles
 
-### Community 1018 - "20260831_storage_remediation.sql"
+### Community 1017 - "20260831_storage_remediation.sql"
 Cohesion: 0.29
 Nodes (3): public.storage_user_is_path_colaborador(), auth.users, public.colaboradores
 
-### Community 1019 - "tsconfig.tests.json"
+### Community 1018 - "tsconfig.tests.json"
 Cohesion: 0.29
 Nodes (6): compilerOptions, types, exclude, extends, include, ./tsconfig.json
 
-### Community 1020 - "RECONCILIACAO_FUNCIONALIDADES.md"
+### Community 1019 - "RECONCILIACAO_FUNCIONALIDADES.md"
 Cohesion: 0.33
 Nodes (5): Evidências verificadas nesta sessão (main `cca632bd`), Motivo, Não verificados (dependentes de banco vivo/prod), Pendências reais (fora do código), PRs citadas no CSV antigo — status real
 
-### Community 1021 - "graphify reference: query, path, explain"
+### Community 1020 - "graphify reference: query, path, explain"
 Cohesion: 0.33
 Nodes (5): For /graphify explain, For /graphify path, graphify reference: query, path, explain, Step 0 — Constrained query expansion (REQUIRED before traversal), Step 1 — Traversal
 
-### Community 1022 - "ECC for Codex CLI"
+### Community 1021 - "ECC for Codex CLI"
 Cohesion: 0.33
 Nodes (5): ECC for Codex CLI, MCP Baseline, Multi-Agent Support, Repo Skill, Workflow Files
 
-### Community 1023 - "Conformidade WCAG 2.1 AA"
+### Community 1022 - "Conformidade WCAG 2.1 AA"
 Cohesion: 0.33
 Nodes (5): ♿ ACCESSIBILITY.md - Guia de Acessibilidade, Conformidade WCAG 2.1 AA, Implementações, Princípios, Testes
 
-### Community 1024 - "ADR 0001: Stack Tecnológica"
+### Community 1023 - "ADR 0001: Stack Tecnológica"
 Cohesion: 0.33
 Nodes (5): ADR 0001: Stack Tecnológica, Consequências, Contexto, Decisão, Status
 
-### Community 1025 - "ADR 0002: Gerenciamento de Estado"
+### Community 1024 - "ADR 0002: Gerenciamento de Estado"
 Cohesion: 0.33
 Nodes (5): ADR 0002: Gerenciamento de Estado, Consequências, Contexto, Decisão, Status
 
-### Community 1026 - "ADR 0003: Autenticação"
+### Community 1025 - "ADR 0003: Autenticação"
 Cohesion: 0.33
 Nodes (5): ADR 0003: Autenticação, Consequências, Contexto, Decisão, Status
 
-### Community 1027 - "ADR 0004: Estratégia de Testes"
+### Community 1026 - "ADR 0004: Estratégia de Testes"
 Cohesion: 0.33
 Nodes (5): ADR 0004: Estratégia de Testes, Consequências, Contexto, Decisão, Status
 
-### Community 1028 - "ADR 001: Stack Tecnológica"
+### Community 1027 - "ADR 001: Stack Tecnológica"
 Cohesion: 0.33
 Nodes (5): ADR 001: Stack Tecnológica, Consequências, Contexto, Decisão, Status
 
-### Community 1029 - "ADR 002: Gerenciamento de Estado"
+### Community 1028 - "ADR 002: Gerenciamento de Estado"
 Cohesion: 0.33
 Nodes (5): ADR 002: Gerenciamento de Estado, Consequências, Contexto, Decisão, Status
 
-### Community 1030 - "ADR 003: Autenticação"
+### Community 1029 - "ADR 003: Autenticação"
 Cohesion: 0.33
 Nodes (5): ADR 003: Autenticação, Consequências, Contexto, Decisão, Status
 
-### Community 1031 - "ADR 004: Estratégia de Testes"
+### Community 1030 - "ADR 004: Estratégia de Testes"
 Cohesion: 0.33
 Nodes (5): ADR 004: Estratégia de Testes, Consequências, Contexto, Decisão, Status
 
-### Community 1032 - "Política de arredondamento de dinheiro"
+### Community 1031 - "Política de arredondamento de dinheiro"
 Cohesion: 0.33
 Nodes (5): A regra, Armadilhas, Onde ficam as funções, Política de arredondamento de dinheiro, Quem trunca e quem arredonda
 
-### Community 1033 - "Insumo do banco canônico — tabelas de log sem retenção (etapa 235)"
+### Community 1032 - "Insumo do banco canônico — tabelas de log sem retenção (etapa 235)"
 Cohesion: 0.33
 Nodes (5): Achado que corrige o plano, Insumo do banco canônico — tabelas de log sem retenção (etapa 235), Lista curta para a etapa 236 (maior risco primeiro), Tabelas medidas, Totais
 
-### Community 1034 - "Grafo de conhecimento do código (graphify)"
+### Community 1033 - "Grafo de conhecimento do código (graphify)"
 Cohesion: 0.33
 Nodes (5): Comandos e notas operacionais, Frescura do grafo, Grafo de conhecimento do código (graphify), Regras, Sessão na nuvem (Claude Code remoto)
 
-### Community 1035 - "[16.0.0] - 2025-01-11"
+### Community 1034 - "[16.0.0] - 2025-01-11"
 Cohesion: 0.33
 Nodes (5): [16.0.0] - 2025-01-11, Added, Changelog V16, Improved, Migration Guide
 
-### Community 1036 - "Guia de Deploy"
+### Community 1035 - "Guia de Deploy"
 Cohesion: 0.33
 Nodes (5): Build, Docker, Guia de Deploy, Requisitos, Variáveis de Ambiente
 
-### Community 1037 - "Deploy"
+### Community 1036 - "Deploy"
 Cohesion: 0.33
 Nodes (5): Build, Deploy, Docker, Nginx, Variáveis de Ambiente
 
-### Community 1038 - "🔴 SPRINT 1: CRÍTICOS - STUBS DE INDEX (87 itens)"
+### Community 1037 - "🔴 SPRINT 1: CRÍTICOS - STUBS DE INDEX (87 itens)"
 Cohesion: 0.33
 Nodes (6): 1.1 Stubs de Components Index (33 itens) - 33h, 1.2 Stubs de Core Index (18 itens) - 18h, 1.3 Stubs de Features Index (18 itens) - 18h, 1.4 Stubs de Modules/Outros (18 itens) - 18h, Descrição, 🔴 SPRINT 1: CRÍTICOS - STUBS DE INDEX (87 itens)
 
-### Community 1039 - "🔵 SPRINT 4: BAIXA PRIORIDADE - MELHORIAS ADICIONAIS (20 itens)"
+### Community 1038 - "🔵 SPRINT 4: BAIXA PRIORIDADE - MELHORIAS ADICIONAIS (20 itens)"
 Cohesion: 0.33
 Nodes (6): 4.1 Schemas Pequenos (1 item) - 2h, 4.2 Contexts Pequenos (1 item) - 2h, 4.3 E2E Tests Pequenos (3 itens) - 6h, 4.4 Pages Pequenas (1 item) - 2h, 4.5 Integrations Pequenas (1 item) - 2h, 🔵 SPRINT 4: BAIXA PRIORIDADE - MELHORIAS ADICIONAIS (20 itens)
 
-### Community 1040 - "📈 CRONOGRAMA DE EXECUÇÃO"
+### Community 1039 - "📈 CRONOGRAMA DE EXECUÇÃO"
 Cohesion: 0.33
 Nodes (6): 📈 CRONOGRAMA DE EXECUÇÃO, Fase 1: Críticos (87 itens) - Semana 1-2, Fase 2: Testes (407 itens) - Semana 3-8, Fase 3: Expansão (18 itens) - Semana 9, Fase 4: Melhorias (7 itens) - Semana 10, Fase 5: Extras (13 itens) - Semana 11
 
-### Community 1041 - "📋 CRONOGRAMA DE IMPLEMENTAÇÃO"
+### Community 1040 - "📋 CRONOGRAMA DE IMPLEMENTAÇÃO"
 Cohesion: 0.33
 Nodes (6): 📋 CRONOGRAMA DE IMPLEMENTAÇÃO, Sprint 1-2: Testes de Componentes (Semanas 1-4), Sprint 3: Hooks e Services (Semanas 5-6), Sprint 4: Configs e Docs (Semanas 7-8), Sprint 5-6: Integrações e Performance (Semanas 9-12), Sprint 7-8: Segurança e DevOps (Semanas 13-16)
 
-### Community 1042 - "📋 SPRINT 5: TESTES E DOCUMENTAÇÃO (250 itens) - 500h"
+### Community 1041 - "📋 SPRINT 5: TESTES E DOCUMENTAÇÃO (250 itens) - 500h"
 Cohesion: 0.33
 Nodes (6): 5.1 Testes Unitários Services (79 itens) - 158h, 5.2 Testes Unitários Hooks (77 itens) - 154h, 5.3 Testes Unitários Utils (20 itens) - 40h, 5.4 Testes E2E Completos (40 itens) - 80h, 5.5 Documentação Técnica (34 itens) - 68h, 📋 SPRINT 5: TESTES E DOCUMENTAÇÃO (250 itens) - 500h
 
-### Community 1043 - "🔴 SPRINT 1: CRÍTICOS - ARQUIVOS VAZIOS (100 itens)"
+### Community 1042 - "🔴 SPRINT 1: CRÍTICOS - ARQUIVOS VAZIOS (100 itens)"
 Cohesion: 0.33
 Nodes (6): 1.1 Pages Vazias (30 itens) - 120h, 1.2 Components Vazios na Raiz (35 itens) - 140h, 1.3 Integrações Vazias (18 itens) - 72h, 1.4 Constants Vazios (14 itens) - 28h, 1.5 Calendar Components Vazios (3 itens) - 12h, 🔴 SPRINT 1: CRÍTICOS - ARQUIVOS VAZIOS (100 itens)
 
-### Community 1044 - "🟠 SPRINT 2: ALTA PRIORIDADE - STUBS (370 itens)"
+### Community 1043 - "🟠 SPRINT 2: ALTA PRIORIDADE - STUBS (370 itens)"
 Cohesion: 0.33
 Nodes (6): 2.1 Testes de Components (280 itens) - 560h, 2.2 Index Files de Components (40 itens) - 40h, 2.3 Hooks Incompletos (18 itens) - 36h, 2.4 Services Incompletos (4 itens) - 16h, 2.5 Stories Incompletos (91 itens) - 182h, 🟠 SPRINT 2: ALTA PRIORIDADE - STUBS (370 itens)
 
-### Community 1045 - "🛠️ ORDEM DE EXECUÇÃO RECOMENDADA"
+### Community 1044 - "🛠️ ORDEM DE EXECUÇÃO RECOMENDADA"
 Cohesion: 0.33
 Nodes (6): Fase 1: Estabilização (Sprint 1), Fase 2: Expansão (Sprint 2), Fase 3: Refinamento (Sprint 3), Fase 4: Qualidade (Sprint 4), Fase 5: Inovação (Sprint 5), 🛠️ ORDEM DE EXECUÇÃO RECOMENDADA
 
-### Community 1046 - "SEÇÃO 3: INTEGRIDADE DE DADOS E LÓGICA DE NEGÓCIOS"
+### Community 1045 - "SEÇÃO 3: INTEGRIDADE DE DADOS E LÓGICA DE NEGÓCIOS"
 Cohesion: 0.33
 Nodes (6): 3.1 Criptografia e Assinaturas Falsas (CRITICAL), 3.2 eSocial - Modo Simulação em Produção (CRITICAL), 3.3 Cálculos Financeiros Incorretos, 3.4 Race Conditions (TOCTOU), 3.5 nome_completo - Referência a Coluna Inexistente, SEÇÃO 3: INTEGRIDADE DE DADOS E LÓGICA DE NEGÓCIOS
 
-### Community 1047 - "50 ETAPAS DE EXECUÇÃO (Plano Detalhado)"
+### Community 1046 - "50 ETAPAS DE EXECUÇÃO (Plano Detalhado)"
 Cohesion: 0.33
 Nodes (6): 50 ETAPAS DE EXECUÇÃO (Plano Detalhado), FASE 2: TENANT ISOLATION (Etapas 16-25), FASE 3: INTEGRIDADE FINANCEIRA (Etapas 26-35), FASE 4: LGPD E COMPLIANCE (Etapas 36-42), FASE 5: DATA INTEGRITY (Etapas 43-47), FASE 6: PERFORMANCE E POLISH (Etapas 48-50)
 
-### Community 1048 - "Simulação de Cenários — Evidência Quantitativa Pré-Correção"
+### Community 1047 - "Simulação de Cenários — Evidência Quantitativa Pré-Correção"
 Cohesion: 0.33
 Nodes (5): 1. Rescisão — 13º proporcional e férias proporcionais (K2/K3), 2. Folha — IRRF (K1), Conclusão, Simulação de Cenários — Evidência Quantitativa Pré-Correção, Verificação pós-correção (task 7 — K1-K5, H(K)4)
 
-### Community 1049 - "index"
+### Community 1048 - "index"
 Cohesion: 0.33
 Nodes (6): 14. Performance — 5/10, 10 subetapas, Checkpoints, E51-042 — Reduzir o bundle e concluir divisão por rota, index(), manualChunks()
 
-### Community 1050 - "Folha de pagamento"
+### Community 1049 - "Folha de pagamento"
 Cohesion: 0.33
 Nodes (5): Folha de pagamento, Implementados (confirmados, só para registro), Implementados parcialmente, Não implementados, Não verificáveis neste ambiente
 
-### Community 1051 - "Segurança, RBAC, LGPD e auditoria"
+### Community 1050 - "Segurança, RBAC, LGPD e auditoria"
 Cohesion: 0.33
 Nodes (5): Implementados (confirmados, só para registro), Implementados parcialmente, Não implementados, Não verificáveis neste ambiente, Segurança, RBAC, LGPD e auditoria
 
-### Community 1052 - "Ponto e jornada"
+### Community 1051 - "Ponto e jornada"
 Cohesion: 0.33
 Nodes (5): Implementados (confirmados, só para registro), Implementados parcialmente, Não implementados, Não verificáveis neste ambiente, Ponto e jornada
 
-### Community 1053 - "Benefícios, descontos e consignado"
+### Community 1052 - "Benefícios, descontos e consignado"
 Cohesion: 0.33
 Nodes (5): Benefícios, descontos e consignado, Implementados (confirmados, só para registro), Implementados parcialmente, Não implementados, Não verificáveis neste ambiente
 
-### Community 1054 - "Admissão e onboarding"
+### Community 1053 - "Admissão e onboarding"
 Cohesion: 0.33
 Nodes (5): Admissão e onboarding, Implementados (confirmados, só para registro), Implementados parcialmente, Não implementados, Não verificáveis neste ambiente
 
-### Community 1055 - "Colaboradores, cadastros e organização"
+### Community 1054 - "Colaboradores, cadastros e organização"
 Cohesion: 0.33
 Nodes (5): Colaboradores, cadastros e organização, Implementados (confirmados, só para registro), Implementados parcialmente, Não implementados, Não verificáveis neste ambiente
 
-### Community 1056 - "Documentos, contratos e assinatura"
+### Community 1055 - "Documentos, contratos e assinatura"
 Cohesion: 0.33
 Nodes (5): Documentos, contratos e assinatura, Implementados (confirmados, só para registro), Implementados parcialmente, Não implementados, Não verificáveis neste ambiente
 
-### Community 1057 - "SST e saúde ocupacional"
+### Community 1056 - "SST e saúde ocupacional"
 Cohesion: 0.33
 Nodes (5): Implementados (confirmados, só para registro), Implementados parcialmente, Não implementados, Não verificáveis neste ambiente, SST e saúde ocupacional
 
-### Community 1058 - "Edge functions e backend"
+### Community 1057 - "Edge functions e backend"
 Cohesion: 0.33
 Nodes (5): Edge functions e backend, Implementados (confirmados, só para registro), Implementados parcialmente, Não implementados, Não verificáveis neste ambiente
 
-### Community 1059 - "Avaliação, Nine Box e feedback"
+### Community 1058 - "Avaliação, Nine Box e feedback"
 Cohesion: 0.33
 Nodes (5): Avaliação, Nine Box e feedback, Implementados (confirmados, só para registro), Implementados parcialmente, Não implementados, Não verificáveis neste ambiente
 
-### Community 1060 - "Treinamentos"
+### Community 1059 - "Treinamentos"
 Cohesion: 0.33
 Nodes (5): Implementados (confirmados, só para registro), Implementados parcialmente, Não implementados, Não verificáveis neste ambiente, Treinamentos
 
-### Community 1061 - "Testes e qualidade"
+### Community 1060 - "Testes e qualidade"
 Cohesion: 0.33
 Nodes (5): Implementados (confirmados, só para registro), Implementados parcialmente, Não implementados, Não verificáveis neste ambiente, Testes e qualidade
 
-### Community 1062 - "UI, UX, design system e PWA"
+### Community 1061 - "UI, UX, design system e PWA"
 Cohesion: 0.33
 Nodes (5): Implementados (confirmados, só para registro), Implementados parcialmente, Não implementados, Não verificáveis neste ambiente, UI, UX, design system e PWA
 
-### Community 1063 - "Outros"
+### Community 1062 - "Outros"
 Cohesion: 0.33
 Nodes (5): Implementados (confirmados, só para registro), Implementados parcialmente, Não implementados, Não verificáveis neste ambiente, Outros
 
-### Community 1064 - "sql-preservado/20260820000000_p0_fix_auditoria_rpc.sql"
+### Community 1063 - "sql-preservado/20260820000000_p0_fix_auditoria_rpc.sql"
 Cohesion: 0.33
 Nodes (3): public.audit_log, auth.users, public.empresas
 
-### Community 1065 - "sql-preservado/FIX_APLICAR_REGISTRAR_AUDITORIA.sql"
+### Community 1064 - "sql-preservado/FIX_APLICAR_REGISTRAR_AUDITORIA.sql"
 Cohesion: 0.33
 Nodes (3): public.audit_log, auth.users, public.empresas
 
-### Community 1066 - "Cutover 10/10 — Certificado de conclusão"
+### Community 1065 - "Cutover 10/10 — Certificado de conclusão"
 Cohesion: 0.33
 Nodes (5): Cutover 10/10 — Certificado de conclusão, Estado das etapas, Métricas finais, O que falta para o selo ficar verde do lado do usuário, Rollback
 
-### Community 1067 - "Guia de Deploy"
+### Community 1066 - "Guia de Deploy"
 Cohesion: 0.33
 Nodes (5): Build, Docker, Guia de Deploy, Requisitos, Variáveis de Ambiente
 
-### Community 1068 - "Deploy"
+### Community 1067 - "Deploy"
 Cohesion: 0.33
 Nodes (5): Build, Deploy, Docker, Nginx, Variáveis de Ambiente
 
-### Community 1069 - "Guia de Desenvolvimento"
+### Community 1068 - "Guia de Desenvolvimento"
 Cohesion: 0.33
 Nodes (5): Convenções, Estrutura de Pastas, Guia de Desenvolvimento, Scripts, Setup
 
-### Community 1070 - "Variáveis de Ambiente"
+### Community 1069 - "Variáveis de Ambiente"
 Cohesion: 0.33
 Nodes (5): 🔑 ENVIRONMENT.md, Obrigatórias, Opcionais, Produção, Variáveis de Ambiente
 
-### Community 1071 - "Cálculos"
+### Community 1070 - "Cálculos"
 Cohesion: 0.33
 Nodes (5): Cálculos, Dedução Dependente, Folha de Pagamento, INSS 2024, IRRF 2024
 
-### Community 1072 - "RIPD — Relatório de Impacto à Proteção de Dados (LGPD arts. 5º, X e 38)"
+### Community 1071 - "RIPD — Relatório de Impacto à Proteção de Dados (LGPD arts. 5º, X e 38)"
 Cohesion: 0.33
 Nodes (5): 1. Necessidade e proporcionalidade, 2. Riscos identificados e medidas, 3. Consulta e revisão, 4. Conclusão, RIPD — Relatório de Impacto à Proteção de Dados (LGPD arts. 5º, X e 38)
 
-### Community 1073 - "RoPA — Registro de Atividades de Tratamento (LGPD art. 37)"
+### Community 1072 - "RoPA — Registro de Atividades de Tratamento (LGPD art. 37)"
 Cohesion: 0.33
 Nodes (5): Atividades de tratamento, Medidas técnicas (resumo), Operadores/suboperadores, RoPA — Registro de Atividades de Tratamento (LGPD art. 37), Transferências internacionais
 
-### Community 1074 - "v1.x para v2.x"
+### Community 1073 - "v1.x para v2.x"
 Cohesion: 0.33
 Nodes (5): Breaking Changes, 🔄 MIGRATION.md - Guia de Migração, Passos, Rollback, v1.x para v2.x
 
-### Community 1075 - "Pendencias — Estado Verificado (backlog executável)"
+### Community 1074 - "Pendencias — Estado Verificado (backlog executável)"
 Cohesion: 0.33
 Nodes (5): FEITO nesta rodada, Itens verificados como OK (não são mais pendentes), Pendencias — Estado Verificado (backlog executável), PENDENTE (próximas rodadas), Resumo
 
-### Community 1076 - "Security"
+### Community 1075 - "Security"
 Cohesion: 0.33
 Nodes (5): Authentication, Authorization, Best Practices, Data Protection, Security
 
-### Community 1077 - "Convenções de Código"
+### Community 1076 - "Convenções de Código"
 Cohesion: 0.33
 Nodes (5): Convenções de Código, CSS (Tailwind), React, 🎨 STYLE_GUIDE.md - Guia de Estilo, TypeScript
 
-### Community 1078 - "Testing"
+### Community 1077 - "Testing"
 Cohesion: 0.33
 Nodes (5): Coverage, E2E Tests, Mocking, Testing, Unit Tests
 
-### Community 1079 - "public.agendar_dreno_fila_notificacoes"
+### Community 1078 - "public.agendar_dreno_fila_notificacoes"
 Cohesion: 0.33
 Nodes (5): pg_catalog.pg_namespace, pg_catalog.pg_proc, public.agendar_dreno_fila_notificacoes(), cron.job, vault.decrypted_secrets
 
-### Community 1080 - "20261126140000_documentos_admissao_substituicao.sql"
+### Community 1079 - "20261126140000_documentos_admissao_substituicao.sql"
 Cohesion: 0.33
 Nodes (4): public.documentos_admissao_marcar_anteriores, idx_documentos_admissao_vigentes, public.documentos_admissao, trg_documentos_admissao_marcar_anteriores
 
-### Community 1081 - "20260728172754_24c29f77-4e55-46a6-be26-75b319a2aacd.sql"
+### Community 1080 - "20260728172754_24c29f77-4e55-46a6-be26-75b319a2aacd.sql"
 Cohesion: 0.33
 Nodes (4): public.fn_documentos_afastamento_validacao, idx_documentos_afastamento_afastamento, public.documentos_afastamento, trg_documentos_afastamento_validacao
 
-### Community 1082 - "20261119150000_onboarding_auditoria_grava_trilha.sql"
+### Community 1081 - "20261119150000_onboarding_auditoria_grava_trilha.sql"
 Cohesion: 0.40
 Nodes (5): public.onboarding_log_audit_change, audit_onboarding_colaborador, audit_onboarding_tarefas, public.onboarding_log_audit_change(), auth.users
 
-### Community 1083 - "autofix — correção automática sem IA"
+### Community 1082 - "autofix — correção automática sem IA"
 Cohesion: 0.33
 Nodes (5): autofix — correção automática sem IA, Fora do escopo (de propósito), Garantias, O que faz, regras/ — gaps de regras de negócio sem IA
 
-### Community 1084 - "capacitor-build.sh"
+### Community 1083 - "capacitor-build.sh"
 Cohesion: 0.53
 Nodes (4): err(), info(), log(), capacitor-build.sh script
 
-### Community 1085 - "verify_bridge_write_guard.cjs"
+### Community 1084 - "verify_bridge_write_guard.cjs"
 Cohesion: 0.33
 Nodes (4): bridgeSrc, cases, failures, OPS_NAO_EQ
 
-### Community 1086 - "sync — repositório local sempre igual ao GitHub (sem humano, sem IA)"
+### Community 1085 - "sync — repositório local sempre igual ao GitHub (sem humano, sem IA)"
 Cohesion: 0.33
 Nodes (5): autocommit-local.sh — o trabalho local sempre no GitHub, numa branch visível, Nada se perde, sync-github.sh, sync — repositório local sempre igual ao GitHub (sem humano, sem IA), Vários repositórios: `run-all.sh` + `repos.conf`
 
-### Community 1087 - "run-all.sh"
+### Community 1086 - "run-all.sh"
 Cohesion: 0.47
 Nodes (5): GIT_CONFIG_COUNT, PATH, resultado(), run-all.sh script, trim()
 
-### Community 1088 - "migrations-p0-bridge-membership.sh"
+### Community 1087 - "migrations-p0-bridge-membership.sh"
 Cohesion: 0.67
 Nodes (4): expect_failure(), run_as_authenticated(), run_psql(), migrations-p0-bridge-membership.sh script
 
-### Community 1089 - "migrations-p0-holerite-espelho.sh"
+### Community 1088 - "migrations-p0-holerite-espelho.sh"
 Cohesion: 0.60
 Nodes (4): expect_eq(), q(), run_psql(), migrations-p0-holerite-espelho.sh script
 
-### Community 1090 - "migrations-p0-payroll-upsert.sh"
+### Community 1089 - "migrations-p0-payroll-upsert.sh"
 Cohesion: 0.53
 Nodes (4): expect_failure(), run_psql(), run_psql_db(), migrations-p0-payroll-upsert.sh script
 
-### Community 1091 - "_tmp-validar-interacao-auditoria.mjs"
+### Community 1090 - "_tmp-validar-interacao-auditoria.mjs"
 Cohesion: 0.33
 Nodes (4): erros, ordem, primeiroGrupo, textoTipo
 
-### Community 1092 - "_tmp-validar-pagamentos-tab.mjs"
+### Community 1091 - "_tmp-validar-pagamentos-tab.mjs"
 Cohesion: 0.40
 Nodes (3): portaAtiva(), resultados, servidorPronto()
 
-### Community 1094 - "GuiasTable.tsx"
-Cohesion: 0.40
-Nodes (5): formatCurrency(), GuiasTable(), GuiasTableProps, GuiaTabela, statusColors
-
-### Community 1095 - "DesenvolvimentoResumoTab.test.tsx"
+### Community 1093 - "DesenvolvimentoResumoTab.test.tsx"
 Cohesion: 0.33
 Nodes (4): CompetenciasResult, MetasResult, mocks, OnboardingResult
 
-### Community 1096 - "masked-input.tsx"
+### Community 1094 - "masked-input.tsx"
 Cohesion: 0.40
 Nodes (5): MaskedInput, MaskedInputProps, masks, MaskType, placeholders
 
-### Community 1097 - ".then"
+### Community 1095 - ".then"
 Cohesion: 0.47
 Nodes (3): setupDeleteChain(), setupListChain(), chain
 
-### Community 1098 - "setupDeleteChain"
+### Community 1096 - "setupDeleteChain"
 Cohesion: 0.47
 Nodes (3): setupDeleteChain(), setupListChain(), chain
 
-### Community 1099 - "setupDeleteChain"
+### Community 1097 - "setupDeleteChain"
 Cohesion: 0.47
 Nodes (3): setupDeleteChain(), setupListChain(), chain
 
-### Community 1100 - "migration.test.ts"
+### Community 1098 - "migration.test.ts"
 Cohesion: 0.33
 Nodes (5): AUTOQUEUE, CAMINHO, RATE_LIMIT_DUAL, SEM_COMENTARIOS, SQL
 
-### Community 1101 - "db.ts"
+### Community 1099 - "db.ts"
 Cohesion: 0.33
 Nodes (5): Insert, Row, TableName, UnknownRecord, Update
 
-### Community 1102 - ""auth"."refresh_tokens""
+### Community 1100 - ""auth"."refresh_tokens""
 Cohesion: 0.33
 Nodes (6): "auth"."refresh_tokens", refresh_tokens_instance_id_idx, refresh_tokens_instance_id_user_id_idx, refresh_tokens_parent_idx, refresh_tokens_session_id_revoked_idx, refresh_tokens_updated_at_idx
 
-### Community 1103 - ""public"."webhook_logs""
+### Community 1101 - ""public"."webhook_logs""
 Cohesion: 0.33
 Nodes (6): idx_webhook_logs_webhook_id, idx_webhooks_empresa_id, "public"."webhook_logs", "public"."webhooks", webhook_logs_event_id_unique, webhook_logs_status_created_idx
 
-### Community 1104 - "post_restore_auth.sql"
+### Community 1102 - "post_restore_auth.sql"
 Cohesion: 0.53
 Nodes (5): idx_users_created_at_desc, idx_users_email, idx_users_last_sign_in_at_desc, idx_users_name, auth.users
 
-### Community 1105 - "Baseline do banco vivo — 24/09/2026 (E50-09)"
+### Community 1103 - "Baseline do banco vivo — 24/09/2026 (E50-09)"
 Cohesion: 0.33
 Nodes (5): Baseline do banco vivo — 24/09/2026 (E50-09), Como usar, O que está aqui, O que NÃO está aqui (limitação da ferramenta, não omissão deliberada), Revisão de PII antes de commit (risco do E50-09)
 
-### Community 1106 - "supabase/FIX_APLICAR_REGISTRAR_AUDITORIA.sql"
+### Community 1104 - "supabase/FIX_APLICAR_REGISTRAR_AUDITORIA.sql"
 Cohesion: 0.33
 Nodes (3): public.audit_log, auth.users, public.empresas
 
-### Community 1107 - "logger.ts"
+### Community 1105 - "logger.ts"
 Cohesion: 0.47
 Nodes (5): emit(), LEVEL_RANK, log, LogLevel, shouldLog()
 
-### Community 1109 - "public.entity_versions"
+### Community 1107 - "public.entity_versions"
 Cohesion: 0.47
 Nodes (5): idx_versions_date, idx_versions_entity, public.entity_versions, auth, auth.users
 
-### Community 1110 - "public.notificacoes"
+### Community 1108 - "public.notificacoes"
 Cohesion: 0.53
 Nodes (5): idx_notificacoes_created_at, idx_notificacoes_lida, idx_notificacoes_tipo, public.notificacoes, auth.users
 
-### Community 1111 - "20251220135614_b391397c-d9fc-4e94-a157-0af1e99284a9.sql"
+### Community 1109 - "20251220135614_b391397c-d9fc-4e94-a157-0af1e99284a9.sql"
 Cohesion: 0.40
 Nodes (5): public.log_envio_relatorios, public.relatorios_agendados, auth.users, public.update_updated_at_column, update_relatorios_agendados_updated_at
 
-### Community 1112 - "public.documento_templates"
+### Community 1110 - "public.documento_templates"
 Cohesion: 0.33
 Nodes (5): public.documento_templates, auth.users, public.empresas, public.update_updated_at_column, update_documento_templates_updated_at
 
-### Community 1113 - "public.recibos_rescisao"
+### Community 1111 - "public.recibos_rescisao"
 Cohesion: 0.47
 Nodes (5): idx_recibos_rescisao_colaborador, idx_recibos_rescisao_empresa, public.recibos_rescisao, public.colaboradores, public.empresas
 
-### Community 1114 - "public.guias_inss"
+### Community 1112 - "public.guias_inss"
 Cohesion: 0.47
 Nodes (5): idx_guias_inss_colaborador, idx_guias_inss_empresa, public.guias_inss, public.colaboradores, public.empresas
 
-### Community 1115 - "public.guias_fgts"
+### Community 1113 - "public.guias_fgts"
 Cohesion: 0.47
 Nodes (5): idx_guias_fgts_colaborador, idx_guias_fgts_empresa, public.guias_fgts, public.colaboradores, public.empresas
 
-### Community 1116 - "public.darfs"
+### Community 1114 - "public.darfs"
 Cohesion: 0.47
 Nodes (5): idx_darfs_colaborador, idx_darfs_empresa, public.darfs, public.colaboradores, public.empresas
 
-### Community 1117 - "public.grrf"
+### Community 1115 - "public.grrf"
 Cohesion: 0.47
 Nodes (5): idx_grrf_colaborador, idx_grrf_empresa, public.grrf, public.colaboradores, public.empresas
 
-### Community 1118 - "public.trct"
+### Community 1116 - "public.trct"
 Cohesion: 0.47
 Nodes (5): idx_trct_colaborador, idx_trct_empresa, public.trct, public.colaboradores, public.empresas
 
-### Community 1119 - "public.homologacoes"
+### Community 1117 - "public.homologacoes"
 Cohesion: 0.47
 Nodes (5): idx_homologacoes_colaborador, idx_homologacoes_empresa, public.homologacoes, public.colaboradores, public.empresas
 
-### Community 1120 - "public.exames_medicos"
+### Community 1118 - "public.exames_medicos"
 Cohesion: 0.47
 Nodes (5): idx_exames_medicos_colaborador, idx_exames_medicos_empresa, public.exames_medicos, public.colaboradores, public.empresas
 
-### Community 1121 - "public.asos"
+### Community 1119 - "public.asos"
 Cohesion: 0.47
 Nodes (5): idx_asos_colaborador, idx_asos_empresa, public.asos, public.colaboradores, public.empresas
 
-### Community 1122 - "public.epis"
+### Community 1120 - "public.epis"
 Cohesion: 0.47
 Nodes (5): idx_epis_colaborador, idx_epis_empresa, public.epis, public.colaboradores, public.empresas
 
-### Community 1123 - "public.cas"
+### Community 1121 - "public.cas"
 Cohesion: 0.47
 Nodes (5): idx_cas_colaborador, idx_cas_empresa, public.cas, public.colaboradores, public.empresas
 
-### Community 1124 - "public.treinamentos"
+### Community 1122 - "public.treinamentos"
 Cohesion: 0.47
 Nodes (5): idx_treinamentos_colaborador, idx_treinamentos_empresa, public.treinamentos, public.colaboradores, public.empresas
 
-### Community 1125 - "public.avaliacoes"
+### Community 1123 - "public.avaliacoes"
 Cohesion: 0.47
 Nodes (5): idx_avaliacoes_colaborador, idx_avaliacoes_empresa, public.avaliacoes, public.colaboradores, public.empresas
 
-### Community 1126 - "20251231130956_c0ee8089-6e25-426b-90aa-57132bd2880d.sql"
+### Community 1124 - "20251231130956_c0ee8089-6e25-426b-90aa-57132bd2880d.sql"
 Cohesion: 0.53
 Nodes (5): public.geo_allowed_countries, public.geo_blocked_attempts, public.geo_blocking_config, public.is_country_allowed(), auth.users
 
-### Community 1127 - "20260306005653_2892b365-46e2-4efa-af63-a97bc84bd942.sql"
+### Community 1125 - "20260306005653_2892b365-46e2-4efa-af63-a97bc84bd942.sql"
 Cohesion: 0.60
 Nodes (5): public.beneficiarios_seguro, public.seguros_colaboradores, public.sinistros_seguro, public.colaboradores, public.seguros_vida
 
-### Community 1128 - "public.provisoes_mensais"
+### Community 1126 - "public.provisoes_mensais"
 Cohesion: 0.33
 Nodes (5): public.provisoes_mensais, public.colaboradores, public.empresas, public.update_updated_at_column, update_provisoes_mensais_updated_at
 
-### Community 1129 - "public.provisoes_mensais"
+### Community 1127 - "public.provisoes_mensais"
 Cohesion: 0.47
 Nodes (5): idx_provisoes_colaborador, idx_provisoes_empresa_competencia, public.provisoes_mensais, public.colaboradores, public.empresas
 
-### Community 1130 - "20260509114144_20cebfeb-515c-468f-a265-09459fb92b56.sql"
+### Community 1128 - "20260509114144_20cebfeb-515c-468f-a265-09459fb92b56.sql"
 Cohesion: 0.33
 Nodes (4): public.configuracoes_ponto, public.empresas, public.gerar_hash_ponto, tr_gerar_hash_ponto
 
-### Community 1131 - "public.get_personnel_cost_projection"
+### Community 1129 - "public.get_personnel_cost_projection"
 Cohesion: 0.33
 Nodes (5): public.get_personnel_cost_projection(), public.personnel_budget, public.empresas, public.folhas_pagamento, public.provisoes_mensais
 
-### Community 1132 - "20260509173546_411fcf1e-69c1-4ac2-9387-383ecdff070d.sql"
+### Community 1130 - "20260509173546_411fcf1e-69c1-4ac2-9387-383ecdff070d.sql"
 Cohesion: 0.53
 Nodes (5): idx_audit_log_created_at, idx_audit_log_registro_id, idx_audit_log_tabela, idx_audit_log_user_id, public.audit_log
 
-### Community 1133 - "20260509181501_4a2d0f1d-ae8b-44db-a4cf-1979dd0f353a.sql"
+### Community 1131 - "20260509181501_4a2d0f1d-ae8b-44db-a4cf-1979dd0f353a.sql"
 Cohesion: 0.40
 Nodes (4): public.audit_log, public.pendencias, auth.users, public.empresas
 
-### Community 1134 - "20260512193955_63dfb121-d9ca-43ad-a3ce-cce675439e1c.sql"
+### Community 1132 - "20260512193955_63dfb121-d9ca-43ad-a3ce-cce675439e1c.sql"
 Cohesion: 0.40
 Nodes (5): idx_folha_itens_colaborador_id, idx_folha_itens_folha_id, idx_folhas_pagamento_competencia, public.folha_itens, public.folhas_pagamento
 
-### Community 1135 - "20260513140223_4bde874a-1609-4dfc-92ec-3e06c832a453.sql"
+### Community 1133 - "20260513140223_4bde874a-1609-4dfc-92ec-3e06c832a453.sql"
 Cohesion: 0.47
 Nodes (4): public.increment_version, tr_increment_version_colab, tr_increment_version_folhas, tr_increment_version_ponto
 
-### Community 1136 - "20260513174904_5447841d-ebcd-4bb7-b014-b0075bd77040.sql"
+### Community 1134 - "20260513174904_5447841d-ebcd-4bb7-b014-b0075bd77040.sql"
 Cohesion: 0.33
 Nodes (5): public.automacao_logs, public.fn_processar_workflow_admissao(), public.fn_processar_workflow_admissao, public.user_roles, trg_workflow_admissao
 
-### Community 1137 - "20260513190653_f4602dd4-edce-4d5c-a3c7-69b94e5c9fc7.sql"
+### Community 1135 - "20260513190653_f4602dd4-edce-4d5c-a3c7-69b94e5c9fc7.sql"
 Cohesion: 0.33
 Nodes (4): public.esocial_transmissao_logs, public.esocial_eventos, public.log_esocial_transmission, tr_audit_esocial_transmission
 
-### Community 1138 - "20260513191130_77a4a340-9ff8-49a4-aad0-30db56a2f52d.sql"
+### Community 1136 - "20260513191130_77a4a340-9ff8-49a4-aad0-30db56a2f52d.sql"
 Cohesion: 0.33
 Nodes (4): public.push_subscriptions, auth.users, public.fn_enqueue_notification, tr_notify_new_holerite
 
-### Community 1139 - "20260513192525_7d32938f-17f8-4fdb-9b91-e2eb68fafb62.sql"
+### Community 1137 - "20260513192525_7d32938f-17f8-4fdb-9b91-e2eb68fafb62.sql"
 Cohesion: 0.33
 Nodes (5): public.sst_incidentes, public.sst_programas, public.sst_riscos_ambientais, public.colaboradores, public.locais_trabalho
 
-### Community 1140 - "20260513194355_0d2a6875-c17c-4c7e-a7e8-cf5ab19aea46.sql"
+### Community 1138 - "20260513194355_0d2a6875-c17c-4c7e-a7e8-cf5ab19aea46.sql"
 Cohesion: 0.33
 Nodes (4): public.beneficio_utilizacao, public.beneficios_colaborador, public.validar_suspensao_beneficio_obrigatorio, trigger_protecao_beneficio_lei
 
-### Community 1141 - "20260515183113_fe3fb304-0b9d-4e29-8e09-b94e989c6c5f.sql"
+### Community 1139 - "20260515183113_fe3fb304-0b9d-4e29-8e09-b94e989c6c5f.sql"
 Cohesion: 0.40
 Nodes (5): public.vw_alertas_rh, public.vw_colaboradores_completo, public.vw_dashboard_time, public.colaboradores, public.notificacoes
 
-### Community 1142 - "20260522151430_eb53c433-084d-48f2-bd32-72cdcfdbf543.sql"
+### Community 1140 - "20260522151430_eb53c433-084d-48f2-bd32-72cdcfdbf543.sql"
 Cohesion: 0.33
 Nodes (4): public.vw_metricas_fila, public.check_processamento_timeout, public.fila_processamento, tr_monitor_timeout
 
-### Community 1143 - "20260717180202_adc46141-8b85-452b-9c05-a67e2a40c23f.sql"
+### Community 1141 - "20260717180202_adc46141-8b85-452b-9c05-a67e2a40c23f.sql"
 Cohesion: 0.60
 Nodes (5): public.associar_pis_colaborador_afdt(), public.criar_batida_da_divergencia_afdt(), public.resolver_divergencia_afdt(), public.afdt_divergencias, public.user_empresas
 
-### Community 1144 - "public.notificar_divergencias_afdt"
+### Community 1142 - "public.notificar_divergencias_afdt"
 Cohesion: 0.33
 Nodes (5): public.notificar_divergencias_afdt(), public.afdt_divergencias, public.afdt_importacoes, public.notificacoes, public.user_empresas
 
-### Community 1145 - "public.aej_geracoes"
+### Community 1143 - "public.aej_geracoes"
 Cohesion: 0.47
 Nodes (5): idx_aej_geracoes_empresa_periodo, public.aej_geracoes, auth.users, public.empresas, uq_aej_geracoes_hash
 
-### Community 1146 - "public.contrato_lembretes_pendentes"
+### Community 1144 - "public.contrato_lembretes_pendentes"
 Cohesion: 0.33
 Nodes (5): public.contrato_lembretes_pendentes(), public.contrato_assinatura_tokens, public.contratos_gerados, public.user_empresas, public.user_roles
 
-### Community 1147 - "20260729152613_6aa8737b-f56d-4327-b3fe-a5364b28ea97.sql"
+### Community 1145 - "20260729152613_6aa8737b-f56d-4327-b3fe-a5364b28ea97.sql"
 Cohesion: 0.40
 Nodes (3): public.pode_gerir_pessoas_para(), public.pode_gerir_rh_para(), public.user_empresas
 
-### Community 1148 - "migrations/20260820000000_p0_fix_auditoria_rpc.sql"
+### Community 1146 - "migrations/20260820000000_p0_fix_auditoria_rpc.sql"
 Cohesion: 0.33
 Nodes (3): public.audit_log, auth.users, public.empresas
 
-### Community 1149 - "20260911200000_p0_bridge_membership_authorization.sql"
+### Community 1147 - "20260911200000_p0_bridge_membership_authorization.sql"
 Cohesion: 0.40
 Nodes (3): public.get_my_user_empresas(), public.user_empresas, user_empresas_one_default_per_user
 
-### Community 1150 - "public.check_idempotency_anomalies"
+### Community 1148 - "public.check_idempotency_anomalies"
 Cohesion: 0.40
 Nodes (5): idx_idempotency_status, public.check_idempotency_anomalies(), public.idempotency_keys, public.security_alerts, public.v_idempotency_metrics
 
-### Community 1151 - "public.colaboradores_pin"
+### Community 1149 - "public.colaboradores_pin"
 Cohesion: 0.47
 Nodes (4): public.admin_definir_pin_quiosque(), public.colaboradores_pin, auth.users, public.colaboradores
 
-### Community 1152 - "public.get_empresa_admin_ids"
+### Community 1150 - "public.get_empresa_admin_ids"
 Cohesion: 0.33
 Nodes (5): idx_cnab_remessas_folha, public.get_empresa_admin_ids(), public.cnab_remessas, public.user_empresas, public.user_roles
 
-### Community 1153 - "public.editar_feedback_seguro"
+### Community 1151 - "public.editar_feedback_seguro"
 Cohesion: 0.33
 Nodes (5): public.editar_feedback_seguro(), public.ciclos_avaliacao, public.colaboradores, public.feedbacks_360, public.feedbacks_360_operacoes
 
-### Community 1154 - "public.finalizar_feedback"
+### Community 1152 - "public.finalizar_feedback"
 Cohesion: 0.40
 Nodes (5): public.finalizar_feedback(), public.pode_finalizar_feedback(), public.colaboradores, public.feedbacks_360, public.feedbacks_360_operacoes
 
-### Community 1156 - "public.notificar_ferias_pagamento_d5"
+### Community 1154 - "public.notificar_ferias_pagamento_d5"
 Cohesion: 0.33
 Nodes (5): public.notificar_ferias_pagamento_d5(), auth.users, public.user_empresas, public.user_roles, public.v_ferias_alerta_pagamento_d2
 
-### Community 1157 - "20261207120000_calendario_dias_e_horas_uteis.sql"
+### Community 1155 - "20261207120000_calendario_dias_e_horas_uteis.sql"
 Cohesion: 0.40
 Nodes (3): public.calendario_eh_dia_util(), public.calendario_feriados(), public.feriados
 
-### Community 1158 - "public.decidir_aprovacao_gestor"
+### Community 1156 - "public.decidir_aprovacao_gestor"
 Cohesion: 0.33
 Nodes (5): public.decidir_aprovacao_gestor(), public.sincronizar_consolidacao_avaliacao(), public.colaboradores, public.feedbacks_360, public.feedbacks_360_operacoes
 
-### Community 1159 - "🟢 FASE 4: INTEGRAÇÕES (38 itens)"
+### Community 1157 - "🟢 FASE 4: INTEGRAÇÕES (38 itens)"
 Cohesion: 0.40
 Nodes (5): 4.1 Integrações Bancárias (12 itens), 4.2 Integrações Contábeis (8 itens), 4.3 Integrações Ponto Eletrônico (10 itens), 4.4 Integrações Benefícios (8 itens), 🟢 FASE 4: INTEGRAÇÕES (38 itens)
 
-### Community 1160 - "📊 FASE 2: TESTES REAIS (2-4 semanas)"
+### Community 1158 - "📊 FASE 2: TESTES REAIS (2-4 semanas)"
 Cohesion: 0.40
 Nodes (5): 2.1 Reescrever Testes de Services [🔴 CRÍTICO], 2.2 Reescrever Testes de Hooks [🟠 ALTO], 2.3 Testes de Componentes [🟠 ALTO], 2.4 Testes E2E Reais [🟠 ALTO], 📊 FASE 2: TESTES REAIS (2-4 semanas)
 
-### Community 1161 - "🧱 FASE 3: COMPONENTES UI AVANÇADOS (2-3 semanas)"
+### Community 1159 - "🧱 FASE 3: COMPONENTES UI AVANÇADOS (2-3 semanas)"
 Cohesion: 0.40
 Nodes (5): 3.1 DataGrid Completo [🟠 ALTO], 3.2 Kanban Board [🟡 MÉDIO], 3.3 Timeline/Gantt [🟡 MÉDIO], 3.4 Demais Componentes UI [🟡 MÉDIO], 🧱 FASE 3: COMPONENTES UI AVANÇADOS (2-3 semanas)
 
-### Community 1162 - "🤖 FASE 4: MÓDULOS DE IA REAIS (3-4 semanas)"
+### Community 1160 - "🤖 FASE 4: MÓDULOS DE IA REAIS (3-4 semanas)"
 Cohesion: 0.40
 Nodes (5): 4.1 Predição de Turnover [🟡 MÉDIO], 4.2 Análise de Sentimento [🟡 MÉDIO], 4.3 OCR de Documentos [🟡 MÉDIO], 4.4 Demais Módulos IA [🟢 BAIXO], 🤖 FASE 4: MÓDULOS DE IA REAIS (3-4 semanas)
 
-### Community 1163 - "⚡ FASE 5: EDGE FUNCTIONS REAIS (2-3 semanas)"
+### Community 1161 - "⚡ FASE 5: EDGE FUNCTIONS REAIS (2-3 semanas)"
 Cohesion: 0.40
 Nodes (5): 5.1 Funções de Cálculo [🔴 CRÍTICO], 5.2 Funções eSocial [🔴 CRÍTICO], 5.3 Funções Utilitárias [🟠 ALTO], 5.4 Demais Edge Functions [🟡 MÉDIO], ⚡ FASE 5: EDGE FUNCTIONS REAIS (2-3 semanas)
 
-### Community 1164 - "🔌 FASE 6: INTEGRAÇÕES REAIS (4-8 semanas)"
+### Community 1162 - "🔌 FASE 6: INTEGRAÇÕES REAIS (4-8 semanas)"
 Cohesion: 0.40
 Nodes (5): 6.1 Integrações Bancárias [🟠 ALTO], 6.2 Integrações Contábeis [🟠 ALTO], 6.3 Integrações Ponto Eletrônico [🟠 ALTO], 6.4 Integrações Benefícios [🟡 MÉDIO], 🔌 FASE 6: INTEGRAÇÕES REAIS (4-8 semanas)
 
-### Community 1165 - "📊 SEÇÃO 11: MELHORIAS ADICIONAIS"
+### Community 1163 - "📊 SEÇÃO 11: MELHORIAS ADICIONAIS"
 Cohesion: 0.40
 Nodes (5): 11.1 Documentação Faltante, 11.2 Testes Adicionais, 11.3 Otimizações de Performance, 11.4 Acessibilidade, 📊 SEÇÃO 11: MELHORIAS ADICIONAIS
 
-### Community 1166 - "SEÇÃO 1: SEGURANÇA E AUTENTICAÇÃO"
+### Community 1164 - "SEÇÃO 1: SEGURANÇA E AUTENTICAÇÃO"
 Cohesion: 0.40
 Nodes (5): 1.1 Edge Functions Completamente Sem Autenticação (CRITICAL), 1.2 Bridge - Falhas Críticas de Segurança, 1.3 Controle de Acesso em Rotas (HIGH), 1.4 Auth Context - Falhas, SEÇÃO 1: SEGURANÇA E AUTENTICAÇÃO
 
-### Community 1167 - "30 ETAPAS DE AUDITORIA (Organizadas por Prioridade)"
+### Community 1165 - "30 ETAPAS DE AUDITORIA (Organizadas por Prioridade)"
 Cohesion: 0.40
 Nodes (5): 30 ETAPAS DE AUDITORIA (Organizadas por Prioridade), BLOCO A: CRÍTICOS IMEDIATOS (Etapas 1-10), BLOCO B: HIGH PRIORITY (Etapas 11-20), BLOCO C: MEDIUM PRIORITY (Etapas 21-27), BLOCO D: LOW PRIORITY (Etapas 28-30)
 
-### Community 1168 - "Premiacoes e simulador de ROI"
+### Community 1166 - "Premiacoes e simulador de ROI"
 Cohesion: 0.40
 Nodes (4): Aba Auditoria em timeline (central de eventos com categorias, filtros, agrupamento e dialogo de detalhe) + bateria de testes, Descartado nesta área, Perda se a área for descartada inteira, Premiacoes e simulador de ROI
 
-### Community 1169 - "11. Central de Ajustes e Auditoria do Ponto resgatadas (25/11/2026, #895)"
+### Community 1167 - "11. Central de Ajustes e Auditoria do Ponto resgatadas (25/11/2026, #895)"
 Cohesion: 0.40
 Nodes (5): 11. Central de Ajustes e Auditoria do Ponto resgatadas (25/11/2026, #895), Decisão de tela (nada foi removido), O que entrou, Prova, Trabalho parcial do agente finalizado
 
-### Community 1170 - "[15.0.0] - 2025-01-11"
+### Community 1168 - "[15.0.0] - 2025-01-11"
 Cohesion: 0.40
 Nodes (4): [15.0.0] - 2025-01-11, Added, Changelog, Technical
 
-### Community 1171 - "15. Roteiro MÍNIMO de ativação (o caminho mais curto)"
+### Community 1169 - "15. Roteiro MÍNIMO de ativação (o caminho mais curto)"
 Cohesion: 0.40
 Nodes (5): 15.1 Homologação — dois caminhos, o mesmo SQL, 15.2 Dependências já conferidas (offline), 15.3 Banco PRINCIPAL — ordem obrigatória (só após homologação aprovada), 15.4 Rollback (preparado, testado na leitura), 15. Roteiro MÍNIMO de ativação (o caminho mais curto)
 
-### Community 1172 - "Sistema Departamento Pessoal"
+### Community 1170 - "Sistema Departamento Pessoal"
 Cohesion: 0.40
 Nodes (4): Funcionalidades, Instalação, Licença, Sistema Departamento Pessoal
 
-### Community 1173 - "Setup"
+### Community 1171 - "Setup"
 Cohesion: 0.40
 Nodes (4): Docker, Instalação, Requisitos, Setup
 
-### Community 1174 - "SLOs e Mapa Alerta → Runbook"
+### Community 1172 - "SLOs e Mapa Alerta → Runbook"
 Cohesion: 0.40
 Nodes (4): Degradação aceita, Mapa alerta → runbook, SLOs, SLOs e Mapa Alerta → Runbook
 
-### Community 1175 - "Documentação de Utilitários"
+### Community 1173 - "Documentação de Utilitários"
 Cohesion: 0.40
 Nodes (4): Calculations, Documentação de Utilitários, Formatters, Validators
 
-### Community 1176 - "PULL_REQUEST_TEMPLATE.md"
+### Community 1174 - "PULL_REQUEST_TEMPLATE.md"
 Cohesion: 0.40
 Nodes (4): Checklist, Descrição, Tipo de mudança, Verificado de verdade (regra 10 do fluxo Git)
 
-### Community 1177 - "Vercel — Configuração e URLs"
+### Community 1175 - "Vercel — Configuração e URLs"
 Cohesion: 0.40
 Nodes (4): Healthcheck, Projeto Vercel, URL Canônica de Produção, Vercel — Configuração e URLs
 
-### Community 1178 - "public.admin_definir_pin_quiosque"
+### Community 1176 - "public.admin_definir_pin_quiosque"
 Cohesion: 0.40
 Nodes (3): public.colaboradores_pin, public.admin_definir_pin_quiosque(), public.colaboradores
 
-### Community 1181 - "bridge-load.k6.js"
+### Community 1179 - "bridge-load.k6.js"
 Cohesion: 0.40
 Nodes (4): ref_k6, errorRate, latency, options
 
-### Community 1182 - "classify-migration-drift.mjs"
+### Community 1180 - "classify-migration-drift.mjs"
 Cohesion: 0.70
 Nodes (4): csv(), main(), parseArgs(), validTimestamp()
 
-### Community 1183 - "healthcheck.sh"
+### Community 1181 - "healthcheck.sh"
 Cohesion: 0.70
 Nodes (4): check(), check_build_sha(), check_login(), healthcheck.sh script
 
-### Community 1184 - "smoke-hash-triggers.mjs"
+### Community 1182 - "smoke-hash-triggers.mjs"
 Cohesion: 0.70
 Nodes (4): hasDatabase(), main(), psql(), searchPathOf()
 
-### Community 1185 - "migrations-p0-atomic-rate-limit.sh"
+### Community 1183 - "migrations-p0-atomic-rate-limit.sh"
 Cohesion: 0.60
 Nodes (3): expect_failure(), run_psql(), migrations-p0-atomic-rate-limit.sh script
 
-### Community 1186 - "migrations-p0-auth-lockout.sh"
+### Community 1184 - "migrations-p0-auth-lockout.sh"
 Cohesion: 0.60
 Nodes (3): expect_failure(), run_psql(), migrations-p0-auth-lockout.sh script
 
-### Community 1187 - "migrations-p0-hash-search-path.sh"
+### Community 1185 - "migrations-p0-hash-search-path.sh"
 Cohesion: 0.60
 Nodes (3): expect_failure(), run_psql(), migrations-p0-hash-search-path.sh script
 
-### Community 1188 - "migrations-p0-identity-rls-authz.sh"
+### Community 1186 - "migrations-p0-identity-rls-authz.sh"
 Cohesion: 0.70
 Nodes (3): expect_denied(), run_psql(), migrations-p0-identity-rls-authz.sh script
 
-### Community 1189 - "migrations-p0-view-acl.sh"
+### Community 1187 - "migrations-p0-view-acl.sh"
 Cohesion: 0.60
 Nodes (3): expect_failure(), run_psql(), migrations-p0-view-acl.sh script
 
-### Community 1190 - "migrations-p1-admission-esocial-claim.sh"
+### Community 1188 - "migrations-p1-admission-esocial-claim.sh"
 Cohesion: 0.70
 Nodes (3): expect_failure(), run_psql(), migrations-p1-admission-esocial-claim.sh script
 
-### Community 1191 - "migrations-p1-calendario-horas-uteis.sh"
+### Community 1189 - "migrations-p1-calendario-horas-uteis.sh"
 Cohesion: 0.70
 Nodes (3): check(), run_psql(), migrations-p1-calendario-horas-uteis.sh script
 
-### Community 1192 - "migrations-p1-company-payroll-tax-contract.sh"
+### Community 1190 - "migrations-p1-company-payroll-tax-contract.sh"
 Cohesion: 0.70
 Nodes (3): psqlc(), reject(), migrations-p1-company-payroll-tax-contract.sh script
 
-### Community 1193 - "migrations-p1-pcs-contract.sh"
+### Community 1191 - "migrations-p1-pcs-contract.sh"
 Cohesion: 0.70
 Nodes (3): expect_failure(), run_psql(), migrations-p1-pcs-contract.sh script
 
-### Community 1194 - "migrations-p1-scoped-audit-trail.sh"
+### Community 1192 - "migrations-p1-scoped-audit-trail.sh"
 Cohesion: 0.70
 Nodes (3): expect_denied(), run_psql(), migrations-p1-scoped-audit-trail.sh script
 
-### Community 1195 - "_tmp-validar-hover-tabelas.mjs"
+### Community 1193 - "_tmp-validar-hover-tabelas.mjs"
 Cohesion: 0.50
 Nodes (4): coletar(), erros, LINHAS(), resultados
 
-### Community 1196 - "_tmp-visual-premiacoes.mjs"
+### Community 1194 - "_tmp-visual-premiacoes.mjs"
 Cohesion: 0.50
 Nodes (3): portaAtiva(), resultados, servidorPronto()
 
-### Community 1197 - "TrilhaAuditoriaDesligamentos.test.tsx"
+### Community 1195 - "TrilhaAuditoriaDesligamentos.test.tsx"
 Cohesion: 0.40
 Nodes (3): props(), MOCK_LOGS, PropsMock
 
-### Community 1198 - "PassoDescricao"
+### Community 1196 - "PassoDescricao"
 Cohesion: 0.40
 Nodes (5): setCampo(), PassoDescricao(), PassoInformacoes(), adicionarNaLista(), removerDaLista()
 
-### Community 1200 - "logExecucao.ts"
+### Community 1198 - "logExecucao.ts"
 Cohesion: 0.50
 Nodes (3): EventoLogExecucao, lerLogExecucao(), TITULOS_EVENTO
 
-### Community 1201 - "calculo13Payload.ts"
+### Community 1199 - "calculo13Payload.ts"
 Cohesion: 0.50
 Nodes (3): Dados13SalarioEntrada, montarPayload13Salario(), base
 
-### Community 1206 - ""public"."convenios_colaboradores""
+### Community 1204 - ""public"."convenios_colaboradores""
 Cohesion: 0.40
 Nodes (5): idx_convenios_colaboradores_colaborador_id, idx_convenios_colaboradores_convenio_id, idx_convenios_empresa_id, "public"."convenios", "public"."convenios_colaboradores"
 
-### Community 1207 - ""public"."pix_itens""
+### Community 1205 - ""public"."pix_itens""
 Cohesion: 0.40
 Nodes (5): idx_pix_itens_colaborador_id, idx_pix_itens_lote_id, idx_pix_lotes_empresa_id, "public"."pix_itens", "public"."pix_lotes"
 
-### Community 1208 - ""public"."treinamento_participantes""
+### Community 1206 - ""public"."treinamento_participantes""
 Cohesion: 0.40
 Nodes (5): idx_treinamento_participantes_colaborador_id, idx_treinamento_participantes_treinamento_id, idx_treinamentos_empresa_id, "public"."treinamento_participantes", "public"."treinamentos"
 
-### Community 1209 - ""public"."increment_version""
+### Community 1207 - ""public"."increment_version""
 Cohesion: 0.40
 Nodes (5): "public"."increment_version", "tr_increment_version_cargos", "tr_increment_version_colab", "tr_increment_version_folhas", "tr_increment_version_ponto"
 
-### Community 1210 - "Baseline canônico — 31/08/2026"
+### Community 1208 - "Baseline canônico — 31/08/2026"
 Cohesion: 0.40
 Nodes (4): Baseline canônico — 31/08/2026, Bloqueio para promoção, Conteúdo, Ordem de restauração validada
 
-### Community 1211 - "trace.ts"
+### Community 1209 - "trace.ts"
 Cohesion: 0.50
 Nodes (4): getOrCreateTraceId(), getTraceContext(), TRACE_HEADERS, TraceContext
 
-### Community 1212 - "20251221214653_11071631-813d-4532-80a1-156ef4dfa4c0.sql"
+### Community 1210 - "20251221214653_11071631-813d-4532-80a1-156ef4dfa4c0.sql"
 Cohesion: 0.40
 Nodes (4): public.auditoria_logs, public.bitrix24_config, public.bitrix24_sync_logs, public.configuracoes
 
-### Community 1213 - "20251228192542843_colaboradores_historico.sql"
+### Community 1211 - "20251228192542843_colaboradores_historico.sql"
 Cohesion: 0.60
 Nodes (4): colaboradores_historico, idx_colaboradores_historico_created_at, trigger_colaboradores_historico_updated_at, update_colaboradores_historico_updated_at()
 
-### Community 1214 - "20251228192543844_folha_competencias.sql"
+### Community 1212 - "20251228192543844_folha_competencias.sql"
 Cohesion: 0.60
 Nodes (4): folha_competencias, idx_folha_competencias_created_at, trigger_folha_competencias_updated_at, update_folha_competencias_updated_at()
 
-### Community 1215 - "20251228192543845_folha_rubricas.sql"
+### Community 1213 - "20251228192543845_folha_rubricas.sql"
 Cohesion: 0.60
 Nodes (4): folha_rubricas, idx_folha_rubricas_created_at, trigger_folha_rubricas_updated_at, update_folha_rubricas_updated_at()
 
-### Community 1216 - "20251228192544846_folha_calculos.sql"
+### Community 1214 - "20251228192544846_folha_calculos.sql"
 Cohesion: 0.60
 Nodes (4): folha_calculos, idx_folha_calculos_created_at, trigger_folha_calculos_updated_at, update_folha_calculos_updated_at()
 
-### Community 1217 - "20251228192545847_ponto_banco_horas.sql"
+### Community 1215 - "20251228192545847_ponto_banco_horas.sql"
 Cohesion: 0.60
 Nodes (4): idx_ponto_banco_horas_created_at, ponto_banco_horas, trigger_ponto_banco_horas_updated_at, update_ponto_banco_horas_updated_at()
 
-### Community 1218 - "20251228192545848_ponto_escalas.sql"
+### Community 1216 - "20251228192545848_ponto_escalas.sql"
 Cohesion: 0.60
 Nodes (4): idx_ponto_escalas_created_at, ponto_escalas, trigger_ponto_escalas_updated_at, update_ponto_escalas_updated_at()
 
-### Community 1219 - "20251228192546849_ponto_compensacoes.sql"
+### Community 1217 - "20251228192546849_ponto_compensacoes.sql"
 Cohesion: 0.60
 Nodes (4): idx_ponto_compensacoes_created_at, ponto_compensacoes, trigger_ponto_compensacoes_updated_at, update_ponto_compensacoes_updated_at()
 
-### Community 1220 - "20251228192546850_ferias_programacao.sql"
+### Community 1218 - "20251228192546850_ferias_programacao.sql"
 Cohesion: 0.60
 Nodes (4): ferias_programacao, idx_ferias_programacao_created_at, trigger_ferias_programacao_updated_at, update_ferias_programacao_updated_at()
 
-### Community 1221 - "20251228192547851_ferias_abono.sql"
+### Community 1219 - "20251228192547851_ferias_abono.sql"
 Cohesion: 0.60
 Nodes (4): ferias_abono, idx_ferias_abono_created_at, trigger_ferias_abono_updated_at, update_ferias_abono_updated_at()
 
-### Community 1222 - "20251228192548852_rescisao_simulacoes.sql"
+### Community 1220 - "20251228192548852_rescisao_simulacoes.sql"
 Cohesion: 0.60
 Nodes (4): idx_rescisao_simulacoes_created_at, rescisao_simulacoes, trigger_rescisao_simulacoes_updated_at, update_rescisao_simulacoes_updated_at()
 
-### Community 1223 - "20251228192548853_rescisao_homologacoes.sql"
+### Community 1221 - "20251228192548853_rescisao_homologacoes.sql"
 Cohesion: 0.60
 Nodes (4): idx_rescisao_homologacoes_created_at, rescisao_homologacoes, trigger_rescisao_homologacoes_updated_at, update_rescisao_homologacoes_updated_at()
 
-### Community 1224 - "20251228192549854_beneficios_elegibilidade.sql"
+### Community 1222 - "20251228192549854_beneficios_elegibilidade.sql"
 Cohesion: 0.60
 Nodes (4): beneficios_elegibilidade, idx_beneficios_elegibilidade_created_at, trigger_beneficios_elegibilidade_updated_at, update_beneficios_elegibilidade_updated_at()
 
-### Community 1225 - "20251228192549855_beneficios_movimentacoes.sql"
+### Community 1223 - "20251228192549855_beneficios_movimentacoes.sql"
 Cohesion: 0.60
 Nodes (4): beneficios_movimentacoes, idx_beneficios_movimentacoes_created_at, trigger_beneficios_movimentacoes_updated_at, update_beneficios_movimentacoes_updated_at()
 
-### Community 1226 - "20251228192550856_esocial_lotes.sql"
+### Community 1224 - "20251228192550856_esocial_lotes.sql"
 Cohesion: 0.60
 Nodes (4): esocial_lotes, idx_esocial_lotes_created_at, trigger_esocial_lotes_updated_at, update_esocial_lotes_updated_at()
 
-### Community 1227 - "20251228192550857_esocial_retornos.sql"
+### Community 1225 - "20251228192550857_esocial_retornos.sql"
 Cohesion: 0.60
 Nodes (4): esocial_retornos, idx_esocial_retornos_created_at, trigger_esocial_retornos_updated_at, update_esocial_retornos_updated_at()
 
-### Community 1228 - "20251228192551858_documentos_assinaturas.sql"
+### Community 1226 - "20251228192551858_documentos_assinaturas.sql"
 Cohesion: 0.60
 Nodes (4): documentos_assinaturas, idx_documentos_assinaturas_created_at, trigger_documentos_assinaturas_updated_at, update_documentos_assinaturas_updated_at()
 
-### Community 1229 - "20251228192551859_documentos_versoes.sql"
+### Community 1227 - "20251228192551859_documentos_versoes.sql"
 Cohesion: 0.60
 Nodes (4): documentos_versoes, idx_documentos_versoes_created_at, trigger_documentos_versoes_updated_at, update_documentos_versoes_updated_at()
 
-### Community 1230 - "20251228192552860_treinamentos_certificados.sql"
+### Community 1228 - "20251228192552860_treinamentos_certificados.sql"
 Cohesion: 0.60
 Nodes (4): idx_treinamentos_certificados_created_at, treinamentos_certificados, trigger_treinamentos_certificados_updated_at, update_treinamentos_certificados_updated_at()
 
-### Community 1231 - "20251228192552861_treinamentos_avaliacoes.sql"
+### Community 1229 - "20251228192552861_treinamentos_avaliacoes.sql"
 Cohesion: 0.60
 Nodes (4): idx_treinamentos_avaliacoes_created_at, treinamentos_avaliacoes, trigger_treinamentos_avaliacoes_updated_at, update_treinamentos_avaliacoes_updated_at()
 
-### Community 1232 - "20251228192553862_sst_exames.sql"
+### Community 1230 - "20251228192553862_sst_exames.sql"
 Cohesion: 0.60
 Nodes (4): idx_sst_exames_created_at, sst_exames, trigger_sst_exames_updated_at, update_sst_exames_updated_at()
 
-### Community 1233 - "20251228192553863_sst_epis.sql"
+### Community 1231 - "20251228192553863_sst_epis.sql"
 Cohesion: 0.60
 Nodes (4): idx_sst_epis_created_at, sst_epis, trigger_sst_epis_updated_at, update_sst_epis_updated_at()
 
-### Community 1234 - "20251228192554864_auditoria_logs.sql"
+### Community 1232 - "20251228192554864_auditoria_logs.sql"
 Cohesion: 0.60
 Nodes (4): auditoria_logs, idx_auditoria_logs_created_at, trigger_auditoria_logs_updated_at, update_auditoria_logs_updated_at()
 
-### Community 1235 - "20251228192555865_notificacoes_templates.sql"
+### Community 1233 - "20251228192555865_notificacoes_templates.sql"
 Cohesion: 0.60
 Nodes (4): idx_notificacoes_templates_created_at, notificacoes_templates, trigger_notificacoes_templates_updated_at, update_notificacoes_templates_updated_at()
 
-### Community 1236 - "20251228192555866_integracao_logs.sql"
+### Community 1234 - "20251228192555866_integracao_logs.sql"
 Cohesion: 0.60
 Nodes (4): idx_integracao_logs_created_at, integracao_logs, trigger_integracao_logs_updated_at, update_integracao_logs_updated_at()
 
-### Community 1237 - "20251228192556867_cache_tabelas.sql"
+### Community 1235 - "20251228192556867_cache_tabelas.sql"
 Cohesion: 0.60
 Nodes (4): cache_tabelas, idx_cache_tabelas_created_at, trigger_cache_tabelas_updated_at, update_cache_tabelas_updated_at()
 
-### Community 1238 - "public.role_permissions"
+### Community 1236 - "public.role_permissions"
 Cohesion: 0.60
 Nodes (4): idx_role_permissions_permission, idx_role_permissions_role, public.role_permissions, auth.users
 
-### Community 1239 - "public.beneficios"
+### Community 1237 - "public.beneficios"
 Cohesion: 0.60
 Nodes (4): public.beneficios, public.colaborador_beneficios, public.colaboradores, public.empresas
 
-### Community 1240 - "20260306005329_adddbd0e-69e6-454e-9456-f6ae103c1057.sql"
+### Community 1238 - "20260306005329_adddbd0e-69e6-454e-9456-f6ae103c1057.sql"
 Cohesion: 0.50
 Nodes (4): public.guias_fgts, public.guias_inss, public.sindicatos, public.empresas
 
-### Community 1241 - "public.convenios"
+### Community 1239 - "public.convenios"
 Cohesion: 0.50
 Nodes (4): public.convenios, public.convenios_colaboradores, public.colaboradores, public.empresas
 
-### Community 1242 - "20260508200907_99ae1647-8e19-4a36-bd8d-e8b3b3e41581.sql"
+### Community 1240 - "20260508200907_99ae1647-8e19-4a36-bd8d-e8b3b3e41581.sql"
 Cohesion: 0.40
 Nodes (4): public.cnab_configuracoes, public.empresas, public.update_updated_at_column, update_cnab_config_updated_at
 
-### Community 1243 - "public.historico_calculos_folha"
+### Community 1241 - "public.historico_calculos_folha"
 Cohesion: 0.40
 Nodes (4): public.historico_calculos_folha, auth.users, public.empresas, public.folhas_pagamento
 
-### Community 1244 - "20260511142002_6559cc40-0690-42e7-b01e-4bf400c83658.sql"
+### Community 1242 - "20260511142002_6559cc40-0690-42e7-b01e-4bf400c83658.sql"
 Cohesion: 0.40
 Nodes (4): public.verificar_divergencias_folha(), public.folhas_pagamento, public.verificar_divergencias_folha, trigger_alerta_divergencia
 
-### Community 1245 - "20260511205218_3cc02608-e559-488e-a856-a35901cde34d.sql"
+### Community 1243 - "20260511205218_3cc02608-e559-488e-a856-a35901cde34d.sql"
 Cohesion: 0.60
 Nodes (4): public.cid10, public.documentos_afastamento, public.prorrogacoes_afastamento, public.afastamentos
 
-### Community 1246 - "20260512143047_af6f8506-51e4-4d91-89bc-1dc787d60271.sql"
+### Community 1244 - "20260512143047_af6f8506-51e4-4d91-89bc-1dc787d60271.sql"
 Cohesion: 0.40
 Nodes (4): public.cargo_faixas_salariais, set_timestamp_cargo_faixas, public.cargos, public.update_updated_at_column
 
-### Community 1247 - "20260512171849_d4c539fb-c95f-4086-8acb-c804f477c1c0.sql"
+### Community 1245 - "20260512171849_d4c539fb-c95f-4086-8acb-c804f477c1c0.sql"
 Cohesion: 0.40
 Nodes (4): public.whatsapp_config, public.empresas, public.update_updated_at_column, update_whatsapp_config_updated_at
 
-### Community 1248 - "20260513190905_813d43d2-07db-48ca-b9d9-3e9e047ced64.sql"
+### Community 1246 - "20260513190905_813d43d2-07db-48ca-b9d9-3e9e047ced64.sql"
 Cohesion: 0.40
 Nodes (4): public.fn_start_workflow_on_colaborador_create(), public.fn_start_workflow_on_colaborador_create, public.workflows_definicoes, tr_auto_start_workflow_on_hiring
 
-### Community 1249 - "20260513191154_414da01b-2252-4631-921f-609db9598fad.sql"
+### Community 1247 - "20260513191154_414da01b-2252-4631-921f-609db9598fad.sql"
 Cohesion: 0.40
 Nodes (4): public.auth_gov_br_sessions, public.fn_link_gov_br_account(), auth.users, public.profiles
 
-### Community 1250 - "20260513194635_97254b06-d271-4c84-b1a3-71a3c485c299.sql"
+### Community 1248 - "20260513194635_97254b06-d271-4c84-b1a3-71a3c485c299.sql"
 Cohesion: 0.40
 Nodes (4): public.detectar_fraude_ponto(), public.ponto_seguranca_blacklist, public.batidas_ponto, public.colaboradores
 
-### Community 1252 - "20260516132007_a501e4ad-d45a-4862-818f-dae9b067e287.sql"
+### Community 1250 - "20260516132007_a501e4ad-d45a-4862-818f-dae9b067e287.sql"
 Cohesion: 0.40
 Nodes (3): public.promo_brindes, public.update_updated_at_column, update_promo_brindes_updated_at
 
-### Community 1253 - "20260522125606_ff9c3bbb-286d-4360-9d26-3342e4c93227.sql"
+### Community 1251 - "20260522125606_ff9c3bbb-286d-4360-9d26-3342e4c93227.sql"
 Cohesion: 0.50
 Nodes (3): public.processar_auditoria_premiacao, tr_auditoria_premiacoes_campanhas, tr_auditoria_premiacoes_pagamentos
 
-### Community 1255 - "20260628103642_fc381629-3a03-4a2b-a034-d8b4377c56f1.sql"
+### Community 1253 - "20260628103642_fc381629-3a03-4a2b-a034-d8b4377c56f1.sql"
 Cohesion: 0.60
 Nodes (4): idx_empresas_ativa, idx_empresas_ordem_exibicao, idx_empresas_razao_social, public.empresas
 
-### Community 1257 - "20260712184140_0536e2cb-6844-417e-86f6-23fe7e74656a.sql"
+### Community 1255 - "20260712184140_0536e2cb-6844-417e-86f6-23fe7e74656a.sql"
 Cohesion: 0.60
 Nodes (3): idx_idempotency_keys_empresa, idx_idempotency_keys_expires, public.idempotency_keys
 
-### Community 1258 - "20260712222525_efdf4704-8024-4e4a-8fd4-414856e9b4fe.sql"
+### Community 1256 - "20260712222525_efdf4704-8024-4e4a-8fd4-414856e9b4fe.sql"
 Cohesion: 0.50
 Nodes (3): idx_security_alerts_unresolved, public.get_security_alerts_summary(), public.security_alerts
 
-### Community 1259 - "public.trg_detect_status_anomaly"
+### Community 1257 - "public.trg_detect_status_anomaly"
 Cohesion: 0.40
 Nodes (3): public.trg_detect_status_anomaly(), public.audit_log, public.security_alerts
 
-### Community 1261 - "20260719200000_fix_desligamentos_rls_tenant_isolation.sql"
+### Community 1259 - "20260719200000_fix_desligamentos_rls_tenant_isolation.sql"
 Cohesion: 0.40
 Nodes (4): idx_user_roles_user_id, public.get_user_empresa_ids(), public.user_empresas, public.user_roles
 
-### Community 1262 - "20260719220000_atomic_ponto_cnab_sequence.sql"
+### Community 1260 - "20260719220000_atomic_ponto_cnab_sequence.sql"
 Cohesion: 0.40
 Nodes (4): public.next_cnab_sequencial(), public.registrar_batida_ponto(), public.batidas_ponto, public.cnab_remessas
 
-### Community 1267 - "public.notificar_ferias_pagamento_d5"
+### Community 1265 - "public.notificar_ferias_pagamento_d5"
 Cohesion: 0.40
 Nodes (4): public.notificar_ferias_pagamento_d5(), public.user_empresas, public.user_roles, public.v_ferias_alerta_pagamento_d2
 
-### Community 1268 - "public.v_ferias_folha_reconciliacao"
+### Community 1266 - "public.v_ferias_folha_reconciliacao"
 Cohesion: 0.40
 Nodes (4): public.v_ferias_folha_reconciliacao, public.colaboradores, public.eventos_variaveis, public.ferias
 
-### Community 1269 - "20260724001700_fix_escalas_trabalho_missing_indexes.sql"
+### Community 1267 - "20260724001700_fix_escalas_trabalho_missing_indexes.sql"
 Cohesion: 0.60
 Nodes (4): idx_escalas_trabalho_colaborador_data, idx_escalas_trabalho_empresa_data, idx_escalas_trabalho_turno_id, public.escalas_trabalho
 
-### Community 1270 - "20260724002600_fix_asos_missing_business_columns.sql"
+### Community 1268 - "20260724002600_fix_asos_missing_business_columns.sql"
 Cohesion: 0.60
 Nodes (4): idx_asos_clinica_partner, idx_asos_data_validade, idx_asos_tipo_empresa, public.asos
 
-### Community 1271 - "20260724002700_fix_epis_missing_business_columns.sql"
+### Community 1269 - "20260724002700_fix_epis_missing_business_columns.sql"
 Cohesion: 0.60
 Nodes (4): idx_epis_ativo, idx_epis_ca, idx_epis_nome_empresa, public.epis
 
-### Community 1272 - "20260728204011_c0ad188c-d31a-436b-b954-92321f2a6fb4.sql"
+### Community 1270 - "20260728204011_c0ad188c-d31a-436b-b954-92321f2a6fb4.sql"
 Cohesion: 0.40
 Nodes (4): idx_cnab_itens_remessa_id, idx_pix_itens_lote_id, public.cnab_itens, public.pix_itens
 
-### Community 1273 - "20260728204043_b695e197-12a0-4ec5-a1d4-9a1acf705c49.sql"
+### Community 1271 - "20260728204043_b695e197-12a0-4ec5-a1d4-9a1acf705c49.sql"
 Cohesion: 0.40
 Nodes (4): idx_documentos_afastamento_afastamento_id, idx_prorrogacoes_afastamento_afastamento_id, public.documentos_afastamento, public.prorrogacoes_afastamento
 
-### Community 1276 - "20260728220443_6849abba-1064-408f-bfdb-0582668632f6.sql"
+### Community 1274 - "20260728220443_6849abba-1064-408f-bfdb-0582668632f6.sql"
 Cohesion: 0.40
 Nodes (4): public.clinicas_proximas(), public.get_user_roles(), public.clinicas_partners, public.user_roles
 
-### Community 1278 - "public.get_my_permissions"
+### Community 1276 - "public.get_my_permissions"
 Cohesion: 0.50
 Nodes (4): public.get_my_permissions(), public.get_user_tenants(), public.user_empresas, public.user_roles
 
-### Community 1279 - "20260912192000_p0_report_schedule_claims.sql"
+### Community 1277 - "20260912192000_p0_report_schedule_claims.sql"
 Cohesion: 0.50
 Nodes (3): idx_relatorios_agendados_dispatch_claim, public.claim_due_report_schedules(), public.relatorios_agendados
 
-### Community 1280 - "20260924170000_e50_34_unique_bitrix_upsert_keys.sql"
+### Community 1278 - "20260924170000_e50_34_unique_bitrix_upsert_keys.sql"
 Cohesion: 0.40
 Nodes (4): colaboradores_empresa_email_key, departamentos_empresa_nome_key, public.colaboradores, public.departamentos
 
-### Community 1281 - "public.vincular_colaborador_ao_usuario"
+### Community 1279 - "public.vincular_colaborador_ao_usuario"
 Cohesion: 0.40
 Nodes (3): public.vincular_colaborador_ao_usuario(), auth.users, public.colaboradores
 
-### Community 1282 - "20261019000000_qa3_db_fixes.sql"
+### Community 1280 - "20261019000000_qa3_db_fixes.sql"
 Cohesion: 0.50
 Nodes (3): public.contas_bancarias_decrypted, public.decrypt_dados_bancarios_tenant(), public.contas_bancarias
 
-### Community 1283 - "public.decidir_aprovacao_gestor"
+### Community 1281 - "public.decidir_aprovacao_gestor"
 Cohesion: 0.40
 Nodes (4): public.decidir_aprovacao_gestor(), public.feedbacks_360, public.feedbacks_360_consolidacoes, public.feedbacks_360_operacoes
 
-### Community 1285 - "20261204102000_guias_unique_competencia.sql"
+### Community 1283 - "20261204102000_guias_unique_competencia.sql"
 Cohesion: 0.40
 Nodes (4): dctfweb_declaracoes_competencia_uidx, guias_fgts_digital_competencia_tipo_uidx, public.dctfweb_declaracoes, public.guias_fgts_digital
 
-### Community 1286 - ""public"."convenios_colaboradores""
+### Community 1284 - ""public"."convenios_colaboradores""
 Cohesion: 0.40
 Nodes (5): idx_convenios_colaboradores_colaborador_id, idx_convenios_colaboradores_convenio_id, idx_convenios_empresa_id, "public"."convenios", "public"."convenios_colaboradores"
 
-### Community 1287 - "public.decidir_aprovacao_gestor"
+### Community 1285 - "public.decidir_aprovacao_gestor"
 Cohesion: 0.40
 Nodes (4): public.decidir_aprovacao_gestor(), public.feedbacks_360, public.feedbacks_360_consolidacoes, public.feedbacks_360_operacoes
 
-### Community 1289 - "vercel.json"
+### Community 1287 - "vercel.json"
 Cohesion: 0.40
 Nodes (4): builds, headers, rewrites, version
 
-### Community 1290 - "graphify reference: add a URL and watch a folder"
+### Community 1288 - "graphify reference: add a URL and watch a folder"
 Cohesion: 0.50
 Nodes (3): For /graphify add, For --watch, graphify reference: add a URL and watch a folder
 
-### Community 1291 - "graphify reference: commit hook and native CLAUDE.md integration"
+### Community 1289 - "graphify reference: commit hook and native CLAUDE.md integration"
 Cohesion: 0.50
 Nodes (3): For git commit hook, For native CLAUDE.md integration, graphify reference: commit hook and native CLAUDE.md integration
 
-### Community 1292 - "graphify reference: incremental update and cluster-only"
+### Community 1290 - "graphify reference: incremental update and cluster-only"
 Cohesion: 0.50
 Nodes (3): For --cluster-only, For --update (incremental re-extraction), graphify reference: incremental update and cluster-only
 
+### Community 1291 - "Arquitetura do Sistema"
+Cohesion: 0.50
+Nodes (3): Arquitetura do Sistema, Estrutura de Pastas, Stack Tecnológica
+
+### Community 1292 - "Arquitetura do Sistema"
+Cohesion: 0.50
+Nodes (3): Arquitetura do Sistema, Estrutura de Pastas, Stack Tecnológica
+
 ### Community 1293 - "Arquitetura do Sistema"
-Cohesion: 0.50
-Nodes (3): Arquitetura do Sistema, Estrutura de Pastas, Stack Tecnológica
-
-### Community 1294 - "Arquitetura do Sistema"
-Cohesion: 0.50
-Nodes (3): Arquitetura do Sistema, Estrutura de Pastas, Stack Tecnológica
-
-### Community 1295 - "Arquitetura do Sistema"
 Cohesion: 0.50
 Nodes (3): Arquitetura do Sistema, Estrutura de Pastas, Padrões
 
-### Community 1296 - "Contribuindo"
+### Community 1294 - "Contribuindo"
 Cohesion: 0.50
 Nodes (3): Contribuindo, Padrões, Processo
 
-### Community 1297 - "🟡 SPRINT 3: MÉDIA PRIORIDADE - EXPANSÃO DE ARQUIVOS (45 itens)"
+### Community 1295 - "🟡 SPRINT 3: MÉDIA PRIORIDADE - EXPANSÃO DE ARQUIVOS (45 itens)"
 Cohesion: 0.50
 Nodes (4): 3.1 Hooks Pequenos (5 itens) - 10h, 3.2 Services Pequenos (2 itens) - 4h, 3.3 Lib Files Pequenos (11 itens) - 22h, 🟡 SPRINT 3: MÉDIA PRIORIDADE - EXPANSÃO DE ARQUIVOS (45 itens)
 
-### Community 1298 - "⚪ SPRINT 5: EXTRAS - NOVAS FUNCIONALIDADES (13 itens)"
+### Community 1296 - "⚪ SPRINT 5: EXTRAS - NOVAS FUNCIONALIDADES (13 itens)"
 Cohesion: 0.50
 Nodes (4): 5.1 Documentação Técnica (5 itens) - 20h, 5.2 Storybook Stories (5 itens) - 10h, 5.3 Performance Optimizations (3 itens) - 12h, ⚪ SPRINT 5: EXTRAS - NOVAS FUNCIONALIDADES (13 itens)
 
-### Community 1299 - "📊 RESUMO EXECUTIVO"
+### Community 1297 - "📊 RESUMO EXECUTIVO"
 Cohesion: 0.50
 Nodes (4): Análise de Completude por Tamanho (Arquivos de Código), Estatísticas Atuais do Repositório (Pós-V14), Progresso Geral, 📊 RESUMO EXECUTIVO
 
-### Community 1300 - "🔴 FASE 1: TESTES CRÍTICOS (420 itens)"
+### Community 1298 - "🔴 FASE 1: TESTES CRÍTICOS (420 itens)"
 Cohesion: 0.50
 Nodes (4): 1.2 Testes de Utils (58 itens), 1.3 Testes de Schemas (41 itens), 1.4 Testes E2E Pages (27 itens), 🔴 FASE 1: TESTES CRÍTICOS (420 itens)
 
-### Community 1301 - "🟠 FASE 6: PRINT/EXPORT/IMPORT (12 itens)"
+### Community 1299 - "🟠 FASE 6: PRINT/EXPORT/IMPORT (12 itens)"
 Cohesion: 0.50
 Nodes (4): 6.1 Impressão (4 itens), 6.2 Exportação (5 itens), 6.3 Importação (3 itens), 🟠 FASE 6: PRINT/EXPORT/IMPORT (12 itens)
 
-### Community 1302 - "🟡 FASE 7: NOTIFICAÇÕES E CALENDÁRIOS (21 itens)"
+### Community 1300 - "🟡 FASE 7: NOTIFICAÇÕES E CALENDÁRIOS (21 itens)"
 Cohesion: 0.50
 Nodes (4): 7.1 Sistema de Notificações (6 itens), 7.2 Sistema de Alertas (5 itens), 7.3 Calendários (10 itens), 🟡 FASE 7: NOTIFICAÇÕES E CALENDÁRIOS (21 itens)
 
-### Community 1303 - "🔷 FASE 10: DOCUMENTAÇÃO E API (65 itens)"
+### Community 1301 - "🔷 FASE 10: DOCUMENTAÇÃO E API (65 itens)"
 Cohesion: 0.50
 Nodes (4): 10.1 Documentação API REST (25 itens), 10.2 Documentação de Componentes (20 itens), 10.3 Documentação de Processos (20 itens), 🔷 FASE 10: DOCUMENTAÇÃO E API (65 itens)
 
-### Community 1304 - "🟫 FASE 11: UI/UX MELHORIAS (72 itens)"
+### Community 1302 - "🟫 FASE 11: UI/UX MELHORIAS (72 itens)"
 Cohesion: 0.50
 Nodes (4): 11.1 Novos Componentes UI (24 itens), 11.2 Animações e Transições (24 itens), 11.3 Temas e Customização (24 itens), 🟫 FASE 11: UI/UX MELHORIAS (72 itens)
 
-### Community 1305 - "⬛ FASE 12: DEVOPS E INFRAESTRUTURA (58 itens)"
+### Community 1303 - "⬛ FASE 12: DEVOPS E INFRAESTRUTURA (58 itens)"
 Cohesion: 0.50
 Nodes (4): 12.1 CI/CD Avançado (20 itens), 12.2 Monitoramento e Observabilidade (20 itens), 12.3 Escalabilidade e Resiliência (18 itens), ⬛ FASE 12: DEVOPS E INFRAESTRUTURA (58 itens)
 
-### Community 1306 - "🔴 FASE 1: TESTES CRÍTICOS (135 itens)"
+### Community 1304 - "🔴 FASE 1: TESTES CRÍTICOS (135 itens)"
 Cohesion: 0.50
 Nodes (4): 1.1 Testes de Hooks Faltantes (76 itens), 1.2 Testes de Services Faltantes (31 itens), 1.3 Testes de Pages Faltantes (11 itens), 🔴 FASE 1: TESTES CRÍTICOS (135 itens)
 
-### Community 1307 - "🔵 FASE 5: MOBILE/PWA (45 itens)"
+### Community 1305 - "🔵 FASE 5: MOBILE/PWA (45 itens)"
 Cohesion: 0.50
 Nodes (4): 5.1 Componentes Mobile (15 itens), 5.2 PWA Features (15 itens), 5.3 Telas Mobile (15 itens), 🔵 FASE 5: MOBILE/PWA (45 itens)
 
-### Community 1308 - "🔶 FASE 7: SEGURANÇA AVANÇADA (42 itens)"
+### Community 1306 - "🔶 FASE 7: SEGURANÇA AVANÇADA (42 itens)"
 Cohesion: 0.50
 Nodes (4): 7.1 Autenticação e Autorização (14 itens), 7.2 Proteção de Dados (14 itens), 7.3 Monitoramento de Segurança (14 itens), 🔶 FASE 7: SEGURANÇA AVANÇADA (42 itens)
 
-### Community 1309 - "🟤 FASE 8: ACESSIBILIDADE WCAG 2.2 (55 itens)"
+### Community 1307 - "🟤 FASE 8: ACESSIBILIDADE WCAG 2.2 (55 itens)"
 Cohesion: 0.50
 Nodes (4): 8.1 Componentes Acessíveis (20 itens), 8.2 Utilitários de Acessibilidade (15 itens), 8.3 Testes de Acessibilidade (20 itens), 🟤 FASE 8: ACESSIBILIDADE WCAG 2.2 (55 itens)
 
-### Community 1310 - "⚪ FASE 9: PERFORMANCE (48 itens)"
+### Community 1308 - "⚪ FASE 9: PERFORMANCE (48 itens)"
 Cohesion: 0.50
 Nodes (4): 9.1 Otimizações de Código (16 itens), 9.2 Caching (16 itens), 9.3 Monitoramento de Performance (16 itens), ⚪ FASE 9: PERFORMANCE (48 itens)
 
-### Community 1311 - "📄 FASE 7: eSocial REAL (4-6 semanas)"
+### Community 1309 - "📄 FASE 7: eSocial REAL (4-6 semanas)"
 Cohesion: 0.50
 Nodes (4): 7.1 Geração de XML Válido [🔴 CRÍTICO], 7.2 Assinatura Digital [🔴 CRÍTICO], 7.3 Comunicação com Webservice [🔴 CRÍTICO], 📄 FASE 7: eSocial REAL (4-6 semanas)
 
-### Community 1312 - "🟠 FASE 2: ALTA PRIORIDADE (Types, Schemas, Services)"
+### Community 1310 - "🟠 FASE 2: ALTA PRIORIDADE (Types, Schemas, Services)"
 Cohesion: 0.50
 Nodes (4): 2.1 Types Faltantes (7 itens), 2.2 Schemas Zod Faltantes (11 itens), 2.3 Services Faltantes (9 itens), 🟠 FASE 2: ALTA PRIORIDADE (Types, Schemas, Services)
 
-### Community 1313 - "🔵 FASE 5: MELHORIAS DE QUALIDADE"
+### Community 1311 - "🔵 FASE 5: MELHORIAS DE QUALIDADE"
 Cohesion: 0.50
 Nodes (4): 5.1 Acessibilidade (200+ itens estimados), 5.2 Performance (100+ itens estimados), 5.3 Documentação (50+ itens estimados), 🔵 FASE 5: MELHORIAS DE QUALIDADE
 
-### Community 1314 - "📊 RESUMO EXECUTIVO"
+### Community 1312 - "📊 RESUMO EXECUTIVO"
 Cohesion: 0.50
 Nodes (4): Análise de Completude, Estatísticas do Repositório, Melhorias Identificadas por Prioridade, 📊 RESUMO EXECUTIVO
 
-### Community 1315 - "📝 NOTAS DE IMPLEMENTAÇÃO"
+### Community 1313 - "📝 NOTAS DE IMPLEMENTAÇÃO"
 Cohesion: 0.50
 Nodes (4): 📝 NOTAS DE IMPLEMENTAÇÃO, Padrões de Código, Padrões de Documentação, Padrões de Teste
 
-### Community 1316 - "🔴 SEÇÃO 9: PÁGINAS (17 itens)"
+### Community 1314 - "🔴 SEÇÃO 9: PÁGINAS (17 itens)"
 Cohesion: 0.50
 Nodes (4): 9.1 Páginas Críticas (>30KB) - Refatoração Necessária, 9.2 Páginas Grandes (20-30KB) - Refatoração Recomendada, 9.3 Páginas Stub (<500B), 🔴 SEÇÃO 9: PÁGINAS (17 itens)
 
-### Community 1317 - "📝 NOTAS FINAIS"
+### Community 1315 - "📝 NOTAS FINAIS"
 Cohesion: 0.50
 Nodes (4): Dependências Externas, 📝 NOTAS FINAIS, Recomendações, Riscos Identificados
 
-### Community 1318 - "🎯 MÉTRICAS DE SUCESSO"
+### Community 1316 - "🎯 MÉTRICAS DE SUCESSO"
 Cohesion: 0.50
 Nodes (4): KPIs de Acessibilidade, KPIs de Performance, KPIs de Qualidade, 🎯 MÉTRICAS DE SUCESSO
 
-### Community 1319 - "📊 RESUMO EXECUTIVO"
+### Community 1317 - "📊 RESUMO EXECUTIVO"
 Cohesion: 0.50
 Nodes (4): Análise de Completude por Tamanho, Estatísticas Atuais do Repositório, Melhorias Identificadas por Prioridade, 📊 RESUMO EXECUTIVO
 
-### Community 1320 - "📝 PADRÕES DE CÓDIGO"
+### Community 1318 - "📝 PADRÕES DE CÓDIGO"
 Cohesion: 0.50
 Nodes (4): 📝 PADRÕES DE CÓDIGO, Pages, Testes, TypeScript
 
-### Community 1321 - "Arquitetura do Sistema"
+### Community 1319 - "Arquitetura do Sistema"
 Cohesion: 0.50
 Nodes (3): Arquitetura do Sistema, Estrutura de Pastas, Padrões
 
-### Community 1322 - "SEÇÃO 2: ISOLAMENTO DE TENANT (empresa_id)"
+### Community 1320 - "SEÇÃO 2: ISOLAMENTO DE TENANT (empresa_id)"
 Cohesion: 0.50
 Nodes (4): 2.1 Services SEM filtro obrigatório de empresa_id, 2.2 Pages com queries diretas sem empresa_id, 2.3 Edge Functions com vazamento cross-tenant, SEÇÃO 2: ISOLAMENTO DE TENANT (empresa_id)
 
-### Community 1323 - "SEÇÃO 6: PERFORMANCE E RESILIÊNCIA"
+### Community 1321 - "SEÇÃO 6: PERFORMANCE E RESILIÊNCIA"
 Cohesion: 0.50
 Nodes (4): 6.1 Queries Unbounded (sem .limit()), 6.2 N+1 Queries, 6.3 Memory Issues, SEÇÃO 6: PERFORMANCE E RESILIÊNCIA
 
-### Community 1324 - "SEÇÃO 7: VALIDAÇÃO E INPUT SANITIZATION"
+### Community 1322 - "SEÇÃO 7: VALIDAÇÃO E INPUT SANITIZATION"
 Cohesion: 0.50
 Nodes (4): 7.1 PostgREST Filter Injection, 7.2 Métodos Não-Padrão (getClaims), 7.3 Validação Ausente, SEÇÃO 7: VALIDAÇÃO E INPUT SANITIZATION
 
-### Community 1325 - "SEÇÃO 8: PÁGINAS - FALHAS ESPECÍFICAS"
+### Community 1323 - "SEÇÃO 8: PÁGINAS - FALHAS ESPECÍFICAS"
 Cohesion: 0.50
 Nodes (4): 8.1 Falhas Críticas em Páginas, 8.2 Hard-deletes em Dados Legais, 8.3 Double-Submit / Race em UI, SEÇÃO 8: PÁGINAS - FALHAS ESPECÍFICAS
 
-### Community 1326 - "Contribuindo"
+### Community 1324 - "Contribuindo"
 Cohesion: 0.50
 Nodes (3): Contribuindo, Padrões, Processo
 
-### Community 1327 - "Glossário"
+### Community 1325 - "Glossário"
 Cohesion: 0.50
 Nodes (3): Glossário, Termos Trabalhistas, Termos Técnicos
 
-### Community 1328 - "docs/pendencias — Backlog Verificado"
+### Community 1326 - "docs/pendencias — Backlog Verificado"
 Cohesion: 0.50
 Nodes (3): Arquivos, docs/pendencias — Backlog Verificado, Uso
 
-### Community 1330 - "public.enforce_log_retention"
+### Community 1328 - "public.enforce_log_retention"
 Cohesion: 0.50
 Nodes (3): pg_extension, public.enforce_log_retention(), cron.job
 
-### Community 1332 - "public.ciencia_rate_limits"
+### Community 1330 - "public.ciencia_rate_limits"
 Cohesion: 0.67
 Nodes (3): public.ciencia_rate_limits, idx_ciencia_rate_limits_identifier, idx_ciencia_rate_limits_verif_contrato
 
-### Community 1334 - "public.empresas_folha_automatica"
+### Community 1332 - "public.empresas_folha_automatica"
 Cohesion: 0.50
 Nodes (3): public.parametros_sistema, public.empresas_folha_automatica(), public.empresas
 
-### Community 1337 - "public.times_brindes"
+### Community 1335 - "public.times_brindes"
 Cohesion: 0.50
 Nodes (3): public.promo_brindes, public.times_brindes, public.times
 
-### Community 1338 - "20260723122004_a4ca3997-6386-4cc6-b575-576a9434188d.sql"
+### Community 1336 - "20260723122004_a4ca3997-6386-4cc6-b575-576a9434188d.sql"
 Cohesion: 0.50
 Nodes (3): public.v_ferias_folha_reconciliacao, public.ferias_reconciliacao_logs, public.reconciliar_ferias_folha_batch()
 
-### Community 1339 - "public.webhook_logs"
+### Community 1337 - "public.webhook_logs"
 Cohesion: 0.67
 Nodes (3): public.webhook_logs, webhook_logs_event_id_unique, webhook_logs_status_created_idx
 
-### Community 1340 - "isSrc"
+### Community 1338 - "isSrc"
 Cohesion: 0.50
 Nodes (4): appFiles, envUsadas, isSrc(), routeFiles
 
-### Community 1341 - "audit-db-search-path.mjs"
+### Community 1339 - "audit-db-search-path.mjs"
 Cohesion: 0.83
 Nodes (3): hasDatabase(), main(), runQuery()
 
-### Community 1342 - "deploy-functions-novo-projeto.sh"
+### Community 1340 - "deploy-functions-novo-projeto.sh"
 Cohesion: 0.50
 Nodes (3): FAIL, OK, deploy-functions-novo-projeto.sh script
 
-### Community 1343 - "print-summary.mjs"
+### Community 1341 - "print-summary.mjs"
 Cohesion: 0.50
 Nodes (3): lines, parsed, ROWS
 
-### Community 1344 - "report-workflows.mjs"
+### Community 1342 - "report-workflows.mjs"
 Cohesion: 1.00
 Nodes (3): fetchJson(), getWorkflowDurations(), main()
 
-### Community 1345 - "sync-github.sh"
+### Community 1343 - "sync-github.sh"
 Cohesion: 1.00
 Nodes (3): aviso(), say(), sync-github.sh script
 
-### Community 1362 - "_tmp-prova-visual-premiacoes.mjs"
+### Community 1360 - "_tmp-prova-visual-premiacoes.mjs"
 Cohesion: 0.67
 Nodes (3): portaAtiva(), pronto(), saida
 
-### Community 1363 - "Política de Segurança"
+### Community 1361 - "Política de Segurança"
 Cohesion: 0.50
 Nodes (3): Política de Segurança, Reportando Vulnerabilidades, Versões Suportadas
 
-### Community 1364 - "ferias-paridade-115.test.ts"
+### Community 1362 - "ferias-paridade-115.test.ts"
 Cohesion: 0.67
 Nodes (3): edgeFerias(), round2(), SALARIOS
 
-### Community 1366 - "MedidasKanban"
+### Community 1364 - "MedidasKanban"
 Cohesion: 0.67
 Nodes (3): MedidasKanban(), onDragEnd(), statusDe()
 
-### Community 1367 - "MedidaWorkflowTimeline.test.tsx"
+### Community 1365 - "MedidaWorkflowTimeline.test.tsx"
 Cohesion: 0.50
 Nodes (3): MedidaWorkflowTimeline(), MOCK_LOG, { mockUseQuery }
 
-### Community 1369 - ""auth"."oauth_consents""
+### Community 1367 - ""auth"."oauth_consents""
 Cohesion: 0.50
 Nodes (4): "auth"."oauth_consents", oauth_consents_active_client_idx, oauth_consents_active_user_client_idx, oauth_consents_user_order_idx
 
-### Community 1370 - ""public"."v_slow_queries_top50""
+### Community 1368 - ""public"."v_slow_queries_top50""
 Cohesion: 0.50
 Nodes (4): "public"."dp_slow_queries", "public"."get_query_telemetry"(), "public"."v_slow_queries_top50", "extensions"."pg_stat_statements"
 
-### Community 1371 - ""public"."fill_recrutamento_child_empresa""
+### Community 1369 - ""public"."fill_recrutamento_child_empresa""
 Cohesion: 0.50
 Nodes (4): "public"."fill_recrutamento_child_empresa", "trg_fill_rec_anotacoes_empresa", "trg_fill_rec_entrevistas_empresa", "trg_fill_rec_testes_empresa"
 
-### Community 1372 - ""public"."process_audit_log""
+### Community 1370 - ""public"."process_audit_log""
 Cohesion: 0.50
 Nodes (4): "public"."process_audit_log", "tr_audit_colaboradores", "trg_audit_colaboradores", "trg_audit_folha"
 
-### Community 1373 - "backup-automatico/config.ts"
+### Community 1371 - "backup-automatico/config.ts"
 Cohesion: 0.50
 Nodes (3): config, rateLimits, validation
 
-### Community 1374 - "calcular-13-salario/config.ts"
+### Community 1372 - "calcular-13-salario/config.ts"
 Cohesion: 0.50
 Nodes (3): config, rateLimits, validation
 
-### Community 1375 - "calcular-ferias/config.ts"
+### Community 1373 - "calcular-ferias/config.ts"
 Cohesion: 0.50
 Nodes (3): config, rateLimits, validation
 
-### Community 1376 - "calcular-folha/config.ts"
+### Community 1374 - "calcular-folha/config.ts"
 Cohesion: 0.50
 Nodes (3): config, rateLimits, validation
 
-### Community 1377 - "calcular-rescisao/config.ts"
+### Community 1375 - "calcular-rescisao/config.ts"
 Cohesion: 0.50
 Nodes (3): config, rateLimits, validation
 
-### Community 1378 - "enviar-esocial/config.ts"
+### Community 1376 - "enviar-esocial/config.ts"
 Cohesion: 0.50
 Nodes (3): config, rateLimits, validation
 
-### Community 1379 - "enviar-relatorio/config.ts"
+### Community 1377 - "enviar-relatorio/config.ts"
 Cohesion: 0.50
 Nodes (3): config, rateLimits, validation
 
-### Community 1380 - "gerar-guias/config.ts"
+### Community 1378 - "gerar-guias/config.ts"
 Cohesion: 0.50
 Nodes (3): config, rateLimits, validation
 
-### Community 1381 - "gerar-holerite/config.ts"
+### Community 1379 - "gerar-holerite/config.ts"
 Cohesion: 0.50
 Nodes (3): config, rateLimits, validation
 
-### Community 1382 - "processar-ponto/config.ts"
+### Community 1380 - "processar-ponto/config.ts"
 Cohesion: 0.50
 Nodes (3): config, rateLimits, validation
 
-### Community 1383 - "sincronizar-bitrix/config.ts"
+### Community 1381 - "sincronizar-bitrix/config.ts"
 Cohesion: 0.50
 Nodes (3): config, rateLimits, validation
 
-### Community 1384 - "20251216174532_38e4cf29-773d-45ec-b021-2e5693734797.sql"
+### Community 1382 - "20251216174532_38e4cf29-773d-45ec-b021-2e5693734797.sql"
 Cohesion: 0.50
 Nodes (3): public.config_alertas_indicadores, public.update_updated_at_column, update_config_alertas_updated_at
 
-### Community 1385 - "20260306004956_d9cc8360-ba1d-4820-81ec-150a9331e3da.sql"
+### Community 1383 - "20260306004956_d9cc8360-ba1d-4820-81ec-150a9331e3da.sql"
 Cohesion: 0.67
 Nodes (3): public.esocial_eventos, public.esocial_lotes, public.empresas
 
-### Community 1386 - "public.pontos_abertos"
+### Community 1384 - "public.pontos_abertos"
 Cohesion: 0.50
 Nodes (3): public.pontos_abertos, public.colaboradores, public.registros_ponto
 
-### Community 1387 - "20260323120607_ac5dccb8-781c-4e1d-9b4a-3bb64296e894.sql"
+### Community 1385 - "20260323120607_ac5dccb8-781c-4e1d-9b4a-3bb64296e894.sql"
 Cohesion: 0.83
 Nodes (3): idx_query_telemetry_created_at, idx_query_telemetry_severity, public.query_telemetry
 
-### Community 1388 - "public.simulacoes_fiscais"
+### Community 1386 - "public.simulacoes_fiscais"
 Cohesion: 0.50
 Nodes (3): public.simulacoes_fiscais, auth.users, public.empresas
 
-### Community 1390 - "20260509120300_67b9b2ec-6cec-4208-85d1-fac0b543d22a.sql"
+### Community 1388 - "20260509120300_67b9b2ec-6cec-4208-85d1-fac0b543d22a.sql"
 Cohesion: 0.67
 Nodes (3): public.provisao_auditoria, public.provisao_logs, auth.users
 
-### Community 1391 - "public.relatorios_agendados"
+### Community 1389 - "public.relatorios_agendados"
 Cohesion: 0.67
 Nodes (3): public.log_envio_relatorios, public.relatorios_agendados, public.empresas
 
-### Community 1392 - "public.vw_matriz_nine_box"
+### Community 1390 - "public.vw_matriz_nine_box"
 Cohesion: 0.50
 Nodes (3): public.vw_matriz_nine_box, public.colaboradores, public.feedbacks_360
 
-### Community 1393 - "public.trilha_auditoria_ponto"
+### Community 1391 - "public.trilha_auditoria_ponto"
 Cohesion: 0.50
 Nodes (3): public.trilha_auditoria_ponto, auth.users, public.batidas_ponto
 
-### Community 1397 - "20260512171333_554bc54e-838b-4114-9ff2-1458fae3d052.sql"
+### Community 1395 - "20260512171333_554bc54e-838b-4114-9ff2-1458fae3d052.sql"
 Cohesion: 0.67
 Nodes (3): idx_cnab_itens_folha_item_id, idx_cnab_itens_seu_numero, public.cnab_itens
 
-### Community 1398 - "public.configuracoes_esocial"
+### Community 1396 - "public.configuracoes_esocial"
 Cohesion: 0.50
 Nodes (3): public.configuracoes_esocial, public.certificados_digitais, public.empresas
 
-### Community 1400 - "20260520160810_db3825bf-6151-4958-b97a-cf564006fb74.sql"
+### Community 1398 - "20260520160810_db3825bf-6151-4958-b97a-cf564006fb74.sql"
 Cohesion: 0.67
 Nodes (3): public.premiacoes_alertas, public.premiacoes_roi_cenarios, auth.users
 
-### Community 1401 - "20260522151147_134aa53d-d186-4e54-9baf-19e0ee352af6.sql"
+### Community 1399 - "20260522151147_134aa53d-d186-4e54-9baf-19e0ee352af6.sql"
 Cohesion: 0.67
 Nodes (3): public.configuracoes_alertas, public.metricas_processamento, public.v_alertas_timeout
 
-### Community 1402 - "public.v_idempotency_metrics"
+### Community 1400 - "public.v_idempotency_metrics"
 Cohesion: 0.67
 Nodes (3): public.get_idempotency_health(), public.v_idempotency_metrics, public.idempotency_keys
 
-### Community 1403 - "public.check_idempotency_anomalies"
+### Community 1401 - "public.check_idempotency_anomalies"
 Cohesion: 0.50
 Nodes (3): public.check_idempotency_anomalies(), public.security_alerts, public.v_idempotency_metrics
 
-### Community 1405 - "public.get_cron_jobs_health"
+### Community 1403 - "public.get_cron_jobs_health"
 Cohesion: 0.50
 Nodes (3): public.get_cron_jobs_health(), cron.job, cron.job_run_details
 
-### Community 1407 - "public.get_admissao_por_token"
+### Community 1405 - "public.get_admissao_por_token"
 Cohesion: 0.50
 Nodes (3): public.get_admissao_por_token(), public.admissao_tokens, public.admissoes
 
-### Community 1408 - "20260722155515_18ed8ca3-00c7-4498-a22c-617bc764611c.sql"
+### Community 1406 - "20260722155515_18ed8ca3-00c7-4498-a22c-617bc764611c.sql"
 Cohesion: 0.67
 Nodes (3): public.v_audit_legacy, public.audit_log_unified, uq_audit_unified_source
 
-### Community 1409 - "public.contrato_estender_expiracao"
+### Community 1407 - "public.contrato_estender_expiracao"
 Cohesion: 0.50
 Nodes (3): public.contrato_estender_expiracao(), public.contrato_assinatura_tokens, public.user_empresas
 
-### Community 1410 - "public.contrato_preview_url_por_token"
+### Community 1408 - "public.contrato_preview_url_por_token"
 Cohesion: 0.50
 Nodes (3): public.contrato_preview_url_por_token(), public.contrato_assinatura_tokens, public.contratos_gerados
 
-### Community 1412 - "public.validar_contrato_clt"
+### Community 1410 - "public.validar_contrato_clt"
 Cohesion: 0.50
 Nodes (3): public.validar_contrato_clt(), public.contrato_templates, public.contratos_gerados
 
-### Community 1413 - "20260723200000_fix_m8_column_names_assinado.sql"
+### Community 1411 - "20260723200000_fix_m8_column_names_assinado.sql"
 Cohesion: 0.67
 Nodes (3): public.contrato_assinar_por_token(), public.contrato_consultar_por_token(), public.contrato_assinatura_tokens
 
-### Community 1414 - "20260724002200_fix_treinamentos_missing_columns.sql"
+### Community 1412 - "20260724002200_fix_treinamentos_missing_columns.sql"
 Cohesion: 0.67
 Nodes (3): idx_treinamentos_nome_empresa, idx_treinamentos_status_inicio, public.treinamentos
 
-### Community 1415 - "20260724002300_fix_pensoes_missing_business_columns.sql"
+### Community 1413 - "20260724002300_fix_pensoes_missing_business_columns.sql"
 Cohesion: 0.67
 Nodes (3): idx_pensoes_colaborador_ativo, idx_pensoes_tipo, public.pensoes
 
-### Community 1416 - "20260724002400_fix_emprestimos_consignados_missing_columns.sql"
+### Community 1414 - "20260724002400_fix_emprestimos_consignados_missing_columns.sql"
 Cohesion: 0.67
 Nodes (3): idx_emprestimos_colaborador_status, idx_emprestimos_empresa_status, public.emprestimos_consignados
 
-### Community 1417 - "20260724002500_fix_adiantamentos_salariais_rls_cross_tenant.sql"
+### Community 1415 - "20260724002500_fix_adiantamentos_salariais_rls_cross_tenant.sql"
 Cohesion: 0.67
 Nodes (3): idx_adiantamentos_colaborador_competencia, idx_adiantamentos_empresa_status, public.adiantamentos_salariais
 
-### Community 1418 - "public.contrato_estender_expiracao"
+### Community 1416 - "public.contrato_estender_expiracao"
 Cohesion: 0.50
 Nodes (3): public.contrato_estender_expiracao(), public.user_empresas, public.user_roles
 
-### Community 1419 - "public.contrato_estender_expiracao"
+### Community 1417 - "public.contrato_estender_expiracao"
 Cohesion: 0.50
 Nodes (3): public.contrato_estender_expiracao(), public.user_empresas, public.user_roles
 
-### Community 1424 - "20260728221052_cc8fdde4-4aad-47fa-87e9-0940fbf19680.sql"
+### Community 1422 - "20260728221052_cc8fdde4-4aad-47fa-87e9-0940fbf19680.sql"
 Cohesion: 0.67
 Nodes (3): colaboradores_user_id_empresa_uniq, colaboradores_user_id_idx, public.colaboradores
 
-### Community 1425 - "public.get_admissao_por_token"
+### Community 1423 - "public.get_admissao_por_token"
 Cohesion: 0.50
 Nodes (3): public.get_admissao_por_token(), public.admissao_tokens, public.admissoes
 
-### Community 1426 - "20260730125644_f9a0312c-4563-40bd-b918-937ebff949f5.sql"
+### Community 1424 - "20260730125644_f9a0312c-4563-40bd-b918-937ebff949f5.sql"
 Cohesion: 0.67
 Nodes (3): public.get_user_default_empresa(), public.get_user_empresas(), public.user_empresas
 
-### Community 1429 - "public._ensure_search_path"
+### Community 1427 - "public._ensure_search_path"
 Cohesion: 0.50
 Nodes (3): public._ensure_search_path(), pg_namespace, pg_proc
 
-### Community 1430 - "public.ferias"
+### Community 1428 - "public.ferias"
 Cohesion: 0.50
 Nodes (3): public.ferias, public.colaboradores, public.empresas
 
-### Community 1432 - "public.report_dispatch_attempts"
+### Community 1430 - "public.report_dispatch_attempts"
 Cohesion: 0.67
 Nodes (3): idx_report_dispatch_attempts_schedule, public.report_dispatch_attempts, public.relatorios_agendados
 
-### Community 1433 - "20260924180000_e50_40_colaboradores_cpf_matricula_por_empresa.sql"
+### Community 1431 - "20260924180000_e50_40_colaboradores_cpf_matricula_por_empresa.sql"
 Cohesion: 0.67
 Nodes (3): colaboradores_empresa_cpf_key, colaboradores_empresa_matricula_key, public.colaboradores
 
-### Community 1434 - "public.get_empresa_admin_ids"
+### Community 1432 - "public.get_empresa_admin_ids"
 Cohesion: 0.50
 Nodes (3): public.get_empresa_admin_ids(), public.user_empresas, public.user_roles
 
-### Community 1436 - "20261011160000_cnab_sequencial_atomic.sql"
+### Community 1434 - "20261011160000_cnab_sequencial_atomic.sql"
 Cohesion: 0.50
 Nodes (3): public.cnab_sequencias, public.next_cnab_sequencial(), public.user_empresas
 
-### Community 1439 - "20261121220000_ponto_rep_coletores_admin.sql"
+### Community 1437 - "20261121220000_ponto_rep_coletores_admin.sql"
 Cohesion: 0.67
 Nodes (3): public.gerar_token_coletor_ponto(), public.revogar_coletor_ponto(), public.ponto_rep_dispositivos
 
-### Community 1443 - ""public"."v_slow_queries_top50""
+### Community 1441 - ""public"."v_slow_queries_top50""
 Cohesion: 0.50
 Nodes (4): "public"."dp_slow_queries", "public"."get_query_telemetry"(), "public"."v_slow_queries_top50", "extensions"."pg_stat_statements"
 
-### Community 1444 - "public.finalizar_feedback"
+### Community 1442 - "public.finalizar_feedback"
 Cohesion: 0.50
 Nodes (3): public.finalizar_feedback(), public.feedbacks_360, public.feedbacks_360_operacoes
 
-### Community 1445 - "public.finalizar_feedback"
+### Community 1443 - "public.finalizar_feedback"
 Cohesion: 0.50
 Nodes (3): public.finalizar_feedback(), public.feedbacks_360, public.feedbacks_360_operacoes
 
-### Community 1446 - "Rollbacks das migrations"
+### Community 1444 - "Rollbacks das migrations"
 Cohesion: 0.50
 Nodes (3): Cobertura atual, Como usar, Rollbacks das migrations
 
-### Community 1450 - "QA-204 — Timestamp sem "T" prendia a batida offline em reenvio infinito"
+### Community 1448 - "QA-204 — Timestamp sem "T" prendia a batida offline em reenvio infinito"
 Cohesion: 0.67
 Nodes (3): QA-204 — Timestamp sem "T" prendia a batida offline em reenvio infinito, T(), tname()
 
-### Community 1451 - "🟢 FASE 16: TESTES CONSTANTS E TYPES (79 itens)"
+### Community 1449 - "🟢 FASE 16: TESTES CONSTANTS E TYPES (79 itens)"
 Cohesion: 0.67
 Nodes (3): 16.1 Testes de Constants (41 itens), 16.2 Testes de Types (38 itens), 🟢 FASE 16: TESTES CONSTANTS E TYPES (79 itens)
 
-### Community 1452 - "🟠 FASE 2: INTEGRAÇÕES COMPLETAS (69 itens)"
+### Community 1450 - "🟠 FASE 2: INTEGRAÇÕES COMPLETAS (69 itens)"
 Cohesion: 0.67
 Nodes (3): 2.1 Arquivos de Integrações (45 itens), 2.2 Edge Functions (24 itens), 🟠 FASE 2: INTEGRAÇÕES COMPLETAS (69 itens)
 
-### Community 1453 - "🔴 FASE 3: COMPONENTES eSocial/SST (18 itens)"
+### Community 1451 - "🔴 FASE 3: COMPONENTES eSocial/SST (18 itens)"
 Cohesion: 0.67
 Nodes (3): 3.1 Eventos eSocial (11 itens), 3.2 Saúde e Segurança (7 itens), 🔴 FASE 3: COMPONENTES eSocial/SST (18 itens)
 
-### Community 1454 - "🟠 FASE 5: DASHBOARDS E WIZARDS (16 itens)"
+### Community 1452 - "🟠 FASE 5: DASHBOARDS E WIZARDS (16 itens)"
 Cohesion: 0.67
 Nodes (3): 5.1 Dashboards Especializados (8 itens), 5.2 Wizards de Processos (8 itens), 🟠 FASE 5: DASHBOARDS E WIZARDS (16 itens)
 
-### Community 1455 - "🟠 FASE 8: SIMULADORES E CALCULADORAS (14 itens)"
+### Community 1453 - "🟠 FASE 8: SIMULADORES E CALCULADORAS (14 itens)"
 Cohesion: 0.67
 Nodes (3): 8.1 Simuladores (8 itens), 8.2 Calculadoras (6 itens), 🟠 FASE 8: SIMULADORES E CALCULADORAS (14 itens)
 
-### Community 1456 - "🟠 FASE 9: DOCUMENTOS E CONTRATOS (12 itens)"
+### Community 1454 - "🟠 FASE 9: DOCUMENTOS E CONTRATOS (12 itens)"
 Cohesion: 0.67
 Nodes (3): 9.1 Gestão de Documentos (8 itens), 9.2 Contratos (4 itens), 🟠 FASE 9: DOCUMENTOS E CONTRATOS (12 itens)
 
-### Community 1457 - "🏁 FASE 15: MIGRATIONS E DATABASE (50 itens)"
+### Community 1455 - "🏁 FASE 15: MIGRATIONS E DATABASE (50 itens)"
 Cohesion: 0.67
 Nodes (3): 15.1 Novas Tabelas (25 itens), 15.2 Índices e Otimizações (25 itens), 🏁 FASE 15: MIGRATIONS E DATABASE (50 itens)
 
-### Community 1458 - "🟠 FASE 2: TESTES LIB E CONTEXTS (102 itens)"
+### Community 1456 - "🟠 FASE 2: TESTES LIB E CONTEXTS (102 itens)"
 Cohesion: 0.67
 Nodes (3): 2.1 Testes de Contexts Faltantes (17 itens), 2.2 Testes de Lib Faltantes (85 itens), 🟠 FASE 2: TESTES LIB E CONTEXTS (102 itens)
 
-### Community 1459 - "🟣 FASE 6: IA E MACHINE LEARNING (28 itens)"
+### Community 1457 - "🟣 FASE 6: IA E MACHINE LEARNING (28 itens)"
 Cohesion: 0.67
 Nodes (3): 6.1 Módulos de IA (14 itens), 6.2 Componentes de IA (14 itens), 🟣 FASE 6: IA E MACHINE LEARNING (28 itens)
 
-### Community 1460 - "🔐 FASE 10: SEGURANÇA REAL (2-3 semanas)"
+### Community 1458 - "🔐 FASE 10: SEGURANÇA REAL (2-3 semanas)"
 Cohesion: 0.67
 Nodes (3): 10.1 Autenticação Avançada [🟠 ALTO], 10.2 Proteção de Dados [🟠 ALTO], 🔐 FASE 10: SEGURANÇA REAL (2-3 semanas)
 
-### Community 1461 - "⚙️ FASE 14: DEVOPS FUNCIONAL (1-2 semanas)"
+### Community 1459 - "⚙️ FASE 14: DEVOPS FUNCIONAL (1-2 semanas)"
 Cohesion: 0.67
 Nodes (3): 14.1 CI/CD Real [🟠 ALTO], 14.2 Monitoramento [🟡 MÉDIO], ⚙️ FASE 14: DEVOPS FUNCIONAL (1-2 semanas)
 
-### Community 1462 - "🚨 FASE 1: INFRAESTRUTURA CRÍTICA (1-3 dias)"
+### Community 1460 - "🚨 FASE 1: INFRAESTRUTURA CRÍTICA (1-3 dias)"
 Cohesion: 0.67
 Nodes (3): 1.1 Configuração do Supabase [🔴 CRÍTICO], 1.2 Deploy Inicial [🔴 CRÍTICO], 🚨 FASE 1: INFRAESTRUTURA CRÍTICA (1-3 dias)
 
-### Community 1463 - "🗄️ FASE 9: DATABASE COMPLETO (1-2 semanas)"
+### Community 1461 - "🗄️ FASE 9: DATABASE COMPLETO (1-2 semanas)"
 Cohesion: 0.67
 Nodes (3): 9.1 Migrations Faltantes [🔴 CRÍTICO], 9.2 Seeds Completos [🟠 ALTO], 🗄️ FASE 9: DATABASE COMPLETO (1-2 semanas)
 
-### Community 1464 - "🔴 SEÇÃO 1: SERVIÇOS (17 itens)"
+### Community 1462 - "🔴 SEÇÃO 1: SERVIÇOS (17 itens)"
 Cohesion: 0.67
 Nodes (3): 1.1 Serviços Vazios (0 bytes) - CRÍTICO, 1.2 Serviços Mínimos (<1KB) - ALTO, 🔴 SEÇÃO 1: SERVIÇOS (17 itens)
 
-### Community 1465 - "🟠 SEÇÃO 3: COMPONENTES UI-ADVANCED (53 itens)"
+### Community 1463 - "🟠 SEÇÃO 3: COMPONENTES UI-ADVANCED (53 itens)"
 Cohesion: 0.67
 Nodes (3): 3.1 Componentes Mínimos (<500B), 3.2 Componentes Parciais (500-900B), 🟠 SEÇÃO 3: COMPONENTES UI-ADVANCED (53 itens)
 
-### Community 1466 - "🟠 SEÇÃO 4: INTEGRAÇÕES (53 itens)"
+### Community 1464 - "🟠 SEÇÃO 4: INTEGRAÇÕES (53 itens)"
 Cohesion: 0.67
 Nodes (3): 4.1 Integrações Vazias/Stub - CRÍTICO, 4.2 Integrações Parciais (1-3KB), 🟠 SEÇÃO 4: INTEGRAÇÕES (53 itens)
 
-### Community 1467 - "SEÇÃO 4: CONFORMIDADE LGPD"
+### Community 1465 - "SEÇÃO 4: CONFORMIDADE LGPD"
 Cohesion: 0.67
 Nodes (3): 4.1 Exposição de Dados Pessoais, 4.2 Direitos do Titular, SEÇÃO 4: CONFORMIDADE LGPD
 
-### Community 1468 - "E-001 — Congelar o identificador do Supabase canônico"
+### Community 1466 - "E-001 — Congelar o identificador do Supabase canônico"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-001 — Congelar o identificador do Supabase canônico
 
-### Community 1469 - "E-031 — Criar gate de diff físico de schema"
+### Community 1467 - "E-031 — Criar gate de diff físico de schema"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-031 — Criar gate de diff físico de schema
 
-### Community 1470 - "E-033 — Normalizar nomes e versões de migrations novas"
+### Community 1468 - "E-033 — Normalizar nomes e versões de migrations novas"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-033 — Normalizar nomes e versões de migrations novas
 
-### Community 1471 - "E-003 — Alinhar secrets e variáveis ao projeto canônico"
+### Community 1469 - "E-003 — Alinhar secrets e variáveis ao projeto canônico"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-003 — Alinhar secrets e variáveis ao projeto canônico
 
-### Community 1472 - "E-034 — Explicitar ações das foreign keys"
+### Community 1470 - "E-034 — Explicitar ações das foreign keys"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-034 — Explicitar ações das foreign keys
 
-### Community 1473 - "E-036 — Transacionar operações multi-tabela"
+### Community 1471 - "E-036 — Transacionar operações multi-tabela"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-036 — Transacionar operações multi-tabela
 
-### Community 1474 - "E-037 — Padronizar idempotência de mutations"
+### Community 1472 - "E-037 — Padronizar idempotência de mutations"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-037 — Padronizar idempotência de mutations
 
-### Community 1475 - "E-038 — Adicionar optimistic locking"
+### Community 1473 - "E-038 — Adicionar optimistic locking"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-038 — Adicionar optimistic locking
 
-### Community 1476 - "E-039 — Tornar audit trail imutável"
+### Community 1474 - "E-039 — Tornar audit trail imutável"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-039 — Tornar audit trail imutável
 
-### Community 1477 - "E-040 — Instituir backup e restore drill recorrente"
+### Community 1475 - "E-040 — Instituir backup e restore drill recorrente"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-040 — Instituir backup e restore drill recorrente
 
-### Community 1478 - "E-041 — Congelar instalação e package manager do CI"
+### Community 1476 - "E-041 — Congelar instalação e package manager do CI"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-041 — Congelar instalação e package manager do CI
 
-### Community 1479 - "E-042 — Fixar Bun, Deno, Node e Actions"
+### Community 1477 - "E-042 — Fixar Bun, Deno, Node e Actions"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-042 — Fixar Bun, Deno, Node e Actions
 
-### Community 1480 - "E-043 — Bloquear typecheck de todas as Edge Functions"
+### Community 1478 - "E-043 — Bloquear typecheck de todas as Edge Functions"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-043 — Bloquear typecheck de todas as Edge Functions
 
-### Community 1481 - "E-004 — Configurar APP_URL e validar o frontend publicado"
+### Community 1479 - "E-004 — Configurar APP_URL e validar o frontend publicado"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-004 — Configurar APP_URL e validar o frontend publicado
 
-### Community 1482 - "E-044 — Zerar warnings de lint"
+### Community 1480 - "E-044 — Zerar warnings de lint"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-044 — Zerar warnings de lint
 
-### Community 1483 - "E-047 — Elevar cobertura por risco"
+### Community 1481 - "E-047 — Elevar cobertura por risco"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-047 — Elevar cobertura por risco
 
-### Community 1484 - "E-048 — Adicionar integração real com Postgres"
+### Community 1482 - "E-048 — Adicionar integração real com Postgres"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-048 — Adicionar integração real com Postgres
 
-### Community 1485 - "E-049 — Cobrir RLS por papel/tabela/operação"
+### Community 1483 - "E-049 — Cobrir RLS por papel/tabela/operação"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-049 — Cobrir RLS por papel/tabela/operação
 
-### Community 1486 - "E-050 — Estabilizar E2E como required check"
+### Community 1484 - "E-050 — Estabilizar E2E como required check"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-050 — Estabilizar E2E como required check
 
-### Community 1487 - "E-051 — Criar contratos para Edge Functions"
+### Community 1485 - "E-051 — Criar contratos para Edge Functions"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-051 — Criar contratos para Edge Functions
 
-### Community 1488 - "E-053 — Controlar mutation score e flakiness"
+### Community 1486 - "E-053 — Controlar mutation score e flakiness"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-053 — Controlar mutation score e flakiness
 
-### Community 1489 - "E-005 — Eliminar a tempestade de issues do healthcheck"
+### Community 1487 - "E-005 — Eliminar a tempestade de issues do healthcheck"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-005 — Eliminar a tempestade de issues do healthcheck
 
-### Community 1490 - "E-055 — Reduzir CI abaixo de cinco minutos"
+### Community 1488 - "E-055 — Reduzir CI abaixo de cinco minutos"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-055 — Reduzir CI abaixo de cinco minutos
 
-### Community 1491 - "E-056 — Quebrar ciclo client Supabase↔logger"
+### Community 1489 - "E-056 — Quebrar ciclo client Supabase↔logger"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-056 — Quebrar ciclo client Supabase↔logger
 
-### Community 1492 - "E-057 — Quebrar ciclo do barrel de layout"
+### Community 1490 - "E-057 — Quebrar ciclo do barrel de layout"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-057 — Quebrar ciclo do barrel de layout
 
-### Community 1493 - "E-058 — Separar transporte/policy/execução do bridge"
+### Community 1491 - "E-058 — Separar transporte/policy/execução do bridge"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-058 — Separar transporte/policy/execução do bridge
 
-### Community 1494 - "E-060 — Eliminar non-null assertions críticas"
+### Community 1492 - "E-060 — Eliminar non-null assertions críticas"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-060 — Eliminar non-null assertions críticas
 
-### Community 1495 - "E-062 — Decompor AnalyticsSection"
+### Community 1493 - "E-062 — Decompor AnalyticsSection"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-062 — Decompor AnalyticsSection
 
-### Community 1496 - "E-006 — Corrigir a CVE alta de sharp"
+### Community 1494 - "E-006 — Corrigir a CVE alta de sharp"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-006 — Corrigir a CVE alta de sharp
 
-### Community 1497 - "E-065 — Fatiar as maiores páginas"
+### Community 1495 - "E-065 — Fatiar as maiores páginas"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-065 — Fatiar as maiores páginas
 
-### Community 1498 - "E-068 — Compor schemas versionados do eSocial"
+### Community 1496 - "E-068 — Compor schemas versionados do eSocial"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-068 — Compor schemas versionados do eSocial
 
-### Community 1499 - "E-070 — Centralizar validação front/edge/banco"
+### Community 1497 - "E-070 — Centralizar validação front/edge/banco"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-070 — Centralizar validação front/edge/banco
 
-### Community 1500 - "E-071 — Corrigir taxa de erro do metrics"
+### Community 1498 - "E-071 — Corrigir taxa de erro do metrics"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-071 — Corrigir taxa de erro do metrics
 
-### Community 1501 - "E-007 — Sanear segredos e criar baseline do gitleaks"
+### Community 1499 - "E-007 — Sanear segredos e criar baseline do gitleaks"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-007 — Sanear segredos e criar baseline do gitleaks
 
-### Community 1502 - "E-074 — Aplicar redaction allowlist nos logs"
+### Community 1500 - "E-074 — Aplicar redaction allowlist nos logs"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-074 — Aplicar redaction allowlist nos logs
 
-### Community 1503 - "E-075 — Persistir logs em lote com backpressure"
+### Community 1501 - "E-075 — Persistir logs em lote com backpressure"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-075 — Persistir logs em lote com backpressure
 
-### Community 1504 - "E-076 — Definir SLIs, SLOs e error budgets"
+### Community 1502 - "E-076 — Definir SLIs, SLOs e error budgets"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-076 — Definir SLIs, SLOs e error budgets
 
-### Community 1505 - "E-077 — Versionar dashboards e alertas"
+### Community 1503 - "E-077 — Versionar dashboards e alertas"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-077 — Versionar dashboards e alertas
 
-### Community 1506 - "E-078 — Criar orçamento de bundle"
+### Community 1504 - "E-078 — Criar orçamento de bundle"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-078 — Criar orçamento de bundle
 
-### Community 1507 - "E-079 — Carregar Excel/PDF/charts sob demanda"
+### Community 1505 - "E-079 — Carregar Excel/PDF/charts sob demanda"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-079 — Carregar Excel/PDF/charts sob demanda
 
-### Community 1508 - "E-080 — Reduzir precache PWA e cache sensível"
+### Community 1506 - "E-080 — Reduzir precache PWA e cache sensível"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-080 — Reduzir precache PWA e cache sensível
 
-### Community 1509 - "E-083 — Unificar Node 22"
+### Community 1507 - "E-083 — Unificar Node 22"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-083 — Unificar Node 22
 
-### Community 1510 - "E-008 — Provisionar identidades E2E descartáveis"
+### Community 1508 - "E-008 — Provisionar identidades E2E descartáveis"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-008 — Provisionar identidades E2E descartáveis
 
-### Community 1511 - "E-084 — Endurecer Nginx e CSP"
+### Community 1509 - "E-084 — Endurecer Nginx e CSP"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-084 — Endurecer Nginx e CSP
 
-### Community 1512 - "E-085 — Implementar health e readiness coerentes"
+### Community 1510 - "E-085 — Implementar health e readiness coerentes"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-085 — Implementar health e readiness coerentes
 
-### Community 1513 - "E-086 — Remover ou implementar IaC placeholder"
+### Community 1511 - "E-086 — Remover ou implementar IaC placeholder"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-086 — Remover ou implementar IaC placeholder
 
-### Community 1514 - "E-088 — Separar dev/staging/prod de forma verificável"
+### Community 1512 - "E-088 — Separar dev/staging/prod de forma verificável"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-088 — Separar dev/staging/prod de forma verificável
 
-### Community 1515 - "E-089 — Automatizar rotação de segredos"
+### Community 1513 - "E-089 — Automatizar rotação de segredos"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-089 — Automatizar rotação de segredos
 
-### Community 1516 - "E-090 — Implementar DR off-site completo"
+### Community 1514 - "E-090 — Implementar DR off-site completo"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-090 — Implementar DR off-site completo
 
-### Community 1517 - "E-091 — Consolidar documentação canônica"
+### Community 1515 - "E-091 — Consolidar documentação canônica"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-091 — Consolidar documentação canônica
 
-### Community 1518 - "E-093 — Criar catálogo de ADRs"
+### Community 1516 - "E-093 — Criar catálogo de ADRs"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-093 — Criar catálogo de ADRs
 
-### Community 1519 - "E-009 — Fechar bypass administrativo do ruleset"
+### Community 1517 - "E-009 — Fechar bypass administrativo do ruleset"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-009 — Fechar bypass administrativo do ruleset
 
-### Community 1520 - "E-094 — Formalizar release, incidente e post-mortem"
+### Community 1518 - "E-094 — Formalizar release, incidente e post-mortem"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-094 — Formalizar release, incidente e post-mortem
 
-### Community 1521 - "E-095 — Automatizar WCAG com axe"
+### Community 1519 - "E-095 — Automatizar WCAG com axe"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-095 — Automatizar WCAG com axe
 
-### Community 1522 - "E-096 — Completar teclado, leitor de tela, zoom e i18n"
+### Community 1520 - "E-096 — Completar teclado, leitor de tela, zoom e i18n"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-096 — Completar teclado, leitor de tela, zoom e i18n
 
-### Community 1523 - "E-097 — Medir Web Vitals e UX real"
+### Community 1521 - "E-097 — Medir Web Vitals e UX real"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-097 — Medir Web Vitals e UX real
 
-### Community 1524 - "E-098 — Formalizar RoPA, DPIA e retenção LGPD"
+### Community 1522 - "E-098 — Formalizar RoPA, DPIA e retenção LGPD"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-098 — Formalizar RoPA, DPIA e retenção LGPD
 
-### Community 1525 - "E-099 — Exercitar DSAR de ponta a ponta"
+### Community 1523 - "E-099 — Exercitar DSAR de ponta a ponta"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-099 — Exercitar DSAR de ponta a ponta
 
-### Community 1526 - "E-100 — Recertificar e promover por evidência"
+### Community 1524 - "E-100 — Recertificar e promover por evidência"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-100 — Recertificar e promover por evidência
 
-### Community 1527 - "E-010 — Criar release congelado e rollback demonstrável"
+### Community 1525 - "E-010 — Criar release congelado e rollback demonstrável"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-010 — Criar release congelado e rollback demonstrável
 
-### Community 1528 - "E-016 — Reduzir exposição de sessão a XSS"
+### Community 1526 - "E-016 — Reduzir exposição de sessão a XSS"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-016 — Reduzir exposição de sessão a XSS
 
-### Community 1529 - "E-019 — Restringir PII em nível de campo"
+### Community 1527 - "E-019 — Restringir PII em nível de campo"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-019 — Restringir PII em nível de campo
 
-### Community 1530 - "E-020 — Inventariar RLS ao vivo no canônico"
+### Community 1528 - "E-020 — Inventariar RLS ao vivo no canônico"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-020 — Inventariar RLS ao vivo no canônico
 
-### Community 1531 - "E-021 — Gerar matriz negativa cross-tenant"
+### Community 1529 - "E-021 — Gerar matriz negativa cross-tenant"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-021 — Gerar matriz negativa cross-tenant
 
-### Community 1532 - "E-023 — Aplicar menor privilégio a service roles"
+### Community 1530 - "E-023 — Aplicar menor privilégio a service roles"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-023 — Aplicar menor privilégio a service roles
 
-### Community 1533 - "E-024 — Distribuir rate limit e replay do webhook"
+### Community 1531 - "E-024 — Distribuir rate limit e replay do webhook"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-024 — Distribuir rate limit e replay do webhook
 
-### Community 1534 - "E-027 — Arquivar 644 migrations com rastreabilidade"
+### Community 1532 - "E-027 — Arquivar 644 migrations com rastreabilidade"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-027 — Arquivar 644 migrations com rastreabilidade
 
-### Community 1535 - "E-028 — Restaurar baseline local do zero"
+### Community 1533 - "E-028 — Restaurar baseline local do zero"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-028 — Restaurar baseline local do zero
 
-### Community 1536 - "E-029 — Restaurar baseline em staging hospedado descartável"
+### Community 1534 - "E-029 — Restaurar baseline em staging hospedado descartável"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints de conclusão, E-029 — Restaurar baseline em staging hospedado descartável
 
-### Community 1537 - "E50-001 — Rotacionar credenciais comprometidas"
+### Community 1535 - "E50-001 — Rotacionar credenciais comprometidas"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-001 — Rotacionar credenciais comprometidas
 
-### Community 1538 - "E50-034 — Criar integração com Supabase real"
+### Community 1536 - "E50-034 — Criar integração com Supabase real"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-034 — Criar integração com Supabase real
 
-### Community 1539 - "E50-003 — Fixar Supabase canônico e sincronizar Git"
+### Community 1537 - "E50-003 — Fixar Supabase canônico e sincronizar Git"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-003 — Fixar Supabase canônico e sincronizar Git
 
-### Community 1540 - "E50-035 — Automatizar matriz RLS por papel/tenant"
+### Community 1538 - "E50-035 — Automatizar matriz RLS por papel/tenant"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-035 — Automatizar matriz RLS por papel/tenant
 
-### Community 1541 - "E50-038 — Sanear supply chain e segredos"
+### Community 1539 - "E50-038 — Sanear supply chain e segredos"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-038 — Sanear supply chain e segredos
 
-### Community 1542 - "E50-039 — Executar threat model e pentest"
+### Community 1540 - "E50-039 — Executar threat model e pentest"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-039 — Executar threat model e pentest
 
-### Community 1543 - "E50-040 — Eliminar ciclos, god files e duplicação"
+### Community 1541 - "E50-040 — Eliminar ciclos, god files e duplicação"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-040 — Eliminar ciclos, god files e duplicação
 
-### Community 1544 - "E50-041 — Fechar dívida de lint e tipos"
+### Community 1542 - "E50-041 — Fechar dívida de lint e tipos"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-041 — Fechar dívida de lint e tipos
 
-### Community 1545 - "E50-042 — Reduzir bundle e concluir PWA/mobile"
+### Community 1543 - "E50-042 — Reduzir bundle e concluir PWA/mobile"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-042 — Reduzir bundle e concluir PWA/mobile
 
-### Community 1546 - "E50-043 — Otimizar queries e paginação"
+### Community 1544 - "E50-043 — Otimizar queries e paginação"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-043 — Otimizar queries e paginação
 
-### Community 1547 - "E50-044 — Redigir PII e padronizar logs"
+### Community 1545 - "E50-044 — Redigir PII e padronizar logs"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-044 — Redigir PII e padronizar logs
 
-### Community 1548 - "E50-004 — Fechar as views anônimas"
+### Community 1546 - "E50-004 — Fechar as views anônimas"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-004 — Fechar as views anônimas
 
-### Community 1549 - "E50-050 — Recertificar e decidir go-live"
+### Community 1547 - "E50-050 — Recertificar e decidir go-live"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-050 — Recertificar e decidir go-live
 
-### Community 1550 - "E50-005 — Endurecer SECURITY DEFINER"
+### Community 1548 - "E50-005 — Endurecer SECURITY DEFINER"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-005 — Endurecer SECURITY DEFINER
 
-### Community 1551 - "E50-008 — Restaurar lockout e rate limit de Auth"
+### Community 1549 - "E50-008 — Restaurar lockout e rate limit de Auth"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-008 — Restaurar lockout e rate limit de Auth
 
-### Community 1552 - "E50-010 — Classificar todo drift técnico e funcional"
+### Community 1550 - "E50-010 — Classificar todo drift técnico e funcional"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-010 — Classificar todo drift técnico e funcional
 
-### Community 1553 - "E50-011 — Aprovar ADR de baseline/squash"
+### Community 1551 - "E50-011 — Aprovar ADR de baseline/squash"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-011 — Aprovar ADR de baseline/squash
 
-### Community 1554 - "E50-012 — Construir baseline canônico"
+### Community 1552 - "E50-012 — Construir baseline canônico"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-012 — Construir baseline canônico
 
-### Community 1555 - "E50-014 — Decidir e completar o módulo PCS"
+### Community 1553 - "E50-014 — Decidir e completar o módulo PCS"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-014 — Decidir e completar o módulo PCS
 
-### Community 1556 - "E50-015 — Provisionar os 19 buckets"
+### Community 1554 - "E50-015 — Provisionar os 19 buckets"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-015 — Provisionar os 19 buckets
 
-### Community 1557 - "E50-017 — Validar constraints e normalizar triggers"
+### Community 1555 - "E50-017 — Validar constraints e normalizar triggers"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-017 — Validar constraints e normalizar triggers
 
-### Community 1558 - "E50-018 — Corrigir índices com EXPLAIN"
+### Community 1556 - "E50-018 — Corrigir índices com EXPLAIN"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-018 — Corrigir índices com EXPLAIN
 
-### Community 1559 - "E50-022 — Unificar sessão, login e MFA"
+### Community 1557 - "E50-022 — Unificar sessão, login e MFA"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-022 — Unificar sessão, login e MFA
 
-### Community 1560 - "E50-002 — Congelar dados reais e criar recuperação"
+### Community 1558 - "E50-002 — Congelar dados reais e criar recuperação"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-002 — Congelar dados reais e criar recuperação
 
-### Community 1561 - "E50-025 — Tornar ponto e banco de horas antifraude"
+### Community 1559 - "E50-025 — Tornar ponto e banco de horas antifraude"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-025 — Tornar ponto e banco de horas antifraude
 
-### Community 1562 - "E50-027 — Endurecer rescisões, contratos e assinaturas"
+### Community 1560 - "E50-027 — Endurecer rescisões, contratos e assinaturas"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-027 — Endurecer rescisões, contratos e assinaturas
 
-### Community 1563 - "E50-030 — Comparar Edge Functions implantadas"
+### Community 1561 - "E50-030 — Comparar Edge Functions implantadas"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-030 — Comparar Edge Functions implantadas
 
-### Community 1564 - "E50-031 — Padronizar segurança das Edge Functions"
+### Community 1562 - "E50-031 — Padronizar segurança das Edge Functions"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E50-031 — Padronizar segurança das Edge Functions
 
-### Community 1565 - "E51-033 — Metas de cobertura por domínio de risco"
+### Community 1563 - "E51-033 — Metas de cobertura por domínio de risco"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-033 — Metas de cobertura por domínio de risco
 
-### Community 1566 - "E51-035 — Testes de contrato bridge e frontend com Supabase efêmero"
+### Community 1564 - "E51-035 — Testes de contrato bridge e frontend com Supabase efêmero"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-035 — Testes de contrato bridge e frontend com Supabase efêmero
 
-### Community 1567 - "E51-036 — Matriz RLS automatizada por papel e tenant no CI"
+### Community 1565 - "E51-036 — Matriz RLS automatizada por papel e tenant no CI"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-036 — Matriz RLS automatizada por papel e tenant no CI
 
-### Community 1568 - "E51-039 — Supply chain hermético: lockfile único e actions pinadas"
+### Community 1566 - "E51-039 — Supply chain hermético: lockfile único e actions pinadas"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-039 — Supply chain hermético: lockfile único e actions pinadas
 
-### Community 1569 - "E51-040 — Inventário e rotação de segredos com cadência"
+### Community 1567 - "E51-040 — Inventário e rotação de segredos com cadência"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-040 — Inventário e rotação de segredos com cadência
 
-### Community 1570 - "E51-041 — Threat model e pentest sobre o SHA promovido"
+### Community 1568 - "E51-041 — Threat model e pentest sobre o SHA promovido"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-041 — Threat model e pentest sobre o SHA promovido
 
-### Community 1571 - "E51-043 — Timeouts, keyset pagination e cache no bridge"
+### Community 1569 - "E51-043 — Timeouts, keyset pagination e cache no bridge"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-043 — Timeouts, keyset pagination e cache no bridge
 
-### Community 1572 - "E51-044 — Observabilidade: SLOs, alertas e deduplicação de incidentes"
+### Community 1570 - "E51-044 — Observabilidade: SLOs, alertas e deduplicação de incidentes"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-044 — Observabilidade: SLOs, alertas e deduplicação de incidentes
 
-### Community 1573 - "E51-045 — Redação de PII, logs padronizados e cabeçalhos CSP"
+### Community 1571 - "E51-045 — Redação de PII, logs padronizados e cabeçalhos CSP"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-045 — Redação de PII, logs padronizados e cabeçalhos CSP
 
-### Community 1574 - "E51-047 — Atualizar CLAUDE.md, README e runbooks com o estado real"
+### Community 1572 - "E51-047 — Atualizar CLAUDE.md, README e runbooks com o estado real"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-047 — Atualizar CLAUDE.md, README e runbooks com o estado real
 
-### Community 1575 - "E51-050 — Recertificar no mesmo SHA e decidir go-live"
+### Community 1573 - "E51-050 — Recertificar no mesmo SHA e decidir go-live"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-050 — Recertificar no mesmo SHA e decidir go-live
 
-### Community 1576 - "E51-007 — Higiene de branches, stashes e main local"
+### Community 1574 - "E51-007 — Higiene de branches, stashes e main local"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-007 — Higiene de branches, stashes e main local
 
-### Community 1577 - "E51-008 — Tratar artefatos gerados: PDF fora do versionamento e grafo atualizado"
+### Community 1575 - "E51-008 — Tratar artefatos gerados: PDF fora do versionamento e grafo atualizado"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-008 — Tratar artefatos gerados: PDF fora do versionamento e grafo atualizado
 
-### Community 1578 - "E51-009 — Reconciliar inventário de migrations local versus ledger canônico"
+### Community 1576 - "E51-009 — Reconciliar inventário de migrations local versus ledger canônico"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-009 — Reconciliar inventário de migrations local versus ledger canônico
 
-### Community 1579 - "E51-010 — Executar o workflow canônico em modo validate"
+### Community 1577 - "E51-010 — Executar o workflow canônico em modo validate"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-010 — Executar o workflow canônico em modo validate
 
-### Community 1580 - "E51-012 — Rodar os auditores vivos contra o banco atualizado"
+### Community 1578 - "E51-012 — Rodar os auditores vivos contra o banco atualizado"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-012 — Rodar os auditores vivos contra o banco atualizado
 
-### Community 1581 - "E51-013 — Publicar as 60 Edge Functions e comparar inventário por slug"
+### Community 1579 - "E51-013 — Publicar as 60 Edge Functions e comparar inventário por slug"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-013 — Publicar as 60 Edge Functions e comparar inventário por slug
 
-### Community 1582 - "E51-014 — Configurar identidades sintéticas e secrets do E2E autenticado"
+### Community 1580 - "E51-014 — Configurar identidades sintéticas e secrets do E2E autenticado"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-014 — Configurar identidades sintéticas e secrets do E2E autenticado
 
-### Community 1583 - "E51-019 — Fechar RV-02: enumeração e replay de tokens públicos remoto"
+### Community 1581 - "E51-019 — Fechar RV-02: enumeração e replay de tokens públicos remoto"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-019 — Fechar RV-02: enumeração e replay de tokens públicos remoto
 
-### Community 1584 - "E51-021 — Fechar RV-07: reconciliar provisões e cálculo em lote com casos legais"
+### Community 1582 - "E51-021 — Fechar RV-07: reconciliar provisões e cálculo em lote com casos legais"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-021 — Fechar RV-07: reconciliar provisões e cálculo em lote com casos legais
 
-### Community 1585 - "E51-025 — Ligar `no-explicit-any` com baseline e orçamento decrescente"
+### Community 1583 - "E51-025 — Ligar `no-explicit-any` com baseline e orçamento decrescente"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-025 — Ligar `no-explicit-any` com baseline e orçamento decrescente
 
-### Community 1586 - "E51-026 — Eliminar `any` na camada de serviços e integrações"
+### Community 1584 - "E51-026 — Eliminar `any` na camada de serviços e integrações"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-026 — Eliminar `any` na camada de serviços e integrações
 
-### Community 1587 - "E51-027 — Eliminar `any` em páginas, componentes e hooks"
+### Community 1585 - "E51-027 — Eliminar `any` em páginas, componentes e hooks"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-027 — Eliminar `any` em páginas, componentes e hooks
 
-### Community 1588 - "E51-028 — Remover supressões: `eslint-disable` e `@ts-ignore`"
+### Community 1586 - "E51-028 — Remover supressões: `eslint-disable` e `@ts-ignore`"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-028 — Remover supressões: `eslint-disable` e `@ts-ignore`
 
-### Community 1589 - "E51-029 — Zerar tolerância de warnings e tornar `lint:edge` bloqueante em PR"
+### Community 1587 - "E51-029 — Zerar tolerância de warnings e tornar `lint:edge` bloqueante em PR"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-029 — Zerar tolerância de warnings e tornar `lint:edge` bloqueante em PR
 
-### Community 1590 - "E51-031 — Eliminar ciclos de import e código morto com gate permanente"
+### Community 1588 - "E51-031 — Eliminar ciclos de import e código morto com gate permanente"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-031 — Eliminar ciclos de import e código morto com gate permanente
 
-### Community 1591 - "E51-032 — Ambiente local reproduzível para simulações PostgreSQL"
+### Community 1589 - "E51-032 — Ambiente local reproduzível para simulações PostgreSQL"
 Cohesion: 0.67
 Nodes (3): 10 subetapas, Checkpoints, E51-032 — Ambiente local reproduzível para simulações PostgreSQL
 
-### Community 1600 - "stripBlocos"
+### Community 1598 - "stripBlocos"
 Cohesion: 0.67
 Nodes (3): emString(), stripBlocos(), stripComments()
 
-### Community 1611 - ""auth"."identities""
+### Community 1609 - ""auth"."identities""
 Cohesion: 0.67
 Nodes (3): "auth"."identities", identities_email_idx, identities_user_id_idx
 
-### Community 1612 - ""auth"."webauthn_credentials""
+### Community 1610 - ""auth"."webauthn_credentials""
 Cohesion: 0.67
 Nodes (3): "auth"."webauthn_credentials", webauthn_credentials_credential_id_key, webauthn_credentials_user_id_idx
 
-### Community 1613 - ""dp_audit_log_no_delete""
+### Community 1611 - ""dp_audit_log_no_delete""
 Cohesion: 0.67
 Nodes (3): "dp_audit_log_no_delete", "dp_audit_log_no_update", "public"."dp_audit_log_immutable"
 
-### Community 1614 - ""dp_data_catalog_updated_at""
+### Community 1612 - ""dp_data_catalog_updated_at""
 Cohesion: 0.67
 Nodes (3): "dp_data_catalog_updated_at", "dp_retention_updated_at", "public"."dp_set_updated_at"
 
-### Community 1615 - ""public"."get_cron_jobs_health""
+### Community 1613 - ""public"."get_cron_jobs_health""
 Cohesion: 0.67
 Nodes (3): "public"."get_cron_jobs_health"(), cron.job, cron.job_run_details
 
-### Community 1616 - ""public"."impedir_alteracao_folha_fechada""
+### Community 1614 - ""public"."impedir_alteracao_folha_fechada""
 Cohesion: 0.67
 Nodes (3): "public"."impedir_alteracao_folha_fechada", "trg_impedir_alteracao_folha_fechada", "trigger_protecao_folha_fechada"
 
-### Community 1617 - ""public"."process_ferias_audit""
+### Community 1615 - ""public"."process_ferias_audit""
 Cohesion: 0.67
 Nodes (3): "public"."process_ferias_audit", "tr_audit_ferias_solicitacoes", "tr_audit_periodos_aquisitivos"
 
-### Community 1618 - ""public"."processar_auditoria_premiacao""
+### Community 1616 - ""public"."processar_auditoria_premiacao""
 Cohesion: 0.67
 Nodes (3): "public"."processar_auditoria_premiacao", "tr_auditoria_premiacoes_campanhas", "tr_auditoria_premiacoes_pagamentos"
 
-### Community 1619 - ""public"."registrar_auditoria_sst""
+### Community 1617 - ""public"."registrar_auditoria_sst""
 Cohesion: 0.67
 Nodes (3): "public"."registrar_auditoria_sst", "trigger_auditoria_sst_cat", "trigger_auditoria_sst_riscos"
 
-### Community 1620 - ""public"."sst_regimento_ass_imutavel""
+### Community 1618 - ""public"."sst_regimento_ass_imutavel""
 Cohesion: 0.67
 Nodes (3): "public"."sst_regimento_ass_imutavel", "trg_regimento_ass_no_delete", "trg_regimento_ass_no_update"
 
-### Community 1684 - ""dp_audit_log_no_delete""
+### Community 1682 - ""dp_audit_log_no_delete""
 Cohesion: 0.67
 Nodes (3): "dp_audit_log_no_delete", "dp_audit_log_no_update", "public"."dp_audit_log_immutable"
 
-### Community 1685 - ""public"."get_cron_jobs_health""
+### Community 1683 - ""public"."get_cron_jobs_health""
 Cohesion: 0.67
 Nodes (3): "public"."get_cron_jobs_health"(), cron.job, cron.job_run_details
 
-### Community 1686 - ""public"."impedir_alteracao_batida_em_periodo_fechado""
+### Community 1684 - ""public"."impedir_alteracao_batida_em_periodo_fechado""
 Cohesion: 0.67
 Nodes (3): "public"."impedir_alteracao_batida_em_periodo_fechado", "trg_impedir_alteracao_batida_periodo_fechado_upd", "trg_impedir_delete_batida_periodo_fechado"
 
-### Community 1687 - ""public"."impedir_alteracao_folha_fechada""
+### Community 1685 - ""public"."impedir_alteracao_folha_fechada""
 Cohesion: 0.67
 Nodes (3): "public"."impedir_alteracao_folha_fechada", "trg_impedir_alteracao_folha_fechada", "trigger_protecao_folha_fechada"
 
-### Community 1688 - ""public"."registrar_auditoria_sst""
+### Community 1686 - ""public"."registrar_auditoria_sst""
 Cohesion: 0.67
 Nodes (3): "public"."registrar_auditoria_sst", "trigger_auditoria_sst_cat", "trigger_auditoria_sst_riscos"
 
-### Community 1689 - ""public"."sst_regimento_ass_imutavel""
+### Community 1687 - ""public"."sst_regimento_ass_imutavel""
 Cohesion: 0.67
 Nodes (3): "public"."sst_regimento_ass_imutavel", "trg_regimento_ass_no_delete", "trg_regimento_ass_no_update"
 
@@ -8450,17 +8440,17 @@ Nodes (3): "public"."sst_regimento_ass_imutavel", "trg_regimento_ass_no_delete",
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `vitest` connect `vitest` to `lucide-react`, `button.tsx`, `ref_node_fs`, `cn`, `@tanstack/react-query`, `useEmpresas`, `supabase`, `react`, `DetalhesAdmissaoDialog.tsx`, `validateTablePayload`, `supabase/types.ts`, `AvaliacaoPage.tsx`, `esocialService.ts`, `client.ts`, `pontoOfflineService.ts`, `Monitoramento e Alertas de Performance`, `edgeFunctionsService.ts`, `deepChain.ts`, `feedbacksComum.ts`, `useGenericCrud`, `ColaboradoresPage.tsx`, `trilhaReveal.ts`, `FolhaDashboard.tsx`, `animacaoDetalheVaga.ts`, `Onda 3 — Integridade de dados e regras de negócio`, `bancoHorasComum.ts`, `NovaVagaDialog`, `FeedbackAcoesRodape.tsx`, `horasExtrasComum.ts`, `PerformanceAuditTimeline.tsx`, `AdmissoesDashboard.test.tsx`, `feedbackCanonico.ts`, `centralAuditoria.ts`, `RubricasDialog.test.tsx`, `AdminRoute`, `entradaCard`, `turmasDerivacoes.ts`, `CalculadoraRescisaoPage.tsx`, `colaboradoresMock.ts`, `useMovimentoReduzido`, `TrilhaAuditoriaDesligamentos.tsx`, `SEÇÃO 3: FALHAS MEDIUM (82 achados)`, `nineBoxConsolidacao.ts`, `AuditoriaTab.tsx`, `DesempenhoVagasDialog.tsx`, `entradaGlobal.ts`, `centralAjustes.ts`, `AnalyticsRecrutamento.tsx`, `PerformanceAuditTimelineCascata.test.tsx`, `useColaboradorDetalhes.ts`, `AnaliticosDesempenho.tsx`, `AnimacaoNovaSolicitacao.test.tsx`, `tabelas/index.ts`, `DesenvolvimentoResumoTab.test.tsx`, `beneficios.ts`, `treinamentosDerivacoes.ts`, `ListaEscalas.test.tsx`, `pontoGeofencing.ts`, `InscricoesPainel.tsx`, `PassivoTrabalhistaComposicao.test.tsx`, `nineBox360.ts`, `src/schemas/common.ts`, `migration.test.ts`, `vagasComum.ts`, `pipelineEtapas.ts`, `TabelaCandidatos.tsx`, `trainingImages/index.ts`, `AuditoriaAdmissoesContent.tsx`, `HistoricoFeedbackDialog.tsx`, `metasComum.ts`, `formatDateLocalISO`, `layoutMock/dados.ts`, `espelhosPapelService.ts`, `parseDateLocalISO`, `package.json`, `analyticsComum.ts`, `regrasSolicitacaoFerias.ts`, `useBruteForceProtection.ts`, `postgrest.ts`, `OnboardingCard.tsx`, `turnoService.test.ts`, `useNovasTabelas.ts`, `calculoLoteService.ts`, `hooks/index.ts`, `HistoricoColaborador.tsx`, `certificadosDerivacoes.ts`, `workflow-status.ts`, `Decisões técnicas e gaps conhecidos`, `workflowService.ts`, `Onda 2 — Fluxos principais quebrados`, `OrganogramaNode.test.tsx`, `TreinamentoBadges.tsx`, `OrganogramaPage.tsx`, `desligamentosDerivacoes.ts`, `pesquisasComum.ts`, `pagamentosComum.ts`, `pcs.ts`, `KanbanCard.tsx`, `afastamentos.ts`, `adicionalNoturno.ts`, `rescisaoPDF.ts`, `ColaboradorViewSwitcher.tsx`, `anelDonut.tsx`, `O resultado que importa: os 15 vêm de UM único ref`, `PontoGeoEstrutura.test.ts`, `useGrupo.ts`, `folhaResumo.ts`, `timelineService.test.ts`, `3. Gráficos cobertos`, `supabaseMock.ts`, `loggerService.ts`, `training-image-generate/index.ts`, `6. Pendências por módulo de negócio`, `JustificativasRelogioTab.test.tsx`, `TrilhaAuditoriaDesligamentos.test.tsx`, `tabelas.ts`, `onboardingJornadaService.ts`, `premiacoesComum.ts`, `logExecucao.ts`, `calculo13Payload.ts`, `openaiProvider.ts`, `turnosMetricas.ts`, `rescisaoCalc.ts`, `SSTResumoTab.tsx`, `AuditoriaAnimacao.test.tsx`, `useMoreGenericCrudHooks.test.ts`, `cursor.ts`, `3. Achados graves`, `desligamentoExcel.ts`, `SegurosVidaPage.test.tsx`, `ordenarEtapas.test.ts`, `medidasDisciplinaresService.test.ts`, `documentosTecnicosService.ts`, `trilhasDerivacoes.ts`, `useAssinaturaDigital.test.ts`, `useNotificacoes.test.ts`, `ResultadoRescisao.tsx`, `useSecurityMonitor.ts`, `esocial/index.ts`, `3. Achados graves`, `ScenarioParameterCard.tsx`, `@testing-library/user-event`, `PontoHorasSemanaCard.tsx`, `3. Achados graves`, `queryClient.ts`, `FeedbacksTimeline.tsx`, `OnboardingJornada.test.tsx`, `pipeline.ts`, `DashboardExecutivoPage`, `useToast.ts`, `required`, `TelemetryTable.tsx`, `DashboardPage`, `FeriasForm.test.tsx`, `MedidasDisciplinares.test.tsx`, `competenciasComum.ts`, `EmpresaSwitcher.test.tsx`, `masks.ts`, `useGrupo.test.ts`, `request.ts`, `validarCPF`, `pipeline-e2e.ts`, `xss-guards.test.ts`, `Onda 4 — Funcionalidades incompletas · 30 etapas · 0C / 4A / 23M / 3B · 11 com aprovação do dono`, `escritaOperacional.ts`, `consignadoService.ts`, `turnosCalendario.ts`, `useProximosEventos.ts`, `CampanhaTabela.tsx`, `RewardsSimulator`, `useIdempotencyKey`, `errors/index.ts`, `detectorReactDuplicado.ts`, `SSTProgramasTab.test.tsx`, `MetabaseEmbedFallback.test.tsx`, `desligamentosComum.ts`, `progressMotion.ts`, `arquivosFiscaisService.ts`, `analyticsFunilAnimacao.ts`, `novaVagaRascunho.ts`, `useGerarComunicadoColetivas.ts`, `useActionStateHelper.ts`, `ferias-paridade-115.test.ts`, `horas-extra-teto-0246.test.ts`, `CardPesquisa.test.tsx`, `reportScheduleContract.ts`, `AnimatedTabs.test.tsx`, `usePendenciasColaborador.ts`, `IndicadorPesquisa.test.tsx`, `MedidaWorkflowTimeline.test.tsx`, `NovaTurmaDialog.test.tsx`, `CalendarioSemanal.test.tsx`, `filter-chip.tsx`, `WorkflowDesigner`, `calculoFerias.ts`, `useMediaQuery`, `useOrganograma.test.ts`, `usePeriodosAquisitivos.test.ts`, `mensagensFechamento.ts`, `PontoAcoesCabecalho.test.tsx`, `src/schemas/colaborador.ts`, `useColaboradorLotacao.ts`, `AlertasPreditivosWidget.test.tsx`, `ComplianceTab.tsx`, `MedidaDisciplinarComColaborador`, `CalendarioMensal.tsx`, `encryptionService.test.ts`, `PcsEquidadeTab.tsx`, `ContasBancariasTab.test.tsx`, `OrganogramaToolbar.tsx`, `reciboAssinaturaPdf.ts`, `7. A prova byte a byte, depois de as branches terem sido apagadas`, `PontoGeoDistancia.test.tsx`, `TurnosConteudo.test.tsx`, `lib/money.ts`, `pontoFluxoMock.ts`, `PesquisasClimaPerguntas.test.tsx`, `guardrails.test.ts`, `passwordPolicy.ts`, `Revisão de implementação — 50 etapas, código, GitHub e canônico`, `ColaboradorFormPage.test.tsx`, `auditoriaAdmissoesService.ts`, `GestaoCandidatos.test.tsx`, `SSTNRsTab.test.tsx`, `AssinarContratoPage`?**
+- **Why does `vitest` connect `vitest` to `@tanstack/react-query`, `lucide-react`, `button.tsx`, `ref_node_fs`, `cn`, `supabase`, `RewardsSimulator.tsx`, `DetalhesAdmissaoDialog.tsx`, `react`, `useAuth`, `validateTablePayload`, `supabase/types.ts`, `AvaliacaoPage.tsx`, `esocialService.ts`, `client.ts`, `Monitoramento e Alertas de Performance`, `pontoOfflineService.ts`, `edgeFunctionsService.ts`, `CalculadoraRescisaoPage.tsx`, `deepChain.ts`, `feedbacksComum.ts`, `useGenericCrud`, `trilhaReveal.ts`, `FolhaDashboard.tsx`, `animacaoDetalheVaga.ts`, `NovaVagaDialog`, `AdmissoesDashboard.test.tsx`, `Onda 3 — Integridade de dados e regras de negócio`, `bancoHorasComum.ts`, `FeedbackAcoesRodape.tsx`, `feedbackCanonico.ts`, `horasExtrasComum.ts`, `PerformanceAuditTimeline.tsx`, `RubricasDialog.test.tsx`, `ordenarEtapas.test.ts`, `centralAuditoria.ts`, `useNotificacoes.test.ts`, `AdminRoute`, `entradaCard`, `turmasDerivacoes.ts`, `colaboradoresMock.ts`, `useMovimentoReduzido`, `TrilhaAuditoriaDesligamentos.tsx`, `SEÇÃO 3: FALHAS MEDIUM (82 achados)`, `nineBoxConsolidacao.ts`, `AuditoriaTab.tsx`, `DesempenhoVagasDialog.tsx`, `entradaGlobal.ts`, `centralAjustes.ts`, `AnalyticsRecrutamento.tsx`, `PerformanceAuditTimelineCascata.test.tsx`, `useColaboradorDetalhes.ts`, `AnaliticosDesempenho.tsx`, `AnimacaoNovaSolicitacao.test.tsx`, `DesenvolvimentoResumoTab.test.tsx`, `ListaEscalas.test.tsx`, `PassivoTrabalhistaComposicao.test.tsx`, `beneficios.ts`, `treinamentosDerivacoes.ts`, `src/schemas/common.ts`, `pontoGeofencing.ts`, `InscricoesPainel.tsx`, `tabelas/index.ts`, `nineBox360.ts`, `migration.test.ts`, `vagasComum.ts`, `pipelineEtapas.ts`, `TabelaCandidatos.tsx`, `trainingImages/index.ts`, `AuditoriaAdmissoesContent.tsx`, `HistoricoFeedbackDialog.tsx`, `metasComum.ts`, `formatDateLocalISO`, `layoutMock/dados.ts`, `espelhosPapelService.ts`, `parseDateLocalISO`, `package.json`, `analyticsComum.ts`, `regrasSolicitacaoFerias.ts`, `useBruteForceProtection.ts`, `turnoService.test.ts`, `postgrest.ts`, `OnboardingCard.tsx`, `useNovasTabelas.ts`, `calculoLoteService.ts`, `hooks/index.ts`, `certificadosDerivacoes.ts`, `workflow-status.ts`, `Decisões técnicas e gaps conhecidos`, `workflowService.ts`, `Onda 2 — Fluxos principais quebrados`, `OrganogramaNode.test.tsx`, `TreinamentoBadges.tsx`, `OrganogramaPage.tsx`, `desligamentosDerivacoes.ts`, `pesquisasComum.ts`, `pagamentosComum.ts`, `pcs.ts`, `KanbanCard.tsx`, `afastamentos.ts`, `adicionalNoturno.ts`, `rescisaoPDF.ts`, `ColaboradorViewSwitcher.tsx`, `anelDonut.tsx`, `O resultado que importa: os 15 vêm de UM único ref`, `PontoGeoEstrutura.test.ts`, `useGrupo.ts`, `folhaResumo.ts`, `timelineService.test.ts`, `3. Gráficos cobertos`, `supabaseMock.ts`, `training-image-generate/index.ts`, `6. Pendências por módulo de negócio`, `JustificativasRelogioTab.test.tsx`, `TrilhaAuditoriaDesligamentos.test.tsx`, `tabelas.ts`, `SSTPage.tsx`, `logExecucao.ts`, `premiacoesComum.ts`, `calculo13Payload.ts`, `loggerService.ts`, `onboardingJornadaService.ts`, `openaiProvider.ts`, `turnosMetricas.ts`, `rescisaoCalc.ts`, `SSTResumoTab.tsx`, `AuditoriaAnimacao.test.tsx`, `useMoreGenericCrudHooks.test.ts`, `cursor.ts`, `3. Achados graves`, `SegurosVidaPage.test.tsx`, `desligamentoExcel.ts`, `medidasDisciplinaresService.test.ts`, `documentosTecnicosService.ts`, `trilhasDerivacoes.ts`, `useAssinaturaDigital.test.ts`, `ResultadoRescisao.tsx`, `useSecurityMonitor.ts`, `esocial/index.ts`, `3. Achados graves`, `ScenarioParameterCard.tsx`, `@testing-library/user-event`, `PontoHorasSemanaCard.tsx`, `3. Achados graves`, `queryClient.ts`, `FeedbacksTimeline.tsx`, `OnboardingJornada.test.tsx`, `pipeline.ts`, `DashboardExecutivoPage`, `useToast.ts`, `required`, `TelemetryTable.tsx`, `DashboardPage`, `FeriasForm.test.tsx`, `MedidasDisciplinares.test.tsx`, `competenciasComum.ts`, `EmpresaSwitcher.test.tsx`, `masks.ts`, `useGrupo.test.ts`, `request.ts`, `pipeline-e2e.ts`, `validarCPF`, `xss-guards.test.ts`, `Onda 4 — Funcionalidades incompletas · 30 etapas · 0C / 4A / 23M / 3B · 11 com aprovação do dono`, `escritaOperacional.ts`, `consignadoService.ts`, `turnosCalendario.ts`, `useProximosEventos.ts`, `CampanhaTabela.tsx`, `RewardsSimulator`, `useIdempotencyKey`, `errors/index.ts`, `detectorReactDuplicado.ts`, `SSTProgramasTab.test.tsx`, `MetabaseEmbedFallback.test.tsx`, `desligamentosComum.ts`, `progressMotion.ts`, `PontoAcoesCabecalho.test.tsx`, `arquivosFiscaisService.ts`, `analyticsFunilAnimacao.ts`, `novaVagaRascunho.ts`, `useGerarComunicadoColetivas.ts`, `useActionStateHelper.ts`, `ferias-paridade-115.test.ts`, `horas-extra-teto-0246.test.ts`, `CardPesquisa.test.tsx`, `reportScheduleContract.ts`, `AnimatedTabs.test.tsx`, `IndicadorPesquisa.test.tsx`, `MedidaWorkflowTimeline.test.tsx`, `NovaTurmaDialog.test.tsx`, `usePendenciasColaborador.ts`, `CalendarioSemanal.test.tsx`, `filter-chip.tsx`, `useMediaQuery`, `WorkflowDesigner`, `calculoFerias.ts`, `useOrganograma.test.ts`, `usePeriodosAquisitivos.test.ts`, `mensagensFechamento.ts`, `src/schemas/colaborador.ts`, `useColaboradorLotacao.ts`, `AlertasPreditivosWidget.test.tsx`, `ComplianceTab.tsx`, `MedidaDisciplinarComColaborador`, `CalendarioMensal.tsx`, `encryptionService.test.ts`, `ContasBancariasTab.test.tsx`, `OrganogramaToolbar.tsx`, `reciboAssinaturaPdf.ts`, `7. A prova byte a byte, depois de as branches terem sido apagadas`, `PontoGeoDistancia.test.tsx`, `TurnosConteudo.test.tsx`, `lib/money.ts`, `pontoFluxoMock.ts`, `PesquisasClimaPerguntas.test.tsx`, `guardrails.test.ts`, `passwordPolicy.ts`, `Revisão de implementação — 50 etapas, código, GitHub e canônico`, `ColaboradorFormPage.test.tsx`, `auditoriaAdmissoesService.ts`, `GestaoCandidatos.test.tsx`, `SSTNRsTab.test.tsx`, `AssinarContratoPage`?**
   _High betweenness centrality (0.152) - this node is a cross-community bridge._
 - **Why does `resumo()` connect `vagasComum.ts` to `"public"."medidas_disciplinares"`, `"public"."medida_gerar_link_ciencia"`, `AdminRoute`?**
   _High betweenness centrality (0.144) - this node is a cross-community bridge._
-- **Why does `"public"."medida_gerar_link_ciencia"()` connect `"public"."medida_gerar_link_ciencia"` to `canonical_schema.sql`, `"public"."audit_log_append_only"`, `vagasComum.ts`, `"public"."colaboradores"`, `"public"."contratos_gerados"`, `"public"."epis_fichas"`, `"public"."folhas_pagamento"`, `"public"."sst_extintores"`, `public.medidas_disciplinares`?**
+- **Why does `"public"."medida_gerar_link_ciencia"()` connect `"public"."medida_gerar_link_ciencia"` to `canonical_schema.sql`, `"public"."audit_log_append_only"`, `vagasComum.ts`, `"public"."colaboradores"`, `"public"."epis_fichas"`, `"public"."contratos_gerados"`, `"public"."folhas_pagamento"`, `"public"."sst_extintores"`, `public.medidas_disciplinares`?**
   _High betweenness centrality (0.090) - this node is a cross-community bridge._
 - **What connects `session-start.sh script`, `PATH`, `capacitorConfig` to the rest of the system?**
   _10304 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Should `@tanstack/react-query` be split into smaller, more focused modules?**
+  _Cohesion score 0.008358417197411087 - nodes in this community are weakly interconnected._
 - **Should `lucide-react` be split into smaller, more focused modules?**
-  _Cohesion score 0.011508970226794413 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.011292892655313162 - nodes in this community are weakly interconnected._
 - **Should `button.tsx` be split into smaller, more focused modules?**
-  _Cohesion score 0.02631578947368421 - nodes in this community are weakly interconnected._
-- **Should `20260831_corrected_public.sql` be split into smaller, more focused modules?**
-  _Cohesion score 0.005133045220472571 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.025378902443122627 - nodes in this community are weakly interconnected._

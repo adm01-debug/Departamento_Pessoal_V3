@@ -10478,6 +10478,7 @@
    "supabase/functions/_shared/rateLimit.ts"
   ],
   "supabase/functions/sincronizar-bitrix/index.ts": [
+   "supabase/functions/_shared/authz.ts",
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",

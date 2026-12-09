@@ -2695,7 +2695,7 @@
    "nome": "sincronizar-bitrix",
    "entrada": "supabase/functions/sincronizar-bitrix/index.ts",
    "arquivos": 3,
-   "linhas": 319,
+   "linhas": 328,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",
@@ -2710,8 +2710,7 @@
     "departamentos"
    ],
    "rpcs": [
-    "is_admin",
-    "user_belongs_to_empresa"
+    "is_admin"
    ],
    "env": [
     "SUPABASE_ANON_KEY",
@@ -2722,6 +2721,7 @@
    "chama_edges": [],
    "hosts_externos": [],
    "usa_shared": [
+    "authz.ts",
     "contract.ts",
     "csrf.ts",
     "rateLimit.ts",

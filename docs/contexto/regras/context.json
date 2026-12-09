@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "6392e6e37ea2a327eeba4a992fcae0aa3f3444df",
+  "sha": "52b63528220ef50dc1808ae77a5625477cb9b67c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 17:39 UTC",
+  "generated_at": "2026-12-09 17:43 UTC",
   "files_total": 5054,
   "code_files": 4352,
-  "code_lines": 642827
+  "code_lines": 642852
  },
  "version": "1.3.2",
- "facts_hash": "a663b9b52b6c18d6",
+ "facts_hash": "8247f95510011390",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -107973,7 +107973,7 @@
   {
    "module": "src/components",
    "files": 1300,
-   "lines": 251102,
+   "lines": 251113,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -109131,7 +109131,7 @@
   {
    "module": "src/services",
    "files": 236,
-   "lines": 49488,
+   "lines": 49493,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -109855,7 +109855,7 @@
   {
    "module": "supabase/functions",
    "files": 301,
-   "lines": 37531,
+   "lines": 37540,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -114154,6 +114154,7 @@
     "valor_customizado"
    ],
    "bitrix24_config": [
+    "empresa_id",
     "id"
    ],
    "blocked_ips": [
@@ -117306,8 +117307,7 @@
     "supabase/functions/metabase-embed/index.ts",
     "supabase/functions/metricas/index.ts",
     "supabase/functions/notificacao/index.ts",
-    "supabase/functions/relatorio/index.ts",
-    "supabase/functions/sincronizar-bitrix/index.ts"
+    "supabase/functions/relatorio/index.ts"
    ],
    "validar_potencial_avaliacao": [
     "src/services/avaliacaoService.ts"
@@ -118417,6 +118417,10 @@
    {
     "table": "colaboradores",
     "column": "metadata"
+   },
+   {
+    "table": "bitrix24_config",
+    "column": "empresa_id"
    }
   ]
  },
@@ -119666,7 +119670,7 @@
     "file": "supabase/functions/sincronizar-bitrix/index.ts",
     "name": "BodySchema",
     "kind": "object",
-    "body": "{ action: z.enum(['sync_departamentos', 'sync_colaboradores', 'sync_cargos', 'sync_all', 'status']), empresaId: z.string().uuid().optional(), }",
+    "body": "{ action: z.enum(['sync_departamentos', 'sync_colaboradores', 'sync_cargos', 'sync_all', 'status']), empresaId: z.string({ required_error: 'EMPRESA_OBRIGATORIA' }).uuid({ message: 'EMPRESA_OBRIGATORIA' }), }",
     "refines": [],
     "chain": []
    },
@@ -122995,6 +122999,10 @@
    },
    {
     "file": "src/components/integracoes/ConfigPanels.tsx",
+    "msg": "Selecione uma empresa para sincronizar."
+   },
+   {
+    "file": "src/components/integracoes/ConfigPanels.tsx",
     "msg": "URL do webhook deve usar https."
    },
    {
@@ -123378,6 +123386,10 @@
     "msg": "Nenhuma empresa selecionada"
    },
    {
+    "file": "src/components/settings/InlineTabs.tsx",
+    "msg": "Selecione uma empresa para sincronizar."
+   },
+   {
     "file": "src/components/settings/SystemHealthTab.tsx",
     "msg": "O provedor não confirmou a entrega dos alertas."
    },
@@ -123388,6 +123400,10 @@
    {
     "file": "src/components/settings/SystemHealthTab.tsx",
     "msg": "Selecione uma empresa antes de gerar o backup."
+   },
+   {
+    "file": "src/components/settings/SystemHealthTab.tsx",
+    "msg": "Selecione uma empresa para sincronizar."
    },
    {
     "file": "src/components/sst/GerarLtcatOsButton.tsx",
@@ -133507,15 +133523,15 @@
    },
    {
     "file": "supabase/functions/sincronizar-bitrix/index.ts",
+    "text": "config era `.limit(1)` sem `eq` nem `order` — o Postgres devolvia QUALQUER"
+   },
+   {
+    "file": "supabase/functions/sincronizar-bitrix/index.ts",
     "text": "2) Somente admins podem disparar sync (integração cross-tenant)"
    },
    {
     "file": "supabase/functions/sincronizar-bitrix/index.ts",
     "text": "3) Validação Zod"
-   },
-   {
-    "file": "supabase/functions/sincronizar-bitrix/index.ts",
-    "text": "').limit(1);"
    },
    {
     "file": "supabase/functions/tabelas-dominio/index.ts",
@@ -291136,6 +291152,11 @@
     "where": []
    },
    {
+    "kind": "coluna",
+    "msg": "coluna `empresa_id` usada no código não existe no schema de `bitrix24_config`",
+    "where": []
+   },
+   {
     "kind": "rls",
     "msg": "`config_afastamentos`: front faz INSERT mas nenhuma política RLS permite INSERT → vai falhar/retornar vazio para usuários",
     "where": [
@@ -321594,7 +321615,7 @@
   },
   "src/components/integracoes/ConfigPanels.tsx": {
    "path": "src/components/integracoes/ConfigPanels.tsx",
-   "lines": 973,
+   "lines": 978,
    "exports": [
     "function Bitrix24ConfigPanel",
     "function CnabConfigPanel",
@@ -321608,6 +321629,7 @@
     "Arquivo de remessa ainda não disponível",
     "Erro ao salvar configuração",
     "Preencha código do banco, agência, conta, dígito da conta e convênio.",
+    "Selecione uma empresa para sincronizar.",
     "URL do webhook deve usar https.",
     "URL do webhook inválida.",
     "URL do webhook não pode apontar para host local."
@@ -328555,7 +328577,7 @@
   },
   "src/components/settings/InlineTabs.tsx": {
    "path": "src/components/settings/InlineTabs.tsx",
-   "lines": 832,
+   "lines": 834,
    "exports": [
     "function PreferenciasTab",
     "function NotificacoesTab",
@@ -328648,7 +328670,8 @@
    "errors": [
     "Erro ao criar configuração",
     "Informe o nome de exibição.",
-    "Nenhuma empresa selecionada"
+    "Nenhuma empresa selecionada",
+    "Selecione uma empresa para sincronizar."
    ],
    "role_checks": [
     "coordenador",
@@ -328728,7 +328751,7 @@
   },
   "src/components/settings/SystemHealthTab.tsx": {
    "path": "src/components/settings/SystemHealthTab.tsx",
-   "lines": 376,
+   "lines": 380,
    "exports": [
     "interface HealthServiceStatus",
     "interface HealthcheckResult",
@@ -328739,7 +328762,8 @@
    "errors": [
     "O provedor não confirmou a entrega dos alertas.",
     "Selecione uma empresa antes de disparar alertas.",
-    "Selecione uma empresa antes de gerar o backup."
+    "Selecione uma empresa antes de gerar o backup.",
+    "Selecione uma empresa para sincronizar."
    ],
    "status_values": [
     {
@@ -356714,7 +356738,7 @@
   },
   "src/services/edgeFunctionsService.ts": {
    "path": "src/services/edgeFunctionsService.ts",
-   "lines": 700,
+   "lines": 702,
    "exports": [
     "class EdgeFunctionInvokeError",
     "function isDefinitiveIdempotencyFailure",
@@ -361415,7 +361439,7 @@
   },
   "src/services/__tests__/edgeFunctionsService.test.ts": {
    "path": "src/services/__tests__/edgeFunctionsService.test.ts",
-   "lines": 343,
+   "lines": 346,
    "is_test": true,
    "errors": [
     "Folha bloqueada"
@@ -379392,7 +379416,7 @@
   },
   "supabase/functions/sincronizar-bitrix/index.ts": {
    "path": "supabase/functions/sincronizar-bitrix/index.ts",
-   "lines": 280,
+   "lines": 289,
    "tables": [
     {
      "table": "bitrix24_config",
@@ -379432,18 +379456,18 @@
     }
    ],
    "table_cols": {
+    "bitrix24_config": [
+     "empresa_id",
+     "id"
+    ],
     "cargos": [
      "empresa_id",
      "id",
      "nome"
-    ],
-    "bitrix24_config": [
-     "id"
     ]
    },
    "rpc": [
-    "is_admin",
-    "user_belongs_to_empresa"
+    "is_admin"
    ],
    "env": [
     "SUPABASE_ANON_KEY",
@@ -379457,7 +379481,7 @@
     {
      "name": "BodySchema",
      "kind": "object",
-     "body": "{ action: z.enum(['sync_departamentos', 'sync_colaboradores', 'sync_cargos', 'sync_all', 'status']), empresaId: z.string().uuid().optional(), }",
+     "body": "{ action: z.enum(['sync_departamentos', 'sync_colaboradores', 'sync_cargos', 'sync_all', 'status']), empresaId: z.string({ required_error: 'EMPRESA_OBRIGATORIA' }).uuid({ message: 'EMPRESA_OBRIGATORIA' }), }",
      "refines": [],
      "chain": []
     }
@@ -379470,9 +379494,9 @@
     }
    ],
    "rule_comments": [
+    "config era `.limit(1)` sem `eq` nem `order` — o Postgres devolvia QUALQUER",
     "2) Somente admins podem disparar sync (integração cross-tenant)",
-    "3) Validação Zod",
-    "').limit(1);"
+    "3) Validação Zod"
    ],
    "pagination": [
     "1"
@@ -386668,10 +386692,33 @@
   }
  },
  "git": {
-  "sha": "6392e6e37ea2a327eeba4a992fcae0aa3f3444df",
+  "sha": "52b63528220ef50dc1808ae77a5625477cb9b67c",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "52b6352",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(bitrix): sincronização exige empresa e nunca sincroniza tenant alheio (etapa 213) (#1309)",
+    "files": [
+     "src/components/integracoes/ConfigPanels.tsx",
+     "src/components/settings/InlineTabs.tsx",
+     "src/components/settings/SystemHealthTab.tsx",
+     "src/services/__tests__/edgeFunctionsService.test.ts",
+     "src/services/edgeFunctionsService.ts",
+     "supabase/functions/sincronizar-bitrix/index.ts"
+    ]
+   },
+   {
+    "sha": "0da7527",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(docs): etapa 029 marcada com a evidência de produção (resgate #1231) (#1308)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "6392e6e",
     "date": "2026-12-09",
@@ -386977,32 +387024,12 @@
      "scripts/ci/resumo-testes.mjs",
      "scripts/ci/resumo-testes.unit.mjs"
     ]
-   },
-   {
-    "sha": "0781413",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(segredos): gitleaks ignora o manifesto .promo-tarefas.lock (só hashes SHA-256) (#1201)",
-    "files": [
-     ".gitleaksignore"
-    ]
-   },
-   {
-    "sha": "6e80243",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(beneficios): alinha calculos ao modelo real de beneficios e corrige dossie de jornada (#1202)",
-    "files": [
-     "src/services/__tests__/calculoBeneficiosService.test.ts",
-     "src/services/calculoBeneficiosService.ts",
-     "src/services/onboardingJornadaService.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    7
+    8
    ],
    [
     "package-lock.json",
@@ -387033,6 +387060,30 @@
     2
    ],
    [
+    "src/components/integracoes/ConfigPanels.tsx",
+    1
+   ],
+   [
+    "src/components/settings/InlineTabs.tsx",
+    1
+   ],
+   [
+    "src/components/settings/SystemHealthTab.tsx",
+    1
+   ],
+   [
+    "src/services/__tests__/edgeFunctionsService.test.ts",
+    1
+   ],
+   [
+    "src/services/edgeFunctionsService.ts",
+    1
+   ],
+   [
+    "supabase/functions/sincronizar-bitrix/index.ts",
+    1
+   ],
+   [
     "src/services/folha/__tests__/calculoLoteService.test.ts",
     1
    ],
@@ -387054,30 +387105,6 @@
    ],
    [
     "supabase/functions/gerar-holerite/index.ts",
-    1
-   ],
-   [
-    "src/services/pontoOfflineService.ts",
-    1
-   ],
-   [
-    "supabase/functions/processar-ponto-offline/conflitoBatida.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/processar-ponto-offline/conflitoBatida.ts",
-    1
-   ],
-   [
-    "supabase/functions/processar-ponto-offline/index.ts",
-    1
-   ],
-   [
-    "supabase/functions/processar-ponto-offline/schemaBatida.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/processar-ponto-offline/schemaBatida.ts",
     1
    ]
   ]

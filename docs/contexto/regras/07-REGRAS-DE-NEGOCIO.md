@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `6392e6e37e` · branch `main` · 2026-12-09 17:39 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `52b6352822` · branch `main` · 2026-12-09 17:43 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -2645,7 +2645,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
   ```
 - **BodySchema** (`supabase/functions/sincronizar-bitrix/index.ts`, z.object):
   ```ts
-  { action: z.enum(['sync_departamentos', 'sync_colaboradores', 'sync_cargos', 'sync_all', 'status']), empresaId: z.string().uuid().optional(), }
+  { action: z.enum(['sync_departamentos', 'sync_colaboradores', 'sync_cargos', 'sync_all', 'status']), empresaId: z.string({ required_error: 'EMPRESA_OBRIGATORIA' }).uuid({ message: 'EMPRESA_OBRIGATORIA' }), }
   ```
 - **BodySchema** (`supabase/functions/upload-certificado/index.ts`, z.object):
   ```ts
@@ -5954,6 +5954,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Arquivo de remessa ainda não disponível | `src/components/integracoes/ConfigPanels.tsx` |
 | Erro ao salvar configuração | `src/components/integracoes/ConfigPanels.tsx` |
 | Preencha código do banco, agência, conta, dígito da conta e convênio. | `src/components/integracoes/ConfigPanels.tsx` |
+| Selecione uma empresa para sincronizar. | `src/components/integracoes/ConfigPanels.tsx` |
 | URL do webhook deve usar https. | `src/components/integracoes/ConfigPanels.tsx` |
 | URL do webhook inválida. | `src/components/integracoes/ConfigPanels.tsx` |
 | URL do webhook não pode apontar para host local. | `src/components/integracoes/ConfigPanels.tsx` |
@@ -5987,8 +5988,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Selecione uma empresa | `src/components/ponto/GerarAFDDialog.tsx` |
 | ${aprovados} de ${ids.length} registros aprovados; ${ids.length - aprovados} ignorados (já aprovados ou sem permissão). | `src/components/ponto/GestaoRegistrosPonto.tsx` |
 | Nenhum dado para exportar | `src/components/ponto/GestaoRegistrosPonto.tsx` |
-| Nenhum registro foi aprovado: os selecionados já estavam aprovados ou você não tem permissão de RH nesta empresa. | `src/components/ponto/GestaoRegistrosPonto.tsx` |
-| … +877 linhas — lista completa em `context.json` | |
+| … +880 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 

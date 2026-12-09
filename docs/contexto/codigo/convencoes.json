@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(bitrix): sincronização exige empresa e nunca sincroniza tenant alheio (etapa 213) (#1309)",
+   "chore(docs): etapa 029 marcada com a evidência de produção (resgate #1231) (#1308)",
    "fix(folha): motores respeitam os flags de incidência da rubrica (etapas 129-131) (#1307)",
    "fix(ingest-ponto-rep): vincula em catálogo paginado (etapa 243) (#1306)",
-   "fix(holerite): documento lê o resultado gravado da folha em vez de recalcular (#1305)",
-   "fix(ponto-offline): dedupe de corrida e schema do payload no mesmo lote (#1304)",
-   "fix(seguranca): CSRF de duplo envio deixa de reprovar a SPA em origem cruzada (#1303)"
+   "fix(holerite): documento lê o resultado gravado da folha em vez de recalcular (#1305)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

@@ -65967,7 +65967,7 @@
   {
    "nome": "user_belongs_to_empresa",
    "definida": true,
-   "usada_em": 9
+   "usada_em": 8
   },
   {
    "nome": "validar_potencial_avaliacao",
