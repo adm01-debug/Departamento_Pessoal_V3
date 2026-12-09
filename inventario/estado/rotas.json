@@ -7,7 +7,7 @@
     "itens_de_menu": 97,
     "urls_admin": 25,
     "urls_publicas": 8,
-    "hooks_distintos": 205,
+    "hooks_distintos": 206,
     "problemas": 0
   },
   "urls": [
@@ -6325,11 +6325,11 @@
           "rotulo": "Colaboradores"
         }
       ],
-      "arquivos_lidos": 37,
+      "arquivos_lidos": 38,
       "hooks": [
         {
           "nome": "useAuth",
-          "arquivo": "src/contexts/AuthContext.tsx"
+          "arquivo": "src/hooks/useAuth.ts"
         },
         {
           "nome": "useColaboradores",
@@ -10465,7 +10465,7 @@
           "rotulo": "eSocial"
         }
       ],
-      "arquivos_lidos": 45,
+      "arquivos_lidos": 47,
       "hooks": [
         {
           "nome": "useAuth",
@@ -10482,6 +10482,10 @@
         {
           "nome": "useESocial",
           "arquivo": "src/hooks/useESocial.ts"
+        },
+        {
+          "nome": "useESocialPendencias",
+          "arquivo": "src/hooks/useESocialPendencias.ts"
         },
         {
           "nome": "useGrupo",
@@ -10553,6 +10557,8 @@
         "set_own_default_empresa"
       ],
       "tabelas": [
+        "afastamentos",
+        "asos",
         "certificados_digitais",
         "configuracoes_esocial",
         "empresas",
@@ -21936,6 +21942,12 @@
     },
     "useESocial": {
       "arquivo": "src/hooks/useESocial.ts",
+      "telas": [
+        "src/pages/ESocialPage.tsx"
+      ]
+    },
+    "useESocialPendencias": {
+      "arquivo": "src/hooks/useESocialPendencias.ts",
       "telas": [
         "src/pages/ESocialPage.tsx"
       ]
