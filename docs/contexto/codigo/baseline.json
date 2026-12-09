@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0762511f693cdec6d877e9fed0506f53cc230f18",
+  "commit": "626bbe5a8287fd247dfb5648549c8cd304b09865",
   "branch": "main",
-  "data_commit": "2026-12-09T08:07:48-03:00",
+  "data_commit": "2026-12-09T13:18:48Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "626bbe5",
+    "data": "2026-12-09",
+    "assunto": "docs(env): documenta os nomes das variaveis de servidor das Edge Functions (etapa 210) (#1261)"
+   },
    {
     "sha": "0762511",
     "data": "2026-12-09",
@@ -126,11 +131,6 @@
     "sha": "289408d",
     "data": "2026-12-08",
     "assunto": "feat(calendario): DP vira a fonte única de feriados e horas úteis por leitura assinada (RB-005) — lote DP onda 0, AGUARD"
-   },
-   {
-    "sha": "3ef6fcc",
-    "data": "2026-12-08",
-    "assunto": "fix(a11y): ligar rotulos e campos em 41 telas (etapa 253) (#1190)"
    }
   ],
   "arquivos_mudados_7d": 1467,
@@ -141,7 +141,7 @@
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 160
+    "mudancas": 159
    },
    {
     "pasta": "src/components/colaborador-detalhes",
@@ -188,18 +188,18 @@
     "mudancas": 50
    },
    {
-    "pasta": "src/utils/__tests__",
+    "pasta": "docs/qa/05-PROGRESSO.md",
     "mudancas": 46
    },
    {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 45
+    "pasta": "src/utils/__tests__",
+    "mudancas": 46
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 45
+    "mudancas": 46
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -290,11 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
+    "arquivo": ".env.example",
     "mudancas": 6
    },
    {
-    "arquivo": "src/index.css",
+    "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
     "mudancas": 6
    }
   ],

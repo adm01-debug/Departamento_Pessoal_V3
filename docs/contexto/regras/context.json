@@ -1,9 +1,9 @@
 {
  "meta": {
-  "sha": "0762511f693cdec6d877e9fed0506f53cc230f18",
+  "sha": "626bbe5a8287fd247dfb5648549c8cd304b09865",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 11:15 UTC",
+  "generated_at": "2026-12-09 13:22 UTC",
   "files_total": 5050,
   "code_files": 4348,
   "code_lines": 642325
@@ -386351,10 +386351,21 @@
   }
  },
  "git": {
-  "sha": "0762511f693cdec6d877e9fed0506f53cc230f18",
+  "sha": "626bbe5a8287fd247dfb5648549c8cd304b09865",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "626bbe5",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "docs(env): documenta os nomes das variaveis de servidor das Edge Functions (etapa 210) (#1261)",
+    "files": [
+     ".env.example",
+     "docs/agentes/arquitetura.md",
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "0762511",
     "date": "2026-12-09",
@@ -386716,23 +386727,6 @@
      "src/components/settings/ConfiguracoesGeraisTab.tsx",
      "src/components/settings/__tests__/ConfiguracoesGeraisTab.editar.test.tsx"
     ]
-   },
-   {
-    "sha": "234f942",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "fix(ui): paginar e filtrar no servidor as listas de Exames, Rubricas, Canal de Etica, LGPD e Promo Brindes (etapas 249 e 250) (#1181)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/components/exames/ExameKPIs.tsx",
-     "src/components/exames/ExameTipoChart.tsx",
-     "src/pages/CanalEticaPage.tsx",
-     "src/pages/ExamesPage.tsx",
-     "src/pages/LGPDPage.tsx",
-     "src/pages/PromoBrindesPage.tsx",
-     "src/pages/RubricasPage.tsx",
-     "src/services/lgpdService.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -386767,6 +386761,14 @@
    [
     "scripts/automation.config.json",
     2
+   ],
+   [
+    ".env.example",
+    1
+   ],
+   [
+    "docs/agentes/arquitetura.md",
+    1
    ],
    [
     "supabase/functions/processar-agendamentos/coletoresParados.test.ts",
@@ -386806,14 +386808,6 @@
    ],
    [
     "src/integrations/supabase/__tests__/client.bridge401.test.ts",
-    1
-   ],
-   [
-    "src/integrations/supabase/client.ts",
-    1
-   ],
-   [
-    "src/pages/LoginPage.tsx",
     1
    ]
   ]
