@@ -11,6 +11,7 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { mustWrite } from '../_shared/db-write.ts';
 import { acaoBancoHoras, ErroBancoHoras } from './banco-horas.ts';
+import { dividirEntreBancoEPagamento, lerIntervaloMinutos, saldoEmMinutos } from './quotaBanco.ts';
 import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { ehDataISO } from '../_shared/timestamp.ts';
 import { paginar } from '../_shared/paginar.ts';
@@ -323,7 +324,7 @@ serve(async (req) => {
     // Banco de horas ativo? (config por empresa — acordo individual/coletivo)
     const { data: bhCfg } = await supabase
       .from('banco_horas_config')
-      .select('acordo_tipo, compensacao_automatica, prazo_meses')
+      .select('acordo_tipo, compensacao_automatica, prazo_meses, saldo_maximo_horas')
       .eq('empresa_id', empresaId)
       .limit(1)
       .maybeSingle();
@@ -455,15 +456,45 @@ serve(async (req) => {
         r.slots[0]?.entrada?.hora ? timeToMin(r.slots[0].entrada.hora) : 0,
       );
 
+      // Crédito no banco de horas idempotente: um único crédito automático
+      // por (colaborador, data) — reprocesso atualiza o valor em vez de
+      // duplicar lançamentos. A leitura vem antes do cálculo porque o saldo
+      // vigente (etapa 125) não pode contar duas vezes o crédito deste dia.
+      const MOTIVO_AUTO = 'Horas extras processadas automaticamente';
+      const { data: existente } = await supabase
+        .from('banco_horas')
+        .select('id, horas')
+        .eq('colaborador_id', colabId)
+        .eq('data', dataRef)
+        .eq('tipo', 'credito')
+        .eq('motivo', MOTIVO_AUTO)
+        .limit(1)
+        .maybeSingle();
+
       const extraTotalMin = r.extra50Min + r.extra100Min;
-      let heBancoMin = 0;
-      // Compensação: extras vão ao banco quando a empresa tem acordo ativo —
-      // nesse caso não são pagas na folha (fim da dupla contagem).
+      // Etapa 125: o teto `saldo_maximo_horas` divide a extra entre saldo e
+      // folha. Antes disso, toda extra virava saldo e o passivo crescia sem
+      // limite (a hora já não aparecia no holerite).
+      let saldoAtualMin = 0;
       if (bancoAtivo) {
-        heBancoMin = extraTotalMin;
+        const { data: movimentos, error: movErr } = await supabase
+          .from('banco_horas')
+          .select('tipo, horas')
+          .eq('colaborador_id', colabId);
+        if (movErr) throw movErr;
+        saldoAtualMin = saldoEmMinutos(movimentos ?? []);
+        if (existente) saldoAtualMin -= lerIntervaloMinutos(existente.horas);
       }
-      const pago50 = bancoAtivo ? 0 : r.extra50Min;
-      const pago100 = bancoAtivo ? 0 : r.extra100Min;
+      const quota = dividirEntreBancoEPagamento({
+        extra50Min: r.extra50Min,
+        extra100Min: r.extra100Min,
+        bancoAtivo,
+        saldoAtualMin,
+        tetoHoras: bhCfg?.saldo_maximo_horas,
+      });
+      const heBancoMin = quota.banco50 + quota.banco100;
+      const pago50 = quota.pago50;
+      const pago100 = quota.pago100;
 
       // Espelho: cada slot é um turno {entrada, saida|null} em ORDEM
       // CRONOLÓGICA — a saída de um turno que cruza meia-noite aparece no dia
@@ -511,19 +542,8 @@ serve(async (req) => {
         .maybeSingle();
       if (uErr) throw uErr;
 
-      // Crédito no banco de horas idempotente: um único crédito automático
-      // por (colaborador, data) — reprocesso atualiza o valor em vez de
-      // duplicar lançamentos.
-      const MOTIVO_AUTO = 'Horas extras processadas automaticamente';
-      const { data: existente } = await supabase
-        .from('banco_horas')
-        .select('id')
-        .eq('colaborador_id', colabId)
-        .eq('data', dataRef)
-        .eq('tipo', 'credito')
-        .eq('motivo', MOTIVO_AUTO)
-        .limit(1)
-        .maybeSingle();
+      // Escrita do crédito automático — a linha já foi lida no início do dia
+      // (`existente`), porque o saldo vigente da etapa 125 precisa excluí-la.
       // Etapa 194 do QA (ER-17): o espelho do dia acima já checava o erro, mas
       // estas três escritas não — o crédito no banco de horas falhava em
       // silêncio e a resposta devolvia `he_banco_horas` preenchido. O erro
