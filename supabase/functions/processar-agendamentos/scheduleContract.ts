@@ -6,7 +6,7 @@ export type ReportSchedule = {
   proximo_envio?: string | Date | null;
 };
 
-export type ScheduleResult = { status: "processado" | "skipped" | "erro" };
+export type ScheduleResult = { status: "processado" | "skipped" | "erro" | "erro_permanente" };
 
 const BUSINESS_TIME_ZONE = "America/Sao_Paulo";
 const DUE_WINDOW_MS = 30 * 60 * 1000;
@@ -163,7 +163,11 @@ export function nextScheduleOccurrence(schedule: ReportSchedule, now: Date): Dat
 
 export function summarizeScheduleResults(results: ScheduleResult[]) {
   const processados = results.filter((result) => result.status === "processado").length;
-  const falhas = results.filter((result) => result.status === "erro").length;
+  // `erro_permanente` é o desfecho terminal da etapa 209: o agendamento foi
+  // desativado, mas o ciclo desta passagem ainda tem uma falha para contar.
+  const falhas = results.filter((result) =>
+    result.status === "erro" || result.status === "erro_permanente"
+  ).length;
   const pulados = results.filter((result) => result.status === "skipped").length;
   return { success: falhas === 0, processados, falhas, pulados };
 }

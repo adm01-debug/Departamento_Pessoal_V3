@@ -12,6 +12,11 @@ import {
 } from "./scheduleContract.ts";
 import { drenarFilaNotificacoes } from "./filaNotificacoes.ts";
 import { processarFolhaAutomatica } from "./folhaAutomatica.ts";
+import {
+  contarFalhasConsecutivas,
+  decidirFalha,
+  notificarAgendamentoDesativado,
+} from "./tentativasEntrega.ts";
 import { checkRateLimit, rateLimitResponse } from "../_shared/rateLimit.ts";
 
 serve(async (req: Request): Promise<Response> => {
@@ -255,12 +260,19 @@ serve(async (req: Request): Promise<Response> => {
           ? agendamentoError.message
           : "Erro desconhecido";
         console.error(`Erro no agendamento ${agendamento.id}:`, msg);
+
+        // Etapa 209: teto de tentativas e backoff crescente. Sem isto um
+        // agendamento com e-mail errado era retentado a cada 5 minutos para
+        // sempre e ninguém ficava sabendo que o relatório nunca chegava.
+        const falhas = typeof agendamento.id === "string"
+          ? await contarFalhasConsecutivas(supabase, agendamento.id)
+          : 0;
+        const decisao = decidirFalha(falhas, new Date(), msg);
         try {
-          // Evita que a próxima execução do cron reivindique imediatamente a
-          // mesma ocorrência em falhas persistentes. A chave determinística de
-          // dispatch continua estável para o retry desta ocorrência.
-          const retryAt = new Date(Date.now() + 5 * 60_000);
-          await releaseClaim(retryAt);
+          // No caso terminal não há próxima ocorrência (`null` mantém o cursor
+          // no banco); o agendamento é desativado logo abaixo, então o claim
+          // não volta a ser reivindicado.
+          await releaseClaim(decisao.reagendarEm);
         } catch (releaseError) {
           console.error(`Erro ao liberar lease do agendamento ${agendamento.id}:`,
             releaseError instanceof Error ? releaseError.message : "erro desconhecido");
@@ -268,13 +280,40 @@ serve(async (req: Request): Promise<Response> => {
         await supabase.from("log_envio_relatorios").insert({
           agendamento_id: agendamento.id,
           status: "erro",
-          mensagem: msg,
+          mensagem: decisao.mensagem,
         });
+
+        if (decisao.terminal && typeof agendamento.id === "string") {
+          const { error: desativarError } = await supabase
+            .from("relatorios_agendados")
+            .update({ ativo: false })
+            .eq("id", agendamento.id);
+          if (desativarError) {
+            console.error(`Erro ao desativar o agendamento ${agendamento.id}:`, desativarError.message);
+          } else {
+            const avisados = await notificarAgendamentoDesativado(
+              supabase,
+              {
+                empresaId: typeof agendamento.empresa_id === "string" ? agendamento.empresa_id : null,
+                agendamentoId: agendamento.id,
+                nome: typeof agendamento.nome === "string" ? agendamento.nome : "relatório agendado",
+                emailDestinatario: typeof agendamento.email_destinatario === "string"
+                  ? agendamento.email_destinatario
+                  : "destinatário configurado",
+              },
+              msg,
+            );
+            if (avisados === 0) {
+              console.error(`Agendamento ${agendamento.id} desativado sem notificação ao RH (sem admin/rh na empresa)`);
+            }
+          }
+        }
+
         return {
           id: agendamento.id,
           nome: agendamento.nome,
-          status: "erro",
-          erro: msg,
+          status: decisao.terminal ? "erro_permanente" : "erro",
+          erro: decisao.mensagem,
         };
       }
     };
