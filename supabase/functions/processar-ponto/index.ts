@@ -15,7 +15,7 @@ import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/cont
 import { ehDataISO } from '../_shared/timestamp.ts';
 import { paginar } from '../_shared/paginar.ts';
 import { apurarDia, deficitInterjornada, deficitIntrajornada, fmt, intervaloIntrajornada, minutosNoturnos, timeToMin } from './logica.ts';
-import { cabeProximoBloco, diaInicial as calcularDiaInicial, filaDoDia } from './fatiamento.ts';
+import { cabeProximoBloco, diaInicial as calcularDiaInicial, diasDoPeriodo, filaDoDia } from './fatiamento.ts';
 import type { BatidaDia, JornadaDia, ResultadoDia } from './logica.ts';
 
 // QA-239 (ER-06): o lote rodava dia × colaborador em série numa única
@@ -583,11 +583,18 @@ serve(async (req) => {
         // Modo lote: todos os colaboradores ativos da empresa, cada dia do
         // período com batidas. Limite defensivo de 31 dias por chamada.
         const ini = new Date(`${dataInicio}T00:00:00`);
-        const fim = new Date(`${dataFim}T00:00:00`);
-        const dias = Math.round((fim.getTime() - ini.getTime()) / 86400000) + 1;
-        if (!Number.isFinite(dias) || dias < 1 || dias > 31) {
+        const dias = diasDoPeriodo(dataInicio, dataFim);
+        if (dias === null || dias > 31) {
           await failIdempotency(supabase, idem.id);
-          return createErrorResponse('Período inválido (máx. 31 dias)', 400, 'BAD_REQUEST', undefined, req);
+          return createErrorResponse(
+            dias === null
+              ? 'Período inválido: dataFim deve ser igual ou posterior a dataInicio'
+              : 'Período inválido (máx. 31 dias)',
+            400,
+            'BAD_REQUEST',
+            undefined,
+            req,
+          );
         }
         const dataDoDia = (d: number): string => {
           const dt = new Date(ini.getTime() + d * 86400000);
