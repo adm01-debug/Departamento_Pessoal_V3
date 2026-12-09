@@ -492,7 +492,30 @@ jobs:
                       20261204102000_guias_unique_competencia.sql \
                       20261206230000_banco_horas_config_empresa_unica.sql \
                       20261207120000_calendario_dias_e_horas_uteis.sql \
-                      20261209120000_reparo_documentos_afastamento_validacao.sql
+                      20261209120000_reparo_documentos_afastamento_validacao.sql \
+                      20261209130000_indices_fks_sem_indice.sql \
+                      20261209130100_drop_indices_duplicados.sql
+          # 09/12/2026 (etapas 232 e 233 do QA): as duas ultimas linhas fecham a
+          # familia de indices das PRs #1048/#1049/#1084/#1085. Nenhuma das quatro
+          # pode ser mergeada como esta, por dois motivos independentes do merito
+          # da analise de indices de cada uma:
+          #  1. as quatro usam CREATE/DROP INDEX CONCURRENTLY, que o Postgres
+          #     recusa dentro de bloco de transacao -- e este workflow aplica o
+          #     lote inteiro dentro de BEGIN/COMMIT (linhas 592 e 653, as duas com
+          #     ON_ERROR_STOP=1). Uma delas abortaria as 47 migrations do lote.
+          #     Aqui o DDL e simples: a maior das 24 tabelas e login_attempts, com
+          #     4.241 linhas / 2.576 kB, e o SHARE lock dura milissegundos.
+          #  2. a #1048 e a #1049 acrescentam a esta lista nomes de arquivo que
+          #     nao existem em branch nenhuma do repo
+          #     (versoes 20261205100200_drop_indices_duplicados_folha e
+          #     20261205100300_drop_indices_duplicados_cadastro), e ainda mantem a
+          #     versao 20261128120000_ferias_status_ciclo_de_vida. E
+          #     exatamente o defeito que parou este workflow por 10 dias: o `cp`
+          #     da linha 530 roda sob `set -e` e o run 47576242756 (05/12/2026)
+          #     morreu com "cp: cannot stat .../20261128120000_ferias_status_
+          #     ciclo_de_vida...: No such file or directory". Mergear qualquer
+          #     uma das duas reabriria o
+          #     bloqueio que a #1003 fechou.
           # 09/12/2026: as 7 linhas acima fecham o lote. Medido no canonico
           # (max(version) em supabase_migrations.schema_migrations =
           # 20261126163000, 1.146 registros): o repo tem 43 migrations depois
