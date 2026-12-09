@@ -68,20 +68,26 @@ test('--since invalido continua reprovando mesmo com --warn-only', () => {
 
 // O teste acima prova o script. Este prova o encanamento: quem decide se o
 // gate bloqueia é o ci.yml, e a flag não pode vazar para o push na main.
+// QA-294: o contexto do GitHub passou a ir por `env:` (e não interpolado no
+// `run:`), porque `${{ }}` dentro de script é template-injection para o
+// zizmor. A garantia verificada é a mesma: a flag nunca é fixa no comando e
+// a expressão que a produz só a liga em pull_request.
 test('ci.yml so ativa --warn-only em pull_request', () => {
   const ci = readFileSync(path.join(RAIZ, '.github', 'workflows', 'ci.yml'), 'utf8');
   const linha = ci
     .split('\n')
-    .find((l) => l.includes('run: node scripts/audit-schema-drift.mjs --since='));
+    .find((l) => l.includes('node scripts/audit-schema-drift.mjs --since='));
   assert.ok(linha, 'passo do gate de drift ausente no ci.yml');
-
-  const [fixo, condicional] = linha.split('${{');
   assert.doesNotMatch(
-    fixo,
+    linha,
     /--warn-only/,
     'o comando fixo nao pode ativar --warn-only: push na main precisa reprovar'
   );
-  assert.match(condicional ?? '', /github\.event_name == 'pull_request' && '--warn-only' \|\| ''/);
+  assert.ok(
+    ci.includes("WARN_ONLY: ${{ github.event_name == 'pull_request' && '--warn-only' || '' }}"),
+    'a flag --warn-only precisa vir de env WARN_ONLY condicionado a pull_request'
+  );
+  assert.match(ci, /args\+=\("\$WARN_ONLY"\)/);
 
   const pkg = JSON.parse(readFileSync(path.join(RAIZ, 'package.json'), 'utf8'));
   assert.equal(

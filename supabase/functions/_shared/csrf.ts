@@ -4,24 +4,27 @@
 //   const csrf = await verifyCsrf(req);
 //   if (!csrf.ok) return csrf.response;
 
-import { getCorsHeaders } from './contract.ts';
+import { decidirAmbienteLocal, decidirOrigensExtras, getCorsHeaders } from './contract.ts';
+
+// Localhost only allowed when running Supabase locally (SUPABASE_URL points to localhost).
+// QA-057: sinal POSITIVO de ambiente, igual ao contract.ts — nenhuma variável
+// "de conveniência" liga o modo local só por existir.
+const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
+const IS_LOCAL_DEV = decidirAmbienteLocal(
+  supabaseUrl,
+  Deno.env.get('DP_ENV'),
+  Deno.env.get('SUPABASE_ENV'),
+);
 
 // EXTRA_ALLOWED_ORIGINS permite adicionar origens via env sem alterar código.
 // Formato: lista separada por vírgulas, ex: "https://app.exemplo.com,https://staging.exemplo.com"
-const _extraOrigins = (Deno.env.get('EXTRA_ALLOWED_ORIGINS') ?? '')
-  .split(',')
-  .map((o) => o.trim())
-  .filter(Boolean);
+// QA-057: só vale em ambiente local, mesma regra do contract.ts.
+const _extraOrigins = decidirOrigensExtras(IS_LOCAL_DEV, Deno.env.get('EXTRA_ALLOWED_ORIGINS'));
 
 const ALLOWED_ORIGINS = [
   'https://departamento-pessoal-v3.vercel.app',
   ..._extraOrigins,
 ];
-
-// Localhost only allowed when running Supabase locally (SUPABASE_URL points to localhost)
-const supabaseUrl = Deno.env.get('SUPABASE_URL') ?? '';
-const IS_LOCAL_DEV = supabaseUrl.includes('localhost') || supabaseUrl.includes('127.0.0.1') ||
-                     Deno.env.get('SUPABASE_ENV') === 'local';
 
 export interface CsrfResult {
   ok: boolean;

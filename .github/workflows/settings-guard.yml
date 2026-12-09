@@ -6,12 +6,17 @@ on:
     - cron: '19 7 * * *'
   workflow_dispatch:
 
+# E44: bloco de nivel top obrigatorio (contrato do repo). Aqui fica so o
+# minimo de leitura; as permissoes de escrita vivem no job que as usa, para
+# nao dar poder de escrita ao workflow inteiro (zizmor excessive-permissions).
 permissions:
   contents: read
-  issues: write
 
 jobs:
   guard:
+    permissions:
+      contents: read
+      issues: write
     name: Verificar perímetro do GitHub
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -19,18 +24,19 @@ jobs:
       - name: Checkout (sparse — apenas scripts/ci)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          persist-credentials: false
           sparse-checkout: scripts/ci
           sparse-checkout-cone-mode: false
 
       - name: Verificar perímetro do GitHub
-        # W11 pendente: criar environment `perimetro-leitura` com secret
-        # `SETTINGS_GUARD_TOKEN` (PAT fine-grained, administration:read) para
-        # remover o ponto cego de branch protection (DP V3 usa rulesets — a API
-        # classica retorna 404). Enquanto ausente, o guard roda com github.token
-        # e declara branch protection como NAO VERIFICAVEL — comportamento esperado.
+        # W11: criar o secret DE REPOSITORIO `SETTINGS_GUARD_TOKEN` (PAT
+        # fine-grained, administration:read) para remover o ponto cego de branch
+        # protection / bypass_actors (DP V3 usa rulesets — a API classica retorna
+        # 404). Sem o segredo o guard roda com github.token e declara esses
+        # campos como NAO VERIFICAVEL — ponto cego declarado, nao silencioso.
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          ADMIN_READ_TOKEN: ${{ github.token }}
+          ADMIN_READ_TOKEN: ${{ secrets.SETTINGS_GUARD_TOKEN || github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_RUN_ID: ${{ github.run_id }}
           PERIMETER_SNAPSHOT_PATH: perimeter-snapshot.json
