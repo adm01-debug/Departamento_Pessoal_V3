@@ -1,6 +1,6 @@
 # 11 · GLOSSÁRIO, DADOS DE REFERÊNCIA E LACUNAS
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `ed8ba6bca7` · branch `main` · 2026-12-09 02:43 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `60380ac107` · branch `main` · 2026-12-09 03:29 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## Glossário do domínio (entidades do sistema)
@@ -307,7 +307,7 @@
 | `password_policies` | _(sem COMMENT ON TABLE — significado não documentado)_ | 12 colunas | migration |
 | `password_reset_config` | _(sem COMMENT ON TABLE — significado não documentado)_ | 8 colunas | migration |
 | `password_reset_requests` | _(sem COMMENT ON TABLE — significado não documentado)_ | 13 colunas | migration |
-| … +485 linhas — lista completa em `context.json` | | | |
+| … +486 linhas — lista completa em `context.json` | | | |
 
 ## Dados de referência (seed — planos, categorias, perfis fixos)
 

@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1099,
+ "total": 1100,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1051
+  "unit": 1052
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 127
+   "arquivos": 128
   },
   {
    "padrao": "e2e/",
@@ -10159,6 +10159,15 @@
    "casos": 7
   },
   {
+   "arquivo": "supabase/functions/validar-biometria/decisaoBiometria.test.ts",
+   "tipo": "unit",
+   "linhas": 35,
+   "testa": [
+    "supabase/functions/validar-biometria/decisaoBiometria.ts"
+   ],
+   "casos": 3
+  },
+  {
    "arquivo": "supabase/functions/webhook/index.test.ts",
    "tipo": "unit",
    "linhas": 90,
@@ -11190,7 +11199,8 @@
   "supabase/functions/processar-ponto/logica.ts": 2,
   "supabase/functions/reabrir-folha/guardaReabertura.ts": 1,
   "supabase/functions/upload-certificado/certRow.ts": 1,
-  "supabase/functions/upload-certificado/duplicata.ts": 1
+  "supabase/functions/upload-certificado/duplicata.ts": 1,
+  "supabase/functions/validar-biometria/decisaoBiometria.ts": 1
  },
  "sem_teste": {
   "telas": [
@@ -11316,7 +11326,6 @@
    "tabelas-dominio",
    "training-image-dispatch",
    "training-image-generate",
-   "validar-biometria",
    "whatsapp-config",
    "whatsapp-send"
   ],

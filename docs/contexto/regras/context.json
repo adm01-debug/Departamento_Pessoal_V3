@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "ed8ba6bca75c87ab5f7944f5774dabd8d6884266",
+  "sha": "60380ac1073bea3a722540ab6f30ebee579806b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 02:43 UTC",
-  "files_total": 5043,
-  "code_files": 4341,
-  "code_lines": 641635
+  "generated_at": "2026-12-09 03:29 UTC",
+  "files_total": 5045,
+  "code_files": 4343,
+  "code_lines": 641706
  },
  "version": "1.3.2",
- "facts_hash": "a99852cd83f36b61",
+ "facts_hash": "f54981ffc7aa3c15",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -391,7 +391,7 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1458,
-   ".ts": 1296,
+   ".ts": 1298,
    ".tsx": 1282,
    ".mjs": 273,
    ".js": 15,
@@ -109851,8 +109851,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 293,
-   "lines": 36987,
+   "files": 295,
+   "lines": 37058,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -121887,6 +121887,11 @@
     "file": "supabase/functions/processar-ponto/banco-horas.ts",
     "name": "AcaoBancoHoras",
     "values": "update | insert | delete | none"
+   },
+   {
+    "file": "supabase/functions/validar-biometria/decisaoBiometria.ts",
+    "name": "StatusBiometria",
+    "values": "pendente | valido | invalido"
    }
   ],
   "error_messages": [
@@ -133509,6 +133514,10 @@
    {
     "file": "supabase/functions/upload-certificado/index.ts",
     "text": "cifrar o .pfx — recusa não deve queimar a chave nem gastar CPU."
+   },
+   {
+    "file": "supabase/functions/validar-biometria/decisaoBiometria.ts",
+    "text": "Etapa 208 / IN-09: a ausência de resposta do verificador não pode ser lida"
    },
    {
     "file": "supabase/functions/webhook/index.ts",
@@ -177847,13 +177856,13 @@
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/validar-biometria/index.ts",
-    "field": "biometria_status",
+    "file": "supabase/functions/validar-biometria/decisaoBiometria.ts",
+    "field": "status",
     "value": "pendente",
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/validar-biometria/index.ts",
+    "file": "supabase/functions/validar-biometria/decisaoBiometria.ts",
     "field": "status",
     "value": "pendente",
     "kind": "escreve"
@@ -231621,6 +231630,18 @@
     "name": "upload-certificado adota idempotência e recusa duplicata antes de cifrar"
    },
    {
+    "file": "supabase/functions/validar-biometria/decisaoBiometria.test.ts",
+    "name": "sem foto de referencia: pendente com motivo de cadastro"
+   },
+   {
+    "file": "supabase/functions/validar-biometria/decisaoBiometria.test.ts",
+    "name": "com foto de referencia: pendente para conferencia humana"
+   },
+   {
+    "file": "supabase/functions/validar-biometria/decisaoBiometria.test.ts",
+    "name": "nenhum caminho produz veredito automatico (429/JSON invalido/excecao)"
+   },
+   {
     "file": "supabase/functions/webhook/index.test.ts",
     "name": "verifySignature: deve retornar true para assinatura válida"
    },
@@ -263167,7 +263188,7 @@
       "escreve:supabase/functions/pix-lote/index.ts",
       "escreve:supabase/functions/processar-agendamentos/filaNotificacoes.ts",
       "escreve:supabase/functions/processar-agendamentos/index.ts",
-      "escreve:supabase/functions/validar-biometria/index.ts",
+      "escreve:supabase/functions/validar-biometria/decisaoBiometria.ts",
       "filtra:src/hooks/usePontoDashboard.ts",
       "filtra:src/pages/DashboardPage.tsx",
       "filtra:src/pages/PortalPage.tsx",
@@ -264747,11 +264768,6 @@
      ],
      "encrypt_arquivo": [
       "escreve:supabase/functions/upload-certificado/index.ts"
-     ]
-    },
-    "biometria_status": {
-     "pendente": [
-      "escreve:supabase/functions/validar-biometria/index.ts"
      ]
     }
    }
@@ -379208,9 +379224,53 @@
    "doc": "Upload de certificado digital A1 (.pfx) — item #8 do levantamento. Antes: a tela gravava a senha do .pfx em TEXTO CLARO na coluna `senha_encriptada` via bridge e inventava issuer/validade. Agora: a senha e o arquivo são cifrados server-side com `encrypt_dados_bancarios` (AES-256, chave no vault) via …",
    "uses_service_role": true
   },
+  "supabase/functions/validar-biometria/decisaoBiometria.test.ts": {
+   "path": "supabase/functions/validar-biometria/decisaoBiometria.test.ts",
+   "lines": 35,
+   "is_test": true,
+   "rule_comments": [
+    "Etapa 208 (IN-09): falha técnica do verificador não pode virar reprovação."
+   ],
+   "tests": [
+    "sem foto de referencia: pendente com motivo de cadastro",
+    "com foto de referencia: pendente para conferencia humana",
+    "nenhum caminho produz veredito automatico (429/JSON invalido/excecao)"
+   ]
+  },
+  "supabase/functions/validar-biometria/decisaoBiometria.ts": {
+   "path": "supabase/functions/validar-biometria/decisaoBiometria.ts",
+   "lines": 33,
+   "exports": [
+    "type StatusBiometria",
+    "interface DecisaoBiometria",
+    "function decidirBiometria"
+   ],
+   "enums": [
+    {
+     "name": "StatusBiometria",
+     "values": "pendente | valido | invalido"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "pendente",
+     "kind": "escreve"
+    }
+   ],
+   "rule_comments": [
+    "Etapa 208 / IN-09: a ausência de resposta do verificador não pode ser lida"
+   ],
+   "doc": "Etapa 208 / IN-09: a ausência de resposta do verificador não pode ser lida como reprovação. Depois do QA-043 esta função não chama provedor de IA (LGPD art. 5, II): ela só decide entre \"pendente por falta de cadastro\" e \"pendente por fila de conferência humana\". Nenhum caminho produz veredito automá …"
+  },
   "supabase/functions/validar-biometria/index.ts": {
    "path": "supabase/functions/validar-biometria/index.ts",
-   "lines": 181,
+   "lines": 184,
    "tables": [
     {
      "table": "colaboradores",
@@ -379253,18 +379313,6 @@
      "body": "{ batidaId: z.string().uuid('batidaId deve ser um UUID'), colaboradorId: z.string().uuid('colaboradorId deve ser um UUID'), fotoBase64: z.string().min(1, 'fotoBase64 e obrigatorio'), }",
      "refines": [],
      "chain": []
-    }
-   ],
-   "status_values": [
-    {
-     "field": "biometria_status",
-     "value": "pendente",
-     "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "pendente",
-     "kind": "escreve"
     }
    ],
    "doc": "Remediação de auditoria (achado E1 / CRÍTICO): • JWT + CSRF obrigatórios (antes: sem autenticação alguma, service_role exposto) • Tenant scope: caller precisa pertencer à empresa do colaborador ou ser admin • QA-043: NAO compara rostos por IA. Grava a foto e marca a batida como pendente de conferenc …",
@@ -386076,10 +386124,21 @@
   }
  },
  "git": {
-  "sha": "ed8ba6bca75c87ab5f7944f5774dabd8d6884266",
+  "sha": "60380ac1073bea3a722540ab6f30ebee579806b8",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "60380ac",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "test(biometria): prova que ausencia de resultado nao vira reprovacao (etapa 208) (#1221)",
+    "files": [
+     "supabase/functions/validar-biometria/decisaoBiometria.test.ts",
+     "supabase/functions/validar-biometria/decisaoBiometria.ts",
+     "supabase/functions/validar-biometria/index.ts"
+    ]
+   },
    {
     "sha": "ed8ba6b",
     "date": "2026-12-08",
@@ -386554,30 +386613,12 @@
      "supabase/functions/sincronizar-bitrix/erro_259_test.ts",
      "tools/coletor-ponto-atecsoft/README.md"
     ]
-   },
-   {
-    "sha": "3484404",
-    "date": "2026-12-07",
-    "author": "adm01-debug",
-    "subject": "feat(ponto): apuração do lote fatiada em 200 pares dia x colaborador (#1044/#1046) (#1133)",
-    "files": [
-     "docs/agentes/banco-retencao-234-236-2026-12-07.md",
-     "docs/qa/05-PROGRESSO.md",
-     "src/services/edgeFunctionsService.ts",
-     "supabase/functions/_shared/paginar.test.ts",
-     "supabase/functions/_shared/paginar.ts",
-     "supabase/functions/gerar-aej/index.ts",
-     "supabase/functions/gerar-afd/index.ts",
-     "supabase/functions/processar-ponto/fatiamento.test.ts",
-     "supabase/functions/processar-ponto/fatiamento.ts",
-     "supabase/functions/processar-ponto/index.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    12
+    11
    ],
    [
     "package.json",
@@ -386593,14 +386634,6 @@
    ],
    [
     "src/components/settings/BeneficiosSettingsTab.tsx",
-    2
-   ],
-   [
-    "supabase/functions/gerar-aej/index.ts",
-    2
-   ],
-   [
-    "supabase/functions/gerar-afd/index.ts",
     2
    ],
    [
@@ -386653,6 +386686,14 @@
    ],
    [
     "src/pages/RubricasPage.tsx",
+    2
+   ],
+   [
+    "src/components/__tests__/AfastamentoForm.test.tsx",
+    2
+   ],
+   [
+    "src/services/__tests__/departamentoService.strict.test.ts",
     2
    ]
   ]

@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "ed8ba6bca75c87ab5f7944f5774dabd8d6884266",
+  "commit": "60380ac1073bea3a722540ab6f30ebee579806b8",
   "branch": "main",
-  "data_commit": "2026-12-08T23:32:04-03:00",
+  "data_commit": "2026-12-09T03:25:56Z",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "60380ac",
+    "data": "2026-12-09",
+    "assunto": "test(biometria): prova que ausencia de resultado nao vira reprovacao (etapa 208) (#1221)"
+   },
    {
     "sha": "ed8ba6b",
     "data": "2026-12-08",
@@ -126,14 +131,9 @@
     "sha": "4758fa0",
     "data": "2026-12-07",
     "assunto": "chore(qa): piso de cobertura documentado com o número medido (etapa 285) (#1147)"
-   },
-   {
-    "sha": "5a5d6c1",
-    "data": "2026-12-07",
-    "assunto": "test(qa): mock do Supabase em modo strict recusa tabela e coluna inexistente (etapa 279) (#1146)"
    }
   ],
-  "arquivos_mudados_7d": 1459,
+  "arquivos_mudados_7d": 1461,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -164,12 +164,12 @@
     "mudancas": 101
    },
    {
-    "pasta": "src/components/recrutamento",
+    "pasta": "supabase/functions/_shared",
     "mudancas": 90
    },
    {
-    "pasta": "supabase/functions/_shared",
-    "mudancas": 90
+    "pasta": "src/components/recrutamento",
+    "mudancas": 88
    },
    {
     "pasta": "src/components/treinamentos",
@@ -290,11 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "scripts/e2e/ensure-fixtures.mjs",
+    "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
     "mudancas": 6
    },
    {
-    "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
+    "arquivo": "src/index.css",
     "mudancas": 6
    }
   ],
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5027,
-  "arquivos_codigo": 2885,
-  "linhas_codigo": 558330,
+  "arquivos_total": 5029,
+  "arquivos_codigo": 2887,
+  "linhas_codigo": 558401,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1381,
   "cron_jobs": 43,
-  "testes": 1099,
+  "testes": 1100,
   "workflows": 21,
   "scripts": 298,
   "docs_md": 444
@@ -1371,8 +1371,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 293,
-   "linhas": 36987
+   "arquivos": 295,
+   "linhas": 37058
   },
   "supabase/tests": {
    "arquivos": 3,

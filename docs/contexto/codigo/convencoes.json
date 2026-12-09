@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (906)",
-   "co-localizado (*.test) (127)",
+   "co-localizado (*.test) (128)",
    "e2e/ (37)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "test(biometria): prova que ausencia de resultado nao vira reprovacao (etapa 208) (#1221)",
    "fix(beneficios): teste da tela alinhado a etapa 170 (interruptor, sem exclusao) (#1224)",
    "fix(automation): registra resumo-testes e seu teste no contrato da automacao (#1220)",
    "feat(beneficios): interruptor de ativo e exclusao restrita na propria tela (etapa 170) (#1204)",
-   "fix(edge): corrige colunas inexistentes que derrubavam 9 funcoes em producao (#1200)",
-   "fix(bridge): cataloga as relacoes novas que o front ja usa e fecha o gate (#1198)"
+   "fix(edge): corrige colunas inexistentes que derrubavam 9 funcoes em producao (#1200)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

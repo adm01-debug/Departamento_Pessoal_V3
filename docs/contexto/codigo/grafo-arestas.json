@@ -10522,7 +10522,8 @@
    "supabase/functions/_shared/contract.ts",
    "supabase/functions/_shared/csrf.ts",
    "supabase/functions/_shared/rateLimit.ts",
-   "supabase/functions/_shared/sentry.ts"
+   "supabase/functions/_shared/sentry.ts",
+   "supabase/functions/validar-biometria/decisaoBiometria.ts"
   ],
   "supabase/functions/webhook/desfecho_083_085_test.ts": [
    "supabase/functions/webhook/index.ts"
