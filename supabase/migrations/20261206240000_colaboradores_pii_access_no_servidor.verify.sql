@@ -13,9 +13,18 @@ BEGIN
   IF position('record_pii_access' IN v_def) = 0 THEN
     RAISE EXCEPTION 'QA-056: a RPC nao registra o acesso a PII no servidor';
   END IF;
-  IF position('pii_access_logs' IN v_def) = 0 THEN
-    RAISE EXCEPTION 'QA-056: a RPC nao aponta para pii_access_logs';
+  -- A tabela aparece na definicao de `record_pii_access`, nao na da RPC (que
+  -- so a chama). A assercao antiga comparava a string errada e reprovava o
+  -- proprio conserto; aqui conferimos o destino real do registro.
+  IF to_regprocedure('public.record_pii_access(uuid, text, text, text, integer)') IS NULL THEN
+    RAISE EXCEPTION 'QA-056: falta a funcao public.record_pii_access(uuid, text, text, text, integer)';
   END IF;
+  SELECT pg_get_functiondef('public.record_pii_access(uuid, text, text, text, integer)'::regprocedure)
+    INTO v_def;
+  IF position('pii_access_logs' IN v_def) = 0 THEN
+    RAISE EXCEPTION 'QA-056: record_pii_access nao grava em pii_access_logs';
+  END IF;
+  SELECT pg_get_functiondef('public.rpc_colaboradores_rh(uuid)'::regprocedure) INTO v_def;
   IF position('pode_gerir_rh' IN v_def) = 0 THEN
     RAISE EXCEPTION 'QA-056: a guarda de papel da etapa 052 se perdeu';
   END IF;
