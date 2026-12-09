@@ -61,17 +61,25 @@ Deno.test("POST de origem permitida sem double-submit é recusado quando o CSRF 
   }
 });
 
-Deno.test("POST com cookie e header de CSRF divergentes devolve 403", async () => {
-  const res = await handler(
-    requisicao("POST", {
-      origin: ORIGEM_PERMITIDA,
-      "x-csrf-token": "token-do-header",
-      cookie: "csrf_token=token-do-cookie",
-    }),
-  );
-  assertEquals(res.status, 403);
-  const body = await res.json();
-  assertEquals(body.error, "CSRF: token mismatch");
+Deno.test("POST com cookie e header de CSRF divergentes devolve 403 em enforce", async () => {
+  // Fora de `enforce` o par cookie×header não é comparado: a SPA da Vercel
+  // chama `*.supabase.co` de outra origem e o cookie emitido na origem do app
+  // nunca chega — comparar ali reprovava toda chamada (incidente 09/12/2026).
+  Deno.env.set("CSRF_DOUBLE_SUBMIT", "enforce");
+  try {
+    const res = await handler(
+      requisicao("POST", {
+        origin: ORIGEM_PERMITIDA,
+        "x-csrf-token": "token-do-header",
+        cookie: "csrf_token=token-do-cookie",
+      }),
+    );
+    assertEquals(res.status, 403);
+    const body = await res.json();
+    assertEquals(body.error, "CSRF: token mismatch");
+  } finally {
+    Deno.env.delete("CSRF_DOUBLE_SUBMIT");
+  }
 });
 
 Deno.test("GET na origem permitida devolve 405 METHOD_NOT_ALLOWED", async () => {

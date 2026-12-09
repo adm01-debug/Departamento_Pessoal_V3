@@ -117,23 +117,40 @@ export async function verifyCsrf(req: Request): Promise<CsrfResult> {
     };
   }
 
-  // Double-submit token: comparado sempre que o cliente envia o header e
-  // obrigatório quando CSRF_DOUBLE_SUBMIT=enforce.
+  // Double-submit token: o cookie `csrf_token` nasce na origem da aplicação
+  // (`src/lib/csrf.ts`) e o navegador só o envia de volta para a MESMA origem.
+  // A SPA roda na Vercel e chama `*.supabase.co`, então o cookie nunca chega:
+  // comparar cookie×header ali reprova 100% das chamadas com "token mismatch"
+  // (403 em toda leitura de dados). O par só é exigido — e só é comparado —
+  // quando CSRF_DOUBLE_SUBMIT=enforce; fora disso a defesa efetiva é a
+  // allowlist de Origin acima somada ao Bearer do usuário.
   const csrfHeader = req.headers.get(CSRF_HEADER_NAME);
-  if (!csrfHeader && isCsrfEnforced()) {
-    return {
-      ok: false,
-      response: new Response(
-        JSON.stringify({ error: 'CSRF: missing double-submit token', code: 'CSRF_TOKEN_MISSING' }),
-        { status: 403, headers: { ...getCorsHeaders(req), 'Content-Type': 'application/json' } },
-      ),
-    };
-  }
-  if (csrfHeader) {
+  if (isCsrfEnforced()) {
+    if (!csrfHeader) {
+      return {
+        ok: false,
+        response: new Response(
+          JSON.stringify({ error: 'CSRF: missing double-submit token', code: 'CSRF_TOKEN_MISSING' }),
+          { status: 403, headers: { ...getCorsHeaders(req), 'Content-Type': 'application/json' } },
+        ),
+      };
+    }
     const cookie = req.headers.get('cookie') || '';
     const match = cookie.match(/(?:^|;\s*)csrf_token=([^;]+)/);
     const cookieToken = match ? decodeURIComponent(match[1]) : null;
-    if (!cookieToken || !constantTimeEqual(cookieToken, csrfHeader)) {
+    if (!cookieToken) {
+      return {
+        ok: false,
+        response: new Response(
+          JSON.stringify({
+            error: 'CSRF: csrf_token cookie ausente — double-submit exige requisição da mesma origem',
+            code: 'CSRF_COOKIE_MISSING',
+          }),
+          { status: 403, headers: { ...getCorsHeaders(req), 'Content-Type': 'application/json' } },
+        ),
+      };
+    }
+    if (!constantTimeEqual(cookieToken, csrfHeader)) {
       return {
         ok: false,
         response: new Response(
