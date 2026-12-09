@@ -376,6 +376,7 @@ export const TABLE_COLUMNS: Record<string, readonly string[]> = {
     'horas',
     'id',
     'motivo',
+    'percentual_adicional',
     'registro_ponto_id',
     'saldo_anterior',
     'saldo_atual',
