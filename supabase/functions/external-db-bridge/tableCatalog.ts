@@ -33,7 +33,14 @@ export const TABLE_ALLOWLIST = new Set<string>([
   "descricoes_logradouro", "desligamentos", "despesas", "despesas_aprovacoes_log",
   "documento_templates", "documentos", "documentos_admissao", "documentos_afastamento",
   "documentos_assinatura", "documentos_colaborador", "documentos_historico",
-  "documentos_pessoais_arquivos", "empresas", "emprestimos_consignados", "epis", "epis_entregas",
+  "documentos_pessoais_arquivos",
+  // Telas de governança/observabilidade do DP (resgate 09/12/2026, PR #1300/#1331):
+  // dp_mcp_config_safe ainda não existe no canônico (migration 20261209230000
+  // pendente em outra PR) — fica no allowlist já agora, sem efeito até a migration
+  // aplicar; as outras 7 já existem em produção.
+  "dp_audit_config", "dp_backup_runbook", "dp_data_catalog", "dp_environments",
+  "dp_mcp_config_safe", "dp_security_advisors", "dp_slow_queries", "dp_user_roles",
+  "empresas", "emprestimos_consignados", "epis", "epis_entregas",
   "epis_fichas", "epis_fichas_assinaturas", "epis_fichas_itens", "escalas", "escalas_trabalho",
   "esocial_eventos", "esocial_lotes", "esocial_transmissao_logs", "etnias", "eventos_variaveis",
   "exames", "exames_agendamentos", "faixas_inss", "faixas_irrf", "faltas", "feedbacks_360",
@@ -94,7 +101,9 @@ export const TABLE_ALLOWLIST = new Set<string>([
   "training_images",
   "treinamento_instancias", "treinamento_participantes", "treinamentos", "triagem_notas",
   "trilha_auditoria_ponto", "trilhas_aprendizado", "trilhas_cursos", "turnos", "user_mfa",
-  "user_sessions", "v_colaboradores_pii_projetada", "v_contrato_token_timeline",
+  "user_sessions",
+  "v_audit_events_unified", // useTrilhaAuditoriaUnificada.ts — view já existe (20260712220109)
+  "v_colaboradores_pii_projetada", "v_contrato_token_timeline",
   "v_contratos_assinatura_kpi",
   "v_contratos_tokens_pendentes", "v_contratos_vencendo", "v_ferias_alerta_pagamento_d2",
   "v_ferias_folha_reconciliacao", "vaga_entrevistas", "vaga_etapas", "vagas", "vales_alimentacao",
