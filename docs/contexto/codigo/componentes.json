@@ -2853,7 +2853,7 @@
     "ColaboradorTable"
    ],
    "export_default": null,
-   "linhas": 257,
+   "linhas": 311,
    "dominio": "components/colaboradores",
    "hooks_locais": [
     "usePiiMask"
@@ -9321,7 +9321,7 @@
    "hooks_locais": [],
    "tabelas": [],
    "edges": [],
-   "usado_por": 62,
+   "usado_por": 63,
    "orfao": false
   },
   {
@@ -10917,9 +10917,10 @@
     "ColaboradoresPage"
    ],
    "export_default": "ColaboradoresPage",
-   "linhas": 344,
+   "linhas": 404,
    "dominio": "pages",
    "hooks_locais": [
+    "useAuth",
     "useColaboradores",
     "useEmpresas",
     "useExcelExport",

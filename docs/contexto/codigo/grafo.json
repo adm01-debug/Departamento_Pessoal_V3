@@ -2,7 +2,7 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "nos": 1804,
- "arestas": 8075,
+ "arestas": 8077,
  "hubs": [
   {
    "arquivo": "src/components/ui/button.tsx",
@@ -98,7 +98,7 @@
   },
   {
    "arquivo": "src/components/ui/confirm-dialog.tsx",
-   "importado_por": 63
+   "importado_por": 64
   },
   {
    "arquivo": "src/components/ui/textarea.tsx",

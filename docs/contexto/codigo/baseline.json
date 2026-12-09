@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "56290a11e5fb15f8f71f7ffd4b71e8b1cb8c379b",
+  "commit": "884514e587b2e4626dc6156bc29e83aa5f9e8880",
   "branch": "main",
-  "data_commit": "2026-12-09T16:45:07-03:00",
+  "data_commit": "2026-12-09T17:03:36-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "884514e",
+    "data": "2026-12-09",
+    "assunto": "feat(colaboradores): excluir cadastro duplicado, so admin e sem historico (resgate #1206, etapa 171) (#1326)"
+   },
+   {
+    "sha": "7c53979",
+    "data": "2026-12-09",
+    "assunto": "chore(docs): registra a fila de resgates de 09/12 e o que esta bloqueado por DDL/infra (#1325)"
+   },
    {
     "sha": "56290a1",
     "data": "2026-12-09",
@@ -121,23 +131,13 @@
     "sha": "626bbe5",
     "data": "2026-12-09",
     "assunto": "docs(env): documenta os nomes das variaveis de servidor das Edge Functions (etapa 210) (#1261)"
-   },
-   {
-    "sha": "0762511",
-    "data": "2026-12-09",
-    "assunto": "feat(ponto): liga o alerta de coletor parado no agendador (etapa 095) (#1257)"
-   },
-   {
-    "sha": "4ec5305",
-    "data": "2026-12-09",
-    "assunto": "fix(ponto): trava de concorrência na aprovação de ajuste (etapa 156) (#1252)"
    }
   ],
-  "arquivos_mudados_7d": 1511,
+  "arquivos_mudados_7d": 1515,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 478
+    "mudancas": 479
    },
    {
     "pasta": "src/services/__tests__",
@@ -177,15 +177,15 @@
    },
    {
     "pasta": "src/pages/__tests__",
-    "mudancas": 72
+    "mudancas": 73
+   },
+   {
+    "pasta": "docs/qa/05-PROGRESSO.md",
+    "mudancas": 53
    },
    {
     "pasta": "src/components/layout",
     "mudancas": 52
-   },
-   {
-    "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 51
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 51
+    "mudancas": 53
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -301,7 +301,7 @@
   "autores_30d": [
    {
     "autor": "adm01-debug",
-    "commits": 284
+    "commits": 285
    },
    {
     "autor": "dependabot[bot]",
@@ -309,14 +309,14 @@
    },
    {
     "autor": "github-actions[bot]",
-    "commits": 5
+    "commits": 4
    }
   ]
  },
  "contagens": {
   "arquivos_total": 5059,
   "arquivos_codigo": 2916,
-  "linhas_codigo": 563302,
+  "linhas_codigo": 563523,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1296,7 +1296,7 @@
   },
   "src/components": {
    "arquivos": 1309,
-   "linhas": 252725
+   "linhas": 252829
   },
   "src/constants": {
    "arquivos": 7,
@@ -1332,7 +1332,7 @@
   },
   "src/pages": {
    "arquivos": 173,
-   "linhas": 58994
+   "linhas": 59067
   },
   "src/providers": {
    "arquivos": 6,
@@ -1344,7 +1344,7 @@
   },
   "src/services": {
    "arquivos": 238,
-   "linhas": 49815
+   "linhas": 49859
   },
   "src/setupTests.ts": {
    "arquivos": 1,

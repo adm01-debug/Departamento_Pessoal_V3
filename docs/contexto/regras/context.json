@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "56290a11e5fb15f8f71f7ffd4b71e8b1cb8c379b",
+  "sha": "884514e587b2e4626dc6156bc29e83aa5f9e8880",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 20:07 UTC",
+  "generated_at": "2026-12-09 20:15 UTC",
   "files_total": 5075,
   "code_files": 4372,
-  "code_lines": 646435
+  "code_lines": 646656
  },
  "version": "1.3.2",
- "facts_hash": "111a41b2eb8752fa",
+ "facts_hash": "b6e0da3b8cc9727f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -94812,7 +94812,7 @@
      "rpc_colaboradores_rh",
      "set_own_default_empresa"
     ],
-    "deps_count": 107
+    "deps_count": 109
    },
    {
     "path": "",
@@ -108199,7 +108199,7 @@
   {
    "module": "src/components",
    "files": 1309,
-   "lines": 252725,
+   "lines": 252829,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -108975,7 +108975,7 @@
   {
    "module": "src/pages",
    "files": 173,
-   "lines": 58994,
+   "lines": 59067,
    "tables": [
     "adiantamentos_salariais",
     "admissoes",
@@ -109361,7 +109361,7 @@
   {
    "module": "src/services",
    "files": 238,
-   "lines": 49815,
+   "lines": 49859,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -117894,6 +117894,10 @@
     "count": 1
    },
    {
+    "file": "src/services/colaboradorService.ts",
+    "count": 1
+   },
+   {
     "file": "src/services/tabelasReferenciaService.ts",
     "count": 1
    },
@@ -124329,6 +124333,10 @@
    {
     "file": "src/pages/ColaboradoresPage.tsx",
     "msg": "Nenhum dado encontrado para exportar"
+   },
+   {
+    "file": "src/pages/ColaboradoresPage.tsx",
+    "msg": "Não foi possível excluir o cadastro."
    },
    {
     "file": "src/pages/ComunicacaoInternaPage.tsx",
@@ -189912,6 +189920,26 @@
    {
     "file": "src/components/__tests__/ColaboradorTable.test.tsx",
     "name": "sem passagensPorId não inventa selo"
+   },
+   {
+    "file": "src/components/__tests__/ColaboradorTable.test.tsx",
+    "name": "ColaboradorTable — exclusão de cadastro (etapa 171)"
+   },
+   {
+    "file": "src/components/__tests__/ColaboradorTable.test.tsx",
+    "name": "sem ser admin, a ação de excluir não é oferecida"
+   },
+   {
+    "file": "src/components/__tests__/ColaboradorTable.test.tsx",
+    "name": "admin com colaborador sem histórico pode excluir"
+   },
+   {
+    "file": "src/components/__tests__/ColaboradorTable.test.tsx",
+    "name": "colaborador com histórico tem a exclusão bloqueada"
+   },
+   {
+    "file": "src/components/__tests__/ColaboradorTable.test.tsx",
+    "name": "enquanto o histórico não respondeu, a exclusão fica bloqueada (falha fechada)"
    },
    {
     "file": "src/components/__tests__/ColaboradorViewSwitcher.test.tsx",
@@ -292546,6 +292574,13 @@
     "kind": "dinâmico",
     "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
     "where": [
+     "src/services/colaboradorService.ts"
+    ]
+   },
+   {
+    "kind": "dinâmico",
+    "msg": "1 chamada(s) `.from(variável)` — tabela só conhecida em runtime",
+    "where": [
      "src/services/tabelasReferenciaService.ts"
     ]
    },
@@ -305229,7 +305264,7 @@
   },
   "src/components/__tests__/ColaboradorTable.test.tsx": {
    "path": "src/components/__tests__/ColaboradorTable.test.tsx",
-   "lines": 94,
+   "lines": 144,
    "is_test": true,
    "tests": [
     "ColaboradorTable — máscara de PII",
@@ -305239,7 +305274,12 @@
     "ColaboradorTable — colunas que a tabela anterior não tinha",
     "mostra a admissão em dd/MM/yyyy sem shift de fuso",
     "mostra o selo de recontratação a partir de 2 passagens",
-    "sem passagensPorId não inventa selo"
+    "sem passagensPorId não inventa selo",
+    "ColaboradorTable — exclusão de cadastro (etapa 171)",
+    "sem ser admin, a ação de excluir não é oferecida",
+    "admin com colaborador sem histórico pode excluir",
+    "colaborador com histórico tem a exclusão bloqueada",
+    "enquanto o histórico não respondeu, a exclusão fica bloqueada (falha fechada)"
    ]
   },
   "src/components/__tests__/ColaboradorViewSwitcher.test.tsx": {
@@ -318083,7 +318123,7 @@
   },
   "src/components/colaboradores/ColaboradorTable.tsx": {
    "path": "src/components/colaboradores/ColaboradorTable.tsx",
-   "lines": 257,
+   "lines": 311,
    "exports": [
     "const COLABORADOR_TABLE_COLUMNS",
     "function ColaboradorTable"
@@ -348671,7 +348711,7 @@
   },
   "src/pages/ColaboradoresPage.tsx": {
    "path": "src/pages/ColaboradoresPage.tsx",
-   "lines": 344,
+   "lines": 404,
    "exports": [
     "function ColaboradoresPage"
    ],
@@ -348681,7 +348721,8 @@
    "errors": [
     "Falha ao exportar PDF",
     "Falha ao exportar dados",
-    "Nenhum dado encontrado para exportar"
+    "Nenhum dado encontrado para exportar",
+    "Não foi possível excluir o cadastro."
    ],
    "status_values": [
     {
@@ -353056,7 +353097,7 @@
   },
   "src/pages/__tests__/ColaboradoresPage.test.tsx": {
    "path": "src/pages/__tests__/ColaboradoresPage.test.tsx",
-   "lines": 201,
+   "lines": 214,
    "is_test": true,
    "tests": [
     "ColaboradoresPage (sem MOCK_MODE)",
@@ -357488,7 +357529,7 @@
   },
   "src/services/colaboradorService.ts": {
    "path": "src/services/colaboradorService.ts",
-   "lines": 385,
+   "lines": 429,
    "exports": [
     "const colaboradorService"
    ],
@@ -357504,6 +357545,7 @@
      "status"
     ]
    },
+   "dyn_from": 1,
    "errors": [
     "A nova admissão (${dados.data_admissao}) precisa ser posterior a ${ultimoMarco}, fim da passagem anterior — senão as duas passagens se sobrepõem.",
     "Este colaborador não está desligado — recontratação disponível apenas para cadastro desligado.",
@@ -388632,10 +388674,33 @@
   }
  },
  "git": {
-  "sha": "56290a11e5fb15f8f71f7ffd4b71e8b1cb8c379b",
+  "sha": "884514e587b2e4626dc6156bc29e83aa5f9e8880",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "884514e",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "feat(colaboradores): excluir cadastro duplicado, so admin e sem historico (resgate #1206, etapa 171) (#1326)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/components/__tests__/ColaboradorTable.test.tsx",
+     "src/components/colaboradores/ColaboradorTable.tsx",
+     "src/pages/ColaboradoresPage.tsx",
+     "src/pages/__tests__/ColaboradoresPage.test.tsx",
+     "src/services/colaboradorService.ts"
+    ]
+   },
+   {
+    "sha": "7c53979",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(docs): registra a fila de resgates de 09/12 e o que esta bloqueado por DDL/infra (#1325)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md"
+    ]
+   },
    {
     "sha": "56290a1",
     "date": "2026-12-09",
@@ -388972,27 +389037,6 @@
      "src/pages/BeneficiosPage.tsx",
      "src/pages/__tests__/BeneficiosPage.test.tsx"
     ]
-   },
-   {
-    "sha": "7765b70",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "chore(docs): etapa 218 aponta para a PR #1249 (#1251)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md"
-    ]
-   },
-   {
-    "sha": "10f9b27",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(sessao): 401 no caminho de dados renova e cai no login com o formulario guardado (etapa 218) (#1249)",
-    "files": [
-     "docs/qa/05-PROGRESSO.md",
-     "src/integrations/supabase/__tests__/client.bridge401.test.ts",
-     "src/integrations/supabase/client.ts",
-     "src/pages/LoginPage.tsx"
-    ]
    }
   ],
   "hot_files": [
@@ -389033,6 +389077,26 @@
     2
    ],
    [
+    "src/components/__tests__/ColaboradorTable.test.tsx",
+    1
+   ],
+   [
+    "src/components/colaboradores/ColaboradorTable.tsx",
+    1
+   ],
+   [
+    "src/pages/ColaboradoresPage.tsx",
+    1
+   ],
+   [
+    "src/pages/__tests__/ColaboradoresPage.test.tsx",
+    1
+   ],
+   [
+    "src/services/colaboradorService.ts",
+    1
+   ],
+   [
     "src/components/ponto/EspelhosAssinadosPanel.tsx",
     1
    ],
@@ -389054,26 +389118,6 @@
    ],
    [
     "supabase/functions/external-db-bridge/validation.ts",
-    1
-   ],
-   [
-    "src/components/__tests__/MedidaIntegracoesCard.test.tsx",
-    1
-   ],
-   [
-    "src/components/__tests__/MedidaTetoSuspensao.test.tsx",
-    1
-   ],
-   [
-    "src/components/medidas-disciplinares/MedidaEditarDialog.tsx",
-    1
-   ],
-   [
-    "src/components/medidas-disciplinares/MedidaFormFields.tsx",
-    1
-   ],
-   [
-    "src/components/medidas-disciplinares/MedidaIntegracoesCard.tsx",
     1
    ]
   ]

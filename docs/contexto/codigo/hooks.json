@@ -1103,7 +1103,7 @@
    "edges": [],
    "hooks_internos": [],
    "canais_realtime": [],
-   "usado_por": 24,
+   "usado_por": 25,
    "usado_por_arquivos": [
     "src/components/AdminRoute.tsx",
     "src/components/MfaGate.tsx",
@@ -1126,6 +1126,7 @@
     "src/pages/AdminAsoWorkflowPage.tsx",
     "src/pages/AvaliacaoPage.tsx",
     "src/pages/CalculadoraRescisaoPage.tsx",
+    "src/pages/ColaboradoresPage.tsx",
     "src/pages/ConfiguracoesPage.tsx",
     "src/pages/FeriasProgramacaoPage.tsx",
     "src/pages/PremiacoesPage.tsx"

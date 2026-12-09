@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "feat(colaboradores): excluir cadastro duplicado, so admin e sem historico (resgate #1206, etapa 171) (#1326)",
+   "chore(docs): registra a fila de resgates de 09/12 e o que esta bloqueado por DDL/infra (#1325)",
    "feat(ponto): liga a aba de espelhos de ponto assinados (resgate #1273, origem #1011) (#1324)",
    "feat(medidas): integracao eSocial e teto do Art. 474 na medida disciplinar (resgate #1301) (#1323)",
-   "feat(esocial): card de pendencias reais substitui o mock de insights (resgate #1299) (#1322)",
-   "feat(push): edge webpush-key serve a chave publica VAPID (recupera #1203) (#1321)",
-   "test(hooks): restaura cobertura do useLocalStorage (resgate da #1090) (#1320)"
+   "feat(esocial): card de pendencias reais substitui o mock de insights (resgate #1299) (#1322)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

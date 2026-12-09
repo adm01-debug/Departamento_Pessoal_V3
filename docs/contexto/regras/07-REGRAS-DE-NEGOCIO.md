@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `56290a11e5` · branch `main` · 2026-12-09 20:07 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `884514e587` · branch `main` · 2026-12-09 20:15 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5992,7 +5992,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Falha ao gerar AFD:  | `src/components/ponto/GerarAFDDialog.tsx` |
 | Informe o período completo | `src/components/ponto/GerarAFDDialog.tsx` |
 | Selecione uma empresa | `src/components/ponto/GerarAFDDialog.tsx` |
-| … +883 linhas — lista completa em `context.json` | |
+| … +884 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6070,7 +6070,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12197 testes em 1066 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12202 testes em 1066 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6326,6 +6326,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `supabase/functions/_shared/originSecurity.test.ts` | 14 | origin gate permite somente a origem canônica explícita · origin gate bloqueia prefixo/sufixo malicioso e aceita server-to-server · CORS ecoa a origem canônica e nega preflight legado · CSRF permite origem canônica e bloqueia domínio legado/preview … |
 | `src/components/__tests__/ArquivosAdmissaoLista.test.tsx` | 13 | ArquivosAdmissaoLista · avisa quando o candidato ainda não enviou nada · lista o anexo com rótulo humano e nome do arquivo · abre o anexo em aba criada no clique, com URL assinada … |
 | `src/components/__tests__/AuditoriaFeedback.test.tsx` | 13 | auditoria — diff de campos · detecta somente os campos que mudaram · ignora campos de ruído (updated_at) e ordena o resultado · campo criado do zero também aparece … |
+| `src/components/__tests__/ColaboradorTable.test.tsx` | 13 | ColaboradorTable — máscara de PII · sem permissão de ver PII, não imprime o e-mail real · sem permissão de ver PII, não imprime o CPF real · com permissão, mostra e-mail e CPF completos … |
 | `src/components/__tests__/DeclaracoesTable.test.tsx` | 13 | DctfTable · renders table headers · shows empty state when no data · renders competencias … |
 | `src/components/__tests__/DesligamentoBadges.test.tsx` | 13 | StatusBadge · renders Pendente for pendente status · renders Em Andamento for em_andamento · renders Concluído for concluido … |
 | `src/components/__tests__/DetalhesAdmissaoDialog.test.tsx` | 13 | DetalhesAdmissaoDialog · returns null when admissao is null · renders colaborador name in dialog title · renders etapa badge … |
@@ -6373,7 +6374,6 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/mocks/gestaoMock/__tests__/dados.test.ts` | 12 | dataset do mock de demonstração (áreas operacionais) · nunca liga em ambiente de teste · não deixa tabela coberta vazia · reaproveita os mesmos 13 colaboradores fictícios dos outros mocks … |
 | `src/services/__tests__/authService.test.ts` | 12 | authService.forgotPassword · returns success when supabase auth succeeds · throws when supabase auth returns error · throws with fallback message when error has no message … |
 | `src/services/__tests__/contratacaoService.xss.test.ts` | 12 | contratacaoService.gerarTemplateContrato — regressão XSS · escapa payload malicioso em admissao.nome: %s · escapa payload em admissao.cargo e admissao.departamento · escapa payload dentro de metadata.endereco (input do candidato) … |
-| `src/services/__tests__/controleAcessoService.test.ts` | 12 | controleAcessoService.listar · returns all records without filter · returns empty array when data is null · applies empresa_id filter when provided … |
 | … +766 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)

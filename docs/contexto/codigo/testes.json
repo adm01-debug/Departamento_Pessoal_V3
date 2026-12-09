@@ -1518,11 +1518,11 @@
   {
    "arquivo": "src/components/__tests__/ColaboradorTable.test.tsx",
    "tipo": "unit",
-   "linhas": 94,
+   "linhas": 144,
    "testa": [
     "src/components/colaboradores/ColaboradorTable.tsx"
    ],
-   "casos": 6
+   "casos": 10
   },
   {
    "arquivo": "src/components/__tests__/ColaboradorViewSwitcher.test.tsx",
@@ -7245,7 +7245,7 @@
   {
    "arquivo": "src/pages/__tests__/ColaboradoresPage.test.tsx",
    "tipo": "unit",
-   "linhas": 201,
+   "linhas": 214,
    "testa": [
     "src/pages/ColaboradoresPage.tsx"
    ],
