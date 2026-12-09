@@ -92,9 +92,12 @@ describe('edgeFunctionsService.sincronizarBitrix', () => {
 
   it('calls invoke with "sincronizar-bitrix" and uses bitrixBreaker', async () => {
     mockInvoke.mockResolvedValue({ data: { synced: 10 }, error: null });
-    const result = await edgeFunctionsService.sincronizarBitrix({ action: 'sync_all' });
+    const result = await edgeFunctionsService.sincronizarBitrix({
+      action: 'sync_all',
+      empresaId: '11111111-1111-4111-8111-111111111111',
+    });
     expect(mockInvoke).toHaveBeenCalledWith('sincronizar-bitrix', {
-      body: { action: 'sync_all' },
+      body: { action: 'sync_all', empresaId: '11111111-1111-4111-8111-111111111111' },
       headers: { 'x-csrf-token': expect.any(String) },
     });
     expect(mockBitrixExecute).toHaveBeenCalled();
