@@ -1,5 +1,5 @@
 import { assert, assertEquals } from 'https://deno.land/std@0.224.0/assert/mod.ts';
-import { cabeProximoBloco, diaInicial, filaDoDia } from './fatiamento.ts';
+import { cabeProximoBloco, diaInicial, diasDoPeriodo, filaDoDia } from './fatiamento.ts';
 
 const colabs = [{ id: 'a' }, { id: 'b' }, { id: 'c' }, { id: 'd' }];
 
@@ -36,4 +36,16 @@ Deno.test('cabeProximoBloco respeita a fronteira exata', () => {
   assert(cabeProximoBloco(195, 5, 200));
   assert(!cabeProximoBloco(195, 10, 200));
   assert(cabeProximoBloco(0, 5, 200));
+});
+Deno.test('diasDoPeriodo conta o período inclusivo', () => {
+  assertEquals(diasDoPeriodo('2026-10-01', '2026-10-31'), 31);
+  assertEquals(diasDoPeriodo('2026-10-01', '2026-10-01'), 1);
+});
+
+Deno.test('diasDoPeriodo recusa dataFim anterior a dataInicio (etapa 206)', () => {
+  assertEquals(diasDoPeriodo('2026-10-31', '2026-10-01'), null);
+});
+
+Deno.test('diasDoPeriodo recusa data que nao resolve', () => {
+  assertEquals(diasDoPeriodo('nao-e-data', '2026-10-01'), null);
 });

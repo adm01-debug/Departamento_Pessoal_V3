@@ -29,3 +29,19 @@ export function diaInicial(dataInicio: string, dataRetomada: string | null, tota
 export function cabeProximoBloco(paresFeitos: number, tamanhoBloco: number, tamanhoFatia: number): boolean {
   return paresFeitos + tamanhoBloco <= tamanhoFatia;
 }
+
+/**
+ * Dias corridos do período, inclusivo. `null` quando a faixa é incoerente
+ * (`dataFim` antes de `dataInicio`) ou alguma data não resolve.
+ *
+ * Etapa 206 (ER-24): `dataFim < dataInicio` caía no mesmo 400 do teto de 31
+ * dias, mas por acidente aritmético — a conta devolvia número negativo. A
+ * incoerência passa a ser explícita e testável.
+ */
+export function diasDoPeriodo(dataInicio: string, dataFim: string): number | null {
+  const ini = new Date(`${dataInicio}T00:00:00`).getTime();
+  const fim = new Date(`${dataFim}T00:00:00`).getTime();
+  if (!Number.isFinite(ini) || !Number.isFinite(fim) || fim < ini) return null;
+  const dias = Math.round((fim - ini) / 86400000) + 1;
+  return Number.isFinite(dias) ? dias : null;
+}
