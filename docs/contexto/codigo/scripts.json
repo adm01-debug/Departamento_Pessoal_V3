@@ -2016,7 +2016,7 @@
   {
    "arquivo": "scripts/deploy-functions-novo-projeto.sh",
    "descricao": "Deploy de todas as Edge Functions no projeto Supabase canônico. Uso:",
-   "linhas": 77,
+   "linhas": 114,
    "env": [],
    "npm_scripts": [],
    "workflows": [],
@@ -2157,7 +2157,7 @@
   {
    "arquivo": "scripts/healthcheck.sh",
    "descricao": "============================================================================ E-095 · Healthcheck de ambiente — Departamento Pessoal",
-   "linhas": 184,
+   "linhas": 259,
    "env": [],
    "npm_scripts": [],
    "workflows": [

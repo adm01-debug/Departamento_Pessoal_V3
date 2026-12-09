@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (909)",
-   "co-localizado (*.test) (132)",
+   "co-localizado (*.test) (133)",
    "e2e/ (37)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(infra): deploy de Edge Functions usa o PAT do projeto e valida antes de publicar (#1319)",
+   "fix(healthcheck): preflight da bridge com o Origin do app vira canario (W97) (#1318)",
    "fix(auditores): banco sem alvo deixa de parecer auditoria aprovada (etapa 267/295/296) (#1317)",
    "fix(cors): modo local e origens extras exigem sinal positivo de ambiente (QA 057) (#1316)",
-   "fix(tipos): tabelas orfas entram nos tipos e no schema de colunas (etapa 265) (#1315)",
-   "test(avaliacao): cobre o painel de ciclo ativo (#1314)",
-   "fix(processar-ponto): periodo incoerente vira recusa explicita (etapa 206) (#1313)"
+   "fix(tipos): tabelas orfas entram nos tipos e no schema de colunas (etapa 265) (#1315)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

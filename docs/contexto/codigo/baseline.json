@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "401df136fb65f880efc63e1f7e414d2067940a0c",
+  "commit": "b49c149f31647d07c3238a56998408bf48553329",
   "branch": "main",
-  "data_commit": "2026-12-09T15:08:23-03:00",
+  "data_commit": "2026-12-09T15:54:32-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "b49c149",
+    "data": "2026-12-09",
+    "assunto": "fix(infra): deploy de Edge Functions usa o PAT do projeto e valida antes de publicar (#1319)"
+   },
+   {
+    "sha": "fa7195e",
+    "data": "2026-12-09",
+    "assunto": "fix(healthcheck): preflight da bridge com o Origin do app vira canario (W97) (#1318)"
+   },
    {
     "sha": "401df13",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "10f9b27",
     "data": "2026-12-09",
     "assunto": "fix(sessao): 401 no caminho de dados renova e cai no login com o formulario guardado (etapa 218) (#1249)"
-   },
-   {
-    "sha": "6b0ea6e",
-    "data": "2026-12-09",
-    "assunto": "fix(ci): resumo das suites Edge respeita a condicao do job (#1236)"
-   },
-   {
-    "sha": "60380ac",
-    "data": "2026-12-09",
-    "assunto": "test(biometria): prova que ausencia de resultado nao vira reprovacao (etapa 208) (#1221)"
    }
   ],
-  "arquivos_mudados_7d": 1487,
+  "arquivos_mudados_7d": 1491,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -207,19 +207,19 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 20
+    "mudancas": 21
    },
    {
     "arquivo": "package-lock.json",
     "mudancas": 17
    },
    {
-    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
+    "arquivo": "src/integrations/supabase/types.ts",
     "mudancas": 14
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
+    "mudancas": 12
    },
    {
     "arquivo": "src/pages/PontoPage.tsx",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5042,
-  "arquivos_codigo": 2900,
-  "linhas_codigo": 560314,
+  "arquivos_total": 5044,
+  "arquivos_codigo": 2901,
+  "linhas_codigo": 560373,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1381,
   "cron_jobs": 43,
-  "testes": 1107,
+  "testes": 1108,
   "workflows": 21,
   "scripts": 299,
   "docs_md": 444
@@ -1247,8 +1247,8 @@
    "linhas": 320
   },
   "scripts/tests": {
-   "arquivos": 24,
-   "linhas": 2592
+   "arquivos": 25,
+   "linhas": 2651
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,

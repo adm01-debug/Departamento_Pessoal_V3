@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1107,
+ "total": 1108,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1059
+  "unit": 1060
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 132
+   "arquivos": 133
   },
   {
    "padrao": "e2e/",
@@ -559,6 +559,13 @@
    "linhas": 86,
    "testa": [],
    "casos": 5
+  },
+  {
+   "arquivo": "scripts/tests/healthcheck-bridge-cors.test.mjs",
+   "tipo": "unit",
+   "linhas": 59,
+   "testa": [],
+   "casos": 6
   },
   {
    "arquivo": "scripts/tests/inventario-banco.test.mjs",

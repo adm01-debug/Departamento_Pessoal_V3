@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "401df136fb65f880efc63e1f7e414d2067940a0c",
+  "sha": "b49c149f31647d07c3238a56998408bf48553329",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 18:30 UTC",
-  "files_total": 5058,
-  "code_files": 4356,
-  "code_lines": 643450
+  "generated_at": "2026-12-09 19:01 UTC",
+  "files_total": 5060,
+  "code_files": 4357,
+  "code_lines": 643509
  },
  "version": "1.3.2",
- "facts_hash": "60dc6f48b5693869",
+ "facts_hash": "2b47ed0b4e627ba3",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -163,6 +163,7 @@
    "test:drift-gate": "node --test scripts/tests/audit-schema-drift-warn-only.test.mjs",
    "test:rls-tenant-open": "node --test scripts/tests/audit-rls-tenant-open.test.mjs",
    "test:db-audit-contract": "bash scripts/tests/db-audit-fail-closed.sh",
+   "test:deploy-pat": "bash scripts/tests/deploy-token-pat.test.sh",
    "test:canonical-db-url": "node scripts/tests/validate-canonical-db-url.test.mjs",
    "test:migrations:pcs": "bash scripts/tests/migrations-p1-pcs-contract.sh",
    "test:migrations:security-cron": "bash scripts/tests/migrations-p1-security-cron-contract.sh",
@@ -393,7 +394,7 @@
    ".sql": 1458,
    ".ts": 1309,
    ".tsx": 1283,
-   ".mjs": 274,
+   ".mjs": 275,
    ".js": 15,
    ".cjs": 12,
    ".py": 8
@@ -107641,8 +107642,8 @@
   },
   {
    "module": "scripts",
-   "files": 320,
-   "lines": 56046,
+   "files": 321,
+   "lines": 56105,
    "tables": [
     "a",
     "anexos",
@@ -184538,6 +184539,30 @@
    {
     "file": "scripts/tests/db-migration-scripts.test.mjs",
     "name": "derive: roda com espaço no caminho e por symlink (antes saía 0 sem saída)"
+   },
+   {
+    "file": "scripts/tests/healthcheck-bridge-cors.test.mjs",
+    "name": "check_bridge_cors envia o Origin do app no preflight da bridge"
+   },
+   {
+    "file": "scripts/tests/healthcheck-bridge-cors.test.mjs",
+    "name": "preflight reprovado é fatal por padrão"
+   },
+   {
+    "file": "scripts/tests/healthcheck-bridge-cors.test.mjs",
+    "name": "origem estrangeira precisa continuar recebendo 403 (fail-closed)"
+   },
+   {
+    "file": "scripts/tests/healthcheck-bridge-cors.test.mjs",
+    "name": "check_bridge_cors é chamado no bloco de backend"
+   },
+   {
+    "file": "scripts/tests/healthcheck-bridge-cors.test.mjs",
+    "name": "${wf} passa SUPABASE_PUBLISHABLE_KEY para o preflight autenticado"
+   },
+   {
+    "file": "scripts/tests/healthcheck-bridge-cors.test.mjs",
+    "name": "origem declarada recebendo 403 é falha; origem não declarada é só aviso"
    },
    {
     "file": "scripts/tests/inventario-banco.test.mjs",
@@ -300212,6 +300237,19 @@
     "derive: roda com espaço no caminho e por symlink (antes saía 0 sem saída)"
    ]
   },
+  "scripts/tests/healthcheck-bridge-cors.test.mjs": {
+   "path": "scripts/tests/healthcheck-bridge-cors.test.mjs",
+   "lines": 59,
+   "is_test": true,
+   "tests": [
+    "check_bridge_cors envia o Origin do app no preflight da bridge",
+    "preflight reprovado é fatal por padrão",
+    "origem estrangeira precisa continuar recebendo 403 (fail-closed)",
+    "check_bridge_cors é chamado no bloco de backend",
+    "${wf} passa SUPABASE_PUBLISHABLE_KEY para o preflight autenticado",
+    "origem declarada recebendo 403 é falha; origem não declarada é só aviso"
+   ]
+  },
   "scripts/tests/inventario-banco.test.mjs": {
    "path": "scripts/tests/inventario-banco.test.mjs",
    "lines": 204,
@@ -386997,10 +387035,31 @@
   }
  },
  "git": {
-  "sha": "401df136fb65f880efc63e1f7e414d2067940a0c",
+  "sha": "b49c149f31647d07c3238a56998408bf48553329",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "b49c149",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(infra): deploy de Edge Functions usa o PAT do projeto e valida antes de publicar (#1319)",
+    "files": [
+     "package.json",
+     "scripts/deploy-functions-novo-projeto.sh",
+     "scripts/tests/deploy-token-pat.test.sh"
+    ]
+   },
+   {
+    "sha": "fa7195e",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(healthcheck): preflight da bridge com o Origin do app vira canario (W97) (#1318)",
+    "files": [
+     "scripts/healthcheck.sh",
+     "scripts/tests/healthcheck-bridge-cors.test.mjs"
+    ]
+   },
    {
     "sha": "401df13",
     "date": "2026-12-09",
@@ -387312,40 +387371,16 @@
      "src/components/settings/BeneficiosSettingsTab.tsx",
      "src/pages/BeneficiosPage.tsx"
     ]
-   },
-   {
-    "sha": "b389a10",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(edge): corrige colunas inexistentes que derrubavam 9 funcoes em producao (#1200)",
-    "files": [
-     "supabase/functions/OCR/authz.test.ts",
-     "supabase/functions/OCR/authz.ts",
-     "supabase/functions/alertas-preditivos/index.ts",
-     "supabase/functions/enviar-relatorio/index.ts",
-     "supabase/functions/exportacao/index.ts",
-     "supabase/functions/gerar-aej/index.ts",
-     "supabase/functions/gerar-afd/index.ts",
-     "supabase/functions/gerar-medida-disciplinar-pdf/index.ts",
-     "supabase/functions/gerar-pgr/index.ts",
-     "supabase/functions/integracao/index.ts"
-    ]
-   },
-   {
-    "sha": "9306de8",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(bridge): cataloga as relacoes novas que o front ja usa e fecha o gate (#1198)",
-    "files": [
-     "scripts/audit-bridge-frontend-contract.mjs",
-     "supabase/functions/external-db-bridge/tableCatalog.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
     10
+   ],
+   [
+    "package.json",
+    2
    ],
    [
     ".github/workflows/ci.yml",
@@ -387376,7 +387411,19 @@
     2
    ],
    [
-    "package.json",
+    "scripts/deploy-functions-novo-projeto.sh",
+    1
+   ],
+   [
+    "scripts/tests/deploy-token-pat.test.sh",
+    1
+   ],
+   [
+    "scripts/healthcheck.sh",
+    1
+   ],
+   [
+    "scripts/tests/healthcheck-bridge-cors.test.mjs",
     1
    ],
    [
@@ -387405,22 +387452,6 @@
    ],
    [
     "scripts/audit-secdef-authz.mjs",
-    1
-   ],
-   [
-    "scripts/lib/audit-alvo.mjs",
-    1
-   ],
-   [
-    "scripts/tests/audit-schema-drift-warn-only.test.mjs",
-    1
-   ],
-   [
-    "scripts/tests/db-audit-fail-closed.sh",
-    1
-   ],
-   [
-    "scripts/audit-security-config.mjs",
     1
    ]
   ]
