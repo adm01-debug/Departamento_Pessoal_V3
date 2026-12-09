@@ -93,12 +93,22 @@ export function GerarPgrButton() {
         <div className="space-y-4">
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <Label>Responsável Técnico *</Label>
-              <Input value={responsavel} onChange={(e) => setResponsavel(e.target.value)} placeholder="Nome completo" />
+              <Label htmlFor="pgr-responsavel-tecnico">Responsável Técnico *</Label>
+              <Input
+                id="pgr-responsavel-tecnico"
+                value={responsavel}
+                onChange={(e) => setResponsavel(e.target.value)}
+                placeholder="Nome completo"
+              />
             </div>
             <div>
-              <Label>Registro Profissional</Label>
-              <Input value={registro} onChange={(e) => setRegistro(e.target.value)} placeholder="CREA / MTE / etc" />
+              <Label htmlFor="pgr-registro-profissional">Registro Profissional</Label>
+              <Input
+                id="pgr-registro-profissional"
+                value={registro}
+                onChange={(e) => setRegistro(e.target.value)}
+                placeholder="CREA / MTE / etc"
+              />
             </div>
           </div>
 

@@ -113,10 +113,22 @@ function Secao({
 }
 
 /** Campo rotulado: label pequena em cima, controle embaixo. */
-function Campo({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {
+function Campo({
+  label,
+  htmlFor,
+  children,
+  className,
+}: {
+  label: string;
+  htmlFor?: string;
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <div className={cn('space-y-1.5', className)}>
-      <Label className="font-body text-xs text-muted-foreground">{label}</Label>
+      <Label htmlFor={htmlFor} className="font-body text-xs text-muted-foreground">
+        {label}
+      </Label>
       {children}
     </div>
   );
@@ -270,10 +282,11 @@ export function FormularioRescisao({
         titulo="Colaborador"
         subtitulo="Selecione um colaborador ativo ou preencha os dados manualmente."
       >
-        <Campo label="Importar colaborador ativo">
+        <Campo label="Importar colaborador ativo" htmlFor="rescisao-importar-colaborador">
           <Popover open={buscaAberta} onOpenChange={setBuscaAberta}>
             <PopoverTrigger asChild>
               <Button
+                id="rescisao-importar-colaborador"
                 type="button"
                 variant="outline"
                 role="combobox"
@@ -364,32 +377,36 @@ export function FormularioRescisao({
         )}
 
         <div className="grid gap-3 sm:grid-cols-2">
-          <Campo label="Nome do colaborador">
+          <Campo label="Nome do colaborador" htmlFor="rescisao-nome-colaborador">
             <Input
+              id="rescisao-nome-colaborador"
               value={form.nomeColaborador}
               onChange={(e) => onChange('nomeColaborador', e.target.value)}
               className="rounded-lg"
               placeholder="Nome completo"
             />
           </Campo>
-          <Campo label="CPF">
+          <Campo label="CPF" htmlFor="rescisao-cpf">
             <Input
+              id="rescisao-cpf"
               value={form.cpf}
               onChange={(e) => onChange('cpf', e.target.value)}
               className="rounded-lg"
               placeholder="000.000.000-00"
             />
           </Campo>
-          <Campo label="Cargo">
+          <Campo label="Cargo" htmlFor="rescisao-cargo">
             <Input
+              id="rescisao-cargo"
               value={form.cargo}
               onChange={(e) => onChange('cargo', e.target.value)}
               className="rounded-lg"
               placeholder="Cargo do colaborador"
             />
           </Campo>
-          <Campo label="Departamento">
+          <Campo label="Departamento" htmlFor="rescisao-departamento">
             <Input
+              id="rescisao-departamento"
               value={form.departamento}
               onChange={(e) => onChange('departamento', e.target.value)}
               className="rounded-lg"
@@ -422,24 +439,27 @@ export function FormularioRescisao({
           subtitulo="Informe os dados do vínculo e a modalidade de rescisão."
         >
           <div className="grid gap-3 sm:grid-cols-2">
-            <Campo label="Data de admissão">
+            <Campo label="Data de admissão" htmlFor="rescisao-data-admissao">
               <Input
+                id="rescisao-data-admissao"
                 type="date"
                 value={form.dataAdmissao}
                 onChange={(e) => onChange('dataAdmissao', e.target.value)}
                 className="rounded-lg"
               />
             </Campo>
-            <Campo label="Data de desligamento">
+            <Campo label="Data de desligamento" htmlFor="rescisao-data-desligamento">
               <Input
+                id="rescisao-data-desligamento"
                 type="date"
                 value={form.dataDesligamento}
                 onChange={(e) => onChange('dataDesligamento', e.target.value)}
                 className="rounded-lg"
               />
             </Campo>
-            <Campo label="Salário base (R$)">
+            <Campo label="Salário base (R$)" htmlFor="rescisao-salario-base">
               <CurrencyInput
+                id="rescisao-salario-base"
                 value={salarioNumerico}
                 onChange={(valor) => onChange('salario', String(valor))}
                 showPrefix
@@ -447,9 +467,9 @@ export function FormularioRescisao({
                 className="rounded-lg"
               />
             </Campo>
-            <Campo label="Tipo de rescisão">
+            <Campo label="Tipo de rescisão" htmlFor="rescisao-tipo">
               <Select value={form.tipo} onValueChange={(valor) => onChange('tipo', valor)}>
-                <SelectTrigger className="rounded-lg">
+                <SelectTrigger id="rescisao-tipo" className="rounded-lg">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -493,8 +513,9 @@ export function FormularioRescisao({
           <div className="@container">
             <div className="grid grid-cols-1 items-center gap-4 md:grid-cols-[minmax(0,45fr)_minmax(0,55fr)] @max-[400px]:grid-cols-1">
               <div className="min-w-0">
-                <Campo label="Saldo FGTS (R$)">
+                <Campo label="Saldo FGTS (R$)" htmlFor="rescisao-saldo-fgts">
                   <CurrencyInput
+                    id="rescisao-saldo-fgts"
                     value={fgtsNumerico}
                     onChange={(valor) => onChange('saldoFGTS', String(valor))}
                     showPrefix

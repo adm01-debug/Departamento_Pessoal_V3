@@ -88,7 +88,7 @@ Deno.test('OCR: bucket fora da allowlist é recusado', async () => {
 
 Deno.test('OCR: caminho de admissão é resolvido pela empresa da admissão (RH autorizado)', async () => {
   const admin = fakeAdmin(
-    { admissoes: { [ADMISSAO]: { empresa_id: EMPRESA_A, user_id: null } } },
+    { admissoes: { [ADMISSAO]: { empresa_id: EMPRESA_A } } },
     { pode_gerir_rh_para: true },
   );
 
@@ -106,7 +106,7 @@ Deno.test('OCR: caminho de admissão é resolvido pela empresa da admissão (RH 
 
 Deno.test('OCR: caminho de admissão de outra empresa é 403 mesmo para RH da própria empresa', async () => {
   const admin = fakeAdmin(
-    { admissoes: { [ADMISSAO]: { empresa_id: EMPRESA_B, user_id: null } } },
+    { admissoes: { [ADMISSAO]: { empresa_id: EMPRESA_B } } },
     { pode_gerir_rh_para: false, is_admin: false },
   );
 
@@ -120,9 +120,11 @@ Deno.test('OCR: caminho de admissão de outra empresa é 403 mesmo para RH da pr
   assertEquals(r.denied?.status, 403);
 });
 
-Deno.test('OCR: o próprio candidato da admissão é autorizado sem papel de RH', async () => {
+Deno.test('OCR: usuário sem RH e sem vínculo com a admissão é 403', async () => {
+  // Produção conferida: `admissoes` não guarda usuário do Auth que enviou o
+  // documento (o candidato não autentica), então não existe atalho de dono.
   const admin = fakeAdmin(
-    { admissoes: { [ADMISSAO]: { empresa_id: EMPRESA_A, user_id: 'candidato-1' } } },
+    { admissoes: { [ADMISSAO]: { empresa_id: EMPRESA_A } } },
     { pode_gerir_rh_para: false, is_admin: false },
   );
 
@@ -133,7 +135,7 @@ Deno.test('OCR: o próprio candidato da admissão é autorizado sem papel de RH'
     `${EMPRESA_A}/admissao/${ADMISSAO}/rg.pdf`,
   );
 
-  assertEquals(r.denied, null);
+  assertEquals(r.denied?.status, 403);
 });
 
 Deno.test('OCR: admissão inexistente ou caminho não reconhecido é 403', async () => {

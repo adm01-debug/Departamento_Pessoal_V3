@@ -214,9 +214,9 @@ export function NovoCicloDialog({ onSubmit, salvando }: NovoCicloDialogProps) {
                         <Input id="novo-ciclo-fim" type="date" value={fim} onChange={(e) => setFim(e.target.value)} />
                       </div>
                       <div className="space-y-1.5">
-                        <Label>Tipo</Label>
+                        <Label htmlFor="novo-ciclo-tipo">Tipo</Label>
                         <Select value={tipo} onValueChange={setTipo}>
-                          <SelectTrigger>
+                          <SelectTrigger id="novo-ciclo-tipo">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>
@@ -229,9 +229,9 @@ export function NovoCicloDialog({ onSubmit, salvando }: NovoCicloDialogProps) {
                         </Select>
                       </div>
                       <div className="space-y-1.5">
-                        <Label>Status inicial</Label>
+                        <Label htmlFor="novo-ciclo-status">Status inicial</Label>
                         <Select value={status} onValueChange={setStatus}>
-                          <SelectTrigger>
+                          <SelectTrigger id="novo-ciclo-status">
                             <SelectValue />
                           </SelectTrigger>
                           <SelectContent>

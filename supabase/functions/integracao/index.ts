@@ -110,8 +110,7 @@ serve(async (req: Request): Promise<Response> => {
     if (body.action === 'status') {
       const query = admin
         .from('integracoes')
-        .select('id, nome, tipo, ativo, ultima_sincronizacao')
-        .eq('empresa_id', body.empresaId);
+        .select('id, nome, tipo, ativa, ultima_sincronizacao');
       if (body.provider) query.eq('tipo', body.provider);
       const { data, error } = await query.limit(50);
       if (error) throw error;

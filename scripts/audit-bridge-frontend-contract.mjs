@@ -21,6 +21,7 @@ import { join, relative, sep } from 'node:path';
 
 const root = process.cwd();
 const validationPath = join(root, 'supabase/functions/external-db-bridge/validation.ts');
+const tableCatalogPath = join(root, 'supabase/functions/external-db-bridge/tableCatalog.ts');
 const accessPath = join(root, 'supabase/functions/external-db-bridge/access.ts');
 const vitePath = join(root, 'vite.config.ts');
 const contractPath = join(root, 'supabase/functions/_shared/contract.ts');
@@ -142,6 +143,13 @@ const validation = readFileSync(validationPath, 'utf8');
 const access = readFileSync(accessPath, 'utf8');
 const allowlist = exportedSet(validation, 'RPC_ALLOWLIST');
 const denylist = exportedSet(validation, 'TABLE_DENYLIST');
+// Deny-by-default do gateway: `.from()` pela lane 'bridge' só passa se a
+// relação estiver catalogada. Sem esta checagem, uma tabela/view nova usada
+// pelo front respondia 403 TABLE_NOT_CATALOGED em runtime e o CI seguia verde.
+const tableCatalog = exportedSet(
+  readFileSync(tableCatalogPath, 'utf8'),
+  'TABLE_ALLOWLIST'
+);
 const publicRpcs = exportedSet(access, 'PUBLIC_RPCS');
 const failures = [];
 
@@ -175,6 +183,10 @@ if (dynamicRpcCalls.length) {
 for (const call of bridgeTableCalls) {
   if (denylist.has(call.table)) {
     failures.push(`Tabela sensível roteada pelo gateway genérico: ${call.table} (${call.location})`);
+  } else if (!tableCatalog.has(call.table)) {
+    failures.push(
+      `Relação fora do TABLE_ALLOWLIST da bridge (403 TABLE_NOT_CATALOGED em runtime): ${call.table} (${call.location})`
+    );
   }
 }
 const baseCurrent = new Map();

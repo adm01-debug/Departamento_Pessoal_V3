@@ -128,8 +128,9 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
             </DialogHeader>
             <div className="space-y-4 pt-2">
               <div className="space-y-2">
-                <Label>Nome do Agendamento</Label>
+                <Label htmlFor="rel-agend-nome-do-agendamento">Nome do Agendamento</Label>
                 <Input
+                  id="rel-agend-nome-do-agendamento"
                   value={form.nome}
                   onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
                   placeholder="E: Headcount Semanal"
@@ -138,7 +139,7 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
-                  <Label>Relatório</Label>
+                  <Label htmlFor="rel-agend-relatorio">Relatório</Label>
                   <Select
                     value={form.tipo_relatorio}
                     onValueChange={(value) => {
@@ -147,7 +148,7 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
                       }
                     }}
                   >
-                    <SelectTrigger className="rounded-xl">
+                    <SelectTrigger id="rel-agend-relatorio" className="rounded-xl">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -160,14 +161,14 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
                   </Select>
                 </div>
                 <div className="space-y-2">
-                  <Label>Frequência</Label>
+                  <Label htmlFor="rel-agend-frequencia">Frequência</Label>
                   <Select
                     value={form.frequencia}
                     onValueChange={(value: ReportScheduleForm['frequencia']) =>
                       setForm((p) => ({ ...p, frequencia: value }))
                     }
                   >
-                    <SelectTrigger className="rounded-xl">
+                    <SelectTrigger id="rel-agend-frequencia" className="rounded-xl">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -180,12 +181,12 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
               </div>
               {form.frequencia === 'semanal' && (
                 <div className="space-y-2">
-                  <Label>Dia da Semana</Label>
+                  <Label htmlFor="rel-agend-dia-da-semana">Dia da Semana</Label>
                   <Select
                     value={String(form.dia_semana)}
                     onValueChange={(value) => setForm((p) => ({ ...p, dia_semana: Number(value) }))}
                   >
-                    <SelectTrigger className="rounded-xl">
+                    <SelectTrigger id="rel-agend-dia-da-semana" className="rounded-xl">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -200,12 +201,12 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
               )}
               {form.frequencia === 'mensal' && (
                 <div className="space-y-2">
-                  <Label>Dia do Mês</Label>
+                  <Label htmlFor="rel-agend-dia-do-mes">Dia do Mês</Label>
                   <Select
                     value={String(form.dia_mes)}
                     onValueChange={(value) => setForm((p) => ({ ...p, dia_mes: Number(value) }))}
                   >
-                    <SelectTrigger className="rounded-xl">
+                    <SelectTrigger id="rel-agend-dia-do-mes" className="rounded-xl">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -220,8 +221,9 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
               )}
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
-                  <Label>E-mail de Destino</Label>
+                  <Label htmlFor="rel-agend-e-mail-de-destino">E-mail de Destino</Label>
                   <Input
+                    id="rel-agend-e-mail-de-destino"
                     value={form.email_destinatario}
                     onChange={(e) => setForm((p) => ({ ...p, email_destinatario: e.target.value }))}
                     placeholder="rh@empresa.com"
@@ -229,8 +231,9 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label>Hora de Envio</Label>
+                  <Label htmlFor="rel-agend-hora-de-envio">Hora de Envio</Label>
                   <Input
+                    id="rel-agend-hora-de-envio"
                     type="time"
                     value={form.hora_envio}
                     onChange={(e) => setForm((p) => ({ ...p, hora_envio: e.target.value }))}

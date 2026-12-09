@@ -360,16 +360,22 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
 
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2">
-                  <Label className="text-xs">Código do Banco</Label>
+                  <Label htmlFor="cnab-codigo-do-banco" className="text-xs">
+                    Código do Banco
+                  </Label>
                   <Input
+                    id="cnab-codigo-do-banco"
                     placeholder="001"
                     value={config.banco_codigo}
                     onChange={(e) => setConfig((p) => ({ ...p, banco_codigo: e.target.value }))}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-xs">Número do Convênio</Label>
+                  <Label htmlFor="cnab-numero-do-convenio" className="text-xs">
+                    Número do Convênio
+                  </Label>
                   <Input
+                    id="cnab-numero-do-convenio"
                     placeholder="1234567"
                     value={config.convenio}
                     onChange={(e) => setConfig((p) => ({ ...p, convenio: e.target.value }))}
@@ -379,16 +385,22 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
 
               <div className="grid grid-cols-4 gap-4">
                 <div className="col-span-3 space-y-2">
-                  <Label className="text-xs">Agência</Label>
+                  <Label htmlFor="cnab-agencia" className="text-xs">
+                    Agência
+                  </Label>
                   <Input
+                    id="cnab-agencia"
                     placeholder="1234"
                     value={config.agencia}
                     onChange={(e) => setConfig((p) => ({ ...p, agencia: e.target.value }))}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-xs">DV</Label>
+                  <Label htmlFor="cnab-dv" className="text-xs">
+                    DV
+                  </Label>
                   <Input
+                    id="cnab-dv"
                     placeholder="X"
                     value={config.agencia_digito}
                     onChange={(e) => setConfig((p) => ({ ...p, agencia_digito: e.target.value }))}
@@ -398,16 +410,22 @@ export function CNABDialog({ folhaId }: CNABDialogProps) {
 
               <div className="grid grid-cols-4 gap-4">
                 <div className="col-span-3 space-y-2">
-                  <Label className="text-xs">Conta Corrente</Label>
+                  <Label htmlFor="cnab-conta-corrente" className="text-xs">
+                    Conta Corrente
+                  </Label>
                   <Input
+                    id="cnab-conta-corrente"
                     placeholder="12345678"
                     value={config.conta}
                     onChange={(e) => setConfig((p) => ({ ...p, conta: e.target.value }))}
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label className="text-xs">DV</Label>
+                  <Label htmlFor="cnab-dv-2" className="text-xs">
+                    DV
+                  </Label>
                   <Input
+                    id="cnab-dv-2"
                     placeholder="0"
                     value={config.conta_digito}
                     onChange={(e) => setConfig((p) => ({ ...p, conta_digito: e.target.value }))}

@@ -98,16 +98,18 @@ export function PortalMeusDadosTab({ nome, email, profile, userId, navigate }: P
               </DialogHeader>
               <div className="space-y-4">
                 <div>
-                  <Label>Telefone</Label>
+                  <Label htmlFor="portal-dados-telefone">Telefone</Label>
                   <Input
+                    id="portal-dados-telefone"
                     value={editForm.telefone}
                     onChange={(e) => setEditForm((p) => ({ ...p, telefone: e.target.value }))}
                     placeholder="(11) 99999-9999"
                   />
                 </div>
                 <div>
-                  <Label>Endereço Atualizado</Label>
+                  <Label htmlFor="portal-dados-endereco-atualizado">Endereço Atualizado</Label>
                   <Textarea
+                    id="portal-dados-endereco-atualizado"
                     value={editForm.endereco}
                     onChange={(e) => setEditForm((p) => ({ ...p, endereco: e.target.value }))}
                     placeholder="Rua, número, bairro, cidade"

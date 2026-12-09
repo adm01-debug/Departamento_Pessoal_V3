@@ -90,9 +90,9 @@ export function NewLoanDialog({
         </DialogHeader>
         <div className="space-y-4 py-4">
           <div className="space-y-2">
-            <Label>Colaborador</Label>
+            <Label htmlFor="novo-emprestimo-colaborador">Colaborador</Label>
             <Select value={form.colaborador_id} onValueChange={(v) => setForm((p) => ({ ...p, colaborador_id: v }))}>
-              <SelectTrigger>
+              <SelectTrigger id="novo-emprestimo-colaborador">
                 <SelectValue placeholder="Selecione o colaborador" />
               </SelectTrigger>
               <SelectContent>
@@ -106,8 +106,9 @@ export function NewLoanDialog({
           </div>
 
           <div className="space-y-2">
-            <Label>Instituição Financeira</Label>
+            <Label htmlFor="novo-emprestimo-instituicao-financeira">Instituição Financeira</Label>
             <Input
+              id="novo-emprestimo-instituicao-financeira"
               value={form.instituicao_financeira}
               onChange={(e) => setForm((p) => ({ ...p, instituicao_financeira: e.target.value }))}
               placeholder="Ex: Banco do Brasil"
@@ -116,8 +117,9 @@ export function NewLoanDialog({
 
           <div className="grid grid-cols-2 gap-4">
             <div className="space-y-2">
-              <Label>Valor Total (R$)</Label>
+              <Label htmlFor="novo-emprestimo-valor-total-r">Valor Total (R$)</Label>
               <Input
+                id="novo-emprestimo-valor-total-r"
                 type="number"
                 min={0.01}
                 step="0.01"
@@ -126,8 +128,9 @@ export function NewLoanDialog({
               />
             </div>
             <div className="space-y-2">
-              <Label>Número de Parcelas</Label>
+              <Label htmlFor="novo-emprestimo-numero-de-parcelas">Número de Parcelas</Label>
               <Input
+                id="novo-emprestimo-numero-de-parcelas"
                 type="number"
                 min={1}
                 step={1}
@@ -153,8 +156,9 @@ export function NewLoanDialog({
           )}
 
           <div className="space-y-2">
-            <Label>Data de Início</Label>
+            <Label htmlFor="novo-emprestimo-data-de-inicio">Data de Início</Label>
             <Input
+              id="novo-emprestimo-data-de-inicio"
               type="date"
               value={form.data_inicio}
               onChange={(e) => setForm((p) => ({ ...p, data_inicio: e.target.value }))}

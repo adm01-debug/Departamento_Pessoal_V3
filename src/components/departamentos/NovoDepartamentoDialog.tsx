@@ -88,8 +88,9 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
 
         <div className="space-y-4 py-2">
           <div className="space-y-2">
-            <Label>Nome *</Label>
+            <Label htmlFor="novo-dep-nome">Nome *</Label>
             <Input
+              id="novo-dep-nome"
               value={form.nome}
               onChange={(e) => setForm((p) => ({ ...p, nome: e.target.value }))}
               placeholder="Ex: Recursos Humanos"
@@ -99,10 +100,16 @@ export function NovoDepartamentoDialog({ open, onOpenChange, departamento }: Pro
 
           <div className="flex items-center justify-between rounded-xl border border-border/40 p-3">
             <div>
-              <Label className="font-bold">Departamento ativo</Label>
+              <Label htmlFor="novo-dep-departamento-ativo" className="font-bold">
+                Departamento ativo
+              </Label>
               <p className="text-xs text-muted-foreground">Inativos não aparecem em novos cadastros</p>
             </div>
-            <Switch checked={form.ativo} onCheckedChange={(v) => setForm((p) => ({ ...p, ativo: v }))} />
+            <Switch
+              id="novo-dep-departamento-ativo"
+              checked={form.ativo}
+              onCheckedChange={(v) => setForm((p) => ({ ...p, ativo: v }))}
+            />
           </div>
         </div>
 

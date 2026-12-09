@@ -156,13 +156,17 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
           <div className="flex flex-col md:flex-row items-stretch border-b border-border/40">
             <div className="flex-1 p-4 border-b md:border-b-0 md:border-r border-border/40 bg-muted/10">
               <div className="space-y-3">
-                <Label className="font-display text-xs text-muted-foreground uppercase tracking-wider">
+                <Label
+                  htmlFor="ger-periodos-colaborador"
+                  className="font-display text-xs text-muted-foreground uppercase tracking-wider"
+                >
                   Colaborador
                 </Label>
                 <div className="flex gap-2">
                   <div className="relative flex-1">
                     <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
                     <Input
+                      id="ger-periodos-colaborador"
                       placeholder="Buscar por nome ou CPF..."
                       className="pl-9 rounded-xl bg-background border-border/40 focus:ring-primary/20"
                       value={searchTerm}
@@ -308,8 +312,9 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
           </DialogHeader>
           <div className="grid grid-cols-2 gap-4 py-4">
             <div className="space-y-2">
-              <Label>Número Período</Label>
+              <Label htmlFor="ger-periodos-numero-periodo">Número Período</Label>
               <Input
+                id="ger-periodos-numero-periodo"
                 type="number"
                 value={form.numero_periodo}
                 onChange={(e) => setForm((p) => ({ ...p, numero_periodo: e.target.value }))}
@@ -317,9 +322,9 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
               />
             </div>
             <div className="space-y-2">
-              <Label>Status</Label>
+              <Label htmlFor="ger-periodos-status">Status</Label>
               <Select value={form.status} onValueChange={(v) => setForm((p) => ({ ...p, status: v }))}>
-                <SelectTrigger className="rounded-xl">
+                <SelectTrigger id="ger-periodos-status" className="rounded-xl">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -330,8 +335,9 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
               </Select>
             </div>
             <div className="space-y-2">
-              <Label>Data Início</Label>
+              <Label htmlFor="ger-periodos-data-inicio">Data Início</Label>
               <Input
+                id="ger-periodos-data-inicio"
                 type="date"
                 value={form.data_inicio}
                 onChange={(e) => setForm((p) => ({ ...p, data_inicio: e.target.value }))}
@@ -339,8 +345,9 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
               />
             </div>
             <div className="space-y-2">
-              <Label>Data Fim</Label>
+              <Label htmlFor="ger-periodos-data-fim">Data Fim</Label>
               <Input
+                id="ger-periodos-data-fim"
                 type="date"
                 value={form.data_fim}
                 onChange={(e) => setForm((p) => ({ ...p, data_fim: e.target.value }))}
@@ -348,8 +355,9 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
               />
             </div>
             <div className="space-y-2">
-              <Label>Dias de Direito</Label>
+              <Label htmlFor="ger-periodos-dias-de-direito">Dias de Direito</Label>
               <Input
+                id="ger-periodos-dias-de-direito"
                 type="number"
                 value={form.dias_direito}
                 onChange={(e) => setForm((p) => ({ ...p, dias_direito: e.target.value }))}

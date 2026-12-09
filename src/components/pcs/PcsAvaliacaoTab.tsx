@@ -45,7 +45,12 @@ export function PcsAvaliacaoTab({ planoId }: { planoId: string | null }) {
   const porCargo = useMemo(() => new Map(avaliacoes.map((a) => [a.cargo_id, a])), [avaliacoes]);
 
   if (!planoId) return <p className="p-6 text-sm text-muted-foreground">Selecione um plano para avaliar os cargos.</p>;
-  if (loadingFatores || loadingAval || loadingCargos) return <div className="flex justify-center p-8"><Spinner size="lg" /></div>;
+  if (loadingFatores || loadingAval || loadingCargos)
+    return (
+      <div className="flex justify-center p-8">
+        <Spinner size="lg" />
+      </div>
+    );
 
   const abrir = (cargo: CargoLite) => {
     setCargoAtivo(cargo);
@@ -84,7 +89,9 @@ export function PcsAvaliacaoTab({ planoId }: { planoId: string | null }) {
                         {Number(aval.pontos_total).toLocaleString('pt-BR')} pts
                       </Badge>
                     ) : (
-                      <Badge variant="outline" className="text-[10px]">Não avaliado</Badge>
+                      <Badge variant="outline" className="text-[10px]">
+                        Não avaliado
+                      </Badge>
                     )}
                   </TableCell>
                   <TableCell className="pr-6 text-right">
@@ -117,14 +124,14 @@ export function PcsAvaliacaoTab({ planoId }: { planoId: string | null }) {
               const atual = rascunho[fator.id];
               return (
                 <div key={fator.id} className="space-y-1.5">
-                  <Label>
+                  <Label htmlFor={`pcs-fator-${fator.id}`}>
                     {fator.nome} <span className="text-muted-foreground">(peso {Number(fator.peso)})</span>
                   </Label>
                   <Select
                     value={atual !== undefined ? String(atual) : ''}
                     onValueChange={(v) => setRascunho((prev) => ({ ...prev, [fator.id]: Number(v) }))}
                   >
-                    <SelectTrigger>
+                    <SelectTrigger id={`pcs-fator-${fator.id}`}>
                       <SelectValue placeholder="Selecione o grau" />
                     </SelectTrigger>
                     <SelectContent>
