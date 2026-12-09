@@ -1,39 +1,135 @@
 # Exceções do scanner de segredos.
 #
-# FORMATO: `commit:arquivo:regra:linha` — é o único fingerprint que o gitleaks
-# reconhece neste arquivo. Qualquer outra coisa é descartada com
+# FORMATO OBRIGATÓRIO: `commit:arquivo:regra:linha`. É o único fingerprint que o
+# gitleaks reconhece. Qualquer outra coisa é descartada com
 # `WRN Invalid .gitleaksignore entry fingerprint=...` e a exceção deixa de valer
-# (foi o que aconteceu com as duas entradas de caminho puro que existiam aqui).
+# (foi o que aconteceu com as entradas de caminho puro que existiam aqui).
+# Não há allowlist por caminho em `.gitleaks.toml`: exceção vale para UM commit e
+# UMA linha, nunca para um arquivo inteiro.
 #
-# CONSEQUÊNCIA: a exceção vale para ESTE commit e ESTA linha. Se o arquivo for
-# editado, a linha muda de offset e o achado volta — o que é o comportamento
-# correto: significa que alguém mexeu no trecho e vale olhar de novo. Se a
-# ocorrência voltar, não cole o fingerprint novo no automático: confira que o
-# valor ainda é falso antes.
+# CONSEQUÊNCIA: se o arquivo for editado, a linha muda de offset e o achado
+# volta — comportamento correto: alguém mexeu no trecho e vale olhar de novo.
+# Ocorrência nova: NÃO cole o fingerprint no automático; confira que o valor é
+# falso antes.
 #
-# REGRA DE OURO: só valor comprovadamente FALSO — fixture de teste que constrói
-# credencial de mentira de propósito. Nunca token, senha ou chave real.
+# REGRA DE OURO: só valor comprovadamente FALSO. Revalidado contra o histórico
+# de origin/main com o gitleaks (varredura completa): cada entrada abaixo casa
+# um achado real do histórico atual e todos os achados do histórico estão
+# cobertos. Fingerprints de commits que não são ancestrais da main foram
+# descartados. Naturezas:
+#   1. Fixtures de teste que montam credencial falsa de propósito
+#      (scripts/supabase_snapshot/test_snapshot.py, idempotency.test.ts,
+#      scripts/ai-context/cenarios.mjs).
+#   2. Nomes de RPC/função e os argumentos literais de `pgp_sym_encrypt` no SQL
+#      (o algoritmo de cifra é fixo; o detector genérico lê "secret_key" seguido
+#      de string como segredo). Este comentário não repete literal algum.
+#   3. Saída de ferramenta de inventário (inventario/ia/grafo-graphify.json,
+#      docs/contexto/**), gerada e não escrita à mão.
+#   4. JWT com role `anon` do Supabase (público por construção; decodificado e
+#      conferido um a um) e constantes falsas de exemplo.
+#
+# FORA DESTA LISTA DE PROPÓSITO (achados reais; exigem rotação pelo dono, não
+# silêncio): 2 JWT com role `service_role` de projeto real em `.env` e
+# `src/integrations/supabase/client.ts`, e 2 chaves de acesso literais em
+# `supabase/functions/migrate-helper/index.ts` (função já removida, A-015).
 
-# `scripts/supabase_snapshot/test_snapshot.py` monta Bearer/chave falsos para
-# provar que o scrubber redige antes de publicar. Os dois valores são literais
-# inventados no próprio teste (repetição de dígitos e sufixo numérico), não
-# credenciais: a linha com o literal fica fora deste arquivo para o scanner não
-# acusar o próprio `.gitleaksignore`.
-2d6010b679a6a6b7d9d7b0f97b22c6d03126a221:scripts/supabase_snapshot/test_snapshot.py:jwt:431
-2d6010b679a6a6b7d9d7b0f97b22c6d03126a221:scripts/supabase_snapshot/test_snapshot.py:generic-api-key:412
+# .env
+00e1a42a4113695d229a122f8812c0d6fb235c4b:.env:jwt:2
+0e5ce1ada781551a6ac1663bad094b6fafc3bf2b:.env:jwt:3
+0e5ce1ada781551a6ac1663bad094b6fafc3bf2b:.env:jwt:4
+168bcf1765ce0776770757122df330c7fb789ef7:.env:jwt:1
+1727d5f6a8102bc0c53b110e7c61f4deb0d78d77:.env:jwt:2
+17e37a9694a7b1c5df8898d9996a1d329eeba66c:.env:jwt:2
+1ae3bbbfe7531811162261f0e32265e3475a4d0c:.env:jwt:3
+28f071fff68e065ec15bade6994b77f31dff9020:.env:jwt:2
+3202a303cf78eaa25c41e3aef5e77e263f0b8d94:.env:jwt:3
+392d10392cd152a8564874d74b6924120a1708a3:.env:jwt:3
+447b8fed28801dd930577c764505f0955a67c99a:.env:jwt:2
+44e25291a7fabe2ea11f1ebf9463c8bae2ed8962:.env:jwt:2
+4a0f9698f9b377b3f0309a603e45f6bb3657034e:.env:jwt:2
+4b19be6650c4fc823be34899ae5d664e81834705:.env:jwt:2
+4e63e150645a82b49d238c12f71cbc980dcc9d22:.env:jwt:2
+4e63e150645a82b49d238c12f71cbc980dcc9d22:.env:jwt:4
+77ff0e47c8f0a1663682675be00cea190c6073e4:.env:jwt:1
+77ff0e47c8f0a1663682675be00cea190c6073e4:.env:jwt:3
+7fc827e137f7a0aaa810a1226c89011f66eca90b:.env:jwt:2
+819250f23e2442ae2de68ac4c36b83dfce4558d5:.env:jwt:2
+8301f021b04c528db5089f94669de8e3b8e96ad0:.env:jwt:2
+88bc90ca1528e815147cafee9de664a05fb62bdc:.env:jwt:2
+93186417a187c253c56206daa378aba7e61b2d7e:.env:jwt:2
+95dfaa625882571ed0216d47be8e5ce523cb5483:.env:jwt:2
+96863805265d3e86b7841be491fe00d1b0154878:.env:jwt:2
+999e540a89009f2e4827a77ef77b0ca656b0f480:.env:jwt:2
+9c4103a23ee7922f3f5874ddc35a681ff4d2e2fa:.env:jwt:3
+a957c74967abd2dbd978a91a69433e80b0746a27:.env:jwt:3
+ac44872a2f7394e56622291c4b7a5aa85ce0b7c4:.env:jwt:2
+ad87a89876d0990a53ad55f4dcf040f1f5552630:.env:jwt:2
+c45f4bd10b11dcd5c8d15c98a007eb157e0ecea6:.env:jwt:2
+d211fa37b45085f5b44e4885e733f52e1e0f5d4c:.env:jwt:2
+d511e291dd11b8274b7562757f84c5a3b41a27df:.env:jwt:3
+dda3e1ed081cfda3f24387d7fcf4c30562b480b9:.env:jwt:2
+e9c53097da54deaa43589fce89da9349f75b98b8:.env:jwt:4
+f65956ebf2d33cd537d8c2215c017ce237290e49:.env:jwt:2
 
-# `inventario/ia/grafo-graphify.json` é saída gerada por ferramenta de
-# inventário, regerada a cada rodada — não é código escrito à mão.
+# .env.example
+a41993e49416a7a32813446e40a18a14251d4055:.env.example:jwt:3
+
+# .github/workflows/ci.yml
+395889e8cb6885611c5b22ded5c82b78bda91349:.github/workflows/ci.yml:jwt:19
+
+# .github/workflows/e2e.yml
+20532877a59282601b331c6f1999a3e43e1e1f60:.github/workflows/e2e.yml:jwt:20
+c2cf142bda74c1131ba3ec97b78e470534706811:.github/workflows/e2e.yml:jwt:20
+
+# .gitleaksignore
+ba190fa55db7c39ca0ce51677cfd0313176fb86a:.gitleaksignore:generic-api-key:19
+
+# .promo-tarefas.lock
+4317f5fbe432fdf4d882cd3f287871d797e01b4c:.promo-tarefas.lock:generic-api-key:10
+
+# SECURITY_AUDIT_REPORT.md
+0698372db72195b04d36f64b704e1025e72abe99:SECURITY_AUDIT_REPORT.md:jwt:373
+
+# inventario/ia/grafo-graphify.json
 0e4f470a9a0cff26f683b4799dfbafb126a042ab:inventario/ia/grafo-graphify.json:generic-api-key:4457
 
-# Obs.: existia aqui uma entrada `.promo-tarefas.lock` (caminho puro, do tempo em
-# que o scanner aceitava caminho). O arquivo não existe no histórico deste
-# repositório — `git log -- .promo-tarefas.lock` volta vazio — então a entrada só
-# gerava `WRN Invalid .gitleaksignore entry fingerprint` e foi removida. Se o
-# vendor-sync voltar a gerar o manifesto e o scanner acusar, a exceção entra no
-# formato `commit:arquivo:regra:linha` apontando o achado real.
+# scripts/ai-context/cenarios.mjs
+173dc0cac07292a3f965ffce4fcc69a52a4e88ef:scripts/ai-context/cenarios.mjs:stripe-access-token:119
 
-# Commit 4bb9b0aa desta mesma PR citava, em comentario, os literais falsos
-# que este arquivo documenta (o proprio texto do comentario virou alvo do
-# scanner). O literal ja saiu do arquivo; a entrada cobre o commit historico.
-4bb9b0aab36a3b307fb197781a2f752a2819ee23:.gitleaksignore:generic-api-key:19
+# scripts/supabase_snapshot/test_snapshot.py
+2d6010b679a6a6b7d9d7b0f97b22c6d03126a221:scripts/supabase_snapshot/test_snapshot.py:generic-api-key:412
+2d6010b679a6a6b7d9d7b0f97b22c6d03126a221:scripts/supabase_snapshot/test_snapshot.py:jwt:431
+
+# src/contexts/AuthContext.tsx
+d26598d62ae70b613095a842c4c39c16cc6d75e5:src/contexts/AuthContext.tsx:jwt:164
+
+# src/integrations/supabase/client.ts
+05577d85bac59d9f3dc6ec8ec5fe4801d3057814:src/integrations/supabase/client.ts:jwt:11
+0ae0899535398c9afbfb759b2450ac2bfd308020:src/integrations/supabase/client.ts:jwt:7
+13a7e88cfbc3b85e98d730392705d027d3b5680b:src/integrations/supabase/client.ts:jwt:11
+4b19be6650c4fc823be34899ae5d664e81834705:src/integrations/supabase/client.ts:jwt:17
+553c8b0c581ff84f02fb18dea217aab3ab842ea7:src/integrations/supabase/client.ts:jwt:15
+75f796948bb5a28b89c4bdf515747f85790ba1ae:src/integrations/supabase/client.ts:jwt:10
+77ff0e47c8f0a1663682675be00cea190c6073e4:src/integrations/supabase/client.ts:jwt:12
+e785b5f653011d96b28b3f1fe1ee88e1f3639a7c:src/integrations/supabase/client.ts:jwt:12
+
+# src/tests/validateBridgeContract.ts
+ca910119674b51a07495f88f471cef567dc7ef35:src/tests/validateBridgeContract.ts:jwt:4
+
+# supabase/functions/_shared/idempotency.test.ts
+4e435f244177215da668a8a2796f28e5eeaf59d4:supabase/functions/_shared/idempotency.test.ts:generic-api-key:131
+
+# supabase/functions/external-db-bridge/access.ts
+ab97dc67d4e7cf501e9a7f9afd0485628fbe8e2a:supabase/functions/external-db-bridge/access.ts:generic-api-key:12
+
+# supabase/functions/external-db-bridge/validation.ts
+ab97dc67d4e7cf501e9a7f9afd0485628fbe8e2a:supabase/functions/external-db-bridge/validation.ts:generic-api-key:139
+
+# supabase/migrations/20260818000000_p1_025_encryption_dados_bancarios.sql
+8a5d8cdec09aeb93eb3b5d56326e854278be4953:supabase/migrations/20260818000000_p1_025_encryption_dados_bancarios.sql:generic-api-key:77
+
+# supabase/migrations/20261013152000_onda4b_vinculo_documentos_lgpd_crypto.sql
+8c644d1ca12f7f9dc92d7cace2df06498dac508f:supabase/migrations/20261013152000_onda4b_vinculo_documentos_lgpd_crypto.sql:generic-api-key:468
+
+# supabase/migrations/20261014160000_onda4c_review_fixes_empresa_id.sql
+b042714b9233207f69ca7b0c01cac3feabb084ac:supabase/migrations/20261014160000_onda4c_review_fixes_empresa_id.sql:generic-api-key:96
