@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "226d352111806ee34df943e1f9f2c9c107c5f61e",
+  "sha": "6392e6e37ea2a327eeba4a992fcae0aa3f3444df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 17:30 UTC",
+  "generated_at": "2026-12-09 17:39 UTC",
   "files_total": 5054,
   "code_files": 4352,
-  "code_lines": 642679
+  "code_lines": 642827
  },
  "version": "1.3.2",
- "facts_hash": "262b7c818ed4be07",
+ "facts_hash": "a663b9b52b6c18d6",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -104228,13 +104228,13 @@
     "doc": "",
     "errors": [
      "${rotulo} gravados: ${error.code ?? ",
-     "colaboradores: ${erroColab.code ?? ",
      "dias gravados: ${erroGrav.code ?? ",
      "dias: ${error.code ?? ",
      "dispositivo: ${erroDisp.code ?? ",
      "fechar lote: ${erroFim.code ?? ",
      "feriados removidos: ${error.code ?? ",
-     "feriados: ${error.code ?? "
+     "feriados: ${error.code ?? ",
+     "funcionarios: ${error.code ?? "
     ],
     "side_effects": [],
     "webhook_events": [],
@@ -109131,7 +109131,7 @@
   {
    "module": "src/services",
    "files": 236,
-   "lines": 49453,
+   "lines": 49488,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -109641,7 +109641,7 @@
   {
    "module": "src/utils",
    "files": 95,
-   "lines": 11527,
+   "lines": 11609,
    "tables": [
     "folha_itens",
     "rubricas_folha"
@@ -109664,7 +109664,7 @@
     "evaluationPDF.ts: gerarPDIPDF",
     "feriasPDF.ts: FeriasKpiStats, FeriasRelatorioFilters, feriasPDF",
     "fileSignature.ts: SignedFileType, hasValidSignature, matchesDeclaredType",
-    "folhaCalc.ts: CalculoResultado, CalculoParams, folhaCalc",
+    "folhaCalc.ts: CalculoResultado, CalculoParams, EventoCalculoFolha, folhaCalc",
     "format.ts: parseDateSafe, formatDate, formatDateTime, formatDateLong, formatCompetencia, formatCurrency",
     "hashSeguro.ts: sha256Hex, sha256HexDeBytes, base64EmBytes, bytesEmBase64",
     "holeritePDF.ts: gerarPDFHolerite",
@@ -109855,7 +109855,7 @@
   {
    "module": "supabase/functions",
    "files": 301,
-   "lines": 37500,
+   "lines": 37531,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -126163,10 +126163,6 @@
    },
    {
     "file": "supabase/functions/ingest-ponto-rep/index.ts",
-    "msg": "colaboradores: ${erroColab.code ?? "
-   },
-   {
-    "file": "supabase/functions/ingest-ponto-rep/index.ts",
     "msg": "dias gravados: ${erroGrav.code ?? "
    },
    {
@@ -126208,10 +126204,6 @@
    {
     "file": "supabase/functions/ingest-ponto-rep/index.ts",
     "msg": "lote: ${erroLote?.code ?? "
-   },
-   {
-    "file": "supabase/functions/ingest-ponto-rep/index.ts",
-    "msg": "pendentes: ${erroSem.code ?? "
    },
    {
     "file": "supabase/functions/ingest-ponto-rep/index.ts",
@@ -175382,32 +175374,32 @@
    {
     "file": "src/utils/folhaCalc.ts",
     "field": "tipo",
+    "value": "desconto",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/utils/folhaCalc.ts",
+    "field": "tipo",
+    "value": "desconto",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/utils/folhaCalc.ts",
+    "field": "tipo",
+    "value": "desconto",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/utils/folhaCalc.ts",
+    "field": "tipo",
+    "value": "desconto",
+    "kind": "escreve"
+   },
+   {
+    "file": "src/utils/folhaCalc.ts",
+    "field": "tipo",
     "value": "provento",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/utils/folhaCalc.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/utils/folhaCalc.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/utils/folhaCalc.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
-   },
-   {
-    "file": "src/utils/folhaCalc.ts",
-    "field": "tipo",
-    "value": "desconto",
-    "kind": "escreve"
+    "kind": "compara"
    },
    {
     "file": "src/utils/folhaCalc.ts",
@@ -176391,6 +176383,12 @@
     "file": "supabase/functions/calcular-folha/index.ts",
     "field": "tipo",
     "value": "desconto",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/calcular-folha/index.ts",
+    "field": "tipo",
+    "value": "provento",
     "kind": "compara"
    },
    {
@@ -183539,7 +183537,7 @@
    },
    {
     "file": "supabase/functions/calcular-folha/index.ts",
-    "line": "const fgts = trunc2(baseTributavel * 0.08);"
+    "line": "const fgts = trunc2(baseFgts * 0.08);"
    },
    {
     "file": "supabase/functions/calcular-folha/index.ts",
@@ -227934,6 +227932,22 @@
    {
     "file": "src/utils/__tests__/folhaCalc.test.ts",
     "name": "alto salário cai no teto do INSS"
+   },
+   {
+    "file": "src/utils/__tests__/folhaCalc.test.ts",
+    "name": "Incidência por rubrica (etapas 129, 130 e 131)"
+   },
+   {
+    "file": "src/utils/__tests__/folhaCalc.test.ts",
+    "name": "salário-família não entra na base de INSS, IRRF nem FGTS"
+   },
+   {
+    "file": "src/utils/__tests__/folhaCalc.test.ts",
+    "name": "rubrica que não incide em FGTS sai só da base do FGTS"
+   },
+   {
+    "file": "src/utils/__tests__/folhaCalc.test.ts",
+    "name": "evento sem rubrica cadastrada continua incidindo nas três bases"
    },
    {
     "file": "src/utils/__tests__/format.test.ts",
@@ -363075,7 +363089,7 @@
   },
   "src/services/folha/calculoLoteService.ts": {
    "path": "src/services/folha/calculoLoteService.ts",
-   "lines": 634,
+   "lines": 659,
    "exports": [
     "interface BatchProgress",
     "const COLABORADOR_FOLHA_SELECT",
@@ -363410,7 +363424,7 @@
   },
   "src/services/folha/__tests__/calculoLoteService.test.ts": {
    "path": "src/services/folha/__tests__/calculoLoteService.test.ts",
-   "lines": 430,
+   "lines": 440,
    "is_test": true,
    "errors": [
     "calc error"
@@ -366042,10 +366056,11 @@
   },
   "src/utils/folhaCalc.ts": {
    "path": "src/utils/folhaCalc.ts",
-   "lines": 239,
+   "lines": 271,
    "exports": [
     "interface CalculoResultado",
     "interface CalculoParams",
+    "interface EventoCalculoFolha",
     "const folhaCalc"
    ],
    "status_values": [
@@ -366096,28 +366111,28 @@
     },
     {
      "field": "tipo",
+     "value": "desconto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
+     "value": "desconto",
+     "kind": "escreve"
+    },
+    {
+     "field": "tipo",
      "value": "provento",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
-    },
-    {
-     "field": "tipo",
-     "value": "desconto",
-     "kind": "escreve"
+     "kind": "compara"
     },
     {
      "field": "tipo",
@@ -367179,7 +367194,7 @@
   },
   "src/utils/__tests__/folhaCalc.test.ts": {
    "path": "src/utils/__tests__/folhaCalc.test.ts",
-   "lines": 235,
+   "lines": 285,
    "is_test": true,
    "tests": [
     "Motor de Cálculo de Folha (folhaCalc)",
@@ -367206,7 +367221,11 @@
     "calcularIRRF: retorna valor e faixa",
     "calcularFGTS: retorna 8% do salário",
     "sem DSR quando não há horas extras",
-    "alto salário cai no teto do INSS"
+    "alto salário cai no teto do INSS",
+    "Incidência por rubrica (etapas 129, 130 e 131)",
+    "salário-família não entra na base de INSS, IRRF nem FGTS",
+    "rubrica que não incide em FGTS sai só da base do FGTS",
+    "evento sem rubrica cadastrada continua incidindo nas três bases"
    ]
   },
   "src/utils/__tests__/format.test.ts": {
@@ -372250,7 +372269,7 @@
   },
   "supabase/functions/calcular-folha/index.ts": {
    "path": "supabase/functions/calcular-folha/index.ts",
-   "lines": 877,
+   "lines": 901,
    "tables": [
     {
      "table": "audit_log",
@@ -372588,6 +372607,11 @@
      "kind": "compara"
     },
     {
+     "field": "tipo",
+     "value": "provento",
+     "kind": "compara"
+    },
+    {
      "field": "status",
      "value": "ativo",
      "kind": "filtra"
@@ -372638,7 +372662,7 @@
     "const desc = v.valor_mensal ? Number(v.valor_mensal) * 0.2 : 0;",
     "const descontoVT = Math.min(Number(v.valor ?? 0), salarioBase * 0.06);",
     "const descontoVT = Math.min(Number(vtLegacy.valor_mensal ?? 0), salarioBase * 0.06);",
-    "const fgts = trunc2(baseTributavel * 0.08);",
+    "const fgts = trunc2(baseFgts * 0.08);",
     "const noturnoValor = round2(valorHora * variaveis.noturno * (60 / 52.5) * 0.2);"
    ],
    "uses_service_role": true
@@ -376576,7 +376600,7 @@
   },
   "supabase/functions/ingest-ponto-rep/index.ts": {
    "path": "supabase/functions/ingest-ponto-rep/index.ts",
-   "lines": 287,
+   "lines": 294,
    "tables": [
     {
      "table": "ponto_rep_dispositivos",
@@ -376713,7 +376737,6 @@
    ],
    "errors": [
     "${rotulo} gravados: ${error.code ?? ",
-    "colaboradores: ${erroColab.code ?? ",
     "dias gravados: ${erroGrav.code ?? ",
     "dias: ${error.code ?? ",
     "dispositivo: ${erroDisp.code ?? ",
@@ -376725,7 +376748,6 @@
     "horarios: ${error.code ?? ",
     "justificativas: ${error.code ?? ",
     "lote: ${erroLote?.code ?? ",
-    "pendentes: ${erroSem.code ?? ",
     "sinal de vida: ${erroVivo.code ?? ",
     "vinculo: ${error.code ?? "
    ],
@@ -386646,10 +386668,33 @@
   }
  },
  "git": {
-  "sha": "226d352111806ee34df943e1f9f2c9c107c5f61e",
+  "sha": "6392e6e37ea2a327eeba4a992fcae0aa3f3444df",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "6392e6e",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(folha): motores respeitam os flags de incidência da rubrica (etapas 129-131) (#1307)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "src/services/folha/__tests__/calculoLoteService.test.ts",
+     "src/services/folha/calculoLoteService.ts",
+     "src/utils/__tests__/folhaCalc.test.ts",
+     "src/utils/folhaCalc.ts",
+     "supabase/functions/calcular-folha/index.ts"
+    ]
+   },
+   {
+    "sha": "7c6fd1d",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(ingest-ponto-rep): vincula em catálogo paginado (etapa 243) (#1306)",
+    "files": [
+     "supabase/functions/ingest-ponto-rep/index.ts"
+    ]
+   },
    {
     "sha": "226d352",
     "date": "2026-12-09",
@@ -386952,77 +386997,12 @@
      "src/services/calculoBeneficiosService.ts",
      "src/services/onboardingJornadaService.ts"
     ]
-   },
-   {
-    "sha": "289408d",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "feat(calendario): DP vira a fonte única de feriados e horas úteis por leitura assinada (RB-005) — lote DP onda 0, AGUARDA O DONO (#1045)",
-    "files": [
-     "scripts/audit-security-config.mjs",
-     "scripts/automation.config.json",
-     "scripts/tests/migrations-p1-calendario-horas-uteis.sh",
-     "supabase/config.toml",
-     "supabase/functions/calendario-api/index.ts",
-     "supabase/functions/calendario-api/logica.test.ts",
-     "supabase/functions/calendario-api/logica.ts",
-     "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.sql",
-     "supabase/migrations/20261207120000_calendario_dias_e_horas_uteis.verify.sql"
-    ]
-   },
-   {
-    "sha": "3ef6fcc",
-    "date": "2026-12-08",
-    "author": "adm01-debug",
-    "subject": "fix(a11y): ligar rotulos e campos em 41 telas (etapa 253) (#1190)",
-    "files": [
-     ".impeccable/hook.cache.json",
-     "src/components/admissoes/NovaAdmissaoDialog.tsx",
-     "src/components/afastamentos/AfastamentoDocumentManager.tsx",
-     "src/components/banco-horas/LancamentoBancoHorasDialog.tsx",
-     "src/components/calculadoraRescisao/FormularioRescisao.tsx",
-     "src/components/colaboradores/RecontratarColaboradorDialog.tsx",
-     "src/components/contratacao/TokenInput.tsx",
-     "src/components/departamentos/NovoDepartamentoDialog.tsx",
-     "src/components/descontos/EditarEmprestimoDialog.tsx",
-     "src/components/descontos/NewAdvanceDialog.tsx",
-     "src/components/descontos/NewLoanDialog.tsx",
-     "src/components/exames/ExameFormDialog.tsx",
-     "src/components/ferias/FeriasColetivasTab.tsx",
-     "src/components/ferias/FeriasForm.tsx",
-     "src/components/ferias/FeriasRelatorioDialog.tsx",
-     "src/components/ferias/GerenciamentoPeriodos.tsx",
-     "src/components/ferias/programacao/NovaProgramacaoDialog.tsx",
-     "src/components/ferias/programacao/RejeitarDialog.tsx",
-     "src/components/folha/CNABDialog.tsx",
-     "src/components/folha/LancamentosDialog.tsx",
-     "src/components/folha/Simulador13Dialog.tsx",
-     "src/components/folha/SimuladorWhatIf.tsx",
-     "src/components/integracoes/ConfigPanels.tsx",
-     "src/components/medidas-disciplinares/MedidaContestacaoDialog.tsx",
-     "src/components/medidas-disciplinares/MedidaFormFields.tsx",
-     "src/components/obrigacoes/GerarDctfWebDialog.tsx",
-     "src/components/pcs/PcsAvaliacaoTab.tsx",
-     "src/components/pcs/PcsPlanoHeader.tsx",
-     "src/components/ponto/DefinirPinQuiosqueDialog.tsx",
-     "src/components/ponto/EditarEscalaDialog.tsx",
-     "src/components/portal/PortalDocumentosTab.tsx",
-     "src/components/portal/PortalMeusDadosTab.tsx",
-     "src/components/premiacoes/CampaignWizard.tsx",
-     "src/components/relatorios/RelatoriosAgendadosTab.tsx",
-     "src/components/sst/GerarLtcatOsButton.tsx",
-     "src/components/sst/GerarPgrButton.tsx",
-     "src/components/treinamentos/TrilhaCursosSection.tsx",
-     "src/components/workflows/NodeInspector.tsx",
-     "src/pages/AdminEpisFichasPage.tsx",
-     "src/pages/AuditoriaPage.tsx"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    6
+    7
    ],
    [
     "package-lock.json",
@@ -387031,6 +387011,10 @@
    [
     "package.json",
     3
+   ],
+   [
+    "supabase/functions/calcular-folha/index.ts",
+    2
    ],
    [
     "src/components/__tests__/BeneficiosPageAcoes.test.tsx",
@@ -387049,8 +387033,24 @@
     2
    ],
    [
-    "scripts/automation.config.json",
-    2
+    "src/services/folha/__tests__/calculoLoteService.test.ts",
+    1
+   ],
+   [
+    "src/services/folha/calculoLoteService.ts",
+    1
+   ],
+   [
+    "src/utils/__tests__/folhaCalc.test.ts",
+    1
+   ],
+   [
+    "src/utils/folhaCalc.ts",
+    1
+   ],
+   [
+    "supabase/functions/ingest-ponto-rep/index.ts",
+    1
    ],
    [
     "supabase/functions/gerar-holerite/index.ts",
@@ -387078,26 +387078,6 @@
    ],
    [
     "supabase/functions/processar-ponto-offline/schemaBatida.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/csrf.ts",
-    1
-   ],
-   [
-    "supabase/functions/_shared/originSecurity.test.ts",
-    1
-   ],
-   [
-    "supabase/functions/admissao-publica/contract_test.ts",
-    1
-   ],
-   [
-    "deno.lock",
-    1
-   ],
-   [
-    ".env.example",
     1
    ]
   ]

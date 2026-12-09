@@ -3743,7 +3743,7 @@
     "calculoLoteService"
    ],
    "export_default": null,
-   "linhas": 634,
+   "linhas": 659,
    "tabelas": [
     "adiantamentos_salariais",
     "beneficios_colaborador",
@@ -6564,10 +6564,11 @@
    "exports": [
     "CalculoParams",
     "CalculoResultado",
+    "EventoCalculoFolha",
     "folhaCalc"
    ],
    "export_default": null,
-   "linhas": 239,
+   "linhas": 271,
    "tabelas": [],
    "rpcs": [],
    "edges": [],

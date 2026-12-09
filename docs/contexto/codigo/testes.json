@@ -8683,7 +8683,7 @@
   {
    "arquivo": "src/services/folha/__tests__/calculoLoteService.test.ts",
    "tipo": "unit",
-   "linhas": 430,
+   "linhas": 440,
    "testa": [
     "src/services/folha/calculoLoteService.ts",
     "src/utils/folhaCalc.ts"
@@ -9114,11 +9114,11 @@
   {
    "arquivo": "src/utils/__tests__/folhaCalc.test.ts",
    "tipo": "unit",
-   "linhas": 235,
+   "linhas": 285,
    "testa": [
     "src/utils/folhaCalc.ts"
    ],
-   "casos": 24
+   "casos": 27
   },
   {
    "arquivo": "src/utils/__tests__/format.test.ts",

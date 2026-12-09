@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `226d352111806ee34df943e1f9f2c9c107c5f61e` (2026-12-09T14:20:43-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `6392e6e37ea2a327eeba4a992fcae0aa3f3444df` (2026-12-09T14:28:30-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5038 |
 | arquivos_codigo | 2896 |
-| linhas_codigo | 559374 |
+| linhas_codigo | 559522 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -414,13 +414,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35076 nós · 79327 arestas · 3234 comunidades · grafo do commit `226d3521`
-- comunidades maiores: button.tsx (582), cn (546), ref_node_fs (510), 20260831_corrected_public.sql (492), canonical_schema.sql (480), @tanstack/react-query (446), vitest (403), useEmpresas (376), contract.ts (314), App.tsx (262), MetricCard.tsx (230), dateLocal.ts (223)
+- 35077 nós · 79331 arestas · 3162 comunidades · grafo do commit `6392e6e3`
+- comunidades maiores: lucide-react (639), button.tsx (533), 20260831_corrected_public.sql (492), vitest (490), ref_node_fs (485), canonical_schema.sql (480), cn (457), @tanstack/react-query (448), useEmpresas (415), contract.ts (313), supabase (273), react (249)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (46)
+- docs/qa/05-PROGRESSO.md (47)
 - .github/workflows/canonical-migrations.yml (28)
 - package.json (19)
 - package-lock.json (17)
@@ -689,6 +689,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-09 `6392e6e` fix(folha): motores respeitam os flags de incidência da rubrica (etapas 129-131) (#1307)
+- 2026-12-09 `7c6fd1d` fix(ingest-ponto-rep): vincula em catálogo paginado (etapa 243) (#1306)
 - 2026-12-09 `226d352` fix(holerite): documento lê o resultado gravado da folha em vez de recalcular (#1305)
 - 2026-12-09 `ba9cd07` fix(ponto-offline): dedupe de corrida e schema do payload no mesmo lote (#1304)
 - 2026-12-09 `2f45808` fix(seguranca): CSRF de duplo envio deixa de reprovar a SPA em origem cruzada (#1303)
@@ -702,8 +704,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `7765b70` chore(docs): etapa 218 aponta para a PR #1249 (#1251)
 - 2026-12-09 `10f9b27` fix(sessao): 401 no caminho de dados renova e cai no login com o formulario guardado (etapa 218) (#1249)
 - 2026-12-09 `6b0ea6e` fix(ci): resumo das suites Edge respeita a condicao do job (#1236)
-- 2026-12-09 `60380ac` test(biometria): prova que ausencia de resultado nao vira reprovacao (etapa 208) (#1221)
-- 2026-12-08 `ed8ba6b` fix(beneficios): teste da tela alinhado a etapa 170 (interruptor, sem exclusao) (#1224)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

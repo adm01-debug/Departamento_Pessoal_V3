@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "226d352111806ee34df943e1f9f2c9c107c5f61e",
+  "commit": "6392e6e37ea2a327eeba4a992fcae0aa3f3444df",
   "branch": "main",
-  "data_commit": "2026-12-09T14:20:43-03:00",
+  "data_commit": "2026-12-09T14:28:30-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "6392e6e",
+    "data": "2026-12-09",
+    "assunto": "fix(folha): motores respeitam os flags de incidência da rubrica (etapas 129-131) (#1307)"
+   },
+   {
+    "sha": "7c6fd1d",
+    "data": "2026-12-09",
+    "assunto": "fix(ingest-ponto-rep): vincula em catálogo paginado (etapa 243) (#1306)"
+   },
    {
     "sha": "226d352",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "aaa37d5",
     "data": "2026-12-08",
     "assunto": "chore(deps): bump the minor-patch group across 1 directory with 10 updates (#1143)"
-   },
-   {
-    "sha": "98deb1f",
-    "data": "2026-12-08",
-    "assunto": "chore(deps-dev): bump vitest (#1142)"
-   },
-   {
-    "sha": "0f54e6b",
-    "data": "2026-12-08",
-    "assunto": "chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#1141)"
    }
   ],
-  "arquivos_mudados_7d": 1471,
+  "arquivos_mudados_7d": 1473,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -189,17 +189,17 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "pasta": "src/utils/__tests__",
-    "mudancas": 46
+    "mudancas": 47
    }
   ],
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 46
+    "mudancas": 47
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -262,6 +262,10 @@
     "mudancas": 8
    },
    {
+    "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
+    "mudancas": 8
+   },
+   {
     "arquivo": "inventario/estado/rotas.json",
     "mudancas": 7
    },
@@ -286,15 +290,11 @@
     "mudancas": 7
    },
    {
-    "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
+    "arquivo": "supabase/functions/calcular-folha/index.ts",
     "mudancas": 7
    },
    {
     "arquivo": ".env.example",
-    "mudancas": 6
-   },
-   {
-    "arquivo": "src/components/settings/BeneficiosSettingsTab.tsx",
     "mudancas": 6
    }
   ],
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5038,
   "arquivos_codigo": 2896,
-  "linhas_codigo": 559374,
+  "linhas_codigo": 559522,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1340,7 +1340,7 @@
   },
   "src/services": {
    "arquivos": 236,
-   "linhas": 49453
+   "linhas": 49488
   },
   "src/setupTests.ts": {
    "arquivos": 1,
@@ -1360,7 +1360,7 @@
   },
   "src/utils": {
    "arquivos": 95,
-   "linhas": 11527
+   "linhas": 11609
   },
   "src/validators": {
    "arquivos": 1,
@@ -1372,7 +1372,7 @@
   },
   "supabase/functions": {
    "arquivos": 301,
-   "linhas": 37500
+   "linhas": 37531
   },
   "supabase/tests": {
    "arquivos": 3,
