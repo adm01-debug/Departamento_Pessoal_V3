@@ -7,6 +7,27 @@
    "src/hooks/index.ts",
    "src/types/index.ts"
   ],
+  "scripts/audit-db-search-path.mjs": [
+   "scripts/lib/audit-alvo.mjs"
+  ],
+  "scripts/audit-embed-hints.mjs": [
+   "scripts/lib/audit-alvo.mjs"
+  ],
+  "scripts/audit-rls-least-privilege.mjs": [
+   "scripts/lib/audit-alvo.mjs"
+  ],
+  "scripts/audit-rls-pii.mjs": [
+   "scripts/lib/audit-alvo.mjs"
+  ],
+  "scripts/audit-rls-tenant-open.mjs": [
+   "scripts/lib/audit-alvo.mjs"
+  ],
+  "scripts/audit-schema-drift.mjs": [
+   "scripts/lib/audit-alvo.mjs"
+  ],
+  "scripts/audit-secdef-authz.mjs": [
+   "scripts/lib/audit-alvo.mjs"
+  ],
   "scripts/autofix/any-codemod.mjs": [
    "scripts/autofix/lib.mjs"
   ],

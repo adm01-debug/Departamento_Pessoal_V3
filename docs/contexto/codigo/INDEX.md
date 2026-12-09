@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `054baded9e836f09f4ff1e174bdaed034ba9536e` (2026-12-09T15:01:59-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `401df136fb65f880efc63e1f7e414d2067940a0c` (2026-12-09T15:08:23-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2592), SQL (1458), Markdown (444), JavaScript (300), JSON (64), Shell (62), YAML (56), Python (8)
+- linguagens: TypeScript (2592), SQL (1458), Markdown (444), JavaScript (301), JSON (64), Shell (62), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5041 |
-| arquivos_codigo | 2899 |
-| linhas_codigo | 560297 |
+| arquivos_total | 5042 |
+| arquivos_codigo | 2900 |
+| linhas_codigo | 560314 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -50,7 +50,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | cron_jobs | 43 |
 | testes | 1107 |
 | workflows | 21 |
-| scripts | 298 |
+| scripts | 299 |
 | docs_md | 444 |
 
 ## Onde ficam as coisas
@@ -414,23 +414,23 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35102 nós · 79379 arestas · 3207 comunidades · grafo do commit `054baded`
-- comunidades maiores: lucide-react (601), @tanstack/react-query (599), cn (531), 20260831_corrected_public.sql (492), canonical_schema.sql (480), ref_node_fs (451), App.tsx (450), button.tsx (402), vitest (388), contract.ts (289), useEmpresas (236), hooks/index.ts (218)
+- 35105 nós · 79404 arestas · 3265 comunidades · grafo do commit `401df136`
+- comunidades maiores: cn (858), @tanstack/react-query (610), button.tsx (590), 20260831_corrected_public.sql (492), ref_node_fs (486), canonical_schema.sql (480), vitest (403), client.ts (378), contract.ts (323), react (315), ColaboradorDetalhesPage.tsx (222), @testing-library/user-event (191)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (50)
+- docs/qa/05-PROGRESSO.md (51)
 - .github/workflows/canonical-migrations.yml (27)
-- package.json (19)
+- package.json (20)
 - package-lock.json (17)
 - docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (14)
 - src/integrations/supabase/types.ts (14)
 - src/pages/PontoPage.tsx (12)
+- .github/workflows/ci.yml (11)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
 - scripts/canonical-invariants.sql (11)
 - src/services/edgeFunctionsService.ts (11)
-- .github/workflows/ci.yml (10)
 - scripts/automation.config.json (10)
 - src/schemas/tableColumns.ts (10)
 - src/services/pontoOfflineService.ts (9)
@@ -689,6 +689,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-09 `401df13` fix(auditores): banco sem alvo deixa de parecer auditoria aprovada (etapa 267/295/296) (#1317)
 - 2026-12-09 `054bade` fix(cors): modo local e origens extras exigem sinal positivo de ambiente (QA 057) (#1316)
 - 2026-12-09 `586c2a9` fix(tipos): tabelas orfas entram nos tipos e no schema de colunas (etapa 265) (#1315)
 - 2026-12-09 `c150736` test(avaliacao): cobre o painel de ciclo ativo (#1314)
@@ -703,7 +704,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `ba9cd07` fix(ponto-offline): dedupe de corrida e schema do payload no mesmo lote (#1304)
 - 2026-12-09 `2f45808` fix(seguranca): CSRF de duplo envio deixa de reprovar a SPA em origem cruzada (#1303)
 - 2026-12-09 `88fb6b3` fix(ci): deno.lock com as chaves %5E do esm.sh exigidas pelo Deno 2.9.9 (#1284)
-- 2026-12-09 `626bbe5` docs(env): documenta os nomes das variaveis de servidor das Edge Functions (etapa 210) (#1261)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

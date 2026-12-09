@@ -1,7 +1,7 @@
 {
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
- "total": 298,
+ "total": 299,
  "scripts": [
   {
    "arquivo": "scripts/_medir-cards.mjs",
@@ -1464,7 +1464,7 @@
   {
    "arquivo": "scripts/audit-db-search-path.mjs",
    "descricao": "* Gate de integridade: search_path x extensões isoladas.",
-   "linhas": 144,
+   "linhas": 143,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -1512,7 +1512,7 @@
   {
    "arquivo": "scripts/audit-embed-hints.mjs",
    "descricao": "* Gate de integridade dos \"embed hints\" do PostgREST.",
-   "linhas": 202,
+   "linhas": 199,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -1554,7 +1554,7 @@
   {
    "arquivo": "scripts/audit-rls-least-privilege.mjs",
    "descricao": "* Gate de menor privilégio em RLS.",
-   "linhas": 315,
+   "linhas": 314,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -1571,7 +1571,7 @@
   {
    "arquivo": "scripts/audit-rls-pii.mjs",
    "descricao": "* Gate de regressão de RLS: políticas sobre tabelas com PII precisam",
-   "linhas": 344,
+   "linhas": 349,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -1588,7 +1588,7 @@
   {
    "arquivo": "scripts/audit-rls-tenant-open.mjs",
    "descricao": "* Gate de regressão: política PERMISSIVA irrestrita sobre tabela multi-tenant.",
-   "linhas": 342,
+   "linhas": 341,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -1605,7 +1605,7 @@
   {
    "arquivo": "scripts/audit-schema-drift.mjs",
    "descricao": "* Gate de regressão: migration presente no repositório sem registro no ledger",
-   "linhas": 183,
+   "linhas": 176,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -1620,7 +1620,7 @@
   {
    "arquivo": "scripts/audit-secdef-authz.mjs",
    "descricao": "* Gate de regressão de funções SECURITY DEFINER.",
-   "linhas": 279,
+   "linhas": 281,
    "env": [
     "DATABASE_URL",
     "PGHOST",
@@ -2247,6 +2247,15 @@
    "workflows": [
     "inventario-estado-semanal.yml"
    ],
+   "orfao": false
+  },
+  {
+   "arquivo": "scripts/lib/audit-alvo.mjs",
+   "descricao": "* Contrato fail-closed comum aos auditores de banco.",
+   "linhas": 27,
+   "env": [],
+   "npm_scripts": [],
+   "workflows": [],
    "orfao": false
   },
   {

@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(auditores): banco sem alvo deixa de parecer auditoria aprovada (etapa 267/295/296) (#1317)",
    "fix(cors): modo local e origens extras exigem sinal positivo de ambiente (QA 057) (#1316)",
    "fix(tipos): tabelas orfas entram nos tipos e no schema de colunas (etapa 265) (#1315)",
    "test(avaliacao): cobre o painel de ciclo ativo (#1314)",
-   "fix(processar-ponto): periodo incoerente vira recusa explicita (etapa 206) (#1313)",
-   "fix(agendamentos): relatorio deixa de ser retentado para sempre (etapa 209) (#1311)"
+   "fix(processar-ponto): periodo incoerente vira recusa explicita (etapa 206) (#1313)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

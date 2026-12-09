@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "054baded9e836f09f4ff1e174bdaed034ba9536e",
+  "commit": "401df136fb65f880efc63e1f7e414d2067940a0c",
   "branch": "main",
-  "data_commit": "2026-12-09T15:01:59-03:00",
+  "data_commit": "2026-12-09T15:08:23-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "401df13",
+    "data": "2026-12-09",
+    "assunto": "fix(auditores): banco sem alvo deixa de parecer auditoria aprovada (etapa 267/295/296) (#1317)"
+   },
    {
     "sha": "054bade",
     "data": "2026-12-09",
@@ -126,14 +131,9 @@
     "sha": "60380ac",
     "data": "2026-12-09",
     "assunto": "test(biometria): prova que ausencia de resultado nao vira reprovacao (etapa 208) (#1221)"
-   },
-   {
-    "sha": "ed8ba6b",
-    "data": "2026-12-08",
-    "assunto": "fix(beneficios): teste da tela alinhado a etapa 170 (interruptor, sem exclusao) (#1224)"
    }
   ],
-  "arquivos_mudados_7d": 1480,
+  "arquivos_mudados_7d": 1487,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -185,7 +185,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "pasta": "src/components/dashboard",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 50
+    "mudancas": 51
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 19
+    "mudancas": 20
    },
    {
     "arquivo": "package-lock.json",
@@ -226,6 +226,10 @@
     "mudancas": 12
    },
    {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 11
+   },
+   {
     "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
     "mudancas": 11
    },
@@ -236,10 +240,6 @@
    {
     "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 11
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 10
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5041,
-  "arquivos_codigo": 2899,
-  "linhas_codigo": 560297,
+  "arquivos_total": 5042,
+  "arquivos_codigo": 2900,
+  "linhas_codigo": 560314,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -330,7 +330,7 @@
   "cron_jobs": 43,
   "testes": 1107,
   "workflows": 21,
-  "scripts": 298,
+  "scripts": 299,
   "docs_md": 444
  },
  "por_pasta": {
@@ -1024,7 +1024,7 @@
   },
   "scripts/audit-db-search-path.mjs": {
    "arquivos": 1,
-   "linhas": 144
+   "linhas": 143
   },
   "scripts/audit-edge-audit-log-contract.mjs": {
    "arquivos": 1,
@@ -1040,7 +1040,7 @@
   },
   "scripts/audit-embed-hints.mjs": {
    "arquivos": 1,
-   "linhas": 202
+   "linhas": 199
   },
   "scripts/audit-migration-style.mjs": {
    "arquivos": 1,
@@ -1052,23 +1052,23 @@
   },
   "scripts/audit-rls-least-privilege.mjs": {
    "arquivos": 1,
-   "linhas": 315
+   "linhas": 314
   },
   "scripts/audit-rls-pii.mjs": {
    "arquivos": 1,
-   "linhas": 344
+   "linhas": 349
   },
   "scripts/audit-rls-tenant-open.mjs": {
    "arquivos": 1,
-   "linhas": 342
+   "linhas": 341
   },
   "scripts/audit-schema-drift.mjs": {
    "arquivos": 1,
-   "linhas": 183
+   "linhas": 176
   },
   "scripts/audit-secdef-authz.mjs": {
    "arquivos": 1,
-   "linhas": 279
+   "linhas": 281
   },
   "scripts/audit-security-config.mjs": {
    "arquivos": 1,
@@ -1174,6 +1174,10 @@
    "arquivos": 5,
    "linhas": 1074
   },
+  "scripts/lib": {
+   "arquivos": 1,
+   "linhas": 27
+  },
   "scripts/limpar-cache-vite.mjs": {
    "arquivos": 1,
    "linhas": 95
@@ -1244,7 +1248,7 @@
   },
   "scripts/tests": {
    "arquivos": 24,
-   "linhas": 2596
+   "linhas": 2592
   },
   "scripts/training-images-homolog": {
    "arquivos": 1,

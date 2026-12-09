@@ -500,7 +500,7 @@
   {
    "arquivo": "scripts/tests/audit-schema-drift-warn-only.test.mjs",
    "tipo": "unit",
-   "linhas": 92,
+   "linhas": 88,
    "testa": [],
    "casos": 4
   },
