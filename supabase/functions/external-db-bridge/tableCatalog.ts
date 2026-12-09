@@ -95,6 +95,14 @@ export const TABLE_ALLOWLIST = new Set<string>([
   "treinamento_instancias", "treinamento_participantes", "treinamentos", "triagem_notas",
   "trilha_auditoria_ponto", "trilhas_aprendizado", "trilhas_cursos", "turnos", "user_mfa",
   "user_sessions", "v_colaboradores_pii_projetada", "v_contrato_token_timeline",
+  // Janelas suspeitas de acesso a PII, lida por listarSuspeitosPii()
+  // (src/services/lgpd/trilhaAcessoPiiService.ts) na trilha de acesso da
+  // tela de LGPD. Medido no canonico: view com security_invoker=true, logo
+  // a policy de pii_access_logs vale para quem chama, e as 8 colunas sao
+  // agregados (user_id, empresa_id, tabela, acao, janela e contagens) --
+  // nenhum valor de PII sai daqui. Sem esta linha o deny-by-default da
+  // bridge devolve 403 TABLE_NOT_CATALOGED e a tela quebra em runtime.
+  "v_pii_access_suspeitos",
   "v_contratos_assinatura_kpi",
   "v_contratos_tokens_pendentes", "v_contratos_vencendo", "v_ferias_alerta_pagamento_d2",
   "v_ferias_folha_reconciliacao", "vaga_entrevistas", "vaga_etapas", "vagas", "vales_alimentacao",
