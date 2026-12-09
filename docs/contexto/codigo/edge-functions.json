@@ -1993,7 +1993,7 @@
    "nome": "ingest-ponto-rep",
    "entrada": "supabase/functions/ingest-ponto-rep/index.ts",
    "arquivos": 2,
-   "linhas": 542,
+   "linhas": 525,
    "verify_jwt": false,
    "metodos": [
     "POST"
@@ -2022,6 +2022,7 @@
    "usa_shared": [
     "clientIp.ts",
     "contract.ts",
+    "paginar.ts",
     "rateLimit.ts",
     "sentry.ts"
    ],

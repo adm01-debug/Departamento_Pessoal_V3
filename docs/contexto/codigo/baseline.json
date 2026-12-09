@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "52b63528220ef50dc1808ae77a5625477cb9b67c",
+  "commit": "9f6332bfbaf8812458419adbadb519812c1ab1d5",
   "branch": "main",
-  "data_commit": "2026-12-09T14:36:46-03:00",
+  "data_commit": "2026-12-09T14:46:37-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "9f6332b",
+    "data": "2026-12-09",
+    "assunto": "refactor(ingest-ponto-rep): usa o paginar canonico de _shared (#1310)"
+   },
    {
     "sha": "52b6352",
     "data": "2026-12-09",
@@ -126,11 +131,6 @@
     "sha": "1c4a879",
     "data": "2026-12-08",
     "assunto": "feat(ponto): liga o ranking de assiduidade da equipe com dado real (#1196)"
-   },
-   {
-    "sha": "03b3a72",
-    "data": "2026-12-08",
-    "assunto": "fix(forms): anuncia o erro do FormSelect ao leitor de tela (#1195)"
    }
   ],
   "arquivos_mudados_7d": 1474,
@@ -254,15 +254,15 @@
     "mudancas": 9
    },
    {
+    "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
+    "mudancas": 9
+   },
+   {
     "arquivo": "src/components/ponto/PontoClockRegister.tsx",
     "mudancas": 8
    },
    {
     "arquivo": "src/pages/LGPDPage.tsx",
-    "mudancas": 8
-   },
-   {
-    "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
     "mudancas": 8
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5038,
   "arquivos_codigo": 2896,
-  "linhas_codigo": 559547,
+  "linhas_codigo": 559530,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1372,7 +1372,7 @@
   },
   "supabase/functions": {
    "arquivos": 301,
-   "linhas": 37540
+   "linhas": 37523
   },
   "supabase/tests": {
    "arquivos": 3,
