@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "2b4a1fc50491ecdf90e823fa8abf6e5cce167f04",
+  "commit": "339bef8c07bb03cff46fcc1de734f121cb948f56",
   "branch": "main",
-  "data_commit": "2026-12-09T17:30:44-03:00",
+  "data_commit": "2026-12-09T17:51:41-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "339bef8",
+    "data": "2026-12-09",
+    "assunto": "chore(qa): diagnostico repo x lote x ledger das migrations (etapa 289) (#1330)"
+   },
+   {
+    "sha": "831f447",
+    "data": "2026-12-09",
+    "assunto": "chore(qa): meta de reducao e aviso de estagnacao no baseline de drift (etapa 287) (#1329)"
+   },
    {
     "sha": "2b4a1fc",
     "data": "2026-12-09",
@@ -121,19 +131,9 @@
     "sha": "7c6fd1d",
     "data": "2026-12-09",
     "assunto": "fix(ingest-ponto-rep): vincula em catálogo paginado (etapa 243) (#1306)"
-   },
-   {
-    "sha": "226d352",
-    "data": "2026-12-09",
-    "assunto": "fix(holerite): documento lê o resultado gravado da folha em vez de recalcular (#1305)"
-   },
-   {
-    "sha": "ba9cd07",
-    "data": "2026-12-09",
-    "assunto": "fix(ponto-offline): dedupe de corrida e schema do payload no mesmo lote (#1304)"
    }
   ],
-  "arquivos_mudados_7d": 1518,
+  "arquivos_mudados_7d": 1521,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 56
+    "mudancas": 58
    },
    {
     "pasta": "src/components/layout",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 56
+    "mudancas": 58
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -207,7 +207,7 @@
    },
    {
     "arquivo": "package.json",
-    "mudancas": 21
+    "mudancas": 22
    },
    {
     "arquivo": "package-lock.json",
@@ -215,15 +215,11 @@
    },
    {
     "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 14
+    "mudancas": 13
    },
    {
     "arquivo": "src/pages/PontoPage.tsx",
     "mudancas": 13
-   },
-   {
-    "arquivo": ".github/workflows/ci.yml",
-    "mudancas": 11
    },
    {
     "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
@@ -236,6 +232,10 @@
    {
     "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 11
+   },
+   {
+    "arquivo": ".github/workflows/ci.yml",
+    "mudancas": 10
    },
    {
     "arquivo": "scripts/automation.config.json",
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5059,
-  "arquivos_codigo": 2916,
-  "linhas_codigo": 563531,
+  "arquivos_total": 5061,
+  "arquivos_codigo": 2918,
+  "linhas_codigo": 563816,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,9 +328,9 @@
   "tabelas": 441,
   "migrations": 1381,
   "cron_jobs": 43,
-  "testes": 1114,
+  "testes": 1115,
   "workflows": 21,
-  "scripts": 299,
+  "scripts": 300,
   "docs_md": 444
  },
  "por_pasta": {
@@ -1046,6 +1046,14 @@
    "arquivos": 1,
    "linhas": 546
   },
+  "scripts/audit-migrations-ledger.mjs": {
+   "arquivos": 1,
+   "linhas": 174
+  },
+  "scripts/audit-migrations-ledger.test.mjs": {
+   "arquivos": 1,
+   "linhas": 52
+  },
   "scripts/audit-required-checks.mjs": {
    "arquivos": 1,
    "linhas": 185
@@ -1076,7 +1084,7 @@
   },
   "scripts/audit-types-drift.mjs": {
    "arquivos": 1,
-   "linhas": 136
+   "linhas": 195
   },
   "scripts/autofix": {
    "arquivos": 11,
@@ -1511,7 +1519,7 @@
  ],
  "qualidade": {
   "any": 288,
-  "console_log": 701,
+  "console_log": 713,
   "ts_ignore": 1,
   "eslint_disable": 4,
   "todos": 34,

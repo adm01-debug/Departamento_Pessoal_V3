@@ -23,7 +23,7 @@
   ],
   "testes": [
    "co-localizado (__tests__) (915)",
-   "co-localizado (*.test) (133)",
+   "co-localizado (*.test) (134)",
    "e2e/ (37)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "chore(qa): diagnostico repo x lote x ledger das migrations (etapa 289) (#1330)",
+   "chore(qa): meta de reducao e aviso de estagnacao no baseline de drift (etapa 287) (#1329)",
    "chore(deploy): remove o bloco builds legado do vercel.json (etapa 298) (#1328)",
    "docs(qa): marca 11 etapas ja entregues na main (087, 092, 124, 126, 137, 156, 157, 242, 244, 246, 275) (#1327)",
-   "fix: resgata 6 correções de escopo comum de PRs abertas (etapas 146, 204, 206, 209, 213, 265) (#1270)",
-   "feat(colaboradores): excluir cadastro duplicado, so admin e sem historico (resgate #1206, etapa 171) (#1326)",
-   "chore(docs): registra a fila de resgates de 09/12 e o que esta bloqueado por DDL/infra (#1325)"
+   "fix: resgata 6 correções de escopo comum de PRs abertas (etapas 146, 204, 206, 209, 213, 265) (#1270)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

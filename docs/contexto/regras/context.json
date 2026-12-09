@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "2b4a1fc50491ecdf90e823fa8abf6e5cce167f04",
+  "sha": "339bef8c07bb03cff46fcc1de734f121cb948f56",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 20:34 UTC",
-  "files_total": 5075,
-  "code_files": 4372,
-  "code_lines": 646677
+  "generated_at": "2026-12-09 20:54 UTC",
+  "files_total": 5077,
+  "code_files": 4374,
+  "code_lines": 646962
  },
  "version": "1.3.2",
- "facts_hash": "9c598d06e166c921",
+ "facts_hash": "b027ea3d48d5af15",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -131,6 +131,7 @@
    "audit:ratchet-warnings": "node scripts/ratchet-lint-warnings.mjs",
    "audit:ratchet-weak": "node scripts/ratchet-weak-assertions.mjs",
    "audit:types-drift": "node scripts/audit-types-drift.mjs",
+   "audit:ledger": "node scripts/audit-migrations-ledger.mjs --since=20261001",
    "verificar:layout": "node scripts/verificar-layout-protegido.mjs --sem-diff",
    "verificar:tipografia": "node scripts/verificar-tipografia.mjs",
    "capturar:referencias": "node scripts/capturar-referencias-protegidas.mjs",
@@ -394,7 +395,7 @@
    ".sql": 1458,
    ".ts": 1316,
    ".tsx": 1291,
-   ".mjs": 275,
+   ".mjs": 277,
    ".js": 15,
    ".cjs": 12,
    ".py": 8
@@ -107862,8 +107863,8 @@
   },
   {
    "module": "scripts",
-   "files": 321,
-   "lines": 56109,
+   "files": 323,
+   "lines": 56394,
    "tables": [
     "a",
     "anexos",
@@ -107907,6 +107908,7 @@
     "vagas"
    ],
    "exports": [
+    "audit-migrations-ledger.mjs: carimboDe, lerMigrationsDoRepo, lerLoteDoWorkflow, lerLedger, comparar",
     "automation.mjs: parseArgs, validateConfig, execute, appendExclude, removeExclude, main",
     "eslint-tests-any.config.mjs: tseslint",
     "gen-table-columns.mjs: TABLE_COLUMNS",
@@ -107945,8 +107947,7 @@
     "indice.py: git, parse_dt, read_manifest, producer_health, entry_file, main",
     "test_generate.py: CurrentSqlSourcesTests",
     "snapshot.py: log, record_error, jsonable, dumps, sha, md_cell",
-    "test_snapshot.py: OfflineConnection, function, migration, structural_records, SnapshotFixture, SnapshotSQLRecoveryTests",
-    "inventario-rotas.test.mjs: App"
+    "test_snapshot.py: OfflineConnection, function, migration, structural_records, SnapshotFixture, SnapshotSQLRecoveryTests"
    ],
    "docs": [
     "_medir-cards.mjs: TEMPORÁRIO — mede a altura real dos três cards analíticos da Gestão de Desempenho. Uso: node scripts/_medir-cards.mjs",
@@ -122405,6 +122406,10 @@
    {
     "file": "scripts/audit-edge-syntax.mjs",
     "msg": "TypeScript não carregou ${file}"
+   },
+   {
+    "file": "scripts/audit-migrations-ledger.mjs",
+    "msg": "Bloco "
    },
    {
     "file": "scripts/automation.unit.mjs",
@@ -184788,6 +184793,30 @@
    {
     "file": "e2e/public/reset-password.spec.ts",
     "name": "permite voltar ao login após solicitar recuperação"
+   },
+   {
+    "file": "scripts/audit-migrations-ledger.test.mjs",
+    "name": "carimboDe extrai o prefixo numérico e ignora nome sem carimbo"
+   },
+   {
+    "file": "scripts/audit-migrations-ledger.test.mjs",
+    "name": "lerMigrationsDoRepo ignora sidecar .verify.sql"
+   },
+   {
+    "file": "scripts/audit-migrations-ledger.test.mjs",
+    "name": "lerLoteDoWorkflow lê só linhas ativas, não comentários nem casos documentados"
+   },
+   {
+    "file": "scripts/audit-migrations-ledger.test.mjs",
+    "name": "lerLedger aceita saída do psql e ignora cabeçalho/linhas vazias"
+   },
+   {
+    "file": "scripts/audit-migrations-ledger.test.mjs",
+    "name": "comparar separa fora do lote, fora do ledger e órfãs do ledger"
+   },
+   {
+    "file": "scripts/audit-migrations-ledger.test.mjs",
+    "name": "comparar aplica --since e não inventa comparação de ledger quando ausente"
    },
    {
     "file": "scripts/autofix/regras/dados.test.mjs",
@@ -297914,6 +297943,37 @@
     "* - Pareamento por nome ainda não é 100% preciso: um bloco fail-closed que"
    ]
   },
+  "scripts/audit-migrations-ledger.mjs": {
+   "path": "scripts/audit-migrations-ledger.mjs",
+   "lines": 174,
+   "exports": [
+    "function carimboDe",
+    "function lerMigrationsDoRepo",
+    "function lerLoteDoWorkflow",
+    "function lerLedger",
+    "function comparar"
+   ],
+   "errors": [
+    "Bloco "
+   ],
+   "doc": "!/usr/bin/env node"
+  },
+  "scripts/audit-migrations-ledger.test.mjs": {
+   "path": "scripts/audit-migrations-ledger.test.mjs",
+   "lines": 52,
+   "is_test": true,
+   "rule_comments": [
+    "20260912140000 aparece apenas em comentário (caso que reverteria correção) — não é lote."
+   ],
+   "tests": [
+    "carimboDe extrai o prefixo numérico e ignora nome sem carimbo",
+    "lerMigrationsDoRepo ignora sidecar .verify.sql",
+    "lerLoteDoWorkflow lê só linhas ativas, não comentários nem casos documentados",
+    "lerLedger aceita saída do psql e ignora cabeçalho/linhas vazias",
+    "comparar separa fora do lote, fora do ledger e órfãs do ledger",
+    "comparar aplica --since e não inventa comparação de ledger quando ausente"
+   ]
+  },
   "scripts/audit-required-checks.mjs": {
    "path": "scripts/audit-required-checks.mjs",
    "lines": 185,
@@ -298061,7 +298121,17 @@
   },
   "scripts/audit-types-drift.mjs": {
    "path": "scripts/audit-types-drift.mjs",
-   "lines": 136,
+   "lines": 195,
+   "params": [
+    {
+     "name": "DIAS_DE_ESTAGNACAO",
+     "value": "30"
+    }
+   ],
+   "rule_comments": [
+    "* Baseline é dívida congelada: sem prazo, ele vira o teto permanente. Este",
+    "aviso é o prazo — não reprova (o dono decide o investimento), mas fica no"
+   ],
    "doc": "!/usr/bin/env node",
    "percents": [
     "* ficar 100% correto quando o schema vivo estiver reconciliado com o repo."
@@ -388679,10 +388749,34 @@
   }
  },
  "git": {
-  "sha": "2b4a1fc50491ecdf90e823fa8abf6e5cce167f04",
+  "sha": "339bef8c07bb03cff46fcc1de734f121cb948f56",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "339bef8",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(qa): diagnostico repo x lote x ledger das migrations (etapa 289) (#1330)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "package.json",
+     "scripts/audit-migrations-ledger.mjs",
+     "scripts/audit-migrations-ledger.test.mjs",
+     "scripts/automation.config.json"
+    ]
+   },
+   {
+    "sha": "831f447",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "chore(qa): meta de reducao e aviso de estagnacao no baseline de drift (etapa 287) (#1329)",
+    "files": [
+     "docs/qa/05-PROGRESSO.md",
+     "scripts/.types-drift-baseline.json",
+     "scripts/audit-types-drift.mjs"
+    ]
+   },
    {
     "sha": "2b4a1fc",
     "date": "2026-12-09",
@@ -389020,34 +389114,20 @@
      "docs/agentes/arquitetura.md",
      "docs/qa/05-PROGRESSO.md"
     ]
-   },
-   {
-    "sha": "0762511",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "feat(ponto): liga o alerta de coletor parado no agendador (etapa 095) (#1257)",
-    "files": [
-     "supabase/functions/processar-agendamentos/coletoresParados.test.ts",
-     "supabase/functions/processar-agendamentos/coletoresParados.ts",
-     "supabase/functions/processar-agendamentos/index.ts"
-    ]
-   },
-   {
-    "sha": "4ec5305",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(ponto): trava de concorrência na aprovação de ajuste (etapa 156) (#1252)",
-    "files": [
-     "src/components/__tests__/PontoAjusteDecisao.test.ts",
-     "src/components/ponto/PontoAdjustmentRequests.tsx",
-     "src/components/ponto/decisaoAjuste.ts"
-    ]
    }
   ],
   "hot_files": [
    [
     "docs/qa/05-PROGRESSO.md",
-    11
+    13
+   ],
+   [
+    "package.json",
+    3
+   ],
+   [
+    "scripts/.types-drift-baseline.json",
+    2
    ],
    [
     "src/integrations/supabase/types.ts",
@@ -389066,20 +389146,28 @@
     2
    ],
    [
-    "package.json",
-    2
-   ],
-   [
     "supabase/functions/_shared/originSecurity.test.ts",
-    2
-   ],
-   [
-    "supabase/functions/processar-agendamentos/index.ts",
     2
    ],
    [
     "supabase/functions/ingest-ponto-rep/index.ts",
     2
+   ],
+   [
+    "scripts/audit-migrations-ledger.mjs",
+    1
+   ],
+   [
+    "scripts/audit-migrations-ledger.test.mjs",
+    1
+   ],
+   [
+    "scripts/automation.config.json",
+    1
+   ],
+   [
+    "scripts/audit-types-drift.mjs",
+    1
    ],
    [
     "src/test/securityHeadersParity.test.ts",
@@ -389107,22 +389195,6 @@
    ],
    [
     "src/pages/ColaboradoresPage.tsx",
-    1
-   ],
-   [
-    "src/pages/__tests__/ColaboradoresPage.test.tsx",
-    1
-   ],
-   [
-    "src/services/colaboradorService.ts",
-    1
-   ],
-   [
-    "src/components/ponto/EspelhosAssinadosPanel.tsx",
-    1
-   ],
-   [
-    "src/components/ponto/__tests__/EspelhosAssinadosPanel.test.tsx",
     1
    ]
   ]

@@ -1,6 +1,6 @@
 # 07 · REGRAS DE NEGÓCIO
 
-> Gerado automaticamente por AI Context Sync v1.3.2 · commit `2b4a1fc504` · branch `main` · 2026-12-09 20:34 UTC
+> Gerado automaticamente por AI Context Sync v1.3.2 · commit `339bef8c07` · branch `main` · 2026-12-09 20:54 UTC
 > Não edite à mão — regras humanas vão em `manual/`.
 
 ## A. Regras escritas por humanos (`manual/` — prioridade máxima, nunca sobrescrito)
@@ -5739,6 +5739,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | servidor Vite não ficou pronto em 60s | `scripts/_visual-preview-ninebox.mjs` |
 | Não foi possível localizar ${name} | `scripts/audit-bridge-frontend-contract.mjs` |
 | TypeScript não carregou ${file} | `scripts/audit-edge-syntax.mjs` |
+| Bloco  | `scripts/audit-migrations-ledger.mjs` |
 | falha fixture | `scripts/automation.unit.mjs` |
 | A migração gerada não contém a role dp_mcp_role — o prelude não foi incluído. | `scripts/build-rebaseline.mjs` |
 | A migração gerada não contém nenhum CREATE TABLE — o dump pode estar vazio ou corrompido. | `scripts/build-rebaseline.mjs` |
@@ -5991,8 +5992,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | Data inicial não pode ser posterior à final | `src/components/ponto/GerarAFDDialog.tsx` |
 | Falha ao gerar AFD:  | `src/components/ponto/GerarAFDDialog.tsx` |
 | Informe o período completo | `src/components/ponto/GerarAFDDialog.tsx` |
-| Selecione uma empresa | `src/components/ponto/GerarAFDDialog.tsx` |
-| … +884 linhas — lista completa em `context.json` | |
+| … +885 linhas — lista completa em `context.json` | |
 
 ## J. Controle de acesso no código (checagens de perfil/permissão)
 
@@ -6070,7 +6070,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `gestor` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 | `rh` | `supabase/rebaseline/20260831_storage_remediation.sql` |
 
-## K. Testes como especificação (12203 testes em 1066 arquivos — nomes completos em `context.json`)
+## K. Testes como especificação (12209 testes em 1067 arquivos — nomes completos em `context.json`)
 
 | Arquivo | Testes | Exemplos do que o sistema DEVE fazer |
 |---|---|---|
@@ -6374,7 +6374,7 @@ Erros lançados por funções SQL (`RAISE EXCEPTION` = regra de negócio no banc
 | `src/mocks/gestaoMock/__tests__/dados.test.ts` | 12 | dataset do mock de demonstração (áreas operacionais) · nunca liga em ambiente de teste · não deixa tabela coberta vazia · reaproveita os mesmos 13 colaboradores fictícios dos outros mocks … |
 | `src/services/__tests__/authService.test.ts` | 12 | authService.forgotPassword · returns success when supabase auth succeeds · throws when supabase auth returns error · throws with fallback message when error has no message … |
 | `src/services/__tests__/contratacaoService.xss.test.ts` | 12 | contratacaoService.gerarTemplateContrato — regressão XSS · escapa payload malicioso em admissao.nome: %s · escapa payload em admissao.cargo e admissao.departamento · escapa payload dentro de metadata.endereco (input do candidato) … |
-| … +766 linhas — lista completa em `context.json` | | |
+| … +767 linhas — lista completa em `context.json` | | |
 
 ## L. Eventos de webhook tratados (contratos com sistemas externos)
 

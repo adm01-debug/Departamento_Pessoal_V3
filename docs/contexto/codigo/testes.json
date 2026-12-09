@@ -5,12 +5,12 @@
   "vitest",
   "playwright"
  ],
- "total": 1114,
+ "total": 1115,
  "por_tipo": {
   "contrato": 3,
   "e2e": 40,
   "pytest": 3,
-  "unit": 1066
+  "unit": 1067
  },
  "onde_ficam": [
   {
@@ -19,7 +19,7 @@
   },
   {
    "padrao": "co-localizado (*.test)",
-   "arquivos": 133
+   "arquivos": 134
   },
   {
    "padrao": "e2e/",
@@ -298,6 +298,15 @@
     "src/components/ui/index.ts"
    ],
    "casos": 28
+  },
+  {
+   "arquivo": "scripts/audit-migrations-ledger.test.mjs",
+   "tipo": "unit",
+   "linhas": 52,
+   "testa": [
+    "scripts/audit-migrations-ledger.mjs"
+   ],
+   "casos": 6
   },
   {
    "arquivo": "scripts/autofix/lib.unit.mjs",
@@ -10337,6 +10346,7 @@
   "supabase/tests/plano100/20_asserts.sql"
  ],
  "cobertura_por_arquivo": {
+  "scripts/audit-migrations-ledger.mjs": 1,
   "scripts/audit-rls-tenant-open.mjs": 1,
   "scripts/autofix/lib.mjs": 1,
   "scripts/autofix/regras/dados.mjs": 1,
