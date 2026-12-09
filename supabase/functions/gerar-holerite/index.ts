@@ -5,8 +5,6 @@ import { holeriteSchema } from '../_shared/schemas/common.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireSelfOrRh } from '../_shared/authz.ts';
-import { calcularInssEmpregado } from './inss.ts';
-import { calcIRRF } from '../_shared/irrf.ts';
 import { contarDiasComMarcacao } from './diasTrabalhados.ts';
 
 serve(async (req: Request): Promise<Response> => {
@@ -90,13 +88,6 @@ serve(async (req: Request): Promise<Response> => {
       .gte('data', primeiroDia)
       .lte('data', ultimoDia);
 
-    // Buscar benefícios ativos
-    const { data: beneficios } = await supabase
-      .from('beneficios_colaborador')
-      .select('*, tipo:tipo_beneficio_id(nome, codigo)')
-      .eq('colaborador_id', colaboradorId)
-      .eq('ativo', true);
-
     // Dependentes para IRRF (para_irrf) — mesmo critério do motor canônico.
     const { count: dependentes } = await supabase
       .from('dependentes')
@@ -104,28 +95,126 @@ serve(async (req: Request): Promise<Response> => {
       .eq('colaborador_id', colaboradorId)
       .eq('para_irrf', true);
 
-    // Proventos: salário-base integral — mesmo tratamento do motor canônico
-    // (lote/edge), sem proporcionalidade por dias de registro de ponto.
     const salarioBase = colaborador.salario_base;
     const diasTrabalhados = contarDiasComMarcacao(registrosPonto);
 
-    // Descontos canônicos: INSS progressivo por competência + IRRF com
-    // deduções legais x desconto simplificado e Lei 15.270 (_shared/irrf.ts).
-    const inss = calcularInssEmpregado(salarioBase, competencia);
-    const irrf = calcIRRF(salarioBase, dependentes ?? 0, competencia);
-    const fgts = Number((salarioBase * 0.08).toFixed(2));
+    // O holerite é documento, não simulação: os números vêm do resultado
+    // gravado da folha. Antes esta função recalculava INSS/IRRF/FGTS sobre
+    // `salario_base` e entregava ao colaborador um valor diferente do que a
+    // folha pagou — o motor usa base com eventos variáveis, horas extras,
+    // benefícios e pensões (`calcular-folha/index.ts:431-529`), e o FGTS de lá
+    // é `trunc2(baseTributavel * 0.08)`, não `toFixed(2)` do salário-base.
+    const { data: folhas, error: folhaError } = await supabase
+      .from('folhas_pagamento')
+      .select('id, status')
+      .eq('empresa_id', colaborador.empresa_id)
+      .eq('competencia', competencia)
+      .order('created_at', { ascending: false })
+      .limit(1);
+    if (folhaError) throw folhaError;
 
-    // Descontos de benefícios — regra do canônico: VT limitado a 6% do
-    // salário-base; demais benefícios valem o campo `desconto`.
-    const beneficioDesconto = (b: any): number => {
-      if (b.tipo?.codigo === 'VT') return Math.min(Number(b.valor ?? 0), salarioBase * 0.06);
-      return Number(b.desconto ?? 0);
+    const folha = folhas?.[0];
+    if (!folha) {
+      return createErrorResponse(
+        `Folha de ${competencia} ainda não foi calculada para esta empresa`,
+        409,
+        'FOLHA_NAO_CALCULADA',
+      );
+    }
+
+    const [espelhoRes, itemRes, beneficiosRes] = await Promise.all([
+      supabase
+        .from('holerites')
+        .select('*')
+        .eq('folha_id', folha.id)
+        .eq('colaborador_id', colaboradorId)
+        .maybeSingle(),
+      supabase
+        .from('folha_itens')
+        .select('salario_base, total_proventos, total_descontos, total_liquido, inss_mes, irrf_mes, fgts_mes, detalhes')
+        .eq('folha_id', folha.id)
+        .eq('colaborador_id', colaboradorId)
+        .maybeSingle(),
+      supabase
+        .from('beneficios_colaborador')
+        .select('*, tipo:tipo_beneficio_id(nome, codigo)')
+        .eq('colaborador_id', colaboradorId)
+        .eq('ativo', true),
+    ]);
+    if (espelhoRes.error) throw espelhoRes.error;
+    if (itemRes.error) throw itemRes.error;
+    const beneficios = beneficiosRes.data;
+
+    const item = itemRes.data;
+    const espelho = espelhoRes.data;
+    if (!item && !espelho) {
+      return createErrorResponse(
+        `Colaborador sem holerite na folha de ${competencia}`,
+        409,
+        'FOLHA_NAO_CALCULADA',
+      );
+    }
+
+    const num = (valor: unknown, padrao = 0): number => {
+      const n = Number(valor);
+      return Number.isFinite(n) ? n : padrao;
     };
-    const totalDescontosBeneficios = (beneficios || []).reduce((acc: number, b: any) => acc + beneficioDesconto(b), 0);
 
-    const totalProventos = salarioBase;
-    const totalDescontos = Number((inss + irrf + totalDescontosBeneficios).toFixed(2));
-    const liquido = Number((totalProventos - totalDescontos).toFixed(2));
+    type EventoDetalhe = { codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number };
+    const eventos: EventoDetalhe[] = (
+      (item?.detalhes as { detalheEventos?: EventoDetalhe[] } | null)?.detalheEventos ?? []
+    ).filter(
+      (e) =>
+        e != null &&
+        (e.tipo === 'provento' || e.tipo === 'desconto') &&
+        Number.isFinite(Number(e.valor)) &&
+        Number(e.valor) > 0,
+    );
+
+    const totalProventos = num(espelho?.total_proventos ?? item?.total_proventos);
+    const totalDescontos = num(espelho?.total_descontos ?? item?.total_descontos);
+    const liquido = num(espelho?.liquido ?? item?.total_liquido, Number((totalProventos - totalDescontos).toFixed(2)));
+    const inss = num(espelho?.valor_inss ?? item?.inss_mes);
+    const irrf = num(espelho?.valor_irrf ?? item?.irrf_mes);
+    const fgts = num(espelho?.valor_fgts ?? item?.fgts_mes);
+    const salarioItem = num(espelho?.salario_base ?? item?.salario_base, num(colaborador.salario_base));
+
+    const baseINSS = num(espelho?.base_inss, num(espelho?.salario_base ?? item?.salario_base, num(colaborador.salario_base)));
+    const baseIRRF = num(espelho?.base_irrf, Number((baseINSS - inss).toFixed(2)));
+    const baseFGTS = num(espelho?.base_fgts, salarioItem);
+
+    // Linhas do documento. A lista de eventos gravada pelo motor é a fonte; o
+    // fallback (competência antiga sem `detalheEventos`) monta o mínimo que a
+    // folha sempre teve: salário-base, INSS, IRRF e benefícios ativos.
+    let proventos: Array<{ codigo: string; descricao: string; referencia: number | null; valor: number }>;
+    let descontos: Array<{ codigo: string; descricao: string; referencia: number | null; valor: number }>;
+    if (eventos.length > 0) {
+      proventos = eventos
+        .filter((e) => e.tipo === 'provento')
+        .map((e) => ({ codigo: e.codigo, descricao: e.descricao, referencia: null, valor: num(e.valor) }));
+      descontos = eventos
+        .filter((e) => e.tipo === 'desconto')
+        .map((e) => ({ codigo: e.codigo, descricao: e.descricao, referencia: null, valor: num(e.valor) }));
+    } else {
+      const beneficioDesconto = (b: any): number => {
+        if (b.tipo?.codigo === 'VT') return Math.min(Number(b.valor ?? 0), num(colaborador.salario_base) * 0.06);
+        return Number(b.desconto ?? 0);
+      };
+      proventos = [{ codigo: '001', descricao: 'Salário Base', referencia: diasTrabalhados, valor: salarioItem }];
+      descontos = [
+        { codigo: '101', descricao: 'INSS', referencia: null, valor: inss },
+        { codigo: '102', descricao: 'IRRF', referencia: null, valor: irrf },
+        ...(beneficios || [])
+          .map((b: any) => ({ b, valor: beneficioDesconto(b) }))
+          .filter((x) => x.valor > 0)
+          .map((x, i: number) => ({
+            codigo: `1${10 + i}`,
+            descricao: x.b.tipo?.nome || 'Benefício',
+            referencia: null as number | null,
+            valor: x.valor,
+          })),
+      ];
+    }
 
     const holerite = {
       colaborador: {
@@ -139,26 +228,19 @@ serve(async (req: Request): Promise<Response> => {
         conta: colaborador.conta,
       },
       competencia,
-      proventos: [
-        { codigo: '001', descricao: 'Salário Base', referencia: diasTrabalhados, valor: salarioBase },
-      ],
-      descontos: [
-        { codigo: '101', descricao: 'INSS', referencia: null, valor: inss },
-        { codigo: '102', descricao: 'IRRF', referencia: null, valor: irrf },
-        ...(beneficios || []).map((b: any) => ({ b, valor: beneficioDesconto(b) }))
-          .filter((x) => x.valor > 0)
-          .map((x, i: number) => ({
-            codigo: `1${10 + i}`, descricao: x.b.tipo?.nome || 'Benefício', referencia: null, valor: x.valor,
-          })),
-      ],
+      folhaId: folha.id,
+      statusFolha: folha.status,
+      proventos,
+      descontos,
       totais: {
         totalProventos,
         totalDescontos,
         liquido,
         fgts,
-        baseINSS: salarioBase,
-        baseIRRF: Number((salarioBase - inss).toFixed(2)),
-        baseFGTS: salarioBase,
+        baseINSS,
+        baseIRRF,
+        baseFGTS,
+        dependentesIRRF: num(espelho?.dependentes_irrf, dependentes ?? 0),
       },
       geradoEm: new Date().toISOString(),
     };
