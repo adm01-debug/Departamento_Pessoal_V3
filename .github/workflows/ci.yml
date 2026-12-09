@@ -377,7 +377,14 @@ jobs:
           set -o pipefail
           deno test --allow-env --allow-read --allow-net --frozen --node-modules-dir=false supabase/functions/ 2>&1 | tee deno-edge.log
       - name: Resumo unificado das suítes (etapa 284)
-        if: always()
+        # A condicao repete a dos steps reais deste job, de proposito. Com
+        # `always()` sozinho este step rodava tambem quando `edge != 'true'`,
+        # caso em que o `actions/checkout` deste job nao roda: sem arvore de
+        # trabalho, `node scripts/ci/resumo-testes.mjs` morria com
+        # "Cannot find module .../scripts/ci/resumo-testes.mjs" e reprovava um
+        # check OBRIGATORIO em toda PR que nao mexe em supabase/functions/**.
+        # O `always()` continua necessario para resumir suite que falhou.
+        if: always() && (github.event_name != 'pull_request' || needs.changes.outputs.edge == 'true')
         # As tres suites rodam em runners diferentes; o numero "X testes" do
         # vitest cobre so src/**. Suite Deno com caso ignorado reprova aqui.
         run: |
