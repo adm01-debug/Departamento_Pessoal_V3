@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "9f6332bfbaf8812458419adbadb519812c1ab1d5",
+  "sha": "c15073657408e45d6b45e0fbeaa7216e7848f115",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-09 17:53 UTC",
-  "files_total": 5054,
-  "code_files": 4352,
-  "code_lines": 642835
+  "generated_at": "2026-12-09 18:02 UTC",
+  "files_total": 5057,
+  "code_files": 4355,
+  "code_lines": 643270
  },
  "version": "1.3.2",
- "facts_hash": "f7029553e973247b",
+ "facts_hash": "5c4333cefbebb032",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -391,8 +391,8 @@
   "package_manager": "npm",
   "languages": {
    ".sql": 1458,
-   ".ts": 1307,
-   ".tsx": 1282,
+   ".ts": 1309,
+   ".tsx": 1283,
    ".mjs": 273,
    ".js": 15,
    ".cjs": 12,
@@ -104510,7 +104510,11 @@
     "tables": [
      "fila_notificacoes",
      "log_envio_relatorios",
+     "notificacoes",
      "push_subscriptions",
+     "relatorios_agendados",
+     "user_empresas",
+     "user_roles",
      "whatsapp_config"
     ],
     "env": [
@@ -106165,7 +106169,7 @@
     "file": ".github/workflows/workflows-report.yml"
    }
   ],
-  "components_count": 1300,
+  "components_count": 1301,
   "hooks": [
    {
     "name": "useContacts",
@@ -107972,8 +107976,8 @@
   },
   {
    "module": "src/components",
-   "files": 1300,
-   "lines": 251113,
+   "files": 1301,
+   "lines": 251171,
    "tables": [
     "admissao_tokens",
     "admissoes",
@@ -109854,8 +109858,8 @@
   },
   {
    "module": "supabase/functions",
-   "files": 301,
-   "lines": 37523,
+   "files": 303,
+   "lines": 37900,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -112274,7 +112278,8 @@
    "log_envio_relatorios": {
     "select": [
      "src/components/relatorios/RelatoriosAgendadosTab.tsx",
-     "src/services/tabelas/adminService.ts"
+     "src/services/tabelas/adminService.ts",
+     "supabase/functions/processar-agendamentos/tentativasEntrega.ts"
     ],
     "insert": [
      "supabase/functions/enviar-relatorio/index.ts",
@@ -112414,7 +112419,8 @@
      "supabase/functions/alertas-dp/index.ts",
      "supabase/functions/alertas-preditivos/index.ts",
      "supabase/functions/distribuir-holerites/index.ts",
-     "supabase/functions/notificacao/index.ts"
+     "supabase/functions/notificacao/index.ts",
+     "supabase/functions/processar-agendamentos/tentativasEntrega.ts"
     ]
    },
    "notificacoes_admissao": {
@@ -113078,7 +113084,8 @@
      "src/services/tabelas/adminService.ts"
     ],
     "update": [
-     "supabase/functions/enviar-relatorio/index.ts"
+     "supabase/functions/enviar-relatorio/index.ts",
+     "supabase/functions/processar-agendamentos/index.ts"
     ]
    },
    "report_dispatch_attempts": {
@@ -113553,6 +113560,7 @@
      "scripts/e2e/verify-seed.mjs",
      "supabase/functions/alertas-dp/index.ts",
      "supabase/functions/notificacao/index.ts",
+     "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
      "supabase/functions/processar-ponto-offline/index.ts",
      "supabase/functions/training-image-generate/index.ts"
     ],
@@ -113578,6 +113586,7 @@
      "supabase/functions/admin-usuarios/index.ts",
      "supabase/functions/alertas-dp/index.ts",
      "supabase/functions/limpeza/index.ts",
+     "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
      "supabase/functions/training-image-generate/index.ts"
     ],
     "delete": [
@@ -114867,7 +114876,8 @@
     "nome"
    ],
    "log_envio_relatorios": [
-    "agendamento_id"
+    "agendamento_id",
+    "status"
    ],
    "login_attempts": [
     "created_at",
@@ -133360,6 +133370,22 @@
    {
     "file": "supabase/functions/processar-agendamentos/index.ts",
     "text": "morreram sem liberar a linha. Claim somente o que começa imediatamente;"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
+    "text": "Etapa 209 (QA O5 / IN-18) — o envio de relatório agendado não tinha limite de"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
+    "text": "* Sem novas tentativas: o agendamento deve ser desativado. */"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
+    "text": "regra e não um extra. Grava uma vez por agendamento e dia (dedupe igual ao do"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
+    "text": "lança — falha de aviso não pode derrubar o ciclo do agendador."
    },
    {
     "file": "supabase/functions/processar-ponto/index.ts",
@@ -161146,6 +161172,26 @@
     "value": "24"
    },
    {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
+    "name": "MAX_FALHAS_CONSECUTIVAS",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
+    "name": "BACKOFF_BASE_MS",
+    "value": "5"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
+    "name": "BACKOFF_TETO_MS",
+    "value": "80"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
+    "name": "LOG_LOOKBACK",
+    "value": "50"
+   },
+   {
     "file": "supabase/functions/processar-ponto/index.ts",
     "name": "CHUNK_SIZE",
     "value": "200"
@@ -177709,12 +177755,6 @@
     "kind": "escreve"
    },
    {
-    "file": "supabase/functions/processar-agendamentos/index.ts",
-    "field": "status",
-    "value": "erro",
-    "kind": "escreve"
-   },
-   {
     "file": "supabase/functions/processar-agendamentos/scheduleContract.ts",
     "field": "status",
     "value": "processado",
@@ -177741,8 +177781,38 @@
    {
     "file": "supabase/functions/processar-agendamentos/scheduleContract.ts",
     "field": "status",
+    "value": "erro_permanente",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/scheduleContract.ts",
+    "field": "status",
     "value": "skipped",
     "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
+    "field": "tipo",
+    "value": "relatorio",
+    "kind": "escreve"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
+    "field": "status",
+    "value": "sucesso",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
+    "field": "status",
+    "value": "erro",
+    "kind": "compara"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
+    "field": "role",
+    "value": "admin",
+    "kind": "filtra"
    },
    {
     "file": "supabase/functions/processar-ponto/index.ts",
@@ -202855,6 +202925,26 @@
    {
     "file": "src/components/afastamentos/__tests__/AfastamentoForm.test.tsx",
     "name": "a resposta lenta do colaborador anterior não sobrescreve o histórico do atual"
+   },
+   {
+    "file": "src/components/avaliacao/__tests__/CicloAtivoPanel.test.tsx",
+    "name": "CicloAtivoPanel — trilha honesta (etapa 079)"
+   },
+   {
+    "file": "src/components/avaliacao/__tests__/CicloAtivoPanel.test.tsx",
+    "name": "mantém os cinco marcos da estrutura do processo"
+   },
+   {
+    "file": "src/components/avaliacao/__tests__/CicloAtivoPanel.test.tsx",
+    "name": "não marca nenhuma etapa como concluída (sem check verde)"
+   },
+   {
+    "file": "src/components/avaliacao/__tests__/CicloAtivoPanel.test.tsx",
+    "name": "não marca nenhuma etapa como atual (sem selo "
+   },
+   {
+    "file": "src/components/avaliacao/__tests__/CicloAtivoPanel.test.tsx",
+    "name": "explica na própria trilha que o estado por etapa não existe"
    },
    {
     "file": "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx",
@@ -231641,6 +231731,42 @@
     "name": "cursor futuro, inválido ou atrasado mais de 24h não é despachado"
    },
    {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.test.ts",
+    "name": "backoff dobra a cada falha e para no teto de 80 minutos"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.test.ts",
+    "name": "a quinta falha consecutiva e terminal e nao reagenda"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.test.ts",
+    "name": "falhas antes do teto reagendam com backoff e informam a tentativa"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.test.ts",
+    "name": "contador invalido nao desativa por engano"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.test.ts",
+    "name": "conta falhas ate o ultimo sucesso, sem atravessar para o ciclo anterior"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.test.ts",
+    "name": "sem nenhum sucesso no historico todas as falhas contam"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.test.ts",
+    "name": "erro de leitura devolve zero para nao desativar agendamento do cliente"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.test.ts",
+    "name": "notificacao sem empresa nao tenta nada e devolve zero"
+   },
+   {
+    "file": "supabase/functions/processar-agendamentos/tentativasEntrega.test.ts",
+    "name": "notificacao nunca lanca, mesmo com cliente quebrado"
+   },
+   {
     "file": "supabase/functions/processar-ponto/banco-horas.test.ts",
     "name": "primeira vez com extra cria o crédito"
    },
@@ -231695,6 +231821,18 @@
    {
     "file": "supabase/functions/processar-ponto/fatiamento.test.ts",
     "name": "cabeProximoBloco respeita a fronteira exata"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/fatiamento.test.ts",
+    "name": "diasDoPeriodo conta o período inclusivo"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/fatiamento.test.ts",
+    "name": "diasDoPeriodo recusa dataFim anterior a dataInicio (etapa 206)"
+   },
+   {
+    "file": "supabase/functions/processar-ponto/fatiamento.test.ts",
+    "name": "diasDoPeriodo recusa data que nao resolve"
    },
    {
     "file": "supabase/functions/processar-ponto/jornada-legal.test.ts",
@@ -263348,6 +263486,9 @@
      "aleatoria": [
       "compara:supabase/functions/pix-lote/index.ts"
      ],
+     "relatorio": [
+      "escreve:supabase/functions/processar-agendamentos/tentativasEntrega.ts"
+     ],
      "colaboradores": [
       "compara:supabase/functions/relatorio/index.ts"
      ],
@@ -263556,6 +263697,7 @@
       "compara:src/components/relatorios/RelatoriosAgendadosTab.tsx",
       "compara:src/components/settings/LogsIntegracoesTab.tsx",
       "compara:supabase/functions/enviar-relatorio/deliveryStatus.ts",
+      "compara:supabase/functions/processar-agendamentos/tentativasEntrega.ts",
       "escreve:src/components/admissoes/auditoriaDerivacoes.ts",
       "escreve:src/mocks/admissoesMock.ts",
       "escreve:src/mocks/gestaoMock/dados.ts",
@@ -263942,6 +264084,7 @@
       "compara:supabase/functions/enviar-relatorio/deliveryStatus.ts",
       "compara:supabase/functions/metricas/index.ts",
       "compara:supabase/functions/processar-agendamentos/scheduleContract.ts",
+      "compara:supabase/functions/processar-agendamentos/tentativasEntrega.ts",
       "escreve:src/services/cnabService.ts",
       "escreve:supabase/functions/ingest-ponto-rep/index.ts",
       "escreve:supabase/functions/parse-afdt/index.ts",
@@ -264540,6 +264683,9 @@
       "compara:supabase/functions/processar-agendamentos/scheduleContract.ts",
       "escreve:supabase/functions/processar-agendamentos/index.ts"
      ],
+     "erro_permanente": [
+      "compara:supabase/functions/processar-agendamentos/scheduleContract.ts"
+     ],
      "sem_registro": [
       "compara:supabase/functions/processar-ponto/index.ts",
       "escreve:supabase/functions/processar-ponto/index.ts"
@@ -264889,7 +265035,8 @@
       "escreve:src/components/settings/UserRolesTab.tsx",
       "escreve:supabase/migrations/20261203230000_drop_policy_logs_sistema_user_metadata.sql",
       "filtra:supabase/functions/alertas-dp/index.ts",
-      "filtra:supabase/functions/limpeza/index.ts"
+      "filtra:supabase/functions/limpeza/index.ts",
+      "filtra:supabase/functions/processar-agendamentos/tentativasEntrega.ts"
      ],
      "user": [
       "compara:src/pages/AssistenteIAPage.tsx",
@@ -290871,6 +291018,13 @@
    },
    {
     "kind": "status",
+    "msg": "valor `erro_permanente` para `status` usado no código não existe em nenhum enum do banco/TS",
+    "where": [
+     "compara:supabase/functions/processar-agendamentos/scheduleContract.ts"
+    ]
+   },
+   {
+    "kind": "status",
     "msg": "valor `sem_registro` para `status` usado no código não existe em nenhum enum do banco/TS",
     "where": [
      "compara:supabase/functions/processar-ponto/index.ts",
@@ -314785,6 +314939,19 @@
    "doc": "============================================================================ PONTE ÚNICA CARD ↔ MODAL PARA O HISTÓRICO. • Registro real/`demo-*` → RPC autorizada `listar_historico_feedback`. • Registro da vitrine (`mock-*`) → trilha local, sem rede/Supabase. O card e o modal usam ESTA MESMA query (m …",
    "hooks": [
     "useHistoricoFeedback"
+   ]
+  },
+  "src/components/avaliacao/__tests__/CicloAtivoPanel.test.tsx": {
+   "path": "src/components/avaliacao/__tests__/CicloAtivoPanel.test.tsx",
+   "lines": 58,
+   "is_test": true,
+   "doc": "UI-06 (etapa 079): a trilha do ciclo de avaliação mostrava duas etapas concluídas e \"Feedbacks\" como atual em produção — dado inventado, porque `MOCK_VISUAL_TRILHA` era `true` fixo e `ciclos_avaliacao` não tem campo de fase. A regressão que este teste trava: nenhuma etapa pode afirmar progresso fora …",
+   "tests": [
+    "CicloAtivoPanel — trilha honesta (etapa 079)",
+    "mantém os cinco marcos da estrutura do processo",
+    "não marca nenhuma etapa como concluída (sem check verde)",
+    "não marca nenhuma etapa como atual (sem selo ",
+    "explica na própria trilha que o estado por etapa não existe"
    ]
   },
   "src/components/avaliacao/__tests__/CompetenciasTab.test.tsx": {
@@ -378219,7 +378386,7 @@
   },
   "supabase/functions/processar-agendamentos/index.ts": {
    "path": "supabase/functions/processar-agendamentos/index.ts",
-   "lines": 351,
+   "lines": 390,
    "tables": [
     {
      "table": "log_envio_relatorios",
@@ -378228,8 +378395,17 @@
     {
      "table": "log_envio_relatorios",
      "op": "insert"
+    },
+    {
+     "table": "relatorios_agendados",
+     "op": "update"
     }
    ],
+   "table_cols": {
+    "relatorios_agendados": [
+     "id"
+    ]
+   },
    "rpc": [
     "claim_due_report_schedules",
     "finish_report_schedule_claim",
@@ -378275,11 +378451,6 @@
      "field": "status",
      "value": "erro",
      "kind": "escreve"
-    },
-    {
-     "field": "status",
-     "value": "erro",
-     "kind": "escreve"
     }
    ],
    "rule_comments": [
@@ -378309,7 +378480,7 @@
   },
   "supabase/functions/processar-agendamentos/scheduleContract.ts": {
    "path": "supabase/functions/processar-agendamentos/scheduleContract.ts",
-   "lines": 170,
+   "lines": 174,
    "exports": [
     "type ReportSchedule",
     "type ScheduleResult",
@@ -378361,6 +378532,11 @@
     },
     {
      "field": "status",
+     "value": "erro_permanente",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
      "value": "skipped",
      "kind": "compara"
     }
@@ -378376,6 +378552,119 @@
     "const DUE_WINDOW_MS = 30 * 60 * 1000;",
     "const MAX_CATCH_UP_DELAY_MS = 24 * 60 * 60 * 1000;",
     "target = { ...addDays(target, 1), ...time };"
+   ]
+  },
+  "supabase/functions/processar-agendamentos/tentativasEntrega.test.ts": {
+   "path": "supabase/functions/processar-agendamentos/tentativasEntrega.test.ts",
+   "lines": 125,
+   "is_test": true,
+   "errors": [
+    "sem rede"
+   ],
+   "tests": [
+    "backoff dobra a cada falha e para no teto de 80 minutos",
+    "a quinta falha consecutiva e terminal e nao reagenda",
+    "falhas antes do teto reagendam com backoff e informam a tentativa",
+    "contador invalido nao desativa por engano",
+    "conta falhas ate o ultimo sucesso, sem atravessar para o ciclo anterior",
+    "sem nenhum sucesso no historico todas as falhas contam",
+    "erro de leitura devolve zero para nao desativar agendamento do cliente",
+    "notificacao sem empresa nao tenta nada e devolve zero",
+    "notificacao nunca lanca, mesmo com cliente quebrado"
+   ]
+  },
+  "supabase/functions/processar-agendamentos/tentativasEntrega.ts": {
+   "path": "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
+   "lines": 172,
+   "exports": [
+    "const MAX_FALHAS_CONSECUTIVAS",
+    "const BACKOFF_BASE_MS",
+    "const BACKOFF_TETO_MS",
+    "const LOG_LOOKBACK",
+    "function backoffMs",
+    "interface DecisaoFalha",
+    "function decidirFalha",
+    "function contarFalhasConsecutivas",
+    "interface AlvoDesativacao",
+    "function notificarAgendamentoDesativado"
+   ],
+   "tables": [
+    {
+     "table": "log_envio_relatorios",
+     "op": "select"
+    },
+    {
+     "table": "user_empresas",
+     "op": "select"
+    },
+    {
+     "table": "user_roles",
+     "op": "select"
+    },
+    {
+     "table": "notificacoes",
+     "op": "insert"
+    }
+   ],
+   "table_cols": {
+    "log_envio_relatorios": [
+     "agendamento_id",
+     "status"
+    ],
+    "user_empresas": [
+     "empresa_id",
+     "user_id"
+    ],
+    "user_roles": [
+     "role",
+     "user_id"
+    ]
+   },
+   "params": [
+    {
+     "name": "MAX_FALHAS_CONSECUTIVAS",
+     "value": "5"
+    },
+    {
+     "name": "BACKOFF_BASE_MS",
+     "value": "5"
+    },
+    {
+     "name": "BACKOFF_TETO_MS",
+     "value": "80"
+    },
+    {
+     "name": "LOG_LOOKBACK",
+     "value": "50"
+    }
+   ],
+   "status_values": [
+    {
+     "field": "tipo",
+     "value": "relatorio",
+     "kind": "escreve"
+    },
+    {
+     "field": "status",
+     "value": "sucesso",
+     "kind": "compara"
+    },
+    {
+     "field": "status",
+     "value": "erro",
+     "kind": "compara"
+    },
+    {
+     "field": "role",
+     "value": "admin",
+     "kind": "filtra"
+    }
+   ],
+   "rule_comments": [
+    "Etapa 209 (QA O5 / IN-18) — o envio de relatório agendado não tinha limite de",
+    "* Sem novas tentativas: o agendamento deve ser desativado. */",
+    "regra e não um extra. Grava uma vez por agendamento e dia (dedupe igual ao do",
+    "lança — falha de aviso não pode derrubar o ciclo do agendador."
    ]
   },
   "supabase/functions/processar-ponto/banco-horas.test.ts": {
@@ -378438,7 +378727,7 @@
   },
   "supabase/functions/processar-ponto/fatiamento.test.ts": {
    "path": "supabase/functions/processar-ponto/fatiamento.test.ts",
-   "lines": 39,
+   "lines": 52,
    "is_test": true,
    "tests": [
     "filaDoDia devolve tudo quando não é dia de retomada",
@@ -378448,23 +378737,27 @@
     "diaInicial usa 0 sem retomada",
     "diaInicial resolve o deslocamento dentro do período",
     "diaInicial ignora data fora do período",
-    "cabeProximoBloco respeita a fronteira exata"
+    "cabeProximoBloco respeita a fronteira exata",
+    "diasDoPeriodo conta o período inclusivo",
+    "diasDoPeriodo recusa dataFim anterior a dataInicio (etapa 206)",
+    "diasDoPeriodo recusa data que nao resolve"
    ]
   },
   "supabase/functions/processar-ponto/fatiamento.ts": {
    "path": "supabase/functions/processar-ponto/fatiamento.ts",
-   "lines": 31,
+   "lines": 48,
    "exports": [
     "type FilaDia",
     "function filaDoDia",
     "function diaInicial",
-    "function cabeProximoBloco"
+    "function cabeProximoBloco",
+    "function diasDoPeriodo"
    ],
    "doc": "QA-239 (ER-06): cálculo da fatia do lote de ponto. O laço de `index.ts` processa dia × colaborador e precisa parar em uma fronteira segura para devolver `{ dataRef, cursor }`. Manter isso aqui, puro, permite testar a retomada sem banco."
   },
   "supabase/functions/processar-ponto/index.ts": {
    "path": "supabase/functions/processar-ponto/index.ts",
-   "lines": 680,
+   "lines": 687,
    "tables": [
     {
      "table": "escalas_trabalho",
@@ -386673,10 +386966,42 @@
   }
  },
  "git": {
-  "sha": "9f6332bfbaf8812458419adbadb519812c1ab1d5",
+  "sha": "c15073657408e45d6b45e0fbeaa7216e7848f115",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "c150736",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "test(avaliacao): cobre o painel de ciclo ativo (#1314)",
+    "files": [
+     "src/components/avaliacao/__tests__/CicloAtivoPanel.test.tsx"
+    ]
+   },
+   {
+    "sha": "b27c686",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(processar-ponto): periodo incoerente vira recusa explicita (etapa 206) (#1313)",
+    "files": [
+     "supabase/functions/processar-ponto/fatiamento.test.ts",
+     "supabase/functions/processar-ponto/fatiamento.ts",
+     "supabase/functions/processar-ponto/index.ts"
+    ]
+   },
+   {
+    "sha": "b181c58",
+    "date": "2026-12-09",
+    "author": "adm01-debug",
+    "subject": "fix(agendamentos): relatorio deixa de ser retentado para sempre (etapa 209) (#1311)",
+    "files": [
+     "supabase/functions/processar-agendamentos/index.ts",
+     "supabase/functions/processar-agendamentos/scheduleContract.ts",
+     "supabase/functions/processar-agendamentos/tentativasEntrega.test.ts",
+     "supabase/functions/processar-agendamentos/tentativasEntrega.ts"
+    ]
+   },
    {
     "sha": "9f6332b",
     "date": "2026-12-09",
@@ -386971,36 +387296,6 @@
      "supabase/functions/calcular-folha/index.ts",
      "supabase/functions/calcular-folha/reconciliacao.test.ts"
     ]
-   },
-   {
-    "sha": "aaa37d5",
-    "date": "2026-12-08",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the minor-patch group across 1 directory with 10 updates (#1143)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "98deb1f",
-    "date": "2026-12-08",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps-dev): bump vitest (#1142)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
-   },
-   {
-    "sha": "0f54e6b",
-    "date": "2026-12-08",
-    "author": "dependabot[bot]",
-    "subject": "chore(deps): bump the react-ecosystem group across 1 directory with 2 updates (#1141)",
-    "files": [
-     "package-lock.json",
-     "package.json"
-    ]
    }
   ],
   "hot_files": [
@@ -387009,12 +387304,8 @@
     7
    ],
    [
-    "package-lock.json",
-    3
-   ],
-   [
-    "package.json",
-    3
+    "supabase/functions/processar-agendamentos/index.ts",
+    2
    ],
    [
     "supabase/functions/ingest-ponto-rep/index.ts",
@@ -387035,6 +387326,34 @@
    [
     "src/pages/__tests__/BeneficiosPage.test.tsx",
     2
+   ],
+   [
+    "src/components/avaliacao/__tests__/CicloAtivoPanel.test.tsx",
+    1
+   ],
+   [
+    "supabase/functions/processar-ponto/fatiamento.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/processar-ponto/fatiamento.ts",
+    1
+   ],
+   [
+    "supabase/functions/processar-ponto/index.ts",
+    1
+   ],
+   [
+    "supabase/functions/processar-agendamentos/scheduleContract.ts",
+    1
+   ],
+   [
+    "supabase/functions/processar-agendamentos/tentativasEntrega.test.ts",
+    1
+   ],
+   [
+    "supabase/functions/processar-agendamentos/tentativasEntrega.ts",
+    1
    ],
    [
     "src/components/integracoes/ConfigPanels.tsx",
@@ -387058,30 +387377,6 @@
    ],
    [
     "supabase/functions/sincronizar-bitrix/index.ts",
-    1
-   ],
-   [
-    "src/services/folha/__tests__/calculoLoteService.test.ts",
-    1
-   ],
-   [
-    "src/services/folha/calculoLoteService.ts",
-    1
-   ],
-   [
-    "src/utils/__tests__/folhaCalc.test.ts",
-    1
-   ],
-   [
-    "src/utils/folhaCalc.ts",
-    1
-   ],
-   [
-    "supabase/functions/gerar-holerite/index.ts",
-    1
-   ],
-   [
-    "src/services/pontoOfflineService.ts",
     1
    ]
   ]

@@ -22,8 +22,8 @@
    "src/lib (26)"
   ],
   "testes": [
-   "co-localizado (__tests__) (908)",
-   "co-localizado (*.test) (131)",
+   "co-localizado (__tests__) (909)",
+   "co-localizado (*.test) (132)",
    "e2e/ (37)"
   ],
   "edge_functions": "supabase/functions",
@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "test(avaliacao): cobre o painel de ciclo ativo (#1314)",
+   "fix(processar-ponto): periodo incoerente vira recusa explicita (etapa 206) (#1313)",
+   "fix(agendamentos): relatorio deixa de ser retentado para sempre (etapa 209) (#1311)",
    "refactor(ingest-ponto-rep): usa o paginar canonico de _shared (#1310)",
-   "fix(bitrix): sincronização exige empresa e nunca sincroniza tenant alheio (etapa 213) (#1309)",
-   "chore(docs): etapa 029 marcada com a evidência de produção (resgate #1231) (#1308)",
-   "fix(folha): motores respeitam os flags de incidência da rubrica (etapas 129-131) (#1307)",
-   "fix(ingest-ponto-rep): vincula em catálogo paginado (etapa 243) (#1306)"
+   "fix(bitrix): sincronização exige empresa e nunca sincroniza tenant alheio (etapa 213) (#1309)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",

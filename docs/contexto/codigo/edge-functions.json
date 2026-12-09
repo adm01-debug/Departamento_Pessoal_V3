@@ -2429,8 +2429,8 @@
   {
    "nome": "processar-agendamentos",
    "entrada": "supabase/functions/processar-agendamentos/index.ts",
-   "arquivos": 5,
-   "linhas": 1002,
+   "arquivos": 6,
+   "linhas": 1217,
    "verify_jwt": true,
    "metodos": [
     "POST"
@@ -2438,7 +2438,11 @@
    "tabelas": [
     "fila_notificacoes",
     "log_envio_relatorios",
-    "push_subscriptions"
+    "notificacoes",
+    "push_subscriptions",
+    "relatorios_agendados",
+    "user_empresas",
+    "user_roles"
    ],
    "rpcs": [
     "alertar_coletores_ponto_parados",
@@ -2474,13 +2478,13 @@
    "chamada_por_edges": [],
    "chamada_por_sql_ou_cron": false,
    "orfa": false,
-   "testes": 3
+   "testes": 4
   },
   {
    "nome": "processar-ponto",
    "entrada": "supabase/functions/processar-ponto/index.ts",
    "arquivos": 5,
-   "linhas": 958,
+   "linhas": 982,
    "verify_jwt": true,
    "metodos": [
     "OPTIONS",

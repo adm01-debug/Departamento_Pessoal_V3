@@ -2,11 +2,26 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "9f6332bfbaf8812458419adbadb519812c1ab1d5",
+  "commit": "c15073657408e45d6b45e0fbeaa7216e7848f115",
   "branch": "main",
-  "data_commit": "2026-12-09T14:46:37-03:00",
+  "data_commit": "2026-12-09T14:55:34-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "c150736",
+    "data": "2026-12-09",
+    "assunto": "test(avaliacao): cobre o painel de ciclo ativo (#1314)"
+   },
+   {
+    "sha": "b27c686",
+    "data": "2026-12-09",
+    "assunto": "fix(processar-ponto): periodo incoerente vira recusa explicita (etapa 206) (#1313)"
+   },
+   {
+    "sha": "b181c58",
+    "data": "2026-12-09",
+    "assunto": "fix(agendamentos): relatorio deixa de ser retentado para sempre (etapa 209) (#1311)"
+   },
    {
     "sha": "9f6332b",
     "data": "2026-12-09",
@@ -116,24 +131,9 @@
     "sha": "c2057b1",
     "data": "2026-12-08",
     "assunto": "feat(beneficios): interruptor de ativo e exclusao restrita na propria tela (etapa 170) (#1204)"
-   },
-   {
-    "sha": "b389a10",
-    "data": "2026-12-08",
-    "assunto": "fix(edge): corrige colunas inexistentes que derrubavam 9 funcoes em producao (#1200)"
-   },
-   {
-    "sha": "9306de8",
-    "data": "2026-12-08",
-    "assunto": "fix(bridge): cataloga as relacoes novas que o front ja usa e fecha o gate (#1198)"
-   },
-   {
-    "sha": "1c4a879",
-    "data": "2026-12-08",
-    "assunto": "feat(ponto): liga o ranking de assiduidade da equipe com dado real (#1196)"
    }
   ],
-  "arquivos_mudados_7d": 1474,
+  "arquivos_mudados_7d": 1478,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
@@ -157,7 +157,7 @@
    },
    {
     "pasta": "src/components/avaliacao",
-    "mudancas": 111
+    "mudancas": 112
    },
    {
     "pasta": "src/components/ponto",
@@ -294,8 +294,8 @@
     "mudancas": 7
    },
    {
-    "arquivo": ".env.example",
-    "mudancas": 6
+    "arquivo": "supabase/functions/processar-ponto/index.ts",
+    "mudancas": 7
    }
   ],
   "autores_30d": [
@@ -314,9 +314,9 @@
   ]
  },
  "contagens": {
-  "arquivos_total": 5038,
-  "arquivos_codigo": 2896,
-  "linhas_codigo": 559530,
+  "arquivos_total": 5041,
+  "arquivos_codigo": 2899,
+  "linhas_codigo": 559965,
   "rotas": 118,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -328,7 +328,7 @@
   "tabelas": 441,
   "migrations": 1381,
   "cron_jobs": 43,
-  "testes": 1105,
+  "testes": 1107,
   "workflows": 21,
   "scripts": 298,
   "docs_md": 444
@@ -1291,8 +1291,8 @@
    "linhas": 2739
   },
   "src/components": {
-   "arquivos": 1300,
-   "linhas": 251113
+   "arquivos": 1301,
+   "linhas": 251171
   },
   "src/constants": {
    "arquivos": 7,
@@ -1371,8 +1371,8 @@
    "linhas": 9
   },
   "supabase/functions": {
-   "arquivos": 301,
-   "linhas": 37523
+   "arquivos": 303,
+   "linhas": 37900
   },
   "supabase/tests": {
    "arquivos": 3,

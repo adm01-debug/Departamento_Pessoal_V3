@@ -10422,7 +10422,8 @@
    "supabase/functions/processar-agendamentos/coletoresParados.ts",
    "supabase/functions/processar-agendamentos/filaNotificacoes.ts",
    "supabase/functions/processar-agendamentos/folhaAutomatica.ts",
-   "supabase/functions/processar-agendamentos/scheduleContract.ts"
+   "supabase/functions/processar-agendamentos/scheduleContract.ts",
+   "supabase/functions/processar-agendamentos/tentativasEntrega.ts"
   ],
   "supabase/functions/processar-ponto-offline/index.ts": [
    "supabase/functions/_shared/contract.ts",

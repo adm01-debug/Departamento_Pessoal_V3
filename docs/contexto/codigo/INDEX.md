@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `9f6332bfbaf8812458419adbadb519812c1ab1d5` (2026-12-09T14:46:37-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `c15073657408e45d6b45e0fbeaa7216e7848f115` (2026-12-09T14:55:34-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -14,7 +14,7 @@ Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR
 Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua tarefa; não carregue tudo.
 
 ## Stack
-- linguagens: TypeScript (2589), SQL (1458), Markdown (444), JavaScript (300), JSON (64), Shell (62), YAML (56), Python (8)
+- linguagens: TypeScript (2592), SQL (1458), Markdown (444), JavaScript (300), JSON (64), Shell (62), YAML (56), Python (8)
 - linguagem_principal: TypeScript
 - framework: React
 - backend_http: n/d
@@ -34,9 +34,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 ## Números
 | item | qtd |
 |---|---|
-| arquivos_total | 5038 |
-| arquivos_codigo | 2896 |
-| linhas_codigo | 559530 |
+| arquivos_total | 5041 |
+| arquivos_codigo | 2899 |
+| linhas_codigo | 559965 |
 | rotas | 118 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -48,7 +48,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 | tabelas | 441 |
 | migrations | 1381 |
 | cron_jobs | 43 |
-| testes | 1105 |
+| testes | 1107 |
 | workflows | 21 |
 | scripts | 298 |
 | docs_md | 444 |
@@ -58,7 +58,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - componentes: src/components (636), src/pages (113), src/contexts (3)
 - hooks: src/hooks (119), src/components (13), src/contexts (4)
 - servicos_logica: src/services (113), src/utils (48), src/lib (26)
-- testes: co-localizado (__tests__) (908), co-localizado (*.test) (131), e2e/ (37)
+- testes: co-localizado (__tests__) (909), co-localizado (*.test) (132), e2e/ (37)
 - edge_functions: supabase/functions
 - migrations: supabase/migrations
 - scripts: scripts/simulacao (13), scripts/training-images-local (13), scripts/autofix (10)
@@ -323,7 +323,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - `parse-afdt` — tabelas: afdt_importacoes, afdt_registros_raw; chamada por 1 arquivo(s) do front
 - `pix-lote` — tabelas: auditoria, pix_itens, pix_lotes; chamada por 1 arquivo(s) do front
 - `process-document-ocr` — tabelas: -; chamada por 0 arquivo(s) do front — **ÓRFÃ**
-- `processar-agendamentos` — tabelas: fila_notificacoes, log_envio_relatorios, push_subscriptions; chamada por 1 arquivo(s) do front
+- `processar-agendamentos` — tabelas: fila_notificacoes, log_envio_relatorios, notificacoes, push_subscriptions, relatorios_agendados, user_empresas, user_roles; chamada por 1 arquivo(s) do front
 - `processar-ponto` — tabelas: banco_horas, banco_horas_config, batidas_ponto, colaboradores, configuracoes_ponto, escalas_trabalho, feriados, jornadas, jornadas_horarios, registros_ponto; chamada por 1 arquivo(s) do front
 - `processar-ponto-offline` — tabelas: batidas_ponto, colaboradores, user_empresas; chamada por 1 arquivo(s) do front
 - `rateLimit` — tabelas: -; chamada por 1 arquivo(s) do front
@@ -414,8 +414,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35076 nós · 79331 arestas · 3270 comunidades · grafo do commit `9f6332bf`
-- comunidades maiores: lucide-react (497), 20260831_corrected_public.sql (492), @tanstack/react-query (491), react (490), vitest (490), canonical_schema.sql (480), cn (407), ref_node_fs (371), App.tsx (369), useEmpresas (344), contract.ts (276), ref_node_path (228)
+- 35097 nós · 79371 arestas · 3226 comunidades · grafo do commit `c1507365`
+- comunidades maiores: lucide-react (573), button.tsx (542), safeErrorMessage (527), ref_node_fs (496), 20260831_corrected_public.sql (492), canonical_schema.sql (480), vitest (414), @tanstack/react-query (313), contract.ts (301), entradaCard (207), TabelaCandidatos.tsx (204), App.tsx (200)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), entradaCard() (src/components/ui/entrada-cards.tsx), useAuth() (src/contexts/AuthContext.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), formatDateLocalISO() (src/utils/dateLocal.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -689,6 +689,9 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-09 `c150736` test(avaliacao): cobre o painel de ciclo ativo (#1314)
+- 2026-12-09 `b27c686` fix(processar-ponto): periodo incoerente vira recusa explicita (etapa 206) (#1313)
+- 2026-12-09 `b181c58` fix(agendamentos): relatorio deixa de ser retentado para sempre (etapa 209) (#1311)
 - 2026-12-09 `9f6332b` refactor(ingest-ponto-rep): usa o paginar canonico de _shared (#1310)
 - 2026-12-09 `52b6352` fix(bitrix): sincronização exige empresa e nunca sincroniza tenant alheio (etapa 213) (#1309)
 - 2026-12-09 `0da7527` chore(docs): etapa 029 marcada com a evidência de produção (resgate #1231) (#1308)
@@ -701,9 +704,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `626bbe5` docs(env): documenta os nomes das variaveis de servidor das Edge Functions (etapa 210) (#1261)
 - 2026-12-09 `0762511` feat(ponto): liga o alerta de coletor parado no agendador (etapa 095) (#1257)
 - 2026-12-09 `4ec5305` fix(ponto): trava de concorrência na aprovação de ajuste (etapa 156) (#1252)
-- 2026-12-09 `34cc176` fix(despesas): so despesa aprovada pode ser marcada como paga (etapa 157) (#1253)
-- 2026-12-09 `2793a9f` docs(qa): progresso reflete as etapas ja concluidas na main (030, 031, 048, 247, 274, 313) (#1254)
-- 2026-12-09 `e73610a` fix(beneficios): inativar com adesoes volta a avisar quantos colaboradores recebem (#1250)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

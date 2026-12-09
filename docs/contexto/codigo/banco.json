@@ -40995,7 +40995,8 @@
     "alertas-dp",
     "alertas-preditivos",
     "distribuir-holerites",
-    "notificacao"
+    "notificacao",
+    "processar-agendamentos"
    ],
    "triggers": [],
    "sem_rls": false,
@@ -53240,7 +53241,8 @@
    },
    "usada_no_front": 2,
    "usada_em_edges": [
-    "enviar-relatorio"
+    "enviar-relatorio",
+    "processar-agendamentos"
    ],
    "triggers": [
     "tr_enforce_report_schedule_authorship",
@@ -62117,6 +62119,7 @@
    "usada_em_edges": [
     "alertas-dp",
     "notificacao",
+    "processar-agendamentos",
     "processar-ponto-offline",
     "training-image-generate"
    ],
@@ -62345,6 +62348,7 @@
     "admin-usuarios",
     "alertas-dp",
     "limpeza",
+    "processar-agendamentos",
     "training-image-generate"
    ],
    "triggers": [],
