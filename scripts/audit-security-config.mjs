@@ -60,6 +60,15 @@ for (const raw of toml.split(/\r?\n/)) {
 // O despachante exige x-cron-secret (PROMO_EVENTOS_CRON_SECRET); a API exige HMAC de
 // x-timestamp + corpo (DP_COLABORADORES_API_SECRETS). Ambas fail-closed sem o segredo.
 JWT_PUBLIC_ALLOWLIST.add('eventos-despachante').add('colaboradores-api');
+// webpush-key: devolve SÓ a metade pública do par VAPID — `{ publicKey }` lido de
+// VAPID_PUBLIC_KEY. A privada (VAPID_PRIVATE_KEY) fica como secret das Edge Functions e
+// não aparece na resposta. Sem JWT porque pushManager.subscribe() roda antes de a sessão
+// persistir: exigir token tornaria a inscrição impossível no primeiro acesso. A função
+// aceita somente GET, passa por enforceOrigin() e responde 503 fail-closed se o par não
+// estiver configurado. Existe para que rotacionar a chave seja trocar um secret em vez de
+// rebuildar o front, que hoje embute VITE_VAPID_PUBLIC_KEY no bundle — ou seja, o valor
+// servido aqui já é público por construção em qualquer app Web Push.
+JWT_PUBLIC_ALLOWLIST.add('webpush-key');
 for (const [, fn, val] of fnBlocks) {
   if (val === 'false' && !JWT_PUBLIC_ALLOWLIST.has(fn)) {
     fail(`função '${fn}' com verify_jwt=false fora da allowlist ${[...JWT_PUBLIC_ALLOWLIST].join(', ')}`);
