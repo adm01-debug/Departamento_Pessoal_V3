@@ -11,6 +11,7 @@ import { z } from 'https://deno.land/x/zod@v3.23.8/mod.ts';
 import { corsHeaders, createErrorResponse, createValidationErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { requireRh } from '../_shared/authz.ts';
+import { requireAal2 } from '../_shared/aal2.ts';
 import { mustWrite } from '../_shared/db-write.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { ehViolacaoDeUnicidade } from '../_shared/duplicidade.ts';
@@ -70,6 +71,12 @@ Deno.serve(async (req) => {
       return createErrorResponse('Não autenticado', 401, 'UNAUTHORIZED');
     }
     const userId = claims.user.id;
+
+    // Etapa 212: transmissão ao FGTS Digital é função fiscal sensível —
+    // exige o mesmo step-up AAL2 de calcular-folha/cnab-remessa, antes do
+    // rate limit e da autorização, para não gastar claim em requisição recusada.
+    const aal = requireAal2(req);
+    if (!aal.ok) return aal.response!;
 
     const { body: _pb, errorResponse: _pe } = await parseJsonBody(req);
     if (_pe) return _pe;
