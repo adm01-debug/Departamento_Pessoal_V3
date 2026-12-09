@@ -6,6 +6,7 @@ import { captureException } from '../_shared/sentry.ts';
 import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { separarTimestampDataHora } from '../_shared/timestamp.ts';
 import { classificarConflitoInsert } from './conflitoBatida.ts';
+import { schemaBatidaOffline } from './schemaBatida.ts';
 import {
   classificarTimestampOffline,
   arredondarAtrasoHoras,
@@ -213,6 +214,15 @@ serve(async (req: Request): Promise<Response> => {
       // Recusas definitivas por janela temporal: fora de `details` para o app
       // tirar o item da fila em vez de reenfileirar para sempre (achado CEN-21).
       rejected_fora_da_janela: Array<{ id?: string; error: string; code: string }>;
+      // QA 204: payload que não passa no schema é recusa definitiva — fica fora
+      // de `details` para o app tirar o item da fila em vez de reenviar para sempre.
+      rejected_invalid_payload: Array<{
+        id?: string;
+        error: string;
+        code: string;
+        status: number;
+        campo: string;
+      }>;
       marcadas_para_conferencia: Array<{ id?: string; atraso_horas: number }>;
       // Etapa 146 do QA: a batida já existia (dedupe prévio ou corrida entre
       // dois aparelhos sincronizando a mesma fila). Fica fora de `details`
@@ -226,6 +236,7 @@ serve(async (req: Request): Promise<Response> => {
       details: [],
       rejected_usa_relogio: [],
       rejected_fora_da_janela: [],
+      rejected_invalid_payload: [],
       marcadas_para_conferencia: [],
       duplicadas: [],
     };
@@ -235,14 +246,25 @@ serve(async (req: Request): Promise<Response> => {
 
     for (const reg of registros) {
       try {
-        if (
-          !reg?.empresa_id || !reg?.colaborador_id || !reg?.timestamp ||
-          !reg?.tipo || !reg?.dispositivoId
-        ) {
-          throw new Error(
-            "Campos obrigatórios ausentes (empresa_id, colaborador_id, timestamp, tipo, dispositivoId)",
-          );
+        // QA 204: validação do item inteiro. Campo presente com valor errado
+        // antes passava e quebrava adiante (TypeError no fatiamento do
+        // timestamp), voltando como "Falha ao processar registro" em `details`
+        // — o app reenviava a batida para sempre.
+        const parsed = schemaBatidaOffline.safeParse(reg);
+        if (!parsed.success) {
+          const issue = parsed.error.issues[0];
+          const campo = issue.path.join('.') || '(corpo)';
+          results.error_count++;
+          results.rejected_invalid_payload.push({
+            id: reg?.id,
+            error: `Batida com payload inválido em "${campo}": ${issue.message}`,
+            code: 'PAYLOAD_INVALIDO',
+            status: 422,
+            campo,
+          });
+          continue;
         }
+
         const expected = await computeExpectedHash({
           colaborador_id: reg.colaborador_id,
           empresa_id: reg.empresa_id,
@@ -270,11 +292,12 @@ serve(async (req: Request): Promise<Response> => {
         const { data: timestampDate, hora: timestampTime, erro: erroTimestamp } = separarTimestampDataHora(reg.timestamp);
         if (erroTimestamp || !timestampDate || !timestampTime) {
           results.error_count++;
-          results.rejected_invalid_hash++;
-          results.details.push({
+          results.rejected_invalid_payload.push({
             id: reg.id,
             error: erroTimestamp ?? 'Timestamp inválido',
-            code: 'INVALID_TIMESTAMP',
+            code: 'PAYLOAD_INVALIDO',
+            status: 422,
+            campo: 'timestamp',
           });
           continue;
         }
