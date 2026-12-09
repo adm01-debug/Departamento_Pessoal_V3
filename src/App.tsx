@@ -282,10 +282,34 @@ export default function App() {
         <Route path="beneficios/novo" element={<LazyPage Component={BeneficioFormPage} />} />
         <Route path="beneficios/:id/editar" element={<LazyPage Component={BeneficioFormPage} />} />
 
-        {/* Folha e Financeiro */}
-        <Route path="folha" element={<LazyPage Component={FolhaPage} />} />
-        <Route path="folha/calcular" element={<LazyPage Component={FolhaPagamentoPage} />} />
-        <Route path="folha/compliance" element={<LazyPage Component={FolhaCompliancePage} />} />
+        {/* Folha e Financeiro — protegidas pela matriz, não só pelo papel `admin`:
+            a matriz concede `folha.read` a admin/gestor/rh/user, então o
+            `AdminRoute` esconderia a folha de quem tem a permissão. `folha.create`
+            (cálculo grava folha) é exclusiva do admin. */}
+        <Route
+          path="folha"
+          element={
+            <PermissionRoute permission="folha.read">
+              <LazyPage Component={FolhaPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="folha/calcular"
+          element={
+            <PermissionRoute permission="folha.create">
+              <LazyPage Component={FolhaPagamentoPage} />
+            </PermissionRoute>
+          }
+        />
+        <Route
+          path="folha/compliance"
+          element={
+            <PermissionRoute permission="folha.create">
+              <LazyPage Component={FolhaCompliancePage} />
+            </PermissionRoute>
+          }
+        />
         <Route path="rubricas" element={<LazyPage Component={RubricasPage} />} />
         <Route path="provisoes" element={<LazyPage Component={ProvisoesPage} />} />
         <Route path="passivo-trabalhista" element={<LazyPage Component={PassivoTrabalhistaPage} />} />
