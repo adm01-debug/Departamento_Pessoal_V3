@@ -473,7 +473,6 @@ jobs:
                       20261203280000_admissao_tokens_hash_uso_unico.sql \
                       20261203290000_whatsapp_config_api_key_cifrada.sql \
                       20261201143000_ferias_status_ciclo_de_vida_coerente.sql \
-                      20261128120000_ferias_status_ciclo_de_vida.sql \
                       20261128130000_ponto_compliance_usa_config.sql \
                       20261128140000_folha_automatica_parametros.sql \
                       20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql \
@@ -484,7 +483,44 @@ jobs:
                       20261124090000_pagar_desligamento_etapa_concluido.sql \
                       20261204090000_admin_remove_user_role.sql \
                       20261205090000_pdi_progresso.sql \
-                      20261205091000_medida_ciencia_ip_do_gateway.sql
+                      20261205091000_medida_ciencia_ip_do_gateway.sql \
+                      20261205092000_audit_log_acao_envio_ia.sql \
+                      20261129140000_fecha_escalada_role_display_lockout.sql \
+                      20261203100000_adiantamento_status_cancelado.sql \
+                      20261204100000_cron_desduplicacao.sql \
+                      20261204101000_empresa_id_backfill.sql \
+                      20261204102000_guias_unique_competencia.sql \
+                      20261206230000_banco_horas_config_empresa_unica.sql \
+                      20261207120000_calendario_dias_e_horas_uteis.sql
+          # 09/12/2026: as 7 linhas acima fecham o lote. Medido no canonico
+          # (max(version) em supabase_migrations.schema_migrations =
+          # 20261126163000, 1.146 registros): o repo tem 43 migrations depois
+          # desse ponto e a lista cobria 36. As 7 que faltavam nunca estiveram
+          # em lote nenhum, entao um apply bem-sucedido ainda deixaria o ledger
+          # mentindo e o check "Integridade do banco canonico (live)" vermelho
+          # em toda PR. Conferida uma por uma:
+          #  - 20261129140000: DROP das 3 policies baseadas em role_display com
+          #    bloco DO fail-closed (exige as 3 vivas antes, 0 depois), trigger
+          #    que congela coluna privilegiada de profiles e REVOKE das 3
+          #    funcoes de login. Nao e idempotente de proposito: numa segunda
+          #    execucao o RAISE EXCEPTION aborta sem efeito.
+          #  - 20261203100000: DROP CONSTRAINT IF EXISTS + CHECK novo com
+          #    'cancelado' nos status do adiantamento. Idempotente.
+          #  - 20261204100000: agenda o cron de desduplicacao. Idempotente.
+          #  - 20261204101000: cria qa148_backfill_log (REVOKE + RLS na mesma
+          #    migration) e faz o backfill de empresa_id dos afastamentos,
+          #    registrando linha a linha. Reexecucao e no-op.
+          #  - 20261204102000: 2 CREATE UNIQUE INDEX IF NOT EXISTS por
+          #    competencia (guias FGTS e DCTFWeb). Idempotente.
+          #  - 20261206230000: deduplica banco_horas_config mantendo a linha
+          #    mais recente por empresa (empresa nula fica fora) e cria a
+          #    UNIQUE que o upsert onConflict=empresa_id exige; sem ela a tela
+          #    de banco de horas falha ao salvar.
+          #  - 20261207120000: RB-005/DEC-02 - as 4 funcoes de calendario
+          #    (feriados, dia util, somar horas uteis, horas uteis entre) com
+          #    REVOKE de anon e GRANT para authenticated/service_role. E a
+          #    fonte unica de feriados e horas uteis que o Champions le na
+          #    cadencia; sem ela o Champions cai em seg-sex 08-18 sem feriado.
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then

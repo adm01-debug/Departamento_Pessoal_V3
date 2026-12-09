@@ -64,10 +64,17 @@ BEGIN
   -- current_user = 'service_role' é a identidade com que a edge auth-gov-br
   -- grava (createClient com SUPABASE_SERVICE_ROLE_KEY); authenticated nunca
   -- passa por aqui gravando essas colunas.
+  --
+  -- SECURITY INVOKER é obrigatório: com SECURITY DEFINER o `current_user`
+  -- dentro do trigger vira o DONO da função (postgres), então o guard
+  -- `current_user <> 'service_role'` seria sempre verdadeiro e congelaria as
+  -- colunas até para service_role -- a vinculação gov.br (auth-gov-br) e
+  -- qualquer atribuição de cargo pelo backend passariam a não gravar nada,
+  -- com UPDATE retornando sucesso. Provado em postgres:17-alpine.
   CREATE OR REPLACE FUNCTION public.profiles_congela_colunas_privilegiadas()
   RETURNS trigger
   LANGUAGE plpgsql
-  SECURITY DEFINER
+  SECURITY INVOKER
   SET search_path = public
   AS $fn$
   BEGIN
@@ -109,9 +116,19 @@ BEGIN
     RAISE EXCEPTION 'authenticated já não tem EXECUTE em nenhuma das 3 RPCs de lockout -- suposição sobre o estado vivo está errada, confirmar antes de reaplicar.';
   END IF;
 
-  REVOKE EXECUTE ON FUNCTION public.record_failed_login() FROM authenticated;
-  REVOKE EXECUTE ON FUNCTION public.record_failed_login(text, text) FROM authenticated;
-  REVOKE EXECUTE ON FUNCTION public.check_login_lock(text, text) FROM authenticated;
+  -- FROM PUBLIC primeiro: EXECUTE implícito de PUBLIC em função nova não é
+  -- removido por REVOKE FROM authenticated (authenticated continua herdando),
+  -- e o guard abaixo abortaria o lote inteiro em banco onde o ACL não tenha
+  -- sido fechado por migration anterior. Provado em postgres:17-alpine.
+  REVOKE EXECUTE ON FUNCTION public.record_failed_login() FROM PUBLIC, authenticated;
+  REVOKE EXECUTE ON FUNCTION public.record_failed_login(text, text) FROM PUBLIC, authenticated;
+  REVOKE EXECUTE ON FUNCTION public.check_login_lock(text, text) FROM PUBLIC, authenticated;
+  -- service_role readquire explicitamente: em banco onde o EXECUTE vinha só do
+  -- grant implícito de PUBLIC, o REVOKE acima o tiraria também e o backend
+  -- (auth-gov-br, hooks de login) perderia as RPCs de lockout.
+  GRANT EXECUTE ON FUNCTION public.record_failed_login() TO service_role;
+  GRANT EXECUTE ON FUNCTION public.record_failed_login(text, text) TO service_role;
+  GRANT EXECUTE ON FUNCTION public.check_login_lock(text, text) TO service_role;
 
   IF has_function_privilege('authenticated', 'public.record_failed_login()'::regprocedure, 'EXECUTE')
      OR has_function_privilege('authenticated', 'public.record_failed_login(text, text)'::regprocedure, 'EXECUTE')
