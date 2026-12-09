@@ -1850,6 +1850,22 @@
       "reason": "Teste node --test do gate de sidecar (etapa 288). O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-deploy-token-pat-test",
+      "kind": "legacy",
+      "files": ["scripts/tests/deploy-token-pat.test.sh"],
+      "manual": ["bash", "scripts/tests/deploy-token-pat.test.sh"],
+      "triggers": ["manual"],
+      "reason": "Teste do contrato de PAT no deploy de Edge Functions (W98, npm run test:deploy-pat). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-healthcheck-bridge-cors-test",
+      "kind": "legacy",
+      "files": ["scripts/tests/healthcheck-bridge-cors.test.mjs"],
+      "manual": ["node", "--test", "scripts/tests/healthcheck-bridge-cors.test.mjs"],
+      "triggers": ["manual"],
+      "reason": "Teste do canário de preflight da bridge com o Origin do app (W97). O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-audit-rls-tenant-open-test",
       "kind": "legacy",
       "files": ["scripts/tests/audit-rls-tenant-open.test.mjs"],
