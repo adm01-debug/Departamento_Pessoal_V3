@@ -136,6 +136,23 @@ WHERE u.source_table = 'audit_log'
 CREATE INDEX IF NOT EXISTS idx_audit_unified_tenant_entity_occurred
   ON public.audit_log_unified (empresa_id, entity, occurred_at DESC);
 
+-- Replay em banco virgem: a versão anterior de registrar_auditoria tem a MESMA
+-- lista de argumentos e RETURNS void, e CREATE OR REPLACE não troca o tipo de
+-- retorno ("cannot change return type of existing function"). O DROP é
+-- condicionado ao retorno divergente de propósito: no canônico, onde já é uuid,
+-- nada é dropado — um DROP solto lá perderia o GRANT EXECUTE a dp_mcp_role, que
+-- nenhuma migration do repositório recria.
+DO $drop_ra$
+BEGIN
+  IF to_regprocedure('public.registrar_auditoria(text,text,text,jsonb,jsonb,uuid)') IS NOT NULL
+     AND pg_get_function_result(
+           'public.registrar_auditoria(text,text,text,jsonb,jsonb,uuid)'::regprocedure
+         ) <> 'uuid' THEN
+    DROP FUNCTION public.registrar_auditoria(text, text, text, jsonb, jsonb, uuid);
+  END IF;
+END
+$drop_ra$;
+
 -- Canonical application audit writer. Authorship is always server-derived;
 -- callers cannot forge user_id/e-mail/time. Non-admin users must provide (or
 -- embed in one of the snapshots) a company they actually belong to.

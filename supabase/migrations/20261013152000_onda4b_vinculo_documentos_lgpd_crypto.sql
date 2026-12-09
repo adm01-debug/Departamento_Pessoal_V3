@@ -600,6 +600,26 @@ BEGIN
   END IF;
 END $$;
 
+-- Replay em banco virgem: a versão anterior desta view ainda expõe as 4 colunas
+-- *_encrypted, e CREATE OR REPLACE VIEW não remove coluna ("cannot drop columns
+-- from view"). O DROP é condicionado à presença da coluna extra de propósito: no
+-- canônico, onde a view já tem as 16 colunas finais, nada é dropado — um DROP
+-- solto lá perderia o `security_invoker = true` posto por 20261114000800. Sem
+-- CASCADE: se um dependente aparecer, que falhe alto em vez de sumir calado.
+DO $drop_cbd$
+BEGIN
+  IF to_regclass('public.contas_bancarias_decrypted') IS NOT NULL
+     AND EXISTS (
+       SELECT 1 FROM pg_catalog.pg_attribute
+        WHERE attrelid = 'public.contas_bancarias_decrypted'::regclass
+          AND attname = 'agencia_encrypted'
+          AND attnum > 0 AND NOT attisdropped
+     ) THEN
+    DROP VIEW public.contas_bancarias_decrypted;
+  END IF;
+END
+$drop_cbd$;
+
 CREATE OR REPLACE VIEW public.contas_bancarias_decrypted AS
 SELECT
   id, colaborador_id, empresa_id,

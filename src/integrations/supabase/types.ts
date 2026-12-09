@@ -1290,6 +1290,39 @@ export type Database = {
         }
         Relationships: []
       }
+      auditoria_acesso_bancario: {
+        Row: {
+          action: string
+          campos: string[] | null
+          created_at: string | null
+          id: string
+          ip_address: string | null
+          record_id: string | null
+          table_name: string
+          user_id: string | null
+        }
+        Insert: {
+          action: string
+          campos?: string[] | null
+          created_at?: string | null
+          id?: string
+          ip_address?: string | null
+          record_id?: string | null
+          table_name: string
+          user_id?: string | null
+        }
+        Update: {
+          action?: string
+          campos?: string[] | null
+          created_at?: string | null
+          id?: string
+          ip_address?: string | null
+          record_id?: string | null
+          table_name?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       auditoria_contratual: {
         Row: {
           alterado_por: string | null
@@ -7501,6 +7534,255 @@ export type Database = {
           },
         ]
       }
+      dp_audit_config: {
+        Row: {
+          audit_ddl: boolean
+          audit_reads: boolean
+          audit_writes: boolean
+          configured_at: string
+          configured_by: string
+          enabled: boolean
+          id: string
+          notes: string | null
+          table_name: string
+        }
+        Insert: {
+          audit_ddl?: boolean
+          audit_reads?: boolean
+          audit_writes?: boolean
+          configured_at?: string
+          configured_by?: string
+          enabled?: boolean
+          id?: string
+          notes?: string | null
+          table_name: string
+        }
+        Update: {
+          audit_ddl?: boolean
+          audit_reads?: boolean
+          audit_writes?: boolean
+          configured_at?: string
+          configured_by?: string
+          enabled?: boolean
+          id?: string
+          notes?: string | null
+          table_name?: string
+        }
+        Relationships: []
+      }
+      dp_audit_log: {
+        Row: {
+          actor_role: string | null
+          actor_user_id: string | null
+          created_at: string
+          event: string
+          event_type: string
+          id: string
+          ip_address: unknown
+          payload: Json | null
+          request_id: string | null
+          session_id: string | null
+        }
+        Insert: {
+          actor_role?: string | null
+          actor_user_id?: string | null
+          created_at?: string
+          event: string
+          event_type?: string
+          id?: string
+          ip_address?: unknown
+          payload?: Json | null
+          request_id?: string | null
+          session_id?: string | null
+        }
+        Update: {
+          actor_role?: string | null
+          actor_user_id?: string | null
+          created_at?: string
+          event?: string
+          event_type?: string
+          id?: string
+          ip_address?: unknown
+          payload?: Json | null
+          request_id?: string | null
+          session_id?: string | null
+        }
+        Relationships: []
+      }
+      dp_backup_runbook: {
+        Row: {
+          created_at: string
+          id: string
+          is_destructive: boolean
+          step_command: string | null
+          step_notes: string | null
+          step_number: number
+          step_title: string
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          is_destructive?: boolean
+          step_command?: string | null
+          step_notes?: string | null
+          step_number: number
+          step_title: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          is_destructive?: boolean
+          step_command?: string | null
+          step_notes?: string | null
+          step_number?: number
+          step_title?: string
+        }
+        Relationships: []
+      }
+      dp_data_catalog: {
+        Row: {
+          column_name: string
+          created_at: string
+          data_subject: string
+          encrypted: boolean
+          id: string
+          legal_basis: string
+          lgpd_category: string
+          masking_rule: string | null
+          notes: string | null
+          retention_days: number | null
+          sensitivity: Database["public"]["Enums"]["dp_pii_sensitivity"]
+          table_name: string
+          updated_at: string
+        }
+        Insert: {
+          column_name: string
+          created_at?: string
+          data_subject?: string
+          encrypted?: boolean
+          id?: string
+          legal_basis: string
+          lgpd_category: string
+          masking_rule?: string | null
+          notes?: string | null
+          retention_days?: number | null
+          sensitivity: Database["public"]["Enums"]["dp_pii_sensitivity"]
+          table_name: string
+          updated_at?: string
+        }
+        Update: {
+          column_name?: string
+          created_at?: string
+          data_subject?: string
+          encrypted?: boolean
+          id?: string
+          legal_basis?: string
+          lgpd_category?: string
+          masking_rule?: string | null
+          notes?: string | null
+          retention_days?: number | null
+          sensitivity?: Database["public"]["Enums"]["dp_pii_sensitivity"]
+          table_name?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      dp_environments: {
+        Row: {
+          ci_allowed: boolean
+          created_at: string
+          description: string | null
+          env_name: string
+          id: string
+          is_production: boolean
+          notes: string | null
+          rpo_minutes: number | null
+          rto_minutes: number | null
+          supabase_ref: string | null
+        }
+        Insert: {
+          ci_allowed?: boolean
+          created_at?: string
+          description?: string | null
+          env_name: string
+          id?: string
+          is_production?: boolean
+          notes?: string | null
+          rpo_minutes?: number | null
+          rto_minutes?: number | null
+          supabase_ref?: string | null
+        }
+        Update: {
+          ci_allowed?: boolean
+          created_at?: string
+          description?: string | null
+          env_name?: string
+          id?: string
+          is_production?: boolean
+          notes?: string | null
+          rpo_minutes?: number | null
+          rto_minutes?: number | null
+          supabase_ref?: string | null
+        }
+        Relationships: []
+      }
+      dp_mcp_config: {
+        Row: {
+          config_key: string
+          config_val: string
+          description: string | null
+          id: string
+          updated_at: string
+        }
+        Insert: {
+          config_key: string
+          config_val: string
+          description?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Update: {
+          config_key?: string
+          config_val?: string
+          description?: string | null
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      dp_user_roles: {
+        Row: {
+          active: boolean
+          expires_at: string | null
+          granted_at: string
+          granted_by: string | null
+          id: string
+          notes: string | null
+          role: Database["public"]["Enums"]["dp_user_role"]
+          user_id: string
+        }
+        Insert: {
+          active?: boolean
+          expires_at?: string | null
+          granted_at?: string
+          granted_by?: string | null
+          id?: string
+          notes?: string | null
+          role: Database["public"]["Enums"]["dp_user_role"]
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          expires_at?: string | null
+          granted_at?: string
+          granted_by?: string | null
+          id?: string
+          notes?: string | null
+          role?: Database["public"]["Enums"]["dp_user_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
       empresas: {
         Row: {
           aliquota_encargos_folha: number | null
@@ -13492,6 +13774,27 @@ export type Database = {
           created_at?: string | null
           id?: number
           nome?: string
+        }
+        Relationships: []
+      }
+      ninebox_permissoes_homologacao: {
+        Row: {
+          criado_em: string
+          expira_em: string
+          habilitado: boolean
+          user_id: string
+        }
+        Insert: {
+          criado_em?: string
+          expira_em: string
+          habilitado?: boolean
+          user_id: string
+        }
+        Update: {
+          criado_em?: string
+          expira_em?: string
+          habilitado?: boolean
+          user_id?: string
         }
         Relationships: []
       }
@@ -22626,6 +22929,78 @@ export type Database = {
         }
         Relationships: []
       }
+      dp_audit_log_colaborador: {
+        Row: {
+          actor_user_id: string | null
+          created_at: string | null
+          event: string | null
+          event_type: string | null
+          id: string | null
+          ip_address_masked: unknown
+          payload: Json | null
+        }
+        Relationships: []
+      }
+      dp_audit_log_rh: {
+        Row: {
+          actor_role: string | null
+          actor_user_id: string | null
+          created_at: string | null
+          event: string | null
+          event_type: string | null
+          id: string | null
+          ip_address_masked: string | null
+          payload: Json | null
+          request_id: string | null
+        }
+        Relationships: []
+      }
+      dp_data_catalog_public: {
+        Row: {
+          column_name: string | null
+          encrypted: boolean | null
+          legal_basis: string | null
+          lgpd_category: string | null
+          masking_rule: string | null
+          retention_days: number | null
+          sensitivity: string | null
+          table_name: string | null
+        }
+        Relationships: []
+      }
+      dp_mcp_config_safe: {
+        Row: {
+          config_key: string | null
+          config_val: string | null
+          description: string | null
+          sensivel: boolean | null
+          tamanho_valor: number | null
+          updated_at: string | null
+          valor_definido: boolean | null
+        }
+        Relationships: []
+      }
+      dp_security_advisors: {
+        Row: {
+          category: string | null
+          fix_sql: string | null
+          object_name: unknown
+          severity: string | null
+        }
+        Relationships: []
+      }
+      dp_slow_queries: {
+        Row: {
+          avg_ms: number | null
+          cache_hit_pct: number | null
+          calls: number | null
+          query_snippet: string | null
+          rows: number | null
+          stddev_ms: number | null
+          total_ms: number | null
+        }
+        Relationships: []
+      }
       excecoes_ponto: {
         Row: {
           colaborador_id: string | null
@@ -24092,6 +24467,29 @@ export type Database = {
       }
     }
     Functions: {
+      dp_telemetria_listar: {
+        Args: { _de: string; _ate: string; _severidade?: string | null; _limite?: number }
+        Returns: {
+          id: string
+          operation: string
+          table_name: string | null
+          rpc_name: string | null
+          duration_ms: number
+          record_count: number | null
+          query_limit: number | null
+          query_offset: number | null
+          count_mode: string | null
+          severity: string
+          error_message: string | null
+          user_id: string | null
+          created_at: string
+          trace_id: string | null
+        }[]
+      }
+      dp_telemetria_purgar: {
+        Args: { _antes: string }
+        Returns: number
+      }
       admin_list_pii_access: {
         Args: {
           _empresa_id: string
@@ -25952,6 +26350,19 @@ export type Database = {
     }
     Enums: {
       app_role: "admin" | "gestor" | "rh" | "user" | "supervisor" | "coordenador"
+      dp_pii_sensitivity:
+        | "publico"
+        | "interno"
+        | "confidencial"
+        | "sensivel"
+        | "critico"
+      dp_user_role:
+        | "colaborador"
+        | "gestor"
+        | "rh"
+        | "auditoria"
+        | "admin"
+        | "dpo"
       escolaridade:
         | "fundamental_incompleto"
         | "fundamental_completo"

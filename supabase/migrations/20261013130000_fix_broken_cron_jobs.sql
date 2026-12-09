@@ -33,6 +33,21 @@ GRANT EXECUTE ON FUNCTION public.purge_rate_limits(integer) TO service_role;
 -- Férias aprovadas SEM pagamento ficam intocadas em qualquer caso: são a
 -- violação que a v_ferias_alerta_pagamento_d2 sinaliza ('violacao_grave')
 -- e não devem nem entrar em gozo nem ser marcadas como concluídas.
+-- Replay em banco virgem: a versão anterior desta função tem RETURNS jsonb, e
+-- CREATE OR REPLACE não troca o tipo de retorno ("cannot change return type of
+-- existing function"). O DROP é condicionado ao retorno divergente de propósito:
+-- no canônico, onde já é integer, nada é dropado — um DROP solto lá perderia o
+-- GRANT EXECUTE a dp_mcp_role e o COMMENT, que esta migration não recria.
+DO $drop_fasfd$
+BEGIN
+  IF to_regprocedure('public.fn_atualizar_status_ferias_diario()') IS NOT NULL
+     AND pg_get_function_result(
+           'public.fn_atualizar_status_ferias_diario()'::regprocedure
+         ) <> 'integer' THEN
+    DROP FUNCTION public.fn_atualizar_status_ferias_diario();
+  END IF;
+END
+$drop_fasfd$;
 CREATE OR REPLACE FUNCTION public.fn_atualizar_status_ferias_diario()
 RETURNS integer
 LANGUAGE plpgsql VOLATILE SECURITY DEFINER
