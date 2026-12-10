@@ -1,0 +1,19 @@
+# Configuração do gitleaks (lida sozinha na raiz do repo pelo gitleaks e pelo gitleaks-action).
+# Mantém TODAS as regras padrão e só abre exceção por caminho para arquivos que, por
+# construção, não contêm credencial.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Arquivos sem credencial por construção"
+paths = [
+  # .promo-tarefas.lock: manifesto do vendor-sync do promo-tarefas. Só guarda hashes
+  # SHA-256 (64 hex) do conteúdo dos arquivos copiados; a regra generic-api-key
+  # confunde a linha "api.ts": "<hash>" com chave de API.
+  '''^\.promo-tarefas\.lock$''',
+  # .gitleaksignore e este arquivo: listas de fingerprints e de exceções. Por
+  # construção não guardam credencial — e o texto de explicação cita nomes de
+  # regra e parâmetros de cifra que o detector genérico leria como segredo.
+  '''^\.gitleaksignore$''',
+  '''^\.gitleaks\.toml$''',
+]
