@@ -476,6 +476,15 @@ jobs:
           #  - 20261207120000_calendario_dias_e_horas_uteis: RB-005 (DEC-02
           #    aprovada pelo dono em 06/12/2026) — DP V3 como fonte única de
           #    calendário/horas úteis para prazos e SLAs do ecossistema.
+          #
+          # LOTE DP ONDA 0 (10/12/2026, aprovado pelo dono): RB-006 (PR #1371).
+          #  - 20261207130000_promo_eventos_kit: outbox/entregas/destinos/inbox
+          #    do kit de eventos do promo-tarefas (RB-004), tabelas novas com RLS.
+          #  - 20261207130100_colaborador_eventos_e_leitura: evento
+          #    colaborador.criado/atualizado/desligado sem PII + leitura assinada
+          #    (fim da chave de administrador do DP nos outros sistemas).
+          #  - 20261207130200_calendario_feriado_eventos: evento de feriado.
+          #  Só acrescenta objetos; nenhum dado existente é alterado ou apagado.
           for migration in \
                       20261203150000_storage_drop_policies_sem_escopo.sql \
                       20261203160000_admissao_documento_path_por_empresa.sql \
@@ -520,7 +529,10 @@ jobs:
                       20261204102000_guias_unique_competencia.sql \
                       20261205092000_audit_log_acao_envio_ia.sql \
                       20261206230000_banco_horas_config_empresa_unica.sql \
-                      20261207120000_calendario_dias_e_horas_uteis.sql
+                      20261207120000_calendario_dias_e_horas_uteis.sql \
+                      20261207130000_promo_eventos_kit.sql \
+                      20261207130100_colaborador_eventos_e_leitura.sql \
+                      20261207130200_calendario_feriado_eventos.sql
           do
             version="${migration%%_*}"
             if printf '%s\n' "$applied" | grep -qx "$version"; then
