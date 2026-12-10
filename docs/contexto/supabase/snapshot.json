@@ -94723,11 +94723,15 @@
               "hits": 1
             },
             {
+              "file": "src/hooks/useDpUserRoles.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260722101753_35b6be04-0274-4e97-986f-1e45f18286ed.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -96727,6 +96731,10 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/manutencao-observabilidade/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260728202022_d5734d3c-0cee-4ce6-98f0-469e5f0536ec.sql",
               "hits": 1
             },
@@ -96747,7 +96755,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 5,
+          "code_total_files": 6,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -98634,6 +98642,14 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useDpUserRoles.ts",
+              "hits": 1
+            },
+            {
+              "file": "src/schemas/papeisAcesso.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260912140000_replay_backfill_canonical_routines.sql",
               "hits": 1
             },
@@ -98646,7 +98662,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 5,
           "cron": [],
           "db": [
             "public.dp_require_role"
@@ -99632,11 +99648,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/services/medidasDisciplinaresService.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260731151103_1b52d4b0-1caa-4e4f-971d-8125cf1c2d6e.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [
             "public.trg_medida_esocial_on_aplicada"
@@ -102662,11 +102682,15 @@
               "hits": 1
             },
             {
+              "file": "supabase/functions/manutencao-observabilidade/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260722101753_35b6be04-0274-4e97-986f-1e45f18286ed.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -104599,6 +104623,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useBackupRunbook.ts",
+              "hits": 1
+            },
+            {
               "file": "src/services/auditoriaService.ts",
               "hits": 1
             },
@@ -104607,7 +104635,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 2,
+          "code_total_files": 3,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -105406,11 +105434,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useMedidasAnalytics.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260731151103_1b52d4b0-1caa-4e4f-971d-8125cf1c2d6e.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -108553,11 +108585,15 @@
         "callers": {
           "code": [
             {
+              "file": "supabase/functions/manutencao-observabilidade/index.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20261014120000_fix_cron_jobs_onda3b.sql",
               "hits": 1
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -109334,6 +109370,10 @@
         "callers": {
           "code": [
             {
+              "file": "src/hooks/useBackupRunbook.ts",
+              "hits": 1
+            },
+            {
               "file": "src/hooks/useDataAccessLog.ts",
               "hits": 1
             },
@@ -109350,7 +109390,7 @@
               "hits": 2
             }
           ],
-          "code_total_files": 4,
+          "code_total_files": 5,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -109975,11 +110015,15 @@
         "callers": {
           "code": [
             {
+              "file": "src/services/ponto/espelhosAssinadosService.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260731151103_1b52d4b0-1caa-4e4f-971d-8125cf1c2d6e.sql",
               "hits": 2
             }
           ],
-          "code_total_files": 1,
+          "code_total_files": 2,
           "cron": [],
           "db": [],
           "triggers": [],
@@ -113167,10 +113211,6 @@
               "hits": 1
             },
             {
-              "file": "supabase/functions/sincronizar-bitrix/index.ts",
-              "hits": 1
-            },
-            {
               "file": "supabase/migrations/20260314204312_e1d7f934-fdab-47cd-bbb4-fe652d0db8bd.sql",
               "hits": 4
             },
@@ -113253,9 +113293,13 @@
             {
               "file": "supabase/migrations/20260912204000_p1_admission_esocial_claim.sql",
               "hits": 1
+            },
+            {
+              "file": "supabase/migrations/20260925130000_storage_documentos_delete_tenant_scope.sql",
+              "hits": 1
             }
           ],
-          "code_total_files": 45,
+          "code_total_files": 44,
           "cron": [],
           "db": [
             "public.admissao_anexar_documento_rh",
@@ -113778,6 +113822,10 @@
               "hits": 1
             },
             {
+              "file": "src/services/ponto/espelhosAssinadosService.ts",
+              "hits": 1
+            },
+            {
               "file": "supabase/migrations/20260912144208_p0_pgcrypto_routine_search_path.sql",
               "hits": 1
             },
@@ -113786,7 +113834,7 @@
               "hits": 1
             }
           ],
-          "code_total_files": 3,
+          "code_total_files": 4,
           "cron": [],
           "db": [],
           "triggers": [],

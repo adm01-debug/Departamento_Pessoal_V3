@@ -2,6 +2,10 @@
 
 Diff semântico gerado a cada coleta em que algo mudou.
 
+## 2026-12-10 05:46 UTC
+
+- **functions** alterado (12): `public.admin_list_user_roles()`, `public.cleanup_ciencia_rate_limits()`, `public.dp_has_role(p_role dp_user_role)`, `public.enfileirar_esocial_medida_disciplinar(p_medida_id uuid)`, `public.get_cron_jobs_health()`, `public.listar_auditoria(p_empresa_id uuid, p_tabela text, p_acao text, p_registro_id text, p_data_inicio timestamp with time zone, p_data_fim timestamp with time zone, p_limite integer)`, `public.medidas_analytics_reincidencia(p_empresa_id uuid, p_data_inicio date, p_data_fim date)`, `public.purgar_ferias_reconciliacao_logs_antigos()`, `public.registrar_auditoria(p_tabela text, p_registro_id text, p_acao text, p_dados_anteriores jsonb, p_dados_novos jsonb, p_empresa_id uuid)`, `public.revogar_espelho_ponto(_espelho_id uuid, _motivo text, _ip inet, _user_agent text)`, `public.user_belongs_to_empresa(_user_id uuid, _empresa_id uuid)`, `public.verificar_espelho_ponto(_espelho_id uuid)`
+
 ## 2026-12-09 14:44 UTC
 
 - **functions** alterado (2): `public.alertar_coletores_ponto_parados(p_agora timestamp with time zone)`, `public.processar_ajuste_aprovado(p_solicitacao_id uuid)`
