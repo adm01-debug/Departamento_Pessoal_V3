@@ -120,10 +120,13 @@ Deno.serve(async (req) => {
     let diasDireito: number | null = null;
     let faltasPeriodo = 0;
     let mediaVariaveis = 0;
+    // Etapa 128 do QA (RN-22): a dobra do art. 137 é decidida pelo banco em
+    // `periodos_aquisitivos.em_dobra` — aqui só se lê a flag, nunca se recalcula a data.
+    let emDobra = false;
     if (colaborador_id) {
       const { data: pa } = await admin
         .from('periodos_aquisitivos')
-        .select('dias_direito, faltas_periodo, data_inicio, data_fim')
+        .select('dias_direito, faltas_periodo, data_inicio, data_fim, em_dobra')
         .eq('colaborador_id', colaborador_id)
         .order('data_inicio', { ascending: false })
         .limit(1)
@@ -131,6 +134,7 @@ Deno.serve(async (req) => {
       if (pa) {
         diasDireito = Number((pa as Record<string, unknown>).dias_direito) || null;
         faltasPeriodo = Number((pa as Record<string, unknown>).faltas_periodo) || 0;
+        emDobra = (pa as Record<string, unknown>).em_dobra === true;
         if (diasDireito !== null && diasDireito < dias_ferias) dias_ferias = Math.max(0, diasDireito);
         // Média de variáveis (HE 50/100 + noturno) do período aquisitivo.
         const { data: regs } = await admin
@@ -165,10 +169,15 @@ Deno.serve(async (req) => {
     const tc = round2(vf / 3);
     const va = round2(vd * dias_abono);
     const ta = round2(va / 3);
-    const bruto = somaCents(vf, tc, va, ta);
+    // Etapa 128 do QA (RN-22): período em dobra paga o dobro de férias + 1/3.
+    // O abono (art. 143) não entra na dobra.
+    const dobraFerias = emDobra ? vf : 0;
+    const dobraTerco = emDobra ? tc : 0;
+    const bruto = somaCents(vf, tc, va, ta, dobraFerias, dobraTerco);
 
     // INSS/IRRF incidem sobre férias + 1/3, NÃO sobre abono pecuniário (art. 7º § único Lei 8.212)
-    const baseTributavel = round2(vf + tc);
+    // Com a dobra, a base tributável é o valor dobrado.
+    const baseTributavel = round2(vf + tc + dobraFerias + dobraTerco);
     // Competência das férias define a tabela INSS; sem ela, usa o mês corrente
     // (o cálculo é sempre para um gozo próximo, nunca histórico).
     const inssRef = competencia ?? new Date().toISOString().slice(0, 7);
@@ -182,8 +191,10 @@ Deno.serve(async (req) => {
       const { error: upErr } = await admin
         .from('ferias')
         .update({
-          valor_ferias: vf,
-          valor_terco: tc,
+          // Etapa 128: a linha `ferias` guarda o valor pago (com a dobra quando
+          // o período está vencido); o detalhamento da dobra vai na resposta.
+          valor_ferias: round2(vf + dobraFerias),
+          valor_terco: round2(tc + dobraTerco),
           valor_abono: va,
           valor_terco_abono: ta,
           valor_total: bruto,
@@ -207,6 +218,7 @@ Deno.serve(async (req) => {
       dados_novos: {
         empresa_id: empresaIdFinal ?? null,
         dias_ferias, dias_abono, dependentes_irrf,
+        em_dobra: emDobra, dobra_ferias: dobraFerias, dobra_terco: dobraTerco,
         bruto, inss, irrf, liquido,
       },
     }));
@@ -229,6 +241,9 @@ Deno.serve(async (req) => {
         media_variaveis: mediaVariaveis,
         dias_direito: diasDireito,
         faltas_periodo: faltasPeriodo,
+        em_dobra: emDobra,
+        dobra_ferias: dobraFerias,
+        dobra_terco: dobraTerco,
         persistido: Boolean(ferias_id),
         auditoria_registrada: auditoria.ok,
       }),

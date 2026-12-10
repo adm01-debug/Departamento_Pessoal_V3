@@ -5,6 +5,8 @@ export interface CalculoFeriasParams {
   diasFerias: number;
   diasAbono?: number;
   dependentesIrrf?: number;
+  /** Período aquisitivo em dobra (art. 137 CLT) — vem de `periodos_aquisitivos.em_dobra`. */
+  emDobra?: boolean;
 }
 
 export interface CalculoFeriasResult {
@@ -12,6 +14,11 @@ export interface CalculoFeriasResult {
   tercoConstitucional: number;
   valorAbono: number;
   tercoAbono: number;
+  emDobra: boolean;
+  dobraFerias: number;
+  dobraTerco: number;
+  feriasPagas: number;
+  tercoPago: number;
   bruto: number;
   inss: number;
   irrf: number;
@@ -24,10 +31,17 @@ export const calculoFerias = {
     diasFerias,
     diasAbono = 0,
     dependentesIrrf = 0,
+    emDobra = false,
   }: CalculoFeriasParams): CalculoFeriasResult => {
     // Abono pecuniário no máximo 10 dias
     const diasAbonoEfetivo = Math.min(diasAbono, 10);
-    return coreCalcularFerias(salarioBase, diasFerias, diasAbonoEfetivo, dependentesIrrf) as CalculoFeriasResult;
+    return coreCalcularFerias(
+      salarioBase,
+      diasFerias,
+      diasAbonoEfetivo,
+      dependentesIrrf,
+      emDobra
+    ) as CalculoFeriasResult;
   },
 };
 

@@ -161,7 +161,12 @@ function FeriasFormBody({
       return;
     }
 
-    const calc = calculoFerias.calcular({ salarioBase, diasFerias: base.dias_gozo, diasAbono: abono });
+    const calc = calculoFerias.calcular({
+      salarioBase,
+      diasFerias: base.dias_gozo,
+      diasAbono: abono,
+      emDobra: periodo.em_dobra === true,
+    });
 
     try {
       await onSubmit({
@@ -176,8 +181,10 @@ function FeriasFormBody({
         abono_pecuniario: abono > 0,
         observacoes: base.observacoes ?? null,
         salario_base: salarioBase,
-        valor_ferias: calc.valorFerias,
-        valor_terco: calc.tercoConstitucional,
+        // Etapa 128: a linha `ferias` guarda o valor efetivamente pago
+        // (férias + 1/3, com a dobra do art. 137 quando o período está vencido).
+        valor_ferias: calc.feriasPagas,
+        valor_terco: calc.tercoPago,
         valor_abono: calc.valorAbono,
         valor_terco_abono: calc.tercoAbono,
         valor_total: calc.bruto,
