@@ -79,9 +79,19 @@ GRANT SELECT ON public.v_colaboradores_pii_projetada TO authenticated, service_r
 -- detalhe) passam por esta view.
 GRANT SELECT ON TABLE public.colaboradores TO authenticated;
 
-COMMENT ON POLICY "colaboradores_tenant_read" ON public.colaboradores IS
-  'Leitura de todo o tenant (dashboard, sidebar, busca). CPF/PIS/salário são '
-  'projetados por papel pela view v_colaboradores_pii_projetada (QA-052).';
+-- Guarda: a 20261203340000 troca esta policy por `colaboradores_time_read`. Num
+-- banco onde aquela ja entrou, o alvo deste COMMENT nao existe mais e um COMMENT
+-- nu aborta o lote inteiro. O comentario e documental: vale so se a policy
+-- estiver la. EXECUTE $sql$...$sql$ e o mesmo padrao da 20260924230000.
+DO $migration$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_policies
+              WHERE schemaname = 'public' AND tablename = 'colaboradores'
+                AND policyname = 'colaboradores_tenant_read') THEN
+    EXECUTE $sql$COMMENT ON POLICY "colaboradores_tenant_read" ON public.colaboradores IS 'Leitura de todo o tenant (dashboard, sidebar, busca). CPF/PIS/salário são projetados por papel pela view v_colaboradores_pii_projetada (QA-052).'$sql$;
+  END IF;
+END
+$migration$;
 
 -- ---------------------------------------------------------------------------
 -- Telas de RH (folha, rescisao, relatorios, passivo, emprestimos) precisam do
