@@ -44,6 +44,7 @@ jobs:
         with:
           sparse-checkout: scripts/ci
           sparse-checkout-cone-mode: false
+          persist-credentials: false
 
       - name: 🔔 Abrir ou atualizar issue de falha
         # issue-rotativa.mjs: pagina corretamente (listForRepo sem --paginate perdia

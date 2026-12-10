@@ -21,6 +21,7 @@ jobs:
         with:
           sparse-checkout: scripts/ci
           sparse-checkout-cone-mode: false
+          persist-credentials: false
 
       - name: Verificar perímetro do GitHub
         # W11 pendente: criar environment `perimetro-leitura` com secret
