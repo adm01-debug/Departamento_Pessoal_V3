@@ -447,7 +447,24 @@ jobs:
           #   treinamento_certificados fica com 5 policies: a leitura do proprio
           #   colaborador ('Colaboradores veem seus proprios certificados') e
           #   PRESERVADA -- derrubar cegaria o Portal do Colaborador.
+          # 10/12/2026: CORRIGE 2 problemas achados ao investigar por que todo
+          #   dispatch deste workflow falhava desde 29/11 (runs 46288087546 em
+          #   diante, todos "validate migrations no canonico" vermelho):
+          #   1) 20261129140000 (ver LOTE 6 de 29/11, acima) sumiu da lista num
+          #      lote posterior sem o comentario "saiu daqui porque foi
+          #      APLICADO" que a convencao deste arquivo exige -- ficou
+          #      esquecida, nao removida de proposito. Essa migration fecha
+          #      escalonamento de privilegio (role_display sem WITH CHECK) e
+          #      DoS de lockout; sem ela aplicada, os dois seguem abertos em
+          #      producao. Devolvida a lista.
+          #   2) 20261128120000_ferias_status_ciclo_de_vida.sql nao existe mais
+          #      no repositorio (substituida por 20261201143000_ferias_status_
+          #      ciclo_de_vida_coerente.sql, que ja estava na lista) -- o `cp`
+          #      dela abortava o job inteiro com "No such file or directory"
+          #      antes de chegar em qualquer outra migration do lote, inclusive
+          #      a de seguranca do item 1. Removida.
           for migration in \
+                      20261129140000_fecha_escalada_role_display_lockout.sql \
                       20261203150000_storage_drop_policies_sem_escopo.sql \
                       20261203160000_admissao_documento_path_por_empresa.sql \
                       20261203160000_admissao_documento_upload_rh.sql \
@@ -473,7 +490,6 @@ jobs:
                       20261203280000_admissao_tokens_hash_uso_unico.sql \
                       20261203290000_whatsapp_config_api_key_cifrada.sql \
                       20261201143000_ferias_status_ciclo_de_vida_coerente.sql \
-                      20261128120000_ferias_status_ciclo_de_vida.sql \
                       20261128130000_ponto_compliance_usa_config.sql \
                       20261128140000_folha_automatica_parametros.sql \
                       20261203320000_pin_quiosque_escopo_e_auditoria_nao_silenciosa.sql \
