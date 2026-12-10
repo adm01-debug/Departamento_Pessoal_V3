@@ -160,6 +160,14 @@
       "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts, .github/workflows/ci.yml. O dispatcher não executa esta operação."
     },
     {
+      "id": "legacy-audit-cron-jobs",
+      "kind": "legacy",
+      "files": ["scripts/audit-cron-jobs.mjs", "scripts/tests/audit-cron-jobs.test.mjs"],
+      "manual": ["node", "scripts/audit-cron-jobs.mjs"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referência literal: .github/workflows/ci.yml (job Integridade do banco canônico). O dispatcher não executa esta operação."
+    },
+    {
       "id": "legacy-2a2b637e7f7f90b1",
       "kind": "legacy",
       "files": ["scripts/audit-edge-audit-log-contract.mjs"],
@@ -1234,16 +1242,9 @@
     {
       "id": "legacy-calendario-horas-uteis",
       "kind": "legacy",
-      "files": [
-        "scripts/tests/migrations-p1-calendario-horas-uteis.sh"
-      ],
-      "manual": [
-        "bash",
-        "scripts/tests/migrations-p1-calendario-horas-uteis.sh"
-      ],
-      "triggers": [
-        "manual"
-      ],
+      "files": ["scripts/tests/migrations-p1-calendario-horas-uteis.sh"],
+      "manual": ["bash", "scripts/tests/migrations-p1-calendario-horas-uteis.sh"],
+      "triggers": ["manual"],
       "reason": "Teste em PostgreSQL descartável das funções de calendário (RB-005, migration 20261207120000); roda no CI pelo scripts/tests/run-shard.sh (job P0 database migration simulations). O dispatcher não executa esta operação."
     },
     {
