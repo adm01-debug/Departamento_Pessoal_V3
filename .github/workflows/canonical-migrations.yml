@@ -477,6 +477,15 @@ jobs:
           #    aprovada pelo dono em 06/12/2026) — DP V3 como fonte única de
           #    calendário/horas úteis para prazos e SLAs do ecossistema.
           #
+          # LOTE DP ONDA 0 (10/12/2026, aprovado pelo dono): RB-006 (PR #1371).
+          #  - 20261207130000_promo_eventos_kit: outbox/entregas/destinos/inbox
+          #    do kit de eventos do promo-tarefas (RB-004), tabelas novas com RLS.
+          #  - 20261207130100_colaborador_eventos_e_leitura: evento
+          #    colaborador.criado/atualizado/desligado sem PII + leitura assinada
+          #    (fim da chave de administrador do DP nos outros sistemas).
+          #  - 20261207130200_calendario_feriado_eventos: evento de feriado.
+          #  Só acrescenta objetos; nenhum dado existente é alterado ou apagado.
+          #
           # LOTE 11/12/2026: etapa 138 do QA (docs/qa/04-PLANO.md) — RN-21.
           #  - 20261211080000_ferias_exigir_vinculo_ativo: gatilho BEFORE
           #    INSERT OR UPDATE em public.ferias que bloqueia qualquer
@@ -529,6 +538,9 @@ jobs:
                       20261205092000_audit_log_acao_envio_ia.sql \
                       20261206230000_banco_horas_config_empresa_unica.sql \
                       20261207120000_calendario_dias_e_horas_uteis.sql \
+                      20261207130000_promo_eventos_kit.sql \
+                      20261207130100_colaborador_eventos_e_leitura.sql \
+                      20261207130200_calendario_feriado_eventos.sql \
                       20261209130000_indices_fks_sem_indice.sql \
                       20261209130100_drop_indices_duplicados.sql \
                       20261210060000_medidas_analytics_reincidencia_tenant_scope.sql \
