@@ -46,7 +46,11 @@ DECLARE
     'contratacao_select_empresa',
     'contratacao_insert_empresa',
     'contratacao_update_empresa',
-    'contratacao_delete_gestor'
+    'contratacao_delete_gestor',
+    'curriculos_select_empresa',
+    'curriculos_insert_empresa',
+    'curriculos_update_empresa',
+    'curriculos_delete_empresa'
   ];
   alvo text;
 BEGIN
