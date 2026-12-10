@@ -232,7 +232,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       // Dev local: VITE_SUPABASE_FUNCTIONS_BASE=/functions/v1 roteia pela bridge
       // do Vite (proxy reescreve Origin p/ allowlist). Produção: URL absoluta.
-      const FUNCTIONS_BASE = import.meta.env.VITE_SUPABASE_FUNCTIONS_BASE?.trim() || `${SUPABASE_URL}/functions/v1`;
+      // Etapa 101: gate por `import.meta.env.DEV`, não só por ausência do valor
+      // — a variável pode chegar ao build de produção (.env.example a traz
+      // ativa) e, sem o gate, derrubaria o login nesse ambiente.
+      const FUNCTIONS_BASE = import.meta.env.DEV
+        ? import.meta.env.VITE_SUPABASE_FUNCTIONS_BASE?.trim() || `${SUPABASE_URL}/functions/v1`
+        : `${SUPABASE_URL}/functions/v1`;
 
       const res = await fetch(`${FUNCTIONS_BASE}/auth-login`, {
         method: 'POST',

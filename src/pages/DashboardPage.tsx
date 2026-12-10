@@ -426,9 +426,12 @@ function useDadosFallbackMetabase(
     enabled: !!empresaId,
     staleTime: 5 * 60 * 1000,
     queryFn: async () => {
-      const functionsBase =
-        import.meta.env.VITE_SUPABASE_FUNCTIONS_BASE?.trim() ||
-        `${import.meta.env.VITE_SUPABASE_URL ?? ''}/functions/v1`;
+      // Etapa 101: gate por `import.meta.env.DEV`, não só por ausência do
+      // valor — a variável pode chegar ao build de produção.
+      const functionsBase = import.meta.env.DEV
+        ? import.meta.env.VITE_SUPABASE_FUNCTIONS_BASE?.trim() ||
+          `${import.meta.env.VITE_SUPABASE_URL ?? ''}/functions/v1`
+        : `${import.meta.env.VITE_SUPABASE_URL ?? ''}/functions/v1`;
       const {
         data: { session },
       } = await supabase.auth.getSession();

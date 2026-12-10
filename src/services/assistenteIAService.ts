@@ -52,7 +52,7 @@ export interface IAError {
 
 // ── Config ─────────────────────────────────────────────────────
 const REQUEST_TIMEOUT_MS = 30_000; // 30s — tempo máximo de resposta da IA
-const MAX_HISTORY = 10;            // Máximo de mensagens no histórico
+const MAX_HISTORY = 10; // Máximo de mensagens no histórico
 const FUNCTION_NAME = 'assistente-ia';
 
 // ── Request cancellation ──────────────────────────────────────
@@ -85,10 +85,7 @@ export const assistenteIAService = {
    * Cancelamento: se chamada novamente enquanto uma request está ativa,
    * a anterior é cancelada via AbortController.
    */
-  async sendMessage(
-    request: AssistentIARequest,
-    onPartial?: (chunk: string) => void,
-  ): Promise<AssistentIAResponse> {
+  async sendMessage(request: AssistentIARequest, onPartial?: (chunk: string) => void): Promise<AssistentIAResponse> {
     const startTime = Date.now();
     const sessionId = crypto.randomUUID();
 
@@ -106,7 +103,9 @@ export const assistenteIAService = {
     };
 
     // ── Obter token de sessão ──────────────────────────────────────
-    const { data: { session } } = await supabase.auth.getSession();
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
     if (!session?.access_token) {
       throw {
         code: 'UNAUTHORIZED' as const,
@@ -125,22 +124,22 @@ export const assistenteIAService = {
       const anonKey = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY ?? '';
       // Dev local: VITE_SUPABASE_FUNCTIONS_BASE=/functions/v1 roteia pela bridge
       // do Vite (proxy reescreve Origin p/ allowlist). Produção: URL absoluta.
-      const functionsBase = import.meta.env.VITE_SUPABASE_FUNCTIONS_BASE?.trim()
-        || `${supabaseUrl}/functions/v1`;
+      // Etapa 101: gate por `import.meta.env.DEV`, não só por ausência do
+      // valor — a variável pode chegar ao build de produção.
+      const functionsBase = import.meta.env.DEV
+        ? import.meta.env.VITE_SUPABASE_FUNCTIONS_BASE?.trim() || `${supabaseUrl}/functions/v1`
+        : `${supabaseUrl}/functions/v1`;
 
-      const res = await fetch(
-        `${functionsBase}/${FUNCTION_NAME}`,
-        {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${session.access_token}`,
-            'apikey': anonKey,
-          },
-          body: JSON.stringify(body),
-          signal: controller.signal,
+      const res = await fetch(`${functionsBase}/${FUNCTION_NAME}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${session.access_token}`,
+          apikey: anonKey,
         },
-      );
+        body: JSON.stringify(body),
+        signal: controller.signal,
+      });
 
       const latencyMs = Date.now() - startTime;
 
@@ -198,7 +197,6 @@ export const assistenteIAService = {
         message: parseErrorMessage(errorBody) ?? `Erro ${res.status}. Tente novamente.`,
         recoverable: false,
       } satisfies IAError;
-
     } catch (err: unknown) {
       if (err instanceof Error && err.name === 'AbortError') {
         loggerService.warn('[ASSISTENTE_IA] Timeout ou cancelado', { sessionId, latencyMs: Date.now() - startTime });
@@ -221,7 +219,6 @@ export const assistenteIAService = {
         message: 'Sem conexão. Verifique sua internet e tente novamente.',
         recoverable: true,
       } satisfies IAError;
-
     } finally {
       if (activeController === controller) {
         activeController = null;
@@ -241,7 +238,9 @@ export const assistenteIAService = {
    * Verifica se existe sessão autenticada.
    */
   async isAuthenticated(): Promise<boolean> {
-    const { data: { session } } = await supabase.auth.getSession();
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
     return !!session?.access_token;
   },
 

@@ -86,10 +86,21 @@ Deno.serve(async (req) => {
     if (colaborador_id) {
       const { data: colab } = await admin
         .from('colaboradores')
-        .select('empresa_id')
+        .select('empresa_id, status')
         .eq('id', colaborador_id)
         .maybeSingle();
       if (!colab) return createErrorResponse('Colaborador não encontrado', 404, 'NOT_FOUND');
+      // Etapa 138: colaborador desligado não tem férias calculáveis — o
+      // vínculo já acabou.
+      if (colab.status === 'desligado') {
+        return createErrorResponse(
+          'Colaborador desligado: não é possível calcular férias para ele.',
+          409,
+          'COLABORADOR_DESLIGADO',
+          undefined,
+          req,
+        );
+      }
       empresaIdFinal = colab.empresa_id;
     }
     if (empresaIdFinal) {

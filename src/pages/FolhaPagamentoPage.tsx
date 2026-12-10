@@ -182,8 +182,15 @@ export default function FolhaPagamentoPage() {
     onError: (error: Error) => {
       // 422/409 do fechamento trazem `code` estável: a mensagem genérica do
       // HTTP não diz ao RH o que fazer, e a competência fica travada.
+      // Etapa 304: quando recalcular destrava o caso, a ação fica no próprio
+      // toast — sem isso o RH tinha que descobrir, pela mensagem, que o botão
+      // "Calcular no Servidor" (acima na mesma tela) era o caminho de saída.
       const orientacao = mensagemFechamento(codigoDoErro(error));
-      toast.error(orientacao?.mensagem ?? safeErrorMessage(error, 'Erro na operação da folha.'));
+      toast.error(orientacao?.mensagem ?? safeErrorMessage(error, 'Erro na operação da folha.'), {
+        action: orientacao?.recalcular
+          ? { label: 'Recalcular', onClick: () => void calcularFolhaServidor() }
+          : undefined,
+      });
     },
   });
 

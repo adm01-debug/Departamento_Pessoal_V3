@@ -139,15 +139,34 @@ describe('feriasService.aprovar', () => {
   });
 
   it('calls update with status aprovada and eq on id', async () => {
-    const { updateFn, eqFn } = setupUpdateChain();
+    const updateChain = makeChain({ error: null });
+    queueTables({
+      ferias: [ok({ colaborador_id: 'colab-1' }), updateChain],
+      colaboradores: [ok({ status: 'ativo' })],
+    });
     await feriasService.aprovar('ferias-1', EMPRESA_ID);
-    expect(updateFn).toHaveBeenCalledWith({ status: 'aprovada' });
-    expect(eqFn).toHaveBeenCalledWith('id', 'ferias-1');
+    expect(updateChain.update).toHaveBeenCalledWith({ status: 'aprovada' });
+    expect(updateChain.eq).toHaveBeenCalledWith('id', 'ferias-1');
   });
 
   it('throws on DB error', async () => {
-    setupUpdateChain({ message: 'fail' });
+    queueTables({
+      ferias: [ok({ colaborador_id: 'colab-1' }), makeChain({ error: { message: 'fail' } })],
+      colaboradores: [ok({ status: 'ativo' })],
+    });
     await expect(feriasService.aprovar('ferias-1', EMPRESA_ID)).rejects.toBeDefined();
+  });
+
+  // Etapa 138: colaborador desligado não pode ter férias aprovadas.
+  it('recusa quando o colaborador está desligado, sem gravar nada', async () => {
+    const updateChain = makeChain({ error: null });
+    queueTables({
+      ferias: [ok({ colaborador_id: 'colab-1' }), updateChain],
+      colaboradores: [ok({ status: 'desligado' })],
+    });
+    const erro = await feriasService.aprovar('ferias-1', EMPRESA_ID).catch((e) => e);
+    expect((erro as Error).message).toContain('desligado');
+    expect(updateChain.update).not.toHaveBeenCalled();
   });
 });
 
@@ -207,17 +226,36 @@ describe('feriasService.aprovarGestor', () => {
   });
 
   it('calls update with aprovado_gestor=true and userId', async () => {
-    const { updateFn } = setupUpdateChain();
+    const updateChain = makeChain({ error: null });
+    queueTables({
+      ferias: [ok({ colaborador_id: 'colab-1' }), updateChain],
+      colaboradores: [ok({ status: 'ativo' })],
+    });
     await feriasService.aprovarGestor('ferias-1', EMPRESA_ID, 'gestor-1');
-    const updateArgs = vi.mocked(updateFn).mock.calls[0][0];
+    const updateArgs = vi.mocked(updateChain.update).mock.calls[0][0] as Record<string, unknown>;
     expect(updateArgs.aprovado_gestor).toBe(true);
     expect(updateArgs.status_aprovacao_gestor).toBe('aprovado');
     expect(updateArgs.aprovado_gestor_por).toBe('gestor-1');
   });
 
   it('throws on DB error', async () => {
-    setupUpdateChain({ message: 'fail' });
+    queueTables({
+      ferias: [ok({ colaborador_id: 'colab-1' }), makeChain({ error: { message: 'fail' } })],
+      colaboradores: [ok({ status: 'ativo' })],
+    });
     await expect(feriasService.aprovarGestor('ferias-1', EMPRESA_ID)).rejects.toBeDefined();
+  });
+
+  // Etapa 138: colaborador desligado não pode ter a aprovação do gestor.
+  it('recusa quando o colaborador está desligado, sem gravar nada', async () => {
+    const updateChain = makeChain({ error: null });
+    queueTables({
+      ferias: [ok({ colaborador_id: 'colab-1' }), updateChain],
+      colaboradores: [ok({ status: 'desligado' })],
+    });
+    const erro = await feriasService.aprovarGestor('ferias-1', EMPRESA_ID, 'gestor-1').catch((e) => e);
+    expect((erro as Error).message).toContain('desligado');
+    expect(updateChain.update).not.toHaveBeenCalled();
   });
 });
 
@@ -492,6 +530,7 @@ describe('feriasService.criar — gatilho de workflow', () => {
   it('com definição ativa do tipo ferias → cria execução na primeira etapa', async () => {
     const insertExec = ok({ id: 'ex-1', status: 'em_andamento' });
     queueTables({
+      colaboradores: [ok({ status: 'ativo' })],
       ferias: [ok(FERIAS_ROW)],
       workflows_definicoes: [ok({ id: WF_ID }), ok({ id: WF_ID, ativo: true })],
       workflows_execucoes: [ok(null), insertExec],
@@ -516,6 +555,7 @@ describe('feriasService.criar — gatilho de workflow', () => {
 
   it('sem definição ativa → cria a solicitação normalmente e nenhuma execução', async () => {
     queueTables({
+      colaboradores: [ok({ status: 'ativo' })],
       ferias: [ok(FERIAS_ROW)],
       workflows_definicoes: [ok(null)],
     });
@@ -529,6 +569,7 @@ describe('feriasService.criar — gatilho de workflow', () => {
 
   it('falha na engine de workflow não derruba a criação da solicitação', async () => {
     queueTables({
+      colaboradores: [ok({ status: 'ativo' })],
       ferias: [ok(FERIAS_ROW)],
       workflows_definicoes: [makeChain({ data: null, error: { message: 'boom' } })],
     });
@@ -536,5 +577,18 @@ describe('feriasService.criar — gatilho de workflow', () => {
     const r = await feriasService.criar(PAYLOAD_CRIAR);
 
     expect(r).toEqual(FERIAS_ROW);
+  });
+
+  // Etapa 138: colaborador desligado não pode ter férias agendadas.
+  it('recusa quando o colaborador está desligado, sem criar nada', async () => {
+    queueTables({
+      colaboradores: [ok({ status: 'desligado' })],
+    });
+
+    const erro = await feriasService.criar(PAYLOAD_CRIAR).catch((e) => e);
+
+    expect((erro as Error).message).toContain('desligado');
+    const tablesChamadas = mockFrom.mock.calls.map((c: unknown[]) => c[0]);
+    expect(tablesChamadas).not.toContain('ferias');
   });
 });

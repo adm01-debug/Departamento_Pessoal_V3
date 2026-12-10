@@ -31,8 +31,13 @@ const SUPABASE_PUBLISHABLE_KEY = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 
 // Em dev local, VITE_SUPABASE_FUNCTIONS_BASE=/functions/v1 faz a bridge passar
 // pelo proxy do Vite (que reescreve Origin para a allowlist da edge function).
-// Em produção, fica vazio → URL absoluta do Supabase.
-const FUNCTIONS_BASE = import.meta.env.VITE_SUPABASE_FUNCTIONS_BASE?.trim() || `${SUPABASE_URL}/functions/v1`;
+// Etapa 101: o valor vem do .env e pode chegar ao build de produção mesmo sem
+// intenção (.env.example traz a variável ativa) — a checagem por
+// `import.meta.env.DEV`, não só por ausência do valor, garante URL absoluta
+// em produção mesmo que a variável esteja definida.
+const FUNCTIONS_BASE = import.meta.env.DEV
+  ? import.meta.env.VITE_SUPABASE_FUNCTIONS_BASE?.trim() || `${SUPABASE_URL}/functions/v1`
+  : `${SUPABASE_URL}/functions/v1`;
 
 if (!SUPABASE_URL || !SUPABASE_PUBLISHABLE_KEY) {
   throw new Error(
