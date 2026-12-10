@@ -5,6 +5,110 @@ import { webhookSchema } from '../_shared/schemas/common.ts';
 import { withMonitoring } from '../_shared/monitor.ts';
 import { checkRateLimit, rateLimitResponse } from '../_shared/rateLimit.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
+import { logRpcError } from '../_shared/rpc-error-logging.ts';
+
+/**
+ * Webhook de entrada (verificação HMAC + idempotência por event_id).
+ *
+ * `public.webhook_logs` é append-only: `trg_webhook_logs_no_update` (BEFORE UPDATE,
+ * `audit_log_append_only()`) aborta qualquer UPDATE/DELETE. Por isso o desfecho NÃO
+ * é gravado nessa tabela — ele é registrado em `public.auditoria` (`acao =
+ * 'WEBHOOK_PROCESSADO' | 'WEBHOOK_FALHOU' | 'WEBHOOK_RECEBIDO_NAO_PROCESSADO'`,
+ * `entidade = 'webhook_logs'`, `entidade_id` = id da linha em webhook_logs).
+ * Para ler o desfecho de um evento:
+ *
+ *   SELECT acao, dados_novos, created_at
+ *     FROM public.auditoria
+ *    WHERE entidade = 'webhook_logs'
+ *      AND dados_novos->>'event_id' = '<event_id>'
+ *    ORDER BY created_at DESC;
+ *
+ * A linha `webhook_logs` guarda apenas o recebimento (`status = 'received'`).
+ *
+ * Processamento: NÃO existe. `processWebhookV1/V2` apenas registram o recebimento, então
+ * a resposta é HTTP 202 com `processed: false` e `data.status =
+ * 'recebido_nao_processado'`. Clientes externos devem tratar 202 como "aceito, sem
+ * efeito" — não como sucesso de negócio. Eventos esperados: os mesmos aceitos por
+ * `webhookSchema` (`event_id`, `event`, `data`, `timestamp?`, `version`) — nenhum deles
+ * tem efeito no sistema até que uma rotina de processamento seja implementada.
+ */
+
+interface WebhookDesfecho {
+  status: 'recebido_nao_processado';
+  event: string;
+  processed: false;
+  aviso: string;
+}
+
+const AVISO_NAO_PROCESSADO =
+  'Evento registrado para auditoria; nenhum processamento automático está implementado.';
+
+/**
+ * `public.webhook_logs.webhook_id` é NOT NULL com FK para `public.webhooks` (tabela de
+ * webhooks de SAÍDA). O webhook de entrada não pertence a nenhum cadastro de saída, então
+ * usamos um registro reservado, criado por migration (`*_webhook_entrada_webhook_id.sql`).
+ * Mantenha o UUID em sincronia com a migration.
+ */
+const WEBHOOK_ENTRADA_ID = '00000000-0000-4000-8000-000000000001';
+
+function desfechoNaoProcessado(event: string): WebhookDesfecho {
+  return { status: 'recebido_nao_processado', event, processed: false, aviso: AVISO_NAO_PROCESSADO };
+}
+
+function jsonResponse(body: unknown, status = 200): Response {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+  });
+}
+
+const ACAO_AUDITORIA = {
+  processado: 'WEBHOOK_PROCESSADO',
+  falhou: 'WEBHOOK_FALHOU',
+  naoProcessado: 'WEBHOOK_RECEBIDO_NAO_PROCESSADO',
+} as const;
+
+interface ContextoAuditoria {
+  event_id: string;
+  evento: string;
+  version?: string;
+}
+
+/**
+ * Registra o desfecho do webhook em `public.auditoria` (tabela que aceita escrita).
+ * Bloqueante de propósito: se a auditoria não grava, a requisição falha — melhor o
+ * remetente reenviar do que perder o rastro. Nunca inclui o payload (dado pessoal).
+ */
+async function registrarDesfecho(
+  supabase: any,
+  acao: string,
+  ctx: ContextoAuditoria,
+  webhookLogId: string | null,
+  motivo?: string,
+): Promise<{ ok: true } | { ok: false; erro: string }> {
+  try {
+    const { error } = await supabase.from('auditoria').insert({
+      acao,
+      entidade: 'webhook_logs',
+      entidade_id: webhookLogId,
+      dados_novos: {
+        event_id: ctx.event_id,
+        evento: ctx.evento,
+        version: ctx.version ?? null,
+        motivo: motivo ?? null,
+        registrado_em: new Date().toISOString(),
+      },
+    });
+    if (error) {
+      const clientMessage = logRpcError(error, { rpcName: 'auditoria.insert', statusCode: 500 }, true);
+      return { ok: false, erro: clientMessage };
+    }
+    return { ok: true };
+  } catch (e) {
+    console.error('Exceção ao registrar desfecho do webhook em auditoria:', (e as Error).message);
+    return { ok: false, erro: (e as Error).message };
+  }
+}
 
 async function verifySignature(payload: string, signature: string | null, secret: string | undefined): Promise<boolean> {
   if (!signature || !secret) return false;
@@ -129,66 +233,104 @@ serve(async (req: Request): Promise<Response> => {
       );
     }
 
-    // Auditoria do recebimento (event_id UNIQUE serve como lock lógico contra corridas)
     // Auditoria do recebimento (event_id UNIQUE serve como lock lógico contra corridas).
     // Redigimos headers sensíveis para evitar vazar tokens em logs/DB.
-    const { error: insertErr } = await supabase.from('webhook_logs').insert({
-      event_id: webhookData.event_id,
-      evento: webhookData.event,
-      payload: webhookData,
-      headers: redactHeaders(req.headers),
-      status: 'received',
-      version: webhookData.version,
-      tentativa: 1,
-    });
-
-
+    //
+    // `webhook_id` é NOT NULL + FK em `public.webhook_logs`: sem ele o INSERT falha com
+    // 23502 e NENHUM webhook é registrado. O webhook de entrada não está vinculado a um
+    // cadastro em `public.webhooks` (que é a tabela de webhooks de SAÍDA), então usamos
+    // aqui o cadastro reservado criado em
+    // `supabase/migrations/*_webhook_entrada_webhook_id.sql`. Se ele não existir, o
+    // INSERT falha e respondemos 500 — melhor recusar do que aceitar sem rastro.
+    const { data: inserido, error: insertErr } = await supabase
+      .from('webhook_logs')
+      .insert({
+        webhook_id: WEBHOOK_ENTRADA_ID,
+        event_id: webhookData.event_id,
+        evento: webhookData.event,
+        payload: webhookData,
+        headers: redactHeaders(req.headers),
+        status: 'received',
+        version: webhookData.version,
+        tentativa: 1,
+      })
+      .select('id')
+      .maybeSingle();
 
     // Se corrida entre 2 workers → conflito de UNIQUE → tratamos como replay
     if (insertErr && (insertErr.code === '23505' || /duplicate|unique/i.test(insertErr.message))) {
-      return new Response(
-        JSON.stringify({ success: true, replay: true, event_id: webhookData.event_id }),
-        { headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' }, status: 200 }
-      );
+      return jsonResponse({ success: true, replay: true, event_id: webhookData.event_id }, 200);
     }
     if (insertErr) {
-      console.error('Erro ao registrar webhook_log:', insertErr);
-      return createErrorResponse('Erro ao registrar webhook', 500, 'LOG_ERROR');
+      const clientMessage = logRpcError(insertErr, { rpcName: 'webhook_logs.insert', statusCode: 500 }, true);
+      return createErrorResponse(clientMessage, 500, 'LOG_ERROR', undefined, req);
     }
 
+    const webhookLogId = (inserido as { id?: string } | null)?.id ?? null;
+    const contextoAuditoria: ContextoAuditoria = {
+      event_id: webhookData.event_id,
+      evento: webhookData.event,
+      version: webhookData.version,
+    };
+
     // Lógica de versionamento
-    let result;
+    let result: WebhookDesfecho;
     try {
       if (webhookData.version === 'v2') {
         result = await processWebhookV2(webhookData, supabase);
       } else {
         result = await processWebhookV1(webhookData, supabase);
       }
-      await supabase.from('webhook_logs').update({ status: 'processed' }).eq('event_id', webhookData.event_id);
     } catch (procErr) {
-      await supabase.from('webhook_logs').update({
-        status: 'failed',
-        erro: (procErr as Error).message
-      }).eq('event_id', webhookData.event_id);
-      throw procErr;
+      const motivo = (procErr as Error)?.message ?? 'erro desconhecido';
+      console.error('Falha ao processar webhook:', motivo);
+      await registrarDesfecho(
+        supabase,
+        ACAO_AUDITORIA.falhou,
+        contextoAuditoria,
+        webhookLogId,
+        motivo,
+      );
+      return createErrorResponse('Erro ao processar webhook', 500, 'PROCESS_ERROR', undefined, req);
     }
 
-    return new Response(
-      JSON.stringify({ success: true, data: result, version: webhookData.version, event_id: webhookData.event_id }),
-      { headers: { ...corsHeaders, 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } }
+    const aud = await registrarDesfecho(
+      supabase,
+      ACAO_AUDITORIA.naoProcessado,
+      contextoAuditoria,
+      webhookLogId,
+    );
+    if (!aud.ok) {
+      return createErrorResponse(
+        'Recebido, mas não foi possível registrar o desfecho',
+        500,
+        'AUDIT_ERROR',
+        undefined,
+        req,
+      );
+    }
+
+    // 202: recebido e registrado, mas sem processamento automático (nada é aplicado).
+    // O remetente deve tratar 202 como "aceito, sem efeito" — não como sucesso de negócio.
+    return jsonResponse(
+      {
+        success: true,
+        processed: result.processed,
+        data: result,
+        version: webhookData.version,
+        event_id: webhookData.event_id,
+      },
+      202,
     );
   });
 });
 
-
-
-async function processWebhookV1(body: any, supabase: any) {
-  console.log('Processando Webhook V1:', body.event);
-  return { status: 'processed_v1', event: body.event };
+// Sem processamento implementado: a função só devolve o desfecho "recebido e não
+// processado". `supabase` fica na assinatura para quando os handlers reais existirem.
+async function processWebhookV1(body: any, _supabase: any): Promise<WebhookDesfecho> {
+  return desfechoNaoProcessado(body.event);
 }
 
-async function processWebhookV2(body: any, supabase: any) {
-  console.log('Processando Webhook V2:', body.event);
-  // V2 pode ter campos extras ou lógica diferente
-  return { status: 'processed_v2', event: body.event, metadata: { processed_at: new Date().toISOString() } };
+async function processWebhookV2(body: any, _supabase: any): Promise<WebhookDesfecho> {
+  return desfechoNaoProcessado(body.event);
 }
