@@ -1420,7 +1420,7 @@
    "nome": "external-db-bridge",
    "entrada": "supabase/functions/external-db-bridge/index.ts",
    "arquivos": 7,
-   "linhas": 1627,
+   "linhas": 1637,
    "verify_jwt": true,
    "metodos": [
     "POST"

@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `1a6268a31f3ebfe8688cf2370f128cfca5ca71e6` (2026-12-10T19:04:36-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `d4c879238bfdfaff8550fca89df236e8df3ecda0` (2026-12-10T19:31:03-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -36,7 +36,7 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 |---|---|
 | arquivos_total | 5090 |
 | arquivos_codigo | 2947 |
-| linhas_codigo | 573026 |
+| linhas_codigo | 573106 |
 | rotas | 123 |
 | rotas_http_backend | 20 |
 | vistas_por_id | 0 |
@@ -421,8 +421,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35546 nós · 81046 arestas · 3287 comunidades · grafo do commit `1a6268a3`
-- comunidades maiores: lucide-react (586), Button (493), 20260831_corrected_public.sql (492), canonical_schema.sql (480), cn (433), ref_node_fs (382), vitest (347), contract.ts (304), useEmpresas (284), services/index.ts (280), @tanstack/react-query (271), react (267)
+- 35546 nós · 81047 arestas · 3256 comunidades · grafo do commit `d4c87923`
+- comunidades maiores: lucide-react (586), ref_node_fs (515), Button (493), 20260831_corrected_public.sql (492), canonical_schema.sql (480), cn (433), vitest (336), contract.ts (304), services/index.ts (280), useEmpresas (275), @tanstack/react-query (271), react (267)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
@@ -432,16 +432,16 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - package.json (22)
 - package-lock.json (17)
 - src/services/edgeFunctionsService.ts (12)
-- docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (11)
 - docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md (11)
+- scripts/automation.config.json (11)
 - src/integrations/supabase/types.ts (11)
 - src/pages/PontoPage.tsx (11)
 - .github/workflows/ci.yml (10)
-- scripts/automation.config.json (10)
-- src/schemas/tableColumns.ts (9)
-- src/services/pontoOfflineService.ts (9)
+- docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (10)
+- src/schemas/tableColumns.ts (10)
 - supabase/functions/ingest-ponto-rep/index.ts (9)
 - scripts/canonical-invariants.sql (8)
+- src/pages/LGPDPage.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -698,6 +698,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-10 `d4c8792` fix(ci): regenera tableColumns e destrava o gate da bridge na main (#1368)
+- 2026-12-10 `d651719` fix: qualifica extensions.digest nas funções de token de admissão (#1373)
 - 2026-12-10 `1a6268a` fix: torna idempotente a limpeza de policies de currículos (#1370)
 - 2026-12-10 `eec6e01` fix: remove entrada órfã da lista fechada que abortava o apply de migrations (#1369)
 - 2026-12-10 `bfd5cac` infra: adiciona 8 migrations faltantes à lista fechada do canonical-migrations (#1367)
@@ -711,8 +713,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `c20d754` fix: resgata 6 correções de escopo comum de PRs abertas (etapas 146, 204, 206, 209, 213, 265) (#1270)
 - 2026-12-09 `884514e` feat(colaboradores): excluir cadastro duplicado, so admin e sem historico (resgate #1206, etapa 171) (#1326)
 - 2026-12-09 `7c53979` chore(docs): registra a fila de resgates de 09/12 e o que esta bloqueado por DDL/infra (#1325)
-- 2026-12-09 `56290a1` feat(ponto): liga a aba de espelhos de ponto assinados (resgate #1273, origem #1011) (#1324)
-- 2026-12-09 `04e4b3f` feat(medidas): integracao eSocial e teto do Art. 474 na medida disciplinar (resgate #1301) (#1323)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

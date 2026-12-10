@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "1a6268a31f3ebfe8688cf2370f128cfca5ca71e6",
+  "commit": "d4c879238bfdfaff8550fca89df236e8df3ecda0",
   "branch": "main",
-  "data_commit": "2026-12-10T19:04:36-03:00",
+  "data_commit": "2026-12-10T19:31:03-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "d4c8792",
+    "data": "2026-12-10",
+    "assunto": "fix(ci): regenera tableColumns e destrava o gate da bridge na main (#1368)"
+   },
+   {
+    "sha": "d651719",
+    "data": "2026-12-10",
+    "assunto": "fix: qualifica extensions.digest nas funções de token de admissão (#1373)"
+   },
    {
     "sha": "1a6268a",
     "data": "2026-12-10",
@@ -121,27 +131,17 @@
     "sha": "586c2a9",
     "data": "2026-12-09",
     "assunto": "fix(tipos): tabelas orfas entram nos tipos e no schema de colunas (etapa 265) (#1315)"
-   },
-   {
-    "sha": "c150736",
-    "data": "2026-12-09",
-    "assunto": "test(avaliacao): cobre o painel de ciclo ativo (#1314)"
-   },
-   {
-    "sha": "b27c686",
-    "data": "2026-12-09",
-    "assunto": "fix(processar-ponto): periodo incoerente vira recusa explicita (etapa 206) (#1313)"
    }
   ],
   "arquivos_mudados_7d": 1485,
   "pastas_mais_mudadas_30d": [
    {
     "pasta": "src/components/__tests__",
-    "mudancas": 478
+    "mudancas": 479
    },
    {
     "pasta": "src/services/__tests__",
-    "mudancas": 162
+    "mudancas": 161
    },
    {
     "pasta": "src/hooks/__tests__",
@@ -161,7 +161,7 @@
    },
    {
     "pasta": "src/components/ponto",
-    "mudancas": 101
+    "mudancas": 100
    },
    {
     "pasta": "supabase/functions/_shared",
@@ -218,11 +218,11 @@
     "mudancas": 12
    },
    {
-    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
+    "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
     "mudancas": 11
    },
    {
-    "arquivo": "docs/auditoria/RESGATE_TRABALHO_AGENTE_MURI_2026-11-25.md",
+    "arquivo": "scripts/automation.config.json",
     "mudancas": 11
    },
    {
@@ -238,16 +238,12 @@
     "mudancas": 10
    },
    {
-    "arquivo": "scripts/automation.config.json",
+    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
     "mudancas": 10
    },
    {
     "arquivo": "src/schemas/tableColumns.ts",
-    "mudancas": 9
-   },
-   {
-    "arquivo": "src/services/pontoOfflineService.ts",
-    "mudancas": 9
+    "mudancas": 10
    },
    {
     "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
@@ -262,7 +258,15 @@
     "mudancas": 8
    },
    {
-    "arquivo": "src/components/ponto/PontoClockRegister.tsx",
+    "arquivo": "src/services/pontoOfflineService.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "inventario/estado/rotas.json",
     "mudancas": 7
    },
    {
@@ -283,10 +287,6 @@
    },
    {
     "arquivo": "supabase/functions/calcular-folha/index.ts",
-    "mudancas": 7
-   },
-   {
-    "arquivo": "supabase/functions/external-db-bridge/validation.ts",
     "mudancas": 7
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5090,
   "arquivos_codigo": 2947,
-  "linhas_codigo": 573026,
+  "linhas_codigo": 573106,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1304,7 +1304,7 @@
   },
   "src/components": {
    "arquivos": 1309,
-   "linhas": 252869
+   "linhas": 252874
   },
   "src/constants": {
    "arquivos": 7,
@@ -1348,7 +1348,7 @@
   },
   "src/schemas": {
    "arquivos": 44,
-   "linhas": 10541
+   "linhas": 10606
   },
   "src/services": {
    "arquivos": 238,
@@ -1384,7 +1384,7 @@
   },
   "supabase/functions": {
    "arquivos": 305,
-   "linhas": 38392
+   "linhas": 38402
   },
   "supabase/tests": {
    "arquivos": 3,
@@ -1422,7 +1422,7 @@
   },
   {
    "arquivo": "src/schemas/tableColumns.ts",
-   "linhas": 4392
+   "linhas": 4457
   },
   {
    "arquivo": "scripts/regras_negocio/generate.py",
@@ -1518,7 +1518,7 @@
   }
  ],
  "qualidade": {
-  "any": 288,
+  "any": 287,
   "console_log": 713,
   "ts_ignore": 1,
   "eslint_disable": 4,

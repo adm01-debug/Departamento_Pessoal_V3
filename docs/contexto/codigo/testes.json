@@ -2154,7 +2154,7 @@
   {
    "arquivo": "src/components/__tests__/ESocialPendenciasCard.test.tsx",
    "tipo": "unit",
-   "linhas": 75,
+   "linhas": 80,
    "testa": [
     "src/components/esocial/ESocialPendenciasCard.tsx"
    ],

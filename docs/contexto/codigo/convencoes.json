@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix(ci): regenera tableColumns e destrava o gate da bridge na main (#1368)",
+   "fix: qualifica extensions.digest nas funções de token de admissão (#1373)",
    "fix: torna idempotente a limpeza de policies de currículos (#1370)",
    "fix: remove entrada órfã da lista fechada que abortava o apply de migrations (#1369)",
-   "infra: adiciona 8 migrations faltantes à lista fechada do canonical-migrations (#1367)",
-   "fix(seguranca): adiciona 8 tabelas de governanca/observabilidade + v_audit_events_unified ao TABLE_ALLOWLIST da bridge (#1341)",
-   "fix: adiciona enfileirar_esocial_medida_disciplinar a RPC_ALLOWLIST (#1356)"
+   "infra: adiciona 8 migrations faltantes à lista fechada do canonical-migrations (#1367)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
