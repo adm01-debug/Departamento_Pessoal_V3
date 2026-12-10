@@ -621,7 +621,16 @@ Deno.serve(async (req) => {
         // Pensão deduz da base legal do IRRF (outrasDeducoes).
         const irrf = calcIRRF(baseIrrf, dependentes, competencia, pensaoValor);
         const fgts = trunc2(baseFgts * 0.08);
-        const descontos = round2(inss + irrf + descontosVariaveis.reduce((acc, d) => acc + d.valor, 0));
+        // Etapa folha-paga-0692: eventos variáveis de tipo 'desconto' (rubrica
+        // cadastrada, ex. lançamento manual) entravam no holerite via `eventos`
+        // mas não abatiam o líquido — só descontosVariaveis (benefício/pensão/
+        // consignado/adiantamento/faltas) entrava nesta soma.
+        const descontosEventosVariaveis = eventosVariaveis
+          .filter((e) => e.tipo === 'desconto')
+          .reduce((acc, e) => acc + e.valor, 0);
+        const descontos = round2(
+          inss + irrf + descontosVariaveis.reduce((acc, d) => acc + d.valor, 0) + descontosEventosVariaveis,
+        );
         const liquido = round2(bruto - descontos);
         eventos.push({ codigo: '5000', descricao: 'Desconto INSS', tipo: 'desconto', valor: inss });
         if (irrf > 0) eventos.push({ codigo: '5001', descricao: 'Desconto IRRF', tipo: 'desconto', valor: irrf });
@@ -758,9 +767,24 @@ Deno.serve(async (req) => {
         valor_fgts: item.fgts,
         dependentes_irrf: totalDependentesPorColaborador.get(item.colaborador_id) ?? 0,
       }));
+      // QA-302: não sobrescrever holerite já assinado — mesma guarda que o
+      // gatilho trg_sync_holerite_folha_item já aplica para UPDATE/INSERT em
+      // folha_itens (migrations/20261012120000: "WHERE h.assinado IS NOT
+      // TRUE"). Este upsert é direto em holerites, por fora do gatilho, e
+      // sem a guarda sobrescrevia proventos/descontos/líquido de um holerite
+      // que o colaborador já assinou — quebra de não-repudiabilidade.
+      const { data: assinados, error: assinadosError } = await db
+        .from('holerites')
+        .select('colaborador_id')
+        .eq('folha_id', folha.id)
+        .eq('assinado', true)
+        .in('colaborador_id', lote.map((item) => item.colaborador_id));
+      if (assinadosError) throw assinadosError;
+      const idsAssinados = new Set((assinados ?? []).map((h) => h.colaborador_id));
+      const holeriteRowsParaGravar = holeriteRows.filter((row) => !idsAssinados.has(row.colaborador_id));
       const { error: holeriteUpsertError } = await db
         .from('holerites')
-        .upsert(holeriteRows, { onConflict: 'folha_id,colaborador_id' });
+        .upsert(holeriteRowsParaGravar, { onConflict: 'folha_id,colaborador_id' });
       if (holeriteUpsertError) throw holeriteUpsertError;
 
       for (const item of lote) calculados.add(item.colaborador_id);

@@ -20,7 +20,7 @@ import {
   adicionarCertificado,
   listarTransmissaoLogs,
 } from '../esocialService';
-import { makeChain } from '@/test/chain';
+import { makeChain, type Chain } from '@/test/chain';
 
 const EMPRESA_ID = 'test-empresa-id';
 
@@ -486,18 +486,23 @@ describe('gerarEventosPeriodo', () => {
     folhas_pagamento: { competencia: '2026-01' },
   };
 
+  const esocialChains: Chain[] = [];
+
   function setup(itens: unknown[], existente: unknown = null) {
     // Por item: [exists-check → existente, insert S-1200 → {id}, insert S-1210 → {id}]
     const queue: unknown[] = [];
     for (const _ of itens) queue.push(existente, { id: 'ev-n' }, { id: 'ev-m' });
     let esocialCalls = 0;
+    esocialChains.length = 0;
     mockFrom.mockImplementation((t: string) => {
       if (t === 'folha_itens') return makeChain({ data: itens, error: null });
-      if (t === 'empresas') return makeChain({ data: null, error: null });
+      if (t === 'empresas') return makeChain({ data: { cnpj: '12.345.678/0001-95' }, error: null });
       if (t === 'esocial_eventos') {
         const i = esocialCalls++;
         const data = i < queue.length ? queue[i] : { id: 'ev-x' };
-        return makeChain({ data, error: null });
+        const chain = makeChain({ data, error: null });
+        esocialChains.push(chain);
+        return chain;
       }
       return makeChain({ data: null, error: null });
     });
@@ -530,6 +535,32 @@ describe('gerarEventosPeriodo', () => {
   it('erro na query de folha_itens embrulha', async () => {
     mockFrom.mockImplementation(() => makeChain({ data: null, error: { message: 'q' } }));
     await expect(gerarEventosPeriodo(EMPRESA_ID, '2026-01')).rejects.toThrow('Falha ao gerar eventos');
+  });
+
+  it('esocial-fi-0595: usa o CNPJ real da empresa como nrInsc, não um pedaço do UUID', async () => {
+    setup([FOLHA_ITEM]);
+    await gerarEventosPeriodo(EMPRESA_ID, '2026-01');
+    // esocialChains[0] = exists-check (select), esocialChains[1] = insert S-1200.
+    const insertArgs = esocialChains[1].insert.mock.calls[0][0] as Array<{
+      tipo_evento: string;
+      dados: { dmDev: [{ infoPerApur: { ideEstabLot: [{ nrInsc: string }] } }] };
+    }>;
+    expect(insertArgs[0].tipo_evento).toBe('S-1200');
+    const nrInsc = insertArgs[0].dados.dmDev[0].infoPerApur.ideEstabLot[0].nrInsc;
+    expect(nrInsc).toBe('12345678000195');
+    expect(nrInsc).not.toBe(EMPRESA_ID.replace(/-/g, '').slice(0, 14));
+  });
+
+  it('empresa sem CNPJ cadastrado aborta com erro claro', async () => {
+    mockFrom.mockImplementation((t: string) => {
+      if (t === 'empresas') return makeChain({ data: { cnpj: null }, error: null });
+      return makeChain({ data: [FOLHA_ITEM], error: null });
+    });
+    await expect(gerarEventosPeriodo(EMPRESA_ID, '2026-01')).rejects.toThrow(
+      expect.objectContaining({
+        cause: expect.objectContaining({ message: expect.stringContaining('Empresa sem CNPJ cadastrado') }),
+      })
+    );
   });
 });
 

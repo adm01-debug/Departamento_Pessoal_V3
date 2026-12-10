@@ -305,6 +305,20 @@ export async function gerarEventosPeriodo(
   competencia: string
 ): Promise<GerarEventosPeriodoResultado> {
   try {
+    // esocial-fi-0595: nrInsc exige o CNPJ real do empregador (mesma
+    // informação que criarEvento já busca para gerar o XML) — um pedaço do
+    // UUID da empresa não é inscrição válida no eSocial.
+    const { data: empresa, error: empresaError } = await supabase
+      .from('empresas')
+      .select('cnpj')
+      .eq('id', empresaId)
+      .maybeSingle();
+    if (empresaError) throw empresaError;
+    const cnpjLimpo = (empresa?.cnpj ?? '').replace(/\D/g, '');
+    if (!cnpjLimpo) {
+      throw new Error('Empresa sem CNPJ cadastrado — não é possível gerar evento S-1200 sem inscrição válida.');
+    }
+
     const { data: itens, error: iError } = await supabase
       .from('folha_itens')
       .select('*, colaboradores(*), folhas_pagamento!inner(*)')
@@ -344,7 +358,7 @@ export async function gerarEventosPeriodo(
                 ideEstabLot: [
                   {
                     tpInsc: 1,
-                    nrInsc: empresaId.replace(/-/g, '').slice(0, 14),
+                    nrInsc: cnpjLimpo,
                     detVerbas: [
                       { codRubr: '1000', vrRubr: Number(item.salario_base || 0) },
                       { codRubr: '9201', vrRubr: Number(item.inss_mes || 0) },
