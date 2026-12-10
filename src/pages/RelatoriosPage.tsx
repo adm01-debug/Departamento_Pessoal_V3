@@ -124,6 +124,10 @@ async function fetchReportData(id: string, empresaId?: string) {
       };
     }
     case 'folha': {
+      // folha-paga-0237: a sintética precisa de encargos patronais e número de
+      // colaboradores, além dos totais. Ambos já são colunas calculadas pelo
+      // motor de folha (calcular-folha) em folhas_pagamento — não é cálculo
+      // novo, só expor o que já existe no cabeçalho da folha.
       const comp = currentCompetenciaLocal();
       const { data, error } = await supabase
         .from('folhas_pagamento')
@@ -132,9 +136,19 @@ async function fetchReportData(id: string, empresaId?: string) {
         .eq('competencia', comp);
       if (error) throw error;
       return {
-        title: `Histórico de Folha - ${comp}`,
+        title: `Folha Sintética - ${comp}`,
         rows: data || [],
-        columns: ['competencia', 'tipo', 'total_proventos', 'total_descontos', 'total_liquido', 'status'],
+        columns: [
+          'competencia',
+          'tipo',
+          'total_colaboradores',
+          'total_proventos',
+          'total_descontos',
+          'total_liquido',
+          'total_fgts',
+          'total_inss_patronal',
+          'status',
+        ],
       };
     }
     case 'ferias': {
