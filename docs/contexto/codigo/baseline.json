@@ -2,11 +2,21 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "0431bb1df1c62fa98d905d3d0c1a0b8daaa338db",
+  "commit": "04ed7c74b5b4f238f95e49e3a3a3b2daa294306f",
   "branch": "main",
-  "data_commit": "2026-12-10T20:12:19-03:00",
+  "data_commit": "2026-12-10T20:36:20-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "04ed7c7",
+    "data": "2026-12-10",
+    "assunto": "fix: guarda o COMMENT ON POLICY da 20261203330000 com IF EXISTS (#1375)"
+   },
+   {
+    "sha": "8b05eaa",
+    "data": "2026-12-10",
+    "assunto": "docs(qa): marca no progresso as etapas ja entregues na main (#1378)"
+   },
    {
     "sha": "0431bb1",
     "data": "2026-12-10",
@@ -121,16 +131,6 @@
     "sha": "b49c149",
     "data": "2026-12-09",
     "assunto": "fix(infra): deploy de Edge Functions usa o PAT do projeto e valida antes de publicar (#1319)"
-   },
-   {
-    "sha": "fa7195e",
-    "data": "2026-12-09",
-    "assunto": "fix(healthcheck): preflight da bridge com o Origin do app vira canario (W97) (#1318)"
-   },
-   {
-    "sha": "401df13",
-    "data": "2026-12-09",
-    "assunto": "fix(auditores): banco sem alvo deixa de parecer auditoria aprovada (etapa 267/295/296) (#1317)"
    }
   ],
   "arquivos_mudados_7d": 1490,
@@ -181,7 +181,7 @@
    },
    {
     "pasta": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "pasta": "src/components/layout",
@@ -199,7 +199,7 @@
   "arquivos_mais_mudados_90d": [
    {
     "arquivo": "docs/qa/05-PROGRESSO.md",
-    "mudancas": 58
+    "mudancas": 59
    },
    {
     "arquivo": ".github/workflows/canonical-migrations.yml",
@@ -238,15 +238,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
-    "mudancas": 10
-   },
-   {
     "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 10
    },
    {
-    "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
+    "arquivo": "docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md",
     "mudancas": 9
    },
    {
@@ -267,6 +263,10 @@
    },
    {
     "arquivo": "supabase/functions/external-db-bridge/validation.ts",
+    "mudancas": 8
+   },
+   {
+    "arquivo": "supabase/functions/ingest-ponto-rep/index.ts",
     "mudancas": 8
    },
    {

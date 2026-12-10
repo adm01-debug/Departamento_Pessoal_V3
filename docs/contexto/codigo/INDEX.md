@@ -1,7 +1,7 @@
 # Contexto do projeto para agentes de IA
 
 GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.
-Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `0431bb1df1c62fa98d905d3d0c1a0b8daaa338db` (2026-12-10T20:12:19-03:00).
+Publicado em `docs/contexto/codigo/` na branch `contexto` (gerada, nunca abra PR dela) a cada push em `main` e a cada 10 minutos pelo workflow `contexto.yml`; índice único das três fontes em `docs/contexto/00-INDEX.md`. Gere local com `node scripts/ai-context/gerar.mjs`. Commit-base: `04ed7c74b5b4f238f95e49e3a3a3b2daa294306f` (2026-12-10T20:36:20-03:00).
 
 ## Como usar (leia antes de planejar ou executar qualquer tarefa)
 1. **Tela/rota/menu** → `rotas.json` (url/vista/menu → arquivo → hooks → tabelas → edges; `rotas_http_backend` para APIs) e `modulos.json` (módulo inteiro + dependências entre módulos).
@@ -421,13 +421,13 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - possiveis_segredos_no_codigo: 2 — ex.: e2e/public/api-auth-errors.spec.ts:56, scripts/ai-context/cenarios.mjs:120
 
 ## Grafo de código (graphify)
-- 35549 nós · 81058 arestas · 3207 comunidades · grafo do commit `0431bb1d`
-- comunidades maiores: @tanstack/react-query (790), lucide-react (590), button.tsx (547), 20260831_corrected_public.sql (492), canonical_schema.sql (480), App.tsx (458), vitest (404), cn (382), ref_node_fs (374), contract.ts (302), react (299), ref_node_path (222)
+- 35549 nós · 81059 arestas · 3238 comunidades · grafo do commit `04ed7c74`
+- comunidades maiores: @tanstack/react-query (736), lucide-react (543), cn (509), ref_node_fs (503), 20260831_corrected_public.sql (492), canonical_schema.sql (480), button.tsx (468), badge.tsx (447), contract.ts (311), vitest (309), PremiacoesPage.tsx (176), useMovimentoReduzido (168)
 - símbolos mais chamados: cn() (src/lib/utils.ts), useEmpresas() (src/hooks/useEmpresas.ts), safeErrorMessage() (src/utils/safeError.ts), validateTablePayload() (src/schemas/validate.ts), useAuth() (src/contexts/AuthContext.tsx), entradaCard() (src/components/ui/entrada-cards.tsx), checkRateLimit() (supabase/functions/_shared/rateLimit.ts), rateLimitResponse() (supabase/functions/_shared/rateLimit.ts), formatDateLocalISO() (src/utils/dateLocal.ts), findMockColaborador() (src/mocks/colaboradoresMock.ts), usePiiMask() (src/hooks/usePiiMask.ts), useMovimentoReduzido() (src/lib/motionMode.ts)
 - consulta local: `graphify query "<pergunta>"`, `graphify path "<A>" "<B>"`, `graphify explain "<X>"`
 
 ## Hotspots (arquivos mais alterados, 90 dias)
-- docs/qa/05-PROGRESSO.md (58)
+- docs/qa/05-PROGRESSO.md (59)
 - .github/workflows/canonical-migrations.yml (25)
 - package.json (22)
 - package-lock.json (17)
@@ -437,11 +437,11 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - src/integrations/supabase/types.ts (11)
 - src/pages/PontoPage.tsx (11)
 - .github/workflows/ci.yml (10)
-- docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (10)
 - src/schemas/tableColumns.ts (10)
-- supabase/functions/ingest-ponto-rep/index.ts (9)
+- docs/PLANO_INTEGRACAO_PONTO_HENRY_ATECSOFT.md (9)
 - inventario/estado/rotas.json (8)
 - src/pages/DashboardPage.tsx (8)
+- src/pages/LGPDPage.tsx (8)
 
 ## Workflows
 - `automation-local.yml` — Automação local (pull_request, push, workflow_dispatch)
@@ -698,6 +698,8 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - CHANGELOG topo: [22.0.0] - 2026-07-27
 
 ## Últimos commits
+- 2026-12-10 `04ed7c7` fix: guarda o COMMENT ON POLICY da 20261203330000 com IF EXISTS (#1375)
+- 2026-12-10 `8b05eaa` docs(qa): marca no progresso as etapas ja entregues na main (#1378)
 - 2026-12-10 `0431bb1` fix(esocial): le emissor e validade do proprio certificado .pfx/.p12 (#1377)
 - 2026-12-10 `957d2ea` feat: resgata o trabalho de 8 agentes no front e nas edge functions (#1376)
 - 2026-12-10 `d4c8792` fix(ci): regenera tableColumns e destrava o gate da bridge na main (#1368)
@@ -711,8 +713,6 @@ Os JSONs são grandes: filtre com `grep`/`jq` pelo caminho/arquivo/tabela da sua
 - 2026-12-09 `339bef8` chore(qa): diagnostico repo x lote x ledger das migrations (etapa 289) (#1330)
 - 2026-12-09 `831f447` chore(qa): meta de reducao e aviso de estagnacao no baseline de drift (etapa 287) (#1329)
 - 2026-12-09 `2b4a1fc` chore(deploy): remove o bloco builds legado do vercel.json (etapa 298) (#1328)
-- 2026-12-09 `ce49ce0` docs(qa): marca 11 etapas ja entregues na main (087, 092, 124, 126, 137, 156, 157, 242, 244, 246, 275) (#1327)
-- 2026-12-09 `c20d754` fix: resgata 6 correções de escopo comum de PRs abertas (etapas 146, 204, 206, 209, 213, 265) (#1270)
 
 ## Arquivos deste diretório
 - `docs/contexto/codigo/rotas.json`

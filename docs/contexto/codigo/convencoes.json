@@ -59,11 +59,11 @@
  "commits": {
   "convencao": "commitlint",
   "exemplos": [
+   "fix: guarda o COMMENT ON POLICY da 20261203330000 com IF EXISTS (#1375)",
+   "docs(qa): marca no progresso as etapas ja entregues na main (#1378)",
    "fix(esocial): le emissor e validade do proprio certificado .pfx/.p12 (#1377)",
    "feat: resgata o trabalho de 8 agentes no front e nas edge functions (#1376)",
-   "fix(ci): regenera tableColumns e destrava o gate da bridge na main (#1368)",
-   "fix: qualifica extensions.digest nas funções de token de admissão (#1373)",
-   "fix: torna idempotente a limpeza de policies de currículos (#1370)"
+   "fix(ci): regenera tableColumns e destrava o gate da bridge na main (#1368)"
   ]
  },
  "pr_template": ".github/PULL_REQUEST_TEMPLATE.md",
