@@ -48,7 +48,7 @@ SET search_path = public
 AS $$
   SELECT t.*
   FROM public.admissao_tokens t
-  WHERE (t.token_hash = encode(digest(_token, 'sha256'), 'hex') OR t.token = _token)
+  WHERE (t.token_hash = encode(extensions.digest(_token, 'sha256'), 'hex') OR t.token = _token)
     AND _token IS NOT NULL
     AND length(_token) >= 16
     AND (NOT _exigir_nao_consumido OR t.consumido_em IS NULL)
@@ -94,7 +94,7 @@ AS $function$
   SELECT to_jsonb(t.*) || jsonb_build_object('token', NULL), to_jsonb(a.*)
   FROM public.admissao_tokens t
   JOIN public.admissoes a ON a.id = t.admissao_id
-  WHERE (t.token_hash = encode(digest(_token, 'sha256'), 'hex') OR t.token = _token)
+  WHERE (t.token_hash = encode(extensions.digest(_token, 'sha256'), 'hex') OR t.token = _token)
     AND _token IS NOT NULL
     AND length(_token) >= 16
     AND (t.data_expiracao IS NULL OR t.data_expiracao > now())
@@ -117,7 +117,7 @@ LANGUAGE plpgsql
 AS $$
 BEGIN
   IF NEW.token IS NOT NULL THEN
-    NEW.token_hash := encode(digest(NEW.token, 'sha256'), 'hex');
+    NEW.token_hash := encode(extensions.digest(NEW.token, 'sha256'), 'hex');
   END IF;
   RETURN NEW;
 END;
