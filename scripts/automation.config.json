@@ -1790,6 +1790,38 @@
       "manual": ["node", "--test", "scripts/tests/audit-rls-tenant-open.test.mjs"],
       "triggers": ["manual"],
       "reason": "Teste unitário do gate audit-rls-tenant-open.mjs, executado por npm run test:rls-tenant-open. Não entra em testSuites do dispatcher para não alterar o conjunto de suítes encadeadas ao runner."
+    },
+    {
+      "id": "helper-audit-alvo",
+      "kind": "helper",
+      "files": ["scripts/lib/audit-alvo.mjs"],
+      "manual": ["node", "scripts/lib/audit-alvo.mjs"],
+      "triggers": ["manual", "PR", "pushmain"],
+      "callers": [
+        "scripts/audit-secdef-authz.mjs",
+        "scripts/audit-db-search-path.mjs",
+        "scripts/audit-rls-least-privilege.mjs",
+        "scripts/audit-schema-drift.mjs",
+        "scripts/audit-rls-pii.mjs",
+        "scripts/audit-embed-hints.mjs",
+        "scripts/audit-rls-tenant-open.mjs"
+      ]
+    },
+    {
+      "id": "legacy-deploy-token-pat",
+      "kind": "legacy",
+      "files": ["scripts/tests/deploy-token-pat.test.sh"],
+      "manual": ["bash", "scripts/tests/deploy-token-pat.test.sh"],
+      "triggers": ["manual"],
+      "reason": "Legado mantido no fluxo existente; referências literais: package.json:scripts (test:deploy-pat). O dispatcher não executa esta operação."
+    },
+    {
+      "id": "legacy-healthcheck-bridge-cors",
+      "kind": "legacy",
+      "files": ["scripts/tests/healthcheck-bridge-cors.test.mjs"],
+      "manual": ["node", "--test", "scripts/tests/healthcheck-bridge-cors.test.mjs"],
+      "triggers": ["manual"],
+      "reason": "Trava o contrato de CORS da bridge (W97) lendo scripts/healthcheck.sh; os testes rodam à parte do dispatcher e não entram em testSuites para não alterar o conjunto de suítes encadeadas ao runner."
     }
   ],
   "ci": [
