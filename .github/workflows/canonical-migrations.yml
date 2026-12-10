@@ -501,10 +501,8 @@ jobs:
                       20261209120000_reparo_documentos_afastamento_validacao.sql \
                       20261206050000_admin_list_pii_access.sql \
                       20261207090000_rpc_pode_aprovar_colaboradores_lote.sql \
-                      20261207100000_indices_fks_sem_indice.sql \
-                      20261207101000_drop_indices_duplicados_ponto_folha.sql \
-                      20261207102000_drop_indices_duplicados_cadastro.sql \
-                      20261207103000_drop_indices_duplicados_sistema.sql \
+                      20261210095000_indices_fks_sem_indice.sql \
+                      20261210095100_drop_indices_duplicados.sql \
                       20261207104000_fix_purge_old_records_row_count.sql \
                       20261207105000_retencao_logs_ampliar_config.sql \
                       20261207130000_promo_eventos_kit.sql \
@@ -533,14 +531,24 @@ jobs:
                       20261210020000_drop_indices_duplicados_de_unique.sql \
                       20261210030000_grant_authenticated_policy_sem_privilegio.sql \
                       20261210040000_telemetria_rpc_admin.sql
-          # 09/12/2026 (etapas 232 e 233 do QA): familia de indices da PR #1248
-          # (20261207100000..103000 + 20261209141000), verificada contra o catalogo
-          # vivo do canonico: 31 indices de FK + 26 drops + 1 constraint UNIQUE
-          # duplicada de registros_ponto. A familia 20261209130000/130100 (22 drops,
-          # outro criterio) foi removida: nunca coexistem. As migrations desta
-          # familia NAO usam CREATE/DROP INDEX CONCURRENTLY porque o Postgres o
-          # recusa dentro do BEGIN/COMMIT que aplica este lote inteiro (uma unica
-          # ocorrencia abortaria todas as migrations).
+          # 10/12/2026 (etapas 232 e 233 do QA): a familia da PR #1248
+          # (20261207100000..103000) foi SUBSTITUIDA por
+          # 20261210095000/095100 depois de medir contra o idx_scan real do
+          # canonico (pg_stat_all_indexes) que a familia #1248 tinha 2
+          # inversoes confirmadas (dropava o indice QUENTE do par em vez do
+          # frio: idx_registros_ponto_sem_batida com 356 scans e
+          # idx_registros_ponto_colab_data com 108 scans) e dropava 4 indices
+          # que NAO sao duplicados -- sao a unica ordenacao ASC ou DESC daquela
+          # chave (idx_batidas_colab_data, idx_batidas_empresa_data,
+          # idx_desligamentos_data, idx_folhas_empresa_competencia); trocar um
+          # Index Scan ordenado por um Sort completo em toda consulta. A
+          # familia nova reconcilia #1049/#1085 contra o catalogo vivo e
+          # preserva os 4 indices de ordenacao. 20261209141000 (complemento,
+          # UNIQUE constraint de registros_ponto, nao um indice simples) NAO
+          # foi tocado -- sem overlap. Nenhuma familia usa CREATE/DROP INDEX
+          # CONCURRENTLY: o Postgres o recusa dentro do BEGIN/COMMIT que
+          # aplica este lote inteiro (uma unica ocorrencia abortaria todas as
+          # migrations).
           # Trilha de PII no servidor (#1246): 20261209125900_colaboradores_pii_access_no_servidor
           # (rpc_colaboradores_rh VOLATILE, porque grava em pii_access_logs via
           # record_pii_access; o sidecar confere provolatile = 'v'). A migration de RLS
