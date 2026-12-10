@@ -255,7 +255,8 @@ supabase/functions/OCR/` → **11 passed, 0 failed** (própria empresa/RH 200; o
 
   - **Falta:** o merge (DDL em producao + segredo — regra 8). Depois do deploy: rodar `.verify.sql` por `canonical-sql-diag.yml`, confirmar que a resposta de `/rest/v1/whatsapp_config` nao tem `api_key` no DevTools e que o envio de WhatsApp continua funcionando. So entao a parte 2 (`UPDATE whatsapp_config SET api_key = NULL`), em migration separada. — PR #965
   - fechamento 04/12: migration `20261203290000_whatsapp_config_api_key_cifrada.sql` + verify presentes, validada em `qa042` (reaplica, `permission denied` para `authenticated`, RPC preserva a chave). Resta o apply e a parte 2 (`api_key = NULL`) — regra 8.
-- [~] **043** — Parar de usar um modelo de conversa como verificação biométrica — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+- [x] **043** — Parar de usar um modelo de conversa como verificação biométrica — onda 1 — alta — APROVAÇÃO DO DONO — depende de: —
+  - fechamento 09/12/2026 (reconferência da sessão): `validar-biometria/index.ts` não chama mais `AI_CHAT_URL` nem lê `match`/`confidence` (só comentários residuais citando o que foi removido); grava fila de conferência humana (`biometria_status`/`biometria_score`). Front (`PontoPage.tsx`, `usePonto.ts`, `PontoClockRegister.tsx`, `pontoService`) já consome o contrato novo. Já estava assim desde o commit `98deb1f58`, reforçado em `60380ac10` (#1221).
   - evidencia: `validar-biometria/index.ts` deixou de comparar rostos. O bloco que montava o prompt, chamava `AI_CHAT_URL` e lia `parsed.match`/`confidence` foi removido inteiro (imports de `aiProvider` e `safe-fetch` sairam junto), e o `select` nao le mais `nome_completo`. A batida passa a ser gravada com `biometria_status = 'pendente''`, `biometria_score = 0` e `validado_por = Fila de conferencia humana (RH)`. A resposta perdeu `valid` e `confidence` — restou `{ status, verificadoAutomaticamente: false, requerConferenciaHumana: true, message }`, entao nenhum cliente consegue ler o retorno como autorizacao (o caminho "sem foto de referencia" tambem perdeu `valid`).
   - evidencia (front): `pontoService` passou a tipar `ValidacaoBiometria` (sem `valid`/`confidence`). `PontoPage` trocou o toast "Identidade confirmada por biometria facial" por um aviso informativo e devolve `biometriaPendente` no lugar de `biometriaValida`; o hook `usePonto`, que nao aparecia na varredura textual por `biometriaValida` (so o `tsc` o encontrou, `usePonto.ts:54`), trocou `if (resBio.valid) toast.success(...)` / `toast.error('Falha na validacao biométrica!')` por um unico aviso de conferencia. `PontoClockRegister` perdeu o estado `confirmado` — a tela so tem "Ponto registrado — foto em conferencia pelo RH". Nenhuma foto ja gravada foi apagada e o ponto continua nunca sendo bloqueado (antes e depois), entao nao ha batida que passe a ser aceita ou barrada.
   - verificado: `grep -n "match|confidence|valid:|nome_completo|aiApiKey" supabase/functions/validar-biometria/index.ts` -> so as linhas de comentario explicando o que saiu; `deno check` limpo; `npx tsc --noEmit` limpo; `eslint` limpo nos 5 arquivos; `vitest` em `PontoClockRegister` + `pontoService` + `usePonto` -> **48 passed** (2 testes novos/reescritos: "nunca confirma identidade" e "avisa pendencia sem afirmar validacao"), e a varredura de UI de ponto (`PontoGeofencingPainel`, `JornadaPontoTab`, `pages/__tests__`) -> **250 passed**.
@@ -403,7 +404,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
     422 real em `error.context`, que falha na `main` e passa aqui. `npx tsc --noEmit` → 0.
     **Herdado, não meu:** 3 testes desse arquivo (`critical alerts`, `VERSION_CONFLICT`, `não está fechada`)
     já falham na `main` com as mudanças em stash — vão para "Próximos passos". Depois do merge: PR #965
-- [ ] **307** — Permitir reassinar o espelho de ponto depois de revogado, trocando o índice único por um índice parcial _(Fase 3 — cenários)_ — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
+- [x] **307** — Permitir reassinar o espelho de ponto depois de revogado, trocando o índice único por um índice parcial _(Fase 3 — cenários)_ — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
+  - fechamento 09/12/2026: `20261022000000_qa5_db_fixes.sql:72-75` já troca o índice único por `uq_espelho_colab_competencia ... WHERE competencia IS NOT NULL AND revogado_em IS NULL`, aplicado no canônico (`docs/auditoria/RECONFERENCIA_2026-12-05/reconferencia.csv:74`). O gap restante (sem tela/handler para revogar) fechou no merge do commit `56290a11e` (PR #1324): `src/components/ponto/EspelhosAssinadosPanel.tsx` tem o botão Revogar (`rpc revogar_espelho_ponto`) e `AssinarEspelhoDialog.tsx` assina.
   - evidência:
 - [ ] **308** — Revogar o espelho automaticamente quando a batida da competência assinada mudar, e expor a revogação na tela _(Fase 3 — cenários)_ — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 307
   - evidência:
@@ -411,9 +413,11 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência: migration 20261124090000_pagar_desligamento_etapa_concluido.sql troca etapa='finalizado' por 'concluido' no corpo literal da RPC; sidecar .verify.sql e entrada no lote 8 de canonical-migrations.yml (actionlint limpo). PR aberta aguardando o dono: DDL em producao (regra 8).
 - [x] **064** — Alinhar ORDEM_ETAPAS do serviço de rescisão ao vocabulário do banco — onda 2 — alta — merge direto — depende de: 063
   - evidência: ORDEM_ETAPAS passa a ser DESLIGAMENTO_ETAPA (src/services/rescisaoService.ts:19-22); etapa fora do vocabulario e recusada (antes indexOf -1 deixava passar); calcularESalvar grava calculo_rescisao; catch preserva a mensagem. rescisaoService.etapas.test.ts 7/7; rescisaoService.test.ts 12 falhas antes/depois 10.
-- [ ] **065** — Aplicar o lote pendente de migrations para criar recibos_ferias no banco canônico — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
+- [x] **065** — Aplicar o lote pendente de migrations para criar recibos_ferias no banco canônico — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
+  - fechamento 09/12/2026: `20261122090000_recibos_ferias_criar_tabela_ausente.sql` + `.verify.sql` confirmados aplicados no canônico (leitura ao vivo, não só o arquivo): `docs/auditoria/RECONFERENCIA_2026-12-05/reconferencia.csv:78` — `to_regclass('public.recibos_ferias')` resolve, `relrowsecurity=true`, 4 policies.
   - evidência:
-- [ ] **066** — Confirmar as funções de conversão do ponto REP no catálogo e destravar ingest-ponto-rep — onda 2 — média — APROVAÇÃO DO DONO — depende de: 065
+- [x] **066** — Confirmar as funções de conversão do ponto REP no catálogo e destravar ingest-ponto-rep — onda 2 — média — APROVAÇÃO DO DONO — depende de: 065
+  - fechamento 09/12/2026: `20261123090000_ponto_rep_converter_batidas.sql` + `.verify.sql` confirmados no canônico por `docs/auditoria/RECONFERENCIA_2026-12-05/reconferencia.csv:79` — `ponto_rep_processar_dias(integer)` e `ponto_rep_converter_dia(uuid)` existem em `pg_proc`, tabela `ponto_rep_dias` existe. 0 linhas processadas é por ausência de coletor REP real (hardware), não pendência de código.
   - evidência:
 - [x] **067** — Marcar como legadas as 46 tabelas declaradas em migrations que não existem no banco — onda 2 — média — merge direto — depende de: —
   - evidência: medido no catálogo (`to_regclass IS NULL`), não pelo inventário: **45** tabelas do baseline não existem (o plano dizia 46). Nenhuma é alvo de `.from()` em `src/` nem em `functions/` — dano só de informação. Marcadas no QA-067. O baseline **não** foi reestruturado: `audit-types-drift.mjs:111` faz `new Set(baseline)` sobre lista plana e o plano proíbe mexer no script.
@@ -475,7 +479,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência: `supabase/functions/integracao/index.ts` — ação `sync` responde HTTP 501 `NOT_IMPLEMENTED` e grava o rastro como `nao_implementado` em vez de `queued:true`/`received`. **Causa:** nada consome `integracao_logs`, não há fila nem provedor; a rota confirmava sincronização inexistente. Ação `status` e auditoria preservadas. `deno test sync_093_test.ts` 4/4.
 - [ ] **094** — Versionar o agendamento que roda a fila de notificações e os relatórios periódicos — onda 2 — alta — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **095** — Acionar o alerta de coletor de ponto parado, que hoje não tem chamador — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 094
+- [x] **095** — Acionar o alerta de coletor de ponto parado, que hoje não tem chamador — onda 2 — alta — APROVAÇÃO DO DONO — depende de: 094
+  - fechamento 09/12/2026: `20261121223000_ponto_rep_alerta_coletor_parado.sql:87-92` agenda via `pg_cron`; confirmado ao vivo (`docs/auditoria/RECONFERENCIA_2026-12-05/reconferencia.csv:108`) que `cron.job` tem `alertar-coletores-ponto-parados` a cada 15 min chamando `public.alertar_coletores_ponto_parados()`. Commit `0762511f6` (#1257) já em main.
   - evidência:
 - [x] **096** — Painel de operação: dizer que a fila de falhas não tem worker — onda 2 — média — merge direto — depende de: —
   - evidência: `src/pages/AdminOperacaoPage.tsx` — o EmptyState deixou de dizer "Fila saudável" e passa a dizer que não há worker de fila; badge mostra "sem worker" em vez de "0 tipos". **Causa:** `fila_processamento` não é alimentada nem consumida por nenhum código, então vazio não é sinal de saúde. Teste `adminOperacao-dlq-096.test.ts` 4/4.
@@ -623,7 +628,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **124** — Creditar banco de horas com o adicional devido, separando 50% e 100% — onda 3 — crítica — APROVAÇÃO DO DONO — depende de: —
   - evidência: verificada na `main` em 09/12/2026 — `src/calculators/beneficios.ts:102-103` separa as naturezas: `valor50 = valorHora * 1.5 * horasExtras50` e `valor100 = valorHora * 2.0 * horasExtras100`, truncados a 2 casas. Coberto por `src/calculators/__tests__/beneficios.test.ts`.
   - evidência:
-- [ ] **125** — Fazer o saldo do banco de horas vencer pelo `prazo_meses` e respeitar o teto configurado — onda 3 — crítica — APROVAÇÃO DO DONO — depende de: 124
+- [x] **125** — Fazer o saldo do banco de horas vencer pelo `prazo_meses` e respeitar o teto configurado — onda 3 — crítica — APROVAÇÃO DO DONO — depende de: 124
+  - fechamento 09/12/2026: `src/components/banco-horas/bancoHorasComum.ts:45-93` implementa a apuração (CLT art. 59 §3º): vencimento por `prazo_meses` (padrão 6) e teto por `saldo_maximo_horas`, com `saldoVencido`/`saldoAcimaDoTeto`. Testado em `bancoHoras.regra.test.ts`, consumido por `BancoHorasPage.tsx`/`SituacaoSaldosCard.tsx` — mesma implementação já citada como evidência da 126 ([x]).
   - evidência:
 - [x] **126** — Pagar na folha o saldo de banco de horas vencido, com o adicional de cada natureza — onda 3 — crítica — APROVAÇÃO DO DONO — depende de: 124, 125
   - evidência: verificada na `main` em 09/12/2026 — `src/components/banco-horas/bancoHorasComum.ts:45-93` apura o saldo vencido por CLT art. 59 §3º: crédito por natureza, vencimento por `prazo_meses` a partir da data do crédito, teto configurado, e `saldoVencido` separado do saldo vivo — vencido e acima do teto nunca contados duas vezes. 5 testes em `banco-horas/__tests__/bancoHoras.regra.test.ts` (`:50`, `:58`, `:107`, `:117`, `:154`).
@@ -661,7 +667,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **142** — Dar idempotência a `fgts-digital` e `dctfweb` e tratar a violação de unicidade como duplicata — onda 3 — alta — merge direto — depende de: 141
   - evidência:
-- [ ] **143** — Fazer `gerar-holerite` ler o resultado persistido da folha em vez de recalcular — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
+- [x] **143** — Fazer `gerar-holerite` ler o resultado persistido da folha em vez de recalcular — onda 3 — alta — APROVAÇÃO DO DONO — depende de: —
+  - fechamento 09/12/2026: `supabase/functions/gerar-holerite/index.ts:107-137` lê `folhas_pagamento`/`folha_itens` persistidos (salário base, proventos, descontos, líquido, INSS/IRRF/FGTS) em vez de recalcular; comentário nas linhas 101-106 documenta a mudança.
   - evidência:
 - [x] **144** — Tornar a importação idempotente e fazer a resposta refletir o lote parcial — onda 3 — média — merge direto — depende de: —
   - evidência: `importacao/resultado.ts` + `index.ts` passam a responder `success: errors === 0`, `status: completo|parcial|vazio`, os lotes que falharam e a frase "47 de 50 importados"; a edge adota `beginIdempotency` com chave sintética derivada de tabela+empresa+conteúdo (reenvio da mesma planilha devolve o resultado anterior) e `failIdempotency` no catch. A tela usa o hook `useImportacaoColaboradores`, que agora avisa parcial (`utils/importacao/resumo.ts`). `deno check` limpo; Deno 5/5; vitest 4/4. Índice único nas 5 tabelas sem chave natural fica pendente (decisão do dono).
@@ -819,7 +826,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
 - [x] **201** — Dar idempotência ao upload de certificado digital — onda 5 — baixa — merge direto — depende de: —
   - evidência: `upload-certificado/duplicata.ts` recusa (409 `CERTIFICADO_DUPLICADO`) certificado com mesma empresa+titular+validade ativo antes de cifrar o .pfx, e o `index.ts` adota `beginIdempotency`/`completeIdempotency`/`failIdempotency`; `esocialService.adicionarCertificado` envia `Idempotency-Key`. `deno check` limpo; `duplicata.test.ts` 7/7; `esocialService.test.ts` mantém as 15 falhas herdadas do HEAD (a do upload passou).
   - evidência:
-- [ ] **202** — Decidir o destino de pix-lote (função sem chamador) antes de ligar a dupla aprovação — onda 5 — baixa — APROVAÇÃO DO DONO — depende de: —
+- [x] **202** — Decidir o destino de pix-lote (função sem chamador) antes de ligar a dupla aprovação — onda 5 — baixa — APROVAÇÃO DO DONO — depende de: —
+  - fechamento 09/12/2026: `pix-lote` deixou de ser função sem chamador — `src/services/edgeFunctionsService.ts:730-751` expõe `pixLote`/`aprovarPixLote`, consumidos por `cnabService.ts:1053,1108` e `FinanceiroBancarioPage.tsx`. Dupla aprovação já em `supabase/functions/pix-lote/index.ts` (`exige_dupla_aprovacao`, segregação aprovador≠criador).
   - evidência:
 - [x] **203** — Desabilitar durante o envio os botões cujo clique duplo cria registro — onda 5 — baixa — merge direto — depende de: —
   - evidência:
@@ -833,7 +841,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [x] **208** — Distinguir queda do provedor de IA de reprovação na validação biométrica — onda 5 — média — merge direto — depende de: 206
   - evidência:
-- [ ] **209** — Dar limite de tentativas e estado terminal ao envio de relatório agendado — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
+- [x] **209** — Dar limite de tentativas e estado terminal ao envio de relatório agendado — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
+  - fechamento 09/12/2026: `supabase/functions/processar-agendamentos/tentativasEntrega.ts` tem `MAX_FALHAS_CONSECUTIVAS=5`, backoff crescente e `decidirFalha` com desfecho terminal; `index.ts:265-317` usa `decisao.terminal` para desativar o agendamento (`status: 'erro_permanente'`), sem precisar de DDL em produção.
   - evidência:
 - [x] **210** — Documentar no .env.example os nomes de todas as variáveis de servidor das Edge Functions — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência: `.env.example` ganhou o bloco "VARIÁVEIS DE SERVIDOR DAS EDGE FUNCTIONS" com as 56 chaves que o código lê e o arquivo não listava (`grep -rhoE "Deno\.env\.get\(.[A-Z0-9_]+" supabase/functions --include=*.ts` → 67 nomes, 49 documentados antes). Todas comentadas, sem valor, agrupadas por integração e com o arquivo que as lê: gateway externo (`EXTERNAL_DB_URL/KEY/PUBLISHABLE_KEY`, `BRIDGE_*`), agendadores (`CRON_SECRET`, `REPORT_SCHEDULER_SECRET`), e-mail (`RESEND_API_KEY`, `EMAIL_FROM`), IA (`DEEPSEEK_*`, `AI_GATEWAY_*`, `TRAINING_IMAGE_ALLOWED_*`), gov.br (`GOVBR_*`, `ALLOWED_REDIRECT_ORIGINS`), login (`TURNSTILE_SECRET_KEY`, `CSRF_DOUBLE_SUBMIT`), criptografia (`ENCRYPTION_MASTER_KEY`, `PONTO_HASH_SECRET`, `POINT_COLLECTOR_SECRET`), webhooks (`WEBHOOK_*`), CORS (`EXTRA_ALLOWED_*`), alertas (`SLACK_WEBHOOK_URL`, `FOLHA_ALERT_*`), Metabase, calendário, PIX, eSocial e o bloco de teste (`E2E_*`, `RUN_LOCAL_EDGE_TESTS`). As 5 do runtime do Supabase (`SUPABASE_URL/ANON_KEY/SERVICE_ROLE_KEY/PUBLISHABLE_KEY/ENV`) ficaram marcadas como injetadas — não configurar. `docs/agentes/arquitetura.md` (seção Comandos úteis) registra que a conferência é o `comm -23` entre o grep do código e o arquivo. Verificado: `comm -23` de código contra `.env.example` → saída **vazia**.
@@ -841,7 +850,8 @@ supabase/functions/` → `243 passed | 0 failed | 20 ignored`; `eslint supabase/
   - evidência:
 - [ ] **212** — Exigir sessão com segundo fator (AAL2) nas funções fiscais — onda 5 — média — APROVAÇÃO DO DONO — depende de: —
   - evidência:
-- [ ] **213** — Exigir empresaId na sincronização do Bitrix24 em vez de pegar uma configuração qualquer — onda 5 — média — merge direto — depende de: 206
+- [x] **213** — Exigir empresaId na sincronização do Bitrix24 em vez de pegar uma configuração qualquer — onda 5 — média — merge direto — depende de: 206
+  - fechamento 09/12/2026: `supabase/functions/sincronizar-bitrix/index.ts:18` torna `empresaId` obrigatório (`z.string({required_error:'EMPRESA_OBRIGATORIA'})`) e a busca da config usa `.eq('empresa_id', empresaId).maybeSingle()` em vez de `.limit(1)` sem filtro.
   - evidência:
 - [x] **214** — Passar as duas últimas chamadas externas pelo safeFetch (timeout e cancelamento) — onda 5 — baixa — merge direto — depende de: —
   - evidência:
