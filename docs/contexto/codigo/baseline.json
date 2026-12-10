@@ -2,11 +2,16 @@
  "aviso": "GERADO AUTOMATICAMENTE por scripts/ai-context/gerar.mjs — não editar à mão; será sobrescrito.",
  "format_version": 2,
  "git": {
-  "commit": "63eef5a0b1086410a68351c51526c95ea7d3c219",
+  "commit": "8776d5d8ee05797b9014f9b9995405a829dc89bd",
   "branch": "main",
-  "data_commit": "2026-12-10T11:43:32-03:00",
+  "data_commit": "2026-12-10T11:44:08-03:00",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "ultimos_commits": [
+   {
+    "sha": "8776d5d",
+    "data": "2026-12-10",
+    "assunto": "fix(seguranca): adiciona 8 tabelas de governanca/observabilidade + v_audit_events_unified ao TABLE_ALLOWLIST da bridge ("
+   },
    {
     "sha": "63eef5a",
     "data": "2026-12-10",
@@ -126,11 +131,6 @@
     "sha": "52b6352",
     "data": "2026-12-09",
     "assunto": "fix(bitrix): sincronização exige empresa e nunca sincroniza tenant alheio (etapa 213) (#1309)"
-   },
-   {
-    "sha": "0da7527",
-    "data": "2026-12-09",
-    "assunto": "chore(docs): etapa 029 marcada com a evidência de produção (resgate #1231) (#1308)"
    }
   ],
   "arquivos_mudados_7d": 1498,
@@ -214,14 +214,6 @@
     "mudancas": 17
    },
    {
-    "arquivo": "src/integrations/supabase/types.ts",
-    "mudancas": 12
-   },
-   {
-    "arquivo": "src/pages/PontoPage.tsx",
-    "mudancas": 12
-   },
-   {
     "arquivo": "src/services/edgeFunctionsService.ts",
     "mudancas": 12
    },
@@ -234,6 +226,14 @@
     "mudancas": 11
    },
    {
+    "arquivo": "src/integrations/supabase/types.ts",
+    "mudancas": 11
+   },
+   {
+    "arquivo": "src/pages/PontoPage.tsx",
+    "mudancas": 11
+   },
+   {
     "arquivo": ".github/workflows/ci.yml",
     "mudancas": 10
    },
@@ -242,11 +242,11 @@
     "mudancas": 10
    },
    {
-    "arquivo": "src/schemas/tableColumns.ts",
-    "mudancas": 10
+    "arquivo": "scripts/canonical-invariants.sql",
+    "mudancas": 9
    },
    {
-    "arquivo": "scripts/canonical-invariants.sql",
+    "arquivo": "src/schemas/tableColumns.ts",
     "mudancas": 9
    },
    {
@@ -316,7 +316,7 @@
  "contagens": {
   "arquivos_total": 5090,
   "arquivos_codigo": 2947,
-  "linhas_codigo": 573017,
+  "linhas_codigo": 573026,
   "rotas": 123,
   "rotas_http_backend": 20,
   "vistas_por_id": 0,
@@ -1384,7 +1384,7 @@
   },
   "supabase/functions": {
    "arquivos": 305,
-   "linhas": 38383
+   "linhas": 38392
   },
   "supabase/tests": {
    "arquivos": 3,

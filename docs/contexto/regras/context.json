@@ -1,15 +1,15 @@
 {
  "meta": {
-  "sha": "63eef5a0b1086410a68351c51526c95ea7d3c219",
+  "sha": "8776d5d8ee05797b9014f9b9995405a829dc89bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
-  "generated_at": "2026-12-10 14:52 UTC",
+  "generated_at": "2026-12-10 14:57 UTC",
   "files_total": 5106,
   "code_files": 4403,
-  "code_lines": 655713
+  "code_lines": 655722
  },
  "version": "1.3.2",
- "facts_hash": "e1a9f27ae821a6a1",
+ "facts_hash": "62b2033fb9ed811f",
  "stack": {
   "frameworks": [
    "React + Vite",
@@ -110456,7 +110456,7 @@
   {
    "module": "supabase/functions",
    "files": 305,
-   "lines": 38383,
+   "lines": 38392,
    "tables": [
     "adiantamentos_salariais",
     "admissao_tokens",
@@ -380088,7 +380088,7 @@
   },
   "supabase/functions/external-db-bridge/tableCatalog.ts": {
    "path": "supabase/functions/external-db-bridge/tableCatalog.ts",
-   "lines": 112,
+   "lines": 121,
    "exports": [
     "const TABLE_ALLOWLIST"
    ],
@@ -392011,10 +392011,19 @@
   }
  },
  "git": {
-  "sha": "63eef5a0b1086410a68351c51526c95ea7d3c219",
+  "sha": "8776d5d8ee05797b9014f9b9995405a829dc89bd",
   "branch": "main",
   "remote": "https://github.com/adm01-debug/Departamento_Pessoal_V3",
   "commits": [
+   {
+    "sha": "8776d5d",
+    "date": "2026-12-10",
+    "author": "adm01-debug",
+    "subject": "fix(seguranca): adiciona 8 tabelas de governanca/observabilidade + v_audit_events_unified ao TABLE_ALLOWLIST da bridge (#1341)",
+    "files": [
+     "supabase/functions/external-db-bridge/tableCatalog.ts"
+    ]
+   },
    {
     "sha": "63eef5a",
     "date": "2026-12-10",
@@ -392396,17 +392405,6 @@
      "supabase/functions/processar-ponto-offline/schemaBatida.test.ts",
      "supabase/functions/processar-ponto-offline/schemaBatida.ts"
     ]
-   },
-   {
-    "sha": "2f45808",
-    "date": "2026-12-09",
-    "author": "adm01-debug",
-    "subject": "fix(seguranca): CSRF de duplo envio deixa de reprovar a SPA em origem cruzada (#1303)",
-    "files": [
-     "supabase/functions/_shared/csrf.ts",
-     "supabase/functions/_shared/originSecurity.test.ts",
-     "supabase/functions/admissao-publica/contract_test.ts"
-    ]
    }
   ],
   "hot_files": [
@@ -392447,12 +392445,12 @@
     2
    ],
    [
-    "supabase/functions/_shared/originSecurity.test.ts",
+    "supabase/functions/ingest-ponto-rep/index.ts",
     2
    ],
    [
-    "supabase/functions/ingest-ponto-rep/index.ts",
-    2
+    "supabase/functions/external-db-bridge/tableCatalog.ts",
+    1
    ],
    [
     "src/App.tsx",
