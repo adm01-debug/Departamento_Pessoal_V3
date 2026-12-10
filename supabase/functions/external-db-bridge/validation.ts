@@ -140,6 +140,11 @@ export const RPC_ALLOWLIST = new Set<string>([
   "alert_stale_backup",
   "get_audit_trail", "listar_auditoria", "registrar_auditoria", "search_audit_unified",
   "log_frontend_error", "record_pii_access", "sec_audit_policies",
+  // leitura da trilha de acesso a PII: pii_access_logs é denylisted, então a
+  // tela da LGPD lê por esta RPC. A autorização (admin global ou gestor do
+  // tenant) é a mesma da policy pii_access_logs_select_admin, verificada
+  // dentro da SECURITY DEFINER. Ver 20261206050000_admin_list_pii_access.sql.
+  "admin_list_pii_access",
   "claim_admission_esocial_event", "complete_admission_esocial_event", "fail_admission_esocial_event",
   // folha / financeiro
   "get_personnel_cost_projection", "aprovar_despesa", "rejeitar_despesa",
