@@ -5,7 +5,7 @@ import { holeriteSchema } from '../_shared/schemas/common.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { requireSelfOrRh } from '../_shared/authz.ts';
-import { contarDiasComMarcacao } from './diasTrabalhados.ts';
+import { montarHolerite, type EspelhoHolerite, type ItemFolhaPersistido } from './montar.ts';
 
 serve(async (req: Request): Promise<Response> => {
   const __pf = handlePreflight(req); if (__pf) return __pf;
@@ -76,172 +76,82 @@ serve(async (req: Request): Promise<Response> => {
     });
 
 
-    // Buscar registros de ponto do mês
-    const [ano, mes] = competencia.split('-').map(Number);
-    const primeiroDia = `${competencia}-01`;
-    const ultimoDia = new Date(ano, mes, 0).toISOString().split('T')[0];
-
-    const { data: registrosPonto } = await supabase
-      .from('registros_ponto')
-      .select('*')
-      .eq('colaborador_id', colaboradorId)
-      .gte('data', primeiroDia)
-      .lte('data', ultimoDia);
-
-    // Dependentes para IRRF (para_irrf) — mesmo critério do motor canônico.
-    const { count: dependentes } = await supabase
-      .from('dependentes')
-      .select('id', { count: 'exact', head: true })
-      .eq('colaborador_id', colaboradorId)
-      .eq('para_irrf', true);
-
-    const salarioBase = colaborador.salario_base;
-    const diasTrabalhados = contarDiasComMarcacao(registrosPonto);
-
-    // O holerite é documento, não simulação: os números vêm do resultado
-    // gravado da folha. Antes esta função recalculava INSS/IRRF/FGTS sobre
-    // `salario_base` e entregava ao colaborador um valor diferente do que a
-    // folha pagou — o motor usa base com eventos variáveis, horas extras,
-    // benefícios e pensões (`calcular-folha/index.ts:431-529`), e o FGTS de lá
-    // é `trunc2(baseTributavel * 0.08)`, não `toFixed(2)` do salário-base.
-    const { data: folhas, error: folhaError } = await supabase
+    // Fonte do documento: o item de folha JÁ GRAVADO para esta competência.
+    // Recalcular aqui (salário-base × INSS × IRRF) produzia um segundo motor,
+    // com outra base (sem eventos variáveis) e outro arredondamento — o
+    // holerite entregue ao colaborador não batia com o que a folha pagou.
+    const { data: folhas, error: folhasErr } = await supabase
       .from('folhas_pagamento')
-      .select('id, status')
+      .select('id, tipo, status, competencia')
       .eq('empresa_id', colaborador.empresa_id)
-      .eq('competencia', competencia)
-      .order('created_at', { ascending: false })
-      .limit(1);
-    if (folhaError) throw folhaError;
+      .eq('competencia', competencia);
+    if (folhasErr) throw folhasErr;
 
-    const folha = folhas?.[0];
-    if (!folha) {
-      return createErrorResponse(
-        `Folha de ${competencia} ainda não foi calculada para esta empresa`,
-        409,
-        'FOLHA_NAO_CALCULADA',
-      );
-    }
-
-    const [espelhoRes, itemRes, beneficiosRes] = await Promise.all([
-      supabase
-        .from('holerites')
-        .select('*')
-        .eq('folha_id', folha.id)
-        .eq('colaborador_id', colaboradorId)
-        .maybeSingle(),
-      supabase
+    const folhaIds = (folhas ?? []).map((f) => f.id);
+    let folhaId: string | null = null;
+    let itemFolha: ItemFolhaPersistido | null = null;
+    let espelho: EspelhoHolerite | null = null;
+    if (folhaIds.length) {
+      // `mensal` primeiro: quando a competência também tem 13º/adiantamento, o
+      // holerite padrão é o da folha mensal.
+      const { data: itens, error: itensErr } = await supabase
         .from('folha_itens')
-        .select('salario_base, total_proventos, total_descontos, total_liquido, inss_mes, irrf_mes, fgts_mes, detalhes')
-        .eq('folha_id', folha.id)
+        .select('folha_id, salario_base, total_proventos, total_descontos, total_liquido, inss_mes, irrf_mes, fgts_mes, detalhes')
         .eq('colaborador_id', colaboradorId)
-        .maybeSingle(),
-      supabase
-        .from('beneficios_colaborador')
-        .select('*, tipo:tipo_beneficio_id(nome, codigo)')
-        .eq('colaborador_id', colaboradorId)
-        .eq('ativo', true),
-    ]);
-    if (espelhoRes.error) throw espelhoRes.error;
-    if (itemRes.error) throw itemRes.error;
-    const beneficios = beneficiosRes.data;
+        .in('folha_id', folhaIds);
+      if (itensErr) throw itensErr;
+      const mensal = new Set((folhas ?? []).filter((f) => f.tipo === 'mensal').map((f) => f.id));
+      const escolhido = ((itens ?? []) as unknown as Array<ItemFolhaPersistido & { folha_id: string }>).sort(
+        (a, b) => Number(mensal.has(b.folha_id)) - Number(mensal.has(a.folha_id))
+      )[0];
+      if (escolhido) {
+        const { folha_id, ...resto } = escolhido;
+        itemFolha = resto;
+        folhaId = folha_id;
+      }
+    }
 
-    const item = itemRes.data;
-    const espelho = espelhoRes.data;
-    if (!item && !espelho) {
+    if (!itemFolha || !folhaId) {
+      // O holerite é documento, não simulação: sem resultado persistido
+      // respondemos erro explícito em vez de inventar número.
       return createErrorResponse(
-        `Colaborador sem holerite na folha de ${competencia}`,
+        `A folha de ${competencia} ainda não foi calculada para este colaborador. Calcule a folha antes de gerar o holerite.`,
         409,
-        'FOLHA_NAO_CALCULADA',
+        'FOLHA_NAO_CALCULADA'
       );
     }
 
-    const num = (valor: unknown, padrao = 0): number => {
-      const n = Number(valor);
-      return Number.isFinite(n) ? n : padrao;
-    };
+    // Espelho `holerites` (escrito por `calcular-folha`): retrato do documento no
+    // momento do cálculo, com as bases legais. Folhas calculadas antes de ele
+    // existir caem no item — por isso ele é opcional, não obrigatório.
+    const { data: holeriteEspelho, error: espelhoErr } = await supabase
+      .from('holerites')
+      .select('colaborador_nome, colaborador_cpf, colaborador_cargo, colaborador_departamento, salario_base, total_proventos, total_descontos, liquido, base_inss, base_irrf, base_fgts, valor_inss, valor_irrf, valor_fgts')
+      .eq('folha_id', folhaId)
+      .eq('colaborador_id', colaboradorId)
+      .maybeSingle();
+    if (espelhoErr) throw espelhoErr;
+    espelho = holeriteEspelho as EspelhoHolerite | null;
 
-    type EventoDetalhe = { codigo: string; descricao: string; tipo: 'provento' | 'desconto'; valor: number };
-    const eventos: EventoDetalhe[] = (
-      (item?.detalhes as { detalheEventos?: EventoDetalhe[] } | null)?.detalheEventos ?? []
-    ).filter(
-      (e) =>
-        e != null &&
-        (e.tipo === 'provento' || e.tipo === 'desconto') &&
-        Number.isFinite(Number(e.valor)) &&
-        Number(e.valor) > 0,
-    );
-
-    const totalProventos = num(espelho?.total_proventos ?? item?.total_proventos);
-    const totalDescontos = num(espelho?.total_descontos ?? item?.total_descontos);
-    const liquido = num(espelho?.liquido ?? item?.total_liquido, Number((totalProventos - totalDescontos).toFixed(2)));
-    const inss = num(espelho?.valor_inss ?? item?.inss_mes);
-    const irrf = num(espelho?.valor_irrf ?? item?.irrf_mes);
-    const fgts = num(espelho?.valor_fgts ?? item?.fgts_mes);
-    const salarioItem = num(espelho?.salario_base ?? item?.salario_base, num(colaborador.salario_base));
-
-    const baseINSS = num(espelho?.base_inss, num(espelho?.salario_base ?? item?.salario_base, num(colaborador.salario_base)));
-    const baseIRRF = num(espelho?.base_irrf, Number((baseINSS - inss).toFixed(2)));
-    const baseFGTS = num(espelho?.base_fgts, salarioItem);
-
-    // Linhas do documento. A lista de eventos gravada pelo motor é a fonte; o
-    // fallback (competência antiga sem `detalheEventos`) monta o mínimo que a
-    // folha sempre teve: salário-base, INSS, IRRF e benefícios ativos.
-    let proventos: Array<{ codigo: string; descricao: string; referencia: number | null; valor: number }>;
-    let descontos: Array<{ codigo: string; descricao: string; referencia: number | null; valor: number }>;
-    if (eventos.length > 0) {
-      proventos = eventos
-        .filter((e) => e.tipo === 'provento')
-        .map((e) => ({ codigo: e.codigo, descricao: e.descricao, referencia: null, valor: num(e.valor) }));
-      descontos = eventos
-        .filter((e) => e.tipo === 'desconto')
-        .map((e) => ({ codigo: e.codigo, descricao: e.descricao, referencia: null, valor: num(e.valor) }));
-    } else {
-      const beneficioDesconto = (b: any): number => {
-        if (b.tipo?.codigo === 'VT') return Math.min(Number(b.valor ?? 0), num(colaborador.salario_base) * 0.06);
-        return Number(b.desconto ?? 0);
-      };
-      proventos = [{ codigo: '001', descricao: 'Salário Base', referencia: diasTrabalhados, valor: salarioItem }];
-      descontos = [
-        { codigo: '101', descricao: 'INSS', referencia: null, valor: inss },
-        { codigo: '102', descricao: 'IRRF', referencia: null, valor: irrf },
-        ...(beneficios || [])
-          .map((b: any) => ({ b, valor: beneficioDesconto(b) }))
-          .filter((x) => x.valor > 0)
-          .map((x, i: number) => ({
-            codigo: `1${10 + i}`,
-            descricao: x.b.tipo?.nome || 'Benefício',
-            referencia: null as number | null,
-            valor: x.valor,
-          })),
-      ];
-    }
+    const documento = montarHolerite(itemFolha, espelho);
 
     const holerite = {
       colaborador: {
-        nome: colaborador.nome_completo,
-        cpf: colaborador.cpf,
-        cargo: colaborador.cargo,
-        departamento: colaborador.departamento,
+        // Nome/CPF/cargo/departamento do retrato do cálculo: o holerite é
+        // documento histórico e não pode mudar porque o cadastro mudou depois.
+        nome: espelho?.colaborador_nome || colaborador.nome_completo,
+        cpf: espelho?.colaborador_cpf || colaborador.cpf,
+        cargo: espelho?.colaborador_cargo || colaborador.cargo,
+        departamento: espelho?.colaborador_departamento || colaborador.departamento,
         dataAdmissao: colaborador.data_admissao,
         banco: colaborador.banco_nome,
         agencia: colaborador.agencia,
         conta: colaborador.conta,
       },
       competencia,
-      folhaId: folha.id,
-      statusFolha: folha.status,
-      proventos,
-      descontos,
-      totais: {
-        totalProventos,
-        totalDescontos,
-        liquido,
-        fgts,
-        baseINSS,
-        baseIRRF,
-        baseFGTS,
-        dependentesIRRF: num(espelho?.dependentes_irrf, dependentes ?? 0),
-      },
+      proventos: documento.proventos,
+      descontos: documento.descontos,
+      totais: documento.totais,
       geradoEm: new Date().toISOString(),
     };
 

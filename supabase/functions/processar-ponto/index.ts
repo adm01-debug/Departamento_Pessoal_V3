@@ -10,12 +10,16 @@ import { integrityHash } from '../_shared/integrityHash.ts';
 import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { mustWrite } from '../_shared/db-write.ts';
-import { acaoBancoHoras, ErroBancoHoras } from './banco-horas.ts';
+// Etapa 124 (RN-23): o crédito automático vai ao banco separado por natureza
+// (50% em dia útil, 100% em domingo/feriado). Etapa 125: o teto
+// `saldo_maximo_horas` divide a extra entre saldo e folha antes da gravação.
+import { ErroBancoHoras, escritasDoDia, minutosAoBanco } from './banco-horas.ts';
+import { dividirCreditoNoTeto } from './tetoBancoHoras.ts';
 import { corsHeaders, createErrorResponse, parseJsonBody } from '../_shared/contract.ts';
 import { ehDataISO } from '../_shared/timestamp.ts';
 import { paginar } from '../_shared/paginar.ts';
 import { apurarDia, deficitInterjornada, deficitIntrajornada, fmt, intervaloIntrajornada, minutosNoturnos, timeToMin } from './logica.ts';
-import { cabeProximoBloco, diaInicial as calcularDiaInicial, diasDoPeriodo, filaDoDia } from './fatiamento.ts';
+import { cabeProximoBloco, diaInicial as calcularDiaInicial, filaDoDia } from './fatiamento.ts';
 import type { BatidaDia, JornadaDia, ResultadoDia } from './logica.ts';
 
 // QA-239 (ER-06): o lote rodava dia × colaborador em série numa única
@@ -323,7 +327,7 @@ serve(async (req) => {
     // Banco de horas ativo? (config por empresa — acordo individual/coletivo)
     const { data: bhCfg } = await supabase
       .from('banco_horas_config')
-      .select('acordo_tipo, compensacao_automatica, prazo_meses')
+      .select('acordo_tipo, compensacao_automatica, prazo_meses, saldo_maximo_horas')
       .eq('empresa_id', empresaId)
       .limit(1)
       .maybeSingle();
@@ -455,15 +459,51 @@ serve(async (req) => {
         r.slots[0]?.entrada?.hora ? timeToMin(r.slots[0].entrada.hora) : 0,
       );
 
+      // Crédito no banco de horas idempotente por natureza (etapa 124): um
+      // lançamento para dia útil (50%) e outro para domingo/feriado (100%).
+      // Reprocesso atualiza o valor em vez de duplicar lançamentos, e o crédito
+      // legado (sem natureza) é reaproveitado no primeiro reprocesso. A leitura
+      // vem antes do cálculo porque o saldo vigente (etapa 125) não pode contar
+      // duas vezes o crédito deste dia.
+      const MOTIVO_AUTO = 'Horas extras processadas automaticamente';
+      const { data: creditoExistente } = await supabase
+        .from('banco_horas')
+        .select('id,horas,percentual_adicional')
+        .eq('colaborador_id', colabId)
+        .eq('data', dataRef)
+        .eq('tipo', 'credito')
+        .eq('motivo', MOTIVO_AUTO);
+
       const extraTotalMin = r.extra50Min + r.extra100Min;
-      let heBancoMin = 0;
-      // Compensação: extras vão ao banco quando a empresa tem acordo ativo —
-      // nesse caso não são pagas na folha (fim da dupla contagem).
+      // Etapa 125 (RN-23): o teto `saldo_maximo_horas` divide a extra entre
+      // saldo e folha, contra o saldo VIGENTE — crédito consumido por débito
+      // (FIFO, o mais antigo primeiro) e crédito vencido há mais de
+      // `prazo_meses` (CLT art. 59 §2º/§3º, padrão 6 meses) não conta para o
+      // teto. `ignorarData: dataRef` exclui o crédito deste dia do histórico,
+      // para o reprocesso ser idempotente (ver `creditoExistente` acima).
+      let quota = { banco50Min: 0, banco100Min: 0, pago50Min: r.extra50Min, pago100Min: r.extra100Min };
       if (bancoAtivo) {
-        heBancoMin = extraTotalMin;
+        const { data: movimentos, error: movErr } = await supabase
+          .from('banco_horas')
+          .select('tipo, horas, data')
+          .eq('colaborador_id', colabId);
+        if (movErr) throw movErr;
+        quota = dividirCreditoNoTeto(
+          r.extra50Min,
+          r.extra100Min,
+          movimentos ?? [],
+          { prazo_meses: bhCfg?.prazo_meses, saldo_maximo_horas: bhCfg?.saldo_maximo_horas },
+          dataRef,
+          dataRef
+        );
       }
-      const pago50 = bancoAtivo ? 0 : r.extra50Min;
-      const pago100 = bancoAtivo ? 0 : r.extra100Min;
+      // Etapa 124 do QA (RN-23): as extras em compensação vão ao banco com a
+      // natureza preservada — dia útil (50%) e domingo/feriado (100%) entram
+      // em lançamentos distintos. Acordo desligado = paga na folha.
+      const escritasBH = escritasDoDia(quota.banco50Min, quota.banco100Min, bancoAtivo, creditoExistente ?? []);
+      const heBancoMin = minutosAoBanco(escritasBH);
+      const pago50 = quota.pago50Min;
+      const pago100 = quota.pago100Min;
 
       // Espelho: cada slot é um turno {entrada, saida|null} em ORDEM
       // CRONOLÓGICA — a saída de um turno que cruza meia-noite aparece no dia
@@ -511,43 +551,39 @@ serve(async (req) => {
         .maybeSingle();
       if (uErr) throw uErr;
 
-      // Crédito no banco de horas idempotente: um único crédito automático
-      // por (colaborador, data) — reprocesso atualiza o valor em vez de
-      // duplicar lançamentos.
-      const MOTIVO_AUTO = 'Horas extras processadas automaticamente';
-      const { data: existente } = await supabase
-        .from('banco_horas')
-        .select('id')
-        .eq('colaborador_id', colabId)
-        .eq('data', dataRef)
-        .eq('tipo', 'credito')
-        .eq('motivo', MOTIVO_AUTO)
-        .limit(1)
-        .maybeSingle();
+      // Escrita do crédito automático por natureza (etapa 124) — as linhas já
+      // foram lidas no início do dia (`creditoExistente`), porque o saldo
+      // vigente da etapa 125 precisa excluí-las.
+      //
       // Etapa 194 do QA (ER-17): o espelho do dia acima já checava o erro, mas
-      // estas três escritas não — o crédito no banco de horas falhava em
-      // silêncio e a resposta devolvia `he_banco_horas` preenchido. O erro
-      // sobe com um código próprio para o RH saber o que reprocessar (o
-      // reprocesso deste dia é idempotente, ver `existente` acima).
+      // estas escritas não — o crédito no banco de horas falhava em silêncio e
+      // a resposta devolvia `he_banco_horas` preenchido. O erro sobe com um
+      // código próprio para o RH saber o que reprocessar (o reprocesso deste
+      // dia é idempotente, ver `creditoExistente` acima).
       try {
-        const acao = acaoBancoHoras(heBancoMin, !!existente);
-        if (acao === 'update' && existente) {
-          await mustWrite('banco_horas:update',
-            supabase.from('banco_horas').update({ horas: fmt(heBancoMin) }).eq('id', existente.id));
-        } else if (acao === 'insert') {
-          await mustWrite('banco_horas:insert', supabase.from('banco_horas').insert({
-            colaborador_id: colabId,
-            empresa_id: empresaId,
-            data: dataRef,
-            tipo: 'credito',
-            horas: fmt(heBancoMin),
-            motivo: MOTIVO_AUTO,
-            registro_ponto_id: regRow?.id ?? null,
-          }));
-        } else if (acao === 'delete' && existente) {
-          // Reprocesso que zerou o extra remove o crédito automático anterior.
-          await mustWrite('banco_horas:delete',
-            supabase.from('banco_horas').delete().eq('id', existente.id));
+        for (const escrita of escritasBH) {
+          if (escrita.acao === 'update') {
+            await mustWrite('banco_horas:update',
+              supabase.from('banco_horas').update({
+                horas: fmt(escrita.minutos),
+                percentual_adicional: escrita.percentual,
+              }).eq('id', escrita.id));
+          } else if (escrita.acao === 'insert') {
+            await mustWrite('banco_horas:insert', supabase.from('banco_horas').insert({
+              colaborador_id: colabId,
+              empresa_id: empresaId,
+              data: dataRef,
+              tipo: 'credito',
+              horas: fmt(escrita.minutos),
+              motivo: MOTIVO_AUTO,
+              percentual_adicional: escrita.percentual,
+              registro_ponto_id: regRow?.id ?? null,
+            }));
+          } else {
+            // Reprocesso que zerou o extra remove o crédito automático anterior.
+            await mustWrite('banco_horas:delete',
+              supabase.from('banco_horas').delete().eq('id', escrita.id));
+          }
         }
       } catch (erroBancoHoras) {
         throw new ErroBancoHoras(
@@ -583,18 +619,11 @@ serve(async (req) => {
         // Modo lote: todos os colaboradores ativos da empresa, cada dia do
         // período com batidas. Limite defensivo de 31 dias por chamada.
         const ini = new Date(`${dataInicio}T00:00:00`);
-        const dias = diasDoPeriodo(dataInicio, dataFim);
-        if (dias === null || dias > 31) {
+        const fim = new Date(`${dataFim}T00:00:00`);
+        const dias = Math.round((fim.getTime() - ini.getTime()) / 86400000) + 1;
+        if (!Number.isFinite(dias) || dias < 1 || dias > 31) {
           await failIdempotency(supabase, idem.id);
-          return createErrorResponse(
-            dias === null
-              ? 'Período inválido: dataFim deve ser igual ou posterior a dataInicio'
-              : 'Período inválido (máx. 31 dias)',
-            400,
-            'BAD_REQUEST',
-            undefined,
-            req,
-          );
+          return createErrorResponse('Período inválido (máx. 31 dias)', 400, 'BAD_REQUEST', undefined, req);
         }
         const dataDoDia = (d: number): string => {
           const dt = new Date(ini.getTime() + d * 86400000);
