@@ -439,12 +439,11 @@ export async function excluirCertificado(id: string, empresaId: string): Promise
 // #8: o upload de certificado NÃO passa pela bridge — a edge
 // `upload-certificado` cifra senha e arquivo server-side (AES-256/vault)
 // com service_role + RH + aal2. Senha em claro nunca toca o banco.
+// Etapa 211: emissor e validade não são mais enviados — a edge os lê do
+// próprio .pfx/.p12 (quem informa a senha certa não pode forjá-los).
 export async function adicionarCertificado(cert: {
   empresa_id: string;
   subject: string;
-  issuer: string;
-  valid_from: string;
-  valid_to: string;
   arquivo_base64: string;
   senha: string;
   cnpj: string;
@@ -457,9 +456,6 @@ export async function adicionarCertificado(cert: {
       empresaId: cert.empresa_id,
       nome: cert.subject,
       cnpj: cert.cnpj || undefined,
-      issuer: cert.issuer,
-      validFrom: cert.valid_from,
-      validTo: cert.valid_to,
       arquivoBase64: cert.arquivo_base64,
       senha: cert.senha,
     },

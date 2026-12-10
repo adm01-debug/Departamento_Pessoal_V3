@@ -185,9 +185,6 @@ export function ESocialConfigTab({
 }: ESocialConfigTabProps) {
   const idCampo1 = useId();
   const idCampo2 = useId();
-  const idCampo3 = useId();
-  const idCampo4 = useId();
-  const idCampo5 = useId();
   const idCampo6 = useId();
 
   // O envio passa por FileReader + edge com AAL2: sem fechar o dialogo o RH
@@ -282,13 +279,7 @@ export function ESocialConfigTab({
                   e.preventDefault();
                   const formData = new FormData(e.currentTarget);
                   const file = formData.get('file') as File;
-                  // `required` do HTML não alcança os campos de data: viraram
-                  // o `DatePicker` do design system (ver `ui/input.tsx`), que
-                  // grava num `<input type="hidden">`. A vigência é obrigatória
-                  // no certificado, então a checagem passa a ser explícita.
-                  const validFrom = (formData.get('valid_from') as string) || '';
-                  const validTo = (formData.get('valid_to') as string) || '';
-                  if (!file || !validFrom || !validTo) return;
+                  if (!file) return;
                   const reader = new FileReader();
                   reader.onload = () => {
                     const base64 = (reader.result as string).split(',')[1];
@@ -296,9 +287,6 @@ export function ESocialConfigTab({
                       adicionarCertificado({
                         empresa_id: empresaAtual.id,
                         subject: (formData.get('subject') as string) || file.name,
-                        issuer: formData.get('issuer') as string,
-                        valid_from: validFrom,
-                        valid_to: validTo,
                         arquivo_base64: base64,
                         senha: formData.get('password') as string,
                         cnpj: empresaAtual.cnpj || '',
@@ -325,23 +313,10 @@ export function ESocialConfigTab({
                   />
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor={idCampo3}>Emissor (ex.: AC Certisign)</Label>
-                  <Input name="issuer" placeholder="Autoridade certificadora" required id={idCampo3} />
-                </div>
-                <div className="grid grid-cols-2 gap-3">
-                  <div className="space-y-2">
-                    <Label htmlFor={idCampo4}>Válido de</Label>
-                    <Input name="valid_from" type="date" required id={idCampo4} />
-                  </div>
-                  <div className="space-y-2">
-                    <Label htmlFor={idCampo5}>Válido até</Label>
-                    <Input name="valid_to" type="date" required id={idCampo5} />
-                  </div>
-                </div>
-                <div className="space-y-2">
                   <Label htmlFor={idCampo6}>Identificação (Ex: e-CNPJ Empresa)</Label>
                   <Input name="subject" placeholder="Nome para o certificado" required id={idCampo6} />
                 </div>
+                <p className="text-xs text-muted-foreground">Emissor e validade são lidos direto do arquivo enviado.</p>
                 <Button
                   type="submit"
                   disabled={Boolean(enviandoCertificado)}
