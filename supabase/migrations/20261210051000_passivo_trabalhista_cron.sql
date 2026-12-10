@@ -15,6 +15,19 @@
 -- 02h UTC do dia seguinte — '0 2 * * *', não '0 23 * * *' como estava no
 -- placeholder (que seria 20h BRT). Corrigido aqui.
 --
+-- CORREÇÃO (achada só depois de escrever esta migration, registrada aqui
+-- para não enganar quem ler depois): a tela /passivo-trabalhista
+-- (src/pages/PassivoTrabalhistaPage.tsx) JÁ EXISTE, está roteada e no ar
+-- desde 23/05/2026 — ANTES desta migration (25/07). Ela calcula o passivo
+-- no cliente (ferias + provisoes_mensais + v_colaboradores_pii_projetada),
+-- com mais detalhe por colaborador (dias em atraso, projeção, divergências)
+-- do que v_passivo_summary oferece (só agregado por empresa). Esta migration
+-- NÃO fecha lacuna de UI nenhuma — as 4 MVs continuam sem consumidor real.
+-- Ligar o cron aqui é só higiene de infra dormente (mantém o que já existe
+-- coerente, sem custo relevante); decidir se a camada de MV deve ganhar um
+-- consumidor (relatório/export diferente) ou ser removida é do dono —
+-- registrado como pendência separada, não decidido nesta migration.
+--
 -- pg_cron já habilitado desde 20260619153616; não recria a extensão.
 --
 -- Fail-closed: se o bloco DO não puder aplicar, a migration aborta.
