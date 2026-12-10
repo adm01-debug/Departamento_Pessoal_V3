@@ -11,6 +11,7 @@ import { useTheme } from '@/providers/ThemeProvider';
 import { safeErrorMessage } from '@/utils/safeError';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Badge } from '@/components/ui/badge';
@@ -528,15 +529,22 @@ export function AlertasKpiTab() {
                         {new Date(a.updated_at).toLocaleDateString('pt-BR')}
                       </TableCell>
                       <TableCell className="text-right pr-6">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label="Excluir"
-                          onClick={() => excluir.mutate(a.id)}
-                          className="h-8 w-8 rounded-lg text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
+                        <ConfirmDialog
+                          titulo="Excluir alerta de KPI"
+                          descricao="O alerta será apagado permanentemente e deixará de ser monitorado. Esta ação não pode ser desfeita."
+                          onConfirm={() => excluir.mutate(a.id)}
+                          pendente={excluir.isPending}
+                          trigger={
+                            <Button
+                              variant="ghost"
+                              size="icon"
+                              aria-label="Excluir"
+                              className="h-8 w-8 rounded-lg text-destructive hover:bg-destructive/10 opacity-0 group-hover:opacity-100 transition-opacity"
+                            >
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          }
+                        />
                       </TableCell>
                     </TableRow>
                   ))}

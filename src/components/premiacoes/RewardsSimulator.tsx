@@ -89,6 +89,7 @@ import {
 
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -1324,13 +1325,20 @@ export function RewardsSimulator() {
                       <Copy className="h-3.5 w-3.5" /> Duplicar cenário
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
-                    <DropdownMenuItem
-                      onClick={() => deleteMutation.mutate([s.id])}
-                      disabled={deleteMutation.isPending}
-                      className="gap-2 text-xs text-[hsl(var(--destructive-vivid))]"
-                    >
-                      <Trash2 className="h-3.5 w-3.5" /> Excluir cenário
-                    </DropdownMenuItem>
+                    <ConfirmDialog
+                      titulo="Excluir cenário"
+                      descricao="O cenário de simulação será apagado permanentemente. Esta ação não pode ser desfeita."
+                      onConfirm={() => deleteMutation.mutate([s.id])}
+                      pendente={deleteMutation.isPending}
+                      trigger={
+                        <DropdownMenuItem
+                          onSelect={(e) => e.preventDefault()}
+                          className="gap-2 text-xs text-[hsl(var(--destructive-vivid))]"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" /> Excluir cenário
+                        </DropdownMenuItem>
+                      }
+                    />
                   </DropdownMenuContent>
                 </DropdownMenu>
               </motion.div>

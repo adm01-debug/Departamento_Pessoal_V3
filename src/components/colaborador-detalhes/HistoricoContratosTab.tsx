@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useHistoricoContratos } from '@/hooks/useHistoricoContratos';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -148,9 +149,16 @@ export function HistoricoContratosTab({ colaboradorId }: Props) {
                 <TableCell>{h.carga_horaria_semanal ? `${h.carga_horaria_semanal}h` : '—'}</TableCell>
                 <TableCell>{h.motivo_alteracao || '—'}</TableCell>
                 <TableCell>
-                  <Button variant="ghost" size="icon" aria-label="Excluir" onClick={() => excluir(h.id)}>
-                    <Trash2 className="h-4 w-4 text-destructive" />
-                  </Button>
+                  <ConfirmDialog
+                    titulo="Excluir registro de histórico"
+                    descricao="O registro de histórico de contrato será apagado permanentemente. Esta ação não pode ser desfeita."
+                    onConfirm={() => excluir(h.id).catch(() => undefined)}
+                    trigger={
+                      <Button variant="ghost" size="icon" aria-label="Excluir">
+                        <Trash2 className="h-4 w-4 text-destructive" />
+                      </Button>
+                    }
+                  />
                 </TableCell>
               </TableRow>
             ))}

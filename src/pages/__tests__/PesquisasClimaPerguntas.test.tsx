@@ -172,6 +172,7 @@ describe('PesquisasClimaPage — perguntas do rascunho', () => {
     await abrirRascunho();
 
     await userEvent.click(await screen.findByRole('button', { name: /remover pergunta 1/i }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Remover' }));
     await waitFor(() => expect(svc.excluirPergunta).toHaveBeenCalledWith('q1', 'emp-1'));
   });
 });

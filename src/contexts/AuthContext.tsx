@@ -337,6 +337,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     } catch (e) {
       loggerService.error('Sign out error', {}, e as Error);
     } finally {
+      // `clear()` sozinho não descarta o resultado de queries com observer
+      // montado, nem cancela os fetches em andamento: `removeQueries()` tira
+      // todas as entradas do cache e aborta as requisições pendentes, e o
+      // `clear()` seguinte garante cache vazio antes do próximo login — sem
+      // isso a mesma aba, sem F5, pinta dados do usuário anterior.
+      queryClient.removeQueries();
       queryClient.clear();
       try {
         localStorage.clear();

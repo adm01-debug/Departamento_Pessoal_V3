@@ -34,6 +34,7 @@ import { toast } from 'sonner';
 import { PageTitle } from '@/components/PageTitle';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
@@ -759,16 +760,24 @@ export default function PesquisasClimaPage() {
                             {p.tipo ?? '—'}
                             {p.obrigatoria ? ' · obrigatória' : ''}
                           </span>
-                          <Button
-                            variant="ghost"
-                            size="icon"
-                            className="h-7 w-7 shrink-0"
-                            aria-label={`Remover pergunta ${indice + 1}`}
-                            disabled={removerPergunta.isPending}
-                            onClick={() => removerPergunta.mutate(p.id)}
-                          >
-                            <X className="h-3.5 w-3.5" />
-                          </Button>
+                          <ConfirmDialog
+                            trigger={
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="h-7 w-7 shrink-0"
+                                aria-label={`Remover pergunta ${indice + 1}`}
+                                disabled={removerPergunta.isPending}
+                              >
+                                <X className="h-3.5 w-3.5" />
+                              </Button>
+                            }
+                            titulo="Remover esta pergunta?"
+                            descricao="A pergunta sai do questionário e deixa de ser aplicada nas próximas pesquisas. Esta ação não pode ser desfeita."
+                            textoConfirmar="Remover"
+                            onConfirm={() => removerPergunta.mutate(p.id)}
+                            pendente={removerPergunta.isPending}
+                          />
                         </li>
                       ))}
                     </ul>

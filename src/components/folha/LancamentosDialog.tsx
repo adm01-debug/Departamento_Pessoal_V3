@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { supabase } from '@/integrations/supabase/client';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
@@ -224,15 +225,17 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
                       </TableCell>
                       <TableCell className="text-right font-mono">{fmt(ev.valor)}</TableCell>
                       <TableCell>
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          aria-label="Excluir lançamento"
-                          onClick={() => excluirMutation.mutate(ev.id)}
-                          disabled={excluirMutation.isPending}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
+                        <ConfirmDialog
+                          titulo="Excluir lançamento"
+                          descricao="O lançamento de evento variável será apagado permanentemente. Esta ação não pode ser desfeita."
+                          onConfirm={() => excluirMutation.mutate(ev.id)}
+                          pendente={excluirMutation.isPending}
+                          trigger={
+                            <Button variant="ghost" size="icon" aria-label="Excluir lançamento">
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          }
+                        />
                       </TableCell>
                     </TableRow>
                   );

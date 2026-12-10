@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { PageLayout } from '@/components/layout';
 import { Button } from '@/components/ui/button';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
@@ -455,15 +456,17 @@ export default function FaltasPage() {
                             <FileText className="h-3.5 w-3.5" />
                           </Button>
                         )}
-                        <Button
-                          size="icon"
-                          variant="ghost"
-                          aria-label="Excluir"
-                          className="h-7 w-7 rounded-lg"
-                          onClick={() => excluir.mutate(f.id)}
-                        >
-                          <Trash2 className="h-3.5 w-3.5 text-destructive" />
-                        </Button>
+                        <ConfirmDialog
+                          trigger={
+                            <Button size="icon" variant="ghost" aria-label="Excluir" className="h-7 w-7 rounded-lg">
+                              <Trash2 className="h-3.5 w-3.5 text-destructive" />
+                            </Button>
+                          }
+                          titulo="Excluir esta falta?"
+                          descricao="A falta sai do histórico do colaborador e deixa de impactar o cálculo. Esta ação não pode ser desfeita."
+                          onConfirm={() => excluir.mutate(f.id)}
+                          pendente={excluir.isPending}
+                        />
                       </div>
                     </TableCell>
                   </TableRow>
