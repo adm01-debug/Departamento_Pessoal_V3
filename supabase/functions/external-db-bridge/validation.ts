@@ -181,10 +181,20 @@ export const RPC_ALLOWLIST = new Set<string>([
   // supabase/baseline/20260831_canonical/canonical_schema.sql:3127. Sem
   // esta entrada o botão "Enviar ao eSocial" de medidasDisciplinaresService
   // (linha 276) recebia 403 da bridge — feature integrada na UI mas
-  // quebrada ponta a ponta. NÃO adicionar medidas_analytics_reincidencia
-  // aqui ainda: tem leak cross-tenant corrigido só na migration da PR
-  // #1355, que precisa estar aplicada em produção antes.
+  // quebrada ponta a ponta.
   "enfileirar_esocial_medida_disciplinar",
+  // Painel de reincidência (useMedidasAnalytics.ts:251). Duas ressalvas
+  // medidas contra produção em 10/12/2026:
+  // 1. a função hoje só tem EXECUTE para service_role — a 20260731151103
+  //    revogou anon/authenticated. Chamada do navegador devolve 42501 e a
+  //    tela mostra estado de erro; a entrada aqui NÃO aumenta exposição
+  //    (a bridge executa com o JWT do chamador, nunca com service_role).
+  // 2. falta o recorte de tenant no corpo: admin/rh de uma empresa pode
+  //    pedir o p_empresa_id de outra. O conserto é a migration
+  //    20261210060000 (PR #1355), que também devolve o GRANT a
+  //    authenticated — até ela ser aplicada em produção o painel segue
+  //    indisponível.
+  "medidas_analytics_reincidencia",
   // plano de cargos e salários
   "pcs_gerar_grades", "pcs_grades_mercado", "pcs_enquadramento",
   "pcs_simular_impacto",

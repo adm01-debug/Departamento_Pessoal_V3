@@ -2,7 +2,11 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen } from '@testing-library/react';
 
 vi.mock('framer-motion', () => ({
-  motion: { div: ({ children, ...rest }: any) => <div {...rest}>{children}</div> },
+  motion: {
+    div: ({ children, ...rest }: { children?: import('react').ReactNode; [key: string]: unknown }) => (
+      <div {...rest}>{children}</div>
+    ),
+  },
 }));
 
 const pendencias = {
