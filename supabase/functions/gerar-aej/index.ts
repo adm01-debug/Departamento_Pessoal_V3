@@ -7,6 +7,7 @@ import { verifyCsrf } from '../_shared/csrf.ts';
 import { captureException } from '../_shared/sentry.ts';
 import { getClientIp } from '../_shared/clientIp.ts';
 import { paginar } from '../_shared/paginar.ts';
+import { requireAal2 } from '../_shared/aal2.ts';
 
 const TZ = "America/Sao_Paulo";
 const CRLF = "\r\n";
@@ -78,6 +79,12 @@ Deno.serve(async (req) => {
         status: 401, headers: { ...corsHeaders, "Content-Type": "application/json" },
       });
     }
+
+    // Etapa 212: AEJ expõe PIS/jornada de todos os colaboradores da empresa —
+    // função fiscal sensível, mesmo step-up AAL2 de calcular-folha, antes do
+    // rate limit e da autorização.
+    const aal = requireAal2(req);
+    if (!aal.ok) return aal.response!;
 
     const rlAdmin = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false, autoRefreshToken: false } });
     const { checkRateLimit, rateLimitResponse } = await import('../_shared/rateLimit.ts');

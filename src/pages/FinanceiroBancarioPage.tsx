@@ -147,7 +147,13 @@ export default function FinanceiroBancarioPage() {
 
     try {
       setGenerating(true);
-      const content = await cnabService.generateCNAB240(empresaAtual!.id, selectedFolha);
+      // Etapa 071: mesmo gate de PagamentoBancarioWizard.tsx — com a flag
+      // ligada, a remessa passa pela edge (que não expõe dado bancário no
+      // navegador). Download e trilha LGPD seguem iguais nos dois caminhos.
+      const content =
+        import.meta.env.VITE_PAGAMENTO_VIA_EDGE === 'true'
+          ? await cnabService.generateCNAB240ViaEdge(empresaAtual!.id, selectedFolha)
+          : await cnabService.generateCNAB240(empresaAtual!.id, selectedFolha);
 
       // Download file
       const blob = new Blob([content], { type: 'text/plain' });

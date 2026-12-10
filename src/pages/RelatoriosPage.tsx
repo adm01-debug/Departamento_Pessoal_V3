@@ -75,6 +75,14 @@ const relatorios: ReportDef[] = [
     gradient: 'from-info to-primary',
     emailEnabled: false,
   },
+  {
+    id: 'folha_analitica',
+    title: 'Folha Analítica',
+    description: 'Colaboradores x rubricas, com bases de INSS/FGTS/IRRF',
+    icon: BarChart3,
+    gradient: 'from-success to-primary',
+    emailEnabled: false,
+  },
 ];
 
 const EMAIL_REPORT_TYPE = {
@@ -124,6 +132,10 @@ async function fetchReportData(id: string, empresaId?: string) {
       };
     }
     case 'folha': {
+      // folha-paga-0237: a sintética precisa de encargos patronais e número de
+      // colaboradores, além dos totais. Ambos já são colunas calculadas pelo
+      // motor de folha (calcular-folha) em folhas_pagamento — não é cálculo
+      // novo, só expor o que já existe no cabeçalho da folha.
       const comp = currentCompetenciaLocal();
       const { data, error } = await supabase
         .from('folhas_pagamento')
@@ -132,9 +144,83 @@ async function fetchReportData(id: string, empresaId?: string) {
         .eq('competencia', comp);
       if (error) throw error;
       return {
-        title: `Histórico de Folha - ${comp}`,
+        title: `Folha Sintética - ${comp}`,
         rows: data || [],
-        columns: ['competencia', 'tipo', 'total_proventos', 'total_descontos', 'total_liquido', 'status'],
+        columns: [
+          'competencia',
+          'tipo',
+          'total_colaboradores',
+          'total_proventos',
+          'total_descontos',
+          'total_liquido',
+          'total_fgts',
+          'total_inss_patronal',
+          'status',
+        ],
+      };
+    }
+    case 'folha_analitica': {
+      // folha-paga-0236: colaborador x rubrica já existe pronto em
+      // folha_itens.detalhes.detalheEventos (gravado pelo motor de folha,
+      // calcular-folha/index.ts) — uma linha por rubrica (código, descrição,
+      // tipo, valor) por colaborador. Não é agregação nova, só achatar o que
+      // já está persistido.
+      const comp = currentCompetenciaLocal();
+      const { data: folhaAtual, error: folhaErr } = await supabase
+        .from('folhas_pagamento')
+        .select('id')
+        .eq('empresa_id', empresaId)
+        .eq('competencia', comp)
+        .maybeSingle();
+      if (folhaErr) throw folhaErr;
+      if (!folhaAtual) return { title: `Folha Analítica - ${comp}`, rows: [], columns: [] };
+
+      const itens = await lerPaginado<{
+        colaborador: { nome_completo: string } | { nome_completo: string }[] | null;
+        inss_mes: number | null;
+        irrf_mes: number | null;
+        fgts_mes: number | null;
+        detalhes: { detalheEventos?: Array<{ codigo: string; descricao: string; tipo: string; valor: number }> } | null;
+      }>(
+        (inicio, fim) =>
+          supabase
+            .from('folha_itens')
+            .select('colaborador:colaboradores(nome_completo), inss_mes, irrf_mes, fgts_mes, detalhes')
+            .eq('folha_id', folhaAtual.id)
+            .order('id')
+            .range(inicio, fim),
+        'folha_itens (analítica)'
+      );
+
+      const linhas = itens.flatMap((item) => {
+        const colab = Array.isArray(item.colaborador) ? item.colaborador[0] : item.colaborador;
+        const eventos = item.detalhes?.detalheEventos ?? [];
+        if (!eventos.length) return [];
+        return eventos.map((ev) => ({
+          colaborador: colab?.nome_completo ?? 'N/A',
+          rubrica_codigo: ev.codigo,
+          rubrica_descricao: ev.descricao,
+          tipo: ev.tipo,
+          valor: ev.valor,
+          base_inss_mes: item.inss_mes ?? 0,
+          base_irrf_mes: item.irrf_mes ?? 0,
+          base_fgts_mes: item.fgts_mes ?? 0,
+        }));
+      });
+
+      return {
+        title: `Folha Analítica - ${comp}`,
+        rows: linhas,
+        columns: [
+          'colaborador',
+          'rubrica_codigo',
+          'rubrica_descricao',
+          'tipo',
+          'valor',
+          'base_inss_mes',
+          'base_irrf_mes',
+          'base_fgts_mes',
+        ],
       };
     }
     case 'ferias': {

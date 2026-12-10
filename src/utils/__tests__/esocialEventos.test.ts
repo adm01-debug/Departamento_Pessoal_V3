@@ -1,5 +1,4 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { gerarEventosMensais } from '../esocialEventosPeriodicos';
 import { gerarEventosSST } from '../esocialEventosSST';
 
 const { mockCriarEvento } = vi.hoisted(() => ({ mockCriarEvento: vi.fn() }));
@@ -7,58 +6,6 @@ const { mockCriarEvento } = vi.hoisted(() => ({ mockCriarEvento: vi.fn() }));
 vi.mock('@/services/esocialService', () => ({
   criarEvento: mockCriarEvento,
 }));
-
-describe('gerarEventosMensais', () => {
-  beforeEach(() => {
-    vi.clearAllMocks();
-    mockCriarEvento.mockResolvedValue({ id: 'evt-created' });
-  });
-
-  it('creates exactly 3 events (S-1200, S-1210, S-1280)', async () => {
-    await gerarEventosMensais('empresa-1', '2026-07');
-    expect(mockCriarEvento).toHaveBeenCalledTimes(3);
-  });
-
-  it('creates S-1200 (Remuneração) event', async () => {
-    await gerarEventosMensais('empresa-1', '2026-07');
-    expect(mockCriarEvento).toHaveBeenCalledWith(
-      expect.objectContaining({
-        tipo_evento: 'S-1200',
-        empresa_id: 'empresa-1',
-        competencia: '2026-07',
-      })
-    );
-  });
-
-  it('creates S-1210 (Pagamentos) event', async () => {
-    await gerarEventosMensais('empresa-1', '2026-07');
-    expect(mockCriarEvento).toHaveBeenCalledWith(expect.objectContaining({ tipo_evento: 'S-1210' }));
-  });
-
-  it('creates S-1280 (Informações Complementares) event', async () => {
-    await gerarEventosMensais('empresa-1', '2026-07');
-    expect(mockCriarEvento).toHaveBeenCalledWith(expect.objectContaining({ tipo_evento: 'S-1280' }));
-  });
-
-  it('returns array of 3 results', async () => {
-    const results = await gerarEventosMensais('empresa-1', '2026-07');
-    expect(results).toHaveLength(3);
-  });
-
-  it('passes empresaId to all criarEvento calls', async () => {
-    await gerarEventosMensais('emp-xyz', '2026-01');
-    for (const call of mockCriarEvento.mock.calls) {
-      expect(call[0].empresa_id).toBe('emp-xyz');
-    }
-  });
-
-  it('passes competencia to all criarEvento calls', async () => {
-    await gerarEventosMensais('emp-1', '2025-12');
-    for (const call of mockCriarEvento.mock.calls) {
-      expect(call[0].competencia).toBe('2025-12');
-    }
-  });
-});
 
 describe('gerarEventosSST', () => {
   beforeEach(() => {

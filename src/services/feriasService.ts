@@ -23,8 +23,43 @@ class FeriasService extends BaseService<Ferias> {
     });
   }
 
+  /**
+   * Etapa 138: colaborador desligado não pode ter férias agendadas, aprovadas
+   * ou calculadas — o vínculo já acabou. 'afastado' passa (pode estar em
+   * licença e ainda assim ter férias em trâmite); só 'desligado' bloqueia.
+   */
+  private async exigirVinculoAtivo(colaboradorId: string, empresaId: string): Promise<void> {
+    const { data, error } = await supabase
+      .from('colaboradores')
+      .select('status')
+      .eq('id', colaboradorId)
+      .eq('empresa_id', empresaId)
+      .maybeSingle();
+    if (error) throw error;
+    if (!data) throw new Error('Colaborador não encontrado.');
+    if (data.status === 'desligado') {
+      throw new Error('Colaborador desligado: não é possível agendar, aprovar ou calcular férias para ele.');
+    }
+  }
+
+  /** Mesma checagem da etapa 138, a partir do id da solicitação de férias. */
+  private async exigirVinculoAtivoDaSolicitacao(feriasId: string, empresaId: string): Promise<void> {
+    const { data, error } = (await (this.getQuery().select('colaborador_id') as unknown as QueryBuilderType)
+      .eq('id', feriasId)
+      .eq('empresa_id', empresaId)
+      .maybeSingle()) as { data: { colaborador_id: string } | null; error: unknown };
+    if (error) throw error;
+    if (!data) throw new Error('Solicitação de férias não encontrada.');
+    await this.exigirVinculoAtivo(data.colaborador_id, empresaId);
+  }
+
   async criar(payload: Record<string, unknown>): Promise<Ferias> {
     validateInput(feriasSchema, payload, 'feriasService.criar');
+    const colaboradorId = payload.colaborador_id as string | undefined;
+    const empresaIdCriar = payload.empresa_id as string | undefined;
+    if (colaboradorId && empresaIdCriar) {
+      await this.exigirVinculoAtivo(colaboradorId, empresaIdCriar);
+    }
     const ferias = await super.criar(payload);
 
     // §4.29 — gatilho real do motor de workflow: com definição ATIVA do tipo
@@ -200,12 +235,14 @@ class FeriasService extends BaseService<Ferias> {
 
   async aprovar(id: string, empresaId: string): Promise<void> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    await this.exigirVinculoAtivoDaSolicitacao(id, empresaId);
     const { error } = await this.getQuery().update({ status: 'aprovada' }).eq('id', id).eq('empresa_id', empresaId);
     if (error) throw error;
   }
 
   async aprovarGestor(id: string, empresaId: string, userId?: string): Promise<void> {
     if (!empresaId) throw new Error('empresa_id obrigatório para isolamento de tenant');
+    await this.exigirVinculoAtivoDaSolicitacao(id, empresaId);
     const { error } = await this.getQuery()
       .update({
         status_aprovacao_gestor: 'aprovado',
@@ -224,11 +261,14 @@ class FeriasService extends BaseService<Ferias> {
     // solicitação pulando o gestor, e o registro fica aprovado sem rastro de
     // quem deveria ter aprovado antes.
     const { data: atual, error: erroLeitura } = (await (
-      this.getQuery().select('aprovado_gestor, status') as unknown as QueryBuilderType
+      this.getQuery().select('aprovado_gestor, status, colaborador_id') as unknown as QueryBuilderType
     )
       .eq('id', id)
       .eq('empresa_id', empresaId)
-      .maybeSingle()) as { data: { aprovado_gestor: boolean | null } | null; error: unknown };
+      .maybeSingle()) as {
+      data: { aprovado_gestor: boolean | null; colaborador_id: string } | null;
+      error: unknown;
+    };
     if (erroLeitura) throw erroLeitura;
     if (!atual) throw new Error('Solicitação de férias não encontrada.');
     if (!atual.aprovado_gestor) {
@@ -236,6 +276,9 @@ class FeriasService extends BaseService<Ferias> {
         'Falta a aprovação do gestor: as férias precisam ser aprovadas pelo gestor antes da aprovação final do RH.'
       );
     }
+    // Etapa 138: colaborador pode ter sido desligado entre a aprovação do
+    // gestor e a do RH.
+    await this.exigirVinculoAtivo(atual.colaborador_id, empresaId);
     const { error } = await this.getQuery()
       .update({
         status_aprovacao_rh: 'aprovado',
