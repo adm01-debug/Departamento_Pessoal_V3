@@ -165,7 +165,11 @@ describe('EditarJornadaDialog — escala do dia', () => {
     renderizar();
 
     await userEvent.click(await screen.findByRole('button', { name: 'Remover escala do dia' }));
+<<<<<<<<< main
     await userEvent.click(document.querySelector('[data-confirmacao-destrutiva]') as HTMLElement);
+=========
+    await userEvent.click(await screen.findByRole('button', { name: 'Remover' }));
+>>>>>>>>> trabalho
 
     await waitFor(() => expect(turnoService.excluirEscala).toHaveBeenCalledTimes(1));
     expect(turnoService.excluirEscala).toHaveBeenCalledWith('esc-1', 'e1');

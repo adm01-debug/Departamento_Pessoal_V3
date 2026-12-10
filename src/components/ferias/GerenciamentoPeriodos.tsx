@@ -280,6 +280,13 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
                           <Edit2 className="h-3.5 w-3.5" />
                         </Button>
                         <ConfirmDialog
+<<<<<<<<< main
+=========
+                          titulo="Excluir período aquisitivo"
+                          descricao="O período aquisitivo de férias será apagado permanentemente. Esta ação não pode ser desfeita."
+                          onConfirm={() => deleteMutation.mutate(p.id)}
+                          pendente={deleteMutation.isPending}
+>>>>>>>>> trabalho
                           trigger={
                             <Button
                               variant="ghost"
@@ -290,10 +297,13 @@ export function GerenciamentoPeriodos({ colaboradorId: initialColaboradorId }: G
                               <Trash2 className="h-3.5 w-3.5" />
                             </Button>
                           }
+<<<<<<<<< main
                           titulo="Excluir este período?"
                           descricao="Apagar o período derruba o saldo de férias dele. Sem volta."
                           onConfirm={() => deleteMutation.mutateAsync(p.id)}
                           pendente={deleteMutation.isPending}
+=========
+>>>>>>>>> trabalho
                         />
                       </div>
                     </TableCell>

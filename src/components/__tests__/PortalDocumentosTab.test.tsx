@@ -294,7 +294,11 @@ describe('PortalDocumentosTab', () => {
     state.docs = [MOCK_DOCS[1]];
     renderTab();
     fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
+<<<<<<<<< main
     fireEvent.click(document.querySelector('[data-confirmacao-destrutiva]') as HTMLElement);
+=========
+    fireEvent.click(await screen.findByRole('button', { name: 'Excluir' }));
+>>>>>>>>> trabalho
     await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Documento removido'));
     expect(state.storage.remove).toHaveBeenCalledWith(['emp-1/rg.pdf']);
     expect(documentoService.excluir).toHaveBeenCalledWith('d2', 'emp-1');
@@ -310,7 +314,11 @@ describe('PortalDocumentosTab', () => {
     state.storage.remove = vi.fn(async () => ({ error: { message: 'new row violates row-level security policy' } }));
     renderTab();
     fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
+<<<<<<<<< main
     fireEvent.click(document.querySelector('[data-confirmacao-destrutiva]') as HTMLElement);
+=========
+    fireEvent.click(await screen.findByRole('button', { name: 'Excluir' }));
+>>>>>>>>> trabalho
     await waitFor(() => expect(toast.error).toHaveBeenCalled());
     expect(state.storage.remove).toHaveBeenCalledWith(['emp-1/rg.pdf']);
     // o ponto do teste: a linha do banco NAO foi apagada
@@ -332,7 +340,11 @@ describe('PortalDocumentosTab', () => {
     );
     renderTab();
     fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
+<<<<<<<<< main
     fireEvent.click(document.querySelector('[data-confirmacao-destrutiva]') as HTMLElement);
+=========
+    fireEvent.click(await screen.findByRole('button', { name: 'Excluir' }));
+>>>>>>>>> trabalho
     await waitFor(() => expect(toast.error).toHaveBeenCalled());
     expect(state.storage.remove).toHaveBeenCalledWith(['emp-1/rg.pdf']);
     expect(toast.error).toHaveBeenCalledWith(
@@ -350,7 +362,11 @@ describe('PortalDocumentosTab', () => {
     vi.mocked(documentoService.excluir).mockRejectedValueOnce(new Error('relation "documentos" does not exist'));
     renderTab();
     fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
+<<<<<<<<< main
     fireEvent.click(document.querySelector('[data-confirmacao-destrutiva]') as HTMLElement);
+=========
+    fireEvent.click(await screen.findByRole('button', { name: 'Excluir' }));
+>>>>>>>>> trabalho
     await waitFor(() => expect(toast.error).toHaveBeenCalled());
     expect(state.storage.remove).not.toHaveBeenCalled();
     expect(toast.error).toHaveBeenCalledWith('Nao foi possivel excluir o registro do documento.');

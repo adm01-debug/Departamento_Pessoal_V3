@@ -26,6 +26,7 @@
  * `temaStatus`), então nenhum cartão pode divergir do outro.
  * ============================================================================
  */
+import { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
@@ -50,6 +51,16 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from '@/components/ui/alert-dialog';
 import { entradaCard } from '@/components/ui/entrada-cards';
 import { cn } from '@/lib/utils';
 import { BarraAdesao } from './BarraAdesao';
@@ -128,31 +139,44 @@ function MenuAcoes({
 }) {
   const rascunho = pesquisa.status === 'rascunho';
   const encerrada = pesquisa.status === 'encerrada';
+  const [confirmando, setConfirmando] = useState(false);
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          size="icon"
-          className={cn('h-7 w-7 shrink-0 rounded-lg text-muted-foreground hover:text-foreground', className)}
-          aria-label={`Ações da pesquisa ${pesquisa.titulo}`}
-        >
-          <MoreHorizontal className="h-4 w-4" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-56">
-        <DropdownMenuLabel className="text-[11px] font-medium text-muted-foreground">
-          Ações da pesquisa
-        </DropdownMenuLabel>
-        {rascunho ? (
-          <>
-            <DropdownMenuItem onClick={() => onEditar(pesquisa)} className="gap-2 text-[12px]">
-              <PencilLine className="h-3.5 w-3.5" /> Continuar edição
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            size="icon"
+            className={cn('h-7 w-7 shrink-0 rounded-lg text-muted-foreground hover:text-foreground', className)}
+            aria-label={`Ações da pesquisa ${pesquisa.titulo}`}
+          >
+            <MoreHorizontal className="h-4 w-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-56">
+          <DropdownMenuLabel className="text-[11px] font-medium text-muted-foreground">
+            Ações da pesquisa
+          </DropdownMenuLabel>
+          {rascunho ? (
+            <>
+              <DropdownMenuItem onClick={() => onEditar(pesquisa)} className="gap-2 text-[12px]">
+                <PencilLine className="h-3.5 w-3.5" /> Continuar edição
+              </DropdownMenuItem>
+              <DropdownMenuItem onClick={() => onPublicar(pesquisa)} className="gap-2 text-[12px]">
+                <Play className="h-3.5 w-3.5" /> Publicar pesquisa
+              </DropdownMenuItem>
+            </>
+          ) : (
+            <DropdownMenuItem onClick={() => onResultados(pesquisa)} className="gap-2 text-[12px]">
+              <BarChart3 className="h-3.5 w-3.5" /> Ver resultados
             </DropdownMenuItem>
-            <DropdownMenuItem onClick={() => onPublicar(pesquisa)} className="gap-2 text-[12px]">
-              <Play className="h-3.5 w-3.5" /> Publicar pesquisa
+          )}
+          {!rascunho && !encerrada && (
+            <DropdownMenuItem onClick={() => onEncerrar(pesquisa)} className="gap-2 text-[12px]">
+              <Flag className="h-3.5 w-3.5" /> Encerrar pesquisa
             </DropdownMenuItem>
+<<<<<<<<< main
           </>
         ) : (
           <DropdownMenuItem onClick={() => onResultados(pesquisa)} className="gap-2 text-[12px]">
@@ -178,6 +202,42 @@ function MenuAcoes({
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+=========
+          )}
+          <DropdownMenuSeparator />
+          <DropdownMenuItem
+            onClick={() => setConfirmando(true)}
+            className="gap-2 text-[12px] text-destructive focus:text-destructive"
+          >
+            <Trash2 className="h-3.5 w-3.5" /> Excluir pesquisa
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+      <AlertDialog open={confirmando} onOpenChange={setConfirmando}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Excluir pesquisa</AlertDialogTitle>
+            <AlertDialogDescription>
+              Excluir a pesquisa &ldquo;{pesquisa.titulo}&rdquo;? As respostas já coletadas serão perdidas e ação não
+              pode ser desfeita.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancelar</AlertDialogCancel>
+            <AlertDialogAction
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+              onClick={(event) => {
+                event.preventDefault();
+                onExcluir(pesquisa);
+              }}
+            >
+              Excluir
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
+>>>>>>>>> trabalho
   );
 }
 

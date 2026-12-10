@@ -208,9 +208,15 @@ export default function LotacoesPage() {
                                 <Trash2 className="h-4 w-4 text-destructive" />
                               </Button>
                             }
+<<<<<<<<< main
                             titulo={`Excluir a lotação ${r.nome}?`}
                             descricao="Sai dos relatórios de alocação. Sem volta."
                             onConfirm={() => excluir.mutateAsync(r.id)}
+=========
+                            titulo="Excluir esta lotação?"
+                            descricao="O vínculo do colaborador com o local sai da base. Esta ação não pode ser desfeita."
+                            onConfirm={() => excluir.mutate(r.id)}
+>>>>>>>>> trabalho
                             pendente={excluir.isPending}
                           />
                         </div>

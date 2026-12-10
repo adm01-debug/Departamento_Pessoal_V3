@@ -220,9 +220,15 @@ export default function SindicatosPage() {
                               <Trash2 className="h-4 w-4 text-destructive" />
                             </Button>
                           }
+<<<<<<<<< main
                           titulo={`Excluir o sindicato ${s.nome}?`}
                           descricao="Sai do cálculo da contribuição sindical. Sem volta."
                           onConfirm={() => excluir.mutateAsync(s.id)}
+=========
+                          titulo="Excluir este sindicato?"
+                          descricao="O sindicato sai da base e deixa de ser sugerido nos cadastros. Esta ação não pode ser desfeita."
+                          onConfirm={() => excluir.mutate(s.id)}
+>>>>>>>>> trabalho
                           pendente={excluir.isPending}
                         />
                       </div>

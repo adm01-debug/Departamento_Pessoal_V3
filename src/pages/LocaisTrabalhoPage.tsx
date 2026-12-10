@@ -239,10 +239,19 @@ export default function LocaisTrabalhoPage() {
                   <Trash2 className="h-4 w-4" />
                 </Button>
               }
+<<<<<<<<< main
               titulo={`Excluir o local ${l.nome}?`}
               descricao="Sai do ponto e da alocação dos colaboradores. Sem volta."
               onConfirm={() => excluir(l.id)}
               pendente={isDeleting}
+=========
+              titulo="Excluir este local de trabalho?"
+              descricao="O local sai da base e deixa de aparecer na ficha dos colaboradores. Esta ação não pode ser desfeita."
+              onConfirm={() => {
+                // erro já notificado via toast pelo useGenericCrud
+                excluir(l.id).catch(() => undefined);
+              }}
+>>>>>>>>> trabalho
             />
           </TableCell>
         </TableRow>

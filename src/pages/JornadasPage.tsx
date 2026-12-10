@@ -317,9 +317,15 @@ export default function JornadasPage() {
                               <Trash2 className="h-4 w-4 text-destructive" />
                             </Button>
                           }
+<<<<<<<<< main
                           titulo={`Excluir a jornada ${j.nome}?`}
                           descricao="Quem usa esta jornada fica sem horário de referência. Sem volta."
                           onConfirm={() => excluir.mutateAsync(j.id)}
+=========
+                          titulo="Excluir esta jornada?"
+                          descricao="Colaboradores vinculados a ela ficam sem jornada definida. Esta ação não pode ser desfeita."
+                          onConfirm={() => excluir.mutate(j.id)}
+>>>>>>>>> trabalho
                           pendente={excluir.isPending}
                         />
                       </div>

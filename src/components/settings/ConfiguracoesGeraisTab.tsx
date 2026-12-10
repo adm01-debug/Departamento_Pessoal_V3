@@ -202,6 +202,7 @@ export function ConfiguracoesGeraisTab() {
                         {c.updated_at ? new Date(c.updated_at).toLocaleDateString('pt-BR') : '-'}
                       </TableCell>
                       <TableCell className="text-right pr-6">
+<<<<<<<<< main
                         <Button
                           variant="ghost"
                           size="icon"
@@ -223,6 +224,13 @@ export function ConfiguracoesGeraisTab() {
                           <Pencil className="h-4 w-4" />
                         </Button>
                         <ConfirmDialog
+=========
+                        <ConfirmDialog
+                          titulo="Excluir configuração"
+                          descricao="A configuração será apagada permanentemente. Esta ação não pode ser desfeita."
+                          onConfirm={() => excluir.mutate(c.id)}
+                          pendente={excluir.isPending}
+>>>>>>>>> trabalho
                           trigger={
                             <Button
                               variant="ghost"
@@ -233,10 +241,13 @@ export function ConfiguracoesGeraisTab() {
                               <Trash2 className="h-4 w-4" />
                             </Button>
                           }
+<<<<<<<<< main
                           titulo="Excluir esta configuração?"
                           descricao="A regra desta chave deixa de valer. Sem volta."
                           onConfirm={() => excluir.mutateAsync(c.id)}
                           pendente={excluir.isPending}
+=========
+>>>>>>>>> trabalho
                         />
                       </TableCell>
                     </TableRow>

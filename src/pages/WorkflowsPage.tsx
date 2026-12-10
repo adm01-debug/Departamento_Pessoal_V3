@@ -406,9 +406,15 @@ export default function WorkflowsPage() {
                                 Excluir
                               </Button>
                             }
+<<<<<<<<< main
                             titulo={`Excluir o workflow ${w.nome}?`}
                             descricao="Novas movimentações deixam de seguir este fluxo. Não há como desfazer."
                             onConfirm={() => excluir.mutateAsync(w.id)}
+=========
+                            titulo="Excluir este workflow?"
+                            descricao="A definição do workflow sai da base e deixa de poder ser iniciada. Esta ação não pode ser desfeita."
+                            onConfirm={() => excluir.mutate(w.id)}
+>>>>>>>>> trabalho
                             pendente={excluir.isPending}
                           />
                         </div>

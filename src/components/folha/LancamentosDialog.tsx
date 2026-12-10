@@ -239,6 +239,7 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
                       <TableCell className="text-right font-mono">{fmt(ev.valor)}</TableCell>
                       <TableCell>
                         <ConfirmDialog
+<<<<<<<<< main
                           trigger={
                             <Button
                               variant="ghost"
@@ -253,6 +254,17 @@ export function LancamentosDialog({ empresaId, competencia }: LancamentosDialogP
                           descricao="O lançamento sai do cálculo da competência aberta e o valor deixa de ser pago. Não há como desfazer."
                           onConfirm={() => excluirMutation.mutateAsync(ev.id)}
                           pendente={excluirMutation.isPending}
+=========
+                          titulo="Excluir lançamento"
+                          descricao="O lançamento de evento variável será apagado permanentemente. Esta ação não pode ser desfeita."
+                          onConfirm={() => excluirMutation.mutate(ev.id)}
+                          pendente={excluirMutation.isPending}
+                          trigger={
+                            <Button variant="ghost" size="icon" aria-label="Excluir lançamento">
+                              <Trash2 className="h-4 w-4" />
+                            </Button>
+                          }
+>>>>>>>>> trabalho
                         />
                       </TableCell>
                     </TableRow>

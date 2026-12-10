@@ -201,9 +201,15 @@ export default function CentrosCustoPage() {
                               <Trash2 className="h-4 w-4 text-destructive" />
                             </Button>
                           }
+<<<<<<<<< main
                           titulo={`Excluir o centro de custo ${c.nome}?`}
                           descricao="Sai dos relatórios de rateio e desta lista. Sem volta."
                           onConfirm={() => excluir.mutateAsync(c.id)}
+=========
+                          titulo="Excluir este centro de custo?"
+                          descricao="O lançamento sai do rateio da folha. Esta ação não pode ser desfeita."
+                          onConfirm={() => excluir.mutate(c.id)}
+>>>>>>>>> trabalho
                           pendente={excluir.isPending}
                         />
                       </div>

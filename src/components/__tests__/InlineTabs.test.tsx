@@ -403,7 +403,11 @@ describe('AlertasKpiTab', () => {
     captured.queryData.set('config-alertas-indicadores', { data: ALERTAS, isLoading: false });
     render(<AlertasKpiTab />);
     fireEvent.click(screen.getByRole('button', { name: 'Excluir' }));
+<<<<<<<<< main
     fireEvent.click(document.querySelector('[data-confirmacao-destrutiva]') as HTMLElement);
+=========
+    fireEvent.click(await screen.findByRole('button', { name: 'Excluir' }));
+>>>>>>>>> trabalho
     await waitFor(() => expect(toast.success).toHaveBeenCalledWith('Configuração removida'));
     expect(chain.delete).toHaveBeenCalled();
     expect(chain.eq).toHaveBeenCalledWith('id', 'a1');

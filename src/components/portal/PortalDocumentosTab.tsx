@@ -373,6 +373,13 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
                       <Download className="h-4 w-4 text-muted-foreground hover:text-success" />
                     </Button>
                     <ConfirmDialog
+<<<<<<<<< main
+=========
+                      titulo="Excluir documento"
+                      descricao="O documento será removido do portal do colaborador, incluindo o arquivo guardado. Esta ação não pode ser desfeita."
+                      onConfirm={() => deleteMutation.mutate(doc)}
+                      pendente={deleteMutation.isPending}
+>>>>>>>>> trabalho
                       trigger={
                         <Button
                           variant="ghost"
@@ -384,10 +391,13 @@ export function PortalDocumentosTab({ navigate, colaboradorId, empresaId }: Port
                           <Trash2 className="h-4 w-4 text-muted-foreground hover:text-destructive" />
                         </Button>
                       }
+<<<<<<<<< main
                       titulo={`Excluir o documento ${doc.nome || doc.nome_arquivo || ''}?`}
                       descricao="O arquivo sai do cofre de documentos e o RH não terá mais acesso a ele. Não há como desfazer."
                       onConfirm={() => deleteMutation.mutate(doc)}
                       pendente={deleteMutation.isPending}
+=========
+>>>>>>>>> trabalho
                     />
                   </div>
                 </div>

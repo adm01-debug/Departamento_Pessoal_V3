@@ -546,6 +546,13 @@ export function AlertasKpiTab() {
                       </TableCell>
                       <TableCell className="text-right pr-6">
                         <ConfirmDialog
+<<<<<<<<< main
+=========
+                          titulo="Excluir alerta de KPI"
+                          descricao="O alerta será apagado permanentemente e deixará de ser monitorado. Esta ação não pode ser desfeita."
+                          onConfirm={() => excluir.mutate(a.id)}
+                          pendente={excluir.isPending}
+>>>>>>>>> trabalho
                           trigger={
                             <Button
                               variant="ghost"
@@ -556,10 +563,13 @@ export function AlertasKpiTab() {
                               <Trash2 className="h-4 w-4" />
                             </Button>
                           }
+<<<<<<<<< main
                           titulo="Excluir este alerta?"
                           descricao="O alerta desta chave deixa de ser disparado. Sem volta."
                           onConfirm={() => excluir.mutate(a.id)}
                           pendente={excluir.isPending}
+=========
+>>>>>>>>> trabalho
                         />
                       </TableCell>
                     </TableRow>

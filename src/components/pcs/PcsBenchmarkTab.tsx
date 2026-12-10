@@ -149,6 +149,14 @@ export function PcsBenchmarkTab() {
                   <TableCell className="text-right text-sm">{brl(p.p90)}</TableCell>
                   <TableCell className="pr-4 text-right">
                     <ConfirmDialog
+<<<<<<<<< main
+=========
+                      titulo="Remover referência de mercado"
+                      descricao="A referência salarial deste cargo será apagada permanentemente. Esta ação não pode ser desfeita."
+                      textoConfirmar="Remover"
+                      onConfirm={() => excluir.mutate(p.id)}
+                      pendente={excluir.isPending}
+>>>>>>>>> trabalho
                       trigger={
                         <Button
                           variant="ghost"
@@ -159,11 +167,14 @@ export function PcsBenchmarkTab() {
                           <Trash2 className="h-4 w-4 text-destructive" />
                         </Button>
                       }
+<<<<<<<<< main
                       titulo={`Remover a referência ${p.cargo_referencia}?`}
                       descricao="Sai da mediana do benchmark de cargos. Sem volta."
                       textoConfirmar="Remover"
                       onConfirm={() => excluir.mutateAsync(p.id)}
                       pendente={excluir.isPending}
+=========
+>>>>>>>>> trabalho
                     />
                   </TableCell>
                 </TableRow>

@@ -9,6 +9,7 @@ import { Spinner } from '@/components/ui/spinner';
 import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Badge } from '@/components/ui/badge';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import {
   Dialog,
   DialogContent,
@@ -450,15 +451,25 @@ export default function DocumentosPage() {
                               variant="ghost"
                               size="icon"
                               className="rounded-xl hover:bg-destructive/10"
+<<<<<<<<< main
                               aria-label={`Excluir documento ${doc.nome || doc.nome_arquivo || ''}`}
                               title={`Excluir documento ${doc.nome || doc.nome_arquivo || ''}`}
+=========
+                              title="Excluir"
+>>>>>>>>> trabalho
                             >
                               <Trash2 className="h-4 w-4" />
                             </Button>
                           }
+<<<<<<<<< main
                           titulo={`Excluir o documento ${doc.nome || doc.nome_arquivo || ''}?`}
                           descricao="O arquivo também é apagado do cofre de documentos e não há como desfazer."
                           onConfirm={() => deleteMutation.mutateAsync(doc)}
+=========
+                          titulo="Excluir este documento?"
+                          descricao="O documento e o arquivo no Storage saem da base do RH. Esta ação não pode ser desfeita."
+                          onConfirm={() => deleteMutation.mutate(doc)}
+>>>>>>>>> trabalho
                           pendente={deleteMutation.isPending}
                         />
                       </div>

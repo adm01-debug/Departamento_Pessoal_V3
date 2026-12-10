@@ -25,7 +25,11 @@ vi.mock('@/lib/sessaoLocal', () => ({
 }));
 
 vi.mock('@/lib/queryClient', () => ({
+<<<<<<<<< main
   queryClient: { clear: vi.fn(), removeQueries: vi.fn().mockResolvedValue(undefined) },
+=========
+  queryClient: { clear: vi.fn(), removeQueries: vi.fn() },
+>>>>>>>>> trabalho
 }));
 
 import { useSessionTimeout } from '../useSessionTimeout';

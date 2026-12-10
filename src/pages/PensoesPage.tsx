@@ -342,9 +342,15 @@ export default function PensoesPage() {
                                   <Trash2 className="h-4 w-4 text-destructive" />
                                 </Button>
                               }
+<<<<<<<<< main
                               titulo="Excluir esta pensão?"
                               descricao="Deixa de ser descontada nas próximas folhas. Sem volta."
                               onConfirm={() => excluir.mutateAsync(r.id)}
+=========
+                              titulo={`Excluir a pensão de ${r.beneficiario}?`}
+                              descricao="O registro de pensão alimentícia sai da ficha do colaborador. Esta ação não pode ser desfeita."
+                              onConfirm={() => excluir.mutate(r.id)}
+>>>>>>>>> trabalho
                               pendente={excluir.isPending}
                             />
                           </>

@@ -151,10 +151,16 @@ function BeneficiariosPlanoSection({ planoId }: { planoId: string }) {
                       <Trash2 className="h-3 w-3 text-destructive" />
                     </Button>
                   }
+<<<<<<<<< main
                   titulo="Remover este beneficiário do plano?"
                   descricao="Sai do plano de saúde e do desconto em folha. Sem volta."
                   textoConfirmar="Remover"
                   onConfirm={() => excluir.mutateAsync(b.id)}
+=========
+                  titulo="Excluir este beneficiário?"
+                  descricao="O beneficiário sai do plano de saúde. Esta ação não pode ser desfeita."
+                  onConfirm={() => excluir.mutate(b.id)}
+>>>>>>>>> trabalho
                   pendente={excluir.isPending}
                 />
               </div>

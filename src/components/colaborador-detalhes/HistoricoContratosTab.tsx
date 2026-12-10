@@ -168,15 +168,24 @@ export function HistoricoContratosTab({ colaboradorId }: Props) {
                 <TableCell>{h.motivo_alteracao || '—'}</TableCell>
                 <TableCell>
                   <ConfirmDialog
+<<<<<<<<< main
+=========
+                    titulo="Excluir registro de histórico"
+                    descricao="O registro de histórico de contrato será apagado permanentemente. Esta ação não pode ser desfeita."
+                    onConfirm={() => excluir(h.id).catch(() => undefined)}
+>>>>>>>>> trabalho
                     trigger={
                       <Button variant="ghost" size="icon" aria-label="Excluir">
                         <Trash2 className="h-4 w-4 text-destructive" />
                       </Button>
                     }
+<<<<<<<<< main
                     titulo="Excluir este contrato?"
                     descricao="Sai da linha do tempo do colaborador. Sem volta."
                     onConfirm={() => excluir(h.id)}
                     pendente={isDeleting}
+=========
+>>>>>>>>> trabalho
                   />
                 </TableCell>
               </TableRow>

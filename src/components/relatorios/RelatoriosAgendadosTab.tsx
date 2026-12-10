@@ -302,6 +302,13 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
                       </p>
                     </div>
                     <ConfirmDialog
+<<<<<<<<< main
+=========
+                      titulo="Excluir relatório agendado"
+                      descricao="O agendamento será apagado permanentemente e deixará de ser enviado. Esta ação não pode ser desfeita."
+                      onConfirm={() => excluir.mutate(a.id)}
+                      pendente={excluir.isPending}
+>>>>>>>>> trabalho
                       trigger={
                         <Button
                           variant="ghost"
@@ -312,10 +319,13 @@ export function RelatoriosAgendadosTab({ empresaId }: { empresaId: string }) {
                           <Trash2 className="h-4 w-4" />
                         </Button>
                       }
+<<<<<<<<< main
                       titulo={`Excluir o agendamento de "${a.nome}"?`}
                       descricao="O relatório deixa de ser enviado nos próximos ciclos. Não há como desfazer."
                       onConfirm={() => excluir.mutateAsync(a.id)}
                       pendente={excluir.isPending}
+=========
+>>>>>>>>> trabalho
                     />
                   </div>
                 </CardContent>

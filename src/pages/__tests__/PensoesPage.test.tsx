@@ -127,7 +127,11 @@ describe('PensoesPage — edição', () => {
     updateResult = { data: [], error: null };
     renderPage();
     fireEvent.click(await screen.findByRole('button', { name: 'Excluir' }));
+<<<<<<<<< main
     fireEvent.click(document.querySelector('[data-confirmacao-destrutiva]') as HTMLElement);
+=========
+    fireEvent.click(await screen.findByRole('button', { name: 'Excluir' }));
+>>>>>>>>> trabalho
 
     await waitFor(() =>
       expect(toast.error).toHaveBeenCalledWith('Pensão não encontrada ou sem permissão para excluir.')

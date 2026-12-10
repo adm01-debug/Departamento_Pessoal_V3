@@ -280,9 +280,15 @@ export default function ComunicacaoInternaPage() {
                         <Trash2 className="h-3.5 w-3.5" />
                       </Button>
                     }
+<<<<<<<<< main
                     titulo="Excluir esta comunicação?"
                     descricao="Sai da caixa de entrada de quem ainda não leu. Sem volta."
                     onConfirm={() => excluirCom.mutateAsync(c.id)}
+=========
+                    titulo="Excluir este comunicado?"
+                    descricao="O comunicado sai do mural e deixa de ficar disponível para os colaboradores. Esta ação não pode ser desfeita."
+                    onConfirm={() => excluirCom.mutate(c.id)}
+>>>>>>>>> trabalho
                     pendente={excluirCom.isPending}
                   />
                 </>

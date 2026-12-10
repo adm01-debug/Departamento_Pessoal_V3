@@ -382,15 +382,24 @@ export default function NotificacoesPage() {
                                     variant="ghost"
                                     size="icon"
                                     className="rounded-lg h-8 w-8 text-destructive"
+<<<<<<<<< main
                                     aria-label={`Excluir notificação ${n.titulo}`}
                                     title={`Excluir notificação ${n.titulo}`}
+=========
+                                    title="Excluir"
+>>>>>>>>> trabalho
                                   >
                                     <Trash2 className="h-3.5 w-3.5" />
                                   </Button>
                                 }
                                 titulo="Excluir esta notificação?"
+<<<<<<<<< main
                                 descricao="Sai da lista e não pode ser recuperada. Sem volta."
                                 onConfirm={() => excluirNotificacao.mutateAsync(n.id)}
+=========
+                                descricao="A notificação sai da sua caixa e não pode ser recuperada."
+                                onConfirm={() => excluirNotificacao.mutate(n.id)}
+>>>>>>>>> trabalho
                                 pendente={excluirNotificacao.isPending}
                               />
                             </div>

@@ -312,9 +312,15 @@ export default function EscalasPage() {
                                 <Trash2 className="h-4 w-4 text-destructive" />
                               </Button>
                             }
+<<<<<<<<< main
                             titulo="Excluir esta regra?"
                             descricao="A escala não vale mais para estes dias. Sem volta."
                             onConfirm={() => excluir.mutateAsync(r.id)}
+=========
+                            titulo="Excluir esta escala?"
+                            descricao="O quadro de horários sai da base. Esta ação não pode ser desfeita."
+                            onConfirm={() => excluir.mutate(r.id)}
+>>>>>>>>> trabalho
                             pendente={excluir.isPending}
                           />
                         </div>

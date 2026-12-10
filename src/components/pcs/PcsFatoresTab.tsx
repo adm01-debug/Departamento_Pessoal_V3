@@ -44,10 +44,20 @@ export function PcsFatoresTab({ planoId }: { planoId: string | null }) {
                   {fator.descricao && <p className="mt-1 text-xs text-muted-foreground">{fator.descricao}</p>}
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
+<<<<<<<<< main
                   <Badge variant="outline" className="text-[10px]">
                     Peso {Number(fator.peso)}
                   </Badge>
                   <ConfirmDialog
+=========
+                  <Badge variant="outline" className="text-[10px]">Peso {Number(fator.peso)}</Badge>
+                  <ConfirmDialog
+                    titulo="Remover fator de avaliação"
+                    descricao="O fator e os graus associados serão apagados permanentemente. Esta ação não pode ser desfeita."
+                    textoConfirmar="Remover"
+                    onConfirm={() => excluir.mutate(fator.id)}
+                    pendente={excluir.isPending}
+>>>>>>>>> trabalho
                     trigger={
                       <Button
                         variant="ghost"
@@ -58,11 +68,14 @@ export function PcsFatoresTab({ planoId }: { planoId: string | null }) {
                         <Trash2 className="h-4 w-4 text-destructive" />
                       </Button>
                     }
+<<<<<<<<< main
                     titulo={`Remover o fator ${fator.nome}?`}
                     descricao="Sai da pontuação dos cargos. Sem volta."
                     textoConfirmar="Remover"
                     onConfirm={() => excluir.mutateAsync(fator.id)}
                     pendente={excluir.isPending}
+=========
+>>>>>>>>> trabalho
                   />
                 </div>
               </CardHeader>

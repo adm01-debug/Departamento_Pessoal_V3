@@ -1344,6 +1344,7 @@ export function RewardsSimulator() {
                       <Copy className="h-3.5 w-3.5" /> Duplicar cenário
                     </DropdownMenuItem>
                     <DropdownMenuSeparator />
+<<<<<<<<< main
                     <DropdownMenuItem
                       onClick={() => excluirCenario(s)}
                       disabled={deleteMutation.isPending}
@@ -1351,6 +1352,22 @@ export function RewardsSimulator() {
                     >
                       <Trash2 className="h-3.5 w-3.5" /> Excluir cenário
                     </DropdownMenuItem>
+=========
+                    <ConfirmDialog
+                      titulo="Excluir cenário"
+                      descricao="O cenário de simulação será apagado permanentemente. Esta ação não pode ser desfeita."
+                      onConfirm={() => deleteMutation.mutate([s.id])}
+                      pendente={deleteMutation.isPending}
+                      trigger={
+                        <DropdownMenuItem
+                          onSelect={(e) => e.preventDefault()}
+                          className="gap-2 text-xs text-[hsl(var(--destructive-vivid))]"
+                        >
+                          <Trash2 className="h-3.5 w-3.5" /> Excluir cenário
+                        </DropdownMenuItem>
+                      }
+                    />
+>>>>>>>>> trabalho
                   </DropdownMenuContent>
                 </DropdownMenu>
               </motion.div>

@@ -321,6 +321,13 @@ export function CamposCustomizadosTab() {
                           <Edit2 className="h-3.5 w-3.5" />
                         </Button>
                         <ConfirmDialog
+<<<<<<<<< main
+=========
+                          titulo="Excluir campo personalizado"
+                          descricao="O campo será apagado permanentemente e deixará de aparecer nos formulários. Esta ação não pode ser desfeita."
+                          onConfirm={() => excluir.mutate(c.id)}
+                          pendente={excluir.isPending}
+>>>>>>>>> trabalho
                           trigger={
                             <Button
                               size="icon"
@@ -331,10 +338,13 @@ export function CamposCustomizadosTab() {
                               <Trash2 className="h-3.5 w-3.5" />
                             </Button>
                           }
+<<<<<<<<< main
                           titulo={`Excluir o campo ${c.nome}?`}
                           descricao="Sai dos formulários e os valores já preenchidos somem. Sem volta."
                           onConfirm={() => excluir.mutateAsync(c.id)}
                           pendente={excluir.isPending}
+=========
+>>>>>>>>> trabalho
                         />
                       </div>
                     </TableCell>

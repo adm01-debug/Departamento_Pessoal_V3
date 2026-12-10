@@ -386,6 +386,7 @@ function EscalaDoDiaFields({
             </p>
           )}
           <ConfirmDialog
+<<<<<<<<< main
             trigger={
               <Button variant="outline" className="w-full" disabled={remover.isPending || salvar.isPending}>
                 {remover.isPending ? 'Removendo…' : 'Remover escala do dia'}
@@ -398,6 +399,22 @@ function EscalaDoDiaFields({
               await remover.mutateAsync();
             }}
             pendente={remover.isPending}
+=========
+            titulo="Remover escala do dia"
+            descricao="A escala vinculada a este dia será removida do colaborador. Esta ação não pode ser desfeita."
+            textoConfirmar="Remover"
+            onConfirm={() => remover.mutate()}
+            pendente={remover.isPending}
+            trigger={
+              <Button
+                variant="outline"
+                className="w-full"
+                disabled={remover.isPending || salvar.isPending}
+              >
+                {remover.isPending ? 'Removendo…' : 'Remover escala do dia'}
+              </Button>
+            }
+>>>>>>>>> trabalho
           />
         </>
       )}

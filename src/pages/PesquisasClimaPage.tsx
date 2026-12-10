@@ -768,11 +768,14 @@ export default function PesquisasClimaPage() {
                             {p.obrigatoria ? ' · obrigatória' : ''}
                           </span>
                           <ConfirmDialog
+<<<<<<<<< main
                             titulo="Remover pergunta?"
                             descricao={`A pergunta ${indice + 1} sai desta pesquisa e não volta — as respostas já registradas nela também são descartadas. Se a pesquisa está publicada, quem ainda não respondeu deixa de ver esta pergunta.`}
                             textoConfirmar="Remover"
                             pendente={removerPergunta.isPending}
                             onConfirm={() => removerPergunta.mutateAsync(p.id)}
+=========
+>>>>>>>>> trabalho
                             trigger={
                               <Button
                                 variant="ghost"
@@ -784,6 +787,14 @@ export default function PesquisasClimaPage() {
                                 <X className="h-3.5 w-3.5" />
                               </Button>
                             }
+<<<<<<<<< main
+=========
+                            titulo="Remover esta pergunta?"
+                            descricao="A pergunta sai do questionário e deixa de ser aplicada nas próximas pesquisas. Esta ação não pode ser desfeita."
+                            textoConfirmar="Remover"
+                            onConfirm={() => removerPergunta.mutate(p.id)}
+                            pendente={removerPergunta.isPending}
+>>>>>>>>> trabalho
                           />
                         </li>
                       ))}

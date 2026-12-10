@@ -24,6 +24,7 @@ export * from './separator';
 export * from './progress';
 export * from './skeleton';
 export * from './avatar';
+export * from './confirm-dialog';
 export * from './alert';
 
 // Custom UI (active)

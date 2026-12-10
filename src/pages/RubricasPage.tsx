@@ -502,13 +502,18 @@ export default function RubricasPage() {
                             className="h-7 w-7 p-0 rounded-lg"
                             onClick={() => openEdit(r)}
                           >
+<<<<<<<<< main
                             <Edit2 className="h-3 w-3" aria-hidden="true" />
+=========
+                            <Edit2 className="h-3 w-3" />
+>>>>>>>>> trabalho
                           </Button>
                           <ConfirmDialog
                             trigger={
                               <Button
                                 size="sm"
                                 variant="ghost"
+<<<<<<<<< main
                                 aria-label={`Excluir a rubrica ${r.codigo} — ${r.descricao}`}
                                 title={`Excluir a rubrica ${r.codigo} — ${r.descricao}`}
                                 className="h-7 w-7 p-0 rounded-lg text-destructive"
@@ -519,6 +524,17 @@ export default function RubricasPage() {
                             titulo="Excluir esta rubrica?"
                             descricao="Sai dos próximos cálculos de folha; folhas fechadas não mudam. Sem volta."
                             onConfirm={() => excluir.mutateAsync(r.id)}
+=========
+                                className="h-7 w-7 p-0 rounded-lg text-destructive"
+                                aria-label="Excluir"
+                              >
+                                <Trash2 className="h-3 w-3" />
+                              </Button>
+                            }
+                            titulo="Excluir esta rubrica?"
+                            descricao="A rubrica deixa de ser aplicada em novos cálculos da folha. Esta ação não pode ser desfeita."
+                            onConfirm={() => excluir.mutate(r.id)}
+>>>>>>>>> trabalho
                             pendente={excluir.isPending}
                           />
                         </div>

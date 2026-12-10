@@ -473,6 +473,7 @@ export default function DespesasPage() {
                           )}
                           <ConfirmDialog
                             trigger={
+<<<<<<<<< main
                               <Button
                                 size="sm"
                                 variant="ghost"
@@ -480,12 +481,20 @@ export default function DespesasPage() {
                                 aria-label={`Excluir despesa ${d.descricao}`}
                                 title={`Excluir despesa ${d.descricao}`}
                               >
+=========
+                              <Button size="sm" variant="ghost" className="text-destructive" title="Excluir">
+>>>>>>>>> trabalho
                                 <Trash2 className="h-4 w-4" />
                               </Button>
                             }
                             titulo="Excluir esta despesa?"
+<<<<<<<<< main
                             descricao="Sai do total do período e do reembolso. Sem volta."
                             onConfirm={() => excluir.mutateAsync(d.id)}
+=========
+                            descricao="A despesa sai do reembolso e do financeiro. Esta ação não pode ser desfeita."
+                            onConfirm={() => excluir.mutate(d.id)}
+>>>>>>>>> trabalho
                             pendente={excluir.isPending}
                           />
                         </div>

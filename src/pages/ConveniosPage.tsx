@@ -487,10 +487,16 @@ export default function ConveniosPage() {
                                   <Trash2 className="h-4 w-4 text-destructive" />
                                 </Button>
                               }
+<<<<<<<<< main
                               titulo="Remover o colaborador deste convênio?"
                               descricao="Desfaz o vínculo com o convênio; o cadastro do colaborador fica."
                               textoConfirmar="Remover"
                               onConfirm={() => excluirVinculo.mutateAsync(v.id)}
+=========
+                              titulo="Excluir este vínculo de convênio?"
+                              descricao="O colaborador deixa de ter acesso ao convênio e o saldo utilizado sai da base. Esta ação não pode ser desfeita."
+                              onConfirm={() => excluirVinculo.mutate(v.id)}
+>>>>>>>>> trabalho
                               pendente={excluirVinculo.isPending}
                             />
                           </TableCell>

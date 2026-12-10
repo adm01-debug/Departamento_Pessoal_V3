@@ -442,9 +442,15 @@ export default function ValesPage() {
                                   </Button>
                                 }
                                 titulo="Inativar este VA/VR?"
+<<<<<<<<< main
                                 descricao="Para de pagar este VA/VR nos próximos ciclos. Reversível."
                                 textoConfirmar="Inativar"
                                 onConfirm={() => inativarVA.mutateAsync(r.id)}
+=========
+                                descricao="O benefício deixa de ser calculado nos próximos meses. O histórico continua disponível e a inativação pode ser revertida."
+                                textoConfirmar="Inativar"
+                                onConfirm={() => inativarVA.mutate(r.id)}
+>>>>>>>>> trabalho
                                 pendente={inativarVA.isPending}
                               />
                             )}
@@ -604,10 +610,17 @@ export default function ValesPage() {
                                     <Ban className="h-4 w-4 text-destructive" />
                                   </Button>
                                 }
+<<<<<<<<< main
                                 titulo="Desativar este VT?"
                                 descricao="Para de pagar este VT nos próximos ciclos. Reversível."
                                 textoConfirmar="Desativar"
                                 onConfirm={() => inativarVT.mutateAsync(r.id)}
+=========
+                                titulo="Desativar o VT deste colaborador?"
+                                descricao="O vale-transporte deixa de ser calculado nos próximos meses. O histórico continua disponível e a desativação pode ser revertida."
+                                textoConfirmar="Desativar"
+                                onConfirm={() => inativarVT.mutate(r.id)}
+>>>>>>>>> trabalho
                                 pendente={inativarVT.isPending}
                               />
                             )}

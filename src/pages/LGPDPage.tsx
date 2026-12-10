@@ -8,6 +8,7 @@ import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -450,11 +451,17 @@ export default function LGPDPage() {
                                   </Button>
                                 }
                                 titulo="Revogar este consentimento?"
+<<<<<<<<< main
                                 descricao="Perde o consentimento registrado desta finalidade. Reversível por novo consentimento."
                                 textoConfirmar="Revogar"
                                 onConfirm={async () => {
                                   await revogar.mutateAsync(c.id);
                                 }}
+=========
+                                descricao="O titular deixa de constar como consentido para esta versão do termo. O histórico da revogação fica registrado."
+                                textoConfirmar="Revogar"
+                                onConfirm={() => revogar.mutate(c.id)}
+>>>>>>>>> trabalho
                                 pendente={revogar.isPending}
                               />
                             )}

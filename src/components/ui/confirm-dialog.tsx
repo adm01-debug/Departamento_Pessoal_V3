@@ -1,5 +1,9 @@
+<<<<<<< ours
 import * as React from 'react';
 import { Loader2 } from 'lucide-react';
+=======
+import { type ReactNode } from 'react';
+>>>>>>> theirs
 import {
   AlertDialog,
   AlertDialogAction,
@@ -13,6 +17,7 @@ import {
 } from './alert-dialog';
 
 export interface ConfirmDialogProps {
+<<<<<<< ours
   /** Elemento que abre o diálogo (normalmente o botão de excluir). Recebe `asChild`. */
   trigger?: React.ReactNode;
   /** Pergunta direta: "Excluir o documento X?" */
@@ -36,12 +41,32 @@ export interface ConfirmDialogProps {
 /**
  * Confirmação única de ação destrutiva (etapa 001 do docs/qa).
  * Substitui o `AlertDialog` copiado à mão em cada tela e o `window.confirm`.
+=======
+  /** Elemento que abre o diálogo (normalmente o <Button> de excluir). */
+  trigger: ReactNode;
+  /** Pergunta da ação, ex.: "Excluir a rubrica INSS?". */
+  titulo: ReactNode;
+  /** O que acontece ao confirmar (o que some junto, se dá para desfazer). */
+  descricao: ReactNode;
+  /** Rótulo do botão de confirmar. Padrão: "Excluir". */
+  textoConfirmar?: string;
+  onConfirm: () => void;
+  /** Enquanto a mutation roda, o confirmar fica desabilitado. */
+  pendente?: boolean;
+}
+
+/**
+ * Diálogo único de confirmação de ação destrutiva, construído sobre o
+ * primitivo AlertDialog. Evita que cada tela reescreva o JSX ou apague dado
+ * no primeiro clique.
+>>>>>>> theirs
  */
 export function ConfirmDialog({
   trigger,
   titulo,
   descricao,
   textoConfirmar = 'Excluir',
+<<<<<<< ours
   textoCancelar = 'Cancelar',
   onConfirm,
   pendente = false,
@@ -70,12 +95,21 @@ export function ConfirmDialog({
       }}
     >
       {trigger ? <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger> : null}
+=======
+  onConfirm,
+  pendente = false,
+}: ConfirmDialogProps) {
+  return (
+    <AlertDialog>
+      <AlertDialogTrigger asChild>{trigger}</AlertDialogTrigger>
+>>>>>>> theirs
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>{titulo}</AlertDialogTitle>
           <AlertDialogDescription>{descricao}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
+<<<<<<< ours
           <AlertDialogCancel disabled={pendente}>{textoCancelar}</AlertDialogCancel>
           <AlertDialogAction
             disabled={pendente}
@@ -93,6 +127,14 @@ export function ConfirmDialog({
             }}
           >
             {pendente ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
+=======
+          <AlertDialogCancel disabled={pendente}>Cancelar</AlertDialogCancel>
+          <AlertDialogAction
+            disabled={pendente}
+            className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            onClick={onConfirm}
+          >
+>>>>>>> theirs
             {textoConfirmar}
           </AlertDialogAction>
         </AlertDialogFooter>
